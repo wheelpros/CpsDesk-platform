@@ -3,7 +3,14 @@ import { eq, sql } from "drizzle-orm";
 import { startTestDatabase, type TestDatabase } from "../src/testing";
 import { agencyBySubdomain, createDb, recordAudit, withTenant, type Db } from "../src/client";
 import { seedDemo } from "../src/seed";
-import { agencies, auditEvents, clientAccounts, users } from "../src/schema";
+import {
+  agencies,
+  auditEvents,
+  clientAccounts,
+  clientNotes,
+  clientStaff,
+  users,
+} from "../src/schema";
 
 /** Drizzle wraps driver errors; the Postgres message is on cause. */
 async function postgresError(work: Promise<unknown>): Promise<string> {
@@ -185,14 +192,149 @@ describe("user roles", () => {
   });
 
   it("keep roles off clients and require one for staff", async () => {
+    const [account] = await withTenant(owner.db, acme, (tx) => tx.select().from(clientAccounts));
     const insert = (kind: "staff" | "client", role: "admin" | null) =>
       withTenant(owner.db, acme, (tx) =>
-        tx
-          .insert(users)
-          .values({ agencyId: acme, kind, role, email: `${kind}-${role}@x.test`, name: "X" }),
+        tx.insert(users).values({
+          agencyId: acme,
+          kind,
+          role,
+          clientAccountId: kind === "client" ? account!.id : null,
+          email: `${kind}-${role}@x.test`,
+          name: "X",
+        }),
       );
     expect(await postgresError(insert("client", "admin"))).toMatch(/users_role_check/);
     expect(await postgresError(insert("staff", null))).toMatch(/users_role_check/);
+  });
+});
+
+describe("client people", () => {
+  it("belong to exactly one client account, and staff to none", async () => {
+    const [account] = await withTenant(owner.db, acme, (tx) => tx.select().from(clientAccounts));
+    const insert = (kind: "staff" | "client", clientAccountId: string | null) =>
+      withTenant(owner.db, acme, (tx) =>
+        tx.insert(users).values({
+          agencyId: acme,
+          kind,
+          role: kind === "staff" ? "admin" : null,
+          clientAccountId,
+          email: `${kind}-${clientAccountId ?? "none"}@people.test`,
+          name: "X",
+        }),
+      );
+    expect(await postgresError(insert("client", null))).toMatch(/users_client_account_check/);
+    expect(await postgresError(insert("staff", account!.id))).toMatch(/users_client_account_check/);
+  });
+
+  it("can't join another agency's client account", async () => {
+    const [betaAccount] = await withTenant(owner.db, beta, (tx) =>
+      tx.select().from(clientAccounts),
+    );
+    const join = withTenant(owner.db, acme, (tx) =>
+      tx.insert(users).values({
+        agencyId: acme,
+        kind: "client",
+        clientAccountId: betaAccount!.id,
+        email: "smuggled@people.test",
+        name: "X",
+      }),
+    );
+    expect(await postgresError(join)).toMatch(/users_client_account_fk/);
+  });
+
+  it("go with their account, along with its staff team and notes", async () => {
+    const ids = await withTenant(owner.db, acme, async (tx) => {
+      const [account] = await tx
+        .insert(clientAccounts)
+        .values({ agencyId: acme, name: "Short Lived" })
+        .returning();
+      const [person] = await tx
+        .insert(users)
+        .values({
+          agencyId: acme,
+          kind: "client",
+          clientAccountId: account!.id,
+          email: "short-lived@people.test",
+          name: "Short Lived Owner",
+        })
+        .returning();
+      await tx
+        .update(clientAccounts)
+        .set({ ownerUserId: person!.id })
+        .where(eq(clientAccounts.id, account!.id));
+      const [director] = await tx.select().from(users).where(eq(users.role, "director"));
+      await tx
+        .insert(clientStaff)
+        .values({ agencyId: acme, clientAccountId: account!.id, userId: director!.id });
+      await tx.insert(clientNotes).values({
+        agencyId: acme,
+        clientAccountId: account!.id,
+        authorUserId: director!.id,
+        body: "Remember me",
+      });
+      return { account: account!.id, person: person!.id };
+    });
+
+    await withTenant(owner.db, acme, (tx) =>
+      tx.delete(clientAccounts).where(eq(clientAccounts.id, ids.account)),
+    );
+
+    const left = await withTenant(owner.db, acme, async (tx) => ({
+      people: await tx.select().from(users).where(eq(users.id, ids.person)),
+      team: await tx.select().from(clientStaff).where(eq(clientStaff.clientAccountId, ids.account)),
+      notes: await tx
+        .select()
+        .from(clientNotes)
+        .where(eq(clientNotes.clientAccountId, ids.account)),
+    }));
+    expect(left).toEqual({ people: [], team: [], notes: [] });
+  });
+
+  it("keep notes to 5,000 characters", async () => {
+    const write = withTenant(owner.db, acme, async (tx) => {
+      const [account] = await tx.select().from(clientAccounts);
+      const [director] = await tx.select().from(users).where(eq(users.role, "director"));
+      await tx.insert(clientNotes).values({
+        agencyId: acme,
+        clientAccountId: account!.id,
+        authorUserId: director!.id,
+        body: "x".repeat(5001),
+      });
+    });
+    expect(await postgresError(write)).toMatch(/client_notes_body_length/);
+  });
+
+  it("lose their manager link, not their row, when the manager goes", async () => {
+    const ids = await withTenant(owner.db, acme, async (tx) => {
+      const [manager] = await tx
+        .insert(users)
+        .values({
+          agencyId: acme,
+          kind: "staff",
+          role: "super_admin",
+          email: "m@people.test",
+          name: "M",
+        })
+        .returning();
+      const [report] = await tx
+        .insert(users)
+        .values({
+          agencyId: acme,
+          kind: "staff",
+          role: "admin",
+          email: "r@people.test",
+          name: "R",
+          reportsTo: manager!.id,
+        })
+        .returning();
+      return { manager: manager!.id, report: report!.id };
+    });
+    await withTenant(owner.db, acme, (tx) => tx.delete(users).where(eq(users.id, ids.manager)));
+    const [report] = await withTenant(owner.db, acme, (tx) =>
+      tx.select().from(users).where(eq(users.id, ids.report)),
+    );
+    expect(report).toMatchObject({ agencyId: acme, reportsTo: null });
   });
 });
 

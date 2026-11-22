@@ -24,6 +24,7 @@ import {
   uniqueIndex,
   uuid,
   type AnyPgColumn,
+  type PgTableExtraConfigValue,
 } from "drizzle-orm/pg-core";
 
 /** The agency set on the current transaction by withTenant(), or NULL. */
@@ -76,7 +77,10 @@ export const agencies = pgTable(
   ],
 );
 
-/** Staff and client people of one agency. */
+/**
+ * Staff and client people of one agency. A client person always belongs to
+ * one client account (their company); staff never do.
+ */
 export const users = pgTable(
   "users",
   {
@@ -99,10 +103,22 @@ export const users = pgTable(
     lastSignInAt: timestamp("last_sign_in_at", { withTimezone: true }),
     // Google's stable account id ("sub"), recorded on the first Google sign-in.
     googleSubject: text("google_subject"),
+    clientAccountId: uuid("client_account_id"),
+    phone: text("phone"),
+    // Starts with the country code, as wa.me needs.
+    whatsapp: text("whatsapp"),
+    /*
+     * Staff only: who this person works under, for the Settings hierarchy that
+     * will narrow the team pickers. Not read yet. Its foreign key (ON DELETE
+     * SET NULL of this column alone) is in the client_people_rls migration.
+     */
+    reportsTo: uuid("reports_to"),
     createdAt: createdAt(),
   },
-  (t) => [
+  // Typed, because users and client_accounts refer to each other and TypeScript needs a place to stop.
+  (t): PgTableExtraConfigValue[] => [
     index("users_agency_id_idx").on(t.agencyId),
+    index("users_client_account_idx").on(t.agencyId, t.clientAccountId),
     unique("users_agency_id_id_key").on(t.agencyId, t.id),
     uniqueIndex("users_agency_email_key").on(t.agencyId, sql`lower(${t.email})`),
     uniqueIndex("users_agency_google_subject_key").on(t.agencyId, t.googleSubject),
@@ -112,6 +128,18 @@ export const users = pgTable(
       sql`(${t.kind} = 'client' and ${t.role} is null) or (${t.kind} = 'staff' and ${t.role} is not null and ${t.role} in ('director', 'admin', 'super_admin', 'account_manager'))`,
     ),
     check("users_status_check", sql`${t.status} in ('active', 'deactivated')`),
+    check(
+      "users_client_account_check",
+      sql`(${t.kind} = 'client') = (${t.clientAccountId} is not null)`,
+    ),
+    check("users_reports_to_check", sql`${t.reportsTo} is null or ${t.kind} = 'staff'`),
+    check("users_phone_length", sql`char_length(${t.phone}) <= 40`),
+    check("users_whatsapp_length", sql`char_length(${t.whatsapp}) <= 40`),
+    foreignKey({
+      name: "users_client_account_fk",
+      columns: [t.agencyId, t.clientAccountId],
+      foreignColumns: [clientAccounts.agencyId, clientAccounts.id],
+    }).onDelete("cascade"),
     // One Director per agency.
     uniqueIndex("users_one_director_key")
       .on(t.agencyId)
@@ -154,7 +182,11 @@ export const sessions = pgTable(
   ],
 );
 
-/** A client company. Everything a client owns refers to this by id, never by name. */
+/**
+ * A client company. Everything a client owns refers to this by id, never by
+ * name. Its people are the users rows that point here; one of them is the
+ * owner, who manages the company details and the team.
+ */
 export const clientAccounts = pgTable(
   "client_accounts",
   {
@@ -163,11 +195,89 @@ export const clientAccounts = pgTable(
       .notNull()
       .references(() => agencies.id, { onDelete: "restrict" }),
     name: text("name").notNull(),
+    // Null only inside the transaction that creates the account and then its owner.
+    ownerUserId: uuid("owner_user_id"),
+    website: text("website"),
+    description: text("description"),
     createdAt: createdAt(),
   },
-  (t) => [
+  (t): PgTableExtraConfigValue[] => [
     index("client_accounts_agency_id_idx").on(t.agencyId),
     unique("client_accounts_agency_id_id_key").on(t.agencyId, t.id),
+    uniqueIndex("client_accounts_owner_key").on(t.agencyId, t.ownerUserId),
+    check("client_accounts_name_length", sql`char_length(${t.name}) between 1 and 150`),
+    check("client_accounts_website_length", sql`char_length(${t.website}) <= 300`),
+    check("client_accounts_description_length", sql`char_length(${t.description}) <= 2000`),
+    foreignKey({
+      name: "client_accounts_owner_fk",
+      columns: [t.agencyId, t.ownerUserId],
+      foreignColumns: [users.agencyId, users.id],
+    }),
+    tenantPolicy(() => t.agencyId),
+  ],
+);
+
+/**
+ * The staff who work on a client: its Account Managers, Super Admins and
+ * Admins. Being on the team is what shows the client to someone without
+ * clients.view_all.
+ */
+export const clientStaff = pgTable(
+  "client_staff",
+  {
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    clientAccountId: uuid("client_account_id").notNull(),
+    userId: uuid("user_id").notNull(),
+    // No foreign key: who added someone outlives the person who did it.
+    addedBy: uuid("added_by"),
+    addedAt: timestamp("added_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.agencyId, t.clientAccountId, t.userId] }),
+    index("client_staff_user_idx").on(t.agencyId, t.userId),
+    foreignKey({
+      name: "client_staff_client_fk",
+      columns: [t.agencyId, t.clientAccountId],
+      foreignColumns: [clientAccounts.agencyId, clientAccounts.id],
+    }).onDelete("cascade"),
+    foreignKey({
+      name: "client_staff_user_fk",
+      columns: [t.agencyId, t.userId],
+      foreignColumns: [users.agencyId, users.id],
+    }).onDelete("cascade"),
+    tenantPolicy(() => t.agencyId),
+  ],
+);
+
+export const CLIENT_NOTE_MAX_LENGTH = 5000;
+
+/** A staff member's private note about a client. Nobody else reads it, the client least of all. */
+export const clientNotes = pgTable(
+  "client_notes",
+  {
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    clientAccountId: uuid("client_account_id").notNull(),
+    authorUserId: uuid("author_user_id").notNull(),
+    body: text("body").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.agencyId, t.clientAccountId, t.authorUserId] }),
+    check("client_notes_body_length", sql`char_length(${t.body}) <= 5000`),
+    foreignKey({
+      name: "client_notes_client_fk",
+      columns: [t.agencyId, t.clientAccountId],
+      foreignColumns: [clientAccounts.agencyId, clientAccounts.id],
+    }).onDelete("cascade"),
+    foreignKey({
+      name: "client_notes_author_fk",
+      columns: [t.agencyId, t.authorUserId],
+      foreignColumns: [users.agencyId, users.id],
+    }).onDelete("cascade"),
     tenantPolicy(() => t.agencyId),
   ],
 );
@@ -328,6 +438,42 @@ export const agencyLogos = pgTable(
       sql`${t.contentType} in ('image/png', 'image/jpeg', 'image/webp')`,
     ),
     check("agency_logos_size_check", sql`octet_length(${t.content}) <= 524288`),
+    tenantPolicy(() => t.agencyId),
+  ],
+);
+
+export const PHOTO_TYPES = ["image/png", "image/jpeg", "image/webp"] as const;
+export const PHOTO_MAX_BYTES = 1024 * 1024;
+
+/**
+ * A person's profile photo, re-encoded by the API so only pixels are kept,
+ * and stored here until file storage arrives, as agency logos are.
+ */
+export const userPhotos = pgTable(
+  "user_photos",
+  {
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    userId: uuid("user_id").notNull(),
+    contentType: text("content_type", { enum: PHOTO_TYPES }).notNull(),
+    content: bytea("content").notNull(),
+    // SHA-256 of the content, hex: the ETag, and the cache-busting part of the URL.
+    sha256: text("sha256").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.agencyId, t.userId] }),
+    check(
+      "user_photos_content_type_check",
+      sql`${t.contentType} in ('image/png', 'image/jpeg', 'image/webp')`,
+    ),
+    check("user_photos_size_check", sql`octet_length(${t.content}) <= 1048576`),
+    foreignKey({
+      name: "user_photos_user_fk",
+      columns: [t.agencyId, t.userId],
+      foreignColumns: [users.agencyId, users.id],
+    }).onDelete("cascade"),
     tenantPolicy(() => t.agencyId),
   ],
 );
