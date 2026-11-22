@@ -30,8 +30,8 @@ export default defineConfig({
       command: "node ../api/dist/main.js",
       url: "http://127.0.0.1:3100/api/health",
       reuseExistingServer: !process.env.CI,
-      // The suite signs in more often than a person would.
-      env: { SIGN_IN_ATTEMPTS_PER_15_MIN: "1000" },
+      // The suite signs in, and loads pages, far more often than a person would.
+      env: { SIGN_IN_ATTEMPTS_PER_15_MIN: "1000", RATE_LIMIT_PER_MINUTE: "10000" },
     },
     {
       command: `vite --port ${WEB_PORT} --strictPort`,

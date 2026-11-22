@@ -38,7 +38,8 @@ export function AccountMenu() {
   const isRail = mode === "rail";
 
   return (
-    <DropdownMenu>
+    // Not modal: a menu leaves the page readable, so nothing focusable sits under aria-hidden.
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger
         title={isRail ? user.name : undefined}
         className="flex w-full items-center gap-2.5 rounded-control border border-line bg-surface p-2.25 text-start text-ink hover:bg-nav-hover group-data-[mode=rail]/sidebar:justify-center group-data-[mode=rail]/sidebar:p-1.75"
