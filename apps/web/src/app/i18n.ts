@@ -3,6 +3,7 @@ import { initReactI18next } from "react-i18next";
 import type { Locale } from "@cpsdesk/contracts";
 import ar from "@/locales/ar.json";
 import en from "@/locales/en.json";
+import { browserLocale, navigatorLanguages } from "./initial-locale";
 
 const STORAGE_KEY = "cpsdesk.locale";
 
@@ -31,14 +32,10 @@ export async function applyLocale(locale: Locale, remember = false) {
   }
 }
 
-function browserLocale(): Locale {
-  return navigator.language.toLowerCase().startsWith("ar") ? "ar" : "en";
-}
-
 void i18n.use(initReactI18next).init({
   resources: { ar: { translation: ar }, en: { translation: en } },
-  // Until the agency is known, follow the browser; then the agency default applies.
-  lng: savedLocale() ?? browserLocale(),
+  // A first guess while the agency loads; AgencyGate settles it with the agency's default.
+  lng: savedLocale() ?? browserLocale(navigatorLanguages()) ?? "en",
   fallbackLng: "en",
   interpolation: { escapeValue: false },
 });

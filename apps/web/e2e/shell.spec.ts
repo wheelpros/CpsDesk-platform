@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "./fixtures";
-import { agencyUrl, sessionFile } from "./support";
+import { agencyUrl, browseLikeAgencyVisitors, sessionFile } from "./support";
 
 async function openMenuOnPhone(page: Page) {
   const menu = page.getByRole("button", { name: /open menu/i });
@@ -56,6 +56,7 @@ test("each agency sees only its own clients", async ({ browser }) => {
   const acme = await browser.newContext({ storageState: sessionFile("acme") });
   const beta = await browser.newContext({ storageState: sessionFile("beta") });
   const acmePage = await acme.newPage();
+  await browseLikeAgencyVisitors(beta);
   const betaPage = await beta.newPage();
 
   await acmePage.goto(agencyUrl("acme", "/clients"));

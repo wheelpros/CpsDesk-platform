@@ -2,7 +2,11 @@ import AxeBuilder from "@axe-core/playwright";
 // The plain `test`: these check the slideshow step that the shared fixture skips.
 import { expect, test, type Page } from "@playwright/test";
 import { slideshowIntro } from "./fixtures";
-import { agencyUrl } from "./support";
+import { agencyUrl, browseLikeAgencyVisitors } from "./support";
+
+test.beforeEach(async ({ context }) => {
+  await browseLikeAgencyVisitors(context);
+});
 
 async function expectNoViolations(page: Page) {
   const results = await new AxeBuilder({ page })

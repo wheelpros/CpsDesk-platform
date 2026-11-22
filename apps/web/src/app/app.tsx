@@ -8,6 +8,7 @@ import { Toaster } from "@/shared/ui/sonner";
 import { AgencyContext } from "./agency-context";
 import { applyBrand } from "./brand";
 import { applyLocale, savedLocale } from "./i18n";
+import { initialLocale, navigatorLanguages } from "./initial-locale";
 import { router } from "./router";
 import { useIsDark } from "./theme";
 import { shellApi } from "@/app/shell-api";
@@ -34,13 +35,14 @@ export function App() {
   );
 }
 
-/** Nothing renders until the host's agency is known; its default language applies unless the viewer chose one. */
+/** Nothing renders until the host's agency is known; then the starting language is settled. */
 function AgencyGate() {
   const { t, i18n } = useTranslation();
   const agency = useQuery({ queryKey: ["agency"], queryFn: shellApi.agency, staleTime: Infinity });
 
   useEffect(() => {
-    if (agency.data) void applyLocale(savedLocale() ?? agency.data.defaultLocale);
+    if (!agency.data) return;
+    void applyLocale(initialLocale(savedLocale(), navigatorLanguages(), agency.data.defaultLocale));
   }, [agency.data]);
 
   useEffect(() => {
