@@ -127,6 +127,20 @@
       "when": 1795369668101,
       "tag": "0017_client_people_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795390121139,
+      "tag": "0018_projects",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795390123254,
+      "tag": "0019_projects_rls",
+      "breakpoints": true
     }
   ]
 }

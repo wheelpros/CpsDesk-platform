@@ -15,3 +15,5 @@ export * from "./permissions";
 export * from "./audit";
 export * from "./sign-in";
 export * from "./media";
+export * from "./projects";
+export * from "./files";

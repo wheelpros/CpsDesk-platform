@@ -9,6 +9,11 @@ import {
   clientAccounts,
   clientNotes,
   clientStaff,
+  phaseAssignments,
+  phaseTeammates,
+  projectPhases,
+  projects,
+  storedFiles,
   users,
 } from "../src/schema";
 
@@ -356,5 +361,119 @@ describe("audit events", () => {
     expect(await postgresError(update)).toMatch(/permission denied/);
     const remove = withTenant(app.db, acme, (tx) => tx.delete(auditEvents));
     expect(await postgresError(remove)).toMatch(/permission denied/);
+  });
+});
+
+describe("projects", () => {
+  async function project(agencyId: string, values: Partial<typeof projects.$inferInsert> = {}) {
+    return withTenant(owner.db, agencyId, async (tx) => {
+      const [account] = await tx.select().from(clientAccounts);
+      const [row] = await tx
+        .insert(projects)
+        .values({
+          agencyId,
+          clientAccountId: account!.id,
+          title: "Launch",
+          startDate: "2026-01-01",
+          endDate: "2026-02-01",
+          ...values,
+        })
+        .returning();
+      return row!;
+    });
+  }
+
+  const file = (
+    projectId: string,
+    phaseId: string | null,
+    purpose: "phase_team" | "phase_gallery",
+  ) => ({
+    agencyId: acme,
+    projectId,
+    phaseId,
+    purpose,
+    name: "brief.pdf",
+    contentType: "application/pdf",
+    sizeBytes: 10,
+    sha256: "0".repeat(64),
+    storageKey: `agencies/${acme}/test/${crypto.randomUUID()}`,
+  });
+
+  it("end on or after they start", async () => {
+    expect(await postgresError(project(acme, { endDate: "2025-12-31" }))).toMatch(
+      /projects_dates_check/,
+    );
+  });
+
+  it("can't belong to another agency's client", async () => {
+    const [betaAccount] = await withTenant(owner.db, beta, (tx) =>
+      tx.select().from(clientAccounts),
+    );
+    expect(await postgresError(project(acme, { clientAccountId: betaAccount!.id }))).toMatch(
+      /projects_client_fk/,
+    );
+  });
+
+  it("keep phase links to web addresses", async () => {
+    const { id } = await project(acme);
+    const write = withTenant(owner.db, acme, (tx) =>
+      tx
+        .insert(projectPhases)
+        .values({ agencyId: acme, projectId: id, title: "X", link: "javascript:alert(1)" }),
+    );
+    expect(await postgresError(write)).toMatch(/project_phases_link_check/);
+  });
+
+  it("take their phases, team, assignments and file rows with them", async () => {
+    const { id } = await project(acme);
+    const phaseId = await withTenant(owner.db, acme, async (tx) => {
+      const [director] = await tx.select().from(users).where(eq(users.role, "director"));
+      const [phase] = await tx
+        .insert(projectPhases)
+        .values({ agencyId: acme, projectId: id, title: "Design" })
+        .returning();
+      await tx
+        .insert(phaseTeammates)
+        .values({ agencyId: acme, phaseId: phase!.id, userId: director!.id });
+      await tx
+        .insert(phaseAssignments)
+        .values({ agencyId: acme, phaseId: phase!.id, userId: director!.id });
+      await tx.insert(storedFiles).values(file(id, phase!.id, "phase_team"));
+      return phase!.id;
+    });
+    await withTenant(owner.db, acme, (tx) => tx.delete(projects).where(eq(projects.id, id)));
+    const left = await withTenant(owner.db, acme, async (tx) => ({
+      phases: await tx.select().from(projectPhases).where(eq(projectPhases.id, phaseId)),
+      teammates: await tx.select().from(phaseTeammates).where(eq(phaseTeammates.phaseId, phaseId)),
+      assignments: await tx
+        .select()
+        .from(phaseAssignments)
+        .where(eq(phaseAssignments.phaseId, phaseId)),
+      files: await tx.select().from(storedFiles).where(eq(storedFiles.projectId, id)),
+    }));
+    expect(left).toEqual({ phases: [], teammates: [], assignments: [], files: [] });
+  });
+
+  it("only give an assignment to a teammate of the phase", async () => {
+    const { id } = await project(acme);
+    const write = withTenant(owner.db, acme, async (tx) => {
+      const [director] = await tx.select().from(users).where(eq(users.role, "director"));
+      const [phase] = await tx
+        .insert(projectPhases)
+        .values({ agencyId: acme, projectId: id, title: "Build" })
+        .returning();
+      await tx
+        .insert(phaseAssignments)
+        .values({ agencyId: acme, phaseId: phase!.id, userId: director!.id });
+    });
+    expect(await postgresError(write)).toMatch(/phase_assignments_teammate_fk/);
+  });
+
+  it("keep phase files on a phase", async () => {
+    const { id } = await project(acme);
+    const write = withTenant(owner.db, acme, (tx) =>
+      tx.insert(storedFiles).values(file(id, null, "phase_gallery")),
+    );
+    expect(await postgresError(write)).toMatch(/stored_files_purpose_check/);
   });
 });
