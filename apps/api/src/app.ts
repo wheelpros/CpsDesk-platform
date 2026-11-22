@@ -1,8 +1,10 @@
 import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
 import { FastifyAdapter, type NestFastifyApplication } from "@nestjs/platform-fastify";
+import { Logger } from "nestjs-pino";
 import { AppModule } from "./app.module";
 import type { AppConfig } from "./config";
+import { registerSecurity } from "./core/http/security";
 
 const BODY_LIMIT_BYTES = 1_000_000;
 
@@ -15,10 +17,10 @@ export async function createApp(config: AppConfig): Promise<NestFastifyApplicati
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule.forConfig(config),
     adapter,
-    {
-      logger: process.env.NODE_ENV === "test" ? false : undefined,
-    },
+    { bufferLogs: true },
   );
+  app.useLogger(app.get(Logger));
+  await registerSecurity(app, config);
   app.setGlobalPrefix("api");
   app.enableShutdownHooks();
   await app.init();

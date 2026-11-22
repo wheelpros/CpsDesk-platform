@@ -4,7 +4,7 @@
     "apps/api": {
       "entry": ["src/main.ts", "test/**/*.test.ts"],
       "project": ["src/**/*.ts", "test/**/*.ts"],
-      "ignoreDependencies": ["@testcontainers/postgresql"]
+      "ignoreDependencies": ["@testcontainers/postgresql", "pino-pretty"]
     },
     "apps/web": {
       "entry": ["src/**/*.test.{ts,tsx}", "e2e/**/*.spec.ts"],

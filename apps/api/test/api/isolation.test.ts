@@ -3,38 +3,21 @@
  * new agency-owned endpoint gets a case here: another agency's ids must be
  * invisible, and a body can never choose the agency.
  */
-import type { NestFastifyApplication } from "@nestjs/platform-fastify";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createDb, seedDemo } from "@cpsdesk/db";
-import { startTestDatabase, type TestDatabase } from "@cpsdesk/db/testing";
-import { createApp } from "../../src/app";
+import { hostOf as host, startTestApp, type TestApp } from "./test-app";
 
-const BASE_DOMAIN = "cpsdesk.test";
-const host = (subdomain: string) => `${subdomain}.${BASE_DOMAIN}`;
-
-let database: TestDatabase;
-let app: NestFastifyApplication;
+let testApp: TestApp;
 
 beforeAll(async () => {
-  database = await startTestDatabase();
-  const owner = createDb(database.ownerUrl, 1);
-  await seedDemo(owner.db);
-  await owner.pool.end();
-  app = await createApp({
-    DATABASE_URL: database.appUrl,
-    BASE_DOMAIN,
-    API_PORT: 0,
-    TRUST_PROXY: false,
-  });
+  testApp = await startTestApp();
 }, 120_000);
 
 afterAll(async () => {
-  await app?.close();
-  await database?.stop();
+  await testApp?.close();
 });
 
 function call(method: "GET" | "POST", url: string, hostName: string, payload?: object) {
-  return app.inject({ method, url, headers: { host: hostName }, payload });
+  return testApp.app.inject({ method, url, headers: { host: hostName }, payload });
 }
 
 async function clientsOf(subdomain: string): Promise<{ id: string; name: string }[]> {
@@ -62,7 +45,7 @@ describe("host to agency", () => {
   );
 
   it("ignores X-Forwarded-Host unless the proxy is trusted", async () => {
-    const res = await app.inject({
+    const res = await testApp.app.inject({
       method: "GET",
       url: "/api/agency",
       headers: { host: host("acme"), "x-forwarded-host": host("beta") },

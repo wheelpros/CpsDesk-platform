@@ -2,6 +2,7 @@ import { Module, type DynamicModule } from "@nestjs/common";
 import { APP_FILTER, APP_GUARD } from "@nestjs/core";
 import { APP_CONFIG, type AppConfig } from "./config";
 import { DatabaseModule } from "./core/database/database.module";
+import { loggingModule } from "./core/logging/logging.module";
 import { ApiErrorFilter } from "./core/http/error.filter";
 import { TenantGuard } from "./core/tenancy/tenant.guard";
 import { AgencyController } from "./modules/agency/agency.controller";
@@ -14,7 +15,7 @@ export class AppModule {
     return {
       module: AppModule,
       global: true,
-      imports: [DatabaseModule, ClientsModule],
+      imports: [loggingModule(config), DatabaseModule, ClientsModule],
       controllers: [HealthController, AgencyController],
       providers: [
         { provide: APP_CONFIG, useValue: config },

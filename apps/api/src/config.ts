@@ -1,14 +1,26 @@
 import { z } from "zod";
 
-const envSchema = z.object({
-  DATABASE_URL: z.string().url(),
-  BASE_DOMAIN: z.string().min(1).toLowerCase(),
-  API_PORT: z.coerce.number().int().positive().default(3100),
-  TRUST_PROXY: z
-    .enum(["true", "false"])
-    .default("false")
-    .transform((v) => v === "true"),
-});
+const envSchema = z
+  .object({
+    NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+    DATABASE_URL: z.url(),
+    // Shared rate-limit counters across API instances. Required in production.
+    REDIS_URL: z.url().optional(),
+    BASE_DOMAIN: z.string().min(1).toLowerCase(),
+    API_PORT: z.coerce.number().int().positive().default(3100),
+    RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(300),
+    LOG_LEVEL: z
+      .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])
+      .default("info"),
+    TRUST_PROXY: z
+      .enum(["true", "false"])
+      .default("false")
+      .transform((v) => v === "true"),
+  })
+  .refine((env) => env.NODE_ENV !== "production" || env.REDIS_URL, {
+    message: "REDIS_URL is required in production",
+    path: ["REDIS_URL"],
+  });
 
 export type AppConfig = z.infer<typeof envSchema>;
 

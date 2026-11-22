@@ -1,0 +1,51 @@
+import helmet from "@fastify/helmet";
+import rateLimit from "@fastify/rate-limit";
+import { HttpException, HttpStatus } from "@nestjs/common";
+import type { NestFastifyApplication } from "@nestjs/platform-fastify";
+import { Redis } from "ioredis";
+import type { AppConfig } from "../../config";
+
+/**
+ * Headers and rate limits for every route. The API only returns JSON, so
+ * its CSP allows nothing at all. Rate-limit counters live in Redis when it
+ * is configured, so every API instance shares them.
+ */
+export async function registerSecurity(app: NestFastifyApplication, config: AppConfig) {
+  await app.register(helmet, {
+    contentSecurityPolicy: {
+      directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"], baseUri: ["'none'"] },
+    },
+    crossOriginResourcePolicy: { policy: "same-origin" },
+    hsts: config.NODE_ENV === "production",
+  });
+
+  const redis = config.REDIS_URL ? connectRedis(config.REDIS_URL) : undefined;
+  await app.register(rateLimit, {
+    // Budget per client IP; sign-in and other sensitive routes set tighter ones.
+    max: config.RATE_LIMIT_PER_MINUTE,
+    timeWindow: "1 minute",
+    redis,
+    nameSpace: "cpsdesk:rate:",
+    // Rate limits never fail closed on a Redis outage: the request goes through.
+    skipOnError: true,
+    // Thrown into Nest, so ApiErrorFilter gives it the usual error shape.
+    errorResponseBuilder: (_request, context) =>
+      new HttpException(
+        `Too many requests. Try again in ${context.after}.`,
+        HttpStatus.TOO_MANY_REQUESTS,
+      ),
+  });
+  if (redis)
+    app
+      .getHttpAdapter()
+      .getInstance()
+      .addHook("onClose", async () => void redis.quit());
+}
+
+function connectRedis(url: string): Redis {
+  return new Redis(url, {
+    connectTimeout: 500,
+    maxRetriesPerRequest: 1,
+    enableOfflineQueue: false,
+  });
+}

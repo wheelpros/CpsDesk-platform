@@ -47,7 +47,7 @@
   },
   "devDependencies": {
     "@cpsdesk/config": "workspace:*",
-    "@testcontainers/postgresql": "^11.5.1",
+    "@testcontainers/postgresql": "^12.2.2",
     "@types/node": "^22.18.0",
     "@types/pg": "^8.15.5",
     "drizzle-kit": "^0.31.11",
