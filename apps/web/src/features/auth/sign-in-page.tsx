@@ -8,6 +8,7 @@ import { Button } from "@/shared/ui/button";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { PasswordInput } from "@/shared/ui/password-input";
+import { ForgotPasswordLink } from "./auth-links";
 import { AuthLayout, FormStatus } from "./auth-layout";
 import { emailField } from "./fields";
 import { GoogleSignIn } from "./google-button";
@@ -24,7 +25,7 @@ export function SignInPage() {
   const { t } = useTranslation();
   const { user } = useCurrentUser();
   const navigate = useNavigate();
-  const { redirect, error } = useSearch({ from: "/sign-in" });
+  const { redirect, error, notice } = useSearch({ from: "/sign-in" });
   const signIn = useSignIn();
   const form = useForm<SignInForm>({
     resolver: zodResolver(signInForm),
@@ -49,6 +50,9 @@ export function SignInPage() {
   return (
     <AuthLayout title={t("auth.title")}>
       <form onSubmit={submit} noValidate className="space-y-4.5">
+        {notice === "password-reset" && !failure && (
+          <FormStatus kind="success">{t("auth.passwordWasReset")}</FormStatus>
+        )}
         <FormField label={t("auth.email")} error={errors.email && t(errors.email.message!)}>
           {({ id, describedBy, isInvalid }) => (
             <Input
@@ -68,6 +72,7 @@ export function SignInPage() {
         </FormField>
         <FormField
           label={t("auth.password")}
+          aside={<ForgotPasswordLink />}
           error={errors.password && t(errors.password.message!)}
         >
           {({ id, describedBy, isInvalid }) => (

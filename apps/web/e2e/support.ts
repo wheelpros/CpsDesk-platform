@@ -9,3 +9,32 @@ export const agencyUrl = (subdomain: string, path = "/") =>
 export const directorOf = (subdomain: string) => `director@${subdomain}.test`;
 
 export const sessionFile = (subdomain: string) => `e2e/.auth/${subdomain}.json`;
+
+const MAILPIT_API = process.env.MAILPIT_API ?? "http://127.0.0.1:8025/api/v1";
+
+/** The newest email Mailpit holds for an address, waiting for it to arrive. */
+export async function latestEmailTo(
+  request: import("@playwright/test").APIRequestContext,
+  address: string,
+  after: Date,
+): Promise<{ subject: string; text: string }> {
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const search = await request.get(`${MAILPIT_API}/search`, {
+      params: { query: `to:"${address}"`, limit: 1 },
+    });
+    const [latest] = (await search.json()).messages as { ID: string; Created: string }[];
+    if (latest && new Date(latest.Created) >= after) {
+      const message = await (await request.get(`${MAILPIT_API}/message/${latest.ID}`)).json();
+      return { subject: message.Subject, text: message.Text };
+    }
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  throw new Error(`no email to ${address}`);
+}
+
+/** The link in an email, as a path on the agency's own address. */
+export const linkIn = (text: string) => {
+  const url = /https?:\/\/\S+#token=[\w-]{43}/.exec(text)?.[0];
+  if (!url) throw new Error("no link in the email");
+  return url;
+};

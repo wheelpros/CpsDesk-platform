@@ -81,6 +81,24 @@ describe("branding across agencies", () => {
   });
 });
 
+describe("one-time links across agencies", () => {
+  it("won't spend one agency's reset link on another agency's host", async () => {
+    await call("POST", "/api/auth/password-reset", host("acme"), { email: "client@acme.test" });
+    await testApp.mailSettled();
+    const token = /#token=([\w-]{43})/.exec(testApp.mail.lastTo("client@acme.test")!.text)![1];
+    const wrongHost = { token, password: "a-brand-new-passphrase" };
+    expect(
+      (await call("POST", "/api/auth/password-reset/check", host("beta"), { token })).statusCode,
+    ).toBe(410);
+    expect(
+      (await call("POST", "/api/auth/password-reset/complete", host("beta"), wrongHost)).statusCode,
+    ).toBe(410);
+    expect(
+      (await call("POST", "/api/auth/password-reset/check", host("acme"), { token })).statusCode,
+    ).toBe(204);
+  });
+});
+
 describe("client accounts across agencies", () => {
   it("lists only the host's agency", async () => {
     const acme = await clientsOf("acme");

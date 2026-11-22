@@ -1,0 +1,1 @@
+ALTER TABLE "account_tokens" FORCE ROW LEVEL SECURITY;

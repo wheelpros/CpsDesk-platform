@@ -1,4 +1,7 @@
 import { Global, Module, type DynamicModule } from "@nestjs/common";
+import { AccountTokensRepository } from "./account-tokens/account-tokens.repository";
+import { PasswordResetController } from "./account-tokens/password-reset.controller";
+import { PasswordResetService } from "./account-tokens/password-reset.service";
 import { AuthController } from "./auth.controller";
 import { AuthService } from "./auth.service";
 import type { IdentityProvider } from "./google/google-identity";
@@ -13,8 +16,14 @@ export class AuthModule {
     return {
       module: AuthModule,
       imports: [GoogleModule.register(identityProvider)],
-      controllers: [AuthController],
-      providers: [AuthService, SessionService, SessionsRepository],
+      controllers: [AuthController, PasswordResetController],
+      providers: [
+        AuthService,
+        SessionService,
+        SessionsRepository,
+        AccountTokensRepository,
+        PasswordResetService,
+      ],
       exports: [SessionService],
     };
   }

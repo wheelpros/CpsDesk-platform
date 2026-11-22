@@ -1,6 +1,8 @@
 import { createRootRoute, createRoute, createRouter, Outlet } from "@tanstack/react-router";
 import { z } from "zod";
 import { RequireSignIn } from "@/features/auth/require-sign-in";
+import { ForgotPasswordPage } from "@/features/auth/forgot-password-page";
+import { ResetPasswordPage } from "@/features/auth/reset-password-page";
 import { SignInPage } from "@/features/auth/sign-in-page";
 import { ClientsPage } from "@/features/clients/clients-page";
 import { OverviewPage } from "@/features/overview/overview-page";
@@ -14,8 +16,21 @@ const signInRoute = createRoute({
   validateSearch: z.object({
     redirect: z.string().optional(),
     error: z.string().optional(),
+    notice: z.enum(["password-reset"]).optional().catch(undefined),
   }),
   component: SignInPage,
+});
+
+const forgotPasswordRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/forgot-password",
+  component: ForgotPasswordPage,
+});
+
+const resetPasswordRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/reset-password",
+  component: ResetPasswordPage,
 });
 
 /** Everything inside the shell needs a session. */
@@ -31,6 +46,8 @@ const appRoute = createRoute({
 
 const routeTree = rootRoute.addChildren([
   signInRoute,
+  forgotPasswordRoute,
+  resetPasswordRoute,
   appRoute.addChildren([
     createRoute({ getParentRoute: () => appRoute, path: "/", component: OverviewPage }),
     createRoute({ getParentRoute: () => appRoute, path: "/clients", component: ClientsPage }),

@@ -15,6 +15,7 @@ const CODES: Record<number, string> = {
   403: "forbidden",
   404: "not_found",
   409: "conflict",
+  410: "gone",
   429: "too_many_requests",
 };
 

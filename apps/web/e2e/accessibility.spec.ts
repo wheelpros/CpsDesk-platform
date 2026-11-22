@@ -9,6 +9,21 @@ const SIGNED_IN = [
   { subdomain: "acme", path: "/clients", heading: "Clients" },
 ];
 
+const SIGNED_OUT = [
+  { subdomain: "acme", path: "/forgot-password", heading: "Forgot password" },
+  { subdomain: "beta", path: "/forgot-password", heading: "نسيت كلمة المرور" },
+  { subdomain: "acme", path: `/reset-password#token=${"A".repeat(43)}`, heading: "Reset password" },
+  { subdomain: "beta", path: "/reset-password", heading: "إعادة تعيين كلمة المرور" },
+];
+
+for (const { subdomain, path, heading } of SIGNED_OUT) {
+  test(`${subdomain}${path.split("#")[0]} meets WCAG 2.1 AA`, async ({ page }) => {
+    await page.goto(agencyUrl(subdomain, path));
+    await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+    await expectNoViolations(page);
+  });
+}
+
 const SIGN_IN = [
   { subdomain: "beta", heading: "تسجيل الدخول" },
   { subdomain: "acme", heading: "Sign in" },

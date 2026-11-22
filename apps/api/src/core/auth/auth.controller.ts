@@ -20,23 +20,16 @@ import {
   type CurrentUser,
   type SignIn,
 } from "@cpsdesk/contracts";
-import type { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply } from "fastify";
 import { APP_CONFIG, type AppConfig } from "../../config";
 import type { ApiRequest } from "../http/api-request";
 import { ZodPipe } from "../http/zod.pipe";
 import { CurrentAgency } from "../tenancy/tenant.guard";
 import { CurrentSession, Public } from "./auth.guard";
 import { AuthService } from "./auth.service";
+import { SIGN_IN_RATE_LIMIT } from "./sign-in-rate-limit";
 import type { ActiveSession } from "./session.service";
 import { sessionCookieName, sessionCookieOptions } from "./session-cookie";
-
-/** SIGN_IN_ATTEMPTS_PER_15_MIN tries per address (10 by default), on top of the global limit. */
-const SIGN_IN_RATE_LIMIT = {
-  rateLimit: {
-    max: (request: FastifyRequest) => request.server.signInAttemptLimit,
-    timeWindow: "15 minutes",
-  },
-};
 
 @Controller("auth")
 export class AuthController {

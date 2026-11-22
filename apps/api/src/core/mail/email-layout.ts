@@ -1,7 +1,7 @@
 import { DEFAULT_BRAND, deriveBrandTheme } from "@cpsdesk/theme";
 import type { Locale } from "@cpsdesk/contracts";
 
-interface EmailBrand {
+export interface EmailBrand {
   name: string;
   color: string | null;
 }

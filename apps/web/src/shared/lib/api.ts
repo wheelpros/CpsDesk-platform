@@ -8,6 +8,8 @@ import {
   type ClientAccount,
   type CreateClientAccount,
   type CurrentUser,
+  type CompletePasswordReset,
+  type RequestPasswordReset,
   type SignIn,
 } from "@cpsdesk/contracts";
 import { z } from "zod";
@@ -54,6 +56,12 @@ export const api = {
   signIn: (input: SignIn): Promise<CurrentUser> =>
     request(currentUserSchema, "/auth/sign-in", json(input)),
   signOut: (): Promise<null> => request(z.null(), "/auth/sign-out", { method: "POST" }),
+  requestPasswordReset: (input: RequestPasswordReset): Promise<null> =>
+    request(z.null(), "/auth/password-reset", json(input)),
+  checkPasswordReset: (token: string): Promise<null> =>
+    request(z.null(), "/auth/password-reset/check", json({ token })),
+  completePasswordReset: (input: CompletePasswordReset): Promise<null> =>
+    request(z.null(), "/auth/password-reset/complete", json(input)),
   agency: (): Promise<Agency> => request(agencySchema, "/agency"),
   clients: async (): Promise<ClientAccount[]> =>
     (await request(listOf(clientAccountSchema), "/clients")).items,

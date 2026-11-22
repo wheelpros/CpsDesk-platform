@@ -71,6 +71,11 @@ export function googleConfig(config: AppConfig): GoogleConfig | null {
   };
 }
 
+/** The agency's web address, for links in emails. */
+export function webUrlOf(config: AppConfig, subdomain: string, path: string): string {
+  return config.WEB_URL_TEMPLATE.replace("{subdomain}", subdomain) + path;
+}
+
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   const parsed = envSchema.safeParse(env);
   if (!parsed.success) {

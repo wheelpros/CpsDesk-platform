@@ -95,6 +95,25 @@ export const changePasswordSchema = z.object({
 });
 export type ChangePassword = z.infer<typeof changePasswordSchema>;
 
+/** A one-time link's secret (32 random bytes, base64url), as the page read it out of the link. */
+const accountTokenSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
+
+/** Ask for a reset link. The reply is the same whether or not the email has an account. */
+export const requestPasswordResetSchema = z.object({
+  email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
+});
+export type RequestPasswordReset = z.infer<typeof requestPasswordResetSchema>;
+
+/** Is this link still good? Lets the page say so before anyone types a password. */
+export const checkAccountTokenSchema = z.object({ token: accountTokenSchema });
+export type CheckAccountToken = z.infer<typeof checkAccountTokenSchema>;
+
+export const completePasswordResetSchema = z.object({
+  token: accountTokenSchema,
+  password: z.string().min(PASSWORD_MIN_LENGTH).max(200),
+});
+export type CompletePasswordReset = z.infer<typeof completePasswordResetSchema>;
+
 /* Audit trail */
 
 export const auditEventSchema = z.object({
