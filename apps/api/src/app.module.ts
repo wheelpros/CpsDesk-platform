@@ -9,6 +9,8 @@ import { PermissionsModule } from "./core/permissions/permissions.module";
 import { OriginGuard } from "./core/http/origin.guard";
 import { DatabaseModule } from "./core/database/database.module";
 import { loggingModule } from "./core/logging/logging.module";
+import { MailModule } from "./core/mail/mail.module";
+import type { Mailer } from "./core/mail/mailer";
 import { ApiErrorFilter } from "./core/http/error.filter";
 import { TenantGuard } from "./core/tenancy/tenant.guard";
 import { AgencyModule } from "./modules/agency/agency.module";
@@ -19,6 +21,7 @@ import { HealthController } from "./modules/health/health.controller";
 /** Seams for tests: stand-ins for outside services. */
 export interface AppOptions {
   identityProvider?: IdentityProvider;
+  mailer?: Mailer;
 }
 
 @Module({})
@@ -30,6 +33,7 @@ export class AppModule {
       imports: [
         loggingModule(config),
         DatabaseModule,
+        MailModule.register(options.mailer),
         AuthModule.register(options.identityProvider),
         PermissionsModule,
         AgencyModule,

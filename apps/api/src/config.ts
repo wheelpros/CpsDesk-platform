@@ -22,6 +22,22 @@ const envSchema = z
     GOOGLE_CLIENT_ID: optional(z.string()),
     GOOGLE_CLIENT_SECRET: optional(z.string()),
     GOOGLE_REDIRECT_URI: optional(z.url()),
+    // Links in emails point at each agency's own address: {subdomain} is filled in.
+    WEB_URL_TEMPLATE: z
+      .string()
+      .refine((value) => value.includes("{subdomain}"), "must contain {subdomain}")
+      .default("https://{subdomain}.cpsdesk.com"),
+    SMTP_HOST: z.string().min(1).default("127.0.0.1"),
+    SMTP_PORT: z.coerce.number().int().positive().default(1025),
+    SMTP_USER: optional(z.string()),
+    SMTP_PASSWORD: optional(z.string()),
+    // Upgrade to TLS with STARTTLS (port 587) or connect over TLS (465). Off for Mailpit.
+    SMTP_SECURE: z
+      .enum(["true", "false"])
+      .default("false")
+      .transform((v) => v === "true"),
+    // The address mail comes from; the display name is the agency's.
+    MAIL_FROM: z.email().default("no-reply@cpsdesk.localhost"),
     TRUST_PROXY: z
       .enum(["true", "false"])
       .default("false")

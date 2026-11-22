@@ -44,6 +44,10 @@ Three layers, so one mistake can't leak data:
 
 Each agency has an optional brand colour (`agencies.brand_color`) and a logo per theme (`agency_logos`, PNG, JPEG or WebP up to 512 KB; SVG is refused because it can carry script). `GET /api/agency` returns both; the web app derives the shades with `@cpsdesk/theme` and sets them as CSS variables through the style API, so the Content-Security-Policy stays free of inline styles. Logos are served from `GET /api/agency/logo` under a content-hashed URL. Design tokens and the choices behind them are in `docs/design-decisions.md`.
 
+## Email
+
+`MailService.sendInBackground()` sends over SMTP (Mailpit locally, any provider in production via `SMTP_*`) with the agency's name as the sender and `MAIL_FROM` as the address. It never holds up the request, so a page that mustn't reveal whether an account exists answers in the same time either way; a queue with retries replaces it when background jobs arrive. `renderEmail()` is the one layout: Arabic right to left, the button in the agency's colour, and a plain-text part. Links use `WEB_URL_TEMPLATE`.
+
 ## Sign-in
 
 - **Password**: argon2id; sessions are random tokens in an HttpOnly cookie (only their hash is stored), ending after 12 hours idle or 7 days. Writes must carry an Origin matching the host.
