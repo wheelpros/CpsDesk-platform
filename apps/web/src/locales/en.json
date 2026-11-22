@@ -1,22 +1,36 @@
 {
   "nav": {
-    "overview": "Overview",
-    "clients": "Clients",
-    "main": "Main"
+    "main": "Main",
+    "dashboard": "Dashboard",
+    "forms": "Forms",
+    "content": "Content",
+    "projectManagement": "Project Management",
+    "inquiries": "Inquiries",
+    "clientsManagement": "Clients Management",
+    "files": "Files",
+    "appointments": "Appointments",
+    "messages": "Messages",
+    "notifications": "Notifications",
+    "tracking": "Tracking",
+    "activityReports": "Activity Reports",
+    "settings": "Settings",
+    "projects": "Projects",
+    "help": "Help Center",
+    "profile": "Profile"
   },
   "shell": {
-    "language": "العربية",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "client": "Client"
   },
   "overview": {
-    "title": "Overview",
     "welcome": "Welcome to {{agency}}.",
     "clientCount_one": "You have {{count}} client account.",
     "clientCount_other": "You have {{count}} client accounts."
   },
   "clients": {
-    "title": "Clients",
     "nameLabel": "Client name",
     "namePlaceholder": "For example, Northwind Trading",
     "add": "Add client",
@@ -127,5 +141,22 @@
       "title": "Meetings without the back-and-forth",
       "subtitle": "Pick a time that suits you and it is booked."
     }
+  },
+  "roles": {
+    "director": "Director",
+    "super_admin": "Super Admin",
+    "account_manager": "Account Manager",
+    "admin": "Admin"
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "body": "This page is being rebuilt. It will appear here once it is ready."
+  },
+  "preferences": {
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "language": "Language"
   }
 }

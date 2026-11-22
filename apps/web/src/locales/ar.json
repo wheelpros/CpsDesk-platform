@@ -1,16 +1,31 @@
 {
   "nav": {
-    "overview": "نظرة عامة",
-    "clients": "العملاء",
-    "main": "القائمة الرئيسية"
+    "main": "القائمة الرئيسية",
+    "dashboard": "لوحة التحكم",
+    "forms": "النماذج",
+    "content": "المحتوى",
+    "projectManagement": "إدارة المشاريع",
+    "inquiries": "الاستفسارات",
+    "clientsManagement": "إدارة العملاء",
+    "files": "الملفات",
+    "appointments": "المواعيد",
+    "messages": "الرسائل",
+    "notifications": "الإشعارات",
+    "tracking": "سجل التغييرات",
+    "activityReports": "تقارير النشاط",
+    "settings": "الإعدادات",
+    "projects": "المشاريع",
+    "help": "مركز المساعدة",
+    "profile": "الملف الشخصي"
   },
   "shell": {
-    "language": "English",
     "openMenu": "فتح القائمة",
-    "closeMenu": "إغلاق القائمة"
+    "closeMenu": "إغلاق القائمة",
+    "collapse": "طي القائمة",
+    "expand": "توسيع القائمة",
+    "client": "عميل"
   },
   "overview": {
-    "title": "نظرة عامة",
     "welcome": "مرحبًا بك في {{agency}}.",
     "clientCount_zero": "لا توجد حسابات عملاء بعد.",
     "clientCount_one": "لديك حساب عميل واحد.",
@@ -20,7 +35,6 @@
     "clientCount_other": "لديك {{count}} حساب عميل."
   },
   "clients": {
-    "title": "العملاء",
     "nameLabel": "اسم العميل",
     "namePlaceholder": "مثال: مطاعم الواحة",
     "add": "إضافة عميل",
@@ -139,5 +153,22 @@
       "title": "اجتماعات بلا مراسلات طويلة",
       "subtitle": "اختر الوقت المناسب لك ويُحجز فورًا."
     }
+  },
+  "roles": {
+    "director": "المدير",
+    "super_admin": "مشرف عام",
+    "account_manager": "مدير حساب",
+    "admin": "مسؤول"
+  },
+  "comingSoon": {
+    "title": "قريبًا",
+    "body": "يُعاد بناء هذه الصفحة، وستظهر هنا عندما تصبح جاهزة."
+  },
+  "preferences": {
+    "theme": "المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "حسب الجهاز",
+    "language": "اللغة"
   }
 }

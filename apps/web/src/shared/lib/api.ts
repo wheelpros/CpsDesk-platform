@@ -15,6 +15,8 @@ import {
   type RequestPasswordReset,
   type SignIn,
   type SignUp,
+  shellCountsSchema,
+  type ShellCounts,
 } from "@cpsdesk/contracts";
 import { z } from "zod";
 
@@ -72,6 +74,7 @@ export const api = {
     request(currentUserSchema, "/invitations/accept", json(input)),
   signUp: (input: SignUp): Promise<null> => request(z.null(), "/sign-up", json(input)),
   agency: (): Promise<Agency> => request(agencySchema, "/agency"),
+  shellCounts: (): Promise<ShellCounts> => request(shellCountsSchema, "/shell/counts"),
   clients: async (): Promise<ClientAccount[]> =>
     (await request(listOf(clientAccountSchema), "/clients")).items,
   createClient: (input: CreateClientAccount): Promise<ClientAccount> =>

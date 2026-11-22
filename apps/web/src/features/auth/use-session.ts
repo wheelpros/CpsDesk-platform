@@ -1,19 +1,29 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { AcceptInvitation, CurrentUser, SignIn } from "@cpsdesk/contracts";
 import type { Permission } from "@cpsdesk/permissions";
 import { api, isUnauthorized } from "@/shared/lib/api";
 
 const ME = ["me"] as const;
 
+/** The signed-in person, or null when signed out. Route guards read the same cache entry. */
+export const meQuery = queryOptions({
+  queryKey: ME,
+  queryFn: (): Promise<CurrentUser | null> =>
+    api.me().catch((error) => (isUnauthorized(error) ? null : Promise.reject(error))),
+  staleTime: 60_000,
+});
+
 /** The signed-in person: a user, null when signed out, undefined while loading. */
 export function useCurrentUser(): { user: CurrentUser | null | undefined; isError: boolean } {
-  const me = useQuery({
-    queryKey: ME,
-    queryFn: () =>
-      api.me().catch((error) => (isUnauthorized(error) ? null : Promise.reject(error))),
-    staleTime: 60_000,
-  });
+  const me = useQuery(meQuery);
   return { user: me.data, isError: me.isError };
+}
+
+/** The signed-in person, for parts of the app that only render under RequireSignIn. */
+export function useSignedInUser(): CurrentUser {
+  const { user } = useCurrentUser();
+  if (!user) throw new Error("useSignedInUser outside RequireSignIn");
+  return user;
 }
 
 /** Accepting an invitation signs the person in, like a password sign-in. */

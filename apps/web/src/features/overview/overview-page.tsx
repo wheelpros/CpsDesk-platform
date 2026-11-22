@@ -17,7 +17,7 @@ export function OverviewPage() {
 
   return (
     <section>
-      <h1 className="text-2xl font-semibold">{t("overview.title")}</h1>
+      <h1 className="text-2xl font-semibold">{t("nav.dashboard")}</h1>
       <p className="mt-2 text-ink-muted">{t("overview.welcome", { agency: agencyName })}</p>
       {clients.data && (
         <p className="mt-6 text-lg">{t("overview.clientCount", { count: clients.data.length })}</p>

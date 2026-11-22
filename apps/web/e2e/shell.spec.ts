@@ -11,17 +11,21 @@ test.describe("Beta Studio (Arabic)", () => {
 
   test("opens right-to-left in Arabic", async ({ page }) => {
     await page.goto(agencyUrl("beta"));
-    await expect(page.getByRole("heading", { name: "نظرة عامة" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "لوحة التحكم" })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.locator("html")).toHaveAttribute("lang", "ar");
   });
 
   test("switching language flips the direction and is remembered", async ({ page }) => {
     await page.goto(agencyUrl("beta"));
-    await page.getByRole("button", { name: "English" }).click();
+    await expect(page.getByRole("heading", { name: "لوحة التحكم" })).toBeVisible();
+    const menu = page.getByRole("button", { name: "فتح القائمة" });
+    if (await menu.isVisible()) await menu.click();
+    await page.getByRole("button", { name: "مدير بيتا" }).click();
+    await page.getByRole("menuitemradio", { name: "EN" }).click();
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
     await page.reload();
-    await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
   });
 });
 
@@ -30,7 +34,7 @@ test.describe("Acme Agency (English)", () => {
 
   test("opens left-to-right in English", async ({ page }) => {
     await page.goto(agencyUrl("acme"));
-    await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
   });
 
@@ -51,11 +55,12 @@ test.describe("Acme Agency (English)", () => {
 
   test("navigation works from the menu on any screen size", async ({ page }) => {
     await page.goto(agencyUrl("acme"));
-    await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
     await openMenuOnPhone(page);
-    await page.getByRole("link", { name: "Clients" }).click();
-    await expect(page.getByRole("heading", { name: "Clients" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Clients" })).toHaveAttribute(
+    await page.getByRole("link", { name: "Clients Management" }).click();
+    await expect(page.getByRole("heading", { name: "Clients Management" })).toBeVisible();
+    await openMenuOnPhone(page);
+    await expect(page.getByRole("link", { name: "Clients Management" })).toHaveAttribute(
       "aria-current",
       "page",
     );

@@ -21,7 +21,7 @@ const TEXT = {
     changed: "Your password has been changed",
     password: "Password",
     signIn: "Log In",
-    home: "Overview",
+    home: "Dashboard",
   },
   beta: {
     forgot: "نسيت كلمة المرور؟",
@@ -33,7 +33,7 @@ const TEXT = {
     changed: "تم تغيير كلمة المرور",
     password: "كلمة المرور",
     signIn: "تسجيل الدخول",
-    home: "نظرة عامة",
+    home: "لوحة التحكم",
   },
 };
 

@@ -10,7 +10,7 @@ const CASES = {
     newPassword: "New password",
     confirm: "Confirm password",
     join: "Join the team",
-    home: "Overview",
+    home: "Dashboard",
   },
   phone: {
     subdomain: "beta",
@@ -19,7 +19,7 @@ const CASES = {
     newPassword: "كلمة المرور الجديدة",
     confirm: "تأكيد كلمة المرور",
     join: "الانضمام إلى الفريق",
-    home: "نظرة عامة",
+    home: "لوحة التحكم",
   },
 } as const;
 

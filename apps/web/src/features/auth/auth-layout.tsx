@@ -3,11 +3,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useAgencyName } from "@/app/agency-context";
 import { AgencyLogo } from "@/app/agency-logo";
-import { LanguageSwitch } from "@/app/language-switch";
+import { CornerPreferences } from "@/app/preferences";
 import { cn } from "@/shared/lib/cn";
 import { AuthTabs } from "./auth-tabs";
 import { LoginSlideshow } from "./login-slideshow";
-import { useLightPage } from "./use-light-page";
 
 interface AuthLayoutProps {
   title: string;
@@ -27,7 +26,7 @@ export function AuthLayout({ title, lede, children, footer }: AuthLayoutProps) {
   return (
     <div className="grid min-h-dvh grid-rows-[auto_1fr] bg-canvas">
       <header className="flex justify-end p-4">
-        <LanguageSwitch />
+        <CornerPreferences />
       </header>
       <main className="flex items-start justify-center px-4 pb-10 sm:items-center sm:pb-20">
         <div className="w-full max-w-105 rounded-card bg-surface p-6 shadow-card sm:p-8.5">
@@ -86,7 +85,6 @@ export function PlainAuthLayout({
 }: PlainAuthLayoutProps) {
   const { t } = useTranslation();
   const agencyName = useAgencyName();
-  useLightPage();
   const [formOpen, setFormOpen] = useState(formFirst || formOpenedThisVisit);
   const openForm = useMoveFocus<HTMLElement>(formOpen);
   const intro = useMoveFocus<HTMLButtonElement>(!formOpen);
@@ -99,7 +97,7 @@ export function PlainAuthLayout({
   return (
     <div className="relative bg-canvas-plain min-[901px]:grid min-[901px]:grid-cols-2">
       <header className="absolute end-0 top-0 z-30 p-4">
-        <LanguageSwitch />
+        <CornerPreferences />
       </header>
       {formOpen && (
         <button
@@ -122,7 +120,7 @@ export function PlainAuthLayout({
       >
         <div className="w-full max-w-130 py-8.5 min-[901px]:max-w-140">
           <div className="mb-6.5 flex justify-center">
-            <AgencyLogo lightOnly />
+            <AgencyLogo />
           </div>
           <AuthTabs />
           {title && <h1 className="sr-only">{title}</h1>}
