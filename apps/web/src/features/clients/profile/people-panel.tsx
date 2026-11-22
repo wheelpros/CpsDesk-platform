@@ -26,14 +26,14 @@ export function PeoplePanel({ client }: { client: ClientProfile }) {
   const makeOwner = useClientMutation(
     (person: ClientPerson) => clientsApi.changeOwner(client.id, person.id),
     (_, person) => {
-      toast(t("clientProfile.people.ownerChanged", { name: person.name }));
+      toast.success(t("clientProfile.people.ownerChanged", { name: person.name }));
       close();
     },
   );
   const remove = useClientMutation(
     (person: ClientPerson) => clientsApi.removePerson(client.id, person.id),
     (_, person) => {
-      toast(t("clientProfile.people.removed", { name: person.name }));
+      toast.warning(t("clientProfile.people.removed", { name: person.name }));
       close();
     },
   );

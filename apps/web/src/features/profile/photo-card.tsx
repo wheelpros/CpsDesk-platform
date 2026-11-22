@@ -32,7 +32,7 @@ export function PhotoCard({ name, photoUrl }: PhotoCardProps) {
   const upload = useMutation({
     mutationFn: profileApi.uploadPhoto,
     onSuccess: async () => {
-      toast(t("profile.photo.saved"));
+      toast.success(t("profile.photo.saved"));
       setPicked(null);
       await refresh();
     },
@@ -40,7 +40,7 @@ export function PhotoCard({ name, photoUrl }: PhotoCardProps) {
   const remove = useMutation({
     mutationFn: profileApi.removePhoto,
     onSuccess: async () => {
-      toast(t("profile.photo.removed"));
+      toast.warning(t("profile.photo.removed"));
       await refresh();
     },
   });

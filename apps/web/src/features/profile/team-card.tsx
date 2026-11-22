@@ -42,7 +42,7 @@ function Team({ team }: { team: MyTeam }) {
     mutationFn: (person: Person) => profileApi.removeTeammate(person.id),
     onSuccess: (next, person) => {
       update(next);
-      toast(t("clientProfile.people.removed", { name: person.name }));
+      toast.warning(t("clientProfile.people.removed", { name: person.name }));
       setLeaving(null);
     },
   });
@@ -128,14 +128,14 @@ function Invites({ team, onChange }: { team: MyTeam; onChange: (team: MyTeam) =>
     mutationFn: profileApi.resend,
     onSuccess: (next) => {
       onChange(next);
-      toast(t("profile.team.resent"));
+      toast.success(t("profile.team.resent"));
     },
   });
   const revoke = useMutation({
     mutationFn: profileApi.revoke,
     onSuccess: (next) => {
       onChange(next);
-      toast(t("profile.team.revoked"));
+      toast.warning(t("profile.team.revoked"));
     },
   });
   const failure = resend.error ?? revoke.error;

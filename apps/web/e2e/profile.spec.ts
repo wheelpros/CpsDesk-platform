@@ -17,6 +17,13 @@ async function expectNoViolations(page: Page) {
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
 }
 
+/** Toasts sit at the top, on the side a line of text ends. */
+async function expectToastAt(page: Page, side: "left" | "right") {
+  const toaster = page.locator("[data-sonner-toaster]");
+  await expect(toaster).toHaveAttribute("data-y-position", "top");
+  await expect(toaster).toHaveAttribute("data-x-position", side);
+}
+
 /** A tiny PNG, made in the page so no file has to live in the repo. */
 async function pngFile(page: Page): Promise<{ name: string; mimeType: string; buffer: Buffer }> {
   const base64 = await page.evaluate(() => {
@@ -46,6 +53,7 @@ test.describe("a client's owner, in English", () => {
     await page.getByLabel("Description").fill("Office supplies for small businesses.");
     await page.getByRole("button", { name: "Save changes" }).click();
     await expect(page.getByText("Changes saved.")).toBeVisible();
+    await expectToastAt(page, "right");
     await expectNoViolations(page);
   });
 
@@ -95,6 +103,9 @@ test.describe("a client's owner, in Arabic", () => {
     ).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.getByRole("region", { name: "الفريق" })).toBeVisible();
+    await page.getByRole("button", { name: "حفظ التغييرات" }).click();
+    await expect(page.getByText("تم حفظ التغييرات.")).toBeVisible();
+    await expectToastAt(page, "left");
     await expectNoViolations(page);
   });
 });

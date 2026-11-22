@@ -27,7 +27,7 @@ export function MergeSection({ client }: { client: ClientProfile }) {
   const merge = useClientMutation(
     () => clientsApi.merge(client.id, source!.id),
     async () => {
-      toast(t("clientProfile.merge.done"));
+      toast.success(t("clientProfile.merge.done"));
       setSource(null);
       await navigate({ to: "/clients/$id", params: { id: client.id }, replace: true });
     },

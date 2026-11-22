@@ -94,7 +94,7 @@ function Decision({ request }: { request: SignUpRequestDetail }) {
   const approve = useMutation({
     mutationFn: () => clientsApi.approve(request.id),
     onSuccess: async ({ clientId }) => {
-      toast(t("signUpRequest.approved", { company: request.company }));
+      toast.success(t("signUpRequest.approved", { company: request.company }));
       await navigate({ to: "/clients/$id", params: { id: clientId }, replace: true });
       void refresh();
     },
@@ -102,7 +102,7 @@ function Decision({ request }: { request: SignUpRequestDetail }) {
   const reject = useMutation({
     mutationFn: () => clientsApi.reject(request.id),
     onSuccess: async () => {
-      toast(t("signUpRequest.rejected"));
+      toast.warning(t("signUpRequest.rejected"));
       await navigate({ to: "/clients", replace: true });
       void refresh();
     },

@@ -27,13 +27,13 @@ export function TeamPanel({ clientId }: { clientId: string }) {
   const add = useClientMutation(
     (member: { id: string; name: string }) => clientsApi.addStaff(clientId, member.id),
     (_, member) => {
-      toast(t("clientProfile.team.added", { name: member.name }));
+      toast.success(t("clientProfile.team.added", { name: member.name }));
     },
   );
   const remove = useClientMutation(
     (member: ClientStaffMember) => clientsApi.removeStaff(clientId, member.id),
     (_, member) => {
-      toast(t("clientProfile.team.removed", { name: member.name }));
+      toast.warning(t("clientProfile.team.removed", { name: member.name }));
       setLeaving(null);
     },
   );

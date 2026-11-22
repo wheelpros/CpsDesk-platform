@@ -21,7 +21,7 @@ export function DeleteClientButton({ client }: { client: ClientProfile }) {
   const remove = useClientMutation(
     () => clientsApi.delete(client.id, client.owner?.email ?? null),
     async () => {
-      toast(t("clientProfile.delete.done", { company: client.name }));
+      toast.warning(t("clientProfile.delete.done", { company: client.name }));
       setOpen(false);
       await navigate({ to: "/clients", replace: true });
     },

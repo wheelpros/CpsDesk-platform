@@ -62,7 +62,7 @@ export function DetailsForm({ client, onDone }: DetailsFormProps) {
   const save = useClientMutation(
     (values: DetailsForm) => clientsApi.updateDetails(client.id, values),
     () => {
-      toast(t("clientProfile.edit.saved"));
+      toast.success(t("clientProfile.edit.saved"));
       onDone();
     },
   );

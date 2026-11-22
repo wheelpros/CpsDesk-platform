@@ -64,7 +64,7 @@ export function ProfileForm({ profile }: { profile: MyProfile }) {
     mutationFn: ({ website, description, ...mine }: ProfileForm) =>
       profileApi.update({ ...mine, ...(owns && { company: { website, description } }) }),
     onSuccess: async (saved) => {
-      toast(t("profile.details.saved"));
+      toast.success(t("profile.details.saved"));
       queryClient.setQueryData(PROFILE, saved);
       await queryClient.invalidateQueries({ queryKey: TEAM });
       await queryClient.invalidateQueries({ queryKey: ["me"] });
