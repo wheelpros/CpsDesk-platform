@@ -36,6 +36,7 @@ export interface AgencyRow {
   name: string;
   nameAr: string | null;
   defaultLocale: "ar" | "en";
+  brandColor: string | null;
 }
 
 /** Host-to-agency lookup. The one read that runs before an agency is known. */
@@ -46,6 +47,7 @@ export async function agencyBySubdomain(db: Db, subdomain: string): Promise<Agen
     name: string;
     name_ar: string | null;
     default_locale: "ar" | "en";
+    brand_color: string | null;
   }>(sql`select * from agency_by_subdomain(${subdomain})`);
   const row = result.rows[0];
   if (!row) return null;
@@ -55,6 +57,7 @@ export async function agencyBySubdomain(db: Db, subdomain: string): Promise<Agen
     name: row.name,
     nameAr: row.name_ar,
     defaultLocale: row.default_locale,
+    brandColor: row.brand_color,
   };
 }
 

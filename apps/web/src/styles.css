@@ -1,57 +1,101 @@
 @import "tailwindcss";
-@import "@fontsource/ibm-plex-sans-arabic/400.css";
-@import "@fontsource/ibm-plex-sans-arabic/500.css";
-@import "@fontsource/ibm-plex-sans-arabic/600.css";
 
 /*
- * Design tokens. Components use the semantic names (canvas, surface, ink,
- * brand...), never raw colours, so an agency's own brand colour can replace
- * --brand later without touching a component.
+ * Design tokens, taken from the original portal (see docs/design-decisions.md).
+ * Components use the semantic names only, never raw colours. The brand group
+ * (--brand, --brand-hover, --brand-ink, --brand-soft, --focus) is the agency's:
+ * applyBrand() sets the --agency-* variables from the agency's colour, already
+ * checked for contrast (@cpsdesk/theme), and the fallbacks here are what that
+ * derivation gives for the original portal's navy.
  */
 :root {
-  --canvas: #f3f5f7;
+  color-scheme: light;
+  --canvas: #f6f7fb;
   --surface: #ffffff;
-  --ink: #18212b;
-  --ink-muted: #5b6673;
-  --line: #dce1e6;
-  --brand: #1f5f5b;
-  --brand-ink: #ffffff;
-  --brand-soft: #e3efed;
-  --accent: #9a7324;
-  --danger: #b42318;
-  --focus: #1f5f5b;
+  --ink: #101828;
+  --ink-muted: #667085;
+  --line: #eaecf0;
+  --field: #f1f3f6;
+  --field-line: #dfe3ea;
+  /* The Log In / Register page: a plain page with no card, and its own tab track. */
+  --canvas-plain: #f6f6f6;
+  --tab-track: #eef0f3;
+  --tab-ink: #5f6875;
+  --ink-faint: #98a1ad;
+  --brand: var(--agency-brand, #1b1e3a);
+  --brand-hover: var(--agency-brand-hover, #262b52);
+  --brand-ink: var(--agency-brand-ink, #ffffff);
+  --brand-soft: var(--agency-brand-soft, #eeeef7);
+  --focus: var(--agency-focus, #1b1e3a);
+  --accent: #c9000b;
+  --danger: #c9000b;
+  --success: #067647;
+  /* The login slideshow: text over the image, and the fade that keeps it readable. */
+  --on-slide: #ffffff;
+  --slide-shade: #0c0e1e;
 }
 
+/*
+ * The original portal had no dark theme; this one is derived from the same roles.
+ * A page that must stay light (Log In / Register) puts .theme-light on <html>.
+ */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --canvas: #11171d;
-    --surface: #182029;
-    --ink: #e8edf2;
-    --ink-muted: #9aa6b2;
-    --line: #2a3440;
-    --brand: #5fb3ab;
-    --brand-ink: #0c1a19;
-    --brand-soft: #1d3331;
-    --accent: #d6b06a;
-    --danger: #f97066;
-    --focus: #5fb3ab;
+  :root:not(.theme-light) {
+    color-scheme: dark;
+    --canvas: #0f1117;
+    --surface: #171a23;
+    --ink: #e8ebf2;
+    --ink-muted: #a0a8b8;
+    --line: #2a2f3c;
+    --field: #1d212c;
+    --field-line: #343a48;
+    --canvas-plain: #0f1117;
+    --tab-track: #1d212c;
+    --tab-ink: #a0a8b8;
+    --ink-faint: #7d8596;
+    --brand: var(--agency-brand-dark, #767dbf);
+    --brand-hover: var(--agency-brand-hover-dark, #8e94ca);
+    --brand-ink: var(--agency-brand-ink-dark, #0f1117);
+    --brand-soft: var(--agency-brand-soft-dark, #2b2c3b);
+    --focus: var(--agency-focus-dark, #767dbf);
+    --accent: #ff6b6b;
+    --danger: #ff7a70;
+    --success: #4ade80;
   }
 }
 
 @theme inline {
-  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  /* The original portal's stack. Arial and Tahoma both carry Arabic glyphs. */
+  --font-sans: Arial, "Segoe UI", Tahoma, sans-serif;
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-line: var(--line);
+  --color-field: var(--field);
+  --color-field-line: var(--field-line);
+  --color-canvas-plain: var(--canvas-plain);
+  --color-tab-track: var(--tab-track);
+  --color-tab-ink: var(--tab-ink);
+  --color-ink-faint: var(--ink-faint);
+  --color-on-slide: var(--on-slide);
+  --color-slide-shade: var(--slide-shade);
   --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
   --color-brand-ink: var(--brand-ink);
   --color-brand-soft: var(--brand-soft);
+  --color-focus: var(--focus);
   --color-accent: var(--accent);
   --color-danger: var(--danger);
-  --radius-control: 0.5rem;
-  --radius-panel: 0.75rem;
+  --color-success: var(--success);
+  --radius-control: 0.75rem;
+  --radius-nav: 0.625rem;
+  --radius-panel: 1rem;
+  --radius-card: 1.5rem;
+  --shadow-card: 0 14px 35px rgb(0 0 0 / 0.08);
+  --shadow-tab: 0 1px 4px rgb(0 0 0 / 0.08);
+  --shadow-button: 0 12px 20px color-mix(in srgb, var(--brand) 18%, transparent);
+  --shadow-dialog: 0 20px 60px rgb(0 0 0 / 0.18);
 }
 
 html {
@@ -65,6 +109,25 @@ body {
   margin: 0;
   min-height: 100dvh;
   background: var(--canvas);
+}
+
+/*
+ * Tailwind 4 leaves buttons on the default arrow. Everything clickable shows
+ * the hand, as links already do, so people can tell a control from a label.
+ */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  select {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
 }
 
 :focus-visible {

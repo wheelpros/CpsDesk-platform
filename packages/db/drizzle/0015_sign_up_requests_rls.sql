@@ -1,0 +1,1 @@
+ALTER TABLE "sign_up_requests" FORCE ROW LEVEL SECURITY;

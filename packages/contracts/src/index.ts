@@ -8,6 +8,21 @@ import { z } from "zod";
 export const localeSchema = z.enum(["ar", "en"]);
 export type Locale = z.infer<typeof localeSchema>;
 
+export const hexColorSchema = z
+  .string()
+  .regex(/^#[0-9a-fA-F]{6}$/)
+  .transform((value) => value.toLowerCase());
+
+/** Logo URLs carry a content hash, so a new logo shows at once and an old one caches forever. */
+export const agencyBrandSchema = z.object({
+  /** #rrggbb, or null for the default theme. */
+  color: hexColorSchema.nullable(),
+  logoUrl: z.string().nullable(),
+  /** For dark backgrounds. Null means the light logo is used there too. */
+  logoDarkUrl: z.string().nullable(),
+});
+export type AgencyBrand = z.infer<typeof agencyBrandSchema>;
+
 /** The agency the current host name belongs to: what the shell needs to brand itself. */
 export const agencySchema = z.object({
   id: z.uuid(),
@@ -17,6 +32,7 @@ export const agencySchema = z.object({
   defaultLocale: localeSchema,
   /** How people can sign in on this agency's page. */
   signInMethods: z.array(z.enum(["password", "google"])),
+  brand: agencyBrandSchema,
 });
 export type Agency = z.infer<typeof agencySchema>;
 
@@ -78,6 +94,56 @@ export const changePasswordSchema = z.object({
   newPassword: z.string().min(PASSWORD_MIN_LENGTH).max(200),
 });
 export type ChangePassword = z.infer<typeof changePasswordSchema>;
+
+/** A one-time link's secret (32 random bytes, base64url), as the page read it out of the link. */
+const accountTokenSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
+
+/** Ask for a reset link. The reply is the same whether or not the email has an account. */
+export const requestPasswordResetSchema = z.object({
+  email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
+});
+export type RequestPasswordReset = z.infer<typeof requestPasswordResetSchema>;
+
+/** Is this link still good? Lets the page say so before anyone types a password. */
+export const checkAccountTokenSchema = z.object({ token: accountTokenSchema });
+export type CheckAccountToken = z.infer<typeof checkAccountTokenSchema>;
+
+export const completePasswordResetSchema = z.object({
+  token: accountTokenSchema,
+  password: z.string().min(PASSWORD_MIN_LENGTH).max(200),
+});
+export type CompletePasswordReset = z.infer<typeof completePasswordResetSchema>;
+
+/** Send (or send again) the invitation of someone who hasn't set a password yet. */
+export const sendInvitationSchema = z.object({
+  email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
+});
+export type SendInvitation = z.infer<typeof sendInvitationSchema>;
+
+/** What the invitation page shows before the person sets a password. */
+export const invitationSchema = z.object({
+  email: z.string(),
+  name: z.string(),
+  invitedBy: z.string().nullable(),
+});
+export type Invitation = z.infer<typeof invitationSchema>;
+
+export const acceptInvitationSchema = z.object({
+  token: accountTokenSchema,
+  name: z.string().trim().min(1).max(150),
+  password: z.string().min(PASSWORD_MIN_LENGTH).max(200),
+});
+export type AcceptInvitation = z.infer<typeof acceptInvitationSchema>;
+
+/** A request for a client account from the sign-in page. Staff approve it before anyone can sign in. */
+export const signUpSchema = z.object({
+  name: z.string().trim().min(1).max(150),
+  email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
+  company: z.string().trim().min(1).max(150),
+  password: z.string().min(PASSWORD_MIN_LENGTH).max(200),
+  locale: localeSchema,
+});
+export type SignUp = z.infer<typeof signUpSchema>;
 
 /* Audit trail */
 

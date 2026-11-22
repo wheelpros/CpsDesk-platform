@@ -23,6 +23,11 @@ export class AuthService {
     if (!user || !isMatch || user.status !== "active") {
       throw new UnauthorizedException(WRONG_CREDENTIALS);
     }
+    return this.startSession(agencyId, user, userAgent, actor);
+  }
+
+  /** For a person who has just proved who they are, by password or by an emailed link. */
+  async startSession(agencyId: string, user: UserRow, userAgent: string | null, actor: Actor) {
     const { token, expiresAt } = await this.sessions.start(agencyId, user.id, userAgent, actor);
     return { user: await this.toCurrentUser(agencyId, user), token, expiresAt };
   }

@@ -14,6 +14,7 @@
     "@cpsdesk/contracts": "workspace:*",
     "@cpsdesk/db": "workspace:*",
     "@cpsdesk/permissions": "workspace:*",
+    "@cpsdesk/theme": "workspace:*",
     "@fastify/cookie": "^11.1.5",
     "@fastify/helmet": "^13.2.0",
     "@fastify/rate-limit": "^11.3.0",
@@ -24,6 +25,7 @@
     "fastify": "^5.6.0",
     "ioredis": "^6.0.0",
     "nestjs-pino": "^5.3.2",
+    "nodemailer": "^10.6.1",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
     "reflect-metadata": "^0.2.2",
@@ -36,7 +38,9 @@
     "@testcontainers/postgresql": "^12.2.2",
     "@testcontainers/redis": "^12.2.2",
     "@types/node": "^22.18.0",
+    "@types/nodemailer": "^8.0.2",
     "pino-pretty": "^13.2.0",
+    "testcontainers": "^12.2.2",
     "typescript": "^5.9.2",
     "vitest": "^5.1.1"
   }

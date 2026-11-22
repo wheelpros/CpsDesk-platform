@@ -9,16 +9,20 @@ import { PermissionsModule } from "./core/permissions/permissions.module";
 import { OriginGuard } from "./core/http/origin.guard";
 import { DatabaseModule } from "./core/database/database.module";
 import { loggingModule } from "./core/logging/logging.module";
+import { MailModule } from "./core/mail/mail.module";
+import type { Mailer } from "./core/mail/mailer";
 import { ApiErrorFilter } from "./core/http/error.filter";
 import { TenantGuard } from "./core/tenancy/tenant.guard";
-import { AgencyController } from "./modules/agency/agency.controller";
+import { AgencyModule } from "./modules/agency/agency.module";
 import { AuditModule } from "./modules/audit/audit.module";
 import { ClientsModule } from "./modules/clients/clients.module";
+import { SignUpModule } from "./modules/sign-up/sign-up.module";
 import { HealthController } from "./modules/health/health.controller";
 
 /** Seams for tests: stand-ins for outside services. */
 export interface AppOptions {
   identityProvider?: IdentityProvider;
+  mailer?: Mailer;
 }
 
 @Module({})
@@ -30,12 +34,15 @@ export class AppModule {
       imports: [
         loggingModule(config),
         DatabaseModule,
+        MailModule.register(options.mailer),
         AuthModule.register(options.identityProvider),
         PermissionsModule,
+        AgencyModule,
         ClientsModule,
         AuditModule,
+        SignUpModule,
       ],
-      controllers: [HealthController, AgencyController],
+      controllers: [HealthController],
       providers: [
         { provide: APP_CONFIG, useValue: config },
         // Order matters: agency from host, then same-origin writes, then the session, then the permission.

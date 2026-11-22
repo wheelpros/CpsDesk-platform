@@ -9,6 +9,20 @@ import { startTestDatabase, type TestDatabase } from "@cpsdesk/db/testing";
 import { createApp } from "../../src/app";
 import type { AppConfig } from "../../src/config";
 import type { IdentityProvider } from "../../src/core/auth/google/google-identity";
+import { MailService } from "../../src/core/mail/mail.service";
+import type { Mailer, OutgoingMail } from "../../src/core/mail/mailer";
+
+/** Keeps every email the API sends, so a test can read the link inside. */
+class RecordingMailer implements Mailer {
+  readonly sent: OutgoingMail[] = [];
+  async send(mail: OutgoingMail): Promise<void> {
+    this.sent.push(mail);
+  }
+  /** The last email to an address. */
+  lastTo(address: string): OutgoingMail | undefined {
+    return this.sent.findLast((mail) => mail.to === address);
+  }
+}
 
 const BASE_DOMAIN = "cpsdesk.test";
 export const hostOf = (subdomain: string) => `${subdomain}.${BASE_DOMAIN}`;
@@ -17,6 +31,9 @@ export interface TestApp {
   app: NestFastifyApplication;
   database: TestDatabase;
   config: AppConfig;
+  mail: RecordingMailer;
+  /** Resolves once every email the API handed off has been sent. */
+  mailSettled: () => Promise<void>;
   close: () => Promise<void>;
 }
 
@@ -42,18 +59,26 @@ export async function startTestApp(
     SIGN_IN_ATTEMPTS_PER_15_MIN: 10,
     LOG_LEVEL: "silent",
     TRUST_PROXY: false,
+    WEB_URL_TEMPLATE: "https://{subdomain}.cpsdesk.test",
+    SMTP_HOST: "127.0.0.1",
+    SMTP_PORT: 1025,
+    SMTP_SECURE: false,
+    MAIL_FROM: "no-reply@cpsdesk.test",
     ...(options.google && {
       GOOGLE_CLIENT_ID: "test-client",
       GOOGLE_CLIENT_SECRET: "test-secret",
       GOOGLE_REDIRECT_URI: "http://auth.cpsdesk.test/api/auth/google/callback",
     }),
   };
-  const app = await createApp(config, { identityProvider: options.google });
+  const mail = new RecordingMailer();
+  const app = await createApp(config, { identityProvider: options.google, mailer: mail });
 
   return {
     app,
     database,
     config,
+    mail,
+    mailSettled: () => app.get(MailService).settled(),
     close: async () => {
       await app.close();
       await redis?.stop();

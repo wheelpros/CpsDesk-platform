@@ -1,7 +1,7 @@
-import { createHash, randomBytes } from "node:crypto";
 import { Injectable } from "@nestjs/common";
 import type { Actor } from "@cpsdesk/db";
 import { SessionsRepository, type SessionRow, type UserRow } from "./sessions.repository";
+import { hashToken, newToken } from "./tokens";
 
 const HOUR_MS = 60 * 60 * 1000;
 /** Signed out after this long without a request. */
@@ -11,14 +11,10 @@ const ABSOLUTE_TIMEOUT_MS = 7 * 24 * HOUR_MS;
 /** last_seen_at is written at most this often, to keep reads cheap. */
 const TOUCH_INTERVAL_MS = 5 * 60 * 1000;
 
-const TOKEN_BYTES = 32;
-
 export interface ActiveSession {
   session: SessionRow;
   user: UserRow;
 }
-
-const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 
 @Injectable()
 export class SessionService {
@@ -31,7 +27,7 @@ export class SessionService {
     userAgent: string | null,
     actor: Actor,
   ): Promise<{ token: string; expiresAt: Date }> {
-    const token = randomBytes(TOKEN_BYTES).toString("base64url");
+    const token = newToken();
     const expiresAt = new Date(Date.now() + ABSOLUTE_TIMEOUT_MS);
     await this.sessions.create(
       agencyId,

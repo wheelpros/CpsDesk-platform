@@ -11,6 +11,7 @@ import { sql } from "drizzle-orm";
 import {
   boolean,
   check,
+  customType,
   foreignKey,
   index,
   jsonb,
@@ -53,10 +54,13 @@ export const agencies = pgTable(
     status: text("status", { enum: ["active", "suspended"] })
       .notNull()
       .default("active"),
+    // #rrggbb, or null for the default theme. The app derives every other shade from it.
+    brandColor: text("brand_color"),
     createdAt: createdAt(),
   },
   (t) => [
     uniqueIndex("agencies_subdomain_key").on(t.subdomain),
+    check("agencies_brand_color_format", sql`${t.brandColor} ~ '^#[0-9a-f]{6}$'`),
     check(
       "agencies_subdomain_format",
       sql`${t.subdomain} ~ '^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$'`,
@@ -290,6 +294,116 @@ export const oauthLogins = pgTable(
       columns: [t.agencyId, t.userId],
       foreignColumns: [users.agencyId, users.id],
     }).onDelete("cascade"),
+    tenantPolicy(() => t.agencyId),
+  ],
+);
+
+const bytea = customType<{ data: Buffer }>({ dataType: () => "bytea" });
+
+export const LOGO_TYPES = ["image/png", "image/jpeg", "image/webp"] as const;
+
+/**
+ * The agency's logo, one per theme. Small enough to keep in the database
+ * until file storage arrives; served by GET /api/agency/logo. SVG is not
+ * accepted, because an SVG can carry script.
+ */
+export const agencyLogos = pgTable(
+  "agency_logos",
+  {
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    variant: text("variant", { enum: ["light", "dark"] }).notNull(),
+    contentType: text("content_type", { enum: LOGO_TYPES }).notNull(),
+    content: bytea("content").notNull(),
+    // SHA-256 of the content, hex: the ETag, and the cache-busting part of the URL.
+    sha256: text("sha256").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.agencyId, t.variant] }),
+    check("agency_logos_variant_check", sql`${t.variant} in ('light', 'dark')`),
+    check(
+      "agency_logos_content_type_check",
+      sql`${t.contentType} in ('image/png', 'image/jpeg', 'image/webp')`,
+    ),
+    check("agency_logos_size_check", sql`octet_length(${t.content}) <= 524288`),
+    tenantPolicy(() => t.agencyId),
+  ],
+);
+
+export const ACCOUNT_TOKEN_PURPOSES = ["password_reset", "invite"] as const;
+
+/**
+ * One-time links sent by email: a password reset, or an invitation to set a
+ * first password. Only the SHA-256 of the token is stored, and a token works
+ * once, until it expires.
+ */
+export const accountTokens = pgTable(
+  "account_tokens",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    userId: uuid("user_id").notNull(),
+    purpose: text("purpose", { enum: ACCOUNT_TOKEN_PURPOSES }).notNull(),
+    tokenHash: text("token_hash").notNull(),
+    // Who sent an invitation; null for a reset the person asked for themselves.
+    createdBy: uuid("created_by"),
+    createdAt: createdAt(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+  },
+  (t) => [
+    index("account_tokens_agency_id_idx").on(t.agencyId),
+    index("account_tokens_user_idx").on(t.agencyId, t.userId, t.purpose),
+    uniqueIndex("account_tokens_token_hash_key").on(t.tokenHash),
+    unique("account_tokens_agency_id_id_key").on(t.agencyId, t.id),
+    check("account_tokens_purpose_check", sql`${t.purpose} in ('password_reset', 'invite')`),
+    foreignKey({
+      name: "account_tokens_user_fk",
+      columns: [t.agencyId, t.userId],
+      foreignColumns: [users.agencyId, users.id],
+    }).onDelete("cascade"),
+    tenantPolicy(() => t.agencyId),
+  ],
+);
+
+/**
+ * Someone asking for a client account from the sign-in page, as the original
+ * portal's Register tab did. Nothing can sign in with it: staff approve it
+ * (clients.approve) into a client account and a person, or decline it.
+ */
+export const signUpRequests = pgTable(
+  "sign_up_requests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    companyName: text("company_name").notNull(),
+    locale: text("locale", { enum: ["ar", "en"] }).notNull(),
+    // argon2id, so approval can turn it into the person's password without asking again.
+    passwordHash: text("password_hash").notNull(),
+    status: text("status", { enum: ["pending", "approved", "declined"] })
+      .notNull()
+      .default("pending"),
+    createdAt: createdAt(),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+    decidedBy: uuid("decided_by"),
+  },
+  (t) => [
+    index("sign_up_requests_agency_id_idx").on(t.agencyId),
+    unique("sign_up_requests_agency_id_id_key").on(t.agencyId, t.id),
+    // One open request per address.
+    uniqueIndex("sign_up_requests_pending_email_key")
+      .on(t.agencyId, sql`lower(${t.email})`)
+      .where(sql`${t.status} = 'pending'`),
+    check("sign_up_requests_status_check", sql`${t.status} in ('pending', 'approved', 'declined')`),
+    check("sign_up_requests_locale_check", sql`${t.locale} in ('ar', 'en')`),
     tenantPolicy(() => t.agencyId),
   ],
 );

@@ -14,7 +14,7 @@
   "dependencies": {
     "@cpsdesk/contracts": "workspace:*",
     "@cpsdesk/permissions": "workspace:*",
-    "@fontsource/ibm-plex-sans-arabic": "^5.2.6",
+    "@cpsdesk/theme": "workspace:*",
     "@hookform/resolvers": "^7.0.8",
     "@radix-ui/react-slot": "^1.2.3",
     "@tanstack/react-query": "^5.85.5",

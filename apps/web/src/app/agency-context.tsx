@@ -1,4 +1,5 @@
 import { createContext, useContext } from "react";
+import { useTranslation } from "react-i18next";
 import type { Agency } from "@cpsdesk/contracts";
 
 export const AgencyContext = createContext<Agency | null>(null);
@@ -8,4 +9,11 @@ export function useAgency(): Agency {
   const agency = useContext(AgencyContext);
   if (!agency) throw new Error("useAgency outside AgencyContext");
   return agency;
+}
+
+/** The agency's name in the language on screen. */
+export function useAgencyName(): string {
+  const agency = useAgency();
+  const { i18n } = useTranslation();
+  return i18n.language === "ar" ? (agency.nameAr ?? agency.name) : agency.name;
 }

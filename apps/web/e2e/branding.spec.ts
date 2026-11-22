@@ -1,0 +1,56 @@
+import { expect, test } from "./fixtures";
+import { agencyUrl } from "./support";
+
+const buttonColour = (page: import("@playwright/test").Page) =>
+  page
+    .getByRole("button", { name: /Log In|تسجيل الدخول/ })
+    .evaluate((button) => getComputedStyle(button).backgroundColor);
+
+test("each agency signs in under its own logo and colour", async ({ page }) => {
+  await page.goto(agencyUrl("acme", "/sign-in"));
+  await expect(page.getByRole("img", { name: "Acme Agency" })).toBeVisible();
+  expect(await buttonColour(page)).toBe("rgb(27, 30, 58)");
+
+  await page.goto(agencyUrl("beta", "/sign-in"));
+  // No logo uploaded: the name stands in for it.
+  await expect(page.getByRole("img")).toHaveCount(0);
+  await expect(page.getByText("استوديو بيتا").first()).toBeVisible();
+  expect(await buttonColour(page)).toBe("rgb(15, 118, 110)");
+});
+
+test.describe("in dark mode", () => {
+  test.use({ colorScheme: "dark" });
+
+  test("the agency colour is lightened to stay readable, and the dark logo is used", async ({
+    page,
+  }) => {
+    await page.goto(agencyUrl("acme", "/forgot-password"));
+    const logo = page.getByRole("img", { name: "Acme Agency" });
+    await expect(logo).toBeVisible();
+    expect(await logo.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain(
+      "variant=dark",
+    );
+    const send = page.getByRole("button", { name: "Send reset link" });
+    expect(await send.evaluate((button) => getComputedStyle(button).backgroundColor)).not.toBe(
+      "rgb(27, 30, 58)",
+    );
+  });
+
+  test("Log In and Register stay light, as on the original portal", async ({ page }) => {
+    for (const path of ["/sign-up", "/sign-in"]) {
+      await page.goto(agencyUrl("acme", path));
+      const logo = page.getByRole("img", { name: "Acme Agency" });
+      await expect(logo).toBeVisible();
+      expect(await logo.evaluate((img: HTMLImageElement) => img.currentSrc)).not.toContain(
+        "variant=dark",
+      );
+      expect(
+        await page.locator("html").evaluate((html) => getComputedStyle(html).colorScheme),
+      ).toBe("light");
+      expect(await page.locator("main").evaluate((m) => getComputedStyle(m).color)).toBe(
+        "rgb(16, 24, 40)",
+      );
+    }
+    expect(await buttonColour(page)).toBe("rgb(27, 30, 58)");
+  });
+});

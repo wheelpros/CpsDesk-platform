@@ -11,6 +11,7 @@ This is the rebuild of the original single-agency PHP portal, which remains the 
 | `apps/web`           | React + Vite single-page app, Tailwind, shadcn/ui, i18next (Arabic and English, RTL) |
 | `apps/api`           | NestJS API on Fastify                                                                |
 | `packages/contracts` | Zod schemas shared by the web app and the API                                        |
+| `packages/theme`     | Brand colour to theme shades, with WCAG contrast checks                              |
 | `packages/db`        | Drizzle schema, migrations, row-level security, seed, test database helper           |
 | `packages/config`    | Shared TypeScript settings                                                           |
 
@@ -39,10 +40,21 @@ Three layers, so one mistake can't leak data:
 
 `packages/db/test/rls.test.ts` fails if a new table skips any of this, and `apps/api/test/api/isolation.test.ts` checks every endpoint across two agencies.
 
+## Branding
+
+Each agency has an optional brand colour (`agencies.brand_color`) and a logo per theme (`agency_logos`, PNG, JPEG or WebP up to 512 KB; SVG is refused because it can carry script). `GET /api/agency` returns both; the web app derives the shades with `@cpsdesk/theme` and sets them as CSS variables through the style API, so the Content-Security-Policy stays free of inline styles. Logos are served from `GET /api/agency/logo` under a content-hashed URL. Design tokens and the choices behind them are in `docs/design-decisions.md`.
+
+## Email
+
+`MailService.sendInBackground()` sends over SMTP (Mailpit locally, any provider in production via `SMTP_*`) with the agency's name as the sender and `MAIL_FROM` as the address. It never holds up the request, so a page that mustn't reveal whether an account exists answers in the same time either way; a queue with retries replaces it when background jobs arrive. `renderEmail()` is the one layout: Arabic right to left, the button in the agency's colour, and a plain-text part. Links use `WEB_URL_TEMPLATE`.
+
 ## Sign-in
 
 - **Password**: argon2id; sessions are random tokens in an HttpOnly cookie (only their hash is stored), ending after 12 hours idle or 7 days. Writes must carry an Origin matching the host.
 - **Google** (optional): set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_REDIRECT_URI`. Only people who already have an account with the same verified email can sign in; Google never creates accounts. Because Google can't register a wildcard redirect, every agency shares one callback (`https://auth.<domain>/api/auth/google/callback`, locally `http://localhost:5173/api/auth/google/callback`), which hands the browser back to the agency's subdomain with a one-time code bound to that browser.
+- **Forgot password**: `POST /api/auth/password-reset` answers 202 whether or not the address has an account and sends at most one email a minute. The link carries a one-time token in its fragment (never sent to a server or a Referer), works for 30 minutes, and only the newest one works. Setting the new password ends every session the person had.
+- **Invitations**: someone added without a password gets a 7-day, one-time link (`POST /api/invitations`, Director only until the people screens arrive). Accepting it sets their name and password and signs them in. `pnpm db:seed` (and every Playwright run) puts the demo invitee, `new-hire@<agency>.test`, back to "invited".
+- **Register**: `POST /api/sign-up` records a client's request for an account (`sign_up_requests`), as the original portal's Register tab did. Nothing can sign in until staff approve it, which arrives with the people screens. The answer is the same for a new address, one with an account and one with an open request.
 - **Permissions**: the original portal's catalog (`packages/permissions`), decided on every request; routes are closed unless `@Public()`, and `@RequirePermission()` adds a key.
 - **Audit**: `recordAudit()` runs inside the same transaction as the change; the API's role cannot edit or delete audit rows.
 
