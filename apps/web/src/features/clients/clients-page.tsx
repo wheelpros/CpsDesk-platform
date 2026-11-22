@@ -2,18 +2,30 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useId, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { createClientAccountSchema } from "@cpsdesk/contracts";
+import { useCan } from "@/features/auth/use-session";
 import { api } from "@/shared/lib/api";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 
 export function ClientsPage() {
   const { t } = useTranslation();
-  const clients = useQuery({ queryKey: ["clients"], queryFn: api.clients });
+  const can = useCan();
+  const canSee = can("clients.details");
+  const clients = useQuery({ queryKey: ["clients"], queryFn: api.clients, enabled: canSee });
+
+  if (!canSee) {
+    return (
+      <section>
+        <h1 className="text-2xl font-semibold">{t("clients.title")}</h1>
+        <p className="mt-6 text-ink-muted">{t("errors.noAccess")}</p>
+      </section>
+    );
+  }
 
   return (
     <section>
       <h1 className="text-2xl font-semibold">{t("clients.title")}</h1>
-      <AddClientForm />
+      {can("clients.edit") && <AddClientForm />}
       {clients.isPending && <p className="mt-6 text-ink-muted">{t("loading")}</p>}
       {clients.isError && (
         <p role="alert" className="mt-6 text-danger">

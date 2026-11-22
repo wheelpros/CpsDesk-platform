@@ -80,9 +80,9 @@ export class AuthController {
 
   @Get("me")
   @Public()
-  me(@Req() request: ApiRequest): CurrentUser {
-    if (!request.auth) throw new UnauthorizedException("Sign in to continue");
-    return this.auth.toCurrentUser(request.auth.user);
+  me(@Req() request: ApiRequest): Promise<CurrentUser> {
+    if (!request.agency || !request.auth) throw new UnauthorizedException("Sign in to continue");
+    return this.auth.toCurrentUser(request.agency.id, request.auth.user);
   }
 
   @Post("password")

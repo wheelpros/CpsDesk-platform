@@ -1,5 +1,6 @@
 import { Injectable, UnauthorizedException } from "@nestjs/common";
 import type { ChangePassword, CurrentUser, SignIn } from "@cpsdesk/contracts";
+import { PermissionService } from "../permissions/permission.service";
 import { hashPassword, verifyPassword } from "./password";
 import { SessionService, type ActiveSession, type ClientInfo } from "./session.service";
 import { SessionsRepository, type UserRow } from "./sessions.repository";
@@ -12,6 +13,7 @@ export class AuthService {
   constructor(
     private readonly sessions: SessionService,
     private readonly accounts: SessionsRepository,
+    private readonly permissions: PermissionService,
   ) {}
 
   async signIn(agencyId: string, input: SignIn, client: ClientInfo) {
@@ -21,7 +23,7 @@ export class AuthService {
       throw new UnauthorizedException(WRONG_CREDENTIALS);
     }
     const { token, expiresAt } = await this.sessions.start(agencyId, user.id, client);
-    return { user: this.toCurrentUser(user), token, expiresAt };
+    return { user: await this.toCurrentUser(agencyId, user), token, expiresAt };
   }
 
   signOut(agencyId: string, sessionId: string): Promise<void> {
@@ -41,13 +43,15 @@ export class AuthService {
     await this.sessions.endAllFor(agencyId, auth.user.id, auth.session.id);
   }
 
-  toCurrentUser(user: UserRow): CurrentUser {
+  async toCurrentUser(agencyId: string, user: UserRow): Promise<CurrentUser> {
     return {
       id: user.id,
       kind: user.kind,
+      role: user.role,
       name: user.name,
       email: user.email,
       locale: user.locale,
+      permissions: await this.permissions.held(agencyId, user),
     };
   }
 }

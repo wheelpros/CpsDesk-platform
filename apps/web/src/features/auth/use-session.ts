@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { CurrentUser, SignIn } from "@cpsdesk/contracts";
+import type { Permission } from "@cpsdesk/permissions";
 import { api, isUnauthorized } from "@/shared/lib/api";
 
 const ME = ["me"] as const;
@@ -33,4 +34,10 @@ export function useSignOut() {
       queryClient.setQueryData(ME, null);
     },
   });
+}
+
+/** Whether the signed-in person holds a permission. The API decides again on every request. */
+export function useCan(): (permission: Permission) => boolean {
+  const { user } = useCurrentUser();
+  return (permission) => Boolean(user?.permissions.includes(permission));
 }

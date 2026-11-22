@@ -62,3 +62,25 @@ test("signing out ends the session and protects the app again", async ({ page })
   await page.goto(agencyUrl("beta", "/clients"));
   await expect(page).toHaveURL(/\/sign-in/);
 });
+
+async function signInAs(page: import("@playwright/test").Page, email: string) {
+  await page.goto(agencyUrl("acme", "/sign-in"));
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password").fill(DEMO_PASSWORD);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
+}
+
+test("an Admin doesn't see Clients and is told why if they open it", async ({ page }) => {
+  await signInAs(page, "admin@acme.test");
+  await expect(page.getByRole("link", { name: "Clients" })).toHaveCount(0);
+  await page.goto(agencyUrl("acme", "/clients"));
+  await expect(page.getByText("You don’t have access to this page.")).toBeVisible();
+});
+
+test("a Super Admin sees clients but can't add one", async ({ page }) => {
+  await signInAs(page, "super-admin@acme.test");
+  await page.goto(agencyUrl("acme", "/clients"));
+  await expect(page.getByText("Northwind Trading")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Add client" })).toHaveCount(0);
+});

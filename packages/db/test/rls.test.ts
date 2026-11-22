@@ -3,7 +3,7 @@ import { eq, sql } from "drizzle-orm";
 import { startTestDatabase, type TestDatabase } from "../src/testing";
 import { agencyBySubdomain, createDb, withTenant, type Db } from "../src/client";
 import { seedDemo } from "../src/seed";
-import { agencies, clientAccounts } from "../src/schema";
+import { agencies, clientAccounts, users } from "../src/schema";
 
 /** Drizzle wraps driver errors; the Postgres message is on cause. */
 async function postgresError(work: Promise<unknown>): Promise<string> {
@@ -161,5 +161,37 @@ describe("agencyBySubdomain", () => {
 describe("withTenant", () => {
   it("rejects an agency id that is not a uuid", async () => {
     await expect(withTenant(app.db, "1' or '1'='1", async () => 0)).rejects.toThrow(/invalid/);
+  });
+});
+
+describe("user roles", () => {
+  it("match the permission catalog's roles", async () => {
+    const { ROLES } = await import("@cpsdesk/permissions");
+    const { USER_ROLES } = await import("../src/schema");
+    expect([...USER_ROLES].sort()).toEqual([...ROLES].sort());
+  });
+
+  it("allow one Director per agency", async () => {
+    const second = withTenant(owner.db, acme, (tx) =>
+      tx.insert(users).values({
+        agencyId: acme,
+        kind: "staff",
+        role: "director",
+        email: "second@acme.test",
+        name: "Second",
+      }),
+    );
+    expect(await postgresError(second)).toMatch(/users_one_director_key/);
+  });
+
+  it("keep roles off clients and require one for staff", async () => {
+    const insert = (kind: "staff" | "client", role: "admin" | null) =>
+      withTenant(owner.db, acme, (tx) =>
+        tx
+          .insert(users)
+          .values({ agencyId: acme, kind, role, email: `${kind}-${role}@x.test`, name: "X" }),
+      );
+    expect(await postgresError(insert("client", "admin"))).toMatch(/users_role_check/);
+    expect(await postgresError(insert("staff", null))).toMatch(/users_role_check/);
   });
 });

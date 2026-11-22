@@ -30,7 +30,8 @@
     "unknownAgency": "There is no agency at this address. Check the link you were given.",
     "loadFailed": "This couldn't be loaded. Check your connection and reload the page.",
     "saveFailed": "This couldn't be saved. Try again.",
-    "network": "Couldn’t reach the server. Check your connection and try again."
+    "network": "Couldn’t reach the server. Check your connection and try again.",
+    "noAccess": "You don’t have access to this page. Ask your Director if you need it."
   },
   "loading": "Loading…",
   "auth": {

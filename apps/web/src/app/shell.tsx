@@ -6,17 +6,20 @@ import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/cn";
 import { useAgency } from "./agency-context";
 import { LanguageSwitch } from "./language-switch";
+import type { Permission } from "@cpsdesk/permissions";
 import { SignOutButton } from "@/features/auth/sign-out-button";
+import { useCan } from "@/features/auth/use-session";
 
-const NAV = [
+const NAV: { to: "/" | "/clients"; key: string; icon: typeof Users; permission?: Permission }[] = [
   { to: "/", key: "nav.overview", icon: LayoutGrid },
-  { to: "/clients", key: "nav.clients", icon: Users },
-] as const;
+  { to: "/clients", key: "nav.clients", icon: Users, permission: "clients.details" },
+];
 
 /** Sidebar on the reading start side (right in Arabic, left in English), a drawer on phones. */
 export function Shell() {
   const { t, i18n } = useTranslation();
   const agency = useAgency();
+  const can = useCan();
   const [isMenuOpen, setMenuOpen] = useState(false);
   const agencyName = i18n.language === "ar" ? (agency.nameAr ?? agency.name) : agency.name;
 
@@ -42,23 +45,25 @@ export function Shell() {
         </div>
         <nav aria-label={t("nav.main")}>
           <ul className="space-y-1">
-            {NAV.map(({ to, key, icon: Icon }) => (
-              <li key={to}>
-                <Link
-                  to={to}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-3 rounded-control px-3 py-2 text-sm text-ink-muted hover:bg-brand-soft hover:text-ink"
-                  activeProps={{
-                    className: "bg-brand-soft font-medium !text-ink",
-                    "aria-current": "page",
-                  }}
-                  activeOptions={{ exact: to === "/" }}
-                >
-                  <Icon className="size-4" aria-hidden />
-                  {t(key)}
-                </Link>
-              </li>
-            ))}
+            {NAV.filter((item) => !item.permission || can(item.permission)).map(
+              ({ to, key, icon: Icon }) => (
+                <li key={to}>
+                  <Link
+                    to={to}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center gap-3 rounded-control px-3 py-2 text-sm text-ink-muted hover:bg-brand-soft hover:text-ink"
+                    activeProps={{
+                      className: "bg-brand-soft font-medium !text-ink",
+                      "aria-current": "page",
+                    }}
+                    activeOptions={{ exact: to === "/" }}
+                  >
+                    <Icon className="size-4" aria-hidden />
+                    {t(key)}
+                  </Link>
+                </li>
+              ),
+            )}
           </ul>
         </nav>
       </aside>

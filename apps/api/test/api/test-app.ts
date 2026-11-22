@@ -4,7 +4,7 @@
  */
 import type { NestFastifyApplication } from "@nestjs/platform-fastify";
 import { RedisContainer, type StartedRedisContainer } from "@testcontainers/redis";
-import { createDb, DEMO_PASSWORD, seedDemo } from "@cpsdesk/db";
+import { createDb, DEMO_PASSWORD, demoEmail, seedDemo } from "@cpsdesk/db";
 import { startTestDatabase, type TestDatabase } from "@cpsdesk/db/testing";
 import { createApp } from "../../src/app";
 import type { AppConfig } from "../../src/config";
@@ -62,19 +62,20 @@ export const freshAddress = () => `10.1.${Math.floor(nextAddress / 250)}.${nextA
 
 export const originOf = (subdomain: string) => `http://${hostOf(subdomain)}`;
 
-export const staffEmailOf = (subdomain: string) => `director@${subdomain}.test`;
+export const staffEmailOf = (subdomain: string) => demoEmail("director", subdomain);
 
-/** Signs in as the agency's demo director and returns the cookie header to send. */
+/** Signs in (as the agency's demo Director unless told otherwise) and returns the cookie header. */
 export async function signIn(
   app: NestFastifyApplication,
   subdomain: string,
   password: string = DEMO_PASSWORD,
+  email: string = staffEmailOf(subdomain),
 ): Promise<string> {
   const res = await app.inject({
     method: "POST",
     url: "/api/auth/sign-in",
     headers: { host: hostOf(subdomain), origin: originOf(subdomain) },
-    payload: { email: staffEmailOf(subdomain), password },
+    payload: { email, password },
     remoteAddress: freshAddress(),
   });
   if (res.statusCode !== 200) throw new Error(`sign-in failed: ${res.statusCode} ${res.body}`);

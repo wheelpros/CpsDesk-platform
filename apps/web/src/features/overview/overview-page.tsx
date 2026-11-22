@@ -2,11 +2,17 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { api } from "@/shared/lib/api";
 import { useAgency } from "@/app/agency-context";
+import { useCan } from "@/features/auth/use-session";
 
 export function OverviewPage() {
   const { t, i18n } = useTranslation();
   const agency = useAgency();
-  const clients = useQuery({ queryKey: ["clients"], queryFn: api.clients });
+  const can = useCan();
+  const clients = useQuery({
+    queryKey: ["clients"],
+    queryFn: api.clients,
+    enabled: can("clients.details"),
+  });
   const agencyName = i18n.language === "ar" ? (agency.nameAr ?? agency.name) : agency.name;
 
   return (

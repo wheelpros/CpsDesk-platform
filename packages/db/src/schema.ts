@@ -9,11 +9,13 @@
  */
 import { sql } from "drizzle-orm";
 import {
+  boolean,
   check,
   foreignKey,
   index,
   pgPolicy,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   unique,
@@ -32,6 +34,8 @@ const tenantPolicy = (agencyId: () => AnyPgColumn) =>
     using: sql`${agencyId()} = ${currentAgency}`,
     withCheck: sql`${agencyId()} = ${currentAgency}`,
   });
+
+export const USER_ROLES = ["director", "admin", "super_admin", "account_manager"] as const;
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 
@@ -76,6 +80,8 @@ export const users = pgTable(
       .notNull()
       .references(() => agencies.id, { onDelete: "restrict" }),
     kind: text("kind", { enum: ["staff", "client"] }).notNull(),
+    // Staff only. Matches ROLES in @cpsdesk/permissions (checked by a test).
+    role: text("role", { enum: USER_ROLES }),
     email: text("email").notNull(),
     name: text("name").notNull(),
     locale: text("locale", { enum: ["ar", "en"] }),
@@ -93,7 +99,15 @@ export const users = pgTable(
     unique("users_agency_id_id_key").on(t.agencyId, t.id),
     uniqueIndex("users_agency_email_key").on(t.agencyId, sql`lower(${t.email})`),
     check("users_kind_check", sql`${t.kind} in ('staff', 'client')`),
+    check(
+      "users_role_check",
+      sql`(${t.kind} = 'client' and ${t.role} is null) or (${t.kind} = 'staff' and ${t.role} is not null and ${t.role} in ('director', 'admin', 'super_admin', 'account_manager'))`,
+    ),
     check("users_status_check", sql`${t.status} in ('active', 'deactivated')`),
+    // One Director per agency.
+    uniqueIndex("users_one_director_key")
+      .on(t.agencyId)
+      .where(sql`${t.role} = 'director'`),
     tenantPolicy(() => t.agencyId),
   ],
 );
@@ -146,6 +160,60 @@ export const clientAccounts = pgTable(
   (t) => [
     index("client_accounts_agency_id_idx").on(t.agencyId),
     unique("client_accounts_agency_id_id_key").on(t.agencyId, t.id),
+    tenantPolicy(() => t.agencyId),
+  ],
+);
+
+/*
+ * The Director's permission choices. Only changed keys are stored, so an
+ * agency with no rows behaves exactly as the catalog defaults say.
+ */
+const permissionChoice = {
+  permission: text("permission").notNull(),
+  allowed: boolean("allowed").notNull(),
+  updatedBy: uuid("updated_by"),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+};
+
+/** Per role, for everyone in it. */
+export const rolePermissions = pgTable(
+  "role_permissions",
+  {
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    role: text("role", { enum: ["admin", "super_admin", "account_manager"] }).notNull(),
+    ...permissionChoice,
+  },
+  (t) => [
+    primaryKey({ columns: [t.agencyId, t.role, t.permission] }),
+    index("role_permissions_agency_id_idx").on(t.agencyId),
+    check(
+      "role_permissions_role_check",
+      sql`${t.role} in ('admin', 'super_admin', 'account_manager')`,
+    ),
+    tenantPolicy(() => t.agencyId),
+  ],
+);
+
+/** Per person, beating their role. */
+export const userPermissionOverrides = pgTable(
+  "user_permission_overrides",
+  {
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    userId: uuid("user_id").notNull(),
+    ...permissionChoice,
+  },
+  (t) => [
+    primaryKey({ columns: [t.agencyId, t.userId, t.permission] }),
+    index("user_permission_overrides_agency_id_idx").on(t.agencyId),
+    foreignKey({
+      name: "user_permission_overrides_user_fk",
+      columns: [t.agencyId, t.userId],
+      foreignColumns: [users.agencyId, users.id],
+    }).onDelete("cascade"),
     tenantPolicy(() => t.agencyId),
   ],
 );

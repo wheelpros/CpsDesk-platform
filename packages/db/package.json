@@ -48,6 +48,7 @@
   },
   "devDependencies": {
     "@cpsdesk/config": "workspace:*",
+    "@cpsdesk/permissions": "workspace:*",
     "@testcontainers/postgresql": "^12.2.2",
     "@types/node": "^22.18.0",
     "@types/pg": "^8.15.5",

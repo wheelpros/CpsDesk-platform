@@ -29,6 +29,20 @@
       "when": 1795339290126,
       "tag": "0003_sessions_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795340525096,
+      "tag": "0004_permissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795340529172,
+      "tag": "0005_permissions_rls",
+      "breakpoints": true
     }
   ]
 }
