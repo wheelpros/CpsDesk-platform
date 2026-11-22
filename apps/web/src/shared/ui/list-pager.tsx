@@ -17,7 +17,10 @@ interface ListPagerProps {
   label: string;
 }
 
-/** "Showing 1–10 of 14" and the page buttons. Hidden when everything fits on one page. */
+/**
+ * "Showing 1–10 of 14" and the page buttons. Hidden when everything fits on one
+ * page. On a phone the count sits centred under the centred buttons.
+ */
 export function ListPager({ page, pageSize, total, onPage, label }: ListPagerProps) {
   const { t } = useTranslation();
   const pages = Math.max(1, Math.ceil(total / pageSize));
@@ -25,10 +28,10 @@ export function ListPager({ page, pageSize, total, onPage, label }: ListPagerPro
   const from = (page - 1) * pageSize + 1;
   const to = Math.min(page * pageSize, total);
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3.5 text-[13px] text-ink-muted tablet:px-6">
+    <div className="flex flex-col-reverse items-center gap-3 border-t border-line px-4 py-3.5 text-center text-[13px] text-ink-muted tablet:flex-row tablet:flex-wrap tablet:justify-between tablet:px-6 tablet:text-start">
       <span>{t("shared.pager.showing", { from, to, total })}</span>
       <Pagination aria-label={label}>
-        <PaginationContent>
+        <PaginationContent className="justify-center">
           <PaginationItem>
             <PaginationPrevious disabled={page <= 1} onClick={() => onPage(page - 1)}>
               {t("shared.pager.previous")}
