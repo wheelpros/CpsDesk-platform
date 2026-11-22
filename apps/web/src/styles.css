@@ -33,6 +33,11 @@
   /* The login slideshow: text over the image, and the fade that keeps it readable. */
   --on-slide: #ffffff;
   --slide-shade: #0c0e1e;
+  /* The app shell: a menu row under the pointer, the menu counts, and the dim behind the phone drawer. */
+  --nav-hover: #f6f7f9;
+  --badge: #c9000b;
+  --badge-ink: #ffffff;
+  --scrim: rgb(16 24 40 / 0.35);
 }
 
 /*
@@ -61,6 +66,10 @@
     --accent: #ff6b6b;
     --danger: #ff7a70;
     --success: #4ade80;
+    --nav-hover: #1d212c;
+    --badge: #ff7a70;
+    --badge-ink: #0f1117;
+    --scrim: rgb(0 0 0 / 0.55);
   }
 }
 
@@ -88,6 +97,10 @@
   --color-accent: var(--accent);
   --color-danger: var(--danger);
   --color-success: var(--success);
+  --color-nav-hover: var(--nav-hover);
+  --color-badge: var(--badge);
+  --color-badge-ink: var(--badge-ink);
+  --color-scrim: var(--scrim);
   --radius-control: 0.75rem;
   --radius-nav: 0.625rem;
   --radius-panel: 1rem;
@@ -127,6 +140,45 @@ body {
   button:disabled,
   [aria-disabled="true"] {
     cursor: not-allowed;
+  }
+}
+
+/*
+ * The Sheet (phone drawer) slides in from the reading side and the scrim fades.
+ * Radix keeps the closing sheet mounted until its animation ends.
+ */
+.sheet-overlay[data-state="open"] {
+  animation: fade-in 0.2s ease;
+}
+.sheet-overlay[data-state="closed"] {
+  animation: fade-in 0.2s ease reverse;
+}
+.sheet-content {
+  --slide-from: -100%;
+}
+.sheet-content[data-side="end"],
+[dir="rtl"] .sheet-content {
+  --slide-from: 100%;
+}
+[dir="rtl"] .sheet-content[data-side="end"] {
+  --slide-from: -100%;
+}
+.sheet-content[data-state="open"] {
+  animation: slide-from-start 0.22s ease;
+}
+.sheet-content[data-state="closed"] {
+  animation: slide-from-start 0.22s ease reverse;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-from-start {
+  from {
+    transform: translateX(var(--slide-from));
   }
 }
 
