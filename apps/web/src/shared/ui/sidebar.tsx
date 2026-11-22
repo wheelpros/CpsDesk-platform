@@ -5,7 +5,9 @@ import {
   useCallback,
   useContext,
   useMemo,
+  useRef,
   useState,
+  type RefObject,
   type ComponentProps,
   type ReactNode,
 } from "react";
@@ -36,6 +38,8 @@ interface SidebarContextValue {
   toggleCollapsed: () => void;
   isDrawerOpen: boolean;
   setDrawerOpen: (open: boolean) => void;
+  /** The button that opens the drawer, where focus goes back when it closes. */
+  drawerTriggerRef: RefObject<HTMLButtonElement | null>;
 }
 
 const SidebarContext = createContext<SidebarContextValue | null>(null);
@@ -73,6 +77,7 @@ export function SidebarProvider({
   const isNarrow = useMediaQuery(NARROW);
   const [isCollapsed, setCollapsed] = useState(() => readCollapsed(storageKey));
   const [isDrawerOpen, setDrawerOpen] = useState(false);
+  const drawerTriggerRef = useRef<HTMLButtonElement>(null);
 
   const toggleCollapsed = useCallback(() => {
     setCollapsed((collapsed) => {
@@ -90,6 +95,7 @@ export function SidebarProvider({
       toggleCollapsed,
       isDrawerOpen: isPhone && isDrawerOpen,
       setDrawerOpen,
+      drawerTriggerRef,
     }),
     [mode, isNarrow, isCollapsed, toggleCollapsed, isPhone, isDrawerOpen],
   );
@@ -100,13 +106,17 @@ const panelClass = "group/sidebar flex flex-col justify-between gap-3 bg-surface
 
 /** The sidebar itself, or on phones the drawer that holds the same contents; label names the drawer. */
 export function Sidebar({ label, children }: { label: string; children: ReactNode }) {
-  const { mode, isDrawerOpen, setDrawerOpen } = useSidebar();
+  const { mode, isDrawerOpen, setDrawerOpen, drawerTriggerRef } = useSidebar();
   if (mode === "drawer")
     return (
       <Sheet open={isDrawerOpen} onOpenChange={setDrawerOpen}>
         <SheetContent
           side="start"
           aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            drawerTriggerRef.current?.focus();
+          }}
           data-mode="drawer"
           className={cn(panelClass, "w-70 max-w-[86vw] overflow-y-auto px-3 pt-4 pb-4")}
         >

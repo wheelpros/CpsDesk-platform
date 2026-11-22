@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { PanelLeft } from "lucide-react";
+import { PanelLeft, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { Button } from "@/shared/ui/button";
@@ -28,6 +28,7 @@ export function AppSidebar() {
           <SidebarLogo />
           <div className="flex shrink-0 items-center gap-1 group-data-[mode=rail]/sidebar:flex-col group-data-[mode=rail]/sidebar:gap-2">
             <CollapseButton />
+            <CloseDrawerButton />
           </div>
         </SidebarHeader>
         <MainMenu />
@@ -78,10 +79,28 @@ function CollapseButton() {
   );
 }
 
+function CloseDrawerButton() {
+  const { t } = useTranslation();
+  const { mode, setDrawerOpen } = useSidebar();
+  if (mode !== "drawer") return null;
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      className="size-8.5 rounded-[9px] text-ink-muted hover:bg-nav-hover hover:text-ink"
+      aria-label={t("shell.closeMenu")}
+      onClick={() => setDrawerOpen(false)}
+    >
+      <X aria-hidden />
+    </Button>
+  );
+}
+
 function MainMenu() {
   const { t } = useTranslation();
   const user = useSignedInUser();
   const { pathname } = useLocation();
+  const { setDrawerOpen } = useSidebar();
   const items = menuFor(user);
   const active = activeItem(items, pathname);
 
@@ -93,7 +112,11 @@ function MainMenu() {
           return (
             <SidebarMenuItem key={item.to}>
               <SidebarMenuButton asChild isActive={item === active} tooltip={label}>
-                <Link to={item.to} activeOptions={{ exact: true }}>
+                <Link
+                  to={item.to}
+                  activeOptions={{ exact: true }}
+                  onClick={() => setDrawerOpen(false)}
+                >
                   <item.icon aria-hidden />
                   <SidebarMenuLabel>{label}</SidebarMenuLabel>
                 </Link>
