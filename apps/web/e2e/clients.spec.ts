@@ -137,7 +137,7 @@ test.describe("Clients Management in English", () => {
     await expect(page.getByRole("status").getByText("Saved.")).toBeVisible();
 
     const team = page.getByRole("region", { name: "Team" });
-    await team.getByRole("button", { name: "Add admin" }).click();
+    await team.getByRole("combobox", { name: "Add admin…" }).click();
     await page.getByRole("option", { name: "Lina Admin" }).click();
     await expect(team.getByText("Lina Admin")).toBeVisible();
     await team.getByRole("button", { name: "Take Lina Admin off the team" }).click();

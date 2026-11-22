@@ -143,14 +143,11 @@ function TeamColumn({ column, onAdd, onRemove }: TeamColumnProps) {
       )}
       {column.editable && (
         <Combobox
-          label={t("clientProfile.team.add", { role: one })}
+          placeholder={t("clientProfile.team.add", { role: one })}
           searchPlaceholder={t("clientProfile.team.search")}
           emptyText={t("clientProfile.team.noOneLeft")}
           options={column.candidates.map((c) => ({ value: c.id, label: c.name }))}
-          onSelect={(id) => {
-            const picked = column.candidates.find((c) => c.id === id);
-            if (picked) onAdd(picked);
-          }}
+          onSelect={(option) => onAdd({ id: option.value, name: option.label })}
         />
       )}
     </section>

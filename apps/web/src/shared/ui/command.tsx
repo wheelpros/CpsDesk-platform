@@ -22,14 +22,15 @@ export function CommandInput({
   return (
     <div
       data-slot="command-input-wrapper"
-      className="flex items-center gap-2 border-b border-line px-2.5"
+      className="flex items-center gap-2 border-b border-line px-3"
     >
       <Search className="size-4 shrink-0 text-ink-muted" aria-hidden />
       <CommandPrimitive.Input
         data-slot="command-input"
         dir="auto"
         className={cn(
-          "h-10 w-full bg-transparent text-sm outline-none placeholder:text-ink-muted disabled:opacity-60",
+          // The wrapper shows focus; a second ring inside the popover only adds noise.
+          "h-10 w-full bg-transparent text-sm outline-none placeholder:text-ink-muted focus-visible:outline-none disabled:opacity-60",
           className,
         )}
         {...props}
@@ -53,6 +54,22 @@ export function CommandEmpty(props: ComponentProps<typeof CommandPrimitive.Empty
     <CommandPrimitive.Empty
       data-slot="command-empty"
       className="px-2.5 py-5 text-center text-[13px] text-ink-muted"
+      {...props}
+    />
+  );
+}
+
+export function CommandGroup({
+  className,
+  ...props
+}: ComponentProps<typeof CommandPrimitive.Group>) {
+  return (
+    <CommandPrimitive.Group
+      data-slot="command-group"
+      className={cn(
+        "overflow-hidden p-1 [&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:text-ink-muted",
+        className,
+      )}
       {...props}
     />
   );

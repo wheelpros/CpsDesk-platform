@@ -286,6 +286,7 @@
     },
     "merge": {
       "open": "Merge another account into this one",
+      "choose": "Choose an account…",
       "none": "No other clients match.",
       "title": "Merge accounts",
       "body": "{{source}} moves into {{target}}: {{people}}, its staff team and its notes. {{source}} is then deleted. This can't be undone.",
@@ -310,7 +311,7 @@
         "admin": "admin"
       },
       "none": "No {{role}} yet",
-      "add": "Add {{role}}",
+      "add": "Add {{role}}…",
       "search": "Search staff",
       "noOneLeft": "No one left to add",
       "added": "{{name}} added to the team.",

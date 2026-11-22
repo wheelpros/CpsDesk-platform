@@ -1,15 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { GitMerge } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ClientProfile, ClientSummary } from "@cpsdesk/contracts";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { errorMessage } from "@/shared/lib/error-message";
-import { buttonVariants } from "@/shared/ui/button";
-import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@/shared/ui/command";
+import { Combobox } from "@/shared/ui/combobox";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
-import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
+import { Label } from "@/shared/ui/label";
 import { toast } from "@/shared/ui/sonner";
 import { clientsApi } from "../clients-api";
 import { clientPageQuery } from "../clients-queries";
@@ -100,47 +99,32 @@ function MergePicker({
   const search = useDebouncedValue(typed.trim());
   const clients = useQuery({ ...clientPageQuery({ page: 1, search }), enabled: open });
   const others = (clients.data?.items ?? []).filter((c) => c.id !== excludeId);
+  const pickerId = useId();
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger className={buttonVariants({ variant: "soft", size: "sm" })}>
-        <GitMerge aria-hidden />
+    <div className="grid w-full gap-1.5 tablet:max-w-sm">
+      <Label htmlFor={pickerId} className="flex items-center gap-2">
+        <GitMerge className="size-4 text-ink-muted" aria-hidden />
         {t("clientProfile.merge.open")}
-      </PopoverTrigger>
-      <PopoverContent className="w-80 p-0">
-        <Command shouldFilter={false}>
-          <CommandInput
-            value={typed}
-            onValueChange={setTyped}
-            placeholder={t("clients.search")}
-            aria-label={t("clients.search")}
-          />
-          <CommandList>
-            <CommandEmpty>
-              {t(clients.isFetching ? "loading" : "clientProfile.merge.none")}
-            </CommandEmpty>
-            {others.map((client) => (
-              <CommandItem
-                key={client.id}
-                value={client.id}
-                onSelect={() => {
-                  setOpen(false);
-                  onPick(client);
-                }}
-              >
-                <span className="grid">
-                  <span dir="auto" className="font-bold">
-                    {client.name}
-                  </span>
-                  <span dir="ltr" className="text-xs text-ink-muted">
-                    {client.ownerEmail}
-                  </span>
-                </span>
-              </CommandItem>
-            ))}
-          </CommandList>
-        </Command>
-      </PopoverContent>
-    </Popover>
+      </Label>
+      <Combobox
+        id={pickerId}
+        placeholder={t("clientProfile.merge.choose")}
+        label={t("clientProfile.merge.open")}
+        searchPlaceholder={t("clients.search")}
+        emptyText={t(clients.isFetching ? "loading" : "clientProfile.merge.none")}
+        options={others.map((c) => ({
+          value: c.id,
+          label: c.name,
+          description: c.ownerEmail ?? undefined,
+        }))}
+        remoteSearch={{ value: typed, onChange: setTyped }}
+        onOpenChange={setOpen}
+        onSelect={(option) => {
+          const picked = others.find((c) => c.id === option.value);
+          if (picked) onPick(picked);
+        }}
+      />
+    </div>
   );
 }

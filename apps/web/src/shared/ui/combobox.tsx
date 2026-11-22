@@ -1,70 +1,142 @@
-import { Plus } from "lucide-react";
+import { ChevronsUpDown } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/shared/lib/cn";
-import { buttonVariants } from "./button";
-import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "./command";
+import { Avatar, AvatarFallback, initialOf } from "./avatar";
+import { Button } from "./button";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "./command";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 
-interface ComboboxOption {
+export interface ComboboxOption {
   value: string;
   label: string;
+  /** A second line, such as an email address. */
+  description?: string;
+}
+
+/** Hand these over when the list comes from the server as the person types. */
+interface RemoteSearch {
+  value: string;
+  onChange: (value: string) => void;
 }
 
 interface ComboboxProps {
   options: readonly ComboboxOption[];
-  /** The trigger's text, such as "+ Add admin". */
-  label: string;
+  /** The trigger's text while nothing is picked, such as "Add admin…". */
+  placeholder: string;
+  /**
+   * The trigger's accessible name. A combobox doesn't take its name from its
+   * text, so without one screen readers announce nothing. Defaults to the placeholder.
+   */
+  label?: string;
   searchPlaceholder: string;
   emptyText: string;
-  onSelect: (value: string) => void;
+  onSelect: (option: ComboboxOption) => void;
+  /** Filters on the server instead of in the list. */
+  remoteSearch?: RemoteSearch;
+  /** Called when the list opens or closes, so a remote list can load only when needed. */
+  onOpenChange?: (open: boolean) => void;
   disabled?: boolean;
+  id?: string;
   className?: string;
 }
 
 /**
- * shadcn/ui's combobox pattern (Popover + Command): a button that opens a
- * searchable list. Picking an option closes it and hands the value back.
+ * shadcn/ui's combobox (Popover + Command): a select-like trigger that opens a
+ * searchable list of people or accounts, each with its initial. Picking one
+ * closes the list and hands the option back; the caller decides what follows.
  */
 export function Combobox({
   options,
-  label,
+  placeholder,
+  label = placeholder,
   searchPlaceholder,
   emptyText,
   onSelect,
+  remoteSearch,
+  onOpenChange,
   disabled,
+  id,
   className,
 }: ComboboxProps) {
   const [open, setOpen] = useState(false);
+  const changeOpen = (next: boolean) => {
+    setOpen(next);
+    onOpenChange?.(next);
+  };
+
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger
-        disabled={disabled}
-        aria-haspopup="listbox"
-        className={cn(buttonVariants({ variant: "soft", size: "sm" }), className)}
-      >
-        <Plus aria-hidden />
-        {label}
+    <Popover open={open} onOpenChange={changeOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          id={id}
+          type="button"
+          variant="secondary"
+          role="combobox"
+          aria-label={label}
+          aria-expanded={open}
+          disabled={disabled}
+          className={cn("w-full justify-between font-normal text-ink-muted", className)}
+        >
+          <span className="truncate">{placeholder}</span>
+          <ChevronsUpDown className="opacity-60" aria-hidden />
+        </Button>
       </PopoverTrigger>
-      <PopoverContent className="p-0">
-        <Command>
-          <CommandInput placeholder={searchPlaceholder} aria-label={searchPlaceholder} />
+      <PopoverContent className="w-(--radix-popover-trigger-width) min-w-64 p-0">
+        <Command shouldFilter={!remoteSearch}>
+          <CommandInput
+            value={remoteSearch?.value}
+            onValueChange={remoteSearch?.onChange}
+            placeholder={searchPlaceholder}
+            aria-label={searchPlaceholder}
+          />
           <CommandList>
             <CommandEmpty>{emptyText}</CommandEmpty>
-            {options.map((option) => (
-              <CommandItem
-                key={option.value}
-                value={`${option.label} ${option.value}`}
-                onSelect={() => {
-                  setOpen(false);
-                  onSelect(option.value);
-                }}
-              >
-                <span dir="auto">{option.label}</span>
-              </CommandItem>
-            ))}
+            <CommandGroup>
+              {options.map((option) => (
+                <CommandItem
+                  key={option.value}
+                  value={
+                    remoteSearch ? option.value : `${option.label} ${option.description ?? ""}`
+                  }
+                  onSelect={() => {
+                    changeOpen(false);
+                    onSelect(option);
+                  }}
+                >
+                  <OptionRow option={option} />
+                </CommandItem>
+              ))}
+            </CommandGroup>
           </CommandList>
         </Command>
       </PopoverContent>
     </Popover>
+  );
+}
+
+function OptionRow({ option }: { option: ComboboxOption }) {
+  return (
+    <>
+      <Avatar className="size-7 text-xs" aria-hidden>
+        <AvatarFallback>{initialOf(option.label)}</AvatarFallback>
+      </Avatar>
+      <span className="grid min-w-0">
+        <span dir="auto" className="truncate font-bold">
+          {option.label}
+        </span>
+        {option.description && (
+          <span dir="ltr" className="truncate text-start text-xs text-ink-muted">
+            {option.description}
+          </span>
+        )}
+      </span>
+    </>
   );
 }
