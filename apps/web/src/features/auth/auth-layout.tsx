@@ -7,7 +7,6 @@ import { LanguageSwitch } from "@/app/language-switch";
 import { cn } from "@/shared/lib/cn";
 import { AuthTabs } from "./auth-tabs";
 import { LoginSlideshow } from "./login-slideshow";
-import { useLightPage } from "./use-light-page";
 
 interface AuthLayoutProps {
   title: string;
@@ -86,7 +85,6 @@ export function PlainAuthLayout({
 }: PlainAuthLayoutProps) {
   const { t } = useTranslation();
   const agencyName = useAgencyName();
-  useLightPage();
   const [formOpen, setFormOpen] = useState(formFirst || formOpenedThisVisit);
   const openForm = useMoveFocus<HTMLElement>(formOpen);
   const intro = useMoveFocus<HTMLButtonElement>(!formOpen);
@@ -122,7 +120,7 @@ export function PlainAuthLayout({
       >
         <div className="w-full max-w-130 py-8.5 min-[901px]:max-w-140">
           <div className="mb-6.5 flex justify-center">
-            <AgencyLogo lightOnly />
+            <AgencyLogo />
           </div>
           <AuthTabs />
           {title && <h1 className="sr-only">{title}</h1>}

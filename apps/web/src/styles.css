@@ -42,10 +42,9 @@
 
 /*
  * The original portal had no dark theme; this one is derived from the same roles.
- * A page that must stay light (Log In / Register) puts .theme-light on <html>.
  */
 @media (prefers-color-scheme: dark) {
-  :root:not(.theme-light) {
+  :root {
     color-scheme: dark;
     --canvas: #0f1117;
     --surface: #171a23;

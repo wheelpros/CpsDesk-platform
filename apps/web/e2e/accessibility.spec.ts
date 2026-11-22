@@ -51,7 +51,7 @@ for (const { subdomain, path, heading } of SIGNED_IN) {
   });
 }
 
-// Forgot password keeps the dark theme that Log In and Register leave out.
+// Every signed-out page follows the device's dark theme.
 for (const { subdomain, heading } of [
   { subdomain: "acme", heading: "Forgot password" },
   { subdomain: "beta", heading: "نسيت كلمة المرور" },
@@ -69,9 +69,7 @@ for (const { subdomain, heading } of [
 for (const { subdomain, heading } of SIGN_IN) {
   test.describe(() => {
     test.use({ colorScheme: "dark" });
-    test(`${subdomain} sign-in page meets WCAG 2.1 AA in dark mode, where it stays light`, async ({
-      page,
-    }) => {
+    test(`${subdomain} sign-in page meets WCAG 2.1 AA in dark mode`, async ({ page }) => {
       await page.goto(agencyUrl(subdomain, "/sign-in"));
       await expect(page.getByRole("heading", { name: heading })).toBeVisible();
       await expectNoViolations(page);

@@ -36,21 +36,21 @@ test.describe("in dark mode", () => {
     );
   });
 
-  test("Log In and Register stay light, as on the original portal", async ({ page }) => {
+  test("Log In and Register follow the dark theme too", async ({ page }) => {
     for (const path of ["/sign-up", "/sign-in"]) {
       await page.goto(agencyUrl("acme", path));
       const logo = page.getByRole("img", { name: "Acme Agency" });
       await expect(logo).toBeVisible();
-      expect(await logo.evaluate((img: HTMLImageElement) => img.currentSrc)).not.toContain(
+      expect(await logo.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain(
         "variant=dark",
       );
       expect(
         await page.locator("html").evaluate((html) => getComputedStyle(html).colorScheme),
-      ).toBe("light");
+      ).toBe("dark");
       expect(await page.locator("main").evaluate((m) => getComputedStyle(m).color)).toBe(
-        "rgb(16, 24, 40)",
+        "rgb(232, 235, 242)",
       );
     }
-    expect(await buttonColour(page)).toBe("rgb(27, 30, 58)");
+    expect(await buttonColour(page)).not.toBe("rgb(27, 30, 58)");
   });
 });
