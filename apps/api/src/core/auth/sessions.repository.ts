@@ -1,5 +1,17 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { and, eq, isNull, ne, sessions, sql, users, withTenant, type Db } from "@cpsdesk/db";
+import {
+  and,
+  eq,
+  isNull,
+  ne,
+  recordAudit,
+  sessions,
+  sql,
+  users,
+  withTenant,
+  type Actor,
+  type Db,
+} from "@cpsdesk/db";
 import { DB } from "../database/database.module";
 
 export type SessionRow = typeof sessions.$inferSelect;
@@ -10,7 +22,6 @@ export interface NewSession {
   tokenHash: string;
   expiresAt: Date;
   userAgent: string | null;
-  ipAddress: string | null;
 }
 
 /** sessions and the user fields sign-in needs. Every query is scoped to one agency. */
@@ -28,13 +39,19 @@ export class SessionsRepository {
     return rows[0] ?? null;
   }
 
-  async create(agencyId: string, session: NewSession): Promise<SessionRow> {
+  async create(agencyId: string, session: NewSession, actor: Actor): Promise<SessionRow> {
     return withTenant(this.db, agencyId, async (tx) => {
       await tx.update(users).set({ lastSignInAt: new Date() }).where(eq(users.id, session.userId));
       const [row] = await tx
         .insert(sessions)
-        .values({ agencyId, ...session })
+        .values({ agencyId, ...session, ipAddress: actor.ipAddress })
         .returning();
+      await recordAudit(
+        tx,
+        agencyId,
+        { ...actor, userId: session.userId },
+        { action: "auth.signed_in", targetType: "session", targetId: row!.id },
+      );
       return row!;
     });
   }
@@ -59,37 +76,48 @@ export class SessionsRepository {
     );
   }
 
-  async revoke(agencyId: string, sessionId: string): Promise<void> {
-    await withTenant(this.db, agencyId, (tx) =>
-      tx
+  /** Ends one session. With an actor it was a sign-out and is audited; without, it expired. */
+  async revoke(agencyId: string, sessionId: string, actor?: Actor): Promise<void> {
+    await withTenant(this.db, agencyId, async (tx) => {
+      await tx
         .update(sessions)
         .set({ revokedAt: new Date() })
-        .where(and(eq(sessions.id, sessionId), isNull(sessions.revokedAt))),
-    );
+        .where(and(eq(sessions.id, sessionId), isNull(sessions.revokedAt)));
+      if (!actor) return;
+      await recordAudit(tx, agencyId, actor, {
+        action: "auth.signed_out",
+        targetType: "session",
+        targetId: sessionId,
+      });
+    });
   }
 
-  /** Ends every session of a person, optionally keeping the one making the change. */
-  async revokeAllForUser(agencyId: string, userId: string, keepSessionId?: string): Promise<void> {
-    await withTenant(this.db, agencyId, (tx) =>
-      tx
+  /** Sets a new password and ends every other session of that person, in one transaction. */
+  async changePassword(
+    agencyId: string,
+    change: { userId: string; passwordHash: string; keepSessionId: string },
+    actor: Actor,
+  ): Promise<void> {
+    await withTenant(this.db, agencyId, async (tx) => {
+      await tx
+        .update(users)
+        .set({ passwordHash: change.passwordHash, passwordChangedAt: new Date() })
+        .where(eq(users.id, change.userId));
+      await tx
         .update(sessions)
         .set({ revokedAt: new Date() })
         .where(
           and(
-            eq(sessions.userId, userId),
+            eq(sessions.userId, change.userId),
             isNull(sessions.revokedAt),
-            keepSessionId ? ne(sessions.id, keepSessionId) : undefined,
+            ne(sessions.id, change.keepSessionId),
           ),
-        ),
-    );
-  }
-
-  async setPassword(agencyId: string, userId: string, passwordHash: string): Promise<void> {
-    await withTenant(this.db, agencyId, (tx) =>
-      tx
-        .update(users)
-        .set({ passwordHash, passwordChangedAt: new Date() })
-        .where(eq(users.id, userId)),
-    );
+        );
+      await recordAudit(tx, agencyId, actor, {
+        action: "auth.password_changed",
+        targetType: "user",
+        targetId: change.userId,
+      });
+    });
   }
 }

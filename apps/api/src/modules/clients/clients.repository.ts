@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { asc, clientAccounts, eq, withTenant, type Db } from "@cpsdesk/db";
+import { asc, clientAccounts, eq, recordAudit, withTenant, type Actor, type Db } from "@cpsdesk/db";
 import { DB } from "../../core/database/database.module";
 
 export type ClientAccountRow = typeof clientAccounts.$inferSelect;
@@ -22,10 +22,16 @@ export class ClientsRepository {
     return rows[0] ?? null;
   }
 
-  async create(agencyId: string, name: string): Promise<ClientAccountRow> {
-    const [row] = await withTenant(this.db, agencyId, (tx) =>
-      tx.insert(clientAccounts).values({ agencyId, name }).returning(),
-    );
-    return row!;
+  async create(agencyId: string, name: string, actor: Actor): Promise<ClientAccountRow> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [row] = await tx.insert(clientAccounts).values({ agencyId, name }).returning();
+      await recordAudit(tx, agencyId, actor, {
+        action: "client.created",
+        targetType: "client_account",
+        targetId: row!.id,
+        after: { name: row!.name },
+      });
+      return row!;
+    });
   }
 }

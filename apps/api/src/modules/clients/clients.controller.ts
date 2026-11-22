@@ -1,12 +1,13 @@
 import { Body, Controller, Get, Param, Post } from "@nestjs/common";
-import type { AgencyRow } from "@cpsdesk/db";
+import type { Actor, AgencyRow } from "@cpsdesk/db";
+import { CurrentActor } from "../../core/audit/current-actor";
 import {
   createClientAccountSchema,
   type ClientAccount,
   type CreateClientAccount,
 } from "@cpsdesk/contracts";
 import { RequirePermission } from "../../core/permissions/permission.guard";
-import { ZodBody } from "../../core/http/zod-body.pipe";
+import { ZodPipe } from "../../core/http/zod.pipe";
 import { CurrentAgency } from "../../core/tenancy/tenant.guard";
 import { ClientsService } from "./clients.service";
 
@@ -30,8 +31,9 @@ export class ClientsController {
   @RequirePermission("clients.edit")
   create(
     @CurrentAgency() agency: AgencyRow,
-    @Body(new ZodBody(createClientAccountSchema)) input: CreateClientAccount,
+    @Body(new ZodPipe(createClientAccountSchema)) input: CreateClientAccount,
+    @CurrentActor() actor: Actor,
   ): Promise<ClientAccount> {
-    return this.clients.create(agency.id, input);
+    return this.clients.create(agency.id, input, actor);
   }
 }

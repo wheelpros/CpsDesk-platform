@@ -5,6 +5,7 @@ import { Logger } from "nestjs-pino";
 import { AppModule } from "./app.module";
 import type { AppConfig } from "./config";
 import { registerSecurity } from "./core/http/security";
+import { assignRequestId } from "./core/logging/request-id";
 
 const BODY_LIMIT_BYTES = 1_000_000;
 
@@ -13,6 +14,7 @@ export async function createApp(config: AppConfig): Promise<NestFastifyApplicati
   const adapter = new FastifyAdapter({
     trustProxy: config.TRUST_PROXY,
     bodyLimit: BODY_LIMIT_BYTES,
+    genReqId: assignRequestId,
   });
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule.forConfig(config),

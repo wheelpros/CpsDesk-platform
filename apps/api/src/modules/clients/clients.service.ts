@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
+import type { Actor } from "@cpsdesk/db";
 import type { ClientAccount, CreateClientAccount } from "@cpsdesk/contracts";
 import { ClientsRepository, type ClientAccountRow } from "./clients.repository";
 
@@ -18,8 +19,8 @@ export class ClientsService {
     return toContract(row);
   }
 
-  async create(agencyId: string, input: CreateClientAccount): Promise<ClientAccount> {
-    return toContract(await this.clients.create(agencyId, input.name));
+  async create(agencyId: string, input: CreateClientAccount, actor: Actor): Promise<ClientAccount> {
+    return toContract(await this.clients.create(agencyId, input.name, actor));
   }
 }
 

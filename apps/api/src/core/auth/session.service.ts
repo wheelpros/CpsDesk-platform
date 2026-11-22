@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import { Injectable } from "@nestjs/common";
+import type { Actor } from "@cpsdesk/db";
 import { SessionsRepository, type SessionRow, type UserRow } from "./sessions.repository";
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -17,11 +18,6 @@ export interface ActiveSession {
   user: UserRow;
 }
 
-export interface ClientInfo {
-  userAgent: string | null;
-  ipAddress: string | null;
-}
-
 const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 
 @Injectable()
@@ -32,16 +28,16 @@ export class SessionService {
   async start(
     agencyId: string,
     userId: string,
-    client: ClientInfo,
+    userAgent: string | null,
+    actor: Actor,
   ): Promise<{ token: string; expiresAt: Date }> {
     const token = randomBytes(TOKEN_BYTES).toString("base64url");
     const expiresAt = new Date(Date.now() + ABSOLUTE_TIMEOUT_MS);
-    await this.sessions.create(agencyId, {
-      userId,
-      tokenHash: hashToken(token),
-      expiresAt,
-      ...client,
-    });
+    await this.sessions.create(
+      agencyId,
+      { userId, tokenHash: hashToken(token), expiresAt, userAgent },
+      actor,
+    );
     return { token, expiresAt };
   }
 
@@ -61,12 +57,8 @@ export class SessionService {
     return found;
   }
 
-  end(agencyId: string, sessionId: string): Promise<void> {
-    return this.sessions.revoke(agencyId, sessionId);
-  }
-
-  endAllFor(agencyId: string, userId: string, keepSessionId?: string): Promise<void> {
-    return this.sessions.revokeAllForUser(agencyId, userId, keepSessionId);
+  end(agencyId: string, sessionId: string, actor: Actor): Promise<void> {
+    return this.sessions.revoke(agencyId, sessionId, actor);
   }
 }
 

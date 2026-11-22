@@ -11,7 +11,8 @@ import {
   UnauthorizedException,
 } from "@nestjs/common";
 import { RouteConfig } from "@nestjs/platform-fastify";
-import type { AgencyRow } from "@cpsdesk/db";
+import type { Actor, AgencyRow } from "@cpsdesk/db";
+import { CurrentActor } from "../audit/current-actor";
 import {
   changePasswordSchema,
   signInSchema,
@@ -22,7 +23,7 @@ import {
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { APP_CONFIG, type AppConfig } from "../../config";
 import type { ApiRequest } from "../http/api-request";
-import { ZodBody } from "../http/zod-body.pipe";
+import { ZodPipe } from "../http/zod.pipe";
 import { CurrentAgency } from "../tenancy/tenant.guard";
 import { CurrentSession, Public } from "./auth.guard";
 import { AuthService } from "./auth.service";
@@ -50,14 +51,13 @@ export class AuthController {
   @RouteConfig(SIGN_IN_RATE_LIMIT)
   async signIn(
     @CurrentAgency() agency: AgencyRow,
-    @Body(new ZodBody(signInSchema)) input: SignIn,
+    @Body(new ZodPipe(signInSchema)) input: SignIn,
     @Req() request: ApiRequest,
     @Res({ passthrough: true }) reply: FastifyReply,
+    @CurrentActor() actor: Actor,
   ): Promise<CurrentUser> {
-    const { user, token, expiresAt } = await this.auth.signIn(agency.id, input, {
-      userAgent: request.headers["user-agent"]?.slice(0, 500) ?? null,
-      ipAddress: request.ip,
-    });
+    const userAgent = request.headers["user-agent"]?.slice(0, 500) ?? null;
+    const { user, token, expiresAt } = await this.auth.signIn(agency.id, input, userAgent, actor);
     reply.setCookie(
       sessionCookieName(this.config),
       token,
@@ -72,9 +72,11 @@ export class AuthController {
   async signOut(
     @Req() request: ApiRequest,
     @Res({ passthrough: true }) reply: FastifyReply,
+    @CurrentActor() actor: Actor,
   ): Promise<void> {
-    if (request.agency && request.auth)
-      await this.auth.signOut(request.agency.id, request.auth.session.id);
+    if (request.agency && request.auth) {
+      await this.auth.signOut(request.agency.id, request.auth.session.id, actor);
+    }
     reply.clearCookie(sessionCookieName(this.config), sessionCookieOptions(this.config));
   }
 
@@ -91,8 +93,9 @@ export class AuthController {
   changePassword(
     @CurrentAgency() agency: AgencyRow,
     @CurrentSession() auth: ActiveSession,
-    @Body(new ZodBody(changePasswordSchema)) input: ChangePassword,
+    @Body(new ZodPipe(changePasswordSchema)) input: ChangePassword,
+    @CurrentActor() actor: Actor,
   ): Promise<void> {
-    return this.auth.changePassword(agency.id, auth, input);
+    return this.auth.changePassword(agency.id, auth, input, actor);
   }
 }

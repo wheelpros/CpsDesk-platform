@@ -67,3 +67,40 @@ export async function runMigrations(connectionString: string, migrationsFolder: 
     await pool.end();
   }
 }
+
+export type AuditVia = "browser" | "ai" | "system";
+
+/** Who is acting, carried from the request into every audited write. */
+export interface Actor {
+  userId: string | null;
+  via: AuditVia;
+  ipAddress: string | null;
+  requestId: string | null;
+}
+
+export interface AuditEntry {
+  action: string;
+  targetType?: string;
+  targetId?: string;
+  before?: unknown;
+  after?: unknown;
+}
+
+/**
+ * Records an audit event inside the caller's transaction, so the change and
+ * its record commit or roll back together.
+ */
+export async function recordAudit(tx: TenantTx, agencyId: string, actor: Actor, entry: AuditEntry) {
+  await tx.insert(schema.auditEvents).values({
+    agencyId,
+    actorUserId: actor.userId,
+    via: actor.via,
+    ipAddress: actor.ipAddress,
+    requestId: actor.requestId,
+    action: entry.action,
+    targetType: entry.targetType ?? null,
+    targetId: entry.targetId ?? null,
+    before: entry.before ?? null,
+    after: entry.after ?? null,
+  });
+}

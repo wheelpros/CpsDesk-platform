@@ -1,8 +1,8 @@
 import { BadRequestException, type PipeTransform } from "@nestjs/common";
 import type { z } from "zod";
 
-/** Validates a request body against a contract schema: @Body(new ZodBody(schema)). */
-export class ZodBody<T extends z.ZodType> implements PipeTransform<unknown, z.infer<T>> {
+/** Validates a body or query against a contract schema: @Body(new ZodPipe(schema)). */
+export class ZodPipe<T extends z.ZodType> implements PipeTransform<unknown, z.infer<T>> {
   constructor(private readonly schema: T) {}
 
   transform(value: unknown): z.infer<T> {

@@ -2,7 +2,8 @@ import { Injectable, UnauthorizedException } from "@nestjs/common";
 import type { ChangePassword, CurrentUser, SignIn } from "@cpsdesk/contracts";
 import { PermissionService } from "../permissions/permission.service";
 import { hashPassword, verifyPassword } from "./password";
-import { SessionService, type ActiveSession, type ClientInfo } from "./session.service";
+import type { Actor } from "@cpsdesk/db";
+import { SessionService, type ActiveSession } from "./session.service";
 import { SessionsRepository, type UserRow } from "./sessions.repository";
 
 // One message for every failure, so sign-in never reveals which emails exist.
@@ -16,18 +17,18 @@ export class AuthService {
     private readonly permissions: PermissionService,
   ) {}
 
-  async signIn(agencyId: string, input: SignIn, client: ClientInfo) {
+  async signIn(agencyId: string, input: SignIn, userAgent: string | null, actor: Actor) {
     const user = await this.accounts.findUserByEmail(agencyId, input.email);
     const isMatch = await verifyPassword(user?.passwordHash ?? null, input.password);
     if (!user || !isMatch || user.status !== "active") {
       throw new UnauthorizedException(WRONG_CREDENTIALS);
     }
-    const { token, expiresAt } = await this.sessions.start(agencyId, user.id, client);
+    const { token, expiresAt } = await this.sessions.start(agencyId, user.id, userAgent, actor);
     return { user: await this.toCurrentUser(agencyId, user), token, expiresAt };
   }
 
-  signOut(agencyId: string, sessionId: string): Promise<void> {
-    return this.sessions.end(agencyId, sessionId);
+  signOut(agencyId: string, sessionId: string, actor: Actor): Promise<void> {
+    return this.sessions.end(agencyId, sessionId, actor);
   }
 
   /** A new password ends every other session, so a stolen one stops working. */
@@ -35,12 +36,17 @@ export class AuthService {
     agencyId: string,
     auth: ActiveSession,
     input: ChangePassword,
+    actor: Actor,
   ): Promise<void> {
     if (!(await verifyPassword(auth.user.passwordHash, input.currentPassword))) {
       throw new UnauthorizedException("Your current password is not correct");
     }
-    await this.accounts.setPassword(agencyId, auth.user.id, await hashPassword(input.newPassword));
-    await this.sessions.endAllFor(agencyId, auth.user.id, auth.session.id);
+    const passwordHash = await hashPassword(input.newPassword);
+    await this.accounts.changePassword(
+      agencyId,
+      { userId: auth.user.id, passwordHash, keepSessionId: auth.session.id },
+      actor,
+    );
   }
 
   async toCurrentUser(agencyId: string, user: UserRow): Promise<CurrentUser> {
