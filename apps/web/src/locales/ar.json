@@ -106,14 +106,18 @@
     "register": "إنشاء حساب",
     "accountOptions": "تسجيل الدخول أو إنشاء حساب",
     "signUpTitle": "طلب حساب",
-    "signUpLede": "لعملاء هذه الوكالة. يعمل حسابك بعد موافقة الفريق عليه.",
     "fullName": "الاسم الكامل",
     "workEmail": "بريد العمل",
     "companyName": "اسم الشركة",
     "companyRequired": "أدخل اسم شركتك، فبه سيعرفك الفريق.",
-    "signUpAction": "إرسال الطلب",
+    "signUpAction": "إنشاء حساب",
     "sendingRequest": "جارٍ الإرسال…",
     "requestSentTitle": "تم إرسال الطلب",
-    "requestSent": "شكرًا يا {{name}}. ستراجع {{agency}} طلبك وتراسلك عندما يصبح حسابك جاهزًا."
+    "requestSent": "شكرًا يا {{name}}. ستراجع {{agency}} طلبك وتراسلك عندما يصبح حسابك جاهزًا.",
+    "logIn": "تسجيل الدخول",
+    "emailAddress": "البريد الإلكتروني",
+    "newToPlatform": "جديد على المنصة؟",
+    "signUpLink": "إنشاء حساب",
+    "haveAccount": "لديك حساب بالفعل؟"
   }
 }

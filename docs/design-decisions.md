@@ -20,16 +20,18 @@ The new app keeps the original portal's look. Its colours, type and component si
 | Radii                   | 12px control, 10px nav item, 16px panel, 24px card | inputs and buttons, sidebar links, `.box`, sign-in card |
 | Card shadow             | `0 14px 35px rgb(0 0 0 / .08)`                     | sign-in card                                            |
 | Sign-in controls        | 54px fields, 56px button, 420px card               | admin login, forgot, reset and join pages               |
+| Log In / Register page  | `#f6f6f6` page, `#eef0f3` / `#5f6875` tabs, 560px  | `login.html`                                            |
 
 ## Inconsistencies cleaned up
 
 - **Two sign-in pages.** The original had one for clients (`login.html`) and one for staff (`admin-login.html`). The new app has one users table, so there is one sign-in page for everyone.
-- **Two sign-in styles.** `login.html` put the form straight on the page (560px wide, 8px and 10px radii, icons inside the fields, a shadow under the button, `#f6f6f6` background). The other five signed-out pages share a white 420px card with 12px radii on `#f6f7fb`. The card is used everywhere.
+- **Two sign-in styles.** `login.html` puts the form straight on the page (560px wide, 8px field and 10px button radii, icons inside the fields, a shadow under the button, `#f6f6f6` background). The forgot, reset and join pages share a white 420px card with 12px radii on `#f6f7fb`. Both are kept as they were: Log In and Register use the plain page (`PlainAuthLayout`), the other signed-out pages use the card (`AuthLayout`).
+- **Log In page text.** The "New to the platform? Sign Up" link went to the staff login page; it now opens the Register tab. The switch prompt and copyright line used `#8b95a1` and `#98a1ad` (2.8:1 and 2.4:1 on `#f6f6f6`); they use `ink-muted` (4.6:1). The field icons keep `#98a1ad` because they are decoration. The emoji icons (✉, 🔒) are drawn as line icons, so they look the same on every system.
 - **Page background.** `#f6f7fb` on signed-out pages and `#f6f7f9` on app pages; `#f6f7fb` is kept for both (the difference isn't visible).
 - **Heading size.** Admin login used the browser default (32px); forgot, reset and join used 24px. 24px is kept.
 - **Footer text colour.** The copyright line used `#98a1ad`, which is 2.6:1 on white and fails WCAG AA. It now uses `ink-muted` (5:1). Size, weight and capitals are unchanged.
 - **Password hint colour.** `#98a2b3` (2.5:1) became `ink-muted` for the same reason.
-- **Sign in / Register tabs.** Grey labels on the `#eef0f3` track measured 4.5:1 or just under. The track now uses the page background with a hairline border, which keeps the look and passes.
+- **Log In / Register tabs.** Kept exactly: `#5f6875` on the `#eef0f3` track is 4.9:1 and passes.
 - **Register tab.** The original asked people to tick "I agree to the Terms and Privacy Policy", but both links went nowhere. The tick box is left out until an agency can set those pages. A second request for an address that already has an account, or an open request, no longer says "Email already exists": the answer is the same as for a new address.
 - **Status messages.** Some pages showed "Please wait..." in the status line as well as on the button. Only the button changes now, so the status line holds results only.
 

@@ -8,7 +8,7 @@ test("a signed-out visitor is sent to sign in, then back to the page they asked 
   await expect(page).toHaveURL(/\/sign-in\?redirect=%2Fclients/);
   await page.getByLabel("Email").fill(directorOf("acme"));
   await page.getByLabel("Password", { exact: true }).fill(DEMO_PASSWORD);
-  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.getByRole("button", { name: "Log In" }).click();
   await expect(page.getByRole("heading", { name: "Clients" })).toBeVisible();
 });
 
@@ -20,7 +20,7 @@ test("the sign-in page is in the agency's language", async ({ page }) => {
 
 test("submitting an empty form explains each field instead of doing nothing", async ({ page }) => {
   await page.goto(agencyUrl("acme", "/sign-in"));
-  const submit = page.getByRole("button", { name: "Sign in" });
+  const submit = page.getByRole("button", { name: "Log In" });
   await expect(submit).toBeEnabled();
   await submit.click();
   await expect(page.getByText("Enter your email address.")).toBeVisible();
@@ -46,7 +46,7 @@ test("a wrong password says what to check, without revealing whether the email e
   await page.goto(agencyUrl("acme", "/sign-in"));
   await page.getByLabel("Email").fill(directorOf("acme"));
   await page.getByLabel("Password", { exact: true }).fill("not-the-password");
-  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.getByRole("button", { name: "Log In" }).click();
   await expect(page.getByRole("alert")).toContainText("don’t match an account here");
 });
 
@@ -67,7 +67,7 @@ async function signInAs(page: import("@playwright/test").Page, email: string) {
   await page.goto(agencyUrl("acme", "/sign-in"));
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(DEMO_PASSWORD);
-  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.getByRole("button", { name: "Log In" }).click();
   await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
 }
 
@@ -105,7 +105,7 @@ test("buttons, tabs and the password toggle show the pointing hand", async ({ pa
   await page.goto(agencyUrl("acme", "/sign-in"));
   const cursorOf = (locator: import("@playwright/test").Locator) =>
     locator.evaluate((element) => getComputedStyle(element).cursor);
-  expect(await cursorOf(page.getByRole("button", { name: "Sign in" }))).toBe("pointer");
+  expect(await cursorOf(page.getByRole("button", { name: "Log In" }))).toBe("pointer");
   expect(await cursorOf(page.getByRole("button", { name: "Show password" }))).toBe("pointer");
   expect(await cursorOf(page.getByRole("button", { name: "العربية" }))).toBe("pointer");
   expect(await cursorOf(page.getByRole("link", { name: "Register" }))).toBe("pointer");

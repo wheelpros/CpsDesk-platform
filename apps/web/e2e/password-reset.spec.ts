@@ -20,7 +20,7 @@ const TEXT = {
     reset: "Reset password",
     changed: "Your password has been changed",
     password: "Password",
-    signIn: "Sign in",
+    signIn: "Log In",
     home: "Overview",
   },
   beta: {

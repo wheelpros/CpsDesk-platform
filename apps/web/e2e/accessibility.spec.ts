@@ -30,7 +30,7 @@ for (const { subdomain, path, heading } of SIGNED_OUT) {
 
 const SIGN_IN = [
   { subdomain: "beta", heading: "تسجيل الدخول" },
-  { subdomain: "acme", heading: "Sign in" },
+  { subdomain: "acme", heading: "Log In" },
 ];
 
 async function expectNoViolations(page: Page) {

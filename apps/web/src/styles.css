@@ -17,6 +17,11 @@
   --line: #eaecf0;
   --field: #f1f3f6;
   --field-line: #dfe3ea;
+  /* The Log In / Register page: a plain page with no card, and its own tab track. */
+  --canvas-plain: #f6f6f6;
+  --tab-track: #eef0f3;
+  --tab-ink: #5f6875;
+  --ink-faint: #98a1ad;
   --brand: var(--agency-brand, #1b1e3a);
   --brand-hover: var(--agency-brand-hover, #262b52);
   --brand-ink: var(--agency-brand-ink, #ffffff);
@@ -38,6 +43,10 @@
     --line: #2a2f3c;
     --field: #1d212c;
     --field-line: #343a48;
+    --canvas-plain: #0f1117;
+    --tab-track: #1d212c;
+    --tab-ink: #a0a8b8;
+    --ink-faint: #7d8596;
     --brand: var(--agency-brand-dark, #767dbf);
     --brand-hover: var(--agency-brand-hover-dark, #8e94ca);
     --brand-ink: var(--agency-brand-ink-dark, #0f1117);
@@ -59,6 +68,10 @@
   --color-line: var(--line);
   --color-field: var(--field);
   --color-field-line: var(--field-line);
+  --color-canvas-plain: var(--canvas-plain);
+  --color-tab-track: var(--tab-track);
+  --color-tab-ink: var(--tab-ink);
+  --color-ink-faint: var(--ink-faint);
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
   --color-brand-ink: var(--brand-ink);
@@ -72,6 +85,8 @@
   --radius-panel: 1rem;
   --radius-card: 1.5rem;
   --shadow-card: 0 14px 35px rgb(0 0 0 / 0.08);
+  --shadow-tab: 0 1px 4px rgb(0 0 0 / 0.08);
+  --shadow-button: 0 12px 20px color-mix(in srgb, var(--brand) 18%, transparent);
   --shadow-dialog: 0 20px 60px rgb(0 0 0 / 0.18);
 }
 

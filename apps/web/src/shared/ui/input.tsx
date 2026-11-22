@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
+import type { LucideIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "@/shared/lib/cn";
 
@@ -15,8 +16,24 @@ const inputVariants = cva(
   },
 );
 
-type InputProps = Omit<ComponentProps<"input">, "size"> & VariantProps<typeof inputVariants>;
+type InputProps = Omit<ComponentProps<"input">, "size"> &
+  VariantProps<typeof inputVariants> & {
+    /** A decorative icon at the field's start, as on the original Log In page. */
+    icon?: LucideIcon;
+  };
 
-export function Input({ className, size, ...props }: InputProps) {
-  return <input className={cn(inputVariants({ size }), className)} {...props} />;
+export function Input({ className, size, icon: Icon, ...props }: InputProps) {
+  const input = (
+    <input className={cn(inputVariants({ size }), Icon && "ps-11.25", className)} {...props} />
+  );
+  if (!Icon) return input;
+  return (
+    <div className="relative">
+      <Icon
+        aria-hidden
+        className="pointer-events-none absolute start-3.75 top-1/2 size-4.5 -translate-y-1/2 text-ink-faint"
+      />
+      {input}
+    </div>
+  );
 }

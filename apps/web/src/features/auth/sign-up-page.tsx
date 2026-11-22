@@ -1,5 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
+import { ArrowRight, Building2, Lock, Mail, User } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -10,9 +12,9 @@ import { Button } from "@/shared/ui/button";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { PasswordInput } from "@/shared/ui/password-input";
-import { BackToSignIn } from "./auth-links";
-import { AuthLayout, FormStatus } from "./auth-layout";
-import { AuthTabs } from "./auth-tabs";
+import { FormStatus, PlainAuthLayout, switchLinkClass } from "./auth-layout";
+import { cn } from "@/shared/lib/cn";
+import { plainField, plainForm, plainSubmit } from "./plain-form";
 import { emailField, PASSWORD_MIN_LENGTH } from "./fields";
 
 const signUpForm = z.object({
@@ -43,14 +45,23 @@ export function SignUpPage() {
     send.mutate({ ...values, locale: i18n.language as Locale }),
   );
 
+  const switchPrompt = (
+    <>
+      {t("auth.haveAccount")}{" "}
+      <Link to="/sign-in" className={switchLinkClass}>
+        {t("auth.logIn")}
+      </Link>
+    </>
+  );
+
   if (send.isSuccess)
     return (
-      <AuthLayout
-        tabs={<AuthTabs />}
-        title={t("auth.requestSentTitle")}
-        lede={t("auth.requestSent", { name: send.variables.name, agency: agencyName })}
-        footer={<BackToSignIn />}
-      />
+      <PlainAuthLayout switchPrompt={switchPrompt}>
+        <h1 className="text-2xl font-bold">{t("auth.requestSentTitle")}</h1>
+        <p className="mt-2 text-sm leading-normal text-ink-muted">
+          {t("auth.requestSent", { name: send.variables.name, agency: agencyName })}
+        </p>
+      </PlainAuthLayout>
     );
 
   const field = (name: keyof SignUpForm) => ({
@@ -60,13 +71,19 @@ export function SignUpPage() {
     errors[name] && t(errors[name].message!, { count: PASSWORD_MIN_LENGTH });
 
   return (
-    <AuthLayout tabs={<AuthTabs />} title={t("auth.signUpTitle")} lede={t("auth.signUpLede")}>
-      <form onSubmit={submit} noValidate className="space-y-4.5">
+    <PlainAuthLayout
+      title={t("auth.signUpTitle")}
+      switchPrompt={switchPrompt}
+      status={send.isError && <FormStatus kind="error">{t(failureKey(send.error))}</FormStatus>}
+    >
+      <form onSubmit={submit} noValidate className={cn(plainForm, "[&_label]:tracking-[0.4px]")}>
         <FormField label={t("auth.fullName")} error={errorOf("name")}>
           {({ id, describedBy, isInvalid }) => (
             <Input
               id={id}
               size="lg"
+              icon={User}
+              className={plainField}
               autoComplete="name"
               dir="auto"
               required
@@ -81,10 +98,11 @@ export function SignUpPage() {
             <Input
               id={id}
               size="lg"
+              icon={Mail}
+              className={plainField}
               type="email"
               autoComplete="email"
               inputMode="email"
-              placeholder={t("auth.emailPlaceholder")}
               dir="ltr"
               required
               aria-describedby={describedBy}
@@ -98,6 +116,8 @@ export function SignUpPage() {
             <Input
               id={id}
               size="lg"
+              icon={Building2}
+              className={plainField}
               autoComplete="organization"
               dir="auto"
               required
@@ -116,6 +136,8 @@ export function SignUpPage() {
             <PasswordInput
               id={id}
               size="lg"
+              icon={Lock}
+              className={plainField}
               autoComplete="new-password"
               required
               aria-describedby={describedBy}
@@ -124,12 +146,18 @@ export function SignUpPage() {
             />
           )}
         </FormField>
-        <Button type="submit" size="lg" className="w-full" aria-busy={send.isPending}>
-          {send.isPending ? t("auth.sendingRequest") : t("auth.signUpAction")}
+        <Button type="submit" size="lg" className={plainSubmit} aria-busy={send.isPending}>
+          {send.isPending ? (
+            t("auth.sendingRequest")
+          ) : (
+            <>
+              {t("auth.signUpAction")}
+              <ArrowRight aria-hidden className="size-4 rtl:rotate-180" />
+            </>
+          )}
         </Button>
-        {send.isError && <FormStatus kind="error">{t(failureKey(send.error))}</FormStatus>}
       </form>
-    </AuthLayout>
+    </PlainAuthLayout>
   );
 }
 

@@ -3,7 +3,7 @@ import { agencyUrl } from "./support";
 
 const buttonColour = (page: import("@playwright/test").Page) =>
   page
-    .getByRole("button", { name: /Sign in|تسجيل الدخول/ })
+    .getByRole("button", { name: /Log In|تسجيل الدخول/ })
     .evaluate((button) => getComputedStyle(button).backgroundColor);
 
 test("each agency signs in under its own logo and colour", async ({ page }) => {

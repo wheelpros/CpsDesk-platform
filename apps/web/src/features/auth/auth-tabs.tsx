@@ -2,7 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
 const tabClass =
-  "flex-1 rounded-nav px-2.5 py-3 text-center text-sm font-bold text-ink-muted hover:text-ink";
+  "flex-1 rounded-nav px-2.5 py-3.25 text-center text-[13px] leading-[1.15] font-bold text-tab-ink hover:text-ink";
+const activeTab = {
+  className: "bg-surface !text-brand shadow-tab",
+  "aria-current": "page",
+} as const;
 
 /** The original portal's Log In / Register switch: two links, the current one raised. */
 export function AuthTabs() {
@@ -10,20 +14,12 @@ export function AuthTabs() {
   return (
     <nav
       aria-label={t("auth.accountOptions")}
-      className="mb-6 flex rounded-control border border-line bg-canvas p-1"
+      className="mb-8 flex rounded-control bg-tab-track p-1"
     >
-      <Link
-        to="/sign-in"
-        className={tabClass}
-        activeProps={{ className: "bg-surface !text-ink shadow-sm", "aria-current": "page" }}
-      >
-        {t("auth.signIn")}
+      <Link to="/sign-in" className={tabClass} activeProps={activeTab}>
+        {t("auth.logIn")}
       </Link>
-      <Link
-        to="/sign-up"
-        className={tabClass}
-        activeProps={{ className: "bg-surface !text-ink shadow-sm", "aria-current": "page" }}
-      >
+      <Link to="/sign-up" className={tabClass} activeProps={activeTab}>
         {t("auth.register")}
       </Link>
     </nav>

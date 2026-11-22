@@ -94,14 +94,18 @@
     "register": "Register",
     "accountOptions": "Sign in or register",
     "signUpTitle": "Request an account",
-    "signUpLede": "For clients of this agency. Your account works once the team approves it.",
-    "fullName": "Full name",
-    "workEmail": "Work email",
-    "companyName": "Company name",
+    "fullName": "Full Name",
+    "workEmail": "Work Email",
+    "companyName": "Company Name",
     "companyRequired": "Enter your company’s name. It’s how the team will know you.",
-    "signUpAction": "Send request",
+    "signUpAction": "Register",
     "sendingRequest": "Sending…",
     "requestSentTitle": "Request sent",
-    "requestSent": "Thanks, {{name}}. {{agency}} will review your request and email you when your account is ready."
+    "requestSent": "Thanks, {{name}}. {{agency}} will review your request and email you when your account is ready.",
+    "logIn": "Log In",
+    "emailAddress": "Email Address",
+    "newToPlatform": "New to the platform?",
+    "signUpLink": "Sign Up",
+    "haveAccount": "Already have an account?"
   }
 }
