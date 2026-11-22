@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { agencyUrl } from "./support";
 
 test("a client asks for an account from the Register tab and is told what happens next", async ({

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { agencyUrl, DEMO_PASSWORD, directorOf } from "./support";
 
 test("a signed-out visitor is sent to sign in, then back to the page they asked for", async ({

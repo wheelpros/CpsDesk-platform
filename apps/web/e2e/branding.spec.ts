@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { agencyUrl } from "./support";
 
 const buttonColour = (page: import("@playwright/test").Page) =>
@@ -24,12 +24,33 @@ test.describe("in dark mode", () => {
   test("the agency colour is lightened to stay readable, and the dark logo is used", async ({
     page,
   }) => {
-    await page.goto(agencyUrl("acme", "/sign-in"));
+    await page.goto(agencyUrl("acme", "/forgot-password"));
     const logo = page.getByRole("img", { name: "Acme Agency" });
     await expect(logo).toBeVisible();
     expect(await logo.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain(
       "variant=dark",
     );
-    expect(await buttonColour(page)).not.toBe("rgb(27, 30, 58)");
+    const send = page.getByRole("button", { name: "Send reset link" });
+    expect(await send.evaluate((button) => getComputedStyle(button).backgroundColor)).not.toBe(
+      "rgb(27, 30, 58)",
+    );
+  });
+
+  test("Log In and Register stay light, as on the original portal", async ({ page }) => {
+    for (const path of ["/sign-up", "/sign-in"]) {
+      await page.goto(agencyUrl("acme", path));
+      const logo = page.getByRole("img", { name: "Acme Agency" });
+      await expect(logo).toBeVisible();
+      expect(await logo.evaluate((img: HTMLImageElement) => img.currentSrc)).not.toContain(
+        "variant=dark",
+      );
+      expect(
+        await page.locator("html").evaluate((html) => getComputedStyle(html).colorScheme),
+      ).toBe("light");
+      expect(await page.locator("main").evaluate((m) => getComputedStyle(m).color)).toBe(
+        "rgb(16, 24, 40)",
+      );
+    }
+    expect(await buttonColour(page)).toBe("rgb(27, 30, 58)");
   });
 });

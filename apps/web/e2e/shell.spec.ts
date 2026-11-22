@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./fixtures";
 import { agencyUrl, sessionFile } from "./support";
 
 async function openMenuOnPhone(page: Page) {

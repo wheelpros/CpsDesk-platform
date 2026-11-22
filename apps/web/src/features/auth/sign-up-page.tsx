@@ -56,7 +56,7 @@ export function SignUpPage() {
 
   if (send.isSuccess)
     return (
-      <PlainAuthLayout switchPrompt={switchPrompt}>
+      <PlainAuthLayout introAction={t("auth.register")} formFirst switchPrompt={switchPrompt}>
         <h1 className="text-2xl font-bold">{t("auth.requestSentTitle")}</h1>
         <p className="mt-2 text-sm leading-normal text-ink-muted">
           {t("auth.requestSent", { name: send.variables.name, agency: agencyName })}
@@ -73,6 +73,7 @@ export function SignUpPage() {
   return (
     <PlainAuthLayout
       title={t("auth.signUpTitle")}
+      introAction={t("auth.register")}
       switchPrompt={switchPrompt}
       status={send.isError && <FormStatus kind="error">{t(failureKey(send.error))}</FormStatus>}
     >

@@ -107,5 +107,25 @@
     "newToPlatform": "New to the platform?",
     "signUpLink": "Sign Up",
     "haveAccount": "Already have an account?"
+  },
+  "loginSlides": {
+    "label": "Highlights",
+    "position": "{{index}} of {{count}}",
+    "show": "Show slide {{index}}",
+    "pause": "Pause the slideshow",
+    "play": "Play the slideshow",
+    "back": "Back to the slideshow",
+    "projects": {
+      "title": "Every project in one place",
+      "subtitle": "Follow each phase from the brief to launch."
+    },
+    "messages": {
+      "title": "Talk to your team directly",
+      "subtitle": "Messages, files and approvals in one thread."
+    },
+    "meetings": {
+      "title": "Meetings without the back-and-forth",
+      "subtitle": "Pick a time that suits you and it is booked."
+    }
   }
 }

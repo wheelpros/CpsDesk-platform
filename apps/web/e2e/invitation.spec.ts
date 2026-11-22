@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { agencyUrl, latestEmailTo, linkIn, sessionFile } from "./support";
 
 // Desktop accepts Acme's invitation in English, phone accepts Beta's in Arabic.

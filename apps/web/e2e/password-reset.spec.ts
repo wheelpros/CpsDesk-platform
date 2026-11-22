@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { agencyUrl, latestEmailTo, linkIn } from "./support";
 
 const NEW_PASSWORD = "a-brand-new-passphrase";

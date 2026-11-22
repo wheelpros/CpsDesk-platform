@@ -30,11 +30,17 @@
   --accent: #c9000b;
   --danger: #c9000b;
   --success: #067647;
+  /* The login slideshow: text over the image, and the fade that keeps it readable. */
+  --on-slide: #ffffff;
+  --slide-shade: #0c0e1e;
 }
 
-/* The original portal had no dark theme; this one is derived from the same roles. */
+/*
+ * The original portal had no dark theme; this one is derived from the same roles.
+ * A page that must stay light (Log In / Register) puts .theme-light on <html>.
+ */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(.theme-light) {
     color-scheme: dark;
     --canvas: #0f1117;
     --surface: #171a23;
@@ -72,6 +78,8 @@
   --color-tab-track: var(--tab-track);
   --color-tab-ink: var(--tab-ink);
   --color-ink-faint: var(--ink-faint);
+  --color-on-slide: var(--on-slide);
+  --color-slide-shade: var(--slide-shade);
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
   --color-brand-ink: var(--brand-ink);

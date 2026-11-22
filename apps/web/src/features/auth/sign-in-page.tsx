@@ -52,6 +52,8 @@ export function SignInPage() {
   return (
     <PlainAuthLayout
       title={t("auth.logIn")}
+      introAction={t("auth.logIn")}
+      formFirst={Boolean(failure || notice)}
       switchPrompt={
         <>
           {t("auth.newToPlatform")}{" "}
