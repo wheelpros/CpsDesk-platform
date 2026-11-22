@@ -2,9 +2,13 @@ import { Module } from "@nestjs/common";
 import { ClientsController } from "./clients.controller";
 import { ClientsRepository } from "./clients.repository";
 import { ClientsService } from "./clients.service";
+import { SignUpQueueController } from "./sign-ups/sign-up-queue.controller";
+import { SignUpQueueRepository } from "./sign-ups/sign-up-queue.repository";
+import { SignUpQueueService } from "./sign-ups/sign-up-queue.service";
 
 @Module({
-  controllers: [ClientsController],
-  providers: [ClientsService, ClientsRepository],
+  // The sign-up queue first, so /clients/sign-ups never reads as a client id.
+  controllers: [SignUpQueueController, ClientsController],
+  providers: [ClientsService, ClientsRepository, SignUpQueueService, SignUpQueueRepository],
 })
 export class ClientsModule {}

@@ -50,6 +50,49 @@ export type CreateClientAccount = z.infer<typeof createClientAccountSchema>;
 
 export const listOf = <T extends z.ZodType>(item: T) => z.object({ items: z.array(item) });
 
+/** Lists that page show ten rows at a time, as the original portal did. */
+export const PAGE_SIZE = 10;
+
+/** ?page=&search= on a paged list. */
+export const pageQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).max(100_000).catch(1),
+  search: z.string().trim().max(150).optional(),
+});
+export type PageQuery = z.infer<typeof pageQuerySchema>;
+
+export const pageOf = <T extends z.ZodType>(item: T) =>
+  z.object({
+    items: z.array(item),
+    total: z.number().int().nonnegative(),
+    page: z.number().int().positive(),
+    pageSize: z.number().int().positive(),
+  });
+
+/* Sign-up approval */
+
+/** Someone's request for a client account, waiting on staff. */
+export const signUpRequestSchema = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  email: z.string(),
+  company: z.string(),
+  createdAt: z.iso.datetime(),
+});
+export type SignUpRequest = z.infer<typeof signUpRequestSchema>;
+
+export const signUpRequestPageSchema = pageOf(signUpRequestSchema);
+export type SignUpRequestPage = z.infer<typeof signUpRequestPageSchema>;
+
+export const signUpRequestDetailSchema = signUpRequestSchema.extend({
+  /** An approved client already uses this company name: maybe a duplicate. */
+  companyTaken: z.boolean(),
+});
+export type SignUpRequestDetail = z.infer<typeof signUpRequestDetailSchema>;
+
+/** Approving a request makes it a client; the reply says which. */
+export const approvedSignUpSchema = z.object({ clientId: z.uuid() });
+export type ApprovedSignUp = z.infer<typeof approvedSignUpSchema>;
+
 export const healthSchema = z.object({
   status: z.literal("ok"),
   database: z.enum(["up", "down"]),

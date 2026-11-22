@@ -3,5 +3,22 @@ export * from "./client";
 export { rolesSql } from "./roles";
 export { seedDemo, demoAgencies, demoEmail, inviteeEmail, DEMO_PASSWORD } from "./seed";
 // Query helpers come from here, so the app and the schema share one drizzle-orm.
-export { and, asc, desc, eq, gt, inArray, isNull, lt, ne, or, sql } from "drizzle-orm";
+export {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  exists,
+  gt,
+  ilike,
+  inArray,
+  isNotNull,
+  isNull,
+  lt,
+  ne,
+  notExists,
+  or,
+  sql,
+} from "drizzle-orm";
 export type { Pool } from "pg";

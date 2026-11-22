@@ -132,6 +132,22 @@ describe("sign-up requests across agencies", () => {
   });
 });
 
+describe("the sign-up queue across agencies", () => {
+  it("lists only the host's waiting sign-ups", async () => {
+    const acme = (await call("GET", "/api/clients/sign-ups", host("acme"))).json().items;
+    expect(acme.map((r: { email: string }) => r.email)).not.toContain("huda@oasis-sweets.test");
+  });
+
+  it("can't open, approve or reject another agency's sign-up", async () => {
+    const [betaRequest] = (await call("GET", "/api/clients/sign-ups", host("beta"))).json().items;
+    const url = `/api/clients/sign-ups/${betaRequest.id}`;
+    expect((await call("GET", url, host("acme"))).statusCode).toBe(404);
+    expect((await call("POST", `${url}/approve`, host("acme"))).statusCode).toBe(404);
+    expect((await call("POST", `${url}/reject`, host("acme"))).statusCode).toBe(404);
+    expect((await call("GET", url, host("beta"))).statusCode).toBe(200);
+  });
+});
+
 describe("client accounts across agencies", () => {
   it("lists only the host's agency", async () => {
     const acme = await clientsOf("acme");
