@@ -180,6 +180,38 @@ export const deleteClientSchema = z.object({
 });
 export type DeleteClient = z.infer<typeof deleteClientSchema>;
 
+/* A client's staff team */
+
+export const teamRoleSchema = z.enum(["account_manager", "super_admin", "admin"]);
+export type TeamRoleName = z.infer<typeof teamRoleSchema>;
+
+export const clientStaffMemberSchema = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  role: teamRoleSchema,
+  addedAt: z.iso.datetime(),
+});
+export type ClientStaffMember = z.infer<typeof clientStaffMemberSchema>;
+
+/**
+ * The staff who work on a client, by column. A column the viewer may change
+ * lists who they could add to it.
+ */
+export const clientStaffTeamSchema = z.object({
+  columns: z.array(
+    z.object({
+      role: teamRoleSchema,
+      members: z.array(clientStaffMemberSchema),
+      editable: z.boolean(),
+      candidates: z.array(z.object({ id: z.uuid(), name: z.string() })),
+    }),
+  ),
+});
+export type ClientStaffTeam = z.infer<typeof clientStaffTeamSchema>;
+
+export const addClientStaffSchema = z.object({ userId: z.uuid() });
+export type AddClientStaff = z.infer<typeof addClientStaffSchema>;
+
 /* Sign-up approval */
 
 /** Someone's request for a client account, waiting on staff. */

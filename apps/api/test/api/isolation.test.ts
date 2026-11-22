@@ -174,6 +174,26 @@ describe("client accounts across agencies", () => {
     expect(res.statusCode).toBe(404);
   });
 
+  it("keeps staff teams inside their agency", async () => {
+    const [acmeClient] = await clientsOf("acme");
+    const betaClient = (await clientsOf("beta")).find((c) => c.name === "مطاعم الواحة");
+    const betaTeam = (
+      await call("GET", `/api/clients/${betaClient!.id}/staff`, host("beta"))
+    ).json();
+    const betaManager = betaTeam.columns[0].members[0].id;
+    // Another agency's client, from this host.
+    expect(
+      (await call("GET", `/api/clients/${betaClient!.id}/staff`, host("acme"))).statusCode,
+    ).toBe(404);
+    const steal = `/api/clients/${betaClient!.id}/staff/${betaManager}`;
+    expect((await call("DELETE", steal, host("acme"))).statusCode).toBe(404);
+    // Another agency's person, onto this agency's client.
+    const add = await call("POST", `/api/clients/${acmeClient!.id}/staff`, host("acme"), {
+      userId: betaManager,
+    });
+    expect(add.statusCode).toBe(404);
+  });
+
   it("can't edit, note or delete another agency's client", async () => {
     const [betaClient] = await clientsOf("beta");
     const url = `/api/clients/${betaClient!.id}`;
