@@ -4,10 +4,12 @@ import { RouterProvider } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { api, ApiRequestError, isUnauthorized } from "@/shared/lib/api";
+import { Toaster } from "@/shared/ui/sonner";
 import { AgencyContext } from "./agency-context";
 import { applyBrand } from "./brand";
 import { applyLocale, savedLocale } from "./i18n";
 import { router } from "./router";
+import { useIsDark } from "./theme";
 
 // A 401 anywhere means the session ended (expired, signed out elsewhere, password changed):
 // forgetting the user sends the shell back to the sign-in page.
@@ -59,9 +61,15 @@ function AgencyGate() {
     <AgencyContext.Provider value={agency.data}>
       <DirectionProvider dir={i18n.dir()}>
         <RouterProvider router={router} context={{ queryClient }} />
+        <AppToaster dir={i18n.dir()} />
       </DirectionProvider>
     </AgencyContext.Provider>
   );
+}
+
+function AppToaster({ dir }: { dir: "ltr" | "rtl" }) {
+  const dark = useIsDark();
+  return <Toaster theme={dark ? "dark" : "light"} dir={dir} />;
 }
 
 function CenteredMessage({ children, role }: { children: React.ReactNode; role?: "alert" }) {

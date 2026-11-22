@@ -16,6 +16,9 @@ The new app keeps the original portal's look. Its colours, type and component si
 | `brand-soft`            | `#eeeef7`                                          | role pill and secondary button fill                     |
 | `accent`                | `#c9000b`                                          | the original `--brand` (sign-out, highlights)           |
 | `danger` / `success`    | `#c9000b` / `#067647`                              | form status lines                                       |
+| `*-soft` / `warn`       | `#e8faef`, `#fff3e5` / `#b54708`                   | Approved and Pending pills (`.badge` in clients pages)  |
+| `avatar` / `avatar-ink` | `#dce3ff` / `#3745a4`                              | the initial shown when someone has no photo             |
+| `on-solid`              | `#ffffff` (dark: `#0f1117`)                        | text on solid success and danger buttons                |
 | Font                    | Arial, Segoe UI, Tahoma                            | every page                                              |
 | Radii                   | 12px control, 10px nav item, 16px panel, 24px card | inputs and buttons, sidebar links, `.box`, sign-in card |
 | Card shadow             | `0 14px 35px rgb(0 0 0 / .08)`                     | sign-in card                                            |

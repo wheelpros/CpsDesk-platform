@@ -30,6 +30,15 @@
   --accent: #c9000b;
   --danger: #c9000b;
   --success: #067647;
+  /* Status pills and banners: a soft fill with its own ink, and the ink on a solid button. */
+  --success-soft: #e8faef;
+  --warn: #b54708;
+  --warn-soft: #fff3e5;
+  --danger-soft: #fdecec;
+  --on-solid: #ffffff;
+  /* A person with no photo: their initial on a tint. */
+  --avatar: #dce3ff;
+  --avatar-ink: #3745a4;
   /* The login slideshow: text over the image, and the fade that keeps it readable. */
   --on-slide: #ffffff;
   --slide-shade: #0c0e1e;
@@ -66,6 +75,13 @@
   --accent: #ff6b6b;
   --danger: #ff7a70;
   --success: #4ade80;
+  --success-soft: #123224;
+  --warn: #f5b45c;
+  --warn-soft: #3a2a12;
+  --danger-soft: #3a1717;
+  --on-solid: #0f1117;
+  --avatar: #2b3258;
+  --avatar-ink: #c9d1ff;
   --nav-hover: #1d212c;
   --badge: #ff7a70;
   --badge-ink: #0f1117;
@@ -99,6 +115,13 @@
   --color-accent: var(--accent);
   --color-danger: var(--danger);
   --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-on-solid: var(--on-solid);
+  --color-avatar: var(--avatar);
+  --color-avatar-ink: var(--avatar-ink);
   --color-nav-hover: var(--nav-hover);
   --color-badge: var(--badge);
   --color-badge-ink: var(--badge-ink);
@@ -170,6 +193,14 @@ body {
 }
 .sheet-content[data-state="closed"] {
   animation: slide-from-start 0.22s ease reverse;
+}
+
+/* Dialogs fade in where they stand; Radix keeps a closing one mounted until this ends. */
+.dialog-content[data-state="open"] {
+  animation: fade-in 0.15s ease;
+}
+.dialog-content[data-state="closed"] {
+  animation: fade-in 0.15s ease reverse;
 }
 
 @keyframes fade-in {
