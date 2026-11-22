@@ -2,6 +2,10 @@ import { Module } from "@nestjs/common";
 import { ClientAccountsController } from "./client-accounts.controller";
 import { ClientAccountsRepository } from "./client-accounts.repository";
 import { ClientAccountsService } from "./client-accounts.service";
+import { ClientDetailsService } from "./client-details.service";
+import { ClientInvitesRepository } from "./client-invites.repository";
+import { ClientInvitesService } from "./client-invites.service";
+import { ClientInvitationMailer } from "./invitations/client-invitation.mailer";
 import { ClientDetailsRepository } from "./client-details.repository";
 import { ClientScopeService } from "./client-scope";
 import { ClientStaffController } from "./client-staff.controller";
@@ -26,7 +30,11 @@ import { SignUpQueueService } from "./sign-ups/sign-up-queue.service";
     ClientScopeService,
     ClientsService,
     ClientsRepository,
+    ClientDetailsService,
     ClientDetailsRepository,
+    ClientInvitesService,
+    ClientInvitesRepository,
+    ClientInvitationMailer,
     ClientStaffService,
     ClientStaffRepository,
     ClientAccountsService,
@@ -34,6 +42,5 @@ import { SignUpQueueService } from "./sign-ups/sign-up-queue.service";
     SignUpQueueService,
     SignUpQueueRepository,
   ],
-  exports: [ClientsService],
 })
 export class ClientsModule {}

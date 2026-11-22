@@ -39,6 +39,7 @@ export type Agency = z.infer<typeof agencySchema>;
 export * from "./shared/paging";
 export * from "./shared/contact-fields";
 export * from "./clients";
+export * from "./profile";
 
 export const healthSchema = z.object({
   status: z.literal("ok"),

@@ -233,10 +233,12 @@ describe("client accounts across agencies", () => {
     expect(res.statusCode).toBe(404);
   });
 
-  it("creates in the host's agency even when the body names another", async () => {
+  it("invites into the host's agency even when the body names another", async () => {
     const [betaClient] = await clientsOf("beta");
     const res = await call("POST", "/api/clients", host("acme"), {
-      name: "Desert Rose",
+      company: "Desert Rose",
+      ownerName: "Huda",
+      ownerEmail: "huda@desert-rose.test",
       agencyId: betaClient!.id,
     });
     expect(res.statusCode).toBe(201);
@@ -245,9 +247,55 @@ describe("client accounts across agencies", () => {
   });
 
   it("validates the body with the shared contract", async () => {
-    const res = await call("POST", "/api/clients", host("acme"), { name: "   " });
+    const res = await call("POST", "/api/clients", host("acme"), {
+      company: "   ",
+      ownerName: "X",
+      ownerEmail: "x@x.test",
+    });
     expect(res.statusCode).toBe(400);
     expect(res.json().error.code).toBe("bad_request");
+  });
+});
+
+describe("a client's own profile and team across agencies", () => {
+  it("won't answer one agency's client on another agency's host", async () => {
+    const client = await signIn(testApp.app, "acme", undefined, "client@acme.test");
+    for (const [method, url] of [
+      ["GET", "/api/me/profile"],
+      ["GET", "/api/me/team"],
+      ["POST", "/api/me/team/invites"],
+      ["DELETE", "/api/me/photo"],
+    ] as const) {
+      const res = await testApp.app.inject({
+        method,
+        url,
+        payload: method === "POST" ? { email: "x@beta-side.test" } : undefined,
+        headers: { host: host("beta"), origin: originOf("beta"), cookie: client },
+      });
+      expect(res.statusCode, url).toBe(401);
+    }
+  });
+
+  it("can't revoke or remove another agency's people from a team", async () => {
+    const acmeOwner = await signIn(testApp.app, "acme", undefined, "client@acme.test");
+    const betaProfile = (await call("GET", "/api/clients?search=Falcon", host("beta"))).json();
+    const betaClient = (
+      await call("GET", `/api/clients/${betaProfile.items[0].id}`, host("beta"))
+    ).json();
+    const betaOwner = betaClient.owner.id;
+    for (const url of [`/api/me/team/invites/${betaOwner}`, `/api/me/team/${betaOwner}`]) {
+      const res = await testApp.app.inject({
+        method: "DELETE",
+        url,
+        headers: { host: host("acme"), origin: originOf("acme"), cookie: acmeOwner },
+      });
+      expect(res.statusCode, url).toBe(404);
+    }
+  });
+
+  it("never shows a photo on another agency's host", async () => {
+    const res = await call("GET", `/api/people/${crypto.randomUUID()}/photo`, host("acme"));
+    expect(res.statusCode).toBe(404);
   });
 });
 

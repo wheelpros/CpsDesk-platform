@@ -13,18 +13,18 @@ import {
 } from "@nestjs/common";
 import {
   clientNoteSchema,
-  createClientAccountSchema,
   deleteClientSchema,
+  inviteClientSchema,
+  pageQuerySchema,
   updateClientDetailsSchema,
   type ClientNote,
-  type DeleteClient,
-  type UpdateClientDetails,
-  pageQuerySchema,
-  type ClientAccount,
   type ClientPage,
   type ClientProfile,
-  type CreateClientAccount,
+  type CreatedClient,
+  type DeleteClient,
+  type InviteClient,
   type PageQuery,
+  type UpdateClientDetails,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { CurrentActor } from "../../core/audit/current-actor";
@@ -33,11 +33,17 @@ import type { ActiveSession } from "../../core/auth/session.service";
 import { ZodPipe } from "../../core/http/zod.pipe";
 import { RequirePermission } from "../../core/permissions/permission.guard";
 import { CurrentAgency } from "../../core/tenancy/tenant.guard";
+import { ClientDetailsService } from "./client-details.service";
+import { ClientInvitesService } from "./client-invites.service";
 import { ClientsService } from "./clients.service";
 
 @Controller("clients")
 export class ClientsController {
-  constructor(private readonly clients: ClientsService) {}
+  constructor(
+    private readonly clients: ClientsService,
+    private readonly details: ClientDetailsService,
+    private readonly invites: ClientInvitesService,
+  ) {}
 
   @Get()
   @RequirePermission("clients.details")
@@ -47,6 +53,18 @@ export class ClientsController {
     @Query(new ZodPipe(pageQuerySchema)) query: PageQuery,
   ): Promise<ClientPage> {
     return this.clients.page(agency.id, session.user, query);
+  }
+
+  /** Creates the account and its owner, and emails the owner a link to choose a password. */
+  @Post()
+  @RequirePermission("clients.approve")
+  invite(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Body(new ZodPipe(inviteClientSchema)) input: InviteClient,
+    @CurrentActor() actor: Actor,
+  ): Promise<CreatedClient> {
+    return this.invites.invite(agency, session.user, input, actor);
   }
 
   @Get(":id")
@@ -68,7 +86,7 @@ export class ClientsController {
     @Body(new ZodPipe(updateClientDetailsSchema)) input: UpdateClientDetails,
     @CurrentActor() actor: Actor,
   ): Promise<ClientProfile> {
-    return this.clients.updateDetails(agency.id, session.user, id, input, actor);
+    return this.details.update(agency.id, session.user, id, input, actor);
   }
 
   /** The viewer's own note: nobody else reads it. */
@@ -82,7 +100,7 @@ export class ClientsController {
     @Body(new ZodPipe(clientNoteSchema)) input: ClientNote,
     @CurrentActor() actor: Actor,
   ): Promise<void> {
-    return this.clients.saveNote(agency.id, session.user, id, input.body, actor);
+    return this.details.saveNote(agency.id, session.user, id, input.body, actor);
   }
 
   /** Permanent: the client and everything of theirs, for privacy requests as before. */
@@ -96,16 +114,6 @@ export class ClientsController {
     @Body(new ZodPipe(deleteClientSchema)) input: DeleteClient,
     @CurrentActor() actor: Actor,
   ): Promise<void> {
-    return this.clients.delete(agency.id, session.user, id, input, actor);
-  }
-
-  @Post()
-  @RequirePermission("clients.edit")
-  create(
-    @CurrentAgency() agency: AgencyRow,
-    @Body(new ZodPipe(createClientAccountSchema)) input: CreateClientAccount,
-    @CurrentActor() actor: Actor,
-  ): Promise<ClientAccount> {
-    return this.clients.create(agency.id, input, actor);
+    return this.details.delete(agency.id, session.user, id, input, actor);
   }
 }

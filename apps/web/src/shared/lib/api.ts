@@ -1,13 +1,11 @@
 import {
   agencySchema,
   apiErrorSchema,
-  clientAccountSchema,
+  clientPageSchema,
   currentUserSchema,
   invitationSchema,
-  listOf,
   type Agency,
-  type ClientAccount,
-  type CreateClientAccount,
+  type ClientSummary,
   type CurrentUser,
   type AcceptInvitation,
   type CompletePasswordReset,
@@ -75,8 +73,6 @@ export const api = {
   signUp: (input: SignUp): Promise<null> => request(z.null(), "/sign-up", json(input)),
   agency: (): Promise<Agency> => request(agencySchema, "/agency"),
   shellCounts: (): Promise<ShellCounts> => request(shellCountsSchema, "/shell/counts"),
-  clients: async (): Promise<ClientAccount[]> =>
-    (await request(listOf(clientAccountSchema), "/clients")).items,
-  createClient: (input: CreateClientAccount): Promise<ClientAccount> =>
-    request(clientAccountSchema, "/clients", json(input)),
+  clients: async (): Promise<ClientSummary[]> =>
+    (await request(clientPageSchema, "/clients")).items,
 };

@@ -2,12 +2,9 @@
 import { z } from "zod";
 import { pageOf } from "../shared/paging";
 
-export const clientAccountSchema = z.object({
-  id: z.uuid(),
-  name: z.string(),
-  createdAt: z.iso.datetime(),
-});
-export type ClientAccount = z.infer<typeof clientAccountSchema>;
+/** A client that was just made: where to find it. */
+export const createdClientSchema = z.object({ id: z.uuid() });
+export type CreatedClient = z.infer<typeof createdClientSchema>;
 
 /** A row of the clients list. */
 export const clientSummarySchema = z.object({
@@ -32,6 +29,7 @@ export const clientPersonSchema = z.object({
   name: z.string(),
   email: z.string(),
   isOwner: z.boolean(),
+  photoUrl: z.string().nullable(),
   status: z.enum(["active", "invited", "expired"]),
   joinedAt: z.iso.datetime(),
 });
@@ -50,6 +48,7 @@ export const clientProfileSchema = z.object({
       email: z.string(),
       phone: z.string().nullable(),
       whatsapp: z.string().nullable(),
+      photoUrl: z.string().nullable(),
     })
     .nullable(),
   /** The owner first, then teammates and invitations in the order they joined. */

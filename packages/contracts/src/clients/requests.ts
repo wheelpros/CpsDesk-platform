@@ -1,12 +1,24 @@
 /* What staff send about a client. */
 import { z } from "zod";
-import { optionalText, phoneSchema, websiteSchema, whatsappSchema } from "../shared/contact-fields";
+import {
+  emailSchema,
+  optionalText,
+  phoneSchema,
+  websiteSchema,
+  whatsappSchema,
+} from "../shared/contact-fields";
 import { CLIENT_NOTE_MAX_LENGTH, COMPANY_NAME_MAX_LENGTH, DESCRIPTION_MAX_LENGTH } from "./limits";
 
-export const createClientAccountSchema = z.object({
-  name: z.string().trim().min(1).max(200),
+/**
+ * Staff bringing in a client themselves: the company and its owner, who
+ * gets an email to choose a password.
+ */
+export const inviteClientSchema = z.object({
+  company: z.string().trim().min(1).max(COMPANY_NAME_MAX_LENGTH),
+  ownerName: z.string().trim().min(1).max(150),
+  ownerEmail: emailSchema,
 });
-export type CreateClientAccount = z.infer<typeof createClientAccountSchema>;
+export type InviteClient = z.infer<typeof inviteClientSchema>;
 
 /** Staff editing the details on a client's profile. Name and email stay the client's own. */
 export const updateClientDetailsSchema = z.object({

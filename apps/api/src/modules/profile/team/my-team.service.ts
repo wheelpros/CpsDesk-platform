@@ -1,0 +1,122 @@
+import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
+import { CLIENT_TEAMMATE_LIMIT, type MyTeam } from "@cpsdesk/contracts";
+import type { Actor, AgencyRow } from "@cpsdesk/db";
+import type { UserRow } from "../../../core/auth/sessions.repository";
+import { isUuid, notFound } from "../../../core/http/not-found";
+import { ClientInvitationMailer } from "../../clients/invitations/client-invitation.mailer";
+import { TEAMMATE_INVITATION_DAYS } from "../../clients/invitations/invitation-tokens.repository";
+import { photoUrlOf } from "../../photos/photo-url";
+import { MyTeamRepository, type TeamSnapshot } from "./my-team.repository";
+
+const TEAM_FULL = `A team can have ${CLIENT_TEAMMATE_LIMIT} teammates. Remove someone or revoke an invitation to add another.`;
+
+/** A client's own team. Everyone sees who is on it; only the owner changes it. */
+@Injectable()
+export class MyTeamService {
+  constructor(
+    private readonly teams: MyTeamRepository,
+    private readonly mailer: ClientInvitationMailer,
+  ) {}
+
+  async team(agencyId: string, user: UserRow): Promise<MyTeam> {
+    const accountId = accountOf(user);
+    return toContract(await this.teams.snapshot(agencyId, accountId), user);
+  }
+
+  async invite(agency: AgencyRow, owner: UserRow, email: string, actor: Actor): Promise<MyTeam> {
+    const accountId = await this.ownedAccount(agency.id, owner);
+    const outcome = await this.teams.invite(agency.id, accountId, email, actor);
+    if (outcome.kind === "full") throw new ConflictException(TEAM_FULL);
+    if (outcome.kind === "email_taken") {
+      throw new ConflictException("That email already has an account here, so it can't be invited");
+    }
+    this.sendLink(agency, owner, email, outcome.token);
+    return this.team(agency.id, owner);
+  }
+
+  async resend(agency: AgencyRow, owner: UserRow, inviteId: string, actor: Actor): Promise<MyTeam> {
+    const accountId = await this.ownedAccount(agency.id, owner);
+    if (!isUuid(inviteId)) throw notFound();
+    const outcome = await this.teams.resend(agency.id, accountId, inviteId, actor);
+    if (outcome.kind === "gone") throw notFound();
+    if (outcome.kind === "full") throw new ConflictException(TEAM_FULL);
+    this.sendLink(agency, owner, outcome.email, outcome.token);
+    return this.team(agency.id, owner);
+  }
+
+  async revoke(agencyId: string, owner: UserRow, inviteId: string, actor: Actor): Promise<MyTeam> {
+    const accountId = await this.ownedAccount(agencyId, owner);
+    if (!isUuid(inviteId) || !(await this.teams.revoke(agencyId, accountId, inviteId, actor))) {
+      throw notFound();
+    }
+    return this.team(agencyId, owner);
+  }
+
+  async remove(agencyId: string, owner: UserRow, personId: string, actor: Actor): Promise<MyTeam> {
+    const accountId = await this.ownedAccount(agencyId, owner);
+    if (
+      !isUuid(personId) ||
+      !(await this.teams.removeTeammate(agencyId, accountId, personId, actor))
+    ) {
+      throw notFound();
+    }
+    return this.team(agencyId, owner);
+  }
+
+  private async ownedAccount(agencyId: string, user: UserRow): Promise<string> {
+    const accountId = accountOf(user);
+    const { ownerUserId } = await this.teams.snapshot(agencyId, accountId);
+    if (ownerUserId !== user.id) {
+      throw new ForbiddenException("Only the account owner can change the team");
+    }
+    return accountId;
+  }
+
+  private sendLink(agency: AgencyRow, owner: UserRow, email: string, token: string) {
+    this.mailer.send(agency, {
+      to: { email, name: email, locale: owner.locale },
+      inviter: owner.name,
+      token,
+      days: TEAMMATE_INVITATION_DAYS,
+    });
+  }
+}
+
+/** Staff have no client team. */
+function accountOf(user: UserRow): string {
+  if (user.kind !== "client" || !user.clientAccountId) {
+    throw new ForbiddenException("Only clients have a team here");
+  }
+  return user.clientAccountId;
+}
+
+function toContract(snapshot: TeamSnapshot, viewer: UserRow): MyTeam {
+  const canManage = snapshot.ownerUserId === viewer.id;
+  const joined = snapshot.people.filter((p) => p.status === "active");
+  const waiting = snapshot.people.filter((p) => p.status !== "active");
+  const isOwner = (id: string) => id === snapshot.ownerUserId;
+  return {
+    people: joined
+      .sort((a, b) => Number(isOwner(b.user.id)) - Number(isOwner(a.user.id)))
+      .map(({ user, photoSha256 }) => ({
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        isOwner: isOwner(user.id),
+        isYou: user.id === viewer.id,
+        photoUrl: photoUrlOf(user.id, photoSha256),
+        joinedAt: user.createdAt.toISOString(),
+      })),
+    invites: canManage
+      ? waiting.map(({ user, status, sentAt }) => ({
+          id: user.id,
+          email: user.email,
+          sentAt: (sentAt ?? user.createdAt).toISOString(),
+          expired: status === "expired",
+        }))
+      : [],
+    seatsUsed: snapshot.seatsUsed,
+    seatLimit: CLIENT_TEAMMATE_LIMIT,
+    canManage,
+  };
+}

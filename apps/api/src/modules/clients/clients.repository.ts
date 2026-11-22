@@ -8,11 +8,10 @@ import {
   eq,
   ilike,
   or,
-  recordAudit,
   sql,
+  userPhotos,
   users,
   withTenant,
-  type Actor,
   type Db,
   type TenantTx,
 } from "@cpsdesk/db";
@@ -35,11 +34,12 @@ export interface ClientListRow {
 export interface ClientPersonRow {
   user: ClientUserRow;
   status: PersonStatus;
+  photoSha256: string | null;
 }
 
 export interface ClientRecord {
   account: ClientAccountRow;
-  owner: ClientUserRow | null;
+  owner: ClientPersonRow | null;
   people: ClientPersonRow[];
 }
 
@@ -110,22 +110,8 @@ export class ClientsRepository {
         .where(and(eq(clientAccounts.id, id), visibleTo(scope)));
       if (!account) return null;
       const people = await peopleOf(tx, account.id);
-      const owner = people.find((p) => p.user.id === account.ownerUserId)?.user ?? null;
+      const owner = people.find((p) => p.user.id === account.ownerUserId) ?? null;
       return { account, owner, people };
-    });
-  }
-
-  /** Until staff can invite clients, staff add a bare account by name. */
-  async create(agencyId: string, name: string, actor: Actor): Promise<ClientAccountRow> {
-    return withTenant(this.db, agencyId, async (tx) => {
-      const [row] = await tx.insert(clientAccounts).values({ agencyId, name }).returning();
-      await recordAudit(tx, agencyId, actor, {
-        action: "client.created",
-        targetType: "client_account",
-        targetId: row!.id,
-        after: { name: row!.name },
-      });
-      return row!;
     });
   }
 }
@@ -158,8 +144,9 @@ export async function seatsTaken(tx: TenantTx, accountId: string): Promise<numbe
 
 export async function peopleOf(tx: TenantTx, accountId: string): Promise<ClientPersonRow[]> {
   return tx
-    .select({ user: users, status: personStatus })
+    .select({ user: users, status: personStatus, photoSha256: userPhotos.sha256 })
     .from(users)
+    .leftJoin(userPhotos, eq(userPhotos.userId, users.id))
     .where(eq(users.clientAccountId, accountId))
     .orderBy(asc(users.createdAt), asc(users.id));
 }
