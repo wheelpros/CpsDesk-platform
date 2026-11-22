@@ -19,6 +19,7 @@ import { OverviewPage } from "@/features/overview/overview-page";
 import { ComingSoonPage } from "./coming-soon-page";
 import { canOpen, firstPage, type MenuPath } from "./navigation";
 import { Shell } from "./shell";
+import { shellCountsQuery } from "./shell-queries";
 
 interface RouterContext {
   queryClient: QueryClient;
@@ -65,8 +66,11 @@ const appRoute = createRoute({
   id: "app",
   beforeLoad: async ({ context, location }) => {
     const user = await context.queryClient.ensureQueryData(meQuery);
-    if (user && !canOpen(user, location.pathname)) {
-      throw redirect({ to: firstPage(user), replace: true });
+    if (!user || canOpen(user, location.pathname)) return;
+    // Some pages open while something waits there (an activity report), so ask before refusing.
+    const counts = await context.queryClient.ensureQueryData(shellCountsQuery).catch(() => ({}));
+    if (!canOpen(user, location.pathname, counts)) {
+      throw redirect({ to: firstPage(user, counts), replace: true });
     }
   },
   component: () => (

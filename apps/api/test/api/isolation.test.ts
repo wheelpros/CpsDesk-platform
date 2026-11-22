@@ -168,3 +168,18 @@ describe("client accounts across agencies", () => {
     expect(res.json().error.code).toBe("bad_request");
   });
 });
+
+describe("shell counts across agencies", () => {
+  it("won't answer one agency's session on another agency's host", async () => {
+    const res = await testApp.app.inject({
+      method: "GET",
+      url: "/api/shell/counts",
+      headers: { host: host("beta"), origin: originOf("beta"), cookie: cookies.acme },
+    });
+    expect(res.statusCode).toBe(401);
+  });
+
+  it("answers on the session's own host", async () => {
+    expect((await call("GET", "/api/shell/counts", host("acme"))).statusCode).toBe(200);
+  });
+});

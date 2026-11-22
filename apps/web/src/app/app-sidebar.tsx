@@ -9,6 +9,7 @@ import {
   SidebarFooter,
   SidebarHeader,
   SidebarMenu,
+  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarMenuLabel,
@@ -19,6 +20,7 @@ import { AgencyLogo } from "./agency-logo";
 import { LanguageButton } from "./language-button";
 import { useAgencyName } from "./agency-context";
 import { activeItem, menuFor } from "./navigation";
+import { useShellCounts } from "./shell-queries";
 
 /** The original portal's sidebar: agency logo, the person's menu, and their account at the foot. */
 export function AppSidebar() {
@@ -112,7 +114,8 @@ function MainMenu() {
   const user = useSignedInUser();
   const { pathname } = useLocation();
   const { setDrawerOpen } = useSidebar();
-  const items = menuFor(user);
+  const counts = useShellCounts();
+  const items = menuFor(user, counts);
   const active = activeItem(items, pathname);
 
   return (
@@ -130,6 +133,7 @@ function MainMenu() {
                 >
                   <item.icon aria-hidden />
                   <SidebarMenuLabel>{label}</SidebarMenuLabel>
+                  <Badge count={item.badge && counts[item.badge]} />
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -138,4 +142,10 @@ function MainMenu() {
       </SidebarMenu>
     </nav>
   );
+}
+
+/** A count on a menu item; nothing when there is nothing waiting. */
+function Badge({ count }: { count: number | undefined }) {
+  if (!count) return null;
+  return <SidebarMenuBadge>{count > 99 ? "99+" : count}</SidebarMenuBadge>;
 }
