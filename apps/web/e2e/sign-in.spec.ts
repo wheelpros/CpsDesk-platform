@@ -100,3 +100,13 @@ test("the password can be shown to check it, and hidden again", async ({ page })
   await page.getByRole("button", { name: "Hide password" }).click();
   await expect(password).toHaveAttribute("type", "password");
 });
+
+test("buttons, tabs and the password toggle show the pointing hand", async ({ page }) => {
+  await page.goto(agencyUrl("acme", "/sign-in"));
+  const cursorOf = (locator: import("@playwright/test").Locator) =>
+    locator.evaluate((element) => getComputedStyle(element).cursor);
+  expect(await cursorOf(page.getByRole("button", { name: "Sign in" }))).toBe("pointer");
+  expect(await cursorOf(page.getByRole("button", { name: "Show password" }))).toBe("pointer");
+  expect(await cursorOf(page.getByRole("button", { name: "العربية" }))).toBe("pointer");
+  expect(await cursorOf(page.getByRole("link", { name: "Register" }))).toBe("pointer");
+});

@@ -88,6 +88,25 @@ body {
   background: var(--canvas);
 }
 
+/*
+ * Tailwind 4 leaves buttons on the default arrow. Everything clickable shows
+ * the hand, as links already do, so people can tell a control from a label.
+ */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  select {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
