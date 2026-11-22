@@ -156,6 +156,11 @@ describe("client accounts across agencies", () => {
     expect(beta.map((c) => c.name)).not.toContain("Northwind Trading");
   });
 
+  it("never finds another agency's client by search", async () => {
+    const res = await call("GET", "/api/clients?search=Falcon", host("acme"));
+    expect(res.json()).toMatchObject({ items: [], total: 0 });
+  });
+
   it("returns 404 for another agency's id", async () => {
     const [betaClient] = await clientsOf("beta");
     const res = await call("GET", `/api/clients/${betaClient!.id}`, host("acme"));

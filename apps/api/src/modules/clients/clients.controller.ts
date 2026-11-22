@@ -1,13 +1,19 @@
-import { Body, Controller, Get, Param, Post } from "@nestjs/common";
-import type { Actor, AgencyRow } from "@cpsdesk/db";
-import { CurrentActor } from "../../core/audit/current-actor";
+import { Body, Controller, Get, Param, Post, Query } from "@nestjs/common";
 import {
   createClientAccountSchema,
+  pageQuerySchema,
   type ClientAccount,
+  type ClientPage,
+  type ClientProfile,
   type CreateClientAccount,
+  type PageQuery,
 } from "@cpsdesk/contracts";
-import { RequirePermission } from "../../core/permissions/permission.guard";
+import type { Actor, AgencyRow } from "@cpsdesk/db";
+import { CurrentActor } from "../../core/audit/current-actor";
+import { CurrentSession } from "../../core/auth/auth.guard";
+import type { ActiveSession } from "../../core/auth/session.service";
 import { ZodPipe } from "../../core/http/zod.pipe";
+import { RequirePermission } from "../../core/permissions/permission.guard";
 import { CurrentAgency } from "../../core/tenancy/tenant.guard";
 import { ClientsService } from "./clients.service";
 
@@ -17,14 +23,22 @@ export class ClientsController {
 
   @Get()
   @RequirePermission("clients.details")
-  async list(@CurrentAgency() agency: AgencyRow): Promise<{ items: ClientAccount[] }> {
-    return { items: await this.clients.list(agency.id) };
+  page(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Query(new ZodPipe(pageQuerySchema)) query: PageQuery,
+  ): Promise<ClientPage> {
+    return this.clients.page(agency.id, session.user, query);
   }
 
   @Get(":id")
   @RequirePermission("clients.details")
-  get(@CurrentAgency() agency: AgencyRow, @Param("id") id: string): Promise<ClientAccount> {
-    return this.clients.get(agency.id, id);
+  profile(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Param("id") id: string,
+  ): Promise<ClientProfile> {
+    return this.clients.profile(agency.id, session.user, id);
   }
 
   @Post()

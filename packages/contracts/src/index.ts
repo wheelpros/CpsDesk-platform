@@ -68,6 +68,56 @@ export const pageOf = <T extends z.ZodType>(item: T) =>
     pageSize: z.number().int().positive(),
   });
 
+/* Clients (staff side) */
+
+/** A row of the clients list. */
+export const clientSummarySchema = z.object({
+  id: z.uuid(),
+  /** The company. */
+  name: z.string(),
+  ownerName: z.string().nullable(),
+  ownerEmail: z.string().nullable(),
+  createdAt: z.iso.datetime(),
+});
+export type ClientSummary = z.infer<typeof clientSummarySchema>;
+
+export const clientPageSchema = pageOf(clientSummarySchema);
+export type ClientPage = z.infer<typeof clientPageSchema>;
+
+/**
+ * Someone on a client's account. "invited" has a live invitation and no
+ * password yet; "expired" is an invitation that ran out.
+ */
+export const clientPersonSchema = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  email: z.string(),
+  isOwner: z.boolean(),
+  status: z.enum(["active", "invited", "expired"]),
+  joinedAt: z.iso.datetime(),
+});
+export type ClientPerson = z.infer<typeof clientPersonSchema>;
+
+export const clientProfileSchema = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  createdAt: z.iso.datetime(),
+  website: z.string().nullable(),
+  description: z.string().nullable(),
+  owner: z
+    .object({
+      id: z.uuid(),
+      name: z.string(),
+      email: z.string(),
+      phone: z.string().nullable(),
+      whatsapp: z.string().nullable(),
+    })
+    .nullable(),
+  /** The owner first, then teammates and invitations in the order they joined. */
+  people: z.array(clientPersonSchema),
+});
+export type ClientProfile = z.infer<typeof clientProfileSchema>;
+
 /* Sign-up approval */
 
 /** Someone's request for a client account, waiting on staff. */
