@@ -18,6 +18,7 @@ import { ClientProfilePage } from "@/features/clients/profile/client-profile-pag
 import { SignUpRequestPage } from "@/features/clients/sign-up/sign-up-request-page";
 import { meQuery } from "@/features/auth/use-session";
 import { OverviewPage } from "@/features/overview/overview-page";
+import { ProfilePage } from "@/features/profile/profile-page";
 import { ComingSoonPage } from "./coming-soon-page";
 import { canOpen, firstPage, type MenuPath } from "./navigation";
 import { Shell } from "./shell";
@@ -96,7 +97,6 @@ const COMING_SOON = [
   "/activity-reports",
   "/settings",
   "/help",
-  "/profile",
 ] as const satisfies readonly MenuPath[];
 
 function page(path: MenuPath, component: () => React.ReactNode) {
@@ -133,6 +133,7 @@ const routeTree = rootRoute.addChildren([
     page("/clients", ClientsPage),
     signUpRequestRoute,
     clientProfileRoute,
+    page("/profile", ProfilePage),
     ...COMING_SOON.map((path) => page(path, ComingSoonPage)),
   ]),
 ]);

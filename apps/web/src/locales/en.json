@@ -327,5 +327,66 @@
       "done": "{{company}} was deleted.",
       "changed": "This client's owner has changed since the page opened. Reload and try again."
     }
+  },
+  "profile": {
+    "title": "Profile & Settings",
+    "subtitle": "Your details, company and team.",
+    "photo": {
+      "title": "Profile photo",
+      "hint": "Shown on your account and your answers.",
+      "change": "Change photo",
+      "save": "Save photo",
+      "undo": "Undo",
+      "remove": "Remove photo",
+      "rule": "JPG, PNG or WEBP, up to 5 MB.",
+      "saved": "Photo saved.",
+      "removed": "Photo removed.",
+      "wrongType": "Use a JPG, PNG or WEBP image.",
+      "tooBig": "That image is over 5 MB. Pick a smaller one."
+    },
+    "details": {
+      "title": "Your details",
+      "hint": "How we address and reach you.",
+      "name": "Full name",
+      "email": "Email",
+      "emailFixed": "Contact an administrator to change your email.",
+      "whatsappHint": "Start with your country code, like +44. Spaces and dashes are fine.",
+      "nameRequired": "Enter your name.",
+      "tooLong": "That's too long. Shorten it a little.",
+      "save": "Save changes",
+      "saved": "Changes saved."
+    },
+    "company": {
+      "title": "Company",
+      "hint": "Shown on reports and reviews.",
+      "ownerOnly": "Only the account owner can change these.",
+      "name": "Company name",
+      "nameFixed": "Ask your account team to change this.",
+      "description": "Description"
+    },
+    "team": {
+      "title": "Team",
+      "hint": "People at your company with a login.",
+      "seats_one": "{{count}} of {{limit}} places used",
+      "seats_other": "{{count}} of {{limit}} places used",
+      "invite": "Invite teammate",
+      "inviteTitle": "Invite a teammate",
+      "inviteHint": "They'll get a link to set a password. It works for 3 days.",
+      "inviteEmail": "Their work email",
+      "send": "Send invite",
+      "invited": "Invite sent to {{email}}.",
+      "cantInvite": "That can't be sent: the team may be full, or the email already has an account or an invitation here.",
+      "full": "Your team is full. Remove someone or revoke an invite to add another.",
+      "you": "You",
+      "pendingTitle": "Pending invites",
+      "pendingHint": "Invites hold a place until used.",
+      "sentOn": "Sent {{date}}",
+      "resend": "Resend",
+      "resendTo": "Resend the invite to {{email}}",
+      "resent": "Invite sent again.",
+      "revoke": "Revoke",
+      "revokeFor": "Revoke the invite to {{email}}",
+      "revoked": "Invite revoked."
+    }
   }
 }
