@@ -2,7 +2,23 @@
   "nav": {
     "overview": "Overview",
     "clients": "Clients",
-    "main": "Main"
+    "main": "Main",
+    "dashboard": "Dashboard",
+    "forms": "Forms",
+    "content": "Content",
+    "projectManagement": "Project Management",
+    "inquiries": "Inquiries",
+    "clientsManagement": "Clients Management",
+    "files": "Files",
+    "appointments": "Appointments",
+    "messages": "Messages",
+    "notifications": "Notifications",
+    "tracking": "Tracking",
+    "activityReports": "Activity Reports",
+    "settings": "Settings",
+    "projects": "Projects",
+    "help": "Help Center",
+    "profile": "Profile"
   },
   "shell": {
     "language": "العربية",

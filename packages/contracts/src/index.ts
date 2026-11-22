@@ -167,3 +167,25 @@ export const auditPageSchema = z.object({
   nextCursor: z.string().nullable(),
 });
 export type AuditPage = z.infer<typeof auditPageSchema>;
+
+/* App shell */
+
+const countSchema = z.number().int().nonnegative();
+
+/**
+ * Badge numbers for the menu. A count is left out when the person may not see
+ * it or its module doesn't exist yet, so an empty object is a valid answer.
+ */
+export const shellCountsSchema = z
+  .object({
+    /** Team forms waiting on this staff member. */
+    teamForms: countSchema,
+    /** Unread messages. */
+    messages: countSchema,
+    /** Unread notifications. */
+    notifications: countSchema,
+    /** Activity reports waiting on this staff member: today's still open, or sent back. */
+    activityReports: countSchema,
+  })
+  .partial();
+export type ShellCounts = z.infer<typeof shellCountsSchema>;
