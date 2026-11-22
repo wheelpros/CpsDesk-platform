@@ -1,14 +1,14 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import type { ShellCounts } from "@cpsdesk/contracts";
 import { meQuery } from "@/features/auth/use-session";
-import { api } from "@/shared/lib/api";
+import { shellApi } from "@/app/shell-api";
 
 /** How often the shell checks the session and the menu counts while it is open. */
 const REFRESH_MS = 60_000;
 
 export const shellCountsQuery = queryOptions({
   queryKey: ["shell-counts"],
-  queryFn: api.shellCounts,
+  queryFn: shellApi.counts,
   staleTime: REFRESH_MS,
 });
 

@@ -3,13 +3,14 @@ import { DirectionProvider } from "@radix-ui/react-direction";
 import { RouterProvider } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { api, ApiRequestError, isUnauthorized } from "@/shared/lib/api";
+import { ApiRequestError, isUnauthorized } from "@/shared/lib/api";
 import { Toaster } from "@/shared/ui/sonner";
 import { AgencyContext } from "./agency-context";
 import { applyBrand } from "./brand";
 import { applyLocale, savedLocale } from "./i18n";
 import { router } from "./router";
 import { useIsDark } from "./theme";
+import { shellApi } from "@/app/shell-api";
 
 // A 401 anywhere means the session ended (expired, signed out elsewhere, password changed):
 // forgetting the user sends the shell back to the sign-in page.
@@ -36,7 +37,7 @@ export function App() {
 /** Nothing renders until the host's agency is known; its default language applies unless the viewer chose one. */
 function AgencyGate() {
   const { t, i18n } = useTranslation();
-  const agency = useQuery({ queryKey: ["agency"], queryFn: api.agency, staleTime: Infinity });
+  const agency = useQuery({ queryKey: ["agency"], queryFn: shellApi.agency, staleTime: Infinity });
 
   useEffect(() => {
     if (agency.data) void applyLocale(savedLocale() ?? agency.data.defaultLocale);

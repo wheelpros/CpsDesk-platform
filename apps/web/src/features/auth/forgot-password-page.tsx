@@ -3,20 +3,21 @@ import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
-import { api, ApiRequestError } from "@/shared/lib/api";
+import { ApiRequestError } from "@/shared/lib/api";
 import { Button } from "@/shared/ui/button";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { BackToSignIn } from "./auth-links";
 import { AuthLayout, FormStatus } from "./auth-layout";
 import { emailField } from "./fields";
+import { authApi } from "@/features/auth/auth-api";
 
 const forgotForm = z.object({ email: emailField });
 type ForgotForm = z.infer<typeof forgotForm>;
 
 export function ForgotPasswordPage() {
   const { t } = useTranslation();
-  const send = useMutation({ mutationFn: api.requestPasswordReset });
+  const send = useMutation({ mutationFn: authApi.requestPasswordReset });
   const form = useForm<ForgotForm>({
     resolver: zodResolver(forgotForm),
     mode: "onBlur",

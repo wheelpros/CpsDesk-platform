@@ -1,0 +1,34 @@
+import {
+  currentUserSchema,
+  invitationSchema,
+  type AcceptInvitation,
+  type CompletePasswordReset,
+  type CurrentUser,
+  type Invitation,
+  type RequestPasswordReset,
+  type SignIn,
+  type SignUp,
+} from "@cpsdesk/contracts";
+import { z } from "zod";
+import { request, send } from "@/shared/lib/api";
+
+const nothing = z.null();
+
+/** Signing in and out, password resets, invitations and Register. */
+export const authApi = {
+  me: (): Promise<CurrentUser> => request(currentUserSchema, "/auth/me"),
+  signIn: (input: SignIn): Promise<CurrentUser> =>
+    request(currentUserSchema, "/auth/sign-in", send("POST", input)),
+  signOut: (): Promise<null> => request(nothing, "/auth/sign-out", send("POST")),
+  requestPasswordReset: (input: RequestPasswordReset): Promise<null> =>
+    request(nothing, "/auth/password-reset", send("POST", input)),
+  checkPasswordReset: (token: string): Promise<null> =>
+    request(nothing, "/auth/password-reset/check", send("POST", { token })),
+  completePasswordReset: (input: CompletePasswordReset): Promise<null> =>
+    request(nothing, "/auth/password-reset/complete", send("POST", input)),
+  checkInvitation: (token: string): Promise<Invitation> =>
+    request(invitationSchema, "/invitations/check", send("POST", { token })),
+  acceptInvitation: (input: AcceptInvitation): Promise<CurrentUser> =>
+    request(currentUserSchema, "/invitations/accept", send("POST", input)),
+  signUp: (input: SignUp): Promise<null> => request(nothing, "/sign-up", send("POST", input)),
+};

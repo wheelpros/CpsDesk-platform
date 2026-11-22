@@ -3,20 +3,21 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { api, ApiRequestError } from "@/shared/lib/api";
+import { ApiRequestError } from "@/shared/lib/api";
 import { Button } from "@/shared/ui/button";
 import { BackToSignIn, RequestNewLink } from "./auth-links";
 import { AuthLayout, FormStatus } from "./auth-layout";
 import { newPasswordForm, type NewPasswordForm } from "./fields";
 import { NewPasswordFields } from "./new-password-fields";
 import { useLinkToken } from "./use-link-token";
+import { authApi } from "@/features/auth/auth-api";
 
 export function ResetPasswordPage() {
   const { t } = useTranslation();
   const token = useLinkToken();
   const link = useQuery({
     queryKey: ["password-reset", token],
-    queryFn: () => api.checkPasswordReset(token!),
+    queryFn: () => authApi.checkPasswordReset(token!),
     enabled: Boolean(token),
     retry: false,
     staleTime: Infinity,
@@ -50,7 +51,7 @@ export function ResetPasswordPage() {
 function ResetForm({ token, footer }: { token: string; footer: React.ReactNode }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const save = useMutation({ mutationFn: api.completePasswordReset });
+  const save = useMutation({ mutationFn: authApi.completePasswordReset });
   const form = useForm<NewPasswordForm>({
     resolver: zodResolver(newPasswordForm),
     mode: "onBlur",
