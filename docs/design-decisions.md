@@ -46,6 +46,7 @@ The new app keeps the original portal's look. Its colours, type and component si
 - A dark theme derived from the same roles (`prefers-color-scheme: dark`).
 - Per-agency brand colour and logo. The agency picks one colour; `@cpsdesk/theme` derives the hover, tint, focus ring and button text for both themes, and darkens or lightens it (keeping its hue) until text on it and in it passes WCAG AA. With no colour set, the original navy applies.
 - A language switch at the top of every signed-out page.
+- Arabic text is set in IBM Plex Sans Arabic (self-hosted, 400/500/700); Latin words on Arabic pages use its Latin glyphs so the scripts match. English keeps Arial.
 - Toasts sit at the top corner on the reading side (top right in English, top left in Arabic) and are coloured by kind: success for completed actions, warning for removals, rejections and deletions, error for failures.
 - Lists page ten rows at a time with one shared pager. On a phone the "Showing x–y of n" line is centred under the centred page buttons; on desktop it sits at the start, the buttons at the end.
 - Pickers that choose a person or record are one searchable combobox with a select-style trigger and an explicit label.
