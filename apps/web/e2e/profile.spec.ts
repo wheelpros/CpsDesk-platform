@@ -22,6 +22,10 @@ async function expectToastAt(page: Page, side: "left" | "right") {
   const toaster = page.locator("[data-sonner-toaster]");
   await expect(toaster).toHaveAttribute("data-y-position", "top");
   await expect(toaster).toHaveAttribute("data-x-position", side);
+  // axe would otherwise measure the toast's colours halfway through its fade-in.
+  await toaster.evaluate((el) =>
+    Promise.all(el.getAnimations({ subtree: true }).map((animation) => animation.finished)),
+  );
 }
 
 /** A tiny PNG, made in the page so no file has to live in the repo. */
