@@ -124,7 +124,7 @@ function TeamColumn({ column, onAdd, onRemove }: TeamColumnProps) {
           {column.members.map((member) => (
             <li
               key={member.id}
-              className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft py-1.25 ps-3 pe-1.5 text-xs font-bold data-[fixed]:pe-3"
+              className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft py-1.25 ps-3 pe-1.5 text-xs font-bold data-fixed:pe-3"
               data-fixed={column.editable ? undefined : ""}
             >
               <bdi>{member.name}</bdi>
