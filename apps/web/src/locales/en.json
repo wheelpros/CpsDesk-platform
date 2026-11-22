@@ -31,14 +31,55 @@
     "clientCount_other": "You have {{count}} client accounts."
   },
   "clients": {
-    "nameLabel": "Client name",
-    "namePlaceholder": "For example, Northwind Trading",
-    "add": "Add client",
-    "adding": "Adding…",
-    "added": "Client added.",
-    "empty": "No clients yet. Add your first client above.",
-    "since": "Added {{date}}",
-    "nameRequired": "Enter the client's name."
+    "subtitle": {
+      "approve": "Approve or reject new clients.",
+      "all": "Every client.",
+      "mine": "Clients whose team you are on."
+    },
+    "pending": {
+      "title": "Pending sign-ups",
+      "decide": "New clients waiting on your decision. Open one to approve or reject it.",
+      "wait": "New clients waiting on the Director's decision."
+    },
+    "list": {
+      "title": "Clients",
+      "subtitleDelete": "Approved accounts. Open one to manage or delete it.",
+      "subtitle": "Approved accounts you can manage."
+    },
+    "columns": {
+      "client": "Client",
+      "email": "Email",
+      "status": "Status",
+      "registered": "Registered",
+      "created": "Created at",
+      "actions": "Actions"
+    },
+    "status": {
+      "approved": "Approved",
+      "pending": "Pending"
+    },
+    "view": "View",
+    "viewClient": "View {{name}}",
+    "search": "Search by company, name or email",
+    "noMatch": "No clients match “{{search}}”.",
+    "empty": "No clients yet.",
+    "notFound": "This client isn't here, or isn't one of yours.",
+    "backToList": "Back to Clients Management",
+    "invite": {
+      "open": "Invite client",
+      "title": "Invite a client",
+      "description": "Their account is ready straight away. The owner gets an email to choose a password; the link works for 7 days.",
+      "company": "Company name",
+      "ownerName": "Owner's name",
+      "ownerEmail": "Owner's email",
+      "emailHint": "They'll sign in with this address.",
+      "send": "Send invite",
+      "sent": "Invite sent to {{email}}.",
+      "companyRequired": "Enter the company's name.",
+      "nameRequired": "Enter the owner's name.",
+      "tooLong": "That's too long. Shorten it a little.",
+      "emailTaken": "This email already has an account here."
+    }
   },
   "errors": {
     "unknownAgency": "There is no agency at this address. Check the link you were given.",
@@ -158,5 +199,45 @@
     "dark": "Dark",
     "system": "System",
     "language": "Language"
+  },
+  "shared": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "pager": {
+      "showing": "Showing {{from}}–{{to}} of {{total}}",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{page}}"
+    }
+  },
+  "signUpRequest": {
+    "title": "Sign-up request",
+    "subtitle": "Someone asking for a client account.",
+    "registered": "Registered {{date}}",
+    "approve": "Approve",
+    "reject": "Reject",
+    "companyTaken": "An approved client already uses this company name. Check it's really a new company before approving, or merge the two afterwards.",
+    "nothingYet": "This sign-up hasn't been approved yet, so nothing is assigned to it. Approve it and the client's page opens.",
+    "waitingOnDirector": "This sign-up hasn't been approved yet. Once the Director approves it, the client's page opens.",
+    "approveTitle": "Approve sign-up",
+    "approveBody": "{{company}} becomes a client and {{name}} can sign in with the password they chose.",
+    "rejectTitle": "Reject sign-up",
+    "rejectBody": "{{name}} ({{email}}) will be turned away. They can sign up again later.",
+    "approved": "Approved. {{company}} is now a client.",
+    "rejected": "Sign-up rejected.",
+    "gone": "This sign-up has already been decided. Go back to the list to see where it went.",
+    "emailTaken": "This email already has an account here, so the sign-up can't become a new one."
+  },
+  "clientProfile": {
+    "title": "Client Profile",
+    "subtitle": "Everything this client has filled in, and who works on them.",
+    "joined": "Joined {{date}}",
+    "details": {
+      "title": "Details",
+      "name": "Name",
+      "email": "Email",
+      "company": "Company"
+    }
   }
 }
