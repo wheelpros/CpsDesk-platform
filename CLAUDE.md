@@ -19,6 +19,13 @@ Multi-agency rebuild of the CpsDesk client portal. See README.md for setup and l
 - Every visible string goes in both `apps/web/src/locales/ar.json` and `en.json`; a test fails if the keys differ. Arabic plurals need `_zero/_one/_two/_few/_many/_other`.
 - Small functions, guard clauses, names over comments. Comments explain why, not what.
 
+### UI patterns
+
+- Toasts: the shared `Toaster` sits at the top corner on the reading side (top right in English, top left in Arabic). `toast.success` for completed actions, `toast.warning` for removals, rejections and deletions, `toast.error` for failures; never a plain `toast()`.
+- Lists: page with the shared `ListPager`, ten rows a page. On a phone the "Showing x–y of n" line is centred under the centred page buttons; on desktop it sits at the start, the buttons at the end.
+- Pickers that choose a person or record use the shared shadcn `Combobox` (select-style trigger, searchable list, an explicit `aria-label`).
+- Confirmations go through `ConfirmDialog`, with a typed word for permanent actions.
+
 ## Tests come with the change
 
 - Vitest unit tests next to the code they cover or under `test/unit`.
