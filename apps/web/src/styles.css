@@ -42,34 +42,34 @@
 
 /*
  * The original portal had no dark theme; this one is derived from the same roles.
+ * .dark is on <html> when the person chose Dark, or chose System on a device
+ * that prefers dark (public/theme-init.js before the first paint, then theme.ts).
  */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --canvas: #0f1117;
-    --surface: #171a23;
-    --ink: #e8ebf2;
-    --ink-muted: #a0a8b8;
-    --line: #2a2f3c;
-    --field: #1d212c;
-    --field-line: #343a48;
-    --canvas-plain: #0f1117;
-    --tab-track: #1d212c;
-    --tab-ink: #a0a8b8;
-    --ink-faint: #7d8596;
-    --brand: var(--agency-brand-dark, #767dbf);
-    --brand-hover: var(--agency-brand-hover-dark, #8e94ca);
-    --brand-ink: var(--agency-brand-ink-dark, #0f1117);
-    --brand-soft: var(--agency-brand-soft-dark, #2b2c3b);
-    --focus: var(--agency-focus-dark, #767dbf);
-    --accent: #ff6b6b;
-    --danger: #ff7a70;
-    --success: #4ade80;
-    --nav-hover: #1d212c;
-    --badge: #ff7a70;
-    --badge-ink: #0f1117;
-    --scrim: rgb(0 0 0 / 0.55);
-  }
+:root.dark {
+  color-scheme: dark;
+  --canvas: #0f1117;
+  --surface: #171a23;
+  --ink: #e8ebf2;
+  --ink-muted: #a0a8b8;
+  --line: #2a2f3c;
+  --field: #1d212c;
+  --field-line: #343a48;
+  --canvas-plain: #0f1117;
+  --tab-track: #1d212c;
+  --tab-ink: #a0a8b8;
+  --ink-faint: #7d8596;
+  --brand: var(--agency-brand-dark, #767dbf);
+  --brand-hover: var(--agency-brand-hover-dark, #8e94ca);
+  --brand-ink: var(--agency-brand-ink-dark, #0f1117);
+  --brand-soft: var(--agency-brand-soft-dark, #2b2c3b);
+  --focus: var(--agency-focus-dark, #767dbf);
+  --accent: #ff6b6b;
+  --danger: #ff7a70;
+  --success: #4ade80;
+  --nav-hover: #1d212c;
+  --badge: #ff7a70;
+  --badge-ink: #0f1117;
+  --scrim: rgb(0 0 0 / 0.55);
 }
 
 @theme inline {
