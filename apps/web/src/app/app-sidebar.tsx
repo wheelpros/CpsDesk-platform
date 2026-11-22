@@ -17,7 +17,6 @@ import {
 } from "@/shared/ui/sidebar";
 import { AccountMenu } from "./account-menu";
 import { AgencyLogo } from "./agency-logo";
-import { LanguageButton } from "./language-button";
 import { useAgencyName } from "./agency-context";
 import { activeItem, menuFor } from "./navigation";
 import { useShellCounts } from "./shell-queries";
@@ -31,7 +30,6 @@ export function AppSidebar() {
         <SidebarHeader>
           <SidebarLogo />
           <div className="flex shrink-0 items-center gap-1 group-data-[mode=rail]/sidebar:flex-col group-data-[mode=rail]/sidebar:gap-2">
-            <SidebarLanguageButton />
             <CollapseButton />
             <CloseDrawerButton />
           </div>
@@ -64,12 +62,6 @@ function SidebarLogo() {
       <AgencyLogo className="max-h-10 w-33 truncate text-lg" />
     </div>
   );
-}
-
-/** Phones have it in the top bar instead, where it stays visible with the drawer shut. */
-function SidebarLanguageButton() {
-  const { mode } = useSidebar();
-  return mode === "drawer" ? null : <LanguageButton />;
 }
 
 function CollapseButton() {

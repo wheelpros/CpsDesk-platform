@@ -11,8 +11,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
+import { cn } from "@/shared/lib/cn";
 import { useSidebar } from "@/shared/ui/sidebar";
 import { CLIENT_PROFILE } from "./navigation";
+import { MenuPreferences } from "./preferences";
 
 /** The first letter of a name, as the original portal's avatar showed it. */
 export function initialOf(name: string): string {
@@ -68,8 +70,10 @@ export function AccountMenu() {
       <DropdownMenuContent
         side={isRail ? (direction === "rtl" ? "left" : "right") : "top"}
         align={isRail ? "end" : "start"}
-        className={isRail ? undefined : "w-(--radix-dropdown-menu-trigger-width)"}
+        className={cn("min-w-62", !isRail && "w-(--radix-dropdown-menu-trigger-width)")}
       >
+        <MenuPreferences />
+        <DropdownMenuSeparator />
         {user.kind === "client" && (
           <>
             <DropdownMenuItem asChild>

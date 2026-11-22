@@ -19,13 +19,10 @@
     "profile": "الملف الشخصي"
   },
   "shell": {
-    "language": "English",
     "openMenu": "فتح القائمة",
     "closeMenu": "إغلاق القائمة",
     "collapse": "طي القائمة",
     "expand": "توسيع القائمة",
-    "languageShort": "EN",
-    "languageName": "English",
     "client": "عميل"
   },
   "overview": {
@@ -166,5 +163,12 @@
   "comingSoon": {
     "title": "قريبًا",
     "body": "يُعاد بناء هذه الصفحة، وستظهر هنا عندما تصبح جاهزة."
+  },
+  "preferences": {
+    "theme": "المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "حسب الجهاز",
+    "language": "اللغة"
   }
 }

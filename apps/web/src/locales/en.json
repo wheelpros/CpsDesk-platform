@@ -19,13 +19,10 @@
     "profile": "Profile"
   },
   "shell": {
-    "language": "العربية",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "collapse": "Collapse sidebar",
     "expand": "Expand sidebar",
-    "languageShort": "عربي",
-    "languageName": "عربي",
     "client": "Client"
   },
   "overview": {
@@ -154,5 +151,12 @@
   "comingSoon": {
     "title": "Coming soon",
     "body": "This page is being rebuilt. It will appear here once it is ready."
+  },
+  "preferences": {
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "language": "Language"
   }
 }

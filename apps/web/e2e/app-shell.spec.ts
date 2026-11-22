@@ -19,7 +19,10 @@ const LANGS = {
     profile: "Profile",
     director: "Acme Director",
     client: "Northwind Owner",
-    other: "عربي",
+    light: "Light",
+    dark: "Dark",
+    otherLanguage: "عربي",
+    otherDir: "rtl",
   },
   ar: {
     subdomain: "beta",
@@ -31,7 +34,10 @@ const LANGS = {
     profile: "الملف الشخصي",
     director: "مدير بيتا",
     client: "صاحب مطاعم الواحة",
-    other: "English",
+    light: "فاتح",
+    dark: "داكن",
+    otherLanguage: "EN",
+    otherDir: "ltr",
   },
 } as const;
 
@@ -43,6 +49,14 @@ const mainMenu = (page: Page) =>
 async function openMenuOnPhone(page: Page, lang: keyof typeof LANGS) {
   if (isPhone(page)) await page.getByRole("button", { name: LANGS[lang].openMenu }).click();
 }
+
+async function openAccountMenu(page: Page, lang: keyof typeof LANGS, name: string) {
+  await openMenuOnPhone(page, lang);
+  await page.getByRole("button", { name }).click();
+  await expect(page.getByRole("menu")).toBeVisible();
+}
+
+const html = (page: Page) => page.locator("html");
 
 async function signInAs(page: Page, subdomain: string, role: string, landing: string) {
   await page.goto(agencyUrl(subdomain, "/sign-in"));
@@ -89,12 +103,32 @@ for (const lang of ["en", "ar"] as const) {
       );
     });
 
-    test("the language button is always on screen and switches in one tap", async ({ page }) => {
+    test("theme and language switch from the account menu, at once and for good", async ({
+      page,
+    }) => {
       await page.goto(agencyUrl(L.subdomain));
-      await page.getByRole("button", { name: L.other }).click();
-      await expect(page.locator("html")).toHaveAttribute("dir", lang === "en" ? "rtl" : "ltr");
-      await page.getByRole("button", { name: LANGS[lang === "en" ? "ar" : "en"].other }).click();
-      await expect(page.locator("html")).toHaveAttribute("dir", lang === "en" ? "ltr" : "rtl");
+      await openAccountMenu(page, lang, L.director);
+      await page.getByRole("menuitemradio", { name: L.dark }).click();
+      await expect(html(page)).toHaveClass(/\bdark\b/);
+      // A pick leaves the menu open, so both can be set in one go.
+      await expect(page.getByRole("menuitemradio", { name: L.dark })).toHaveAttribute(
+        "aria-checked",
+        "true",
+      );
+      await page.getByRole("menuitemradio", { name: L.otherLanguage }).click();
+      await expect(html(page)).toHaveAttribute("dir", L.otherDir);
+      await expect(page.getByRole("menu")).toBeVisible();
+
+      await page.reload();
+      await expect(html(page)).toHaveClass(/\bdark\b/);
+      await expect(html(page)).toHaveAttribute("dir", L.otherDir);
+    });
+
+    test("the language and theme are no longer in the sidebar head or the top bar", async ({
+      page,
+    }) => {
+      await page.goto(agencyUrl(L.subdomain));
+      await expect(page.getByRole("button", { name: L.otherLanguage, exact: true })).toHaveCount(0);
     });
 
     test("the account menu offers only Sign out to staff", async ({ page }) => {
@@ -121,13 +155,24 @@ for (const lang of ["en", "ar"] as const) {
       await expectNoViolations(page);
     });
 
-    test.describe(() => {
+    test.describe("on a device that prefers dark", () => {
       test.use({ colorScheme: "dark" });
-      test("meets WCAG 2.1 AA in dark mode", async ({ page }) => {
+
+      test("System follows the device and meets WCAG 2.1 AA", async ({ page }) => {
         await page.goto(agencyUrl(L.subdomain));
-        await openMenuOnPhone(page, lang);
-        await expect(mainMenu(page)).toBeVisible();
+        await expect(html(page)).toHaveClass(/\bdark\b/);
+        await openAccountMenu(page, lang, L.director);
         await expectNoViolations(page);
+      });
+
+      test("an explicit Light wins over the device, without a reload", async ({ page }) => {
+        await page.goto(agencyUrl(L.subdomain));
+        await openAccountMenu(page, lang, L.director);
+        await page.getByRole("menuitemradio", { name: L.light }).click();
+        await expect(html(page)).not.toHaveClass(/\bdark\b/);
+        await page.reload();
+        await expect(html(page)).not.toHaveClass(/\bdark\b/);
+        await expect(html(page)).toHaveCSS("color-scheme", "light");
       });
     });
 

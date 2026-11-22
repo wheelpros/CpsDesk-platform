@@ -55,3 +55,18 @@ export function DropdownMenuSeparator({
     <DropdownMenuPrimitive.Separator className={cn("my-1 h-px bg-line", className)} {...props} />
   );
 }
+
+export const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup;
+
+/** A choice inside the menu. Styled by the caller; the chosen one has data-state="checked". */
+export function DropdownMenuRadioItem({
+  className,
+  ...props
+}: ComponentProps<typeof DropdownMenuPrimitive.RadioItem>) {
+  return (
+    <DropdownMenuPrimitive.RadioItem
+      className={cn("cursor-pointer outline-none select-none", className)}
+      {...props}
+    />
+  );
+}
