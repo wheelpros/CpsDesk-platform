@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+
+/*
+ * Design tokens. Components use the semantic names (canvas, surface, ink,
+ * brand...), never raw colours, so an agency's own brand colour can replace
+ * --brand later without touching a component.
+ */
+:root {
+  --canvas: #f3f5f7;
+  --surface: #ffffff;
+  --ink: #18212b;
+  --ink-muted: #5b6673;
+  --line: #dce1e6;
+  --brand: #1f5f5b;
+  --brand-ink: #ffffff;
+  --brand-soft: #e3efed;
+  --accent: #9a7324;
+  --danger: #b42318;
+  --focus: #1f5f5b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #11171d;
+    --surface: #182029;
+    --ink: #e8edf2;
+    --ink-muted: #9aa6b2;
+    --line: #2a3440;
+    --brand: #5fb3ab;
+    --brand-ink: #0c1a19;
+    --brand-soft: #1d3331;
+    --accent: #d6b06a;
+    --danger: #f97066;
+    --focus: #5fb3ab;
+  }
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+}
+
+html {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--canvas);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

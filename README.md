@@ -1,0 +1,69 @@
+# CpsDesk platform
+
+Client portal software for agencies, in Arabic and English. One deployment serves many agencies; each one lives on its own subdomain (`acme.cpsdesk.com`) and can never see another's data.
+
+This is the rebuild of the original single-agency PHP portal, which remains the reference for features and permissions.
+
+## Layout
+
+| Path                 | What it is                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------ |
+| `apps/web`           | React + Vite single-page app, Tailwind, shadcn/ui, i18next (Arabic and English, RTL) |
+| `apps/api`           | NestJS API on Fastify                                                                |
+| `packages/contracts` | Zod schemas shared by the web app and the API                                        |
+| `packages/db`        | Drizzle schema, migrations, row-level security, seed, test database helper           |
+| `packages/config`    | Shared TypeScript settings                                                           |
+
+## Getting started
+
+Needs Node 22+, pnpm 10 and Docker.
+
+```sh
+pnpm install
+cp .env.example .env
+pnpm services:up     # PostgreSQL, Redis, S3 storage (SeaweedFS), Mailpit
+pnpm db:migrate
+pnpm db:seed         # two demo agencies: acme (English) and beta (Arabic)
+pnpm dev             # API on :3100, web on :5173
+```
+
+Open <http://acme.cpsdesk.localhost:5173> or <http://beta.cpsdesk.localhost:5173>. Browsers resolve `*.localhost` to your machine, so no hosts-file changes are needed. Mailpit's inbox is at <http://localhost:8025>.
+
+## How agency isolation works
+
+Three layers, so one mistake can't leak data:
+
+1. **Host.** The API reads the agency from the subdomain (`TenantGuard`). An unknown host gets a plain 404.
+2. **Code.** Repositories only run queries inside `withTenant(db, agencyId, ...)`, which sets `app.agency_id` for that transaction alone. Request bodies never choose the agency.
+3. **Database.** Every agency-owned table has `agency_id`, a foreign key, an index and a forced row-level security policy. The API connects as `cps_app`, which cannot bypass it. With no agency set, queries return nothing.
+
+`packages/db/test/rls.test.ts` fails if a new table skips any of this, and `apps/api/test/api/isolation.test.ts` checks every endpoint across two agencies.
+
+## Tests
+
+```sh
+pnpm test                         # unit, database and API tests (needs Docker for Testcontainers)
+pnpm --filter @cpsdesk/web e2e    # Playwright, desktop and phone, with axe accessibility checks
+pnpm lint && pnpm typecheck && pnpm format:check
+```
+
+End-to-end tests run against the migrated and seeded compose database, and start the API and web servers themselves if they aren't running. On Windows, `PLAYWRIGHT_CHROMIUM` can point at an installed Chromium binary.
+
+## Database changes
+
+Edit `packages/db/src/schema.ts`, then:
+
+```sh
+pnpm --filter @cpsdesk/db generate        # writes a migration to packages/db/drizzle
+pnpm db:migrate
+```
+
+Hand-written SQL (functions, grants, `FORCE ROW LEVEL SECURITY`) goes in a custom migration: `pnpm --filter @cpsdesk/db exec drizzle-kit generate --custom --name <name>`.
+
+## Deployment
+
+CI builds one image per app (`apps/api/Dockerfile`, `apps/web/Dockerfile`), run by Coolify behind its proxy, which routes `/api` to the API and everything else to the web container. Migrations run once per release as `cps_owner`:
+
+```sh
+node node_modules/@cpsdesk/db/dist/cli/migrate.js
+```

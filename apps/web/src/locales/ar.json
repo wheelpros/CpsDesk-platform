@@ -1,0 +1,39 @@
+{
+  "nav": {
+    "overview": "نظرة عامة",
+    "clients": "العملاء",
+    "main": "القائمة الرئيسية"
+  },
+  "shell": {
+    "language": "English",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة"
+  },
+  "overview": {
+    "title": "نظرة عامة",
+    "welcome": "مرحبًا بك في {{agency}}.",
+    "clientCount_zero": "لا توجد حسابات عملاء بعد.",
+    "clientCount_one": "لديك حساب عميل واحد.",
+    "clientCount_two": "لديك حسابا عميلين.",
+    "clientCount_few": "لديك {{count}} حسابات عملاء.",
+    "clientCount_many": "لديك {{count}} حساب عميل.",
+    "clientCount_other": "لديك {{count}} حساب عميل."
+  },
+  "clients": {
+    "title": "العملاء",
+    "nameLabel": "اسم العميل",
+    "namePlaceholder": "مثال: مطاعم الواحة",
+    "add": "إضافة عميل",
+    "adding": "جارٍ الإضافة…",
+    "added": "تمت إضافة العميل.",
+    "empty": "لا يوجد عملاء بعد. أضف أول عميل من الأعلى.",
+    "since": "أُضيف في {{date}}",
+    "nameRequired": "أدخل اسم العميل."
+  },
+  "errors": {
+    "unknownAgency": "لا توجد وكالة على هذا العنوان. تحقق من الرابط الذي وصلك.",
+    "loadFailed": "تعذّر التحميل. تحقق من الاتصال ثم أعد تحميل الصفحة.",
+    "saveFailed": "تعذّر الحفظ. حاول مرة أخرى."
+  },
+  "loading": "جارٍ التحميل…"
+}

@@ -1,0 +1,69 @@
+import { sql } from "drizzle-orm";
+import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
+import { migrate } from "drizzle-orm/node-postgres/migrator";
+import pg from "pg";
+import * as schema from "./schema";
+
+export type Db = NodePgDatabase<typeof schema>;
+/** A transaction with the agency already set. The only handle repositories get. */
+export type TenantTx = Parameters<Parameters<Db["transaction"]>[0]>[0];
+
+export function createDb(connectionString: string, max = 10): { db: Db; pool: pg.Pool } {
+  const pool = new pg.Pool({ connectionString, max });
+  return { db: drizzle(pool, { schema }), pool };
+}
+
+/**
+ * Runs fn in a transaction scoped to one agency. set_config(..., true) is
+ * local to the transaction, so a pooled connection never carries an agency
+ * into the next request. Row-level security reads the same setting.
+ */
+export async function withTenant<T>(
+  db: Db,
+  agencyId: string,
+  fn: (tx: TenantTx) => Promise<T>,
+): Promise<T> {
+  if (!/^[0-9a-f-]{36}$/i.test(agencyId)) throw new Error("withTenant: invalid agency id");
+  return db.transaction(async (tx) => {
+    await tx.execute(sql`select set_config('app.agency_id', ${agencyId}, true)`);
+    return fn(tx);
+  });
+}
+
+export interface AgencyRow {
+  id: string;
+  subdomain: string;
+  name: string;
+  nameAr: string | null;
+  defaultLocale: "ar" | "en";
+}
+
+/** Host-to-agency lookup. The one read that runs before an agency is known. */
+export async function agencyBySubdomain(db: Db, subdomain: string): Promise<AgencyRow | null> {
+  const result = await db.execute<{
+    id: string;
+    subdomain: string;
+    name: string;
+    name_ar: string | null;
+    default_locale: "ar" | "en";
+  }>(sql`select * from agency_by_subdomain(${subdomain})`);
+  const row = result.rows[0];
+  if (!row) return null;
+  return {
+    id: row.id,
+    subdomain: row.subdomain,
+    name: row.name,
+    nameAr: row.name_ar,
+    defaultLocale: row.default_locale,
+  };
+}
+
+/** Applies the migrations in packages/db/drizzle. Run as cps_owner. */
+export async function runMigrations(connectionString: string, migrationsFolder: string) {
+  const { db, pool } = createDb(connectionString, 1);
+  try {
+    await migrate(db, { migrationsFolder });
+  } finally {
+    await pool.end();
+  }
+}

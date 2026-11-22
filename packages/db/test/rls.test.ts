@@ -1,0 +1,165 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { eq, sql } from "drizzle-orm";
+import { startTestDatabase, type TestDatabase } from "../src/testing";
+import { agencyBySubdomain, createDb, withTenant, type Db } from "../src/client";
+import { seedDemo } from "../src/seed";
+import { agencies, clientAccounts } from "../src/schema";
+
+/** Drizzle wraps driver errors; the Postgres message is on cause. */
+async function postgresError(work: Promise<unknown>): Promise<string> {
+  const error = await work.then(
+    () => null,
+    (e: Error) => e,
+  );
+  if (!error) throw new Error("expected the query to fail");
+  return String((error.cause as Error | undefined)?.message ?? error.message);
+}
+
+let database: TestDatabase;
+let app: { db: Db; pool: { end: () => Promise<void> } };
+let owner: typeof app;
+let acme: string;
+let beta: string;
+
+beforeAll(async () => {
+  database = await startTestDatabase();
+  owner = createDb(database.ownerUrl, 2);
+  app = createDb(database.appUrl, 4);
+  const ids = await seedDemo(owner.db);
+  acme = ids.acme!;
+  beta = ids.beta!;
+}, 120_000);
+
+afterAll(async () => {
+  await app?.pool.end();
+  await owner?.pool.end();
+  await database?.stop();
+});
+
+describe("every agency-owned table", () => {
+  it("has agency_id with a foreign key, an index, forced RLS and a policy", async () => {
+    const { rows } = await owner.db.execute<{
+      table: string;
+      rls: boolean;
+      forced: boolean;
+      policies: number;
+      has_fk: boolean;
+      has_index: boolean;
+    }>(sql`
+      select c.relname as table,
+             c.relrowsecurity as rls,
+             c.relforcerowsecurity as forced,
+             (select count(*)::int from pg_policy p where p.polrelid = c.oid) as policies,
+             exists (select 1 from pg_constraint k
+                     where k.conrelid = c.oid and k.contype = 'f'
+                       and k.confrelid = 'agencies'::regclass) as has_fk,
+             exists (select 1 from pg_index i
+                     where i.indrelid = c.oid and i.indkey[0] = a.attnum) as has_index
+      from pg_class c
+      join pg_namespace n on n.oid = c.relnamespace and n.nspname = 'public'
+      join pg_attribute a on a.attrelid = c.oid and a.attname = 'agency_id' and not a.attisdropped
+      where c.relkind = 'r'`);
+
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) {
+      expect(row, row.table).toMatchObject({
+        rls: true,
+        forced: true,
+        has_fk: true,
+        has_index: true,
+      });
+      expect(row.policies, row.table).toBeGreaterThan(0);
+    }
+  });
+
+  it("is the only kind of table besides agencies itself", async () => {
+    const { rows } = await owner.db.execute<{ table: string }>(sql`
+      select c.relname as table from pg_class c
+      join pg_namespace n on n.oid = c.relnamespace and n.nspname = 'public'
+      where c.relkind = 'r'
+        and c.relname <> 'agencies'
+        and not exists (select 1 from pg_attribute a
+                        where a.attrelid = c.oid and a.attname = 'agency_id')`);
+    expect(rows.map((r) => r.table)).toEqual([]);
+  });
+});
+
+describe("row-level security as the API's role", () => {
+  it("shows nothing when no agency is set", async () => {
+    const rows = await app.db.select().from(clientAccounts);
+    expect(rows).toEqual([]);
+  });
+
+  it("shows only the current agency's rows", async () => {
+    const rows = await withTenant(app.db, acme, (tx) => tx.select().from(clientAccounts));
+    expect(rows.length).toBe(2);
+    expect(rows.every((r) => r.agencyId === acme)).toBe(true);
+  });
+
+  it("refuses to write a row into another agency", async () => {
+    const write = withTenant(app.db, acme, (tx) =>
+      tx.insert(clientAccounts).values({ agencyId: beta, name: "Smuggled" }),
+    );
+    expect(await postgresError(write)).toMatch(/row-level security/);
+  });
+
+  it("refuses to move a row to another agency", async () => {
+    const move = withTenant(app.db, acme, (tx) =>
+      tx.update(clientAccounts).set({ agencyId: beta }).where(eq(clientAccounts.agencyId, acme)),
+    );
+    expect(await postgresError(move)).toMatch(/row-level security/);
+  });
+
+  it("can't change another agency's rows even by id", async () => {
+    const [betaRow] = await withTenant(app.db, beta, (tx) => tx.select().from(clientAccounts));
+    const updated = await withTenant(app.db, acme, (tx) =>
+      tx
+        .update(clientAccounts)
+        .set({ name: "Hijacked" })
+        .where(eq(clientAccounts.id, betaRow!.id))
+        .returning(),
+    );
+    expect(updated).toEqual([]);
+  });
+
+  it("does not carry the agency over to the next transaction on the same connection", async () => {
+    const single = createDb(database.appUrl, 1);
+    try {
+      await withTenant(single.db, acme, (tx) => tx.select().from(clientAccounts));
+      const after = await single.db.select().from(clientAccounts);
+      expect(after).toEqual([]);
+    } finally {
+      await single.pool.end();
+    }
+  });
+
+  it("sees only its own agency row", async () => {
+    const rows = await withTenant(app.db, acme, (tx) => tx.select().from(agencies));
+    expect(rows.map((r) => r.id)).toEqual([acme]);
+  });
+
+  it("can't create agencies", async () => {
+    const create = app.db.insert(agencies).values({ subdomain: "evil", name: "Evil" });
+    expect(await postgresError(create)).toMatch(/permission denied/);
+  });
+});
+
+describe("agencyBySubdomain", () => {
+  it("finds an active agency by host label, case-insensitively", async () => {
+    const found = await agencyBySubdomain(app.db, "ACME");
+    expect(found).toMatchObject({ id: acme, subdomain: "acme", defaultLocale: "en" });
+  });
+
+  it("returns null for an unknown or suspended agency", async () => {
+    expect(await agencyBySubdomain(app.db, "nobody")).toBeNull();
+    await owner.db.update(agencies).set({ status: "suspended" }).where(eq(agencies.id, beta));
+    expect(await agencyBySubdomain(app.db, "beta")).toBeNull();
+    await owner.db.update(agencies).set({ status: "active" }).where(eq(agencies.id, beta));
+  });
+});
+
+describe("withTenant", () => {
+  it("rejects an agency id that is not a uuid", async () => {
+    await expect(withTenant(app.db, "1' or '1'='1", async () => 0)).rejects.toThrow(/invalid/);
+  });
+});

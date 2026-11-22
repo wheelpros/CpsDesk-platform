@@ -1,0 +1,35 @@
+{
+  "nav": {
+    "overview": "Overview",
+    "clients": "Clients",
+    "main": "Main"
+  },
+  "shell": {
+    "language": "العربية",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "overview": {
+    "title": "Overview",
+    "welcome": "Welcome to {{agency}}.",
+    "clientCount_one": "You have {{count}} client account.",
+    "clientCount_other": "You have {{count}} client accounts."
+  },
+  "clients": {
+    "title": "Clients",
+    "nameLabel": "Client name",
+    "namePlaceholder": "For example, Northwind Trading",
+    "add": "Add client",
+    "adding": "Adding…",
+    "added": "Client added.",
+    "empty": "No clients yet. Add your first client above.",
+    "since": "Added {{date}}",
+    "nameRequired": "Enter the client's name."
+  },
+  "errors": {
+    "unknownAgency": "There is no agency at this address. Check the link you were given.",
+    "loadFailed": "This couldn't be loaded. Check your connection and reload the page.",
+    "saveFailed": "This couldn't be saved. Try again."
+  },
+  "loading": "Loading…"
+}

@@ -1,0 +1,59 @@
+import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
+import { RouterProvider } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { api, ApiRequestError } from "@/shared/lib/api";
+import { AgencyContext } from "./agency-context";
+import { applyLocale, savedLocale } from "./i18n";
+import { router } from "./router";
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: { retry: (count, error) => !(error instanceof ApiRequestError) && count < 2 },
+  },
+});
+
+export function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AgencyGate />
+    </QueryClientProvider>
+  );
+}
+
+/** Nothing renders until the host's agency is known; its default language applies unless the viewer chose one. */
+function AgencyGate() {
+  const { t } = useTranslation();
+  const agency = useQuery({ queryKey: ["agency"], queryFn: api.agency, staleTime: Infinity });
+
+  useEffect(() => {
+    if (agency.data) void applyLocale(savedLocale() ?? agency.data.defaultLocale);
+  }, [agency.data]);
+
+  useEffect(() => {
+    if (agency.data) document.title = agency.data.name;
+  }, [agency.data]);
+
+  if (agency.isPending) return <CenteredMessage>{t("loading")}</CenteredMessage>;
+  if (agency.isError) {
+    const isUnknown = agency.error instanceof ApiRequestError && agency.error.status === 404;
+    return (
+      <CenteredMessage role="alert">
+        {t(isUnknown ? "errors.unknownAgency" : "errors.loadFailed")}
+      </CenteredMessage>
+    );
+  }
+  return (
+    <AgencyContext.Provider value={agency.data}>
+      <RouterProvider router={router} />
+    </AgencyContext.Provider>
+  );
+}
+
+function CenteredMessage({ children, role }: { children: React.ReactNode; role?: "alert" }) {
+  return (
+    <div className="grid min-h-dvh place-items-center p-6 text-center text-ink-muted" role={role}>
+      <p className="max-w-md">{children}</p>
+    </div>
+  );
+}

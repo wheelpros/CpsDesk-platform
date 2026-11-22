@@ -1,0 +1,49 @@
+import {
+  Catch,
+  HttpException,
+  HttpStatus,
+  Logger,
+  type ArgumentsHost,
+  type ExceptionFilter,
+} from "@nestjs/common";
+import type { ApiError } from "@cpsdesk/contracts";
+import type { FastifyReply } from "fastify";
+
+const CODES: Record<number, string> = {
+  400: "bad_request",
+  401: "unauthorized",
+  403: "forbidden",
+  404: "not_found",
+  409: "conflict",
+  429: "too_many_requests",
+};
+
+/** Every error leaves in one shape, and server faults never leak details. */
+@Catch()
+export class ApiErrorFilter implements ExceptionFilter {
+  private readonly logger = new Logger(ApiErrorFilter.name);
+
+  catch(exception: unknown, host: ArgumentsHost) {
+    const reply = host.switchToHttp().getResponse<FastifyReply>();
+    const status =
+      exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
+
+    if (status >= 500) this.logger.error(exception);
+
+    const body: ApiError = {
+      error: {
+        code: CODES[status] ?? "internal_error",
+        message: status >= 500 ? "Something went wrong" : messageOf(exception),
+      },
+    };
+    void reply.status(status).send(body);
+  }
+}
+
+function messageOf(exception: unknown): string {
+  if (!(exception instanceof HttpException)) return "Request failed";
+  const response = exception.getResponse();
+  if (typeof response === "string") return response;
+  const message = (response as { message?: unknown }).message;
+  return Array.isArray(message) ? String(message[0]) : String(message ?? exception.message);
+}

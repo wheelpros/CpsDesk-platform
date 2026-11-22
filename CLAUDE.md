@@ -1,0 +1,38 @@
+# CpsDesk platform
+
+Multi-agency rebuild of the CpsDesk client portal. See README.md for setup and layout. The old PHP portal (`D:\OrbsAI\CpsDesk`) is the reference for features and permissions; never modify it from here.
+
+## Rules that keep agencies apart
+
+- Every agency-owned table: `agency_id uuid NOT NULL` with a foreign key to `agencies`, an index, `UNIQUE (agency_id, id)`, the `tenantPolicy` from `schema.ts`, and `FORCE ROW LEVEL SECURITY` in a custom migration. `packages/db/test/rls.test.ts` enforces this.
+- Database access lives in `*.repository.ts` files only, and every query runs inside `withTenant(db, agencyId, ...)`. The agency comes from `@CurrentAgency()`, never from a request body or query string.
+- Every new endpoint that reads or writes agency data gets a cross-agency case in `apps/api/test/api/isolation.test.ts`.
+- Unknown agency, another agency's id and a malformed id all return the same 404.
+
+## Code conventions
+
+- API modules: `controller` parses and calls the service; `service` holds business rules; `repository` touches the database. Browser and (later) AI routes call the same service.
+- Request and reply shapes come from `@cpsdesk/contracts`. Validate bodies with `new ZodBody(schema)`.
+- Errors leave the API as `{ error: { code, message } }` (`ApiErrorFilter`); 5xx never includes details.
+- Query helpers (`eq`, `sql`, ...) are imported from `@cpsdesk/db`, not `drizzle-orm`, so there is one copy.
+- Web: semantic colour tokens only (`bg-surface`, `text-ink-muted`, `bg-brand`), defined in `apps/web/src/styles.css`. Logical properties (`ms-`, `pe-`, `start-`), never `left`/`right`. User-typed text gets `dir="auto"`.
+- Every visible string goes in both `apps/web/src/locales/ar.json` and `en.json`; a test fails if the keys differ. Arabic plurals need `_zero/_one/_two/_few/_many/_other`.
+- Small functions, guard clauses, names over comments. Comments explain why, not what.
+
+## Tests come with the change
+
+- Vitest unit tests next to the code they cover or under `test/unit`.
+- Database and API tests use Testcontainers (`@cpsdesk/db/testing`), never mocks of the database.
+- Playwright journeys in `apps/web/e2e` cover both languages, desktop and phone, plus axe WCAG 2.1 AA checks.
+
+## Git
+
+- Conventional, concise commit messages written as an engineer would (`feat(api): ...`, `fix(web): ...`). No AI attribution lines, co-author trailers or "generated with" footers.
+- Never push or create a remote repository without the owner's explicit approval.
+
+## Local machine notes (Windows)
+
+- API runs on port 3100 (3000 is used by something else).
+- `@swc/core` doesn't load here, so the API builds with tsc, and `apps/api/vitest.config.mts` transpiles with TypeScript to keep decorator metadata.
+- MinIO images can't be pulled; compose uses SeaweedFS for S3.
+- Vite listens on `localhost` (IPv6); use `localhost`, not `127.0.0.1`, when curling it.
