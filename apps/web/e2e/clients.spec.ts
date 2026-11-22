@@ -198,6 +198,11 @@ test.describe("Clients Management in Arabic", () => {
     await page.goto(agencyUrl("beta", "/clients"));
     await expect(page.getByRole("heading", { level: 1, name: "إدارة العملاء" })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    const search = page.getByRole("searchbox");
+    await expect(search).toHaveCSS("direction", "rtl");
+    await search.fill("client@beta");
+    await expect(search).toHaveCSS("direction", "ltr");
+    await search.fill("");
     await expectAlignedToInlineStart(
       page.getByRole("region", { name: "العملاء", exact: true }).getByText("client@beta.test"),
     );

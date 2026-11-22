@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { LucideIcon } from "lucide-react";
 import type { ComponentProps } from "react";
+import { placeholderFor } from "@/shared/lib/bidi";
 import { cn } from "@/shared/lib/cn";
 
 const inputVariants = cva(
@@ -22,9 +23,15 @@ type InputProps = Omit<ComponentProps<"input">, "size"> &
     icon?: LucideIcon;
   };
 
+// Padding on both sides: the field may type in the other direction (dir="ltr" or
+// "auto"), which flips its own inline sides away from the icon on the page.
 export function Input({ className, size, icon: Icon, ...props }: InputProps) {
   const input = (
-    <input className={cn(inputVariants({ size }), Icon && "ps-11.25", className)} {...props} />
+    <input
+      className={cn(inputVariants({ size }), Icon && "px-11.25", className)}
+      {...props}
+      placeholder={placeholderFor(props.dir, props.placeholder)}
+    />
   );
   if (!Icon) return input;
   return (

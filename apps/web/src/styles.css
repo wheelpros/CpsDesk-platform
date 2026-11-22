@@ -216,6 +216,30 @@ body {
 }
 
 /* In the base layer so a component can still turn it off with a utility (the combobox search box). */
+/*
+ * Fields in the other reading direction. A free-text field (dir="auto") that
+ * is still empty resolves to LTR in Chrome, so the placeholder and caret
+ * follow the page until something is typed. Always-Latin fields (dir="ltr":
+ * email, password, phone, URL, typed confirm words) keep LTR typing but line
+ * up with the rest of an Arabic form; `right` is deliberate, as the start of
+ * the RTL page is the end of the LTR field.
+ */
+@layer base {
+  :where([dir="rtl"]) :is(input, textarea)[dir="auto"]:placeholder-shown {
+    direction: rtl;
+    text-align: start;
+  }
+
+  :where([dir="ltr"]) :is(input, textarea)[dir="auto"]:placeholder-shown {
+    direction: ltr;
+    text-align: start;
+  }
+
+  :where([dir="rtl"]) :is(input, textarea)[dir="ltr"] {
+    text-align: right;
+  }
+}
+
 @layer base {
   :focus-visible {
     outline: 2px solid var(--focus);

@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import { placeholderFor } from "@/shared/lib/bidi";
 import { cn } from "@/shared/lib/cn";
 
 /* shadcn/ui Textarea, styled like Input. */
@@ -12,6 +13,7 @@ export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
         className,
       )}
       {...props}
+      placeholder={placeholderFor(props.dir, props.placeholder)}
     />
   );
 }

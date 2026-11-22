@@ -4,3 +4,12 @@
  * and dialog text, where a <bdi> can't go.
  */
 export const isolate = (value: string) => `⁨${value}⁩`;
+
+/**
+ * Chrome reads an empty dir="auto" field as LTR. A blank placeholder lets
+ * styles.css see the field is empty (`:placeholder-shown`) and keep the caret
+ * on the page's reading side until something is typed.
+ */
+export function placeholderFor(dir: string | undefined, placeholder: string | undefined) {
+  return placeholder ?? (dir === "auto" ? " " : undefined);
+}
