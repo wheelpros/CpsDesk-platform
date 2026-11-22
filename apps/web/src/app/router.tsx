@@ -5,6 +5,7 @@ import { AcceptInvitationPage } from "@/features/auth/accept-invitation-page";
 import { ForgotPasswordPage } from "@/features/auth/forgot-password-page";
 import { ResetPasswordPage } from "@/features/auth/reset-password-page";
 import { SignInPage } from "@/features/auth/sign-in-page";
+import { SignUpPage } from "@/features/auth/sign-up-page";
 import { ClientsPage } from "@/features/clients/clients-page";
 import { OverviewPage } from "@/features/overview/overview-page";
 import { Shell } from "./shell";
@@ -20,6 +21,12 @@ const signInRoute = createRoute({
     notice: z.enum(["password-reset"]).optional().catch(undefined),
   }),
   component: SignInPage,
+});
+
+const signUpRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/sign-up",
+  component: SignUpPage,
 });
 
 const forgotPasswordRoute = createRoute({
@@ -53,6 +60,7 @@ const acceptInvitationRoute = createRoute({
 
 const routeTree = rootRoute.addChildren([
   signInRoute,
+  signUpRoute,
   forgotPasswordRoute,
   resetPasswordRoute,
   acceptInvitationRoute,

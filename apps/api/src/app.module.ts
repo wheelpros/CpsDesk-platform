@@ -16,6 +16,7 @@ import { TenantGuard } from "./core/tenancy/tenant.guard";
 import { AgencyModule } from "./modules/agency/agency.module";
 import { AuditModule } from "./modules/audit/audit.module";
 import { ClientsModule } from "./modules/clients/clients.module";
+import { SignUpModule } from "./modules/sign-up/sign-up.module";
 import { HealthController } from "./modules/health/health.controller";
 
 /** Seams for tests: stand-ins for outside services. */
@@ -39,6 +40,7 @@ export class AppModule {
         AgencyModule,
         ClientsModule,
         AuditModule,
+        SignUpModule,
       ],
       controllers: [HealthController],
       providers: [

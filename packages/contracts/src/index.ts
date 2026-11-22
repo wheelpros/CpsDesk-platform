@@ -135,6 +135,16 @@ export const acceptInvitationSchema = z.object({
 });
 export type AcceptInvitation = z.infer<typeof acceptInvitationSchema>;
 
+/** A request for a client account from the sign-in page. Staff approve it before anyone can sign in. */
+export const signUpSchema = z.object({
+  name: z.string().trim().min(1).max(150),
+  email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
+  company: z.string().trim().min(1).max(150),
+  password: z.string().min(PASSWORD_MIN_LENGTH).max(200),
+  locale: localeSchema,
+});
+export type SignUp = z.infer<typeof signUpSchema>;
+
 /* Audit trail */
 
 export const auditEventSchema = z.object({

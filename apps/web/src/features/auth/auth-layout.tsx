@@ -8,6 +8,8 @@ import { cn } from "@/shared/lib/cn";
 interface AuthLayoutProps {
   title: string;
   lede?: ReactNode;
+  /** Sign in / Register switch, above the heading, as on the original portal. */
+  tabs?: ReactNode;
   children?: ReactNode;
   /** Links under a divider at the bottom of the card, such as "Back to sign in". */
   footer?: ReactNode;
@@ -17,7 +19,7 @@ interface AuthLayoutProps {
  * The card every signed-out page shares, as on the original portal: the
  * agency's logo, a heading and its lede, the form, and the copyright line.
  */
-export function AuthLayout({ title, lede, children, footer }: AuthLayoutProps) {
+export function AuthLayout({ title, lede, tabs, children, footer }: AuthLayoutProps) {
   const { t } = useTranslation();
   const agencyName = useAgencyName();
   return (
@@ -30,6 +32,7 @@ export function AuthLayout({ title, lede, children, footer }: AuthLayoutProps) {
           <div className="mb-6.5 flex justify-center">
             <AgencyLogo />
           </div>
+          {tabs}
           <h1 className="text-2xl font-bold">{title}</h1>
           {lede && <div className="mt-2 text-sm leading-normal text-ink-muted">{lede}</div>}
           {children && <div className="mt-6">{children}</div>}

@@ -29,6 +29,8 @@ The new app keeps the original portal's look. Its colours, type and component si
 - **Heading size.** Admin login used the browser default (32px); forgot, reset and join used 24px. 24px is kept.
 - **Footer text colour.** The copyright line used `#98a1ad`, which is 2.6:1 on white and fails WCAG AA. It now uses `ink-muted` (5:1). Size, weight and capitals are unchanged.
 - **Password hint colour.** `#98a2b3` (2.5:1) became `ink-muted` for the same reason.
+- **Sign in / Register tabs.** Grey labels on the `#eef0f3` track measured 4.5:1 or just under. The track now uses the page background with a hairline border, which keeps the look and passes.
+- **Register tab.** The original asked people to tick "I agree to the Terms and Privacy Policy", but both links went nowhere. The tick box is left out until an agency can set those pages. A second request for an address that already has an account, or an open request, no longer says "Email already exists": the answer is the same as for a new address.
 - **Status messages.** Some pages showed "Please wait..." in the status line as well as on the button. Only the button changes now, so the status line holds results only.
 
 ## Added, within the same look

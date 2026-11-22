@@ -102,6 +102,18 @@
     "nameRequired": "أدخل اسمك.",
     "nameTooLong": "استخدم 150 حرفًا أو أقل.",
     "joinAction": "الانضمام إلى الفريق",
-    "settingUp": "جارٍ الإعداد…"
+    "settingUp": "جارٍ الإعداد…",
+    "register": "إنشاء حساب",
+    "accountOptions": "تسجيل الدخول أو إنشاء حساب",
+    "signUpTitle": "طلب حساب",
+    "signUpLede": "لعملاء هذه الوكالة. يعمل حسابك بعد موافقة الفريق عليه.",
+    "fullName": "الاسم الكامل",
+    "workEmail": "بريد العمل",
+    "companyName": "اسم الشركة",
+    "companyRequired": "أدخل اسم شركتك، فبه سيعرفك الفريق.",
+    "signUpAction": "إرسال الطلب",
+    "sendingRequest": "جارٍ الإرسال…",
+    "requestSentTitle": "تم إرسال الطلب",
+    "requestSent": "شكرًا يا {{name}}. ستراجع {{agency}} طلبك وتراسلك عندما يصبح حسابك جاهزًا."
   }
 }

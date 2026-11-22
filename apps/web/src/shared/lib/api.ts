@@ -14,6 +14,7 @@ import {
   type Invitation,
   type RequestPasswordReset,
   type SignIn,
+  type SignUp,
 } from "@cpsdesk/contracts";
 import { z } from "zod";
 
@@ -69,6 +70,7 @@ export const api = {
     request(invitationSchema, "/invitations/check", json({ token })),
   acceptInvitation: (input: AcceptInvitation): Promise<CurrentUser> =>
     request(currentUserSchema, "/invitations/accept", json(input)),
+  signUp: (input: SignUp): Promise<null> => request(z.null(), "/sign-up", json(input)),
   agency: (): Promise<Agency> => request(agencySchema, "/agency"),
   clients: async (): Promise<ClientAccount[]> =>
     (await request(listOf(clientAccountSchema), "/clients")).items,

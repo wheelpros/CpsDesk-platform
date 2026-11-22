@@ -369,3 +369,41 @@ export const accountTokens = pgTable(
     tenantPolicy(() => t.agencyId),
   ],
 );
+
+/**
+ * Someone asking for a client account from the sign-in page, as the original
+ * portal's Register tab did. Nothing can sign in with it: staff approve it
+ * (clients.approve) into a client account and a person, or decline it.
+ */
+export const signUpRequests = pgTable(
+  "sign_up_requests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    companyName: text("company_name").notNull(),
+    locale: text("locale", { enum: ["ar", "en"] }).notNull(),
+    // argon2id, so approval can turn it into the person's password without asking again.
+    passwordHash: text("password_hash").notNull(),
+    status: text("status", { enum: ["pending", "approved", "declined"] })
+      .notNull()
+      .default("pending"),
+    createdAt: createdAt(),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+    decidedBy: uuid("decided_by"),
+  },
+  (t) => [
+    index("sign_up_requests_agency_id_idx").on(t.agencyId),
+    unique("sign_up_requests_agency_id_id_key").on(t.agencyId, t.id),
+    // One open request per address.
+    uniqueIndex("sign_up_requests_pending_email_key")
+      .on(t.agencyId, sql`lower(${t.email})`)
+      .where(sql`${t.status} = 'pending'`),
+    check("sign_up_requests_status_check", sql`${t.status} in ('pending', 'approved', 'declined')`),
+    check("sign_up_requests_locale_check", sql`${t.locale} in ('ar', 'en')`),
+    tenantPolicy(() => t.agencyId),
+  ],
+);

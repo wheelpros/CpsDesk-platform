@@ -10,6 +10,7 @@ import { Input } from "@/shared/ui/input";
 import { PasswordInput } from "@/shared/ui/password-input";
 import { ForgotPasswordLink } from "./auth-links";
 import { AuthLayout, FormStatus } from "./auth-layout";
+import { AuthTabs } from "./auth-tabs";
 import { emailField } from "./fields";
 import { GoogleSignIn } from "./google-button";
 import { safeRedirect } from "./safe-redirect";
@@ -48,7 +49,7 @@ export function SignInPage() {
     : error === "google" && "auth.googleFailed";
 
   return (
-    <AuthLayout title={t("auth.title")}>
+    <AuthLayout tabs={<AuthTabs />} title={t("auth.title")}>
       <form onSubmit={submit} noValidate className="space-y-4.5">
         {notice === "password-reset" && !failure && (
           <FormStatus kind="success">{t("auth.passwordWasReset")}</FormStatus>

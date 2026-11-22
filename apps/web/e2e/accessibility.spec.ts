@@ -15,6 +15,8 @@ const SIGNED_OUT = [
   { subdomain: "acme", path: `/reset-password#token=${"A".repeat(43)}`, heading: "Reset password" },
   { subdomain: "beta", path: "/reset-password", heading: "إعادة تعيين كلمة المرور" },
   { subdomain: "acme", path: "/accept-invitation", heading: "Join Acme Agency" },
+  { subdomain: "acme", path: "/sign-up", heading: "Request an account" },
+  { subdomain: "beta", path: "/sign-up", heading: "طلب حساب" },
   { subdomain: "beta", path: "/accept-invitation", heading: "انضم إلى استوديو بيتا" },
 ];
 

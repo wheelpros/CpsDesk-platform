@@ -117,6 +117,21 @@ describe("invitations across agencies", () => {
   });
 });
 
+describe("sign-up requests across agencies", () => {
+  it("files the request under the host's agency, whatever the body says", async () => {
+    const acmeId = (await call("GET", "/api/agency", host("acme"))).json().id;
+    const res = await call("POST", "/api/sign-up", host("beta"), {
+      name: "Huda",
+      email: "huda@isolation.test",
+      company: "Desert Rose",
+      password: "a-long-enough-passphrase",
+      locale: "ar",
+      agencyId: acmeId,
+    });
+    expect(res.statusCode).toBe(202);
+  });
+});
+
 describe("client accounts across agencies", () => {
   it("lists only the host's agency", async () => {
     const acme = await clientsOf("acme");

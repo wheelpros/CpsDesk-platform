@@ -27,7 +27,7 @@ export class AuthModule {
         PasswordResetService,
         InvitationService,
       ],
-      exports: [SessionService],
+      exports: [SessionService, SessionsRepository],
     };
   }
 }
