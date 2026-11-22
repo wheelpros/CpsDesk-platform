@@ -1,11 +1,9 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { PAGE_SIZE } from "@cpsdesk/contracts";
 import {
-  accountTokens,
   and,
   asc,
   clientAccounts,
-  clientStaff,
   count,
   eq,
   ilike,
@@ -45,19 +43,26 @@ export interface ClientRecord {
   people: ClientPersonRow[];
 }
 
+/*
+ * The raw SQL below names its outer table in full: drizzle leaves columns of
+ * a single-table query unqualified, and inside a subquery an unqualified "id"
+ * would bind to the subquery's own table.
+ */
+
 /** Only clients the scope lets the viewer see. */
 export function visibleTo(scope: ClientScope) {
   if (scope.seesAll) return undefined;
-  return sql`exists (select 1 from ${clientStaff} where ${clientStaff.clientAccountId} = ${clientAccounts.id} and ${clientStaff.userId} = ${scope.viewerId})`;
+  return sql`exists (select 1 from client_staff cs
+    where cs.client_account_id = "client_accounts"."id" and cs.user_id = ${scope.viewerId})`;
 }
 
 /** Has a password: joined. Otherwise invited while a link still works, then expired. */
 export const personStatus = sql<PersonStatus>`case
-  when ${users.passwordHash} is not null then 'active'
+  when "users"."password_hash" is not null then 'active'
   when exists (
-    select 1 from ${accountTokens}
-    where ${accountTokens.userId} = ${users.id} and ${accountTokens.purpose} = 'invite'
-      and ${accountTokens.usedAt} is null and ${accountTokens.expiresAt} > now()
+    select 1 from account_tokens t
+    where t.user_id = "users"."id" and t.purpose = 'invite'
+      and t.used_at is null and t.expires_at > now()
   ) then 'invited'
   else 'expired' end`;
 
@@ -130,9 +135,25 @@ function matches(search: string) {
   const pattern = containsPattern(search);
   return or(
     ilike(clientAccounts.name, pattern),
-    sql`exists (select 1 from ${users} p where p.client_account_id = ${clientAccounts.id}
+    sql`exists (select 1 from users p where p.client_account_id = "client_accounts"."id"
       and (p.name ilike ${pattern} or p.email ilike ${pattern}))`,
   );
+}
+
+/** Teammates plus live invitations: the places used besides the owner. */
+export async function seatsTaken(tx: TenantTx, accountId: string): Promise<number> {
+  const [row] = await tx
+    .select({ n: count() })
+    .from(users)
+    .innerJoin(clientAccounts, eq(clientAccounts.id, users.clientAccountId))
+    .where(
+      and(
+        eq(users.clientAccountId, accountId),
+        sql`${users.id} is distinct from ${clientAccounts.ownerUserId}`,
+        sql`${personStatus} <> 'expired'`,
+      ),
+    );
+  return row!.n;
 }
 
 export async function peopleOf(tx: TenantTx, accountId: string): Promise<ClientPersonRow[]> {

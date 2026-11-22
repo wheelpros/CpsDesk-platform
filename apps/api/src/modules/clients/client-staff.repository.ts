@@ -61,7 +61,7 @@ export class ClientStaffRepository {
             eq(users.kind, "staff"),
             eq(users.status, "active"),
             inArray(users.role, [...roles]),
-            sql`not exists (select 1 from ${clientStaff} where ${clientStaff.clientAccountId} = ${accountId} and ${clientStaff.userId} = ${users.id})`,
+            sql`not exists (select 1 from client_staff cs where cs.client_account_id = ${accountId} and cs.user_id = "users"."id")`,
           ),
         )
         .orderBy(asc(sql`lower(${users.name})`)),

@@ -194,6 +194,29 @@ describe("client accounts across agencies", () => {
     expect(add.statusCode).toBe(404);
   });
 
+  it("can't reach another agency's people, owner or accounts to merge", async () => {
+    const [acmeClient] = await clientsOf("acme");
+    const [betaClient] = await clientsOf("beta");
+    const betaProfile = (await call("GET", `/api/clients/${betaClient!.id}`, host("beta"))).json();
+    const betaOwner = betaProfile.owner.id;
+    const beta = `/api/clients/${betaClient!.id}`;
+    const acme = `/api/clients/${acmeClient!.id}`;
+    expect((await call("DELETE", `${beta}/people/${betaOwner}`, host("acme"))).statusCode).toBe(
+      404,
+    );
+    expect((await call("DELETE", `${acme}/people/${betaOwner}`, host("acme"))).statusCode).toBe(
+      404,
+    );
+    const owner = { personId: betaOwner, confirm: "OWNER" };
+    expect((await call("POST", `${acme}/owner`, host("acme"), owner)).statusCode).toBe(404);
+    expect(
+      (await call("GET", `${acme}/merge-preview?from=${betaClient!.id}`, host("acme"))).statusCode,
+    ).toBe(404);
+    const merge = { from: betaClient!.id, confirm: "MERGE" };
+    expect((await call("POST", `${acme}/merge`, host("acme"), merge)).statusCode).toBe(404);
+    expect((await call("GET", beta, host("beta"))).json().owner.id).toBe(betaOwner);
+  });
+
   it("can't edit, note or delete another agency's client", async () => {
     const [betaClient] = await clientsOf("beta");
     const url = `/api/clients/${betaClient!.id}`;
