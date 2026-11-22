@@ -52,6 +52,11 @@
     "tooManyAttempts": "محاولات تسجيل دخول كثيرة. انتظر 15 دقيقة ثم حاول مرة أخرى.",
     "or": "أو",
     "continueWithGoogle": "المتابعة باستخدام Google",
-    "googleFailed": "لم ينجح تسجيل الدخول عبر Google. استخدم حساب Google بنفس البريد المسجّل هنا، أو سجّل الدخول بكلمة المرور."
+    "googleFailed": "لم ينجح تسجيل الدخول عبر Google. استخدم حساب Google بنفس البريد المسجّل هنا، أو سجّل الدخول بكلمة المرور.",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "moreOptions": "خيارات أخرى",
+    "copyright": "© {{year}} {{name}}. جميع الحقوق محفوظة.",
+    "emailPlaceholder": "name@company.com"
   }
 }

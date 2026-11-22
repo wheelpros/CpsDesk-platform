@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { safeRedirect } from "./sign-in-page";
+import { safeRedirect } from "./safe-redirect";
 
 describe("safeRedirect", () => {
   it.each(["/", "/clients", "/clients?page=2"])("keeps the in-app path %s", (path) => {

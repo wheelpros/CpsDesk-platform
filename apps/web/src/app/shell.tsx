@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/cn";
-import { useAgency } from "./agency-context";
+import { useAgencyName } from "./agency-context";
 import { LanguageSwitch } from "./language-switch";
 import type { Permission } from "@cpsdesk/permissions";
 import { SignOutButton } from "@/features/auth/sign-out-button";
@@ -17,11 +17,10 @@ const NAV: { to: "/" | "/clients"; key: string; icon: typeof Users; permission?:
 
 /** Sidebar on the reading start side (right in Arabic, left in English), a drawer on phones. */
 export function Shell() {
-  const { t, i18n } = useTranslation();
-  const agency = useAgency();
+  const { t } = useTranslation();
   const can = useCan();
   const [isMenuOpen, setMenuOpen] = useState(false);
-  const agencyName = i18n.language === "ar" ? (agency.nameAr ?? agency.name) : agency.name;
+  const agencyName = useAgencyName();
 
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr]">

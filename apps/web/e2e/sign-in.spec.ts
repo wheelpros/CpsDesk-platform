@@ -7,7 +7,7 @@ test("a signed-out visitor is sent to sign in, then back to the page they asked 
   await page.goto(agencyUrl("acme", "/clients"));
   await expect(page).toHaveURL(/\/sign-in\?redirect=%2Fclients/);
   await page.getByLabel("Email").fill(directorOf("acme"));
-  await page.getByLabel("Password").fill(DEMO_PASSWORD);
+  await page.getByLabel("Password", { exact: true }).fill(DEMO_PASSWORD);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("heading", { name: "Clients" })).toBeVisible();
 });
@@ -33,7 +33,7 @@ test("a field's error waits for the field to be left, and clears on the next key
   await page.goto(agencyUrl("acme", "/sign-in"));
   await page.getByLabel("Email").fill("not-an-email");
   await expect(page.getByText("Enter an email like name@company.com.")).toHaveCount(0);
-  await page.getByLabel("Password").focus();
+  await page.getByLabel("Password", { exact: true }).focus();
   await expect(page.getByText("Enter an email like name@company.com.")).toBeVisible();
   await page.getByLabel("Email").press("End");
   await page.getByLabel("Email").pressSequentially("@acme.test");
@@ -45,7 +45,7 @@ test("a wrong password says what to check, without revealing whether the email e
 }) => {
   await page.goto(agencyUrl("acme", "/sign-in"));
   await page.getByLabel("Email").fill(directorOf("acme"));
-  await page.getByLabel("Password").fill("not-the-password");
+  await page.getByLabel("Password", { exact: true }).fill("not-the-password");
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("alert")).toContainText("don’t match an account here");
 });
@@ -53,7 +53,7 @@ test("a wrong password says what to check, without revealing whether the email e
 test("signing out ends the session and protects the app again", async ({ page }) => {
   await page.goto(agencyUrl("beta", "/sign-in"));
   await page.getByLabel("البريد الإلكتروني").fill(directorOf("beta"));
-  await page.getByLabel("كلمة المرور").fill(DEMO_PASSWORD);
+  await page.getByLabel("كلمة المرور", { exact: true }).fill(DEMO_PASSWORD);
   await page.getByRole("button", { name: "تسجيل الدخول" }).click();
   await expect(page.getByRole("heading", { name: "نظرة عامة" })).toBeVisible();
 
@@ -66,7 +66,7 @@ test("signing out ends the session and protects the app again", async ({ page })
 async function signInAs(page: import("@playwright/test").Page, email: string) {
   await page.goto(agencyUrl("acme", "/sign-in"));
   await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(DEMO_PASSWORD);
+  await page.getByLabel("Password", { exact: true }).fill(DEMO_PASSWORD);
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
 }
@@ -88,4 +88,15 @@ test("a Super Admin sees clients but can't add one", async ({ page }) => {
 test("a failed Google round trip explains what to try instead", async ({ page }) => {
   await page.goto(agencyUrl("acme", "/sign-in?error=google"));
   await expect(page.getByRole("alert")).toContainText("Google sign-in didn’t work");
+});
+
+test("the password can be shown to check it, and hidden again", async ({ page }) => {
+  await page.goto(agencyUrl("acme", "/sign-in"));
+  const password = page.getByLabel("Password", { exact: true });
+  await password.fill("typed-secret");
+  await expect(password).toHaveAttribute("type", "password");
+  await page.getByRole("button", { name: "Show password" }).click();
+  await expect(password).toHaveAttribute("type", "text");
+  await page.getByRole("button", { name: "Hide password" }).click();
+  await expect(password).toHaveAttribute("type", "password");
 });

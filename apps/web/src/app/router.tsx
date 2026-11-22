@@ -1,6 +1,7 @@
 import { createRootRoute, createRoute, createRouter, Outlet } from "@tanstack/react-router";
 import { z } from "zod";
-import { RequireSignIn, SignInPage } from "@/features/auth/sign-in-page";
+import { RequireSignIn } from "@/features/auth/require-sign-in";
+import { SignInPage } from "@/features/auth/sign-in-page";
 import { ClientsPage } from "@/features/clients/clients-page";
 import { OverviewPage } from "@/features/overview/overview-page";
 import { Shell } from "./shell";

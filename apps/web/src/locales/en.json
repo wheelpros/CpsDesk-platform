@@ -48,6 +48,11 @@
     "tooManyAttempts": "Too many sign-in attempts. Wait 15 minutes, then try again.",
     "or": "or",
     "continueWithGoogle": "Continue with Google",
-    "googleFailed": "Google sign-in didn’t work. Use the Google account with the same email as your account here, or sign in with your password."
+    "googleFailed": "Google sign-in didn’t work. Use the Google account with the same email as your account here, or sign in with your password.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "moreOptions": "More options",
+    "copyright": "© {{year}} {{name}}. All rights reserved.",
+    "emailPlaceholder": "name@company.com"
   }
 }
