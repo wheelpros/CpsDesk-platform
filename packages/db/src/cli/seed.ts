@@ -9,7 +9,7 @@ if (!url) {
 
 const { db, pool } = createDb(url, 1);
 try {
-  const ids = await seedDemo(db);
+  const ids = await seedDemo(db, process.env.SEED_PASSWORD || undefined);
   const made = Object.keys(ids);
   console.log(made.length ? `Seeded: ${made.join(", ")}` : "Demo agencies already exist.");
 } finally {

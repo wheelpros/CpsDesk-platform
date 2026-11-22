@@ -46,3 +46,29 @@ export const apiErrorSchema = z.object({
   }),
 });
 export type ApiError = z.infer<typeof apiErrorSchema>;
+
+/* Sign-in and sessions */
+
+export const signInSchema = z.object({
+  email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
+  password: z.string().min(1).max(200),
+});
+export type SignIn = z.infer<typeof signInSchema>;
+
+export const currentUserSchema = z.object({
+  id: z.uuid(),
+  kind: z.enum(["staff", "client"]),
+  name: z.string(),
+  email: z.string(),
+  locale: localeSchema.nullable(),
+});
+export type CurrentUser = z.infer<typeof currentUserSchema>;
+
+/** Long enough to resist guessing; no composition rules (NIST SP 800-63B). */
+export const PASSWORD_MIN_LENGTH = 12;
+
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1).max(200),
+  newPassword: z.string().min(PASSWORD_MIN_LENGTH).max(200),
+});
+export type ChangePassword = z.infer<typeof changePasswordSchema>;

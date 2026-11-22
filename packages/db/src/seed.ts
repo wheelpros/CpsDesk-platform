@@ -1,5 +1,9 @@
+import { hash } from "@node-rs/argon2";
 import { agencies, clientAccounts, users } from "./schema";
 import { withTenant, type Db } from "./client";
+
+/** Development and test only. Never used outside a seeded local or test database. */
+export const DEMO_PASSWORD = "demo-password-1";
 
 /** Two demo agencies, so the isolation boundary is visible from day one. */
 export const demoAgencies = [
@@ -22,8 +26,9 @@ export const demoAgencies = [
 ];
 
 /** Inserts the demo agencies. Run as cps_owner; idempotent on subdomain. */
-export async function seedDemo(db: Db): Promise<Record<string, string>> {
+export async function seedDemo(db: Db, password = DEMO_PASSWORD): Promise<Record<string, string>> {
   const ids: Record<string, string> = {};
+  const passwordHash = await hash(password);
   for (const a of demoAgencies) {
     const [row] = await db
       .insert(agencies)
@@ -38,7 +43,7 @@ export async function seedDemo(db: Db): Promise<Record<string, string>> {
     if (!row) continue;
     ids[a.subdomain] = row.id;
     await withTenant(db, row.id, async (tx) => {
-      await tx.insert(users).values({ agencyId: row.id, kind: "staff", ...a.staff });
+      await tx.insert(users).values({ agencyId: row.id, kind: "staff", passwordHash, ...a.staff });
       await tx.insert(clientAccounts).values(a.clients.map((name) => ({ agencyId: row.id, name })));
     });
   }

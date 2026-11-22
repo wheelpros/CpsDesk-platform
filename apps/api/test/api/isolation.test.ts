@@ -4,20 +4,26 @@
  * invisible, and a body can never choose the agency.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { hostOf as host, startTestApp, type TestApp } from "./test-app";
+import { hostOf as host, originOf, signIn, startTestApp, type TestApp } from "./test-app";
 
 let testApp: TestApp;
+const cookies: Record<string, string> = {};
 
 beforeAll(async () => {
   testApp = await startTestApp();
+  cookies.acme = await signIn(testApp.app, "acme");
+  cookies.beta = await signIn(testApp.app, "beta");
 }, 120_000);
 
 afterAll(async () => {
   await testApp?.close();
 });
 
+/** A request from a signed-in director's browser on that host. */
 function call(method: "GET" | "POST", url: string, hostName: string, payload?: object) {
-  return testApp.app.inject({ method, url, headers: { host: hostName }, payload });
+  const subdomain = hostName.split(".")[0]!;
+  const headers = { host: hostName, origin: originOf(subdomain), cookie: cookies[subdomain] ?? "" };
+  return testApp.app.inject({ method, url, headers, payload });
 }
 
 async function clientsOf(subdomain: string): Promise<{ id: string; name: string }[]> {

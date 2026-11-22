@@ -1,0 +1,93 @@
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Inject,
+  Post,
+  Req,
+  Res,
+  UnauthorizedException,
+} from "@nestjs/common";
+import { RouteConfig } from "@nestjs/platform-fastify";
+import type { AgencyRow } from "@cpsdesk/db";
+import {
+  changePasswordSchema,
+  signInSchema,
+  type ChangePassword,
+  type CurrentUser,
+  type SignIn,
+} from "@cpsdesk/contracts";
+import type { FastifyReply } from "fastify";
+import { APP_CONFIG, type AppConfig } from "../../config";
+import type { ApiRequest } from "../http/api-request";
+import { ZodBody } from "../http/zod-body.pipe";
+import { CurrentAgency } from "../tenancy/tenant.guard";
+import { CurrentSession, Public } from "./auth.guard";
+import { AuthService } from "./auth.service";
+import type { ActiveSession } from "./session.service";
+import { sessionCookieName, sessionCookieOptions } from "./session-cookie";
+
+/** Ten tries per address per 15 minutes, on top of the global limit. */
+const SIGN_IN_RATE_LIMIT = { rateLimit: { max: 10, timeWindow: "15 minutes" } };
+
+@Controller("auth")
+export class AuthController {
+  constructor(
+    private readonly auth: AuthService,
+    @Inject(APP_CONFIG) private readonly config: AppConfig,
+  ) {}
+
+  @Post("sign-in")
+  @Public()
+  @HttpCode(HttpStatus.OK)
+  @RouteConfig(SIGN_IN_RATE_LIMIT)
+  async signIn(
+    @CurrentAgency() agency: AgencyRow,
+    @Body(new ZodBody(signInSchema)) input: SignIn,
+    @Req() request: ApiRequest,
+    @Res({ passthrough: true }) reply: FastifyReply,
+  ): Promise<CurrentUser> {
+    const { user, token, expiresAt } = await this.auth.signIn(agency.id, input, {
+      userAgent: request.headers["user-agent"]?.slice(0, 500) ?? null,
+      ipAddress: request.ip,
+    });
+    reply.setCookie(
+      sessionCookieName(this.config),
+      token,
+      sessionCookieOptions(this.config, expiresAt),
+    );
+    return user;
+  }
+
+  @Post("sign-out")
+  @Public()
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async signOut(
+    @Req() request: ApiRequest,
+    @Res({ passthrough: true }) reply: FastifyReply,
+  ): Promise<void> {
+    if (request.agency && request.auth)
+      await this.auth.signOut(request.agency.id, request.auth.session.id);
+    reply.clearCookie(sessionCookieName(this.config), sessionCookieOptions(this.config));
+  }
+
+  @Get("me")
+  @Public()
+  me(@Req() request: ApiRequest): CurrentUser {
+    if (!request.auth) throw new UnauthorizedException("Sign in to continue");
+    return this.auth.toCurrentUser(request.auth.user);
+  }
+
+  @Post("password")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @RouteConfig(SIGN_IN_RATE_LIMIT)
+  changePassword(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() auth: ActiveSession,
+    @Body(new ZodBody(changePasswordSchema)) input: ChangePassword,
+  ): Promise<void> {
+    return this.auth.changePassword(agency.id, auth, input);
+  }
+}

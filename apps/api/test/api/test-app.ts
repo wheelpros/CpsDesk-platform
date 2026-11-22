@@ -4,7 +4,7 @@
  */
 import type { NestFastifyApplication } from "@nestjs/platform-fastify";
 import { RedisContainer, type StartedRedisContainer } from "@testcontainers/redis";
-import { createDb, seedDemo } from "@cpsdesk/db";
+import { createDb, DEMO_PASSWORD, seedDemo } from "@cpsdesk/db";
 import { startTestDatabase, type TestDatabase } from "@cpsdesk/db/testing";
 import { createApp } from "../../src/app";
 import type { AppConfig } from "../../src/config";
@@ -53,4 +53,30 @@ export async function startTestApp(
       await database.stop();
     },
   };
+}
+
+let nextAddress = 1;
+/** A fresh client address per call, so the sign-in rate limit only bites where a test means it to. */
+export const freshAddress = () => `10.1.${Math.floor(nextAddress / 250)}.${nextAddress++ % 250}`;
+
+export const originOf = (subdomain: string) => `http://${hostOf(subdomain)}`;
+
+export const staffEmailOf = (subdomain: string) => `director@${subdomain}.test`;
+
+/** Signs in as the agency's demo director and returns the cookie header to send. */
+export async function signIn(
+  app: NestFastifyApplication,
+  subdomain: string,
+  password: string = DEMO_PASSWORD,
+): Promise<string> {
+  const res = await app.inject({
+    method: "POST",
+    url: "/api/auth/sign-in",
+    headers: { host: hostOf(subdomain), origin: originOf(subdomain) },
+    payload: { email: staffEmailOf(subdomain), password },
+    remoteAddress: freshAddress(),
+  });
+  if (res.statusCode !== 200) throw new Error(`sign-in failed: ${res.statusCode} ${res.body}`);
+  const cookie = res.cookies.find((c) => c.name === "cps_session");
+  return `cps_session=${cookie!.value}`;
 }

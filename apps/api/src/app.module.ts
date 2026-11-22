@@ -1,6 +1,9 @@
 import { Module, type DynamicModule } from "@nestjs/common";
 import { APP_FILTER, APP_GUARD } from "@nestjs/core";
 import { APP_CONFIG, type AppConfig } from "./config";
+import { AuthGuard } from "./core/auth/auth.guard";
+import { AuthModule } from "./core/auth/auth.module";
+import { OriginGuard } from "./core/http/origin.guard";
 import { DatabaseModule } from "./core/database/database.module";
 import { loggingModule } from "./core/logging/logging.module";
 import { ApiErrorFilter } from "./core/http/error.filter";
@@ -15,11 +18,14 @@ export class AppModule {
     return {
       module: AppModule,
       global: true,
-      imports: [loggingModule(config), DatabaseModule, ClientsModule],
+      imports: [loggingModule(config), DatabaseModule, AuthModule, ClientsModule],
       controllers: [HealthController, AgencyController],
       providers: [
         { provide: APP_CONFIG, useValue: config },
+        // Order matters: agency from host, then same-origin writes, then the session.
         { provide: APP_GUARD, useClass: TenantGuard },
+        { provide: APP_GUARD, useClass: OriginGuard },
+        { provide: APP_GUARD, useClass: AuthGuard },
         { provide: APP_FILTER, useClass: ApiErrorFilter },
       ],
       exports: [APP_CONFIG],

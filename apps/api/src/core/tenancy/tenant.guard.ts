@@ -8,13 +8,11 @@ import {
   type ExecutionContext,
 } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
-import { agencyBySubdomain, type AgencyRow, type Db } from "@cpsdesk/db";
-import type { FastifyRequest } from "fastify";
+import { agencyBySubdomain, type Db } from "@cpsdesk/db";
 import { APP_CONFIG, type AppConfig } from "../../config";
 import { DB } from "../database/database.module";
+import { apiRequestOf } from "../http/api-request";
 import { agencySubdomainFromHost } from "./host";
-
-type TenantRequest = FastifyRequest & { agency?: AgencyRow };
 
 const NO_TENANT = "cpsdesk:no-tenant";
 /** For the few routes that answer on any host, such as the health check. */
@@ -34,13 +32,9 @@ export class TenantGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const skip = this.reflector.getAllAndOverride<boolean>(NO_TENANT, [
-      context.getHandler(),
-      context.getClass(),
-    ]);
-    if (skip) return true;
+    if (isNoTenant(this.reflector, context)) return true;
 
-    const request = context.switchToHttp().getRequest<TenantRequest>();
+    const request = apiRequestOf(context);
     const subdomain = agencySubdomainFromHost(request.host, this.config.BASE_DOMAIN);
     const agency = subdomain ? await agencyBySubdomain(this.db, subdomain) : null;
     if (!agency) throw new NotFoundException("Not found");
@@ -50,9 +44,15 @@ export class TenantGuard implements CanActivate {
   }
 }
 
+function isNoTenant(reflector: Reflector, context: ExecutionContext): boolean {
+  return Boolean(
+    reflector.getAllAndOverride<boolean>(NO_TENANT, [context.getHandler(), context.getClass()]),
+  );
+}
+
 /** The agency the TenantGuard resolved for this request. */
 export const CurrentAgency = createParamDecorator((_: unknown, context: ExecutionContext) => {
-  const agency = context.switchToHttp().getRequest<TenantRequest>().agency;
+  const agency = apiRequestOf(context).agency;
   if (!agency) throw new Error("CurrentAgency used on a @NoTenant() route");
   return agency;
 });
