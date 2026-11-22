@@ -27,6 +27,8 @@ jobs:
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
+      - run: pnpm knip
+      - run: pnpm audit
       # Unit tests, plus database and API tests on Testcontainers (Docker is on the runner).
       - run: pnpm test
 
@@ -55,10 +57,31 @@ jobs:
           path: apps/web/playwright-report
           retention-days: 7
 
-  images:
-    name: Docker images
+  secrets:
+    name: Secret scan
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -f apps/api/Dockerfile -t cpsdesk-api:${{ github.sha }} .
-      - run: docker build -f apps/web/Dockerfile -t cpsdesk-web:${{ github.sha }} .
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  images:
+    name: Docker images
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [api, web]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f apps/${{ matrix.app }}/Dockerfile -t cpsdesk-${{ matrix.app }}:${{ github.sha }} .
+      - name: Scan the image for known vulnerabilities
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: cpsdesk-${{ matrix.app }}:${{ github.sha }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          trivyignores: .trivyignore.yaml
+          exit-code: "1"

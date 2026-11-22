@@ -6,7 +6,8 @@ COPY . .
 RUN pnpm install --frozen-lockfile
 RUN pnpm turbo run build --filter=@cpsdesk/web...
 
-FROM caddy:2-alpine
+FROM caddy:2.11.9-alpine
+RUN apk upgrade --no-cache
 COPY apps/web/Caddyfile /etc/caddy/Caddyfile
 COPY --from=build /repo/apps/web/dist /srv
 EXPOSE 8080

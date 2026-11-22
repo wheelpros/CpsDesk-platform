@@ -1,0 +1,10 @@
+# Each entry needs a reason and an expiry, so it gets looked at again.
+vulnerabilities:
+  - id: CVE-2026-78661
+    paths:
+      - usr/bin/caddy
+    statement: >-
+      golang.org/x/net/html parsing in the Caddy binary. Our Caddyfile only
+      serves static files (no templates or markdown handlers), so the parser
+      is not reached. Waiting on a Caddy release built with x/net >= 0.62.0.
+    expired_at: 2026-12-31

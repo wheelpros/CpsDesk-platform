@@ -6,7 +6,7 @@ import en from "@/locales/en.json";
 
 const STORAGE_KEY = "cpsdesk.locale";
 
-export const directionOf = (locale: Locale) => (locale === "ar" ? "rtl" : "ltr");
+const directionOf = (locale: Locale) => (locale === "ar" ? "rtl" : "ltr");
 
 /** The viewer's saved choice, if browser storage allows one. */
 export function savedLocale(): Locale | null {
@@ -42,8 +42,6 @@ void i18n.use(initReactI18next).init({
   fallbackLng: "en",
   interpolation: { escapeValue: false },
 });
-
-export { i18n };
 
 document.documentElement.lang = i18n.language;
 document.documentElement.dir = directionOf(i18n.language as Locale);

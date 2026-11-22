@@ -1,0 +1,18 @@
+# Fast checks on staged files before each commit; the full suite runs in CI.
+pre-commit:
+  parallel: true
+  commands:
+    format:
+      glob: "*.{ts,tsx,js,mjs,json,md,yml,yaml,css}"
+      run: pnpm exec prettier --check {staged_files}
+    lint:
+      glob: "*.{ts,tsx,js,mjs}"
+      run: pnpm exec eslint {staged_files}
+    secrets:
+      run: |
+        if command -v gitleaks >/dev/null 2>&1; then gitleaks protect --staged --redact; fi
+
+pre-push:
+  commands:
+    typecheck:
+      run: pnpm typecheck

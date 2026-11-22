@@ -17,13 +17,18 @@
     "services:down": "docker compose down",
     "db:migrate": "pnpm --filter @cpsdesk/db migrate",
     "db:seed": "pnpm --filter @cpsdesk/db seed",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "knip": "knip",
+    "audit": "pnpm audit --audit-level=high --prod",
+    "prepare": "node scripts/install-hooks.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.34.0",
     "eslint": "^9.34.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^16.3.0",
+    "knip": "^6.47.0",
+    "lefthook": "^2.2.2",
     "prettier": "^3.6.2",
     "turbo": "^2.5.6",
     "typescript": "^5.9.2",
