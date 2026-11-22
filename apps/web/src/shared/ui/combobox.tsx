@@ -5,7 +5,7 @@ import { buttonVariants } from "./button";
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "./command";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 
-export interface ComboboxOption {
+interface ComboboxOption {
   value: string;
   label: string;
 }

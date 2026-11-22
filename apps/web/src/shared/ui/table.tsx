@@ -54,13 +54,3 @@ export function TableCell({ className, ...props }: ComponentProps<"td">) {
     <td data-slot="table-cell" className={cn("px-6 py-3.5 align-middle", className)} {...props} />
   );
 }
-
-export function TableCaption({ className, ...props }: ComponentProps<"caption">) {
-  return (
-    <caption
-      data-slot="table-caption"
-      className={cn("mt-4 text-sm text-ink-muted", className)}
-      {...props}
-    />
-  );
-}

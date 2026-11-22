@@ -59,22 +59,3 @@ export function CardAction({ className, ...props }: ComponentProps<"div">) {
     <div data-slot="card-action" className={cn("flex flex-wrap gap-2", className)} {...props} />
   );
 }
-
-export function CardContent({ className, ...props }: ComponentProps<"div">) {
-  return (
-    <div data-slot="card-content" className={cn("px-4 py-5 tablet:px-6", className)} {...props} />
-  );
-}
-
-export function CardFooter({ className, ...props }: ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card-footer"
-      className={cn(
-        "flex flex-wrap items-center gap-3 border-t border-line px-4 py-3.5 tablet:px-6",
-        className,
-      )}
-      {...props}
-    />
-  );
-}

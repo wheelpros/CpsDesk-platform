@@ -19,9 +19,9 @@ import { DB } from "../../core/database/database.module";
 import { containsPattern, offsetOf, type PageRequest } from "../../core/http/paging";
 import type { ClientScope } from "./client-scope";
 
-export type ClientAccountRow = typeof clientAccounts.$inferSelect;
-export type ClientUserRow = typeof users.$inferSelect;
-export type PersonStatus = "active" | "invited" | "expired";
+type ClientAccountRow = typeof clientAccounts.$inferSelect;
+type ClientUserRow = typeof users.$inferSelect;
+type PersonStatus = "active" | "invited" | "expired";
 
 export interface ClientListRow {
   id: string;
@@ -50,14 +50,14 @@ export interface ClientRecord {
  */
 
 /** Only clients the scope lets the viewer see. */
-export function visibleTo(scope: ClientScope) {
+function visibleTo(scope: ClientScope) {
   if (scope.seesAll) return undefined;
   return sql`exists (select 1 from client_staff cs
     where cs.client_account_id = "client_accounts"."id" and cs.user_id = ${scope.viewerId})`;
 }
 
 /** Has a password: joined. Otherwise invited while a link still works, then expired. */
-export const personStatus = sql<PersonStatus>`case
+const personStatus = sql<PersonStatus>`case
   when "users"."password_hash" is not null then 'active'
   when exists (
     select 1 from account_tokens t

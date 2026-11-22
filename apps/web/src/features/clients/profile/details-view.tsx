@@ -4,7 +4,7 @@ import type { ClientProfile } from "@cpsdesk/contracts";
 import { DetailField, DetailGrid } from "../detail-field";
 
 /** wa.me wants the number as digits only, country code first. */
-export const whatsappLink = (number: string) => `https://wa.me/${number.replace(/\D/g, "")}`;
+const whatsappLink = (number: string) => `https://wa.me/${number.replace(/\D/g, "")}`;
 
 export function DetailsView({ client }: { client: ClientProfile }) {
   const { t } = useTranslation();
