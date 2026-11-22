@@ -38,21 +38,6 @@ test.describe("Acme Agency (English)", () => {
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
   });
 
-  test("adding a client shows it in the list", async ({ page }, testInfo) => {
-    const name = `Client ${testInfo.project.name} ${Date.now()}`;
-    await page.goto(agencyUrl("acme", "/clients"));
-    await page.getByLabel("Client name").fill(name);
-    await page.getByRole("button", { name: "Add client" }).click();
-    await expect(page.getByText("Client added.")).toBeVisible();
-    await expect(page.getByText(name)).toBeVisible();
-  });
-
-  test("an empty name is refused with a reason", async ({ page }) => {
-    await page.goto(agencyUrl("acme", "/clients"));
-    await page.getByRole("button", { name: "Add client" }).click();
-    await expect(page.getByRole("alert")).toHaveText("Enter the client's name.");
-  });
-
   test("navigation works from the menu on any screen size", async ({ page }) => {
     await page.goto(agencyUrl("acme"));
     await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();

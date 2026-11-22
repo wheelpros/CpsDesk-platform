@@ -1,4 +1,5 @@
-const WEB_PORT = 5173;
+// Another port lets a second copy of the app run beside a dev server already on 5173.
+const WEB_PORT = Number(process.env.E2E_WEB_PORT ?? 5173);
 
 /** Seeded by `pnpm db:seed` for local and CI databases only. */
 export const DEMO_PASSWORD = process.env.SEED_PASSWORD || "demo-password-1";
