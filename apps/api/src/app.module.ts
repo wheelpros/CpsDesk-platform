@@ -16,6 +16,8 @@ import { TenantGuard } from "./core/tenancy/tenant.guard";
 import { AgencyModule } from "./modules/agency/agency.module";
 import { AuditModule } from "./modules/audit/audit.module";
 import { ClientsModule } from "./modules/clients/clients.module";
+import { PhotosModule } from "./modules/photos/photos.module";
+import { ProfileModule } from "./modules/profile/profile.module";
 import { ShellModule } from "./modules/shell/shell.module";
 import { SignUpModule } from "./modules/sign-up/sign-up.module";
 import { HealthController } from "./modules/health/health.controller";
@@ -40,6 +42,8 @@ export class AppModule {
         PermissionsModule,
         AgencyModule,
         ClientsModule,
+        PhotosModule,
+        ProfileModule,
         AuditModule,
         SignUpModule,
         ShellModule,

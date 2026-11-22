@@ -6,7 +6,8 @@ import { defineConfig, devices } from "@playwright/test";
  * API and the web dev server unless they are already running. The "setup"
  * project signs in once per agency and saves the session for the others.
  */
-const WEB_PORT = 5173;
+// Another port lets a second copy of the app run beside a dev server already on 5173.
+const WEB_PORT = Number(process.env.E2E_WEB_PORT ?? 5173);
 
 export default defineConfig({
   testDir: "e2e",
@@ -28,7 +29,7 @@ export default defineConfig({
   webServer: [
     {
       command: "node ../api/dist/main.js",
-      url: "http://127.0.0.1:3100/api/health",
+      url: process.env.E2E_API_HEALTH ?? "http://127.0.0.1:3100/api/health",
       reuseExistingServer: !process.env.CI,
       // The suite signs in, and loads pages, far more often than a person would.
       env: { SIGN_IN_ATTEMPTS_PER_15_MIN: "1000", RATE_LIMIT_PER_MINUTE: "10000" },

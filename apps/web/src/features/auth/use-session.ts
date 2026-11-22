@@ -1,7 +1,8 @@
 import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { AcceptInvitation, CurrentUser, SignIn } from "@cpsdesk/contracts";
 import type { Permission } from "@cpsdesk/permissions";
-import { api, isUnauthorized } from "@/shared/lib/api";
+import { isUnauthorized } from "@/shared/lib/api";
+import { authApi } from "@/features/auth/auth-api";
 
 const ME = ["me"] as const;
 
@@ -9,7 +10,7 @@ const ME = ["me"] as const;
 export const meQuery = queryOptions({
   queryKey: ME,
   queryFn: (): Promise<CurrentUser | null> =>
-    api.me().catch((error) => (isUnauthorized(error) ? null : Promise.reject(error))),
+    authApi.me().catch((error) => (isUnauthorized(error) ? null : Promise.reject(error))),
   staleTime: 60_000,
 });
 
@@ -30,7 +31,7 @@ export function useSignedInUser(): CurrentUser {
 export function useAcceptInvitation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: AcceptInvitation) => api.acceptInvitation(input),
+    mutationFn: (input: AcceptInvitation) => authApi.acceptInvitation(input),
     onSuccess: (user) => queryClient.setQueryData(ME, user),
   });
 }
@@ -38,7 +39,7 @@ export function useAcceptInvitation() {
 export function useSignIn() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: SignIn) => api.signIn(input),
+    mutationFn: (input: SignIn) => authApi.signIn(input),
     onSuccess: (user) => queryClient.setQueryData(ME, user),
   });
 }
@@ -47,7 +48,7 @@ export function useSignIn() {
 export function useSignOut() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: api.signOut,
+    mutationFn: authApi.signOut,
     onSettled: () => {
       queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== "agency" });
       queryClient.setQueryData(ME, null);

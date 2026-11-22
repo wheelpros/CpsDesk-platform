@@ -1,4 +1,5 @@
 import "reflect-metadata";
+import multipart from "@fastify/multipart";
 import { NestFactory } from "@nestjs/core";
 import { FastifyAdapter, type NestFastifyApplication } from "@nestjs/platform-fastify";
 import { Logger } from "nestjs-pino";
@@ -26,6 +27,8 @@ export async function createApp(
   );
   app.useLogger(app.get(Logger));
   await registerSecurity(app, config);
+  // Uploads (profile photos) only; each route sets its own size limit.
+  await app.register(multipart);
   app.setGlobalPrefix("api");
   app.enableShutdownHooks();
   await app.init();

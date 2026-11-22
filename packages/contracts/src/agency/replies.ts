@@ -1,0 +1,31 @@
+/* The agency a host name belongs to, and how it brands itself. */
+import { z } from "zod";
+import { localeSchema } from "../shared/locale";
+
+export const hexColorSchema = z
+  .string()
+  .regex(/^#[0-9a-fA-F]{6}$/)
+  .transform((value) => value.toLowerCase());
+
+/** Logo URLs carry a content hash, so a new logo shows at once and an old one caches forever. */
+export const agencyBrandSchema = z.object({
+  /** #rrggbb, or null for the default theme. */
+  color: hexColorSchema.nullable(),
+  logoUrl: z.string().nullable(),
+  /** For dark backgrounds. Null means the light logo is used there too. */
+  logoDarkUrl: z.string().nullable(),
+});
+export type AgencyBrand = z.infer<typeof agencyBrandSchema>;
+
+/** The agency the current host name belongs to: what the shell needs to brand itself. */
+export const agencySchema = z.object({
+  id: z.uuid(),
+  subdomain: z.string(),
+  name: z.string(),
+  nameAr: z.string().nullable(),
+  defaultLocale: localeSchema,
+  /** How people can sign in on this agency's page. */
+  signInMethods: z.array(z.enum(["password", "google"])),
+  brand: agencyBrandSchema,
+});
+export type Agency = z.infer<typeof agencySchema>;

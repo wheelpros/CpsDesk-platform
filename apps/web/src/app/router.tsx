@@ -13,9 +13,12 @@ import { ForgotPasswordPage } from "@/features/auth/forgot-password-page";
 import { ResetPasswordPage } from "@/features/auth/reset-password-page";
 import { SignInPage } from "@/features/auth/sign-in-page";
 import { SignUpPage } from "@/features/auth/sign-up-page";
-import { ClientsPage } from "@/features/clients/clients-page";
+import { ClientsPage } from "@/features/clients/list/clients-page";
+import { ClientProfilePage } from "@/features/clients/profile/client-profile-page";
+import { SignUpRequestPage } from "@/features/clients/sign-up/sign-up-request-page";
 import { meQuery } from "@/features/auth/use-session";
 import { OverviewPage } from "@/features/overview/overview-page";
+import { ProfilePage } from "@/features/profile/profile-page";
 import { ComingSoonPage } from "./coming-soon-page";
 import { canOpen, firstPage, type MenuPath } from "./navigation";
 import { Shell } from "./shell";
@@ -94,12 +97,24 @@ const COMING_SOON = [
   "/activity-reports",
   "/settings",
   "/help",
-  "/profile",
 ] as const satisfies readonly MenuPath[];
 
 function page(path: MenuPath, component: () => React.ReactNode) {
   return createRoute({ getParentRoute: () => appRoute, path, component });
 }
+
+/** Pages under a menu page: the menu item stays highlighted, and opening them needs the same permission. */
+const signUpRequestRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/clients/sign-ups/$id",
+  component: SignUpRequestPage,
+});
+
+const clientProfileRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/clients/$id",
+  component: ClientProfilePage,
+});
 
 const acceptInvitationRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -116,6 +131,9 @@ const routeTree = rootRoute.addChildren([
   appRoute.addChildren([
     page("/", OverviewPage),
     page("/clients", ClientsPage),
+    signUpRequestRoute,
+    clientProfileRoute,
+    page("/profile", ProfilePage),
     ...COMING_SOON.map((path) => page(path, ComingSoonPage)),
   ]),
 ]);

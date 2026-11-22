@@ -16,6 +16,9 @@ The new app keeps the original portal's look. Its colours, type and component si
 | `brand-soft`            | `#eeeef7`                                          | role pill and secondary button fill                     |
 | `accent`                | `#c9000b`                                          | the original `--brand` (sign-out, highlights)           |
 | `danger` / `success`    | `#c9000b` / `#067647`                              | form status lines                                       |
+| `*-soft` / `warn`       | `#e8faef`, `#fff3e5` / `#b54708`                   | Approved and Pending pills (`.badge` in clients pages)  |
+| `avatar` / `avatar-ink` | `#dce3ff` / `#3745a4`                              | the initial shown when someone has no photo             |
+| `on-solid`              | `#ffffff` (dark: `#0f1117`)                        | text on solid success and danger buttons                |
 | Font                    | Arial, Segoe UI, Tahoma                            | every page                                              |
 | Radii                   | 12px control, 10px nav item, 16px panel, 24px card | inputs and buttons, sidebar links, `.box`, sign-in card |
 | Card shadow             | `0 14px 35px rgb(0 0 0 / .08)`                     | sign-in card                                            |
@@ -43,6 +46,11 @@ The new app keeps the original portal's look. Its colours, type and component si
 - A dark theme derived from the same roles (`prefers-color-scheme: dark`).
 - Per-agency brand colour and logo. The agency picks one colour; `@cpsdesk/theme` derives the hover, tint, focus ring and button text for both themes, and darkens or lightens it (keeping its hue) until text on it and in it passes WCAG AA. With no colour set, the original navy applies.
 - A language switch at the top of every signed-out page.
+- Arabic text is set in IBM Plex Sans Arabic (self-hosted, 400/500/700); Latin words on Arabic pages use its Latin glyphs so the scripts match. English keeps Arial.
+- Toasts sit at the top corner on the reading side (top right in English, top left in Arabic) and are coloured by kind: success for completed actions, warning for removals, rejections and deletions, error for failures.
+- Lists page ten rows at a time with one shared pager. On a phone the "Showing x–y of n" line is centred under the centred page buttons; on desktop it sits at the start, the buttons at the end.
+- Pickers that choose a person or record are one searchable combobox with a select-style trigger and an explicit label.
+- Confirmations use one dialog; permanent actions ask for a typed word.
 
 ## Open question
 

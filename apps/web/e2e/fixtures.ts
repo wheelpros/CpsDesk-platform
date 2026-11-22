@@ -1,5 +1,7 @@
 import { test as base } from "@playwright/test";
 
+import { browseLikeAgencyVisitors } from "./support";
+
 export { expect, type Page } from "@playwright/test";
 
 /** The phone's "Log In" / "Register" button that opens the form from the login slideshow. */
@@ -12,6 +14,10 @@ export const slideshowIntro = (page: import("@playwright/test").Page) =>
  * login-slideshow.spec.ts uses the plain `test` to check that step itself.
  */
 export const test = base.extend({
+  context: async ({ context }, provide) => {
+    await browseLikeAgencyVisitors(context);
+    await provide(context);
+  },
   page: async ({ page }, provide) => {
     await page.addLocatorHandler(slideshowIntro(page), (intro) => intro.click());
     await provide(page);

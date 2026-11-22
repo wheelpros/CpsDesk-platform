@@ -6,7 +6,6 @@ import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import type { Invitation } from "@cpsdesk/contracts";
 import { useAgencyName } from "@/app/agency-context";
-import { api } from "@/shared/lib/api";
 import { Button } from "@/shared/ui/button";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
@@ -17,6 +16,7 @@ import { NewPasswordFields } from "./new-password-fields";
 import { linkFailureKey } from "./reset-password-page";
 import { useAcceptInvitation } from "./use-session";
 import { useLinkToken } from "./use-link-token";
+import { authApi } from "@/features/auth/auth-api";
 
 /** The original portal's "Join your team" page, for staff and clients alike. */
 export function AcceptInvitationPage() {
@@ -25,7 +25,7 @@ export function AcceptInvitationPage() {
   const token = useLinkToken();
   const invitation = useQuery({
     queryKey: ["invitation", token],
-    queryFn: () => api.checkInvitation(token!),
+    queryFn: () => authApi.checkInvitation(token!),
     enabled: Boolean(token),
     retry: false,
     staleTime: Infinity,

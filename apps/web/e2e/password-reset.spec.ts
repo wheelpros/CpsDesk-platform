@@ -69,8 +69,9 @@ test("an unknown address gets the same answer as a real one", async ({ page }) =
   await page.goto(agencyUrl("acme", "/forgot-password"));
   await page.getByLabel("Email").fill("nobody@acme.test");
   await page.getByRole("button", { name: "Send reset link" }).click();
+  // The address is wrapped in bidi isolates so it reads correctly in Arabic.
   await expect(page.getByRole("status")).toContainText(
-    "If nobody@acme.test has an account here, a reset link is on its way.",
+    /If \u2068?nobody@acme\.test\u2069? has an account here, a reset link is on its way\./,
   );
 });
 

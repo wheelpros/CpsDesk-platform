@@ -31,14 +31,55 @@
     "clientCount_other": "You have {{count}} client accounts."
   },
   "clients": {
-    "nameLabel": "Client name",
-    "namePlaceholder": "For example, Northwind Trading",
-    "add": "Add client",
-    "adding": "Adding…",
-    "added": "Client added.",
-    "empty": "No clients yet. Add your first client above.",
-    "since": "Added {{date}}",
-    "nameRequired": "Enter the client's name."
+    "subtitle": {
+      "approve": "Approve or reject new clients.",
+      "all": "Every client.",
+      "mine": "Clients whose team you are on."
+    },
+    "pending": {
+      "title": "Pending sign-ups",
+      "decide": "New clients waiting on your decision. Open one to approve or reject it.",
+      "wait": "New clients waiting on the Director's decision."
+    },
+    "list": {
+      "title": "Clients",
+      "subtitleDelete": "Approved accounts. Open one to manage or delete it.",
+      "subtitle": "Approved accounts you can manage."
+    },
+    "columns": {
+      "client": "Client",
+      "email": "Email",
+      "status": "Status",
+      "registered": "Registered",
+      "created": "Created at",
+      "actions": "Actions"
+    },
+    "status": {
+      "approved": "Approved",
+      "pending": "Pending"
+    },
+    "view": "View",
+    "viewClient": "View {{name}}",
+    "search": "Search by company, name or email",
+    "noMatch": "No clients match “{{search}}”.",
+    "empty": "No clients yet.",
+    "notFound": "This client isn't here, or isn't one of yours.",
+    "backToList": "Back to Clients Management",
+    "invite": {
+      "open": "Invite client",
+      "title": "Invite a client",
+      "description": "Their account is ready straight away. The owner gets an email to choose a password; the link works for 7 days.",
+      "company": "Company name",
+      "ownerName": "Owner's name",
+      "ownerEmail": "Owner's email",
+      "emailHint": "They'll sign in with this address.",
+      "send": "Send invite",
+      "sent": "Invite sent to {{email}}.",
+      "companyRequired": "Enter the company's name.",
+      "nameRequired": "Enter the owner's name.",
+      "tooLong": "That's too long. Shorten it a little.",
+      "emailTaken": "This email already has an account here."
+    }
   },
   "errors": {
     "unknownAgency": "There is no agency at this address. Check the link you were given.",
@@ -158,5 +199,195 @@
     "dark": "Dark",
     "system": "System",
     "language": "Language"
+  },
+  "shared": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "typeToConfirm": "Type {{word}} to confirm",
+    "pager": {
+      "showing": "Showing {{from}}–{{to}} of {{total}}",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{page}}"
+    }
+  },
+  "signUpRequest": {
+    "title": "Sign-up request",
+    "subtitle": "Someone asking for a client account.",
+    "registered": "Registered {{date}}",
+    "approve": "Approve",
+    "reject": "Reject",
+    "companyTaken": "An approved client already uses this company name. Check it's really a new company before approving, or merge the two afterwards.",
+    "nothingYet": "This sign-up hasn't been approved yet, so nothing is assigned to it. Approve it and the client's page opens.",
+    "waitingOnDirector": "This sign-up hasn't been approved yet. Once the Director approves it, the client's page opens.",
+    "approveTitle": "Approve sign-up",
+    "approveBody": "{{company}} becomes a client and {{name}} can sign in with the password they chose.",
+    "rejectTitle": "Reject sign-up",
+    "rejectBody": "{{name}} ({{email}}) will be turned away. They can sign up again later.",
+    "approved": "Approved. {{company}} is now a client.",
+    "rejected": "Sign-up rejected.",
+    "gone": "This sign-up has already been decided. Go back to the list to see where it went.",
+    "emailTaken": "This email already has an account here, so the sign-up can't become a new one."
+  },
+  "clientProfile": {
+    "title": "Client Profile",
+    "subtitle": "Everything this client has filled in, and who works on them.",
+    "joined": "Joined {{date}}",
+    "details": {
+      "title": "Details",
+      "fromProfile": "From the client's profile page.",
+      "editing": "Editing the client's profile details.",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "website": "Website",
+      "about": "About",
+      "company": "Company"
+    },
+    "edit": {
+      "open": "Edit details",
+      "save": "Save details",
+      "saved": "Details saved.",
+      "whatsappHint": "Needs the country code, like +44.",
+      "websiteHint": "https:// is added if you leave it off.",
+      "companyRequired": "Enter the company's name.",
+      "phoneInvalid": "Use digits, spaces and + ( ) - only.",
+      "whatsappInvalid": "Start with the country code, like +44.",
+      "websiteInvalid": "Enter a web address, like example.com.",
+      "tooLong": "That's too long. Shorten it a little."
+    },
+    "note": {
+      "title": "Internal note",
+      "private": "Private to you. No other staff member sees it, and the client never does.",
+      "placeholder": "Anything you want to remember about this client next time…",
+      "save": "Save note",
+      "saved": "Saved.",
+      "count": "{{length}} / {{max}}"
+    },
+    "people": {
+      "title": "Client's people",
+      "subtitle": "People on this client's account.",
+      "owner": "Owner",
+      "invited": "Invited",
+      "expired": "Invitation expired",
+      "joined": "Joined {{date}}",
+      "makeOwner": "Make owner",
+      "remove": "Remove",
+      "removeNamed": "Remove {{name}}",
+      "ownerTitle": "Change the account's owner",
+      "ownerBody": "{{name}} will manage this account's team and company details. The current owner becomes a teammate. Both keep their own sign-in.",
+      "removeTitle": "Remove from the client's team",
+      "removeBody": "{{name}} will lose access straight away. What they've already sent stays on the account.",
+      "ownerChanged": "{{name}} is now the owner.",
+      "removed": "{{name}} was removed.",
+      "cantChange": "That can't be done now: the owner can't be removed, and only someone who has set up their account can become the owner."
+    },
+    "merge": {
+      "open": "Merge another account into this one",
+      "choose": "Choose an account…",
+      "none": "No other clients match.",
+      "title": "Merge accounts",
+      "body": "{{source}} moves into {{target}}: {{people}}, its staff team and its notes. {{source}} is then deleted. This can't be undone.",
+      "people_one": "{{count}} person",
+      "people_other": "{{count}} people",
+      "namesDiffer": "The company names are different, so check these really are the same company.",
+      "tooMany": "Together they'd have more than 4 teammates, counting pending invitations. Remove someone first.",
+      "confirm": "Merge accounts",
+      "done": "Accounts merged."
+    },
+    "team": {
+      "title": "Team",
+      "subtitle": "Who works on this client. Being on the team is what shows the client to them everywhere.",
+      "columns": {
+        "account_manager": "Account Managers",
+        "super_admin": "Super Admins",
+        "admin": "Admins"
+      },
+      "one": {
+        "account_manager": "account manager",
+        "super_admin": "super admin",
+        "admin": "admin"
+      },
+      "none": "No {{role}} yet",
+      "add": "Add {{role}}…",
+      "search": "Search staff",
+      "noOneLeft": "No one left to add",
+      "added": "{{name}} added to the team.",
+      "removed": "{{name}} taken off the team.",
+      "removeNamed": "Take {{name}} off the team",
+      "removeTitle": "Remove from the team",
+      "removeBody": "{{name}} will be taken off this client's team and won't see the client in their lists."
+    },
+    "delete": {
+      "open": "Delete client",
+      "title": "Delete client",
+      "body": "{{company}} will be erased with everything tied to it: its people and their sign-ins, photos, staff team and notes. This can't be undone.",
+      "confirm": "Delete client",
+      "done": "{{company}} was deleted.",
+      "changed": "This client's owner has changed since the page opened. Reload and try again."
+    }
+  },
+  "profile": {
+    "title": "Profile & Settings",
+    "subtitle": "Your details, company and team.",
+    "photo": {
+      "title": "Profile photo",
+      "hint": "Shown on your account and your answers.",
+      "change": "Change photo",
+      "save": "Save photo",
+      "undo": "Undo",
+      "remove": "Remove photo",
+      "rule": "JPG, PNG or WEBP, up to 5 MB.",
+      "saved": "Photo saved.",
+      "removed": "Photo removed.",
+      "wrongType": "Use a JPG, PNG or WEBP image.",
+      "tooBig": "That image is over 5 MB. Pick a smaller one."
+    },
+    "details": {
+      "title": "Your details",
+      "hint": "How we address and reach you.",
+      "name": "Full name",
+      "email": "Email",
+      "emailFixed": "Contact an administrator to change your email.",
+      "whatsappHint": "Start with your country code, like +44. Spaces and dashes are fine.",
+      "nameRequired": "Enter your name.",
+      "tooLong": "That's too long. Shorten it a little.",
+      "save": "Save changes",
+      "saved": "Changes saved."
+    },
+    "company": {
+      "title": "Company",
+      "hint": "Shown on reports and reviews.",
+      "ownerOnly": "Only the account owner can change these.",
+      "name": "Company name",
+      "nameFixed": "Ask your account team to change this.",
+      "description": "Description"
+    },
+    "team": {
+      "title": "Team",
+      "hint": "People at your company with a login.",
+      "seats_one": "{{count}} of {{limit}} places used",
+      "seats_other": "{{count}} of {{limit}} places used",
+      "invite": "Invite teammate",
+      "inviteTitle": "Invite a teammate",
+      "inviteHint": "They'll get a link to set a password. It works for 3 days.",
+      "inviteEmail": "Their work email",
+      "send": "Send invite",
+      "invited": "Invite sent to {{email}}.",
+      "cantInvite": "That can't be sent: the team may be full, or the email already has an account or an invitation here.",
+      "full": "Your team is full. Remove someone or revoke an invite to add another.",
+      "you": "You",
+      "pendingTitle": "Pending invites",
+      "pendingHint": "Invites hold a place until used.",
+      "sentOn": "Sent {{date}}",
+      "resend": "Resend",
+      "resendTo": "Resend the invite to {{email}}",
+      "resent": "Invite sent again.",
+      "revoke": "Revoke",
+      "revokeFor": "Revoke the invite to {{email}}",
+      "revoked": "Invite revoked."
+    }
   }
 }

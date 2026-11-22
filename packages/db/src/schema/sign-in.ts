@@ -1,0 +1,131 @@
+import { sql } from "drizzle-orm";
+import {
+  check,
+  foreignKey,
+  index,
+  pgTable,
+  text,
+  timestamp,
+  unique,
+  uniqueIndex,
+  uuid,
+} from "drizzle-orm/pg-core";
+import { createdAt, tenantPolicy } from "./tenancy";
+import { agencies } from "./agencies";
+import { users } from "./people";
+
+/**
+ * One "Sign in with Google" attempt, from leaving the agency's page to
+ * coming back to it. Every secret is stored as a SHA-256 only. The browser
+ * binding is a cookie on the agency's host, so a code handed back can only
+ * finish in the browser that started.
+ */
+export const oauthLogins = pgTable(
+  "oauth_logins",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    provider: text("provider", { enum: ["google"] }).notNull(),
+    stateHash: text("state_hash").notNull(),
+    browserHash: text("browser_hash").notNull(),
+    codeVerifier: text("code_verifier").notNull(),
+    nonce: text("nonce").notNull(),
+    returnOrigin: text("return_origin").notNull(),
+    redirectPath: text("redirect_path").notNull(),
+    userId: uuid("user_id"),
+    handoffHash: text("handoff_hash"),
+    createdAt: createdAt(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+  },
+  (t) => [
+    index("oauth_logins_agency_id_idx").on(t.agencyId),
+    uniqueIndex("oauth_logins_state_hash_key").on(t.stateHash),
+    uniqueIndex("oauth_logins_handoff_hash_key").on(t.handoffHash),
+    check("oauth_logins_provider_check", sql`${t.provider} in ('google')`),
+    foreignKey({
+      name: "oauth_logins_user_fk",
+      columns: [t.agencyId, t.userId],
+      foreignColumns: [users.agencyId, users.id],
+    }).onDelete("cascade"),
+    tenantPolicy(() => t.agencyId),
+  ],
+);
+
+export const ACCOUNT_TOKEN_PURPOSES = ["password_reset", "invite"] as const;
+
+/**
+ * One-time links sent by email: a password reset, or an invitation to set a
+ * first password. Only the SHA-256 of the token is stored, and a token works
+ * once, until it expires.
+ */
+export const accountTokens = pgTable(
+  "account_tokens",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    userId: uuid("user_id").notNull(),
+    purpose: text("purpose", { enum: ACCOUNT_TOKEN_PURPOSES }).notNull(),
+    tokenHash: text("token_hash").notNull(),
+    // Who sent an invitation; null for a reset the person asked for themselves.
+    createdBy: uuid("created_by"),
+    createdAt: createdAt(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+  },
+  (t) => [
+    index("account_tokens_agency_id_idx").on(t.agencyId),
+    index("account_tokens_user_idx").on(t.agencyId, t.userId, t.purpose),
+    uniqueIndex("account_tokens_token_hash_key").on(t.tokenHash),
+    unique("account_tokens_agency_id_id_key").on(t.agencyId, t.id),
+    check("account_tokens_purpose_check", sql`${t.purpose} in ('password_reset', 'invite')`),
+    foreignKey({
+      name: "account_tokens_user_fk",
+      columns: [t.agencyId, t.userId],
+      foreignColumns: [users.agencyId, users.id],
+    }).onDelete("cascade"),
+    tenantPolicy(() => t.agencyId),
+  ],
+);
+
+/**
+ * Someone asking for a client account from the sign-in page, as the original
+ * portal's Register tab did. Nothing can sign in with it: staff approve it
+ * (clients.approve) into a client account and a person, or decline it.
+ */
+export const signUpRequests = pgTable(
+  "sign_up_requests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    companyName: text("company_name").notNull(),
+    locale: text("locale", { enum: ["ar", "en"] }).notNull(),
+    // argon2id, so approval can turn it into the person's password without asking again.
+    passwordHash: text("password_hash").notNull(),
+    status: text("status", { enum: ["pending", "approved", "declined"] })
+      .notNull()
+      .default("pending"),
+    createdAt: createdAt(),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+    decidedBy: uuid("decided_by"),
+  },
+  (t) => [
+    index("sign_up_requests_agency_id_idx").on(t.agencyId),
+    unique("sign_up_requests_agency_id_id_key").on(t.agencyId, t.id),
+    // One open request per address.
+    uniqueIndex("sign_up_requests_pending_email_key")
+      .on(t.agencyId, sql`lower(${t.email})`)
+      .where(sql`${t.status} = 'pending'`),
+    check("sign_up_requests_status_check", sql`${t.status} in ('pending', 'approved', 'declined')`),
+    check("sign_up_requests_locale_check", sql`${t.locale} in ('ar', 'en')`),
+    tenantPolicy(() => t.agencyId),
+  ],
+);

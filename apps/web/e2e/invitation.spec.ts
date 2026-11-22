@@ -1,5 +1,5 @@
 import { expect, test } from "./fixtures";
-import { agencyUrl, latestEmailTo, linkIn, sessionFile } from "./support";
+import { agencyUrl, browseLikeAgencyVisitors, latestEmailTo, linkIn, sessionFile } from "./support";
 
 // Desktop accepts Acme's invitation in English, phone accepts Beta's in Arabic.
 const CASES = {
@@ -32,6 +32,7 @@ test("an invited person sets their name and password from the email and lands si
   const sent = new Date(Date.now() - 1000);
 
   const director = await browser.newContext({ storageState: sessionFile(text.subdomain) });
+  await browseLikeAgencyVisitors(director);
   const directorPage = await director.newPage();
   await directorPage.goto(agencyUrl(text.subdomain, "/"));
   const status = await directorPage.evaluate(
@@ -49,6 +50,7 @@ test("an invited person sets their name and password from the email and lands si
   await director.close();
 
   const invitee = await browser.newContext({ ...testInfo.project.use, storageState: undefined });
+  await browseLikeAgencyVisitors(invitee);
   const page = await invitee.newPage();
   const mail = await latestEmailTo(request, email, sent);
   await page.goto(linkIn(mail.text));

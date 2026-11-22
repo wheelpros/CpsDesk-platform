@@ -113,6 +113,20 @@
       "when": 1795359070640,
       "tag": "0015_sign_up_requests_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795369639204,
+      "tag": "0016_client_people",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795369668101,
+      "tag": "0017_client_people_rls",
+      "breakpoints": true
     }
   ]
 }

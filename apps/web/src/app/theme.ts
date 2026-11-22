@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { runViewTransition, type Point } from "./view-transition";
 
 /*
  * Light, Dark, or System (follow the device). The choice lives in browser
@@ -47,6 +48,19 @@ export function setTheme(theme: Theme) {
     // Storage blocked: the choice lasts for this visit only.
   }
   paint();
+}
+
+/**
+ * A pick from a theme control: reveals the new theme in a circle growing from
+ * the control when the page actually changes, and applies it quietly when it
+ * doesn't (Dark to System on a dark device).
+ */
+export function switchTheme(theme: Theme, origin?: Point) {
+  const changes =
+    isDark(theme, window.matchMedia(DARK_QUERY).matches) !==
+    document.documentElement.classList.contains("dark");
+  if (!changes) return setTheme(theme);
+  runViewTransition(() => setTheme(theme), { kind: "theme", origin });
 }
 
 /** Keeps System in step with the device, and the page with the stored choice. */

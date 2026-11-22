@@ -1,29 +1,78 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
-import type { Actor } from "@cpsdesk/db";
-import type { ClientAccount, CreateClientAccount } from "@cpsdesk/contracts";
-import { ClientsRepository, type ClientAccountRow } from "./clients.repository";
+import { Injectable } from "@nestjs/common";
+import type { ClientPage, ClientProfile, PageQuery } from "@cpsdesk/contracts";
+import type { UserRow } from "../../core/auth/sessions.repository";
+import { isUuid, notFound } from "../../core/http/not-found";
+import { pageFrom } from "../../core/http/paging";
+import { PermissionService } from "../../core/permissions/permission.service";
+import { photoUrlOf } from "../photos/photo-url";
+import { ClientDetailsRepository } from "./client-details.repository";
+import { ClientScopeService } from "./client-scope";
+import { ClientsRepository, type ClientRecord } from "./clients.repository";
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
+/** Finding clients: the list, one profile, and the visibility check every other service uses. */
 @Injectable()
 export class ClientsService {
-  constructor(private readonly clients: ClientsRepository) {}
+  constructor(
+    private readonly clients: ClientsRepository,
+    private readonly details: ClientDetailsRepository,
+    private readonly scopes: ClientScopeService,
+    private readonly permissions: PermissionService,
+  ) {}
 
-  async list(agencyId: string): Promise<ClientAccount[]> {
-    return (await this.clients.list(agencyId)).map(toContract);
+  async page(agencyId: string, viewer: UserRow, query: PageQuery): Promise<ClientPage> {
+    const scope = await this.scopes.of(agencyId, viewer);
+    const { rows, total } = await this.clients.page(agencyId, scope, query);
+    const items = rows.map((row) => ({ ...row, createdAt: row.createdAt.toISOString() }));
+    return pageFrom(items, total, query.page);
   }
 
-  async get(agencyId: string, id: string): Promise<ClientAccount> {
-    const row = UUID.test(id) ? await this.clients.findById(agencyId, id) : null;
-    if (!row) throw new NotFoundException("Client not found");
-    return toContract(row);
+  async profile(agencyId: string, viewer: UserRow, id: string): Promise<ClientProfile> {
+    const record = await this.visible(agencyId, viewer, id);
+    const keepsNotes = await this.permissions.can(agencyId, viewer, "clients.edit");
+    const note = keepsNotes
+      ? await this.details.noteOf(agencyId, record.account.id, viewer.id)
+      : null;
+    return toProfile(record, note);
   }
 
-  async create(agencyId: string, input: CreateClientAccount, actor: Actor): Promise<ClientAccount> {
-    return toContract(await this.clients.create(agencyId, input.name, actor));
+  /** The client, if the viewer may see it. Otherwise the same 404 as a missing one. */
+  async visible(agencyId: string, viewer: UserRow, id: string): Promise<ClientRecord> {
+    if (!isUuid(id)) throw notFound();
+    const scope = await this.scopes.of(agencyId, viewer);
+    const record = await this.clients.findVisible(agencyId, id, scope);
+    if (!record) throw notFound();
+    return record;
   }
 }
 
-function toContract(row: ClientAccountRow): ClientAccount {
-  return { id: row.id, name: row.name, createdAt: row.createdAt.toISOString() };
+function toProfile({ account, owner, people }: ClientRecord, note: string | null): ClientProfile {
+  const isOwner = (id: string) => id === owner?.user.id;
+  const ordered = [...people].sort(
+    (a, b) => Number(isOwner(b.user.id)) - Number(isOwner(a.user.id)),
+  );
+  return {
+    id: account.id,
+    name: account.name,
+    createdAt: account.createdAt.toISOString(),
+    website: account.website,
+    description: account.description,
+    owner: owner && {
+      id: owner.user.id,
+      name: owner.user.name,
+      email: owner.user.email,
+      phone: owner.user.phone,
+      whatsapp: owner.user.whatsapp,
+      photoUrl: photoUrlOf(owner.user.id, owner.photoSha256),
+    },
+    people: ordered.map(({ user, status, photoSha256 }) => ({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      isOwner: isOwner(user.id),
+      photoUrl: photoUrlOf(user.id, photoSha256),
+      status,
+      joinedAt: user.createdAt.toISOString(),
+    })),
+    note,
+  };
 }

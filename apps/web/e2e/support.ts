@@ -1,4 +1,5 @@
-const WEB_PORT = 5173;
+// Another port lets a second copy of the app run beside a dev server already on 5173.
+const WEB_PORT = Number(process.env.E2E_WEB_PORT ?? 5173);
 
 /** Seeded by `pnpm db:seed` for local and CI databases only. */
 export const DEMO_PASSWORD = process.env.SEED_PASSWORD || "demo-password-1";
@@ -38,3 +39,16 @@ export const linkIn = (text: string) => {
   if (!url) throw new Error("no link in the email");
   return url;
 };
+
+/**
+ * The portal starts in the browser's language, and the test browser is
+ * English. On the Arabic demo agency it browses the way that agency's
+ * visitors do, in Arabic. locale.spec.ts checks the browser's language itself.
+ */
+export async function browseLikeAgencyVisitors(context: import("@playwright/test").BrowserContext) {
+  await context.addInitScript(() => {
+    if (!location.hostname.startsWith("beta.")) return;
+    Object.defineProperty(navigator, "languages", { get: () => ["ar-EG", "ar"] });
+    Object.defineProperty(navigator, "language", { get: () => "ar-EG" });
+  });
+}

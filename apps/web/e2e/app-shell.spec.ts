@@ -17,6 +17,7 @@ const LANGS = {
     expand: "Expand sidebar",
     signOut: "Sign out",
     profile: "Profile",
+    profileTitle: "Profile & Settings",
     director: "Acme Director",
     client: "Northwind Owner",
     light: "Light",
@@ -32,6 +33,7 @@ const LANGS = {
     expand: "توسيع القائمة",
     signOut: "تسجيل الخروج",
     profile: "الملف الشخصي",
+    profileTitle: "الملف الشخصي والإعدادات",
     director: "مدير بيتا",
     client: "صاحب مطاعم الواحة",
     light: "فاتح",
@@ -247,7 +249,7 @@ for (const lang of ["en", "ar"] as const) {
       await expect(page.getByRole("menuitem")).toHaveCount(2);
       await page.getByRole("menuitem", { name: L.profile }).click();
       await expect(page).toHaveURL(agencyUrl(L.subdomain, "/profile"));
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(L.profile);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(L.profileTitle);
     });
 
     test("a staff page's URL sends the client to their dashboard", async ({ page }) => {

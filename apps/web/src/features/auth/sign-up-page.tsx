@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { isolate } from "@/shared/lib/bidi";
 import { useMutation } from "@tanstack/react-query";
 import { ArrowRight, Building2, Lock, Mail, User } from "lucide-react";
 import { Link } from "@tanstack/react-router";
@@ -7,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import type { Locale } from "@cpsdesk/contracts";
 import { useAgencyName } from "@/app/agency-context";
-import { api, ApiRequestError } from "@/shared/lib/api";
+import { ApiRequestError } from "@/shared/lib/api";
 import { Button } from "@/shared/ui/button";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
@@ -16,6 +17,7 @@ import { FormStatus, PlainAuthLayout, switchLinkClass } from "./auth-layout";
 import { cn } from "@/shared/lib/cn";
 import { plainField, plainForm, plainSubmit } from "./plain-form";
 import { emailField, PASSWORD_MIN_LENGTH } from "./fields";
+import { authApi } from "@/features/auth/auth-api";
 
 const signUpForm = z.object({
   name: z.string().trim().min(1, "auth.nameRequired").max(150, "auth.nameTooLong"),
@@ -33,7 +35,7 @@ type SignUpForm = z.infer<typeof signUpForm>;
 export function SignUpPage() {
   const { t, i18n } = useTranslation();
   const agencyName = useAgencyName();
-  const send = useMutation({ mutationFn: api.signUp });
+  const send = useMutation({ mutationFn: authApi.signUp });
   const form = useForm<SignUpForm>({
     resolver: zodResolver(signUpForm),
     mode: "onBlur",
@@ -59,7 +61,7 @@ export function SignUpPage() {
       <PlainAuthLayout introAction={t("auth.register")} formFirst switchPrompt={switchPrompt}>
         <h1 className="text-2xl font-bold">{t("auth.requestSentTitle")}</h1>
         <p className="mt-2 text-sm leading-normal text-ink-muted">
-          {t("auth.requestSent", { name: send.variables.name, agency: agencyName })}
+          {t("auth.requestSent", { name: isolate(send.variables.name), agency: agencyName })}
         </p>
       </PlainAuthLayout>
     );

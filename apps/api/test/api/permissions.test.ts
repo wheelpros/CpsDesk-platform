@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
+  clientAccounts,
   createDb,
   DEMO_PASSWORD,
   demoEmail,
@@ -38,7 +39,7 @@ afterAll(async () => {
 const signInAs = (person: Person, subdomain = "acme") =>
   signIn(testApp.app, subdomain, DEMO_PASSWORD, demoEmail(person, subdomain));
 
-function call(cookie: string, method: "GET" | "POST", url: string, payload?: object) {
+function call(cookie: string, method: "GET" | "POST" | "PUT", url: string, payload?: object) {
   return testApp.app.inject({
     method,
     url,
@@ -48,8 +49,16 @@ function call(cookie: string, method: "GET" | "POST", url: string, payload?: obj
 }
 
 const listClients = (cookie: string) => call(cookie, "GET", "/api/clients");
-const addClient = (cookie: string) =>
-  call(cookie, "POST", "/api/clients", { name: `C ${Date.now()}` });
+/** A clients.edit action: writing your own note on Northwind, whose team everyone here is on. */
+async function editClient(cookie: string) {
+  const [northwind] = await withTenant(owner.db, agencyIds.acme!, (tx) =>
+    tx
+      .select()
+      .from(clientAccounts)
+      .where(sql`${clientAccounts.name} = 'Northwind Trading'`),
+  );
+  return call(cookie, "PUT", `/api/clients/${northwind!.id}/note`, { body: "Checked" });
+}
 
 async function userId(email: string): Promise<string> {
   const [row] = await withTenant(owner.db, agencyIds.acme!, (tx) =>
@@ -65,19 +74,19 @@ describe("catalog defaults, as in the original portal", () => {
   it("let the Director do everything", async () => {
     const cookie = await signInAs("director");
     expect((await listClients(cookie)).statusCode).toBe(200);
-    expect((await addClient(cookie)).statusCode).toBe(201);
+    expect((await editClient(cookie)).statusCode).toBe(204);
   });
 
-  it("let an Account Manager see and add clients", async () => {
+  it("let an Account Manager see and edit clients", async () => {
     const cookie = await signInAs("account_manager");
     expect((await listClients(cookie)).statusCode).toBe(200);
-    expect((await addClient(cookie)).statusCode).toBe(201);
+    expect((await editClient(cookie)).statusCode).toBe(204);
   });
 
-  it("let a Super Admin see clients but not add them", async () => {
+  it("let a Super Admin see clients but not edit them", async () => {
     const cookie = await signInAs("super_admin");
     expect((await listClients(cookie)).statusCode).toBe(200);
-    expect((await addClient(cookie)).statusCode).toBe(403);
+    expect((await editClient(cookie)).statusCode).toBe(403);
   });
 
   it("keep an Admin out of Clients Management", async () => {
@@ -125,7 +134,7 @@ describe("the Director's changes", () => {
         allowed: false,
       }),
     );
-    expect((await addClient(cookie)).statusCode).toBe(403);
+    expect((await editClient(cookie)).statusCode).toBe(403);
   });
 
   it("stay inside their own agency", async () => {

@@ -1,0 +1,38 @@
+import { sql } from "drizzle-orm";
+import { check, pgPolicy, pgTable, text, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { createdAt, currentAgency } from "./tenancy";
+
+export const agencies = pgTable(
+  "agencies",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    subdomain: text("subdomain").notNull(),
+    name: text("name").notNull(),
+    nameAr: text("name_ar"),
+    defaultLocale: text("default_locale", { enum: ["ar", "en"] })
+      .notNull()
+      .default("ar"),
+    status: text("status", { enum: ["active", "suspended"] })
+      .notNull()
+      .default("active"),
+    // #rrggbb, or null for the default theme. The app derives every other shade from it.
+    brandColor: text("brand_color"),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex("agencies_subdomain_key").on(t.subdomain),
+    check("agencies_brand_color_format", sql`${t.brandColor} ~ '^#[0-9a-f]{6}$'`),
+    check(
+      "agencies_subdomain_format",
+      sql`${t.subdomain} ~ '^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$'`,
+    ),
+    check("agencies_default_locale_check", sql`${t.defaultLocale} in ('ar', 'en')`),
+    check("agencies_status_check", sql`${t.status} in ('active', 'suspended')`),
+    // An agency sees only its own row. Host lookup goes through agency_by_subdomain().
+    pgPolicy("tenant_isolation", {
+      as: "permissive",
+      for: "select",
+      using: sql`${t.id} = ${currentAgency}`,
+    }),
+  ],
+);

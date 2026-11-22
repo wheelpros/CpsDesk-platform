@@ -34,18 +34,25 @@ function call(
   });
 }
 
+/** Staff bringing in a client: the change these tests audit. */
+const invitation = (company: string) => ({
+  company,
+  ownerName: "Owner",
+  ownerEmail: `owner-${company.toLowerCase().replaceAll(" ", "-")}@audit.test`,
+});
+
 const events = async (cookie = director, query = "") =>
   (await call(cookie, "GET", `/api/audit-events${query}`)).json();
 
 describe("the audit trail", () => {
-  it("records a new client with who did it, what changed and the request", async () => {
-    await call(director, "POST", "/api/clients", { name: "Audited Co" });
+  it("records a client invitation with who did it, what changed and the request", async () => {
+    await call(director, "POST", "/api/clients", invitation("Audited Co"));
     const [latest] = (await events()).items;
     expect(latest).toMatchObject({
-      action: "client.created",
+      action: "client.invited",
       actorName: "Acme Director",
       targetType: "client_account",
-      after: { name: "Audited Co" },
+      after: { company: "Audited Co", owner: "owner-audited-co@audit.test" },
       via: "browser",
     });
   });
@@ -68,14 +75,14 @@ describe("the audit trail", () => {
 
   it("pages newest first without repeats", async () => {
     for (let i = 0; i < 3; i++)
-      await call(director, "POST", "/api/clients", { name: `Paged ${i}` });
+      await call(director, "POST", "/api/clients", invitation(`Paged ${i}`));
     const first = await events(director, "?limit=2");
     const second = await events(director, `?limit=2&before=${first.nextCursor}`);
     expect(first.items).toHaveLength(2);
     expect(first.nextCursor).toBeTruthy();
     const ids = [...first.items, ...second.items].map((e: { id: string }) => e.id);
     expect(new Set(ids).size).toBe(4);
-    expect(first.items[0].after).toEqual({ name: "Paged 2" });
+    expect(first.items[0].after).toMatchObject({ company: "Paged 2" });
   });
 
   it("rejects a cursor that didn't come from the list", async () => {

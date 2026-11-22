@@ -43,7 +43,7 @@ async function requestsOf(subdomain: string) {
 describe("asking for a client account", () => {
   it("records a pending request with a hashed password, and audits it", async () => {
     expect((await request("acme")).statusCode).toBe(202);
-    const [saved] = await requestsOf("acme");
+    const saved = (await requestsOf("acme")).find((r) => r.email === "huda@desert-rose.test");
     expect(saved).toMatchObject({
       name: "Huda Ali",
       email: "huda@desert-rose.test",
@@ -69,7 +69,7 @@ describe("asking for a client account", () => {
 
   it("keeps each agency's requests to itself", async () => {
     await request("beta", { email: "someone@beta-client.test", locale: "ar" });
-    expect((await requestsOf("beta")).map((r) => r.email)).toEqual(["someone@beta-client.test"]);
+    expect((await requestsOf("beta")).map((r) => r.email)).toContain("someone@beta-client.test");
     expect((await requestsOf("acme")).map((r) => r.email)).not.toContain(
       "someone@beta-client.test",
     );

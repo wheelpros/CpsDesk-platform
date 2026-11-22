@@ -12,10 +12,11 @@ export function PasswordInput({ className, ...props }: PasswordInputProps) {
   const [isVisible, setVisible] = useState(false);
   return (
     <div className="relative">
+      {/* Both sides: the LTR field's own inline end is not the page's in Arabic. */}
       <Input
         type={isVisible ? "text" : "password"}
         dir="ltr"
-        className={cn("pe-12", className)}
+        className={cn("px-12", className)}
         {...props}
       />
       <button
