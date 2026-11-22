@@ -5,7 +5,8 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/cn";
 import { useAgency } from "./agency-context";
-import { applyLocale } from "./i18n";
+import { LanguageSwitch } from "./language-switch";
+import { SignOutButton } from "@/features/auth/sign-out-button";
 
 const NAV = [
   { to: "/", key: "nav.overview", icon: LayoutGrid },
@@ -18,7 +19,6 @@ export function Shell() {
   const agency = useAgency();
   const [isMenuOpen, setMenuOpen] = useState(false);
   const agencyName = i18n.language === "ar" ? (agency.nameAr ?? agency.name) : agency.name;
-  const otherLocale = i18n.language === "ar" ? "en" : "ar";
 
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr]">
@@ -83,14 +83,8 @@ export function Shell() {
             <Menu />
           </Button>
           <span className="flex-1" />
-          <Button
-            variant="secondary"
-            size="sm"
-            lang={otherLocale}
-            onClick={() => void applyLocale(otherLocale, true)}
-          >
-            {t("shell.language")}
-          </Button>
+          <LanguageSwitch />
+          <SignOutButton />
         </header>
         <main className="mx-auto max-w-4xl px-4 py-8 md:px-8">
           <Outlet />

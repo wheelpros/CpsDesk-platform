@@ -2,12 +2,15 @@ import {
   agencySchema,
   apiErrorSchema,
   clientAccountSchema,
+  currentUserSchema,
   listOf,
   type Agency,
   type ClientAccount,
   type CreateClientAccount,
+  type CurrentUser,
+  type SignIn,
 } from "@cpsdesk/contracts";
-import type { z } from "zod";
+import { z } from "zod";
 
 export class ApiRequestError extends Error {
   constructor(
@@ -27,7 +30,7 @@ async function request<T extends z.ZodType>(
 ): Promise<z.infer<T>> {
   const response = await fetch(`/api${path}`, {
     ...init,
-    headers: { "content-type": "application/json", ...init?.headers },
+    headers: init?.body ? { "content-type": "application/json" } : undefined,
     credentials: "same-origin",
   });
   const body: unknown = await response.json().catch(() => null);
@@ -41,10 +44,19 @@ async function request<T extends z.ZodType>(
   return schema.parse(body);
 }
 
+const json = (body: unknown): RequestInit => ({ method: "POST", body: JSON.stringify(body) });
+
+export const isUnauthorized = (error: unknown) =>
+  error instanceof ApiRequestError && error.status === 401;
+
 export const api = {
+  me: (): Promise<CurrentUser> => request(currentUserSchema, "/auth/me"),
+  signIn: (input: SignIn): Promise<CurrentUser> =>
+    request(currentUserSchema, "/auth/sign-in", json(input)),
+  signOut: (): Promise<null> => request(z.null(), "/auth/sign-out", { method: "POST" }),
   agency: (): Promise<Agency> => request(agencySchema, "/agency"),
   clients: async (): Promise<ClientAccount[]> =>
     (await request(listOf(clientAccountSchema), "/clients")).items,
   createClient: (input: CreateClientAccount): Promise<ClientAccount> =>
-    request(clientAccountSchema, "/clients", { method: "POST", body: JSON.stringify(input) }),
+    request(clientAccountSchema, "/clients", json(input)),
 };

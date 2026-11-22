@@ -1,13 +1,36 @@
-import { createRootRoute, createRoute, createRouter } from "@tanstack/react-router";
+import { createRootRoute, createRoute, createRouter, Outlet } from "@tanstack/react-router";
+import { z } from "zod";
+import { RequireSignIn, SignInPage } from "@/features/auth/sign-in-page";
 import { ClientsPage } from "@/features/clients/clients-page";
 import { OverviewPage } from "@/features/overview/overview-page";
 import { Shell } from "./shell";
 
-const rootRoute = createRootRoute({ component: Shell });
+const rootRoute = createRootRoute({ component: Outlet });
+
+const signInRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/sign-in",
+  validateSearch: z.object({ redirect: z.string().optional() }),
+  component: SignInPage,
+});
+
+/** Everything inside the shell needs a session. */
+const appRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  id: "app",
+  component: () => (
+    <RequireSignIn>
+      <Shell />
+    </RequireSignIn>
+  ),
+});
 
 const routeTree = rootRoute.addChildren([
-  createRoute({ getParentRoute: () => rootRoute, path: "/", component: OverviewPage }),
-  createRoute({ getParentRoute: () => rootRoute, path: "/clients", component: ClientsPage }),
+  signInRoute,
+  appRoute.addChildren([
+    createRoute({ getParentRoute: () => appRoute, path: "/", component: OverviewPage }),
+    createRoute({ getParentRoute: () => appRoute, path: "/clients", component: ClientsPage }),
+  ]),
 ]);
 
 export const router = createRouter({ routeTree });

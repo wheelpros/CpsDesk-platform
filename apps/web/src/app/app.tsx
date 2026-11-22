@@ -1,13 +1,21 @@
-import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
+import { QueryCache, QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { api, ApiRequestError } from "@/shared/lib/api";
+import { api, ApiRequestError, isUnauthorized } from "@/shared/lib/api";
 import { AgencyContext } from "./agency-context";
 import { applyLocale, savedLocale } from "./i18n";
 import { router } from "./router";
 
-const queryClient = new QueryClient({
+// A 401 anywhere means the session ended (expired, signed out elsewhere, password changed):
+// forgetting the user sends the shell back to the sign-in page.
+const queryClient: QueryClient = new QueryClient({
+  queryCache: new QueryCache({
+    onError: (error, query) => {
+      if (isUnauthorized(error) && query.queryKey[0] !== "me")
+        queryClient.setQueryData(["me"], null);
+    },
+  }),
   defaultOptions: {
     queries: { retry: (count, error) => !(error instanceof ApiRequestError) && count < 2 },
   },

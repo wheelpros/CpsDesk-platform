@@ -3,7 +3,8 @@ import { defineConfig, devices } from "@playwright/test";
 /*
  * End-to-end tests against the real API and a migrated, seeded database
  * (docker compose locally, a service container in CI). Playwright starts the
- * API and the web dev server unless they are already running.
+ * API and the web dev server unless they are already running. The "setup"
+ * project signs in once per agency and saves the session for the others.
  */
 const WEB_PORT = 5173;
 
@@ -19,14 +20,17 @@ export default defineConfig({
       : {},
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "phone", use: { ...devices["Pixel 7"] } },
+    { name: "setup", testMatch: /.*\.setup\.ts/ },
+    { name: "desktop", use: { ...devices["Desktop Chrome"] }, dependencies: ["setup"] },
+    { name: "phone", use: { ...devices["Pixel 7"] }, dependencies: ["setup"] },
   ],
   webServer: [
     {
       command: "node ../api/dist/main.js",
       url: "http://127.0.0.1:3100/api/health",
       reuseExistingServer: !process.env.CI,
+      // The suite signs in more often than a person would.
+      env: { SIGN_IN_ATTEMPTS_PER_15_MIN: "1000" },
     },
     {
       command: `vite --port ${WEB_PORT} --strictPort`,
@@ -35,6 +39,3 @@ export default defineConfig({
     },
   ],
 });
-
-export const agencyUrl = (subdomain: string, path = "/") =>
-  `http://${subdomain}.cpsdesk.localhost:${WEB_PORT}${path}`;

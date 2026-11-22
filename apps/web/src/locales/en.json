@@ -29,7 +29,21 @@
   "errors": {
     "unknownAgency": "There is no agency at this address. Check the link you were given.",
     "loadFailed": "This couldn't be loaded. Check your connection and reload the page.",
-    "saveFailed": "This couldn't be saved. Try again."
+    "saveFailed": "This couldn't be saved. Try again.",
+    "network": "Couldn’t reach the server. Check your connection and try again."
   },
-  "loading": "Loading…"
+  "loading": "Loading…",
+  "auth": {
+    "title": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "signOut": "Sign out",
+    "emailRequired": "Enter your email address.",
+    "emailInvalid": "Enter an email like name@company.com.",
+    "passwordRequired": "Enter your password.",
+    "wrongCredentials": "That email and password don’t match an account here. Check both and try again.",
+    "tooManyAttempts": "Too many sign-in attempts. Wait 15 minutes, then try again."
+  }
 }

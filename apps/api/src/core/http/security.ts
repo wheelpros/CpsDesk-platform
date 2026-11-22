@@ -11,7 +11,18 @@ import type { AppConfig } from "../../config";
  * its CSP allows nothing at all. Rate-limit counters live in Redis when it
  * is configured, so every API instance shares them.
  */
+declare module "fastify" {
+  interface FastifyInstance {
+    /** Read by the sign-in route's rate limit. */
+    signInAttemptLimit: number;
+  }
+}
+
 export async function registerSecurity(app: NestFastifyApplication, config: AppConfig) {
+  app
+    .getHttpAdapter()
+    .getInstance()
+    .decorate("signInAttemptLimit", config.SIGN_IN_ATTEMPTS_PER_15_MIN);
   await app.register(cookie);
   await app.register(helmet, {
     contentSecurityPolicy: {

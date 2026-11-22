@@ -69,7 +69,7 @@ function AddClientForm() {
     const parsed = createClientAccountSchema.safeParse({ name });
     if (!parsed.success) return setProblem(t("clients.nameRequired"));
     setProblem(null);
-    create.mutate(parsed.data);
+    if (!create.isPending) create.mutate(parsed.data);
   }
 
   const message = problem ?? (create.isError ? t("errors.saveFailed") : null);
@@ -90,7 +90,7 @@ function AddClientForm() {
             onChange={(event) => setName(event.target.value)}
           />
         </div>
-        <Button type="submit" disabled={create.isPending}>
+        <Button type="submit" aria-busy={create.isPending}>
           {create.isPending ? t("clients.adding") : t("clients.add")}
         </Button>
       </div>

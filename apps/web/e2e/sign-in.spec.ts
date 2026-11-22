@@ -1,0 +1,64 @@
+import { expect, test } from "@playwright/test";
+import { agencyUrl, DEMO_PASSWORD, directorOf } from "./support";
+
+test("a signed-out visitor is sent to sign in, then back to the page they asked for", async ({
+  page,
+}) => {
+  await page.goto(agencyUrl("acme", "/clients"));
+  await expect(page).toHaveURL(/\/sign-in\?redirect=%2Fclients/);
+  await page.getByLabel("Email").fill(directorOf("acme"));
+  await page.getByLabel("Password").fill(DEMO_PASSWORD);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByRole("heading", { name: "Clients" })).toBeVisible();
+});
+
+test("the sign-in page is in the agency's language", async ({ page }) => {
+  await page.goto(agencyUrl("beta", "/sign-in"));
+  await expect(page.getByRole("heading", { name: "تسجيل الدخول" })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+});
+
+test("submitting an empty form explains each field instead of doing nothing", async ({ page }) => {
+  await page.goto(agencyUrl("acme", "/sign-in"));
+  const submit = page.getByRole("button", { name: "Sign in" });
+  await expect(submit).toBeEnabled();
+  await submit.click();
+  await expect(page.getByText("Enter your email address.")).toBeVisible();
+  await expect(page.getByText("Enter your password.")).toBeVisible();
+});
+
+test("a field's error waits for the field to be left, and clears on the next keystroke", async ({
+  page,
+}) => {
+  await page.goto(agencyUrl("acme", "/sign-in"));
+  await page.getByLabel("Email").fill("not-an-email");
+  await expect(page.getByText("Enter an email like name@company.com.")).toHaveCount(0);
+  await page.getByLabel("Password").focus();
+  await expect(page.getByText("Enter an email like name@company.com.")).toBeVisible();
+  await page.getByLabel("Email").press("End");
+  await page.getByLabel("Email").pressSequentially("@acme.test");
+  await expect(page.getByText("Enter an email like name@company.com.")).toHaveCount(0);
+});
+
+test("a wrong password says what to check, without revealing whether the email exists", async ({
+  page,
+}) => {
+  await page.goto(agencyUrl("acme", "/sign-in"));
+  await page.getByLabel("Email").fill(directorOf("acme"));
+  await page.getByLabel("Password").fill("not-the-password");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByRole("alert")).toContainText("don’t match an account here");
+});
+
+test("signing out ends the session and protects the app again", async ({ page }) => {
+  await page.goto(agencyUrl("beta", "/sign-in"));
+  await page.getByLabel("البريد الإلكتروني").fill(directorOf("beta"));
+  await page.getByLabel("كلمة المرور").fill(DEMO_PASSWORD);
+  await page.getByRole("button", { name: "تسجيل الدخول" }).click();
+  await expect(page.getByRole("heading", { name: "نظرة عامة" })).toBeVisible();
+
+  await page.getByRole("button", { name: "تسجيل الخروج" }).click();
+  await expect(page).toHaveURL(/\/sign-in/);
+  await page.goto(agencyUrl("beta", "/clients"));
+  await expect(page).toHaveURL(/\/sign-in/);
+});

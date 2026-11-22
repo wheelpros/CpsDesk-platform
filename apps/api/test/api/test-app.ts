@@ -38,6 +38,7 @@ export async function startTestApp(
     BASE_DOMAIN,
     API_PORT: 0,
     RATE_LIMIT_PER_MINUTE: options.rateLimitPerMinute ?? 10_000,
+    SIGN_IN_ATTEMPTS_PER_15_MIN: 10,
     LOG_LEVEL: "silent",
     TRUST_PROXY: false,
   };

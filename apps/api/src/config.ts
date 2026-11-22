@@ -9,6 +9,8 @@ const envSchema = z
     BASE_DOMAIN: z.string().min(1).toLowerCase(),
     API_PORT: z.coerce.number().int().positive().default(3100),
     RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(300),
+    // Sign-in and password attempts per client IP per 15 minutes.
+    SIGN_IN_ATTEMPTS_PER_15_MIN: z.coerce.number().int().positive().default(10),
     LOG_LEVEL: z
       .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])
       .default("info"),
