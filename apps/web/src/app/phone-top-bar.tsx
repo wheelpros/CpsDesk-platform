@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { Button } from "@/shared/ui/button";
 import { useSidebar } from "@/shared/ui/sidebar";
+import { LanguageButton } from "./language-button";
 import { pageAt } from "./navigation";
 
 /** On phones the sidebar is a drawer: this bar opens it and names the page. */
@@ -30,6 +31,7 @@ export function PhoneTopBar() {
         <Menu className="size-6!" aria-hidden />
       </Button>
       <p className="min-w-0 flex-1 truncate text-base font-bold">{page && t(page.label)}</p>
+      <LanguageButton className="me-1" />
     </header>
   );
 }

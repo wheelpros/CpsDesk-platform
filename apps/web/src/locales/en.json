@@ -23,7 +23,10 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "collapse": "Collapse sidebar",
-    "expand": "Expand sidebar"
+    "expand": "Expand sidebar",
+    "languageShort": "عربي",
+    "languageName": "عربي",
+    "client": "Client"
   },
   "overview": {
     "title": "Overview",
@@ -143,5 +146,11 @@
       "title": "Meetings without the back-and-forth",
       "subtitle": "Pick a time that suits you and it is booked."
     }
+  },
+  "roles": {
+    "director": "Director",
+    "super_admin": "Super Admin",
+    "account_manager": "Account Manager",
+    "admin": "Admin"
   }
 }
