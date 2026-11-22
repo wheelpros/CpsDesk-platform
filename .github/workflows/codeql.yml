@@ -21,4 +21,21 @@ jobs:
         with:
           languages: javascript-typescript
           queries: security-extended
+      # Results stay in the run: uploading to code scanning needs GitHub Advanced
+      # Security on a private repo. Switch to the default upload once it's enabled.
       - uses: github/codeql-action/analyze@v3
+        with:
+          upload: never
+          output: codeql-results
+      - name: Fail on any finding
+        run: |
+          count=$(jq '[.runs[].results[]] | length' codeql-results/*.sarif)
+          jq -r '.runs[].results[] | "\(.ruleId): \(.message.text) (\(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine))"' codeql-results/*.sarif
+          echo "CodeQL findings: $count"
+          test "$count" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: codeql-results
+          path: codeql-results
+          retention-days: 14
