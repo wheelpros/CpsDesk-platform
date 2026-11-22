@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import type { ClientProfile } from "@cpsdesk/contracts";
+import { useCan } from "@/features/auth/use-session";
 import { useFormatDate } from "@/shared/lib/dates";
 import { Badge } from "@/shared/ui/badge";
 import { PageHeader } from "@/shared/ui/page-header";
@@ -8,11 +10,18 @@ import { Skeleton } from "@/shared/ui/skeleton";
 import { ClientHeader } from "../client-header";
 import { clientProfileQuery } from "../clients-queries";
 import { NotFoundOrFailed } from "../not-found-or-failed";
+import { DeleteClientButton } from "./delete-client-button";
+import { DetailsPanel } from "./details-panel";
+import { PeoplePanel } from "./people-panel";
+import { TeamPanel } from "./team-panel";
 
-/** A client's page for staff. */
+/**
+ * A client's page for staff, the same stacked panels as the original
+ * user-details.html: header, details and note, the client's people, and the
+ * staff team. Activity panels arrive with their modules.
+ */
 export function ClientProfilePage() {
   const { t } = useTranslation();
-  const formatDate = useFormatDate();
   const { id } = useParams({ from: "/app/clients/$id" });
   const profile = useQuery(clientProfileQuery(id));
 
@@ -25,14 +34,27 @@ export function ClientProfilePage() {
       />
       {profile.isPending && <Skeleton className="h-28 rounded-panel" />}
       {profile.isError && <NotFoundOrFailed error={profile.error} />}
-      {profile.data && (
-        <ClientHeader
-          name={profile.data.name}
-          photoUrl={profile.data.owner?.photoUrl}
-          subtitle={t("clientProfile.joined", { date: formatDate(profile.data.createdAt) })}
-          badge={<Badge variant="success">{t("clients.status.approved")}</Badge>}
-        />
-      )}
+      {profile.data && <Profile client={profile.data} />}
     </section>
+  );
+}
+
+function Profile({ client }: { client: ClientProfile }) {
+  const { t } = useTranslation();
+  const can = useCan();
+  const formatDate = useFormatDate();
+  return (
+    <>
+      <ClientHeader
+        name={client.name}
+        photoUrl={client.owner?.photoUrl}
+        subtitle={t("clientProfile.joined", { date: formatDate(client.createdAt) })}
+        badge={<Badge variant="success">{t("clients.status.approved")}</Badge>}
+        actions={can("clients.delete") && <DeleteClientButton client={client} />}
+      />
+      <DetailsPanel client={client} />
+      <PeoplePanel client={client} />
+      <TeamPanel clientId={client.id} />
+    </>
   );
 }

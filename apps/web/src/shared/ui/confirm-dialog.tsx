@@ -25,6 +25,8 @@ interface ConfirmDialogProps {
   /** "Type DELETE to confirm", in the reader's language. */
   wordLabel?: string;
   pending?: boolean;
+  /** Keeps the action off for a reason of the caller's, such as a preview still loading. */
+  confirmDisabled?: boolean;
   variant?: "primary" | "danger" | "success";
   /** Anything else the reader should see before deciding, such as a warning. */
   children?: ReactNode;
@@ -46,12 +48,13 @@ export function ConfirmDialog({
   word,
   wordLabel,
   pending = false,
+  confirmDisabled = false,
   variant = "danger",
   children,
 }: ConfirmDialogProps) {
   const inputId = useId();
   const [typed, setTyped] = useState("");
-  const ready = !word || typed === word;
+  const ready = (!word || typed === word) && !confirmDisabled;
 
   function changeOpen(next: boolean) {
     if (!next) setTyped("");

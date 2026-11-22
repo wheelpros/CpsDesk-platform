@@ -1,0 +1,165 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { ClientPerson, ClientProfile } from "@cpsdesk/contracts";
+import { useCan } from "@/features/auth/use-session";
+import { useFormatDate } from "@/shared/lib/dates";
+import { errorMessage } from "@/shared/lib/error-message";
+import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
+import { Badge } from "@/shared/ui/badge";
+import { Button } from "@/shared/ui/button";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
+import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
+import { toast } from "@/shared/ui/sonner";
+import { clientsApi } from "../clients-api";
+import { MergeSection } from "./merge-section";
+import { useClientMutation } from "./use-client-mutation";
+
+type Asking = { kind: "owner" | "remove"; person: ClientPerson } | null;
+
+/** The client's own teammates and invitations, with the owner first. */
+export function PeoplePanel({ client }: { client: ClientProfile }) {
+  const { t } = useTranslation();
+  const can = useCan();
+  const [asking, setAsking] = useState<Asking>(null);
+  const close = () => setAsking(null);
+
+  const makeOwner = useClientMutation(
+    (person: ClientPerson) => clientsApi.changeOwner(client.id, person.id),
+    (_, person) => {
+      toast(t("clientProfile.people.ownerChanged", { name: person.name }));
+      close();
+    },
+  );
+  const remove = useClientMutation(
+    (person: ClientPerson) => clientsApi.removePerson(client.id, person.id),
+    (_, person) => {
+      toast(t("clientProfile.people.removed", { name: person.name }));
+      close();
+    },
+  );
+  const action = asking?.kind === "owner" ? makeOwner : remove;
+
+  return (
+    <Card aria-labelledby="client-people" className="mb-5.5">
+      <CardHeader>
+        <div>
+          <CardTitle id="client-people">{t("clientProfile.people.title")}</CardTitle>
+          <CardDescription>{t("clientProfile.people.subtitle")}</CardDescription>
+        </div>
+      </CardHeader>
+      <ul>
+        {client.people.map((person) => (
+          <PersonRow
+            key={person.id}
+            person={person}
+            onMakeOwner={
+              can("clients.manage_accounts") && !person.isOwner && person.status === "active"
+                ? () => setAsking({ kind: "owner", person })
+                : undefined
+            }
+            onRemove={
+              can("clients.edit") && !person.isOwner
+                ? () => setAsking({ kind: "remove", person })
+                : undefined
+            }
+          />
+        ))}
+      </ul>
+      {can("clients.manage_accounts") && <MergeSection client={client} />}
+      <ConfirmDialog
+        open={asking !== null}
+        onOpenChange={(open) => {
+          if (open) return;
+          close();
+          makeOwner.reset();
+          remove.reset();
+        }}
+        title={t(
+          asking?.kind === "owner"
+            ? "clientProfile.people.ownerTitle"
+            : "clientProfile.people.removeTitle",
+        )}
+        description={t(
+          asking?.kind === "owner"
+            ? "clientProfile.people.ownerBody"
+            : "clientProfile.people.removeBody",
+          { name: asking?.person.name ?? "" },
+        )}
+        word={asking?.kind === "owner" ? "OWNER" : undefined}
+        wordLabel={t("shared.typeToConfirm", { word: "OWNER" })}
+        variant={asking?.kind === "owner" ? "primary" : "danger"}
+        confirmLabel={t(
+          asking?.kind === "owner"
+            ? "clientProfile.people.makeOwner"
+            : "clientProfile.people.remove",
+        )}
+        cancelLabel={t("shared.cancel")}
+        pending={action.isPending}
+        onConfirm={() => asking && action.mutate(asking.person)}
+      >
+        {action.isError && (
+          <p role="alert" className="text-[13px] text-danger">
+            {errorMessage(action.error, t, { 409: "clientProfile.people.cantChange" })}
+          </p>
+        )}
+      </ConfirmDialog>
+    </Card>
+  );
+}
+
+interface PersonRowProps {
+  person: ClientPerson;
+  onMakeOwner?: () => void;
+  onRemove?: () => void;
+}
+
+function PersonRow({ person, onMakeOwner, onRemove }: PersonRowProps) {
+  const { t } = useTranslation();
+  const formatDate = useFormatDate();
+  const joined = person.status === "active";
+  return (
+    <li className="flex flex-wrap items-center gap-3 border-t border-line px-4 py-3 first:border-t-0 tablet:px-6">
+      <Avatar>
+        {person.photoUrl && <AvatarImage src={person.photoUrl} alt="" />}
+        <AvatarFallback>{initialOf(joined ? person.name : person.email)}</AvatarFallback>
+      </Avatar>
+      <div className="min-w-0 flex-1">
+        <p className="flex flex-wrap items-center gap-2 font-bold">
+          {joined ? (
+            <span dir="auto">{person.name}</span>
+          ) : (
+            <span className="text-ink-muted">{t("clientProfile.people.invited")}</span>
+          )}
+          {person.isOwner && <Badge size="sm">{t("clientProfile.people.owner")}</Badge>}
+        </p>
+        <p dir="ltr" className="text-start text-xs break-all text-ink-muted">
+          {person.email}
+        </p>
+      </div>
+      <span className="text-xs text-ink-muted tabular-nums">
+        {joined && t("clientProfile.people.joined", { date: formatDate(person.joinedAt) })}
+        {person.status === "invited" && t("clients.status.pending")}
+        {person.status === "expired" && t("clientProfile.people.expired")}
+      </span>
+      {(onMakeOwner || onRemove) && (
+        <div className="flex gap-2">
+          {onMakeOwner && (
+            <Button variant="soft" size="sm" onClick={onMakeOwner}>
+              {t("clientProfile.people.makeOwner")}
+            </Button>
+          )}
+          {onRemove && (
+            <Button
+              variant="soft"
+              size="sm"
+              onClick={onRemove}
+              aria-label={t("clientProfile.people.removeNamed", { name: person.name })}
+            >
+              {t("clientProfile.people.remove")}
+            </Button>
+          )}
+        </div>
+      )}
+    </li>
+  );
+}

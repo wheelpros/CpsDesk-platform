@@ -204,6 +204,7 @@
     "cancel": "Cancel",
     "close": "Close",
     "save": "Save",
+    "typeToConfirm": "Type {{word}} to confirm",
     "pager": {
       "showing": "Showing {{from}}–{{to}} of {{total}}",
       "previous": "Previous",
@@ -235,9 +236,96 @@
     "joined": "Joined {{date}}",
     "details": {
       "title": "Details",
+      "fromProfile": "From the client's profile page.",
+      "editing": "Editing the client's profile details.",
       "name": "Name",
       "email": "Email",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "website": "Website",
+      "about": "About",
       "company": "Company"
+    },
+    "edit": {
+      "open": "Edit details",
+      "save": "Save details",
+      "saved": "Details saved.",
+      "whatsappHint": "Needs the country code, like +44.",
+      "websiteHint": "https:// is added if you leave it off.",
+      "companyRequired": "Enter the company's name.",
+      "phoneInvalid": "Use digits, spaces and + ( ) - only.",
+      "whatsappInvalid": "Start with the country code, like +44.",
+      "websiteInvalid": "Enter a web address, like example.com.",
+      "tooLong": "That's too long. Shorten it a little."
+    },
+    "note": {
+      "title": "Internal note",
+      "private": "Private to you. No other staff member sees it, and the client never does.",
+      "placeholder": "Anything you want to remember about this client next time…",
+      "save": "Save note",
+      "saved": "Saved.",
+      "count": "{{length}} / {{max}}"
+    },
+    "people": {
+      "title": "Client's people",
+      "subtitle": "People on this client's account.",
+      "owner": "Owner",
+      "invited": "Invited",
+      "expired": "Invitation expired",
+      "joined": "Joined {{date}}",
+      "makeOwner": "Make owner",
+      "remove": "Remove",
+      "removeNamed": "Remove {{name}}",
+      "ownerTitle": "Change the account's owner",
+      "ownerBody": "{{name}} will manage this account's team and company details. The current owner becomes a teammate. Both keep their own sign-in.",
+      "removeTitle": "Remove from the client's team",
+      "removeBody": "{{name}} will lose access straight away. What they've already sent stays on the account.",
+      "ownerChanged": "{{name}} is now the owner.",
+      "removed": "{{name}} was removed.",
+      "cantChange": "That can't be done now: the owner can't be removed, and only someone who has set up their account can become the owner."
+    },
+    "merge": {
+      "open": "Merge another account into this one",
+      "none": "No other clients match.",
+      "title": "Merge accounts",
+      "body": "{{source}} moves into {{target}}: {{people}}, its staff team and its notes. {{source}} is then deleted. This can't be undone.",
+      "people_one": "{{count}} person",
+      "people_other": "{{count}} people",
+      "namesDiffer": "The company names are different, so check these really are the same company.",
+      "tooMany": "Together they'd have more than 4 teammates, counting pending invitations. Remove someone first.",
+      "confirm": "Merge accounts",
+      "done": "Accounts merged."
+    },
+    "team": {
+      "title": "Team",
+      "subtitle": "Who works on this client. Being on the team is what shows the client to them everywhere.",
+      "columns": {
+        "account_manager": "Account Managers",
+        "super_admin": "Super Admins",
+        "admin": "Admins"
+      },
+      "one": {
+        "account_manager": "account manager",
+        "super_admin": "super admin",
+        "admin": "admin"
+      },
+      "none": "No {{role}} yet",
+      "add": "Add {{role}}",
+      "search": "Search staff",
+      "noOneLeft": "No one left to add",
+      "added": "{{name}} added to the team.",
+      "removed": "{{name}} taken off the team.",
+      "removeNamed": "Take {{name}} off the team",
+      "removeTitle": "Remove from the team",
+      "removeBody": "{{name}} will be taken off this client's team and won't see the client in their lists."
+    },
+    "delete": {
+      "open": "Delete client",
+      "title": "Delete client",
+      "body": "{{company}} will be erased with everything tied to it: its people and their sign-ins, photos, staff team and notes. This can't be undone.",
+      "confirm": "Delete client",
+      "done": "{{company}} was deleted.",
+      "changed": "This client's owner has changed since the page opened. Reload and try again."
     }
   }
 }
