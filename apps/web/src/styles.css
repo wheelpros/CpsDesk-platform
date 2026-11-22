@@ -4,8 +4,9 @@
  * Design tokens, taken from the original portal (see docs/design-decisions.md).
  * Components use the semantic names only, never raw colours. The brand group
  * (--brand, --brand-hover, --brand-ink, --brand-soft, --focus) is the agency's:
- * the values here are the default theme, and applyBrand() replaces them at
- * runtime with the agency's own colour, already checked for contrast.
+ * applyBrand() sets the --agency-* variables from the agency's colour, already
+ * checked for contrast (@cpsdesk/theme), and the fallbacks here are what that
+ * derivation gives for the original portal's navy.
  */
 :root {
   color-scheme: light;
@@ -16,11 +17,11 @@
   --line: #eaecf0;
   --field: #f1f3f6;
   --field-line: #dfe3ea;
-  --brand: #1b1e3a;
-  --brand-hover: #282c52;
-  --brand-ink: #ffffff;
-  --brand-soft: #eef0f6;
-  --focus: #1b1e3a;
+  --brand: var(--agency-brand, #1b1e3a);
+  --brand-hover: var(--agency-brand-hover, #262b52);
+  --brand-ink: var(--agency-brand-ink, #ffffff);
+  --brand-soft: var(--agency-brand-soft, #eeeef7);
+  --focus: var(--agency-focus, #1b1e3a);
   --accent: #c9000b;
   --danger: #c9000b;
   --success: #067647;
@@ -37,11 +38,11 @@
     --line: #2a2f3c;
     --field: #1d212c;
     --field-line: #343a48;
-    --brand: #9aa3e0;
-    --brand-hover: #b1b8e8;
-    --brand-ink: #0f1117;
-    --brand-soft: #232842;
-    --focus: #9aa3e0;
+    --brand: var(--agency-brand-dark, #767dbf);
+    --brand-hover: var(--agency-brand-hover-dark, #8e94ca);
+    --brand-ink: var(--agency-brand-ink-dark, #0f1117);
+    --brand-soft: var(--agency-brand-soft-dark, #2b2c3b);
+    --focus: var(--agency-focus-dark, #767dbf);
     --accent: #ff6b6b;
     --danger: #ff7a70;
     --success: #4ade80;

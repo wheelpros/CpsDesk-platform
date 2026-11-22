@@ -12,8 +12,8 @@ The new app keeps the original portal's look. Its colours, type and component si
 | `ink-muted`             | `#667085`                                          | `--muted`                                               |
 | `line`                  | `#eaecf0`                                          | `--line`                                                |
 | `field` / `field-line`  | `#f1f3f6` / `#dfe3ea`                              | input fill and border                                   |
-| `brand` / `brand-hover` | `#1b1e3a` / `#282c52`                              | `--nav-active`, every primary button                    |
-| `brand-soft`            | `#eef0f6`                                          | role pill and secondary button fill                     |
+| `brand` / `brand-hover` | `#1b1e3a` / `#262b52`                              | `--nav-active`, every primary button                    |
+| `brand-soft`            | `#eeeef7`                                          | role pill and secondary button fill                     |
 | `accent`                | `#c9000b`                                          | the original `--brand` (sign-out, highlights)           |
 | `danger` / `success`    | `#c9000b` / `#067647`                              | form status lines                                       |
 | Font                    | Arial, Segoe UI, Tahoma                            | every page                                              |
@@ -35,6 +35,7 @@ The new app keeps the original portal's look. Its colours, type and component si
 
 - Right-to-left layout for Arabic. Every layout uses logical properties, so the password toggle and the "Forgot password?" link sit on the reading end.
 - A dark theme derived from the same roles (`prefers-color-scheme: dark`).
+- Per-agency brand colour and logo. The agency picks one colour; `@cpsdesk/theme` derives the hover, tint, focus ring and button text for both themes, and darkens or lightens it (keeping its hue) until text on it and in it passes WCAG AA. With no colour set, the original navy applies.
 - A language switch at the top of every signed-out page.
 
 ## Open question

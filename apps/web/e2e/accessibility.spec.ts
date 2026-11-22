@@ -33,6 +33,15 @@ for (const { subdomain, path, heading } of SIGNED_IN) {
 }
 
 for (const { subdomain, heading } of SIGN_IN) {
+  test.describe(() => {
+    test.use({ colorScheme: "dark" });
+    test(`${subdomain} sign-in page meets WCAG 2.1 AA in dark mode`, async ({ page }) => {
+      await page.goto(agencyUrl(subdomain, "/sign-in"));
+      await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+      await expectNoViolations(page);
+    });
+  });
+
   test(`${subdomain} sign-in page meets WCAG 2.1 AA, including its errors`, async ({ page }) => {
     await page.goto(agencyUrl(subdomain, "/sign-in"));
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { api, ApiRequestError, isUnauthorized } from "@/shared/lib/api";
 import { AgencyContext } from "./agency-context";
+import { applyBrand } from "./brand";
 import { applyLocale, savedLocale } from "./i18n";
 import { router } from "./router";
 
@@ -39,7 +40,9 @@ function AgencyGate() {
   }, [agency.data]);
 
   useEffect(() => {
-    if (agency.data) document.title = agency.data.name;
+    if (!agency.data) return;
+    document.title = agency.data.name;
+    applyBrand(agency.data.brand);
   }, [agency.data]);
 
   if (agency.isPending) return <CenteredMessage>{t("loading")}</CenteredMessage>;

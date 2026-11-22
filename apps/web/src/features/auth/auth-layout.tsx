@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useAgencyName } from "@/app/agency-context";
+import { AgencyLogo } from "@/app/agency-logo";
 import { LanguageSwitch } from "@/app/language-switch";
 import { cn } from "@/shared/lib/cn";
 
@@ -26,7 +27,9 @@ export function AuthLayout({ title, lede, children, footer }: AuthLayoutProps) {
       </header>
       <main className="flex items-start justify-center px-4 pb-10 sm:items-center sm:pb-20">
         <div className="w-full max-w-105 rounded-card bg-surface p-6 shadow-card sm:p-8.5">
-          <AgencyMark />
+          <div className="mb-6.5 flex justify-center">
+            <AgencyLogo />
+          </div>
           <h1 className="text-2xl font-bold">{title}</h1>
           {lede && <div className="mt-2 text-sm leading-normal text-ink-muted">{lede}</div>}
           {children && <div className="mt-6">{children}</div>}
@@ -43,18 +46,6 @@ export function AuthLayout({ title, lede, children, footer }: AuthLayoutProps) {
           </p>
         </div>
       </main>
-    </div>
-  );
-}
-
-/** The agency's name in its brand colour, where the original portal showed its logo. */
-function AgencyMark() {
-  const agencyName = useAgencyName();
-  return (
-    <div className="mb-6.5 flex justify-center">
-      <span dir="auto" className="text-xl font-extrabold text-brand">
-        {agencyName}
-      </span>
     </div>
   );
 }

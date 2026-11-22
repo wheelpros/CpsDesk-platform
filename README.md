@@ -11,6 +11,7 @@ This is the rebuild of the original single-agency PHP portal, which remains the 
 | `apps/web`           | React + Vite single-page app, Tailwind, shadcn/ui, i18next (Arabic and English, RTL) |
 | `apps/api`           | NestJS API on Fastify                                                                |
 | `packages/contracts` | Zod schemas shared by the web app and the API                                        |
+| `packages/theme`     | Brand colour to theme shades, with WCAG contrast checks                              |
 | `packages/db`        | Drizzle schema, migrations, row-level security, seed, test database helper           |
 | `packages/config`    | Shared TypeScript settings                                                           |
 
@@ -38,6 +39,10 @@ Three layers, so one mistake can't leak data:
 3. **Database.** Every agency-owned table has `agency_id`, a foreign key, an index and a forced row-level security policy. The API connects as `cps_app`, which cannot bypass it. With no agency set, queries return nothing.
 
 `packages/db/test/rls.test.ts` fails if a new table skips any of this, and `apps/api/test/api/isolation.test.ts` checks every endpoint across two agencies.
+
+## Branding
+
+Each agency has an optional brand colour (`agencies.brand_color`) and a logo per theme (`agency_logos`, PNG, JPEG or WebP up to 512 KB; SVG is refused because it can carry script). `GET /api/agency` returns both; the web app derives the shades with `@cpsdesk/theme` and sets them as CSS variables through the style API, so the Content-Security-Policy stays free of inline styles. Logos are served from `GET /api/agency/logo` under a content-hashed URL. Design tokens and the choices behind them are in `docs/design-decisions.md`.
 
 ## Sign-in
 

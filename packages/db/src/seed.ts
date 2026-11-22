@@ -1,5 +1,8 @@
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
 import { hash } from "@node-rs/argon2";
-import { agencies, clientAccounts, users, USER_ROLES } from "./schema";
+import { eq } from "drizzle-orm";
+import { agencies, agencyLogos, clientAccounts, users, USER_ROLES } from "./schema";
 import { withTenant, type Db } from "./client";
 
 /** Development and test only. Never used outside a seeded local or test database. */
@@ -20,6 +23,9 @@ export const demoAgencies = [
     name: "Acme Agency",
     nameAr: "وكالة أكمي",
     defaultLocale: "en" as const,
+    // The original portal's navy, with a logo for each theme.
+    brandColor: null,
+    logos: { light: "acme-logo.png", dark: "acme-logo-dark.png" },
     clients: ["Northwind Trading", "Blue Dune Cafe"],
     people: [
       { role: "director", name: "Acme Director" },
@@ -34,6 +40,9 @@ export const demoAgencies = [
     name: "Beta Studio",
     nameAr: "استوديو بيتا",
     defaultLocale: "ar" as const,
+    // Its own colour and no logo, so the name stands in for one.
+    brandColor: "#0f766e",
+    logos: {},
     clients: ["مطاعم الواحة", "Falcon Logistics"],
     people: [
       { role: "director", name: "مدير بيتا" },
@@ -49,7 +58,9 @@ export const demoAgencies = [
 export const demoEmail = (role: DemoPerson["role"], subdomain: string) =>
   `${role.replaceAll("_", "-")}@${subdomain}.test`;
 
-/** Inserts the demo agencies. Run as cps_owner; idempotent on subdomain. */
+type DemoAgency = (typeof demoAgencies)[number];
+
+/** Inserts the demo agencies. Run as cps_owner; idempotent on subdomain, and branding is refreshed. */
 export async function seedDemo(db: Db, password = DEMO_PASSWORD): Promise<Record<string, string>> {
   const ids: Record<string, string> = {};
   const passwordHash = await hash(password);
@@ -64,6 +75,7 @@ export async function seedDemo(db: Db, password = DEMO_PASSWORD): Promise<Record
       })
       .onConflictDoNothing({ target: agencies.subdomain })
       .returning({ id: agencies.id });
+    await seedBranding(db, a);
     if (!row) continue;
     ids[a.subdomain] = row.id;
     await withTenant(db, row.id, async (tx) => {
@@ -81,4 +93,29 @@ export async function seedDemo(db: Db, password = DEMO_PASSWORD): Promise<Record
     });
   }
   return ids;
+}
+
+const assetUrl = (file: string) => new URL(`../assets/${file}`, import.meta.url);
+
+/** The demo colour and logos, written every run so an older local database picks them up. */
+async function seedBranding(db: Db, demo: DemoAgency) {
+  const [agency] = await db
+    .update(agencies)
+    .set({ brandColor: demo.brandColor })
+    .where(eq(agencies.subdomain, demo.subdomain))
+    .returning({ id: agencies.id });
+  await withTenant(db, agency!.id, async (tx) => {
+    for (const [variant, file] of Object.entries(demo.logos) as ["light" | "dark", string][]) {
+      const content = await readFile(assetUrl(file));
+      const logo = {
+        contentType: "image/png" as const,
+        content,
+        sha256: createHash("sha256").update(content).digest("hex"),
+      };
+      await tx
+        .insert(agencyLogos)
+        .values({ agencyId: agency!.id, variant, ...logo })
+        .onConflictDoUpdate({ target: [agencyLogos.agencyId, agencyLogos.variant], set: logo });
+    }
+  });
 }

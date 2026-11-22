@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/cn";
-import { useAgencyName } from "./agency-context";
+import { AgencyLogo } from "./agency-logo";
 import { LanguageSwitch } from "./language-switch";
 import type { Permission } from "@cpsdesk/permissions";
 import { SignOutButton } from "@/features/auth/sign-out-button";
@@ -20,7 +20,6 @@ export function Shell() {
   const { t } = useTranslation();
   const can = useCan();
   const [isMenuOpen, setMenuOpen] = useState(false);
-  const agencyName = useAgencyName();
 
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr]">
@@ -31,7 +30,7 @@ export function Shell() {
         )}
       >
         <div className="mb-8 flex items-center justify-between gap-2">
-          <span className="truncate text-base font-semibold">{agencyName}</span>
+          <AgencyLogo className="max-h-12 w-37.5 text-base" />
           <Button
             variant="ghost"
             size="icon"

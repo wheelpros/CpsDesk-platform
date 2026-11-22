@@ -11,6 +11,7 @@ import { sql } from "drizzle-orm";
 import {
   boolean,
   check,
+  customType,
   foreignKey,
   index,
   jsonb,
@@ -53,10 +54,13 @@ export const agencies = pgTable(
     status: text("status", { enum: ["active", "suspended"] })
       .notNull()
       .default("active"),
+    // #rrggbb, or null for the default theme. The app derives every other shade from it.
+    brandColor: text("brand_color"),
     createdAt: createdAt(),
   },
   (t) => [
     uniqueIndex("agencies_subdomain_key").on(t.subdomain),
+    check("agencies_brand_color_format", sql`${t.brandColor} ~ '^#[0-9a-f]{6}$'`),
     check(
       "agencies_subdomain_format",
       sql`${t.subdomain} ~ '^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$'`,
@@ -290,6 +294,40 @@ export const oauthLogins = pgTable(
       columns: [t.agencyId, t.userId],
       foreignColumns: [users.agencyId, users.id],
     }).onDelete("cascade"),
+    tenantPolicy(() => t.agencyId),
+  ],
+);
+
+const bytea = customType<{ data: Buffer }>({ dataType: () => "bytea" });
+
+export const LOGO_TYPES = ["image/png", "image/jpeg", "image/webp"] as const;
+
+/**
+ * The agency's logo, one per theme. Small enough to keep in the database
+ * until file storage arrives; served by GET /api/agency/logo. SVG is not
+ * accepted, because an SVG can carry script.
+ */
+export const agencyLogos = pgTable(
+  "agency_logos",
+  {
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    variant: text("variant", { enum: ["light", "dark"] }).notNull(),
+    contentType: text("content_type", { enum: LOGO_TYPES }).notNull(),
+    content: bytea("content").notNull(),
+    // SHA-256 of the content, hex: the ETag, and the cache-busting part of the URL.
+    sha256: text("sha256").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.agencyId, t.variant] }),
+    check("agency_logos_variant_check", sql`${t.variant} in ('light', 'dark')`),
+    check(
+      "agency_logos_content_type_check",
+      sql`${t.contentType} in ('image/png', 'image/jpeg', 'image/webp')`,
+    ),
+    check("agency_logos_size_check", sql`octet_length(${t.content}) <= 524288`),
     tenantPolicy(() => t.agencyId),
   ],
 );
