@@ -48,12 +48,10 @@ function RowTable({ rows, dateHeading }: ClientRowsProps) {
       <TableBody>
         {rows.map((row) => (
           <TableRow key={row.id}>
-            <TableCell dir="auto" className="font-bold">
-              {row.company}
+            <TableCell className="font-bold">
+              <bdi>{row.company}</bdi>
             </TableCell>
-            <TableCell dir="ltr" className="text-start">
-              {row.email ?? "—"}
-            </TableCell>
+            <TableCell>{row.email ? <span dir="ltr">{row.email}</span> : "—"}</TableCell>
             <TableCell>
               <StatusBadge status={row.status} />
             </TableCell>
@@ -77,12 +75,12 @@ function RowCards({ rows }: { rows: readonly ClientRow[] }) {
           key={row.id}
           className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-xl border border-line p-3.5"
         >
-          <span dir="auto" className="text-[15px] font-bold">
-            {row.company}
+          <span className="text-start text-[15px] font-bold">
+            <bdi>{row.company}</bdi>
           </span>
           <StatusBadge status={row.status} className="row-span-2 self-start" />
-          <span dir="ltr" className="text-start text-xs break-all text-ink-muted">
-            {row.email ?? "—"}
+          <span className="text-start text-xs break-all text-ink-muted">
+            {row.email ? <span dir="ltr">{row.email}</span> : "—"}
           </span>
           <span className="mt-2.5 text-xs text-ink-muted tabular-nums">{formatDate(row.date)}</span>
           <ViewLink row={row} className="mt-2.5" />

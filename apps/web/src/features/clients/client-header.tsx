@@ -28,8 +28,8 @@ export function ClientHeader({
           <AvatarFallback>{initialOf(name)}</AvatarFallback>
         </Avatar>
         <div className="min-w-40 flex-1">
-          <h2 dir="auto" className="text-xl font-bold">
-            {name}
+          <h2 className="text-xl font-bold">
+            <bdi>{name}</bdi>
           </h2>
           <p className="mt-1 text-[13px] text-ink-muted">{subtitle}</p>
         </div>

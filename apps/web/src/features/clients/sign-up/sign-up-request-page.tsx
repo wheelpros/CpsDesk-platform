@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { isolate } from "@/shared/lib/bidi";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -70,13 +71,13 @@ function SignUpRequest({ request }: { request: SignUpRequestDetail }) {
         </CardHeader>
         <DetailGrid>
           <DetailField label={t("clientProfile.details.name")}>
-            <span dir="auto">{request.name}</span>
+            <bdi>{request.name}</bdi>
           </DetailField>
           <DetailField label={t("clientProfile.details.email")}>
             <span dir="ltr">{request.email}</span>
           </DetailField>
           <DetailField label={t("clientProfile.details.company")}>
-            <span dir="auto">{request.company}</span>
+            <bdi>{request.company}</bdi>
           </DetailField>
         </DetailGrid>
       </Card>
@@ -94,7 +95,7 @@ function Decision({ request }: { request: SignUpRequestDetail }) {
   const approve = useMutation({
     mutationFn: () => clientsApi.approve(request.id),
     onSuccess: async ({ clientId }) => {
-      toast.success(t("signUpRequest.approved", { company: request.company }));
+      toast.success(t("signUpRequest.approved", { company: isolate(request.company) }));
       await navigate({ to: "/clients/$id", params: { id: clientId }, replace: true });
       void refresh();
     },

@@ -53,12 +53,12 @@ export function AccountMenu() {
           {initialOf(user.name)}
         </span>
         <span className="min-w-0 flex-1 group-data-[mode=rail]/sidebar:sr-only">
-          <span dir="auto" className="block truncate text-[13px] font-bold">
-            {user.name}
+          <span className="block truncate text-[13px] font-bold">
+            <bdi>{user.name}</bdi>
           </span>
           {subtitle && (
-            <span dir="auto" className="block truncate text-[11px] text-ink-muted">
-              {subtitle}
+            <span className="block truncate text-[11px] text-ink-muted">
+              <bdi>{subtitle}</bdi>
             </span>
           )}
         </span>

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { isolate } from "@/shared/lib/bidi";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { MyTeam } from "@cpsdesk/contracts";
@@ -42,7 +43,7 @@ function Team({ team }: { team: MyTeam }) {
     mutationFn: (person: Person) => profileApi.removeTeammate(person.id),
     onSuccess: (next, person) => {
       update(next);
-      toast.warning(t("clientProfile.people.removed", { name: person.name }));
+      toast.warning(t("clientProfile.people.removed", { name: isolate(person.name) }));
       setLeaving(null);
     },
   });
@@ -71,7 +72,7 @@ function Team({ team }: { team: MyTeam }) {
             </Avatar>
             <div className="min-w-0 flex-1">
               <p className="flex flex-wrap items-center gap-2 font-bold">
-                <span dir="auto">{person.name}</span>
+                <bdi>{person.name}</bdi>
                 {person.isOwner && <Badge size="sm">{t("clientProfile.people.owner")}</Badge>}
                 {person.isYou && (
                   <span className="text-xs font-normal text-ink-muted">
@@ -79,8 +80,8 @@ function Team({ team }: { team: MyTeam }) {
                   </span>
                 )}
               </p>
-              <p dir="ltr" className="text-start text-xs break-all text-ink-muted">
-                {person.email}
+              <p className="text-start text-xs break-all text-ink-muted">
+                <span dir="ltr">{person.email}</span>
               </p>
             </div>
             {team.canManage && !person.isOwner && (
@@ -105,7 +106,7 @@ function Team({ team }: { team: MyTeam }) {
           remove.reset();
         }}
         title={t("clientProfile.people.removeTitle")}
-        description={t("clientProfile.people.removeBody", { name: leaving?.name ?? "" })}
+        description={t("clientProfile.people.removeBody", { name: isolate(leaving?.name ?? "") })}
         confirmLabel={t("clientProfile.people.remove")}
         cancelLabel={t("shared.cancel")}
         pending={remove.isPending}
@@ -153,8 +154,8 @@ function Invites({ team, onChange }: { team: MyTeam; onChange: (team: MyTeam) =>
             className="flex flex-wrap items-center gap-3 border-t border-line py-3 first:border-t-0"
           >
             <div className="min-w-0 flex-1">
-              <p dir="ltr" className="text-start font-bold break-all">
-                {invite.email}
+              <p className="text-start font-bold break-all">
+                <span dir="ltr">{invite.email}</span>
               </p>
               <p className="text-xs text-ink-muted">
                 {invite.expired

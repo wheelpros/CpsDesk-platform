@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { isolate } from "@/shared/lib/bidi";
 import { useNavigate } from "@tanstack/react-router";
 import { GitMerge } from "lucide-react";
 import { useId, useState } from "react";
@@ -48,8 +49,8 @@ export function MergeSection({ client }: { client: ClientProfile }) {
         description={
           plan
             ? t("clientProfile.merge.body", {
-                source: plan.source.name,
-                target: plan.target.name,
+                source: isolate(plan.source.name),
+                target: isolate(plan.target.name),
                 people: t("clientProfile.merge.people", { count: plan.moves.people }),
               })
             : t("loading")
@@ -63,10 +64,7 @@ export function MergeSection({ client }: { client: ClientProfile }) {
         onConfirm={() => merge.mutate(undefined)}
       >
         {plan?.namesDiffer && (
-          <p
-            role="note"
-            className="rounded-[0.625rem] bg-warn-soft px-3.5 py-3 text-[13px] text-warn"
-          >
+          <p role="note" className="rounded-nav bg-warn-soft px-3.5 py-3 text-[13px] text-warn">
             {t("clientProfile.merge.namesDiffer")}
           </p>
         )}

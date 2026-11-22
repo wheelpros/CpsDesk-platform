@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { isolate } from "@/shared/lib/bidi";
 import { useTranslation } from "react-i18next";
 import type { ClientPerson, ClientProfile } from "@cpsdesk/contracts";
 import { useCan } from "@/features/auth/use-session";
@@ -26,14 +27,14 @@ export function PeoplePanel({ client }: { client: ClientProfile }) {
   const makeOwner = useClientMutation(
     (person: ClientPerson) => clientsApi.changeOwner(client.id, person.id),
     (_, person) => {
-      toast.success(t("clientProfile.people.ownerChanged", { name: person.name }));
+      toast.success(t("clientProfile.people.ownerChanged", { name: isolate(person.name) }));
       close();
     },
   );
   const remove = useClientMutation(
     (person: ClientPerson) => clientsApi.removePerson(client.id, person.id),
     (_, person) => {
-      toast.warning(t("clientProfile.people.removed", { name: person.name }));
+      toast.warning(t("clientProfile.people.removed", { name: isolate(person.name) }));
       close();
     },
   );
@@ -126,14 +127,14 @@ function PersonRow({ person, onMakeOwner, onRemove }: PersonRowProps) {
       <div className="min-w-0 flex-1">
         <p className="flex flex-wrap items-center gap-2 font-bold">
           {joined ? (
-            <span dir="auto">{person.name}</span>
+            <bdi>{person.name}</bdi>
           ) : (
             <span className="text-ink-muted">{t("clientProfile.people.invited")}</span>
           )}
           {person.isOwner && <Badge size="sm">{t("clientProfile.people.owner")}</Badge>}
         </p>
-        <p dir="ltr" className="text-start text-xs break-all text-ink-muted">
-          {person.email}
+        <p className="text-start text-xs break-all text-ink-muted">
+          <span dir="ltr">{person.email}</span>
         </p>
       </div>
       <span className="text-xs text-ink-muted tabular-nums">

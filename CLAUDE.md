@@ -15,7 +15,7 @@ Multi-agency rebuild of the CpsDesk client portal. See README.md for setup and l
 - Request and reply shapes come from `@cpsdesk/contracts`. Validate bodies with `new ZodBody(schema)`.
 - Errors leave the API as `{ error: { code, message } }` (`ApiErrorFilter`); 5xx never includes details.
 - Query helpers (`eq`, `sql`, ...) are imported from `@cpsdesk/db`, not `drizzle-orm`, so there is one copy.
-- Web: semantic colour tokens only (`bg-surface`, `text-ink-muted`, `bg-brand`), defined in `apps/web/src/styles.css`. Logical properties (`ms-`, `pe-`, `start-`), never `left`/`right`. User-typed text gets `dir="auto"`.
+- Web: semantic colour tokens only (`bg-surface`, `text-ink-muted`, `bg-brand`), defined in `apps/web/src/styles.css`. Logical properties (`ms-`, `pe-`, `start-`), never `left`/`right`. Never put `dir="ltr"` or `dir="auto"` on a block or table cell: the cell keeps the page direction with `text-start`, and the value goes in an inline isolate, `<bdi>` for names, companies and free text, `<span dir="ltr">` for emails, URLs, phone numbers and IDs. In plain strings (toasts, dialog text) wrap interpolated values with `isolate()` from `shared/lib/bidi`. Inputs may keep `dir`.
 - Every visible string goes in both `apps/web/src/locales/ar.json` and `en.json`; a test fails if the keys differ. Arabic plurals need `_zero/_one/_two/_few/_many/_other`.
 - Small functions, guard clauses, names over comments. Comments explain why, not what.
 
@@ -25,6 +25,7 @@ Multi-agency rebuild of the CpsDesk client portal. See README.md for setup and l
 - Lists: page with the shared `ListPager`, ten rows a page. On a phone the "Showing x–y of n" line is centred under the centred page buttons; on desktop it sits at the start, the buttons at the end.
 - Pickers that choose a person or record use the shared shadcn `Combobox` (select-style trigger, searchable list, an explicit `aria-label`).
 - Confirmations go through `ConfirmDialog`, with a typed word for permanent actions.
+- English inside Arabic pages: values start on the reading side like everything else; isolate them inline (`<bdi>`, `<span dir="ltr">`, `isolate()`), never by flipping the cell.
 
 ## Tests come with the change
 

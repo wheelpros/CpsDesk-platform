@@ -75,7 +75,7 @@ test.describe("a client's owner, in English", () => {
     const dialog = page.getByRole("dialog", { name: "Invite a teammate" });
     await dialog.getByLabel("Their work email").fill(email);
     await dialog.getByRole("button", { name: "Send invite" }).click();
-    await expect(page.getByText(`Invite sent to ${email}.`)).toBeVisible();
+    await expect(page.getByText(`Invite sent to ⁨${email}⁩.`)).toBeVisible();
     await team.getByRole("button", { name: `Revoke the invite to ${email}` }).click();
     await expect(page.getByText("Invite revoked.")).toBeVisible();
     await expect(team.getByText(email)).toHaveCount(0);

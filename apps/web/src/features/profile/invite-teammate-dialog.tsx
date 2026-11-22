@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { isolate } from "@/shared/lib/bidi";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { UserPlus } from "lucide-react";
 import { useState } from "react";
@@ -39,7 +40,7 @@ export function InviteTeammateDialog({ disabled }: { disabled: boolean }) {
     mutationFn: ({ email }: InviteForm) => profileApi.invite(email),
     onSuccess: (team, { email }) => {
       queryClient.setQueryData(TEAM, team);
-      toast.success(t("profile.team.invited", { email }));
+      toast.success(t("profile.team.invited", { email: isolate(email) }));
       setOpen(false);
       form.reset();
     },

@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import type { Locator } from "@playwright/test";
 import { expect, test, type Page } from "./fixtures";
 import { agencyUrl, sessionFile } from "./support";
 
@@ -7,6 +8,20 @@ async function expectNoViolations(page: Page) {
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
   expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+}
+
+/**
+ * An English value in an Arabic page starts where the column does, on the
+ * right edge of its cell, instead of hugging the left.
+ */
+async function expectAlignedToInlineStart(value: Locator) {
+  await expect(value).toBeVisible();
+  const gap = await value.evaluate((element) => {
+    const cell = element.parentElement!;
+    const padding = parseFloat(getComputedStyle(cell).paddingInlineStart);
+    return cell.getBoundingClientRect().right - padding - element.getBoundingClientRect().right;
+  });
+  expect(Math.abs(gap)).toBeLessThan(1);
 }
 
 /** A unique tag per run and project, so desktop and phone never share a record. */
@@ -92,7 +107,7 @@ test.describe("Clients Management in English", () => {
 
     await expect(page.getByRole("heading", { level: 1, name: "Client Profile" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: company })).toBeVisible();
-    await expect(page.getByText(`Approved. ${company} is now a client.`)).toBeVisible();
+    await expect(page.getByText(`Approved. ⁨${company}⁩ is now a client.`)).toBeVisible();
   });
 
   test("a rejected sign-up leaves the queue", async ({ page }, info) => {
@@ -160,7 +175,7 @@ test.describe("Clients Management in English", () => {
     await confirm.getByLabel("Type DELETE to confirm").fill("DELETE");
     await action.click();
     await expect(page).toHaveURL(agencyUrl("acme", "/clients"));
-    await expect(page.getByText(`${company} was deleted.`)).toBeVisible();
+    await expect(page.getByText(`⁨${company}⁩ was deleted.`)).toBeVisible();
   });
 
   test("on a phone each client is a card, on a desktop a table row", async ({ page }, info) => {
@@ -183,6 +198,9 @@ test.describe("Clients Management in Arabic", () => {
     await page.goto(agencyUrl("beta", "/clients"));
     await expect(page.getByRole("heading", { level: 1, name: "إدارة العملاء" })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expectAlignedToInlineStart(
+      page.getByRole("region", { name: "العملاء", exact: true }).getByText("client@beta.test"),
+    );
     await page.getByRole("link", { name: "عرض مطاعم الواحة" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "ملف العميل" })).toBeVisible();
     const team = page.getByRole("region", { name: "الفريق" });

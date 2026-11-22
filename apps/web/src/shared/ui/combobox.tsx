@@ -128,12 +128,12 @@ function OptionRow({ option }: { option: ComboboxOption }) {
         <AvatarFallback>{initialOf(option.label)}</AvatarFallback>
       </Avatar>
       <span className="grid min-w-0">
-        <span dir="auto" className="truncate font-bold">
-          {option.label}
+        <span className="truncate text-start font-bold">
+          <bdi>{option.label}</bdi>
         </span>
         {option.description && (
-          <span dir="ltr" className="truncate text-start text-xs text-ink-muted">
-            {option.description}
+          <span className="truncate text-start text-xs text-ink-muted">
+            <span dir="ltr">{option.description}</span>
           </span>
         )}
       </span>

@@ -9,8 +9,8 @@ export function AgencyLogo({ className }: { className?: string }) {
   const isDark = useIsDark();
   if (!brand.logoUrl)
     return (
-      <span dir="auto" className={cn("text-xl font-extrabold text-brand", className)}>
-        {name}
+      <span className={cn("text-xl font-extrabold text-brand", className)}>
+        <bdi>{name}</bdi>
       </span>
     );
   return (

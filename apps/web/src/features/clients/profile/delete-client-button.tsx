@@ -1,4 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
+import { isolate } from "@/shared/lib/bidi";
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,7 +22,7 @@ export function DeleteClientButton({ client }: { client: ClientProfile }) {
   const remove = useClientMutation(
     () => clientsApi.delete(client.id, client.owner?.email ?? null),
     async () => {
-      toast.warning(t("clientProfile.delete.done", { company: client.name }));
+      toast.warning(t("clientProfile.delete.done", { company: isolate(client.name) }));
       setOpen(false);
       await navigate({ to: "/clients", replace: true });
     },
@@ -40,7 +41,7 @@ export function DeleteClientButton({ client }: { client: ClientProfile }) {
           if (!next) remove.reset();
         }}
         title={t("clientProfile.delete.title")}
-        description={t("clientProfile.delete.body", { company: client.name })}
+        description={t("clientProfile.delete.body", { company: isolate(client.name) })}
         word="DELETE"
         wordLabel={t("shared.typeToConfirm", { word: "DELETE" })}
         confirmLabel={t("clientProfile.delete.confirm")}

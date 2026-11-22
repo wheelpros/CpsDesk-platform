@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { isolate } from "@/shared/lib/bidi";
 import { useMutation } from "@tanstack/react-query";
 import { ArrowRight, Building2, Lock, Mail, User } from "lucide-react";
 import { Link } from "@tanstack/react-router";
@@ -60,7 +61,7 @@ export function SignUpPage() {
       <PlainAuthLayout introAction={t("auth.register")} formFirst switchPrompt={switchPrompt}>
         <h1 className="text-2xl font-bold">{t("auth.requestSentTitle")}</h1>
         <p className="mt-2 text-sm leading-normal text-ink-muted">
-          {t("auth.requestSent", { name: send.variables.name, agency: agencyName })}
+          {t("auth.requestSent", { name: isolate(send.variables.name), agency: agencyName })}
         </p>
       </PlainAuthLayout>
     );

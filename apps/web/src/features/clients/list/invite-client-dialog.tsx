@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { isolate } from "@/shared/lib/bidi";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { UserPlus } from "lucide-react";
@@ -55,7 +56,7 @@ export function InviteClientDialog() {
   const invite = useMutation({
     mutationFn: clientsApi.invite,
     onSuccess: async ({ id }, input) => {
-      toast.success(t("clients.invite.sent", { email: input.ownerEmail }));
+      toast.success(t("clients.invite.sent", { email: isolate(input.ownerEmail) }));
       setOpen(false);
       form.reset();
       // Open the new client first; the list refreshes behind it.

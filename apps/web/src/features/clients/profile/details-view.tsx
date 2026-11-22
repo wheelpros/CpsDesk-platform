@@ -12,55 +12,49 @@ export function DetailsView({ client }: { client: ClientProfile }) {
   return (
     <DetailGrid>
       <DetailField label={t("clientProfile.details.name")}>
-        {owner && <span dir="auto">{owner.name}</span>}
+        {owner && <bdi>{owner.name}</bdi>}
       </DetailField>
       <DetailField label={t("clientProfile.details.email")}>
         {owner && (
-          <a dir="ltr" href={`mailto:${owner.email}`} className="font-bold text-ink underline">
-            {owner.email}
+          <a href={`mailto:${owner.email}`} className="font-bold text-ink underline">
+            <span dir="ltr">{owner.email}</span>
           </a>
         )}
       </DetailField>
       <DetailField label={t("clientProfile.details.phone")}>
         {owner?.phone && (
-          <a dir="ltr" href={`tel:${owner.phone.replace(/[^\d+]/g, "")}`} className="text-ink">
-            {owner.phone}
+          <a href={`tel:${owner.phone.replace(/[^\d+]/g, "")}`} className="text-ink">
+            <span dir="ltr">{owner.phone}</span>
           </a>
         )}
       </DetailField>
       <DetailField label={t("clientProfile.details.whatsapp")}>
         {owner?.whatsapp && (
           <a
-            dir="ltr"
             href={whatsappLink(owner.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 font-bold text-success"
           >
             <MessageCircle className="size-4" aria-hidden />
-            {owner.whatsapp}
+            <span dir="ltr">{owner.whatsapp}</span>
           </a>
         )}
       </DetailField>
       <DetailField label={t("clientProfile.details.website")}>
         {client.website && (
           <a
-            dir="ltr"
             href={client.website}
             target="_blank"
             rel="noopener noreferrer"
             className="font-bold break-all text-ink underline"
           >
-            {client.website.replace(/^https?:\/\//, "")}
+            <span dir="ltr">{client.website.replace(/^https?:\/\//, "")}</span>
           </a>
         )}
       </DetailField>
       <DetailField label={t("clientProfile.details.about")} wide>
-        {client.description && (
-          <span dir="auto" className="whitespace-pre-line">
-            {client.description}
-          </span>
-        )}
+        {client.description && <bdi className="whitespace-pre-line">{client.description}</bdi>}
       </DetailField>
     </DetailGrid>
   );

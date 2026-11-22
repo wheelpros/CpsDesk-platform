@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { isolate } from "@/shared/lib/bidi";
 import { X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -27,13 +28,13 @@ export function TeamPanel({ clientId }: { clientId: string }) {
   const add = useClientMutation(
     (member: { id: string; name: string }) => clientsApi.addStaff(clientId, member.id),
     (_, member) => {
-      toast.success(t("clientProfile.team.added", { name: member.name }));
+      toast.success(t("clientProfile.team.added", { name: isolate(member.name) }));
     },
   );
   const remove = useClientMutation(
     (member: ClientStaffMember) => clientsApi.removeStaff(clientId, member.id),
     (_, member) => {
-      toast.warning(t("clientProfile.team.removed", { name: member.name }));
+      toast.warning(t("clientProfile.team.removed", { name: isolate(member.name) }));
       setLeaving(null);
     },
   );
@@ -77,7 +78,7 @@ export function TeamPanel({ clientId }: { clientId: string }) {
           remove.reset();
         }}
         title={t("clientProfile.team.removeTitle")}
-        description={t("clientProfile.team.removeBody", { name: leaving?.name ?? "" })}
+        description={t("clientProfile.team.removeBody", { name: isolate(leaving?.name ?? "") })}
         confirmLabel={t("clientProfile.people.remove")}
         cancelLabel={t("shared.cancel")}
         pending={remove.isPending}
@@ -126,7 +127,7 @@ function TeamColumn({ column, onAdd, onRemove }: TeamColumnProps) {
               className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft py-1.25 ps-3 pe-1.5 text-xs font-bold data-[fixed]:pe-3"
               data-fixed={column.editable ? undefined : ""}
             >
-              <span dir="auto">{member.name}</span>
+              <bdi>{member.name}</bdi>
               {column.editable && (
                 <button
                   type="button"

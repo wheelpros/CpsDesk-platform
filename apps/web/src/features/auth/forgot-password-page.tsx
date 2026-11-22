@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { isolate } from "@/shared/lib/bidi";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -57,7 +58,7 @@ export function ForgotPasswordPage() {
         </Button>
         {send.isSuccess && (
           <FormStatus kind="success">
-            {t("auth.linkSent", { email: send.variables.email })}
+            {t("auth.linkSent", { email: isolate(send.variables.email) })}
           </FormStatus>
         )}
         {send.isError && <FormStatus kind="error">{t(sendFailureKey(send.error))}</FormStatus>}
