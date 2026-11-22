@@ -29,7 +29,6 @@
     "client": "عميل"
   },
   "overview": {
-    "title": "نظرة عامة",
     "welcome": "مرحبًا بك في {{agency}}.",
     "clientCount_zero": "لا توجد حسابات عملاء بعد.",
     "clientCount_one": "لديك حساب عميل واحد.",
@@ -39,7 +38,6 @@
     "clientCount_other": "لديك {{count}} حساب عميل."
   },
   "clients": {
-    "title": "العملاء",
     "nameLabel": "اسم العميل",
     "namePlaceholder": "مثال: مطاعم الواحة",
     "add": "إضافة عميل",
@@ -164,5 +162,9 @@
     "super_admin": "مشرف عام",
     "account_manager": "مدير حساب",
     "admin": "مسؤول"
+  },
+  "comingSoon": {
+    "title": "قريبًا",
+    "body": "يُعاد بناء هذه الصفحة، وستظهر هنا عندما تصبح جاهزة."
   }
 }

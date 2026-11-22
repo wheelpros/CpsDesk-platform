@@ -58,7 +58,7 @@ function AgencyGate() {
   return (
     <AgencyContext.Provider value={agency.data}>
       <DirectionProvider dir={i18n.dir()}>
-        <RouterProvider router={router} />
+        <RouterProvider router={router} context={{ queryClient }} />
       </DirectionProvider>
     </AgencyContext.Provider>
   );

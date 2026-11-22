@@ -1,8 +1,9 @@
-import { Outlet } from "@tanstack/react-router";
+import { Navigate, Outlet, useLocation } from "@tanstack/react-router";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { SidebarProvider } from "@/shared/ui/sidebar";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 import { AppSidebar } from "./app-sidebar";
+import { canOpen, firstPage } from "./navigation";
 import { PhoneTopBar } from "./phone-top-bar";
 
 /**
@@ -11,6 +12,9 @@ import { PhoneTopBar } from "./phone-top-bar";
  */
 export function Shell() {
   const user = useSignedInUser();
+  const { pathname } = useLocation();
+  // Permissions can change while a page is open (the session refreshes): leave a page that closed.
+  if (!canOpen(user, pathname)) return <Navigate to={firstPage(user)} replace />;
   return (
     <SidebarProvider storageKey={`cpsdesk.sidebar-collapsed.${user.id}`}>
       <TooltipProvider>

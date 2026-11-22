@@ -1,4 +1,11 @@
-import { createRootRoute, createRoute, createRouter, Outlet } from "@tanstack/react-router";
+import type { QueryClient } from "@tanstack/react-query";
+import {
+  createRootRouteWithContext,
+  createRoute,
+  createRouter,
+  Outlet,
+  redirect,
+} from "@tanstack/react-router";
 import { z } from "zod";
 import { RequireSignIn } from "@/features/auth/require-sign-in";
 import { AcceptInvitationPage } from "@/features/auth/accept-invitation-page";
@@ -7,10 +14,17 @@ import { ResetPasswordPage } from "@/features/auth/reset-password-page";
 import { SignInPage } from "@/features/auth/sign-in-page";
 import { SignUpPage } from "@/features/auth/sign-up-page";
 import { ClientsPage } from "@/features/clients/clients-page";
+import { meQuery } from "@/features/auth/use-session";
 import { OverviewPage } from "@/features/overview/overview-page";
+import { ComingSoonPage } from "./coming-soon-page";
+import { canOpen, firstPage, type MenuPath } from "./navigation";
 import { Shell } from "./shell";
 
-const rootRoute = createRootRoute({ component: Outlet });
+interface RouterContext {
+  queryClient: QueryClient;
+}
+
+const rootRoute = createRootRouteWithContext<RouterContext>()({ component: Outlet });
 
 const signInRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -41,16 +55,47 @@ const resetPasswordRoute = createRoute({
   component: ResetPasswordPage,
 });
 
-/** Everything inside the shell needs a session. */
+/**
+ * Everything inside the shell needs a session. A page the person can't open
+ * sends them to the first one they can; the API refuses its data either way.
+ * Signed out, RequireSignIn sends them to sign in.
+ */
 const appRoute = createRoute({
   getParentRoute: () => rootRoute,
   id: "app",
+  beforeLoad: async ({ context, location }) => {
+    const user = await context.queryClient.ensureQueryData(meQuery);
+    if (user && !canOpen(user, location.pathname)) {
+      throw redirect({ to: firstPage(user), replace: true });
+    }
+  },
   component: () => (
     <RequireSignIn>
       <Shell />
     </RequireSignIn>
   ),
 });
+
+/** Menu pages not rebuilt yet, staff and client alike. */
+const COMING_SOON = [
+  "/forms",
+  "/content",
+  "/projects",
+  "/inquiries",
+  "/files",
+  "/appointments",
+  "/messages",
+  "/notifications",
+  "/tracking",
+  "/activity-reports",
+  "/settings",
+  "/help",
+  "/profile",
+] as const satisfies readonly MenuPath[];
+
+function page(path: MenuPath, component: () => React.ReactNode) {
+  return createRoute({ getParentRoute: () => appRoute, path, component });
+}
 
 const acceptInvitationRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -65,12 +110,17 @@ const routeTree = rootRoute.addChildren([
   resetPasswordRoute,
   acceptInvitationRoute,
   appRoute.addChildren([
-    createRoute({ getParentRoute: () => appRoute, path: "/", component: OverviewPage }),
-    createRoute({ getParentRoute: () => appRoute, path: "/clients", component: ClientsPage }),
+    page("/", OverviewPage),
+    page("/clients", ClientsPage),
+    ...COMING_SOON.map((path) => page(path, ComingSoonPage)),
   ]),
 ]);
 
-export const router = createRouter({ routeTree });
+export const router = createRouter({
+  routeTree,
+  // Set for real by <RouterProvider context>, once the query client exists.
+  context: { queryClient: undefined! },
+});
 
 declare module "@tanstack/react-router" {
   interface Register {

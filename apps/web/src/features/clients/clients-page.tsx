@@ -16,7 +16,7 @@ export function ClientsPage() {
   if (!canSee) {
     return (
       <section>
-        <h1 className="text-2xl font-semibold">{t("clients.title")}</h1>
+        <h1 className="text-2xl font-semibold">{t("nav.clientsManagement")}</h1>
         <p className="mt-6 text-ink-muted">{t("errors.noAccess")}</p>
       </section>
     );
@@ -24,7 +24,7 @@ export function ClientsPage() {
 
   return (
     <section>
-      <h1 className="text-2xl font-semibold">{t("clients.title")}</h1>
+      <h1 className="text-2xl font-semibold">{t("nav.clientsManagement")}</h1>
       {can("clients.edit") && <AddClientForm />}
       {clients.isPending && <p className="mt-6 text-ink-muted">{t("loading")}</p>}
       {clients.isError && (

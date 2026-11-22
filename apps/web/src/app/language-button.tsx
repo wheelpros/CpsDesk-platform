@@ -5,7 +5,7 @@ import { applyLocale } from "./i18n";
 /**
  * Always on screen in the app: one tap switches to the other language, named
  * in that language ("عربي" in English, "EN" in Arabic) so the people who need
- * it can read it.
+ * it can read it. The full name is what a screen reader announces.
  */
 export function LanguageButton({ className }: { className?: string }) {
   const { t, i18n } = useTranslation();
@@ -14,7 +14,6 @@ export function LanguageButton({ className }: { className?: string }) {
     <button
       type="button"
       lang={otherLocale}
-      aria-label={t("shell.languageName")}
       title={t("shell.languageName")}
       onClick={() => void applyLocale(otherLocale, true)}
       className={cn(
@@ -22,7 +21,8 @@ export function LanguageButton({ className }: { className?: string }) {
         className,
       )}
     >
-      {t("shell.languageShort")}
+      <span aria-hidden>{t("shell.languageShort")}</span>
+      <span className="sr-only">{t("shell.languageName")}</span>
     </button>
   );
 }

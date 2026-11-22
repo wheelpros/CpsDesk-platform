@@ -3,10 +3,10 @@ import { expect, test, type Page } from "./fixtures";
 import { agencyUrl, sessionFile } from "./support";
 
 const SIGNED_IN = [
-  { subdomain: "beta", path: "/", heading: "نظرة عامة" },
-  { subdomain: "beta", path: "/clients", heading: "العملاء" },
-  { subdomain: "acme", path: "/", heading: "Overview" },
-  { subdomain: "acme", path: "/clients", heading: "Clients" },
+  { subdomain: "beta", path: "/", heading: "لوحة التحكم" },
+  { subdomain: "beta", path: "/clients", heading: "إدارة العملاء" },
+  { subdomain: "acme", path: "/", heading: "Dashboard" },
+  { subdomain: "acme", path: "/clients", heading: "Clients Management" },
 ];
 
 const SIGNED_OUT = [

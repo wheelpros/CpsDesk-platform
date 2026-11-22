@@ -9,7 +9,7 @@ test("a signed-out visitor is sent to sign in, then back to the page they asked 
   await page.getByLabel("Email").fill(directorOf("acme"));
   await page.getByLabel("Password", { exact: true }).fill(DEMO_PASSWORD);
   await page.getByRole("button", { name: "Log In" }).click();
-  await expect(page.getByRole("heading", { name: "Clients" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Clients Management" })).toBeVisible();
 });
 
 test("the sign-in page is in the agency's language", async ({ page }) => {
@@ -55,27 +55,38 @@ test("signing out ends the session and protects the app again", async ({ page })
   await page.getByLabel("البريد الإلكتروني").fill(directorOf("beta"));
   await page.getByLabel("كلمة المرور", { exact: true }).fill(DEMO_PASSWORD);
   await page.getByRole("button", { name: "تسجيل الدخول" }).click();
-  await expect(page.getByRole("heading", { name: "نظرة عامة" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "لوحة التحكم" })).toBeVisible();
 
-  await page.getByRole("button", { name: "تسجيل الخروج" }).click();
+  await signOut(page, "مدير بيتا");
   await expect(page).toHaveURL(/\/sign-in/);
   await page.goto(agencyUrl("beta", "/clients"));
   await expect(page).toHaveURL(/\/sign-in/);
 });
+
+/** Sign out from the account card, opening the phone drawer first where there is one. */
+async function signOut(page: import("@playwright/test").Page, name: string) {
+  const menu = page.getByRole("button", { name: "فتح القائمة" });
+  if (await menu.isVisible()) await menu.click();
+  await page.getByRole("button", { name }).click();
+  await page.getByRole("menuitem", { name: "تسجيل الخروج" }).click();
+}
 
 async function signInAs(page: import("@playwright/test").Page, email: string) {
   await page.goto(agencyUrl("acme", "/sign-in"));
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(DEMO_PASSWORD);
   await page.getByRole("button", { name: "Log In" }).click();
-  await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
 }
 
-test("an Admin doesn't see Clients and is told why if they open it", async ({ page }) => {
+test("an Admin doesn't see Clients Management and is sent to a page they can open", async ({
+  page,
+}) => {
   await signInAs(page, "admin@acme.test");
-  await expect(page.getByRole("link", { name: "Clients" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Clients Management" })).toHaveCount(0);
   await page.goto(agencyUrl("acme", "/clients"));
-  await expect(page.getByText("You don’t have access to this page.")).toBeVisible();
+  await expect(page).toHaveURL(agencyUrl("acme", "/"));
+  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
 });
 
 test("a Super Admin sees clients but can't add one", async ({ page }) => {
