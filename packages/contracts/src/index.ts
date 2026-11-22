@@ -115,8 +115,70 @@ export const clientProfileSchema = z.object({
     .nullable(),
   /** The owner first, then teammates and invitations in the order they joined. */
   people: z.array(clientPersonSchema),
+  /** The viewer's own private note, when they may keep one (clients.edit). */
+  note: z.string().nullable(),
 });
 export type ClientProfile = z.infer<typeof clientProfileSchema>;
+
+/** Empty means "none": a cleared field is stored as null. */
+const optionalText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .transform((value) => value || null)
+    .nullable();
+
+export const phoneSchema = optionalText(40).refine(
+  (value) => value === null || /^\+?[0-9][0-9 ()./-]{2,38}$/.test(value),
+  "Use digits, spaces and + ( ) - only",
+);
+
+/** wa.me needs the country code, so the number must start with one. */
+export const whatsappSchema = optionalText(40).refine(
+  (value) => value === null || /^\+[1-9][0-9 ()-]{5,38}$/.test(value),
+  "Start with the country code, like +44",
+);
+
+/** https:// is added when it's left off. Only web links are kept. */
+export const websiteSchema = optionalText(300)
+  .transform((value) => (value && !/^[a-z][a-z0-9+.-]*:/i.test(value) ? `https://${value}` : value))
+  .refine(
+    (value) => value === null || z.url({ protocol: /^https?$/ }).safeParse(value).success,
+    "Enter a web address, like example.com",
+  );
+
+export const COMPANY_NAME_MAX_LENGTH = 150;
+export const DESCRIPTION_MAX_LENGTH = 2000;
+export const CLIENT_NOTE_MAX_LENGTH = 5000;
+
+/** Staff editing the details on a client's profile. Name and email stay the client's own. */
+export const updateClientDetailsSchema = z.object({
+  company: z.string().trim().min(1).max(COMPANY_NAME_MAX_LENGTH),
+  phone: phoneSchema,
+  whatsapp: whatsappSchema,
+  website: websiteSchema,
+  description: optionalText(DESCRIPTION_MAX_LENGTH),
+});
+export type UpdateClientDetails = z.infer<typeof updateClientDetailsSchema>;
+export type UpdateClientDetailsInput = z.input<typeof updateClientDetailsSchema>;
+
+/** The viewer's private note. Saving an empty one removes it. */
+export const clientNoteSchema = z.object({
+  body: z.string().max(CLIENT_NOTE_MAX_LENGTH),
+});
+export type ClientNote = z.infer<typeof clientNoteSchema>;
+
+/**
+ * Deleting a client is typed out, and names the owner's email the page
+ * showed, so a page left open after the owner changed can't delete the
+ * wrong company.
+ */
+export const deleteClientSchema = z.object({
+  confirm: z.literal("DELETE"),
+  ownerEmail: z.string().max(254).nullable(),
+});
+export type DeleteClient = z.infer<typeof deleteClientSchema>;
 
 /* Sign-up approval */
 

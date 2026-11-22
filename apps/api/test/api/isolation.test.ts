@@ -20,13 +20,20 @@ afterAll(async () => {
 });
 
 /** A request from a signed-in director's browser on that host. */
-function call(method: "GET" | "POST", url: string, hostName: string, payload?: object) {
+function call(
+  method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
+  url: string,
+  hostName: string,
+  payload?: object,
+) {
   const subdomain = hostName.split(".")[0]!;
   const headers = { host: hostName, origin: originOf(subdomain), cookie: cookies[subdomain] ?? "" };
   return testApp.app.inject({ method, url, headers, payload });
 }
 
-async function clientsOf(subdomain: string): Promise<{ id: string; name: string }[]> {
+async function clientsOf(
+  subdomain: string,
+): Promise<{ id: string; name: string; ownerEmail: string | null }[]> {
   return (await call("GET", "/api/clients", host(subdomain))).json().items;
 }
 
@@ -165,6 +172,17 @@ describe("client accounts across agencies", () => {
     const [betaClient] = await clientsOf("beta");
     const res = await call("GET", `/api/clients/${betaClient!.id}`, host("acme"));
     expect(res.statusCode).toBe(404);
+  });
+
+  it("can't edit, note or delete another agency's client", async () => {
+    const [betaClient] = await clientsOf("beta");
+    const url = `/api/clients/${betaClient!.id}`;
+    const edit = { company: "Hijacked", phone: "", whatsapp: "", website: "", description: "" };
+    expect((await call("PATCH", url, host("acme"), edit)).statusCode).toBe(404);
+    expect((await call("PUT", `${url}/note`, host("acme"), { body: "x" })).statusCode).toBe(404);
+    const remove = { confirm: "DELETE", ownerEmail: betaClient!.ownerEmail };
+    expect((await call("DELETE", url, host("acme"), remove)).statusCode).toBe(404);
+    expect((await call("GET", url, host("beta"))).json().name).toBe(betaClient!.name);
   });
 
   it("returns 404, not a server error, for a malformed id", async () => {

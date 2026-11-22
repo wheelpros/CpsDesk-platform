@@ -1,6 +1,24 @@
-import { Body, Controller, Get, Param, Post, Query } from "@nestjs/common";
 import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  Patch,
+  Post,
+  Put,
+  Query,
+} from "@nestjs/common";
+import {
+  clientNoteSchema,
   createClientAccountSchema,
+  deleteClientSchema,
+  updateClientDetailsSchema,
+  type ClientNote,
+  type DeleteClient,
+  type UpdateClientDetails,
   pageQuerySchema,
   type ClientAccount,
   type ClientPage,
@@ -39,6 +57,46 @@ export class ClientsController {
     @Param("id") id: string,
   ): Promise<ClientProfile> {
     return this.clients.profile(agency.id, session.user, id);
+  }
+
+  @Patch(":id")
+  @RequirePermission("clients.edit")
+  updateDetails(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Param("id") id: string,
+    @Body(new ZodPipe(updateClientDetailsSchema)) input: UpdateClientDetails,
+    @CurrentActor() actor: Actor,
+  ): Promise<ClientProfile> {
+    return this.clients.updateDetails(agency.id, session.user, id, input, actor);
+  }
+
+  /** The viewer's own note: nobody else reads it. */
+  @Put(":id/note")
+  @RequirePermission("clients.edit")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  saveNote(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Param("id") id: string,
+    @Body(new ZodPipe(clientNoteSchema)) input: ClientNote,
+    @CurrentActor() actor: Actor,
+  ): Promise<void> {
+    return this.clients.saveNote(agency.id, session.user, id, input.body, actor);
+  }
+
+  /** Permanent: the client and everything of theirs, for privacy requests as before. */
+  @Delete(":id")
+  @RequirePermission("clients.delete")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  delete(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Param("id") id: string,
+    @Body(new ZodPipe(deleteClientSchema)) input: DeleteClient,
+    @CurrentActor() actor: Actor,
+  ): Promise<void> {
+    return this.clients.delete(agency.id, session.user, id, input, actor);
   }
 
   @Post()
