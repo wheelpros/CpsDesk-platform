@@ -1,7 +1,5 @@
 {
   "nav": {
-    "overview": "Overview",
-    "clients": "Clients",
     "main": "Main",
     "dashboard": "Dashboard",
     "forms": "Forms",
@@ -23,7 +21,9 @@
   "shell": {
     "language": "العربية",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar"
   },
   "overview": {
     "title": "Overview",

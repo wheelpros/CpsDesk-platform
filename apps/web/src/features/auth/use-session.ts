@@ -16,6 +16,13 @@ export function useCurrentUser(): { user: CurrentUser | null | undefined; isErro
   return { user: me.data, isError: me.isError };
 }
 
+/** The signed-in person, for parts of the app that only render under RequireSignIn. */
+export function useSignedInUser(): CurrentUser {
+  const { user } = useCurrentUser();
+  if (!user) throw new Error("useSignedInUser outside RequireSignIn");
+  return user;
+}
+
 /** Accepting an invitation signs the person in, like a password sign-in. */
 export function useAcceptInvitation() {
   const queryClient = useQueryClient();

@@ -1,4 +1,5 @@
 import { QueryCache, QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
+import { DirectionProvider } from "@radix-ui/react-direction";
 import { RouterProvider } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -32,7 +33,7 @@ export function App() {
 
 /** Nothing renders until the host's agency is known; its default language applies unless the viewer chose one. */
 function AgencyGate() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const agency = useQuery({ queryKey: ["agency"], queryFn: api.agency, staleTime: Infinity });
 
   useEffect(() => {
@@ -56,7 +57,9 @@ function AgencyGate() {
   }
   return (
     <AgencyContext.Provider value={agency.data}>
-      <RouterProvider router={router} />
+      <DirectionProvider dir={i18n.dir()}>
+        <RouterProvider router={router} />
+      </DirectionProvider>
     </AgencyContext.Provider>
   );
 }

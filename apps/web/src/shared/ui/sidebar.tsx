@@ -98,7 +98,7 @@ export function SidebarProvider({
 
 const panelClass = "group/sidebar flex flex-col justify-between gap-3 bg-surface";
 
-/** The sidebar itself, or on phones the drawer that holds the same contents. */
+/** The sidebar itself, or on phones the drawer that holds the same contents; label names the drawer. */
 export function Sidebar({ label, children }: { label: string; children: ReactNode }) {
   const { mode, isDrawerOpen, setDrawerOpen } = useSidebar();
   if (mode === "drawer")
@@ -117,7 +117,6 @@ export function Sidebar({ label, children }: { label: string; children: ReactNod
     );
   return (
     <aside
-      aria-label={label}
       data-mode={mode}
       className={cn(
         panelClass,

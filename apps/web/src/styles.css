@@ -74,6 +74,9 @@
 }
 
 @theme inline {
+  /* The app shell's widths (see shared/ui/sidebar.tsx): a rail from 769px, the full sidebar from 951px. */
+  --breakpoint-tablet: 48.0625rem;
+  --breakpoint-wide: 59.4375rem;
   /* The original portal's stack. Arial and Tahoma both carry Arabic glyphs. */
   --font-sans: Arial, "Segoe UI", Tahoma, sans-serif;
   --color-canvas: var(--canvas);

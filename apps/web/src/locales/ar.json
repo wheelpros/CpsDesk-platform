@@ -1,7 +1,5 @@
 {
   "nav": {
-    "overview": "نظرة عامة",
-    "clients": "العملاء",
     "main": "القائمة الرئيسية",
     "dashboard": "لوحة التحكم",
     "forms": "النماذج",
@@ -23,7 +21,9 @@
   "shell": {
     "language": "English",
     "openMenu": "فتح القائمة",
-    "closeMenu": "إغلاق القائمة"
+    "closeMenu": "إغلاق القائمة",
+    "collapse": "طي القائمة",
+    "expand": "توسيع القائمة"
   },
   "overview": {
     "title": "نظرة عامة",
