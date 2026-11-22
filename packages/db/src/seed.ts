@@ -34,6 +34,8 @@ export const demoAgencies = [
       { role: "admin", name: "Lina Admin" },
       { role: "client", name: "Northwind Owner" },
     ] satisfies DemoPerson[],
+    // Invited but not yet signed up: no password until they accept.
+    invitee: { role: "admin" as const, name: "Nadia New Hire" },
   },
   {
     subdomain: "beta",
@@ -51,8 +53,12 @@ export const demoAgencies = [
       { role: "admin", name: "المسؤول" },
       { role: "client", name: "صاحب مطاعم الواحة" },
     ] satisfies DemoPerson[],
+    invitee: { role: "admin" as const, name: "نادية الموظفة الجديدة" },
   },
 ];
+
+/** new-hire@acme.test: the demo person with a pending invitation. */
+export const inviteeEmail = (subdomain: string) => `new-hire@${subdomain}.test`;
 
 /** director@acme.test, account-manager@acme.test, client@acme.test, ... */
 export const demoEmail = (role: DemoPerson["role"], subdomain: string) =>
@@ -76,6 +82,7 @@ export async function seedDemo(db: Db, password = DEMO_PASSWORD): Promise<Record
       .onConflictDoNothing({ target: agencies.subdomain })
       .returning({ id: agencies.id });
     await seedBranding(db, a);
+    await seedInvitee(db, a);
     if (!row) continue;
     ids[a.subdomain] = row.id;
     await withTenant(db, row.id, async (tx) => {
@@ -117,5 +124,29 @@ async function seedBranding(db: Db, demo: DemoAgency) {
         .values({ agencyId: agency!.id, variant, ...logo })
         .onConflictDoUpdate({ target: [agencyLogos.agencyId, agencyLogos.variant], set: logo });
     }
+  });
+}
+
+/** The invitee starts every run without a password, so the invitation can be accepted again. */
+async function seedInvitee(db: Db, demo: DemoAgency) {
+  const [agency] = await db
+    .select({ id: agencies.id })
+    .from(agencies)
+    .where(eq(agencies.subdomain, demo.subdomain));
+  await withTenant(db, agency!.id, async (tx) => {
+    const person = {
+      kind: "staff" as const,
+      role: demo.invitee.role,
+      name: demo.invitee.name,
+      passwordHash: null,
+      passwordChangedAt: null,
+    };
+    const email = inviteeEmail(demo.subdomain);
+    const updated = await tx
+      .update(users)
+      .set(person)
+      .where(eq(users.email, email))
+      .returning({ id: users.id });
+    if (!updated.length) await tx.insert(users).values({ agencyId: agency!.id, email, ...person });
   });
 }

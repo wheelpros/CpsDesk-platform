@@ -3,12 +3,15 @@ import {
   apiErrorSchema,
   clientAccountSchema,
   currentUserSchema,
+  invitationSchema,
   listOf,
   type Agency,
   type ClientAccount,
   type CreateClientAccount,
   type CurrentUser,
+  type AcceptInvitation,
   type CompletePasswordReset,
+  type Invitation,
   type RequestPasswordReset,
   type SignIn,
 } from "@cpsdesk/contracts";
@@ -62,6 +65,10 @@ export const api = {
     request(z.null(), "/auth/password-reset/check", json({ token })),
   completePasswordReset: (input: CompletePasswordReset): Promise<null> =>
     request(z.null(), "/auth/password-reset/complete", json(input)),
+  checkInvitation: (token: string): Promise<Invitation> =>
+    request(invitationSchema, "/invitations/check", json({ token })),
+  acceptInvitation: (input: AcceptInvitation): Promise<CurrentUser> =>
+    request(currentUserSchema, "/invitations/accept", json(input)),
   agency: (): Promise<Agency> => request(agencySchema, "/agency"),
   clients: async (): Promise<ClientAccount[]> =>
     (await request(listOf(clientAccountSchema), "/clients")).items,

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { CurrentUser, SignIn } from "@cpsdesk/contracts";
+import type { AcceptInvitation, CurrentUser, SignIn } from "@cpsdesk/contracts";
 import type { Permission } from "@cpsdesk/permissions";
 import { api, isUnauthorized } from "@/shared/lib/api";
 
@@ -14,6 +14,15 @@ export function useCurrentUser(): { user: CurrentUser | null | undefined; isErro
     staleTime: 60_000,
   });
   return { user: me.data, isError: me.isError };
+}
+
+/** Accepting an invitation signs the person in, like a password sign-in. */
+export function useAcceptInvitation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: AcceptInvitation) => api.acceptInvitation(input),
+    onSuccess: (user) => queryClient.setQueryData(ME, user),
+  });
 }
 
 export function useSignIn() {

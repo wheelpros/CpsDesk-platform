@@ -80,6 +80,16 @@
     "passwordTooLong": "Use 200 characters or fewer.",
     "confirmRequired": "Type the password again.",
     "passwordsDiffer": "The two passwords don’t match.",
-    "passwordWasReset": "Your password has been changed and you’ve been signed out everywhere. Sign in with the new password."
+    "passwordWasReset": "Your password has been changed and you’ve been signed out everywhere. Sign in with the new password.",
+    "joinTitle": "Join {{agency}}",
+    "checkingInvitation": "Checking your invitation…",
+    "invitedBy": "{{person}} invited you to {{agency}}. Set up your sign-in to get started.",
+    "invited": "You’ve been invited to {{agency}}. Set up your sign-in to get started.",
+    "invitationGone": "This invitation has expired or has already been used. Ask the person who invited you to send a new one.",
+    "yourName": "Your name",
+    "nameRequired": "Enter your name.",
+    "nameTooLong": "Use 150 characters or fewer.",
+    "joinAction": "Join the team",
+    "settingUp": "Setting up…"
   }
 }

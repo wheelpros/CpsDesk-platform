@@ -74,6 +74,13 @@ export class AccountTokensRepository {
     return times.length ? new Date(Math.max(...times)) : null;
   }
 
+  async nameOf(agencyId: string, userId: string): Promise<string | null> {
+    const rows = await withTenant(this.db, agencyId, (tx) =>
+      tx.select({ name: users.name }).from(users).where(eq(users.id, userId)),
+    );
+    return rows[0]?.name ?? null;
+  }
+
   /** An unused, unexpired token and its active owner, or null. */
   async findLive(
     agencyId: string,

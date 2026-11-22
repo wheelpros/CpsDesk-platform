@@ -7,13 +7,14 @@ import { hashPassword } from "../password";
 import { SessionsRepository } from "../sessions.repository";
 import { hashToken, newToken } from "../tokens";
 import { AccountTokensRepository } from "./account-tokens.repository";
+import { agencyNameIn } from "./agency-name";
 import { passwordResetEmail } from "./password-reset.email";
 
 const LINK_MINUTES = 30;
 /** One email per person per minute, however often the form is sent. */
 const RESEND_AFTER_MS = 60 * 1000;
 
-const LINK_GONE = "This link has expired or has already been used. Ask for a new one.";
+export const LINK_GONE = "This link has expired or has already been used. Ask for a new one.";
 
 @Injectable()
 export class PasswordResetService {
@@ -50,7 +51,7 @@ export class PasswordResetService {
     this.mail.sendInBackground(
       passwordResetEmail({
         locale: user.locale ?? agency.defaultLocale,
-        brand: { name: displayName(agency, user.locale), color: agency.brandColor },
+        brand: { name: agencyNameIn(agency, user.locale), color: agency.brandColor },
         to: { email: user.email, name: user.name },
         // In the fragment, so the secret never reaches a server log or a Referer header.
         url: webUrlOf(this.config, agency.subdomain, `/reset-password#token=${token}`),
@@ -78,9 +79,4 @@ export class PasswordResetService {
     );
     if (!user) throw new GoneException(LINK_GONE);
   }
-}
-
-function displayName(agency: AgencyRow, locale: "ar" | "en" | null): string {
-  const language = locale ?? agency.defaultLocale;
-  return language === "ar" ? (agency.nameAr ?? agency.name) : agency.name;
 }

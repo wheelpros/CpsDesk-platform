@@ -99,6 +99,24 @@ describe("one-time links across agencies", () => {
   });
 });
 
+describe("invitations across agencies", () => {
+  it("won't open or accept one agency's invitation on another agency's host", async () => {
+    await call("POST", "/api/invitations", host("beta"), { email: "new-hire@beta.test" });
+    await testApp.mailSettled();
+    const token = /#token=([\w-]{43})/.exec(testApp.mail.lastTo("new-hire@beta.test")!.text)![1];
+    const accept = { token, name: "Intruder", password: "a-brand-new-passphrase" };
+    expect((await call("POST", "/api/invitations/check", host("acme"), { token })).statusCode).toBe(
+      410,
+    );
+    expect((await call("POST", "/api/invitations/accept", host("acme"), accept)).statusCode).toBe(
+      410,
+    );
+    expect((await call("POST", "/api/invitations/check", host("beta"), { token })).statusCode).toBe(
+      200,
+    );
+  });
+});
+
 describe("client accounts across agencies", () => {
   it("lists only the host's agency", async () => {
     const acme = await clientsOf("acme");

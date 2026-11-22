@@ -1,6 +1,7 @@
 import { createRootRoute, createRoute, createRouter, Outlet } from "@tanstack/react-router";
 import { z } from "zod";
 import { RequireSignIn } from "@/features/auth/require-sign-in";
+import { AcceptInvitationPage } from "@/features/auth/accept-invitation-page";
 import { ForgotPasswordPage } from "@/features/auth/forgot-password-page";
 import { ResetPasswordPage } from "@/features/auth/reset-password-page";
 import { SignInPage } from "@/features/auth/sign-in-page";
@@ -44,10 +45,17 @@ const appRoute = createRoute({
   ),
 });
 
+const acceptInvitationRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/accept-invitation",
+  component: AcceptInvitationPage,
+});
+
 const routeTree = rootRoute.addChildren([
   signInRoute,
   forgotPasswordRoute,
   resetPasswordRoute,
+  acceptInvitationRoute,
   appRoute.addChildren([
     createRoute({ getParentRoute: () => appRoute, path: "/", component: OverviewPage }),
     createRoute({ getParentRoute: () => appRoute, path: "/clients", component: ClientsPage }),

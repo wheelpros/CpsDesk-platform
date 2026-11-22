@@ -14,6 +14,8 @@ const SIGNED_OUT = [
   { subdomain: "beta", path: "/forgot-password", heading: "نسيت كلمة المرور" },
   { subdomain: "acme", path: `/reset-password#token=${"A".repeat(43)}`, heading: "Reset password" },
   { subdomain: "beta", path: "/reset-password", heading: "إعادة تعيين كلمة المرور" },
+  { subdomain: "acme", path: "/accept-invitation", heading: "Join Acme Agency" },
+  { subdomain: "beta", path: "/accept-invitation", heading: "انضم إلى استوديو بيتا" },
 ];
 
 for (const { subdomain, path, heading } of SIGNED_OUT) {
