@@ -15,6 +15,8 @@ export const agencySchema = z.object({
   name: z.string(),
   nameAr: z.string().nullable(),
   defaultLocale: localeSchema,
+  /** How people can sign in on this agency's page. */
+  signInMethods: z.array(z.enum(["password", "google"])),
 });
 export type Agency = z.infer<typeof agencySchema>;
 

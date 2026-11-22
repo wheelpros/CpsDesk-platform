@@ -3,6 +3,7 @@ import { APP_FILTER, APP_GUARD } from "@nestjs/core";
 import { APP_CONFIG, type AppConfig } from "./config";
 import { AuthGuard } from "./core/auth/auth.guard";
 import { AuthModule } from "./core/auth/auth.module";
+import type { IdentityProvider } from "./core/auth/google/google-identity";
 import { PermissionGuard } from "./core/permissions/permission.guard";
 import { PermissionsModule } from "./core/permissions/permissions.module";
 import { OriginGuard } from "./core/http/origin.guard";
@@ -15,16 +16,21 @@ import { AuditModule } from "./modules/audit/audit.module";
 import { ClientsModule } from "./modules/clients/clients.module";
 import { HealthController } from "./modules/health/health.controller";
 
+/** Seams for tests: stand-ins for outside services. */
+export interface AppOptions {
+  identityProvider?: IdentityProvider;
+}
+
 @Module({})
 export class AppModule {
-  static forConfig(config: AppConfig): DynamicModule {
+  static forConfig(config: AppConfig, options: AppOptions = {}): DynamicModule {
     return {
       module: AppModule,
       global: true,
       imports: [
         loggingModule(config),
         DatabaseModule,
-        AuthModule,
+        AuthModule.register(options.identityProvider),
         PermissionsModule,
         ClientsModule,
         AuditModule,

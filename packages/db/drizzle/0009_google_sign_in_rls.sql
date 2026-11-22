@@ -1,0 +1,1 @@
+ALTER TABLE "oauth_logins" FORCE ROW LEVEL SECURITY;

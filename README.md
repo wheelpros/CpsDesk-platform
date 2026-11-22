@@ -39,6 +39,13 @@ Three layers, so one mistake can't leak data:
 
 `packages/db/test/rls.test.ts` fails if a new table skips any of this, and `apps/api/test/api/isolation.test.ts` checks every endpoint across two agencies.
 
+## Sign-in
+
+- **Password**: argon2id; sessions are random tokens in an HttpOnly cookie (only their hash is stored), ending after 12 hours idle or 7 days. Writes must carry an Origin matching the host.
+- **Google** (optional): set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_REDIRECT_URI`. Only people who already have an account with the same verified email can sign in; Google never creates accounts. Because Google can't register a wildcard redirect, every agency shares one callback (`https://auth.<domain>/api/auth/google/callback`, locally `http://localhost:5173/api/auth/google/callback`), which hands the browser back to the agency's subdomain with a one-time code bound to that browser.
+- **Permissions**: the original portal's catalog (`packages/permissions`), decided on every request; routes are closed unless `@Public()`, and `@RequirePermission()` adds a key.
+- **Audit**: `recordAudit()` runs inside the same transaction as the change; the API's role cannot edit or delete audit rows.
+
 ## Tests
 
 ```sh

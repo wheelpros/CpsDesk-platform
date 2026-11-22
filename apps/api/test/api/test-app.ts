@@ -8,6 +8,7 @@ import { createDb, DEMO_PASSWORD, demoEmail, seedDemo } from "@cpsdesk/db";
 import { startTestDatabase, type TestDatabase } from "@cpsdesk/db/testing";
 import { createApp } from "../../src/app";
 import type { AppConfig } from "../../src/config";
+import type { IdentityProvider } from "../../src/core/auth/google/google-identity";
 
 const BASE_DOMAIN = "cpsdesk.test";
 export const hostOf = (subdomain: string) => `${subdomain}.${BASE_DOMAIN}`;
@@ -20,7 +21,7 @@ export interface TestApp {
 }
 
 export async function startTestApp(
-  options: { redis?: boolean; rateLimitPerMinute?: number } = {},
+  options: { redis?: boolean; rateLimitPerMinute?: number; google?: IdentityProvider } = {},
 ): Promise<TestApp> {
   const database = await startTestDatabase();
   const owner = createDb(database.ownerUrl, 1);
@@ -41,8 +42,13 @@ export async function startTestApp(
     SIGN_IN_ATTEMPTS_PER_15_MIN: 10,
     LOG_LEVEL: "silent",
     TRUST_PROXY: false,
+    ...(options.google && {
+      GOOGLE_CLIENT_ID: "test-client",
+      GOOGLE_CLIENT_SECRET: "test-secret",
+      GOOGLE_REDIRECT_URI: "http://auth.cpsdesk.test/api/auth/google/callback",
+    }),
   };
-  const app = await createApp(config);
+  const app = await createApp(config, { identityProvider: options.google });
 
   return {
     app,

@@ -93,12 +93,15 @@ export const users = pgTable(
     passwordHash: text("password_hash"),
     passwordChangedAt: timestamp("password_changed_at", { withTimezone: true }),
     lastSignInAt: timestamp("last_sign_in_at", { withTimezone: true }),
+    // Google's stable account id ("sub"), recorded on the first Google sign-in.
+    googleSubject: text("google_subject"),
     createdAt: createdAt(),
   },
   (t) => [
     index("users_agency_id_idx").on(t.agencyId),
     unique("users_agency_id_id_key").on(t.agencyId, t.id),
     uniqueIndex("users_agency_email_key").on(t.agencyId, sql`lower(${t.email})`),
+    uniqueIndex("users_agency_google_subject_key").on(t.agencyId, t.googleSubject),
     check("users_kind_check", sql`${t.kind} in ('staff', 'client')`),
     check(
       "users_role_check",
@@ -247,6 +250,46 @@ export const auditEvents = pgTable(
     index("audit_events_agency_id_idx").on(t.agencyId),
     index("audit_events_agency_created_idx").on(t.agencyId, t.createdAt.desc(), t.id.desc()),
     check("audit_events_via_check", sql`${t.via} in ('browser', 'ai', 'system')`),
+    tenantPolicy(() => t.agencyId),
+  ],
+);
+
+/**
+ * One "Sign in with Google" attempt, from leaving the agency's page to
+ * coming back to it. Every secret is stored as a SHA-256 only. The browser
+ * binding is a cookie on the agency's host, so a code handed back can only
+ * finish in the browser that started.
+ */
+export const oauthLogins = pgTable(
+  "oauth_logins",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    provider: text("provider", { enum: ["google"] }).notNull(),
+    stateHash: text("state_hash").notNull(),
+    browserHash: text("browser_hash").notNull(),
+    codeVerifier: text("code_verifier").notNull(),
+    nonce: text("nonce").notNull(),
+    returnOrigin: text("return_origin").notNull(),
+    redirectPath: text("redirect_path").notNull(),
+    userId: uuid("user_id"),
+    handoffHash: text("handoff_hash"),
+    createdAt: createdAt(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+  },
+  (t) => [
+    index("oauth_logins_agency_id_idx").on(t.agencyId),
+    uniqueIndex("oauth_logins_state_hash_key").on(t.stateHash),
+    uniqueIndex("oauth_logins_handoff_hash_key").on(t.handoffHash),
+    check("oauth_logins_provider_check", sql`${t.provider} in ('google')`),
+    foreignKey({
+      name: "oauth_logins_user_fk",
+      columns: [t.agencyId, t.userId],
+      foreignColumns: [users.agencyId, users.id],
+    }).onDelete("cascade"),
     tenantPolicy(() => t.agencyId),
   ],
 );

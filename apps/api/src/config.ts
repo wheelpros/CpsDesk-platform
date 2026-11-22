@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+/** Unset and empty both mean "not configured". */
+const optional = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((value) => (value === "" ? undefined : value), schema.optional());
+
 const envSchema = z
   .object({
     NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
@@ -14,6 +18,10 @@ const envSchema = z
     LOG_LEVEL: z
       .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])
       .default("info"),
+    // Sign in with Google: all three, or none to turn it off.
+    GOOGLE_CLIENT_ID: optional(z.string()),
+    GOOGLE_CLIENT_SECRET: optional(z.string()),
+    GOOGLE_REDIRECT_URI: optional(z.url()),
     TRUST_PROXY: z
       .enum(["true", "false"])
       .default("false")
@@ -22,9 +30,30 @@ const envSchema = z
   .refine((env) => env.NODE_ENV !== "production" || env.REDIS_URL, {
     message: "REDIS_URL is required in production",
     path: ["REDIS_URL"],
+  })
+  .refine((env) => !env.GOOGLE_CLIENT_ID || (env.GOOGLE_CLIENT_SECRET && env.GOOGLE_REDIRECT_URI), {
+    message: "GOOGLE_CLIENT_ID needs GOOGLE_CLIENT_SECRET and GOOGLE_REDIRECT_URI",
+    path: ["GOOGLE_CLIENT_ID"],
   });
 
 export type AppConfig = z.infer<typeof envSchema>;
+
+export interface GoogleConfig {
+  clientId: string;
+  clientSecret: string;
+  redirectUri: string;
+}
+
+/** Google sign-in settings when configured, otherwise null. */
+export function googleConfig(config: AppConfig): GoogleConfig | null {
+  const { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI } = config;
+  if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET || !GOOGLE_REDIRECT_URI) return null;
+  return {
+    clientId: GOOGLE_CLIENT_ID,
+    clientSecret: GOOGLE_CLIENT_SECRET,
+    redirectUri: GOOGLE_REDIRECT_URI,
+  };
+}
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   const parsed = envSchema.safeParse(env);

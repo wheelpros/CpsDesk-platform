@@ -45,6 +45,9 @@
     "emailInvalid": "Enter an email like name@company.com.",
     "passwordRequired": "Enter your password.",
     "wrongCredentials": "That email and password don’t match an account here. Check both and try again.",
-    "tooManyAttempts": "Too many sign-in attempts. Wait 15 minutes, then try again."
+    "tooManyAttempts": "Too many sign-in attempts. Wait 15 minutes, then try again.",
+    "or": "or",
+    "continueWithGoogle": "Continue with Google",
+    "googleFailed": "Google sign-in didn’t work. Use the Google account with the same email as your account here, or sign in with your password."
   }
 }

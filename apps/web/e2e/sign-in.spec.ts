@@ -84,3 +84,8 @@ test("a Super Admin sees clients but can't add one", async ({ page }) => {
   await expect(page.getByText("Northwind Trading")).toBeVisible();
   await expect(page.getByRole("button", { name: "Add client" })).toHaveCount(0);
 });
+
+test("a failed Google round trip explains what to try instead", async ({ page }) => {
+  await page.goto(agencyUrl("acme", "/sign-in?error=google"));
+  await expect(page.getByRole("alert")).toContainText("Google sign-in didn’t work");
+});
