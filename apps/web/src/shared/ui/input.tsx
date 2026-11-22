@@ -4,7 +4,7 @@ import type { ComponentProps } from "react";
 import { cn } from "@/shared/lib/cn";
 
 const inputVariants = cva(
-  "w-full rounded-control border border-field-line bg-field px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-brand focus:bg-surface focus:ring-3 focus:ring-brand/10 aria-invalid:border-danger read-only:text-ink-muted",
+  "w-full rounded-control border border-field-line bg-field px-3.5 text-sm text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-brand focus:bg-surface focus:ring-3 focus:ring-brand/10 aria-invalid:border-danger read-only:bg-canvas read-only:text-ink-muted",
   {
     variants: {
       size: {

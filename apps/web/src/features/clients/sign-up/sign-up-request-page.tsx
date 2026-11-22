@@ -95,16 +95,16 @@ function Decision({ request }: { request: SignUpRequestDetail }) {
     mutationFn: () => clientsApi.approve(request.id),
     onSuccess: async ({ clientId }) => {
       toast(t("signUpRequest.approved", { company: request.company }));
-      await refresh();
       await navigate({ to: "/clients/$id", params: { id: clientId }, replace: true });
+      void refresh();
     },
   });
   const reject = useMutation({
     mutationFn: () => clientsApi.reject(request.id),
     onSuccess: async () => {
       toast(t("signUpRequest.rejected"));
-      await refresh();
       await navigate({ to: "/clients", replace: true });
+      void refresh();
     },
   });
   const pending = approve.isPending || reject.isPending;

@@ -81,10 +81,8 @@ export function PhotoCard({ name, photoUrl }: PhotoCardProps) {
             id={inputId}
             type="file"
             accept={PHOTO_INPUT_ACCEPT}
-            className="sr-only"
-            tabIndex={-1}
-            aria-label={t("profile.photo.change")}
-            aria-describedby={`${inputId}-rule`}
+            // Opened by the Change photo button, which is what keyboards and screen readers reach.
+            hidden
             onChange={(event) => pick(event.target.files?.[0])}
           />
           <div className="flex flex-wrap gap-2">
@@ -104,7 +102,12 @@ export function PhotoCard({ name, photoUrl }: PhotoCardProps) {
               </>
             ) : (
               <>
-                <Button size="sm" variant="soft" onClick={() => input.current?.click()}>
+                <Button
+                  size="sm"
+                  variant="soft"
+                  aria-describedby={`${inputId}-rule`}
+                  onClick={() => input.current?.click()}
+                >
                   {t("profile.photo.change")}
                 </Button>
                 {photoUrl && (

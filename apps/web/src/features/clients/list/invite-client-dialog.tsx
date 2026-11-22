@@ -58,8 +58,9 @@ export function InviteClientDialog() {
       toast(t("clients.invite.sent", { email: input.ownerEmail }));
       setOpen(false);
       form.reset();
-      await queryClient.invalidateQueries({ queryKey: CLIENTS });
+      // Open the new client first; the list refreshes behind it.
       await navigate({ to: "/clients/$id", params: { id } });
+      void queryClient.invalidateQueries({ queryKey: CLIENTS });
     },
   });
   const { errors } = form.formState;
