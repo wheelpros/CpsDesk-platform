@@ -19,7 +19,6 @@
     "db:seed": "pnpm --filter @cpsdesk/db seed",
     "format:check": "prettier --check .",
     "knip": "knip",
-    "audit": "pnpm audit --audit-level=high --prod",
     "prepare": "node scripts/install-hooks.mjs"
   },
   "devDependencies": {
