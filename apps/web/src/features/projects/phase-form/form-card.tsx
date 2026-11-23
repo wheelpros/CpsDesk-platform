@@ -13,7 +13,7 @@ export function AudienceHeading({ audience }: { audience: "client" | "team" }) {
         className={
           audience === "client"
             ? "inline-flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-success"
-            : "inline-flex items-center gap-1.5 rounded-full bg-field px-2.5 py-1 text-ink-muted"
+            : "inline-flex items-center gap-1.5 rounded-full bg-field px-2.5 py-1 text-ink"
         }
       >
         <Icon className="size-3.5" aria-hidden />
