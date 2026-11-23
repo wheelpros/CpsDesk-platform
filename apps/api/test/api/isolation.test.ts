@@ -547,6 +547,23 @@ describe("the dashboard across agencies", () => {
     expect((await team("acme", `?person=${betaDirector}`)).items).toEqual([]);
   });
 
+  it("shows a client only their own agency's updates on the calendar", async () => {
+    await betaWork();
+    const range = "/api/dashboard/calendar?from=2020-01-01&to=2020-01-31";
+    const asClient = (subdomain: string, cookie: string) =>
+      testApp.app.inject({
+        method: "GET",
+        url: range,
+        headers: { host: host(subdomain), origin: originOf(subdomain), cookie },
+      });
+    const acmeClient = await signIn(testApp.app, "acme", undefined, "client@acme.test");
+    const titles = (await asClient("acme", acmeClient))
+      .json()
+      .items.map((i: { title: string }) => i.title);
+    expect(titles).not.toContain("Beta-only phase");
+    expect((await asClient("beta", acmeClient)).statusCode).toBe(401);
+  });
+
   it("won't answer one agency's session on another agency's host", async () => {
     const res = await testApp.app.inject({
       method: "GET",
