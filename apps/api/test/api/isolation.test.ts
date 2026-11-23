@@ -313,3 +313,63 @@ describe("shell counts across agencies", () => {
     expect((await call("GET", "/api/shell/counts", host("acme"))).statusCode).toBe(200);
   });
 });
+
+describe("projects across agencies", () => {
+  const body = (clientId: string) => ({
+    clientId,
+    title: "Isolated project",
+    description: null,
+    startDate: "2026-01-01",
+    endDate: "2026-02-01",
+    status: "planning",
+    progress: 0,
+    managerId: null,
+    memberIds: [],
+  });
+
+  async function betaProject() {
+    const [betaClient] = await clientsOf("beta");
+    const res = await call("POST", "/api/projects", host("beta"), body(betaClient!.id));
+    return { id: res.json().id as string, clientId: betaClient!.id };
+  }
+
+  it("never lists or opens another agency's project", async () => {
+    const { id } = await betaProject();
+    const acme = (await call("GET", "/api/projects", host("acme"))).json();
+    expect(acme.items.map((p: { id: string }) => p.id)).not.toContain(id);
+    expect((await call("GET", `/api/projects/${id}`, host("acme"))).statusCode).toBe(404);
+    expect((await call("GET", `/api/projects/${id}`, host("beta"))).statusCode).toBe(200);
+  });
+
+  it("can't edit or delete another agency's project", async () => {
+    const { id, clientId } = await betaProject();
+    const edit = { ...body(clientId), title: "Hijacked", version: 1 };
+    expect((await call("PATCH", `/api/projects/${id}`, host("acme"), edit)).statusCode).toBe(404);
+    const remove = { confirm: "DELETE" };
+    expect((await call("DELETE", `/api/projects/${id}`, host("acme"), remove)).statusCode).toBe(
+      404,
+    );
+    expect((await call("GET", `/api/projects/${id}`, host("beta"))).json().title).toBe(
+      "Isolated project",
+    );
+  });
+
+  it("can't put a project under another agency's client or person", async () => {
+    const [betaClient] = await clientsOf("beta");
+    const [acmeClient] = await clientsOf("acme");
+    expect(
+      (await call("POST", "/api/projects", host("acme"), body(betaClient!.id))).statusCode,
+    ).toBe(404);
+    const betaDirector = (await call("GET", "/api/auth/me", host("beta"))).json().id;
+    const smuggled = { ...body(acmeClient!.id), managerId: betaDirector };
+    expect((await call("POST", "/api/projects", host("acme"), smuggled)).statusCode).toBe(400);
+    const member = { ...body(acmeClient!.id), memberIds: [betaDirector] };
+    expect((await call("POST", "/api/projects", host("acme"), member)).statusCode).toBe(400);
+  });
+
+  it("keeps the form's pickers inside the host's agency", async () => {
+    const options = (await call("GET", "/api/projects/form-options", host("acme"))).json();
+    expect(options.clients.map((c: { name: string }) => c.name)).not.toContain("Falcon Logistics");
+    expect(options.members.map((m: { name: string }) => m.name)).not.toContain("مدير بيتا");
+  });
+});

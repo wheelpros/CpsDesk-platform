@@ -20,6 +20,7 @@ import { AuditModule } from "./modules/audit/audit.module";
 import { ClientsModule } from "./modules/clients/clients.module";
 import { PhotosModule } from "./modules/photos/photos.module";
 import { ProfileModule } from "./modules/profile/profile.module";
+import { ProjectsModule } from "./modules/projects/projects.module";
 import { ShellModule } from "./modules/shell/shell.module";
 import { SignUpModule } from "./modules/sign-up/sign-up.module";
 import { HealthController } from "./modules/health/health.controller";
@@ -48,6 +49,7 @@ export class AppModule {
         ClientsModule,
         PhotosModule,
         ProfileModule,
+        ProjectsModule,
         AuditModule,
         SignUpModule,
         ShellModule,

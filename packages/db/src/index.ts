@@ -22,3 +22,4 @@ export {
   sql,
 } from "drizzle-orm";
 export type { Pool } from "pg";
+export type { SQL } from "drizzle-orm";
