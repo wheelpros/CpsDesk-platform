@@ -24,10 +24,16 @@ export function TeamWorkView() {
       </>
     );
   }
-  const { items, counts, projects, unassigned, people } = work.data;
+  const { items, counts, unassigned, people, trend, doneThisWeek, doneLastWeek } = work.data;
   return (
     <div aria-busy={work.isFetching}>
-      <StatusOverview scope="team" counts={counts} overdue={counts.overdue} projects={projects} />
+      <StatusOverview
+        counts={counts}
+        overdue={counts.overdue}
+        trend={trend}
+        doneThisWeek={doneThisWeek}
+        doneLastWeek={doneLastWeek}
+      />
       <NeedsAttention phases={unassigned} />
       <TeamTasksPanel items={items} people={people} person={person} onPerson={setPerson} />
     </div>

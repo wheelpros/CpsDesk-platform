@@ -708,32 +708,6 @@
       "in_progress": "قيد التنفيذ",
       "done": "مكتملة"
     },
-    "donut": {
-      "total": "إجمالي المهام",
-      "teamTotal": "مهام الفريق",
-      "label": "إجمالي المهام {{total}}: {{todo}} جديدة، {{inProgress}} قيد التنفيذ، {{done}} مكتملة",
-      "slice": "{{status}}: {{count}} ({{percent}}٪)"
-    },
-    "legend": {
-      "mine": "المهام حسب الحالة",
-      "team": "مهام الفريق حسب الحالة"
-    },
-    "overdueCount_zero": "لا توجد مهام متأخرة",
-    "overdueCount_one": "مهمة واحدة متأخرة",
-    "overdueCount_two": "مهمتان متأخرتان",
-    "overdueCount_few": "{{count}} مهام متأخرة",
-    "overdueCount_many": "{{count}} مهمة متأخرة",
-    "overdueCount_other": "{{count}} مهمة متأخرة",
-    "cards": {
-      "label": "أرقام المهام",
-      "newTasks": "مهام جديدة",
-      "newHint": "بانتظار البدء",
-      "inProgressHint": "يجري العمل عليها الآن",
-      "doneHint": "منتهية",
-      "projects": "المشاريع",
-      "projectsMine": "المشاريع التي تشارك فيها",
-      "projectsTeam": "المشاريع التي يمكنك رؤيتها"
-    },
     "myPanel": {
       "title": "مهامي"
     },
@@ -825,6 +799,48 @@
       "kind": "تحديث المشروع",
       "open": "فتح التحديث",
       "nothing": "لا شيء مجدول في {{date}}."
+    },
+    "kpi": {
+      "label": "أرقام المهام",
+      "open": "المهام المفتوحة",
+      "openCaption": "جديدة وقيد التنفيذ",
+      "inProgressCaption": "يجري العمل عليها الآن",
+      "doneThisWeek": "أُنجزت هذا الأسبوع",
+      "more_zero": "لا زيادة عن الأسبوع الماضي",
+      "more_one": "واحدة أكثر من الأسبوع الماضي",
+      "more_two": "اثنتان أكثر من الأسبوع الماضي",
+      "more_few": "{{count}} أكثر من الأسبوع الماضي",
+      "more_many": "{{count}} أكثر من الأسبوع الماضي",
+      "more_other": "{{count}} أكثر من الأسبوع الماضي",
+      "fewer_zero": "لا نقص عن الأسبوع الماضي",
+      "fewer_one": "واحدة أقل من الأسبوع الماضي",
+      "fewer_two": "اثنتان أقل من الأسبوع الماضي",
+      "fewer_few": "{{count}} أقل من الأسبوع الماضي",
+      "fewer_many": "{{count}} أقل من الأسبوع الماضي",
+      "fewer_other": "{{count}} أقل من الأسبوع الماضي",
+      "same": "مثل الأسبوع الماضي",
+      "rise_zero": "+{{count}}",
+      "rise_one": "+{{count}}",
+      "rise_two": "+{{count}}",
+      "rise_few": "+{{count}}",
+      "rise_many": "+{{count}}",
+      "rise_other": "+{{count}}",
+      "overdueCaption": "تجاوزت تاريخ الاستحقاق",
+      "trend": "آخر 8 أسابيع: {{values}}"
+    },
+    "legend": {
+      "title": "المهام حسب الحالة"
+    },
+    "bar": {
+      "total_zero": "لا مهام",
+      "total_one": "مهمة واحدة",
+      "total_two": "مهمتان",
+      "total_few": "{{count}} مهام",
+      "total_many": "{{count}} مهمة",
+      "total_other": "{{count}} مهمة",
+      "label": "المهام حسب الحالة: {{todo}} جديدة، {{inProgress}} قيد التنفيذ، {{done}} مكتملة",
+      "block": "{{status}}: {{count}} ({{percent}}٪)",
+      "percent": "{{percent}}٪"
     }
   }
 }

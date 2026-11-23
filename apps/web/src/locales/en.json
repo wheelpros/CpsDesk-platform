@@ -680,28 +680,6 @@
       "in_progress": "In progress",
       "done": "Done"
     },
-    "donut": {
-      "total": "Total tasks",
-      "teamTotal": "Team tasks",
-      "label": "{{total}} tasks: {{todo}} new, {{inProgress}} in progress, {{done}} done",
-      "slice": "{{status}}: {{count}} ({{percent}}%)"
-    },
-    "legend": {
-      "mine": "Tasks by status",
-      "team": "Team tasks by status"
-    },
-    "overdueCount_one": "{{count}} overdue",
-    "overdueCount_other": "{{count}} overdue",
-    "cards": {
-      "label": "Task figures",
-      "newTasks": "New tasks",
-      "newHint": "Waiting to be started",
-      "inProgressHint": "Being worked on now",
-      "doneHint": "Finished",
-      "projects": "Projects",
-      "projectsMine": "Projects you are on",
-      "projectsTeam": "Projects you can see"
-    },
     "myPanel": {
       "title": "My tasks"
     },
@@ -781,6 +759,32 @@
       "kind": "Project update",
       "open": "Open the update",
       "nothing": "Nothing scheduled on {{date}}."
+    },
+    "kpi": {
+      "label": "Task figures",
+      "open": "Open tasks",
+      "openCaption": "New and in progress",
+      "inProgressCaption": "Being worked on now",
+      "doneThisWeek": "Done this week",
+      "more_one": "{{count}} more than last week",
+      "more_other": "{{count}} more than last week",
+      "fewer_one": "{{count}} fewer than last week",
+      "fewer_other": "{{count}} fewer than last week",
+      "same": "The same as last week",
+      "rise_one": "+{{count}}",
+      "rise_other": "+{{count}}",
+      "overdueCaption": "Past their due date",
+      "trend": "Last 8 weeks: {{values}}"
+    },
+    "legend": {
+      "title": "Tasks by status"
+    },
+    "bar": {
+      "total_one": "{{count}} task",
+      "total_other": "{{count}} tasks",
+      "label": "Tasks by status: {{todo}} new, {{inProgress}} in progress, {{done}} done",
+      "block": "{{status}}: {{count}} ({{percent}}%)",
+      "percent": "{{percent}}%"
     }
   }
 }

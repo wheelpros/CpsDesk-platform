@@ -51,12 +51,11 @@
   --badge: #c9000b;
   --badge-ink: #ffffff;
   --scrim: rgb(16 24 40 / 0.35);
-  /* The dashboard's status chart: one hue per status, and one for projects. */
+  /* The dashboard's charts: one hue per status, and overdue. Fills and keys only, never text. */
   --chart-new: #2a78d6;
   --chart-progress: #eb6834;
   --chart-done: #1baf7a;
-  --chart-projects: #6250d6;
-  --chart-track: #eef1f5;
+  --chart-overdue: #e34948;
 }
 
 /*
@@ -99,8 +98,7 @@
   --chart-new: #3987e5;
   --chart-progress: #d95926;
   --chart-done: #199e70;
-  --chart-projects: #9085e9;
-  --chart-track: #2a2f3c;
+  --chart-overdue: #e66767;
 }
 
 /*
@@ -154,8 +152,7 @@
   --color-chart-new: var(--chart-new);
   --color-chart-progress: var(--chart-progress);
   --color-chart-done: var(--chart-done);
-  --color-chart-projects: var(--chart-projects);
-  --color-chart-track: var(--chart-track);
+  --color-chart-overdue: var(--chart-overdue);
   --radius-control: 0.75rem;
   --radius-nav: 0.625rem;
   --radius-panel: 1rem;

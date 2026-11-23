@@ -18,10 +18,10 @@ export function MyWorkView() {
       </>
     );
   }
-  const { items, counts, overdue, projects } = work.data;
+  const { items, ...figures } = work.data;
   return (
     <>
-      <StatusOverview scope="mine" counts={counts} overdue={overdue} projects={projects} />
+      <StatusOverview {...figures} />
       <MyTasksPanel items={items} />
     </>
   );
