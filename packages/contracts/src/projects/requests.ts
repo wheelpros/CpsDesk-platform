@@ -119,3 +119,13 @@ export type PhaseListQuery = z.infer<typeof phaseListQuerySchema>;
 
 export const myPhaseStatusSchema = z.object({ status: z.enum(ASSIGNMENT_STATUSES) });
 export type MyPhaseStatus = z.infer<typeof myPhaseStatusSchema>;
+
+/** ?month=YYYY-MM on a client's schedule; this month when left off. */
+export const scheduleQuerySchema = z.object({
+  month: z
+    .string()
+    .regex(/^\d{4}-(0[1-9]|1[0-2])$/)
+    .optional()
+    .catch(undefined),
+});
+export type ScheduleQuery = z.infer<typeof scheduleQuerySchema>;

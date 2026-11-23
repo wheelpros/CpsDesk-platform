@@ -247,3 +247,22 @@ export type PhaseTeamOptions = z.infer<typeof phaseTeamOptionsSchema>;
 
 export const createdPhaseSchema = z.object({ id: z.uuid() });
 export type CreatedPhase = z.infer<typeof createdPhaseSchema>;
+
+/** A dated phase on a client's profile calendar and Daily Schedule. */
+export const scheduledPhaseSchema = z.object({
+  id: z.uuid(),
+  projectId: z.uuid(),
+  projectTitle: z.string(),
+  title: z.string(),
+  date: z.iso.date(),
+  time: z.string().nullable(),
+  visibility: phaseVisibilitySchema,
+  isComplete: z.boolean(),
+});
+export type ScheduledPhase = z.infer<typeof scheduledPhaseSchema>;
+
+export const clientScheduleSchema = z.object({
+  month: z.string(),
+  items: z.array(scheduledPhaseSchema),
+});
+export type ClientSchedule = z.infer<typeof clientScheduleSchema>;

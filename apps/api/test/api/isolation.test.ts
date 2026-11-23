@@ -489,3 +489,12 @@ describe("stored files across agencies", () => {
     expect((await call("GET", `/api/files/${fileId}`, host("beta"))).statusCode).toBe(200);
   });
 });
+
+describe("client schedules across agencies", () => {
+  it("never shows another agency's client", async () => {
+    const [betaClient] = await clientsOf("beta");
+    const url = `/api/clients/${betaClient!.id}/schedule?month=2026-01`;
+    expect((await call("GET", url, host("acme"))).statusCode).toBe(404);
+    expect((await call("GET", url, host("beta"))).statusCode).toBe(200);
+  });
+});
