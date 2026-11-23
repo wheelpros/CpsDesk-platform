@@ -70,7 +70,7 @@ export async function startTestApp(
     API_PORT: 0,
     RATE_LIMIT_PER_MINUTE: options.rateLimitPerMinute ?? 10_000,
     SIGN_IN_ATTEMPTS_PER_15_MIN: 10,
-    LOG_LEVEL: "silent",
+    LOG_LEVEL: (process.env.TEST_LOG_LEVEL as AppConfig["LOG_LEVEL"]) ?? "silent",
     TRUST_PROXY: false,
     WEB_URL_TEMPLATE: "https://{subdomain}.cpsdesk.test",
     SMTP_HOST: "127.0.0.1",

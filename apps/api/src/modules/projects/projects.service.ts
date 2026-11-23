@@ -190,7 +190,8 @@ export class ProjectsService {
         project.managerUserId && record.managerName
           ? { id: project.managerUserId, name: record.managerName }
           : null,
-      managerLostRole: await this.managerLostRole(agencyId, project),
+      managerLostRole:
+        project.managerUserId !== null && !(await this.actingManagerId(agencyId, project)),
       members: record.members.map(toMember),
       clientLocked: record.clientLocked,
       phaseCounts: {
@@ -208,11 +209,13 @@ export class ProjectsService {
     return view;
   }
 
-  private async managerLostRole(agencyId: string, project: ProjectRow): Promise<boolean> {
-    if (!project.managerUserId) return false;
+  /** The manager, while they are active and still hold projects.be_manager; otherwise null. */
+  async actingManagerId(agencyId: string, project: ProjectRow): Promise<string | null> {
+    if (!project.managerUserId) return null;
     const manager = await this.people.person(agencyId, project.managerUserId);
-    if (!manager || manager.status !== "active") return true;
-    return !(await this.permissions.can(agencyId, manager, "projects.be_manager"));
+    if (!manager || manager.status !== "active") return null;
+    const allowed = await this.permissions.can(agencyId, manager, "projects.be_manager");
+    return allowed ? manager.id : null;
   }
 
   private async managersAmong(agencyId: string, staff: UserRow[]): Promise<UserRow[]> {

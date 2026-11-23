@@ -1,7 +1,7 @@
 /* What the API answers about projects: the staff shape, and the client's narrower one. */
 import { z } from "zod";
 import { pageOf } from "../shared/paging";
-import { PROJECT_STATUSES } from "./limits";
+import { ASSIGNMENT_STATUSES, PHASE_PRIORITIES, PROJECT_STATUSES } from "./limits";
 
 export const projectStatusSchema = z.enum(PROJECT_STATUSES);
 export type ProjectStatus = z.infer<typeof projectStatusSchema>;
@@ -112,3 +112,138 @@ export const projectSchema = z.discriminatedUnion("view", [
   clientProjectSchema,
 ]);
 export type Project = z.infer<typeof projectSchema>;
+
+export const phasePrioritySchema = z.enum(PHASE_PRIORITIES);
+export const assignmentStatusSchema = z.enum(ASSIGNMENT_STATUSES);
+export type AssignmentStatus = z.infer<typeof assignmentStatusSchema>;
+
+/**
+ * Where a phase stands for the client: a draft they never see, scheduled
+ * (published with a date still to come), or published and live.
+ */
+export const phaseVisibilitySchema = z.enum(["draft", "scheduled", "published"]);
+export type PhaseVisibility = z.infer<typeof phaseVisibilitySchema>;
+
+/** A stored file as a page lists it. Its URL downloads through the API, which checks again. */
+export const storedFileSchema = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  contentType: z.string(),
+  sizeBytes: z.number().int().positive(),
+  url: z.string(),
+});
+export type StoredFile = z.infer<typeof storedFileSchema>;
+
+export const staffPhaseCardSchema = z.object({
+  id: z.uuid(),
+  title: z.string(),
+  date: z.iso.date().nullable(),
+  time: z.string().nullable(),
+  visibility: phaseVisibilitySchema,
+  isComplete: z.boolean(),
+  coverUrl: z.string().nullable(),
+  canEdit: z.boolean(),
+});
+export type StaffPhaseCard = z.infer<typeof staffPhaseCardSchema>;
+
+/** A dated phase on the project's month calendar. */
+export const calendarPhaseSchema = z.object({
+  id: z.uuid(),
+  title: z.string(),
+  date: z.iso.date(),
+  isComplete: z.boolean(),
+  visibility: phaseVisibilitySchema,
+});
+export type CalendarPhase = z.infer<typeof calendarPhaseSchema>;
+
+export const staffPhasePageSchema = pageOf(staffPhaseCardSchema).extend({
+  view: z.literal("staff"),
+  /** Every visible dated phase in the month asked for; empty when none was. */
+  calendar: z.array(calendarPhaseSchema),
+});
+export type StaffPhasePage = z.infer<typeof staffPhasePageSchema>;
+
+export const clientPhaseCardSchema = z.object({
+  id: z.uuid(),
+  title: z.string(),
+  date: z.iso.date().nullable(),
+  isComplete: z.boolean(),
+  coverUrl: z.string().nullable(),
+});
+export type ClientPhaseCard = z.infer<typeof clientPhaseCardSchema>;
+
+export const clientPhasePageSchema = pageOf(clientPhaseCardSchema).extend({
+  view: z.literal("client"),
+  calendar: z.array(calendarPhaseSchema),
+});
+export type ClientPhasePage = z.infer<typeof clientPhasePageSchema>;
+
+export const phaseTeammateSchema = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  role: z.string().nullable(),
+  photoUrl: z.string().nullable(),
+  workNote: z.string().nullable(),
+  status: assignmentStatusSchema,
+  /** Deactivated people stay on the phase but no longer count towards it being done. */
+  active: z.boolean(),
+});
+export type PhaseTeammate = z.infer<typeof phaseTeammateSchema>;
+
+export const staffPhaseSchema = z.object({
+  view: z.literal("staff"),
+  id: z.uuid(),
+  projectId: z.uuid(),
+  clientName: z.string(),
+  title: z.string(),
+  link: z.string().nullable(),
+  /** Sanitised by the API on the way in; safe to render. */
+  description: z.string(),
+  date: z.iso.date().nullable(),
+  time: z.string().nullable(),
+  dueDate: z.iso.date().nullable(),
+  priority: phasePrioritySchema,
+  notes: z.string().nullable(),
+  visibility: phaseVisibilitySchema,
+  isComplete: z.boolean(),
+  cover: storedFileSchema.nullable(),
+  teamFiles: z.array(storedFileSchema),
+  clientFiles: z.array(storedFileSchema),
+  gallery: z.array(storedFileSchema),
+  teammates: z.array(phaseTeammateSchema),
+  can: z.object({ edit: z.boolean(), delete: z.boolean(), setOwnStatus: z.boolean() }),
+  /** Its place among the phases the viewer sees, for "2 of 7" and previous/next. */
+  position: z.object({
+    index: z.number().int().positive(),
+    total: z.number().int().positive(),
+    previousId: z.uuid().nullable(),
+    nextId: z.uuid().nullable(),
+  }),
+  version: z.number().int().positive(),
+});
+export type StaffPhase = z.infer<typeof staffPhaseSchema>;
+
+/** A live phase as the client sees it: no team, notes, team files or gallery. */
+export const clientPhaseSchema = z.object({
+  view: z.literal("client"),
+  id: z.uuid(),
+  projectId: z.uuid(),
+  title: z.string(),
+  link: z.string().nullable(),
+  description: z.string(),
+  date: z.iso.date().nullable(),
+  isComplete: z.boolean(),
+  cover: storedFileSchema.nullable(),
+  clientFiles: z.array(storedFileSchema),
+});
+export type ClientPhase = z.infer<typeof clientPhaseSchema>;
+
+export const phaseSchema = z.discriminatedUnion("view", [staffPhaseSchema, clientPhaseSchema]);
+export type Phase = z.infer<typeof phaseSchema>;
+
+/** Who can work on a phase: the project's people (W-02). */
+export const phaseTeamOptionsSchema = z.object({ people: z.array(staffMemberSchema) });
+export type PhaseTeamOptions = z.infer<typeof phaseTeamOptionsSchema>;
+
+export const createdPhaseSchema = z.object({ id: z.uuid() });
+export type CreatedPhase = z.infer<typeof createdPhaseSchema>;

@@ -373,3 +373,56 @@ describe("projects across agencies", () => {
     expect(options.members.map((m: { name: string }) => m.name)).not.toContain("مدير بيتا");
   });
 });
+
+describe("phases across agencies", () => {
+  const phase = {
+    title: "Isolated phase",
+    link: null,
+    description: "",
+    date: null,
+    time: null,
+    dueDate: null,
+    priority: "low",
+    notes: null,
+    publishNow: true,
+    teammates: [],
+  };
+
+  async function betaPhase() {
+    const [betaClient] = await clientsOf("beta");
+    const project = await call("POST", "/api/projects", host("beta"), {
+      clientId: betaClient!.id,
+      title: "Beta phases",
+      description: null,
+      startDate: "2026-01-01",
+      endDate: "2026-02-01",
+      status: "active",
+      progress: 0,
+      managerId: null,
+      memberIds: [],
+    });
+    const projectId = project.json().id as string;
+    const made = await call("POST", `/api/projects/${projectId}/phases`, host("beta"), phase);
+    return { projectId, phaseId: made.json().id as string };
+  }
+
+  it("can't list, open, add to, edit or delete another agency's phases", async () => {
+    const { projectId, phaseId } = await betaPhase();
+    const list = `/api/projects/${projectId}/phases`;
+    const one = `${list}/${phaseId}`;
+    for (const [method, url, payload] of [
+      ["GET", list, undefined],
+      ["GET", `${list}/team-options`, undefined],
+      ["POST", list, phase],
+      ["GET", one, undefined],
+      ["PATCH", one, { ...phase, version: 1 }],
+      ["PUT", `${one}/my-status`, { status: "done" }],
+      ["DELETE", one, { confirm: "DELETE" }],
+    ] as const) {
+      expect((await call(method, url, host("acme"), payload)).statusCode, `${method} ${url}`).toBe(
+        404,
+      );
+    }
+    expect((await call("GET", one, host("beta"))).json().title).toBe("Isolated phase");
+  });
+});
