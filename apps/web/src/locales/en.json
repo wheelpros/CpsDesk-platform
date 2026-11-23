@@ -486,7 +486,9 @@
       "save": "Save changes",
       "created": "{{name}} was created.",
       "saved": "{{name}} was saved.",
-      "stale": "Someone else changed this project. Reload to see their changes."
+      "stale": "Someone else changed this project. Reload to see their changes.",
+      "pickDate": "Pick a date",
+      "clearDate": "Clear the date"
     },
     "files": {
       "chooseImage": "Choose image",

@@ -17,6 +17,7 @@ import { errorMessage } from "@/shared/lib/error-message";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { Combobox } from "@/shared/ui/combobox";
+import { DatePicker } from "@/shared/ui/date-picker";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { MultiCombobox } from "@/shared/ui/multi-combobox";
@@ -74,7 +75,7 @@ export function ProjectForm({ options, project }: ProjectFormProps) {
 
   const { errors } = form.formState;
   const errorOf = (name: keyof ProjectFormValues) => errors[name] && t(errors[name].message!);
-  const field = (name: "title" | "description" | "startDate" | "endDate") =>
+  const field = (name: "title" | "description") =>
     form.register(name, { onChange: () => form.clearErrors(name) });
 
   const clients = withCurrent(options.clients, project?.client);
@@ -166,30 +167,50 @@ export function ProjectForm({ options, project }: ProjectFormProps) {
               )}
             </FormField>
           </div>
-          <FormField label={t("projects.form.start")} error={errorOf("startDate")}>
-            {({ id, describedBy, isInvalid }) => (
-              <Input
-                id={id}
-                type="date"
-                dir="ltr"
-                aria-describedby={describedBy}
-                aria-invalid={isInvalid || undefined}
-                {...field("startDate")}
-              />
+          <Controller
+            control={form.control}
+            name="startDate"
+            render={({ field: date }) => (
+              <FormField label={t("projects.form.start")} error={errorOf("startDate")}>
+                {({ id, describedBy, isInvalid }) => (
+                  <DatePicker
+                    id={id}
+                    value={date.value}
+                    onChange={(value) => {
+                      date.onChange(value);
+                      form.clearErrors("startDate");
+                    }}
+                    placeholder={t("projects.form.pickDate")}
+                    describedBy={describedBy}
+                    invalid={isInvalid}
+                    max={form.watch("endDate") || undefined}
+                  />
+                )}
+              </FormField>
             )}
-          </FormField>
-          <FormField label={t("projects.form.end")} error={errorOf("endDate")}>
-            {({ id, describedBy, isInvalid }) => (
-              <Input
-                id={id}
-                type="date"
-                dir="ltr"
-                aria-describedby={describedBy}
-                aria-invalid={isInvalid || undefined}
-                {...field("endDate")}
-              />
+          />
+          <Controller
+            control={form.control}
+            name="endDate"
+            render={({ field: date }) => (
+              <FormField label={t("projects.form.end")} error={errorOf("endDate")}>
+                {({ id, describedBy, isInvalid }) => (
+                  <DatePicker
+                    id={id}
+                    value={date.value}
+                    onChange={(value) => {
+                      date.onChange(value);
+                      form.clearErrors("endDate");
+                    }}
+                    placeholder={t("projects.form.pickDate")}
+                    describedBy={describedBy}
+                    invalid={isInvalid}
+                    min={form.watch("startDate") || undefined}
+                  />
+                )}
+              </FormField>
             )}
-          </FormField>
+          />
           <Controller
             control={form.control}
             name="status"

@@ -3,6 +3,7 @@ import { useId } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Card } from "@/shared/ui/card";
+import { DatePicker } from "@/shared/ui/date-picker";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { Switch } from "@/shared/ui/switch";
@@ -28,9 +29,23 @@ export function SchedulingCard({ form, visibility }: SchedulingCardProps) {
       </h2>
       <div className="grid gap-4.5 px-4 py-5 tablet:px-6">
         <div className="grid grid-cols-2 gap-3">
-          <FormField label={t("projects.phaseForm.date")}>
-            {({ id }) => <Input id={id} type="date" dir="ltr" {...form.register("date")} />}
-          </FormField>
+          <Controller
+            control={form.control}
+            name="date"
+            render={({ field }) => (
+              <FormField label={t("projects.phaseForm.date")}>
+                {({ id }) => (
+                  <DatePicker
+                    id={id}
+                    value={field.value}
+                    onChange={field.onChange}
+                    placeholder={t("projects.form.pickDate")}
+                    clearLabel={t("projects.form.clearDate")}
+                  />
+                )}
+              </FormField>
+            )}
+          />
           <FormField label={t("projects.phaseForm.time")}>
             {({ id }) => (
               <Input id={id} type="time" dir="ltr" disabled={!date} {...form.register("time")} />

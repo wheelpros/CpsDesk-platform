@@ -20,6 +20,7 @@ import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
+import { DatePicker } from "@/shared/ui/date-picker";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
@@ -89,7 +90,7 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
 
   const { errors } = form.formState;
   const errorOf = (name: "title" | "link" | "notes") => errors[name] && t(errors[name].message!);
-  const field = (name: "title" | "link" | "notes" | "dueDate") =>
+  const field = (name: "title" | "link" | "notes") =>
     form.register(name, { onChange: () => form.clearErrors(name as "title") });
   const setFilesOf = (kind: PhaseFileKind) => (changes: FileChanges) =>
     setFiles((current) => ({ ...current, [kind]: changes }));
@@ -193,9 +194,23 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
                 </FormField>
               )}
             />
-            <FormField label={t("projects.phaseForm.dueDate")}>
-              {({ id }) => <Input id={id} type="date" dir="ltr" {...field("dueDate")} />}
-            </FormField>
+            <Controller
+              control={form.control}
+              name="dueDate"
+              render={({ field: dueDate }) => (
+                <FormField label={t("projects.phaseForm.dueDate")}>
+                  {({ id }) => (
+                    <DatePicker
+                      id={id}
+                      value={dueDate.value}
+                      onChange={dueDate.onChange}
+                      placeholder={t("projects.form.pickDate")}
+                      clearLabel={t("projects.form.clearDate")}
+                    />
+                  )}
+                </FormField>
+              )}
+            />
           </div>
           <FormField
             label={t("projects.phaseForm.notes")}
