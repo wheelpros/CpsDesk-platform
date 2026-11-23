@@ -6,7 +6,9 @@ import {
   clientNotes,
   count,
   eq,
+  projects,
   recordAudit,
+  storedFiles,
   users,
   withTenant,
   type Actor,
@@ -14,7 +16,8 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../core/database/database.module";
 
-export type DeleteOutcome = "deleted" | "changed" | "gone";
+export type DeleteOutcome =
+  { kind: "deleted"; fileKeys: string[] } | { kind: "changed" } | { kind: "gone" };
 
 /** A client's editable details, the private notes about it, and deleting it. */
 @Injectable()
@@ -109,7 +112,7 @@ export class ClientDetailsRepository {
 
   /**
    * Erases the client and everything hanging off it (people, their sessions
-   * and links, photos, staff team, notes) in one transaction. The audit event
+   * and links, photos, staff team, notes, projects) in one transaction. The audit event
    * stays. Refuses when the owner is no longer who the page showed.
    */
   async delete(
@@ -125,16 +128,22 @@ export class ClientDetailsRepository {
         .leftJoin(users, eq(users.id, clientAccounts.ownerUserId))
         .where(eq(clientAccounts.id, accountId))
         .for("update", { of: clientAccounts });
-      if (!found) return "gone";
+      if (!found) return { kind: "gone" };
       if (
         (found.ownerEmail?.toLowerCase() ?? null) !== (expectedOwnerEmail?.toLowerCase() ?? null)
       ) {
-        return "changed";
+        return { kind: "changed" };
       }
       const [people] = await tx
         .select({ n: count() })
         .from(users)
         .where(eq(users.clientAccountId, accountId));
+      // Its projects go with it; their stored objects are erased once this commits.
+      const files = await tx
+        .select({ key: storedFiles.storageKey })
+        .from(storedFiles)
+        .innerJoin(projects, eq(projects.id, storedFiles.projectId))
+        .where(eq(projects.clientAccountId, accountId));
       await tx.delete(clientAccounts).where(eq(clientAccounts.id, accountId));
       await recordAudit(tx, agencyId, actor, {
         action: "client.deleted",
@@ -142,7 +151,7 @@ export class ClientDetailsRepository {
         targetId: accountId,
         before: { company: found.account.name, owner: found.ownerEmail, people: people!.n },
       });
-      return "deleted";
+      return { kind: "deleted", fileKeys: files.map((file) => file.key) };
     });
   }
 }

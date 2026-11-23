@@ -1,4 +1,7 @@
 import { Module } from "@nestjs/common";
+import { FilesController, ProjectFilesController } from "./files/project-files.controller";
+import { ProjectFilesRepository } from "./files/project-files.repository";
+import { ProjectFilesService } from "./files/project-files.service";
 import { PhasesController } from "./phases/phases.controller";
 import { PhasesRepository } from "./phases/phases.repository";
 import { PhasesService } from "./phases/phases.service";
@@ -9,7 +12,7 @@ import { ProjectsRepository } from "./projects.repository";
 import { ProjectsService } from "./projects.service";
 
 @Module({
-  controllers: [ProjectsController, PhasesController],
+  controllers: [ProjectsController, PhasesController, ProjectFilesController, FilesController],
   providers: [
     ProjectViewerService,
     ProjectsService,
@@ -17,6 +20,8 @@ import { ProjectsService } from "./projects.service";
     ProjectPeopleRepository,
     PhasesService,
     PhasesRepository,
+    ProjectFilesService,
+    ProjectFilesRepository,
   ],
 })
 export class ProjectsModule {}

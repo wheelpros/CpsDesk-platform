@@ -4,6 +4,7 @@
  * invisible, and a body can never choose the agency.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { multipartFile } from "./multipart";
 import { hostOf as host, originOf, signIn, startTestApp, type TestApp } from "./test-app";
 
 let testApp: TestApp;
@@ -424,5 +425,67 @@ describe("phases across agencies", () => {
       );
     }
     expect((await call("GET", one, host("beta"))).json().title).toBe("Isolated phase");
+  });
+});
+
+describe("stored files across agencies", () => {
+  it("never uploads to, removes from or serves another agency's projects", async () => {
+    const [betaClient] = await clientsOf("beta");
+    const project = (
+      await call("POST", "/api/projects", host("beta"), {
+        clientId: betaClient!.id,
+        title: "Beta files",
+        description: null,
+        startDate: "2026-01-01",
+        endDate: "2026-02-01",
+        status: "active",
+        progress: 0,
+        managerId: null,
+        memberIds: [],
+      })
+    ).json().id as string;
+    const phase = (
+      await call("POST", `/api/projects/${project}/phases`, host("beta"), {
+        title: "Beta phase",
+        link: null,
+        description: "",
+        date: null,
+        time: null,
+        dueDate: null,
+        priority: "low",
+        notes: null,
+        publishNow: true,
+        teammates: [],
+      })
+    ).json().id as string;
+    const pdf = multipartFile("file", {
+      name: "b.pdf",
+      type: "application/pdf",
+      content: Buffer.from("%PDF-1.7 beta"),
+    });
+    const send = (subdomain: string, url: string) =>
+      testApp.app.inject({
+        method: "POST",
+        url,
+        payload: pdf.payload,
+        headers: {
+          host: host(subdomain),
+          origin: originOf(subdomain),
+          cookie: cookies[subdomain]!,
+          "content-type": pdf.contentType,
+        },
+      });
+    const files = `/api/projects/${project}/phases/${phase}/files?kind=client`;
+    const uploaded = await send("beta", files);
+    const fileId = uploaded.json().clientFiles[0].id as string;
+
+    expect((await send("acme", files)).statusCode).toBe(404);
+    expect((await call("GET", `/api/files/${fileId}`, host("acme"))).statusCode).toBe(404);
+    const one = `/api/projects/${project}/phases/${phase}/files/${fileId}`;
+    expect((await call("DELETE", one, host("acme"))).statusCode).toBe(404);
+    expect((await call("DELETE", `/api/projects/${project}/image`, host("acme"))).statusCode).toBe(
+      404,
+    );
+    expect((await call("GET", `/api/files/${fileId}`, host("beta"))).statusCode).toBe(200);
   });
 });
