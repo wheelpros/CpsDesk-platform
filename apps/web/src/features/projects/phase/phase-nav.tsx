@@ -109,14 +109,13 @@ export function PhaseMenu({ phase, onDelete, withEdit }: PhaseMenuProps) {
 }
 
 /**
- * On a phone, moving between phases and editing sit at the bottom, within
- * thumb reach, above the device's home indicator.
+ * On a phone, moving between phases sits at the bottom, within thumb reach,
+ * above the device's home indicator. Edit stays in the ⋯ menu.
  */
 export function PhoneActionBar({ phase }: { phase: StaffPhase }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-line bg-surface px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-dialog">
+    <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-center gap-3 border-t border-line bg-surface px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-dialog">
       <PhaseStepper phase={phase} large />
-      {phase.can.edit && <EditPhaseLink phase={phase} className="h-11" />}
     </div>
   );
 }
