@@ -70,13 +70,15 @@ describe("a client's projects", () => {
   it("list their company's projects, with the tiles counted over the account", async () => {
     for (const cookie of [client, teammate]) {
       const page = (await f.call(cookie, "GET", "/api/projects")).json();
-      expect(page.total).toBe(3);
-      expect(page.stats).toEqual({ total: 3, active: 1, completed: 1, upcoming: 1 });
+      // The three made here and the two the demo seed gives Northwind.
+      expect(page.total).toBe(5);
+      expect(page.stats).toEqual({ total: 5, active: 2, completed: 1, upcoming: 2 });
       expect(Object.keys(page.items[0]).sort()).toEqual(
         ["bucket", "endDate", "id", "progress", "startDate", "status", "title"].sort(),
       );
     }
-    expect((await f.call(blueOwner, "GET", "/api/projects")).json().total).toBe(0);
+    const blue = (await f.call(blueOwner, "GET", "/api/projects")).json();
+    expect(blue.items.map((p: { title: string }) => p.title)).toEqual(["Menu refresh"]);
     expect((await f.call(blueOwner, "GET", `/api/projects/${projectId}`)).statusCode).toBe(404);
   });
 
