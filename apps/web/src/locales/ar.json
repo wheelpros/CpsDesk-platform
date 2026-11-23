@@ -705,5 +705,41 @@
       "nothing": "لا يوجد شيء مجدول في هذا اليوم.",
       "allDay": "طوال اليوم"
     }
+  },
+  "dashboard": {
+    "subtitle": {
+      "mine": "مراحلك في مكان واحد."
+    },
+    "status": {
+      "todo": "جديدة",
+      "in_progress": "قيد التنفيذ",
+      "done": "مكتملة"
+    },
+    "donut": {
+      "total": "إجمالي المهام",
+      "teamTotal": "مهام الفريق",
+      "label": "إجمالي المهام {{total}}: {{todo}} جديدة، {{inProgress}} قيد التنفيذ، {{done}} مكتملة",
+      "slice": "{{status}}: {{count}} ({{percent}}٪)"
+    },
+    "legend": {
+      "mine": "المهام حسب الحالة",
+      "team": "مهام الفريق حسب الحالة"
+    },
+    "overdueCount_zero": "لا توجد مهام متأخرة",
+    "overdueCount_one": "مهمة واحدة متأخرة",
+    "overdueCount_two": "مهمتان متأخرتان",
+    "overdueCount_few": "{{count}} مهام متأخرة",
+    "overdueCount_many": "{{count}} مهمة متأخرة",
+    "overdueCount_other": "{{count}} مهمة متأخرة",
+    "cards": {
+      "label": "أرقام المهام",
+      "newTasks": "مهام جديدة",
+      "newHint": "بانتظار البدء",
+      "inProgressHint": "يجري العمل عليها الآن",
+      "doneHint": "منتهية",
+      "projects": "المشاريع",
+      "projectsMine": "المشاريع التي تشارك فيها",
+      "projectsTeam": "المشاريع التي يمكنك رؤيتها"
+    }
   }
 }

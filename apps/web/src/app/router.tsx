@@ -17,7 +17,7 @@ import { ClientsPage } from "@/features/clients/list/clients-page";
 import { ClientProfilePage } from "@/features/clients/profile/client-profile-page";
 import { SignUpRequestPage } from "@/features/clients/sign-up/sign-up-request-page";
 import { meQuery } from "@/features/auth/use-session";
-import { OverviewPage } from "@/features/overview/overview-page";
+import { DashboardPage } from "@/features/dashboard/dashboard-page";
 import { ProfilePage } from "@/features/profile/profile-page";
 import { EditProjectPage, NewProjectPage } from "@/features/projects/form/project-form-page";
 import { ProjectPage } from "@/features/projects/detail/project-page";
@@ -170,7 +170,7 @@ const routeTree = rootRoute.addChildren([
   resetPasswordRoute,
   acceptInvitationRoute,
   appRoute.addChildren([
-    page("/", OverviewPage),
+    page("/", DashboardPage),
     page("/clients", ClientsPage),
     signUpRequestRoute,
     clientProfileRoute,
