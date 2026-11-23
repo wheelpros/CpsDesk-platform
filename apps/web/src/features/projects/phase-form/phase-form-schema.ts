@@ -4,7 +4,6 @@ import {
   PHASE_NOTES_MAX_LENGTH,
   PHASE_PRIORITIES,
   PHASE_TITLE_MAX_LENGTH,
-  WORK_NOTE_MAX_LENGTH,
   type StaffPhase,
 } from "@cpsdesk/contracts";
 
@@ -35,12 +34,8 @@ export const phaseForm = z.object({
   priority: z.enum(PHASE_PRIORITIES),
   notes: z.string().max(PHASE_NOTES_MAX_LENGTH, "projects.form.tooLong"),
   publishNow: z.boolean(),
-  teammates: z.array(
-    z.object({
-      userId: z.string(),
-      workNote: z.string().max(WORK_NOTE_MAX_LENGTH, "projects.form.tooLong"),
-    }),
-  ),
+  /** Who is on the phase. What each one does is theirs to write, on the phase itself. */
+  teammates: z.array(z.object({ userId: z.string() })),
 });
 export type PhaseFormValues = z.infer<typeof phaseForm>;
 
@@ -67,22 +62,25 @@ export const phaseValuesOf = (phase: StaffPhase): PhaseFormValues => ({
   priority: phase.priority,
   notes: phase.notes ?? "",
   publishNow: phase.visibility !== "draft" && !phase.date,
-  teammates: phase.teammates.map((t) => ({ userId: t.id, workNote: t.workNote ?? "" })),
+  teammates: phase.teammates.map((t) => ({ userId: t.id })),
 });
 
-/** The body the API takes: empty fields are none. */
-export const phaseBodyOf = (values: PhaseFormValues) => ({
-  title: values.title,
-  link: values.link.trim() || null,
-  description: values.description,
-  date: values.date || null,
-  time: values.date && values.time ? values.time : null,
-  dueDate: values.dueDate || null,
-  priority: values.priority,
-  notes: values.notes.trim() || null,
-  publishNow: values.publishNow,
-  teammates: values.teammates.map((t) => ({
-    userId: t.userId,
-    workNote: t.workNote.trim() || null,
-  })),
-});
+/**
+ * The body the API takes: empty fields are none. Publish immediately hides
+ * the date and time, so they go as none whatever was typed before.
+ */
+export const phaseBodyOf = (values: PhaseFormValues) => {
+  const date = values.publishNow ? "" : values.date;
+  return {
+    title: values.title,
+    link: values.link.trim() || null,
+    description: values.description,
+    date: date || null,
+    time: date && values.time ? values.time : null,
+    dueDate: values.dueDate || null,
+    priority: values.priority,
+    notes: values.notes.trim() || null,
+    publishNow: values.publishNow,
+    teammates: values.teammates.map((t) => ({ userId: t.userId })),
+  };
+};

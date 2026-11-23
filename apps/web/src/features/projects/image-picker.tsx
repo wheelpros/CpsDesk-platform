@@ -1,7 +1,8 @@
 import { IMAGE_ACCEPT, IMAGE_MAX_BYTES } from "@cpsdesk/contracts";
-import { ImagePlus, Trash2 } from "lucide-react";
+import { ImagePlus, Trash2, Upload } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/shared/lib/cn";
 import { Button } from "@/shared/ui/button";
 
 /** A picked image the page hasn't sent yet, or null for "remove the one there is". */
@@ -14,6 +15,8 @@ interface ImagePickerProps {
   change: ImageChange;
   onChange: (change: ImageChange) => void;
   disabled?: boolean;
+  /** The frame's shape; a 16:9 frame unless the page wants a banner. */
+  frameClassName?: string;
 }
 
 /** Why a picked file can't be used, before it's sent: the API checks the bytes again. */
@@ -23,8 +26,19 @@ export function imageProblem(file: File): string | null {
   return null;
 }
 
-/** Choose a picture, see it, and save it with the form; or take the current one off. */
-export function ImagePicker({ label, currentUrl, change, onChange, disabled }: ImagePickerProps) {
+/**
+ * Choose a picture, see it, and save it with the form; or take the current
+ * one off. The upload button sits inside the picture's frame, over the image
+ * once there is one.
+ */
+export function ImagePicker({
+  label,
+  currentUrl,
+  change,
+  onChange,
+  disabled,
+  frameClassName,
+}: ImagePickerProps) {
   const { t } = useTranslation();
   const inputId = useId();
   const input = useRef<HTMLInputElement>(null);
@@ -46,45 +60,56 @@ export function ImagePicker({ label, currentUrl, change, onChange, disabled }: I
       <span className="text-[13px]" id={`${inputId}-label`}>
         {label}
       </span>
-      <div className="grid aspect-video w-full place-items-center overflow-hidden rounded-control border border-dashed border-field-line bg-field">
-        {shown ? (
-          <img src={shown} alt="" className="size-full object-cover" />
-        ) : (
-          <ImagePlus className="size-8 text-ink-faint" aria-hidden />
+      <div
+        className={cn(
+          "relative grid aspect-video w-full place-items-center overflow-hidden rounded-control border border-dashed border-field-line bg-field",
+          frameClassName,
         )}
-      </div>
-      <div className="flex flex-wrap gap-2">
-        <input
-          ref={input}
-          id={inputId}
-          type="file"
-          accept={IMAGE_ACCEPT.join(",")}
-          className="sr-only"
-          aria-labelledby={`${inputId}-label`}
-          disabled={disabled}
-          onChange={(event) => pick(event.target.files?.[0])}
-        />
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          disabled={disabled}
-          onClick={() => input.current?.click()}
+      >
+        {shown && <img src={shown} alt="" className="absolute inset-0 size-full object-cover" />}
+        <div
+          className={
+            shown
+              ? "absolute end-3 bottom-3 flex flex-wrap gap-2"
+              : "relative grid justify-items-center gap-2.5"
+          }
         >
-          {t(shown ? "projects.files.replaceImage" : "projects.files.chooseImage")}
-        </Button>
-        {shown && (
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            disabled={disabled}
-            onClick={() => onChange(currentUrl && !picked ? { remove: true } : null)}
-          >
-            <Trash2 aria-hidden />
-            {t("projects.files.removeImage")}
-          </Button>
-        )}
+          {!shown && <ImagePlus className="size-8 text-ink-faint" aria-hidden />}
+          <div className="flex flex-wrap justify-center gap-2">
+            <input
+              ref={input}
+              id={inputId}
+              type="file"
+              accept={IMAGE_ACCEPT.join(",")}
+              className="sr-only"
+              aria-labelledby={`${inputId}-label`}
+              disabled={disabled}
+              onChange={(event) => pick(event.target.files?.[0])}
+            />
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              disabled={disabled}
+              onClick={() => input.current?.click()}
+            >
+              <Upload aria-hidden />
+              {t(shown ? "projects.files.replaceImage" : "projects.files.chooseImage")}
+            </Button>
+            {shown && (
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                disabled={disabled}
+                onClick={() => onChange(currentUrl && !picked ? { remove: true } : null)}
+              >
+                <Trash2 aria-hidden />
+                {t("projects.files.removeImage")}
+              </Button>
+            )}
+          </div>
+        </div>
       </div>
       <p
         role={problem ? "alert" : undefined}

@@ -99,6 +99,8 @@ export const projectsApi = {
     request(nothing, phase(projectId, phaseId), send("DELETE", { confirm: "DELETE" })),
   setMyStatus: (projectId: string, phaseId: string, status: AssignmentStatus): Promise<Phase> =>
     request(phaseSchema, `${phase(projectId, phaseId)}/my-status`, send("PUT", { status })),
+  setMyNote: (projectId: string, phaseId: string, workNote: string): Promise<Phase> =>
+    request(phaseSchema, `${phase(projectId, phaseId)}/my-note`, send("PUT", { workNote })),
   addFile: (projectId: string, phaseId: string, kind: PhaseFileKind, file: File): Promise<Phase> =>
     request(phaseSchema, `${phase(projectId, phaseId)}/files?kind=${kind}`, {
       method: "POST",

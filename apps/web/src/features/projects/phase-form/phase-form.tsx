@@ -4,15 +4,13 @@ import { useNavigate } from "@tanstack/react-router";
 import {
   PHASE_DESCRIPTION_TEXT_MAX_LENGTH,
   PHASE_LINK_MAX_LENGTH,
-  PHASE_NOTES_MAX_LENGTH,
-  PHASE_PRIORITIES,
   PHASE_TITLE_MAX_LENGTH,
   type PhaseTeamOptions,
   type StaffPhase,
   type StaffProject,
 } from "@cpsdesk/contracts";
 import { Trash2 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { ApiRequestError } from "@/shared/lib/api";
@@ -20,26 +18,24 @@ import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
 import { formatList } from "@/shared/lib/lists";
 import { Button } from "@/shared/ui/button";
-import { Card } from "@/shared/ui/card";
-import { DatePicker } from "@/shared/ui/date-picker";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { toast } from "@/shared/ui/sonner";
-import { Textarea } from "@/shared/ui/textarea";
 import { today } from "../calendar/calendar-grid";
 import { DeletePhaseDialog } from "../delete-phase-dialog";
 import { ImagePicker, type ImageChange } from "../image-picker";
-import { VisibilityBadge } from "../project-labels";
 import type { PhaseFileKind } from "../projects-api";
 import { PROJECTS } from "../projects-queries";
+import { FilesCard } from "./files-card";
 import { FilesField, noFileChanges, type FileChanges } from "./files-field";
+import { AudienceHeading, FormCard } from "./form-card";
+import { NotesField } from "./notes-field";
+import { PeopleField } from "./people-field";
 import { emptyPhase, phaseForm, phaseValuesOf, type PhaseFormValues } from "./phase-form-schema";
 import { saveLabelOf, visibilityOf } from "./phase-schedule";
 import { SchedulingCard } from "./scheduling-card";
 import { savePhase } from "./save-phase";
 import { RichTextEditor } from "./rich-text-editor";
-import { TeammatesField } from "./teammates-field";
 
 interface PhaseFormProps {
   project: StaffProject;
@@ -47,7 +43,11 @@ interface PhaseFormProps {
   phase?: StaffPhase;
 }
 
-/** Add or edit a phase, as the original project-task-form.html: details left, media and timing right. */
+/**
+ * Add or edit a phase, split by who sees what: what the client sees first,
+ * then what only the team sees, with scheduling and the buttons on the end
+ * side (a bar at the bottom on a phone).
+ */
 export function PhaseForm({ project, people, phase }: PhaseFormProps) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
@@ -67,7 +67,8 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
     defaultValues: phase ? phaseValuesOf(phase) : emptyPhase(),
   });
   const [date, publishNow, title] = form.watch(["date", "publishNow", "title"]);
-  const visibility = visibilityOf(date || null, publishNow, today());
+  // Publish immediately hides the date, and the save sends none.
+  const visibility = visibilityOf(publishNow ? null : date || null, publishNow, today());
 
   const projectPage = () => navigate({ to: "/projects/$id", params: { id: project.id } });
   const save = useMutation({
@@ -98,14 +99,38 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
   const setFilesOf = (kind: PhaseFileKind) => (changes: FileChanges) =>
     setFiles((current) => ({ ...current, [kind]: changes }));
 
+  const cancel = () =>
+    phase
+      ? navigate({
+          to: "/projects/$id/phases/$phaseId",
+          params: { id: project.id, phaseId: phase.id },
+        })
+      : projectPage();
+  const saveLabel = t(saveLabelOf(Boolean(phase), visibility));
+  const deleteButton = phase?.can.delete && (
+    <Button type="button" variant="ghost" className="text-danger" onClick={() => setDeleting(true)}>
+      <Trash2 aria-hidden />
+      {t("projects.phases.delete")}
+    </Button>
+  );
+
   return (
     <form
       noValidate
       onSubmit={form.handleSubmit((values) => save.mutate(values))}
-      className="grid gap-5.5 wide:grid-cols-[minmax(0,1fr)_21rem]"
+      className="grid gap-5.5 wide:grid-cols-[minmax(0,1fr)_21rem] wide:items-start"
     >
-      <div className="grid content-start gap-5.5">
-        <Section id="phase-details" title={t("projects.phaseForm.details")}>
+      <div className="grid min-w-0 content-start gap-4.5">
+        <AudienceHeading audience="client" />
+        <FormCard>
+          <ImagePicker
+            label={t("projects.phaseForm.cover")}
+            currentUrl={phase?.cover?.url ?? null}
+            change={cover}
+            onChange={setCover}
+            disabled={save.isPending}
+            frameClassName="aspect-auto h-44"
+          />
           <FormField label={t("projects.phaseForm.title")} error={errorOf("title")}>
             {({ id, describedBy, isInvalid }) => (
               <Input
@@ -116,24 +141,6 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
                 aria-describedby={describedBy}
                 aria-invalid={isInvalid || undefined}
                 {...field("title")}
-              />
-            )}
-          </FormField>
-          <FormField
-            label={t("projects.phaseForm.link")}
-            error={errorOf("link")}
-            hint={t("projects.phaseForm.linkHint")}
-          >
-            {({ id, describedBy, isInvalid }) => (
-              <Input
-                id={id}
-                type="url"
-                dir="ltr"
-                maxLength={PHASE_LINK_MAX_LENGTH}
-                placeholder="https://"
-                aria-describedby={describedBy}
-                aria-invalid={isInvalid || undefined}
-                {...field("link")}
               />
             )}
           </FormField>
@@ -154,17 +161,42 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
               </div>
             )}
           />
-        </Section>
-        <Section
-          id="phase-team"
-          title={t("projects.phaseForm.teammates")}
-          hint={t("projects.phaseForm.teammatesHint")}
-        >
+          <FormField
+            label={t("projects.phaseForm.link")}
+            error={errorOf("link")}
+            hint={t("projects.phaseForm.linkHint")}
+          >
+            {({ id, describedBy, isInvalid }) => (
+              <Input
+                id={id}
+                type="url"
+                dir="ltr"
+                maxLength={PHASE_LINK_MAX_LENGTH}
+                placeholder="https://"
+                aria-describedby={describedBy}
+                aria-invalid={isInvalid || undefined}
+                {...field("link")}
+              />
+            )}
+          </FormField>
+          <FilesField
+            title={t("projects.phaseForm.clientFiles")}
+            hint={t("projects.phaseForm.clientFilesHint")}
+            accepts="documents"
+            existing={phase?.clientFiles ?? []}
+            changes={files.client}
+            onChange={setFilesOf("client")}
+            disabled={save.isPending}
+          />
+        </FormCard>
+
+        <AudienceHeading audience="team" />
+        <FormCard id="phase-people" title={t("projects.phaseForm.people")}>
           <Controller
             control={form.control}
             name="teammates"
             render={({ field: teammates }) => (
-              <TeammatesField
+              <PeopleField
                 people={people}
                 value={teammates.value}
                 onChange={teammates.onChange}
@@ -172,119 +204,19 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
               />
             )}
           />
-        </Section>
-        <Section id="phase-plan" title={t("projects.phaseForm.plan")}>
-          <div className="grid gap-4.5 tablet:grid-cols-2">
-            <Controller
-              control={form.control}
-              name="priority"
-              render={({ field: priority }) => (
-                <FormField label={t("projects.phaseForm.priority")}>
-                  {({ id }) => (
-                    <Select value={priority.value} onValueChange={priority.onChange}>
-                      <SelectTrigger id={id}>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {PHASE_PRIORITIES.map((value) => (
-                          <SelectItem key={value} value={value}>
-                            {t(`projects.priority.${value}`)}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  )}
-                </FormField>
-              )}
-            />
-            <Controller
-              control={form.control}
-              name="dueDate"
-              render={({ field: dueDate }) => (
-                <FormField label={t("projects.phaseForm.dueDate")}>
-                  {({ id }) => (
-                    <DatePicker
-                      id={id}
-                      value={dueDate.value}
-                      onChange={dueDate.onChange}
-                      placeholder={t("projects.form.pickDate")}
-                      clearLabel={t("projects.form.clearDate")}
-                    />
-                  )}
-                </FormField>
-              )}
-            />
-          </div>
-          <FormField
-            label={t("projects.phaseForm.notes")}
+        </FormCard>
+        <FilesCard phase={phase} files={files} onFiles={setFilesOf} disabled={save.isPending} />
+        <FormCard>
+          <NotesField
+            form={form}
+            editable={!phase || phase.can.editNotes}
             error={errorOf("notes")}
-            hint={t("projects.phaseForm.notesHint")}
-          >
-            {({ id, describedBy, isInvalid }) => (
-              <Textarea
-                id={id}
-                dir="auto"
-                rows={5}
-                maxLength={PHASE_NOTES_MAX_LENGTH}
-                aria-describedby={describedBy}
-                aria-invalid={isInvalid || undefined}
-                {...field("notes")}
-              />
-            )}
-          </FormField>
-        </Section>
-        <Section id="phase-team-files" title={t("projects.phaseForm.teamFiles")}>
-          <FilesField
-            title={t("projects.phaseForm.teamFiles")}
-            hint={t("projects.files.documentHint")}
-            accepts="documents"
-            existing={phase?.teamFiles ?? []}
-            changes={files.team}
-            onChange={setFilesOf("team")}
-            disabled={save.isPending}
           />
-        </Section>
-        <Section id="phase-gallery" title={t("projects.phaseForm.gallery")}>
-          <FilesField
-            title={t("projects.phaseForm.gallery")}
-            hint={t("projects.files.imageHint")}
-            accepts="images"
-            existing={phase?.gallery ?? []}
-            changes={files.gallery}
-            onChange={setFilesOf("gallery")}
-            disabled={save.isPending}
-          />
-        </Section>
+        </FormCard>
+        {deleteButton && <div className="tablet:hidden">{deleteButton}</div>}
       </div>
-      <div className="grid content-start gap-5.5">
-        <Section
-          id="phase-media"
-          title={t("projects.phaseForm.media")}
-          aside={<VisibilityBadge visibility={visibility} />}
-        >
-          <ImagePicker
-            label={t("projects.phaseForm.cover")}
-            currentUrl={phase?.cover?.url ?? null}
-            change={cover}
-            onChange={setCover}
-            disabled={save.isPending}
-          />
-        </Section>
-        <Section
-          id="phase-client-files"
-          title={t("projects.phaseForm.clientFiles")}
-          hint={t("projects.phaseForm.clientFilesHint")}
-        >
-          <FilesField
-            title={t("projects.phaseForm.clientFiles")}
-            hint={t("projects.files.documentHint")}
-            accepts="documents"
-            existing={phase?.clientFiles ?? []}
-            changes={files.client}
-            onChange={setFilesOf("client")}
-            disabled={save.isPending}
-          />
-        </Section>
+
+      <div className="grid content-start gap-4 wide:sticky wide:top-4">
         <SchedulingCard form={form} visibility={visibility} />
         {save.isError && (
           <p
@@ -296,36 +228,42 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
               : errorMessage(save.error, t, { 403: "errors.noAccess" })}
           </p>
         )}
-        <Button type="submit" disabled={save.isPending} aria-busy={save.isPending}>
-          {t(saveLabelOf(Boolean(phase), visibility))}
-        </Button>
+        <div className="hidden gap-2 rounded-panel bg-surface p-4 shadow-card tablet:grid dark:border dark:border-line dark:shadow-none">
+          <Button type="submit" disabled={save.isPending} aria-busy={save.isPending}>
+            {saveLabel}
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={save.isPending}
+            onClick={() => void cancel()}
+          >
+            {t("projects.phaseForm.discard")}
+          </Button>
+          {deleteButton}
+        </div>
+      </div>
+
+      <div className="sticky bottom-0 z-10 -mx-4 flex gap-2 border-t border-line bg-surface px-4 py-3 tablet:hidden">
         <Button
           type="button"
           variant="secondary"
+          className="flex-1"
           disabled={save.isPending}
-          onClick={() =>
-            phase
-              ? navigate({
-                  to: "/projects/$id/phases/$phaseId",
-                  params: { id: project.id, phaseId: phase.id },
-                })
-              : projectPage()
-          }
+          onClick={() => void cancel()}
         >
           {t("projects.phaseForm.discard")}
         </Button>
-        {phase?.can.delete && (
-          <Button
-            type="button"
-            variant="ghost"
-            className="text-danger"
-            onClick={() => setDeleting(true)}
-          >
-            <Trash2 aria-hidden />
-            {t("projects.phases.delete")}
-          </Button>
-        )}
+        <Button
+          type="submit"
+          className="flex-[1.6]"
+          disabled={save.isPending}
+          aria-busy={save.isPending}
+        >
+          {saveLabel}
+        </Button>
       </div>
+
       {phase && (
         <DeletePhaseDialog
           projectId={project.id}
@@ -336,30 +274,5 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
         />
       )}
     </form>
-  );
-}
-
-interface SectionProps {
-  id: string;
-  title: string;
-  hint?: string;
-  aside?: ReactNode;
-  children: ReactNode;
-}
-
-function Section({ id, title, hint, aside, children }: SectionProps) {
-  return (
-    <Card aria-labelledby={id}>
-      <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-4.5 tablet:px-6">
-        <div>
-          <h2 id={id} className="text-[17px] font-bold">
-            {title}
-          </h2>
-          {hint && <p className="mt-1 text-[13px] text-ink-muted">{hint}</p>}
-        </div>
-        {aside}
-      </div>
-      <div className="grid gap-4.5 px-4 py-5 tablet:px-6">{children}</div>
-    </Card>
   );
 }
