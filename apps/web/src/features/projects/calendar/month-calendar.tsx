@@ -186,7 +186,7 @@ function DayCell({
           "grid h-full w-full content-start gap-1 p-1 text-start outline-none focus-visible:ring-3 focus-visible:ring-brand/30 focus-visible:ring-inset",
           compact ? "min-h-12" : "min-h-24",
           inRange && "bg-brand-soft/50",
-          !day.inMonth && "opacity-50",
+          !day.inMonth && "bg-canvas text-ink-muted",
           isSelected && "bg-brand-soft ring-2 ring-brand ring-inset",
         )}
       >
