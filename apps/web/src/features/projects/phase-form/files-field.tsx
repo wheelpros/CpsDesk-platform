@@ -138,7 +138,9 @@ function FileRow({
   return (
     <li className="flex items-center gap-2 rounded-lg border border-line px-2.5 py-1.5 text-[13px]">
       <FileText className="size-4 shrink-0 text-ink-faint" aria-hidden />
-      <bdi className="min-w-0 flex-1 truncate">{name}</bdi>
+      <span className="min-w-0 flex-1 truncate">
+        <bdi>{name}</bdi>
+      </span>
       {pending && <span className="text-xs text-ink-muted">{t("projects.files.notSaved")}</span>}
       <button
         type="button"

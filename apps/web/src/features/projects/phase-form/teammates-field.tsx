@@ -66,7 +66,7 @@ export function TeammatesField({ people, value, onChange, phase }: TeammatesFiel
               {t("projects.phaseForm.assigned")}
             </h3>
             <span className="text-xs text-ink-muted tabular-nums">
-              {t("projects.phaseForm.doneCount", { done, total: value.length })}
+              {t("projects.phaseForm.doneCount", { count: done, total: value.length })}
             </span>
           </div>
           <ul className="grid gap-2.5">
@@ -84,7 +84,9 @@ export function TeammatesField({ people, value, onChange, phase }: TeammatesFiel
                       <AvatarFallback>{initialOf(nameOf(teammate.userId))}</AvatarFallback>
                     </Avatar>
                     <span className="grid min-w-0 flex-1">
-                      <bdi className="truncate font-bold">{nameOf(teammate.userId)}</bdi>
+                      <span className="truncate font-bold">
+                        <bdi>{nameOf(teammate.userId)}</bdi>
+                      </span>
                       {role && <span className="text-xs text-ink-muted">{t(`roles.${role}`)}</span>}
                     </span>
                     {phase && person && teammate.userId === me.id ? (

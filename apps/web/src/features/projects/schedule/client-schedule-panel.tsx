@@ -102,7 +102,9 @@ function ScheduleRow({ item }: { item: ScheduledPhase }) {
           {item.time ?? t("projects.schedule.allDay")}
         </span>
         <span className="grid min-w-0 flex-1">
-          <bdi className="truncate font-bold">{item.title}</bdi>
+          <span className="truncate font-bold">
+            <bdi>{item.title}</bdi>
+          </span>
           <span className="truncate text-xs text-ink-muted">
             <bdi>{item.projectTitle}</bdi> · {formatDate(item.date)}
           </span>

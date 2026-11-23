@@ -24,7 +24,9 @@ export function FileList({ files, empty }: { files: readonly StoredFile[]; empty
             aria-label={t("projects.files.download", { name: file.name })}
           >
             <FileText className="size-4 shrink-0 text-ink-faint" aria-hidden />
-            <bdi className="min-w-0 flex-1 truncate font-bold">{file.name}</bdi>
+            <span className="min-w-0 flex-1 truncate font-bold">
+              <bdi>{file.name}</bdi>
+            </span>
             <span className="text-xs text-ink-muted tabular-nums">{sizeOf(file.sizeBytes, t)}</span>
             <Download className="size-4 shrink-0 text-ink-muted" aria-hidden />
           </a>

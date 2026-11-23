@@ -23,7 +23,7 @@ export function AssignedTable({ phase }: { phase: StaffPhase }) {
   const done = phase.teammates.filter((person) => person.status === "done").length;
   const summary = (
     <p className="text-xs text-ink-muted tabular-nums">
-      {t("projects.phaseForm.doneCount", { done, total: phase.teammates.length })}
+      {t("projects.phaseForm.doneCount", { count: done, total: phase.teammates.length })}
     </p>
   );
   if (isPhone) {
@@ -86,7 +86,9 @@ function Person({ person }: { person: PhaseTeammate }) {
         <AvatarFallback>{initialOf(person.name)}</AvatarFallback>
       </Avatar>
       <span className="grid min-w-0">
-        <bdi className="truncate font-bold">{person.name}</bdi>
+        <span className="truncate font-bold">
+          <bdi>{person.name}</bdi>
+        </span>
         <span className="text-xs text-ink-muted">
           {person.active
             ? person.role && t(`roles.${person.role}`)
