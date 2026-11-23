@@ -9,6 +9,7 @@ import {
   type ClientPhasePage,
   type CreatePhase,
   type CreatedPhase,
+  type MyPhaseNote,
   type MyPhaseStatus,
   type Phase,
   type PhaseListQuery,
@@ -24,7 +25,7 @@ import { pageFrom } from "../../../core/http/paging";
 import { StorageService } from "../../../core/storage/storage.service";
 import { fileUrlOf } from "../file-url";
 import { ProjectPeopleRepository } from "../project-people.repository";
-import { canAddPhase, canEditPhase } from "../project-rules";
+import { canAddPhase, canEditNotes, canEditPhase } from "../project-rules";
 import { ProjectViewerService, type ProjectViewer } from "../project-viewer";
 import { ProjectsService } from "../projects.service";
 import type { ProjectRecord } from "../projects.repository";
@@ -141,6 +142,9 @@ export class PhasesService {
     const { project, record } = await this.visible(agencyId, viewer, projectId, phaseId);
     if (!canEditPhase(viewer, record.phase))
       throw new ForbiddenException("You can't edit this phase");
+    if (input.notes !== record.phase.notes && !canEditNotes(viewer, record.phase)) {
+      throw new ForbiddenException("You can't change this phase's notes");
+    }
     const already = record.teammates.map((teammate) => teammate.id);
     const teammates = await this.checkTeam(agencyId, project, input.teammates, already);
     const outcome = await this.phases.update(
@@ -185,6 +189,22 @@ export class PhasesService {
     const viewer = await this.viewers.staff(agencyId, user);
     await this.visible(agencyId, viewer, projectId, phaseId);
     const saved = await this.phases.setOwnStatus(agencyId, phaseId, viewer.id, input.status, actor);
+    if (!saved) throw new ForbiddenException("You aren't assigned to this phase");
+    return this.get(agencyId, user, projectId, phaseId);
+  }
+
+  /** What the person does on the phase is theirs to say, as their status is. */
+  async setMyNote(
+    agencyId: string,
+    user: UserRow,
+    projectId: string,
+    phaseId: string,
+    input: MyPhaseNote,
+    actor: Actor,
+  ): Promise<Phase> {
+    const viewer = await this.viewers.staff(agencyId, user);
+    await this.visible(agencyId, viewer, projectId, phaseId);
+    const saved = await this.phases.setOwnNote(agencyId, phaseId, viewer.id, input.workNote, actor);
     if (!saved) throw new ForbiddenException("You aren't assigned to this phase");
     return this.get(agencyId, user, projectId, phaseId);
   }

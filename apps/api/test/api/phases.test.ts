@@ -79,10 +79,7 @@ async function editPhase(cookie: string, id: string, overrides: Record<string, u
   return f.call(cookie, "PATCH", `${base()}/${id}`, {
     ...phaseBody({
       title: current.title,
-      teammates: current.teammates.map((t: { id: string; workNote: string | null }) => ({
-        userId: t.id,
-        workNote: t.workNote,
-      })),
+      teammates: current.teammates.map((t: { id: string }) => ({ userId: t.id })),
     }),
     version: current.version,
     ...overrides,
@@ -90,9 +87,9 @@ async function editPhase(cookie: string, id: string, overrides: Record<string, u
 }
 
 describe("adding a phase", () => {
-  it("publishes it with its teammates, each starting at to-do", async () => {
+  it("publishes it with its teammates, each starting at to-do with no note", async () => {
     const id = await addPhase(manager, {
-      teammates: [{ userId: ids.superAdmin, workNote: "Draws the hero" }],
+      teammates: [{ userId: ids.superAdmin, workNote: "Not the editor's to write" }],
     });
     expect((await getPhase(manager, id)).json()).toMatchObject({
       view: "staff",
@@ -104,11 +101,11 @@ describe("adding a phase", () => {
         {
           id: ids.superAdmin,
           name: "Omar Super Admin",
-          workNote: "Draws the hero",
+          workNote: null,
           status: "todo",
         },
       ],
-      can: { edit: true, delete: true, setOwnStatus: false },
+      can: { edit: true, delete: true, setOwnStatus: false, editNotes: true },
     });
   });
 
@@ -161,7 +158,7 @@ describe("teammates (W-02)", () => {
       manager,
       "POST",
       base(),
-      phaseBody({ teammates: [{ userId: outsider.id, workNote: null }] }),
+      phaseBody({ teammates: [{ userId: outsider.id }] }),
     );
     expect(res.statusCode).toBe(400);
 
@@ -174,18 +171,16 @@ describe("teammates (W-02)", () => {
       manager,
       "POST",
       base(withMember),
-      phaseBody({ teammates: [{ userId: outsider.id, workNote: null }] }),
+      phaseBody({ teammates: [{ userId: outsider.id }] }),
     );
     expect(ok.statusCode).toBe(201);
   });
 
   it("are recorded as new only once (W-16)", async () => {
-    const id = await addPhase(manager, { teammates: [{ userId: ids.superAdmin, workNote: null }] });
+    const id = await addPhase(manager, { teammates: [{ userId: ids.superAdmin }] });
+    await f.call(superAdmin, "PUT", `${base()}/${id}/my-note`, { workNote: "Still here" });
     await editPhase(manager, id, {
-      teammates: [
-        { userId: ids.superAdmin, workNote: "Still here" },
-        { userId: ids.admin, workNote: null },
-      ],
+      teammates: [{ userId: ids.superAdmin }, { userId: ids.admin }],
     });
     await editPhase(manager, id, { title: "Saved again" });
     const added = await withTenant(f.owner.db, f.acmeId, (tx) =>
@@ -206,13 +201,36 @@ describe("teammates (W-02)", () => {
   });
 });
 
+describe("each person's own note", () => {
+  it("is written by that person only, and an editor's save keeps it", async () => {
+    const id = await addPhase(manager, { teammates: [{ userId: ids.superAdmin }] });
+    const note = (cookie: string, workNote: string | null) =>
+      f.call(cookie, "PUT", `${base()}/${id}/my-note`, { workNote });
+
+    expect((await note(manager, "Written for them")).statusCode).toBe(403);
+    const mine = await note(superAdmin, "  Draws the hero  ");
+    expect(mine.statusCode).toBe(200);
+    expect(mine.json().teammates[0].workNote).toBe("Draws the hero");
+
+    await editPhase(manager, id, {
+      teammates: [{ userId: ids.superAdmin, workNote: "Overwritten?" }],
+    });
+    expect((await getPhase(manager, id)).json().teammates[0].workNote).toBe("Draws the hero");
+    expect((await note(superAdmin, "")).json().teammates[0].workNote).toBeNull();
+  });
+
+  it("answers 404 for a phase the person can't see", async () => {
+    const res = await f.call(superAdmin, "PUT", `${base()}/${crypto.randomUUID()}/my-note`, {
+      workNote: "x",
+    });
+    expect(res.statusCode).toBe(404);
+  });
+});
+
 describe("each person's own status", () => {
   it("is set by that person only, and completes the phase when everyone active is done", async () => {
     const id = await addPhase(manager, {
-      teammates: [
-        { userId: ids.superAdmin, workNote: null },
-        { userId: ids.admin, workNote: null },
-      ],
+      teammates: [{ userId: ids.superAdmin }, { userId: ids.admin }],
     });
     const mine = (cookie: string, status: string) =>
       f.call(cookie, "PUT", `${base()}/${id}/my-status`, { status });
@@ -232,10 +250,7 @@ describe("each person's own status", () => {
     const id = await addPhase(
       manager,
       {
-        teammates: [
-          { userId: ids.superAdmin, workNote: null },
-          { userId: leaver.id, workNote: null },
-        ],
+        teammates: [{ userId: ids.superAdmin }, { userId: leaver.id }],
       },
       project,
     );
