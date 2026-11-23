@@ -1,14 +1,72 @@
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useCan } from "@/features/auth/use-session";
+import { Badge } from "@/shared/ui/badge";
 import { PageHeader } from "@/shared/ui/page-header";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
+import { myWorkQuery, teamWorkQuery } from "../dashboard-queries";
+import { TeamWorkView } from "../team/team-work-view";
 import { MyWorkView } from "./my-work-view";
 
-/** The staff dashboard: what the signed-in person is working on. */
+type View = "mine" | "team";
+
+/**
+ * The staff dashboard: what the signed-in person is working on and, for
+ * those with team.overview, a Team tasks tab that opens first.
+ */
 export function StaffDashboard() {
   const { t } = useTranslation();
+  const seesTeam = useCan()("team.overview");
+  const [view, setView] = useState<View>(seesTeam ? "team" : "mine");
+  const shown = seesTeam ? view : "mine";
+  const header = (
+    <PageHeader
+      title={t("nav.dashboard")}
+      description={t(shown === "team" ? "dashboard.subtitle.team" : "dashboard.subtitle.mine")}
+    />
+  );
+  if (!seesTeam) {
+    return (
+      <section>
+        {header}
+        <MyWorkView />
+      </section>
+    );
+  }
   return (
     <section>
-      <PageHeader title={t("nav.dashboard")} description={t("dashboard.subtitle.mine")} />
-      <MyWorkView />
+      {header}
+      <Tabs value={view} onValueChange={(next) => setView(next as View)}>
+        <TabsList aria-label={t("dashboard.tabs.label")} className="mb-5.5">
+          <ViewTab value="mine" />
+          <ViewTab value="team" />
+        </TabsList>
+        <TabsContent value="mine">
+          <MyWorkView />
+        </TabsContent>
+        <TabsContent value="team">
+          <TeamWorkView />
+        </TabsContent>
+      </Tabs>
     </section>
+  );
+}
+
+/** A tab with how many tasks it holds, once they have loaded. */
+function ViewTab({ value }: { value: View }) {
+  const { t } = useTranslation();
+  const mine = useQuery({ ...myWorkQuery, enabled: value === "mine" });
+  const team = useQuery(teamWorkQuery(null, value === "team"));
+  const total = (value === "mine" ? mine.data : team.data)?.items.length;
+  return (
+    <TabsTrigger value={value}>
+      {t(value === "mine" ? "dashboard.tabs.mine" : "dashboard.tabs.team")}
+      {total !== undefined && (
+        <Badge variant="count" size="sm" className="tabular-nums">
+          {total}
+        </Badge>
+      )}
+    </TabsTrigger>
   );
 }
