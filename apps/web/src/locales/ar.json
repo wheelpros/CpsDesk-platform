@@ -416,7 +416,7 @@
     "tiles": {
       "label": "أرقام المشاريع",
       "total": "إجمالي المشاريع",
-      "active": "نشطة",
+      "active": "قيد التنفيذ",
       "completed": "مكتملة",
       "upcoming": "قادمة"
     },
@@ -437,7 +437,7 @@
       "actions": "الإجراءات"
     },
     "bucket": {
-      "active": "نشط",
+      "active": "قيد التنفيذ",
       "completed": "مكتمل",
       "upcoming": "قادم"
     },
@@ -555,7 +555,7 @@
       "more_other": "+{{count}} أخرى"
     },
     "phase": {
-      "active": "نشطة",
+      "active": "قيد التنفيذ",
       "completed": "مكتملة"
     },
     "visibility": {
@@ -592,7 +592,7 @@
     "assignment": {
       "todo": "لم يبدأ",
       "in_progress": "قيد التنفيذ",
-      "done": "منجز",
+      "done": "مكتملة",
       "mine": "حالتك",
       "saved": "تم حفظ حالتك."
     },
