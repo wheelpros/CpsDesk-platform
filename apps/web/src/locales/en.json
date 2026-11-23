@@ -495,6 +495,56 @@
       "imageHint": "JPG, PNG or WebP, up to 3 MB.",
       "imageType": "Use a JPG, PNG or WebP image.",
       "imageTooBig": "Images can be up to 3 MB."
+    },
+    "details": {
+      "title": "Project details",
+      "edit": "Edit details",
+      "lead": "Lead",
+      "noLead": "No lead yet"
+    },
+    "calendar": {
+      "title": "Calendar",
+      "subtitle": "Phases by date. Choose a day to see only its phases.",
+      "previous": "Previous month",
+      "next": "Next month",
+      "today": "Today",
+      "start": "Project start",
+      "end": "Project end",
+      "noPhases": "No phases",
+      "phasesOn_one": "{{count}} phase",
+      "phasesOn_other": "{{count}} phases",
+      "more_one": "+{{count}} more",
+      "more_other": "+{{count}} more"
+    },
+    "phase": {
+      "active": "Active",
+      "completed": "Completed"
+    },
+    "visibility": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "published": "Published"
+    },
+    "phases": {
+      "title": "Phases",
+      "subtitle": "Every phase you can see, by date.",
+      "onDay": "Phases on {{date}}",
+      "showAll": "Show all phases",
+      "none": "No phases yet. Add the first one to start the timeline.",
+      "noneOnDay": "No phases on this day.",
+      "noDate": "No date yet",
+      "new": "New phase",
+      "tiles": "Phase figures",
+      "total": "Total phases",
+      "completed": "Completed",
+      "inProgress": "In progress",
+      "editNamed": "Edit {{name}}",
+      "deleteNamed": "Delete {{name}}",
+      "delete": "Delete phase",
+      "deleteTitle": "Delete this phase?",
+      "deleteBody": "{{name}}, its team and its files will be deleted for good.",
+      "deleted": "{{name}} was deleted.",
+      "deleteFailed": "The phase couldn't be deleted. Try again."
     }
   }
 }

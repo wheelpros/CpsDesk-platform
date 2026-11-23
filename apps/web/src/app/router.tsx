@@ -20,6 +20,7 @@ import { meQuery } from "@/features/auth/use-session";
 import { OverviewPage } from "@/features/overview/overview-page";
 import { ProfilePage } from "@/features/profile/profile-page";
 import { EditProjectPage, NewProjectPage } from "@/features/projects/form/project-form-page";
+import { ProjectPage } from "@/features/projects/detail/project-page";
 import { ProjectsPage } from "@/features/projects/list/projects-page";
 import { ComingSoonPage } from "./coming-soon-page";
 import { canOpen, firstPage, type MenuPath } from "./navigation";
@@ -133,6 +134,24 @@ const editProjectRoute = createRoute({
 const projectRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "/projects/$id",
+  component: ProjectPage,
+});
+
+const newPhaseRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/projects/$id/phases/new",
+  component: ComingSoonPage,
+});
+
+const editPhaseRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/projects/$id/phases/$phaseId/edit",
+  component: ComingSoonPage,
+});
+
+const phaseRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/projects/$id/phases/$phaseId",
   component: ComingSoonPage,
 });
 
@@ -158,6 +177,9 @@ const routeTree = rootRoute.addChildren([
     newProjectRoute,
     editProjectRoute,
     projectRoute,
+    newPhaseRoute,
+    editPhaseRoute,
+    phaseRoute,
     ...COMING_SOON.map((path) => page(path, ComingSoonPage)),
   ]),
 ]);

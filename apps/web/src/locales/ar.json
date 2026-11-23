@@ -515,6 +515,64 @@
       "imageHint": "JPG أو PNG أو WebP، حتى 3 ميجابايت.",
       "imageType": "استخدم صورة JPG أو PNG أو WebP.",
       "imageTooBig": "الحد الأقصى لحجم الصورة 3 ميجابايت."
+    },
+    "details": {
+      "title": "تفاصيل المشروع",
+      "edit": "تعديل التفاصيل",
+      "lead": "المسؤول",
+      "noLead": "لا يوجد مسؤول بعد"
+    },
+    "calendar": {
+      "title": "التقويم",
+      "subtitle": "المراحل حسب التاريخ. اختر يومًا لترى مراحله فقط.",
+      "previous": "الشهر السابق",
+      "next": "الشهر التالي",
+      "today": "اليوم",
+      "start": "بداية المشروع",
+      "end": "نهاية المشروع",
+      "noPhases": "لا توجد مراحل",
+      "phasesOn_zero": "لا توجد مراحل",
+      "phasesOn_one": "مرحلة واحدة",
+      "phasesOn_two": "مرحلتان",
+      "phasesOn_few": "{{count}} مراحل",
+      "phasesOn_many": "{{count}} مرحلة",
+      "phasesOn_other": "{{count}} مرحلة",
+      "more_zero": "+{{count}}",
+      "more_one": "+{{count}} أخرى",
+      "more_two": "+{{count}} أخريان",
+      "more_few": "+{{count}} أخرى",
+      "more_many": "+{{count}} أخرى",
+      "more_other": "+{{count}} أخرى"
+    },
+    "phase": {
+      "active": "نشطة",
+      "completed": "مكتملة"
+    },
+    "visibility": {
+      "draft": "مسودة",
+      "scheduled": "مجدولة",
+      "published": "منشورة"
+    },
+    "phases": {
+      "title": "المراحل",
+      "subtitle": "كل المراحل المتاحة لك، حسب التاريخ.",
+      "onDay": "مراحل يوم {{date}}",
+      "showAll": "عرض كل المراحل",
+      "none": "لا توجد مراحل بعد. أضف أول مرحلة لتبدأ الجدول الزمني.",
+      "noneOnDay": "لا توجد مراحل في هذا اليوم.",
+      "noDate": "بلا تاريخ بعد",
+      "new": "مرحلة جديدة",
+      "tiles": "أرقام المراحل",
+      "total": "إجمالي المراحل",
+      "completed": "مكتملة",
+      "inProgress": "قيد التنفيذ",
+      "editNamed": "تعديل {{name}}",
+      "deleteNamed": "حذف {{name}}",
+      "delete": "حذف المرحلة",
+      "deleteTitle": "حذف هذه المرحلة؟",
+      "deleteBody": "ستُحذف {{name}} وفريقها وملفاتها نهائيًا.",
+      "deleted": "تم حذف {{name}}.",
+      "deleteFailed": "تعذر حذف المرحلة. حاول مرة أخرى."
     }
   }
 }
