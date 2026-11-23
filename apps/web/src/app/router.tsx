@@ -22,6 +22,7 @@ import { ProfilePage } from "@/features/profile/profile-page";
 import { EditProjectPage, NewProjectPage } from "@/features/projects/form/project-form-page";
 import { ProjectPage } from "@/features/projects/detail/project-page";
 import { ProjectsPage } from "@/features/projects/list/projects-page";
+import { EditPhasePage, NewPhasePage } from "@/features/projects/phase-form/phase-form-page";
 import { ComingSoonPage } from "./coming-soon-page";
 import { canOpen, firstPage, type MenuPath } from "./navigation";
 import { Shell } from "./shell";
@@ -140,13 +141,13 @@ const projectRoute = createRoute({
 const newPhaseRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "/projects/$id/phases/new",
-  component: ComingSoonPage,
+  component: NewPhasePage,
 });
 
 const editPhaseRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "/projects/$id/phases/$phaseId/edit",
-  component: ComingSoonPage,
+  component: EditPhasePage,
 });
 
 const phaseRoute = createRoute({

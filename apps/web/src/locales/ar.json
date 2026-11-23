@@ -514,7 +514,16 @@
       "removeImage": "إزالة",
       "imageHint": "JPG أو PNG أو WebP، حتى 3 ميجابايت.",
       "imageType": "استخدم صورة JPG أو PNG أو WebP.",
-      "imageTooBig": "الحد الأقصى لحجم الصورة 3 ميجابايت."
+      "imageTooBig": "الحد الأقصى لحجم الصورة 3 ميجابايت.",
+      "count": "{{count}} من {{max}}",
+      "add": "إضافة ملفات",
+      "addTo": "إضافة ملفات إلى {{list}}",
+      "notSaved": "لم يُحفظ بعد",
+      "removeNamed": "إزالة {{name}}",
+      "documentHint": "PDF أو TXT أو MD أو DOC أو DOCX أو XLS أو XLSX، حتى 8 ميجابايت للملف.",
+      "documentType": "استخدم ملف PDF أو TXT أو MD أو DOC أو DOCX أو XLS أو XLSX.",
+      "documentTooBig": "الحد الأقصى لحجم الملف 8 ميجابايت.",
+      "tooMany": "تتسع القائمة لـ {{max}} ملفات كحد أقصى."
     },
     "details": {
       "title": "تفاصيل المشروع",
@@ -573,6 +582,80 @@
       "deleteBody": "ستُحذف {{name}} وفريقها وملفاتها نهائيًا.",
       "deleted": "تم حذف {{name}}.",
       "deleteFailed": "تعذر حذف المرحلة. حاول مرة أخرى."
+    },
+    "priority": {
+      "low": "منخفضة",
+      "medium": "متوسطة",
+      "high": "عالية"
+    },
+    "assignment": {
+      "todo": "لم يبدأ",
+      "in_progress": "قيد التنفيذ",
+      "done": "منجز",
+      "mine": "حالتك",
+      "saved": "تم حفظ حالتك."
+    },
+    "editor": {
+      "toolbar": "التنسيق",
+      "bold": "غامق",
+      "italic": "مائل",
+      "underline": "تسطير",
+      "bullets": "قائمة نقطية",
+      "numbers": "قائمة مرقمة",
+      "link": "إضافة رابط",
+      "linkAddress": "عنوان الرابط",
+      "addLink": "إضافة الرابط",
+      "counter": "{{count}} / {{max}}"
+    },
+    "phaseForm": {
+      "newTitle": "مرحلة جديدة",
+      "newSubtitle": "خطط للخطوة التالية في هذا المشروع.",
+      "editTitle": "تعديل المرحلة",
+      "editSubtitle": "غيّر المرحلة أو فريقها أو موعد ظهورها للعميل.",
+      "backToPhase": "العودة إلى المرحلة",
+      "details": "تفاصيل المرحلة",
+      "title": "العنوان",
+      "titleRequired": "اكتب عنوانًا للمرحلة.",
+      "link": "الرابط",
+      "linkHint": "عنوان ويب، مثل ملف التصميم.",
+      "linkInvalid": "أدخل عنوان ويب يبدأ بـ http:// أو https://",
+      "description": "الوصف",
+      "teammates": "أعضاء الفريق",
+      "teammatesHint": "يمكن إضافة أشخاص المشروع فقط: فريق العميل وأعضاء المشروع ومديره.",
+      "addTeammates": "أضف أعضاء…",
+      "noTeamOptions": "لا يوجد أحد آخر في هذا المشروع.",
+      "assigned": "المكلفون",
+      "doneCount": "{{done}} من {{total}} أنجزوا",
+      "workNote": "ما يقوم به",
+      "workNoteFor": "ما يقوم به {{name}}",
+      "plan": "التخطيط",
+      "priority": "الأولوية",
+      "dueDate": "تاريخ الاستحقاق",
+      "notes": "ملاحظات",
+      "notesHint": "للفريق فقط. يمكنك استخدام Markdown: **غامق**، - قوائم، ## عناوين.",
+      "teamFiles": "ملفات الفريق",
+      "gallery": "المعرض",
+      "media": "الوسائط",
+      "cover": "صورة الغلاف",
+      "clientFiles": "ملفات للعميل",
+      "clientFilesHint": "يراها العميل عندما تصبح المرحلة متاحة له.",
+      "scheduling": "الجدولة",
+      "date": "التاريخ",
+      "time": "الوقت",
+      "publishNow": "النشر فورًا",
+      "visibilityHint": {
+        "draft": "مسودة: لا يفتحها إلا أنت ومن يمكنه رؤية المسودات.",
+        "scheduled": "مجدولة: يراها العميل بدءًا من تاريخها.",
+        "published": "منشورة: يراها العميل الآن."
+      },
+      "saveDraft": "حفظ كمسودة",
+      "schedule": "جدولة المرحلة",
+      "publish": "نشر المرحلة",
+      "update": "تحديث المرحلة",
+      "discard": "تجاهل المرحلة",
+      "saved": "تم حفظ {{name}}.",
+      "filesFailed": "حُفظت المرحلة، لكن لم تُحفظ هذه الملفات: {{names}}. حاول إضافتها مرة أخرى.",
+      "stale": "غيّر شخص آخر هذه المرحلة. أعد تحميل الصفحة لترى تغييراته."
     }
   }
 }

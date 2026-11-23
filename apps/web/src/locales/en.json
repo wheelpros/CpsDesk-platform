@@ -494,7 +494,16 @@
       "removeImage": "Remove",
       "imageHint": "JPG, PNG or WebP, up to 3 MB.",
       "imageType": "Use a JPG, PNG or WebP image.",
-      "imageTooBig": "Images can be up to 3 MB."
+      "imageTooBig": "Images can be up to 3 MB.",
+      "count": "{{count}} of {{max}}",
+      "add": "Add files",
+      "addTo": "Add files to {{list}}",
+      "notSaved": "Not saved yet",
+      "removeNamed": "Remove {{name}}",
+      "documentHint": "PDF, TXT, MD, DOC, DOCX, XLS or XLSX, up to 8 MB each.",
+      "documentType": "Use a PDF, TXT, MD, DOC, DOCX, XLS or XLSX file.",
+      "documentTooBig": "Files can be up to 8 MB.",
+      "tooMany": "A list holds up to {{max}} files."
     },
     "details": {
       "title": "Project details",
@@ -545,6 +554,80 @@
       "deleteBody": "{{name}}, its team and its files will be deleted for good.",
       "deleted": "{{name}} was deleted.",
       "deleteFailed": "The phase couldn't be deleted. Try again."
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "assignment": {
+      "todo": "To do",
+      "in_progress": "In progress",
+      "done": "Done",
+      "mine": "Your status",
+      "saved": "Your status was saved."
+    },
+    "editor": {
+      "toolbar": "Formatting",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "bullets": "Bulleted list",
+      "numbers": "Numbered list",
+      "link": "Add a link",
+      "linkAddress": "Link address",
+      "addLink": "Add link",
+      "counter": "{{count}} / {{max}}"
+    },
+    "phaseForm": {
+      "newTitle": "New phase",
+      "newSubtitle": "Plan the next step of this project.",
+      "editTitle": "Edit phase",
+      "editSubtitle": "Change the phase, its team or when the client sees it.",
+      "backToPhase": "Back to the phase",
+      "details": "Phase details",
+      "title": "Title",
+      "titleRequired": "Give the phase a title.",
+      "link": "Link",
+      "linkHint": "A web address, such as the design file.",
+      "linkInvalid": "Enter a web address starting with http:// or https://",
+      "description": "Description",
+      "teammates": "Teammates",
+      "teammatesHint": "Only the project's people can be added: its client's team, its members and its manager.",
+      "addTeammates": "Add teammates…",
+      "noTeamOptions": "No one else on this project.",
+      "assigned": "Assigned",
+      "doneCount": "{{done}} of {{total}} done",
+      "workNote": "What they do",
+      "workNoteFor": "What {{name}} does",
+      "plan": "Planning",
+      "priority": "Priority",
+      "dueDate": "Due date",
+      "notes": "Notes",
+      "notesHint": "For the team only. Markdown works: **bold**, - lists, ## headings.",
+      "teamFiles": "Team files",
+      "gallery": "Gallery",
+      "media": "Media",
+      "cover": "Cover image",
+      "clientFiles": "Files for the client",
+      "clientFilesHint": "The client sees these once the phase is live.",
+      "scheduling": "Scheduling",
+      "date": "Date",
+      "time": "Time",
+      "publishNow": "Publish immediately",
+      "visibilityHint": {
+        "draft": "A draft: only you and those who see drafts can open it.",
+        "scheduled": "Scheduled: the client sees it from its date.",
+        "published": "Published: the client sees it now."
+      },
+      "saveDraft": "Save as draft",
+      "schedule": "Schedule phase",
+      "publish": "Publish phase",
+      "update": "Update phase",
+      "discard": "Discard phase",
+      "saved": "{{name}} was saved.",
+      "filesFailed": "The phase was saved, but these files weren't: {{names}}. Try adding them again.",
+      "stale": "Someone else changed this phase. Reload to see their changes."
     }
   }
 }

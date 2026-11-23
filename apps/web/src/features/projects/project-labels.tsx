@@ -62,3 +62,13 @@ export function Timeline({ start, end }: { start: string; end: string }) {
     </span>
   );
 }
+
+const VISIBILITY_VARIANT = { draft: "neutral", scheduled: "warn", published: "success" } as const;
+
+/** Draft, Scheduled or Published: where the phase stands for the client. */
+export function VisibilityBadge({ visibility }: { visibility: PhaseVisibility }) {
+  const { t } = useTranslation();
+  return (
+    <Badge variant={VISIBILITY_VARIANT[visibility]}>{t(`projects.visibility.${visibility}`)}</Badge>
+  );
+}

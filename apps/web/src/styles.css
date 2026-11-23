@@ -348,3 +348,22 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Rich text written with the phase editor, in the editor and wherever it's shown. */
+.rich-text ul {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+}
+.rich-text ol {
+  list-style: decimal;
+  padding-inline-start: 1.25rem;
+}
+.rich-text a {
+  color: var(--brand);
+  text-decoration: underline;
+}
+.rich-text p + p,
+.rich-text p + ul,
+.rich-text p + ol {
+  margin-top: 0.5rem;
+}
