@@ -122,7 +122,7 @@ export function ImagePicker({
 }
 
 /** A data: URL, which the production Content-Security-Policy allows for images (blob: it doesn't). */
-function usePreview(file: File | null): string | null {
+export function usePreview(file: File | null): string | null {
   const [url, setUrl] = useState<string | null>(null);
   useEffect(() => {
     setUrl(null);

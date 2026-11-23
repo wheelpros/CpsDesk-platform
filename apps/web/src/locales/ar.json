@@ -518,8 +518,6 @@
       "imageType": "استخدم صورة JPG أو PNG أو WebP.",
       "imageTooBig": "الحد الأقصى لحجم الصورة 3 ميجابايت.",
       "count": "{{count}} من {{max}}",
-      "add": "إضافة ملفات",
-      "addTo": "إضافة ملفات إلى {{list}}",
       "notSaved": "لم يُحفظ بعد",
       "removeNamed": "إزالة {{name}}",
       "documentHint": "PDF أو TXT أو MD أو DOC أو DOCX أو XLS أو XLSX، حتى 8 ميجابايت للملف.",
@@ -528,7 +526,13 @@
       "tooMany": "تتسع القائمة لـ {{max}} ملفات كحد أقصى.",
       "download": "تنزيل {{name}}",
       "sizeKb": "{{size}} كيلوبايت",
-      "sizeMb": "{{size}} ميجابايت"
+      "sizeMb": "{{size}} ميجابايت",
+      "addImages": "أضف صورًا",
+      "addFiles": "أضف ملفات",
+      "addTeamFiles": "أضف ملفات للفريق",
+      "addClientFiles": "أضف ملفات للعميل",
+      "addGalleryImages": "أضف صورًا إلى المعرض",
+      "fileRemoved": "أُزيل {{name}}. يُحذف عند الحفظ."
     },
     "details": {
       "title": "تفاصيل المشروع",

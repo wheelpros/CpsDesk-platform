@@ -37,7 +37,7 @@ export function FilesCard({ phase, files, onFiles, disabled }: FilesCardProps) {
         </TabsList>
         <TabsContent value="team" forceMount className="data-[state=inactive]:hidden">
           <FilesField
-            title={t("projects.phaseForm.filesTab")}
+            uploadLabel={t("projects.files.addTeamFiles")}
             hint={t("projects.files.documentHint")}
             accepts="documents"
             existing={phase?.teamFiles ?? []}
@@ -48,7 +48,7 @@ export function FilesCard({ phase, files, onFiles, disabled }: FilesCardProps) {
         </TabsContent>
         <TabsContent value="gallery" forceMount className="data-[state=inactive]:hidden">
           <FilesField
-            title={t("projects.phaseForm.gallery")}
+            uploadLabel={t("projects.files.addGalleryImages")}
             hint={t("projects.files.imageHint")}
             accepts="images"
             existing={phase?.gallery ?? []}

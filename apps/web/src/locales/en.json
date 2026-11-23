@@ -498,8 +498,6 @@
       "imageType": "Use a JPG, PNG or WebP image.",
       "imageTooBig": "Images can be up to 3 MB.",
       "count": "{{count}} of {{max}}",
-      "add": "Add files",
-      "addTo": "Add files to {{list}}",
       "notSaved": "Not saved yet",
       "removeNamed": "Remove {{name}}",
       "documentHint": "PDF, TXT, MD, DOC, DOCX, XLS or XLSX, up to 8 MB each.",
@@ -508,7 +506,13 @@
       "tooMany": "A list holds up to {{max}} files.",
       "download": "Download {{name}}",
       "sizeKb": "{{size}} KB",
-      "sizeMb": "{{size}} MB"
+      "sizeMb": "{{size}} MB",
+      "addImages": "Add images",
+      "addFiles": "Add files",
+      "addTeamFiles": "Add team files",
+      "addClientFiles": "Add files for the client",
+      "addGalleryImages": "Add images to the gallery",
+      "fileRemoved": "{{name}} was taken off. It goes when you save."
     },
     "details": {
       "title": "Project details",

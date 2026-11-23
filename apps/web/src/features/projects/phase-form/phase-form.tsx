@@ -179,9 +179,13 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
               />
             )}
           </FormField>
+          <div className="grid gap-1">
+            <h3 className="text-[13px]">{t("projects.phaseForm.clientFiles")}</h3>
+            <p className="text-xs text-ink-muted">{t("projects.phaseForm.clientFilesHint")}</p>
+          </div>
           <FilesField
-            title={t("projects.phaseForm.clientFiles")}
-            hint={t("projects.phaseForm.clientFilesHint")}
+            uploadLabel={t("projects.files.addClientFiles")}
+            hint={t("projects.files.documentHint")}
             accepts="documents"
             existing={phase?.clientFiles ?? []}
             changes={files.client}

@@ -3,6 +3,10 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./fixtures";
 import { agencyUrl, sessionFile } from "./support";
 
+/** A one-pixel PNG. */
+const PIXEL_PNG =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+
 type Strings = Record<string, Record<string, Record<string, string>>>;
 const strings = (lang: string): Strings =>
   JSON.parse(readFileSync(new URL(`../src/locales/${lang}.json`, import.meta.url), "utf8"));
@@ -79,6 +83,7 @@ for (const { lang, subdomain } of [
   const s = strings(lang);
   const form = s.projects!.phaseForm!;
   const status = s.projects!.assignment!;
+  const files = s.projects!.files!;
 
   test.describe(`The phase form in ${lang === "en" ? "English" : "Arabic"}`, () => {
     test.use({ storageState: sessionFile(subdomain) });
@@ -95,6 +100,43 @@ for (const { lang, subdomain } of [
         await expect(page.getByRole("heading", { level: 2, name: form.teamOnly })).toBeVisible();
         await expect(page.getByRole("tab", { name: new RegExp(form.filesTab!) })).toBeVisible();
         await expectNoViolations(page);
+
+        // Files and pictures show as preview cards, the upload tile last on the same grid.
+        await page.getByLabel(files.addClientFiles!).setInputFiles({
+          name: "brief.pdf",
+          mimeType: "application/pdf",
+          buffer: Buffer.from("%PDF-1.7 brief"),
+        });
+        const removePdf = page.getByRole("button", {
+          name: files.removeNamed!.replace("{{name}}", "brief.pdf"),
+        });
+        await expect(removePdf).toBeVisible();
+        const card = page.getByRole("listitem").filter({ has: removePdf });
+        const tile = page
+          .getByRole("listitem")
+          .filter({ has: page.getByLabel(files.addClientFiles!) });
+        const [cardBox, tileBox] = [await card.boundingBox(), await tile.boundingBox()];
+        expect(Math.abs(cardBox!.y - tileBox!.y)).toBeLessThan(1);
+        expect(Math.abs(cardBox!.height - tileBox!.height)).toBeLessThan(1);
+        await removePdf.click();
+        await expect(
+          page.getByText(files.fileRemoved!.replace("{{name}}", "⁨brief.pdf⁩")),
+        ).toBeVisible();
+        await expect(removePdf).toHaveCount(0);
+
+        await page.getByRole("tab", { name: new RegExp(form.gallery!) }).click();
+        await page.getByLabel(files.addGalleryImages!).setInputFiles({
+          name: "moodboard.png",
+          mimeType: "image/png",
+          buffer: Buffer.from(PIXEL_PNG, "base64"),
+        });
+        const removePng = page.getByRole("button", {
+          name: files.removeNamed!.replace("{{name}}", "moodboard.png"),
+        });
+        await expect(removePng).toBeVisible();
+        await expectNoViolations(page);
+        await removePng.click();
+        await expect(removePng).toHaveCount(0);
 
         await page.getByLabel(form.title!, { exact: true }).fill(`Wireframes ${tag}`);
         await page.getByRole("combobox", { name: form.addPeople }).click();
