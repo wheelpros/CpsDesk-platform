@@ -526,7 +526,9 @@
       "documentType": "استخدم ملف PDF أو TXT أو MD أو DOC أو DOCX أو XLS أو XLSX.",
       "documentTooBig": "الحد الأقصى لحجم الملف 8 ميجابايت.",
       "tooMany": "تتسع القائمة لـ {{max}} ملفات كحد أقصى.",
-      "download": "تنزيل {{name}}"
+      "download": "تنزيل {{name}}",
+      "sizeKb": "{{size}} كيلوبايت",
+      "sizeMb": "{{size}} ميجابايت"
     },
     "details": {
       "title": "تفاصيل المشروع",
@@ -606,7 +608,7 @@
       "link": "إضافة رابط",
       "linkAddress": "عنوان الرابط",
       "addLink": "إضافة الرابط",
-      "counter": "{{count}} / {{max}}"
+      "counter": "{{count}} من {{max}}"
     },
     "phaseForm": {
       "newTitle": "مرحلة جديدة",
@@ -619,7 +621,7 @@
       "titleRequired": "اكتب عنوانًا للمرحلة.",
       "link": "الرابط",
       "linkHint": "عنوان ويب، مثل ملف التصميم.",
-      "linkInvalid": "أدخل عنوان ويب يبدأ بـ http:// أو https://",
+      "linkInvalid": "أدخل عنوان ويب يبدأ بـ http://‎ أو https://‎",
       "description": "الوصف",
       "teammates": "أعضاء الفريق",
       "teammatesHint": "يمكن إضافة أشخاص المشروع فقط: فريق العميل وأعضاء المشروع ومديره.",

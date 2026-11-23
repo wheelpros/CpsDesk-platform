@@ -18,6 +18,7 @@ import { useTranslation } from "react-i18next";
 import { ApiRequestError } from "@/shared/lib/api";
 import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
+import { formatList } from "@/shared/lib/lists";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { DatePicker } from "@/shared/ui/date-picker";
@@ -48,7 +49,7 @@ interface PhaseFormProps {
 
 /** Add or edit a phase, as the original project-task-form.html: details left, media and timing right. */
 export function PhaseForm({ project, people, phase }: PhaseFormProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [idempotencyKey] = useState(() => crypto.randomUUID());
@@ -75,7 +76,9 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
     onSuccess: async ({ id, failedFiles }, values) => {
       if (failedFiles.length) {
         toast.error(
-          t("projects.phaseForm.filesFailed", { names: failedFiles.map(isolate).join(", ") }),
+          t("projects.phaseForm.filesFailed", {
+            names: formatList(failedFiles.map(isolate), i18n.language),
+          }),
         );
       } else {
         toast.success(t("projects.phaseForm.saved", { name: isolate(values.title) }));

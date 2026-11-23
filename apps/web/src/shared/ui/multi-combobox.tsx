@@ -78,7 +78,7 @@ export function MultiCombobox({
         <PopoverContent className="w-(--radix-popover-trigger-width) min-w-64 p-0">
           <Command>
             <CommandInput placeholder={searchPlaceholder} aria-label={searchPlaceholder} />
-            <CommandList aria-multiselectable>
+            <CommandList label={label} aria-multiselectable>
               <CommandEmpty>{emptyText}</CommandEmpty>
               <CommandGroup>
                 {options.map((option) => (

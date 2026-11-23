@@ -506,7 +506,9 @@
       "documentType": "Use a PDF, TXT, MD, DOC, DOCX, XLS or XLSX file.",
       "documentTooBig": "Files can be up to 8 MB.",
       "tooMany": "A list holds up to {{max}} files.",
-      "download": "Download {{name}}"
+      "download": "Download {{name}}",
+      "sizeKb": "{{size}} KB",
+      "sizeMb": "{{size}} MB"
     },
     "details": {
       "title": "Project details",

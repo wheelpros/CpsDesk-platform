@@ -96,7 +96,7 @@ export function Combobox({
             placeholder={searchPlaceholder}
             aria-label={searchPlaceholder}
           />
-          <CommandList>
+          <CommandList label={label}>
             <CommandEmpty>{emptyText}</CommandEmpty>
             <CommandGroup>
               {options.map((option) => (

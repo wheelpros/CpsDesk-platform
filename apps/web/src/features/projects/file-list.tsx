@@ -2,10 +2,12 @@ import type { StoredFile } from "@cpsdesk/contracts";
 import { Download, FileText } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-const sizeOf = (bytes: number) =>
+type T = ReturnType<typeof useTranslation>["t"];
+
+const sizeOf = (bytes: number, t: T) =>
   bytes < 1024 * 1024
-    ? `${Math.max(1, Math.round(bytes / 1024))} KB`
-    : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+    ? t("projects.files.sizeKb", { size: Math.max(1, Math.round(bytes / 1024)) })
+    : t("projects.files.sizeMb", { size: (bytes / 1024 / 1024).toFixed(1) });
 
 /** Documents to download. The API checks again who may open each one. */
 export function FileList({ files, empty }: { files: readonly StoredFile[]; empty: string }) {
@@ -23,9 +25,7 @@ export function FileList({ files, empty }: { files: readonly StoredFile[]; empty
           >
             <FileText className="size-4 shrink-0 text-ink-faint" aria-hidden />
             <bdi className="min-w-0 flex-1 truncate font-bold">{file.name}</bdi>
-            <span className="text-xs text-ink-muted tabular-nums" dir="ltr">
-              {sizeOf(file.sizeBytes)}
-            </span>
+            <span className="text-xs text-ink-muted tabular-nums">{sizeOf(file.sizeBytes, t)}</span>
             <Download className="size-4 shrink-0 text-ink-muted" aria-hidden />
           </a>
         </li>

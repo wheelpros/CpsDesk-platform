@@ -71,8 +71,15 @@ function AgencyGate() {
 }
 
 function AppToaster({ dir }: { dir: "ltr" | "rtl" }) {
+  const { t } = useTranslation();
   const dark = useIsDark();
-  return <Toaster theme={dark ? "dark" : "light"} dir={dir} />;
+  return (
+    <Toaster
+      theme={dark ? "dark" : "light"}
+      dir={dir}
+      containerAriaLabel={t("nav.notifications")}
+    />
+  );
 }
 
 function CenteredMessage({ children, role }: { children: React.ReactNode; role?: "alert" }) {
