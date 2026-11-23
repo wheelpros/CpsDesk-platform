@@ -19,6 +19,7 @@ import { SignUpRequestPage } from "@/features/clients/sign-up/sign-up-request-pa
 import { meQuery } from "@/features/auth/use-session";
 import { OverviewPage } from "@/features/overview/overview-page";
 import { ProfilePage } from "@/features/profile/profile-page";
+import { ProjectsPage } from "@/features/projects/list/projects-page";
 import { ComingSoonPage } from "./coming-soon-page";
 import { canOpen, firstPage, type MenuPath } from "./navigation";
 import { Shell } from "./shell";
@@ -87,7 +88,6 @@ const appRoute = createRoute({
 const COMING_SOON = [
   "/forms",
   "/content",
-  "/projects",
   "/inquiries",
   "/files",
   "/appointments",
@@ -116,6 +116,25 @@ const clientProfileRoute = createRoute({
   component: ClientProfilePage,
 });
 
+/* Projects: staff and clients share these addresses; each page draws the viewer's own. */
+const newProjectRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/projects/new",
+  component: ComingSoonPage,
+});
+
+const editProjectRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/projects/$id/edit",
+  component: ComingSoonPage,
+});
+
+const projectRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/projects/$id",
+  component: ComingSoonPage,
+});
+
 const acceptInvitationRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/accept-invitation",
@@ -134,6 +153,10 @@ const routeTree = rootRoute.addChildren([
     signUpRequestRoute,
     clientProfileRoute,
     page("/profile", ProfilePage),
+    page("/projects", ProjectsPage),
+    newProjectRoute,
+    editProjectRoute,
+    projectRoute,
     ...COMING_SOON.map((path) => page(path, ComingSoonPage)),
   ]),
 ]);

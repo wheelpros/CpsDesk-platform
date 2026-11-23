@@ -389,5 +389,60 @@
       "revokeFor": "Revoke the invite to {{email}}",
       "revoked": "Invite revoked."
     }
+  },
+  "projects": {
+    "subtitle": "Track timelines and progress.",
+    "new": "New project",
+    "tiles": {
+      "label": "Project figures",
+      "total": "Total projects",
+      "active": "Active",
+      "completed": "Completed",
+      "upcoming": "Upcoming"
+    },
+    "list": {
+      "title": "Projects"
+    },
+    "search": "Search projects or clients",
+    "filterClient": "Filter by client",
+    "allClients": "All clients",
+    "searchClients": "Search clients…",
+    "noClients": "No clients found.",
+    "clearClient": "Show every client",
+    "columns": {
+      "project": "Project",
+      "client": "Client",
+      "timeline": "Timeline",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "bucket": {
+      "active": "Active",
+      "completed": "Completed",
+      "upcoming": "Upcoming"
+    },
+    "status": {
+      "planning": "Planning Phase",
+      "active": "In Progress",
+      "review": "In Review",
+      "completed": "Completed"
+    },
+    "timelineTo": "to",
+    "view": "View",
+    "viewNamed": "View {{name}}",
+    "actionsFor": "More actions for {{name}}",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete this project?",
+    "deleteBody": "{{name}}, its phases and every file on them will be deleted for good. The client will no longer see it.",
+    "deleted": "{{name}} was deleted.",
+    "deleteFailed": "The project couldn't be deleted. Try again.",
+    "empty": {
+      "none": "No projects yet",
+      "noneHint": "Projects you create, or are added to, show here.",
+      "noMatch": "No projects match those filters",
+      "noMatchHint": "Try another search or client.",
+      "clear": "Clear filters"
+    }
   }
 }

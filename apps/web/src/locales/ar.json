@@ -409,5 +409,60 @@
       "revokeFor": "إلغاء الدعوة إلى {{email}}",
       "revoked": "أُلغيت الدعوة."
     }
+  },
+  "projects": {
+    "subtitle": "تابع المواعيد ونسبة الإنجاز.",
+    "new": "مشروع جديد",
+    "tiles": {
+      "label": "أرقام المشاريع",
+      "total": "إجمالي المشاريع",
+      "active": "نشطة",
+      "completed": "مكتملة",
+      "upcoming": "قادمة"
+    },
+    "list": {
+      "title": "المشاريع"
+    },
+    "search": "ابحث في المشاريع أو العملاء",
+    "filterClient": "التصفية حسب العميل",
+    "allClients": "كل العملاء",
+    "searchClients": "ابحث عن عميل…",
+    "noClients": "لا يوجد عملاء.",
+    "clearClient": "عرض كل العملاء",
+    "columns": {
+      "project": "المشروع",
+      "client": "العميل",
+      "timeline": "المدة",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "bucket": {
+      "active": "نشط",
+      "completed": "مكتمل",
+      "upcoming": "قادم"
+    },
+    "status": {
+      "planning": "مرحلة التخطيط",
+      "active": "قيد التنفيذ",
+      "review": "قيد المراجعة",
+      "completed": "مكتمل"
+    },
+    "timelineTo": "إلى",
+    "view": "عرض",
+    "viewNamed": "عرض {{name}}",
+    "actionsFor": "إجراءات أخرى لـ {{name}}",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "deleteTitle": "حذف هذا المشروع؟",
+    "deleteBody": "سيُحذف {{name}} ومراحله وكل ملفاتها نهائيًا، ولن يراه العميل بعد ذلك.",
+    "deleted": "تم حذف {{name}}.",
+    "deleteFailed": "تعذر حذف المشروع. حاول مرة أخرى.",
+    "empty": {
+      "none": "لا توجد مشاريع بعد",
+      "noneHint": "تظهر هنا المشاريع التي تنشئها أو تُضاف إليها.",
+      "noMatch": "لا توجد مشاريع تطابق هذه التصفية",
+      "noMatchHint": "جرّب بحثًا آخر أو عميلًا آخر.",
+      "clear": "مسح التصفية"
+    }
   }
 }

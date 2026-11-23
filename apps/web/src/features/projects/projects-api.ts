@@ -1,0 +1,122 @@
+import {
+  clientPhasePageSchema,
+  clientProjectPageSchema,
+  clientScheduleSchema,
+  createdPhaseSchema,
+  createdProjectSchema,
+  phaseSchema,
+  phaseTeamOptionsSchema,
+  projectFormOptionsSchema,
+  projectSchema,
+  staffPhasePageSchema,
+  staffProjectPageSchema,
+  type AssignmentStatus,
+  type ClientPhasePage,
+  type ClientProjectPage,
+  type ClientSchedule,
+  type CreatePhaseInput,
+  type CreateProjectInput,
+  type CreatedPhase,
+  type CreatedProject,
+  type Phase,
+  type PhaseTeamOptions,
+  type Project,
+  type ProjectFormOptions,
+  type StaffPhasePage,
+  type StaffProjectPage,
+  type UpdatePhaseInput,
+  type UpdateProjectInput,
+} from "@cpsdesk/contracts";
+import { z } from "zod";
+import { request, send } from "@/shared/lib/api";
+
+export interface ProjectListQuery {
+  page: number;
+  q: string;
+  client: string | null;
+}
+
+export interface PhaseListQuery {
+  page: number;
+  day: string | null;
+  month: string;
+}
+
+export type PhaseFileKind = "team" | "client" | "gallery";
+
+const nothing = z.null();
+
+function withParams(path: string, params: Record<string, string | number | null>) {
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== null && value !== "") search.set(key, String(value));
+  }
+  return `${path}?${search}`;
+}
+
+const formWith = (file: File) => {
+  const body = new FormData();
+  body.append("file", file);
+  return body;
+};
+
+const project = (id: string) => `/projects/${encodeURIComponent(id)}`;
+const phase = (projectId: string, phaseId: string) =>
+  `${project(projectId)}/phases/${encodeURIComponent(phaseId)}`;
+
+/** Projects and phases. Staff and clients call the same routes and get their own shape back. */
+export const projectsApi = {
+  staffPage: (query: ProjectListQuery): Promise<StaffProjectPage> =>
+    request(staffProjectPageSchema, withParams("/projects", { ...query, q: query.q.trim() })),
+  clientPage: (query: Omit<ProjectListQuery, "client">): Promise<ClientProjectPage> =>
+    request(clientProjectPageSchema, withParams("/projects", { ...query, q: query.q.trim() })),
+  formOptions: (): Promise<ProjectFormOptions> =>
+    request(projectFormOptionsSchema, "/projects/form-options"),
+  get: (id: string): Promise<Project> => request(projectSchema, project(id)),
+  create: (input: CreateProjectInput): Promise<CreatedProject> =>
+    request(createdProjectSchema, "/projects", send("POST", input)),
+  update: (id: string, input: UpdateProjectInput): Promise<Project> =>
+    request(projectSchema, project(id), send("PATCH", input)),
+  delete: (id: string) => request(nothing, project(id), send("DELETE", { confirm: "DELETE" })),
+  setImage: (id: string, file: File): Promise<Project> =>
+    request(projectSchema, `${project(id)}/image`, { method: "PUT", body: formWith(file) }),
+  removeImage: (id: string): Promise<Project> =>
+    request(projectSchema, `${project(id)}/image`, send("DELETE")),
+
+  staffPhases: (projectId: string, query: PhaseListQuery): Promise<StaffPhasePage> =>
+    request(staffPhasePageSchema, withParams(`${project(projectId)}/phases`, { ...query })),
+  clientPhases: (projectId: string, query: PhaseListQuery): Promise<ClientPhasePage> =>
+    request(clientPhasePageSchema, withParams(`${project(projectId)}/phases`, { ...query })),
+  phase: (projectId: string, phaseId: string): Promise<Phase> =>
+    request(phaseSchema, phase(projectId, phaseId)),
+  teamOptions: (projectId: string): Promise<PhaseTeamOptions> =>
+    request(phaseTeamOptionsSchema, `${project(projectId)}/phases/team-options`),
+  createPhase: (projectId: string, input: CreatePhaseInput): Promise<CreatedPhase> =>
+    request(createdPhaseSchema, `${project(projectId)}/phases`, send("POST", input)),
+  updatePhase: (projectId: string, phaseId: string, input: UpdatePhaseInput): Promise<Phase> =>
+    request(phaseSchema, phase(projectId, phaseId), send("PATCH", input)),
+  deletePhase: (projectId: string, phaseId: string) =>
+    request(nothing, phase(projectId, phaseId), send("DELETE", { confirm: "DELETE" })),
+  setMyStatus: (projectId: string, phaseId: string, status: AssignmentStatus): Promise<Phase> =>
+    request(phaseSchema, `${phase(projectId, phaseId)}/my-status`, send("PUT", { status })),
+  addFile: (projectId: string, phaseId: string, kind: PhaseFileKind, file: File): Promise<Phase> =>
+    request(phaseSchema, `${phase(projectId, phaseId)}/files?kind=${kind}`, {
+      method: "POST",
+      body: formWith(file),
+    }),
+  removeFile: (projectId: string, phaseId: string, fileId: string): Promise<Phase> =>
+    request(phaseSchema, `${phase(projectId, phaseId)}/files/${fileId}`, send("DELETE")),
+  setCover: (projectId: string, phaseId: string, file: File): Promise<Phase> =>
+    request(phaseSchema, `${phase(projectId, phaseId)}/cover`, {
+      method: "PUT",
+      body: formWith(file),
+    }),
+  removeCover: (projectId: string, phaseId: string): Promise<Phase> =>
+    request(phaseSchema, `${phase(projectId, phaseId)}/cover`, send("DELETE")),
+
+  clientSchedule: (clientId: string, month: string): Promise<ClientSchedule> =>
+    request(
+      clientScheduleSchema,
+      `/clients/${encodeURIComponent(clientId)}/schedule?month=${month}`,
+    ),
+};
