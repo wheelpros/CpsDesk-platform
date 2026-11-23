@@ -11,6 +11,10 @@ import type { AppConfig } from "../../src/config";
 import type { IdentityProvider } from "../../src/core/auth/google/google-identity";
 import { MailService } from "../../src/core/mail/mail.service";
 import type { Mailer, OutgoingMail } from "../../src/core/mail/mailer";
+import { S3ObjectStore } from "../../src/core/storage/s3-object-store";
+import type { ObjectStore } from "../../src/core/storage/object-store";
+import { MemoryObjectStore } from "./memory-object-store";
+import { S3_ACCESS_KEY, S3_SECRET_KEY, startSeaweedFs } from "./seaweedfs";
 
 /** Keeps every email the API sends, so a test can read the link inside. */
 class RecordingMailer implements Mailer {
@@ -32,13 +36,20 @@ export interface TestApp {
   database: TestDatabase;
   config: AppConfig;
   mail: RecordingMailer;
+  /** Where uploads went: SeaweedFS with { s3: true }, otherwise memory. */
+  store: ObjectStore;
   /** Resolves once every email the API handed off has been sent. */
   mailSettled: () => Promise<void>;
   close: () => Promise<void>;
 }
 
 export async function startTestApp(
-  options: { redis?: boolean; rateLimitPerMinute?: number; google?: IdentityProvider } = {},
+  options: {
+    redis?: boolean;
+    rateLimitPerMinute?: number;
+    google?: IdentityProvider;
+    s3?: boolean;
+  } = {},
 ): Promise<TestApp> {
   const database = await startTestDatabase();
   const owner = createDb(database.ownerUrl, 1);
@@ -48,6 +59,8 @@ export async function startTestApp(
   const redis: StartedRedisContainer | undefined = options.redis
     ? await new RedisContainer("redis:8-alpine").start()
     : undefined;
+
+  const s3 = options.s3 ? await startSeaweedFs() : undefined;
 
   const config: AppConfig = {
     NODE_ENV: "test",
@@ -64,6 +77,11 @@ export async function startTestApp(
     SMTP_PORT: 1025,
     SMTP_SECURE: false,
     MAIL_FROM: "no-reply@cpsdesk.test",
+    S3_ENDPOINT: s3?.endpoint,
+    S3_REGION: "us-east-1",
+    S3_ACCESS_KEY,
+    S3_SECRET_KEY,
+    S3_BUCKET: "cpsdesk-test",
     ...(options.google && {
       GOOGLE_CLIENT_ID: "test-client",
       GOOGLE_CLIENT_SECRET: "test-secret",
@@ -71,17 +89,24 @@ export async function startTestApp(
     }),
   };
   const mail = new RecordingMailer();
-  const app = await createApp(config, { identityProvider: options.google, mailer: mail });
+  const store: ObjectStore = s3 ? new S3ObjectStore(config) : new MemoryObjectStore();
+  const app = await createApp(config, {
+    identityProvider: options.google,
+    mailer: mail,
+    objectStore: store,
+  });
 
   return {
     app,
     database,
     config,
     mail,
+    store,
     mailSettled: () => app.get(MailService).settled(),
     close: async () => {
       await app.close();
       await redis?.stop();
+      await s3?.container.stop();
       await database.stop();
     },
   };

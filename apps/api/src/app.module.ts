@@ -11,6 +11,8 @@ import { DatabaseModule } from "./core/database/database.module";
 import { loggingModule } from "./core/logging/logging.module";
 import { MailModule } from "./core/mail/mail.module";
 import type { Mailer } from "./core/mail/mailer";
+import type { ObjectStore } from "./core/storage/object-store";
+import { StorageModule } from "./core/storage/storage.module";
 import { ApiErrorFilter } from "./core/http/error.filter";
 import { TenantGuard } from "./core/tenancy/tenant.guard";
 import { AgencyModule } from "./modules/agency/agency.module";
@@ -26,6 +28,7 @@ import { HealthController } from "./modules/health/health.controller";
 export interface AppOptions {
   identityProvider?: IdentityProvider;
   mailer?: Mailer;
+  objectStore?: ObjectStore;
 }
 
 @Module({})
@@ -38,6 +41,7 @@ export class AppModule {
         loggingModule(config),
         DatabaseModule,
         MailModule.register(options.mailer),
+        StorageModule.register(options.objectStore),
         AuthModule.register(options.identityProvider),
         PermissionsModule,
         AgencyModule,
