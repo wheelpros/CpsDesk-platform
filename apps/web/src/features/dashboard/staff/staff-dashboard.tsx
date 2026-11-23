@@ -1,11 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useCan } from "@/features/auth/use-session";
 import { Badge } from "@/shared/ui/badge";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { myWorkQuery, teamWorkQuery } from "../dashboard-queries";
+import { HEADER_ROW, HEADER_TABS } from "../header-tabs";
 import { TeamWorkView } from "../team/team-work-view";
 import { MyWorkView } from "./my-work-view";
 
@@ -20,36 +21,40 @@ export function StaffDashboard() {
   const seesTeam = useCan()("team.overview");
   const [view, setView] = useState<View>(seesTeam ? "team" : "mine");
   const shown = seesTeam ? view : "mine";
-  const header = (
+  const header = (tabs?: ReactNode) => (
     <PageHeader
       title={t("nav.dashboard")}
       description={t(shown === "team" ? "dashboard.subtitle.team" : "dashboard.subtitle.mine")}
+      actionsClassName={HEADER_ROW}
+      actions={tabs}
     />
   );
   if (!seesTeam) {
     return (
       <section>
-        {header}
+        {header()}
         <MyWorkView />
       </section>
     );
   }
+  // The tabs sit at the header's end, beside the title; on a phone they wrap under it, full width.
   return (
-    <section>
-      {header}
-      <Tabs value={view} onValueChange={(next) => setView(next as View)}>
-        <TabsList aria-label={t("dashboard.tabs.label")} className="mb-5.5">
-          <ViewTab value="mine" />
-          <ViewTab value="team" />
-        </TabsList>
+    <Tabs value={view} onValueChange={(next) => setView(next as View)} asChild>
+      <section>
+        {header(
+          <TabsList aria-label={t("dashboard.tabs.label")} className={HEADER_TABS}>
+            <ViewTab value="mine" />
+            <ViewTab value="team" />
+          </TabsList>,
+        )}
         <TabsContent value="mine">
           <MyWorkView />
         </TabsContent>
         <TabsContent value="team">
           <TeamWorkView />
         </TabsContent>
-      </Tabs>
-    </section>
+      </section>
+    </Tabs>
   );
 }
 

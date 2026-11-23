@@ -9,11 +9,20 @@ interface PageHeaderProps {
   /** A back button to the page this one sits under, with its label for screen readers. */
   back?: Pick<LinkProps, "to" | "params"> & { label: string };
   actions?: ReactNode;
+  /** Such as taking the whole row on a phone. */
+  actionsClassName?: string;
   className?: string;
 }
 
 /** A page's title row, as the original portal draws it: title and subtitle, actions at the end. */
-export function PageHeader({ title, description, back, actions, className }: PageHeaderProps) {
+export function PageHeader({
+  title,
+  description,
+  back,
+  actions,
+  actionsClassName,
+  className,
+}: PageHeaderProps) {
   return (
     <header className={cn("mb-6 flex flex-wrap items-start justify-between gap-5", className)}>
       <div className="flex min-w-0 items-start gap-3.5">
@@ -33,7 +42,7 @@ export function PageHeader({ title, description, back, actions, className }: Pag
           {description && <p className="mt-1.5 text-ink-muted">{description}</p>}
         </div>
       </div>
-      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+      {actions && <div className={cn("flex flex-wrap gap-2", actionsClassName)}>{actions}</div>}
     </header>
   );
 }

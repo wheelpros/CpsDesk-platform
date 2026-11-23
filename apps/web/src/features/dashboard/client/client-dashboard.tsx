@@ -6,6 +6,7 @@ import { LoadFailure } from "@/features/projects/load-failure";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { clientCalendarQuery } from "../dashboard-queries";
+import { HEADER_ROW, HEADER_TABS } from "../header-tabs";
 import { CalendarPanel } from "./calendar-panel";
 import { CALENDAR_VIEWS, rangeOf, type CalendarView } from "./calendar-range";
 import { DailySchedule } from "./daily-schedule";
@@ -29,8 +30,9 @@ export function ClientDashboard() {
         <PageHeader
           title={t("nav.dashboard")}
           description={t("dashboard.subtitle.client")}
+          actionsClassName={HEADER_ROW}
           actions={
-            <TabsList aria-label={t("dashboard.calendar.views")}>
+            <TabsList aria-label={t("dashboard.calendar.views")} className={HEADER_TABS}>
               {CALENDAR_VIEWS.map((option) => (
                 <TabsTrigger key={option} value={option}>
                   {t(`dashboard.calendar.${option}`)}
