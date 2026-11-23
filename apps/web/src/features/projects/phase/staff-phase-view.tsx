@@ -1,12 +1,12 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import type { StaffPhase } from "@cpsdesk/contracts";
-import { ChevronLeft, ChevronRight, ExternalLink, Pencil, Trash2 } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import Markdown from "react-markdown";
+import { useIsPhone } from "@/shared/hooks/use-is-phone";
+import { cn } from "@/shared/lib/cn";
 import { useFormatDate } from "@/shared/lib/dates";
-import { Badge } from "@/shared/ui/badge";
-import { Button, buttonVariants } from "@/shared/ui/button";
 import { Card, CardHeader, CardTitle } from "@/shared/ui/card";
 import { PageHeader } from "@/shared/ui/page-header";
 import { DeletePhaseDialog } from "../delete-phase-dialog";
@@ -14,21 +14,25 @@ import { FileList } from "../file-list";
 import { Lightbox, PictureButton, PictureGrid } from "../lightbox";
 import { DoneBadge, VisibilityBadge } from "../project-labels";
 import { AssignedTable } from "./assigned-table";
+import { EditPhaseLink, PhaseMenu, PhaseStepper, PhoneActionBar } from "./phase-nav";
 
-/** A phase for staff, as the original project-task-details.html. */
+/**
+ * A phase for staff, as the original project-task-details.html. Two columns on
+ * wide screens; on a phone one column in reading order (what it is, the
+ * facts, who does what, then what's attached), with moving between phases
+ * and editing in a bar at the bottom.
+ */
 export function StaffPhaseView({ phase }: { phase: StaffPhase }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const formatDate = useFormatDate();
+  const isPhone = useIsPhone();
   const [deleting, setDeleting] = useState(false);
   const [coverOpen, setCoverOpen] = useState(false);
-  const toPhase = (phaseId: string | null) =>
-    phaseId
-      ? { to: "/projects/$id/phases/$phaseId" as const, params: { id: phase.projectId, phaseId } }
-      : null;
+  const attached = phase.clientFiles.length + phase.teamFiles.length + phase.gallery.length;
+  const menu = <PhaseMenu phase={phase} onDelete={() => setDeleting(true)} withEdit={isPhone} />;
 
   return (
-    <section>
+    <section className={cn(isPhone && "pb-24")}>
       <PageHeader
         title={phase.title}
         description={<bdi>{phase.clientName}</bdi>}
@@ -37,53 +41,23 @@ export function StaffPhaseView({ phase }: { phase: StaffPhase }) {
           params: { id: phase.projectId },
           label: t("projects.backToProject"),
         }}
+        className={cn(isPhone && "mb-4 flex-nowrap")}
         actions={
-          <>
-            <nav
-              aria-label={t("projects.phasePage.position")}
-              className="flex items-center gap-1.5"
-            >
-              <StepLink
-                target={toPhase(phase.position.previousId)}
-                label={t("projects.phasePage.previous")}
-              >
-                <ChevronLeft className="rtl:rotate-180" aria-hidden />
-              </StepLink>
-              <span className="px-1 text-[13px] text-ink-muted tabular-nums">
-                {t("projects.phasePage.of", {
-                  index: phase.position.index,
-                  total: phase.position.total,
-                })}
-              </span>
-              <StepLink
-                target={toPhase(phase.position.nextId)}
-                label={t("projects.phasePage.next")}
-              >
-                <ChevronRight className="rtl:rotate-180" aria-hidden />
-              </StepLink>
-            </nav>
-            {phase.can.edit && (
-              <Link
-                to="/projects/$id/phases/$phaseId/edit"
-                params={{ id: phase.projectId, phaseId: phase.id }}
-                className={buttonVariants()}
-              >
-                <Pencil aria-hidden />
-                {t("projects.phasePage.edit")}
-              </Link>
-            )}
-            {phase.can.delete && (
-              <Button variant="secondary" onClick={() => setDeleting(true)}>
-                <Trash2 aria-hidden />
-                {t("projects.delete")}
-              </Button>
-            )}
-          </>
+          isPhone ? (
+            menu
+          ) : (
+            <>
+              <PhaseStepper phase={phase} />
+              {phase.can.edit && <EditPhaseLink phase={phase} />}
+              {menu}
+            </>
+          )
         }
       />
-      <div className="grid gap-5.5 wide:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="grid content-start gap-5.5">
-          <Card aria-labelledby="phase-overview">
+      {/* On a phone the two columns dissolve and `order` sets the reading order. */}
+      <div className="flex flex-col gap-4 wide:grid wide:grid-cols-[minmax(0,1fr)_20rem] wide:gap-5.5">
+        <div className="contents wide:grid wide:content-start wide:gap-5.5">
+          <Card aria-label={t("projects.phasePage.overview")} className="order-1">
             {phase.cover && (
               <PictureButton
                 picture={phase.cover}
@@ -96,9 +70,6 @@ export function StaffPhaseView({ phase }: { phase: StaffPhase }) {
                 <VisibilityBadge visibility={phase.visibility} />
                 <DoneBadge done={phase.isComplete} />
               </div>
-              <h2 id="phase-overview" className="text-xl font-extrabold">
-                <bdi>{phase.title}</bdi>
-              </h2>
               {phase.description ? (
                 <div
                   className="rich-text text-[14px] leading-relaxed"
@@ -110,90 +81,64 @@ export function StaffPhaseView({ phase }: { phase: StaffPhase }) {
               )}
             </div>
           </Card>
-          <Panel id="phase-client-files" title={t("projects.phaseForm.clientFiles")}>
-            <FileList files={phase.clientFiles} empty={t("projects.phasePage.noFiles")} />
-          </Panel>
-          <Panel id="phase-team-files" title={t("projects.phaseForm.teamFiles")}>
-            <FileList files={phase.teamFiles} empty={t("projects.phasePage.noFiles")} />
-          </Panel>
-          <Panel id="phase-gallery" title={t("projects.phaseForm.gallery")}>
-            {phase.gallery.length ? (
-              <PictureGrid pictures={phase.gallery} label={t("projects.phaseForm.gallery")} />
-            ) : (
-              <p className="text-[13px] text-ink-muted">{t("projects.phasePage.noPictures")}</p>
-            )}
-          </Panel>
-          <Card aria-labelledby="phase-assigned">
-            <CardHeader>
+          <Card aria-labelledby="phase-assigned" className="order-3">
+            <CardHeader className="py-4">
               <CardTitle id="phase-assigned">{t("projects.phaseForm.assigned")}</CardTitle>
             </CardHeader>
             <AssignedTable phase={phase} />
           </Card>
+          {attached === 0 ? (
+            <p className="order-4 rounded-panel bg-surface px-4 py-4 text-[13px] text-ink-muted shadow-card tablet:px-6 dark:border dark:border-line dark:shadow-none">
+              {t("projects.phasePage.nothingAttached")}
+            </p>
+          ) : (
+            <>
+              {phase.clientFiles.length > 0 && (
+                <Panel
+                  id="phase-client-files"
+                  title={t("projects.phaseForm.clientFiles")}
+                  className="order-4"
+                >
+                  <FileList files={phase.clientFiles} empty="" />
+                </Panel>
+              )}
+              {phase.teamFiles.length > 0 && (
+                <Panel
+                  id="phase-team-files"
+                  title={t("projects.phaseForm.teamFiles")}
+                  className="order-4"
+                >
+                  <FileList files={phase.teamFiles} empty="" />
+                </Panel>
+              )}
+              {phase.gallery.length > 0 && (
+                <Panel
+                  id="phase-gallery"
+                  title={t("projects.phaseForm.gallery")}
+                  className="order-4"
+                >
+                  <PictureGrid pictures={phase.gallery} label={t("projects.phaseForm.gallery")} />
+                </Panel>
+              )}
+            </>
+          )}
         </div>
-        <div className="grid content-start gap-5.5">
-          <Panel id="phase-facts" title={t("projects.phasePage.facts")}>
-            <dl className="grid gap-3 text-[13px]">
-              <Fact label={t("projects.phaseForm.date")}>
-                {phase.date
-                  ? `${formatDate(phase.date)}${phase.time ? ` · ${phase.time}` : ""}`
-                  : t("projects.phases.noDate")}
-              </Fact>
-              <Fact label={t("projects.phasePage.visibility")}>
-                {t(`projects.visibility.${phase.visibility}`)}
-              </Fact>
-              <Fact label={t("projects.phaseForm.priority")}>
-                {t(`projects.priority.${phase.priority}`)}
-              </Fact>
-              <Fact label={t("projects.phaseForm.dueDate")}>
-                {phase.dueDate ? formatDate(phase.dueDate) : "—"}
-              </Fact>
-              <Fact label={t("projects.phaseForm.link")}>
-                {phase.link ? (
-                  <a
-                    href={phase.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-brand underline"
-                  >
-                    <span dir="ltr" className="break-all">
-                      {phase.link}
-                    </span>
-                    <ExternalLink className="size-3.5 shrink-0" aria-hidden />
-                  </a>
-                ) : (
-                  "—"
-                )}
-              </Fact>
-            </dl>
+        <div className="contents wide:grid wide:content-start wide:gap-5.5">
+          <Panel id="phase-facts" title={t("projects.phasePage.facts")} className="order-2">
+            <Facts phase={phase} />
           </Panel>
-          <Panel id="phase-teammates" title={t("projects.phaseForm.teammates")}>
-            {phase.teammates.length ? (
-              <ul className="flex flex-wrap gap-1.5">
-                {phase.teammates.map((person) => (
-                  <li key={person.id}>
-                    <Badge variant="neutral">
-                      <bdi>{person.name}</bdi>
-                    </Badge>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-[13px] text-ink-muted">{t("projects.phasePage.noTeam")}</p>
-            )}
-          </Panel>
-          <Panel id="phase-notes" title={t("projects.phaseForm.notes")}>
-            {phase.notes ? (
+          {phase.notes && (
+            <Panel id="phase-notes" title={t("projects.phaseForm.notes")} className="order-5">
               <div className="rich-text text-[13px]">
                 <Markdown allowedElements={MARKDOWN_ELEMENTS} unwrapDisallowed>
                   {phase.notes}
                 </Markdown>
               </div>
-            ) : (
-              <p className="text-[13px] text-ink-muted">{t("projects.phasePage.noNotes")}</p>
-            )}
-          </Panel>
+            </Panel>
+          )}
         </div>
       </div>
+      {isPhone && <PhoneActionBar phase={phase} />}
       {phase.cover && (
         <Lightbox picture={coverOpen ? phase.cover : null} onClose={() => setCoverOpen(false)} />
       )}
@@ -228,45 +173,60 @@ const MARKDOWN_ELEMENTS = [
   "hr",
 ];
 
-function StepLink({
-  target,
-  label,
-  children,
-}: {
-  target: { to: "/projects/$id/phases/$phaseId"; params: { id: string; phaseId: string } } | null;
-  label: string;
-  children: ReactNode;
-}) {
-  if (!target) {
-    return (
-      <span
-        aria-disabled
-        className={buttonVariants({
-          variant: "secondary",
-          size: "icon-sm",
-          className: "opacity-50",
-        })}
-        aria-label={label}
-      >
-        {children}
-      </span>
-    );
-  }
+/** Date, visibility, priority and due date two by two; the link gets a row of its own. */
+function Facts({ phase }: { phase: StaffPhase }) {
+  const { t } = useTranslation();
+  const formatDate = useFormatDate();
   return (
-    <Link
-      {...target}
-      aria-label={label}
-      title={label}
-      className={buttonVariants({ variant: "secondary", size: "icon-sm" })}
-    >
-      {children}
-    </Link>
+    <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-[13px]">
+      <Fact label={t("projects.phaseForm.date")}>
+        {phase.date
+          ? `${formatDate(phase.date)}${phase.time ? ` · ${phase.time}` : ""}`
+          : t("projects.phases.noDate")}
+      </Fact>
+      <Fact label={t("projects.phasePage.visibility")}>
+        {t(`projects.visibility.${phase.visibility}`)}
+      </Fact>
+      <Fact label={t("projects.phaseForm.priority")}>
+        {t(`projects.priority.${phase.priority}`)}
+      </Fact>
+      <Fact label={t("projects.phaseForm.dueDate")}>
+        {phase.dueDate ? formatDate(phase.dueDate) : "—"}
+      </Fact>
+      <Fact label={t("projects.phaseForm.link")} wide>
+        {phase.link ? (
+          <a
+            href={phase.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-brand underline"
+          >
+            <span dir="ltr" className="break-all">
+              {phase.link}
+            </span>
+            <ExternalLink className="size-3.5 shrink-0" aria-hidden />
+          </a>
+        ) : (
+          "—"
+        )}
+      </Fact>
+    </dl>
   );
 }
 
-function Panel({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Panel({
+  id,
+  title,
+  className,
+  children,
+}: {
+  id: string;
+  title: string;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <Card aria-labelledby={id}>
+    <Card aria-labelledby={id} className={className}>
       <CardHeader className="py-4">
         <CardTitle id={id}>{title}</CardTitle>
       </CardHeader>
@@ -275,9 +235,9 @@ function Panel({ id, title, children }: { id: string; title: string; children: R
   );
 }
 
-function Fact({ label, children }: { label: string; children: ReactNode }) {
+function Fact({ label, wide, children }: { label: string; wide?: boolean; children: ReactNode }) {
   return (
-    <div className="grid gap-0.5">
+    <div className={cn("grid content-start gap-0.5", wide && "col-span-2")}>
       <dt className="text-xs text-ink-muted">{label}</dt>
       <dd className="font-bold">{children}</dd>
     </div>

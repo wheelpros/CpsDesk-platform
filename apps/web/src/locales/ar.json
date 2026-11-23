@@ -680,13 +680,13 @@
       "edit": "تعديل المرحلة",
       "noDescription": "لا يوجد وصف بعد.",
       "noFiles": "لا توجد ملفات بعد.",
-      "noPictures": "لا توجد صور بعد.",
       "noTeam": "لم يُكلَّف أحد بعد.",
-      "noNotes": "لا توجد ملاحظات بعد.",
       "facts": "نظرة سريعة",
       "visibility": "الظهور",
       "person": "الشخص",
-      "inactive": "لم يعد نشطًا"
+      "inactive": "لم يعد نشطًا",
+      "overview": "نظرة عامة على المرحلة",
+      "nothingAttached": "لا توجد ملفات أو صور بعد."
     },
     "schedule": {
       "appointments": "المواعيد",

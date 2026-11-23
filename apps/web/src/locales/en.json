@@ -652,13 +652,13 @@
       "edit": "Edit phase",
       "noDescription": "No description yet.",
       "noFiles": "No files yet.",
-      "noPictures": "No pictures yet.",
       "noTeam": "No one is assigned yet.",
-      "noNotes": "No notes yet.",
       "facts": "At a glance",
       "visibility": "Visibility",
       "person": "Person",
-      "inactive": "No longer active"
+      "inactive": "No longer active",
+      "overview": "Phase overview",
+      "nothingAttached": "No files or pictures yet."
     },
     "schedule": {
       "appointments": "Appointments",

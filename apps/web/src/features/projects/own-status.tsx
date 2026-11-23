@@ -20,10 +20,12 @@ interface OwnStatusSelectProps {
   projectId: string;
   phaseId: string;
   status: AssignmentStatus;
+  /** Full width on a phone card; a fixed width in a table row. */
+  wide?: boolean;
 }
 
 /** The viewer's own progress. Saves the moment it changes. */
-export function OwnStatusSelect({ projectId, phaseId, status }: OwnStatusSelectProps) {
+export function OwnStatusSelect({ projectId, phaseId, status, wide }: OwnStatusSelectProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const save = useMutation({
@@ -40,7 +42,10 @@ export function OwnStatusSelect({ projectId, phaseId, status }: OwnStatusSelectP
       onValueChange={(next) => save.mutate(next as AssignmentStatus)}
       disabled={save.isPending}
     >
-      <SelectTrigger className="h-8 w-36 text-[13px]" aria-label={t("projects.assignment.mine")}>
+      <SelectTrigger
+        className={wide ? "h-11 w-full text-[13px]" : "h-8 w-36 text-[13px]"}
+        aria-label={t("projects.assignment.mine")}
+      >
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
