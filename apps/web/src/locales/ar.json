@@ -576,8 +576,6 @@
       "total": "إجمالي المراحل",
       "completed": "مكتملة",
       "inProgress": "قيد التنفيذ",
-      "editNamed": "تعديل {{name}}",
-      "deleteNamed": "حذف {{name}}",
       "delete": "حذف المرحلة",
       "deleteTitle": "حذف هذه المرحلة؟",
       "deleteBody": "ستُحذف {{name}} وفريقها وملفاتها نهائيًا.",

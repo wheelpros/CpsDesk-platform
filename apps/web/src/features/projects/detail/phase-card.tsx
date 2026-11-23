@@ -1,10 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import type { StaffPhaseCard } from "@cpsdesk/contracts";
-import { ImageIcon, Pencil, Trash2 } from "lucide-react";
+import { EllipsisVertical, ImageIcon, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormatDate } from "@/shared/lib/dates";
-import { Button, buttonVariants } from "@/shared/ui/button";
+import { Button } from "@/shared/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/shared/ui/dropdown-menu";
 import { DeletePhaseDialog } from "../delete-phase-dialog";
 import { DoneBadge, VisibilityTag } from "../project-labels";
 
@@ -14,7 +20,7 @@ interface PhaseCardProps {
   clientName: string;
 }
 
-/** A phase in the grid. The whole card opens it; Edit and Delete sit above that link. */
+/** A phase in the grid. The whole card opens it; the actions menu sits above that link. */
 export function PhaseCard({ phase, projectId, clientName }: PhaseCardProps) {
   const { t } = useTranslation();
   const formatDate = useFormatDate();
@@ -30,6 +36,11 @@ export function PhaseCard({ phase, projectId, clientName }: PhaseCardProps) {
         <span className="absolute start-2.5 top-2.5">
           <DoneBadge done={phase.isComplete} />
         </span>
+        {phase.canEdit && (
+          <span className="absolute end-2.5 top-2.5 z-10">
+            <PhaseMenu phase={phase} projectId={projectId} onDelete={() => setDeleting(true)} />
+          </span>
+        )}
       </div>
       <div className="grid content-start gap-2 p-3.5">
         <span className="flex items-center justify-between gap-2 text-xs text-ink-muted">
@@ -50,28 +61,6 @@ export function PhaseCard({ phase, projectId, clientName }: PhaseCardProps) {
             ? `${formatDate(phase.date)}${phase.time ? ` · ${phase.time}` : ""}`
             : t("projects.phases.noDate")}
         </span>
-        {phase.canEdit && (
-          <span className="relative z-10 mt-1 flex gap-1.5">
-            <Link
-              to="/projects/$id/phases/$phaseId/edit"
-              params={{ id: projectId, phaseId: phase.id }}
-              className={buttonVariants({ variant: "soft", size: "sm" })}
-              aria-label={t("projects.phases.editNamed", { name: phase.title })}
-            >
-              <Pencil aria-hidden />
-              {t("projects.edit")}
-            </Link>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setDeleting(true)}
-              aria-label={t("projects.phases.deleteNamed", { name: phase.title })}
-            >
-              <Trash2 aria-hidden />
-              {t("projects.delete")}
-            </Button>
-          </span>
-        )}
       </div>
       <DeletePhaseDialog
         projectId={projectId}
@@ -80,5 +69,45 @@ export function PhaseCard({ phase, projectId, clientName }: PhaseCardProps) {
         onOpenChange={setDeleting}
       />
     </article>
+  );
+}
+
+interface PhaseMenuProps {
+  phase: StaffPhaseCard;
+  projectId: string;
+  onDelete: () => void;
+}
+
+/** Edit and Delete behind three dots on the cover, so the card stays quiet until needed. */
+function PhaseMenu({ phase, projectId, onDelete }: PhaseMenuProps) {
+  const { t } = useTranslation();
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          variant="secondary"
+          size="icon-sm"
+          className="size-9 border-transparent bg-surface shadow-card outline-none focus-visible:ring-3 focus-visible:ring-brand/40"
+          aria-label={t("projects.actionsFor", { name: phase.title })}
+        >
+          <EllipsisVertical aria-hidden />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-40">
+        <DropdownMenuItem asChild>
+          <Link
+            to="/projects/$id/phases/$phaseId/edit"
+            params={{ id: projectId, phaseId: phase.id }}
+          >
+            <Pencil aria-hidden />
+            {t("projects.phasePage.edit")}
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem variant="danger" onSelect={onDelete}>
+          <Trash2 aria-hidden />
+          {t("projects.phases.delete")}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

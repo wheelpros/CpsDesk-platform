@@ -548,8 +548,6 @@
       "total": "Total phases",
       "completed": "Completed",
       "inProgress": "In progress",
-      "editNamed": "Edit {{name}}",
-      "deleteNamed": "Delete {{name}}",
       "delete": "Delete phase",
       "deleteTitle": "Delete this phase?",
       "deleteBody": "{{name}}, its team and its files will be deleted for good.",
