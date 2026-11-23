@@ -533,6 +533,20 @@ describe("the dashboard across agencies", () => {
     expect(await titlesOn("acme")).not.toContain(project);
   });
 
+  it("lists only the host's phases and people in the team's work", async () => {
+    const { project } = await betaWork();
+    const team = async (subdomain: string, query = "") =>
+      (await call("GET", `/api/dashboard/team-work${query}`, host(subdomain))).json();
+    const projectsOf = (work: { items: { projectId: string }[] }) =>
+      work.items.map((i) => i.projectId);
+    expect(projectsOf(await team("beta"))).toContain(project);
+    const acme = await team("acme");
+    expect(projectsOf(acme)).not.toContain(project);
+    expect(acme.people.map((p: { name: string }) => p.name)).not.toContain("مدير بيتا");
+    const betaDirector = (await call("GET", "/api/auth/me", host("beta"))).json().id;
+    expect((await team("acme", `?person=${betaDirector}`)).items).toEqual([]);
+  });
+
   it("won't answer one agency's session on another agency's host", async () => {
     const res = await testApp.app.inject({
       method: "GET",
