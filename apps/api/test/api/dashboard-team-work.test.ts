@@ -96,6 +96,12 @@ describe("the team's work on the Director's dashboard", () => {
     expect(work.counts).toEqual({ todo: 0, in_progress: 0, done: 1, overdue: 0 });
   });
 
+  it("gives a trend for the person's phases that ends on their figures", async () => {
+    const work = (await teamWork(director, `?person=${amal.id}`)).json();
+    expect(work.trend.open.at(-1)).toBe(0);
+    expect(work.doneThisWeek).toBe(1);
+  });
+
   it("ignores a malformed person filter", async () => {
     const res = await teamWork(director, "?person=nope");
     expect(res.statusCode).toBe(200);

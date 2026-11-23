@@ -3,7 +3,6 @@ import type { TeamWork, TeamWorkQuery } from "@cpsdesk/contracts";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { notFound } from "../../../core/http/not-found";
 import { DashboardViewerService } from "../dashboard-viewer";
-import { serverToday } from "../work-order";
 import { presentTeamWork } from "./team-work-view";
 import { TeamWorkRepository } from "./team-work.repository";
 
@@ -26,6 +25,6 @@ export class TeamWorkService {
       throw notFound();
     }
     const snapshot = await this.work.snapshot(agencyId, viewer);
-    return presentTeamWork(snapshot, query.person, serverToday());
+    return presentTeamWork(snapshot, query.person, new Date());
   }
 }

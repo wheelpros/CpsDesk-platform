@@ -9,6 +9,28 @@ const statusCountsSchema = z.object({
 });
 export type StatusCounts = z.infer<typeof statusCountsSchema>;
 
+const weeklySchema = z.array(z.number().int().nonnegative());
+
+/**
+ * Eight weekly points, oldest first: the end of each of the last seven weeks
+ * (Monday to Sunday), then now. Done counts what was finished during each week.
+ */
+export const workTrendSchema = z.object({
+  /** Each point's day: the week's Sunday, and today for the last. */
+  weeks: z.array(z.iso.date()),
+  open: weeklySchema,
+  inProgress: weeklySchema,
+  done: weeklySchema,
+  overdue: weeklySchema,
+});
+export type WorkTrend = z.infer<typeof workTrendSchema>;
+
+const trendFields = {
+  trend: workTrendSchema,
+  doneThisWeek: z.number().int().nonnegative(),
+  doneLastWeek: z.number().int().nonnegative(),
+};
+
 /** A phase the signed-in person is on, with their own progress. */
 export const myWorkItemSchema = z.object({
   phaseId: z.uuid(),
@@ -29,6 +51,7 @@ export const myWorkSchema = z.object({
   overdue: z.number().int().nonnegative(),
   /** How many projects the person is on through these phases. */
   projects: z.number().int().nonnegative(),
+  ...trendFields,
 });
 export type MyWork = z.infer<typeof myWorkSchema>;
 
@@ -83,6 +106,7 @@ export const teamWorkSchema = z.object({
   projects: z.number().int().nonnegative(),
   unassigned: z.array(unassignedPhaseSchema),
   people: z.array(teamMemberSchema),
+  ...trendFields,
 });
 export type TeamWork = z.infer<typeof teamWorkSchema>;
 

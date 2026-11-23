@@ -18,6 +18,7 @@ import {
 import { DB } from "../../../core/database/database.module";
 import { phaseScope, projectScope } from "../../projects/project-scope";
 import type { StaffViewer } from "../../projects/project-viewer";
+import { assignmentHistory, type AssignmentEventRow } from "../trend/assignment-history.repository";
 
 export interface TeamPhaseRow {
   phaseId: string;
@@ -27,6 +28,7 @@ export interface TeamPhaseRow {
   title: string;
   dueDate: string | null;
   isComplete: boolean;
+  createdAt: Date;
 }
 
 export interface TeamAssignmentRow {
@@ -42,6 +44,7 @@ export interface TeamSnapshot {
   phases: TeamPhaseRow[];
   assignments: TeamAssignmentRow[];
   projects: number;
+  history: AssignmentEventRow[];
 }
 
 /**
@@ -66,6 +69,7 @@ export class TeamWorkRepository {
             string | null
           >`coalesce(${projectPhases.dueDate}, ${projectPhases.date})::text`,
           isComplete: projectPhases.isComplete,
+          createdAt: projectPhases.createdAt,
         })
         .from(projectPhases)
         .innerJoin(projects, eq(projects.id, projectPhases.projectId))
@@ -92,7 +96,8 @@ export class TeamWorkRepository {
         .select({ n: count() })
         .from(projects)
         .where(projectScope(viewer));
-      return { phases, assignments, projects: projectCount!.n };
+      const history = await assignmentHistory(tx, visible);
+      return { phases, assignments, projects: projectCount!.n, history };
     });
   }
 }

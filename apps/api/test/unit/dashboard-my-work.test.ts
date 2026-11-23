@@ -20,6 +20,7 @@ const row = (
   }) satisfies MyPhaseRow;
 
 const TODAY = "2026-11-23";
+const NOW = new Date(`${TODAY}T12:00:00Z`);
 
 describe("my work", () => {
   it("orders New, In progress, Done, then the soonest due with undated last", () => {
@@ -31,7 +32,8 @@ describe("my work", () => {
         row("Started", "in_progress", "2026-12-01"),
         row("Sooner", "todo", "2026-11-25"),
       ],
-      TODAY,
+      [],
+      NOW,
     );
     expect(work.items.map((item) => item.title)).toEqual([
       "Sooner",
@@ -45,7 +47,8 @@ describe("my work", () => {
   it("counts by my status and the projects I'm on", () => {
     const work = presentMyWork(
       [row("a", "todo", null, "p1"), row("b", "done", null, "p1"), row("c", "todo", null, "p2")],
-      TODAY,
+      [],
+      NOW,
     );
     expect(work.counts).toEqual({ todo: 2, in_progress: 0, done: 1 });
     expect(work.projects).toBe(2);
@@ -59,7 +62,8 @@ describe("my work", () => {
         row("done late", "done", "2026-01-01"),
         row("undated", "todo", null),
       ],
-      TODAY,
+      [],
+      NOW,
     );
     expect(work.items.filter((item) => item.overdue).map((item) => item.title)).toEqual(["late"]);
     expect(work.overdue).toBe(1);

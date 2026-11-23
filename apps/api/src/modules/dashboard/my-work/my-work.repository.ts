@@ -14,6 +14,7 @@ import {
 import { DB } from "../../../core/database/database.module";
 import { phaseScope, projectScope } from "../../projects/project-scope";
 import type { StaffViewer } from "../../projects/project-viewer";
+import { assignmentHistory, type AssignmentEventRow } from "../trend/assignment-history.repository";
 
 export interface MyPhaseRow {
   phaseId: string;
@@ -30,9 +31,17 @@ export interface MyPhaseRow {
 export class MyWorkRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
-  async mine(agencyId: string, viewer: StaffViewer): Promise<MyPhaseRow[]> {
-    return withTenant(this.db, agencyId, (tx) =>
-      tx
+  async mine(
+    agencyId: string,
+    viewer: StaffViewer,
+  ): Promise<{ rows: MyPhaseRow[]; history: AssignmentEventRow[] }> {
+    const visible = and(
+      eq(phaseAssignments.userId, viewer.id),
+      projectScope(viewer),
+      phaseScope(viewer),
+    );
+    return withTenant(this.db, agencyId, async (tx) => {
+      const rows = await tx
         .select({
           phaseId: projectPhases.id,
           projectId: projects.id,
@@ -48,9 +57,8 @@ export class MyWorkRepository {
         .innerJoin(projectPhases, eq(projectPhases.id, phaseAssignments.phaseId))
         .innerJoin(projects, eq(projects.id, projectPhases.projectId))
         .innerJoin(clientAccounts, eq(clientAccounts.id, projects.clientAccountId))
-        .where(
-          and(eq(phaseAssignments.userId, viewer.id), projectScope(viewer), phaseScope(viewer)),
-        ),
-    );
+        .where(visible);
+      return { rows, history: await assignmentHistory(tx, visible) };
+    });
   }
 }

@@ -6,9 +6,11 @@ import type {
   UnassignedPhase,
 } from "@cpsdesk/contracts";
 import { photoUrlOf } from "../../photos/photo-url";
-import { byStatusThenDue, countByStatus, isOverdue } from "../work-order";
+import { buildTrend } from "../trend/build-trend";
+import { byStatusThenDue, countByStatus, isOverdue, serverToday } from "../work-order";
 import type { TeamAssignmentRow, TeamPhaseRow, TeamSnapshot } from "./team-work.repository";
 import { teamStatus } from "./team-status";
+import { teamTimelines } from "./team-trend";
 
 const toPerson = (row: TeamAssignmentRow): TeamPerson => ({
   userId: row.userId,
@@ -80,8 +82,9 @@ const unassignedOf = (phases: readonly TeamPhaseRow[], byPhase: Map<string, Team
 export function presentTeamWork(
   snapshot: TeamSnapshot,
   person: string | undefined,
-  today: string,
+  now: Date,
 ): TeamWork {
+  const today = serverToday(now);
   const byPhase = peopleByPhase(snapshot.assignments);
   const items = snapshot.phases
     .map((phase) => ({ phase, people: byPhase.get(phase.phaseId) ?? [] }))
@@ -97,5 +100,20 @@ export function presentTeamWork(
     projects: snapshot.projects,
     unassigned: unassignedOf(snapshot.phases, byPhase),
     people: everyoneOn(snapshot.assignments),
+    ...trendOf(snapshot, items, person, now),
   };
+}
+
+/** The listed phases' last eight weeks, each judged as the list judges it today. */
+function trendOf(
+  snapshot: TeamSnapshot,
+  items: readonly TeamWorkItem[],
+  person: string | undefined,
+  now: Date,
+) {
+  const timelines = teamTimelines(snapshot.phases, snapshot.history, person);
+  return buildTrend(
+    items.map((item) => ({ dueDate: item.dueDate, statusAt: timelines.get(item.phaseId)! })),
+    now,
+  );
 }

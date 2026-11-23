@@ -84,6 +84,16 @@ describe("my work on the staff dashboard", () => {
     expect(work.projects).toBe(1);
   });
 
+  it("ends its eight-week trend on today's figures", async () => {
+    const work = (await myWork(worker.cookie)).json();
+    expect(work.trend.weeks).toHaveLength(8);
+    expect(work.trend.open.at(-1)).toBe(4);
+    expect(work.trend.inProgress.at(-1)).toBe(1);
+    expect(work.trend.overdue.at(-1)).toBe(1);
+    expect(work.doneThisWeek).toBe(1);
+    expect(work.trend.done.at(-1)).toBe(1);
+  });
+
   it("shows drafts only to those who may see them", async () => {
     const titles = async () =>
       (await myWork(worker.cookie)).json().items.map((i: { title: string }) => i.title);
