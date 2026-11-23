@@ -634,7 +634,17 @@
       "open": "Open {{name}} larger"
     },
     "clientView": {
-      "files": "Files for you"
+      "files": "Files for you",
+      "subtitle": "Your projects and their progress.",
+      "search": "Search your projects",
+      "tiles": "Project timeline",
+      "progress": "Progress",
+      "percent": "{{value}}%",
+      "calendarHint": "Updates by date. Choose a day to see only its updates.",
+      "updates": "Updates",
+      "updatesHint": "What the team has shared with you so far.",
+      "noUpdates": "No updates yet. They'll show here as the work goes on.",
+      "openUpdate": "Update details"
     },
     "phasePage": {
       "position": "Phases of this project",

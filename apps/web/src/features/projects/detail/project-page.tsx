@@ -3,7 +3,7 @@ import { useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
-import { ComingSoonPage } from "@/app/coming-soon-page";
+import { ClientProjectView } from "../client/client-project-view";
 import { LoadFailure } from "../load-failure";
 import { projectQuery } from "../projects-queries";
 import { StaffProjectView } from "./staff-project-view";
@@ -15,7 +15,7 @@ export function ProjectPage() {
   const project = useQuery(projectQuery(id));
 
   if (project.data?.view === "staff") return <StaffProjectView project={project.data} />;
-  if (project.data?.view === "client") return <ComingSoonPage />;
+  if (project.data?.view === "client") return <ClientProjectView project={project.data} />;
   return (
     <section>
       <PageHeader
