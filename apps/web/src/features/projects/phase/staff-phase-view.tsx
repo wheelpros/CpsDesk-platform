@@ -102,22 +102,21 @@ export function StaffPhaseView({ phase }: { phase: StaffPhase }) {
                   <FileList files={phase.clientFiles} empty="" />
                 </Panel>
               )}
-              {phase.teamFiles.length > 0 && (
+              {(phase.teamFiles.length > 0 || phase.gallery.length > 0) && (
                 <Panel
                   id="phase-team-files"
-                  title={t("projects.phaseForm.teamFiles")}
+                  title={t("projects.phaseForm.filesAndGalleries")}
                   className="order-4"
                 >
-                  <FileList files={phase.teamFiles} empty="" />
-                </Panel>
-              )}
-              {phase.gallery.length > 0 && (
-                <Panel
-                  id="phase-gallery"
-                  title={t("projects.phaseForm.gallery")}
-                  className="order-4"
-                >
-                  <PictureGrid pictures={phase.gallery} label={t("projects.phaseForm.gallery")} />
+                  <div className="grid gap-4">
+                    {phase.teamFiles.length > 0 && <FileList files={phase.teamFiles} empty="" />}
+                    {phase.gallery.length > 0 && (
+                      <PictureGrid
+                        pictures={phase.gallery}
+                        label={t("projects.phaseForm.gallery")}
+                      />
+                    )}
+                  </div>
                 </Panel>
               )}
             </>

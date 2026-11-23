@@ -568,7 +568,7 @@
       "high": "High"
     },
     "assignment": {
-      "todo": "To do",
+      "todo": "New",
       "in_progress": "In progress",
       "done": "Done",
       "mine": "Your status",
@@ -608,7 +608,6 @@
       "dueDate": "Due date",
       "notes": "Notes",
       "notesHint": "For the team only. Markdown works: **bold**, - lists, ## headings.",
-      "teamFiles": "Team files",
       "gallery": "Gallery",
       "cover": "Cover image",
       "clientFiles": "Files for the client",
