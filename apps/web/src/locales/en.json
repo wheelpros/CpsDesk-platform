@@ -661,6 +661,14 @@
       "visibility": "Visibility",
       "person": "Person",
       "inactive": "No longer active"
+    },
+    "schedule": {
+      "appointments": "Appointments",
+      "appointmentsHint": "This client's phases by date. Dashed ones aren't visible to the client yet.",
+      "daily": "Daily Schedule",
+      "wholeMonth": "The whole month",
+      "nothing": "Nothing scheduled for this day.",
+      "allDay": "All day"
     }
   }
 }
