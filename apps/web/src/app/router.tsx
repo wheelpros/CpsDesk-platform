@@ -19,6 +19,7 @@ import { SignUpRequestPage } from "@/features/clients/sign-up/sign-up-request-pa
 import { meQuery } from "@/features/auth/use-session";
 import { OverviewPage } from "@/features/overview/overview-page";
 import { ProfilePage } from "@/features/profile/profile-page";
+import { EditProjectPage, NewProjectPage } from "@/features/projects/form/project-form-page";
 import { ProjectsPage } from "@/features/projects/list/projects-page";
 import { ComingSoonPage } from "./coming-soon-page";
 import { canOpen, firstPage, type MenuPath } from "./navigation";
@@ -120,13 +121,13 @@ const clientProfileRoute = createRoute({
 const newProjectRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "/projects/new",
-  component: ComingSoonPage,
+  component: NewProjectPage,
 });
 
 const editProjectRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "/projects/$id/edit",
-  component: ComingSoonPage,
+  component: EditProjectPage,
 });
 
 const projectRoute = createRoute({
