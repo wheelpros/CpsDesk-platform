@@ -490,6 +490,59 @@ describe("stored files across agencies", () => {
   });
 });
 
+describe("the dashboard across agencies", () => {
+  /** A beta phase the beta director is on, in a project of beta's first client. */
+  async function betaWork() {
+    const [betaClient] = await clientsOf("beta");
+    const betaDirector = (await call("GET", "/api/auth/me", host("beta"))).json().id as string;
+    const project = (
+      await call("POST", "/api/projects", host("beta"), {
+        clientId: betaClient!.id,
+        title: "Beta dashboard",
+        description: null,
+        startDate: "2026-01-01",
+        endDate: "2026-02-01",
+        status: "active",
+        progress: 0,
+        managerId: null,
+        memberIds: [betaDirector],
+      })
+    ).json().id as string;
+    await call("POST", `/api/projects/${project}/phases`, host("beta"), {
+      title: "Beta-only phase",
+      link: null,
+      description: "",
+      date: "2020-01-02",
+      time: null,
+      dueDate: null,
+      priority: "low",
+      notes: null,
+      publishNow: true,
+      teammates: [{ userId: betaDirector, workNote: null }],
+    });
+    return { project };
+  }
+
+  it("lists only the host's phases in my work", async () => {
+    const { project } = await betaWork();
+    const titlesOn = async (subdomain: string) =>
+      (await call("GET", "/api/dashboard/my-work", host(subdomain)))
+        .json()
+        .items.map((i: { projectId: string; title: string }) => i.projectId);
+    expect(await titlesOn("beta")).toContain(project);
+    expect(await titlesOn("acme")).not.toContain(project);
+  });
+
+  it("won't answer one agency's session on another agency's host", async () => {
+    const res = await testApp.app.inject({
+      method: "GET",
+      url: "/api/dashboard/my-work",
+      headers: { host: host("beta"), origin: originOf("beta"), cookie: cookies.acme },
+    });
+    expect(res.statusCode).toBe(401);
+  });
+});
+
 describe("client schedules across agencies", () => {
   it("never shows another agency's client", async () => {
     const [betaClient] = await clientsOf("beta");
