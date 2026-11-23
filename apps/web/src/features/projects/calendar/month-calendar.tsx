@@ -214,7 +214,6 @@ function DayCell({
         type="button"
         onClick={onToggle}
         aria-pressed={isSelected}
-        aria-label={mark ? `${label}. ${mark}` : label}
         className={cn(
           "grid h-full w-full content-start gap-1 p-1 text-start outline-none focus-visible:ring-3 focus-visible:ring-brand/30 focus-visible:ring-inset",
           compact ? "min-h-12" : "min-h-24",
@@ -223,7 +222,9 @@ function DayCell({
           isSelected && "bg-brand-soft ring-2 ring-brand ring-inset",
         )}
       >
-        <span className="flex items-center justify-between gap-1">
+        {/* The name is spoken text, not the drawn day and chips, so it can say more than they show. */}
+        <span className="sr-only">{mark ? `${label}. ${mark}` : label}</span>
+        <span aria-hidden className="flex items-center justify-between gap-1">
           <span
             className={cn(
               "grid size-6 place-items-center rounded-full text-xs tabular-nums",

@@ -49,7 +49,6 @@ export function WeekGrid({ days, entries, selected, onSelect, label }: WeekGridP
             <button
               type="button"
               aria-pressed={isSelected}
-              aria-label={`${fullDate(date, locale)}. ${summary}`}
               onClick={() => onSelect(date)}
               className={cn(
                 "grid h-full w-full content-start gap-1.5 p-2 text-start outline-none focus-visible:ring-3 focus-visible:ring-brand/30 focus-visible:ring-inset",
@@ -57,7 +56,15 @@ export function WeekGrid({ days, entries, selected, onSelect, label }: WeekGridP
                 isSelected && "bg-brand-soft ring-2 ring-brand ring-inset",
               )}
             >
-              <span className="flex items-center gap-1.5 text-xs font-bold text-ink-muted">
+              <span className="sr-only">{`${fullDate(date, locale)}. ${summary}`}</span>
+              <span
+                aria-hidden
+                className={cn(
+                  "flex items-center gap-1.5 text-xs font-bold",
+                  // The muted grey is too faint on the chosen day's tint.
+                  isSelected ? "text-ink" : "text-ink-muted",
+                )}
+              >
                 {weekdayName(locale, new Date(`${date}T00:00:00Z`).getUTCDay(), false)}
                 <span
                   className={cn(
