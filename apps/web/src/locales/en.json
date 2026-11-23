@@ -25,11 +25,6 @@
     "expand": "Expand sidebar",
     "client": "Client"
   },
-  "overview": {
-    "welcome": "Welcome to {{agency}}.",
-    "clientCount_one": "You have {{count}} client account.",
-    "clientCount_other": "You have {{count}} client accounts."
-  },
   "clients": {
     "subtitle": {
       "approve": "Approve or reject new clients.",
@@ -677,7 +672,8 @@
   "dashboard": {
     "subtitle": {
       "mine": "Your phases in one place.",
-      "team": "Every phase across the agency, and who is on it."
+      "team": "Every phase across the agency, and who is on it.",
+      "client": "Your project updates by day."
     },
     "status": {
       "todo": "New",
@@ -757,6 +753,34 @@
       "hide": "Hide phases",
       "assign": "Assign people",
       "assignLabel": "Assign people to {{title}}"
+    },
+    "calendar": {
+      "views": "Calendar view",
+      "day": "Day",
+      "week": "Week",
+      "month": "Month",
+      "previous": {
+        "day": "Previous day",
+        "week": "Previous week",
+        "month": "Previous month"
+      },
+      "next": {
+        "day": "Next day",
+        "week": "Next week",
+        "month": "Next month"
+      },
+      "today": "Today",
+      "legend": "Project update",
+      "noUpdates": "No updates",
+      "updatesOn_one": "{{count}} update",
+      "updatesOn_other": "{{count}} updates"
+    },
+    "schedule": {
+      "title": "Daily Schedule",
+      "allDay": "All day",
+      "kind": "Project update",
+      "open": "Open the update",
+      "nothing": "Nothing scheduled on {{date}}."
     }
   }
 }

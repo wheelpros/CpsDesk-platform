@@ -25,15 +25,6 @@
     "expand": "توسيع القائمة",
     "client": "عميل"
   },
-  "overview": {
-    "welcome": "مرحبًا بك في {{agency}}.",
-    "clientCount_zero": "لا توجد حسابات عملاء بعد.",
-    "clientCount_one": "لديك حساب عميل واحد.",
-    "clientCount_two": "لديك حسابا عميلين.",
-    "clientCount_few": "لديك {{count}} حسابات عملاء.",
-    "clientCount_many": "لديك {{count}} حساب عميل.",
-    "clientCount_other": "لديك {{count}} حساب عميل."
-  },
   "clients": {
     "subtitle": {
       "approve": "اقبل العملاء الجدد أو ارفضهم.",
@@ -709,7 +700,8 @@
   "dashboard": {
     "subtitle": {
       "mine": "مراحلك في مكان واحد.",
-      "team": "كل مراحل الوكالة، ومن يعمل على كل منها."
+      "team": "كل مراحل الوكالة، ومن يعمل على كل منها.",
+      "client": "تحديثات مشاريعك يوماً بيوم."
     },
     "status": {
       "todo": "جديدة",
@@ -801,6 +793,38 @@
       "hide": "إخفاء المراحل",
       "assign": "تكليف أشخاص",
       "assignLabel": "تكليف أشخاص بالمرحلة {{title}}"
+    },
+    "calendar": {
+      "views": "عرض التقويم",
+      "day": "يوم",
+      "week": "أسبوع",
+      "month": "شهر",
+      "previous": {
+        "day": "اليوم السابق",
+        "week": "الأسبوع السابق",
+        "month": "الشهر السابق"
+      },
+      "next": {
+        "day": "اليوم التالي",
+        "week": "الأسبوع التالي",
+        "month": "الشهر التالي"
+      },
+      "today": "اليوم",
+      "legend": "تحديث المشروع",
+      "noUpdates": "لا توجد تحديثات",
+      "updatesOn_zero": "لا توجد تحديثات",
+      "updatesOn_one": "تحديث واحد",
+      "updatesOn_two": "تحديثان",
+      "updatesOn_few": "{{count}} تحديثات",
+      "updatesOn_many": "{{count}} تحديثاً",
+      "updatesOn_other": "{{count}} تحديث"
+    },
+    "schedule": {
+      "title": "الجدول اليومي",
+      "allDay": "طوال اليوم",
+      "kind": "تحديث المشروع",
+      "open": "فتح التحديث",
+      "nothing": "لا شيء مجدول في {{date}}."
     }
   }
 }
