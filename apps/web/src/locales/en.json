@@ -672,7 +672,7 @@
   "dashboard": {
     "subtitle": {
       "mine": "Your phases in one place.",
-      "team": "Every phase across the agency, and who is on it.",
+      "team": "All the agency's tasks.",
       "client": "Your project updates by day."
     },
     "status": {
