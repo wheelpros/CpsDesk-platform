@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import { ASSIGNMENT_STATUSES, type AssignmentStatus } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/shared/lib/error-message";
@@ -22,17 +22,28 @@ interface OwnStatusSelectProps {
   status: AssignmentStatus;
   /** Full width on a phone card; a fixed width in a table row. */
   wide?: boolean;
+  /** Other lists showing this status, such as the dashboard's, to refresh after a save. */
+  alsoRefresh?: QueryKey;
 }
 
 /** The viewer's own progress. Saves the moment it changes. */
-export function OwnStatusSelect({ projectId, phaseId, status, wide }: OwnStatusSelectProps) {
+export function OwnStatusSelect({
+  projectId,
+  phaseId,
+  status,
+  wide,
+  alsoRefresh,
+}: OwnStatusSelectProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const save = useMutation({
     mutationFn: (next: AssignmentStatus) => projectsApi.setMyStatus(projectId, phaseId, next),
     onSuccess: async () => {
       toast.success(t("projects.assignment.saved"));
-      await queryClient.invalidateQueries({ queryKey: PROJECTS });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: PROJECTS }),
+        alsoRefresh && queryClient.invalidateQueries({ queryKey: alsoRefresh }),
+      ]);
     },
     onError: (error) => toast.error(errorMessage(error, t)),
   });

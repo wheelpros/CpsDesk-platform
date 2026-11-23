@@ -704,6 +704,27 @@
       "projects": "Projects",
       "projectsMine": "Projects you are on",
       "projectsTeam": "Projects you can see"
+    },
+    "myPanel": {
+      "title": "My tasks"
+    },
+    "filters": {
+      "label": "Filter by status",
+      "all": "All"
+    },
+    "columns": {
+      "phase": "Phase",
+      "due": "Due",
+      "myStatus": "My status"
+    },
+    "noDue": "No due date",
+    "overdue": "Overdue",
+    "empty": {
+      "mine": "Nothing on your plate",
+      "filtered": "Nothing here"
+    },
+    "pager": {
+      "mine": "My tasks pages"
     }
   }
 }
