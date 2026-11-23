@@ -1,0 +1,102 @@
+/* What the dashboard shows: the staff member's own work, the team's, and a client's calendar. */
+import { z } from "zod";
+import { assignmentStatusSchema } from "../projects/replies";
+
+const statusCountsSchema = z.object({
+  todo: z.number().int().nonnegative(),
+  in_progress: z.number().int().nonnegative(),
+  done: z.number().int().nonnegative(),
+});
+export type StatusCounts = z.infer<typeof statusCountsSchema>;
+
+/** A phase the signed-in person is on, with their own progress. */
+export const myWorkItemSchema = z.object({
+  phaseId: z.uuid(),
+  projectId: z.uuid(),
+  projectTitle: z.string(),
+  clientName: z.string(),
+  title: z.string(),
+  /** The due date, or the phase's date when it has none. */
+  dueDate: z.iso.date().nullable(),
+  myStatus: assignmentStatusSchema,
+  overdue: z.boolean(),
+});
+export type MyWorkItem = z.infer<typeof myWorkItemSchema>;
+
+export const myWorkSchema = z.object({
+  items: z.array(myWorkItemSchema),
+  counts: statusCountsSchema,
+  overdue: z.number().int().nonnegative(),
+  /** How many projects the person is on through these phases. */
+  projects: z.number().int().nonnegative(),
+});
+export type MyWork = z.infer<typeof myWorkSchema>;
+
+export const teamPersonSchema = z.object({
+  userId: z.uuid(),
+  name: z.string(),
+  photoUrl: z.string().nullable(),
+  status: assignmentStatusSchema,
+});
+export type TeamPerson = z.infer<typeof teamPersonSchema>;
+
+/** A phase across the agency: where it stands and who is on it. */
+export const teamWorkItemSchema = z.object({
+  phaseId: z.uuid(),
+  projectId: z.uuid(),
+  projectTitle: z.string(),
+  clientName: z.string(),
+  title: z.string(),
+  dueDate: z.iso.date().nullable(),
+  status: assignmentStatusSchema,
+  overdue: z.boolean(),
+  progress: z.object({
+    done: z.number().int().nonnegative(),
+    total: z.number().int().nonnegative(),
+  }),
+  people: z.array(teamPersonSchema),
+});
+export type TeamWorkItem = z.infer<typeof teamWorkItemSchema>;
+
+/** A phase nobody is on: it can never complete. */
+export const unassignedPhaseSchema = z.object({
+  phaseId: z.uuid(),
+  title: z.string(),
+  projectId: z.uuid(),
+  projectTitle: z.string(),
+  clientName: z.string(),
+});
+export type UnassignedPhase = z.infer<typeof unassignedPhaseSchema>;
+
+/** Someone on at least one phase, for the person filter. */
+export const teamMemberSchema = z.object({
+  userId: z.uuid(),
+  name: z.string(),
+  role: z.string().nullable(),
+});
+export type TeamMember = z.infer<typeof teamMemberSchema>;
+
+export const teamWorkSchema = z.object({
+  items: z.array(teamWorkItemSchema),
+  counts: statusCountsSchema.extend({ overdue: z.number().int().nonnegative() }),
+  /** How many projects the viewer can see. */
+  projects: z.number().int().nonnegative(),
+  unassigned: z.array(unassignedPhaseSchema),
+  people: z.array(teamMemberSchema),
+});
+export type TeamWork = z.infer<typeof teamWorkSchema>;
+
+/** A live project update on the client's calendar. */
+export const calendarItemSchema = z.object({
+  phaseId: z.uuid(),
+  projectId: z.uuid(),
+  projectTitle: z.string(),
+  title: z.string(),
+  date: z.iso.date(),
+  time: z.string().nullable(),
+  isComplete: z.boolean(),
+});
+export type CalendarItem = z.infer<typeof calendarItemSchema>;
+
+export const clientCalendarSchema = z.object({ items: z.array(calendarItemSchema) });
+export type ClientCalendar = z.infer<typeof clientCalendarSchema>;

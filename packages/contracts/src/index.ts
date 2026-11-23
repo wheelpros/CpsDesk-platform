@@ -14,3 +14,4 @@ export * from "./shell";
 export * from "./clients";
 export * from "./profile";
 export * from "./projects";
+export * from "./dashboard";
