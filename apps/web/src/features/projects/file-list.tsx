@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 type T = ReturnType<typeof useTranslation>["t"];
 
-const sizeOf = (bytes: number, t: T) =>
+export const sizeOf = (bytes: number, t: T) =>
   bytes < 1024 * 1024
     ? t("projects.files.sizeKb", { size: Math.max(1, Math.round(bytes / 1024)) })
     : t("projects.files.sizeMb", { size: (bytes / 1024 / 1024).toFixed(1) });

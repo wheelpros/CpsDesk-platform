@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Permission } from "@cpsdesk/permissions";
 import {
   canAddPhase,
+  canEditNotes,
   canDeleteProject,
   canEditPhase,
   canEditProject,
@@ -57,5 +58,13 @@ describe("project rules", () => {
     expect(canSeePhase(viewer("tasks.see_drafts"), project("x"), draft)).toBe(true);
     expect(canSeePhase(viewer("projects.be_manager"), project("x", "me"), draft)).toBe(true);
     expect(canSeePhase(viewer(), project("x", "me"), draft)).toBe(false);
+  });
+
+  it("let the creator and staff who may add or edit phases change the notes", () => {
+    const phase = { createdBy: "someone", status: "published" as const };
+    expect(canEditNotes(viewer(), phase)).toBe(false);
+    expect(canEditNotes(viewer("tasks.write"), phase)).toBe(true);
+    expect(canEditNotes(viewer("tasks.edit_any"), phase)).toBe(true);
+    expect(canEditNotes(viewer(), { ...phase, createdBy: "me" })).toBe(true);
   });
 });

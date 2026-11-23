@@ -69,11 +69,12 @@ const phaseLinkSchema = optionalText(PHASE_LINK_MAX_LENGTH).refine(
   "Enter a web address starting with http:// or https://",
 );
 
-/** Each teammate and what they do. Their status is theirs to set (PUT .../my-status). */
-export const phaseTeammateInputSchema = z.object({
-  userId: z.uuid(),
-  workNote: optionalText(WORK_NOTE_MAX_LENGTH),
-});
+/**
+ * Who is on the phase. What each person does and how far they are is theirs
+ * to say (PUT .../my-note and .../my-status); whoever edits the phase only
+ * adds and removes people.
+ */
+export const phaseTeammateInputSchema = z.object({ userId: z.uuid() });
 export type PhaseTeammateInput = z.infer<typeof phaseTeammateInputSchema>;
 
 const phaseFields = z.object({
@@ -119,6 +120,10 @@ export type PhaseListQuery = z.infer<typeof phaseListQuerySchema>;
 
 export const myPhaseStatusSchema = z.object({ status: z.enum(ASSIGNMENT_STATUSES) });
 export type MyPhaseStatus = z.infer<typeof myPhaseStatusSchema>;
+
+/** The signed-in teammate's own note on what they do on the phase. Empty clears it. */
+export const myPhaseNoteSchema = z.object({ workNote: optionalText(WORK_NOTE_MAX_LENGTH) });
+export type MyPhaseNote = z.infer<typeof myPhaseNoteSchema>;
 
 /** ?month=YYYY-MM on a client's schedule; this month when left off. */
 export const scheduleQuerySchema = z.object({
