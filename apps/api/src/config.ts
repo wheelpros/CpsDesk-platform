@@ -38,6 +38,12 @@ const envSchema = z
       .transform((v) => v === "true"),
     // The address mail comes from; the display name is the agency's.
     MAIL_FROM: z.email().default("no-reply@cpsdesk.localhost"),
+    // S3-compatible file storage (SeaweedFS locally). Files are only served through the API.
+    S3_ENDPOINT: optional(z.url()),
+    S3_REGION: z.string().min(1).default("us-east-1"),
+    S3_ACCESS_KEY: z.string().min(1).default("dev_access_key"),
+    S3_SECRET_KEY: z.string().min(1).default("dev_secret_key"),
+    S3_BUCKET: z.string().min(1).default("cpsdesk"),
     TRUST_PROXY: z
       .enum(["true", "false"])
       .default("false")

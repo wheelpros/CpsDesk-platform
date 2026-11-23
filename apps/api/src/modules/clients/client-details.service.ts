@@ -3,6 +3,7 @@ import type { ClientProfile, DeleteClient, UpdateClientDetails } from "@cpsdesk/
 import type { Actor } from "@cpsdesk/db";
 import type { UserRow } from "../../core/auth/sessions.repository";
 import { notFound } from "../../core/http/not-found";
+import { StorageService } from "../../core/storage/storage.service";
 import { ClientDetailsRepository } from "./client-details.repository";
 import { ClientsService } from "./clients.service";
 
@@ -12,6 +13,7 @@ export class ClientDetailsService {
   constructor(
     private readonly clients: ClientsService,
     private readonly details: ClientDetailsRepository,
+    private readonly storage: StorageService,
   ) {}
 
   async update(
@@ -34,11 +36,12 @@ export class ClientDetailsService {
   async delete(agencyId: string, viewer: UserRow, id: string, input: DeleteClient, actor: Actor) {
     const { account } = await this.clients.visible(agencyId, viewer, id);
     const outcome = await this.details.delete(agencyId, account.id, input.ownerEmail, actor);
-    if (outcome === "gone") throw notFound();
-    if (outcome === "changed") {
+    if (outcome.kind === "gone") throw notFound();
+    if (outcome.kind === "changed") {
       throw new ConflictException(
         "This client's owner has changed. Reload the page and try again.",
       );
     }
+    await this.storage.removeQuietly(outcome.fileKeys);
   }
 }

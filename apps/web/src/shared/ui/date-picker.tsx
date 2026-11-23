@@ -1,0 +1,115 @@
+import { CalendarDays, X } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { ar, enGB } from "react-day-picker/locale";
+import { cn } from "@/shared/lib/cn";
+import { formatDate } from "@/shared/lib/dates";
+import { Button } from "./button";
+import { Calendar } from "./calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "./popover";
+
+interface DatePickerProps {
+  id?: string;
+  /** YYYY-MM-DD, or "" for none. */
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+  /** Earliest and latest days that can be picked, YYYY-MM-DD. */
+  min?: string;
+  max?: string;
+  /** Offers a button that empties the date, for dates the form doesn't require. */
+  clearLabel?: string;
+  disabled?: boolean;
+  invalid?: boolean;
+  describedBy?: string;
+}
+
+/** A calendar day as a local Date at noon, so no time zone moves it to the day before. */
+export const dayToDate = (day: string) => new Date(`${day}T12:00:00`);
+
+export function dateToDay(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/**
+ * shadcn/ui's date picker (Popover + Calendar), in the reader's language:
+ * Arabic months and a Saturday-first week in Arabic, Monday first in
+ * English, Western digits in both. Values are YYYY-MM-DD strings.
+ */
+export function DatePicker({
+  id,
+  value,
+  onChange,
+  placeholder,
+  min,
+  max,
+  clearLabel,
+  disabled,
+  invalid,
+  describedBy,
+}: DatePickerProps) {
+  const { i18n } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const arabic = i18n.language.startsWith("ar");
+  const selected = value ? dayToDate(value) : undefined;
+  const limits = [
+    ...(min ? [{ before: dayToDate(min) }] : []),
+    ...(max ? [{ after: dayToDate(max) }] : []),
+  ];
+
+  return (
+    <div className="flex gap-1.5">
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger asChild>
+          <Button
+            id={id}
+            type="button"
+            variant="secondary"
+            disabled={disabled}
+            aria-invalid={invalid || undefined}
+            aria-describedby={describedBy}
+            className={cn(
+              "h-11 flex-1 justify-between border-field-line bg-field px-3.5 font-normal tablet:h-10 aria-invalid:border-danger",
+              !value && "text-ink-muted",
+            )}
+          >
+            <span className="truncate tabular-nums">
+              {value ? formatDate(value, i18n.language) : placeholder}
+            </span>
+            <CalendarDays className="opacity-60" aria-hidden />
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent className="w-auto p-0" align="start">
+          <Calendar
+            mode="single"
+            locale={arabic ? ar : enGB}
+            dir={arabic ? "rtl" : "ltr"}
+            weekStartsOn={arabic ? 6 : 1}
+            selected={selected}
+            defaultMonth={selected ?? (min ? dayToDate(min) : undefined)}
+            disabled={limits}
+            onSelect={(date) => {
+              if (!date) return;
+              onChange(dateToDay(date));
+              setOpen(false);
+            }}
+          />
+        </PopoverContent>
+      </Popover>
+      {clearLabel && value && !disabled && (
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="size-11 shrink-0 tablet:size-10"
+          onClick={() => onChange("")}
+          aria-label={clearLabel}
+          title={clearLabel}
+        >
+          <X aria-hidden />
+        </Button>
+      )}
+    </div>
+  );
+}

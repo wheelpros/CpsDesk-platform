@@ -1,0 +1,62 @@
+import type { ProjectBucket } from "@cpsdesk/contracts";
+import { sql, type SQL } from "@cpsdesk/db";
+import type { ProjectViewer, StaffViewer } from "./project-viewer";
+
+/*
+ * The SQL side of who sees what, used by every projects query. Columns are
+ * named in full ("projects"."id"): inside a subquery an unqualified name
+ * would bind to the subquery's own table.
+ */
+
+/**
+ * The projects a viewer may see. Clients: their company's. Staff: all of
+ * them with projects.view_all; otherwise those of a client whose team they
+ * are on, those they are a member of, and those they manage while they still
+ * hold projects.be_manager (W-09).
+ */
+export function projectScope(viewer: ProjectViewer): SQL | undefined {
+  if (viewer.kind === "client") {
+    return sql`"projects"."client_account_id" = ${viewer.clientAccountId}`;
+  }
+  if (viewer.holds.has("projects.view_all")) return undefined;
+  const asManager = viewer.holds.has("projects.be_manager")
+    ? sql`or "projects"."manager_user_id" = ${viewer.id}`
+    : sql``;
+  return sql`(exists (select 1 from client_staff cs
+      where cs.client_account_id = "projects"."client_account_id" and cs.user_id = ${viewer.id})
+    or exists (select 1 from project_members pm
+      where pm.project_id = "projects"."id" and pm.user_id = ${viewer.id})
+    ${asManager})`;
+}
+
+/** The clients a staff member may put a project under: the same reach as the Clients page. */
+export function clientScope(viewer: StaffViewer): SQL | undefined {
+  if (viewer.holds.has("clients.view_all")) return undefined;
+  return sql`exists (select 1 from client_staff cs
+    where cs.client_account_id = "client_accounts"."id" and cs.user_id = ${viewer.id})`;
+}
+
+export const projectBucket = sql<ProjectBucket>`case
+  when "projects"."status" = 'completed' then 'completed'
+  when "projects"."start_date" > current_date then 'upcoming'
+  else 'active' end`;
+
+/** A phase the client sees: published, and its date (if it has one) has come. */
+export const phaseIsLive = sql<boolean>`("project_phases"."status" = 'published'
+  and ("project_phases"."date" is null or "project_phases"."date" <= current_date))`;
+
+/**
+ * The phases a viewer may see in a project they can open. Clients: live ones.
+ * Staff: published ones and their own drafts, and every draft with
+ * tasks.see_drafts or as the acting manager. One rule for the list, a single
+ * phase, the calendar and the files (W-13).
+ */
+export function phaseScope(viewer: ProjectViewer): SQL {
+  if (viewer.kind === "client") return phaseIsLive;
+  if (viewer.holds.has("tasks.see_drafts")) return sql`true`;
+  const asManager = viewer.holds.has("projects.be_manager")
+    ? sql`or "projects"."manager_user_id" = ${viewer.id}`
+    : sql``;
+  return sql`("project_phases"."status" = 'published'
+    or "project_phases"."created_by" = ${viewer.id} ${asManager})`;
+}

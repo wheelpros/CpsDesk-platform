@@ -19,6 +19,11 @@ import { SignUpRequestPage } from "@/features/clients/sign-up/sign-up-request-pa
 import { meQuery } from "@/features/auth/use-session";
 import { OverviewPage } from "@/features/overview/overview-page";
 import { ProfilePage } from "@/features/profile/profile-page";
+import { EditProjectPage, NewProjectPage } from "@/features/projects/form/project-form-page";
+import { ProjectPage } from "@/features/projects/detail/project-page";
+import { ProjectsPage } from "@/features/projects/list/projects-page";
+import { PhasePage } from "@/features/projects/phase/phase-page";
+import { EditPhasePage, NewPhasePage } from "@/features/projects/phase-form/phase-form-page";
 import { ComingSoonPage } from "./coming-soon-page";
 import { canOpen, firstPage, type MenuPath } from "./navigation";
 import { Shell } from "./shell";
@@ -87,7 +92,6 @@ const appRoute = createRoute({
 const COMING_SOON = [
   "/forms",
   "/content",
-  "/projects",
   "/inquiries",
   "/files",
   "/appointments",
@@ -116,6 +120,43 @@ const clientProfileRoute = createRoute({
   component: ClientProfilePage,
 });
 
+/* Projects: staff and clients share these addresses; each page draws the viewer's own. */
+const newProjectRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/projects/new",
+  component: NewProjectPage,
+});
+
+const editProjectRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/projects/$id/edit",
+  component: EditProjectPage,
+});
+
+const projectRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/projects/$id",
+  component: ProjectPage,
+});
+
+const newPhaseRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/projects/$id/phases/new",
+  component: NewPhasePage,
+});
+
+const editPhaseRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/projects/$id/phases/$phaseId/edit",
+  component: EditPhasePage,
+});
+
+const phaseRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/projects/$id/phases/$phaseId",
+  component: PhasePage,
+});
+
 const acceptInvitationRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/accept-invitation",
@@ -134,6 +175,13 @@ const routeTree = rootRoute.addChildren([
     signUpRequestRoute,
     clientProfileRoute,
     page("/profile", ProfilePage),
+    page("/projects", ProjectsPage),
+    newProjectRoute,
+    editProjectRoute,
+    projectRoute,
+    newPhaseRoute,
+    editPhaseRoute,
+    phaseRoute,
     ...COMING_SOON.map((path) => page(path, ComingSoonPage)),
   ]),
 ]);

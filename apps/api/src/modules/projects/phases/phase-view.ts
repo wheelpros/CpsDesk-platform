@@ -1,0 +1,86 @@
+import type { Phase, StoredFile } from "@cpsdesk/contracts";
+import type { FilePurpose } from "@cpsdesk/db";
+import { photoUrlOf } from "../../photos/photo-url";
+import { fileUrlOf } from "../file-url";
+import { canEditPhase } from "../project-rules";
+import type { ProjectViewer } from "../project-viewer";
+import type { ProjectRecord } from "../projects.repository";
+import type { PhaseRecord, StoredFileRow } from "./phases.repository";
+
+/** Postgres answers 14:30:00; pages show 14:30. */
+export const shortTime = (time: string | null) => time?.slice(0, 5) ?? null;
+
+const toFile = (file: StoredFileRow): StoredFile => ({
+  id: file.id,
+  name: file.name,
+  contentType: file.contentType,
+  sizeBytes: file.sizeBytes,
+  url: fileUrlOf(file),
+});
+
+const filesOf = (record: PhaseRecord, purpose: FilePurpose) =>
+  record.files.filter((file) => file.purpose === purpose).map(toFile);
+
+/**
+ * One phase in the viewer's shape. A client gets only what the client page
+ * shows: never the team, notes, team files, gallery or priority.
+ */
+export function presentPhase(
+  viewer: ProjectViewer,
+  project: ProjectRecord,
+  record: PhaseRecord,
+): Phase {
+  const { phase } = record;
+  const cover = filesOf(record, "phase_cover")[0] ?? null;
+  if (viewer.kind === "client") {
+    return {
+      view: "client",
+      id: phase.id,
+      projectId: phase.projectId,
+      title: phase.title,
+      link: phase.link,
+      description: phase.description ?? "",
+      date: phase.date,
+      isComplete: phase.isComplete,
+      cover,
+      clientFiles: filesOf(record, "phase_client"),
+    };
+  }
+  const mayEdit = canEditPhase(viewer, phase);
+  return {
+    view: "staff",
+    id: phase.id,
+    projectId: phase.projectId,
+    clientName: project.clientName,
+    title: phase.title,
+    link: phase.link,
+    description: phase.description ?? "",
+    date: phase.date,
+    time: shortTime(phase.time),
+    dueDate: phase.dueDate,
+    priority: phase.priority,
+    notes: phase.notes,
+    visibility: record.visibility,
+    isComplete: phase.isComplete,
+    cover,
+    teamFiles: filesOf(record, "phase_team"),
+    clientFiles: filesOf(record, "phase_client"),
+    gallery: filesOf(record, "phase_gallery"),
+    teammates: record.teammates.map((teammate) => ({
+      id: teammate.id,
+      name: teammate.name,
+      role: teammate.role,
+      photoUrl: photoUrlOf(teammate.id, teammate.photoSha256),
+      workNote: teammate.workNote,
+      status: teammate.status,
+      active: teammate.active,
+    })),
+    can: {
+      edit: mayEdit,
+      delete: mayEdit,
+      setOwnStatus: record.teammates.some((teammate) => teammate.id === viewer.id),
+    },
+    position: record.position,
+    version: phase.version,
+  };
+}

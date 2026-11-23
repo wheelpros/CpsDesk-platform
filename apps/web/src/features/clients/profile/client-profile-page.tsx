@@ -3,6 +3,7 @@ import { useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import type { ClientProfile } from "@cpsdesk/contracts";
 import { useCan } from "@/features/auth/use-session";
+import { ClientSchedulePanel } from "@/features/projects/schedule/client-schedule-panel";
 import { useFormatDate } from "@/shared/lib/dates";
 import { Badge } from "@/shared/ui/badge";
 import { PageHeader } from "@/shared/ui/page-header";
@@ -18,7 +19,7 @@ import { TeamPanel } from "./team-panel";
 /**
  * A client's page for staff, the same stacked panels as the original
  * user-details.html: header, details and note, the client's people, and the
- * staff team. Activity panels arrive with their modules.
+ * staff team, then the client's schedule. Other activity panels arrive with their modules.
  */
 export function ClientProfilePage() {
   const { t } = useTranslation();
@@ -55,6 +56,7 @@ function Profile({ client }: { client: ClientProfile }) {
       <DetailsPanel client={client} />
       <PeoplePanel client={client} />
       <TeamPanel clientId={client.id} />
+      {can("pages.projects") && <ClientSchedulePanel clientId={client.id} />}
     </>
   );
 }
