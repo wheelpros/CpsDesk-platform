@@ -1,0 +1,199 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "./fixtures";
+import { agencyUrl, DEMO_PASSWORD, sessionFile } from "./support";
+
+async function expectNoViolations(page: Page) {
+  // axe would otherwise measure a toast's colours halfway through its fade-in.
+  await page
+    .locator("[data-sonner-toaster]")
+    .evaluateAll((toasters) =>
+      Promise.all(
+        toasters.flatMap((el) => el.getAnimations({ subtree: true }).map((a) => a.finished)),
+      ),
+    );
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+}
+
+async function signInAs(page: Page, subdomain: string, email: string, heading: string) {
+  await page.goto(agencyUrl(subdomain, "/sign-in"));
+  await page.locator("input[type=email]").fill(email);
+  await page.locator("input[type=password]").fill(DEMO_PASSWORD);
+  await page.locator("button[type=submit]").click();
+  await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+}
+
+/** What each language shows, and the seeded people and phases it shows them about. */
+const LANGUAGES = [
+  {
+    name: "English",
+    subdomain: "acme",
+    t: {
+      dashboard: "Dashboard",
+      mine: "My tasks",
+      team: "Team tasks",
+      teamSubtitle: "All the agency's tasks.",
+      figures: "Task figures",
+      byStatus: /^Tasks by status:/,
+      yourStatus: "Your status",
+      statuses: ["To do", "In progress", "Done"],
+      saved: "Your status was saved.",
+      person: "Filter the team's tasks by person",
+      attention: "Needs attention",
+      show: "Show phases",
+      assign: /^Assign people to/,
+      day: "Day",
+      week: "Week",
+      month: "Month",
+      previousMonth: "Previous month",
+      clientSubtitle: "Your project updates by day.",
+      schedule: "Daily Schedule",
+      open: "Open the update",
+      hasUpdates: /\d+ updates?$/,
+    },
+    seed: {
+      directorPhase: "Build and content entry",
+      person: /Omar Super Admin/,
+      personsPhase: "Discovery workshop",
+      notPersons: "Build and content entry",
+      unassigned: "Launch checklist",
+      manager: "super-admin@acme.test",
+      client: "client@acme.test",
+    },
+  },
+  {
+    name: "Arabic",
+    subdomain: "beta",
+    t: {
+      dashboard: "لوحة التحكم",
+      mine: "مهامي",
+      team: "مهام الفريق",
+      teamSubtitle: "كل مهام الشركة.",
+      figures: "أرقام المهام",
+      byStatus: /^المهام حسب الحالة:/,
+      yourStatus: "حالتك",
+      statuses: ["لم يبدأ", "قيد التنفيذ", "مكتملة"],
+      saved: "تم حفظ حالتك.",
+      person: "تصفية مهام الفريق حسب الشخص",
+      attention: "تحتاج إلى انتباه",
+      show: "عرض المراحل",
+      assign: /^تكليف أشخاص بالمرحلة/,
+      day: "يوم",
+      week: "أسبوع",
+      month: "شهر",
+      previousMonth: "الشهر السابق",
+      clientSubtitle: "تحديثات مشاريعك يوماً بيوم.",
+      schedule: "الجدول اليومي",
+      open: "فتح التحديث",
+      hasUpdates: /(\d+ تحديث|تحديث واحد|تحديثان)/,
+    },
+    seed: {
+      directorPhase: "تصميم الصفحة الرئيسية",
+      person: /مديرة الحسابات/,
+      personsPhase: "ورشة التخطيط",
+      notPersons: "مسودة خطة الإطلاق",
+      unassigned: "مسودة خطة الإطلاق",
+      manager: "super-admin@beta.test",
+      client: "client@beta.test",
+    },
+  },
+] as const;
+
+for (const { name, subdomain, t, seed } of LANGUAGES) {
+  test.describe(`The staff dashboard in ${name}`, () => {
+    test.use({ storageState: sessionFile(subdomain) });
+
+    test("opens on the team's tasks, with both tabs", async ({ page }) => {
+      await page.goto(agencyUrl(subdomain, "/"));
+      await expect(page.getByRole("heading", { level: 1, name: t.dashboard })).toBeVisible();
+      await expect(page.getByRole("tab", { name: new RegExp(t.team) })).toHaveAttribute(
+        "aria-selected",
+        "true",
+      );
+      await expect(page.getByRole("tab", { name: new RegExp(t.mine) })).toBeVisible();
+      await expect(page.getByText(t.teamSubtitle)).toBeVisible();
+      await expect(page.getByRole("list", { name: t.figures })).toBeVisible();
+      await expect(page.getByRole("group", { name: t.byStatus })).toBeVisible();
+      await expectNoViolations(page);
+    });
+
+    test("changes my own status, and the figures follow", async ({ page }) => {
+      await page.goto(agencyUrl(subdomain, "/"));
+      await page.getByRole("tab", { name: new RegExp(t.mine) }).click();
+      const panel = page.getByRole("region", { name: t.mine });
+      await expect(panel.getByRole("link", { name: seed.directorPhase })).toBeVisible();
+      const bar = page.getByRole("group", { name: t.byStatus });
+      const before = await bar.getAttribute("aria-label");
+
+      const select = panel.getByRole("combobox", { name: t.yourStatus }).first();
+      const current = (await select.textContent())?.trim();
+      await select.click();
+      const next = t.statuses.find((status) => status !== current)!;
+      await page.getByRole("option", { name: next, exact: true }).click();
+
+      await expect(page.getByText(t.saved)).toBeVisible();
+      await expect(bar).not.toHaveAttribute("aria-label", before!);
+      await expectNoViolations(page);
+    });
+
+    test("filters the team's tasks by person", async ({ page }) => {
+      await page.goto(agencyUrl(subdomain, "/"));
+      const panel = page.getByRole("region", { name: t.team });
+      await panel.getByRole("combobox", { name: t.person }).click();
+      await page.getByRole("option", { name: seed.person }).click();
+      await expect(panel.getByRole("link", { name: seed.personsPhase })).toBeVisible();
+      await expect(panel.getByRole("link", { name: seed.notPersons })).toHaveCount(0);
+      await expectNoViolations(page);
+    });
+
+    test("shows the phases that need someone assigned", async ({ page }) => {
+      await page.goto(agencyUrl(subdomain, "/"));
+      const box = page.getByRole("region", { name: t.attention });
+      const toggle = box.getByRole("button", { name: t.show });
+      await expect(toggle).toHaveAttribute("aria-expanded", "false");
+      await toggle.click();
+      await expect(box.getByRole("button")).toHaveAttribute("aria-expanded", "true");
+      await expect(box.getByText(seed.unassigned).first()).toBeVisible();
+      await expect(box.getByRole("link", { name: t.assign }).first()).toBeVisible();
+      await expectNoViolations(page);
+    });
+  });
+
+  test.describe(`The dashboard for others in ${name}`, () => {
+    test("staff without the team overview see only their own tasks", async ({ page }) => {
+      await signInAs(page, subdomain, seed.manager, t.dashboard);
+      await expect(page.getByRole("region", { name: t.mine })).toBeVisible();
+      await expect(page.getByRole("tab", { name: new RegExp(t.team) })).toHaveCount(0);
+      await expectNoViolations(page);
+    });
+
+    test("a client sees their updates by month, week and day", async ({ page }) => {
+      await signInAs(page, subdomain, seed.client, t.dashboard);
+      await expect(page.getByText(t.clientSubtitle)).toBeVisible();
+      const month = page.getByRole("tab", { name: t.month });
+      await expect(month).toHaveAttribute("aria-selected", "true");
+      await expect(page.getByRole("grid")).toBeVisible();
+      await expectNoViolations(page);
+
+      await page.getByRole("tab", { name: t.week }).click();
+      await expect(page.getByRole("grid")).toHaveCount(0);
+      await expect(page.getByRole("button", { pressed: true })).toHaveCount(1);
+      await page.getByRole("tab", { name: t.day }).click();
+      await expect(page.getByRole("region", { name: t.schedule })).toBeVisible();
+      await expectNoViolations(page);
+
+      await month.click();
+      const withUpdates = page.getByRole("gridcell").getByRole("button", { name: t.hasUpdates });
+      for (let step = 0; step < 12 && (await withUpdates.count()) === 0; step++) {
+        await page.getByRole("button", { name: t.previousMonth }).click();
+        await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
+      }
+      await withUpdates.first().click();
+      const schedule = page.getByRole("region", { name: t.schedule });
+      await expect(schedule.getByRole("link", { name: t.open }).first()).toBeVisible();
+      await expectNoViolations(page);
+    });
+  });
+}

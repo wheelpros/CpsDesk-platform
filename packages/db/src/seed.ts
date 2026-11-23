@@ -12,6 +12,7 @@ import {
   USER_ROLES,
 } from "./schema";
 import { withTenant, type Db, type TenantTx } from "./client";
+import { seedDashboard } from "./seed-dashboard";
 import { seedProjects } from "./seed-projects";
 
 /** Development and test only. Never used outside a seeded local or test database. */
@@ -159,7 +160,9 @@ export async function seedDemo(db: Db, password = DEMO_PASSWORD): Promise<Record
       );
     }
     await seedClients(db, a, passwordHash);
-    await seedProjects(db, await agencyIdOf(db, a.subdomain), a.subdomain);
+    const agencyId = await agencyIdOf(db, a.subdomain);
+    await seedProjects(db, agencyId, a.subdomain);
+    await seedDashboard(db, agencyId, a.subdomain);
   }
   return ids;
 }
