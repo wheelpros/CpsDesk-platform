@@ -1,6 +1,7 @@
 import { and, eq, sql } from "drizzle-orm";
 import {
   clientAccounts,
+  phaseAssignmentEvents,
   phaseAssignments,
   phaseTeammates,
   projectMembers,
@@ -226,6 +227,9 @@ async function seedProject(tx: TenantTx, agencyId: string, subdomain: string, de
         workNote: teammate.note,
         status: teammate.status,
       });
+      await tx
+        .insert(phaseAssignmentEvents)
+        .values({ agencyId, phaseId: row!.id, userId, status: teammate.status });
     }
   }
 }

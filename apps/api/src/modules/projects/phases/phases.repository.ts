@@ -7,6 +7,7 @@ import {
   eq,
   inArray,
   lt,
+  phaseAssignmentEvents,
   phaseAssignments,
   phaseTeammates,
   projectPhases,
@@ -265,6 +266,7 @@ export class PhasesRepository {
         .where(and(eq(phaseAssignments.phaseId, phaseId), eq(phaseAssignments.userId, userId)))
         .returning({ userId: phaseAssignments.userId });
       if (!updated.length) return false;
+      await tx.insert(phaseAssignmentEvents).values({ agencyId, phaseId, userId, status });
       await recomputeCompletion(tx, phaseId);
       await recordAudit(tx, agencyId, actor, {
         action: "phase.own_status_changed",
@@ -352,10 +354,16 @@ async function addTeammates(
     .insert(phaseTeammates)
     .values(teammates.map(({ userId }) => ({ agencyId, phaseId, userId })))
     .onConflictDoNothing();
-  await tx
+  const added = await tx
     .insert(phaseAssignments)
     .values(teammates.map(({ userId, workNote }) => ({ agencyId, phaseId, userId, workNote })))
-    .onConflictDoNothing();
+    .onConflictDoNothing()
+    .returning({ userId: phaseAssignments.userId, status: phaseAssignments.status });
+  if (added.length) {
+    await tx
+      .insert(phaseAssignmentEvents)
+      .values(added.map(({ userId, status }) => ({ agencyId, phaseId, userId, status })));
+  }
   await recordAudit(tx, agencyId, actor, {
     action: "phase.teammates_added",
     targetType: "phase",
