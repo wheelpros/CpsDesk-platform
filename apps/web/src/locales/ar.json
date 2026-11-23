@@ -523,7 +523,8 @@
       "documentHint": "PDF أو TXT أو MD أو DOC أو DOCX أو XLS أو XLSX، حتى 8 ميجابايت للملف.",
       "documentType": "استخدم ملف PDF أو TXT أو MD أو DOC أو DOCX أو XLS أو XLSX.",
       "documentTooBig": "الحد الأقصى لحجم الملف 8 ميجابايت.",
-      "tooMany": "تتسع القائمة لـ {{max}} ملفات كحد أقصى."
+      "tooMany": "تتسع القائمة لـ {{max}} ملفات كحد أقصى.",
+      "download": "تنزيل {{name}}"
     },
     "details": {
       "title": "تفاصيل المشروع",
@@ -656,6 +657,28 @@
       "saved": "تم حفظ {{name}}.",
       "filesFailed": "حُفظت المرحلة، لكن لم تُحفظ هذه الملفات: {{names}}. حاول إضافتها مرة أخرى.",
       "stale": "غيّر شخص آخر هذه المرحلة. أعد تحميل الصفحة لترى تغييراته."
+    },
+    "lightbox": {
+      "open": "تكبير {{name}}"
+    },
+    "clientView": {
+      "files": "ملفات لك"
+    },
+    "phasePage": {
+      "position": "مراحل هذا المشروع",
+      "of": "{{index}} من {{total}}",
+      "previous": "المرحلة السابقة",
+      "next": "المرحلة التالية",
+      "edit": "تعديل المرحلة",
+      "noDescription": "لا يوجد وصف بعد.",
+      "noFiles": "لا توجد ملفات بعد.",
+      "noPictures": "لا توجد صور بعد.",
+      "noTeam": "لم يُكلَّف أحد بعد.",
+      "noNotes": "لا توجد ملاحظات بعد.",
+      "facts": "نظرة سريعة",
+      "visibility": "الظهور",
+      "person": "الشخص",
+      "inactive": "لم يعد نشطًا"
     }
   }
 }

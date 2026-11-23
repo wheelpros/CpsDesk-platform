@@ -503,7 +503,8 @@
       "documentHint": "PDF, TXT, MD, DOC, DOCX, XLS or XLSX, up to 8 MB each.",
       "documentType": "Use a PDF, TXT, MD, DOC, DOCX, XLS or XLSX file.",
       "documentTooBig": "Files can be up to 8 MB.",
-      "tooMany": "A list holds up to {{max}} files."
+      "tooMany": "A list holds up to {{max}} files.",
+      "download": "Download {{name}}"
     },
     "details": {
       "title": "Project details",
@@ -628,6 +629,28 @@
       "saved": "{{name}} was saved.",
       "filesFailed": "The phase was saved, but these files weren't: {{names}}. Try adding them again.",
       "stale": "Someone else changed this phase. Reload to see their changes."
+    },
+    "lightbox": {
+      "open": "Open {{name}} larger"
+    },
+    "clientView": {
+      "files": "Files for you"
+    },
+    "phasePage": {
+      "position": "Phases of this project",
+      "of": "{{index}} of {{total}}",
+      "previous": "Previous phase",
+      "next": "Next phase",
+      "edit": "Edit phase",
+      "noDescription": "No description yet.",
+      "noFiles": "No files yet.",
+      "noPictures": "No pictures yet.",
+      "noTeam": "No one is assigned yet.",
+      "noNotes": "No notes yet.",
+      "facts": "At a glance",
+      "visibility": "Visibility",
+      "person": "Person",
+      "inactive": "No longer active"
     }
   }
 }
