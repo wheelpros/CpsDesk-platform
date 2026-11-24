@@ -55,8 +55,8 @@ export class StorageService {
     return this.store.get(key);
   }
 
-  stream(key: string): Promise<Readable | null> {
-    return this.store.stream(key);
+  stream(key: string, maxBytes?: number): Promise<Readable | null> {
+    return this.store.stream(key, maxBytes);
   }
 
   /** A signed link for a viewer already checked; it stops working within a minute. */

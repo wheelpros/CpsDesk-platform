@@ -7,8 +7,8 @@ export interface ObjectStore {
   putFile(key: string, path: string, contentType: string): Promise<void>;
   /** The object's bytes, or null when there is none under that key. */
   get(key: string): Promise<Buffer | null>;
-  /** The object as a stream, or null when there is none under that key. */
-  stream(key: string): Promise<Readable | null>;
+  /** The object as a stream (its first maxBytes, when given), or null when there is none under that key. */
+  stream(key: string, maxBytes?: number): Promise<Readable | null>;
   /** A link that downloads the object under that name, for a short time. */
   downloadUrl(key: string, fileName: string, seconds: number): Promise<string>;
   remove(keys: readonly string[]): Promise<void>;

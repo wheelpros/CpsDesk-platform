@@ -29,12 +29,13 @@ export class FileContentService {
   async preview(agencyId: string, user: UserRow, id: string): Promise<FilePreview> {
     const { file } = await this.openable(agencyId, user, id);
     const kind = previewOf(file);
-    const body = kind && (await this.storage.stream(file.previewKey ?? file.storageKey));
+    const limit = kind === "text" ? LIBRARY_TEXT_PREVIEW_BYTES : undefined;
+    const body = kind && (await this.storage.stream(file.previewKey ?? file.storageKey, limit));
     if (!body) throw notFound();
     return {
       name: file.name,
       contentType: kind === "image" ? "image/webp" : file.contentType,
-      body: kind === "text" ? firstBytes(body, LIBRARY_TEXT_PREVIEW_BYTES) : body,
+      body,
     };
   }
 
@@ -55,18 +56,4 @@ export class FileContentService {
     if (!file) throw notFound();
     return { file, viewer };
   }
-}
-
-function firstBytes(body: Readable, limit: number): Readable {
-  return body.compose(async function* (source: AsyncIterable<Buffer>) {
-    let left = limit;
-    for await (const chunk of source) {
-      if (chunk.length >= left) {
-        yield chunk.subarray(0, left);
-        return;
-      }
-      left -= chunk.length;
-      yield chunk;
-    }
-  }) as Readable;
 }

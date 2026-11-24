@@ -14,9 +14,9 @@ export class MemoryObjectStore implements ObjectStore {
     this.objects.set(key, { body: await readFile(path), contentType });
   }
 
-  async stream(key: string): Promise<Readable | null> {
+  async stream(key: string, maxBytes?: number): Promise<Readable | null> {
     const object = this.objects.get(key);
-    return object ? Readable.from([object.body]) : null;
+    return object ? Readable.from([object.body.subarray(0, maxBytes)]) : null;
   }
 
   async downloadUrl(key: string, fileName: string, seconds: number): Promise<string> {

@@ -66,8 +66,8 @@ export class S3ObjectStore implements ObjectStore {
     return body ? Buffer.from(await body.transformToByteArray()) : null;
   }
 
-  async stream(key: string): Promise<Readable | null> {
-    const body = await this.bodyOf(key);
+  async stream(key: string, maxBytes?: number): Promise<Readable | null> {
+    const body = await this.bodyOf(key, maxBytes ? `bytes=0-${maxBytes - 1}` : undefined);
     return body instanceof Readable ? body : null;
   }
 
@@ -96,10 +96,10 @@ export class S3ObjectStore implements ObjectStore {
     }
   }
 
-  private async bodyOf(key: string) {
+  private async bodyOf(key: string, range?: string) {
     try {
       const object = await this.client.send(
-        new GetObjectCommand({ Bucket: this.bucket, Key: key }),
+        new GetObjectCommand({ Bucket: this.bucket, Key: key, Range: range }),
       );
       return object.Body ?? null;
     } catch (error) {
