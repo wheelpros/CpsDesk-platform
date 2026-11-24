@@ -38,13 +38,16 @@ export interface LibraryFileRecord {
 
 export type NewLibraryFile = Omit<LibraryFileRow, "id" | "agencyId" | "createdAt">;
 
-const ORDER = {
-  newest: () => [desc(libraryFiles.createdAt), desc(libraryFiles.id)],
-  name: () => [asc(sql`lower(${libraryFiles.name})`), asc(libraryFiles.id)],
-  largest: () => [desc(libraryFiles.sizeBytes), desc(libraryFiles.id)],
-} satisfies Record<LibraryQuery["sort"], () => SQL[]>;
-
-export const orderOf = (sort: LibraryQuery["sort"]) => ORDER[sort]();
+export function orderOf(sort: LibraryQuery["sort"]): SQL[] {
+  switch (sort) {
+    case "newest":
+      return [desc(libraryFiles.createdAt), desc(libraryFiles.id)];
+    case "name":
+      return [asc(sql`lower(${libraryFiles.name})`), asc(libraryFiles.id)];
+    case "largest":
+      return [desc(libraryFiles.sizeBytes), desc(libraryFiles.id)];
+  }
+}
 
 /** library_files and who they are shared with. Every query runs inside the agency's transaction. */
 @Injectable()
@@ -59,7 +62,7 @@ export class LibraryFilesRepository {
     const where = and(
       base,
       query.kind ? eq(libraryFiles.kind, query.kind) : undefined,
-      query.status ? STATUS[query.status](viewer) : undefined,
+      query.status ? withStatus(query.status, viewer) : undefined,
       query.client ? and(ownFile(viewer), sharedWith(query.client)) : undefined,
       query.q ? ilike(libraryFiles.name, containsPattern(query.q)) : undefined,
     );
@@ -221,16 +224,22 @@ const sharedWith = (clientAccountId: string) =>
 const sharedWithAnyClient = sql`exists (select 1 from library_shares sh
   where sh.file_id = "library_files"."id")`;
 
-const STATUS: Record<
-  NonNullable<LibraryQuery["status"]>,
-  (viewer: StaffLibraryViewer) => SQL | undefined
-> = {
-  private: (viewer) =>
-    and(ownFile(viewer), eq(libraryFiles.teamAccess, "none"), sql`not ${sharedWithAnyClient}`),
-  team: (viewer) => and(ownFile(viewer), sql`${libraryFiles.teamAccess} <> 'none'`),
-  clients: (viewer) => and(ownFile(viewer), sharedWithAnyClient),
-  from_team: sharedByColleague,
-};
+function withStatus(status: NonNullable<LibraryQuery["status"]>, viewer: StaffLibraryViewer) {
+  switch (status) {
+    case "private":
+      return and(
+        ownFile(viewer),
+        eq(libraryFiles.teamAccess, "none"),
+        sql`not ${sharedWithAnyClient}`,
+      );
+    case "team":
+      return and(ownFile(viewer), sql`${libraryFiles.teamAccess} <> 'none'`);
+    case "clients":
+      return and(ownFile(viewer), sharedWithAnyClient);
+    case "from_team":
+      return sharedByColleague(viewer);
+  }
+}
 
 async function replacePeople(
   tx: TenantTx,

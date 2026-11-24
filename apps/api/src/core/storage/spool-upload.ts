@@ -1,6 +1,6 @@
-import { createHash, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 import { createWriteStream } from "node:fs";
-import { rm } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Transform } from "node:stream";
@@ -28,9 +28,9 @@ interface SpoolOptions {
 }
 
 /**
- * Streams the one file of a multipart/form-data body to a temporary file and
- * hands it over together with the text fields sent before it. The temporary
- * file is gone once `use` is done, whichever way it ends.
+ * Streams the one file of a multipart/form-data body to a temporary file, in a
+ * folder only this process's user can open, and hands it over together with the
+ * text fields sent before it. Both are gone once `use` is done, whichever way it ends.
  */
 export async function withSpooledUpload<T>(
   request: ApiRequest,
@@ -43,7 +43,11 @@ export async function withSpooledUpload<T>(
     part?.file.resume();
     throw new BadRequestException(`${field}: missing`);
   }
-  const path = join(tmpdir(), `cpsdesk-${randomUUID()}`);
+  const folder = await mkdtemp(join(tmpdir(), "cpsdesk-")).catch((error: unknown) => {
+    part.file.resume();
+    throw error;
+  });
+  const path = join(folder, "upload");
   try {
     const { sizeBytes, sha256 } = await spool(part, path);
     if (part.file.truncated) {
@@ -54,7 +58,7 @@ export async function withSpooledUpload<T>(
     if (!sizeBytes) throw new BadRequestException(`${field}: empty`);
     return await use({ path, name: part.filename, sizeBytes, sha256 }, textFields(part));
   } finally {
-    await rm(path, { force: true });
+    await rm(folder, { recursive: true, force: true });
   }
 }
 
@@ -68,7 +72,7 @@ async function spool(part: MultipartFile, path: string) {
       done(null, chunk);
     },
   });
-  await pipeline(part.file, measure, createWriteStream(path));
+  await pipeline(part.file, measure, createWriteStream(path, { flags: "wx", mode: 0o600 }));
   return { sizeBytes, sha256: hash.digest("hex") };
 }
 

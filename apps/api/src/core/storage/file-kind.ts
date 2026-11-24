@@ -92,7 +92,7 @@ export function nameWithExtension(name: string, file: FileKind): string {
 }
 
 async function textKinds(path: string): Promise<readonly FileKind[]> {
-  const file = await open(path);
+  const file = await open(path, "r");
   try {
     const sample = Buffer.alloc(TEXT_SAMPLE_BYTES);
     const { bytesRead } = await file.read(sample, 0, TEXT_SAMPLE_BYTES, 0);
