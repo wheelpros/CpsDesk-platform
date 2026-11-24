@@ -38,7 +38,7 @@ const LANGUAGES = [
       figures: "Task figures",
       byStatus: /^Tasks by status:/,
       yourStatus: "Your status",
-      statuses: ["To do", "In progress", "Done"],
+      statuses: ["New", "In progress", "Done"],
       saved: "Your status was saved.",
       person: "Filter the team's tasks by person",
       attention: "Needs attention",
@@ -51,7 +51,7 @@ const LANGUAGES = [
       clientSubtitle: "Your project updates by day.",
       schedule: "Daily Schedule",
       open: "Open the update",
-      hasUpdates: /\d+ updates?$/,
+      hasUpdates: /\d+ items?$/,
     },
     seed: {
       directorPhase: "Build and content entry",
@@ -74,7 +74,7 @@ const LANGUAGES = [
       figures: "أرقام المهام",
       byStatus: /^المهام حسب الحالة:/,
       yourStatus: "حالتك",
-      statuses: ["لم يبدأ", "قيد التنفيذ", "مكتملة"],
+      statuses: ["جديدة", "قيد التنفيذ", "مكتملة"],
       saved: "تم حفظ حالتك.",
       person: "تصفية مهام الفريق حسب الشخص",
       attention: "تحتاج إلى انتباه",
@@ -87,7 +87,7 @@ const LANGUAGES = [
       clientSubtitle: "تحديثات مشاريعك يوماً بيوم.",
       schedule: "الجدول اليومي",
       open: "فتح التحديث",
-      hasUpdates: /(\d+ تحديث|تحديث واحد|تحديثان)/,
+      hasUpdates: /(\d+ عن|عنصر واحد|عنصران)/,
     },
     seed: {
       directorPhase: "تصميم الصفحة الرئيسية",
@@ -190,9 +190,14 @@ for (const { name, subdomain, t, seed } of LANGUAGES) {
         await page.getByRole("button", { name: t.previousMonth }).click();
         await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
       }
-      await withUpdates.first().click();
+      // A day can hold meetings only; step through the busy days to one with an update.
       const schedule = page.getByRole("region", { name: t.schedule });
-      await expect(schedule.getByRole("link", { name: t.open }).first()).toBeVisible();
+      const updateLink = schedule.getByRole("link", { name: t.open }).first();
+      for (let i = 0; i < (await withUpdates.count()); i++) {
+        await withUpdates.nth(i).click();
+        if (await updateLink.isVisible()) break;
+      }
+      await expect(updateLink).toBeVisible();
       await expectNoViolations(page);
     });
   });
