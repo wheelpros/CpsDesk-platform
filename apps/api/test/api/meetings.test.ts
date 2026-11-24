@@ -218,3 +218,26 @@ describe("answering and cancelling", () => {
     }
   });
 });
+
+describe("a client profile's appointments", () => {
+  const range = () => {
+    const day = (offset: number) =>
+      new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
+    return `from=${day(0)}&to=${day(20)}`;
+  };
+
+  it("lists the client's meetings to their team, read-only without calendar.use", async () => {
+    const adminId = (await f.call(admin, "GET", "/api/auth/me")).json().id;
+    await f.grant(adminId, "clients.details");
+    const res = await f.call(admin, "GET", `/api/clients/${f.northwind}/meetings?${range()}`);
+    expect(res.statusCode).toBe(200);
+    const items: Meeting[] = res.json().items;
+    expect(items.map((m) => m.topic)).toContain("Q1 campaign kickoff");
+    expect(items.every((m) => m.actions.length === 0)).toBe(true);
+  });
+
+  it("hides a client the viewer can't open", async () => {
+    const res = await f.call(admin, "GET", `/api/clients/${f.blueDune}/meetings?${range()}`);
+    expect(res.statusCode).toBe(404);
+  });
+});

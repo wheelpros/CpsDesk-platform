@@ -685,3 +685,12 @@ describe("booking links across agencies", () => {
     expect((await call("GET", "/api/meetings/booking-requests", host("acme"))).json()).toEqual([]);
   });
 });
+
+describe("client profile appointments across agencies", () => {
+  it("never lists another agency's client's meetings", async () => {
+    const [betaClient] = await clientsOf("beta");
+    const url = `/api/clients/${betaClient!.id}/meetings?from=2027-01-01&to=2027-01-31`;
+    expect((await call("GET", url, host("acme"))).statusCode).toBe(404);
+    expect((await call("GET", url, host("beta"))).statusCode).toBe(200);
+  });
+});

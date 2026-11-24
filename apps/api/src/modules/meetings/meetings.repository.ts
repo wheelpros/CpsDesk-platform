@@ -84,6 +84,23 @@ export class MeetingsRepository {
     );
   }
 
+  /** One client's meetings starting between two instants, for their profile. */
+  async ofClient(agencyId: string, clientAccountId: string, from: Date, to: Date) {
+    return withTenant(this.db, agencyId, async (tx) =>
+      (
+        await selectMeetings(tx)
+          .where(
+            and(
+              eq(meetings.clientAccountId, clientAccountId),
+              sql`${meetings.startsAt} >= ${from.toISOString()}::timestamptz`,
+              sql`${meetings.startsAt} < ${to.toISOString()}::timestamptz`,
+            ),
+          )
+          .orderBy(asc(meetings.startsAt))
+      ).map(flatten),
+    );
+  }
+
   /** Visible meetings still to come that are pending or confirmed. */
   async upcoming(agencyId: string, viewer: MeetingViewer, now: Date) {
     return withTenant(this.db, agencyId, async (tx) =>

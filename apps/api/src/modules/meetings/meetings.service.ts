@@ -42,6 +42,26 @@ export class MeetingsService {
     return upcomingOf(this.meetings, agencyId, viewer);
   }
 
+  /**
+   * The Appointments section of a client's profile: every meeting of a client
+   * the viewer may open, read-only unless calendar.use lets them act.
+   */
+  async ofClient(
+    agencyId: string,
+    user: UserRow,
+    clientId: string,
+    query: MeetingsQuery,
+  ): Promise<MeetingList> {
+    const { account } = await this.clients.visible(agencyId, user, clientId);
+    const viewer = await this.viewers.staff(agencyId, user);
+    const { from, to } = rangeOf(query);
+    const now = new Date();
+    const items = (await this.meetings.ofClient(agencyId, account.id, from, to)).map((row) =>
+      toMeeting(row, viewer, now),
+    );
+    return { items, counts: countsOf(items.filter((m) => new Date(m.startsAt) > now)) };
+  }
+
   async read(agencyId: string, user: UserRow, id: string): Promise<Meeting> {
     const viewer = await this.viewers.booker(agencyId, user);
     return toMeeting(await visibleMeeting(this.meetings, agencyId, viewer, id), viewer, new Date());
