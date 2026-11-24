@@ -632,3 +632,29 @@ describe("meetings across agencies", () => {
     expect(res.statusCode).toBe(404);
   });
 });
+
+describe("client meetings across agencies", () => {
+  it("never shows a client another agency's meeting, and keeps sessions on their host", async () => {
+    const betaItems = (await call("GET", "/api/meetings/upcoming", host("beta"))).json().items;
+    const acmeClient = await signIn(testApp.app, "acme", undefined, "client@acme.test");
+    const asClient = (subdomain: string, url: string) =>
+      testApp.app.inject({
+        method: "GET",
+        url,
+        headers: { host: host(subdomain), origin: originOf(subdomain), cookie: acmeClient },
+      });
+    expect((await asClient("acme", `/api/my-meetings/${betaItems[0].id}`)).statusCode).toBe(404);
+    expect((await asClient("beta", "/api/my-meetings/upcoming")).statusCode).toBe(401);
+  });
+
+  it("never offers another agency's staff as a host", async () => {
+    const betaManager = (await call("GET", "/api/auth/me", host("beta"))).json().id;
+    const range = "from=2027-05-03&to=2027-05-07&duration=30";
+    const res = await call(
+      "GET",
+      `/api/meetings/open-times?${range}&host=${betaManager}`,
+      host("acme"),
+    );
+    expect(res.json().slots).toEqual([]);
+  });
+});

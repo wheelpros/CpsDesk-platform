@@ -114,12 +114,16 @@ export type RequestMeeting = z.infer<typeof requestMeetingSchema>;
 export const editMeetingRequestSchema = requestMeetingSchema.extend({ version: versionSchema });
 export type EditMeetingRequest = z.infer<typeof editMeetingRequestSchema>;
 
-/** ?from=&to=&duration= on open times; host= for staff looking at one person's. */
+/**
+ * ?from=&to=&duration= on open times, the days read in zone= (the browser's);
+ * host= for staff looking at a teammate's.
+ */
 export const openTimesQuerySchema = z.object({
   from: z.iso.date(),
   to: z.iso.date(),
   duration: z.coerce.number().pipe(durationSchema).catch(30),
   host: z.uuid().optional().catch(undefined),
+  zone: timeZoneSchema.optional().catch(undefined),
 });
 export type OpenTimesQuery = z.infer<typeof openTimesQuerySchema>;
 

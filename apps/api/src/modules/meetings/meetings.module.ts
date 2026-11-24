@@ -1,5 +1,12 @@
 import { Module } from "@nestjs/common";
 import { ClientsModule } from "../clients/clients.module";
+import { AvailabilityController } from "./availability/availability.controller";
+import { AvailabilityRepository } from "./availability/availability.repository";
+import { AvailabilityService } from "./availability/availability.service";
+import { OpenTimesService } from "./availability/open-times.service";
+import { ClientHostsService } from "./client-hosts.service";
+import { ClientMeetingsController } from "./client/client-meetings.controller";
+import { ClientMeetingsService } from "./client/client-meetings.service";
 import { MeetingViewerService } from "./meeting-viewer";
 import { MeetingsController } from "./meetings.controller";
 import { MeetingsRepository } from "./meetings.repository";
@@ -10,13 +17,19 @@ import { MeetingRecipientsRepository } from "./notify/meeting-recipients.reposit
 /** Calendar and meetings: staff appointments, client requests and booking links. */
 @Module({
   imports: [ClientsModule],
-  controllers: [MeetingsController],
+  // Fixed paths before /meetings/:id.
+  controllers: [AvailabilityController, MeetingsController, ClientMeetingsController],
   providers: [
     MeetingViewerService,
     MeetingsRepository,
     MeetingsService,
     MeetingNotifier,
     MeetingRecipientsRepository,
+    ClientHostsService,
+    AvailabilityRepository,
+    AvailabilityService,
+    OpenTimesService,
+    ClientMeetingsService,
   ],
 })
 export class MeetingsModule {}

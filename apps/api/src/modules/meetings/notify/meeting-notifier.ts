@@ -4,7 +4,7 @@ import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
 import { MailService } from "../../../core/mail/mail.service";
-import { PermissionService } from "../../../core/permissions/permission.service";
+import { ClientHostsService } from "../client-hosts.service";
 import { meetingInvite } from "./meeting-invite";
 import { meetingEmail, type MeetingEvent } from "./meeting.email";
 import { MeetingRecipientsRepository, type MeetingPeople } from "./meeting-recipients.repository";
@@ -37,7 +37,7 @@ interface Recipient {
 export class MeetingNotifier {
   constructor(
     private readonly people: MeetingRecipientsRepository,
-    private readonly permissions: PermissionService,
+    private readonly hosts: ClientHostsService,
     private readonly mail: MailService,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
@@ -91,33 +91,10 @@ export class MeetingNotifier {
     const { meeting, host, requester, team } = found;
     const path = `/appointments?meeting=${meeting.id}`;
     const named = unique([host, requester?.kind === "staff" ? requester : null]);
-    const answerers = named.length
-      ? named
-      : await this.holding(
-          agencyId,
-          team.length ? team : await this.people.activeStaff(agencyId),
-          team.length === 0,
-        );
+    const answerers = named.length ? named : await this.hosts.answerers(agencyId, team);
     return answerers
       .filter((p) => p.id !== actorUserId && p.status === "active")
       .map((p) => this.person(p, path));
-  }
-
-  /** Who of these may answer: calendar.use, and clients.view_all when nobody is assigned. */
-  private async holding(
-    agencyId: string,
-    candidates: UserRow[],
-    needsViewAll: boolean,
-  ): Promise<UserRow[]> {
-    const checked = await Promise.all(
-      candidates.map(async (user) => {
-        const held = new Set(await this.permissions.held(agencyId, user));
-        return held.has("calendar.use") && (!needsViewAll || held.has("clients.view_all"))
-          ? user
-          : null;
-      }),
-    );
-    return checked.filter((user): user is UserRow => user !== null);
   }
 
   private person(user: UserRow, path: string): Recipient {

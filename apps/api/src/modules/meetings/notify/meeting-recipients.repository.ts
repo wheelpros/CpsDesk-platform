@@ -77,6 +77,29 @@ export class MeetingRecipientsRepository {
     });
   }
 
+  async ownerOf(agencyId: string, clientAccountId: string): Promise<string | null> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [row] = await tx
+        .select({ owner: clientAccounts.ownerUserId })
+        .from(clientAccounts)
+        .where(eq(clientAccounts.id, clientAccountId));
+      return row?.owner ?? null;
+    });
+  }
+
+  /** Active staff on a client's team. */
+  async teamOf(agencyId: string, clientAccountId: string): Promise<UserRow[]> {
+    return withTenant(this.db, agencyId, async (tx) =>
+      (
+        await tx
+          .select({ user: users })
+          .from(clientStaff)
+          .innerJoin(users, eq(users.id, clientStaff.userId))
+          .where(and(eq(clientStaff.clientAccountId, clientAccountId), eq(users.status, "active")))
+      ).map((row) => row.user),
+    );
+  }
+
   /** Active staff, for finding who may answer a request from a client nobody is assigned to. */
   async activeStaff(agencyId: string): Promise<UserRow[]> {
     return withTenant(this.db, agencyId, (tx) =>
