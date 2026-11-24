@@ -13,6 +13,7 @@ export function meetingEntry(meeting: Meeting): CalendarEntry {
     title: meeting.topic,
     date: dayOf(meeting.startsAt),
     time: clockOf(meeting.startsAt),
+    minutes: meeting.durationMinutes,
     done: meeting.status === "confirmed",
     pending: meeting.status === "pending",
     kind: "meeting",

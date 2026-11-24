@@ -8,13 +8,15 @@ import {
   monthTitle,
   type CalendarEntry,
 } from "@/features/projects/calendar/month-calendar";
+import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { dateLocaleOf } from "@/shared/lib/dates";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { rangeOf, shiftDay, weekOf, type CalendarView } from "./calendar-range";
-import { WeekGrid } from "./week-grid";
+import { TimeGrid, type TimeGridActions } from "./time-grid";
+import { WeekList } from "./week-list";
 
-interface CalendarPanelProps {
+interface CalendarPanelProps extends TimeGridActions {
   view: CalendarView;
   day: string;
   onDay: (day: string) => void;
@@ -47,8 +49,10 @@ export function CalendarPanel({
   weekStart,
   busy,
   legend,
+  ...actions
 }: CalendarPanelProps) {
   const { t, i18n } = useTranslation();
+  const isPhone = useIsPhone();
   const title = titleOf(view, day, weekStart, dateLocaleOf(i18n.language));
   return (
     <Card aria-labelledby="calendar-title" className="mb-5.5">
@@ -88,8 +92,17 @@ export function CalendarPanel({
             countLabel={(count) => t("meetings.calendar.on", { count })}
             tone="brand"
           />
+        ) : view === "week" && isPhone ? (
+          <WeekList
+            days={weekOf(day, weekStart)}
+            entries={entries}
+            selected={day}
+            onSelect={onDay}
+            label={title}
+          />
         ) : (
-          <WeekGrid
+          <TimeGrid
+            {...actions}
             days={view === "week" ? weekOf(day, weekStart) : [day]}
             entries={entries}
             selected={day}

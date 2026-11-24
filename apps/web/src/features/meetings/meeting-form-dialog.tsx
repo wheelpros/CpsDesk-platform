@@ -96,18 +96,31 @@ function fromMeeting(meeting: Meeting): Form {
   };
 }
 
+/** A day and time chosen on the calendar. */
+export interface MeetingStart {
+  date: string;
+  time: string;
+}
+
 interface MeetingFormDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   /** The meeting being edited; a new one otherwise. */
   meeting?: Meeting | null;
+  /** When a new one starts, if that was chosen already. */
+  start?: MeetingStart | null;
 }
 
 /**
  * Staff book a meeting outright or send it to a client's owner to confirm.
  * When the time overlaps one of theirs, they're told and can book it anyway.
  */
-export function MeetingFormDialog({ open, onOpenChange, meeting = null }: MeetingFormDialogProps) {
+export function MeetingFormDialog({
+  open,
+  onOpenChange,
+  meeting = null,
+  start = null,
+}: MeetingFormDialogProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const editing = meeting !== null;
@@ -118,8 +131,8 @@ export function MeetingFormDialog({ open, onOpenChange, meeting = null }: Meetin
     defaultValues: blank(),
   });
   useEffect(() => {
-    if (open) values.reset(meeting ? fromMeeting(meeting) : blank());
-  }, [open, meeting, values]);
+    if (open) values.reset(meeting ? fromMeeting(meeting) : { ...blank(), ...start });
+  }, [open, meeting, start, values]);
 
   const save = useMutation({
     mutationFn: async ({ input, force }: { input: Form; force: boolean }) => {

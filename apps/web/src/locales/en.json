@@ -1012,6 +1012,7 @@
       "legend": "Meetings",
       "legendPending": "Waiting for an answer",
       "legendUpdates": "Project updates",
+      "legendClosed": "Outside your hours",
       "title": "Calendar",
       "on_one": "{{count}} item",
       "on_other": "{{count}} items",

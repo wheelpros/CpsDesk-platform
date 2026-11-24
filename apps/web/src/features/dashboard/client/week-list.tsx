@@ -9,8 +9,7 @@ import {
 import { cn } from "@/shared/lib/cn";
 import { dateLocaleOf } from "@/shared/lib/dates";
 
-interface WeekGridProps {
-  /** The days to draw: seven for the week, one for the day. */
+interface WeekListProps {
   days: readonly string[];
   entries: readonly CalendarEntry[];
   selected: string;
@@ -19,22 +18,16 @@ interface WeekGridProps {
 }
 
 /**
- * Days side by side, each listing its updates with their times. On a phone
- * the days stack into rows.
+ * A week on a phone, which has no room for seven days of hours: a row per day,
+ * listing its entries with their times.
  */
-export function WeekGrid({ days, entries, selected, onSelect, label }: WeekGridProps) {
+export function WeekList({ days, entries, selected, onSelect, label }: WeekListProps) {
   const { t, i18n } = useTranslation();
   const locale = dateLocaleOf(i18n.language);
   const ofDay = byDay(entries);
   const now = today();
   return (
-    <ul
-      aria-label={label}
-      className={cn(
-        "grid overflow-hidden rounded-control border border-line",
-        days.length > 1 && "tablet:grid-cols-7",
-      )}
-    >
+    <ul aria-label={label} className="grid overflow-hidden rounded-control border border-line">
       {days.map((date) => {
         const items = ofDay.get(date) ?? [];
         const summary = items.length
@@ -42,17 +35,13 @@ export function WeekGrid({ days, entries, selected, onSelect, label }: WeekGridP
           : t("meetings.calendar.none");
         const isSelected = date === selected;
         return (
-          <li
-            key={date}
-            className="border-line not-first:border-t tablet:not-first:border-t-0 tablet:not-first:border-s"
-          >
+          <li key={date} className="border-line not-first:border-t">
             <button
               type="button"
               aria-pressed={isSelected}
               onClick={() => onSelect(date)}
               className={cn(
-                "grid h-full w-full content-start gap-1.5 p-2 text-start outline-none focus-visible:ring-3 focus-visible:ring-brand/30 focus-visible:ring-inset",
-                days.length > 1 ? "min-h-16 tablet:min-h-40" : "min-h-32",
+                "grid h-full min-h-16 w-full content-start gap-1.5 p-2 text-start outline-none focus-visible:ring-3 focus-visible:ring-brand/30 focus-visible:ring-inset",
                 isSelected && "bg-brand-soft ring-2 ring-brand ring-inset",
               )}
             >

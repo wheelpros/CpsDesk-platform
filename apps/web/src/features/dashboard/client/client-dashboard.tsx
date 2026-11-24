@@ -73,6 +73,10 @@ export function ClientDashboard() {
     })),
     ...live.map(meetingEntry),
   ];
+  const openMeeting = (id: string) => {
+    const meeting = live.find((m) => m.id === id);
+    if (meeting) openDetails(meeting);
+  };
   const coming = upcoming.data?.items ?? [];
 
   return (
@@ -111,6 +115,7 @@ export function ClientDashboard() {
                   day={day}
                   onDay={setDay}
                   entries={entries}
+                  onOpenMeeting={openMeeting}
                   weekStart={weekStart}
                   busy={calendar.isFetching || meetings.isFetching}
                   legend={<CalendarLegend show={["updates", "meetings", "pending"]} />}

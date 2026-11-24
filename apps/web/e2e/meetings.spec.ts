@@ -54,11 +54,25 @@ const randomTime = () =>
   `${String(9 + Math.floor(Math.random() * 8)).padStart(2, "0")}:${String(5 * Math.floor(Math.random() * 12)).padStart(2, "0")}`;
 
 const LANGUAGES = [
-  { name: "English", subdomain: "acme", m: en.meetings, nav: en.nav, shared: en.shared },
-  { name: "Arabic", subdomain: "beta", m: ar.meetings as Copy, nav: ar.nav, shared: ar.shared },
+  {
+    name: "English",
+    subdomain: "acme",
+    m: en.meetings,
+    nav: en.nav,
+    shared: en.shared,
+    cal: en.dashboard.calendar,
+  },
+  {
+    name: "Arabic",
+    subdomain: "beta",
+    m: ar.meetings as Copy,
+    nav: ar.nav,
+    shared: ar.shared,
+    cal: ar.dashboard.calendar,
+  },
 ] as const;
 
-for (const { name, subdomain, m, nav } of LANGUAGES) {
+for (const { name, subdomain, m, nav, cal } of LANGUAGES) {
   const manager = `account-manager@${subdomain}.test`;
   const client = `client@${subdomain}.test`;
 
@@ -132,6 +146,38 @@ for (const { name, subdomain, m, nav } of LANGUAGES) {
       await expectNoViolations(page);
       await hours.getByRole("button", { name: m.availabilityForm.save }).click();
       await expect(page.getByText(m.toast.availability)).toBeVisible();
+    });
+
+    test("staff start a meeting from an empty time and open it on the hours", async ({ page }) => {
+      const topic = unique("Grid");
+      const time = `${String(9 + Math.floor(Math.random() * 10)).padStart(2, "0")}:30`;
+      await signIn(page, subdomain, manager);
+      await page.goto(agencyUrl(subdomain, "/appointments"));
+      await page.getByRole("tab", { name: cal.day, exact: true }).click();
+      await page.getByRole("button", { name: cal.next.day }).click();
+      await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
+      const hours = page.locator("[data-slot-time]");
+      // Earlier runs may have covered the middle of the row; its event still reaches it.
+      await hours.and(page.locator(`[data-slot-time$="T${time}"]`)).dispatchEvent("click");
+
+      const dialog = page.getByRole("dialog", { name: m.form.titleNew });
+      await expect(dialog.getByLabel(m.time, { exact: true })).toHaveValue(time);
+      await dialog.getByRole("combobox", { name: m.form.chooseClient }).click();
+      await page.getByRole("option").first().click();
+      await dialog.getByLabel(m.topic).fill(topic);
+      await dialog.getByRole("button", { name: m.form.book, exact: true }).click();
+      const anyway = dialog.getByRole("button", { name: m.form.bookAnyway });
+      const booked = page.getByText(toastText(m.toast.booked, { topic }));
+      await expect(booked.or(anyway)).toBeVisible();
+      if (await anyway.isVisible()) await anyway.click();
+      await expect(booked).toBeVisible();
+
+      const block = page.getByRole("button", {
+        name: new RegExp(`^${time} .*${escape(topic)}.*${escape(m.state.staff.confirmed)}$`),
+      });
+      await expectNoViolations(page);
+      await block.press("Enter");
+      await expect(page.getByRole("dialog")).toContainText(topic);
     });
 
     test("a guest books from an emailed link without an account", async ({ page, request }) => {

@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CalendarClock, Link2, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useCan } from "@/features/auth/use-session";
 import { CalendarLegend } from "@/features/dashboard/client/calendar-legend";
 import { CalendarPanel } from "@/features/dashboard/client/calendar-panel";
 import {
@@ -24,9 +25,14 @@ import { AvailabilityDialog } from "../availability-dialog";
 import { BookingLinkDialog } from "../booking-link-dialog";
 import { BookingLinksList } from "../booking-links-list";
 import { isLive, meetingEntry, onDay } from "../meeting-entries";
-import { MeetingFormDialog } from "../meeting-form-dialog";
+import { MeetingFormDialog, type MeetingStart } from "../meeting-form-dialog";
 import { MeetingList } from "../meeting-list";
-import { meetingsBetweenQuery, upcomingMeetingsQuery } from "../meetings-queries";
+import {
+  availabilityQuery,
+  meetingsBetweenQuery,
+  upcomingMeetingsQuery,
+} from "../meetings-queries";
+import { openHoursOn } from "../open-hours";
 import { useMeetingDialogs } from "../use-meeting-dialogs";
 
 type ListTab = "needs" | "waiting" | "upcoming" | "links";
@@ -47,6 +53,14 @@ function useLinkedMeeting(
   }, [linked, meetings, open]);
 }
 
+interface FormState {
+  open: boolean;
+  meeting: Meeting | null;
+  /** Where on the calendar a new meeting was started, if it was. */
+  start: MeetingStart | null;
+}
+const CLOSED_FORM: FormState = { open: false, meeting: null, start: null };
+
 /**
  * The staff Appointments page: the calendar on top, the chosen day's
  * meetings under it, then what waits on whom, and the booking links sent.
@@ -56,22 +70,26 @@ export function AppointmentsPage() {
   const [view, setView] = useState<CalendarView>("week");
   const [day, setDay] = useState(() => today());
   const [tab, setTab] = useState<ListTab>("needs");
-  const [form, setForm] = useState<{ open: boolean; meeting: Meeting | null }>({
-    open: false,
-    meeting: null,
-  });
+  const [form, setForm] = useState<FormState>(CLOSED_FORM);
   const [availabilityOpen, setAvailabilityOpen] = useState(false);
   const [linkOpen, setLinkOpen] = useState(false);
   const weekStart = weekStartFor(i18n.language);
   const { from, to } = rangeOf(view, day, weekStart);
   const calendar = useQuery(meetingsBetweenQuery("staff", from, to));
+  const canBook = useCan()("calendar.use");
+  const availability = useQuery({ ...availabilityQuery, enabled: canBook }).data;
+  const hours = availability?.saved ? availability : undefined;
   const upcoming = useQuery(upcomingMeetingsQuery("staff"));
   const { openDetails, onAction, dialogs } = useMeetingDialogs("staff", (meeting) =>
-    setForm({ open: true, meeting }),
+    setForm({ open: true, meeting, start: null }),
   );
   useLinkedMeeting(upcoming.data?.items, openDetails);
 
   const inRange = (calendar.data?.items ?? []).filter(isLive);
+  const openMeeting = (id: string) => {
+    const meeting = inRange.find((m) => m.id === id);
+    if (meeting) openDetails(meeting);
+  };
   const all = upcoming.data?.items ?? [];
   const lists: Record<Exclude<ListTab, "links">, Meeting[]> = {
     needs: all.filter((m) => m.viewerState === "needs_answer"),
@@ -95,7 +113,7 @@ export function AppointmentsPage() {
               <Link2 aria-hidden />
               {t("meetings.bookingLink")}
             </Button>
-            <Button onClick={() => setForm({ open: true, meeting: null })}>
+            <Button onClick={() => setForm({ ...CLOSED_FORM, open: true })}>
               <Plus aria-hidden />
               {t("meetings.new")}
             </Button>
@@ -121,8 +139,23 @@ export function AppointmentsPage() {
                 onDay={setDay}
                 entries={inRange.map(meetingEntry)}
                 weekStart={weekStart}
+                onOpenMeeting={openMeeting}
+                onPickTime={
+                  canBook
+                    ? (date, time) => setForm({ open: true, meeting: null, start: { date, time } })
+                    : undefined
+                }
+                openHours={hours && ((date) => openHoursOn(hours, date))}
                 busy={calendar.isFetching}
-                legend={<CalendarLegend show={["meetings", "pending"]} />}
+                legend={
+                  <CalendarLegend
+                    show={
+                      hours && option !== "month"
+                        ? ["meetings", "pending", "closed"]
+                        : ["meetings", "pending"]
+                    }
+                  />
+                }
               />
             </TabsContent>
           ))}
@@ -194,6 +227,7 @@ export function AppointmentsPage() {
       <MeetingFormDialog
         open={form.open}
         meeting={form.meeting}
+        start={form.start}
         onOpenChange={(open) => setForm((f) => ({ ...f, open }))}
       />
       <AvailabilityDialog open={availabilityOpen} onOpenChange={setAvailabilityOpen} />

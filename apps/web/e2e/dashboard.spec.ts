@@ -182,6 +182,7 @@ for (const { name, subdomain, t, seed } of LANGUAGES) {
       await expect(page.getByRole("button", { pressed: true })).toHaveCount(1);
       await page.getByRole("tab", { name: t.day }).click();
       await expect(page.getByRole("region", { name: t.schedule })).toBeVisible();
+      await expect(page.getByText("08:00", { exact: true })).toBeVisible();
       await expectNoViolations(page);
 
       await month.click();

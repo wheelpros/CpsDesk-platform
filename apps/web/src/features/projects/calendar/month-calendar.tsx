@@ -23,6 +23,8 @@ export interface CalendarEntry {
   pending?: boolean;
   /** Shown before the title, as 14:30. */
   time?: string | null;
+  /** How long it lasts, when it has a length. */
+  minutes?: number;
   /** A meeting keeps its own colours on any calendar: green once confirmed, amber and dashed while it waits. */
   kind?: "meeting";
 }
@@ -268,7 +270,7 @@ export function EntryChip({ entry, tone }: { entry: CalendarEntry; tone: EntryTo
     <span
       className={cn(
         "truncate rounded px-1.5 py-0.5 text-[11px] font-bold",
-        chipTone(tone, entry),
+        entryTone(tone, entry),
         entry.pending && "border border-dashed border-current",
       )}
     >
@@ -278,7 +280,7 @@ export function EntryChip({ entry, tone }: { entry: CalendarEntry; tone: EntryTo
   );
 }
 
-function chipTone(tone: EntryTone, entry: CalendarEntry): string {
+export function entryTone(tone: EntryTone, entry: CalendarEntry): string {
   if (entry.kind === "meeting")
     return entry.done ? "bg-success-soft text-success" : "bg-warn-soft text-warn";
   if (tone === "brand") return "bg-brand-soft text-ink";

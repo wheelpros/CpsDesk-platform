@@ -5,12 +5,14 @@ const SWATCH = {
   updates: "bg-brand",
   meetings: "bg-success",
   pending: "bg-warn",
+  closed: "border border-field-line bg-field",
 } as const;
 
 const LABEL = {
   updates: "meetings.calendar.legendUpdates",
   meetings: "meetings.calendar.legend",
   pending: "meetings.calendar.legendPending",
+  closed: "meetings.calendar.legendClosed",
 } as const;
 
 /** What each colour on the calendar stands for. */
