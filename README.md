@@ -59,6 +59,15 @@ Each agency has an optional brand colour (`agencies.brand_color`) and a logo per
 - **Permissions**: the original portal's catalog (`packages/permissions`), decided on every request; routes are closed unless `@Public()`, and `@RequirePermission()` adds a key.
 - **Audit**: `recordAudit()` runs inside the same transaction as the change; the API's role cannot edit or delete audit rows.
 
+## Files library
+
+Staff keep files at `/files`, private to whoever uploaded them, the Director included. The owner shares a file with the team (everyone who holds `pages.files`, or chosen people) and, separately, with client accounts; others may look and download, never change it. Clients see what was shared with their company on the same address, and staff with `clients.details` see it on the client's profile. Routes are under `/api/library` (project and phase files keep `/api/files`).
+
+- **Uploads** (up to 50 MB) are spooled to a temporary file, their type is read from the bytes (`core/storage/file-kind.ts`), and only then do they reach storage under `agencies/<id>/library/`. Programs, HTML and SVG are refused.
+- **Downloads** are checked and audited, then redirected to a signed storage link that works for 60 seconds. Previews (a re-encoded picture, a PDF, the start of a text file) go through the API.
+- **Sharing with a client** emails its people once per batch, with a count and no file names.
+- **A deleted staff account** hands its files to the Director (a trigger in the `library_rls` migration); merging clients moves their shares.
+
 ## Tests
 
 ```sh
