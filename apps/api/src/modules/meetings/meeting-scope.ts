@@ -1,0 +1,22 @@
+import { eq, sql, meetings, type SQL } from "@cpsdesk/db";
+import type { MeetingViewer } from "./meeting-viewer";
+
+/**
+ * Which meetings a viewer sees. Clients: their own account's. Staff, whatever
+ * their role: meetings they host or asked for, those of clients whose team
+ * they are on, and with clients.view_all the unanswered requests of clients
+ * nobody is assigned to, so those never sit unseen.
+ */
+export function meetingScope(viewer: MeetingViewer): SQL {
+  if (viewer.kind === "client") return eq(meetings.clientAccountId, viewer.clientAccountId);
+  const unassigned = viewer.seesUnassigned
+    ? sql`or (${meetings.requestedBy} = 'client' and ${meetings.status} = 'pending'
+        and ${meetings.hostUserId} is null
+        and not exists (select 1 from client_staff cs where cs.client_account_id = ${meetings.clientAccountId}))`
+    : sql``;
+  return sql`(${meetings.hostUserId} = ${viewer.id}
+    or ${meetings.requestedByUserId} = ${viewer.id}
+    or exists (select 1 from client_staff cs
+      where cs.client_account_id = ${meetings.clientAccountId} and cs.user_id = ${viewer.id})
+    ${unassigned})`;
+}

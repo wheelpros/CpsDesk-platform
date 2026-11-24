@@ -17,7 +17,9 @@ import { ClientsPage } from "@/features/clients/list/clients-page";
 import { ClientProfilePage } from "@/features/clients/profile/client-profile-page";
 import { SignUpRequestPage } from "@/features/clients/sign-up/sign-up-request-page";
 import { meQuery } from "@/features/auth/use-session";
-import { OverviewPage } from "@/features/overview/overview-page";
+import { DashboardPage } from "@/features/dashboard/dashboard-page";
+import { AppointmentsPage } from "@/features/meetings/staff/appointments-page";
+import { BookPage } from "@/features/meetings/book/book-page";
 import { ProfilePage } from "@/features/profile/profile-page";
 import { EditProjectPage, NewProjectPage } from "@/features/projects/form/project-form-page";
 import { ProjectPage } from "@/features/projects/detail/project-page";
@@ -94,7 +96,6 @@ const COMING_SOON = [
   "/content",
   "/inquiries",
   "/files",
-  "/appointments",
   "/messages",
   "/notifications",
   "/tracking",
@@ -163,19 +164,28 @@ const acceptInvitationRoute = createRoute({
   component: AcceptInvitationPage,
 });
 
+/** The emailed booking link: no sign-in, the token in the address's fragment. */
+const bookRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/book",
+  component: BookPage,
+});
+
 const routeTree = rootRoute.addChildren([
   signInRoute,
   signUpRoute,
   forgotPasswordRoute,
   resetPasswordRoute,
   acceptInvitationRoute,
+  bookRoute,
   appRoute.addChildren([
-    page("/", OverviewPage),
+    page("/", DashboardPage),
     page("/clients", ClientsPage),
     signUpRequestRoute,
     clientProfileRoute,
     page("/profile", ProfilePage),
     page("/projects", ProjectsPage),
+    page("/appointments", AppointmentsPage),
     newProjectRoute,
     editProjectRoute,
     projectRoute,

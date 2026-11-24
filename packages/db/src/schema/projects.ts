@@ -221,3 +221,37 @@ export const phaseAssignments = pgTable(
     tenantPolicy(() => t.agencyId),
   ],
 );
+
+/**
+ * Every status a teammate's part of a phase has had, written in the same
+ * transaction as the change, so the dashboard can rebuild any past week.
+ * Goes with the phase; the person's id outlives them.
+ */
+export const phaseAssignmentEvents = pgTable(
+  "phase_assignment_events",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    phaseId: uuid("phase_id").notNull(),
+    userId: uuid("user_id").notNull(),
+    status: text("status", { enum: ASSIGNMENT_STATUSES }).notNull(),
+    changedAt: timestamp("changed_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("phase_assignment_events_agency_id_idx").on(t.agencyId),
+    index("phase_assignment_events_phase_idx").on(t.agencyId, t.phaseId, t.changedAt),
+    unique("phase_assignment_events_agency_id_id_key").on(t.agencyId, t.id),
+    check(
+      "phase_assignment_events_status_check",
+      sql`${t.status} in ('todo', 'in_progress', 'done')`,
+    ),
+    foreignKey({
+      name: "phase_assignment_events_phase_fk",
+      columns: [t.agencyId, t.phaseId],
+      foreignColumns: [projectPhases.agencyId, projectPhases.id],
+    }).onDelete("cascade"),
+    tenantPolicy(() => t.agencyId),
+  ],
+);

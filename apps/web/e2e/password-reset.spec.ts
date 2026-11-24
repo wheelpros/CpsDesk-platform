@@ -5,9 +5,10 @@ const NEW_PASSWORD = "a-brand-new-passphrase";
 
 // Each project resets its own account, so the one-email-a-minute limit never
 // meets itself, and the test can run again: a reset needs no old password.
+// Nothing else signs in as these owners, so the changed password trips no one.
 const ACCOUNTS = {
-  desktop: { subdomain: "acme", email: "account-manager@acme.test" },
-  phone: { subdomain: "beta", email: "account-manager@beta.test" },
+  desktop: { subdomain: "acme", email: "blue-dune@acme.test" },
+  phone: { subdomain: "beta", email: "falcon@beta.test" },
 } as const;
 
 const TEXT = {

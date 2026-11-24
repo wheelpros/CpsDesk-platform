@@ -215,7 +215,7 @@ for (const lang of ["en", "ar"] as const) {
         await menuButton.click();
         await expect(page.getByRole("dialog")).toBeVisible();
         // The open dialog hides the rest of the page from the accessibility tree.
-        await expect(page.locator("button[aria-haspopup=dialog]")).toHaveAttribute(
+        await expect(page.locator(`button[aria-label="${L.openMenu}"]`)).toHaveAttribute(
           "aria-expanded",
           "true",
         );

@@ -491,10 +491,205 @@ describe("stored files across agencies", () => {
   });
 });
 
+describe("the dashboard across agencies", () => {
+  /** A beta phase the beta director is on, in a project of beta's first client. */
+  async function betaWork() {
+    const [betaClient] = await clientsOf("beta");
+    const betaDirector = (await call("GET", "/api/auth/me", host("beta"))).json().id as string;
+    const project = (
+      await call("POST", "/api/projects", host("beta"), {
+        clientId: betaClient!.id,
+        title: "Beta dashboard",
+        description: null,
+        startDate: "2026-01-01",
+        endDate: "2026-02-01",
+        status: "active",
+        progress: 0,
+        managerId: null,
+        memberIds: [betaDirector],
+      })
+    ).json().id as string;
+    await call("POST", `/api/projects/${project}/phases`, host("beta"), {
+      title: "Beta-only phase",
+      link: null,
+      description: "",
+      date: "2020-01-02",
+      time: null,
+      dueDate: null,
+      priority: "low",
+      notes: null,
+      publishNow: true,
+      teammates: [{ userId: betaDirector, workNote: null }],
+    });
+    return { project };
+  }
+
+  it("lists only the host's phases in my work", async () => {
+    const { project } = await betaWork();
+    const titlesOn = async (subdomain: string) =>
+      (await call("GET", "/api/dashboard/my-work", host(subdomain)))
+        .json()
+        .items.map((i: { projectId: string; title: string }) => i.projectId);
+    expect(await titlesOn("beta")).toContain(project);
+    expect(await titlesOn("acme")).not.toContain(project);
+  });
+
+  it("lists only the host's phases and people in the team's work", async () => {
+    const { project } = await betaWork();
+    const team = async (subdomain: string, query = "") =>
+      (await call("GET", `/api/dashboard/team-work${query}`, host(subdomain))).json();
+    const projectsOf = (work: { items: { projectId: string }[] }) =>
+      work.items.map((i) => i.projectId);
+    expect(projectsOf(await team("beta"))).toContain(project);
+    const acme = await team("acme");
+    expect(projectsOf(acme)).not.toContain(project);
+    expect(acme.people.map((p: { name: string }) => p.name)).not.toContain("مدير بيتا");
+    const betaDirector = (await call("GET", "/api/auth/me", host("beta"))).json().id;
+    expect((await team("acme", `?person=${betaDirector}`)).items).toEqual([]);
+  });
+
+  it("shows a client only their own agency's updates on the calendar", async () => {
+    await betaWork();
+    const range = "/api/dashboard/calendar?from=2020-01-01&to=2020-01-31";
+    const asClient = (subdomain: string, cookie: string) =>
+      testApp.app.inject({
+        method: "GET",
+        url: range,
+        headers: { host: host(subdomain), origin: originOf(subdomain), cookie },
+      });
+    const acmeClient = await signIn(testApp.app, "acme", undefined, "client@acme.test");
+    const titles = (await asClient("acme", acmeClient))
+      .json()
+      .items.map((i: { title: string }) => i.title);
+    expect(titles).not.toContain("Beta-only phase");
+    expect((await asClient("beta", acmeClient)).statusCode).toBe(401);
+  });
+
+  it("won't answer one agency's session on another agency's host", async () => {
+    const res = await testApp.app.inject({
+      method: "GET",
+      url: "/api/dashboard/my-work",
+      headers: { host: host("beta"), origin: originOf("beta"), cookie: cookies.acme },
+    });
+    expect(res.statusCode).toBe(401);
+  });
+});
+
 describe("client schedules across agencies", () => {
   it("never shows another agency's client", async () => {
     const [betaClient] = await clientsOf("beta");
     const url = `/api/clients/${betaClient!.id}/schedule?month=2026-01`;
+    expect((await call("GET", url, host("acme"))).statusCode).toBe(404);
+    expect((await call("GET", url, host("beta"))).statusCode).toBe(200);
+  });
+});
+
+describe("meetings across agencies", () => {
+  const betaMeeting = async () => {
+    const items = (await call("GET", "/api/meetings/upcoming", host("beta"))).json().items;
+    return items[0] as { id: string; version: number };
+  };
+
+  it("never reads, answers, moves or cancels another agency's meeting", async () => {
+    const meeting = await betaMeeting();
+    const url = `/api/meetings/${meeting.id}`;
+    const version = meeting.version;
+    const tries = [
+      call("GET", url, host("acme")),
+      call("POST", `${url}/answer`, host("acme"), { answer: "decline", message: "", version }),
+      call("POST", `${url}/cancel`, host("acme"), { reason: "", version }),
+      call("PUT", url, host("acme"), {
+        topic: "Taken",
+        notes: "",
+        startsAt: "2027-05-03T10:00:00Z",
+        durationMinutes: 30,
+        timeZone: "Asia/Riyadh",
+        version,
+      }),
+    ];
+    for (const res of await Promise.all(tries)) {
+      expect(res.statusCode).toBe(404);
+      expect(res.json()).toEqual({ error: { code: "not_found", message: "Not found" } });
+    }
+    expect((await call("GET", url, host("beta"))).statusCode).toBe(200);
+    const acmeTopics = (await call("GET", "/api/meetings/upcoming", host("acme")))
+      .json()
+      .items.map((m: { id: string }) => m.id);
+    expect(acmeTopics).not.toContain(meeting.id);
+  });
+
+  it("won't book another agency's client", async () => {
+    const [betaClient] = await clientsOf("beta");
+    const res = await call("POST", "/api/meetings", host("acme"), {
+      mode: "direct",
+      attendee: { kind: "client", clientAccountId: betaClient!.id },
+      topic: "Cross",
+      notes: "",
+      startsAt: "2027-05-04T10:00:00Z",
+      durationMinutes: 30,
+      timeZone: "Europe/London",
+    });
+    expect(res.statusCode).toBe(404);
+  });
+});
+
+describe("client meetings across agencies", () => {
+  it("never shows a client another agency's meeting, and keeps sessions on their host", async () => {
+    const betaItems = (await call("GET", "/api/meetings/upcoming", host("beta"))).json().items;
+    const acmeClient = await signIn(testApp.app, "acme", undefined, "client@acme.test");
+    const asClient = (subdomain: string, url: string) =>
+      testApp.app.inject({
+        method: "GET",
+        url,
+        headers: { host: host(subdomain), origin: originOf(subdomain), cookie: acmeClient },
+      });
+    expect((await asClient("acme", `/api/my-meetings/${betaItems[0].id}`)).statusCode).toBe(404);
+    expect((await asClient("beta", "/api/my-meetings/upcoming")).statusCode).toBe(401);
+  });
+
+  it("never offers another agency's staff as a host", async () => {
+    const betaManager = (await call("GET", "/api/auth/me", host("beta"))).json().id;
+    const range = "from=2027-05-03&to=2027-05-07&duration=30";
+    const res = await call(
+      "GET",
+      `/api/meetings/open-times?${range}&host=${betaManager}`,
+      host("acme"),
+    );
+    expect(res.json().slots).toEqual([]);
+  });
+});
+
+describe("booking links across agencies", () => {
+  it("never opens or withdraws another agency's booking request", async () => {
+    await call("POST", "/api/meetings/booking-requests", host("beta"), {
+      attendee: { kind: "guest", name: "ضيف", email: "guest-beta@example.com" },
+      topic: "Beta call",
+      notes: "",
+      durationMinutes: 30,
+      windowDays: 7,
+    });
+    await testApp.mailSettled();
+    const token = /#token=([\w-]+)/.exec(testApp.mail.lastTo("guest-beta@example.com")!.text)![1]!;
+    const asVisitor = (subdomain: string) =>
+      testApp.app.inject({
+        method: "POST",
+        url: "/api/booking/view",
+        payload: { token },
+        headers: { host: host(subdomain), origin: originOf(subdomain) },
+      });
+    expect((await asVisitor("acme")).statusCode).toBe(404);
+    expect((await asVisitor("beta")).statusCode).toBe(200);
+    const [request] = (await call("GET", "/api/meetings/booking-requests", host("beta"))).json();
+    const cancel = `/api/meetings/booking-requests/${request.id}/cancel`;
+    expect((await call("POST", cancel, host("acme"))).statusCode).toBe(404);
+    expect((await call("GET", "/api/meetings/booking-requests", host("acme"))).json()).toEqual([]);
+  });
+});
+
+describe("client profile appointments across agencies", () => {
+  it("never lists another agency's client's meetings", async () => {
+    const [betaClient] = await clientsOf("beta");
+    const url = `/api/clients/${betaClient!.id}/meetings?from=2027-01-01&to=2027-01-31`;
     expect((await call("GET", url, host("acme"))).statusCode).toBe(404);
     expect((await call("GET", url, host("beta"))).statusCode).toBe(200);
   });

@@ -17,3 +17,4 @@ export * from "./sign-in";
 export * from "./media";
 export * from "./projects";
 export * from "./files";
+export * from "./meetings";

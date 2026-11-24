@@ -35,7 +35,7 @@ export class ApiErrorFilter implements ExceptionFilter {
 
     const body: ApiError = {
       error: {
-        code: CODES[status] ?? "internal_error",
+        code: (status < 500 && codeOf(exception)) || CODES[status] || "internal_error",
         message: status >= 500 ? "Something went wrong" : messageOf(exception),
       },
     };
@@ -49,4 +49,13 @@ function messageOf(exception: unknown): string {
   if (typeof response === "string") return response;
   const message = (response as { message?: unknown }).message;
   return Array.isArray(message) ? String(message[0]) : String(message ?? exception.message);
+}
+
+/** A more specific code an exception carries, like { code: "meeting_clash" }, so pages can tell two 409s apart. */
+function codeOf(exception: unknown): string | undefined {
+  if (!(exception instanceof HttpException)) return undefined;
+  const response = exception.getResponse();
+  if (typeof response !== "object" || response === null) return undefined;
+  const code = (response as { code?: unknown }).code;
+  return typeof code === "string" ? code : undefined;
 }

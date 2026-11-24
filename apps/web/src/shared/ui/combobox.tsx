@@ -18,6 +18,8 @@ export interface ComboboxOption {
   label: string;
   /** A second line, such as an email address. */
   description?: string;
+  /** A word beside the label, such as the person's role. */
+  hint?: string;
 }
 
 /** Hand these over when the list comes from the server as the person types. */
@@ -128,8 +130,11 @@ function OptionRow({ option }: { option: ComboboxOption }) {
         <AvatarFallback>{initialOf(option.label)}</AvatarFallback>
       </Avatar>
       <span className="grid min-w-0">
-        <span className="truncate text-start font-bold">
-          <bdi>{option.label}</bdi>
+        <span className="flex min-w-0 items-baseline gap-1.5">
+          <span className="truncate text-start font-bold">
+            <bdi>{option.label}</bdi>
+          </span>
+          {option.hint && <span className="shrink-0 text-xs text-ink-muted">{option.hint}</span>}
         </span>
         {option.description && (
           <span className="truncate text-start text-xs text-ink-muted">

@@ -51,6 +51,11 @@
   --badge: #c9000b;
   --badge-ink: #ffffff;
   --scrim: rgb(16 24 40 / 0.35);
+  /* The dashboard's charts: one hue per status, and overdue. Fills and keys only, never text. */
+  --chart-new: #2a78d6;
+  --chart-progress: #eb6834;
+  --chart-done: #1baf7a;
+  --chart-overdue: #e34948;
 }
 
 /*
@@ -90,6 +95,10 @@
   --badge: #ff7a70;
   --badge-ink: #0f1117;
   --scrim: rgb(0 0 0 / 0.55);
+  --chart-new: #3987e5;
+  --chart-progress: #d95926;
+  --chart-done: #199e70;
+  --chart-overdue: #e66767;
 }
 
 /*
@@ -140,6 +149,10 @@
   --color-badge: var(--badge);
   --color-badge-ink: var(--badge-ink);
   --color-scrim: var(--scrim);
+  --color-chart-new: var(--chart-new);
+  --color-chart-progress: var(--chart-progress);
+  --color-chart-done: var(--chart-done);
+  --color-chart-overdue: var(--chart-overdue);
   --radius-control: 0.75rem;
   --radius-nav: 0.625rem;
   --radius-panel: 1rem;

@@ -141,6 +141,34 @@
       "when": 1795390123254,
       "tag": "0019_projects_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1795436051349,
+      "tag": "0020_phase_assignment_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1795436060201,
+      "tag": "0021_phase_assignment_events_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1795531971841,
+      "tag": "0022_meetings",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1795531972763,
+      "tag": "0023_meetings_rls",
+      "breakpoints": true
     }
   ]
 }
