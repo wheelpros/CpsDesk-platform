@@ -42,7 +42,7 @@ Three layers, so one mistake can't leak data:
 
 ## Branding
 
-Each agency has an optional brand colour (`agencies.brand_color`) and a logo per theme (`agency_logos`, PNG, JPEG or WebP up to 512 KB; SVG is refused because it can carry script). `GET /api/agency` returns both; the web app derives the shades with `@cpsdesk/theme` and sets them as CSS variables through the style API, so the Content-Security-Policy stays free of inline styles. Logos are served from `GET /api/agency/logo` under a content-hashed URL. Design tokens and the choices behind them are in `docs/design-decisions.md`.
+Each agency has an optional brand colour (`agencies.brand_color`) and a logo per theme (`agency_logos`, PNG, JPEG or WebP up to 512 KB; SVG is refused because it can carry script). `GET /api/agency` returns both; the web app derives the shades with `@cpsdesk/theme` and sets them as CSS variables through the style API, so the Content-Security-Policy stays free of inline styles. Logos are served from `GET /api/agency/logo` under a content-hashed URL. Design tokens are in `apps/web/src/styles.css`.
 
 ## Email
 

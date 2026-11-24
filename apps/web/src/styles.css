@@ -5,7 +5,7 @@
 @import "@fontsource/ibm-plex-sans-arabic/700.css";
 
 /*
- * Design tokens, taken from the original portal (see docs/design-decisions.md).
+ * Design tokens, taken from the original portal.
  * Components use the semantic names only, never raw colours. The brand group
  * (--brand, --brand-hover, --brand-ink, --brand-soft, --focus) is the agency's:
  * applyBrand() sets the --agency-* variables from the agency's colour, already
