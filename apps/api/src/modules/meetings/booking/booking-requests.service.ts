@@ -96,7 +96,11 @@ export class BookingRequestsService {
     }
     const { account } = await this.clients.visible(agency.id, user, input.attendee.clientAccountId);
     const owner = await this.requests.ownerOf(agency.id, account.id);
-    if (!owner) throw new ConflictException("This client has no owner to send it to yet");
+    if (!owner)
+      throw new ConflictException({
+        code: "no_owner",
+        message: "This client has no owner to send it to yet",
+      });
     return {
       attendee: { clientAccountId: account.id },
       email: owner.email,

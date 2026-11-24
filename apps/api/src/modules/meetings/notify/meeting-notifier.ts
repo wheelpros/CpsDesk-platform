@@ -80,7 +80,7 @@ export class MeetingNotifier {
     const people = [owner, requester?.kind === "client" ? requester : null];
     return unique(people)
       .filter((p) => p.id !== actorUserId)
-      .map((p) => this.person(p, `/dashboard?meeting=${meeting.id}`));
+      .map((p) => this.person(p, `/?meeting=${meeting.id}`));
   }
 
   private async teamSide(

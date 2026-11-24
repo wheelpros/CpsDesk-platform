@@ -2,7 +2,8 @@ import { ConflictException, ForbiddenException } from "@nestjs/common";
 
 export const STALE_MEETING = "Someone changed this meeting just now. Reload it and try again";
 export const cantDoThat = () => new ForbiddenException("You can't do that with this meeting");
-export const timeHasPassed = () => new ConflictException("Pick a time that hasn't passed");
+export const timeHasPassed = () =>
+  new ConflictException({ code: "time_passed", message: "Pick a time that hasn't passed" });
 export const notAnOpenTime = () =>
   new ConflictException({
     code: "slot_taken",
