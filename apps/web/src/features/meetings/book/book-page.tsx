@@ -1,6 +1,6 @@
 import type { PublicBooking } from "@cpsdesk/contracts";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AuthLayout } from "@/features/auth/auth-layout";
 import { useLinkToken } from "@/features/auth/use-link-token";
@@ -10,7 +10,7 @@ import { Button } from "@/shared/ui/button";
 import { Label } from "@/shared/ui/label";
 import { Textarea } from "@/shared/ui/textarea";
 import { meetingError } from "../meeting-errors";
-import { browserZone, whenOf } from "../meeting-time";
+import { browserZone, dayOf, whenOf } from "../meeting-time";
 import { publicBookingApi } from "../meetings-api";
 import { SlotPicker } from "../slot-picker";
 
@@ -90,6 +90,16 @@ function PickTime({ token, booking }: { token: string; booking: PublicBooking })
   const [chosen, setChosen] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const zone = browserZone();
+  const ahead = useQuery({
+    queryKey: ["booking", token, "open-times", first, booking.windowTo, zone],
+    queryFn: () => publicBookingApi.openTimes({ token, from: first, to: booking.windowTo, zone }),
+  });
+  const firstOpen = ahead.data?.slots[0]?.startsAt;
+  const [moved, setMoved] = useState(false);
+  useEffect(() => {
+    // Open on the first day with a free time, until the reader picks a day themselves.
+    if (firstOpen && !moved) setDay(dayOf(firstOpen));
+  }, [firstOpen, moved]);
   const times = useQuery({
     queryKey: ["booking", token, "open-times", day, zone],
     queryFn: () => publicBookingApi.openTimes({ token, from: day, to: day, zone }),
@@ -117,6 +127,7 @@ function PickTime({ token, booking }: { token: string; booking: PublicBooking })
       <SlotPicker
         day={day}
         onDay={(next) => {
+          setMoved(true);
           setDay(next);
           setChosen(null);
         }}

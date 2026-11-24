@@ -27,7 +27,7 @@ import { ChoiceCards } from "./choice-cards";
 import { ClientPicker } from "./client-picker";
 import { DurationSelect, type Duration } from "./duration-select";
 import { isClash, meetingError } from "./meeting-errors";
-import { browserZone, clockOf, dayOf, instantOf } from "./meeting-time";
+import { addDays, browserZone, clockOf, dayOf, instantOf } from "./meeting-time";
 import { staffMeetingsApi } from "./meetings-api";
 import { MEETINGS } from "./meetings-queries";
 
@@ -80,7 +80,7 @@ const blank = (): Form => ({
   guestEmail: "",
   topic: "",
   notes: "",
-  date: today(),
+  date: addDays(today(), 1),
   time: "10:00",
   duration: 30,
 });

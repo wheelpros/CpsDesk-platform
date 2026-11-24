@@ -31,7 +31,7 @@ export function ChoiceCards<T extends string>({
           <label
             key={choice.value}
             className={cn(
-              "flex cursor-pointer items-start gap-2.5 rounded-xl border border-field-line p-3 has-checked:border-brand has-checked:bg-brand-soft has-focus-visible:ring-3 has-focus-visible:ring-brand/30",
+              "group flex cursor-pointer items-start gap-2.5 rounded-xl border border-field-line p-3 has-checked:border-brand has-checked:bg-brand-soft has-focus-visible:ring-3 has-focus-visible:ring-brand/30",
               choice.disabled && "cursor-not-allowed opacity-50",
             )}
           >
@@ -46,7 +46,11 @@ export function ChoiceCards<T extends string>({
             />
             <span className="grid gap-0.5">
               <span className="text-[13px] font-bold">{choice.label}</span>
-              {choice.hint && <span className="text-xs text-ink-muted">{choice.hint}</span>}
+              {choice.hint && (
+                <span className="text-xs text-ink-muted group-has-checked:text-ink">
+                  {choice.hint}
+                </span>
+              )}
             </span>
           </label>
         ))}
