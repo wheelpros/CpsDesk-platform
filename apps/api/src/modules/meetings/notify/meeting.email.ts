@@ -145,3 +145,55 @@ export function meetingEmail(input: MeetingEmailInput): OutgoingMail {
     attachments: input.invite ? [input.invite] : undefined,
   };
 }
+
+const LINK_COPY = {
+  en: {
+    subject: (topic: string) => `Pick a time to meet: ${topic}`,
+    heading: (host: string) => `${host} asks you to pick a time to meet`,
+    action: "Pick a time",
+    footnote: (until: string) =>
+      `Times are open until ${until}. If the button doesn't work, open this address:`,
+  },
+  ar: {
+    subject: (topic: string) => `اختر موعدًا للاجتماع: ${topic}`,
+    heading: (host: string) => `يطلب منك ${host} اختيار موعد للاجتماع`,
+    action: "اختيار موعد",
+    footnote: (until: string) => `المواعيد متاحة حتى ${until}. إذا لم يعمل الزر فافتح هذا العنوان:`,
+  },
+} satisfies Record<Locale, unknown>;
+
+export function bookingLinkEmail(input: {
+  locale: Locale;
+  brand: EmailBrand;
+  to: string;
+  host: string;
+  topic: string;
+  notes: string | null;
+  durationMinutes: number;
+  windowTo: string;
+  url: string;
+}): OutgoingMail {
+  const copy = LINK_COPY[input.locale];
+  const lines = LINES[input.locale];
+  const minutes =
+    input.locale === "ar" ? `${input.durationMinutes} دقيقة` : `${input.durationMinutes} minutes`;
+  const { html, text } = renderEmail({
+    locale: input.locale,
+    brand: input.brand,
+    heading: copy.heading(input.host),
+    paragraphs: [
+      `${lines.topic}: ${input.topic} (${minutes})`,
+      ...(input.notes ? [input.notes] : []),
+    ],
+    action: { label: copy.action, url: input.url },
+    footnote: copy.footnote(input.windowTo),
+  });
+  return {
+    fromName: input.brand.name,
+    to: input.to,
+    subject: copy.subject(input.topic),
+    html,
+    text,
+    locale: input.locale,
+  };
+}

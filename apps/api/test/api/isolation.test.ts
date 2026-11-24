@@ -658,3 +658,30 @@ describe("client meetings across agencies", () => {
     expect(res.json().slots).toEqual([]);
   });
 });
+
+describe("booking links across agencies", () => {
+  it("never opens or withdraws another agency's booking request", async () => {
+    await call("POST", "/api/meetings/booking-requests", host("beta"), {
+      attendee: { kind: "guest", name: "ضيف", email: "guest-beta@example.com" },
+      topic: "Beta call",
+      notes: "",
+      durationMinutes: 30,
+      windowDays: 7,
+    });
+    await testApp.mailSettled();
+    const token = /#token=([\w-]+)/.exec(testApp.mail.lastTo("guest-beta@example.com")!.text)![1]!;
+    const asVisitor = (subdomain: string) =>
+      testApp.app.inject({
+        method: "POST",
+        url: "/api/booking/view",
+        payload: { token },
+        headers: { host: host(subdomain), origin: originOf(subdomain) },
+      });
+    expect((await asVisitor("acme")).statusCode).toBe(404);
+    expect((await asVisitor("beta")).statusCode).toBe(200);
+    const [request] = (await call("GET", "/api/meetings/booking-requests", host("beta"))).json();
+    const cancel = `/api/meetings/booking-requests/${request.id}/cancel`;
+    expect((await call("POST", cancel, host("acme"))).statusCode).toBe(404);
+    expect((await call("GET", "/api/meetings/booking-requests", host("acme"))).json()).toEqual([]);
+  });
+});

@@ -1,0 +1,179 @@
+import { Inject, Injectable } from "@nestjs/common";
+import {
+  and,
+  bookingRequestLinks,
+  bookingRequests,
+  clientAccounts,
+  desc,
+  eq,
+  isNull,
+  meetings,
+  recordAudit,
+  sql,
+  users,
+  withTenant,
+  type Actor,
+  type Db,
+} from "@cpsdesk/db";
+import { DB } from "../../../core/database/database.module";
+import type { NewMeeting } from "../meetings.repository";
+
+export type BookingRequestRow = typeof bookingRequests.$inferSelect;
+type NewBookingRequest = typeof bookingRequests.$inferInsert;
+
+export interface BookingRequestRecord extends BookingRequestRow {
+  clientName: string | null;
+  hostName: string;
+}
+
+const withNames = {
+  request: bookingRequests,
+  clientName: clientAccounts.name,
+  hostName: sql<string>`(select u.name from users u where u.id = ${bookingRequests.hostUserId})`,
+};
+
+@Injectable()
+export class BookingRequestsRepository {
+  constructor(@Inject(DB) private readonly db: Db) {}
+
+  async create(
+    agencyId: string,
+    request: NewBookingRequest,
+    link: { email: string; userId: string | null; tokenHash: string },
+    actor: Actor,
+  ): Promise<string> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [row] = await tx
+        .insert(bookingRequests)
+        .values(request)
+        .returning({ id: bookingRequests.id });
+      await tx.insert(bookingRequestLinks).values({ agencyId, bookingRequestId: row!.id, ...link });
+      await recordAudit(tx, agencyId, actor, {
+        action: "booking_request.send",
+        targetType: "booking_request",
+        targetId: row!.id,
+        after: { topic: request.topic, windowFrom: request.windowFrom, windowTo: request.windowTo },
+      });
+      return row!.id;
+    });
+  }
+
+  /** A host's requests, newest first. */
+  async ofHost(agencyId: string, hostUserId: string): Promise<BookingRequestRecord[]> {
+    return withTenant(this.db, agencyId, async (tx) =>
+      (
+        await tx
+          .select(withNames)
+          .from(bookingRequests)
+          .leftJoin(clientAccounts, eq(clientAccounts.id, bookingRequests.clientAccountId))
+          .where(eq(bookingRequests.hostUserId, hostUserId))
+          .orderBy(desc(bookingRequests.createdAt))
+          .limit(50)
+      ).map(({ request, ...names }) => ({ ...request, ...names })),
+    );
+  }
+
+  /** Withdraws an open request; its link stops working with it. */
+  async cancel(agencyId: string, id: string, hostUserId: string, actor: Actor): Promise<boolean> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [row] = await tx
+        .update(bookingRequests)
+        .set({ status: "cancelled" })
+        .where(
+          and(
+            eq(bookingRequests.id, id),
+            eq(bookingRequests.hostUserId, hostUserId),
+            eq(bookingRequests.status, "open"),
+          ),
+        )
+        .returning({ id: bookingRequests.id });
+      if (!row) return false;
+      await recordAudit(tx, agencyId, actor, {
+        action: "booking_request.cancel",
+        targetType: "booking_request",
+        targetId: id,
+      });
+      return true;
+    });
+  }
+
+  /** The request behind a link, with who it's for. Marks the link opened the first time. */
+  async byToken(agencyId: string, tokenHash: string) {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [found] = await tx
+        .select({
+          link: bookingRequestLinks,
+          request: bookingRequests,
+          hostName: users.name,
+          meetingStartsAt: meetings.startsAt,
+          attendeeName: sql<string | null>`coalesce(${bookingRequests.guestName},
+            (select u.name from users u where u.id = ${bookingRequestLinks.userId}))`,
+        })
+        .from(bookingRequestLinks)
+        .innerJoin(bookingRequests, eq(bookingRequests.id, bookingRequestLinks.bookingRequestId))
+        .innerJoin(users, eq(users.id, bookingRequests.hostUserId))
+        .leftJoin(meetings, eq(meetings.id, bookingRequests.meetingId))
+        .where(eq(bookingRequestLinks.tokenHash, tokenHash));
+      if (found && !found.link.openedAt) {
+        await tx
+          .update(bookingRequestLinks)
+          .set({ openedAt: new Date() })
+          .where(
+            and(eq(bookingRequestLinks.id, found.link.id), isNull(bookingRequestLinks.openedAt)),
+          );
+      }
+      return found ?? null;
+    });
+  }
+
+  /**
+   * Books the picked time and closes the request in one transaction; only
+   * the first pick of an open request wins.
+   */
+  async pick(
+    agencyId: string,
+    requestId: string,
+    linkId: string,
+    meeting: NewMeeting,
+    actor: Actor,
+  ) {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [open] = await tx
+        .update(bookingRequests)
+        .set({ status: "picked" })
+        .where(and(eq(bookingRequests.id, requestId), eq(bookingRequests.status, "open")))
+        .returning({ id: bookingRequests.id });
+      if (!open) return null;
+      const [row] = await tx
+        .insert(meetings)
+        .values({ ...meeting, bookingRequestId: requestId })
+        .returning({ id: meetings.id });
+      await tx
+        .update(bookingRequests)
+        .set({ meetingId: row!.id })
+        .where(eq(bookingRequests.id, requestId));
+      await tx
+        .update(bookingRequestLinks)
+        .set({ usedAt: new Date() })
+        .where(eq(bookingRequestLinks.id, linkId));
+      await recordAudit(tx, agencyId, actor, {
+        action: "meeting.booking",
+        targetType: "meeting",
+        targetId: row!.id,
+        after: { topic: meeting.topic, startsAt: meeting.startsAt, hostUserId: meeting.hostUserId },
+      });
+      return row!.id;
+    });
+  }
+
+  async ownerOf(agencyId: string, clientAccountId: string) {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [row] = await tx
+        .select({ id: users.id, name: users.name, email: users.email, locale: users.locale })
+        .from(clientAccounts)
+        .innerJoin(users, eq(users.id, clientAccounts.ownerUserId))
+        .where(and(eq(clientAccounts.id, clientAccountId), eq(users.status, "active")));
+      return row ?? null;
+    });
+  }
+}

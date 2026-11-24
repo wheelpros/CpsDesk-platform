@@ -114,3 +114,8 @@ export function todayIn(timeZone: string, now: Date): string {
 export function addDays(date: string, days: number): string {
   return new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
 }
+
+/** The zone to assume before anyone picks one: the agency's region, by its language. */
+export function defaultZoneOf(agency: { defaultLocale: "ar" | "en" }): string {
+  return agency.defaultLocale === "ar" ? "Asia/Riyadh" : "Europe/London";
+}

@@ -29,6 +29,7 @@ import {
 } from "../meetings.service";
 import { MeetingNotifier } from "../notify/meeting-notifier";
 import { MeetingRecipientsRepository } from "../notify/meeting-recipients.repository";
+import { defaultZoneOf } from "../time";
 
 /**
  * The client side, on their Dashboard: their account's meetings, requests
@@ -62,7 +63,7 @@ export class ClientMeetingsService {
   /** The team's open times, shown in the zone the client's browser is in. */
   async openTimesOf(agency: AgencyRow, user: UserRow, query: OpenTimesQuery): Promise<OpenTimes> {
     const agencyId = agency.id;
-    const zone = query.zone ?? (agency.defaultLocale === "ar" ? "Asia/Riyadh" : "Europe/London");
+    const zone = query.zone ?? defaultZoneOf(agency);
     const viewer = await this.viewer(agencyId, user);
     const hosts = await this.hosts.of(agencyId, viewer.clientAccountId);
     return this.openTimes.of(

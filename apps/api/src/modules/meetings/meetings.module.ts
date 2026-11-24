@@ -4,6 +4,11 @@ import { AvailabilityController } from "./availability/availability.controller";
 import { AvailabilityRepository } from "./availability/availability.repository";
 import { AvailabilityService } from "./availability/availability.service";
 import { OpenTimesService } from "./availability/open-times.service";
+import { BookingRequestsController } from "./booking/booking-requests.controller";
+import { BookingRequestsRepository } from "./booking/booking-requests.repository";
+import { BookingRequestsService } from "./booking/booking-requests.service";
+import { PublicBookingController } from "./booking/public-booking.controller";
+import { PublicBookingService } from "./booking/public-booking.service";
 import { ClientHostsService } from "./client-hosts.service";
 import { ClientMeetingsController } from "./client/client-meetings.controller";
 import { ClientMeetingsService } from "./client/client-meetings.service";
@@ -18,7 +23,13 @@ import { MeetingRecipientsRepository } from "./notify/meeting-recipients.reposit
 @Module({
   imports: [ClientsModule],
   // Fixed paths before /meetings/:id.
-  controllers: [AvailabilityController, MeetingsController, ClientMeetingsController],
+  controllers: [
+    AvailabilityController,
+    BookingRequestsController,
+    MeetingsController,
+    ClientMeetingsController,
+    PublicBookingController,
+  ],
   providers: [
     MeetingViewerService,
     MeetingsRepository,
@@ -30,6 +41,9 @@ import { MeetingRecipientsRepository } from "./notify/meeting-recipients.reposit
     AvailabilityService,
     OpenTimesService,
     ClientMeetingsService,
+    BookingRequestsRepository,
+    BookingRequestsService,
+    PublicBookingService,
   ],
 })
 export class MeetingsModule {}

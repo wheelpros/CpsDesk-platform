@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { OpenTimes, OpenTimesQuery } from "@cpsdesk/contracts";
+import type { OpenTimes } from "@cpsdesk/contracts";
 import { MeetingsRepository } from "../meetings.repository";
 import { addDays, daysOf, openTimes, todayIn } from "../time";
 import { AvailabilityRepository } from "./availability.repository";
@@ -22,7 +22,7 @@ export class OpenTimesService {
   async of(
     agencyId: string,
     hostIds: string[],
-    query: Omit<OpenTimesQuery, "host">,
+    query: { from: string; to: string; duration: number },
     viewerZone: string,
   ): Promise<OpenTimes> {
     const days = daysOf(query.from, query.to);

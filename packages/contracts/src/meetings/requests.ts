@@ -194,3 +194,20 @@ export const pickBookingTimeSchema = z.object({
   message: optionalText(MEETING_MESSAGE_MAX_LENGTH).default(null),
 });
 export type PickBookingTime = z.infer<typeof pickBookingTimeSchema>;
+
+/** The secret from a booking link. It travels in the body, never in a URL the server logs. */
+const bookingToken = z.string().min(20).max(200);
+
+export const bookingLinkSchema = z.object({ token: bookingToken });
+export type BookingLink = z.infer<typeof bookingLinkSchema>;
+
+export const bookingOpenTimesSchema = z.object({
+  token: bookingToken,
+  from: z.iso.date(),
+  to: z.iso.date(),
+  zone: timeZoneSchema,
+});
+export type BookingOpenTimes = z.infer<typeof bookingOpenTimesSchema>;
+
+export const pickBookingLinkTimeSchema = pickBookingTimeSchema.extend({ token: bookingToken });
+export type PickBookingLinkTime = z.infer<typeof pickBookingLinkTimeSchema>;
