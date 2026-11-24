@@ -50,7 +50,7 @@ beforeAll(async () => {
       priority: "high",
       notes: "Internal only",
       publishNow: false,
-      teammates: [{ userId: omar, workNote: "Internal note" }],
+      teammates: [{ userId: omar }],
       ...overrides,
     });
     phases[key] = res.json().id;

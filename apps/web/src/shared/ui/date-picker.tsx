@@ -71,7 +71,8 @@ export function DatePicker({
             aria-describedby={describedBy}
             className={cn(
               "h-11 flex-1 justify-between border-field-line bg-field px-3.5 font-normal tablet:h-10 aria-invalid:border-danger",
-              !value && "text-ink-muted",
+              // The muted grey is a shade too faint on the field colour.
+              !value && "text-tab-ink",
             )}
           >
             <span className="truncate tabular-nums">

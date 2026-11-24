@@ -118,7 +118,8 @@ export function RichTextEditor({
         id={counterId}
         className={cn(
           "border-t border-field-line px-3.5 py-1.5 text-end text-xs tabular-nums",
-          length > maxText ? "text-danger" : "text-ink-muted",
+          // The editor sits on the field colour, where the muted grey is a shade too faint.
+          length > maxText ? "text-danger" : "text-tab-ink",
         )}
       >
         {t("projects.editor.counter", { count: length, max: maxText })}

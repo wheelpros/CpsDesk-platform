@@ -42,6 +42,18 @@ export function canEditPhase(viewer: StaffViewer, phase: PhaseAuthorship): boole
   return viewer.holds.has("tasks.edit_any") || phase.createdBy === viewer.id;
 }
 
+/**
+ * The phase's notes: the Director (who holds everything), whoever made the
+ * phase, and staff who may add or edit phases.
+ */
+export function canEditNotes(viewer: StaffViewer, phase: PhaseAuthorship): boolean {
+  return (
+    viewer.holds.has("tasks.write") ||
+    viewer.holds.has("tasks.edit_any") ||
+    phase.createdBy === viewer.id
+  );
+}
+
 /** Drafts: all of them with tasks.see_drafts or as the acting manager, otherwise only one's own. */
 export function seesEveryDraft(viewer: StaffViewer, project: ProjectOwnership): boolean {
   return viewer.holds.has("tasks.see_drafts") || isActingManager(viewer, project);

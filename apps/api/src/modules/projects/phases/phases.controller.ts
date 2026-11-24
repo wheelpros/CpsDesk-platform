@@ -14,12 +14,14 @@ import {
 import {
   confirmDeleteSchema,
   createPhaseSchema,
+  myPhaseNoteSchema,
   myPhaseStatusSchema,
   phaseListQuerySchema,
   updatePhaseSchema,
   type ClientPhasePage,
   type CreatePhase,
   type CreatedPhase,
+  type MyPhaseNote,
   type MyPhaseStatus,
   type Phase,
   type PhaseListQuery,
@@ -116,5 +118,18 @@ export class PhasesController {
     @CurrentActor() actor: Actor,
   ): Promise<Phase> {
     return this.phases.setMyStatus(agency.id, session.user, projectId, phaseId, input, actor);
+  }
+
+  /** The signed-in person's own note on what they do on the phase. */
+  @Put(":phaseId/my-note")
+  setMyNote(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Param("projectId") projectId: string,
+    @Param("phaseId") phaseId: string,
+    @Body(new ZodPipe(myPhaseNoteSchema)) input: MyPhaseNote,
+    @CurrentActor() actor: Actor,
+  ): Promise<Phase> {
+    return this.phases.setMyNote(agency.id, session.user, projectId, phaseId, input, actor);
   }
 }

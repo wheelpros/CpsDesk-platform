@@ -45,7 +45,6 @@ export interface PhaseValues {
 
 export interface TeammateValues {
   userId: string;
-  workNote: string | null;
 }
 
 export interface PhaseTeammateRow {
@@ -278,6 +277,30 @@ export class PhasesRepository {
     });
   }
 
+  /** The person's own note on what they do. False when they have no assignment on the phase. */
+  async setOwnNote(
+    agencyId: string,
+    phaseId: string,
+    userId: string,
+    workNote: string | null,
+    actor: Actor,
+  ): Promise<boolean> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const updated = await tx
+        .update(phaseAssignments)
+        .set({ workNote, updatedAt: new Date() })
+        .where(and(eq(phaseAssignments.phaseId, phaseId), eq(phaseAssignments.userId, userId)))
+        .returning({ userId: phaseAssignments.userId });
+      if (!updated.length) return false;
+      await recordAudit(tx, agencyId, actor, {
+        action: "phase.own_note_changed",
+        targetType: "phase",
+        targetId: phaseId,
+      });
+      return true;
+    });
+  }
+
   /** Who is on the phase now, by id. */
   async teammateIds(agencyId: string, phaseId: string): Promise<string[]> {
     const rows = await withTenant(this.db, agencyId, (tx) =>
@@ -356,7 +379,7 @@ async function addTeammates(
     .onConflictDoNothing();
   const added = await tx
     .insert(phaseAssignments)
-    .values(teammates.map(({ userId, workNote }) => ({ agencyId, phaseId, userId, workNote })))
+    .values(teammates.map(({ userId }) => ({ agencyId, phaseId, userId })))
     .onConflictDoNothing()
     .returning({ userId: phaseAssignments.userId, status: phaseAssignments.status });
   if (added.length) {
@@ -391,14 +414,6 @@ async function syncTeammates(
     await tx
       .delete(phaseTeammates)
       .where(and(eq(phaseTeammates.phaseId, phaseId), inArray(phaseTeammates.userId, leaving)));
-  }
-  for (const staying of teammates.filter((t) => current.includes(t.userId))) {
-    await tx
-      .update(phaseAssignments)
-      .set({ workNote: staying.workNote, updatedAt: new Date() })
-      .where(
-        and(eq(phaseAssignments.phaseId, phaseId), eq(phaseAssignments.userId, staying.userId)),
-      );
   }
   await addTeammates(
     tx,

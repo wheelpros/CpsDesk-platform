@@ -211,7 +211,14 @@ export const staffPhaseSchema = z.object({
   clientFiles: z.array(storedFileSchema),
   gallery: z.array(storedFileSchema),
   teammates: z.array(phaseTeammateSchema),
-  can: z.object({ edit: z.boolean(), delete: z.boolean(), setOwnStatus: z.boolean() }),
+  can: z.object({
+    edit: z.boolean(),
+    delete: z.boolean(),
+    /** On the phase: the viewer sets their own status and note. */
+    setOwnStatus: z.boolean(),
+    /** The Director, the phase's creator, or staff who may add or edit phases. */
+    editNotes: z.boolean(),
+  }),
   /** Its place among the phases the viewer sees, for "2 of 7" and previous/next. */
   position: z.object({
     index: z.number().int().positive(),

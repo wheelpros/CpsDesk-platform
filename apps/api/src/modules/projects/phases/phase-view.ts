@@ -2,7 +2,7 @@ import type { Phase, StoredFile } from "@cpsdesk/contracts";
 import type { FilePurpose } from "@cpsdesk/db";
 import { photoUrlOf } from "../../photos/photo-url";
 import { fileUrlOf } from "../file-url";
-import { canEditPhase } from "../project-rules";
+import { canEditNotes, canEditPhase } from "../project-rules";
 import type { ProjectViewer } from "../project-viewer";
 import type { ProjectRecord } from "../projects.repository";
 import type { PhaseRecord, StoredFileRow } from "./phases.repository";
@@ -79,6 +79,7 @@ export function presentPhase(
       edit: mayEdit,
       delete: mayEdit,
       setOwnStatus: record.teammates.some((teammate) => teammate.id === viewer.id),
+      editNotes: canEditNotes(viewer, phase),
     },
     position: record.position,
     version: phase.version,
