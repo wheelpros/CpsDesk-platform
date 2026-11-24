@@ -9,6 +9,7 @@ import {
   count,
   eq,
   inArray,
+  libraryShares,
   recordAudit,
   sql,
   users,
@@ -103,7 +104,7 @@ export class ClientAccountsRepository {
   }
 
   /**
-   * Moves the source's people, staff team and notes onto the target and
+   * Moves the source's people, staff team, notes and shared files onto the target and
    * deletes the source. Its owner joins the target as a teammate. A note
    * both accounts have from the same author is joined into one.
    */
@@ -146,6 +147,11 @@ export class ClientAccountsRepository {
         on conflict (agency_id, client_account_id, author_user_id) do update
         set body = left(${clientNotes.body} || E'\n\n' || excluded.body, ${CLIENT_NOTE_MAX_LENGTH}),
             updated_at = now()`);
+      await tx.execute(sql`
+        insert into ${libraryShares} (agency_id, file_id, client_account_id, shared_at)
+        select agency_id, file_id, ${targetId}::uuid, shared_at from ${libraryShares}
+        where client_account_id = ${sourceId}
+        on conflict do nothing`);
       await tx.delete(clientAccounts).where(eq(clientAccounts.id, sourceId));
       await recordAudit(tx, agencyId, actor, {
         action: "client.merged",

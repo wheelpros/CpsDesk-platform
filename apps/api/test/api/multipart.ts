@@ -1,11 +1,18 @@
-/** A multipart/form-data body with one file, as a browser's FormData would send it. */
+/** A multipart/form-data body with one file after any text fields, as a browser's FormData would send it. */
 export function multipartFile(
   field: string,
   file: { name: string; type: string; content: Buffer },
+  fields: Record<string, string> = {},
 ): { payload: Buffer; contentType: string } {
   const boundary = `----cpsdesk${crypto.randomUUID().replaceAll("-", "")}`;
+  const texts = Object.entries(fields)
+    .map(
+      ([name, value]) =>
+        `--${boundary}\r\nContent-Disposition: form-data; name="${name}"\r\n\r\n${value}\r\n`,
+    )
+    .join("");
   const head = Buffer.from(
-    `--${boundary}\r\nContent-Disposition: form-data; name="${field}"; filename="${file.name}"\r\n` +
+    `${texts}--${boundary}\r\nContent-Disposition: form-data; name="${field}"; filename="${file.name}"\r\n` +
       `Content-Type: ${file.type}\r\n\r\n`,
   );
   const tail = Buffer.from(`\r\n--${boundary}--\r\n`);
