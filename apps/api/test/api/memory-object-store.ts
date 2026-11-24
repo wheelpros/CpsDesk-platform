@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { Readable } from "node:stream";
 import type { ObjectStore } from "../../src/core/storage/object-store";
 
 /** Keeps objects in memory, so API tests that don't look at S3 need no container. */
@@ -6,6 +8,19 @@ export class MemoryObjectStore implements ObjectStore {
 
   async put(key: string, body: Buffer, contentType: string): Promise<void> {
     this.objects.set(key, { body, contentType });
+  }
+
+  async putFile(key: string, path: string, contentType: string): Promise<void> {
+    this.objects.set(key, { body: await readFile(path), contentType });
+  }
+
+  async stream(key: string): Promise<Readable | null> {
+    const object = this.objects.get(key);
+    return object ? Readable.from([object.body]) : null;
+  }
+
+  async downloadUrl(key: string, fileName: string, seconds: number): Promise<string> {
+    return `https://store.test/${key}?name=${encodeURIComponent(fileName)}&expires=${seconds}`;
   }
 
   async get(key: string): Promise<Buffer | null> {

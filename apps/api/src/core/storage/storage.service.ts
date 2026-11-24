@@ -1,6 +1,10 @@
 import { createHash, randomUUID } from "node:crypto";
+import type { Readable } from "node:stream";
 import { Inject, Injectable, Logger } from "@nestjs/common";
+import type { SpooledUpload } from "./spool-upload";
 import { OBJECT_STORE, type ObjectStore } from "./object-store";
+
+const DOWNLOAD_LINK_SECONDS = 60;
 
 export interface PutResult {
   key: string;
@@ -26,7 +30,7 @@ export class StorageService {
     body: Buffer,
     contentType: string,
   ): Promise<PutResult> {
-    const key = `agencies/${agencyId}/${folder}/${randomUUID()}`;
+    const key = newKey(agencyId, folder);
     await this.store.put(key, body, contentType);
     return {
       key,
@@ -35,8 +39,29 @@ export class StorageService {
     };
   }
 
+  /** As put(), for an upload waiting on disk. */
+  async putSpooled(
+    agencyId: string,
+    folder: string,
+    upload: SpooledUpload,
+    contentType: string,
+  ): Promise<PutResult> {
+    const key = newKey(agencyId, folder);
+    await this.store.putFile(key, upload.path, contentType);
+    return { key, sha256: upload.sha256, sizeBytes: upload.sizeBytes };
+  }
+
   read(key: string): Promise<Buffer | null> {
     return this.store.get(key);
+  }
+
+  stream(key: string): Promise<Readable | null> {
+    return this.store.stream(key);
+  }
+
+  /** A signed link for a viewer already checked; it stops working within a minute. */
+  downloadUrl(key: string, fileName: string): Promise<string> {
+    return this.store.downloadUrl(key, fileName, DOWNLOAD_LINK_SECONDS);
   }
 
   /**
@@ -50,3 +75,6 @@ export class StorageService {
     });
   }
 }
+
+const newKey = (agencyId: string, folder: string) =>
+  `agencies/${agencyId}/${folder}/${randomUUID()}`;

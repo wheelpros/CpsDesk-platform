@@ -1,3 +1,6 @@
+import { createReadStream } from "node:fs";
+import { stat } from "node:fs/promises";
+import { Readable } from "node:stream";
 import {
   CreateBucketCommand,
   DeleteObjectsCommand,
@@ -7,7 +10,9 @@ import {
   PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import type { AppConfig } from "../../config";
+import { contentDisposition } from "./content-disposition";
 import type { ObjectStore } from "./object-store";
 
 /** At most this many keys go in one DeleteObjects call, as S3 allows. */
@@ -29,6 +34,9 @@ export class S3ObjectStore implements ObjectStore {
       endpoint: config.S3_ENDPOINT,
       region: config.S3_REGION,
       forcePathStyle: true,
+      // Not every S3-compatible store reads the trailing checksums newer SDKs add to streams.
+      requestChecksumCalculation: "WHEN_REQUIRED",
+      responseChecksumValidation: "WHEN_REQUIRED",
       credentials: { accessKeyId: config.S3_ACCESS_KEY, secretAccessKey: config.S3_SECRET_KEY },
     });
   }
@@ -40,17 +48,40 @@ export class S3ObjectStore implements ObjectStore {
     );
   }
 
+  async putFile(key: string, path: string, contentType: string): Promise<void> {
+    await this.ensureBucket();
+    await this.client.send(
+      new PutObjectCommand({
+        Bucket: this.bucket,
+        Key: key,
+        Body: createReadStream(path),
+        ContentLength: (await stat(path)).size,
+        ContentType: contentType,
+      }),
+    );
+  }
+
   async get(key: string): Promise<Buffer | null> {
-    try {
-      const object = await this.client.send(
-        new GetObjectCommand({ Bucket: this.bucket, Key: key }),
-      );
-      const bytes = await object.Body?.transformToByteArray();
-      return bytes ? Buffer.from(bytes) : null;
-    } catch (error) {
-      if (error instanceof NoSuchKey) return null;
-      throw error;
-    }
+    const body = await this.bodyOf(key);
+    return body ? Buffer.from(await body.transformToByteArray()) : null;
+  }
+
+  async stream(key: string): Promise<Readable | null> {
+    const body = await this.bodyOf(key);
+    return body instanceof Readable ? body : null;
+  }
+
+  downloadUrl(key: string, fileName: string, seconds: number): Promise<string> {
+    return getSignedUrl(
+      this.client,
+      new GetObjectCommand({
+        Bucket: this.bucket,
+        Key: key,
+        ResponseContentDisposition: contentDisposition("attachment", fileName),
+        ResponseContentType: "application/octet-stream",
+      }),
+      { expiresIn: seconds },
+    );
   }
 
   async remove(keys: readonly string[]): Promise<void> {
@@ -62,6 +93,18 @@ export class S3ObjectStore implements ObjectStore {
           Delete: { Objects: batch.map((Key) => ({ Key })), Quiet: true },
         }),
       );
+    }
+  }
+
+  private async bodyOf(key: string) {
+    try {
+      const object = await this.client.send(
+        new GetObjectCommand({ Bucket: this.bucket, Key: key }),
+      );
+      return object.Body ?? null;
+    } catch (error) {
+      if (error instanceof NoSuchKey) return null;
+      throw error;
     }
   }
 
