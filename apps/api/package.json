@@ -11,7 +11,8 @@
     "test:unit": "vitest run test/unit"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1175.0",
+    "@aws-sdk/client-s3": "^3.1177.0",
+    "@aws-sdk/s3-request-presigner": "^3.1177.0",
     "@cpsdesk/contracts": "workspace:*",
     "@cpsdesk/db": "workspace:*",
     "@cpsdesk/permissions": "workspace:*",
@@ -26,6 +27,7 @@
     "@nestjs/platform-fastify": "^11.1.6",
     "@node-rs/argon2": "^2.2.2",
     "fastify": "^5.6.0",
+    "file-type": "^22.3.0",
     "ical-generator": "^11.1.4",
     "ioredis": "^6.0.0",
     "nestjs-pino": "^5.3.2",
