@@ -89,5 +89,3 @@ export const publicBookingApi = {
 };
 
 export type MeetingSide = "staff" | "client";
-export const meetingsApiFor = (side: MeetingSide) =>
-  side === "staff" ? staffMeetingsApi : clientMeetingsApi;

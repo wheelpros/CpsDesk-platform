@@ -15,9 +15,6 @@ import {
 import type { SaveAvailability } from "@cpsdesk/contracts";
 import { DB } from "../../../core/database/database.module";
 
-export type AvailabilityRow = typeof staffAvailability.$inferSelect;
-export type TimeOffRow = typeof staffTimeOff.$inferSelect;
-
 @Injectable()
 export class AvailabilityRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
