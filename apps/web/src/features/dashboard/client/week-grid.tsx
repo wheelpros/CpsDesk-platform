@@ -38,8 +38,8 @@ export function WeekGrid({ days, entries, selected, onSelect, label }: WeekGridP
       {days.map((date) => {
         const items = ofDay.get(date) ?? [];
         const summary = items.length
-          ? t("dashboard.calendar.updatesOn", { count: items.length })
-          : t("dashboard.calendar.noUpdates");
+          ? t("meetings.calendar.on", { count: items.length })
+          : t("meetings.calendar.none");
         const isSelected = date === selected;
         return (
           <li

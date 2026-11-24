@@ -309,13 +309,13 @@
       "subtitle": "من يعمل مع هذا العميل. الانضمام إلى الفريق هو ما يُظهر العميل لهم في كل مكان.",
       "columns": {
         "account_manager": "مديرو الحسابات",
-        "super_admin": "المشرفون الأوائل",
-        "admin": "المشرفون"
+        "super_admin": "المشرفون العامّون",
+        "admin": "المسؤولون"
       },
       "one": {
         "account_manager": "مدير حساب",
-        "super_admin": "مشرف أول",
-        "admin": "مشرف"
+        "super_admin": "مشرف عام",
+        "admin": "مسؤول"
       },
       "none": "لا يوجد {{role}} بعد",
       "add": "إضافة {{role}}…",
@@ -795,15 +795,7 @@
         "week": "الأسبوع التالي",
         "month": "الشهر التالي"
       },
-      "today": "اليوم",
-      "legend": "تحديث المشروع",
-      "noUpdates": "لا توجد تحديثات",
-      "updatesOn_zero": "لا توجد تحديثات",
-      "updatesOn_one": "تحديث واحد",
-      "updatesOn_two": "تحديثان",
-      "updatesOn_few": "{{count}} تحديثات",
-      "updatesOn_many": "{{count}} تحديثاً",
-      "updatesOn_other": "{{count}} تحديث"
+      "today": "اليوم"
     },
     "schedule": {
       "title": "الجدول اليومي",
@@ -854,5 +846,263 @@
       "block": "{{status}}: {{count}} ({{percent}}٪)",
       "percent": "{{percent}}٪"
     }
+  },
+  "meetings": {
+    "subtitle": "اجتماعاتك مع العملاء وما ينتظر ردّك.",
+    "new": "موعد جديد",
+    "bookingLink": "إرسال رابط حجز",
+    "availability": "أوقات التوفّر",
+    "request": "طلب اجتماع",
+    "state": {
+      "staff": {
+        "needs_answer": "بانتظار ردّك",
+        "waiting_on_them": "بانتظار العميل",
+        "confirmed": "مؤكَّد",
+        "declined": "معتذَر عنه",
+        "cancelled": "ملغى"
+      },
+      "client": {
+        "needs_answer": "بانتظارك",
+        "waiting_on_them": "بانتظار {{agency}}",
+        "confirmed": "مؤكَّد",
+        "declined": "معتذَر عنه",
+        "cancelled": "ملغى"
+      },
+      "guest": "بانتظار الضيف"
+    },
+    "tabs": {
+      "label": "قوائم الاجتماعات",
+      "needs": "تحتاج إجراءً منك",
+      "waiting": "بانتظار الآخرين",
+      "upcoming": "القادمة",
+      "links": "روابط الحجز",
+      "pending": "قيد الانتظار"
+    },
+    "empty": {
+      "needs": "لا شيء ينتظر ردّك.",
+      "waiting": "لا شيء بانتظار أحد آخر.",
+      "upcoming": "لا اجتماعات قادمة.",
+      "links": "لم ترسل أي روابط حجز بعد.",
+      "pending": "لا طلبات قيد الانتظار.",
+      "day": "لا اجتماعات في هذا اليوم."
+    },
+    "waitingOnYou": "بانتظارك",
+    "waitingOnYouHint": "طلبت {{agency}} اجتماعًا. أكّده أو اعتذر عنه.",
+    "yourMeetings": "اجتماعاتك",
+    "host": "المضيف",
+    "hostNone": "لم يتولَّه أحد بعد",
+    "with": "مع",
+    "guestLabel": "ضيف",
+    "topic": "الموضوع",
+    "notes": "ملاحظات",
+    "when": "الموعد",
+    "duration": "المدة",
+    "date": "التاريخ",
+    "time": "الوقت",
+    "message": "الرسالة",
+    "reason": "السبب",
+    "answeredBy": "ردّ {{name}}",
+    "timesIn": "الأوقات بتوقيتك، {{zone}}.",
+    "minutes_zero": "{{count}} دقيقة",
+    "minutes_one": "دقيقة واحدة",
+    "minutes_two": "دقيقتان",
+    "minutes_few": "{{count}} دقائق",
+    "minutes_many": "{{count}} دقيقة",
+    "minutes_other": "{{count}} دقيقة",
+    "hoursN_zero": "{{count}} ساعة",
+    "hoursN_one": "ساعة واحدة",
+    "hoursN_two": "ساعتان",
+    "hoursN_few": "{{count}} ساعات",
+    "hoursN_many": "{{count}} ساعة",
+    "hoursN_other": "{{count}} ساعة",
+    "daysN_zero": "{{count}} يوم",
+    "daysN_one": "يوم واحد",
+    "daysN_two": "يومان",
+    "daysN_few": "{{count}} أيام",
+    "daysN_many": "{{count}} يومًا",
+    "daysN_other": "{{count}} يوم",
+    "actions": {
+      "confirm": "تأكيد",
+      "decline": "اعتذار",
+      "edit": "تعديل",
+      "withdraw": "سحب الطلب",
+      "cancel": "إلغاء الاجتماع",
+      "details": "التفاصيل",
+      "more": "المزيد عن {{topic}}"
+    },
+    "toast": {
+      "booked": "تم حجز {{topic}}.",
+      "proposed": "أُرسل {{topic}} للتأكيد.",
+      "confirmed": "تم تأكيد {{topic}}.",
+      "declined": "اعتذرت عن {{topic}}.",
+      "cancelled": "أُلغي {{topic}}.",
+      "withdrawn": "سحبت طلب {{topic}}.",
+      "saved": "تم حفظ {{topic}}.",
+      "requested": "أُرسل طلبك لـ {{topic}}.",
+      "availability": "تم حفظ أوقاتك.",
+      "linkSent": "أُرسل الرابط إلى {{email}}.",
+      "linkWithdrawn": "سُحب الرابط المرسل إلى {{name}}."
+    },
+    "errors": {
+      "stale": "غيّر أحدهم هذا الاجتماع للتو. أعد التحميل لرؤيته.",
+      "slotTaken": "هذا الوقت لم يعد متاحًا. اختر وقتًا آخر.",
+      "passed": "اختر وقتًا لم يمضِ بعد.",
+      "noOwner": "ليس لهذا العميل مالك لإرسال الرابط إليه بعد.",
+      "forbidden": "لم يعد بإمكانك فعل ذلك بهذا الاجتماع."
+    },
+    "form": {
+      "titleNew": "موعد جديد",
+      "titleEdit": "تعديل الموعد",
+      "description": "احجز موعدًا مع عميل أو ضيف، أو اطلب من مالك حساب العميل تأكيد الموعد.",
+      "mode": "الطريقة",
+      "direct": "حجز مباشر",
+      "directHint": "يُضاف مباشرة إلى تقويم الطرفين.",
+      "proposal": "طلب تأكيد",
+      "proposalHint": "يؤكّده مالك حساب العميل أو يعتذر عنه.",
+      "attendee": "مع",
+      "client": "عميل",
+      "guest": "ضيف",
+      "chooseClient": "اختر عميلًا",
+      "searchClients": "ابحث عن عميل",
+      "noClients": "لا يوجد عميل مطابق.",
+      "guestName": "اسم الضيف",
+      "guestEmail": "بريد الضيف الإلكتروني",
+      "clientRequired": "اختر عميلًا.",
+      "topicRequired": "اكتب موضوعًا.",
+      "nameRequired": "اكتب الاسم.",
+      "tooLong": "النص طويل جدًا.",
+      "dateRequired": "اختر تاريخًا.",
+      "timeRequired": "اختر وقتًا.",
+      "clash": "يتعارض هذا مع اجتماع آخر لك.",
+      "bookAnyway": "احجز على أي حال",
+      "book": "حجز",
+      "send": "إرسال",
+      "save": "حفظ التغييرات",
+      "choose": "اختر"
+    },
+    "requestForm": {
+      "title": "طلب اجتماع",
+      "editTitle": "تعديل طلبك",
+      "description": "اختر أحد أوقات الفريق المتاحة، وسيؤكّده الفريق.",
+      "day": "اليوم",
+      "times": "الأوقات المتاحة",
+      "noTimes": "لا أوقات متاحة في هذا اليوم. جرّب يومًا آخر.",
+      "loading": "جارٍ البحث عن الأوقات المتاحة…",
+      "send": "إرسال الطلب"
+    },
+    "answer": {
+      "confirmTitle": "تأكيد {{topic}}؟",
+      "confirmBody": "سيُضاف إلى تقويمك، ويصل الطرف الآخر دعوة.",
+      "declineTitle": "الاعتذار عن {{topic}}؟",
+      "declineBody": "سيصلهم بريد إلكتروني برسالتك.",
+      "message": "رسالة (اختيارية)"
+    },
+    "cancel": {
+      "title": "إلغاء {{topic}}؟",
+      "body": "سيصل الجميع بريد إلكتروني، وتُزال الدعوة من تقاويمهم.",
+      "withdrawTitle": "سحب طلبك لـ {{topic}}؟",
+      "withdrawBody": "لن يراه الفريق بعد الآن.",
+      "reason": "السبب (اختياري)",
+      "keep": "إبقاؤه"
+    },
+    "availabilityForm": {
+      "title": "أوقات توفّرك",
+      "description": "الأوقات التي يمكن للعملاء والضيوف الحجز فيها.",
+      "zone": "المنطقة الزمنية",
+      "searchZones": "ابحث عن منطقة زمنية",
+      "noZones": "لا توجد منطقة زمنية مطابقة.",
+      "slot": "طول الفترة",
+      "buffer": "الاستراحة بين الاجتماعات",
+      "notice": "أقل مهلة مسبقة",
+      "horizon": "يمكن الحجز حتى",
+      "hours": "الساعات الأسبوعية",
+      "addRange": "إضافة ساعات يوم {{day}}",
+      "removeRange": "حذف ساعات يوم {{day}} هذه",
+      "closed": "غير متاح",
+      "from": "من",
+      "to": "إلى",
+      "badRange": "يجب أن ينتهي كل نطاق بعد بدايته دون أن يتداخل مع غيره.",
+      "timeOff": "أيام الإجازة",
+      "addTimeOff": "إضافة أيام إجازة",
+      "removeTimeOff": "حذف أيام الإجازة هذه",
+      "firstDay": "أول يوم",
+      "lastDay": "آخر يوم",
+      "label": "ملاحظة",
+      "noTimeOff": "لا أيام إجازة مخطّطة.",
+      "notSaved": "هذه ساعات العمل المعتادة في الشركة. احفظها لتبدأ باستقبال الحجوزات.",
+      "save": "حفظ الأوقات",
+      "none": "بلا"
+    },
+    "weekdays": {
+      "mon": "الاثنين",
+      "tue": "الثلاثاء",
+      "wed": "الأربعاء",
+      "thu": "الخميس",
+      "fri": "الجمعة",
+      "sat": "السبت",
+      "sun": "الأحد"
+    },
+    "link": {
+      "title": "إرسال رابط حجز",
+      "description": "يختار المستلم أحد أوقاتك المتاحة فيُحجز مباشرة. يُرسل رابط العميل إلى مالك الحساب.",
+      "window": "متاح لمدة",
+      "send": "إرسال الرابط",
+      "until": "حتى {{date}}",
+      "withdraw": "سحب الرابط",
+      "withdrawTitle": "سحب الرابط المرسل إلى {{name}}؟",
+      "withdrawBody": "سيتوقف عن العمل فورًا.",
+      "status": {
+        "open": "مفتوح",
+        "picked": "تم الحجز",
+        "closed": "مغلق",
+        "cancelled": "مسحوب",
+        "expired": "منتهي"
+      }
+    },
+    "book": {
+      "title": "اختر موعدًا",
+      "hello": "مرحبًا {{name}}",
+      "intro": "يودّ {{host}} من {{agency}} الاجتماع بخصوص:",
+      "pick": "احجز هذا الوقت",
+      "picked": "تم الحجز",
+      "pickedBody": "{{when}}. دعوة التقويم في طريقها إلى بريدك.",
+      "closed": "هذا الرابط مغلق",
+      "closedBody": "اطلب من {{agency}} إرسال رابط جديد.",
+      "invalid": "هذا الرابط لا يعمل",
+      "invalidBody": "ربما يكون ناقصًا أو سُحب.",
+      "chosen": "الوقت المختار: {{when}}"
+    },
+    "calendar": {
+      "legend": "الاجتماعات",
+      "legendPending": "بانتظار الرد",
+      "legendUpdates": "تحديثات المشاريع",
+      "title": "التقويم",
+      "on_zero": "لا عناصر",
+      "on_one": "عنصر واحد",
+      "on_two": "عنصران",
+      "on_few": "{{count}} عناصر",
+      "on_many": "{{count}} عنصرًا",
+      "on_other": "{{count}} عنصر",
+      "none": "لا شيء في هذا اليوم"
+    },
+    "schedule": {
+      "meeting": "اجتماع"
+    },
+    "staffSlot": {
+      "title": "طلبات اجتماع بانتظارك",
+      "text_zero": "لا اجتماعات بانتظار ردّك.",
+      "text_one": "اجتماع واحد بانتظار ردّك.",
+      "text_two": "اجتماعان بانتظار ردّك.",
+      "text_few": "{{count}} اجتماعات بانتظار ردّك.",
+      "text_many": "{{count}} اجتماعًا بانتظار ردّك.",
+      "text_other": "{{count}} اجتماع بانتظار ردّك.",
+      "open": "فتح المواعيد"
+    },
+    "profile": {
+      "title": "الاجتماعات",
+      "hint": "اجتماعات هذا العميل هذا الشهر.",
+      "none": "لا اجتماعات هذا الشهر."
+    },
+    "pager": "صفحات الاجتماعات"
   }
 }

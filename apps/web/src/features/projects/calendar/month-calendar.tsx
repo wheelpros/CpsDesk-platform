@@ -23,6 +23,8 @@ export interface CalendarEntry {
   pending?: boolean;
   /** Shown before the title, as 14:30. */
   time?: string | null;
+  /** A meeting keeps its own colours on any calendar: green once confirmed, amber and dashed while it waits. */
+  kind?: "meeting";
 }
 
 /** Open and done phases in amber and green, or every entry in the agency's colour. */
@@ -277,11 +279,14 @@ export function EntryChip({ entry, tone }: { entry: CalendarEntry; tone: EntryTo
 }
 
 function chipTone(tone: EntryTone, entry: CalendarEntry): string {
+  if (entry.kind === "meeting")
+    return entry.done ? "bg-success-soft text-success" : "bg-warn-soft text-warn";
   if (tone === "brand") return "bg-brand-soft text-ink";
   return entry.done ? "bg-success-soft text-success" : "bg-warn-soft text-warn";
 }
 
 function dotTone(tone: EntryTone, entry: CalendarEntry): string {
+  if (entry.kind === "meeting") return entry.done ? "bg-success" : "bg-warn";
   if (tone === "brand") return "bg-brand";
   return entry.done ? "bg-success" : "bg-warn";
 }

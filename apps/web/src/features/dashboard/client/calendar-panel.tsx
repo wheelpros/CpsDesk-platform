@@ -1,5 +1,5 @@
-import type { CalendarItem } from "@cpsdesk/contracts";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { monthOfDate, today } from "@/features/projects/calendar/calendar-grid";
 import {
@@ -18,18 +18,12 @@ interface CalendarPanelProps {
   view: CalendarView;
   day: string;
   onDay: (day: string) => void;
-  items: readonly CalendarItem[];
+  entries: readonly CalendarEntry[];
   weekStart: number;
   busy: boolean;
+  /** What the colours mean, under the grid. */
+  legend: ReactNode;
 }
-
-const toEntry = (item: CalendarItem): CalendarEntry => ({
-  id: item.phaseId,
-  title: item.title,
-  date: item.date,
-  time: item.time,
-  done: item.isComplete,
-});
 
 /** The chosen view's title: the month, the week's span, or the day in full. */
 function titleOf(view: CalendarView, day: string, weekStart: number, locale: string): string {
@@ -44,11 +38,18 @@ function titleOf(view: CalendarView, day: string, weekStart: number, locale: str
   }).formatRange(new Date(`${from}T00:00:00Z`), new Date(`${to}T00:00:00Z`));
 }
 
-/** The client's project updates by month, week or day, with a way back to today. */
-export function CalendarPanel({ view, day, onDay, items, weekStart, busy }: CalendarPanelProps) {
+/** Dated entries by month, week or day, with a way back to today. */
+export function CalendarPanel({
+  view,
+  day,
+  onDay,
+  entries,
+  weekStart,
+  busy,
+  legend,
+}: CalendarPanelProps) {
   const { t, i18n } = useTranslation();
   const title = titleOf(view, day, weekStart, dateLocaleOf(i18n.language));
-  const entries = items.map(toEntry);
   return (
     <Card aria-labelledby="calendar-title" className="mb-5.5">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-4 tablet:px-6">
@@ -84,7 +85,7 @@ export function CalendarPanel({ view, day, onDay, items, weekStart, busy }: Cale
             entries={entries}
             selected={day}
             onSelect={(next) => next && onDay(next)}
-            countLabel={(count) => t("dashboard.calendar.updatesOn", { count })}
+            countLabel={(count) => t("meetings.calendar.on", { count })}
             tone="brand"
           />
         ) : (
@@ -96,10 +97,9 @@ export function CalendarPanel({ view, day, onDay, items, weekStart, busy }: Cale
             label={title}
           />
         )}
-        <p className="flex items-center gap-2 text-xs text-ink-muted">
-          <span aria-hidden className="size-2.5 rounded-full bg-brand" />
-          {t("dashboard.calendar.legend")}
-        </p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-muted">
+          {legend}
+        </div>
       </div>
     </Card>
   );

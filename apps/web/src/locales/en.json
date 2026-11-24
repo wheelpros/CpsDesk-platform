@@ -759,11 +759,7 @@
         "week": "Next week",
         "month": "Next month"
       },
-      "today": "Today",
-      "legend": "Project update",
-      "noUpdates": "No updates",
-      "updatesOn_one": "{{count}} update",
-      "updatesOn_other": "{{count}} updates"
+      "today": "Today"
     },
     "schedule": {
       "title": "Daily Schedule",
@@ -798,5 +794,243 @@
       "block": "{{status}}: {{count}} ({{percent}}%)",
       "percent": "{{percent}}%"
     }
+  },
+  "meetings": {
+    "subtitle": "Your meetings with clients, and what waits on you.",
+    "new": "New appointment",
+    "bookingLink": "Send booking link",
+    "availability": "Availability",
+    "request": "Request a meeting",
+    "state": {
+      "staff": {
+        "needs_answer": "Needs your answer",
+        "waiting_on_them": "Waiting on the client",
+        "confirmed": "Confirmed",
+        "declined": "Declined",
+        "cancelled": "Cancelled"
+      },
+      "client": {
+        "needs_answer": "Waiting on you",
+        "waiting_on_them": "Waiting on {{agency}}",
+        "confirmed": "Confirmed",
+        "declined": "Declined",
+        "cancelled": "Cancelled"
+      },
+      "guest": "Waiting on the guest"
+    },
+    "tabs": {
+      "label": "Meeting lists",
+      "needs": "Needs your action",
+      "waiting": "Waiting on others",
+      "upcoming": "Upcoming",
+      "links": "Booking links",
+      "pending": "Pending"
+    },
+    "empty": {
+      "needs": "Nothing waits on you.",
+      "waiting": "Nothing is waiting on anyone else.",
+      "upcoming": "No meetings coming up.",
+      "links": "You haven't sent any booking links.",
+      "pending": "No requests waiting.",
+      "day": "No meetings on this day."
+    },
+    "waitingOnYou": "Waiting on you",
+    "waitingOnYouHint": "{{agency}} asked to meet. Confirm or decline.",
+    "yourMeetings": "Your meetings",
+    "host": "Host",
+    "hostNone": "Not taken yet",
+    "with": "With",
+    "guestLabel": "Guest",
+    "topic": "Topic",
+    "notes": "Notes",
+    "when": "When",
+    "duration": "Length",
+    "date": "Date",
+    "time": "Time",
+    "message": "Message",
+    "reason": "Reason",
+    "answeredBy": "Answered by {{name}}",
+    "timesIn": "Times are in your time zone, {{zone}}.",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hoursN_one": "{{count}} hour",
+    "hoursN_other": "{{count}} hours",
+    "daysN_one": "{{count}} day",
+    "daysN_other": "{{count}} days",
+    "actions": {
+      "confirm": "Confirm",
+      "decline": "Decline",
+      "edit": "Edit",
+      "withdraw": "Withdraw",
+      "cancel": "Cancel meeting",
+      "details": "Details",
+      "more": "More for {{topic}}"
+    },
+    "toast": {
+      "booked": "{{topic}} is booked.",
+      "proposed": "{{topic}} was sent for confirmation.",
+      "confirmed": "{{topic}} is confirmed.",
+      "declined": "You declined {{topic}}.",
+      "cancelled": "{{topic}} was cancelled.",
+      "withdrawn": "You withdrew {{topic}}.",
+      "saved": "{{topic}} was saved.",
+      "requested": "Your request for {{topic}} was sent.",
+      "availability": "Your hours were saved.",
+      "linkSent": "The link was sent to {{email}}.",
+      "linkWithdrawn": "The link to {{name}} was withdrawn."
+    },
+    "errors": {
+      "stale": "Someone changed this meeting just now. Reload to see it.",
+      "slotTaken": "That time isn't open any more. Pick another.",
+      "passed": "Pick a time that hasn't passed.",
+      "noOwner": "This client has no owner to send it to yet.",
+      "forbidden": "You can't do that with this meeting any more."
+    },
+    "form": {
+      "titleNew": "New appointment",
+      "titleEdit": "Edit appointment",
+      "description": "Book a client or a guest, or ask a client's owner to confirm a time.",
+      "mode": "How",
+      "direct": "Book it",
+      "directHint": "It goes straight into both calendars.",
+      "proposal": "Ask to confirm",
+      "proposalHint": "The client's owner confirms or declines it.",
+      "attendee": "With",
+      "client": "A client",
+      "guest": "A guest",
+      "chooseClient": "Choose a client",
+      "searchClients": "Search clients",
+      "noClients": "No clients match.",
+      "guestName": "Guest's name",
+      "guestEmail": "Guest's email",
+      "clientRequired": "Choose a client.",
+      "topicRequired": "Enter a topic.",
+      "nameRequired": "Enter their name.",
+      "tooLong": "That's too long.",
+      "dateRequired": "Choose a date.",
+      "timeRequired": "Choose a time.",
+      "clash": "This overlaps another of your meetings.",
+      "bookAnyway": "Book anyway",
+      "book": "Book",
+      "send": "Send",
+      "save": "Save changes",
+      "choose": "Choose"
+    },
+    "requestForm": {
+      "title": "Request a meeting",
+      "editTitle": "Edit your request",
+      "description": "Pick one of the team's open times. They'll confirm it.",
+      "day": "Day",
+      "times": "Open times",
+      "noTimes": "No open times on this day. Try another day.",
+      "loading": "Finding open times…",
+      "send": "Send request"
+    },
+    "answer": {
+      "confirmTitle": "Confirm {{topic}}?",
+      "confirmBody": "It goes into your calendar, and the other side gets an invite.",
+      "declineTitle": "Decline {{topic}}?",
+      "declineBody": "They'll get an email with your message.",
+      "message": "Message (optional)"
+    },
+    "cancel": {
+      "title": "Cancel {{topic}}?",
+      "body": "Everyone gets an email, and the invite is removed from their calendars.",
+      "withdrawTitle": "Withdraw your request for {{topic}}?",
+      "withdrawBody": "The team won't see it any more.",
+      "reason": "Reason (optional)",
+      "keep": "Keep it"
+    },
+    "availabilityForm": {
+      "title": "Your availability",
+      "description": "When clients and guests can book you.",
+      "zone": "Time zone",
+      "searchZones": "Search time zones",
+      "noZones": "No time zone matches.",
+      "slot": "Slot length",
+      "buffer": "Break between meetings",
+      "notice": "Minimum notice",
+      "horizon": "Bookable up to",
+      "hours": "Weekly hours",
+      "addRange": "Add hours on {{day}}",
+      "removeRange": "Remove these {{day}} hours",
+      "closed": "Unavailable",
+      "from": "From",
+      "to": "To",
+      "badRange": "Each range must end after it starts, without overlapping another.",
+      "timeOff": "Days off",
+      "addTimeOff": "Add days off",
+      "removeTimeOff": "Remove these days off",
+      "firstDay": "First day",
+      "lastDay": "Last day",
+      "label": "Note",
+      "noTimeOff": "No days off planned.",
+      "notSaved": "These are your agency's usual hours. Save them to start taking bookings.",
+      "save": "Save hours",
+      "none": "None"
+    },
+    "weekdays": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    },
+    "link": {
+      "title": "Send a booking link",
+      "description": "They pick one of your open times, and it's booked straight in. A client's link goes to its owner.",
+      "window": "Open for",
+      "send": "Send link",
+      "until": "Until {{date}}",
+      "withdraw": "Withdraw link",
+      "withdrawTitle": "Withdraw the link to {{name}}?",
+      "withdrawBody": "It stops working at once.",
+      "status": {
+        "open": "Open",
+        "picked": "Booked",
+        "closed": "Closed",
+        "cancelled": "Withdrawn",
+        "expired": "Expired"
+      }
+    },
+    "book": {
+      "title": "Pick a time",
+      "hello": "Hello {{name}}",
+      "intro": "{{host}} from {{agency}} would like to meet about:",
+      "pick": "Book this time",
+      "picked": "You're booked",
+      "pickedBody": "{{when}}. A calendar invite is on its way to your inbox.",
+      "closed": "This link is closed",
+      "closedBody": "Ask {{agency}} to send you a new one.",
+      "invalid": "This link doesn't work",
+      "invalidBody": "It may be incomplete, or it was withdrawn.",
+      "chosen": "Chosen: {{when}}"
+    },
+    "calendar": {
+      "legend": "Meetings",
+      "legendPending": "Waiting for an answer",
+      "legendUpdates": "Project updates",
+      "title": "Calendar",
+      "on_one": "{{count}} item",
+      "on_other": "{{count}} items",
+      "none": "Nothing on this day"
+    },
+    "schedule": {
+      "meeting": "Meeting"
+    },
+    "staffSlot": {
+      "title": "Meeting requests waiting",
+      "text_one": "{{count}} meeting waits on your answer.",
+      "text_other": "{{count}} meetings wait on your answer.",
+      "open": "Open appointments"
+    },
+    "profile": {
+      "title": "Meetings",
+      "hint": "This client's meetings this month.",
+      "none": "No meetings this month."
+    },
+    "pager": "Pages of meetings"
   }
 }

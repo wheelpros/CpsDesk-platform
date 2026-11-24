@@ -1,0 +1,56 @@
+import { useId } from "react";
+import { cn } from "@/shared/lib/cn";
+
+interface Choice<T extends string> {
+  value: T;
+  label: string;
+  hint?: string;
+  disabled?: boolean;
+}
+
+interface ChoiceCardsProps<T extends string> {
+  legend: string;
+  value: T;
+  onChange: (value: T) => void;
+  choices: readonly Choice<T>[];
+}
+
+/** A small set of radio buttons drawn as side-by-side cards, each with an optional line under it. */
+export function ChoiceCards<T extends string>({
+  legend,
+  value,
+  onChange,
+  choices,
+}: ChoiceCardsProps<T>) {
+  const name = useId();
+  return (
+    <fieldset className="grid gap-1.5">
+      <legend className="mb-1.5 text-[13px] font-bold">{legend}</legend>
+      <div className="grid gap-2 tablet:grid-cols-2">
+        {choices.map((choice) => (
+          <label
+            key={choice.value}
+            className={cn(
+              "flex cursor-pointer items-start gap-2.5 rounded-xl border border-field-line p-3 has-checked:border-brand has-checked:bg-brand-soft has-focus-visible:ring-3 has-focus-visible:ring-brand/30",
+              choice.disabled && "cursor-not-allowed opacity-50",
+            )}
+          >
+            <input
+              type="radio"
+              name={name}
+              value={choice.value}
+              checked={value === choice.value}
+              disabled={choice.disabled}
+              onChange={() => onChange(choice.value)}
+              className="mt-0.5 accent-brand"
+            />
+            <span className="grid gap-0.5">
+              <span className="text-[13px] font-bold">{choice.label}</span>
+              {choice.hint && <span className="text-xs text-ink-muted">{choice.hint}</span>}
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
