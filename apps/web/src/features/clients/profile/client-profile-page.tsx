@@ -3,6 +3,7 @@ import { useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import type { ClientProfile } from "@cpsdesk/contracts";
 import { useCan } from "@/features/auth/use-session";
+import { ClientFilesPanel } from "@/features/files/profile/client-files-panel";
 import { ClientMeetingsPanel } from "@/features/meetings/staff/client-meetings-panel";
 import { ClientSchedulePanel } from "@/features/projects/schedule/client-schedule-panel";
 import { useFormatDate } from "@/shared/lib/dates";
@@ -59,6 +60,7 @@ function Profile({ client }: { client: ClientProfile }) {
       <TeamPanel clientId={client.id} />
       {can("pages.projects") && <ClientSchedulePanel clientId={client.id} />}
       <ClientMeetingsPanel clientId={client.id} />
+      <ClientFilesPanel clientId={client.id} />
     </>
   );
 }

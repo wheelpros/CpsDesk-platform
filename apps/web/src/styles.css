@@ -56,6 +56,13 @@
   --chart-progress: #eb6834;
   --chart-done: #1baf7a;
   --chart-overdue: #e34948;
+  /* The Files library: one hue per type of file. Fills and icons only, never text. */
+  --kind-pdf: #c43d36;
+  --kind-document: #2f66c4;
+  --kind-sheet: #1a7f55;
+  --kind-image: #8a4bb8;
+  --kind-media: #b5620a;
+  --kind-archive: #5f6875;
 }
 
 /*
@@ -99,6 +106,12 @@
   --chart-progress: #d95926;
   --chart-done: #199e70;
   --chart-overdue: #e66767;
+  --kind-pdf: #ef857e;
+  --kind-document: #86aef0;
+  --kind-sheet: #5cc596;
+  --kind-image: #c795e8;
+  --kind-media: #eba95c;
+  --kind-archive: #a0a8b8;
 }
 
 /*
@@ -153,6 +166,12 @@
   --color-chart-progress: var(--chart-progress);
   --color-chart-done: var(--chart-done);
   --color-chart-overdue: var(--chart-overdue);
+  --color-kind-pdf: var(--kind-pdf);
+  --color-kind-document: var(--kind-document);
+  --color-kind-sheet: var(--kind-sheet);
+  --color-kind-image: var(--kind-image);
+  --color-kind-media: var(--kind-media);
+  --color-kind-archive: var(--kind-archive);
   --radius-control: 0.75rem;
   --radius-nav: 0.625rem;
   --radius-panel: 1rem;

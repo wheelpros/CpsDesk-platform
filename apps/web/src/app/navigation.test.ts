@@ -61,12 +61,13 @@ describe("default menu per role", () => {
     );
   });
 
-  it("gives clients their own 6 pages, whatever permissions say", () => {
+  it("gives clients their own 7 pages, whatever permissions say", () => {
     expect(paths(client)).toEqual([
       "/",
       "/forms",
       "/projects",
       "/content",
+      "/files",
       "/notifications",
       "/help",
     ]);

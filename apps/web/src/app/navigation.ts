@@ -114,6 +114,7 @@ const CLIENT_MENU: readonly MenuItem[] = [
   { to: "/forms", label: "nav.forms", icon: FileText },
   { to: "/projects", label: "nav.projects", icon: Briefcase },
   { to: "/content", label: "nav.content", icon: PanelsTopLeft },
+  { to: "/files", label: "nav.myFiles", icon: Folder },
   { to: "/notifications", label: "nav.notifications", icon: Bell, badge: "notifications" },
   { to: "/help", label: "nav.help", icon: CircleHelp },
 ];

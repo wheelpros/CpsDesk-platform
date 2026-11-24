@@ -1,0 +1,179 @@
+import type { ClientFile } from "@cpsdesk/contracts";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Upload } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useCan } from "@/features/auth/use-session";
+import { LoadFailure } from "@/features/projects/load-failure";
+import { sizeOf } from "@/features/projects/file-list";
+import { isolate } from "@/shared/lib/bidi";
+import { useFormatDate } from "@/shared/lib/dates";
+import { errorMessage } from "@/shared/lib/error-message";
+import { Button } from "@/shared/ui/button";
+import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
+import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
+import { ListPager } from "@/shared/ui/list-pager";
+import { Skeleton } from "@/shared/ui/skeleton";
+import { toast } from "@/shared/ui/sonner";
+import { filesApi } from "../files-api";
+import { clientFilesQuery, refreshFiles } from "../files-queries";
+import { PreviewDialog } from "../preview/preview-dialog";
+import { DownloadLink } from "../staff/file-actions";
+import { UploadDialog } from "../upload/upload-dialog";
+import { useFileDrop } from "../upload/use-file-drop";
+import { FileCollection } from "../view/file-collection";
+
+/** A client profile's Files shared: everything any colleague shared with this client. */
+export function ClientFilesPanel({ clientId }: { clientId: string }) {
+  const { t } = useTranslation();
+  const can = useCan();
+  const [page, setPage] = useState(1);
+  const [opened, setOpened] = useState<ClientFile | null>(null);
+  const [stopping, setStopping] = useState<ClientFile | null>(null);
+  const [chosen, setChosen] = useState<File[]>([]);
+  const drop = useFileDrop(setChosen, !can("pages.files"));
+  const files = useQuery(clientFilesQuery(clientId, page));
+  const items = files.data?.items ?? [];
+
+  return (
+    <Card aria-labelledby="client-files-title" className="mb-5.5">
+      <input {...drop.getInputProps({ "aria-label": t("files.upload.choose") })} />
+      <CardHeader>
+        <div>
+          <CardTitle id="client-files-title">{t("files.profile.title")}</CardTitle>
+          <CardDescription>{t("files.profile.hint")}</CardDescription>
+        </div>
+        {can("pages.files") && (
+          <CardAction>
+            <Button variant="secondary" onClick={drop.open}>
+              <Upload aria-hidden />
+              {t("files.profile.share")}
+            </Button>
+          </CardAction>
+        )}
+      </CardHeader>
+      <div className="px-4 py-4 tablet:px-6">
+        {files.isPending && <Skeleton className="h-24" />}
+        {files.isError && !files.data && <LoadFailure error={files.error} />}
+        {files.data && items.length === 0 && (
+          <p className="text-[13px] text-ink-muted">{t("files.profile.none")}</p>
+        )}
+        {items.length > 0 && (
+          <FileCollection
+            files={items}
+            view="list"
+            label={t("files.profile.title")}
+            dateOf={(file) => file.sharedAt}
+            onOpen={setOpened}
+            details={(file) => <SharedBy name={file.sharedBy.name} />}
+            actions={(file) => <DownloadLink url={file.downloadUrl} name={file.name} />}
+          />
+        )}
+      </div>
+      {files.data && (
+        <ListPager
+          page={files.data.page}
+          pageSize={files.data.pageSize}
+          total={files.data.total}
+          onPage={setPage}
+          label={t("files.pager")}
+        />
+      )}
+      <ProfilePreview
+        file={opened}
+        onClose={() => setOpened(null)}
+        onStop={(file) => {
+          setOpened(null);
+          setStopping(file);
+        }}
+      />
+      {stopping && (
+        <StopSharingDialog file={stopping} clientId={clientId} onClose={() => setStopping(null)} />
+      )}
+      <UploadDialog
+        files={chosen}
+        folderId={null}
+        clientId={clientId}
+        onClose={() => setChosen([])}
+      />
+    </Card>
+  );
+}
+
+function SharedBy({ name }: { name: string }) {
+  const { t } = useTranslation();
+  return (
+    <span className="text-xs text-ink-muted">
+      {t("files.profile.sharedBy", { name: isolate(name) })}
+    </span>
+  );
+}
+
+interface ProfilePreviewProps {
+  file: ClientFile | null;
+  onClose: () => void;
+  onStop: (file: ClientFile) => void;
+}
+
+function ProfilePreview({ file, onClose, onStop }: ProfilePreviewProps) {
+  const { t } = useTranslation();
+  const formatDate = useFormatDate();
+  return (
+    <PreviewDialog
+      file={file}
+      onClose={onClose}
+      description={
+        file && (
+          <>
+            <span dir="ltr">{sizeOf(file.sizeBytes, t)}</span> · {formatDate(file.sharedAt)} ·{" "}
+            <SharedBy name={file.sharedBy.name} />
+          </>
+        )
+      }
+      actions={
+        file?.canStopSharing && (
+          <Button variant="secondary" onClick={() => onStop(file)}>
+            {t("files.share.stop")}
+          </Button>
+        )
+      }
+    />
+  );
+}
+
+interface StopSharingDialogProps {
+  file: ClientFile;
+  clientId: string;
+  onClose: () => void;
+}
+
+function StopSharingDialog({ file, clientId, onClose }: StopSharingDialogProps) {
+  const { t } = useTranslation();
+  const queryClient = useQueryClient();
+  const stop = useMutation({
+    mutationFn: () => filesApi.stopSharing(file.id, clientId),
+    onSuccess: async () => {
+      toast.warning(t("files.toast.stopped"));
+      onClose();
+      await refreshFiles(queryClient);
+    },
+  });
+  return (
+    <ConfirmDialog
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={t("files.profile.stopTitle")}
+      description={t("files.profile.stopBody", { name: isolate(file.name) })}
+      confirmLabel={t("files.share.stop")}
+      cancelLabel={t("shared.cancel")}
+      pending={stop.isPending}
+      onConfirm={() => stop.mutate()}
+    >
+      {stop.isError && (
+        <p role="alert" className="text-[13px] text-danger">
+          {errorMessage(stop.error, t)}
+        </p>
+      )}
+    </ConfirmDialog>
+  );
+}
