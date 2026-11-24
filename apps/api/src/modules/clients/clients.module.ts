@@ -42,5 +42,6 @@ import { SignUpQueueService } from "./sign-ups/sign-up-queue.service";
     SignUpQueueService,
     SignUpQueueRepository,
   ],
+  exports: [ClientsService],
 })
 export class ClientsModule {}

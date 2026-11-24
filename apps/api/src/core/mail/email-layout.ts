@@ -11,9 +11,10 @@ export interface EmailContent {
   brand: EmailBrand;
   heading: string;
   paragraphs: string[];
-  action: { label: string; url: string };
+  /** Left out when there is nothing to open, as for a guest with no account. */
+  action?: { label: string; url: string };
   /** Small print under the button, such as when the link stops working. */
-  footnote: string;
+  footnote?: string;
 }
 
 const escapeHtml = (value: string) =>
@@ -32,7 +33,7 @@ export function renderEmail(content: EmailContent): { html: string; text: string
   const align = dir === "rtl" ? "right" : "left";
   const { brand, brandInk } = deriveBrandTheme(content.brand.color ?? DEFAULT_BRAND).light;
   const name = escapeHtml(content.brand.name);
-  const url = escapeHtml(content.action.url);
+  const url = content.action ? escapeHtml(content.action.url) : "";
   const paragraphs = content.paragraphs
     .map((p) => `<p style="margin:0 0 16px;line-height:1.5">${escapeHtml(p)}</p>`)
     .join("");
@@ -47,9 +48,7 @@ export function renderEmail(content: EmailContent): { html: string; text: string
 <p style="margin:0 0 24px;font-size:18px;font-weight:800;color:${brand}">${name}</p>
 <h1 style="margin:0 0 12px;font-size:22px">${escapeHtml(content.heading)}</h1>
 ${paragraphs}
-<p style="margin:24px 0"><a href="${url}" style="display:inline-block;padding:16px 28px;border-radius:12px;background:${brand};color:${brandInk};font-weight:800;text-decoration:none">${escapeHtml(content.action.label)}</a></p>
-<p style="margin:0 0 8px;color:#667085;font-size:12px;line-height:1.5">${escapeHtml(content.footnote)}</p>
-<p dir="ltr" style="margin:0;color:#667085;font-size:12px;word-break:break-all;text-align:${align}">${url}</p>
+${content.action ? actionHtml(content.action.label, url, content.footnote ?? "", brand, brandInk, align) : ""}
 </td></tr></table>
 </td></tr></table>
 </body></html>`;
@@ -60,10 +59,24 @@ ${paragraphs}
     content.heading,
     "",
     ...content.paragraphs.flatMap((p) => [p, ""]),
-    `${content.action.label}: ${content.action.url}`,
-    "",
-    content.footnote,
-  ].join("\n");
+    ...(content.action ? [`${content.action.label}: ${content.action.url}`, ""] : []),
+    ...(content.footnote ? [content.footnote] : []),
+  ]
+    .join("\n")
+    .trimEnd();
 
   return { html, text };
+}
+
+function actionHtml(
+  label: string,
+  url: string,
+  footnote: string,
+  brand: string,
+  brandInk: string,
+  align: string,
+) {
+  return `<p style="margin:24px 0"><a href="${url}" style="display:inline-block;padding:16px 28px;border-radius:12px;background:${brand};color:${brandInk};font-weight:800;text-decoration:none">${escapeHtml(label)}</a></p>
+<p style="margin:0 0 8px;color:#667085;font-size:12px;line-height:1.5">${escapeHtml(footnote)}</p>
+<p dir="ltr" style="margin:0;color:#667085;font-size:12px;word-break:break-all;text-align:${align}">${url}</p>`;
 }

@@ -73,14 +73,6 @@ export type MeetingList = z.infer<typeof meetingListSchema>;
 export const createdMeetingSchema = z.object({ id: z.uuid() });
 export type CreatedMeeting = z.infer<typeof createdMeetingSchema>;
 
-/** A write that overlaps the host's calendar is refused with these, unless forced. */
-export const meetingClashSchema = z.object({
-  clashes: z.array(
-    z.object({ id: z.uuid(), topic: z.string(), startsAt: z.iso.datetime({ offset: true }) }),
-  ),
-});
-export type MeetingClash = z.infer<typeof meetingClashSchema>;
-
 /** Times that can be picked, in the order they come. */
 export const openTimesSchema = z.object({
   timeZone: z.string(),

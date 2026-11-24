@@ -583,3 +583,52 @@ describe("client schedules across agencies", () => {
     expect((await call("GET", url, host("beta"))).statusCode).toBe(200);
   });
 });
+
+describe("meetings across agencies", () => {
+  const betaMeeting = async () => {
+    const items = (await call("GET", "/api/meetings/upcoming", host("beta"))).json().items;
+    return items[0] as { id: string; version: number };
+  };
+
+  it("never reads, answers, moves or cancels another agency's meeting", async () => {
+    const meeting = await betaMeeting();
+    const url = `/api/meetings/${meeting.id}`;
+    const version = meeting.version;
+    const tries = [
+      call("GET", url, host("acme")),
+      call("POST", `${url}/answer`, host("acme"), { answer: "decline", message: "", version }),
+      call("POST", `${url}/cancel`, host("acme"), { reason: "", version }),
+      call("PUT", url, host("acme"), {
+        topic: "Taken",
+        notes: "",
+        startsAt: "2027-05-03T10:00:00Z",
+        durationMinutes: 30,
+        timeZone: "Asia/Riyadh",
+        version,
+      }),
+    ];
+    for (const res of await Promise.all(tries)) {
+      expect(res.statusCode).toBe(404);
+      expect(res.json()).toEqual({ error: { code: "not_found", message: "Not found" } });
+    }
+    expect((await call("GET", url, host("beta"))).statusCode).toBe(200);
+    const acmeTopics = (await call("GET", "/api/meetings/upcoming", host("acme")))
+      .json()
+      .items.map((m: { id: string }) => m.id);
+    expect(acmeTopics).not.toContain(meeting.id);
+  });
+
+  it("won't book another agency's client", async () => {
+    const [betaClient] = await clientsOf("beta");
+    const res = await call("POST", "/api/meetings", host("acme"), {
+      mode: "direct",
+      attendee: { kind: "client", clientAccountId: betaClient!.id },
+      topic: "Cross",
+      notes: "",
+      startsAt: "2027-05-04T10:00:00Z",
+      durationMinutes: 30,
+      timeZone: "Europe/London",
+    });
+    expect(res.statusCode).toBe(404);
+  });
+});

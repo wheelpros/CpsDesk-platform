@@ -9,6 +9,14 @@ export interface OutgoingMail {
   html: string;
   text: string;
   locale: "ar" | "en";
+  /** Calendar invites, mostly. Kept small: they travel inside the message. */
+  attachments?: MailAttachment[];
+}
+
+export interface MailAttachment {
+  filename: string;
+  content: string;
+  contentType: string;
 }
 
 /** Where mail goes. SMTP in every environment; tests may pass a recorder. */
@@ -39,6 +47,7 @@ export class SmtpMailer implements Mailer {
       html: mail.html,
       text: mail.text,
       headers: { "Content-Language": mail.locale },
+      attachments: mail.attachments,
     });
   }
 }
