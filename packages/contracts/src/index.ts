@@ -16,3 +16,4 @@ export * from "./profile";
 export * from "./projects";
 export * from "./dashboard";
 export * from "./meetings";
+export * from "./library";
