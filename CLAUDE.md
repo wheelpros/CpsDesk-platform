@@ -4,7 +4,7 @@ Multi-agency rebuild of the CpsDesk client portal. See README.md for setup and l
 
 ## Rules that keep agencies apart
 
-- Every agency-owned table: `agency_id uuid NOT NULL` with a foreign key to `agencies`, an index, `UNIQUE (agency_id, id)`, the `tenantPolicy` from `schema.ts`, and `FORCE ROW LEVEL SECURITY` in a custom migration. `packages/db/test/rls.test.ts` enforces this.
+- Every agency-owned table: `agency_id uuid NOT NULL` with a foreign key to `agencies`, an index, `UNIQUE (agency_id, id)`, the `tenantPolicy` from `schema/tenancy.ts`, and `FORCE ROW LEVEL SECURITY` in a custom migration. `packages/db/test/rls.test.ts` enforces this.
 - Database access lives in `*.repository.ts` files only, and every query runs inside `withTenant(db, agencyId, ...)`. The agency comes from `@CurrentAgency()`, never from a request body or query string.
 - Every new endpoint that reads or writes agency data gets a cross-agency case in `apps/api/test/api/isolation/<module>.test.ts`.
 - Unknown agency, another agency's id and a malformed id all return the same 404.

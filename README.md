@@ -90,7 +90,7 @@ End-to-end tests run against the migrated and seeded compose database, and start
 
 ## Database changes
 
-Edit `packages/db/src/schema.ts`, then:
+Edit the tables in `packages/db/src/schema/`, then:
 
 ```sh
 pnpm --filter @cpsdesk/db generate        # writes a migration to packages/db/drizzle
