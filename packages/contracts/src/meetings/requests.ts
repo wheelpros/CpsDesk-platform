@@ -90,6 +90,8 @@ export const answerMeetingSchema = z.object({
   answer: z.enum(["confirm", "decline"]),
   message: optionalText(MEETING_MESSAGE_MAX_LENGTH).default(null),
   version: versionSchema,
+  /** Staff confirming a time that overlaps another of the host's meetings anyway. */
+  force: z.boolean().default(false),
 });
 export type AnswerMeeting = z.infer<typeof answerMeetingSchema>;
 

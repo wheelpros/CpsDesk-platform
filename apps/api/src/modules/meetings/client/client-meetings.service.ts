@@ -82,7 +82,7 @@ export class ClientMeetingsService {
   ): Promise<CreatedMeeting> {
     const viewer = await this.viewer(agency.id, user);
     const startsAt = await this.openTime(agency.id, viewer, input.startsAt, input.durationMinutes);
-    const id = await this.meetings.insert(
+    const outcome = await this.meetings.insert(
       agency.id,
       {
         agencyId: agency.id,
@@ -98,6 +98,8 @@ export class ClientMeetingsService {
       },
       actor,
     );
+    if (outcome.kind === "clash") throw notAnOpenTime();
+    const { id } = outcome;
     await this.notifier.toTeam(agency, id, "requested", viewer.id);
     return { id };
   }

@@ -3,11 +3,12 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useId, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
+import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { Label } from "@/shared/ui/label";
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
-import { meetingError } from "./meeting-errors";
+import { isClash, meetingError } from "./meeting-errors";
 import { clientMeetingsApi, staffMeetingsApi, type MeetingSide } from "./meetings-api";
 import { MEETINGS } from "./meetings-queries";
 
@@ -47,12 +48,19 @@ const TOAST: Record<Answerable, string> = {
   withdraw: "meetings.toast.withdrawn",
 };
 
-function write(side: MeetingSide, action: Answerable, meeting: Meeting, text: string) {
+interface Pending {
+  action: Answerable;
+  meeting: Meeting;
+}
+
+type Write = Pending & { force: boolean };
+
+function write(side: MeetingSide, { action, meeting, force }: Write, text: string) {
   const note = text.trim() || null;
   const { version } = meeting;
   if (action === "confirm" || action === "decline") {
     const api = side === "staff" ? staffMeetingsApi : clientMeetingsApi;
-    return api.answer(meeting.id, { answer: action, message: note, version });
+    return api.answer(meeting.id, { answer: action, message: note, version, force });
   }
   if (action === "withdraw")
     return clientMeetingsApi.withdraw(meeting.id, { reason: note, version });
@@ -68,12 +76,11 @@ function write(side: MeetingSide, action: Answerable, meeting: Meeting, text: st
 export function useMeetingActions(side: MeetingSide, onEdit: (meeting: Meeting) => void) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const [pending, setPending] = useState<{ action: Answerable; meeting: Meeting } | null>(null);
+  const [pending, setPending] = useState<Pending | null>(null);
   const [text, setText] = useState("");
   const fieldId = useId();
   const mutation = useMutation({
-    mutationFn: ({ action, meeting }: { action: Answerable; meeting: Meeting }) =>
-      write(side, action, meeting, text),
+    mutationFn: (input: Write) => write(side, input, text),
     onSuccess: (_, { action, meeting }) => {
       const message = t(TOAST[action], { topic: isolate(meeting.topic) });
       if (action === "confirm") toast.success(message);
@@ -101,7 +108,7 @@ export function useMeetingActions(side: MeetingSide, onEdit: (meeting: Meeting) 
       cancelLabel={t("meetings.cancel.keep")}
       variant={pending.action === "confirm" ? "success" : "danger"}
       pending={mutation.isPending}
-      onConfirm={() => mutation.mutate(pending)}
+      onConfirm={() => mutation.mutate({ ...pending, force: false })}
     >
       <div className="grid gap-2">
         <Label htmlFor={fieldId}>{t(copy.field)}</Label>
@@ -115,9 +122,19 @@ export function useMeetingActions(side: MeetingSide, onEdit: (meeting: Meeting) 
         />
       </div>
       {mutation.isError && (
-        <p role="alert" className="text-[13px] text-danger">
-          {meetingError(mutation.error, t)}
-        </p>
+        <div role="alert" className="flex flex-wrap items-center gap-3 text-[13px] text-danger">
+          <span className="flex-1">{meetingError(mutation.error, t)}</span>
+          {isClash(mutation.error) && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => mutation.mutate({ ...pending, force: true })}
+            >
+              {t("meetings.form.bookAnyway")}
+            </Button>
+          )}
+        </div>
       )}
     </ConfirmDialog>
   );

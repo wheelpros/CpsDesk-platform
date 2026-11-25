@@ -132,6 +132,34 @@ describe("a client's meetings", () => {
     expect(staffView?.viewerState).toBe("needs_answer");
   });
 
+  it("makes staff say so before confirming a request over another of their meetings", async () => {
+    const startsAt = (await openSlots()).at(-1)!;
+    const ask = async (topic: string): Promise<string> =>
+      (
+        await f.call(client, "POST", "/api/my-meetings", {
+          topic,
+          notes: "",
+          startsAt,
+          durationMinutes: 30,
+          timeZone: "Europe/London",
+        })
+      ).json().id;
+    const ids = [await ask("Same time A"), await ask("Same time B")];
+    const confirm = (id: string, force = false) =>
+      f.call(manager, "POST", `/api/meetings/${id}/answer`, {
+        answer: "confirm",
+        message: "",
+        version: 1,
+        force,
+      });
+    const answers = await Promise.all(ids.map((id) => confirm(id)));
+    expect(answers.map((res) => res.statusCode).sort()).toEqual([200, 409]);
+    const refused = answers.findIndex((res) => res.statusCode === 409);
+    expect(answers[refused]!.json().error.code).toBe("meeting_clash");
+    const forced = await confirm(ids[refused]!, true);
+    expect(forced.json()).toMatchObject({ status: "confirmed" });
+  });
+
   it("refuses a time outside the team's open times", async () => {
     const res = await f.call(client, "POST", "/api/my-meetings", {
       topic: "Night call",

@@ -17,7 +17,7 @@ import { cantDoThat, clashError, STALE_MEETING, timeHasPassed } from "./meeting-
 import { canAnswer, canCancel, canEdit } from "./meeting-rules";
 import { countsOf, toMeeting } from "./meeting-view";
 import { MeetingViewerService, type MeetingViewer } from "./meeting-viewer";
-import { MeetingsRepository, type MeetingChange, type MeetingRecord } from "./meetings.repository";
+import { MeetingsRepository, type MeetingRecord, type MeetingWrite } from "./meetings.repository";
 import { MeetingNotifier } from "./notify/meeting-notifier";
 import { rangeOf } from "./time";
 
@@ -79,9 +79,9 @@ export class MeetingsService {
       input.attendee.kind === "client"
         ? { clientAccountId: await this.clientId(agency.id, user, input.attendee.clientAccountId) }
         : { guestName: input.attendee.name, guestEmail: input.attendee.email };
-    if (!input.force) await this.assertFree(agency.id, viewer.id, startsAt, input.durationMinutes);
     const direct = input.mode === "direct";
-    const id = await this.meetings.insert(
+    const { durationMinutes } = input;
+    const outcome = await this.meetings.insert(
       agency.id,
       {
         agencyId: agency.id,
@@ -93,12 +93,15 @@ export class MeetingsService {
         topic: input.topic,
         notes: input.notes,
         startsAt,
-        durationMinutes: input.durationMinutes,
+        durationMinutes,
         timeZone: input.timeZone,
         status: direct ? "confirmed" : "pending",
       },
       actor,
+      input.force ? null : { hostUserId: viewer.id, startsAt, durationMinutes },
     );
+    if (outcome.kind === "clash") throw clashError(outcome.clashes);
+    const { id } = outcome;
     await this.notifier.toClient(agency, id, direct ? "booked" : "proposed", viewer.id);
     return { id };
   }
@@ -108,14 +111,14 @@ export class MeetingsService {
     const meeting = await visibleMeeting(this.meetings, agency.id, viewer, id);
     if (!canEdit(viewer, meeting, new Date())) throw cantDoThat();
     const startsAt = futureInstant(input.startsAt);
-    if (meeting.hostUserId && !input.force) {
-      await this.assertFree(agency.id, meeting.hostUserId, startsAt, input.durationMinutes, id);
-    }
     const { topic, notes, durationMinutes, timeZone } = input;
+    const { hostUserId } = meeting;
     await applyChange(this.meetings, agency.id, id, input.version, {
       change: { topic, notes, startsAt, durationMinutes, timeZone },
       action: "meeting.edit",
       actor,
+      needs:
+        hostUserId && !input.force ? { hostUserId, startsAt, durationMinutes, exceptId: id } : null,
     });
     await this.notifier.toClient(agency, id, "moved", viewer.id);
     return this.read(agency.id, user, id);
@@ -126,16 +129,20 @@ export class MeetingsService {
     const meeting = await visibleMeeting(this.meetings, agency.id, viewer, id);
     if (!canAnswer(viewer, meeting, new Date())) throw cantDoThat();
     const confirmed = input.answer === "confirm";
+    const hostUserId = meeting.hostUserId ?? viewer.id;
+    const { startsAt, durationMinutes } = meeting;
     await applyChange(this.meetings, agency.id, id, input.version, {
       change: {
         status: confirmed ? "confirmed" : "declined",
-        hostUserId: meeting.hostUserId ?? (confirmed ? viewer.id : null),
+        hostUserId: confirmed ? hostUserId : meeting.hostUserId,
         answeredByUserId: viewer.id,
         answeredAt: new Date(),
         attendeeMessage: input.message,
       },
       action: `meeting.${input.answer}`,
       actor,
+      needs:
+        confirmed && !input.force ? { hostUserId, startsAt, durationMinutes, exceptId: id } : null,
     });
     await this.notifier.toClient(
       agency,
@@ -163,23 +170,6 @@ export class MeetingsService {
   /** A client the booker sees: on their team, or any with clients.view_all. */
   private async clientId(agencyId: string, user: UserRow, clientAccountId: string) {
     return (await this.clients.visible(agencyId, user, clientAccountId)).account.id;
-  }
-
-  private async assertFree(
-    agencyId: string,
-    hostUserId: string,
-    startsAt: Date,
-    durationMinutes: number,
-    exceptId: string | null = null,
-  ) {
-    const clashes = await this.meetings.clashes(
-      agencyId,
-      hostUserId,
-      startsAt,
-      durationMinutes,
-      exceptId,
-    );
-    if (clashes.length) throw clashError(clashes);
   }
 }
 
@@ -231,17 +221,11 @@ export async function applyChange(
   agencyId: string,
   id: string,
   version: number,
-  write: { change: MeetingChange; action: string; actor: Actor },
+  write: MeetingWrite,
 ) {
-  const outcome = await meetings.change(
-    agencyId,
-    id,
-    version,
-    write.change,
-    write.action,
-    write.actor,
-  );
-  if (outcome === "stale") throw new ConflictException(STALE_MEETING);
+  const outcome = await meetings.change(agencyId, id, version, write);
+  if (outcome.kind === "clash") throw clashError(outcome.clashes);
+  if (outcome.kind === "stale") throw new ConflictException(STALE_MEETING);
 }
 
 export function futureInstant(value: string): Date {

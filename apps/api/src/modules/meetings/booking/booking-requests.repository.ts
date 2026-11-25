@@ -16,7 +16,7 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import type { NewMeeting } from "../meetings.repository";
+import { claimTime, type HostTime, type NewMeeting } from "../meetings.repository";
 
 export type BookingRequestRow = typeof bookingRequests.$inferSelect;
 type NewBookingRequest = typeof bookingRequests.$inferInsert;
@@ -25,6 +25,9 @@ export interface BookingRequestRecord extends BookingRequestRow {
   clientName: string | null;
   hostName: string;
 }
+
+export type PickOutcome =
+  { kind: "booked"; meetingId: string } | { kind: "closed" } | { kind: "taken" };
 
 const withNames = {
   request: bookingRequests,
@@ -128,22 +131,24 @@ export class BookingRequestsRepository {
 
   /**
    * Books the picked time and closes the request in one transaction; only
-   * the first pick of an open request wins.
+   * the first pick of an open request wins, and only while the host is free.
    */
   async pick(
     agencyId: string,
     requestId: string,
     linkId: string,
     meeting: NewMeeting,
+    needs: HostTime,
     actor: Actor,
-  ) {
+  ): Promise<PickOutcome> {
     return withTenant(this.db, agencyId, async (tx) => {
+      if ((await claimTime(tx, needs)).length) return { kind: "taken" };
       const [open] = await tx
         .update(bookingRequests)
         .set({ status: "picked" })
         .where(and(eq(bookingRequests.id, requestId), eq(bookingRequests.status, "open")))
         .returning({ id: bookingRequests.id });
-      if (!open) return null;
+      if (!open) return { kind: "closed" };
       const [row] = await tx
         .insert(meetings)
         .values({ ...meeting, bookingRequestId: requestId })
@@ -162,7 +167,7 @@ export class BookingRequestsRepository {
         targetId: row!.id,
         after: { topic: meeting.topic, startsAt: meeting.startsAt, hostUserId: meeting.hostUserId },
       });
-      return row!.id;
+      return { kind: "booked", meetingId: row!.id };
     });
   }
 
