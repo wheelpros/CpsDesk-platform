@@ -27,9 +27,9 @@ import { Slider } from "@/shared/ui/slider";
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
 import { ImagePicker, type ImageChange } from "../image-picker";
-import { projectsApi } from "../projects-api";
 import { PROJECTS } from "../projects-queries";
 import { emptyProject, projectForm, valuesOf, type ProjectFormValues } from "./project-form-schema";
+import { saveProject } from "./save-project";
 
 interface ProjectFormProps {
   options: ProjectFormOptions;
@@ -56,20 +56,12 @@ export function ProjectForm({ options, project }: ProjectFormProps) {
   });
 
   const save = useMutation({
-    mutationFn: async (values: ProjectFormValues) => {
-      const id = project
-        ? (await projectsApi.update(project.id, { ...values, version: project.version })).id
-        : (await projectsApi.create({ ...values, idempotencyKey })).id;
-      if (image && "file" in image) await projectsApi.setImage(id, image.file);
-      if (image && "remove" in image) await projectsApi.removeImage(id);
-      return id;
-    },
-    onSuccess: async (id, values) => {
-      toast.success(
-        t(project ? "projects.form.saved" : "projects.form.created", {
-          name: isolate(values.title),
-        }),
-      );
+    mutationFn: (values: ProjectFormValues) =>
+      saveProject({ project, idempotencyKey, values, image }),
+    onSuccess: async ({ id, imageFailed }, values) => {
+      const name = isolate(values.title);
+      if (imageFailed) toast.error(t("projects.form.imageFailed", { name }));
+      else toast.success(t(project ? "projects.form.saved" : "projects.form.created", { name }));
       await queryClient.invalidateQueries({ queryKey: PROJECTS });
       await navigate({ to: "/projects/$id", params: { id } });
     },

@@ -481,6 +481,7 @@
       "create": "Create project",
       "save": "Save changes",
       "created": "{{name}} was created.",
+      "imageFailed": "{{name}} was saved, but its picture wasn't. Edit the project to try again.",
       "saved": "{{name}} was saved.",
       "stale": "Someone else changed this project. Reload to see their changes.",
       "pickDate": "Pick a date",
