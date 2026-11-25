@@ -1,13 +1,14 @@
 import type { Meeting } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarPlus } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RequestMeetingDialog } from "@/features/meetings/client/request-meeting-dialog";
 import { WaitingOnYou } from "@/features/meetings/client/waiting-on-you";
 import { YourMeetings } from "@/features/meetings/client/your-meetings";
 import { isLive, meetingEntry, onDay } from "@/features/meetings/meeting-entries";
 import { meetingsBetweenQuery, upcomingMeetingsQuery } from "@/features/meetings/meetings-queries";
+import { useLinkedMeeting } from "@/features/meetings/use-linked-meeting";
 import { useMeetingDialogs } from "@/features/meetings/use-meeting-dialogs";
 import { today, weekStartFor } from "@/shared/calendar/calendar-grid";
 import type { CalendarEntry } from "@/shared/calendar/month-calendar";
@@ -21,22 +22,6 @@ import { CalendarLegend } from "@/shared/calendar/calendar-legend";
 import { CalendarPanel } from "@/shared/calendar/calendar-panel";
 import { CALENDAR_VIEWS, rangeOf, type CalendarView } from "@/shared/calendar/calendar-range";
 import { DailySchedule } from "./daily-schedule";
-
-/** ?meeting= from an email opens that meeting once the client's meetings arrive. */
-function useLinkedMeeting(
-  meetings: readonly Meeting[] | undefined,
-  open: (meeting: Meeting) => void,
-) {
-  const [linked, setLinked] = useState(() =>
-    new URLSearchParams(window.location.search).get("meeting"),
-  );
-  useEffect(() => {
-    if (!linked || !meetings) return;
-    const found = meetings.find((m) => m.id === linked);
-    if (found) open(found);
-    setLinked(null);
-  }, [linked, meetings, open]);
-}
 
 /**
  * The client's dashboard, as the original portal kept it: the calendar, then
