@@ -13,3 +13,27 @@ playwright-report/
 test-results/
 apps/web/e2e/.auth/
 docs/
+
+# Test output
+blob-report/
+.playwright-mcp/
+
+# Editors, tools and the operating system
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+
+# Keys and database dumps
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.sql.gz
+
+# Local to one machine
+CLAUDE.local.md
+LESSONS.md
+pw-local.config.ts
+playwright.local.config.ts
