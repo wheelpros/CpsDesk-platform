@@ -30,8 +30,10 @@ import { ProjectViewerService, type ProjectViewer } from "../project-viewer";
 import { ProjectsService } from "../projects.service";
 import type { ProjectRecord } from "../projects.repository";
 import { presentPhase, shortTime } from "./phase-view";
-import { PhasesRepository, type PhaseRecord, type PhaseValues } from "./phases.repository";
+import { PhasesRepository, type PhaseRecord } from "./phases.repository";
+import { PhaseWritesRepository, type PhaseValues } from "./phase-writes.repository";
 import type { TeammateValues } from "./phase-teammates.repository";
+import { OwnAssignmentRepository } from "./own-assignment.repository";
 
 export const STALE_PHASE = "Someone else changed this phase. Reload to see their changes.";
 
@@ -42,6 +44,8 @@ export class PhasesService {
     private readonly viewers: ProjectViewerService,
     private readonly projects: ProjectsService,
     private readonly phases: PhasesRepository,
+    private readonly writes: PhaseWritesRepository,
+    private readonly ownAssignments: OwnAssignmentRepository,
     private readonly people: ProjectPeopleRepository,
     private readonly storage: StorageService,
   ) {}
@@ -115,7 +119,7 @@ export class PhasesService {
       throw new ForbiddenException("You can't add phases to this project");
     }
     const teammates = await this.checkTeam(agencyId, project, input.teammates, []);
-    const id = await this.phases.create(
+    const id = await this.writes.create(
       agencyId,
       projectId,
       valuesOf(input),
@@ -143,7 +147,7 @@ export class PhasesService {
     }
     const already = record.teammates.map((teammate) => teammate.id);
     const teammates = await this.checkTeam(agencyId, project, input.teammates, already);
-    const outcome = await this.phases.update(
+    const outcome = await this.writes.update(
       agencyId,
       phaseId,
       input.version,
@@ -168,7 +172,7 @@ export class PhasesService {
     if (!canEditPhase(viewer, record.phase)) {
       throw new ForbiddenException("You can't delete this phase");
     }
-    const keys = await this.phases.delete(agencyId, phaseId, actor);
+    const keys = await this.writes.delete(agencyId, phaseId, actor);
     if (!keys) throw notFound();
     await this.storage.removeQuietly(keys);
   }
@@ -184,7 +188,13 @@ export class PhasesService {
   ): Promise<Phase> {
     const viewer = await this.viewers.staff(agencyId, user);
     await this.visible(agencyId, viewer, projectId, phaseId);
-    const saved = await this.phases.setOwnStatus(agencyId, phaseId, viewer.id, input.status, actor);
+    const saved = await this.ownAssignments.setOwnStatus(
+      agencyId,
+      phaseId,
+      viewer.id,
+      input.status,
+      actor,
+    );
     if (!saved) throw new ForbiddenException("You aren't assigned to this phase");
     return this.get(agencyId, user, projectId, phaseId);
   }
@@ -200,7 +210,13 @@ export class PhasesService {
   ): Promise<Phase> {
     const viewer = await this.viewers.staff(agencyId, user);
     await this.visible(agencyId, viewer, projectId, phaseId);
-    const saved = await this.phases.setOwnNote(agencyId, phaseId, viewer.id, input.workNote, actor);
+    const saved = await this.ownAssignments.setOwnNote(
+      agencyId,
+      phaseId,
+      viewer.id,
+      input.workNote,
+      actor,
+    );
     if (!saved) throw new ForbiddenException("You aren't assigned to this phase");
     return this.get(agencyId, user, projectId, phaseId);
   }

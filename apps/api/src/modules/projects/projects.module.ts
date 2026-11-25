@@ -13,6 +13,9 @@ import { ProjectViewerService } from "./project-viewer";
 import { ProjectsController } from "./projects.controller";
 import { ProjectsRepository } from "./projects.repository";
 import { ProjectsService } from "./projects.service";
+import { ProjectWritesRepository } from "./project-writes.repository";
+import { PhaseWritesRepository } from "./phases/phase-writes.repository";
+import { OwnAssignmentRepository } from "./phases/own-assignment.repository";
 
 @Module({
   controllers: [
@@ -26,9 +29,12 @@ import { ProjectsService } from "./projects.service";
     ProjectViewerService,
     ProjectsService,
     ProjectsRepository,
+    ProjectWritesRepository,
     ProjectPeopleRepository,
     PhasesService,
     PhasesRepository,
+    PhaseWritesRepository,
+    OwnAssignmentRepository,
     ProjectFilesService,
     ProjectFilesRepository,
     ClientScheduleService,

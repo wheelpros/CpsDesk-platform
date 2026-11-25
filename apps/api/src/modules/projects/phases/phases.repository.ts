@@ -6,16 +6,12 @@ import {
   count,
   eq,
   lt,
-  phaseAssignmentEvents,
-  phaseAssignments,
   phaseTeammates,
   projectPhases,
   projects,
-  recordAudit,
   sql,
   storedFiles,
   withTenant,
-  type Actor,
   type Db,
   type TenantTx,
 } from "@cpsdesk/db";
@@ -24,30 +20,10 @@ import { offsetOf } from "../../../core/http/paging";
 import { nextMonth } from "../months";
 import { phaseScope, phaseVisibility } from "../project-scope";
 import type { ProjectViewer } from "../project-viewer";
-import { claimClientNotice } from "./client-notice.repository";
-import { recomputeCompletion } from "./phase-completion";
-import {
-  addTeammates,
-  syncTeammates,
-  teammatesOf,
-  type PhaseTeammateRow,
-  type TeammateValues,
-} from "./phase-teammates.repository";
+import { teammatesOf, type PhaseTeammateRow } from "./phase-teammates.repository";
 
 export type PhaseRow = typeof projectPhases.$inferSelect;
 export type StoredFileRow = typeof storedFiles.$inferSelect;
-
-export interface PhaseValues {
-  title: string;
-  link: string | null;
-  description: string;
-  date: string | null;
-  time: string | null;
-  dueDate: string | null;
-  priority: PhaseRow["priority"];
-  notes: string | null;
-  status: PhaseRow["status"];
-}
 
 export interface PhaseRecord {
   phase: PhaseRow;
@@ -56,8 +32,6 @@ export interface PhaseRecord {
   teammates: PhaseTeammateRow[];
   position: { index: number; total: number; previousId: string | null; nextId: string | null };
 }
-
-export type PhaseUpdateOutcome = "updated" | "stale" | "gone";
 
 /** Dated phases first, by date; undated ones after, in the order they were made. */
 const timeline = [
@@ -136,155 +110,6 @@ export class PhasesRepository {
           nextId: order[at + 1]?.id ?? null,
         },
       };
-    });
-  }
-
-  async create(
-    agencyId: string,
-    projectId: string,
-    values: PhaseValues,
-    teammates: readonly TeammateValues[],
-    idempotencyKey: string | undefined,
-    actor: Actor,
-  ): Promise<string> {
-    return withTenant(this.db, agencyId, async (tx) => {
-      const [made] = await tx
-        .insert(projectPhases)
-        .values({ agencyId, projectId, ...values, createdBy: actor.userId, idempotencyKey })
-        .onConflictDoNothing()
-        .returning({ id: projectPhases.id });
-      if (!made) {
-        const [earlier] = await tx
-          .select({ id: projectPhases.id })
-          .from(projectPhases)
-          .where(
-            and(
-              eq(projectPhases.projectId, projectId),
-              eq(projectPhases.createdBy, actor.userId!),
-              eq(projectPhases.idempotencyKey, idempotencyKey!),
-            ),
-          );
-        return earlier!.id;
-      }
-      await addTeammates(tx, agencyId, made.id, teammates, actor);
-      await recomputeCompletion(tx, made.id);
-      await recordAudit(tx, agencyId, actor, {
-        action: "phase.created",
-        targetType: "phase",
-        targetId: made.id,
-        after: { projectId, title: values.title, status: values.status, date: values.date },
-      });
-      await claimClientNotice(tx, agencyId, made.id, actor);
-      return made.id;
-    });
-  }
-
-  async update(
-    agencyId: string,
-    phaseId: string,
-    version: number,
-    values: PhaseValues,
-    teammates: readonly TeammateValues[],
-    actor: Actor,
-  ): Promise<PhaseUpdateOutcome> {
-    return withTenant(this.db, agencyId, async (tx) => {
-      const [before] = await tx
-        .select()
-        .from(projectPhases)
-        .where(eq(projectPhases.id, phaseId))
-        .for("update");
-      if (!before) return "gone";
-      if (before.version !== version) return "stale";
-      await tx
-        .update(projectPhases)
-        .set({ ...values, version: before.version + 1, updatedAt: new Date() })
-        .where(eq(projectPhases.id, phaseId));
-      await syncTeammates(tx, agencyId, phaseId, teammates, actor);
-      await recomputeCompletion(tx, phaseId);
-      await recordAudit(tx, agencyId, actor, {
-        action: "phase.updated",
-        targetType: "phase",
-        targetId: phaseId,
-        before: { title: before.title, status: before.status, date: before.date },
-        after: { title: values.title, status: values.status, date: values.date },
-      });
-      await claimClientNotice(tx, agencyId, phaseId, actor);
-      return "updated";
-    });
-  }
-
-  /** Removes the phase and its team; returns the stored objects to erase after the commit. */
-  async delete(agencyId: string, phaseId: string, actor: Actor): Promise<string[] | null> {
-    return withTenant(this.db, agencyId, async (tx) => {
-      const [found] = await tx
-        .select()
-        .from(projectPhases)
-        .where(eq(projectPhases.id, phaseId))
-        .for("update");
-      if (!found) return null;
-      const files = await tx
-        .select({ key: storedFiles.storageKey })
-        .from(storedFiles)
-        .where(eq(storedFiles.phaseId, phaseId));
-      await tx.delete(projectPhases).where(eq(projectPhases.id, phaseId));
-      await recordAudit(tx, agencyId, actor, {
-        action: "phase.deleted",
-        targetType: "phase",
-        targetId: phaseId,
-        before: { projectId: found.projectId, title: found.title, files: files.length },
-      });
-      return files.map((file) => file.key);
-    });
-  }
-
-  /** The person's own assignment status. False when they have no assignment on the phase. */
-  async setOwnStatus(
-    agencyId: string,
-    phaseId: string,
-    userId: string,
-    status: PhaseTeammateRow["status"],
-    actor: Actor,
-  ): Promise<boolean> {
-    return withTenant(this.db, agencyId, async (tx) => {
-      const updated = await tx
-        .update(phaseAssignments)
-        .set({ status, updatedAt: new Date() })
-        .where(and(eq(phaseAssignments.phaseId, phaseId), eq(phaseAssignments.userId, userId)))
-        .returning({ userId: phaseAssignments.userId });
-      if (!updated.length) return false;
-      await tx.insert(phaseAssignmentEvents).values({ agencyId, phaseId, userId, status });
-      await recomputeCompletion(tx, phaseId);
-      await recordAudit(tx, agencyId, actor, {
-        action: "phase.own_status_changed",
-        targetType: "phase",
-        targetId: phaseId,
-        after: { status },
-      });
-      return true;
-    });
-  }
-
-  /** The person's own note on what they do. False when they have no assignment on the phase. */
-  async setOwnNote(
-    agencyId: string,
-    phaseId: string,
-    userId: string,
-    workNote: string | null,
-    actor: Actor,
-  ): Promise<boolean> {
-    return withTenant(this.db, agencyId, async (tx) => {
-      const updated = await tx
-        .update(phaseAssignments)
-        .set({ workNote, updatedAt: new Date() })
-        .where(and(eq(phaseAssignments.phaseId, phaseId), eq(phaseAssignments.userId, userId)))
-        .returning({ userId: phaseAssignments.userId });
-      if (!updated.length) return false;
-      await recordAudit(tx, agencyId, actor, {
-        action: "phase.own_note_changed",
-        targetType: "phase",
-        targetId: phaseId,
-      });
-      return true;
     });
   }
 
