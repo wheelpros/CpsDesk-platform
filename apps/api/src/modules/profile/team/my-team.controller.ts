@@ -6,12 +6,12 @@ import { CurrentSession } from "../../../core/auth/auth.guard";
 import type { ActiveSession } from "../../../core/auth/session.service";
 import { ZodPipe } from "../../../core/http/zod.pipe";
 import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
-import { MyTeamService } from "./my-team.service";
+import { ClientTeamService } from "../../clients/team/client-team.service";
 
 /** A client's own team: everyone reads it, the owner changes it. */
 @Controller("me/team")
 export class MyTeamController {
-  constructor(private readonly teams: MyTeamService) {}
+  constructor(private readonly teams: ClientTeamService) {}
 
   @Get()
   team(

@@ -6,10 +6,10 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
 import { useFormatDate } from "@/shared/lib/dates";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
-import { monthOfDate, today } from "../calendar/calendar-grid";
-import { MonthCalendar } from "../calendar/month-calendar";
-import { LoadFailure } from "../load-failure";
-import { LoadingRows } from "../loading-rows";
+import { monthOfDate, today } from "@/shared/calendar/calendar-grid";
+import { MonthCalendar } from "@/shared/calendar/month-calendar";
+import { LoadFailure } from "@/shared/ui/load-failure";
+import { LoadingRows } from "@/shared/ui/loading-rows";
 import { DoneBadge, VisibilityTag } from "../project-labels";
 import { clientScheduleQuery } from "../projects-queries";
 

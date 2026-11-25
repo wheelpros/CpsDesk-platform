@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { CalendarClock, CircleCheck, FolderKanban, Plus, Timer } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCan } from "@/features/auth/use-session";
@@ -10,8 +10,8 @@ import { Card } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
 import { PageHeader } from "@/shared/ui/page-header";
 import { staffProjectPageQuery } from "../projects-queries";
-import { LoadingRows } from "../loading-rows";
-import { StatTiles } from "../stat-tiles";
+import { LoadingRows } from "@/shared/ui/loading-rows";
+import { ProjectTiles } from "../project-tiles";
 import { ProjectFilters } from "./project-filters";
 import { ProjectRows } from "./project-rows";
 import { ProjectsEmpty } from "./projects-empty";
@@ -37,7 +37,6 @@ export function StaffProjectsPage() {
       {t("projects.new")}
     </Link>
   );
-  const stats = projects.data?.stats;
 
   return (
     <section>
@@ -52,23 +51,7 @@ export function StaffProjectsPage() {
         </p>
       ) : (
         <>
-          <StatTiles
-            label={t("projects.tiles.label")}
-            tiles={[
-              { label: t("projects.tiles.total"), value: stats?.total ?? "—", icon: FolderKanban },
-              { label: t("projects.tiles.active"), value: stats?.active ?? "—", icon: Timer },
-              {
-                label: t("projects.tiles.completed"),
-                value: stats?.completed ?? "—",
-                icon: CircleCheck,
-              },
-              {
-                label: t("projects.tiles.upcoming"),
-                value: stats?.upcoming ?? "—",
-                icon: CalendarClock,
-              },
-            ]}
-          />
+          <ProjectTiles stats={projects.data?.stats} />
           <Card aria-labelledby="projects-list">
             <h2 id="projects-list" className="sr-only">
               {t("projects.list.title")}

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
-import { LoadFailure } from "../load-failure";
+import { LoadFailure } from "@/shared/ui/load-failure";
 import { projectFormOptionsQuery, projectQuery } from "../projects-queries";
 import { ProjectForm } from "./project-form";
 
@@ -40,7 +40,7 @@ export function EditProjectPage() {
 
 /**
  * The form appears only once everything it needs has loaded. A refused or
- * failed load shows why, never a form that can't be saved (U-11).
+ * failed load shows why, never a form that can't be saved.
  */
 function FormLoader({ projectId }: { projectId?: string }) {
   const user = useSignedInUser();

@@ -15,11 +15,11 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import { peopleOf, seatsTaken, type ClientPersonRow } from "../../clients/clients.repository";
+import { peopleOf, seatsTaken, type ClientPersonRow } from "../clients.repository";
 import {
   issueInvitation,
   TEAMMATE_INVITATION_DAYS,
-} from "../../clients/invitations/invitation-tokens.repository";
+} from "../invitations/invitation-tokens.repository";
 
 export interface TeamSnapshot {
   ownerUserId: string | null;
@@ -39,7 +39,7 @@ export type ResendOutcome =
  * two requests can't both take the last place.
  */
 @Injectable()
-export class MyTeamRepository {
+export class ClientTeamRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
   async snapshot(agencyId: string, accountId: string): Promise<TeamSnapshot> {

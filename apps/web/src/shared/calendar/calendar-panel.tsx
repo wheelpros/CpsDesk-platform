@@ -1,13 +1,8 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { monthOfDate, today } from "@/features/projects/calendar/calendar-grid";
-import {
-  fullDate,
-  MonthGrid,
-  monthTitle,
-  type CalendarEntry,
-} from "@/features/projects/calendar/month-calendar";
+import { monthOfDate, today } from "./calendar-grid";
+import { fullDate, MonthGrid, monthTitle, type CalendarEntry } from "./month-calendar";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { dateLocaleOf } from "@/shared/lib/dates";
 import { Button } from "@/shared/ui/button";

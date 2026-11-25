@@ -115,6 +115,35 @@ describe("booking a meeting", () => {
     expect(forced.statusCode).toBe(201);
   });
 
+  it("lets only one of two bookings sent at once take the same time", async () => {
+    const startsAt = nextSlot();
+    const sent = await Promise.all(
+      ["First", "Second", "Third"].map((topic) =>
+        f.call(manager, "POST", "/api/meetings", booking({ startsAt, topic })),
+      ),
+    );
+    expect(sent.map((res) => res.statusCode).sort()).toEqual([201, 409, 409]);
+  });
+
+  it("lets only one of two meetings moved at once take the same time", async () => {
+    const made = [booking({ topic: "Move A" }), booking({ topic: "Move B" })];
+    const ids: string[] = [];
+    for (const body of made) {
+      ids.push((await f.call(manager, "POST", "/api/meetings", body)).json().id);
+    }
+    const target = { topic: "Moved", notes: "", startsAt: nextSlot(), durationMinutes: 30 };
+    const moved = await Promise.all(
+      ids.map((id) =>
+        f.call(manager, "PUT", `/api/meetings/${id}`, {
+          ...target,
+          timeZone: "Europe/London",
+          version: 1,
+        }),
+      ),
+    );
+    expect(moved.map((res) => res.statusCode).sort()).toEqual([200, 409]);
+  });
+
   it("refuses a time that has passed", async () => {
     const res = await f.call(
       manager,

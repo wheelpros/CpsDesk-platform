@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import type { ClientProjectRow } from "@cpsdesk/contracts";
-import { CalendarClock, CircleCheck, FolderKanban, Search, Timer } from "lucide-react";
+import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
@@ -13,10 +13,10 @@ import { ListPager } from "@/shared/ui/list-pager";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { ProjectsEmpty } from "../list/projects-empty";
-import { LoadingRows } from "../loading-rows";
+import { LoadingRows } from "@/shared/ui/loading-rows";
 import { StatusPill, Timeline } from "../project-labels";
 import { clientProjectPageQuery } from "../projects-queries";
-import { StatTiles } from "../stat-tiles";
+import { ProjectTiles } from "../project-tiles";
 
 /** A client's projects, as the original user-projects.html. Read-only. */
 export function ClientProjectsPage() {
@@ -26,7 +26,6 @@ export function ClientProjectsPage() {
   const q = useDebouncedValue(typed.trim());
   useEffect(() => setPage(1), [q]);
   const projects = useQuery(clientProjectPageQuery({ page, q }));
-  const stats = projects.data?.stats;
 
   return (
     <section>
@@ -37,23 +36,7 @@ export function ClientProjectsPage() {
         </p>
       ) : (
         <>
-          <StatTiles
-            label={t("projects.tiles.label")}
-            tiles={[
-              { label: t("projects.tiles.total"), value: stats?.total ?? "—", icon: FolderKanban },
-              { label: t("projects.tiles.active"), value: stats?.active ?? "—", icon: Timer },
-              {
-                label: t("projects.tiles.completed"),
-                value: stats?.completed ?? "—",
-                icon: CircleCheck,
-              },
-              {
-                label: t("projects.tiles.upcoming"),
-                value: stats?.upcoming ?? "—",
-                icon: CalendarClock,
-              },
-            ]}
-          />
+          <ProjectTiles stats={projects.data?.stats} />
           <Card aria-labelledby="client-projects">
             <h2 id="client-projects" className="sr-only">
               {t("nav.projects")}

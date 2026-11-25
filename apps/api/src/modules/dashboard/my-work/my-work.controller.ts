@@ -17,6 +17,6 @@ export class MyWorkController {
     @CurrentAgency() agency: AgencyRow,
     @CurrentSession() session: ActiveSession,
   ): Promise<MyWork> {
-    return this.work.mine(agency.id, session.user);
+    return this.work.mine(agency, session.user);
   }
 }

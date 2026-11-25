@@ -55,9 +55,6 @@ export class LibraryPeopleService {
 
   private async colleagues(agencyId: string, viewer: StaffLibraryViewer): Promise<UserRow[]> {
     const staff = await this.audience.activeStaff(agencyId, viewer.id);
-    const opens = await Promise.all(
-      staff.map((person) => this.permissions.can(agencyId, person, "pages.files")),
-    );
-    return staff.filter((_, index) => opens[index]);
+    return this.permissions.holders(agencyId, staff, "pages.files");
   }
 }

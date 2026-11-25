@@ -2,7 +2,7 @@ import type { FileAudience, LibraryFile } from "@cpsdesk/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Share2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { sizeOf } from "@/features/projects/file-list";
+import { sizeOf } from "@/shared/ui/file-list";
 import { isolate } from "@/shared/lib/bidi";
 import { useFormatDate } from "@/shared/lib/dates";
 import { errorMessage } from "@/shared/lib/error-message";

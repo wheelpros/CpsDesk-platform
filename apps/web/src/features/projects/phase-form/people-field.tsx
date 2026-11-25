@@ -18,7 +18,7 @@ interface PeopleFieldProps {
 
 /**
  * Who works on the phase. Whoever edits the phase adds and removes people
- * (only the project's people, W-02); what each person does and how far they
+ * (only the project's people); what each person does and how far they
  * are is theirs alone to set, so the signed-in person edits only their own row.
  */
 export function PeopleField({ people, value, onChange, phase }: PeopleFieldProps) {

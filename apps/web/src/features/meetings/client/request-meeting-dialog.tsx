@@ -3,7 +3,7 @@ import { MEETING_NOTES_MAX_LENGTH, MEETING_TOPIC_MAX_LENGTH } from "@cpsdesk/con
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { today } from "@/features/projects/calendar/calendar-grid";
+import { today } from "@/shared/calendar/calendar-grid";
 import { isolate } from "@/shared/lib/bidi";
 import { Button } from "@/shared/ui/button";
 import {

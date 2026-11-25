@@ -3,7 +3,7 @@ import { useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
-import { LoadFailure } from "../load-failure";
+import { LoadFailure } from "@/shared/ui/load-failure";
 import { phaseQuery, projectQuery, teamOptionsQuery } from "../projects-queries";
 import { PhaseForm } from "./phase-form";
 
@@ -41,7 +41,7 @@ export function EditPhasePage() {
   );
 }
 
-/** The form only once its project, team and phase are in; a refusal shows instead (U-11). */
+/** The form only once its project, team and phase are in; a refusal shows instead. */
 function FormLoader({ projectId, phaseId }: { projectId: string; phaseId?: string }) {
   const project = useQuery(projectQuery(projectId));
   const team = useQuery(teamOptionsQuery(projectId));

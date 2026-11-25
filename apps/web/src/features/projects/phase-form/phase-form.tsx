@@ -1,14 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import {
-  PHASE_DESCRIPTION_TEXT_MAX_LENGTH,
-  PHASE_LINK_MAX_LENGTH,
-  PHASE_TITLE_MAX_LENGTH,
-  type PhaseTeamOptions,
-  type StaffPhase,
-  type StaffProject,
-} from "@cpsdesk/contracts";
+import type { PhaseTeamOptions, StaffPhase, StaffProject } from "@cpsdesk/contracts";
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -18,24 +11,23 @@ import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
 import { formatList } from "@/shared/lib/lists";
 import { Button } from "@/shared/ui/button";
-import { FormField } from "@/shared/ui/form-field";
-import { Input } from "@/shared/ui/input";
 import { toast } from "@/shared/ui/sonner";
-import { today } from "../calendar/calendar-grid";
+import { useAgencyToday } from "@/app/agency-context";
 import { DeletePhaseDialog } from "../delete-phase-dialog";
-import { ImagePicker, type ImageChange } from "../image-picker";
+import type { ImageChange } from "../image-picker";
 import type { PhaseFileKind } from "../projects-api";
 import { PROJECTS } from "../projects-queries";
+import { ClientSection } from "./client-section";
 import { FilesCard } from "./files-card";
-import { FilesField, noFileChanges, type FileChanges } from "./files-field";
+import { noFileChanges, type FileChanges } from "./files-field";
 import { AudienceHeading, FormCard } from "./form-card";
 import { NotesField } from "./notes-field";
 import { PeopleField } from "./people-field";
+import { PhaseFormBar, PhaseFormPanel } from "./phase-form-actions";
 import { emptyPhase, phaseForm, phaseValuesOf, type PhaseFormValues } from "./phase-form-schema";
 import { saveLabelOf, visibilityOf } from "./phase-schedule";
 import { SchedulingCard } from "./scheduling-card";
 import { savePhase } from "./save-phase";
-import { RichTextEditor } from "./rich-text-editor";
 
 interface PhaseFormProps {
   project: StaffProject;
@@ -67,8 +59,9 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
     defaultValues: phase ? phaseValuesOf(phase) : emptyPhase(),
   });
   const [date, publishNow, title] = form.watch(["date", "publishNow", "title"]);
+  const today = useAgencyToday();
   // Publish immediately hides the date, and the save sends none.
-  const visibility = visibilityOf(publishNow ? null : date || null, publishNow, today());
+  const visibility = visibilityOf(publishNow ? null : date || null, publishNow, today);
 
   const projectPage = () => navigate({ to: "/projects/$id", params: { id: project.id } });
   const save = useMutation({
@@ -92,10 +85,7 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
     },
   });
 
-  const { errors } = form.formState;
-  const errorOf = (name: "title" | "link" | "notes") => errors[name] && t(errors[name].message!);
-  const field = (name: "title" | "link" | "notes") =>
-    form.register(name, { onChange: () => form.clearErrors(name as "title") });
+  const notesError = form.formState.errors.notes?.message;
   const setFilesOf = (kind: PhaseFileKind) => (changes: FileChanges) =>
     setFiles((current) => ({ ...current, [kind]: changes }));
 
@@ -106,7 +96,11 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
           params: { id: project.id, phaseId: phase.id },
         })
       : projectPage();
-  const saveLabel = t(saveLabelOf(Boolean(phase), visibility));
+  const actions = {
+    saveLabel: t(saveLabelOf(Boolean(phase), visibility)),
+    pending: save.isPending,
+    onCancel: () => void cancel(),
+  };
   const deleteButton = phase?.can.delete && (
     <Button type="button" variant="ghost" className="text-danger" onClick={() => setDeleting(true)}>
       <Trash2 aria-hidden />
@@ -121,78 +115,15 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
       className="grid gap-5.5 wide:grid-cols-[minmax(0,1fr)_21rem] wide:items-start"
     >
       <div className="grid min-w-0 content-start gap-4.5">
-        <AudienceHeading audience="client" />
-        <FormCard>
-          <ImagePicker
-            label={t("projects.phaseForm.cover")}
-            currentUrl={phase?.cover?.url ?? null}
-            change={cover}
-            onChange={setCover}
-            disabled={save.isPending}
-            frameClassName="aspect-auto h-44"
-          />
-          <FormField label={t("projects.phaseForm.title")} error={errorOf("title")}>
-            {({ id, describedBy, isInvalid }) => (
-              <Input
-                id={id}
-                dir="auto"
-                maxLength={PHASE_TITLE_MAX_LENGTH}
-                aria-required
-                aria-describedby={describedBy}
-                aria-invalid={isInvalid || undefined}
-                {...field("title")}
-              />
-            )}
-          </FormField>
-          <Controller
-            control={form.control}
-            name="description"
-            render={({ field: description }) => (
-              <div className="grid gap-2">
-                <span id="phase-description-label" className="text-[13px]">
-                  {t("projects.phaseForm.description")}
-                </span>
-                <RichTextEditor
-                  value={description.value}
-                  onChange={description.onChange}
-                  labelId="phase-description-label"
-                  maxText={PHASE_DESCRIPTION_TEXT_MAX_LENGTH}
-                />
-              </div>
-            )}
-          />
-          <FormField
-            label={t("projects.phaseForm.link")}
-            error={errorOf("link")}
-            hint={t("projects.phaseForm.linkHint")}
-          >
-            {({ id, describedBy, isInvalid }) => (
-              <Input
-                id={id}
-                type="url"
-                dir="ltr"
-                maxLength={PHASE_LINK_MAX_LENGTH}
-                placeholder="https://"
-                aria-describedby={describedBy}
-                aria-invalid={isInvalid || undefined}
-                {...field("link")}
-              />
-            )}
-          </FormField>
-          <div className="grid gap-1">
-            <h3 className="text-[13px]">{t("projects.phaseForm.clientFiles")}</h3>
-            <p className="text-xs text-ink-muted">{t("projects.phaseForm.clientFilesHint")}</p>
-          </div>
-          <FilesField
-            uploadLabel={t("projects.files.addClientFiles")}
-            hint={t("projects.files.documentHint")}
-            accepts="documents"
-            existing={phase?.clientFiles ?? []}
-            changes={files.client}
-            onChange={setFilesOf("client")}
-            disabled={save.isPending}
-          />
-        </FormCard>
+        <ClientSection
+          form={form}
+          phase={phase}
+          cover={cover}
+          onCover={setCover}
+          files={files.client}
+          onFiles={setFilesOf("client")}
+          disabled={save.isPending}
+        />
 
         <AudienceHeading audience="team" />
         <FormCard id="phase-people" title={t("projects.phaseForm.people")}>
@@ -214,7 +145,7 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
           <NotesField
             form={form}
             editable={!phase || phase.can.editNotes}
-            error={errorOf("notes")}
+            error={notesError && t(notesError)}
           />
         </FormCard>
         {deleteButton && <div className="tablet:hidden">{deleteButton}</div>}
@@ -232,41 +163,10 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
               : errorMessage(save.error, t, { 403: "errors.noAccess" })}
           </p>
         )}
-        <div className="hidden gap-2 rounded-panel bg-surface p-4 shadow-card tablet:grid dark:border dark:border-line dark:shadow-none">
-          <Button type="submit" disabled={save.isPending} aria-busy={save.isPending}>
-            {saveLabel}
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            disabled={save.isPending}
-            onClick={() => void cancel()}
-          >
-            {t("projects.phaseForm.discard")}
-          </Button>
-          {deleteButton}
-        </div>
+        <PhaseFormPanel {...actions}>{deleteButton}</PhaseFormPanel>
       </div>
 
-      <div className="sticky bottom-0 z-10 -mx-4 flex gap-2 border-t border-line bg-surface px-4 py-3 tablet:hidden">
-        <Button
-          type="button"
-          variant="secondary"
-          className="flex-1"
-          disabled={save.isPending}
-          onClick={() => void cancel()}
-        >
-          {t("projects.phaseForm.discard")}
-        </Button>
-        <Button
-          type="submit"
-          className="flex-[1.6]"
-          disabled={save.isPending}
-          aria-busy={save.isPending}
-        >
-          {saveLabel}
-        </Button>
-      </div>
+      <PhaseFormBar {...actions} />
 
       {phase && (
         <DeletePhaseDialog

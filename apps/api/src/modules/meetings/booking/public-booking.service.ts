@@ -9,11 +9,11 @@ import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { hashToken } from "../../../core/auth/tokens";
 import { notFound } from "../../../core/http/not-found";
 import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
+import { todayIn } from "../../../core/time/today-in";
 import { OpenTimesService } from "../availability/open-times.service";
 import { notAnOpenTime } from "../meeting-errors";
 import { futureInstant } from "../meetings.service";
 import { MeetingNotifier } from "../notify/meeting-notifier";
-import { todayIn } from "../time";
 import { BookingRequestsRepository } from "./booking-requests.repository";
 
 type Found = NonNullable<Awaited<ReturnType<BookingRequestsRepository["byToken"]>>>;
@@ -60,7 +60,8 @@ export class PublicBookingService {
       request.durationMinutes,
     );
     if (free.length === 0) throw notAnOpenTime();
-    const meetingId = await this.requests.pick(
+    const { hostUserId, durationMinutes } = request;
+    const outcome = await this.requests.pick(
       agency.id,
       request.id,
       link.id,
@@ -69,7 +70,7 @@ export class PublicBookingService {
         clientAccountId: request.clientAccountId,
         guestName: request.guestName,
         guestEmail: request.guestEmail,
-        hostUserId: request.hostUserId,
+        hostUserId,
         requestedBy: "client",
         source: "booking",
         requestedByUserId: link.userId,
@@ -77,13 +78,16 @@ export class PublicBookingService {
         notes: request.notes,
         attendeeMessage: input.message,
         startsAt,
-        durationMinutes: request.durationMinutes,
+        durationMinutes,
         timeZone: input.timeZone,
         status: "confirmed",
       },
+      { hostUserId, startsAt, durationMinutes },
       { ...actor, userId: link.userId },
     );
-    if (!meetingId) throw new ConflictException("This booking link is closed");
+    if (outcome.kind === "taken") throw notAnOpenTime();
+    if (outcome.kind === "closed") throw new ConflictException("This booking link is closed");
+    const { meetingId } = outcome;
     await this.notifier.toTeam(agency, meetingId, "picked", link.userId, input.message);
     await this.notifier.toClient(agency, meetingId, "booked", request.hostUserId);
     return this.view(agency, input.token);

@@ -3,6 +3,7 @@ import {
   decide,
   effectivePermissions,
   type Permission,
+  type PermissionRows,
   type Principal,
   type Role,
 } from "@cpsdesk/permissions";
@@ -22,6 +23,20 @@ export class PermissionService {
     return decide(principalOf(user), permission, rows).allowed;
   }
 
+  /** Those of these people who hold a permission. */
+  async holders(agencyId: string, users: UserRow[], permission: Permission): Promise<UserRow[]> {
+    const { roles, people } = await this.rows.rowsForPermission(agencyId, permission);
+    const byRole = new Map<string | null, boolean>(roles.map((row) => [row.role, row.allowed]));
+    const byPerson = new Map(people.map((row) => [row.userId, row.allowed]));
+    return users.filter((user) => {
+      const rows = {
+        role: rowOf(permission, byRole.get(user.role)),
+        person: rowOf(permission, byPerson.get(user.id)),
+      };
+      return decide(principalOf(user), permission, rows).allowed;
+    });
+  }
+
   async held(agencyId: string, user: UserRow): Promise<Permission[]> {
     if (user.kind !== "staff") return [];
     return effectivePermissions(
@@ -29,6 +44,10 @@ export class PermissionService {
       await this.rows.rowsFor(agencyId, user.id, user.role),
     );
   }
+}
+
+function rowOf(permission: Permission, allowed: boolean | undefined): PermissionRows["role"] {
+  return allowed === undefined ? {} : { [permission]: allowed };
 }
 
 function principalOf(user: UserRow): Principal {

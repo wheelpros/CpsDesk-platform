@@ -29,7 +29,6 @@ import {
 } from "../meetings.service";
 import { MeetingNotifier } from "../notify/meeting-notifier";
 import { MeetingRecipientsRepository } from "../notify/meeting-recipients.repository";
-import { defaultZoneOf } from "../time";
 
 /**
  * The client side, on their Dashboard: their account's meetings, requests
@@ -63,7 +62,7 @@ export class ClientMeetingsService {
   /** The team's open times, shown in the zone the client's browser is in. */
   async openTimesOf(agency: AgencyRow, user: UserRow, query: OpenTimesQuery): Promise<OpenTimes> {
     const agencyId = agency.id;
-    const zone = query.zone ?? defaultZoneOf(agency);
+    const zone = query.zone ?? agency.timeZone;
     const viewer = await this.viewer(agencyId, user);
     const hosts = await this.hosts.of(agencyId, viewer.clientAccountId);
     return this.openTimes.of(
@@ -82,7 +81,7 @@ export class ClientMeetingsService {
   ): Promise<CreatedMeeting> {
     const viewer = await this.viewer(agency.id, user);
     const startsAt = await this.openTime(agency.id, viewer, input.startsAt, input.durationMinutes);
-    const id = await this.meetings.insert(
+    const outcome = await this.meetings.insert(
       agency.id,
       {
         agencyId: agency.id,
@@ -98,6 +97,8 @@ export class ClientMeetingsService {
       },
       actor,
     );
+    if (outcome.kind === "clash") throw notAnOpenTime();
+    const { id } = outcome;
     await this.notifier.toTeam(agency, id, "requested", viewer.id);
     return { id };
   }

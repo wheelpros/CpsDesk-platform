@@ -1,4 +1,4 @@
-import { monthGrid, monthOfDate, shiftMonth } from "@/features/projects/calendar/calendar-grid";
+import { monthGrid, monthOfDate, shiftMonth } from "./calendar-grid";
 
 /*
  * The client calendar's three views over one chosen day. Days are

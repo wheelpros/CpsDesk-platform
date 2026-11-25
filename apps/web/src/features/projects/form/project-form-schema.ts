@@ -29,8 +29,7 @@ export const projectForm = z
   });
 export type ProjectFormValues = z.infer<typeof projectForm>;
 
-export function emptyProject(): ProjectFormValues {
-  const today = new Date().toISOString().slice(0, 10);
+export function emptyProject(today: string): ProjectFormValues {
   return {
     clientId: "",
     title: "",

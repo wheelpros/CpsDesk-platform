@@ -12,6 +12,8 @@ export const agencies = pgTable(
     defaultLocale: text("default_locale", { enum: ["ar", "en"] })
       .notNull()
       .default("ar"),
+    // An IANA name. Decides which day it is for the agency's projects and due dates.
+    timeZone: text("time_zone").notNull().default("Asia/Riyadh"),
     status: text("status", { enum: ["active", "suspended"] })
       .notNull()
       .default("active"),
@@ -27,6 +29,7 @@ export const agencies = pgTable(
       sql`${t.subdomain} ~ '^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$'`,
     ),
     check("agencies_default_locale_check", sql`${t.defaultLocale} in ('ar', 'en')`),
+    check("agencies_time_zone_length", sql`char_length(${t.timeZone}) between 1 and 64`),
     check("agencies_status_check", sql`${t.status} in ('active', 'suspended')`),
     // An agency sees only its own row. Host lookup goes through agency_by_subdomain().
     pgPolicy("tenant_isolation", {

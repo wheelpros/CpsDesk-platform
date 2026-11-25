@@ -5,7 +5,6 @@ import type { UserRow } from "../../../core/auth/sessions.repository";
 import { MeetingViewerService } from "../meeting-viewer";
 import { AvailabilityRepository } from "./availability.repository";
 import { OpenTimesService } from "./open-times.service";
-import { defaultZoneOf } from "../time";
 
 const NINE_TO_FIVE: [string, string][] = [["09:00", "17:00"]];
 
@@ -23,7 +22,7 @@ function startingHours(agency: AgencyRow): Omit<Availability, "saved"> {
     sun: workday(gulf),
   };
   return {
-    timeZone: defaultZoneOf(agency),
+    timeZone: agency.timeZone,
     slotMinutes: 30,
     bufferMinutes: 0,
     noticeHours: 24,
@@ -68,7 +67,7 @@ export class AvailabilityService {
   /** The viewer's own open times, or a teammate's when booking for them. */
   /** The zone a staff member works in: their saved one, or the agency's. */
   async zoneOf(agency: AgencyRow, userId: string): Promise<string> {
-    return (await this.availability.of(agency.id, userId))?.hours.timeZone ?? defaultZoneOf(agency);
+    return (await this.availability.of(agency.id, userId))?.hours.timeZone ?? agency.timeZone;
   }
 
   async openTimesOf(agency: AgencyRow, user: UserRow, query: OpenTimesQuery): Promise<OpenTimes> {

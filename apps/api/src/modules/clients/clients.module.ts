@@ -17,6 +17,8 @@ import { ClientsService } from "./clients.service";
 import { SignUpQueueController } from "./sign-ups/sign-up-queue.controller";
 import { SignUpQueueRepository } from "./sign-ups/sign-up-queue.repository";
 import { SignUpQueueService } from "./sign-ups/sign-up-queue.service";
+import { ClientTeamRepository } from "./team/client-team.repository";
+import { ClientTeamService } from "./team/client-team.service";
 
 @Module({
   // The sign-up queue first, so /clients/sign-ups never reads as a client id.
@@ -41,7 +43,9 @@ import { SignUpQueueService } from "./sign-ups/sign-up-queue.service";
     ClientAccountsRepository,
     SignUpQueueService,
     SignUpQueueRepository,
+    ClientTeamService,
+    ClientTeamRepository,
   ],
-  exports: [ClientsService],
+  exports: [ClientsService, ClientTeamService],
 })
 export class ClientsModule {}

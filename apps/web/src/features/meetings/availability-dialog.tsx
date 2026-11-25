@@ -7,10 +7,10 @@ import {
 } from "@cpsdesk/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Trash2 } from "lucide-react";
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { today } from "@/features/projects/calendar/calendar-grid";
-import { LoadFailure } from "@/features/projects/load-failure";
+import { today } from "@/shared/calendar/calendar-grid";
+import { LoadFailure } from "@/shared/ui/load-failure";
 import { Button } from "@/shared/ui/button";
 import { Combobox } from "@/shared/ui/combobox";
 import { DatePicker } from "@/shared/ui/date-picker";
@@ -86,7 +86,6 @@ function AvailabilityForm({ saved, onDone }: { saved: Availability; onDone: () =
   const [draft, setDraft] = useState<Draft>(() => draftOf(saved));
   const [invalid, setInvalid] = useState(false);
   useEffect(() => setDraft(draftOf(saved)), [saved]);
-  const ids = { zone: useId(), slot: useId(), buffer: useId(), notice: useId(), horizon: useId() };
   const allZones = useMemo(zones, []);
 
   const save = useMutation({
@@ -143,9 +142,9 @@ function AvailabilityForm({ saved, onDone }: { saved: Availability; onDone: () =
       )}
       <div className="grid gap-4 tablet:grid-cols-2">
         <FormField label={t("meetings.availabilityForm.zone")}>
-          {() => (
+          {({ id }) => (
             <Combobox
-              id={ids.zone}
+              id={id}
               placeholder={draft.timeZone}
               label={t("meetings.availabilityForm.zone")}
               searchPlaceholder={t("meetings.availabilityForm.searchZones")}

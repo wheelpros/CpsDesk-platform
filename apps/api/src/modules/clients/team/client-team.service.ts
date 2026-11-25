@@ -3,18 +3,18 @@ import { CLIENT_TEAMMATE_LIMIT, type MyTeam } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
-import { ClientInvitationMailer } from "../../clients/invitations/client-invitation.mailer";
-import { TEAMMATE_INVITATION_DAYS } from "../../clients/invitations/invitation-tokens.repository";
+import { ClientInvitationMailer } from "../invitations/client-invitation.mailer";
+import { TEAMMATE_INVITATION_DAYS } from "../invitations/invitation-tokens.repository";
 import { photoUrlOf } from "../../photos/photo-url";
-import { MyTeamRepository, type TeamSnapshot } from "./my-team.repository";
+import { ClientTeamRepository, type TeamSnapshot } from "./client-team.repository";
 
 const TEAM_FULL = `A team can have ${CLIENT_TEAMMATE_LIMIT} teammates. Remove someone or revoke an invitation to add another.`;
 
 /** A client's own team. Everyone sees who is on it; only the owner changes it. */
 @Injectable()
-export class MyTeamService {
+export class ClientTeamService {
   constructor(
-    private readonly teams: MyTeamRepository,
+    private readonly teams: ClientTeamRepository,
     private readonly mailer: ClientInvitationMailer,
   ) {}
 

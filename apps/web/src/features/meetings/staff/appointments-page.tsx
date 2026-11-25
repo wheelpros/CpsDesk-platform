@@ -1,20 +1,16 @@
 import type { Meeting } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarClock, Link2, Plus } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCan } from "@/features/auth/use-session";
-import { CalendarLegend } from "@/features/dashboard/client/calendar-legend";
-import { CalendarPanel } from "@/features/dashboard/client/calendar-panel";
-import {
-  CALENDAR_VIEWS,
-  rangeOf,
-  type CalendarView,
-} from "@/features/dashboard/client/calendar-range";
-import { HEADER_TABS } from "@/features/dashboard/header-tabs";
-import { today, weekStartFor } from "@/features/projects/calendar/calendar-grid";
-import { fullDate } from "@/features/projects/calendar/month-calendar";
-import { LoadFailure } from "@/features/projects/load-failure";
+import { CalendarLegend } from "@/shared/calendar/calendar-legend";
+import { CalendarPanel } from "@/shared/calendar/calendar-panel";
+import { CALENDAR_VIEWS, rangeOf, type CalendarView } from "@/shared/calendar/calendar-range";
+import { HEADER_TABS } from "@/shared/ui/header-tabs";
+import { today, weekStartFor } from "@/shared/calendar/calendar-grid";
+import { fullDate } from "@/shared/calendar/month-calendar";
+import { LoadFailure } from "@/shared/ui/load-failure";
 import { dateLocaleOf } from "@/shared/lib/dates";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
@@ -33,25 +29,10 @@ import {
   upcomingMeetingsQuery,
 } from "../meetings-queries";
 import { openHoursOn } from "../open-hours";
+import { useLinkedMeeting } from "../use-linked-meeting";
 import { useMeetingDialogs } from "../use-meeting-dialogs";
 
 type ListTab = "needs" | "waiting" | "upcoming" | "links";
-
-/** ?meeting= from an email opens that meeting once its list arrives. */
-function useLinkedMeeting(
-  meetings: readonly Meeting[] | undefined,
-  open: (meeting: Meeting) => void,
-) {
-  const [linked, setLinked] = useState(() =>
-    new URLSearchParams(window.location.search).get("meeting"),
-  );
-  useEffect(() => {
-    if (!linked || !meetings) return;
-    const found = meetings.find((m) => m.id === linked);
-    if (found) open(found);
-    setLinked(null);
-  }, [linked, meetings, open]);
-}
 
 interface FormState {
   open: boolean;

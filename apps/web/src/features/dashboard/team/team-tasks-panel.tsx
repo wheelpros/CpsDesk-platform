@@ -1,5 +1,5 @@
 import { PAGE_SIZE, type TeamMember, type TeamWorkItem } from "@cpsdesk/contracts";
-import { Fragment, useState } from "react";
+import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { Card, CardHeader, CardTitle } from "@/shared/ui/card";
@@ -7,15 +7,8 @@ import { ListPager } from "@/shared/ui/list-pager";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { StatusChips } from "../tasks/status-chips";
 import { DueCell, EmptyTasks, GroupLabel, PhaseCell } from "../tasks/task-cells";
-import {
-  byFilter,
-  filterCounts,
-  groupByStatus,
-  pageOf,
-  type FilterCounts,
-  type StatusFilter,
-  type StatusGroup,
-} from "../tasks/task-list";
+import type { FilterCounts, StatusGroup } from "../tasks/task-list";
+import { useTaskList } from "../tasks/use-task-list";
 import { PeopleStack } from "./people-stack";
 import { PersonFilter } from "./person-filter";
 import { TeamStatusCell } from "./team-status-cell";
@@ -33,16 +26,7 @@ interface TeamTasksPanelProps {
 export function TeamTasksPanel({ items, people, person, onPerson }: TeamTasksPanelProps) {
   const { t } = useTranslation();
   const isPhone = useIsPhone();
-  const [filter, setFilter] = useState<StatusFilter>("all");
-  const [page, setPage] = useState(1);
-  const counts = filterCounts(items, statusOf);
-  const shown = byFilter(items, filter, statusOf);
-  const current = pageOf(shown, page);
-  const groups = groupByStatus(current.rows, statusOf);
-  const choose = (next: StatusFilter) => {
-    setFilter(next);
-    setPage(1);
-  };
+  const { filter, choose, counts, shown, groups, page, setPage } = useTaskList(items, statusOf);
   const choosePerson = (next: string | null) => {
     onPerson(next);
     setPage(1);
@@ -64,7 +48,7 @@ export function TeamTasksPanel({ items, people, person, onPerson }: TeamTasksPan
         <Groups groups={groups} counts={counts} showProgress={!person} />
       )}
       <ListPager
-        page={current.page}
+        page={page}
         pageSize={PAGE_SIZE}
         total={shown.length}
         onPage={setPage}

@@ -289,7 +289,7 @@ async function membersOf(tx: TenantTx, projectId: string) {
 
 /**
  * Adds members and records who is new, which is all the "you were added to
- * a project" notice will tell (W-16): people already on it hear nothing.
+ * a project" notice will tell: people already on it hear nothing.
  */
 async function addMembers(
   tx: TenantTx,
@@ -313,7 +313,7 @@ async function addMembers(
 
 /**
  * Once the client has seen something (a published phase) or been handed a
- * file, the project can't move to another client (W-08).
+ * file, the project can't move to another client.
  */
 async function clientLocked(tx: TenantTx, projectId: string): Promise<boolean> {
   const [row] = await tx

@@ -17,6 +17,6 @@ export class TeamWorkController {
     @CurrentSession() session: ActiveSession,
     @Query(new ZodPipe(teamWorkQuerySchema)) query: TeamWorkQuery,
   ): Promise<TeamWork> {
-    return this.work.team(agency.id, session.user, query);
+    return this.work.team(agency, session.user, query);
   }
 }

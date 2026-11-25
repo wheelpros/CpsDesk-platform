@@ -1,16 +1,4 @@
-import {
-  BadRequestException,
-  Controller,
-  Delete,
-  Get,
-  Param,
-  PayloadTooLargeException,
-  Put,
-  Req,
-  Res,
-  UnsupportedMediaTypeException,
-} from "@nestjs/common";
-import type { MultipartFile } from "@fastify/multipart";
+import { Controller, Delete, Get, Param, Put, Req, Res } from "@nestjs/common";
 import { PHOTO_MAX_UPLOAD_BYTES, type MyPhoto } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { FastifyReply } from "fastify";
@@ -18,6 +6,7 @@ import { CurrentActor } from "../../core/audit/current-actor";
 import { CurrentSession } from "../../core/auth/auth.guard";
 import type { ActiveSession } from "../../core/auth/session.service";
 import type { ApiRequest } from "../../core/http/api-request";
+import { readUpload } from "../../core/storage/read-upload";
 import { CurrentAgency } from "../../core/tenancy/tenant.guard";
 import { PhotosService } from "./photos.service";
 
@@ -33,7 +22,7 @@ export class PhotosController {
     @Req() request: ApiRequest,
     @CurrentActor() actor: Actor,
   ): Promise<MyPhoto> {
-    const bytes = await readPhoto(request);
+    const { bytes } = await readUpload(request, "photo", PHOTO_MAX_UPLOAD_BYTES);
     return this.photos.upload(agency.id, session.user, bytes, actor);
   }
 
@@ -61,18 +50,5 @@ export class PhotosController {
       .header("etag", `"${photo.sha256}"`)
       .header("content-security-policy", "default-src 'none'; sandbox");
     return photo.content;
-  }
-}
-
-async function readPhoto(request: ApiRequest): Promise<Buffer> {
-  if (!request.isMultipart()) throw new UnsupportedMediaTypeException("Send the photo as a file");
-  const file: MultipartFile | undefined = await request.file({
-    limits: { fileSize: PHOTO_MAX_UPLOAD_BYTES, files: 1, fields: 0 },
-  });
-  if (!file || file.fieldname !== "photo") throw new BadRequestException("photo: missing");
-  try {
-    return await file.toBuffer();
-  } catch {
-    throw new PayloadTooLargeException("Photos can be up to 5 MB");
   }
 }

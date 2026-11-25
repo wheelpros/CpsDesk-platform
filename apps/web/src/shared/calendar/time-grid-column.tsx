@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { fullDate, type CalendarEntry } from "@/features/projects/calendar/month-calendar";
+import { fullDate, type CalendarEntry } from "./month-calendar";
 import { cn } from "@/shared/lib/cn";
 import { dateLocaleOf } from "@/shared/lib/dates";
 import { TimeGridEntry } from "./time-grid-entry";

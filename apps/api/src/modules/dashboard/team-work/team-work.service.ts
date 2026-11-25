@@ -1,7 +1,9 @@
 import { Injectable } from "@nestjs/common";
 import type { TeamWork, TeamWorkQuery } from "@cpsdesk/contracts";
+import type { AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { notFound } from "../../../core/http/not-found";
+import { todayIn } from "../../../core/time/today-in";
 import { DashboardViewerService } from "../dashboard-viewer";
 import { presentTeamWork } from "./team-work-view";
 import { TeamWorkRepository } from "./team-work.repository";
@@ -18,13 +20,14 @@ export class TeamWorkService {
     private readonly work: TeamWorkRepository,
   ) {}
 
-  async team(agencyId: string, user: UserRow, query: TeamWorkQuery): Promise<TeamWork> {
+  async team(agency: AgencyRow, user: UserRow, query: TeamWorkQuery): Promise<TeamWork> {
     if (user.kind !== "staff") throw notFound();
-    const viewer = await this.viewers.staff(agencyId, user);
+    const viewer = await this.viewers.staff(agency.id, user);
     if (!viewer.holds.has("pages.dashboard") || !viewer.holds.has("team.overview")) {
       throw notFound();
     }
-    const snapshot = await this.work.snapshot(agencyId, viewer);
-    return presentTeamWork(snapshot, query.person, new Date());
+    const snapshot = await this.work.snapshot(agency.id, viewer);
+    const now = new Date();
+    return presentTeamWork(snapshot, query.person, now, todayIn(agency.timeZone, now));
   }
 }

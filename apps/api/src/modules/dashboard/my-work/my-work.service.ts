@@ -1,6 +1,8 @@
 import { Injectable } from "@nestjs/common";
 import type { MyWork } from "@cpsdesk/contracts";
+import type { AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
+import { todayIn } from "../../../core/time/today-in";
 import { DashboardViewerService } from "../dashboard-viewer";
 import { presentMyWork } from "./my-work-view";
 import { MyWorkRepository } from "./my-work.repository";
@@ -13,9 +15,10 @@ export class MyWorkService {
     private readonly work: MyWorkRepository,
   ) {}
 
-  async mine(agencyId: string, user: UserRow): Promise<MyWork> {
-    const viewer = await this.viewers.staff(agencyId, user);
-    const { rows, history } = await this.work.mine(agencyId, viewer);
-    return presentMyWork(rows, history, new Date());
+  async mine(agency: AgencyRow, user: UserRow): Promise<MyWork> {
+    const viewer = await this.viewers.staff(agency.id, user);
+    const { rows, history } = await this.work.mine(agency.id, viewer);
+    const now = new Date();
+    return presentMyWork(rows, history, now, todayIn(agency.timeZone, now));
   }
 }

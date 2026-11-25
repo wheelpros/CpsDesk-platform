@@ -30,7 +30,7 @@ const isAllowedLink = (href: string) => /^(https?:\/\/|mailto:)/i.test(href.trim
 /**
  * A small formatting editor: bold, italic, underline, lists and links. What
  * it holds is only ever the API's sanitised HTML or the person's own typing,
- * and the API sanitises again on save, so nothing foreign runs here (U-03).
+ * and the API sanitises again on save, so nothing foreign runs here.
  */
 export function RichTextEditor({
   value,

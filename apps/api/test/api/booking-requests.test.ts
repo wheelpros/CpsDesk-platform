@@ -103,6 +103,30 @@ describe("booking links", () => {
     });
   });
 
+  it("let only one of two links picked at once take the same time", async () => {
+    const tokens = [
+      (await sendLink({ ...guest, email: "one@example.com" }, "Race one")).token,
+      (await sendLink({ ...guest, email: "two@example.com" }, "Race two")).token,
+    ];
+    const open = await visitor("/api/booking/open-times", {
+      token: tokens[0],
+      from: day(5),
+      to: day(9),
+      zone: "Europe/London",
+    });
+    const { startsAt } = open.json().slots[0];
+    const picked = await Promise.all(
+      tokens.map((token) =>
+        visitor("/api/booking/pick", { token, startsAt, timeZone: "Europe/London", message: "" }),
+      ),
+    );
+    expect(picked.map((res) => res.statusCode).sort()).toEqual([200, 409]);
+    const lost = picked.findIndex((res) => res.statusCode === 409);
+    expect(picked[lost]!.json().error.code).toBe("slot_taken");
+    const view = await visitor("/api/booking/view", { token: tokens[lost] });
+    expect(view.json().state).toBe("open");
+  });
+
   it("go to a client's owner, and stop working once withdrawn", async () => {
     const { token } = await sendLink(
       { kind: "client", clientAccountId: f.northwind },

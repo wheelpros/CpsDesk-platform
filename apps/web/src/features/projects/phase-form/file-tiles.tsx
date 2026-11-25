@@ -3,7 +3,7 @@ import { FileText, ImagePlus, Upload, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
 import { toast } from "@/shared/ui/sonner";
-import { sizeOf } from "../file-list";
+import { sizeOf } from "@/shared/ui/file-list";
 import { usePreview } from "../image-picker";
 
 export type TileKind = "documents" | "images";

@@ -1,7 +1,7 @@
 import sanitizeHtml from "sanitize-html";
 
 /**
- * The one rich-text sanitiser (U-03, U-05). Everything written as rich text
+ * The one rich-text sanitiser. Everything written as rich text
  * passes through it on the way in, so what's stored is already safe and
  * every reader (the editor, the phase page, the client) renders the same
  * markup. Only plain formatting survives; links keep http, https and mailto

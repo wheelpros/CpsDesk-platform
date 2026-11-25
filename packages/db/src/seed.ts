@@ -49,6 +49,7 @@ export const demoAgencies = [
     name: "Acme Agency",
     nameAr: "وكالة أكمي",
     defaultLocale: "en" as const,
+    timeZone: "Europe/London",
     // The original portal's navy, with a logo for each theme.
     brandColor: null,
     logos: { light: "acme-logo.png", dark: "acme-logo-dark.png" },
@@ -88,6 +89,7 @@ export const demoAgencies = [
     name: "Beta Studio",
     nameAr: "استوديو بيتا",
     defaultLocale: "ar" as const,
+    timeZone: "Asia/Riyadh",
     // Its own colour and no logo, so the name stands in for one.
     brandColor: "#0f766e",
     logos: {},
@@ -140,6 +142,7 @@ export async function seedDemo(db: Db, password = DEMO_PASSWORD): Promise<Record
         name: a.name,
         nameAr: a.nameAr,
         defaultLocale: a.defaultLocale,
+        timeZone: a.timeZone,
       })
       .onConflictDoNothing({ target: agencies.subdomain })
       .returning({ id: agencies.id });

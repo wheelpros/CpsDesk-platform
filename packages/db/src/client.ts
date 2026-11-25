@@ -36,6 +36,7 @@ export interface AgencyRow {
   name: string;
   nameAr: string | null;
   defaultLocale: "ar" | "en";
+  timeZone: string;
   brandColor: string | null;
 }
 
@@ -47,6 +48,7 @@ export async function agencyBySubdomain(db: Db, subdomain: string): Promise<Agen
     name: string;
     name_ar: string | null;
     default_locale: "ar" | "en";
+    time_zone: string;
     brand_color: string | null;
   }>(sql`select * from agency_by_subdomain(${subdomain})`);
   const row = result.rows[0];
@@ -57,6 +59,7 @@ export async function agencyBySubdomain(db: Db, subdomain: string): Promise<Agen
     name: row.name,
     nameAr: row.name_ar,
     defaultLocale: row.default_locale,
+    timeZone: row.time_zone,
     brandColor: row.brand_color,
   };
 }

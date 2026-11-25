@@ -21,6 +21,13 @@ import type { MeetingViewer } from "./meeting-viewer";
 export type MeetingRow = typeof meetings.$inferSelect;
 export type NewMeeting = typeof meetings.$inferInsert;
 
+export interface MeetingWrite {
+  change: MeetingChange;
+  action: string;
+  actor: Actor;
+  needs?: HostTime | null;
+}
+
 /** A meeting with the names the pages show. */
 export interface MeetingRecord extends MeetingRow {
   clientName: string | null;
@@ -45,6 +52,19 @@ export type MeetingChange = Partial<
     | "cancelReason"
   >
 >;
+
+/** A time on a host's calendar; exceptId leaves out the meeting being moved. */
+export interface HostTime {
+  hostUserId: string;
+  startsAt: Date;
+  durationMinutes: number;
+  exceptId?: string;
+}
+
+type Clash = Pick<MeetingRow, "id" | "topic" | "startsAt">;
+export type InsertOutcome = { kind: "inserted"; id: string } | { kind: "clash"; clashes: Clash[] };
+export type ChangeOutcome =
+  { kind: "changed" } | { kind: "stale" } | { kind: "clash"; clashes: Clash[] };
 
 const record = {
   meeting: meetings,
@@ -125,8 +145,16 @@ export class MeetingsRepository {
     });
   }
 
-  async insert(agencyId: string, meeting: NewMeeting, actor: Actor): Promise<string> {
+  /** Saves a meeting, unless the time it needs to itself is taken. */
+  async insert(
+    agencyId: string,
+    meeting: NewMeeting,
+    actor: Actor,
+    needs: HostTime | null = null,
+  ): Promise<InsertOutcome> {
     return withTenant(this.db, agencyId, async (tx) => {
+      const clashes = needs ? await claimTime(tx, needs) : [];
+      if (clashes.length) return { kind: "clash", clashes };
       const [row] = await tx.insert(meetings).values(meeting).returning({ id: meetings.id });
       await recordAudit(tx, agencyId, actor, {
         action: `meeting.${meeting.source}`,
@@ -134,63 +162,39 @@ export class MeetingsRepository {
         targetId: row!.id,
         after: auditView(meeting),
       });
-      return row!.id;
+      return { kind: "inserted", id: row!.id };
     });
   }
 
   /**
    * Applies a change only to the version the person was looking at, so a
-   * second answer or edit can't overwrite the first.
+   * second answer or edit can't overwrite the first, and only if the time it
+   * needs to itself is free.
    */
   async change(
     agencyId: string,
     id: string,
     version: number,
-    change: MeetingChange,
-    action: string,
-    actor: Actor,
-  ): Promise<"stale" | "changed"> {
+    write: MeetingWrite,
+  ): Promise<ChangeOutcome> {
+    const { change, action, actor, needs } = write;
     return withTenant(this.db, agencyId, async (tx) => {
+      const clashes = needs ? await claimTime(tx, needs) : [];
+      if (clashes.length) return { kind: "clash", clashes };
       const [row] = await tx
         .update(meetings)
         .set({ ...change, version: sql`${meetings.version} + 1`, updatedAt: new Date() })
         .where(and(eq(meetings.id, id), eq(meetings.version, version)))
         .returning({ id: meetings.id });
-      if (!row) return "stale";
+      if (!row) return { kind: "stale" };
       await recordAudit(tx, agencyId, actor, {
         action,
         targetType: "meeting",
         targetId: id,
         after: auditView(change),
       });
-      return "changed";
+      return { kind: "changed" };
     });
-  }
-
-  /** The host's live meetings that overlap a time, leaving out the one being moved. */
-  async clashes(
-    agencyId: string,
-    hostUserId: string,
-    startsAt: Date,
-    durationMinutes: number,
-    exceptId: string | null = null,
-  ) {
-    const endsAt = new Date(startsAt.getTime() + durationMinutes * 60_000);
-    return withTenant(this.db, agencyId, (tx) =>
-      tx
-        .select({ id: meetings.id, topic: meetings.topic, startsAt: meetings.startsAt })
-        .from(meetings)
-        .where(
-          and(
-            eq(meetings.hostUserId, hostUserId),
-            inArray(meetings.status, ["pending", "confirmed"]),
-            exceptId ? ne(meetings.id, exceptId) : undefined,
-            sql`${meetings.startsAt} < ${endsAt.toISOString()}::timestamptz`,
-            sql`${meetings.startsAt} + make_interval(mins => ${meetings.durationMinutes}) > ${startsAt.toISOString()}::timestamptz`,
-          ),
-        )
-        .orderBy(asc(meetings.startsAt)),
-    );
   }
 
   /** The live meetings of some staff between two instants, for working out open times. */
@@ -214,6 +218,29 @@ export class MeetingsRepository {
         ),
     );
   }
+}
+
+/**
+ * The host's live meetings that overlap a time. Takes the host's calendar
+ * until the transaction ends, so two bookings at once can't both find it free.
+ */
+export async function claimTime(tx: TenantTx, time: HostTime): Promise<Clash[]> {
+  const { hostUserId, startsAt, durationMinutes, exceptId } = time;
+  const endsAt = new Date(startsAt.getTime() + durationMinutes * 60_000);
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${hostUserId}, 0))`);
+  return tx
+    .select({ id: meetings.id, topic: meetings.topic, startsAt: meetings.startsAt })
+    .from(meetings)
+    .where(
+      and(
+        eq(meetings.hostUserId, hostUserId),
+        inArray(meetings.status, ["pending", "confirmed"]),
+        exceptId ? ne(meetings.id, exceptId) : undefined,
+        sql`${meetings.startsAt} < ${endsAt.toISOString()}::timestamptz`,
+        sql`${meetings.startsAt} + make_interval(mins => ${meetings.durationMinutes}) > ${startsAt.toISOString()}::timestamptz`,
+      ),
+    )
+    .orderBy(asc(meetings.startsAt));
 }
 
 function selectMeetings(tx: TenantTx) {

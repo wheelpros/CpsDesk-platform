@@ -4,7 +4,7 @@ import type { StaffViewer } from "./project-viewer";
  * Who may do what to a project or a phase, as the original portal decided it
  * (canManageProject, canWriteTask, canEditTask), with the audit's fixes:
  * being a project's manager only counts while the person still holds
- * projects.be_manager (W-09).
+ * projects.be_manager.
  */
 
 export interface ProjectOwnership {

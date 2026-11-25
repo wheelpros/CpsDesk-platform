@@ -2,7 +2,7 @@ import { sql, type TenantTx } from "@cpsdesk/db";
 
 /**
  * A phase is complete when it has active people on it and every one of them
- * has marked their part done. Deactivated people don't hold it open (D-02).
+ * has marked their part done. Deactivated people don't hold it open.
  * Runs in the caller's transaction, after any change to the people or their
  * statuses, so the flag never disagrees with the rows.
  */

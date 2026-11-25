@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AuthLayout } from "@/features/auth/auth-layout";
 import { useLinkToken } from "@/features/auth/use-link-token";
-import { today } from "@/features/projects/calendar/calendar-grid";
+import { today } from "@/shared/calendar/calendar-grid";
 import { dateLocaleOf } from "@/shared/lib/dates";
 import { Button } from "@/shared/ui/button";
 import { Label } from "@/shared/ui/label";

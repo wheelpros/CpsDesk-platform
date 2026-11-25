@@ -3,6 +3,7 @@ import type { BookingRequest, CreateBookingRequest } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
 import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
+import { todayIn } from "../../../core/time/today-in";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { hashToken, newToken } from "../../../core/auth/tokens";
 import { isUuid, notFound } from "../../../core/http/not-found";
@@ -11,7 +12,7 @@ import { ClientsService } from "../../clients/clients.service";
 import { AvailabilityService } from "../availability/availability.service";
 import { MeetingViewerService } from "../meeting-viewer";
 import { bookingLinkEmail } from "../notify/meeting.email";
-import { addDays, todayIn } from "../time";
+import { addDays } from "../time";
 import {
   BookingRequestsRepository,
   type BookingRequestRecord,

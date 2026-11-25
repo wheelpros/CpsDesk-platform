@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { LoadFailure } from "@/features/projects/load-failure";
-import { LoadingRows } from "@/features/projects/loading-rows";
+import { LoadFailure } from "@/shared/ui/load-failure";
+import { LoadingRows } from "@/shared/ui/loading-rows";
 import { OverviewSkeleton } from "../overview/overview-skeleton";
 import { StatusOverview } from "../overview/status-overview";
 import { myWorkQuery } from "../dashboard-queries";

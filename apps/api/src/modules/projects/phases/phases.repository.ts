@@ -5,7 +5,6 @@ import {
   asc,
   count,
   eq,
-  inArray,
   lt,
   phaseAssignmentEvents,
   phaseAssignments,
@@ -15,8 +14,6 @@ import {
   recordAudit,
   sql,
   storedFiles,
-  userPhotos,
-  users,
   withTenant,
   type Actor,
   type Db,
@@ -24,9 +21,18 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
-import { phaseScope } from "../project-scope";
+import { nextMonth } from "../months";
+import { phaseScope, phaseVisibility } from "../project-scope";
 import type { ProjectViewer } from "../project-viewer";
+import { claimClientNotice } from "./client-notice.repository";
 import { recomputeCompletion } from "./phase-completion";
+import {
+  addTeammates,
+  syncTeammates,
+  teammatesOf,
+  type PhaseTeammateRow,
+  type TeammateValues,
+} from "./phase-teammates.repository";
 
 export type PhaseRow = typeof projectPhases.$inferSelect;
 export type StoredFileRow = typeof storedFiles.$inferSelect;
@@ -43,20 +49,6 @@ export interface PhaseValues {
   status: PhaseRow["status"];
 }
 
-export interface TeammateValues {
-  userId: string;
-}
-
-export interface PhaseTeammateRow {
-  id: string;
-  name: string;
-  role: string | null;
-  active: boolean;
-  photoSha256: string | null;
-  workNote: string | null;
-  status: "todo" | "in_progress" | "done";
-}
-
 export interface PhaseRecord {
   phase: PhaseRow;
   visibility: PhaseVisibility;
@@ -66,11 +58,6 @@ export interface PhaseRecord {
 }
 
 export type PhaseUpdateOutcome = "updated" | "stale" | "gone";
-
-export const phaseVisibility = sql<PhaseVisibility>`case
-  when "project_phases"."status" = 'draft' then 'draft'
-  when "project_phases"."date" > current_date then 'scheduled'
-  else 'published' end`;
 
 /** Dated phases first, by date; undated ones after, in the order they were made. */
 const timeline = [
@@ -328,126 +315,4 @@ async function monthOf(tx: TenantTx, visible: ReturnType<typeof and>, month: str
     .innerJoin(projects, eq(projects.id, projectPhases.projectId))
     .where(and(visible, sql`${projectPhases.date} >= ${first}::date`, lt(projectPhases.date, next)))
     .orderBy(...timeline);
-}
-
-/** The first day of the month after YYYY-MM. */
-export function nextMonth(month: string): string {
-  const [year, m] = month.split("-").map(Number) as [number, number];
-  return m === 12 ? `${year + 1}-01-01` : `${year}-${String(m + 1).padStart(2, "0")}-01`;
-}
-
-async function teammatesOf(tx: TenantTx, phaseId: string): Promise<PhaseTeammateRow[]> {
-  return tx
-    .select({
-      id: users.id,
-      name: users.name,
-      role: users.role,
-      active: sql<boolean>`${users.status} = 'active'`,
-      photoSha256: userPhotos.sha256,
-      workNote: phaseAssignments.workNote,
-      status: phaseAssignments.status,
-    })
-    .from(phaseTeammates)
-    .innerJoin(users, eq(users.id, phaseTeammates.userId))
-    .innerJoin(
-      phaseAssignments,
-      and(
-        eq(phaseAssignments.phaseId, phaseTeammates.phaseId),
-        eq(phaseAssignments.userId, phaseTeammates.userId),
-      ),
-    )
-    .leftJoin(userPhotos, eq(userPhotos.userId, users.id))
-    .where(eq(phaseTeammates.phaseId, phaseId))
-    .orderBy(asc(phaseTeammates.addedAt), asc(users.name));
-}
-
-/**
- * Adds teammates with their assignments, and records who is new: only they
- * will hear "you were added to a phase" (W-16).
- */
-async function addTeammates(
-  tx: TenantTx,
-  agencyId: string,
-  phaseId: string,
-  teammates: readonly TeammateValues[],
-  actor: Actor,
-) {
-  if (!teammates.length) return;
-  await tx
-    .insert(phaseTeammates)
-    .values(teammates.map(({ userId }) => ({ agencyId, phaseId, userId })))
-    .onConflictDoNothing();
-  const added = await tx
-    .insert(phaseAssignments)
-    .values(teammates.map(({ userId }) => ({ agencyId, phaseId, userId })))
-    .onConflictDoNothing()
-    .returning({ userId: phaseAssignments.userId, status: phaseAssignments.status });
-  if (added.length) {
-    await tx
-      .insert(phaseAssignmentEvents)
-      .values(added.map(({ userId, status }) => ({ agencyId, phaseId, userId, status })));
-  }
-  await recordAudit(tx, agencyId, actor, {
-    action: "phase.teammates_added",
-    targetType: "phase",
-    targetId: phaseId,
-    after: { userIds: teammates.map((t) => t.userId) },
-  });
-}
-
-async function syncTeammates(
-  tx: TenantTx,
-  agencyId: string,
-  phaseId: string,
-  teammates: readonly TeammateValues[],
-  actor: Actor,
-) {
-  const current = (
-    await tx
-      .select({ id: phaseTeammates.userId })
-      .from(phaseTeammates)
-      .where(eq(phaseTeammates.phaseId, phaseId))
-  ).map((row) => row.id);
-  const wanted = teammates.map((t) => t.userId);
-  const leaving = current.filter((id) => !wanted.includes(id));
-  if (leaving.length) {
-    await tx
-      .delete(phaseTeammates)
-      .where(and(eq(phaseTeammates.phaseId, phaseId), inArray(phaseTeammates.userId, leaving)));
-  }
-  await addTeammates(
-    tx,
-    agencyId,
-    phaseId,
-    teammates.filter((t) => !current.includes(t.userId)),
-    actor,
-  );
-}
-
-/**
- * The client hears about a phase once, the first time a save leaves it live.
- * The claim is a conditional update in the same transaction, so two saves at
- * once can't both announce it, and unpublishing and publishing again doesn't
- * announce it twice. Sending arrives with notifications; the event is recorded now.
- */
-async function claimClientNotice(tx: TenantTx, agencyId: string, phaseId: string, actor: Actor) {
-  const claimed = await tx
-    .update(projectPhases)
-    .set({ clientNotifiedAt: new Date() })
-    .where(
-      and(
-        eq(projectPhases.id, phaseId),
-        sql`${projectPhases.clientNotifiedAt} is null`,
-        eq(projectPhases.status, "published"),
-        sql`(${projectPhases.date} is null or ${projectPhases.date} <= current_date)`,
-      ),
-    )
-    .returning({ projectId: projectPhases.projectId });
-  if (!claimed.length) return;
-  await recordAudit(tx, agencyId, actor, {
-    action: "phase.client_notified",
-    targetType: "phase",
-    targetId: phaseId,
-    after: { projectId: claimed[0]!.projectId },
-  });
 }

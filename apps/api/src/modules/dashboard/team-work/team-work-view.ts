@@ -7,7 +7,7 @@ import type {
 } from "@cpsdesk/contracts";
 import { photoUrlOf } from "../../photos/photo-url";
 import { buildTrend } from "../trend/build-trend";
-import { byStatusThenDue, countByStatus, isOverdue, serverToday } from "../work-order";
+import { byStatusThenDue, countByStatus, isOverdue } from "../work-order";
 import type { TeamAssignmentRow, TeamPhaseRow, TeamSnapshot } from "./team-work.repository";
 import { teamStatus } from "./team-status";
 import { teamTimelines } from "./team-trend";
@@ -83,8 +83,8 @@ export function presentTeamWork(
   snapshot: TeamSnapshot,
   person: string | undefined,
   now: Date,
+  today: string,
 ): TeamWork {
-  const today = serverToday(now);
   const byPhase = peopleByPhase(snapshot.assignments);
   const items = snapshot.phases
     .map((phase) => ({ phase, people: byPhase.get(phase.phaseId) ?? [] }))
@@ -100,7 +100,7 @@ export function presentTeamWork(
     projects: snapshot.projects,
     unassigned: unassignedOf(snapshot.phases, byPhase),
     people: everyoneOn(snapshot.assignments),
-    ...trendOf(snapshot, items, person, now),
+    ...trendOf(snapshot, items, person, now, today),
   };
 }
 
@@ -110,10 +110,12 @@ function trendOf(
   items: readonly TeamWorkItem[],
   person: string | undefined,
   now: Date,
+  today: string,
 ) {
   const timelines = teamTimelines(snapshot.phases, snapshot.history, person);
   return buildTrend(
     items.map((item) => ({ dueDate: item.dueDate, statusAt: timelines.get(item.phaseId)! })),
     now,
+    today,
   );
 }

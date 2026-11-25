@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormatDate } from "@/shared/lib/dates";
 import { Card } from "@/shared/ui/card";
-import { FileList } from "../file-list";
+import { FileList } from "@/shared/ui/file-list";
 import { Lightbox, PictureButton } from "../lightbox";
 import { DoneBadge } from "../project-labels";
 
@@ -35,7 +35,7 @@ export function ClientPhaseDetail({ phase }: { phase: ClientPhase }) {
         {phase.description && (
           <div
             className="rich-text text-[14px] leading-relaxed"
-            // Sanitised by the API on the way in (U-03).
+            // Sanitised by the API on the way in.
             dangerouslySetInnerHTML={{ __html: phase.description }}
           />
         )}

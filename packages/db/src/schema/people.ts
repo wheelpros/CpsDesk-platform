@@ -13,7 +13,6 @@ import {
 } from "drizzle-orm/pg-core";
 import { createdAt, tenantPolicy } from "./tenancy";
 import { agencies } from "./agencies";
-import { clientAccounts } from "./clients";
 
 export const USER_ROLES = ["director", "admin", "super_admin", "account_manager"] as const;
 
@@ -84,6 +83,41 @@ export const users = pgTable(
     uniqueIndex("users_one_director_key")
       .on(t.agencyId)
       .where(sql`${t.role} = 'director'`),
+    tenantPolicy(() => t.agencyId),
+  ],
+);
+
+/**
+ * A client company. Everything a client owns refers to this by id, never by
+ * name. Its people are the users rows that point here; one of them is the
+ * owner, who manages the company details and the team.
+ */
+export const clientAccounts = pgTable(
+  "client_accounts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    name: text("name").notNull(),
+    // Null only inside the transaction that creates the account and then its owner.
+    ownerUserId: uuid("owner_user_id"),
+    website: text("website"),
+    description: text("description"),
+    createdAt: createdAt(),
+  },
+  (t): PgTableExtraConfigValue[] => [
+    index("client_accounts_agency_id_idx").on(t.agencyId),
+    unique("client_accounts_agency_id_id_key").on(t.agencyId, t.id),
+    uniqueIndex("client_accounts_owner_key").on(t.agencyId, t.ownerUserId),
+    check("client_accounts_name_length", sql`char_length(${t.name}) between 1 and 150`),
+    check("client_accounts_website_length", sql`char_length(${t.website}) <= 300`),
+    check("client_accounts_description_length", sql`char_length(${t.description}) <= 2000`),
+    foreignKey({
+      name: "client_accounts_owner_fk",
+      columns: [t.agencyId, t.ownerUserId],
+      foreignColumns: [users.agencyId, users.id],
+    }),
     tenantPolicy(() => t.agencyId),
   ],
 );
