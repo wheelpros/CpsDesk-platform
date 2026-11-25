@@ -51,6 +51,9 @@ The new app keeps the original portal's look. Its colours, type and component si
 - Lists page ten rows at a time with one shared pager. On a phone the "Showing x–y of n" line is centred under the centred page buttons; on desktop it sits at the start, the buttons at the end.
 - Pickers that choose a person or record are one searchable combobox with a select-style trigger and an explicit label.
 - Confirmations use one dialog; permanent actions ask for a typed word.
+- The Files page replaces the original's three stacked panels: one search box, a row of matching drop-downs (folder, type, status, client, sort) and a grid or list. On a phone one line holds search, a filter icon and the view, and the filters open as a pop-up. Folders are a searchable picker, so the page is the same with five or five hundred.
+- The original's second Files password is gone: the API enforces privacy on every request, downloads included (they skipped the password before).
+- Each type of file has its own hue (`--kind-*`), for fills and icons only.
 
 ## Open question
 

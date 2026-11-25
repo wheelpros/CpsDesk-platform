@@ -242,9 +242,9 @@ for (const lang of ["en", "ar"] as const) {
       await signInAs(page, L.subdomain, "client", L.dashboard);
     });
 
-    test("shows the 6 client pages and Profile in the account menu", async ({ page }) => {
+    test("shows the 7 client pages and Profile in the account menu", async ({ page }) => {
       await openMenuOnPhone(page, lang);
-      await expect(mainMenu(page).getByRole("link")).toHaveCount(6);
+      await expect(mainMenu(page).getByRole("link")).toHaveCount(7);
       await page.getByRole("button", { name: L.client }).click();
       await expect(page.getByRole("menuitem")).toHaveCount(2);
       await page.getByRole("menuitem", { name: L.profile }).click();

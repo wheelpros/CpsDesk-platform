@@ -22,7 +22,7 @@ import { Input } from "@/shared/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
-import { ChoiceCards } from "./choice-cards";
+import { ChoiceCards } from "@/shared/ui/choice-cards";
 import { ClientPicker } from "./client-picker";
 import { DurationSelect, type Duration } from "./duration-select";
 import { meetingError } from "./meeting-errors";

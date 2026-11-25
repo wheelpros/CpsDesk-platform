@@ -24,7 +24,7 @@ const ZIP = Buffer.from([0x50, 0x4b, 0x03, 0x04]);
 
 const extensionOf = (name: string) => /\.([a-z0-9]+)$/i.exec(name)?.[1]?.toLowerCase() ?? "";
 
-function isPlainText(bytes: Buffer): boolean {
+export function isPlainText(bytes: Buffer): boolean {
   if (bytes.includes(0)) return false;
   try {
     new TextDecoder("utf-8", { fatal: true }).decode(bytes);

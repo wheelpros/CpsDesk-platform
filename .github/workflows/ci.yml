@@ -45,7 +45,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: cp .env.example .env
-      - run: docker compose up -d --wait postgres redis mailpit
+      - run: docker compose up -d --wait postgres redis s3 mailpit
       - run: pnpm turbo run build --filter=@cpsdesk/api...
       - run: pnpm db:migrate
       - run: pnpm db:seed

@@ -19,6 +19,7 @@ import { AgencyModule } from "./modules/agency/agency.module";
 import { AuditModule } from "./modules/audit/audit.module";
 import { ClientsModule } from "./modules/clients/clients.module";
 import { DashboardModule } from "./modules/dashboard/dashboard.module";
+import { LibraryModule } from "./modules/library/library.module";
 import { MeetingsModule } from "./modules/meetings/meetings.module";
 import { PhotosModule } from "./modules/photos/photos.module";
 import { ProfileModule } from "./modules/profile/profile.module";
@@ -54,6 +55,7 @@ export class AppModule {
         ProjectsModule,
         DashboardModule,
         MeetingsModule,
+        LibraryModule,
         AuditModule,
         SignUpModule,
         ShellModule,
