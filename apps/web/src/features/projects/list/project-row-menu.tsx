@@ -10,7 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
-import { DeleteProjectDialog } from "../delete-project-dialog";
+import { DeleteProjectDialog } from "../dialogs/delete-project-dialog";
 
 /** Edit and Delete, each only when the viewer may. No menu at all when they may neither. */
 export function ProjectRowMenu({ row }: { row: StaffProjectRow }) {

@@ -11,7 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
-import { DeletePhaseDialog } from "../delete-phase-dialog";
+import { DeletePhaseDialog } from "../dialogs/delete-phase-dialog";
 import { DoneBadge, VisibilityTag } from "../project-labels";
 
 interface PhaseCardProps {

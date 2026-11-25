@@ -7,10 +7,10 @@ import { DatePicker } from "@/shared/ui/date-picker";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { Switch } from "@/shared/ui/switch";
-import { VisibilityBadge } from "../project-labels";
-import { FormCard } from "./form-card";
+import { VisibilityBadge } from "@/features/projects/project-labels";
+import { FormCard } from "../form-card";
 import { GoesLiveHint } from "./goes-live-hint";
-import type { PhaseFormValues } from "./phase-form-schema";
+import type { PhaseFormValues } from "../phase-form-schema";
 
 interface SchedulingCardProps {
   form: UseFormReturn<PhaseFormValues>;

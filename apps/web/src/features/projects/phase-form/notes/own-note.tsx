@@ -5,8 +5,8 @@ import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/shared/lib/error-message";
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
-import { projectsApi } from "../projects-api";
-import { PROJECTS } from "../projects-queries";
+import { projectsApi } from "@/features/projects/projects-api";
+import { PROJECTS } from "@/features/projects/projects-queries";
 
 interface OwnNoteProps {
   projectId: string;

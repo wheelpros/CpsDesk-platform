@@ -4,7 +4,7 @@ import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { toast } from "@/shared/ui/sonner";
-import { PROJECTS } from "./projects-queries";
+import { PROJECTS } from "../projects-queries";
 
 interface DeleteDialogProps {
   /** Where the words are: "projects" or "projects.phases". */

@@ -2,7 +2,7 @@ import type { AssignmentStatus, PhaseTeamOptions, StaffPhase } from "@cpsdesk/co
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { Combobox } from "@/shared/ui/combobox";
-import type { PhaseFormValues } from "./phase-form-schema";
+import type { PhaseFormValues } from "../phase-form-schema";
 import { PersonRow, type RowPerson } from "./person-row";
 import { ProgressHead } from "./progress-head";
 

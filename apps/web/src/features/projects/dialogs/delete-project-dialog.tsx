@@ -1,5 +1,5 @@
 import { DeleteDialog } from "./delete-dialog";
-import { projectsApi } from "./projects-api";
+import { projectsApi } from "../projects-api";
 
 interface DeleteProjectDialogProps {
   project: { id: string; title: string };

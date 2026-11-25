@@ -13,19 +13,19 @@ import { formatList } from "@/shared/lib/lists";
 import { Button } from "@/shared/ui/button";
 import { toast } from "@/shared/ui/sonner";
 import { useAgencyToday } from "@/shared/agency/agency-context";
-import { DeletePhaseDialog } from "../delete-phase-dialog";
-import type { ImageChange } from "../image-picker";
+import { DeletePhaseDialog } from "../dialogs/delete-phase-dialog";
+import type { ImageChange } from "../media/image-picker";
 import { PROJECTS } from "../projects-queries";
 import { ClientSection } from "./client-section";
-import { FilesCard } from "./files-card";
-import { noFileChanges, type FileChanges } from "./files-field";
+import { FilesCard } from "./files/files-card";
+import { noFileChanges, type FileChanges } from "./files/files-field";
 import { AudienceHeading, FormCard } from "./form-card";
-import { NotesField } from "./notes-field";
-import { PeopleField } from "./people-field";
+import { NotesField } from "./notes/notes-field";
+import { PeopleField } from "./people/people-field";
 import { PhaseFormBar, PhaseFormPanel } from "./phase-form-actions";
 import { emptyPhase, phaseForm, phaseValuesOf, type PhaseFormValues } from "./phase-form-schema";
-import { saveLabelOf, visibilityOf } from "./phase-schedule";
-import { SchedulingCard } from "./scheduling-card";
+import { saveLabelOf, visibilityOf } from "./schedule/phase-schedule";
+import { SchedulingCard } from "./schedule/scheduling-card";
 import { savePhase } from "./save-phase";
 
 interface PhaseFormProps {

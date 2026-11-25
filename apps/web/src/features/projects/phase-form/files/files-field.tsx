@@ -7,7 +7,7 @@ import {
 } from "@cpsdesk/contracts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { imageProblem } from "../image-picker";
+import { imageProblem } from "@/features/projects/media/image-picker";
 import { FileTiles } from "./file-tiles";
 
 /** Files picked and files taken off, sent once the phase itself is saved. */

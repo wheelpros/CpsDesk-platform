@@ -3,8 +3,8 @@ import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
-import { OwnStatusSelect, StatusPill } from "../own-status";
-import { OwnNote } from "./own-note";
+import { OwnStatusSelect, StatusPill } from "@/features/projects/own-status";
+import { OwnNote } from "../notes/own-note";
 import { STATUS_RING } from "./progress-head";
 
 export interface RowPerson {

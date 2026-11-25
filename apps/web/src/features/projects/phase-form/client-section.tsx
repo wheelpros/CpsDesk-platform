@@ -8,11 +8,11 @@ import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
-import { ImagePicker, type ImageChange } from "../image-picker";
-import { FilesField, type FileChanges } from "./files-field";
+import { ImagePicker, type ImageChange } from "../media/image-picker";
+import { FilesField, type FileChanges } from "./files/files-field";
 import { AudienceHeading, FormCard } from "./form-card";
 import type { PhaseFormValues } from "./phase-form-schema";
-import { RichTextEditor } from "./rich-text-editor";
+import { RichTextEditor } from "./notes/rich-text-editor";
 
 interface ClientSectionProps {
   form: UseFormReturn<PhaseFormValues>;
