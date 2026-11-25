@@ -1,11 +1,11 @@
 import { ConflictException, Injectable } from "@nestjs/common";
 import type { ClientProfile, DeleteClient, UpdateClientDetails } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
-import type { UserRow } from "../../core/auth/sessions.repository";
-import { notFound } from "../../core/http/not-found";
-import { StorageService } from "../../core/storage/storage.service";
+import type { UserRow } from "../../../core/auth/sessions.repository";
+import { notFound } from "../../../core/http/not-found";
+import { StorageService } from "../../../core/storage/storage.service";
 import { ClientDetailsRepository } from "./client-details.repository";
-import { ClientsService } from "./clients.service";
+import { ClientsService } from "../clients.service";
 
 /** Changing what a client's profile says, the viewer's private note, and deleting the client. */
 @Injectable()

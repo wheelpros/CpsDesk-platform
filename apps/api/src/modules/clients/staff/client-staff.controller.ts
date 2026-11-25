@@ -5,12 +5,12 @@ import {
   type ClientStaffTeam,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
-import { CurrentActor } from "../../core/audit/current-actor";
-import { CurrentSession } from "../../core/auth/auth.guard";
-import type { ActiveSession } from "../../core/auth/session.service";
-import { ZodPipe } from "../../core/http/zod.pipe";
-import { RequirePermission } from "../../core/permissions/permission.guard";
-import { CurrentAgency } from "../../core/tenancy/tenant.guard";
+import { CurrentActor } from "../../../core/audit/current-actor";
+import { CurrentSession } from "../../../core/auth/auth.guard";
+import type { ActiveSession } from "../../../core/auth/session.service";
+import { ZodPipe } from "../../../core/http/zod.pipe";
+import { RequirePermission } from "../../../core/permissions/permission.guard";
+import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
 import { ClientStaffService } from "./client-staff.service";
 
 /** The staff who work on a client. Which columns someone may change follows their role. */

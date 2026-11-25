@@ -10,11 +10,8 @@ import {
   type Actor,
   type Db,
 } from "@cpsdesk/db";
-import { DB } from "../../core/database/database.module";
-import {
-  CLIENT_INVITATION_DAYS,
-  issueInvitation,
-} from "./invitations/invitation-tokens.repository";
+import { DB } from "../../../core/database/database.module";
+import { CLIENT_INVITATION_DAYS, issueInvitation } from "./invitation-tokens.repository";
 
 export type InviteClientOutcome =
   { kind: "invited"; clientId: string; token: string } | { kind: "email_taken" };

@@ -19,8 +19,8 @@ import {
   type Db,
   type TenantTx,
 } from "@cpsdesk/db";
-import { DB } from "../../core/database/database.module";
-import { seatsTaken } from "./clients.repository";
+import { DB } from "../../../core/database/database.module";
+import { seatsTaken } from "../clients.repository";
 
 export type RemoveOutcome = "removed" | "owner" | "gone";
 export type OwnerOutcome = "changed" | "gone" | "not_joined" | "already_owner";

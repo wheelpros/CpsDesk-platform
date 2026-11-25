@@ -9,7 +9,7 @@ import { BookingRequestsRepository } from "./booking/booking-requests.repository
 import { BookingRequestsService } from "./booking/booking-requests.service";
 import { PublicBookingController } from "./booking/public-booking.controller";
 import { PublicBookingService } from "./booking/public-booking.service";
-import { ClientProfileMeetingsController } from "./client-profile-meetings.controller";
+import { ClientProfileMeetingsController } from "./profile/client-profile-meetings.controller";
 import { ClientHostsService } from "./client-hosts.service";
 import { ClientMeetingsController } from "./client/client-meetings.controller";
 import { ClientMeetingsService } from "./client/client-meetings.service";

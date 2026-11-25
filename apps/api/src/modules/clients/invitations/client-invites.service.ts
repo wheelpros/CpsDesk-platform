@@ -1,10 +1,10 @@
 import { ConflictException, Injectable } from "@nestjs/common";
 import type { CreatedClient, InviteClient } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
-import type { UserRow } from "../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions.repository";
 import { ClientInvitesRepository } from "./client-invites.repository";
-import { ClientInvitationMailer } from "./invitations/client-invitation.mailer";
-import { CLIENT_INVITATION_DAYS } from "./invitations/invitation-tokens.repository";
+import { ClientInvitationMailer } from "./client-invitation.mailer";
+import { CLIENT_INVITATION_DAYS } from "./invitation-tokens.repository";
 
 /**
  * Staff adding a client without a sign-up. Gated like approving one

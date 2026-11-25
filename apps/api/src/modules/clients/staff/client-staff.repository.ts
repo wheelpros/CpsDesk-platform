@@ -13,7 +13,7 @@ import {
   type Actor,
   type Db,
 } from "@cpsdesk/db";
-import { DB } from "../../core/database/database.module";
+import { DB } from "../../../core/database/database.module";
 
 export interface StaffOnTeam {
   id: string;

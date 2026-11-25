@@ -1,10 +1,10 @@
 import { BadRequestException, ConflictException, Injectable } from "@nestjs/common";
 import type { MergePreview } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
-import type { UserRow } from "../../core/auth/sessions.repository";
-import { isUuid, notFound } from "../../core/http/not-found";
+import type { UserRow } from "../../../core/auth/sessions.repository";
+import { isUuid, notFound } from "../../../core/http/not-found";
 import { ClientAccountsRepository } from "./client-accounts.repository";
-import { ClientsService } from "./clients.service";
+import { ClientsService } from "../clients.service";
 
 const TOO_MANY =
   "Together they'd have more people than an account can, counting pending invitations. Remove someone first.";

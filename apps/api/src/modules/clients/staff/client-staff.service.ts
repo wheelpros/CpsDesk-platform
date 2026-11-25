@@ -2,10 +2,10 @@ import { ForbiddenException, Injectable } from "@nestjs/common";
 import type { ClientStaffTeam } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
 import { isTeamRole, teamColumnsFor, TEAM_ROLES, type Role } from "@cpsdesk/permissions";
-import type { UserRow } from "../../core/auth/sessions.repository";
-import { isUuid, notFound } from "../../core/http/not-found";
+import type { UserRow } from "../../../core/auth/sessions.repository";
+import { isUuid, notFound } from "../../../core/http/not-found";
 import { ClientStaffRepository } from "./client-staff.repository";
-import { ClientsService } from "./clients.service";
+import { ClientsService } from "../clients.service";
 
 /*
  * Pickers offer every active staff member of the column's role for now. The

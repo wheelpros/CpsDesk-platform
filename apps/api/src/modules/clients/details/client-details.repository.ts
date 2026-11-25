@@ -16,7 +16,7 @@ import {
   type Actor,
   type Db,
 } from "@cpsdesk/db";
-import { DB } from "../../core/database/database.module";
+import { DB } from "../../../core/database/database.module";
 
 export type DeleteOutcome =
   { kind: "deleted"; fileKeys: string[] } | { kind: "changed" } | { kind: "gone" };

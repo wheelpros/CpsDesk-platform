@@ -5,7 +5,7 @@ import { isUuid, notFound } from "../../core/http/not-found";
 import { pageFrom } from "../../core/http/paging";
 import { PermissionService } from "../../core/permissions/permission.service";
 import { photoUrlOf } from "../photos/photo-url";
-import { ClientDetailsRepository } from "./client-details.repository";
+import { ClientDetailsRepository } from "./details/client-details.repository";
 import { ClientScopeService } from "./client-scope";
 import { ClientsRepository, type ClientRecord } from "./clients.repository";
 
