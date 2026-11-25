@@ -2,7 +2,7 @@ import type { SharedFile } from "@cpsdesk/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useAgencyName } from "@/app/agency-context";
+import { useAgencyName } from "@/shared/agency/agency-context";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { sizeOf } from "@/shared/ui/file-list";
 import { isolate } from "@/shared/lib/bidi";

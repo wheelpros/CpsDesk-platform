@@ -5,13 +5,13 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiRequestError, isUnauthorized } from "@/shared/lib/api";
 import { Toaster } from "@/shared/ui/sonner";
-import { AgencyContext } from "./agency-context";
-import { applyBrand } from "./brand";
-import { applyLocale, savedLocale } from "./i18n";
-import { initialLocale, navigatorLanguages } from "./initial-locale";
+import { AgencyContext } from "../shared/agency/agency-context";
+import { applyBrand } from "../shared/agency/brand";
+import { applyLocale, savedLocale } from "../shared/i18n/i18n";
+import { initialLocale, navigatorLanguages } from "../shared/i18n/initial-locale";
 import { router } from "./router";
-import { useIsDark } from "./theme";
-import { shellApi } from "@/app/shell-api";
+import { useIsDark } from "../shared/theme/theme";
+import { shellApi } from "@/app/shell/shell-api";
 
 // A 401 anywhere means the session ended (expired, signed out elsewhere, password changed):
 // forgetting the user sends the shell back to the sign-in page.

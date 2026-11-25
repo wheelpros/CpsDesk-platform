@@ -6,7 +6,7 @@ import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, buttonVariants } from "@/shared/ui/button";
 import { Card, CardAction, CardHeader, CardTitle } from "@/shared/ui/card";
-import { DeleteProjectDialog } from "../delete-project-dialog";
+import { DeleteProjectDialog } from "../dialogs/delete-project-dialog";
 import { StatusPill, Timeline } from "../project-labels";
 
 /** What the project is, for whom, when, and who leads it. */

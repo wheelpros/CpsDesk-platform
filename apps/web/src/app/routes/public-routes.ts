@@ -1,0 +1,51 @@
+import { createRoute } from "@tanstack/react-router";
+import { z } from "zod";
+import { AcceptInvitationPage } from "@/features/auth/invitation/accept-invitation-page";
+import { ForgotPasswordPage } from "@/features/auth/password/forgot-password-page";
+import { ResetPasswordPage } from "@/features/auth/password/reset-password-page";
+import { SignInPage } from "@/features/auth/sign-in/sign-in-page";
+import { SignUpPage } from "@/features/auth/sign-up/sign-up-page";
+import { BookPage } from "@/features/meetings/book/book-page";
+import { rootRoute } from "./root-route";
+
+export const signInRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/sign-in",
+  validateSearch: z.object({
+    redirect: z.string().optional(),
+    error: z.string().optional(),
+    notice: z.enum(["password-reset"]).optional().catch(undefined),
+  }),
+  component: SignInPage,
+});
+
+export const signUpRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/sign-up",
+  component: SignUpPage,
+});
+
+export const forgotPasswordRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/forgot-password",
+  component: ForgotPasswordPage,
+});
+
+export const resetPasswordRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/reset-password",
+  component: ResetPasswordPage,
+});
+
+export const acceptInvitationRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/accept-invitation",
+  component: AcceptInvitationPage,
+});
+
+/** The emailed booking link: no sign-in, the token in the address's fragment. */
+export const bookRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/book",
+  component: BookPage,
+});

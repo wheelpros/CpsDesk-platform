@@ -1,5 +1,5 @@
-import { expect, test } from "./fixtures";
-import { agencyUrl, DEMO_PASSWORD, directorOf } from "./support";
+import { expect, test } from "./support/fixtures";
+import { agencyUrl, DEMO_PASSWORD, directorOf } from "./support/environment";
 
 test("a signed-out visitor is sent to sign in, then back to the page they asked for", async ({
   page,

@@ -38,7 +38,7 @@ Three layers, so one mistake can't leak data:
 2. **Code.** Repositories only run queries inside `withTenant(db, agencyId, ...)`, which sets `app.agency_id` for that transaction alone. Request bodies never choose the agency.
 3. **Database.** Every agency-owned table has `agency_id`, a foreign key, an index and a forced row-level security policy. The API connects as `cps_app`, which cannot bypass it. With no agency set, queries return nothing.
 
-`packages/db/test/rls.test.ts` fails if a new table skips any of this, and `apps/api/test/api/isolation.test.ts` checks every endpoint across two agencies.
+`packages/db/test/rls.test.ts` fails if a new table skips any of this, and `apps/api/test/api/isolation/` checks every endpoint across two agencies.
 
 ## Branding
 
@@ -90,7 +90,7 @@ End-to-end tests run against the migrated and seeded compose database, and start
 
 ## Database changes
 
-Edit `packages/db/src/schema.ts`, then:
+Edit the tables in `packages/db/src/schema/`, then:
 
 ```sh
 pnpm --filter @cpsdesk/db generate        # writes a migration to packages/db/drizzle

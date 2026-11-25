@@ -294,7 +294,7 @@ body {
 }
 
 /*
- * Theme and language switches (src/app/view-transition.ts). The theme grows
+ * Theme and language switches (src/shared/theme/view-transition.ts). The theme grows
  * as a circle from the clicked control over the still old page; the language
  * slides in from the side the new language starts reading on.
  */
@@ -343,7 +343,7 @@ body {
   }
 }
 
-/* The selected pill in a segmented switch (src/app/preferences.tsx) glides between options. */
+/* The selected pill in a segmented switch (src/shared/preferences/preferences.tsx) glides between options. */
 .segment-pill {
   --flip: 1;
   width: calc((100% - 0.25rem - (var(--count) - 1) * 0.125rem) / var(--count));

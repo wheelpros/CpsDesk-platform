@@ -20,6 +20,7 @@ import { ShareNotifier } from "./notify/share-notifier";
 import { ClientFilesController } from "./profile/client-files.controller";
 import { ClientFilesRepository } from "./profile/client-files.repository";
 import { ClientFilesService } from "./profile/client-files.service";
+import { LibraryFileWritesRepository } from "./files/library-file-writes.repository";
 
 /** The Files library: private files, shared with the team and with clients. */
 @Module({
@@ -35,6 +36,7 @@ import { ClientFilesService } from "./profile/client-files.service";
   providers: [
     LibraryViewerService,
     LibraryFilesRepository,
+    LibraryFileWritesRepository,
     LibraryFilesService,
     LibraryFoldersRepository,
     LibraryFoldersService,

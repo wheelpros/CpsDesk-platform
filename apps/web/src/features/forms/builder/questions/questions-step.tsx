@@ -3,7 +3,7 @@ import { Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { useBuilderContext } from "../builder-context";
-import { questionsOf } from "../draft";
+import { questionsOf } from "../draft/draft";
 import { SectionCard } from "./section-card";
 
 /** From this many questions on, splitting into sections is suggested. */

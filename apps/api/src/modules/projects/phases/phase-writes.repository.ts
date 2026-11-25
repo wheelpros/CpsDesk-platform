@@ -1,0 +1,134 @@
+import { Inject, Injectable } from "@nestjs/common";
+import {
+  and,
+  eq,
+  projectPhases,
+  recordAudit,
+  storedFiles,
+  withTenant,
+  type Actor,
+  type Db,
+} from "@cpsdesk/db";
+import { DB } from "../../../core/database/database.module";
+import { claimClientNotice } from "./client-notice.repository";
+import { recomputeCompletion } from "./phase-completion";
+import { addTeammates, syncTeammates, type TeammateValues } from "./phase-teammates.repository";
+import type { PhaseRow } from "./phases.repository";
+
+export interface PhaseValues {
+  title: string;
+  link: string | null;
+  description: string;
+  date: string | null;
+  time: string | null;
+  dueDate: string | null;
+  priority: PhaseRow["priority"];
+  notes: string | null;
+  status: PhaseRow["status"];
+}
+
+export type PhaseUpdateOutcome = "updated" | "stale" | "gone";
+
+/** Changes to phases and their teams. Every query runs inside the agency's transaction. */
+@Injectable()
+export class PhaseWritesRepository {
+  constructor(@Inject(DB) private readonly db: Db) {}
+
+  async create(
+    agencyId: string,
+    projectId: string,
+    values: PhaseValues,
+    teammates: readonly TeammateValues[],
+    idempotencyKey: string | undefined,
+    actor: Actor,
+  ): Promise<string> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [made] = await tx
+        .insert(projectPhases)
+        .values({ agencyId, projectId, ...values, createdBy: actor.userId, idempotencyKey })
+        .onConflictDoNothing()
+        .returning({ id: projectPhases.id });
+      if (!made) {
+        const [earlier] = await tx
+          .select({ id: projectPhases.id })
+          .from(projectPhases)
+          .where(
+            and(
+              eq(projectPhases.projectId, projectId),
+              eq(projectPhases.createdBy, actor.userId!),
+              eq(projectPhases.idempotencyKey, idempotencyKey!),
+            ),
+          );
+        return earlier!.id;
+      }
+      await addTeammates(tx, agencyId, made.id, teammates, actor);
+      await recomputeCompletion(tx, made.id);
+      await recordAudit(tx, agencyId, actor, {
+        action: "phase.created",
+        targetType: "phase",
+        targetId: made.id,
+        after: { projectId, title: values.title, status: values.status, date: values.date },
+      });
+      await claimClientNotice(tx, agencyId, made.id, actor);
+      return made.id;
+    });
+  }
+
+  async update(
+    agencyId: string,
+    phaseId: string,
+    version: number,
+    values: PhaseValues,
+    teammates: readonly TeammateValues[],
+    actor: Actor,
+  ): Promise<PhaseUpdateOutcome> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [before] = await tx
+        .select()
+        .from(projectPhases)
+        .where(eq(projectPhases.id, phaseId))
+        .for("update");
+      if (!before) return "gone";
+      if (before.version !== version) return "stale";
+      await tx
+        .update(projectPhases)
+        .set({ ...values, version: before.version + 1, updatedAt: new Date() })
+        .where(eq(projectPhases.id, phaseId));
+      await syncTeammates(tx, agencyId, phaseId, teammates, actor);
+      await recomputeCompletion(tx, phaseId);
+      await recordAudit(tx, agencyId, actor, {
+        action: "phase.updated",
+        targetType: "phase",
+        targetId: phaseId,
+        before: { title: before.title, status: before.status, date: before.date },
+        after: { title: values.title, status: values.status, date: values.date },
+      });
+      await claimClientNotice(tx, agencyId, phaseId, actor);
+      return "updated";
+    });
+  }
+
+  /** Removes the phase and its team; returns the stored objects to erase after the commit. */
+  async delete(agencyId: string, phaseId: string, actor: Actor): Promise<string[] | null> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [found] = await tx
+        .select()
+        .from(projectPhases)
+        .where(eq(projectPhases.id, phaseId))
+        .for("update");
+      if (!found) return null;
+      const files = await tx
+        .select({ key: storedFiles.storageKey })
+        .from(storedFiles)
+        .where(eq(storedFiles.phaseId, phaseId));
+      await tx.delete(projectPhases).where(eq(projectPhases.id, phaseId));
+      await recordAudit(tx, agencyId, actor, {
+        action: "phase.deleted",
+        targetType: "phase",
+        targetId: phaseId,
+        before: { projectId: found.projectId, title: found.title, files: files.length },
+      });
+      return files.map((file) => file.key);
+    });
+  }
+}

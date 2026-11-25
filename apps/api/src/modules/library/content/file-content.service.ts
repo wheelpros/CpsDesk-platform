@@ -9,6 +9,7 @@ import { SharedFilesRepository } from "../client/shared-files.repository";
 import { previewOf, type LibraryFileRow } from "../file-view";
 import { LibraryFilesRepository } from "../files/library-files.repository";
 import { LibraryViewerService } from "../library-viewer";
+import { LibraryFileWritesRepository } from "../files/library-file-writes.repository";
 
 export interface FilePreview {
   name: string;
@@ -22,6 +23,7 @@ export class FileContentService {
   constructor(
     private readonly viewers: LibraryViewerService,
     private readonly files: LibraryFilesRepository,
+    private readonly writes: LibraryFileWritesRepository,
     private readonly shared: SharedFilesRepository,
     private readonly storage: StorageService,
   ) {}
@@ -43,7 +45,7 @@ export class FileContentService {
   async downloadLink(agencyId: string, user: UserRow, id: string, actor: Actor): Promise<string> {
     const { file, viewer } = await this.openable(agencyId, user, id);
     const link = await this.storage.downloadUrl(file.storageKey, file.name);
-    await this.files.recordDownload(agencyId, file, actor);
+    await this.writes.recordDownload(agencyId, file, actor);
     if (viewer.kind === "client") await this.shared.markSeen(agencyId, viewer, file.id);
     return link;
   }

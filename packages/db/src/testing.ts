@@ -3,6 +3,7 @@
  * production, so row-level security is tested for real. Import it from
  * "@cpsdesk/db/testing" in test code only.
  */
+import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { PostgreSqlContainer, type StartedPostgreSqlContainer } from "@testcontainers/postgresql";
 import pg from "pg";
@@ -12,6 +13,8 @@ import { runMigrations } from "./client";
 const OWNER_PASSWORD = "owner_test";
 const APP_PASSWORD = "app_test";
 const DATABASE = "cpsdesk_test";
+const CLOSE_POLL_MS = 20;
+const CLOSE_ATTEMPTS = 100;
 
 export const migrationsFolder = fileURLToPath(new URL("../drizzle", import.meta.url));
 
@@ -44,6 +47,7 @@ export async function startTestDatabase(): Promise<TestDatabase> {
     ownerUrl,
     appUrl: urlFor("cps_app", APP_PASSWORD),
     stop: async () => {
+      await connectionsClosed(container.getConnectionUri());
       await container.stop();
     },
   };
@@ -54,6 +58,27 @@ async function createRoles(superuserUrl: string) {
   await client.connect();
   try {
     await client.query(rolesSql(DATABASE, OWNER_PASSWORD, APP_PASSWORD));
+  } finally {
+    await client.end();
+  }
+}
+
+/**
+ * A pool's end() can return before its sockets close. A server stopped in that
+ * gap kills the connection, and the error has nobody left to handle it.
+ */
+async function connectionsClosed(superuserUrl: string) {
+  const client = new pg.Client({ connectionString: superuserUrl });
+  await client.connect();
+  try {
+    for (let attempt = 0; attempt < CLOSE_ATTEMPTS; attempt++) {
+      const { rowCount } = await client.query(
+        "select 1 from pg_stat_activity where datname = $1 and pid <> pg_backend_pid()",
+        [DATABASE],
+      );
+      if (!rowCount) return;
+      await delay(CLOSE_POLL_MS);
+    }
   } finally {
     await client.end();
   }

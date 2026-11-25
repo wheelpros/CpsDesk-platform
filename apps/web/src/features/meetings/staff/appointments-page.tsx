@@ -9,7 +9,7 @@ import { CalendarPanel } from "@/shared/calendar/calendar-panel";
 import { CALENDAR_VIEWS, rangeOf, type CalendarView } from "@/shared/calendar/calendar-range";
 import { HEADER_TABS } from "@/shared/ui/header-tabs";
 import { today, weekStartFor } from "@/shared/calendar/calendar-grid";
-import { fullDate } from "@/shared/calendar/month-calendar";
+import { fullDate } from "@/shared/calendar/date-names";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { dateLocaleOf } from "@/shared/lib/dates";
 import { Badge } from "@/shared/ui/badge";
@@ -17,18 +17,18 @@ import { Button } from "@/shared/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
-import { AvailabilityDialog } from "../availability-dialog";
-import { BookingLinkDialog } from "../booking-link-dialog";
-import { BookingLinksList } from "../booking-links-list";
-import { isLive, meetingEntry, onDay } from "../meeting-entries";
-import { MeetingFormDialog, type MeetingStart } from "../meeting-form-dialog";
-import { MeetingList } from "../meeting-list";
+import { AvailabilityDialog } from "../availability/availability-dialog";
+import { BookingLinkDialog } from "../booking-links/booking-link-dialog";
+import { BookingLinksList } from "../booking-links/booking-links-list";
+import { isLive, meetingEntry, onDay } from "../details/meeting-entries";
+import { MeetingFormDialog, type MeetingStart } from "../form/meeting-form-dialog";
+import { MeetingList } from "../details/meeting-list";
 import {
   availabilityQuery,
   meetingsBetweenQuery,
   upcomingMeetingsQuery,
 } from "../meetings-queries";
-import { openHoursOn } from "../open-hours";
+import { openHoursOn } from "../availability/open-hours";
 import { useLinkedMeeting } from "../use-linked-meeting";
 import { useMeetingDialogs } from "../use-meeting-dialogs";
 

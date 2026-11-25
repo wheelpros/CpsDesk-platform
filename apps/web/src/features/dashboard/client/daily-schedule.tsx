@@ -1,9 +1,9 @@
 import type { CalendarItem, Meeting } from "@cpsdesk/contracts";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { MeetingBadge } from "@/features/meetings/meeting-badge";
+import { MeetingBadge } from "@/features/meetings/details/meeting-badge";
 import { clockOf } from "@/features/meetings/meeting-time";
-import { fullDate } from "@/shared/calendar/month-calendar";
+import { fullDate } from "@/shared/calendar/date-names";
 import { dateLocaleOf } from "@/shared/lib/dates";
 import { Button } from "@/shared/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";

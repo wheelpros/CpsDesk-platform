@@ -1,0 +1,86 @@
+import { ForbiddenException, Injectable } from "@nestjs/common";
+import type { ClientStaffTeam } from "@cpsdesk/contracts";
+import type { Actor } from "@cpsdesk/db";
+import { isTeamRole, teamColumnsFor, TEAM_ROLES, type Role } from "@cpsdesk/permissions";
+import type { UserRow } from "../../../core/auth/sessions.repository";
+import { isUuid, notFound } from "../../../core/http/not-found";
+import { ClientStaffRepository } from "./client-staff.repository";
+import { ClientsService } from "../clients.service";
+
+/*
+ * Pickers offer every active staff member of the column's role for now. The
+ * original portal narrowed them to the people under the viewer (Settings ›
+ * Owner Assignments); users.reports_to is there for when Settings arrives.
+ */
+@Injectable()
+export class ClientStaffService {
+  constructor(
+    private readonly clients: ClientsService,
+    private readonly staff: ClientStaffRepository,
+  ) {}
+
+  async team(agencyId: string, viewer: UserRow, clientId: string): Promise<ClientStaffTeam> {
+    const { account } = await this.clients.visible(agencyId, viewer, clientId);
+    return this.teamOf(agencyId, viewer, account.id);
+  }
+
+  async add(
+    agencyId: string,
+    viewer: UserRow,
+    clientId: string,
+    userId: string,
+    actor: Actor,
+  ): Promise<ClientStaffTeam> {
+    const { account } = await this.clients.visible(agencyId, viewer, clientId);
+    const role = await this.staff.activeStaffRole(agencyId, userId);
+    if (!isTeamRole(role)) throw notFound();
+    this.assertManages(viewer, role);
+    await this.staff.add(agencyId, account.id, userId, actor);
+    return this.teamOf(agencyId, viewer, account.id);
+  }
+
+  async remove(
+    agencyId: string,
+    viewer: UserRow,
+    clientId: string,
+    userId: string,
+    actor: Actor,
+  ): Promise<ClientStaffTeam> {
+    const { account } = await this.clients.visible(agencyId, viewer, clientId);
+    const member = isUuid(userId)
+      ? (await this.staff.team(agencyId, account.id)).find((m) => m.id === userId)
+      : undefined;
+    if (!member) throw notFound();
+    this.assertManages(viewer, member.role);
+    await this.staff.remove(agencyId, account.id, userId, actor);
+    return this.teamOf(agencyId, viewer, account.id);
+  }
+
+  private assertManages(viewer: UserRow, role: (typeof TEAM_ROLES)[number]) {
+    if (!teamColumnsFor(viewer.role as Role | null).includes(role)) {
+      throw new ForbiddenException("You can't change that part of the team");
+    }
+  }
+
+  private async teamOf(
+    agencyId: string,
+    viewer: UserRow,
+    accountId: string,
+  ): Promise<ClientStaffTeam> {
+    const editable = teamColumnsFor(viewer.role as Role | null);
+    const [members, candidates] = await Promise.all([
+      this.staff.team(agencyId, accountId),
+      this.staff.candidates(agencyId, accountId, editable),
+    ]);
+    return {
+      columns: TEAM_ROLES.map((role) => ({
+        role,
+        members: members
+          .filter((m) => m.role === role)
+          .map((m) => ({ ...m, addedAt: m.addedAt.toISOString() })),
+        editable: editable.includes(role),
+        candidates: candidates.filter((c) => c.role === role).map(({ id, name }) => ({ id, name })),
+      })),
+    };
+  }
+}

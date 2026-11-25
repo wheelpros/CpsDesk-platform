@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/ui/dialog";
-import type { DraftSection } from "../draft";
+import type { DraftSection } from "../draft/draft";
 
 interface DeleteSectionDialogProps {
   section: DraftSection;

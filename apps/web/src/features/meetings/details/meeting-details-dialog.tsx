@@ -1,0 +1,134 @@
+import type { Meeting, MeetingAction } from "@cpsdesk/contracts";
+import { useTranslation } from "react-i18next";
+import { dateLocaleOf } from "@/shared/lib/dates";
+import { Button } from "@/shared/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/shared/ui/dialog";
+import { MeetingBadge } from "./meeting-badge";
+import { browserZone } from "@/shared/lib/time-zones";
+import { whenOf } from "../meeting-time";
+import type { MeetingSide } from "../meetings-api";
+
+interface MeetingDetailsDialogProps {
+  meeting: Meeting | null;
+  side: MeetingSide;
+  onClose: () => void;
+  onAction: (action: MeetingAction, meeting: Meeting) => void;
+}
+
+const BUTTON_ORDER: MeetingAction[] = ["withdraw", "cancel", "edit", "decline", "confirm"];
+
+/** One meeting in full, as a pop-up, with whatever the reader may do with it. */
+export function MeetingDetailsDialog({
+  meeting,
+  side,
+  onClose,
+  onAction,
+}: MeetingDetailsDialogProps) {
+  const { t, i18n } = useTranslation();
+  const locale = dateLocaleOf(i18n.language);
+  return (
+    <Dialog open={meeting !== null} onOpenChange={(open) => !open && onClose()}>
+      {meeting && (
+        <DialogContent closeLabel={t("shared.close")}>
+          <DialogHeader>
+            <DialogTitle>
+              <bdi>{meeting.topic}</bdi>
+            </DialogTitle>
+            <DialogDescription>
+              {whenOf(meeting.startsAt, meeting.endsAt, locale)}
+            </DialogDescription>
+          </DialogHeader>
+          <dl className="grid gap-3 text-[13px] tablet:grid-cols-[8rem_1fr]">
+            <Fact label={t("meetings.with")}>
+              {side === "client" ? (
+                <bdi>{meeting.host?.name ?? t("meetings.hostNone")}</bdi>
+              ) : (
+                <>
+                  <bdi>{meeting.attendee.name}</bdi>
+                  {meeting.attendee.kind === "guest" && (
+                    <>
+                      {" · "}
+                      <span dir="ltr">{meeting.attendee.email}</span>
+                    </>
+                  )}
+                </>
+              )}
+            </Fact>
+            {side === "staff" && (
+              <Fact label={t("meetings.host")}>
+                <bdi>{meeting.host?.name ?? t("meetings.hostNone")}</bdi>
+              </Fact>
+            )}
+            <Fact label={t("meetings.duration")}>
+              {t("meetings.minutes", { count: meeting.durationMinutes })}
+            </Fact>
+            <Fact label={t("meetings.time")}>
+              <span className="flex flex-wrap items-center gap-2">
+                <MeetingBadge meeting={meeting} side={side} />
+                <span className="text-ink-muted">
+                  {t("meetings.timesIn", { zone: browserZone() })}
+                </span>
+              </span>
+            </Fact>
+            {meeting.notes && (
+              <Fact label={t("meetings.notes")}>
+                <bdi className="whitespace-pre-line">{meeting.notes}</bdi>
+              </Fact>
+            )}
+            {meeting.attendeeMessage && (
+              <Fact label={t("meetings.message")}>
+                <bdi className="whitespace-pre-line">{meeting.attendeeMessage}</bdi>
+                {meeting.answeredBy && (
+                  <span className="block text-ink-muted">
+                    {t("meetings.answeredBy", { name: meeting.answeredBy.name })}
+                  </span>
+                )}
+              </Fact>
+            )}
+            {meeting.cancelReason && (
+              <Fact label={t("meetings.reason")}>
+                <bdi className="whitespace-pre-line">{meeting.cancelReason}</bdi>
+              </Fact>
+            )}
+          </dl>
+          {meeting.actions.length > 0 && (
+            <DialogFooter>
+              {BUTTON_ORDER.filter((action) => meeting.actions.includes(action)).map((action) => (
+                <Button
+                  key={action}
+                  variant={
+                    action === "confirm" ? "primary" : action === "edit" ? "secondary" : "ghost"
+                  }
+                  className={
+                    action === "cancel" || action === "withdraw" || action === "decline"
+                      ? "text-danger"
+                      : undefined
+                  }
+                  onClick={() => onAction(action, meeting)}
+                >
+                  {t(`meetings.actions.${action}`)}
+                </Button>
+              ))}
+            </DialogFooter>
+          )}
+        </DialogContent>
+      )}
+    </Dialog>
+  );
+}
+
+function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <>
+      <dt className="font-bold text-ink-muted">{label}</dt>
+      <dd className="min-w-0 break-words">{children}</dd>
+    </>
+  );
+}

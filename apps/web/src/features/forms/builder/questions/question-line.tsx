@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { QuestionKind } from "../../question-kind";
 import { useBuilderContext } from "../builder-context";
-import { CheckNote } from "../check-note";
-import { fieldKey } from "../checks";
-import type { DraftQuestion } from "../draft";
+import { CheckNote } from "../checks/check-note";
+import { fieldKey } from "../checks/checks";
+import type { DraftQuestion } from "../draft/draft";
 import { QuestionNumber } from "./question-number";
 
 interface QuestionLineProps {

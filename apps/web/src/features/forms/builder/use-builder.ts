@@ -3,19 +3,23 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/shared/ui/sonner";
 import { useFocusTarget } from "../use-focus-target";
-import { checksOf, fieldId, fieldKey, readiness, type BuilderStep, type Check } from "./checks";
+import {
+  checksOf,
+  fieldId,
+  fieldKey,
+  readiness,
+  type BuilderStep,
+  type Check,
+} from "./checks/checks";
+import { isSectioned, newQuestion, questionsOf, type FormDraft } from "./draft/draft";
 import {
   addQuestion,
   addSection,
   duplicateQuestion,
-  isSectioned,
   keyForCopy,
-  newQuestion,
-  questionsOf,
   sectionOf,
-  type FormDraft,
-} from "./draft";
-import { useVisits } from "./use-visits";
+} from "./draft/draft-edits";
+import { useVisits } from "./steps/use-visits";
 
 /** The state of the builder: the draft, where the person is in it, and what is left to finish. */
 export function useBuilder(initial: FormDraft) {

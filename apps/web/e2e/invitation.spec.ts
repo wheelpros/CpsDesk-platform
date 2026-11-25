@@ -1,5 +1,11 @@
-import { expect, test } from "./fixtures";
-import { agencyUrl, browseLikeAgencyVisitors, latestEmailTo, linkIn, sessionFile } from "./support";
+import { expect, test } from "./support/fixtures";
+import {
+  agencyUrl,
+  browseLikeAgencyVisitors,
+  latestEmailTo,
+  linkIn,
+  sessionFile,
+} from "./support/environment";
 
 // Desktop accepts Acme's invitation in English, phone accepts Beta's in Arabic.
 const CASES = {

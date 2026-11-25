@@ -1,5 +1,5 @@
-import { expect, test } from "./fixtures";
-import { agencyUrl, latestEmailTo, linkIn } from "./support";
+import { expect, test } from "./support/fixtures";
+import { agencyUrl, latestEmailTo, linkIn } from "./support/environment";
 
 const NEW_PASSWORD = "a-brand-new-passphrase";
 

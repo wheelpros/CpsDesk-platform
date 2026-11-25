@@ -28,7 +28,7 @@ import { ProjectsModule } from "./modules/projects/projects.module";
 import { SettingsModule } from "./modules/settings/settings.module";
 import { ShellModule } from "./modules/shell/shell.module";
 import { SignUpModule } from "./modules/sign-up/sign-up.module";
-import { HealthController } from "./modules/health/health.controller";
+import { HealthModule } from "./modules/health/health.module";
 
 /** Seams for tests: stand-ins for outside services. */
 export interface AppOptions {
@@ -63,8 +63,8 @@ export class AppModule {
         SignUpModule,
         ShellModule,
         SettingsModule,
+        HealthModule,
       ],
-      controllers: [HealthController],
       providers: [
         { provide: APP_CONFIG, useValue: config },
         // Order matters: agency from host, then same-origin writes, then the session, then the permission.

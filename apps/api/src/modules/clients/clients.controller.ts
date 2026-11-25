@@ -33,8 +33,8 @@ import type { ActiveSession } from "../../core/auth/session.service";
 import { ZodPipe } from "../../core/http/zod.pipe";
 import { RequirePermission } from "../../core/permissions/permission.guard";
 import { CurrentAgency } from "../../core/tenancy/tenant.guard";
-import { ClientDetailsService } from "./client-details.service";
-import { ClientInvitesService } from "./client-invites.service";
+import { ClientDetailsService } from "./details/client-details.service";
+import { ClientInvitesService } from "./invitations/client-invites.service";
 import { ClientsService } from "./clients.service";
 
 @Controller("clients")

@@ -1,6 +1,6 @@
 import type { Meeting, MeetingAction } from "@cpsdesk/contracts";
 import { useState, type ReactNode } from "react";
-import { MeetingDetailsDialog } from "./meeting-details-dialog";
+import { MeetingDetailsDialog } from "./details/meeting-details-dialog";
 import type { MeetingSide } from "./meetings-api";
 import { useMeetingActions } from "./use-meeting-actions";
 

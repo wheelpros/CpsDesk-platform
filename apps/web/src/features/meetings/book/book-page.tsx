@@ -2,7 +2,7 @@ import type { PublicBooking } from "@cpsdesk/contracts";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { AuthLayout } from "@/features/auth/auth-layout";
+import { AuthLayout } from "@/features/auth/layout/auth-layout";
 import { useLinkToken } from "@/features/auth/use-link-token";
 import { today } from "@/shared/calendar/calendar-grid";
 import { dateLocaleOf } from "@/shared/lib/dates";
@@ -13,7 +13,7 @@ import { meetingError } from "../meeting-errors";
 import { browserZone } from "@/shared/lib/time-zones";
 import { dayOf, whenOf } from "../meeting-time";
 import { publicBookingApi } from "../meetings-api";
-import { SlotPicker } from "../slot-picker";
+import { SlotPicker } from "../pickers/slot-picker";
 
 /** The page behind an emailed booking link: pick one of the host's open times, no account needed. */
 export function BookPage() {

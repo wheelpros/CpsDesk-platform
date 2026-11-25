@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
-import { agencyUrl, DEMO_PASSWORD } from "./support";
+import { expect, test, type Page } from "./support/fixtures";
+import { agencyUrl, DEMO_PASSWORD } from "./support/environment";
 
 async function signInAsClient(page: Page, subdomain: string, email: string, landing: string) {
   await page.goto(agencyUrl(subdomain, "/sign-in"));

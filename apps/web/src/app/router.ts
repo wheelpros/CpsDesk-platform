@@ -1,0 +1,73 @@
+import { createRouter } from "@tanstack/react-router";
+import { ClientsPage } from "@/features/clients/list/clients-page";
+import { SettingsRoute } from "./routes/settings-route";
+import { DashboardPage } from "@/features/dashboard/dashboard-page";
+import { FilesPage } from "@/features/files/files-page";
+import { AppointmentsPage } from "@/features/meetings/staff/appointments-page";
+import { ProfilePage } from "@/features/profile/profile-page";
+import { ProjectsPage } from "@/features/projects/list/projects-page";
+import { ComingSoonPage } from "./coming-soon-page";
+import { rootRoute } from "./routes/root-route";
+import { appRoute } from "./routes/app-route";
+import {
+  signInRoute,
+  signUpRoute,
+  forgotPasswordRoute,
+  resetPasswordRoute,
+  acceptInvitationRoute,
+  bookRoute,
+} from "./routes/public-routes";
+import { signUpRequestRoute, clientProfileRoute } from "./routes/client-routes";
+import {
+  newProjectRoute,
+  editProjectRoute,
+  projectRoute,
+  newPhaseRoute,
+  editPhaseRoute,
+  phaseRoute,
+} from "./routes/project-routes";
+import { formsRoute, newFormRoute, editFormRoute, answerFormRoute } from "./routes/form-routes";
+import { COMING_SOON, page } from "./routes/menu-routes";
+
+const routeTree = rootRoute.addChildren([
+  signInRoute,
+  signUpRoute,
+  forgotPasswordRoute,
+  resetPasswordRoute,
+  acceptInvitationRoute,
+  bookRoute,
+  appRoute.addChildren([
+    page("/", DashboardPage),
+    page("/clients", ClientsPage),
+    signUpRequestRoute,
+    clientProfileRoute,
+    page("/profile", ProfilePage),
+    page("/projects", ProjectsPage),
+    page("/appointments", AppointmentsPage),
+    page("/files", FilesPage),
+    page("/settings", SettingsRoute),
+    formsRoute,
+    newFormRoute,
+    editFormRoute,
+    answerFormRoute,
+    newProjectRoute,
+    editProjectRoute,
+    projectRoute,
+    newPhaseRoute,
+    editPhaseRoute,
+    phaseRoute,
+    ...COMING_SOON.map((path) => page(path, ComingSoonPage)),
+  ]),
+]);
+
+export const router = createRouter({
+  routeTree,
+  // Set for real by <RouterProvider context>, once the query client exists.
+  context: { queryClient: undefined! },
+});
+
+declare module "@tanstack/react-router" {
+  interface Register {
+    router: typeof router;
+  }
+}

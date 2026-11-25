@@ -1,5 +1,5 @@
 import { createDb } from "../client";
-import { seedDemo } from "../seed";
+import { seedDemo } from "../seed/seed";
 
 const url = process.env.DATABASE_OWNER_URL;
 if (!url) {

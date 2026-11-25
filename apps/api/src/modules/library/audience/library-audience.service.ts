@@ -3,12 +3,14 @@ import type { FileAudience, LibraryFile, ShareFiles } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
-import { LibraryFilesRepository, toLibraryFile } from "../files/library-files.repository";
+import { LibraryFilesRepository } from "../files/library-files.repository";
+import { toLibraryFile } from "../files/library-file-view";
 import { LibraryFilesService } from "../files/library-files.service";
 import { LibraryViewerService } from "../library-viewer";
 import { ShareNotifier } from "../notify/share-notifier";
 import { LibraryAudienceRepository } from "./library-audience.repository";
 import { LibraryPeopleService } from "./library-people.service";
+import { LibraryFileWritesRepository } from "../files/library-file-writes.repository";
 
 /** Changing who sees a file. Only its owner does, except that the Director may stop any client share. */
 @Injectable()
@@ -17,6 +19,7 @@ export class LibraryAudienceService {
     private readonly viewers: LibraryViewerService,
     private readonly library: LibraryFilesService,
     private readonly files: LibraryFilesRepository,
+    private readonly writes: LibraryFileWritesRepository,
     private readonly people: LibraryPeopleService,
     private readonly audience: LibraryAudienceRepository,
     private readonly notifier: ShareNotifier,
@@ -46,7 +49,7 @@ export class LibraryAudienceService {
     );
     await this.people.checkClients(agency.id, viewer, added);
 
-    await this.files.setTeam(agency.id, file, input.team, actor);
+    await this.writes.setTeam(agency.id, file, input.team, actor);
     const reach = new Set(
       (await this.audience.clientsInReach(agency.id, viewer)).map((client) => client.id),
     );

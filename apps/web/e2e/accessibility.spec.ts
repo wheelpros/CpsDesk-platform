@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
-import { agencyUrl, sessionFile } from "./support";
+import { expect, test, type Page } from "./support/fixtures";
+import { agencyUrl, sessionFile } from "./support/environment";
 
 const SIGNED_IN = [
   { subdomain: "beta", path: "/", heading: "لوحة التحكم" },

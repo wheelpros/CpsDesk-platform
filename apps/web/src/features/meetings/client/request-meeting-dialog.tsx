@@ -18,13 +18,13 @@ import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
-import { DurationSelect, type Duration } from "../duration-select";
+import { DurationSelect, type Duration } from "../pickers/duration-select";
 import { meetingError } from "../meeting-errors";
 import { browserZone } from "@/shared/lib/time-zones";
 import { addDays, dayOf } from "../meeting-time";
 import { clientMeetingsApi } from "../meetings-api";
 import { MEETINGS, openTimesQuery } from "../meetings-queries";
-import { SlotPicker } from "../slot-picker";
+import { SlotPicker } from "../pickers/slot-picker";
 
 interface Draft {
   topic: string;

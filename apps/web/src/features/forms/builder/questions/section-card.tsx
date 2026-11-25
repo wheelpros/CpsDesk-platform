@@ -6,10 +6,11 @@ import { Button } from "@/shared/ui/button";
 import { toast } from "@/shared/ui/sonner";
 import { LineInput } from "../../line-field";
 import { useBuilderContext } from "../builder-context";
-import { CheckedField } from "../checked-field";
-import { fieldKey } from "../checks";
-import { moveSection, removeSection, renameSection, type DraftSection } from "../draft";
-import { MissingBadge } from "../step-tabs";
+import { CheckedField } from "../checks/checked-field";
+import { fieldKey } from "../checks/checks";
+import type { DraftSection } from "../draft/draft";
+import { moveSection, removeSection, renameSection } from "../draft/draft-edits";
+import { MissingBadge } from "../steps/step-tabs";
 import { DeleteSectionDialog } from "./delete-section-dialog";
 import { QuestionList } from "./question-list";
 

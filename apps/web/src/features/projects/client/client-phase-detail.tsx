@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useFormatDate } from "@/shared/lib/dates";
 import { Card } from "@/shared/ui/card";
 import { FileList } from "@/shared/ui/file-list";
-import { Lightbox, PictureButton } from "../lightbox";
+import { Lightbox, PictureButton } from "../media/lightbox";
 import { DoneBadge } from "../project-labels";
 
 /**

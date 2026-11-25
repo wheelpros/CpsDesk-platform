@@ -17,11 +17,10 @@ import type { SpooledUpload } from "../../../core/storage/spool-upload";
 import { StorageService } from "../../../core/storage/storage.service";
 import { LibraryPeopleService } from "../audience/library-people.service";
 import { LibraryViewerService, type StaffLibraryViewer } from "../library-viewer";
-import {
-  LibraryFilesRepository,
-  toLibraryFile,
-  type LibraryFileRecord,
-} from "./library-files.repository";
+import { LibraryFilesRepository } from "./library-files.repository";
+import { toLibraryFile } from "./library-file-view";
+import type { LibraryFileRecord } from "./file-audience.repository";
+import { LibraryFileWritesRepository } from "./library-file-writes.repository";
 
 const extensionOf = (name: string) => /\.[^.]+$/.exec(name)?.[0].toLowerCase() ?? "";
 
@@ -31,6 +30,7 @@ export class LibraryFilesService {
   constructor(
     private readonly viewers: LibraryViewerService,
     private readonly files: LibraryFilesRepository,
+    private readonly writes: LibraryFileWritesRepository,
     private readonly people: LibraryPeopleService,
     private readonly storage: StorageService,
   ) {}
@@ -68,7 +68,7 @@ export class LibraryFilesService {
         ? await this.storage.put(agencyId, folder, picture, "image/webp")
         : null;
       if (preview) keys.push(preview.key);
-      const id = await this.files.add(
+      const id = await this.writes.add(
         agencyId,
         {
           ownerUserId: viewer.id,
@@ -111,14 +111,14 @@ export class LibraryFilesService {
       ...(name !== undefined && { name }),
       ...(input.folderId !== undefined && { folderId: input.folderId }),
     };
-    await this.files.update(agencyId, file, change, actor);
+    await this.writes.update(agencyId, file, change, actor);
     return toLibraryFile(await this.own(agencyId, viewer, id), viewer);
   }
 
   async remove(agencyId: string, user: UserRow, id: string, actor: Actor): Promise<void> {
     const viewer = await this.viewers.librarian(agencyId, user);
     const { file } = await this.own(agencyId, viewer, id);
-    await this.storage.removeQuietly(await this.files.remove(agencyId, file, actor));
+    await this.storage.removeQuietly(await this.writes.remove(agencyId, file, actor));
   }
 
   /** The viewer's own file. Anyone else's, shared or not, is the same 404. */

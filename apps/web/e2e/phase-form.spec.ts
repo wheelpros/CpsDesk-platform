@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
-import { agencyUrl, sessionFile } from "./support";
+import { expect, test, type Page } from "./support/fixtures";
+import { agencyUrl, sessionFile } from "./support/environment";
 
 /** A one-pixel PNG. */
 const PIXEL_PNG =

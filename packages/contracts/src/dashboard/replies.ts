@@ -1,6 +1,6 @@
 /* What the dashboard shows: the staff member's own work, the team's, and a client's calendar. */
 import { z } from "zod";
-import { assignmentStatusSchema } from "../projects/replies";
+import { assignmentStatusSchema } from "../phases/replies";
 
 const statusCountsSchema = z.object({
   todo: z.number().int().nonnegative(),

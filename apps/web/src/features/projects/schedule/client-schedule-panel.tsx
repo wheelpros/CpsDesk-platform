@@ -7,7 +7,7 @@ import { cn } from "@/shared/lib/cn";
 import { useFormatDate } from "@/shared/lib/dates";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { monthOfDate, today } from "@/shared/calendar/calendar-grid";
-import { MonthCalendar } from "@/shared/calendar/month-calendar";
+import { MonthCalendar } from "@/shared/calendar/month/month-calendar";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { DoneBadge, VisibilityTag } from "../project-labels";

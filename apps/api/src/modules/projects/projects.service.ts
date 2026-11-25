@@ -26,12 +26,8 @@ import { fileUrlOf } from "./file-url";
 import { ProjectPeopleRepository } from "./project-people.repository";
 import { canAddPhase, canDeleteProject, canEditProject } from "./project-rules";
 import { ProjectViewerService, type ProjectViewer, type StaffViewer } from "./project-viewer";
-import {
-  ProjectsRepository,
-  type ProjectRecord,
-  type ProjectRow,
-  type ProjectValues,
-} from "./projects.repository";
+import { ProjectsRepository, type ProjectRecord, type ProjectRow } from "./projects.repository";
+import { ProjectWritesRepository, type ProjectValues } from "./project-writes.repository";
 
 export const STALE_PROJECT = "Someone else changed this project. Reload to see their changes.";
 
@@ -41,6 +37,7 @@ export class ProjectsService {
   constructor(
     private readonly viewers: ProjectViewerService,
     private readonly projects: ProjectsRepository,
+    private readonly writes: ProjectWritesRepository,
     private readonly people: ProjectPeopleRepository,
     private readonly permissions: PermissionService,
     private readonly storage: StorageService,
@@ -98,7 +95,7 @@ export class ProjectsService {
     }
     const memberIds = unique(input.memberIds);
     await this.checkChoices(agencyId, viewer, input, memberIds, null);
-    const id = await this.projects.create(
+    const id = await this.writes.create(
       agencyId,
       valuesOf(input),
       memberIds,
@@ -127,7 +124,7 @@ export class ProjectsService {
     }
     const memberIds = unique(input.memberIds);
     await this.checkChoices(agencyId, viewer, input, memberIds, record);
-    const outcome = await this.projects.update(
+    const outcome = await this.writes.update(
       agencyId,
       id,
       input.version,
@@ -151,7 +148,7 @@ export class ProjectsService {
     if (!canDeleteProject(viewer, record.project)) {
       throw new ForbiddenException("You can't delete this project");
     }
-    const keys = await this.projects.delete(agencyId, id, actor);
+    const keys = await this.writes.delete(agencyId, id, actor);
     if (!keys) throw notFound();
     await this.storage.removeQuietly(keys);
   }

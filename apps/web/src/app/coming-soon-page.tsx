@@ -1,7 +1,7 @@
 import { useLocation } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
-import { pageAt } from "./navigation";
+import { pageAt } from "./shell/navigation";
 
 /**
  * Every menu page has a route from the start; the ones not rebuilt yet show
