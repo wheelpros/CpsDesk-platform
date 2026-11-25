@@ -1,5 +1,5 @@
 import { PAGE_SIZE, type MyWorkItem } from "@cpsdesk/contracts";
-import { Fragment, useState } from "react";
+import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { OwnStatusSelect } from "@/features/projects/own-status";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
@@ -9,15 +9,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { DASHBOARD } from "../dashboard-queries";
 import { StatusChips } from "../tasks/status-chips";
 import { DueCell, EmptyTasks, GroupLabel, PhaseCell } from "../tasks/task-cells";
-import {
-  byFilter,
-  filterCounts,
-  groupByStatus,
-  pageOf,
-  type FilterCounts,
-  type StatusGroup,
-  type StatusFilter,
-} from "../tasks/task-list";
+import type { FilterCounts, StatusGroup } from "../tasks/task-list";
+import { useTaskList } from "../tasks/use-task-list";
 
 const statusOf = (item: MyWorkItem) => item.myStatus;
 
@@ -25,16 +18,7 @@ const statusOf = (item: MyWorkItem) => item.myStatus;
 export function MyTasksPanel({ items }: { items: readonly MyWorkItem[] }) {
   const { t } = useTranslation();
   const isPhone = useIsPhone();
-  const [filter, setFilter] = useState<StatusFilter>("all");
-  const [page, setPage] = useState(1);
-  const counts = filterCounts(items, statusOf);
-  const shown = byFilter(items, filter, statusOf);
-  const current = pageOf(shown, page);
-  const groups = groupByStatus(current.rows, statusOf);
-  const choose = (next: StatusFilter) => {
-    setFilter(next);
-    setPage(1);
-  };
+  const { filter, choose, counts, shown, groups, page, setPage } = useTaskList(items, statusOf);
 
   return (
     <Card aria-labelledby="my-tasks-title">
@@ -52,7 +36,7 @@ export function MyTasksPanel({ items }: { items: readonly MyWorkItem[] }) {
         <TableGroups groups={groups} counts={counts} />
       )}
       <ListPager
-        page={current.page}
+        page={page}
         pageSize={PAGE_SIZE}
         total={shown.length}
         onPage={setPage}

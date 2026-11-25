@@ -5,14 +5,15 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useFormatDate } from "@/shared/lib/dates";
 import { Button } from "@/shared/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
+import { Card } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { monthOfDate } from "@/shared/calendar/calendar-grid";
-import { MonthCalendar } from "@/shared/calendar/month-calendar";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { DoneBadge } from "../project-labels";
+import { PhaseCalendarCard } from "../phase-calendar-card";
+import { PhaseListHeader } from "../phase-list-header";
 import { clientPhasePageQuery, phaseQuery } from "../projects-queries";
 import { ClientPhaseDetail } from "./client-phase-detail";
 
@@ -22,7 +23,6 @@ import { ClientPhaseDetail } from "./client-phase-detail";
  */
 export function ClientUpdates({ project }: { project: ClientProject }) {
   const { t } = useTranslation();
-  const formatDate = useFormatDate();
   const [month, setMonth] = useState(() => monthOfDate(project.startDate));
   const [day, setDay] = useState<string | null>(null);
   const [page, setPage] = useState(1);
@@ -32,46 +32,29 @@ export function ClientUpdates({ project }: { project: ClientProject }) {
 
   return (
     <>
-      <Card aria-labelledby="client-calendar" className="mb-5.5">
-        <CardHeader>
-          <div>
-            <CardTitle id="client-calendar">{t("projects.calendar.title")}</CardTitle>
-            <CardDescription>{t("projects.clientView.calendarHint")}</CardDescription>
-          </div>
-        </CardHeader>
-        <div className="px-3 py-4 tablet:px-6">
-          <MonthCalendar
-            label={t("projects.calendar.title")}
-            month={month}
-            onMonth={setMonth}
-            entries={(phases.data?.calendar ?? []).map((phase) => ({
-              id: phase.id,
-              title: phase.title,
-              date: phase.date,
-              done: phase.isComplete,
-            }))}
-            range={{ start: project.startDate, end: project.endDate }}
-            selected={day}
-            onSelect={setDay}
-          />
-        </div>
-      </Card>
+      <PhaseCalendarCard
+        id="client-calendar"
+        hint={t("projects.clientView.calendarHint")}
+        project={project}
+        month={month}
+        onMonth={setMonth}
+        entries={(phases.data?.calendar ?? []).map((phase) => ({
+          id: phase.id,
+          title: phase.title,
+          date: phase.date,
+          done: phase.isComplete,
+        }))}
+        day={day}
+        onDay={setDay}
+      />
       <Card aria-labelledby="client-updates">
-        <CardHeader>
-          <div>
-            <CardTitle id="client-updates">{t("projects.clientView.updates")}</CardTitle>
-            <CardDescription>
-              {day
-                ? t("projects.phases.onDay", { date: formatDate(day) })
-                : t("projects.clientView.updatesHint")}
-            </CardDescription>
-          </div>
-          {day && (
-            <Button variant="secondary" size="sm" onClick={() => setDay(null)}>
-              {t("projects.phases.showAll")}
-            </Button>
-          )}
-        </CardHeader>
+        <PhaseListHeader
+          id="client-updates"
+          title={t("projects.clientView.updates")}
+          hint={t("projects.clientView.updatesHint")}
+          day={day}
+          onShowAll={() => setDay(null)}
+        />
         <div aria-busy={phases.isFetching} aria-live="polite">
           {phases.isPending && <LoadingRows />}
           {phases.isError && !phases.data && <LoadFailure error={phases.error} />}
