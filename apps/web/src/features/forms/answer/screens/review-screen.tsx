@@ -2,12 +2,12 @@ import { Send } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
 import { Button } from "@/shared/ui/button";
-import { PAPER } from "../builder/paper";
-import { AnswerLine } from "./answer-line";
-import { LivePaper } from "./live-paper";
-import { missingIn } from "./progress";
-import { useSectionState } from "./section-map";
-import type { AnswerFlow } from "./use-answer-flow";
+import { PAPER } from "@/features/forms/builder/paper";
+import { AnswerLine } from "../answer-line";
+import { LivePaper } from "../live-paper";
+import { missingIn } from "../journey/progress";
+import { useSectionState } from "../journey/section-map";
+import type { AnswerFlow } from "../use-answer-flow";
 
 /** More than this and the rest are only counted. */
 const LISTED_MISSING = 5;

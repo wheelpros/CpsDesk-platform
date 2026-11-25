@@ -1,9 +1,9 @@
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { useBuilderContext } from "../builder-context";
-import { CheckNote } from "../check-note";
-import { fieldId, fieldKey } from "../checks";
-import { questionsOf, type DraftSection } from "../draft";
+import { CheckNote } from "../checks/check-note";
+import { fieldId, fieldKey } from "../checks/checks";
+import { questionsOf, type DraftSection } from "../draft/draft";
 import { InsertGap } from "./insert-gap";
 import { KindPicker } from "./kind-picker";
 import { QuestionEditor } from "./question-editor";

@@ -5,13 +5,13 @@ import { isolate } from "@/shared/lib/bidi";
 import { cn } from "@/shared/lib/cn";
 import { formatList } from "@/shared/lib/lists";
 import { Button } from "@/shared/ui/button";
-import { PAPER } from "../builder/paper";
-import { FactTiles } from "../fact-tiles";
-import { QUESTION_ICON, minutesFor } from "../question-types";
-import { isFilled } from "./answers";
-import { answeredCount } from "./progress";
-import { SectionLine } from "./section-map";
-import type { AnswerFlow } from "./use-answer-flow";
+import { PAPER } from "@/features/forms/builder/paper";
+import { FactTiles } from "@/features/forms/fact-tiles";
+import { QUESTION_ICON, minutesFor } from "@/features/forms/question-types";
+import { isFilled } from "../answers";
+import { answeredCount } from "../journey/progress";
+import { SectionLine } from "../journey/section-map";
+import type { AnswerFlow } from "../use-answer-flow";
 
 /** Long enough to show what is asked without becoming the form itself. */
 const LISTED_QUESTIONS = 8;

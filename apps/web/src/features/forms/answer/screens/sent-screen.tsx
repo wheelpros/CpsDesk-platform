@@ -8,9 +8,9 @@ import { isolate } from "@/shared/lib/bidi";
 import { cn } from "@/shared/lib/cn";
 import { useFormatDate } from "@/shared/lib/dates";
 import { Button } from "@/shared/ui/button";
-import { PAPER } from "../builder/paper";
-import { myFormsPageQuery } from "../forms-queries";
-import { QuestionSheet } from "../reader/question-sheet";
+import { PAPER } from "@/features/forms/builder/paper";
+import { myFormsPageQuery } from "@/features/forms/forms-queries";
+import { QuestionSheet } from "@/features/forms/reader/question-sheet";
 
 interface SentScreenProps {
   form: MyForm;

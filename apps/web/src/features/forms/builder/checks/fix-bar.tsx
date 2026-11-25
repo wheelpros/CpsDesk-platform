@@ -2,10 +2,10 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
-import { useBuilderContext } from "./builder-context";
+import { useBuilderContext } from "../builder-context";
 import { useCheckText } from "./check-note";
 import type { Check } from "./checks";
-import { questionsOf } from "./draft";
+import { questionsOf } from "../draft/draft";
 import { FieldTick } from "./field-tick";
 
 const ALL_FIXED_MS = 1800;

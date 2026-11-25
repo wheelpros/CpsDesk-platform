@@ -7,11 +7,11 @@ import { useId, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
 import { Combobox } from "@/shared/ui/combobox";
-import { LineInput, LineTextarea } from "../line-field";
-import { useBuilderContext } from "./builder-context";
-import { CheckedField } from "./checked-field";
-import { fieldId, fieldKey } from "./checks";
-import { PAPER } from "./paper";
+import { LineInput, LineTextarea } from "@/features/forms/line-field";
+import { useBuilderContext } from "../builder-context";
+import { CheckedField } from "../checks/checked-field";
+import { fieldId, fieldKey } from "../checks/checks";
+import { PAPER } from "../paper";
 
 interface DetailsStepProps {
   clients: FormClients["items"];

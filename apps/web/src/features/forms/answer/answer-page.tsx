@@ -11,14 +11,14 @@ import { Skeleton } from "@/shared/ui/skeleton";
 import { BRAND_TINT, tintStyle } from "../form-tint";
 import { myFormQuery } from "../forms-queries";
 import { LeaveDialog } from "../leave-dialog";
-import { QuestionScreen } from "./question-screen";
-import { ReviewScreen } from "./review-screen";
-import { SectionScreen } from "./section-screen";
-import { SentScreen } from "./sent-screen";
+import { QuestionScreen } from "./screens/question-screen";
+import { ReviewScreen } from "./screens/review-screen";
+import { SectionScreen } from "./screens/section-screen";
+import { SentScreen } from "./screens/sent-screen";
 import { useAnswerFlow } from "./use-answer-flow";
 import { useDraftSaver } from "./use-draft-saver";
 import { useSubmit } from "./use-submit";
-import { WelcomeScreen } from "./welcome-screen";
+import { WelcomeScreen } from "./screens/welcome-screen";
 
 /** A client answering a form, or reading what their company answered. */
 export function AnswerFormPage() {

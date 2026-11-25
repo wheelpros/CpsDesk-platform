@@ -11,8 +11,8 @@ import {
   stopsOf,
   type Stop,
 } from "./progress";
-import type { AnswerFlow } from "./use-answer-flow";
-import type { SaveState } from "./use-draft-saver";
+import type { AnswerFlow } from "../use-answer-flow";
+import type { SaveState } from "../use-draft-saver";
 
 interface JourneyPathProps {
   flow: AnswerFlow;

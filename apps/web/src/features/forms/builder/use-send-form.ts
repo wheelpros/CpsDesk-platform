@@ -6,7 +6,7 @@ import { errorMessage } from "@/shared/lib/error-message";
 import { toast } from "@/shared/ui/sonner";
 import { formsApi } from "../forms-api";
 import { refreshForms } from "../forms-queries";
-import { toInput, type FormDraft } from "./draft";
+import { toInput, type FormDraft } from "./draft/draft";
 
 interface SendFormOptions {
   draft: FormDraft;

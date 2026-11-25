@@ -11,7 +11,7 @@ import {
   type Answer,
   type Answers,
 } from "./answers";
-import { missingIn } from "./progress";
+import { missingIn } from "./journey/progress";
 
 export type Stage = "welcome" | "ask" | "review";
 

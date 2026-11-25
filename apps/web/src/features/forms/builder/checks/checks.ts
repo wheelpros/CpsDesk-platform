@@ -1,4 +1,4 @@
-import { isSectioned, questionsOf, type DraftQuestion, type FormDraft } from "./draft";
+import { isSectioned, questionsOf, type DraftQuestion, type FormDraft } from "../draft/draft";
 
 export type BuilderStep = 1 | 2 | 3;
 

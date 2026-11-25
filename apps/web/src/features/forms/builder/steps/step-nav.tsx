@@ -1,8 +1,8 @@
 import { Send } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
-import { useBuilderContext } from "./builder-context";
-import type { BuilderStep } from "./checks";
+import { useBuilderContext } from "../builder-context";
+import type { BuilderStep } from "../checks/checks";
 
 interface StepNavProps {
   sendLabel: string;

@@ -4,15 +4,15 @@ import { useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
 import { Button } from "@/shared/ui/button";
-import { PAPER } from "../builder/paper";
-import { minutesFor } from "../question-types";
-import { SheetDialog } from "../reader/sheet-dialog";
-import { AnswerControl } from "./controls/answer-control";
-import { AnswerNote } from "./controls/answer-note";
-import { JourneyPath } from "./journey-path";
-import { SectionMap } from "./section-map";
-import { answerId, SECTION_HEADING_ID, type AnswerFlow } from "./use-answer-flow";
-import type { SaveState } from "./use-draft-saver";
+import { PAPER } from "@/features/forms/builder/paper";
+import { minutesFor } from "@/features/forms/question-types";
+import { SheetDialog } from "@/features/forms/reader/sheet-dialog";
+import { AnswerControl } from "../controls/answer-control";
+import { AnswerNote } from "../controls/answer-note";
+import { JourneyPath } from "../journey/journey-path";
+import { SectionMap } from "../journey/section-map";
+import { answerId, SECTION_HEADING_ID, type AnswerFlow } from "../use-answer-flow";
+import type { SaveState } from "../use-draft-saver";
 
 interface SectionScreenProps {
   flow: AnswerFlow;

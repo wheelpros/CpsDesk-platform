@@ -8,17 +8,17 @@ import { BRAND_TINT, clientTint } from "../form-tint";
 import { LeaveDialog } from "../leave-dialog";
 import { ReviewNote } from "../reader/form-reader";
 import { BuilderContext } from "./builder-context";
-import { DetailsStep } from "./details-step";
-import type { FormDraft } from "./draft";
-import { loadDraft, type DraftSlot } from "./draft-storage";
-import { FixBar } from "./fix-bar";
+import { DetailsStep } from "./steps/details-step";
+import type { FormDraft } from "./draft/draft";
+import { loadDraft, type DraftSlot } from "./draft/draft-storage";
+import { FixBar } from "./checks/fix-bar";
 import { PreviewStep } from "./preview/preview-step";
 import { QuestionsStep } from "./questions/questions-step";
-import { ReadinessRing } from "./readiness-ring";
-import { StepNav } from "./step-nav";
-import { StepTabs } from "./step-tabs";
+import { ReadinessRing } from "./checks/readiness-ring";
+import { StepNav } from "./steps/step-nav";
+import { StepTabs } from "./steps/step-tabs";
 import { useBuilder } from "./use-builder";
-import { useKeepDraft } from "./use-keep-draft";
+import { useKeepDraft } from "./draft/use-keep-draft";
 import { useSendForm } from "./use-send-form";
 
 interface FormBuilderProps {

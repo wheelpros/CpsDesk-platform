@@ -1,8 +1,8 @@
 import { Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
-import { useBuilderContext } from "./builder-context";
-import type { BuilderStep } from "./checks";
+import { useBuilderContext } from "../builder-context";
+import type { BuilderStep } from "../checks/checks";
 
 const STEPS = ["details", "questions", "preview"] as const;
 

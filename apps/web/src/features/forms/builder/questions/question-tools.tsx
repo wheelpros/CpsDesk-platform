@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { toast } from "@/shared/ui/sonner";
 import { useBuilderContext } from "../builder-context";
-import { moveQuestion, removeQuestion, type DraftQuestion } from "../draft";
+import { moveQuestion, removeQuestion, type DraftQuestion } from "../draft/draft";
 
 interface QuestionToolsProps {
   question: DraftQuestion;

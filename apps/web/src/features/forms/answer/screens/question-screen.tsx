@@ -2,16 +2,16 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
 import { Button } from "@/shared/ui/button";
-import { PAPER } from "../builder/paper";
-import { SheetDialog } from "../reader/sheet-dialog";
-import { AnswerControl } from "./controls/answer-control";
-import { AnswerNote } from "./controls/answer-note";
-import { isFilled } from "./answers";
-import { JourneyPath } from "./journey-path";
-import { LivePaper } from "./live-paper";
-import { useLetterKeys } from "./use-letter-keys";
-import { answerId, type AnswerFlow } from "./use-answer-flow";
-import type { SaveState } from "./use-draft-saver";
+import { PAPER } from "@/features/forms/builder/paper";
+import { SheetDialog } from "@/features/forms/reader/sheet-dialog";
+import { AnswerControl } from "../controls/answer-control";
+import { AnswerNote } from "../controls/answer-note";
+import { isFilled } from "../answers";
+import { JourneyPath } from "../journey/journey-path";
+import { LivePaper } from "../live-paper";
+import { useLetterKeys } from "../use-letter-keys";
+import { answerId, type AnswerFlow } from "../use-answer-flow";
+import type { SaveState } from "../use-draft-saver";
 
 interface QuestionScreenProps {
   flow: AnswerFlow;

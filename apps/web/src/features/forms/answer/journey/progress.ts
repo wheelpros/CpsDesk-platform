@@ -1,5 +1,5 @@
 import type { MyForm } from "@cpsdesk/contracts";
-import { isFilled, isMissing, isSectioned, questionsOf, type Answers } from "./answers";
+import { isFilled, isMissing, isSectioned, questionsOf, type Answers } from "../answers";
 
 /** One stop on the way: a section of a long form, or a question of a short one. */
 export interface Stop {

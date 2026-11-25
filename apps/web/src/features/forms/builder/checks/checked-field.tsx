@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/shared/lib/cn";
-import { useBuilderContext } from "./builder-context";
+import { useBuilderContext } from "../builder-context";
 import { CheckNote } from "./check-note";
 import { fieldId } from "./checks";
 import { FieldTick } from "./field-tick";

@@ -6,7 +6,7 @@ import { FactTiles } from "../../fact-tiles";
 import { QuestionKind } from "../../question-kind";
 import { minutesFor } from "../../question-types";
 import { useBuilderContext } from "../builder-context";
-import { questionsOf, type DraftSection } from "../draft";
+import { questionsOf, type DraftSection } from "../draft/draft";
 import { PAPER } from "../paper";
 import { QuestionNumber } from "../questions/question-number";
 import { QuestionTitle } from "../questions/question-line";

@@ -4,7 +4,7 @@ import { useSignedInUser } from "@/features/auth/use-session";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { formClientsQuery, formQuery } from "../forms-queries";
-import { blankDraft, copyOf, draftOf } from "./draft";
+import { blankDraft, copyOf, draftOf } from "./draft/draft";
 import { FormBuilder } from "./form-builder";
 
 /** A new form, or the copy of one being sent again. */

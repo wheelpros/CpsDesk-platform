@@ -2,8 +2,8 @@ import type { FormSection } from "@cpsdesk/contracts";
 import { Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
-import { isFilled, isMissing, type Answers } from "./answers";
-import type { AnswerFlow } from "./use-answer-flow";
+import { isFilled, isMissing, type Answers } from "../answers";
+import type { AnswerFlow } from "../use-answer-flow";
 
 interface SectionLineProps {
   section: FormSection;
