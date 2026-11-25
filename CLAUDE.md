@@ -12,7 +12,7 @@ Multi-agency rebuild of the CpsDesk client portal. See README.md for setup and l
 ## Code conventions
 
 - API modules: `controller` parses and calls the service; `service` holds business rules; `repository` touches the database. Browser and (later) AI routes call the same service.
-- Request and reply shapes come from `@cpsdesk/contracts`. Validate bodies with `new ZodBody(schema)`.
+- Request and reply shapes come from `@cpsdesk/contracts`. Validate bodies with `new ZodPipe(schema)`.
 - Errors leave the API as `{ error: { code, message } }` (`ApiErrorFilter`); 5xx never includes details.
 - Query helpers (`eq`, `sql`, ...) are imported from `@cpsdesk/db`, not `drizzle-orm`, so there is one copy.
 - Web: semantic colour tokens only (`bg-surface`, `text-ink-muted`, `bg-brand`), defined in `apps/web/src/styles.css`. Logical properties (`ms-`, `pe-`, `start-`), never `left`/`right`. Never put `dir="ltr"` or `dir="auto"` on a block or table cell: the cell keeps the page direction with `text-start`, and the value goes in an inline isolate, `<bdi>` for names, companies and free text, `<span dir="ltr">` for emails, URLs, phone numbers and IDs. In plain strings (toasts, dialog text) wrap interpolated values with `isolate()` from `shared/lib/bidi`. Inputs: free-text fields take `dir="auto"` (while empty they follow the page, via `styles.css`); always-Latin fields (email, password, phone, URL, typed confirm words) take `dir="ltr"` and line up with the reading side in Arabic. Icons and toggles stay on logical sides.
