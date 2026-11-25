@@ -1,7 +1,5 @@
 import { TZDate } from "@date-fns/tz";
-
-/** The zone this browser is in, which every meeting is shown in. */
-export const browserZone = (): string => Intl.DateTimeFormat().resolvedOptions().timeZone;
+import { browserZone } from "@/shared/lib/time-zones";
 
 const parts = (iso: string, zone: string) =>
   new Intl.DateTimeFormat("en-CA", {

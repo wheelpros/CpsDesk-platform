@@ -1,6 +1,7 @@
 import { WEEKDAYS, type Availability } from "@cpsdesk/contracts";
 import { DAY_MINUTES, minuteOf, type MinuteSpan } from "@/shared/calendar/time-grid-layout";
-import { addDays, browserZone, clockOf, dayOf, instantOf } from "./meeting-time";
+import { browserZone } from "@/shared/lib/time-zones";
+import { addDays, clockOf, dayOf, instantOf } from "./meeting-time";
 
 /** Monday first, as WEEKDAYS is; getUTCDay() starts on Sunday. */
 const weekdayOf = (day: string) => WEEKDAYS[(new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7]!;

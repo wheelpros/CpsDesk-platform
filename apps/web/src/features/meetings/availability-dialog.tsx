@@ -11,6 +11,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { today } from "@/shared/calendar/calendar-grid";
 import { LoadFailure } from "@/shared/ui/load-failure";
+import { allZones } from "@/shared/lib/time-zones";
 import { Button } from "@/shared/ui/button";
 import { Combobox } from "@/shared/ui/combobox";
 import { DatePicker } from "@/shared/ui/date-picker";
@@ -37,14 +38,6 @@ type Draft = SaveAvailability;
 const BUFFERS = [0, 5, 10, 15, 30, 45, 60];
 const NOTICE_HOURS = [0, 1, 2, 4, 12, 24, 48, 72, 168];
 const HORIZON_DAYS = [7, 14, 30, 60, 90];
-
-const zones = (): string[] => {
-  try {
-    return Intl.supportedValuesOf("timeZone");
-  } catch {
-    return ["UTC"];
-  }
-};
 
 const draftOf = ({ saved: _saved, ...hours }: Availability): Draft => hours;
 
@@ -86,7 +79,7 @@ function AvailabilityForm({ saved, onDone }: { saved: Availability; onDone: () =
   const [draft, setDraft] = useState<Draft>(() => draftOf(saved));
   const [invalid, setInvalid] = useState(false);
   useEffect(() => setDraft(draftOf(saved)), [saved]);
-  const allZones = useMemo(zones, []);
+  const zones = useMemo(allZones, []);
 
   const save = useMutation({
     mutationFn: staffMeetingsApi.saveAvailability,
@@ -149,7 +142,7 @@ function AvailabilityForm({ saved, onDone }: { saved: Availability; onDone: () =
               label={t("meetings.availabilityForm.zone")}
               searchPlaceholder={t("meetings.availabilityForm.searchZones")}
               emptyText={t("meetings.availabilityForm.noZones")}
-              options={allZones.map((zone) => ({ value: zone, label: zone }))}
+              options={zones.map((zone) => ({ value: zone, label: zone }))}
               onSelect={(option) => set("timeZone", option.value)}
             />
           )}

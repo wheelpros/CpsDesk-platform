@@ -5,7 +5,7 @@ import type { ProjectFormOptions, StaffProject } from "@cpsdesk/contracts";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useAgencyToday } from "@/app/agency-context";
+import { today } from "@/shared/calendar/calendar-grid";
 import { ApiRequestError } from "@/shared/lib/api";
 import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
@@ -31,7 +31,6 @@ export function ProjectForm({ options, project }: ProjectFormProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const today = useAgencyToday();
   // One key per open form: a retry after a lost answer finds the first project.
   const [idempotencyKey] = useState(() => crypto.randomUUID());
   const [image, setImage] = useState<ImageChange>(null);
@@ -39,7 +38,7 @@ export function ProjectForm({ options, project }: ProjectFormProps) {
     resolver: zodResolver(projectForm),
     mode: "onBlur",
     reValidateMode: "onBlur",
-    defaultValues: project ? valuesOf(project) : emptyProject(today),
+    defaultValues: project ? valuesOf(project) : emptyProject(today()),
   });
 
   const save = useMutation({

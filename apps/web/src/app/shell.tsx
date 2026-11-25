@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from "@tanstack/react-router";
 import { useSignedInUser } from "@/features/auth/use-session";
+import { useDetectTimeZone } from "@/features/settings/use-detect-time-zone";
 import { SidebarProvider } from "@/shared/ui/sidebar";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 import { AppSidebar } from "./app-sidebar";
@@ -16,6 +17,7 @@ export function Shell() {
   const { pathname } = useLocation();
   const counts = useShellCounts();
   useSessionRefresh();
+  useDetectTimeZone();
   // Permissions change while a page is open (the session refreshes): leave a page that closed.
   if (!canOpen(user, pathname, counts)) return <Navigate to={firstPage(user, counts)} replace />;
   return (

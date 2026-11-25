@@ -9,6 +9,7 @@ import { Input } from "@/shared/ui/input";
 import { Switch } from "@/shared/ui/switch";
 import { VisibilityBadge } from "../project-labels";
 import { FormCard } from "./form-card";
+import { GoesLiveHint } from "./goes-live-hint";
 import type { PhaseFormValues } from "./phase-form-schema";
 
 interface SchedulingCardProps {
@@ -73,6 +74,7 @@ export function SchedulingCard({ form, visibility }: SchedulingCardProps) {
         aria-live="polite"
       >
         {t(`projects.phaseForm.visibilityHint.${visibility}`)}
+        {visibility === "scheduled" && date && <GoesLiveHint day={date} />}
       </p>
       <Controller
         control={form.control}

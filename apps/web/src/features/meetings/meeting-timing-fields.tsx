@@ -6,7 +6,8 @@ import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { DurationSelect } from "./duration-select";
 import type { MeetingFormValues } from "./meeting-form-schema";
-import { browserZone } from "./meeting-time";
+import { browserZone } from "@/shared/lib/time-zones";
+
 import { useFormError } from "./use-form-error";
 
 /** The day, time and length, in the zone this browser is in. */

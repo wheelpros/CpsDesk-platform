@@ -10,7 +10,8 @@ import { Button } from "@/shared/ui/button";
 import { Label } from "@/shared/ui/label";
 import { Textarea } from "@/shared/ui/textarea";
 import { meetingError } from "../meeting-errors";
-import { browserZone, dayOf, whenOf } from "../meeting-time";
+import { browserZone } from "@/shared/lib/time-zones";
+import { dayOf, whenOf } from "../meeting-time";
 import { publicBookingApi } from "../meetings-api";
 import { SlotPicker } from "../slot-picker";
 
