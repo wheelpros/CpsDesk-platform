@@ -3,19 +3,19 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
 
-export type FileView = "grid" | "list";
-
-const STORAGE_KEY = "cpsdesk.files-view";
+export type CollectionView = "grid" | "list";
 
 /** Grid or list, remembered in this browser. */
-export function useFileView(): [FileView, (view: FileView) => void] {
-  const [view, setView] = useState<FileView>(() =>
-    localStorage.getItem(STORAGE_KEY) === "list" ? "list" : "grid",
+export function useCollectionView(
+  storageKey: string,
+): [CollectionView, (view: CollectionView) => void] {
+  const [view, setView] = useState<CollectionView>(() =>
+    localStorage.getItem(storageKey) === "list" ? "list" : "grid",
   );
   return [
     view,
     (next) => {
-      localStorage.setItem(STORAGE_KEY, next);
+      localStorage.setItem(storageKey, next);
       setView(next);
     },
   ];
@@ -27,8 +27,8 @@ const VIEWS = [
 ] as const;
 
 interface ViewSwitchProps {
-  value: FileView;
-  onChange: (view: FileView) => void;
+  value: CollectionView;
+  onChange: (view: CollectionView) => void;
 }
 
 export function ViewSwitch({ value, onChange }: ViewSwitchProps) {
@@ -36,7 +36,7 @@ export function ViewSwitch({ value, onChange }: ViewSwitchProps) {
   return (
     <div
       role="group"
-      aria-label={t("files.view.label")}
+      aria-label={t("shared.view.label")}
       className="inline-flex shrink-0 gap-1 rounded-control bg-tab-track p-1"
     >
       {VIEWS.map(({ view, icon: Icon }) => (
@@ -44,7 +44,7 @@ export function ViewSwitch({ value, onChange }: ViewSwitchProps) {
           key={view}
           type="button"
           aria-pressed={value === view}
-          aria-label={t(`files.view.${view}`)}
+          aria-label={t(`shared.view.${view}`)}
           onClick={() => onChange(view)}
           className={cn(
             "grid size-8.5 place-items-center rounded-lg text-tab-ink hover:text-ink",

@@ -1,6 +1,11 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { cn } from "@/shared/lib/cn";
-import type { FilterOption } from "./filter-options";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select";
+
+export interface FilterOption<V extends string> {
+  value: V;
+  label: string;
+  count?: number;
+}
 
 /** Radix has no empty value, so "no filter" needs a word of its own. */
 const ALL = "all";
@@ -12,6 +17,7 @@ interface FilterSelectProps<V extends string> {
   onChange: (value: V | null) => void;
   /** The first choice, which turns the filter off. Sorting has none. */
   allLabel?: string;
+  className?: string;
 }
 
 /** One drop-down of the filter row. Its trigger names the filter until something is chosen. */
@@ -21,6 +27,7 @@ export function FilterSelect<V extends string>({
   value,
   onChange,
   allLabel,
+  className,
 }: FilterSelectProps<V>) {
   const chosen = options.find((option) => option.value === value);
   return (
@@ -33,6 +40,7 @@ export function FilterSelect<V extends string>({
         className={cn(
           "w-auto bg-surface font-bold",
           allLabel && chosen && "border-brand bg-brand-soft",
+          className,
         )}
       >
         <SelectValue>{chosen?.label ?? label}</SelectValue>

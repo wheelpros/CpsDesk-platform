@@ -18,4 +18,5 @@ export * from "./projects";
 export * from "./dashboard";
 export * from "./meetings";
 export * from "./library";
+export * from "./forms";
 export * from "./settings";

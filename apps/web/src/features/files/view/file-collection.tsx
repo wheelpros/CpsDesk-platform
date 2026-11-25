@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { sizeOf } from "@/shared/ui/file-list";
 import { useFormatDate } from "@/shared/lib/dates";
 import { FileArt, type ArtFile } from "../file-art";
-import type { FileView } from "./view-switch";
+import type { CollectionView } from "@/shared/ui/view-switch";
 
 export interface ShownFile extends ArtFile {
   id: string;
@@ -13,7 +13,7 @@ export interface ShownFile extends ArtFile {
 
 interface FileCollectionProps<T extends ShownFile> {
   files: readonly T[];
-  view: FileView;
+  view: CollectionView;
   label: string;
   dateOf: (file: T) => string;
   onOpen: (file: T) => void;

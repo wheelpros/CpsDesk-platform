@@ -8,6 +8,7 @@ import {
   clientStaff,
   count,
   eq,
+  forms,
   inArray,
   libraryShares,
   recordAudit,
@@ -104,7 +105,7 @@ export class ClientAccountsRepository {
   }
 
   /**
-   * Moves the source's people, staff team, notes and shared files onto the target and
+   * Moves the source's people, staff team, notes, forms and shared files onto the target and
    * deletes the source. Its owner joins the target as a teammate. A note
    * both accounts have from the same author is joined into one.
    */
@@ -152,6 +153,10 @@ export class ClientAccountsRepository {
         select agency_id, file_id, ${targetId}::uuid, shared_at from ${libraryShares}
         where client_account_id = ${sourceId}
         on conflict do nothing`);
+      await tx
+        .update(forms)
+        .set({ clientAccountId: targetId })
+        .where(eq(forms.clientAccountId, sourceId));
       await tx.delete(clientAccounts).where(eq(clientAccounts.id, sourceId));
       await recordAudit(tx, agencyId, actor, {
         action: "client.merged",

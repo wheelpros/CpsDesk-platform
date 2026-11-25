@@ -1,0 +1,100 @@
+/*
+ * A text field drawn as a line. Focus shows as the line filling from the
+ * reading side in the form's own colour (--tint) instead of a full border.
+ */
+.line-field {
+  --line-at: 0%;
+  --line-rest: var(--line);
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 0.25rem 0;
+  text-align: start;
+  background-color: transparent;
+  background-image:
+    linear-gradient(var(--tint), var(--tint)), linear-gradient(var(--line-rest), var(--line-rest));
+  background-repeat: no-repeat;
+  background-position:
+    var(--line-at) 100%,
+    0 100%;
+  background-size:
+    0 3px,
+    100% 2px;
+  background-origin: border-box;
+  background-clip: border-box;
+}
+
+[dir="rtl"] .line-field {
+  --line-at: 100%;
+}
+
+.line-field::placeholder {
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+  opacity: 1;
+}
+
+.line-field:focus {
+  outline: 0;
+  background-size:
+    100% 3px,
+    100% 2px;
+}
+
+.line-field[aria-invalid="true"] {
+  --tint: var(--danger);
+  background-size:
+    100% 3px,
+    100% 2px;
+}
+
+.line-field.line-strong {
+  --line-rest: color-mix(in srgb, var(--tint) 35%, var(--surface));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line-field {
+    transition: background-size 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  /* The tick that draws itself when a field is complete, and the note under one that isn't. */
+  .draw-tick path {
+    stroke-dasharray: 1;
+    animation: draw-tick 0.3s ease-out;
+  }
+
+  .note-in {
+    animation: note-in 0.2s ease-out;
+  }
+
+  .stamp-in {
+    animation: stamp-in 0.3s ease-out;
+  }
+}
+
+@media (forced-colors: active) {
+  .line-field:focus {
+    outline: 2px solid;
+  }
+}
+
+@keyframes draw-tick {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(1.8) rotate(8deg);
+  }
+}

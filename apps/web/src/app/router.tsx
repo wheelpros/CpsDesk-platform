@@ -21,6 +21,9 @@ import { meQuery } from "@/features/auth/use-session";
 import { DashboardPage } from "@/features/dashboard/dashboard-page";
 import { FilesPage } from "@/features/files/files-page";
 import { UploadsProvider } from "@/features/files/upload/uploads-context";
+import { AnswerFormPage } from "@/features/forms/answer/answer-page";
+import { EditFormPage, NewFormPage } from "@/features/forms/builder/form-builder-page";
+import { FormsPage } from "@/features/forms/forms-page";
 import { AppointmentsPage } from "@/features/meetings/staff/appointments-page";
 import { BookPage } from "@/features/meetings/book/book-page";
 import { ProfilePage } from "@/features/profile/profile-page";
@@ -97,7 +100,6 @@ const appRoute = createRoute({
 
 /** Menu pages not rebuilt yet, staff and client alike. */
 const COMING_SOON = [
-  "/forms",
   "/content",
   "/inquiries",
   "/messages",
@@ -107,7 +109,7 @@ const COMING_SOON = [
   "/help",
 ] as const satisfies readonly MenuPath[];
 
-function page(path: MenuPath, component: () => React.ReactNode) {
+function page<P extends MenuPath>(path: P, component: () => React.ReactNode) {
   return createRoute({ getParentRoute: () => appRoute, path, component });
 }
 
@@ -161,6 +163,34 @@ const phaseRoute = createRoute({
   component: PhasePage,
 });
 
+/* Forms: staff and clients share the list; `open` is the form an email links staff to. */
+const formsRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/forms",
+  validateSearch: z.object({ open: z.uuid().optional().catch(undefined) }),
+  component: FormsPage,
+});
+
+/** `from` is the form whose questions are sent again. */
+const newFormRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/forms/new",
+  validateSearch: z.object({ from: z.uuid().optional().catch(undefined) }),
+  component: NewFormPage,
+});
+
+const editFormRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/forms/$id/edit",
+  component: EditFormPage,
+});
+
+const answerFormRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/forms/$id/answer",
+  component: AnswerFormPage,
+});
+
 const acceptInvitationRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/accept-invitation",
@@ -191,6 +221,10 @@ const routeTree = rootRoute.addChildren([
     page("/appointments", AppointmentsPage),
     page("/files", FilesPage),
     page("/settings", SettingsPage),
+    formsRoute,
+    newFormRoute,
+    editFormRoute,
+    answerFormRoute,
     newProjectRoute,
     editProjectRoute,
     projectRoute,

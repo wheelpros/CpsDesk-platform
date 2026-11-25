@@ -6,6 +6,8 @@ import {
   clientNotes,
   count,
   eq,
+  formAnswerFiles,
+  forms,
   projects,
   recordAudit,
   storedFiles,
@@ -112,7 +114,7 @@ export class ClientDetailsRepository {
 
   /**
    * Erases the client and everything hanging off it (people, their sessions
-   * and links, photos, staff team, notes, projects) in one transaction. The audit event
+   * and links, photos, staff team, notes, projects, forms) in one transaction. The audit event
    * stays. Refuses when the owner is no longer who the page showed.
    */
   async delete(
@@ -138,12 +140,17 @@ export class ClientDetailsRepository {
         .select({ n: count() })
         .from(users)
         .where(eq(users.clientAccountId, accountId));
-      // Its projects go with it; their stored objects are erased once this commits.
+      // Its projects and forms go with it; their stored objects are erased once this commits.
       const files = await tx
         .select({ key: storedFiles.storageKey })
         .from(storedFiles)
         .innerJoin(projects, eq(projects.id, storedFiles.projectId))
         .where(eq(projects.clientAccountId, accountId));
+      const answerFiles = await tx
+        .select({ key: formAnswerFiles.storageKey })
+        .from(formAnswerFiles)
+        .innerJoin(forms, eq(forms.id, formAnswerFiles.formId))
+        .where(eq(forms.clientAccountId, accountId));
       await tx.delete(clientAccounts).where(eq(clientAccounts.id, accountId));
       await recordAudit(tx, agencyId, actor, {
         action: "client.deleted",
@@ -151,7 +158,7 @@ export class ClientDetailsRepository {
         targetId: accountId,
         before: { company: found.account.name, owner: found.ownerEmail, people: people!.n },
       });
-      return { kind: "deleted", fileKeys: files.map((file) => file.key) };
+      return { kind: "deleted", fileKeys: [...files, ...answerFiles].map((file) => file.key) };
     });
   }
 }

@@ -4,11 +4,11 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { Button } from "@/shared/ui/button";
+import { FilterSelect } from "@/shared/ui/filter-select";
 import { Input } from "@/shared/ui/input";
-import { ViewSwitch, type FileView } from "../view/view-switch";
+import { ViewSwitch, type CollectionView } from "@/shared/ui/view-switch";
 import { FilterChips } from "./filter-chips";
 import { kindOptions, sortOptions, statusOptions } from "./filter-options";
-import { FilterSelect } from "./filter-select";
 import { FiltersDialog } from "./filters-dialog";
 import { activeCount, type useFileFilters } from "./use-file-filters";
 
@@ -17,8 +17,8 @@ interface FileToolbarProps<S extends string> {
   statuses: readonly S[];
   kinds: KindCounts | undefined;
   total: number | undefined;
-  view: FileView;
-  onView: (view: FileView) => void;
+  view: CollectionView;
+  onView: (view: CollectionView) => void;
   searchLabel: string;
   /** Staff only: the folder and the client, before and after the type and status. */
   folder?: ReactNode;

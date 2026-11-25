@@ -19,7 +19,7 @@ import { DownloadLink } from "../staff/file-actions";
 import { FileCollection } from "../view/file-collection";
 import { FilesEmpty } from "../view/files-empty";
 import { FilesSkeleton } from "../view/files-skeleton";
-import { useFileView } from "../view/view-switch";
+import { useCollectionView } from "@/shared/ui/view-switch";
 
 const STATUSES = ["new"] as const;
 
@@ -30,7 +30,7 @@ export function ClientFilesPage() {
   const agency = useAgencyName();
   const queryClient = useQueryClient();
   const filters = useFileFilters<(typeof STATUSES)[number]>();
-  const [view, setView] = useFileView();
+  const [view, setView] = useCollectionView("cpsdesk.files-view");
   const [opened, setOpened] = useState<SharedFile | null>(null);
   const files = useQuery(sharedPageQuery(filters.query));
   const items = files.data?.items ?? [];

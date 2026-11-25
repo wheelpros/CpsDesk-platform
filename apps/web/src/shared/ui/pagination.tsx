@@ -27,6 +27,15 @@ export function PaginationItem(props: ComponentProps<"li">) {
   return <li data-slot="pagination-item" {...props} />;
 }
 
+/** Pages left out between two buttons. */
+export function PaginationEllipsis() {
+  return (
+    <span data-slot="pagination-ellipsis" className="grid w-4.5 place-items-center" aria-hidden>
+      …
+    </span>
+  );
+}
+
 type PaginationButtonProps = ComponentProps<"button"> & { isActive?: boolean };
 
 export function PaginationButton({ className, isActive, ...props }: PaginationButtonProps) {
@@ -37,7 +46,7 @@ export function PaginationButton({ className, isActive, ...props }: PaginationBu
       data-slot="pagination-button"
       className={cn(
         buttonVariants({ variant: isActive ? "primary" : "secondary", size: "icon-sm" }),
-        "min-w-8.5 px-2 tabular-nums",
+        "h-11 min-w-11 px-2 tabular-nums tablet:h-8 tablet:min-w-8.5",
         className,
       )}
       {...props}
@@ -49,7 +58,7 @@ export function PaginationPrevious({ children, className, ...props }: Pagination
   return (
     <PaginationButton className={cn("w-auto gap-1 px-2.5", className)} {...props}>
       <ChevronLeft className="rtl:rotate-180" aria-hidden />
-      <span>{children}</span>
+      <span className="max-tablet:sr-only">{children}</span>
     </PaginationButton>
   );
 }
@@ -57,7 +66,7 @@ export function PaginationPrevious({ children, className, ...props }: Pagination
 export function PaginationNext({ children, className, ...props }: PaginationButtonProps) {
   return (
     <PaginationButton className={cn("w-auto gap-1 px-2.5", className)} {...props}>
-      <span>{children}</span>
+      <span className="max-tablet:sr-only">{children}</span>
       <ChevronRight className="rtl:rotate-180" aria-hidden />
     </PaginationButton>
   );

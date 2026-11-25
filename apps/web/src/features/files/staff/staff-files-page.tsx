@@ -25,7 +25,7 @@ import { useFileDrop } from "../upload/use-file-drop";
 import { FileCollection } from "../view/file-collection";
 import { FilesEmpty } from "../view/files-empty";
 import { FilesSkeleton } from "../view/files-skeleton";
-import { useFileView } from "../view/view-switch";
+import { useCollectionView } from "@/shared/ui/view-switch";
 import { AudienceBadges } from "./audience-badges";
 import { DropOverlay } from "./drop-overlay";
 import { FileActions, type FileAction } from "./file-actions";
@@ -38,7 +38,7 @@ type Status = (typeof LIBRARY_STATUSES)[number];
 export function StaffFilesPage() {
   const { t } = useTranslation();
   const filters = useFileFilters<Status>();
-  const [view, setView] = useFileView();
+  const [view, setView] = useCollectionView("cpsdesk.files-view");
   const [opened, setOpened] = useState<string | null>(null);
   const [acting, setActing] = useState<{ action: FileAction; file: LibraryFile } | null>(null);
   const [chosen, setChosen] = useState<File[]>([]);
