@@ -10,6 +10,8 @@ export default defineConfig({
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
+  // Loaded on demand, so the dev server would otherwise find it late and reload the page under the reader.
+  optimizeDeps: { include: ["pdfjs-dist", "react-dropzone"] },
   server: {
     port: 5173,
     // Each agency is its own subdomain: acme.cpsdesk.localhost:5173

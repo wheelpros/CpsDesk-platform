@@ -23,7 +23,7 @@ import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
-import { ChoiceCards } from "./choice-cards";
+import { ChoiceCards } from "@/shared/ui/choice-cards";
 import { ClientPicker } from "./client-picker";
 import { DurationSelect, type Duration } from "./duration-select";
 import { isClash, meetingError } from "./meeting-errors";

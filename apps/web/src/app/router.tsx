@@ -18,6 +18,8 @@ import { ClientProfilePage } from "@/features/clients/profile/client-profile-pag
 import { SignUpRequestPage } from "@/features/clients/sign-up/sign-up-request-page";
 import { meQuery } from "@/features/auth/use-session";
 import { DashboardPage } from "@/features/dashboard/dashboard-page";
+import { FilesPage } from "@/features/files/files-page";
+import { UploadsProvider } from "@/features/files/upload/uploads-context";
 import { AppointmentsPage } from "@/features/meetings/staff/appointments-page";
 import { BookPage } from "@/features/meetings/book/book-page";
 import { ProfilePage } from "@/features/profile/profile-page";
@@ -85,7 +87,9 @@ const appRoute = createRoute({
   },
   component: () => (
     <RequireSignIn>
-      <Shell />
+      <UploadsProvider>
+        <Shell />
+      </UploadsProvider>
     </RequireSignIn>
   ),
 });
@@ -95,7 +99,6 @@ const COMING_SOON = [
   "/forms",
   "/content",
   "/inquiries",
-  "/files",
   "/messages",
   "/notifications",
   "/tracking",
@@ -186,6 +189,7 @@ const routeTree = rootRoute.addChildren([
     page("/profile", ProfilePage),
     page("/projects", ProjectsPage),
     page("/appointments", AppointmentsPage),
+    page("/files", FilesPage),
     newProjectRoute,
     editProjectRoute,
     projectRoute,

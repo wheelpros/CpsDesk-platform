@@ -8,6 +8,7 @@
     "inquiries": "Inquiries",
     "clientsManagement": "Clients Management",
     "files": "Files",
+    "myFiles": "Files",
     "appointments": "Appointments",
     "messages": "Messages",
     "notifications": "Notifications",
@@ -1033,5 +1034,198 @@
       "none": "No meetings this month."
     },
     "pager": "Pages of meetings"
+  },
+  "files": {
+    "staff": {
+      "subtitle": "Your files, and files the team shared with you.",
+      "dropHint": "Drop files anywhere on this page, up to 50 MB each."
+    },
+    "client": {
+      "title": "Files",
+      "subtitle": "Files {{agency}} shared with your team."
+    },
+    "pager": "Pages of files",
+    "open": "Open {{name}}",
+    "download": "Download {{name}}",
+    "downloadShort": "Download",
+    "more": "More for {{name}}",
+    "listSeparator": ", ",
+    "search": {
+      "staff": "Search files and folders",
+      "client": "Search files",
+      "short": "Search"
+    },
+    "view": {
+      "label": "View",
+      "grid": "Grid",
+      "list": "List"
+    },
+    "kind": {
+      "pdf": "PDF",
+      "document": "Documents",
+      "sheet": "Sheets",
+      "image": "Pictures",
+      "media": "Video and audio",
+      "archive": "Archives"
+    },
+    "status": {
+      "private": "Only you",
+      "team": "Shared with team",
+      "clients": "Shared with clients",
+      "from_team": "From the team",
+      "new": "New"
+    },
+    "sort": {
+      "newest": "Newest",
+      "name": "Name",
+      "largest": "Largest"
+    },
+    "filters": {
+      "label": "Filters",
+      "labelActive_one": "Filters, {{count}} on",
+      "labelActive_other": "Filters, {{count}} on",
+      "folder": "Folder",
+      "type": "Type",
+      "allTypes": "All types",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "client": "Client",
+      "anyClient": "Any client",
+      "sort": "Sort by",
+      "clear": "Clear all",
+      "show_one": "Show {{count}} file",
+      "show_other": "Show {{count}} files"
+    },
+    "folders": {
+      "allFiles": "All files",
+      "noFolder": "No folder",
+      "search": "Search folders",
+      "none": "No folder with that name.",
+      "recent": "Recent",
+      "all_one": "All folders ({{count}})",
+      "all_other": "All folders ({{count}})",
+      "matches": "Matching folders",
+      "create": "New folder",
+      "name": "Folder name",
+      "submit": "Create folder",
+      "options": "Options for {{name}}",
+      "rename": "Rename folder",
+      "delete": "Delete folder",
+      "deleteTitle": "Delete this folder?",
+      "deleteBody": "{{name}} will be deleted. Its files are kept and stay in All files."
+    },
+    "upload": {
+      "action": "Upload",
+      "choose": "Choose files",
+      "title": "Upload",
+      "hint": "Choose who can see these files. You can change it later.",
+      "submit_one": "Upload {{count}} file",
+      "submit_other": "Upload {{count}} files",
+      "drop": "Drop to upload"
+    },
+    "tray": {
+      "title": "Uploads",
+      "retry": "Try {{name}} again",
+      "cancel": "Cancel {{name}}"
+    },
+    "audience": {
+      "team": "Team",
+      "none": "Only you",
+      "noneHint": "Nobody else on the team sees it.",
+      "everyone": "Everyone with Files access",
+      "everyoneHint": "All staff who can open Files. Never public on the internet.",
+      "people": "Chosen people",
+      "peopleHint": "Only the staff you pick.",
+      "choosePeople": "Choose people",
+      "searchPeople": "Search people",
+      "noPeople": "Nobody found.",
+      "teamNote": "They can preview and download. Only you can rename, share or delete.",
+      "clients": "Clients",
+      "chooseClients": "Choose clients",
+      "searchClients": "Search clients",
+      "noClients": "No clients found.",
+      "clientsNote": "The whole client team sees it and gets one email.",
+      "remove": "Remove {{name}}"
+    },
+    "badge": {
+      "from": "From {{name}}",
+      "private": "Only you",
+      "everyone": "Everyone in Files",
+      "person": "With {{name}}",
+      "people_one": "With {{count}} person",
+      "people_other": "With {{count}} people",
+      "client": "Shared with {{name}}",
+      "clients_one": "Shared with {{count}} client",
+      "clients_other": "Shared with {{count}} clients"
+    },
+    "share": {
+      "title": "Who can see this file",
+      "action": "Share",
+      "actionFor": "Share {{name}}",
+      "with": "Shared with",
+      "stop": "Stop sharing",
+      "stopTeam": "Stop sharing with the team",
+      "stopFor": "Stop sharing with {{name}}"
+    },
+    "rename": {
+      "action": "Rename",
+      "title": "Rename file",
+      "label": "File name"
+    },
+    "move": {
+      "action": "Move to folder",
+      "title": "Move to folder",
+      "submit": "Move"
+    },
+    "delete": {
+      "action": "Delete",
+      "title": "Delete file",
+      "body": "{{name}} will be deleted for you and everyone it is shared with. This can’t be undone.",
+      "submit": "Delete file"
+    },
+    "preview": {
+      "none": "There is no preview for this type of file. Download it to open it.",
+      "failed": "The preview couldn’t be shown. Download the file to open it.",
+      "page": "Page {{page}} of {{total}}",
+      "morePages": "Showing {{shown}} of {{total}} pages. Download the file to read the rest."
+    },
+    "empty": {
+      "none": "No files yet",
+      "noMatch": "No files match",
+      "noMatchHint": "Try another search, or clear the filters.",
+      "staffHint": "Upload your first file, or drop it on this page.",
+      "clientHint": "Files shared with you will appear here."
+    },
+    "profile": {
+      "title": "Files shared",
+      "hint": "Files this client can download.",
+      "none": "No files shared with this client.",
+      "share": "Share a file",
+      "sharedBy": "Shared by {{name}}",
+      "stopTitle": "Stop sharing this file?",
+      "stopBody": "The client will no longer see {{name}}. The file itself is kept."
+    },
+    "toast": {
+      "uploaded_one": "File uploaded",
+      "uploaded_other": "{{count}} files uploaded",
+      "uploadStopped": "Stopped uploading {{name}}",
+      "audienceSaved": "Sharing saved",
+      "stopped": "Stopped sharing",
+      "renamed": "File renamed",
+      "moved": "File moved",
+      "deleted": "{{name}} deleted",
+      "folderCreated": "Folder created",
+      "folderRenamed": "Folder renamed",
+      "folderDeleted": "{{name}} deleted. Its files are kept."
+    },
+    "errors": {
+      "tooBig": "Files can be up to 50 MB.",
+      "type": "This type of file can’t be uploaded.",
+      "empty": "This file is empty.",
+      "upload": "The upload failed. Try again.",
+      "tooMany": "Up to {{max}} files at once. The rest were left out.",
+      "sharedLater_one": "The file was uploaded but not shared with the client. Share it again.",
+      "sharedLater_other": "{{count}} files were uploaded but not shared with the clients. Share them again."
+    }
   }
 }

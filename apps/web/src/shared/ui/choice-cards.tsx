@@ -13,6 +13,8 @@ interface ChoiceCardsProps<T extends string> {
   value: T;
   onChange: (value: T) => void;
   choices: readonly Choice<T>[];
+  /** Stacked instead of side by side, for longer choices. */
+  columns?: 1 | 2;
 }
 
 /** A small set of radio buttons drawn as side-by-side cards, each with an optional line under it. */
@@ -21,12 +23,13 @@ export function ChoiceCards<T extends string>({
   value,
   onChange,
   choices,
+  columns = 2,
 }: ChoiceCardsProps<T>) {
   const name = useId();
   return (
     <fieldset className="grid gap-1.5">
       <legend className="mb-1.5 text-[13px] font-bold">{legend}</legend>
-      <div className="grid gap-2 tablet:grid-cols-2">
+      <div className={cn("grid gap-2", columns === 2 && "tablet:grid-cols-2")}>
         {choices.map((choice) => (
           <label
             key={choice.value}
