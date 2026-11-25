@@ -18,8 +18,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { createdAt, tenantPolicy } from "./tenancy";
 import { agencies } from "./agencies";
-import { clientAccounts } from "./clients";
-import { users } from "./people";
+import { clientAccounts, users } from "./people";
 
 export const PROJECT_STATUSES = ["planning", "active", "review", "completed"] as const;
 export const PHASE_STATUSES = ["draft", "published"] as const;

@@ -17,8 +17,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { createdAt, tenantPolicy } from "./tenancy";
 import { agencies } from "./agencies";
-import { clientAccounts } from "./clients";
-import { users } from "./people";
+import { clientAccounts, users } from "./people";
 
 export const MEETING_STATUSES = ["pending", "confirmed", "declined", "cancelled"] as const;
 export const MEETING_REQUESTERS = ["staff", "client"] as const;

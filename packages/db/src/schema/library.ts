@@ -15,8 +15,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { createdAt, tenantPolicy } from "./tenancy";
 import { agencies } from "./agencies";
-import { clientAccounts } from "./clients";
-import { users } from "./people";
+import { clientAccounts, users } from "./people";
 
 export const LIBRARY_KINDS = ["pdf", "document", "sheet", "image", "media", "archive"] as const;
 export const LIBRARY_TEAM_ACCESS = ["none", "everyone", "people"] as const;
