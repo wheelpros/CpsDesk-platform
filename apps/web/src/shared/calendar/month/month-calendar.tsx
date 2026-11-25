@@ -4,7 +4,7 @@ import { dateLocaleOf } from "@/shared/lib/dates";
 import { Button } from "@/shared/ui/button";
 import { shiftMonth, today } from "../calendar-grid";
 import { monthTitle } from "../date-names";
-import { type MonthGridProps, MonthGrid } from "./month-grid";
+import { MonthGrid, type MonthGridProps } from "./month-grid";
 
 interface MonthCalendarProps extends MonthGridProps {
   onMonth: (month: string) => void;

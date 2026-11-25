@@ -17,7 +17,7 @@ import { toast } from "@/shared/ui/sonner";
 import { meetingError } from "../meeting-errors";
 import { staffMeetingsApi } from "../meetings-api";
 import { availabilityQuery, MEETINGS } from "../meetings-queries";
-import type { Weekday, Draft } from "./availability-draft";
+import type { Weekday, AvailabilityDraft } from "./availability-draft";
 import { DayHours } from "./day-hours";
 import { TimeOffList } from "./time-off-list";
 
@@ -25,12 +25,12 @@ const BUFFERS = [0, 5, 10, 15, 30, 45, 60];
 const NOTICE_HOURS = [0, 1, 2, 4, 12, 24, 48, 72, 168];
 const HORIZON_DAYS = [7, 14, 30, 60, 90];
 
-const draftOf = ({ saved: _saved, ...hours }: Availability): Draft => hours;
+const draftOf = ({ saved: _saved, ...hours }: Availability): AvailabilityDraft => hours;
 
 export function AvailabilityForm({ saved, onDone }: { saved: Availability; onDone: () => void }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const [draft, setDraft] = useState<Draft>(() => draftOf(saved));
+  const [draft, setDraft] = useState<AvailabilityDraft>(() => draftOf(saved));
   const [invalid, setInvalid] = useState(false);
   useEffect(() => setDraft(draftOf(saved)), [saved]);
   const zones = useMemo(allZones, []);
@@ -45,7 +45,7 @@ export function AvailabilityForm({ saved, onDone }: { saved: Availability; onDon
     },
   });
 
-  const set = <K extends keyof Draft>(key: K, value: Draft[K]) =>
+  const set = <K extends keyof AvailabilityDraft>(key: K, value: AvailabilityDraft[K]) =>
     setDraft((d) => ({ ...d, [key]: value }));
   const setDay = (day: Weekday, ranges: [string, string][]) =>
     setDraft((d) => ({ ...d, weekly: { ...d.weekly, [day]: ranges } }));
@@ -104,7 +104,7 @@ export function AvailabilityForm({ saved, onDone }: { saved: Availability; onDon
         <FormField label={t("meetings.availabilityForm.slot")}>
           {({ id }) =>
             numberSelect(id, draft.slotMinutes, SLOT_MINUTES, minutes, (n) =>
-              set("slotMinutes", n as Draft["slotMinutes"]),
+              set("slotMinutes", n as AvailabilityDraft["slotMinutes"]),
             )
           }
         </FormField>

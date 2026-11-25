@@ -1,19 +1,21 @@
 import { describe, expect, it } from "vitest";
 import {
-  addQuestion,
-  addSection,
   blankDraft,
-  changeQuestion,
-  duplicateQuestion,
   isSectioned,
-  moveQuestion,
-  moveToSection,
   newQuestion,
   questionsOf,
-  removeSection,
   toInput,
   type FormDraft,
 } from "./draft";
+import {
+  addQuestion,
+  addSection,
+  changeQuestion,
+  duplicateQuestion,
+  moveQuestion,
+  moveToSection,
+  removeSection,
+} from "./draft-edits";
 
 const named = (prompt: string) => ({ ...newQuestion("text"), prompt });
 const prompts = (draft: FormDraft) =>

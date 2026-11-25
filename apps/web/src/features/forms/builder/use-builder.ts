@@ -11,17 +11,14 @@ import {
   type BuilderStep,
   type Check,
 } from "./checks/checks";
+import { isSectioned, newQuestion, questionsOf, type FormDraft } from "./draft/draft";
 import {
   addQuestion,
   addSection,
   duplicateQuestion,
-  isSectioned,
   keyForCopy,
-  newQuestion,
-  questionsOf,
   sectionOf,
-  type FormDraft,
-} from "./draft/draft";
+} from "./draft/draft-edits";
 import { useVisits } from "./steps/use-visits";
 
 /** The state of the builder: the draft, where the person is in it, and what is left to finish. */

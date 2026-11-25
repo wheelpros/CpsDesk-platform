@@ -6,7 +6,8 @@ import { LineInput } from "../../line-field";
 import { useBuilderContext } from "../builder-context";
 import { CheckNote } from "../checks/check-note";
 import { fieldId, fieldKey, optionId, repeatedOption } from "../checks/checks";
-import { changeQuestion, type DraftQuestion } from "../draft/draft";
+import type { DraftQuestion } from "../draft/draft";
+import { changeQuestion } from "../draft/draft-edits";
 
 /** A checklist's options. Enter on one goes on to a new one. */
 export function OptionEditor({ question }: { question: DraftQuestion }) {

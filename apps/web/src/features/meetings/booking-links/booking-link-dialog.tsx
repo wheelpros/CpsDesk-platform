@@ -27,7 +27,13 @@ import { DurationSelect } from "../pickers/duration-select";
 import { meetingError } from "../meeting-errors";
 import { staffMeetingsApi } from "../meetings-api";
 import { bookingRequestsQuery, MEETINGS } from "../meetings-queries";
-import { type WindowDays, type Draft, blank, type Errors, check } from "./booking-link-draft";
+import {
+  blankDraft,
+  checkDraft,
+  type WindowDays,
+  type BookingLinkDraft,
+  type BookingLinkErrors,
+} from "./booking-link-draft";
 
 /** Staff send a client's owner or a guest a link to pick one of their open times. */
 export function BookingLinkDialog({
@@ -39,15 +45,15 @@ export function BookingLinkDialog({
 }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const [draft, setDraft] = useState<Draft>(blank);
-  const [errors, setErrors] = useState<Errors>({});
+  const [draft, setDraft] = useState<BookingLinkDraft>(blankDraft);
+  const [errors, setErrors] = useState<BookingLinkErrors>({});
   useEffect(() => {
     if (open) {
-      setDraft(blank);
+      setDraft(blankDraft);
       setErrors({});
     }
   }, [open]);
-  const set = <K extends keyof Draft>(key: K, value: Draft[K]) => {
+  const set = <K extends keyof BookingLinkDraft>(key: K, value: BookingLinkDraft[K]) => {
     setDraft((d) => ({ ...d, [key]: value }));
     setErrors((e) => ({ ...e, [key]: undefined }));
   };
@@ -72,11 +78,11 @@ export function BookingLinkDialog({
       onOpenChange(false);
     },
   });
-  const errorOf = (key: keyof Draft) => (errors[key] ? t(errors[key]) : undefined);
+  const errorOf = (key: keyof BookingLinkDraft) => (errors[key] ? t(errors[key]) : undefined);
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
-    const found = check(draft);
+    const found = checkDraft(draft);
     setErrors(found);
     if (Object.keys(found).length === 0) send.mutate();
   }

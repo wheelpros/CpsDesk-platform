@@ -6,7 +6,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "@/shared/ui/sonner";
 import { Switch } from "@/shared/ui/switch";
 import { useBuilderContext } from "../builder-context";
-import { changeQuestion, moveToSection, sectionOf, type DraftQuestion } from "../draft/draft";
+import type { DraftQuestion } from "../draft/draft";
+import { changeQuestion, moveToSection, sectionOf } from "../draft/draft-edits";
 
 /** What the answer is, whether it must be given, and which section the question sits in. */
 export function QuestionSettings({ question }: { question: DraftQuestion }) {

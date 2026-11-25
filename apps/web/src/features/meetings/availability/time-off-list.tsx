@@ -5,17 +5,17 @@ import { Button } from "@/shared/ui/button";
 import { DatePicker } from "@/shared/ui/date-picker";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
-import type { Draft } from "./availability-draft";
+import type { AvailabilityDraft } from "./availability-draft";
 
 export function TimeOffList({
   value,
   onChange,
 }: {
-  value: Draft["timeOff"];
-  onChange: (value: Draft["timeOff"]) => void;
+  value: AvailabilityDraft["timeOff"];
+  onChange: (value: AvailabilityDraft["timeOff"]) => void;
 }) {
   const { t } = useTranslation();
-  const update = (index: number, patch: Partial<Draft["timeOff"][number]>) =>
+  const update = (index: number, patch: Partial<AvailabilityDraft["timeOff"][number]>) =>
     onChange(value.map((off, i) => (i === index ? { ...off, ...patch } : off)));
   return (
     <fieldset className="grid gap-2">

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { checksOf, readiness, repeatedOption } from "./checks";
-import { addQuestion, addSection, blankDraft, newQuestion, type FormDraft } from "../draft/draft";
+import { blankDraft, newQuestion, type FormDraft } from "../draft/draft";
+import { addQuestion, addSection } from "../draft/draft-edits";
 
 const messages = (draft: FormDraft) => checksOf(draft).map((check) => check.message);
 const complete = (): FormDraft => {

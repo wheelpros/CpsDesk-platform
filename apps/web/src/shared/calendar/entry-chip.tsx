@@ -1,6 +1,6 @@
 import { cn } from "@/shared/lib/cn";
 import type { CalendarEntry } from "./calendar-entry";
-import { type EntryTone, entryTone } from "./entry-tone";
+import { entryTone, type EntryTone } from "./entry-tone";
 
 /** One entry on a day: its time, if it has one, then its title. */
 export function EntryChip({ entry, tone }: { entry: CalendarEntry; tone: EntryTone }) {

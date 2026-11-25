@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
 import type { GridDay } from "../calendar-grid";
 import type { CalendarEntry } from "../calendar-entry";
-import { type EntryTone, dotTone } from "../entry-tone";
+import { dotTone, type EntryTone } from "../entry-tone";
 import { EntryChip } from "../entry-chip";
 
 const SHOWN_PER_DAY = 3;
