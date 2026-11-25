@@ -19,6 +19,7 @@ import {
   type CreatedPhase,
   type CreatedProject,
   type Phase,
+  type PhaseFileKind,
   type PhaseTeamOptions,
   type Project,
   type ProjectFormOptions,
@@ -41,8 +42,6 @@ export interface PhaseListQuery {
   day: string | null;
   month: string;
 }
-
-export type PhaseFileKind = "team" | "client" | "gallery";
 
 const nothing = z.null();
 

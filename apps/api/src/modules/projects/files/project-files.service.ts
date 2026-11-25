@@ -1,5 +1,5 @@
 import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
-import { PHASE_FILE_LIMIT, type Phase, type Project } from "@cpsdesk/contracts";
+import { PHASE_FILE_LIMIT, type Phase, type PhaseFileKind, type Project } from "@cpsdesk/contracts";
 import type { Actor, FilePurpose } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
@@ -22,8 +22,7 @@ export const PHASE_FILE_KINDS = {
   team: "phase_team",
   client: "phase_client",
   gallery: "phase_gallery",
-} as const satisfies Record<string, FilePurpose>;
-export type PhaseFileKind = keyof typeof PHASE_FILE_KINDS;
+} as const satisfies Record<PhaseFileKind, FilePurpose>;
 
 const IMAGE_PURPOSES: readonly FilePurpose[] = ["phase_gallery", "phase_cover", "project_image"];
 

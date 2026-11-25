@@ -1,7 +1,6 @@
-import type { StaffPhase } from "@cpsdesk/contracts";
+import type { PhaseFileKind, StaffPhase } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
-import type { PhaseFileKind } from "../projects-api";
 import { FilesField, type FileChanges } from "./files-field";
 import { FormCard } from "./form-card";
 

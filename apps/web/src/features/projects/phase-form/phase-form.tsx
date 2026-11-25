@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import type { PhaseTeamOptions, StaffPhase, StaffProject } from "@cpsdesk/contracts";
+import type { PhaseFileKind, PhaseTeamOptions, StaffPhase, StaffProject } from "@cpsdesk/contracts";
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -15,7 +15,6 @@ import { toast } from "@/shared/ui/sonner";
 import { useAgencyToday } from "@/app/agency-context";
 import { DeletePhaseDialog } from "../delete-phase-dialog";
 import type { ImageChange } from "../image-picker";
-import type { PhaseFileKind } from "../projects-api";
 import { PROJECTS } from "../projects-queries";
 import { ClientSection } from "./client-section";
 import { FilesCard } from "./files-card";

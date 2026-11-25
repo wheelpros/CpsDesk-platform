@@ -1,6 +1,6 @@
-import type { StaffPhase } from "@cpsdesk/contracts";
+import type { PhaseFileKind, StaffPhase } from "@cpsdesk/contracts";
 import type { ImageChange } from "../image-picker";
-import { projectsApi, type PhaseFileKind } from "../projects-api";
+import { projectsApi } from "../projects-api";
 import type { FileChanges } from "./files-field";
 import { phaseBodyOf, type PhaseFormValues } from "./phase-form-schema";
 

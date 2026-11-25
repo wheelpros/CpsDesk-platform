@@ -1,8 +1,14 @@
 import { Controller, Delete, Get, Param, Post, Put, Query, Req, Res } from "@nestjs/common";
-import { DOCUMENT_MAX_BYTES, IMAGE_MAX_BYTES, type Phase, type Project } from "@cpsdesk/contracts";
+import {
+  DOCUMENT_MAX_BYTES,
+  IMAGE_MAX_BYTES,
+  phaseFileQuerySchema,
+  type Phase,
+  type PhaseFileKind,
+  type Project,
+} from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { FastifyReply } from "fastify";
-import { z } from "zod";
 import { CurrentActor } from "../../../core/audit/current-actor";
 import { CurrentSession } from "../../../core/auth/auth.guard";
 import type { ActiveSession } from "../../../core/auth/session.service";
@@ -11,14 +17,7 @@ import { ZodPipe } from "../../../core/http/zod.pipe";
 import { contentDisposition } from "../../../core/storage/content-disposition";
 import { readUpload } from "../../../core/storage/read-upload";
 import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
-import {
-  isImagePurpose,
-  PHASE_FILE_KINDS,
-  ProjectFilesService,
-  type PhaseFileKind,
-} from "./project-files.service";
-
-const kindSchema = z.object({ kind: z.enum(["team", "client", "gallery"]) });
+import { isImagePurpose, PHASE_FILE_KINDS, ProjectFilesService } from "./project-files.service";
 
 /** Uploads are multipart/form-data with one file field, "file". */
 @Controller("projects/:projectId")
@@ -31,7 +30,7 @@ export class ProjectFilesController {
     @CurrentSession() session: ActiveSession,
     @Param("projectId") projectId: string,
     @Param("phaseId") phaseId: string,
-    @Query(new ZodPipe(kindSchema)) query: { kind: PhaseFileKind },
+    @Query(new ZodPipe(phaseFileQuerySchema)) query: { kind: PhaseFileKind },
     @Req() request: ApiRequest,
     @CurrentActor() actor: Actor,
   ): Promise<Phase> {
