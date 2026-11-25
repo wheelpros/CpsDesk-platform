@@ -3,7 +3,7 @@ import type { StartedTestContainer } from "testcontainers";
 import { loadConfig } from "../../src/config";
 import { S3ObjectStore } from "../../src/core/storage/s3-object-store";
 import { StorageService } from "../../src/core/storage/storage.service";
-import { S3_ACCESS_KEY, S3_SECRET_KEY, startSeaweedFs } from "../api/seaweedfs";
+import { S3_ACCESS_KEY, S3_SECRET_KEY, startSeaweedFs } from "../api/support/seaweedfs";
 
 let container: StartedTestContainer;
 let storage: StorageService;

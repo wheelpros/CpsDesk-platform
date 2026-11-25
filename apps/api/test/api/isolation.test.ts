@@ -4,10 +4,10 @@
  * invisible, and a body can never choose the agency.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { EVERYONE, people, PRIVATE, uploader } from "./library-fixtures";
-import { multipartFile } from "./multipart";
-import { caller, signInAs } from "./people";
-import { hostOf as host, originOf, signIn, startTestApp, type TestApp } from "./test-app";
+import { EVERYONE, people, PRIVATE, uploader } from "./support/library-fixtures";
+import { multipartFile } from "./support/multipart";
+import { caller, signInAs } from "./support/people";
+import { hostOf as host, originOf, signIn, startTestApp, type TestApp } from "./support/test-app";
 
 let testApp: TestApp;
 const cookies: Record<string, string> = {};
