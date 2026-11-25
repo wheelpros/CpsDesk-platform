@@ -22,6 +22,7 @@ export class AgencyService {
       name: agency.name,
       nameAr: agency.nameAr,
       defaultLocale: agency.defaultLocale,
+      timeZone: agency.timeZone,
       signInMethods: googleConfig(this.config) ? ["password", "google"] : ["password"],
       brand: {
         color: agency.brandColor,

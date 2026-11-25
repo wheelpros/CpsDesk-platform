@@ -7,6 +7,7 @@ import type { TeamPhaseRow } from "../../src/modules/dashboard/team-work/team-wo
 
 // Wednesday 25 November 2026, noon UTC: this week began on Monday the 23rd.
 const NOW = new Date("2026-11-25T12:00:00Z");
+const TODAY = "2026-11-25";
 const at = (iso: string) => new Date(`${iso}T10:00:00Z`);
 
 describe("trend weeks", () => {
@@ -18,7 +19,7 @@ describe("trend weeks", () => {
   });
 
   it("ends seven past weeks on their Sundays, then now", () => {
-    const points = trendPoints(NOW);
+    const points = trendPoints(NOW, TODAY);
     expect(points).toHaveLength(8);
     expect(points.map((p) => p.day)).toEqual([
       "2026-10-11",
@@ -68,6 +69,7 @@ describe("buildTrend", () => {
       { statusAt: late, dueDate: "2026-11-12" },
     ],
     NOW,
+    TODAY,
   );
 
   it("counts open and in-progress tasks at each week's end, now last", () => {

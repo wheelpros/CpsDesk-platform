@@ -9,11 +9,11 @@ import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { hashToken } from "../../../core/auth/tokens";
 import { notFound } from "../../../core/http/not-found";
 import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
+import { todayIn } from "../../../core/time/today-in";
 import { OpenTimesService } from "../availability/open-times.service";
 import { notAnOpenTime } from "../meeting-errors";
 import { futureInstant } from "../meetings.service";
 import { MeetingNotifier } from "../notify/meeting-notifier";
-import { todayIn } from "../time";
 import { BookingRequestsRepository } from "./booking-requests.repository";
 
 type Found = NonNullable<Awaited<ReturnType<BookingRequestsRepository["byToken"]>>>;

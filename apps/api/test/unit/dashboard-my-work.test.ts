@@ -34,6 +34,7 @@ describe("my work", () => {
       ],
       [],
       NOW,
+      TODAY,
     );
     expect(work.items.map((item) => item.title)).toEqual([
       "Sooner",
@@ -49,6 +50,7 @@ describe("my work", () => {
       [row("a", "todo", null, "p1"), row("b", "done", null, "p1"), row("c", "todo", null, "p2")],
       [],
       NOW,
+      TODAY,
     );
     expect(work.counts).toEqual({ todo: 2, in_progress: 0, done: 1 });
     expect(work.projects).toBe(2);
@@ -64,6 +66,7 @@ describe("my work", () => {
       ],
       [],
       NOW,
+      TODAY,
     );
     expect(work.items.filter((item) => item.overdue).map((item) => item.title)).toEqual(["late"]);
     expect(work.overdue).toBe(1);

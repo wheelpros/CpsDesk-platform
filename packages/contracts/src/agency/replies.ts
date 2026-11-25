@@ -24,6 +24,8 @@ export const agencySchema = z.object({
   name: z.string(),
   nameAr: z.string().nullable(),
   defaultLocale: localeSchema,
+  /** Where the agency's calendar day turns over, as an IANA name. */
+  timeZone: z.string(),
   /** How people can sign in on this agency's page. */
   signInMethods: z.array(z.enum(["password", "google"])),
   brand: agencyBrandSchema,

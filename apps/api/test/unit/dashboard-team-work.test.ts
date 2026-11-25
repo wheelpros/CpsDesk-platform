@@ -48,6 +48,7 @@ const on = (phaseId: string, userId: string, status: TeamAssignmentRow["status"]
     status,
   }) satisfies TeamAssignmentRow;
 
+const TODAY = "2026-11-23";
 const NOW = new Date("2026-11-23T12:00:00Z");
 
 describe("team work", () => {
@@ -59,7 +60,7 @@ describe("team work", () => {
   };
 
   it("works out each phase's status, progress and overdue flag", () => {
-    const work = presentTeamWork(snapshot, undefined, NOW);
+    const work = presentTeamWork(snapshot, undefined, NOW, TODAY);
     expect(
       work.items.map((i) => [i.title, i.status, i.overdue, i.progress.done, i.progress.total]),
     ).toEqual([
@@ -72,13 +73,13 @@ describe("team work", () => {
   });
 
   it("lists the phases nobody is on, and everyone who is on one", () => {
-    const work = presentTeamWork(snapshot, undefined, NOW);
+    const work = presentTeamWork(snapshot, undefined, NOW, TODAY);
     expect(work.unassigned.map((p) => p.title)).toEqual(["Nobody's"]);
     expect(work.people.map((p) => p.name)).toEqual(["Amal", "Badr"]);
   });
 
   it("narrows to one person's phases, each at that person's own status", () => {
-    const work = presentTeamWork(snapshot, "u1", NOW);
+    const work = presentTeamWork(snapshot, "u1", NOW, TODAY);
     expect(work.items.map((i) => [i.title, i.status, i.overdue])).toEqual([
       ["Design", "done", false],
     ]);

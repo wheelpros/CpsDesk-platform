@@ -1,5 +1,5 @@
 import type { ProjectBucket } from "@cpsdesk/contracts";
-import { sql, type SQL } from "@cpsdesk/db";
+import { agencyToday, sql, type SQL } from "@cpsdesk/db";
 import type { ProjectViewer, StaffViewer } from "./project-viewer";
 
 /*
@@ -38,12 +38,12 @@ export function clientScope(viewer: StaffViewer): SQL | undefined {
 
 export const projectBucket = sql<ProjectBucket>`case
   when "projects"."status" = 'completed' then 'completed'
-  when "projects"."start_date" > current_date then 'upcoming'
+  when "projects"."start_date" > ${agencyToday} then 'upcoming'
   else 'active' end`;
 
 /** A phase the client sees: published, and its date (if it has one) has come. */
 export const phaseIsLive = sql<boolean>`("project_phases"."status" = 'published'
-  and ("project_phases"."date" is null or "project_phases"."date" <= current_date))`;
+  and ("project_phases"."date" is null or "project_phases"."date" <= ${agencyToday}))`;
 
 /**
  * The phases a viewer may see in a project they can open. Clients: live ones.

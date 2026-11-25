@@ -1,0 +1,2 @@
+ALTER TABLE "agencies" ADD COLUMN "time_zone" text DEFAULT 'Asia/Riyadh' NOT NULL;--> statement-breakpoint
+ALTER TABLE "agencies" ADD CONSTRAINT "agencies_time_zone_length" CHECK (char_length("agencies"."time_zone") between 1 and 64);

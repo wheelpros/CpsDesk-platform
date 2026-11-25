@@ -1,6 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { PAGE_SIZE, type PhaseListQuery, type PhaseVisibility } from "@cpsdesk/contracts";
 import {
+  agencyToday,
   and,
   asc,
   count,
@@ -69,7 +70,7 @@ export type PhaseUpdateOutcome = "updated" | "stale" | "gone";
 
 export const phaseVisibility = sql<PhaseVisibility>`case
   when "project_phases"."status" = 'draft' then 'draft'
-  when "project_phases"."date" > current_date then 'scheduled'
+  when "project_phases"."date" > ${agencyToday} then 'scheduled'
   else 'published' end`;
 
 /** Dated phases first, by date; undated ones after, in the order they were made. */
@@ -439,7 +440,7 @@ async function claimClientNotice(tx: TenantTx, agencyId: string, phaseId: string
         eq(projectPhases.id, phaseId),
         sql`${projectPhases.clientNotifiedAt} is null`,
         eq(projectPhases.status, "published"),
-        sql`(${projectPhases.date} is null or ${projectPhases.date} <= current_date)`,
+        sql`(${projectPhases.date} is null or ${projectPhases.date} <= ${agencyToday})`,
       ),
     )
     .returning({ projectId: projectPhases.projectId });

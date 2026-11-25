@@ -20,6 +20,6 @@ export class ClientScheduleController {
     @Param("clientId") clientId: string,
     @Query(new ZodPipe(scheduleQuerySchema)) query: ScheduleQuery,
   ): Promise<ClientSchedule> {
-    return this.schedule.month(agency.id, session.user, clientId, query);
+    return this.schedule.month(agency, session.user, clientId, query);
   }
 }

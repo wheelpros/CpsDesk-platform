@@ -33,9 +33,6 @@ function compareDue(a: string | null, b: string | null): number {
 export const isOverdue = (status: AssignmentStatus, dueDate: string | null, today: string) =>
   status !== "done" && dueDate !== null && dueDate < today;
 
-/** The server's calendar day. The agency's own time zone can replace it once agencies have one. */
-export const serverToday = (now = new Date()) => now.toISOString().slice(0, 10);
-
 export function countByStatus(statuses: readonly AssignmentStatus[]): StatusCounts {
   const counts: StatusCounts = { todo: 0, in_progress: 0, done: 0 };
   for (const status of statuses) counts[status]++;

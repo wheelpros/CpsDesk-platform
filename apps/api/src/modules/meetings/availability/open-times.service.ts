@@ -1,7 +1,8 @@
 import { Injectable } from "@nestjs/common";
 import type { OpenTimes } from "@cpsdesk/contracts";
+import { todayIn } from "../../../core/time/today-in";
 import { MeetingsRepository } from "../meetings.repository";
-import { addDays, daysOf, openTimes, todayIn } from "../time";
+import { addDays, daysOf, openTimes } from "../time";
 import { AvailabilityRepository } from "./availability.repository";
 
 /** At most this many days are worked out per call: a month view and a little. */

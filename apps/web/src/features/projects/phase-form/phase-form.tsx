@@ -21,7 +21,7 @@ import { Button } from "@/shared/ui/button";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { toast } from "@/shared/ui/sonner";
-import { today } from "../calendar/calendar-grid";
+import { useAgencyToday } from "@/app/agency-context";
 import { DeletePhaseDialog } from "../delete-phase-dialog";
 import { ImagePicker, type ImageChange } from "../image-picker";
 import type { PhaseFileKind } from "../projects-api";
@@ -67,8 +67,9 @@ export function PhaseForm({ project, people, phase }: PhaseFormProps) {
     defaultValues: phase ? phaseValuesOf(phase) : emptyPhase(),
   });
   const [date, publishNow, title] = form.watch(["date", "publishNow", "title"]);
+  const today = useAgencyToday();
   // Publish immediately hides the date, and the save sends none.
-  const visibility = visibilityOf(publishNow ? null : date || null, publishNow, today());
+  const visibility = visibilityOf(publishNow ? null : date || null, publishNow, today);
 
   const projectPage = () => navigate({ to: "/projects/$id", params: { id: project.id } });
   const save = useMutation({

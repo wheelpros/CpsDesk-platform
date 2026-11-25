@@ -11,7 +11,7 @@ export interface TrendPoint {
   at: Date;
   /** When the week being counted began. */
   weekStart: Date;
-  /** The week's last day, or today for the current week: what "overdue" is judged against. */
+  /** The week's last day, or the agency's today for the current week: what "overdue" is judged against. */
   day: string;
 }
 
@@ -24,7 +24,7 @@ export function startOfWeek(now: Date): Date {
   return new Date(midnight - sinceMonday * DAY_MS);
 }
 
-export function trendPoints(now: Date): TrendPoint[] {
+export function trendPoints(now: Date, today: string): TrendPoint[] {
   const thisWeek = startOfWeek(now).getTime();
   const past = Array.from({ length: TREND_WEEKS - 1 }, (_, i) => {
     const end = thisWeek - (TREND_WEEKS - 2 - i) * 7 * DAY_MS;
@@ -34,5 +34,5 @@ export function trendPoints(now: Date): TrendPoint[] {
       day: isoDay(new Date(end - DAY_MS)),
     };
   });
-  return [...past, { at: now, weekStart: new Date(thisWeek), day: isoDay(now) }];
+  return [...past, { at: now, weekStart: new Date(thisWeek), day: today }];
 }

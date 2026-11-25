@@ -18,9 +18,9 @@ export interface TrendFigures {
  * in progress and overdue at each week's end, and how many were finished
  * during each week. The last point is now, so it matches today's figures.
  */
-export function buildTrend(tasks: readonly TrackedTask[], now: Date): TrendFigures {
+export function buildTrend(tasks: readonly TrackedTask[], now: Date, today: string): TrendFigures {
   const trend: WorkTrend = { weeks: [], open: [], inProgress: [], done: [], overdue: [] };
-  for (const point of trendPoints(now)) {
+  for (const point of trendPoints(now, today)) {
     const at = tasks.map((task) => ({ task, status: task.statusAt(point.at) }));
     trend.weeks.push(point.day);
     trend.open.push(at.filter((t) => t.status === "todo" || t.status === "in_progress").length);
