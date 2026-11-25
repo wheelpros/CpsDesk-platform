@@ -1,0 +1,2 @@
+ALTER TABLE "agencies" ADD COLUMN "time_zone_set_at" timestamp with time zone;--> statement-breakpoint
+CREATE POLICY "tenant_settings" ON "agencies" AS PERMISSIVE FOR UPDATE TO public USING ("agencies"."id" = nullif(current_setting('app.agency_id', true), '')::uuid) WITH CHECK ("agencies"."id" = nullif(current_setting('app.agency_id', true), '')::uuid);
