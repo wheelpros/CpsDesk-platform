@@ -3,7 +3,6 @@ import { agencyUrl } from "./support/environment";
 import {
   journeysIn,
   LANGUAGES,
-  expectNoViolations,
   expectFits,
   signIn,
   unique,
@@ -12,6 +11,7 @@ import {
   sendForm,
   type Copy,
 } from "./support/forms";
+import { expectNoViolations } from "./support/accessibility";
 
 for (const language of LANGUAGES) {
   const { name, subdomain, m, twoLeft } = language;
