@@ -206,6 +206,11 @@
       "previous": "Previous",
       "next": "Next",
       "page": "Page {{page}}"
+    },
+    "view": {
+      "label": "View",
+      "grid": "Grid",
+      "list": "List"
     }
   },
   "signUpRequest": {
@@ -1056,11 +1061,6 @@
       "staff": "Search files and folders",
       "client": "Search files",
       "short": "Search"
-    },
-    "view": {
-      "label": "View",
-      "grid": "Grid",
-      "list": "List"
     },
     "kind": {
       "pdf": "PDF",

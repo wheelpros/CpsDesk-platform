@@ -5,13 +5,8 @@ import {
   type LibraryKind,
 } from "@cpsdesk/contracts";
 import type { TFunction } from "i18next";
+import type { FilterOption } from "@/shared/ui/filter-select";
 import type { FileSort } from "./use-file-filters";
-
-export interface FilterOption<V extends string> {
-  value: V;
-  label: string;
-  count?: number;
-}
 
 /** Only the types there are files of, with how many, and the one chosen. */
 export function kindOptions(

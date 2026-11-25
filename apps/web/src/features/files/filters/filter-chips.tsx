@@ -1,5 +1,5 @@
 import { useId } from "react";
-import type { FilterOption } from "./filter-options";
+import type { FilterOption } from "@/shared/ui/filter-select";
 
 interface FilterChipsProps<V extends string> {
   legend: string;
