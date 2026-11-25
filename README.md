@@ -68,6 +68,16 @@ Staff keep files at `/files`, private to whoever uploaded them, the Director inc
 - **Sharing with a client** emails its people once per batch, with a count and no file names.
 - **A deleted staff account** hands its files to the Director (a trigger in the `library_rls` migration); merging clients moves their shares.
 
+## Client forms
+
+Staff with `pages.forms` build forms at `/forms` for clients in their scope, and clients answer them on the same address. A form written by a reviewer (`forms.review`, and the Director) goes straight to the client; anyone else's is reviewed first, and is approved or returned with a note. Statuses: in review, with client, returned, answered, withdrawn. Routes are under `/api/forms` (staff), `/api/me/forms` (clients) and `/api/clients/:id/forms` (the profile's Surveys assigned and Responses).
+
+- **A form** holds up to 100 questions (text, paragraph, file, checklist with one or several answers), as one list or in titled sections. Once its client has been able to see it, it can't move to another client. Every save names the version it started from; a clash answers 409 `form_changed`. The builder keeps unsent work in the browser.
+- **One answer per company.** Each person's draft is saved as they type; the first to send wins (409 `form_answered`) and answers can't change afterwards. Files (up to 5 MB, type read from the bytes) are uploaded when the answers are sent, not kept in a draft.
+- **Reading answers** needs the client in scope, authorship, or the Director; other reviewers see the form without them. Export is an `.xlsx` whose cells are all text. Exports and file downloads are audited.
+- **Withdrawing** closes a form for good; "Send again" opens the builder with its questions for any client.
+- **A deleted staff account** hands its forms to the Director (a trigger in the `forms_rls` migration); merging clients moves their forms.
+
 ## Tests
 
 ```sh
