@@ -6,7 +6,6 @@ import {
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { emailField } from "@/features/auth/fields";
 import { isolate } from "@/shared/lib/bidi";
 import { Button } from "@/shared/ui/button";
 import {
@@ -24,48 +23,11 @@ import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
 import { ChoiceCards } from "@/shared/ui/choice-cards";
 import { ClientPicker } from "../pickers/client-picker";
-import { DurationSelect, type Duration } from "../pickers/duration-select";
+import { DurationSelect } from "../pickers/duration-select";
 import { meetingError } from "../meeting-errors";
 import { staffMeetingsApi } from "../meetings-api";
 import { bookingRequestsQuery, MEETINGS } from "../meetings-queries";
-
-type WindowDays = (typeof BOOKING_WINDOW_DAYS)[number];
-
-interface Draft {
-  kind: "client" | "guest";
-  client: { id: string; name: string } | null;
-  guestName: string;
-  guestEmail: string;
-  topic: string;
-  notes: string;
-  duration: Duration;
-  windowDays: WindowDays;
-}
-
-const blank: Draft = {
-  kind: "client",
-  client: null,
-  guestName: "",
-  guestEmail: "",
-  topic: "",
-  notes: "",
-  duration: 30,
-  windowDays: 14,
-};
-
-type Errors = Partial<Record<keyof Draft, string>>;
-
-function check(draft: Draft): Errors {
-  const errors: Errors = {};
-  if (draft.kind === "client" && !draft.client) errors.client = "meetings.form.clientRequired";
-  if (draft.kind === "guest") {
-    if (!draft.guestName.trim()) errors.guestName = "meetings.form.nameRequired";
-    const email = emailField.safeParse(draft.guestEmail);
-    if (!email.success) errors.guestEmail = email.error.issues[0]!.message;
-  }
-  if (!draft.topic.trim()) errors.topic = "meetings.form.topicRequired";
-  return errors;
-}
+import { type WindowDays, type Draft, blank, type Errors, check } from "./booking-link-draft";
 
 /** Staff send a client's owner or a guest a link to pick one of their open times. */
 export function BookingLinkDialog({
