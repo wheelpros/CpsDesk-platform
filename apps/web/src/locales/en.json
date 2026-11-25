@@ -618,6 +618,7 @@
         "scheduled": "Scheduled: the client sees it from its date.",
         "published": "Published: the client sees it now."
       },
+      "goesLive": "It goes live at midnight in {{zone}}: {{mine}} for you.",
       "saveDraft": "Save as draft",
       "schedule": "Schedule phase",
       "publish": "Publish phase",
@@ -1227,6 +1228,23 @@
       "tooMany": "Up to {{max}} files at once. The rest were left out.",
       "sharedLater_one": "The file was uploaded but not shared with the client. Share it again.",
       "sharedLater_other": "{{count}} files were uploaded but not shared with the clients. Share them again."
+    }
+  },
+  "settings": {
+    "subtitle": "How your agency works.",
+    "timeZone": {
+      "title": "Time zone",
+      "description": "Decides when scheduled phases go live and when work is overdue. Meetings always show in each person's own time.",
+      "current": "Your agency's time now",
+      "change": "Change time zone",
+      "search": "Search time zones",
+      "none": "No time zones found.",
+      "useHere": "Use {{zone}}",
+      "save": "Save time zone",
+      "confirmTitle": "Use {{zone}} for your agency?",
+      "confirmBody": "Phases dated around today may appear or hide for clients, and some work may become overdue or stop being overdue. Booked meetings don't move.",
+      "saved": "Your agency now follows {{zone}}.",
+      "unknown": "Choose a time zone from the list."
     }
   }
 }

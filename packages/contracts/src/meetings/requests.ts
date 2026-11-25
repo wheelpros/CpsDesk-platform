@@ -1,6 +1,7 @@
 /* What the calendar and meetings pages send. */
 import { z } from "zod";
 import { emailSchema, optionalText } from "../shared/contact-fields";
+import { timeZoneSchema } from "../shared/time-zone";
 import { calendarQuerySchema } from "../dashboard/requests";
 import {
   BOOKING_WINDOW_DAYS,
@@ -16,20 +17,6 @@ import {
   TIME_OFF_LIMIT,
   WEEKDAYS,
 } from "./limits";
-
-/** An IANA zone the runtime knows, like "Asia/Riyadh". */
-export const timeZoneSchema = z
-  .string()
-  .min(1)
-  .max(64)
-  .refine((zone) => {
-    try {
-      new Intl.DateTimeFormat("en", { timeZone: zone });
-      return true;
-    } catch {
-      return false;
-    }
-  }, "Choose a time zone from the list");
 
 /** An instant with its offset, as the pickers send it. */
 export const instantSchema = z.iso.datetime({ offset: true });

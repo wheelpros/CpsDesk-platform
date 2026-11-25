@@ -16,6 +16,7 @@ import { SignUpPage } from "@/features/auth/sign-up-page";
 import { ClientsPage } from "@/features/clients/list/clients-page";
 import { ClientProfilePage } from "@/features/clients/profile/client-profile-page";
 import { SignUpRequestPage } from "@/features/clients/sign-up/sign-up-request-page";
+import { SettingsPage } from "@/features/settings/settings-page";
 import { meQuery } from "@/features/auth/use-session";
 import { DashboardPage } from "@/features/dashboard/dashboard-page";
 import { FilesPage } from "@/features/files/files-page";
@@ -103,7 +104,6 @@ const COMING_SOON = [
   "/notifications",
   "/tracking",
   "/activity-reports",
-  "/settings",
   "/help",
 ] as const satisfies readonly MenuPath[];
 
@@ -190,6 +190,7 @@ const routeTree = rootRoute.addChildren([
     page("/projects", ProjectsPage),
     page("/appointments", AppointmentsPage),
     page("/files", FilesPage),
+    page("/settings", SettingsPage),
     newProjectRoute,
     editProjectRoute,
     projectRoute,

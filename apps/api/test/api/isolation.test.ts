@@ -316,6 +316,35 @@ describe("shell counts across agencies", () => {
   });
 });
 
+describe("the time zone across agencies", () => {
+  const url = "/api/settings/time-zone";
+
+  it("changes only the host's agency, whatever the body says", async () => {
+    const before = (await call("GET", url, host("beta"))).json();
+    const betaId = (await call("GET", "/api/agency", host("beta"))).json().id;
+    const body = { timeZone: "Asia/Tokyo", agencyId: betaId };
+    expect((await call("PUT", url, host("acme"), body)).statusCode).toBe(200);
+    expect((await call("GET", url, host("acme"))).json().timeZone).toBe("Asia/Tokyo");
+    expect((await call("GET", url, host("beta"))).json()).toEqual(before);
+  });
+
+  it("won't answer one agency's session on another agency's host", async () => {
+    for (const [method, path] of [
+      ["GET", url],
+      ["PUT", url],
+      ["POST", `${url}/detected`],
+    ] as const) {
+      const res = await testApp.app.inject({
+        method,
+        url: path,
+        payload: method === "GET" ? undefined : { timeZone: "Asia/Tokyo" },
+        headers: { host: host("beta"), origin: originOf("beta"), cookie: cookies.acme },
+      });
+      expect(res.statusCode).toBe(401);
+    }
+  });
+});
+
 describe("projects across agencies", () => {
   const body = (clientId: string) => ({
     clientId,

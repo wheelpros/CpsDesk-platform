@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { check, pgPolicy, pgTable, text, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { check, pgPolicy, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 import { createdAt, currentAgency } from "./tenancy";
 
 export const agencies = pgTable(
@@ -14,6 +14,8 @@ export const agencies = pgTable(
       .default("ar"),
     // An IANA name. Decides which day it is for the agency's projects and due dates.
     timeZone: text("time_zone").notNull().default("Asia/Riyadh"),
+    // Null while the zone is still the starting guess.
+    timeZoneSetAt: timestamp("time_zone_set_at", { withTimezone: true }),
     status: text("status", { enum: ["active", "suspended"] })
       .notNull()
       .default("active"),
@@ -36,6 +38,13 @@ export const agencies = pgTable(
       as: "permissive",
       for: "select",
       using: sql`${t.id} = ${currentAgency}`,
+    }),
+    // The API may only change the columns granted to it: the time zone.
+    pgPolicy("tenant_settings", {
+      as: "permissive",
+      for: "update",
+      using: sql`${t.id} = ${currentAgency}`,
+      withCheck: sql`${t.id} = ${currentAgency}`,
     }),
   ],
 );

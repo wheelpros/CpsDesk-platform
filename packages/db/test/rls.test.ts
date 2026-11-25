@@ -150,6 +150,21 @@ describe("row-level security as the API's role", () => {
     expect(rows.map((r) => r.id)).toEqual([acme]);
   });
 
+  it("changes its own agency's time zone, and nothing else about any agency", async () => {
+    const changed = await withTenant(app.db, acme, (tx) =>
+      tx.update(agencies).set({ timeZone: "Africa/Cairo" }).returning({ id: agencies.id }),
+    );
+    expect(changed.map((row) => row.id)).toEqual([acme]);
+    const [other] = await owner.db.select().from(agencies).where(eq(agencies.id, beta));
+    expect(other!.timeZone).not.toBe("Africa/Cairo");
+    for (const change of [{ name: "Taken" }, { subdomain: "taken" }, { status: "suspended" }]) {
+      const attempt = withTenant(app.db, acme, (tx) =>
+        tx.update(agencies).set(change as Partial<typeof agencies.$inferInsert>),
+      );
+      expect(await postgresError(attempt)).toMatch(/permission denied/);
+    }
+  });
+
   it("can't create agencies", async () => {
     const create = app.db.insert(agencies).values({ subdomain: "evil", name: "Evil" });
     expect(await postgresError(create)).toMatch(/permission denied/);
