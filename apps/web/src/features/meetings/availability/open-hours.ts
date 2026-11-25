@@ -1,5 +1,9 @@
 import { WEEKDAYS, type Availability } from "@cpsdesk/contracts";
-import { DAY_MINUTES, minuteOf, type MinuteSpan } from "@/shared/calendar/time-grid-layout";
+import {
+  DAY_MINUTES,
+  minuteOf,
+  type MinuteSpan,
+} from "@/shared/calendar/time-grid/time-grid-layout";
 import { browserZone } from "@/shared/lib/time-zones";
 import { addDays, clockOf, dayOf, instantOf } from "../meeting-time";
 

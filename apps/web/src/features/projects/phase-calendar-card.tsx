@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { MonthCalendar, type CalendarEntry } from "@/shared/calendar/month-calendar";
+import { MonthCalendar } from "@/shared/calendar/month/month-calendar";
+import type { CalendarEntry } from "@/shared/calendar/calendar-entry";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 
 interface PhaseCalendarCardProps {

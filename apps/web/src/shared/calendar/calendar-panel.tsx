@@ -2,13 +2,15 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { monthOfDate, today } from "./calendar-grid";
-import { fullDate, MonthGrid, monthTitle, type CalendarEntry } from "./month-calendar";
+import { MonthGrid } from "./month/month-grid";
+import { fullDate, monthTitle } from "./date-names";
+import type { CalendarEntry } from "./calendar-entry";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { dateLocaleOf } from "@/shared/lib/dates";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { rangeOf, shiftDay, weekOf, type CalendarView } from "./calendar-range";
-import { TimeGrid, type TimeGridActions } from "./time-grid";
+import { TimeGrid, type TimeGridActions } from "./time-grid/time-grid";
 import { WeekList } from "./week-list";
 
 interface CalendarPanelProps extends TimeGridActions {

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import { entryTone, type CalendarEntry } from "./month-calendar";
+import { entryTone } from "../entry-tone";
+import type { CalendarEntry } from "../calendar-entry";
 import { cn } from "@/shared/lib/cn";
 
 interface TimeGridEntryProps {

@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { byDay, today } from "./calendar-grid";
-import { EntryChip, fullDate, weekdayName, type CalendarEntry } from "./month-calendar";
+import { EntryChip } from "./entry-chip";
+import { fullDate, weekdayName } from "./date-names";
+import type { CalendarEntry } from "./calendar-entry";
 import { cn } from "@/shared/lib/cn";
 import { dateLocaleOf } from "@/shared/lib/dates";
 

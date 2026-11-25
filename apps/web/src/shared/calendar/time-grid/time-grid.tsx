@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import { byDay, today } from "./calendar-grid";
-import { fullDate, weekdayName, type CalendarEntry } from "./month-calendar";
+import { byDay, today } from "../calendar-grid";
+import { fullDate, weekdayName } from "../date-names";
+import type { CalendarEntry } from "../calendar-entry";
 import { cn } from "@/shared/lib/cn";
 import { dateLocaleOf } from "@/shared/lib/dates";
 import { TimeGridColumn } from "./time-grid-column";
@@ -17,7 +18,7 @@ import {
   type MinuteSpan,
 } from "./time-grid-layout";
 import { ROW_HEIGHT, topOf } from "./time-grid-size";
-import { useNow } from "./use-now";
+import { useNow } from "../use-now";
 
 /** What a page adds to the hours: what a click does, and when its reader is open. */
 export interface TimeGridActions {

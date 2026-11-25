@@ -11,7 +11,7 @@ import { meetingsBetweenQuery, upcomingMeetingsQuery } from "@/features/meetings
 import { useLinkedMeeting } from "@/features/meetings/use-linked-meeting";
 import { useMeetingDialogs } from "@/features/meetings/use-meeting-dialogs";
 import { today, weekStartFor } from "@/shared/calendar/calendar-grid";
-import type { CalendarEntry } from "@/shared/calendar/month-calendar";
+import type { CalendarEntry } from "@/shared/calendar/calendar-entry";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { Button } from "@/shared/ui/button";
 import { PageHeader } from "@/shared/ui/page-header";

@@ -9,7 +9,7 @@ import { CalendarPanel } from "@/shared/calendar/calendar-panel";
 import { CALENDAR_VIEWS, rangeOf, type CalendarView } from "@/shared/calendar/calendar-range";
 import { HEADER_TABS } from "@/shared/ui/header-tabs";
 import { today, weekStartFor } from "@/shared/calendar/calendar-grid";
-import { fullDate } from "@/shared/calendar/month-calendar";
+import { fullDate } from "@/shared/calendar/date-names";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { dateLocaleOf } from "@/shared/lib/dates";
 import { Badge } from "@/shared/ui/badge";
