@@ -1,6 +1,6 @@
 import { test as base } from "@playwright/test";
 
-import { browseLikeAgencyVisitors } from "./support";
+import { browseLikeAgencyVisitors } from "./environment";
 
 export { expect, type Page } from "@playwright/test";
 

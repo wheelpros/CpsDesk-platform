@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Locator } from "@playwright/test";
-import { expect, test, type Page } from "./fixtures";
-import { agencyUrl, sessionFile } from "./support";
+import { expect, test, type Page } from "./support/fixtures";
+import { agencyUrl, sessionFile } from "./support/environment";
 
 async function expectNoViolations(page: Page) {
   const results = await new AxeBuilder({ page })

@@ -2,8 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import type { TestInfo } from "@playwright/test";
 import ar from "../src/locales/ar.json" with { type: "json" };
 import en from "../src/locales/en.json" with { type: "json" };
-import { expect, test, type Page } from "./fixtures";
-import { agencyUrl, DEMO_PASSWORD } from "./support";
+import { expect, test, type Page } from "./support/fixtures";
+import { agencyUrl, DEMO_PASSWORD } from "./support/environment";
 
 type Copy = typeof en.forms;
 

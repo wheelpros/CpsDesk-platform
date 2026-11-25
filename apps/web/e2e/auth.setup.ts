@@ -1,5 +1,5 @@
 import { expect, test as setup } from "@playwright/test";
-import { agencyUrl, DEMO_PASSWORD, directorOf, sessionFile } from "./support";
+import { agencyUrl, DEMO_PASSWORD, directorOf, sessionFile } from "./support/environment";
 
 // Through the browser: it resolves *.localhost itself, which Node's DNS doesn't everywhere.
 for (const subdomain of ["acme", "beta"]) {

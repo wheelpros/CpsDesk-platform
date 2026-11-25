@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "./fixtures";
-import { agencyUrl } from "./support";
+import { expect, test } from "./support/fixtures";
+import { agencyUrl } from "./support/environment";
 
 /* Pages with no account menu carry the theme and language switches in their top end corner. */
 

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./fixtures";
-import { agencyUrl, DEMO_PASSWORD, sessionFile } from "./support";
+import { expect, test, type Page } from "./support/fixtures";
+import { agencyUrl, DEMO_PASSWORD, sessionFile } from "./support/environment";
 
 async function expectNoViolations(page: Page) {
   // axe would otherwise measure a toast's colours halfway through its fade-in.
