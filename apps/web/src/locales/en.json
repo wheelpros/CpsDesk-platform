@@ -1230,6 +1230,344 @@
       "sharedLater_other": "{{count}} files were uploaded but not shared with the clients. Share them again."
     }
   },
+  "forms": {
+    "title": "Forms",
+    "new": "New form",
+    "subtitle": {
+      "reviewer": "All forms and reviews.",
+      "author": "Forms you made for your clients.",
+      "client": "Forms {{agency}} asked you to fill in."
+    },
+    "search": "Search forms",
+    "pager": "Pages of forms",
+    "listSeparator": ", ",
+    "more_one": "+ {{count}} more",
+    "more_other": "+ {{count}} more",
+    "questionCount_one": "{{count}} question",
+    "questionCount_other": "{{count}} questions",
+    "filters": {
+      "client": "Client",
+      "allClients": "All clients",
+      "status": "Status",
+      "allStatuses": "All statuses"
+    },
+    "status": {
+      "review": "In review",
+      "with_client": "With client",
+      "returned": "Returned",
+      "completed": "Answered",
+      "withdrawn": "Withdrawn"
+    },
+    "heading": {
+      "to_review": "To review",
+      "review": "In review",
+      "with_client": "With clients",
+      "returned": "Returned",
+      "completed": "Answered",
+      "withdrawn": "Withdrawn",
+      "waiting": "Waiting for you",
+      "answered": "Answered"
+    },
+    "since": {
+      "today": "today",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days"
+    },
+    "summary": {
+      "title": "Forms by status",
+      "forms_one": "form",
+      "forms_other": "forms",
+      "longest": "Longest in review",
+      "clear": "All clear",
+      "nothing": "Nothing is in review.",
+      "review": "Review",
+      "view": "View"
+    },
+    "empty": {
+      "none": "No forms yet",
+      "noMatch": "No forms match",
+      "noMatchHint": "Change the search or the filters.",
+      "clear": "Clear filters",
+      "staffHint": "Make a form to ask a client for what you need.",
+      "clientHint": "Forms your team sends appear here."
+    },
+    "client": {
+      "sent": "Sent {{date}}"
+    },
+    "type": {
+      "text": "Text",
+      "paragraph": "Paragraph",
+      "file": "File upload",
+      "checklist": "Checklist"
+    },
+    "typeHint": {
+      "text": "One short line",
+      "paragraph": "A few sentences",
+      "file": "The client uploads a file",
+      "checklist": "Choose from options"
+    },
+    "question": {
+      "options_one": "{{count}} option",
+      "options_other": "{{count}} options",
+      "one": "one answer",
+      "several": "several answers",
+      "required": "Required",
+      "optional": "Optional",
+      "optionalNote": "· optional"
+    },
+    "fact": {
+      "questions_one": "Question",
+      "questions_other": "Questions",
+      "required": "Required",
+      "minutes_one": "Minute",
+      "minutes_other": "Minutes",
+      "minutesLeft_one": "Minute left",
+      "minutesLeft_other": "Minutes left",
+      "sections_one": "Section",
+      "sections_other": "Sections",
+      "answered": "Answered",
+      "perCompany": "Answer per company"
+    },
+    "reader": {
+      "title": "Form",
+      "for": "For",
+      "by": "By",
+      "answeredBy": "Answered by",
+      "returned": "Returned:",
+      "noAnswer": "No answer",
+      "chosen": "Chosen",
+      "answersClosed": "You can see this form but not its answers, because you are not on this client's team."
+    },
+    "action": {
+      "export": "Export to Excel",
+      "sendAgain": "Send again",
+      "withdraw": "Withdraw",
+      "edit": "Edit",
+      "return": "Return",
+      "approve": "Approve and send"
+    },
+    "return": {
+      "title": "Return this form",
+      "note": "What should change?",
+      "missing": "Add a short note for the author.",
+      "submit": "Return form"
+    },
+    "withdraw": {
+      "title": "Withdraw this form?",
+      "body": "{{title}} leaves the review flow. You can send a copy later.",
+      "bodyWithClient": "The client can no longer open or answer {{title}}. You can send a copy later.",
+      "submit": "Withdraw form"
+    },
+    "editReleased": {
+      "title": "Edit a form the client has?",
+      "reviewer": "The client keeps the form and sees your changes.",
+      "author": "It leaves the client until a reviewer approves it again.",
+      "submit": "Edit form"
+    },
+    "toast": {
+      "sent": "Sent to the client",
+      "sentForReview": "Sent for review",
+      "approved": "Approved and sent to the client",
+      "returned": "Returned to the author",
+      "withdrawn": "Form withdrawn",
+      "questionDeleted": "Question deleted",
+      "moved": "Moved to {{section}}",
+      "sectionDeleted": "Section deleted",
+      "sectionDeletedKept": "Section deleted, questions kept"
+    },
+    "errors": {
+      "gone": "This form is no longer here.",
+      "changed": "Someone changed this form first. Check it again.",
+      "editClash": "Someone changed or decided this form while you were editing. Open it again to continue.",
+      "notAllowed": "You can no longer send this form to that client."
+    },
+    "leave": {
+      "title": "Leave without sending?",
+      "body": "This form is not sent. Your work stays in this browser until you come back.",
+      "filesTitle": "Leave without sending your files?",
+      "filesBody": "Your written answers are saved. Files are only sent with the form, so you will choose them again.",
+      "leave": "Leave",
+      "stay": "Keep working"
+    },
+    "builder": {
+      "newTitle": "New form",
+      "editTitle": "Edit form",
+      "back": "Back to Forms",
+      "direct": "Goes straight to the client.",
+      "viaReview": "A reviewer checks it before the client sees it.",
+      "ready": "Ready to send",
+      "percentReady": "{{percent}}% ready",
+      "restored": "Your unsent work is back.",
+      "startOver": "Start over",
+      "step": {
+        "details": "Details",
+        "questions": "Questions",
+        "preview": "Preview"
+      },
+      "continue": "Continue",
+      "previous": "Back",
+      "send": "Send to client",
+      "sendForReview": "Send for review",
+      "client": "Client",
+      "chooseClient": "Choose a client",
+      "clientChosen": "Client: {{name}}",
+      "searchClients": "Search clients",
+      "noClients": "No client with that name.",
+      "name": "Form name",
+      "namePlaceholder": "Such as Brand questionnaire",
+      "message": "Message to the client",
+      "messagePlaceholder": "Why you are asking",
+      "longForm": "This form is getting long. Sections make it easier to answer.",
+      "addSection": "Add section",
+      "split": "Split into sections",
+      "firstSection": "First section",
+      "untitledSection": "Untitled section",
+      "nameSection": "Name this section",
+      "sectionTitle": "Section title",
+      "sectionUp": "Move section up",
+      "sectionDown": "Move section down",
+      "sectionDelete": "Delete section",
+      "emptySection": "This section is empty",
+      "addFirst": "Add your first question",
+      "whatKind": "What kind of answer do you need?",
+      "addQuestion": "Add question",
+      "insertHere": "Insert question here",
+      "question": "Question {{number}}",
+      "editQuestion": "Edit question {{number}}:",
+      "untitledQuestion": "Untitled question",
+      "writeQuestion": "Write your question",
+      "questionText": "Question text",
+      "options": "Options",
+      "option": "Option {{number}}",
+      "addOption": "Add option",
+      "removeOption": "Remove option {{number}}",
+      "answerType": "Answer type",
+      "clientChooses": "Client can choose",
+      "several": "Several answers",
+      "one": "One answer",
+      "section": "Section",
+      "up": "Move up",
+      "down": "Move down",
+      "duplicate": "Duplicate",
+      "deleteQuestion": "Delete question",
+      "done": "Done",
+      "full": "A form holds up to {{max}} questions.",
+      "nextDirect": "The client gets an email and can answer straight away.",
+      "nextReview": "A reviewer checks it first. The client sees it after approval."
+    },
+    "check": {
+      "client": "Choose who receives this form.",
+      "title": "Give the form a name so the client knows what it is.",
+      "noQuestion": "Add at least one question.",
+      "sectionTitle": "Name this section.",
+      "sectionEmpty": "Add a question, or delete this section.",
+      "prompt": "Write this question.",
+      "noOption": "Add at least one option.",
+      "repeatedOption": "“{{option}}” is already an option."
+    },
+    "fix": {
+      "count_one": "{{count}} thing to finish",
+      "count_other": "{{count}} things to finish",
+      "question": "Question {{number}}:",
+      "section": "Section {{number}}:",
+      "previous": "Previous one",
+      "next": "Next one",
+      "fix": "Fix it",
+      "allFixed": "All fixed"
+    },
+    "deleteSection": {
+      "title": "Delete this section?",
+      "body_one": "{{name}} has {{count}} question. Keep it in another section, or delete it too.",
+      "body_other": "{{name}} has {{count}} questions. Keep them in another section, or delete them too.",
+      "delete": "Delete questions too",
+      "keep": "Keep questions"
+    },
+    "answer": {
+      "from": "From {{agency}}",
+      "start": "Start",
+      "continue": "Continue",
+      "contents": "What is asked",
+      "startedBy_one": "{{names}} has also started answering. Your company sends one answer.",
+      "startedBy_other": "{{names}} have also started answering. Your company sends one answer.",
+      "saveAndClose": "Save and close",
+      "backToForms": "Back to Forms",
+      "seeAnswers": "See my answers",
+      "soFar": "Your answers so far",
+      "sections": "Sections",
+      "allSections": "All sections",
+      "skip": "Skip",
+      "next": "Next",
+      "nextSection": "Next section",
+      "review": "Review answers",
+      "back": "Back",
+      "change": "Change this answer",
+      "needed": "Answer this question to continue.",
+      "notYet": "Not answered yet",
+      "typeHere": "Type your answer",
+      "writeHere": "Write as much as you like",
+      "clearChoice": "Clear choice",
+      "chooseOne": "Choose one",
+      "chooseSeveral": "Choose all that apply",
+      "chooseFile": "Choose a file",
+      "dropHint": "or drop it here, up to {{size}}",
+      "fileReady": "ready to send",
+      "removeFile": "Remove file",
+      "fileTooBig": "This file is too large. Choose a smaller one.",
+      "fileBad": "This file can't be used. Choose one other file.",
+      "about_one": "About {{count}} minute",
+      "about_other": "About {{count}} minutes",
+      "gone": "This form is no longer waiting for you.",
+      "changed": "Your team changed this form. Check your answers and send again.",
+      "alreadySent": "A teammate already sent this form.",
+      "fileType": "This type of file can't be sent. Choose another one."
+    },
+    "keys": {
+      "text": "Press Enter to continue",
+      "paragraph": "Press Ctrl + Enter to continue",
+      "file": "One file",
+      "one": "Choose one, or press its letter",
+      "several": "Choose all that apply, or press their letters"
+    },
+    "progress": {
+      "label": "Progress",
+      "answered": "{{done}} of {{total}} answered",
+      "of": "{{done}} of {{total}}",
+      "done": "Done",
+      "question": "Question {{number}} of {{total}}",
+      "section": "Section {{number}} of {{total}}: {{name}}",
+      "requiredLeft_one": "{{count}} required left",
+      "requiredLeft_other": "{{count}} required left",
+      "optionalLeft": "Only optional questions left",
+      "allAnswered": "Everything is answered"
+    },
+    "save": {
+      "saving": "Saving…",
+      "saved": "Saved",
+      "failed": "Not saved yet"
+    },
+    "review": {
+      "title": "Check your answers",
+      "warning": "You can't change them after sending.",
+      "needed_one": "Still needed ({{count}})",
+      "needed_other": "Still needed ({{count}})",
+      "send": "Send answers",
+      "sending": "Sending…"
+    },
+    "sent": {
+      "title": "Thank you, your answers are sent",
+      "body": "{{agency}} will read them and get back to you.",
+      "by": "Sent by {{name}}, {{date}}",
+      "next": "Answer the next form"
+    },
+    "profile": {
+      "assigned": "Surveys assigned",
+      "assignedHint": "Every form made for this client.",
+      "assignedNone": "No form was made for this client yet.",
+      "responses": "Responses",
+      "responsesHint": "Forms this client has answered.",
+      "responsesNone": "This client has not answered a form yet."
+    }
+  },
   "settings": {
     "subtitle": "How your agency works.",
     "timeZone": {
