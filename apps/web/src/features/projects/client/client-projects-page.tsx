@@ -13,7 +13,7 @@ import { ListPager } from "@/shared/ui/list-pager";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { ProjectsEmpty } from "../list/projects-empty";
-import { LoadingRows } from "../loading-rows";
+import { LoadingRows } from "@/shared/ui/loading-rows";
 import { StatusPill, Timeline } from "../project-labels";
 import { clientProjectPageQuery } from "../projects-queries";
 import { StatTiles } from "../stat-tiles";

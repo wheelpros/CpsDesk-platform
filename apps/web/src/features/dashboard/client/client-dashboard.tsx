@@ -9,17 +9,17 @@ import { YourMeetings } from "@/features/meetings/client/your-meetings";
 import { isLive, meetingEntry, onDay } from "@/features/meetings/meeting-entries";
 import { meetingsBetweenQuery, upcomingMeetingsQuery } from "@/features/meetings/meetings-queries";
 import { useMeetingDialogs } from "@/features/meetings/use-meeting-dialogs";
-import { today, weekStartFor } from "@/features/projects/calendar/calendar-grid";
-import type { CalendarEntry } from "@/features/projects/calendar/month-calendar";
-import { LoadFailure } from "@/features/projects/load-failure";
+import { today, weekStartFor } from "@/shared/calendar/calendar-grid";
+import type { CalendarEntry } from "@/shared/calendar/month-calendar";
+import { LoadFailure } from "@/shared/ui/load-failure";
 import { Button } from "@/shared/ui/button";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { clientCalendarQuery } from "../dashboard-queries";
-import { HEADER_TABS } from "../header-tabs";
-import { CalendarLegend } from "./calendar-legend";
-import { CalendarPanel } from "./calendar-panel";
-import { CALENDAR_VIEWS, rangeOf, type CalendarView } from "./calendar-range";
+import { HEADER_TABS } from "@/shared/ui/header-tabs";
+import { CalendarLegend } from "@/shared/calendar/calendar-legend";
+import { CalendarPanel } from "@/shared/calendar/calendar-panel";
+import { CALENDAR_VIEWS, rangeOf, type CalendarView } from "@/shared/calendar/calendar-range";
 import { DailySchedule } from "./daily-schedule";
 
 /** ?meeting= from an email opens that meeting once the client's meetings arrive. */

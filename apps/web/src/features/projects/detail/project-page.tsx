@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { ClientProjectView } from "../client/client-project-view";
-import { LoadFailure } from "../load-failure";
+import { LoadFailure } from "@/shared/ui/load-failure";
 import { projectQuery } from "../projects-queries";
 import { StaffProjectView } from "./staff-project-view";
 

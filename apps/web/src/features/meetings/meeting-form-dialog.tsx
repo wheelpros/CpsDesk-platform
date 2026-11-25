@@ -7,7 +7,7 @@ import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { emailField } from "@/features/auth/fields";
-import { today } from "@/features/projects/calendar/calendar-grid";
+import { today } from "@/shared/calendar/calendar-grid";
 import { isolate } from "@/shared/lib/bidi";
 import { Button } from "@/shared/ui/button";
 import { DatePicker } from "@/shared/ui/date-picker";

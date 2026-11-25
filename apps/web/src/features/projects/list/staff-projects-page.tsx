@@ -10,7 +10,7 @@ import { Card } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
 import { PageHeader } from "@/shared/ui/page-header";
 import { staffProjectPageQuery } from "../projects-queries";
-import { LoadingRows } from "../loading-rows";
+import { LoadingRows } from "@/shared/ui/loading-rows";
 import { StatTiles } from "../stat-tiles";
 import { ProjectFilters } from "./project-filters";
 import { ProjectRows } from "./project-rows";

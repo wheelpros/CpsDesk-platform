@@ -1,11 +1,7 @@
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import { byDay, today } from "@/features/projects/calendar/calendar-grid";
-import {
-  fullDate,
-  weekdayName,
-  type CalendarEntry,
-} from "@/features/projects/calendar/month-calendar";
+import { byDay, today } from "./calendar-grid";
+import { fullDate, weekdayName, type CalendarEntry } from "./month-calendar";
 import { cn } from "@/shared/lib/cn";
 import { dateLocaleOf } from "@/shared/lib/dates";
 import { TimeGridColumn } from "./time-grid-column";

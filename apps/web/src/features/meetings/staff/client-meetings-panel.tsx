@@ -2,13 +2,8 @@ import type { Meeting } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  monthGrid,
-  monthOfDate,
-  today,
-  weekStartFor,
-} from "@/features/projects/calendar/calendar-grid";
-import { LoadFailure } from "@/features/projects/load-failure";
+import { monthGrid, monthOfDate, today, weekStartFor } from "@/shared/calendar/calendar-grid";
+import { LoadFailure } from "@/shared/ui/load-failure";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { MeetingFormDialog } from "../meeting-form-dialog";

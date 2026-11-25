@@ -1,9 +1,5 @@
 import { WEEKDAYS, type Availability } from "@cpsdesk/contracts";
-import {
-  DAY_MINUTES,
-  minuteOf,
-  type MinuteSpan,
-} from "@/features/dashboard/client/time-grid-layout";
+import { DAY_MINUTES, minuteOf, type MinuteSpan } from "@/shared/calendar/time-grid-layout";
 import { addDays, browserZone, clockOf, dayOf, instantOf } from "./meeting-time";
 
 /** Monday first, as WEEKDAYS is; getUTCDay() starts on Sunday. */

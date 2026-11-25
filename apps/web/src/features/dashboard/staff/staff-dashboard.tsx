@@ -7,7 +7,7 @@ import { Badge } from "@/shared/ui/badge";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { myWorkQuery, teamWorkQuery } from "../dashboard-queries";
-import { HEADER_ROW, HEADER_TABS } from "../header-tabs";
+import { HEADER_ROW, HEADER_TABS } from "@/shared/ui/header-tabs";
 import { TeamWorkView } from "../team/team-work-view";
 import { MyWorkView } from "./my-work-view";
 

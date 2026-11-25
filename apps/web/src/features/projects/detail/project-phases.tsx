@@ -6,9 +6,9 @@ import { useFormatDate } from "@/shared/lib/dates";
 import { Button } from "@/shared/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
-import { monthOfDate } from "../calendar/calendar-grid";
-import { MonthCalendar } from "../calendar/month-calendar";
-import { LoadingRows } from "../loading-rows";
+import { monthOfDate } from "@/shared/calendar/calendar-grid";
+import { MonthCalendar } from "@/shared/calendar/month-calendar";
+import { LoadingRows } from "@/shared/ui/loading-rows";
 import { staffPhasePageQuery } from "../projects-queries";
 import { PhaseCard } from "./phase-card";
 

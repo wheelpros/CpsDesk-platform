@@ -3,7 +3,7 @@ import { useParams } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
-import { LoadFailure } from "../load-failure";
+import { LoadFailure } from "@/shared/ui/load-failure";
 import { phaseQuery, projectQuery, teamOptionsQuery } from "../projects-queries";
 import { PhaseForm } from "./phase-form";
 

@@ -7,7 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Folder, Upload } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadFailure } from "@/features/projects/load-failure";
+import { LoadFailure } from "@/shared/ui/load-failure";
 import { Button } from "@/shared/ui/button";
 import { Combobox } from "@/shared/ui/combobox";
 import { ListPager } from "@/shared/ui/list-pager";

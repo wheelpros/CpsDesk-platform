@@ -2,7 +2,7 @@ import type { BookingRequest } from "@cpsdesk/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoadFailure } from "@/features/projects/load-failure";
+import { LoadFailure } from "@/shared/ui/load-failure";
 import { isolate } from "@/shared/lib/bidi";
 import { useFormatDate } from "@/shared/lib/dates";
 import { Badge } from "@/shared/ui/badge";

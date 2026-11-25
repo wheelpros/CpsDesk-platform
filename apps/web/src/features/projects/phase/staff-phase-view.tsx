@@ -10,7 +10,7 @@ import { useFormatDate } from "@/shared/lib/dates";
 import { Card, CardHeader, CardTitle } from "@/shared/ui/card";
 import { PageHeader } from "@/shared/ui/page-header";
 import { DeletePhaseDialog } from "../delete-phase-dialog";
-import { FileList } from "../file-list";
+import { FileList } from "@/shared/ui/file-list";
 import { Lightbox, PictureButton, PictureGrid } from "../lightbox";
 import { DoneBadge, VisibilityBadge } from "../project-labels";
 import { AssignedTable } from "./assigned-table";
