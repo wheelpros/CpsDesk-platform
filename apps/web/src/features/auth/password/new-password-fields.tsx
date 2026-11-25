@@ -2,7 +2,7 @@ import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { FormField } from "@/shared/ui/form-field";
 import { PasswordInput } from "@/shared/ui/password-input";
-import { PASSWORD_MIN_LENGTH, type NewPasswordForm } from "./fields";
+import { PASSWORD_MIN_LENGTH, type NewPasswordForm } from "../fields";
 
 /** New password and its confirmation, for reset and for accepting an invitation. */
 export function NewPasswordFields<T extends NewPasswordForm>({ form }: { form: UseFormReturn<T> }) {

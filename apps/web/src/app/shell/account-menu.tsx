@@ -14,7 +14,7 @@ import {
 import { cn } from "@/shared/lib/cn";
 import { useSidebar } from "@/shared/ui/sidebar";
 import { CLIENT_PROFILE } from "./navigation";
-import { MenuPreferences } from "./preferences";
+import { MenuPreferences } from "@/shared/preferences/preferences";
 
 /** The first letter of a name, as the original portal's avatar showed it. */
 export function initialOf(name: string): string {

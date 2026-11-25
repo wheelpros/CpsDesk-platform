@@ -1,9 +1,9 @@
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useAgencyName } from "@/app/agency-context";
-import { AgencyLogo } from "@/app/agency-logo";
-import { CornerPreferences } from "@/app/preferences";
+import { useAgencyName } from "@/shared/agency/agency-context";
+import { AgencyLogo } from "@/shared/agency/agency-logo";
+import { CornerPreferences } from "@/shared/preferences/preferences";
 import { cn } from "@/shared/lib/cn";
 import { AuthTabs } from "./auth-tabs";
 import { LoginSlideshow } from "./login-slideshow";

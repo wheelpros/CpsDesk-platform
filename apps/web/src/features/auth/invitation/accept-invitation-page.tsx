@@ -5,17 +5,17 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import type { Invitation } from "@cpsdesk/contracts";
-import { useAgencyName } from "@/app/agency-context";
+import { useAgencyName } from "@/shared/agency/agency-context";
 import { Button } from "@/shared/ui/button";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
-import { BackToSignIn } from "./auth-links";
-import { AuthLayout, FormStatus } from "./auth-layout";
-import { newPasswordForm } from "./fields";
-import { NewPasswordFields } from "./new-password-fields";
-import { linkFailureKey } from "./reset-password-page";
-import { useAcceptInvitation } from "./use-session";
-import { useLinkToken } from "./use-link-token";
+import { BackToSignIn } from "../layout/auth-links";
+import { AuthLayout, FormStatus } from "../layout/auth-layout";
+import { newPasswordForm } from "../fields";
+import { NewPasswordFields } from "../password/new-password-fields";
+import { linkFailureKey } from "../password/reset-password-page";
+import { useAcceptInvitation } from "../use-session";
+import { useLinkToken } from "../use-link-token";
 import { authApi } from "@/features/auth/auth-api";
 
 /** The original portal's "Join your team" page, for staff and clients alike. */

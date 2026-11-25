@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useAgency } from "@/app/agency-context";
+import { useAgency } from "@/shared/agency/agency-context";
 import { Button } from "@/shared/ui/button";
 import { safeRedirect } from "./safe-redirect";
 

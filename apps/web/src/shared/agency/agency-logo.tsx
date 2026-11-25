@@ -1,6 +1,6 @@
 import { cn } from "@/shared/lib/cn";
 import { useAgency, useAgencyName } from "./agency-context";
-import { useIsDark } from "./theme";
+import { useIsDark } from "../theme/theme";
 
 /** The agency's logo (its dark version in the dark theme), or its name when it has none. */
 export function AgencyLogo({ className }: { className?: string }) {

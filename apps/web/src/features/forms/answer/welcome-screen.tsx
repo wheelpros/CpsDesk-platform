@@ -1,6 +1,6 @@
 import { Check, Clock, MessageSquareText, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useAgencyName } from "@/app/agency-context";
+import { useAgencyName } from "@/shared/agency/agency-context";
 import { isolate } from "@/shared/lib/bidi";
 import { cn } from "@/shared/lib/cn";
 import { formatList } from "@/shared/lib/lists";

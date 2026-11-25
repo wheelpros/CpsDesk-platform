@@ -9,13 +9,13 @@ import { Button } from "@/shared/ui/button";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { PasswordInput } from "@/shared/ui/password-input";
-import { ForgotPasswordLink } from "./auth-links";
-import { FormStatus, PlainAuthLayout, switchLinkClass } from "./auth-layout";
-import { plainField, plainForm, plainSubmit } from "./plain-form";
-import { emailField } from "./fields";
+import { ForgotPasswordLink } from "../layout/auth-links";
+import { FormStatus, PlainAuthLayout, switchLinkClass } from "../layout/auth-layout";
+import { plainField, plainForm, plainSubmit } from "../plain-form";
+import { emailField } from "../fields";
 import { GoogleSignIn } from "./google-button";
 import { safeRedirect } from "./safe-redirect";
-import { useCurrentUser, useSignIn } from "./use-session";
+import { useCurrentUser, useSignIn } from "../use-session";
 
 const signInForm = z.object({
   email: emailField,

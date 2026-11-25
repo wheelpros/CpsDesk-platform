@@ -1,7 +1,7 @@
 /*
  * Runs before the first paint (a blocking script in index.html, kept as a file
  * so the Content-Security-Policy can refuse inline scripts), so a dark choice
- * never flashes light. src/app/theme.ts takes over once the app loads and must
+ * never flashes light. src/shared/theme/theme.ts takes over once the app loads and must
  * agree with this: key "cpsdesk.theme", values light | dark | system.
  */
 /* global window, document, localStorage */

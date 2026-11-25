@@ -26,7 +26,7 @@ Multi-agency rebuild of the CpsDesk client portal. See README.md for setup and l
 - Pickers that choose a person or record use the shared shadcn `Combobox` (select-style trigger, searchable list, an explicit `aria-label`).
 - Confirmations go through `ConfirmDialog`, with a typed word for permanent actions.
 - English inside Arabic pages: values start on the reading side like everything else; isolate them inline (`<bdi>`, `<span dir="ltr">`, `isolate()`), never by flipping the cell.
-- Page-wide changes (theme, language) go through `runViewTransition` in `app/view-transition.ts`: a circular reveal from the clicked control for the theme, a short slide from the new reading side for the language. Nothing animates on first load; reduced motion and browsers without view transitions switch at once. Switch motion uses transform and opacity only.
+- Page-wide changes (theme, language) go through `runViewTransition` in `shared/theme/view-transition.ts`: a circular reveal from the clicked control for the theme, a short slide from the new reading side for the language. Nothing animates on first load; reduced motion and browsers without view transitions switch at once. Switch motion uses transform and opacity only.
 
 ## Tests come with the change
 

@@ -12,7 +12,7 @@ import { errorMessage } from "@/shared/lib/error-message";
 import { formatList } from "@/shared/lib/lists";
 import { Button } from "@/shared/ui/button";
 import { toast } from "@/shared/ui/sonner";
-import { useAgencyToday } from "@/app/agency-context";
+import { useAgencyToday } from "@/shared/agency/agency-context";
 import { DeletePhaseDialog } from "../delete-phase-dialog";
 import type { ImageChange } from "../image-picker";
 import { PROJECTS } from "../projects-queries";

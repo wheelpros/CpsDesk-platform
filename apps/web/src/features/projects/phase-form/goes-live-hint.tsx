@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useAgency } from "@/app/agency-context";
+import { useAgency } from "@/shared/agency/agency-context";
 import { isolate } from "@/shared/lib/bidi";
 import { dateLocaleOf } from "@/shared/lib/dates";
 import { browserZone, momentIn, startOfDayIn } from "@/shared/lib/time-zones";

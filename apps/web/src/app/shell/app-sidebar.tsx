@@ -16,8 +16,8 @@ import {
   useSidebar,
 } from "@/shared/ui/sidebar";
 import { AccountMenu } from "./account-menu";
-import { AgencyLogo } from "./agency-logo";
-import { useAgencyName } from "./agency-context";
+import { AgencyLogo } from "@/shared/agency/agency-logo";
+import { useAgencyName } from "@/shared/agency/agency-context";
 import { activeItem, menuFor } from "./navigation";
 import { useShellCounts } from "./shell-queries";
 

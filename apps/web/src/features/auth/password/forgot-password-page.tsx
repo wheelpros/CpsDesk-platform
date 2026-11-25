@@ -8,9 +8,9 @@ import { ApiRequestError } from "@/shared/lib/api";
 import { Button } from "@/shared/ui/button";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
-import { BackToSignIn } from "./auth-links";
-import { AuthLayout, FormStatus } from "./auth-layout";
-import { emailField } from "./fields";
+import { BackToSignIn } from "../layout/auth-links";
+import { AuthLayout, FormStatus } from "../layout/auth-layout";
+import { emailField } from "../fields";
 import { authApi } from "@/features/auth/auth-api";
 
 const forgotForm = z.object({ email: emailField });

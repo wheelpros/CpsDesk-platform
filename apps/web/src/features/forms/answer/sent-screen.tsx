@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useAgencyName } from "@/app/agency-context";
+import { useAgencyName } from "@/shared/agency/agency-context";
 import { isolate } from "@/shared/lib/bidi";
 import { cn } from "@/shared/lib/cn";
 import { useFormatDate } from "@/shared/lib/dates";

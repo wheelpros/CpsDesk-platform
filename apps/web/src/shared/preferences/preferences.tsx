@@ -4,9 +4,9 @@ import { useTranslation } from "react-i18next";
 import type { Locale } from "@cpsdesk/contracts";
 import { cn } from "@/shared/lib/cn";
 import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/shared/ui/dropdown-menu";
-import { applyLocale } from "./i18n";
-import { switchTheme, useTheme, type Theme } from "./theme";
-import { centreOf, runViewTransition } from "./view-transition";
+import { applyLocale } from "../i18n/i18n";
+import { switchTheme, useTheme, type Theme } from "../theme/theme";
+import { centreOf, runViewTransition } from "../theme/view-transition";
 
 /*
  * Theme and language, together: as two rows at the top of the account menu in
