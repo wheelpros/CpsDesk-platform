@@ -40,7 +40,7 @@ export function EditProjectPage() {
 
 /**
  * The form appears only once everything it needs has loaded. A refused or
- * failed load shows why, never a form that can't be saved (U-11).
+ * failed load shows why, never a form that can't be saved.
  */
 function FormLoader({ projectId }: { projectId?: string }) {
   const user = useSignedInUser();

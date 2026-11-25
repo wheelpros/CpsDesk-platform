@@ -46,7 +46,7 @@ export class ProjectPeopleRepository {
   }
 
   /**
-   * Who can work on a phase of a project (W-02): active staff on the client's
+   * Who can work on a phase of a project: active staff on the client's
    * team, the project's members, and its manager when allowed to be one.
    */
   async phasePool(

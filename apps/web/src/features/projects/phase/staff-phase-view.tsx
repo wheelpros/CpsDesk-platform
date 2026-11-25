@@ -73,7 +73,7 @@ export function StaffPhaseView({ phase }: { phase: StaffPhase }) {
               {phase.description ? (
                 <div
                   className="rich-text text-[14px] leading-relaxed"
-                  // Sanitised by the API on the way in (U-03); this is that stored markup.
+                  // Sanitised by the API on the way in; this is that stored markup.
                   dangerouslySetInnerHTML={{ __html: phase.description }}
                 />
               ) : (

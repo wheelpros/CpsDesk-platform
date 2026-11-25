@@ -115,7 +115,7 @@ export class ProjectFilesRepository {
 
   /**
    * A file, if the viewer may open it: its project is in their scope and, for
-   * a phase's file, the phase is one they may see (W-13). Clients reach only
+   * a phase's file, the phase is one they may see. Clients reach only
    * the project image, a live phase's cover and its files for the client.
    */
   async findVisible(

@@ -1,4 +1,4 @@
-import type { ProjectBucket } from "@cpsdesk/contracts";
+import type { PhaseVisibility, ProjectBucket } from "@cpsdesk/contracts";
 import { agencyToday, sql, type SQL } from "@cpsdesk/db";
 import type { ProjectViewer, StaffViewer } from "./project-viewer";
 
@@ -12,7 +12,7 @@ import type { ProjectViewer, StaffViewer } from "./project-viewer";
  * The projects a viewer may see. Clients: their company's. Staff: all of
  * them with projects.view_all; otherwise those of a client whose team they
  * are on, those they are a member of, and those they manage while they still
- * hold projects.be_manager (W-09).
+ * hold projects.be_manager.
  */
 export function projectScope(viewer: ProjectViewer): SQL | undefined {
   if (viewer.kind === "client") {
@@ -41,6 +41,11 @@ export const projectBucket = sql<ProjectBucket>`case
   when "projects"."start_date" > ${agencyToday} then 'upcoming'
   else 'active' end`;
 
+export const phaseVisibility = sql<PhaseVisibility>`case
+  when "project_phases"."status" = 'draft' then 'draft'
+  when "project_phases"."date" > ${agencyToday} then 'scheduled'
+  else 'published' end`;
+
 /** A phase the client sees: published, and its date (if it has one) has come. */
 export const phaseIsLive = sql<boolean>`("project_phases"."status" = 'published'
   and ("project_phases"."date" is null or "project_phases"."date" <= ${agencyToday}))`;
@@ -49,7 +54,7 @@ export const phaseIsLive = sql<boolean>`("project_phases"."status" = 'published'
  * The phases a viewer may see in a project they can open. Clients: live ones.
  * Staff: published ones and their own drafts, and every draft with
  * tasks.see_drafts or as the acting manager. One rule for the list, a single
- * phase, the calendar and the files (W-13).
+ * phase, the calendar and the files.
  */
 export function phaseScope(viewer: ProjectViewer): SQL {
   if (viewer.kind === "client") return phaseIsLive;

@@ -32,7 +32,7 @@ export function ProjectForm({ options, project }: ProjectFormProps) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const today = useAgencyToday();
-  // One key per open form: a retry after a lost answer finds the first project (D-06).
+  // One key per open form: a retry after a lost answer finds the first project.
   const [idempotencyKey] = useState(() => crypto.randomUUID());
   const [image, setImage] = useState<ImageChange>(null);
   const form = useForm<ProjectFormValues>({

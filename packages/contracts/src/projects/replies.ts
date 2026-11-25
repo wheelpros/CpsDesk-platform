@@ -248,7 +248,7 @@ export type ClientPhase = z.infer<typeof clientPhaseSchema>;
 export const phaseSchema = z.discriminatedUnion("view", [staffPhaseSchema, clientPhaseSchema]);
 export type Phase = z.infer<typeof phaseSchema>;
 
-/** Who can work on a phase: the project's people (W-02). */
+/** Who can work on a phase: the project's people. */
 export const phaseTeamOptionsSchema = z.object({ people: z.array(staffMemberSchema) });
 export type PhaseTeamOptions = z.infer<typeof phaseTeamOptionsSchema>;
 

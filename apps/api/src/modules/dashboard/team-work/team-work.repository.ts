@@ -75,7 +75,7 @@ export class TeamWorkRepository {
         .innerJoin(projects, eq(projects.id, projectPhases.projectId))
         .innerJoin(clientAccounts, eq(clientAccounts.id, projects.clientAccountId))
         .where(visible);
-      // Deactivated people stay on a phase but no longer count towards it (D-02).
+      // Deactivated people stay on a phase but no longer count towards it.
       const assignments = await tx
         .select({
           phaseId: phaseAssignments.phaseId,

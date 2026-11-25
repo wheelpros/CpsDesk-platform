@@ -30,12 +30,8 @@ import { ProjectViewerService, type ProjectViewer } from "../project-viewer";
 import { ProjectsService } from "../projects.service";
 import type { ProjectRecord } from "../projects.repository";
 import { presentPhase, shortTime } from "./phase-view";
-import {
-  PhasesRepository,
-  type PhaseRecord,
-  type PhaseValues,
-  type TeammateValues,
-} from "./phases.repository";
+import { PhasesRepository, type PhaseRecord, type PhaseValues } from "./phases.repository";
+import type { TeammateValues } from "./phase-teammates.repository";
 
 export const STALE_PHASE = "Someone else changed this phase. Reload to see their changes.";
 
@@ -229,7 +225,7 @@ export class PhasesService {
   }
 
   /**
-   * Teammates come from the project's people (W-02): anyone else would be
+   * Teammates come from the project's people: anyone else would be
    * told about a phase they can't open, and it could never complete. Who is
    * already on the phase may stay.
    */

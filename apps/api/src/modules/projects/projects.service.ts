@@ -219,10 +219,7 @@ export class ProjectsService {
   }
 
   private async managersAmong(agencyId: string, staff: UserRow[]): Promise<UserRow[]> {
-    const allowed = await Promise.all(
-      staff.map((person) => this.permissions.can(agencyId, person, "projects.be_manager")),
-    );
-    return staff.filter((_, i) => allowed[i]);
+    return this.permissions.holders(agencyId, staff, "projects.be_manager");
   }
 
   /**

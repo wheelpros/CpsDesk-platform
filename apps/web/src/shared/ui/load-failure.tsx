@@ -3,7 +3,7 @@ import { ApiRequestError } from "@/shared/lib/api";
 
 /**
  * Why a page couldn't load: not found (missing, or not the viewer's to see),
- * not allowed, or a plain failure. Shown in place of the page (U-11).
+ * not allowed, or a plain failure. Shown in place of the page.
  */
 export function LoadFailure({ error, status }: { error?: unknown; status?: number }) {
   const { t } = useTranslation();

@@ -41,7 +41,7 @@ export function EditPhasePage() {
   );
 }
 
-/** The form only once its project, team and phase are in; a refusal shows instead (U-11). */
+/** The form only once its project, team and phase are in; a refusal shows instead. */
 function FormLoader({ projectId, phaseId }: { projectId: string; phaseId?: string }) {
   const project = useQuery(projectQuery(projectId));
   const team = useQuery(teamOptionsQuery(projectId));

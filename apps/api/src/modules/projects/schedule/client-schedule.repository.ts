@@ -12,8 +12,8 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import { nextMonth, phaseVisibility } from "../phases/phases.repository";
-import { clientScope, phaseScope, projectScope } from "../project-scope";
+import { nextMonth } from "../months";
+import { clientScope, phaseScope, phaseVisibility, projectScope } from "../project-scope";
 import type { StaffViewer } from "../project-viewer";
 
 /** A client's dated phases, as the staff profile's calendar shows them. */
