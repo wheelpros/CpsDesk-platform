@@ -23,11 +23,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
 import { ChoiceCards } from "@/shared/ui/choice-cards";
-import { ClientPicker } from "./client-picker";
-import { DurationSelect, type Duration } from "./duration-select";
-import { meetingError } from "./meeting-errors";
-import { staffMeetingsApi } from "./meetings-api";
-import { bookingRequestsQuery, MEETINGS } from "./meetings-queries";
+import { ClientPicker } from "../pickers/client-picker";
+import { DurationSelect, type Duration } from "../pickers/duration-select";
+import { meetingError } from "../meeting-errors";
+import { staffMeetingsApi } from "../meetings-api";
+import { bookingRequestsQuery, MEETINGS } from "../meetings-queries";
 
 type WindowDays = (typeof BOOKING_WINDOW_DAYS)[number];
 

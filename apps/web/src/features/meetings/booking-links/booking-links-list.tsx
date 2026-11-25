@@ -10,9 +10,9 @@ import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { toast } from "@/shared/ui/sonner";
-import { meetingError } from "./meeting-errors";
-import { staffMeetingsApi } from "./meetings-api";
-import { bookingRequestsQuery, MEETINGS } from "./meetings-queries";
+import { meetingError } from "../meeting-errors";
+import { staffMeetingsApi } from "../meetings-api";
+import { bookingRequestsQuery, MEETINGS } from "../meetings-queries";
 
 const statusOf = (request: BookingRequest) => (request.expired ? "expired" : request.status);
 const TONE = {

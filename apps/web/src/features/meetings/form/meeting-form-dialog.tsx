@@ -19,7 +19,7 @@ import { Input } from "@/shared/ui/input";
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
 import { MeetingAttendeeFields } from "./meeting-attendee-fields";
-import { isClash, meetingError } from "./meeting-errors";
+import { isClash, meetingError } from "../meeting-errors";
 import {
   blankMeeting,
   meetingForm,
@@ -27,7 +27,7 @@ import {
   type MeetingFormValues,
 } from "./meeting-form-schema";
 import { MeetingTimingFields } from "./meeting-timing-fields";
-import { MEETINGS } from "./meetings-queries";
+import { MEETINGS } from "../meetings-queries";
 import { saveMeeting } from "./save-meeting";
 import { useFormError } from "./use-form-error";
 

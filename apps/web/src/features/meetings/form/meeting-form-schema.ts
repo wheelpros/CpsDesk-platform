@@ -6,8 +6,8 @@ import {
 import { z } from "zod";
 import { emailField } from "@/features/auth/fields";
 import { today } from "@/shared/calendar/calendar-grid";
-import type { Duration } from "./duration-select";
-import { addDays, clockOf, dayOf } from "./meeting-time";
+import type { Duration } from "../pickers/duration-select";
+import { addDays, clockOf, dayOf } from "../meeting-time";
 
 export const meetingForm = z
   .object({

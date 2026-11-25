@@ -28,9 +28,9 @@ import { Input } from "@/shared/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { toast } from "@/shared/ui/sonner";
-import { meetingError } from "./meeting-errors";
-import { staffMeetingsApi } from "./meetings-api";
-import { availabilityQuery, MEETINGS } from "./meetings-queries";
+import { meetingError } from "../meeting-errors";
+import { staffMeetingsApi } from "../meetings-api";
+import { availabilityQuery, MEETINGS } from "../meetings-queries";
 
 type Weekday = (typeof WEEKDAYS)[number];
 type Draft = SaveAvailability;

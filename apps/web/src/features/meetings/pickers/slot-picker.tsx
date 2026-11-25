@@ -6,7 +6,7 @@ import { dateLocaleOf } from "@/shared/lib/dates";
 import { DatePicker } from "@/shared/ui/date-picker";
 import { Label } from "@/shared/ui/label";
 import { browserZone } from "@/shared/lib/time-zones";
-import { timeLabel } from "./meeting-time";
+import { timeLabel } from "../meeting-time";
 
 interface SlotPickerProps {
   day: string;

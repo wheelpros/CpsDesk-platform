@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Badge } from "@/shared/ui/badge";
 import { Card, CardHeader, CardTitle } from "@/shared/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
-import { MeetingList } from "../meeting-list";
+import { MeetingList } from "../details/meeting-list";
 
 type Tab = "upcoming" | "pending";
 

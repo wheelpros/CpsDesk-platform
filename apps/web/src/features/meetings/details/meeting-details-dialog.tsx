@@ -12,8 +12,8 @@ import {
 } from "@/shared/ui/dialog";
 import { MeetingBadge } from "./meeting-badge";
 import { browserZone } from "@/shared/lib/time-zones";
-import { whenOf } from "./meeting-time";
-import type { MeetingSide } from "./meetings-api";
+import { whenOf } from "../meeting-time";
+import type { MeetingSide } from "../meetings-api";
 
 interface MeetingDetailsDialogProps {
   meeting: Meeting | null;

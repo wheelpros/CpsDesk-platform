@@ -14,8 +14,8 @@ import {
 import { ListPager } from "@/shared/ui/list-pager";
 import { MeetingBadge } from "./meeting-badge";
 import { counterpartOf } from "./meeting-labels";
-import { whenOf } from "./meeting-time";
-import type { MeetingSide } from "./meetings-api";
+import { whenOf } from "../meeting-time";
+import type { MeetingSide } from "../meetings-api";
 
 const PAGE_SIZE = 10;
 

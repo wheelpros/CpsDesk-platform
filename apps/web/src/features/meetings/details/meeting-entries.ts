@@ -1,6 +1,6 @@
 import type { Meeting } from "@cpsdesk/contracts";
 import type { CalendarEntry } from "@/shared/calendar/month-calendar";
-import { clockOf, dayOf } from "./meeting-time";
+import { clockOf, dayOf } from "../meeting-time";
 
 /** Meetings still on: a declined or cancelled one leaves the calendar. */
 export const isLive = (meeting: Meeting) =>

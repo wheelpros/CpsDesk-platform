@@ -4,7 +4,7 @@ import { today } from "@/shared/calendar/calendar-grid";
 import { DatePicker } from "@/shared/ui/date-picker";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
-import { DurationSelect } from "./duration-select";
+import { DurationSelect } from "../pickers/duration-select";
 import type { MeetingFormValues } from "./meeting-form-schema";
 import { browserZone } from "@/shared/lib/time-zones";
 

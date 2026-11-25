@@ -13,7 +13,7 @@ import { meetingError } from "../meeting-errors";
 import { browserZone } from "@/shared/lib/time-zones";
 import { dayOf, whenOf } from "../meeting-time";
 import { publicBookingApi } from "../meetings-api";
-import { SlotPicker } from "../slot-picker";
+import { SlotPicker } from "../pickers/slot-picker";
 
 /** The page behind an emailed booking link: pick one of the host's open times, no account needed. */
 export function BookPage() {

@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { RequestMeetingDialog } from "@/features/meetings/client/request-meeting-dialog";
 import { WaitingOnYou } from "@/features/meetings/client/waiting-on-you";
 import { YourMeetings } from "@/features/meetings/client/your-meetings";
-import { isLive, meetingEntry, onDay } from "@/features/meetings/meeting-entries";
+import { isLive, meetingEntry, onDay } from "@/features/meetings/details/meeting-entries";
 import { meetingsBetweenQuery, upcomingMeetingsQuery } from "@/features/meetings/meetings-queries";
 import { useLinkedMeeting } from "@/features/meetings/use-linked-meeting";
 import { useMeetingDialogs } from "@/features/meetings/use-meeting-dialogs";

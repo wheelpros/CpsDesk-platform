@@ -1,7 +1,7 @@
 import type { Meeting, MeetingViewerState } from "@cpsdesk/contracts";
 import type { TFunction } from "i18next";
 import { isolate } from "@/shared/lib/bidi";
-import type { MeetingSide } from "./meetings-api";
+import type { MeetingSide } from "../meetings-api";
 
 /**
  * Where a meeting stands, in the reader's words: staff wait on "the client"

@@ -1,8 +1,8 @@
 import type { Meeting } from "@cpsdesk/contracts";
 import type { MeetingFormValues } from "./meeting-form-schema";
 import { browserZone } from "@/shared/lib/time-zones";
-import { instantOf } from "./meeting-time";
-import { staffMeetingsApi } from "./meetings-api";
+import { instantOf } from "../meeting-time";
+import { staffMeetingsApi } from "../meetings-api";
 
 /** Books or changes a meeting; force books it over another of the host's. */
 export async function saveMeeting(

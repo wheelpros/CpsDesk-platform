@@ -6,8 +6,8 @@ import { monthGrid, monthOfDate, today, weekStartFor } from "@/shared/calendar/c
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { Skeleton } from "@/shared/ui/skeleton";
-import { MeetingFormDialog } from "../meeting-form-dialog";
-import { MeetingList } from "../meeting-list";
+import { MeetingFormDialog } from "../form/meeting-form-dialog";
+import { MeetingList } from "../details/meeting-list";
 import { clientProfileMeetingsQuery } from "../meetings-queries";
 import { useMeetingDialogs } from "../use-meeting-dialogs";
 

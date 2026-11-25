@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ChoiceCards } from "@/shared/ui/choice-cards";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
-import { ClientPicker } from "./client-picker";
+import { ClientPicker } from "../pickers/client-picker";
 import type { MeetingFormValues } from "./meeting-form-schema";
 import { useFormError } from "./use-form-error";
 
