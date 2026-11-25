@@ -8,8 +8,8 @@ import {
   projectPhases,
   projects,
   users,
-} from "./schema";
-import { withTenant, type Db, type TenantTx } from "./client";
+} from "../schema";
+import { withTenant, type Db, type TenantTx } from "../client";
 
 type Role = "director" | "account_manager" | "super_admin" | "admin";
 

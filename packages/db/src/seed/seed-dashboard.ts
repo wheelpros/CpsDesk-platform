@@ -5,8 +5,8 @@ import {
   phaseTeammates,
   projectPhases,
   users,
-} from "./schema";
-import { withTenant, type Db } from "./client";
+} from "../schema";
+import { withTenant, type Db } from "../client";
 
 /** A demo phase the agency's Director works on, so their My tasks isn't empty. */
 const DIRECTOR_PHASE: Record<string, { title: string; note: string }> = {

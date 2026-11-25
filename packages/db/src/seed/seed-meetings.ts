@@ -1,6 +1,6 @@
 import { and, eq, sql } from "drizzle-orm";
-import { clientAccounts, meetings, staffAvailability, users, type WeeklyHours } from "./schema";
-import { withTenant, type Db, type TenantTx } from "./client";
+import { clientAccounts, meetings, staffAvailability, users, type WeeklyHours } from "../schema";
+import { withTenant, type Db, type TenantTx } from "../client";
 
 const WORK_WEEK: Record<string, WeeklyHours> = {
   acme: {

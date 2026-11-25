@@ -1,6 +1,6 @@
 import { afterAll, beforeAll } from "vitest";
 import { createDb, type Db } from "../../src/client";
-import { seedDemo } from "../../src/seed";
+import { seedDemo } from "../../src/seed/seed";
 import { startTestDatabase, type TestDatabase } from "../../src/testing";
 
 interface Connection {

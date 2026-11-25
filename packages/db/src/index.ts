@@ -1,7 +1,8 @@
 export * from "./schema";
 export * from "./client";
 export { rolesSql } from "./roles";
-export { seedDemo, demoAgencies, demoEmail, inviteeEmail, DEMO_PASSWORD } from "./seed";
+export { seedDemo, DEMO_PASSWORD } from "./seed/seed";
+export { demoAgencies, demoEmail, inviteeEmail } from "./seed/demo-agencies";
 // Query helpers come from here, so the app and the schema share one drizzle-orm.
 export {
   and,
