@@ -211,6 +211,18 @@
       "label": "View",
       "grid": "Grid",
       "list": "List"
+    },
+    "dictation": {
+      "start": "Dictate",
+      "stop": "Stop dictating (Esc)",
+      "listening": "Listening",
+      "errors": {
+        "blocked": "Microphone access is blocked. Allow it from the lock icon in the address bar.",
+        "no-microphone": "No microphone was found on this device.",
+        "network": "Voice typing needs an internet connection.",
+        "no-speech": "Didn't catch anything. Try again a little closer to the mic.",
+        "failed": "Voice typing stopped. Try again."
+      }
     }
   },
   "signUpRequest": {
@@ -471,7 +483,6 @@
       "status": "Status",
       "progress": "Progress (manual): {{value}}%",
       "progressLabel": "Progress",
-      "progressHint": "Set by hand. Phases don't change it.",
       "manager": "Account manager",
       "noManager": "No manager",
       "managerLostRole": "The saved manager can no longer manage projects, so they don't have the manager's access. Choose someone else.",

@@ -25,6 +25,7 @@ Multi-agency rebuild of the CpsDesk client portal. See README.md for setup and l
 - Lists: page with the shared `ListPager`, ten rows a page. On a phone the "Showing x–y of n" line is centred under the centred page buttons; on desktop it sits at the start, the buttons at the end.
 - Pickers that choose a person or record use the shared shadcn `Combobox` (select-style trigger, searchable list, an explicit `aria-label`).
 - Confirmations go through `ConfirmDialog`, with a typed word for permanent actions.
+- Text areas come with voice typing: the shared `Textarea` and the forms `LineTextarea` put a mic at the start of the box (`shared/dictation`). It listens in the interface language and is hidden where the browser has no speech engine. Pass `dictation={false}` to leave it off.
 - English inside Arabic pages: values start on the reading side like everything else; isolate them inline (`<bdi>`, `<span dir="ltr">`, `isolate()`), never by flipping the cell.
 - Page-wide changes (theme, language) go through `runViewTransition` in `shared/theme/view-transition.ts`: a circular reveal from the clicked control for the theme, a short slide from the new reading side for the language. Nothing animates on first load; reduced motion and browsers without view transitions switch at once. Switch motion uses transform and opacity only.
 
