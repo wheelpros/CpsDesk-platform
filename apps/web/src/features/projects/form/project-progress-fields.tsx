@@ -37,10 +37,7 @@ export function ProjectProgressFields({ form }: { form: UseFormReturn<ProjectFor
         control={form.control}
         name="progress"
         render={({ field: progress }) => (
-          <FormField
-            label={t("projects.form.progress", { value: progress.value })}
-            hint={t("projects.form.progressHint")}
-          >
+          <FormField label={t("projects.form.progress", { value: progress.value })}>
             {({ describedBy }) => (
               <div className="flex h-10 items-center" aria-describedby={describedBy}>
                 <Slider
