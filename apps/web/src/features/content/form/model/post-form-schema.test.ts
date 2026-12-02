@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { emptyPost, postBodyOf, postForm, stageAfterSave } from "./post-form-schema";
-import { nextStep, previousStep, stepsWithErrors } from "./post-steps";
+import { emptyPost, postBodyOf, postForm, postFormFor, stageAfterSave } from "./post-form-schema";
+import { nextStep, previousStep, stepsPassed, stepsWithErrors } from "./post-steps";
 
 const values = (overrides: Partial<ReturnType<typeof emptyPost>> = {}) => ({
   ...emptyPost(),
@@ -30,6 +30,36 @@ describe("postBodyOf", () => {
   });
 });
 
+describe("postFormFor", () => {
+  const messages = (canPublish: boolean, overrides: Partial<ReturnType<typeof emptyPost>>) => {
+    const result = postFormFor(canPublish).safeParse(values(overrides));
+    if (result.success) return {};
+    return Object.fromEntries(result.error.issues.map((issue) => [issue.path[0], issue.message]));
+  };
+
+  it("needs a title, and a client from someone who can't publish", () => {
+    expect(messages(false, { title: " ", clientId: "" })).toEqual({
+      title: "content.form.titleRequired",
+      clientId: "content.form.clientRequired",
+    });
+    expect(messages(true, { clientId: "" })).toEqual({});
+  });
+
+  it("needs the time of a scheduled post, but not when publishing now", () => {
+    expect(messages(true, { date: "2027-01-05" })).toEqual({ time: "content.form.timeRequired" });
+    expect(messages(true, { date: "2027-01-05", time: "09:30" })).toEqual({});
+    expect(messages(true, { date: "2027-01-05", publishNow: true })).toEqual({});
+  });
+
+  it("counts the caption by its text, not its markup", () => {
+    const words = "a".repeat(5000);
+    expect(messages(true, { caption: `<p><strong>${words}</strong></p>` })).toEqual({});
+    expect(messages(true, { caption: `<p>${words}b</p>` })).toEqual({
+      caption: "content.form.tooLong",
+    });
+  });
+});
+
 describe("stageAfterSave", () => {
   it("follows the publish choice for publishers and stays a draft for others", () => {
     expect(stageAfterSave(values({ publishNow: true }), true)).toBe("live");
@@ -56,5 +86,12 @@ describe("steps", () => {
     expect(nextStep("publish")).toBeNull();
     expect(previousStep("post")).toBeNull();
     expect(previousStep("publish")).toBe("team");
+  });
+
+  it("checks the steps left behind when moving on, and none when going back", () => {
+    expect(stepsPassed("post", "team")).toEqual(["post"]);
+    expect(stepsPassed("post", "publish")).toEqual(["post", "team"]);
+    expect(stepsPassed("publish", "post")).toEqual([]);
+    expect(stepsPassed("team", "team")).toEqual([]);
   });
 });

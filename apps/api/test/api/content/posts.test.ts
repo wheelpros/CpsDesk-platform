@@ -48,6 +48,23 @@ describe("posts", () => {
     expect(await listIds(bed.as.client)).not.toContain(id);
   });
 
+  it("refuses a schedule without its time, and an empty title", async () => {
+    const untimed = await bed.f.call(
+      bed.as.manager,
+      "POST",
+      "/api/content",
+      body({ date: inDays(3), time: null }),
+    );
+    expect(untimed.statusCode).toBe(400);
+    const untitled = await bed.f.call(
+      bed.as.manager,
+      "POST",
+      "/api/content",
+      body({ title: "  " }),
+    );
+    expect(untitled.statusCode).toBe(400);
+  });
+
   it("shows live posts to their client and public ones to every client", async () => {
     const own = await create(bed.as.manager, { publishNow: true });
     const pub = await create(bed.as.manager, { publishNow: true, clientId: null });

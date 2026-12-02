@@ -12,6 +12,7 @@ export function ScheduleFields({ form }: { form: UseFormReturn<PostFormValues> }
   const { t } = useTranslation();
   const today = useAgencyToday();
   const [date, publishNow] = form.watch(["date", "publishNow"]);
+  const timeError = form.formState.errors.time?.message;
   return (
     <>
       <Controller
@@ -46,9 +47,18 @@ export function ScheduleFields({ form }: { form: UseFormReturn<PostFormValues> }
               </FormField>
             )}
           />
-          <FormField label={t("content.form.time")}>
-            {({ id }) => (
-              <Input id={id} type="time" dir="ltr" disabled={!date} {...form.register("time")} />
+          <FormField label={t("content.form.time")} error={timeError && t(timeError)}>
+            {({ id, describedBy, isInvalid }) => (
+              <Input
+                id={id}
+                type="time"
+                dir="ltr"
+                disabled={!date}
+                aria-required={Boolean(date)}
+                aria-describedby={describedBy}
+                aria-invalid={isInvalid || undefined}
+                {...form.register("time", { onChange: () => form.clearErrors("time") })}
+              />
             )}
           </FormField>
         </div>

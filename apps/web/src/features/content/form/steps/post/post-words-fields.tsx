@@ -14,7 +14,9 @@ import { Segmented } from "../../parts/segmented";
 /** The post's shape, caption and link. */
 export function PostWordsFields({ form }: { form: UseFormReturn<PostFormValues> }) {
   const { t } = useTranslation();
-  const linkError = form.formState.errors.link?.message;
+  const { errors } = form.formState;
+  const linkError = errors.link?.message;
+  const captionError = errors.caption?.message;
   return (
     <>
       <Controller
@@ -42,10 +44,19 @@ export function PostWordsFields({ form }: { form: UseFormReturn<PostFormValues> 
             </span>
             <RichTextEditor
               value={caption.value}
-              onChange={caption.onChange}
+              onChange={(html) => {
+                form.clearErrors("caption");
+                caption.onChange(html);
+              }}
               labelId="post-caption-label"
               maxText={CONTENT_CAPTION_TEXT_MAX_LENGTH}
+              describedBy={captionError ? "post-caption-error" : undefined}
             />
+            {captionError && (
+              <p id="post-caption-error" role="alert" className="text-[13px] text-danger">
+                {t(captionError)}
+              </p>
+            )}
           </div>
         )}
       />

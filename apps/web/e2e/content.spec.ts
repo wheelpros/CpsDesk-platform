@@ -1,0 +1,111 @@
+import ar from "../src/locales/ar.json" with { type: "json" };
+import en from "../src/locales/en.json" with { type: "json" };
+import { expectNoViolations } from "./support/accessibility";
+import { agencyUrl, DEMO_PASSWORD } from "./support/environment";
+import { expect, test, type Page } from "./support/fixtures";
+
+type Copy = typeof en.content;
+
+const LANGUAGES = [
+  { name: "English", subdomain: "acme", client: "Northwind Trading", m: en.content },
+  { name: "Arabic", subdomain: "beta", client: "مطاعم الواحة", m: ar.content as unknown as Copy },
+] as const;
+
+/** A unique title per run, so the desktop and phone runs never meet. */
+const unique = (label: string) =>
+  `${label} ${Date.now().toString(36)}${Math.floor(Math.random() * 1e4)}`;
+
+async function signIn(page: Page, subdomain: string, email: string) {
+  await page.context().clearCookies();
+  await page.goto(agencyUrl(subdomain, "/sign-in"));
+  await page.locator("input[type=email]").fill(email);
+  await page.locator("input[type=password]").fill(DEMO_PASSWORD);
+  await page.locator("button[type=submit]").click();
+  await expect(page).not.toHaveURL(/sign-in/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+}
+
+async function expectNoSideScroll(page: Page) {
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(wide).toBeLessThanOrEqual(0);
+}
+
+for (const { name, subdomain, client, m } of LANGUAGES) {
+  test.describe(`Content in ${name}`, () => {
+    test("a post goes from the form to the client's approval and is deleted", async ({ page }) => {
+      const title = unique("Launch post");
+      const teamNote = unique("Team only brief");
+      const post = page.getByRole("dialog");
+
+      await signIn(page, subdomain, `director@${subdomain}.test`);
+      await page.goto(agencyUrl(subdomain, "/content/new"));
+      await expect(page.getByRole("heading", { level: 1, name: m.form.newTitle })).toBeVisible();
+      await expectNoViolations(page);
+      await expectNoSideScroll(page);
+
+      // Next checks the step first: without a title it stays here and says why.
+      await page.getByRole("button", { name: m.form.next }).click();
+      await expect(page.getByText(m.form.titleRequired)).toBeVisible();
+      await expect(page.getByRole("heading", { level: 2, name: m.steps.team.title })).toBeHidden();
+
+      // Saving does the same, and names the step to fix.
+      await page.getByRole("button", { name: m.form.save.draft, exact: true }).click();
+      await expect(
+        page.getByRole("alert").filter({ hasText: m.form.fixSteps.split("{{")[0]!.trim() }),
+      ).toBeVisible();
+      await expect(page.getByText(m.form.titleRequired)).toBeVisible();
+
+      const link = page.getByLabel(m.form.link, { exact: true });
+      await link.fill("not a link");
+      await link.blur();
+      await expect(page.getByText(m.form.linkInvalid)).toBeVisible();
+      await link.fill("https://example.com/launch");
+
+      await page.getByRole("combobox", { name: m.form.client }).click();
+      await page.getByRole("option", { name: client }).click();
+      await page.getByLabel(m.form.title, { exact: true }).fill(title);
+      await expect(page.getByText(m.form.titleRequired)).toBeHidden();
+
+      await page.getByRole("button", { name: m.form.next }).click();
+      await expect(page.getByRole("heading", { level: 2, name: m.steps.team.title })).toBeVisible();
+      await page.getByLabel(m.form.notes, { exact: true }).fill(teamNote);
+      await expectNoViolations(page);
+
+      await page.getByRole("button", { name: m.form.next }).click();
+      await page.getByRole("switch", { name: m.form.askApproval }).click();
+      await expectNoViolations(page);
+      await page.getByRole("button", { name: m.form.save.draft, exact: true }).click();
+
+      await expect(page).toHaveURL(/open=/);
+      await expect(post.getByRole("heading", { name: title })).toBeVisible();
+      await expect(post.getByText(teamNote)).toBeVisible();
+      const postUrl = page.url().replace(/^https?:\/\/[^/]+/, "");
+
+      // The client sees the post and its review, never the team's part.
+      await signIn(page, subdomain, `client@${subdomain}.test`);
+      await page.goto(agencyUrl(subdomain, postUrl));
+      await expect(post.getByRole("heading", { name: title })).toBeVisible();
+      await expect(post.getByText(teamNote)).toHaveCount(0);
+      await expectNoViolations(page);
+      await expectNoSideScroll(page);
+
+      await post.getByRole("button", { name: m.answer.requestChanges }).click();
+      await expect(post.getByText(m.answer.commentRequired)).toBeVisible();
+      await post.getByRole("button", { name: m.answer.approve }).click();
+      await expect(page.getByText(m.answer.approved)).toBeVisible();
+      await expect(post.getByRole("heading", { name: m.answer.title })).toHaveCount(0);
+
+      // The Director sees the answer and removes the post.
+      await signIn(page, subdomain, `director@${subdomain}.test`);
+      await page.goto(agencyUrl(subdomain, postUrl));
+      await expect(post.getByText(m.approval.approved).first()).toBeVisible();
+      await post.getByRole("button", { name: m.delete.action }).click();
+      const confirm = page.getByRole("alertdialog");
+      await confirm.getByRole("textbox").fill("DELETE");
+      await confirm.getByRole("button", { name: m.delete.action }).click();
+      await expect(post).toBeHidden();
+      await page.getByRole("searchbox").first().fill(title);
+      await expect(page.getByText(m.empty.noMatch, { exact: true })).toBeVisible();
+    });
+  });
+}

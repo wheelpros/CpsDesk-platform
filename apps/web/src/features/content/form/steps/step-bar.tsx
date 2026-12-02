@@ -10,7 +10,7 @@ interface StepBarProps {
   onStep: (step: PostStep) => void;
 }
 
-/** The three steps as numbered buttons; any of them can be opened, in any order. */
+/** The three steps as numbered buttons. Going back is free; going on checks the steps passed. */
 export function StepBar({ current, failed, onStep }: StepBarProps) {
   const { t } = useTranslation();
   const at = POST_STEPS.indexOf(current);

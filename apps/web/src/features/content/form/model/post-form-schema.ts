@@ -1,10 +1,12 @@
 import {
   CONTENT_APPROVAL_TEXT_MAX_LENGTH,
+  CONTENT_CAPTION_TEXT_MAX_LENGTH,
   CONTENT_LINK_MAX_LENGTH,
   CONTENT_NOTES_MAX_LENGTH,
   CONTENT_PLATFORM_MAX_LENGTH,
   CONTENT_PRIORITIES,
   CONTENT_SHAPES,
+  CONTENT_TEAMMATE_LIMIT,
   CONTENT_TITLE_MAX_LENGTH,
   CONTENT_TYPES,
   type ContentStage,
@@ -38,7 +40,9 @@ export const postForm = z.object({
     .string()
     .max(CONTENT_LINK_MAX_LENGTH, "content.form.tooLong")
     .refine(webLink, "content.form.linkInvalid"),
-  teammates: z.array(z.object({ userId: z.string() })),
+  teammates: z
+    .array(z.object({ userId: z.string() }))
+    .max(CONTENT_TEAMMATE_LIMIT, "content.form.tooManyPeople"),
   priority: z.enum(CONTENT_PRIORITIES),
   dueDate: z.string(),
   notes: z.string().max(CONTENT_NOTES_MAX_LENGTH, "content.form.tooLong"),
@@ -50,6 +54,27 @@ export const postForm = z.object({
   approvalNote: z.string().max(CONTENT_APPROVAL_TEXT_MAX_LENGTH, "content.form.tooLong"),
 });
 export type PostFormValues = z.infer<typeof postForm>;
+
+/** Counts what the reader sees in the caption, the way the editor and the API do. */
+const captionLength = (html: string) =>
+  [...(new DOMParser().parseFromString(html, "text/html").body.textContent ?? "").trim()].length;
+
+/**
+ * The rules that depend on who is writing: only publishers may leave the client
+ * empty (a public post) or schedule, and a schedule needs both its day and time.
+ */
+export const postFormFor = (canPublish: boolean) =>
+  postForm.superRefine((values, context) => {
+    const fail = (path: keyof PostFormValues, message: string) =>
+      context.addIssue({ code: "custom", path: [path], message });
+    if (!canPublish && !values.clientId) fail("clientId", "content.form.clientRequired");
+    if (canPublish && !values.publishNow && values.date && !values.time) {
+      fail("time", "content.form.timeRequired");
+    }
+    if (captionLength(values.caption) > CONTENT_CAPTION_TEXT_MAX_LENGTH) {
+      fail("caption", "content.form.tooLong");
+    }
+  });
 
 export const emptyPost = (): PostFormValues => ({
   clientId: "",

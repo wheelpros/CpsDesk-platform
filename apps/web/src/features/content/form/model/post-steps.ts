@@ -18,6 +18,13 @@ export function stepsWithErrors(errors: FieldErrors<PostFormValues>): PostStep[]
   return POST_STEPS.filter((step) => FIELDS_OF[step].some((field) => errors[field]));
 }
 
+/** The steps left behind when moving from one step to a later one; none when going back. */
+export const stepsPassed = (from: PostStep, to: PostStep): PostStep[] =>
+  POST_STEPS.slice(
+    POST_STEPS.indexOf(from),
+    Math.max(POST_STEPS.indexOf(to), POST_STEPS.indexOf(from)),
+  );
+
 export const nextStep = (step: PostStep): PostStep | null =>
   POST_STEPS[POST_STEPS.indexOf(step) + 1] ?? null;
 

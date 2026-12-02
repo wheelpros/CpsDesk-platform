@@ -1836,7 +1836,10 @@
       "filesFailed": "The post was saved, but these files weren't: {{names}}. Try adding them again.",
       "approvalFailed": "The post was saved, but the client couldn't be asked to approve it. Try again from the post.",
       "fixSteps": "Fix the marked fields in: {{steps}}.",
-      "stale": "Someone changed this post while you were editing. Reload it to see their changes."
+      "stale": "Someone changed this post while you were editing. Reload it to see their changes.",
+      "clientRequired": "Choose the client this post is for.",
+      "timeRequired": "Pick the time the post goes out.",
+      "tooManyPeople": "This post has as many people as it can take."
     },
     "profile": {
       "title": "Content visible",

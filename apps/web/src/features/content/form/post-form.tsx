@@ -11,12 +11,12 @@ import { noFileChanges, type FileChanges } from "@/shared/ui/files/files-field";
 import { contentTeamOptionsQuery } from "../content-queries";
 import {
   emptyPost,
-  postForm,
+  postFormFor,
   postValuesOf,
   stageAfterSave,
   type PostFormValues,
 } from "./model/post-form-schema";
-import { stepsWithErrors, type PostStep } from "./model/post-steps";
+import { fieldsOf, stepsPassed, stepsWithErrors, type PostStep } from "./model/post-steps";
 import { FormAlert } from "./parts/form-alert";
 import { PostFormActions } from "./post-form-actions";
 import { PostStep as PostStepView } from "./steps/post/post-step";
@@ -46,7 +46,7 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
     team: noFileChanges(),
   });
   const form = useForm<PostFormValues>({
-    resolver: zodResolver(postForm),
+    resolver: zodResolver(postFormFor(options.can.publish)),
     mode: "onBlur",
     reValidateMode: "onBlur",
     defaultValues: post ? postValuesOf(post) : emptyPost(),
@@ -72,6 +72,15 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
     form.setValue("teammates", kept, { shouldDirty: true });
   };
 
+  /** Moving on checks each step left behind and stops on the first one with a field to fix. */
+  const goTo = async (target: PostStep) => {
+    for (const passed of stepsPassed(step, target)) {
+      const valid = await form.trigger([...fieldsOf(passed)], { shouldFocus: true });
+      if (!valid) return onStep(passed);
+    }
+    onStep(target);
+  };
+
   const submit = form.handleSubmit(
     (values) => save.mutate(values),
     (errors) => {
@@ -82,7 +91,7 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
 
   return (
     <form noValidate onSubmit={submit} className="grid gap-5 pb-24 tablet:pb-0">
-      <StepBar current={step} failed={failed} onStep={onStep} />
+      <StepBar current={step} failed={failed} onStep={(target) => void goTo(target)} />
       {failed.length > 0 && (
         <FormAlert>
           {t("content.form.fixSteps", {
@@ -131,7 +140,7 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
 
       <PostFormActions
         step={step}
-        onStep={onStep}
+        onStep={(target) => void goTo(target)}
         postId={post?.id}
         saveLabel={t(post ? "content.form.saveChanges" : `content.form.save.${stage}`)}
         disabled={disabled}

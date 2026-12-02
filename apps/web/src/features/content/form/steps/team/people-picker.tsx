@@ -1,4 +1,8 @@
-import type { ContentTeamOptions, StaffPost } from "@cpsdesk/contracts";
+import {
+  CONTENT_TEAMMATE_LIMIT,
+  type ContentTeamOptions,
+  type StaffPost,
+} from "@cpsdesk/contracts";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
@@ -19,6 +23,7 @@ interface PeoplePickerProps {
 /** Who works on the post, from the client's team. Each person sets their own progress later. */
 export function PeoplePicker({ people, post, value, onChange, disabled }: PeoplePickerProps) {
   const { t } = useTranslation();
+  const full = value.length >= CONTENT_TEAMMATE_LIMIT;
   const saved = new Map(post?.teammates.map((person) => [person.id, person]));
   const rows = value.map(({ userId }) => {
     const option = people?.find((person) => person.id === userId);
@@ -78,10 +83,12 @@ export function PeoplePicker({ people, post, value, onChange, disabled }: People
         searchPlaceholder={t("content.form.searchPeople")}
         emptyText={t("content.form.noTeamOptions")}
         onSelect={(option) => onChange([...value, { userId: option.value }])}
-        disabled={disabled || !people}
+        disabled={disabled || !people || full}
         className="tablet:w-64"
       />
-      <p className="text-xs text-ink-muted">{t("content.form.peopleHint")}</p>
+      <p className="text-xs text-ink-muted">
+        {t(full ? "content.form.tooManyPeople" : "content.form.peopleHint")}
+      </p>
     </div>
   );
 }

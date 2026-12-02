@@ -97,6 +97,7 @@ export function PostDetailsFields({ form, options, onClient, disabled }: PostDet
 function ClientField({ form, options, onClient, disabled }: PostDetailsFieldsProps) {
   const { t } = useTranslation();
   const clientId = form.watch("clientId");
+  const error = form.formState.errors.clientId?.message;
   const chosen = clientId
     ? options.clients.find((client) => client.id === clientId)?.name
     : t("content.form.publicClient");
@@ -107,8 +108,12 @@ function ClientField({ form, options, onClient, disabled }: PostDetailsFieldsPro
     ...options.clients.map((client) => ({ value: client.id, label: client.name })),
   ];
   return (
-    <FormField label={t("content.form.client")} hint={t("content.form.clientHint")}>
-      {({ id }) => (
+    <FormField
+      label={t("content.form.client")}
+      hint={t("content.form.clientHint")}
+      error={error && t(error)}
+    >
+      {({ id, describedBy, isInvalid }) => (
         <Combobox
           id={id}
           label={t("content.form.client")}
@@ -116,8 +121,14 @@ function ClientField({ form, options, onClient, disabled }: PostDetailsFieldsPro
           searchPlaceholder={t("content.filters.searchClients")}
           emptyText={t("content.filters.noClients")}
           options={choices}
-          onSelect={(option) => onClient(option.value)}
+          onSelect={(option) => {
+            form.clearErrors("clientId");
+            onClient(option.value);
+          }}
           disabled={disabled}
+          describedBy={describedBy}
+          invalid={isInvalid}
+          required={!options.can.publish}
           className="w-full font-bold"
         />
       )}

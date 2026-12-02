@@ -26,6 +26,9 @@ export class PostChecks {
     if (publishes && !canPublish(viewer)) {
       throw new ForbiddenException("Only someone who can publish schedules or publishes posts");
     }
+    if (!input.publishNow && input.date && !input.time) {
+      throw new BadRequestException("time: a scheduled post needs its time");
+    }
     if (input.clientId === null && !canPublish(viewer)) {
       throw new ForbiddenException("Only someone who can publish makes a public post");
     }
