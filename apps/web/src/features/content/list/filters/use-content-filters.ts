@@ -1,7 +1,7 @@
 import type { CONTENT_SORTS, ContentStage, ContentType } from "@cpsdesk/contracts";
 import { useState } from "react";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
-import type { ContentQuery } from "../content-api";
+import type { ContentQuery } from "../../content-api";
 
 export type ContentSort = (typeof CONTENT_SORTS)[number];
 

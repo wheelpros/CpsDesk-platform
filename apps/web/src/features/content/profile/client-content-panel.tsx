@@ -8,7 +8,7 @@ import { LoadFailure } from "@/shared/ui/load-failure";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { clientContentQuery } from "../content-queries";
 import { PostDialog } from "../details/post-dialog";
-import { ContentCollection } from "../list/content-collection";
+import { ContentCollection } from "../list/collection/content-collection";
 
 /** On a client's profile: what waits for the client's answer, and the posts they can see. */
 export function ClientContentPanel({ clientId }: { clientId: string }) {

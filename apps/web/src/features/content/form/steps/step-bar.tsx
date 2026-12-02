@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
-import { POST_STEPS, type PostStep } from "./post-steps";
+import { POST_STEPS, type PostStep } from "../model/post-steps";
 
 interface StepBarProps {
   current: PostStep;

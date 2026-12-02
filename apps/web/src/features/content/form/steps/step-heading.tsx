@@ -1,7 +1,7 @@
 import { Eye, Lock, Send } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
-import type { PostStep } from "./post-steps";
+import type { PostStep } from "../model/post-steps";
 
 const AUDIENCE = {
   post: { icon: Eye, className: "bg-success-soft text-success" },

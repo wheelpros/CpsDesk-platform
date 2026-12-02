@@ -6,7 +6,7 @@ import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { contentOptionsQuery, postQuery } from "../content-queries";
 import { PostForm } from "./post-form";
-import type { PostStep } from "./post-steps";
+import type { PostStep } from "./model/post-steps";
 
 export function NewPostPage() {
   const { t } = useTranslation();

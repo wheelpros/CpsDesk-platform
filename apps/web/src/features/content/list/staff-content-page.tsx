@@ -10,10 +10,10 @@ import { PageHeader } from "@/shared/ui/page-header";
 import { useCollectionView } from "@/shared/ui/view-switch";
 import { contentOptionsQuery, contentPageQuery } from "../content-queries";
 import { PostDialog } from "../details/post-dialog";
-import { ContentCollection } from "./content-collection";
+import { ContentCollection } from "./collection/content-collection";
 import { ContentEmpty, ContentSkeleton } from "./content-empty";
-import { ContentToolbar } from "./content-toolbar";
-import { useContentFilters } from "./use-content-filters";
+import { ContentToolbar } from "./filters/content-toolbar";
+import { useContentFilters } from "./filters/use-content-filters";
 import { useOpenPost } from "./use-open-post";
 
 /** Every post the staff member may see, with the Files page's search and filters. */

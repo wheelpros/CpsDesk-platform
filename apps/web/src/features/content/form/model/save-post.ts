@@ -1,6 +1,6 @@
 import type { ContentFileKind, StaffPost } from "@cpsdesk/contracts";
 import type { FileChanges } from "@/shared/ui/files/files-field";
-import { contentApi } from "../content-api";
+import { contentApi } from "../../content-api";
 import { postBodyOf, type PostFormValues } from "./post-form-schema";
 
 export interface PostSave {

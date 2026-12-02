@@ -1,32 +1,29 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type ContentFileKind, type ContentOptions, type StaffPost } from "@cpsdesk/contracts";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { ApiRequestError } from "@/shared/lib/api";
-import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
 import { formatList } from "@/shared/lib/lists";
-import { Button } from "@/shared/ui/button";
 import { noFileChanges, type FileChanges } from "@/shared/ui/files/files-field";
-import { toast } from "@/shared/ui/sonner";
-import { CONTENT, contentTeamOptionsQuery } from "../content-queries";
+import { contentTeamOptionsQuery } from "../content-queries";
 import {
   emptyPost,
   postForm,
   postValuesOf,
   stageAfterSave,
   type PostFormValues,
-} from "./post-form-schema";
-import { PostStep as PostStepView } from "./post-step";
-import { nextStep, previousStep, stepsWithErrors, type PostStep } from "./post-steps";
-import { PublishStep } from "./publish-step";
-import { savePost, type PostSaved } from "./save-post";
-import { StepBar } from "./step-bar";
-import { TeamStep } from "./team-step";
+} from "./model/post-form-schema";
+import { stepsWithErrors, type PostStep } from "./model/post-steps";
+import { FormAlert } from "./parts/form-alert";
+import { PostFormActions } from "./post-form-actions";
+import { PostStep as PostStepView } from "./steps/post/post-step";
+import { PublishStep } from "./steps/publish/publish-step";
+import { StepBar } from "./steps/step-bar";
+import { TeamStep } from "./steps/team/team-step";
+import { useSavePost } from "./use-save-post";
 
 interface PostFormProps {
   options: ContentOptions;
@@ -42,9 +39,7 @@ interface PostFormProps {
  */
 export function PostForm({ options, post, step, onStep }: PostFormProps) {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [idempotencyKey] = useState(() => crypto.randomUUID());
   const [files, setFiles] = useState<Record<ContentFileKind, FileChanges>>({
     image: noFileChanges(),
     client: noFileChanges(),
@@ -61,6 +56,8 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
   const canPublish = options.can.publish;
   const stage = stageAfterSave(form.watch(), canPublish);
   const failed = stepsWithErrors(form.formState.errors);
+  const save = useSavePost({ post, canPublish, files });
+  const disabled = save.isPending;
   const setFilesOf = (kind: ContentFileKind) => (changes: FileChanges) =>
     setFiles((current) => ({ ...current, [kind]: changes }));
 
@@ -75,31 +72,6 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
     form.setValue("teammates", kept, { shouldDirty: true });
   };
 
-  const save = useMutation({
-    mutationFn: (values: PostFormValues) =>
-      savePost({ post, idempotencyKey, values, canPublish, files }),
-    onSuccess: async (saved, values) => {
-      announce(saved, values.title);
-      await queryClient.invalidateQueries({ queryKey: CONTENT });
-      await navigate({ to: "/content", search: { open: saved.id } });
-    },
-  });
-
-  function announce(saved: PostSaved, title: string) {
-    if (saved.failedFiles.length) {
-      toast.error(
-        t("content.form.filesFailed", {
-          names: formatList(saved.failedFiles.map(isolate), i18n.language),
-        }),
-      );
-    }
-    if (saved.askedApproval === false) toast.error(t("content.form.approvalFailed"));
-    if (!saved.failedFiles.length && saved.askedApproval !== false) {
-      const key = saved.askedApproval ? "content.form.savedAndAsked" : "content.form.saved";
-      toast.success(t(key, { name: isolate(title) }));
-    }
-  }
-
   const submit = form.handleSubmit(
     (values) => save.mutate(values),
     (errors) => {
@@ -107,26 +79,19 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
       if (first) onStep(first);
     },
   );
-  const previous = previousStep(step);
-  const next = nextStep(step);
-  const saveLabel = t(post ? "content.form.saveChanges" : `content.form.save.${stage}`);
-  const disabled = save.isPending;
 
   return (
     <form noValidate onSubmit={submit} className="grid gap-5 pb-24 tablet:pb-0">
       <StepBar current={step} failed={failed} onStep={onStep} />
       {failed.length > 0 && (
-        <p
-          role="alert"
-          className="rounded-control bg-danger-soft px-4 py-3 text-[13px] text-danger"
-        >
+        <FormAlert>
           {t("content.form.fixSteps", {
             steps: formatList(
               failed.map((s) => t(`content.steps.${s}.title`)),
               i18n.language,
             ),
           })}
-        </p>
+        </FormAlert>
       )}
 
       <div hidden={step !== "post"}>
@@ -157,49 +122,20 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
       </div>
 
       {save.isError && (
-        <p
-          role="alert"
-          className="rounded-control bg-danger-soft px-4 py-3 text-[13px] text-danger"
-        >
+        <FormAlert>
           {save.error instanceof ApiRequestError && save.error.status === 409
             ? t("content.form.stale")
             : errorMessage(save.error, t, { 403: "errors.noAccess" })}
-        </p>
+        </FormAlert>
       )}
 
-      <div className="flex items-center gap-2 border-t border-line bg-canvas py-3 max-tablet:fixed max-tablet:inset-x-0 max-tablet:bottom-0 max-tablet:z-20 max-tablet:px-4">
-        {previous ? (
-          <Button type="button" variant="ghost" onClick={() => onStep(previous)}>
-            <ArrowLeft aria-hidden className="rtl:-scale-x-100" />
-            {t("content.form.back")}
-          </Button>
-        ) : (
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={() => void navigate({ to: "/content", search: { open: post?.id } })}
-          >
-            {t("shared.cancel")}
-          </Button>
-        )}
-        <div className="ms-auto flex items-center gap-2">
-          {next ? (
-            <>
-              <Button type="submit" variant="secondary" disabled={disabled}>
-                {saveLabel}
-              </Button>
-              <Button type="button" onClick={() => onStep(next)}>
-                {t("content.form.next")}
-                <ArrowRight aria-hidden className="rtl:-scale-x-100" />
-              </Button>
-            </>
-          ) : (
-            <Button type="submit" disabled={disabled}>
-              {saveLabel}
-            </Button>
-          )}
-        </div>
-      </div>
+      <PostFormActions
+        step={step}
+        onStep={onStep}
+        postId={post?.id}
+        saveLabel={t(post ? "content.form.saveChanges" : `content.form.save.${stage}`)}
+        disabled={disabled}
+      />
     </form>
   );
 }

@@ -2,7 +2,7 @@ import { createRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { ContentPage } from "@/features/content/content-page";
 import { EditPostPage, NewPostPage } from "@/features/content/form/post-form-page";
-import { POST_STEPS } from "@/features/content/form/post-steps";
+import { POST_STEPS } from "@/features/content/form/model/post-steps";
 import { appRoute } from "./app-route";
 
 /* Content: staff and clients share the list; `open` is the post shown over it. */
