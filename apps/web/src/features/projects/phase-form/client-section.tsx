@@ -12,7 +12,7 @@ import { ImagePicker, type ImageChange } from "../media/image-picker";
 import { FilesField, type FileChanges } from "./files/files-field";
 import { AudienceHeading, FormCard } from "./form-card";
 import type { PhaseFormValues } from "./phase-form-schema";
-import { RichTextEditor } from "./notes/rich-text-editor";
+import { RichTextEditor } from "@/shared/ui/rich-text-editor";
 
 interface ClientSectionProps {
   form: UseFormReturn<PhaseFormValues>;

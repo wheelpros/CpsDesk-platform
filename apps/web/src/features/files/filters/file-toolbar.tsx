@@ -7,9 +7,9 @@ import { Button } from "@/shared/ui/button";
 import { FilterSelect } from "@/shared/ui/filter-select";
 import { Input } from "@/shared/ui/input";
 import { ViewSwitch, type CollectionView } from "@/shared/ui/view-switch";
-import { FilterChips } from "./filter-chips";
+import { FilterChips } from "@/shared/ui/filters/filter-chips";
 import { kindOptions, sortOptions, statusOptions } from "./filter-options";
-import { FiltersDialog } from "./filters-dialog";
+import { FiltersDialog } from "@/shared/ui/filters/filters-dialog";
 import { activeCount, type useFileFilters } from "./use-file-filters";
 
 interface FileToolbarProps<S extends string> {
