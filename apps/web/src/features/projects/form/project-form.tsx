@@ -12,7 +12,7 @@ import { errorMessage } from "@/shared/lib/error-message";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { toast } from "@/shared/ui/sonner";
-import { ImagePicker, type ImageChange } from "../media/image-picker";
+import { ImagePicker, type ImageChange } from "@/shared/ui/image-picker";
 import { PROJECTS } from "../projects-queries";
 import { ProjectBasicsFields } from "./project-basics-fields";
 import { emptyProject, projectForm, valuesOf, type ProjectFormValues } from "./project-form-schema";

@@ -1,7 +1,7 @@
-import type { PhaseFileKind, StaffPhase } from "@cpsdesk/contracts";
+import { PHASE_FILE_LIMIT, type PhaseFileKind, type StaffPhase } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
-import { FilesField, type FileChanges } from "./files-field";
+import { FilesField, type FileChanges } from "@/shared/ui/files/files-field";
 import { FormCard } from "../form-card";
 
 interface FilesCardProps {
@@ -39,6 +39,7 @@ export function FilesCard({ phase, files, onFiles, disabled }: FilesCardProps) {
             uploadLabel={t("projects.files.addTeamFiles")}
             hint={t("projects.files.documentHint")}
             accepts="documents"
+            limit={PHASE_FILE_LIMIT}
             existing={phase?.teamFiles ?? []}
             changes={files.team}
             onChange={onFiles("team")}
@@ -50,6 +51,7 @@ export function FilesCard({ phase, files, onFiles, disabled }: FilesCardProps) {
             uploadLabel={t("projects.files.addGalleryImages")}
             hint={t("projects.files.imageHint")}
             accepts="images"
+            limit={PHASE_FILE_LIMIT}
             existing={phase?.gallery ?? []}
             changes={files.gallery}
             onChange={onFiles("gallery")}

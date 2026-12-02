@@ -2,12 +2,11 @@ import {
   DOCUMENT_ACCEPT,
   DOCUMENT_MAX_BYTES,
   IMAGE_ACCEPT,
-  PHASE_FILE_LIMIT,
   type StoredFile,
 } from "@cpsdesk/contracts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { imageProblem } from "@/features/projects/media/image-picker";
+import { imageProblem } from "@/shared/ui/image-picker";
 import { FileTiles } from "./file-tiles";
 
 /** Files picked and files taken off, sent once the phase itself is saved. */
@@ -23,6 +22,8 @@ interface FilesFieldProps {
   uploadLabel: string;
   hint: string;
   accepts: "documents" | "images";
+  /** How many files the list holds. */
+  limit: number;
   existing: readonly StoredFile[];
   changes: FileChanges;
   onChange: (changes: FileChanges) => void;
@@ -37,11 +38,12 @@ function documentProblem(file: File): string | null {
   return null;
 }
 
-/** Up to five files as preview cards: what's saved, minus what's taken off, plus what's picked. */
+/** Up to  files as preview cards: what's saved, minus what's taken off, plus what's picked. */
 export function FilesField({
   uploadLabel,
   hint,
   accepts,
+  limit,
   existing,
   changes,
   onChange,
@@ -51,12 +53,12 @@ export function FilesField({
   const [problem, setProblem] = useState<string | null>(null);
   const kept = existing.filter((file) => !changes.remove.includes(file.id));
   const count = kept.length + changes.add.length;
-  const full = count >= PHASE_FILE_LIMIT;
+  const full = count >= limit;
 
   function pick(files: FileList | null) {
     const picked = Array.from(files ?? []);
     if (!picked.length) return;
-    const room = PHASE_FILE_LIMIT - count;
+    const room = limit - count;
     const check = accepts === "images" ? imageProblem : documentProblem;
     const why = picked.length > room ? "projects.files.tooMany" : picked.map(check).find(Boolean);
     setProblem(why ?? null);
@@ -66,7 +68,7 @@ export function FilesField({
   return (
     <div className="grid gap-3">
       <span className="text-xs text-ink-muted tabular-nums">
-        {t("projects.files.count", { count, max: PHASE_FILE_LIMIT })}
+        {t("projects.files.count", { count, max: limit })}
       </span>
       <FileTiles
         kind={accepts}
@@ -90,7 +92,7 @@ export function FilesField({
       />
       {problem && (
         <p role="alert" className="text-[13px] text-danger">
-          {t(problem, { max: PHASE_FILE_LIMIT })}
+          {t(problem, { max: limit })}
         </p>
       )}
     </div>

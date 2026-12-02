@@ -1,4 +1,5 @@
 import {
+  PHASE_FILE_LIMIT,
   PHASE_DESCRIPTION_TEXT_MAX_LENGTH,
   PHASE_LINK_MAX_LENGTH,
   PHASE_TITLE_MAX_LENGTH,
@@ -8,8 +9,8 @@ import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
-import { ImagePicker, type ImageChange } from "../media/image-picker";
-import { FilesField, type FileChanges } from "./files/files-field";
+import { ImagePicker, type ImageChange } from "@/shared/ui/image-picker";
+import { FilesField, type FileChanges } from "@/shared/ui/files/files-field";
 import { AudienceHeading, FormCard } from "./form-card";
 import type { PhaseFormValues } from "./phase-form-schema";
 import { RichTextEditor } from "@/shared/ui/rich-text-editor";
@@ -108,6 +109,7 @@ export function ClientSection({
           uploadLabel={t("projects.files.addClientFiles")}
           hint={t("projects.files.documentHint")}
           accepts="documents"
+          limit={PHASE_FILE_LIMIT}
           existing={phase?.clientFiles ?? []}
           changes={files}
           onChange={onFiles}

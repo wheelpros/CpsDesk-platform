@@ -11,7 +11,7 @@ import { Card, CardHeader, CardTitle } from "@/shared/ui/card";
 import { PageHeader } from "@/shared/ui/page-header";
 import { DeletePhaseDialog } from "../dialogs/delete-phase-dialog";
 import { FileList } from "@/shared/ui/file-list";
-import { Lightbox, PictureButton, PictureGrid } from "../media/lightbox";
+import { Lightbox, PictureButton, PictureGrid } from "@/shared/ui/lightbox";
 import { DoneBadge, VisibilityBadge } from "../project-labels";
 import { AssignedTable } from "./assigned-table";
 import { EditPhaseLink, PhaseMenu, PhaseStepper, PhoneActionBar } from "./phase-nav";
