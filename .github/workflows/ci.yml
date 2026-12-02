@@ -34,8 +34,14 @@ jobs:
       - run: pnpm test
 
   e2e:
-    name: End-to-end (Arabic and English)
+    name: End-to-end (Arabic and English, part ${{ matrix.shard }} of 4)
     runs-on: ubuntu-latest
+    # The suite runs one test at a time against a shared seeded database, so it is split
+    # across machines instead: each part gets its own database and the sign-in setup.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -50,11 +56,11 @@ jobs:
       - run: pnpm db:migrate
       - run: pnpm db:seed
       - run: pnpm --filter @cpsdesk/web exec playwright install --with-deps chromium
-      - run: pnpm --filter @cpsdesk/web e2e
+      - run: pnpm --filter @cpsdesk/web e2e --shard=${{ matrix.shard }}/4
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: apps/web/playwright-report
           retention-days: 7
 
