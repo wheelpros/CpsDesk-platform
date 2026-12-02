@@ -2,7 +2,9 @@ import type { ApprovalRound, ContentCard, Post, StoredFile } from "@cpsdesk/cont
 import { photoUrlOf } from "../../photos/photo-url";
 import { canAskApproval, canEditPost, canManagePost, canPublish } from "../content-rules";
 import type { ContentViewer } from "../content-viewer";
-import type { CardRow, ContentFileRow, PostRecord, RoundRow } from "./posts.repository";
+import type { CardRow } from "./post-cards";
+import type { RoundRow } from "./post-rounds";
+import type { ContentFileRow, PostRecord } from "./posts.repository";
 
 /** Postgres answers 14:30:00; pages show 14:30. */
 const shortTime = (time: string | null) => time?.slice(0, 5) ?? null;

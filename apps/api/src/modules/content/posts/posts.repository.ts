@@ -4,35 +4,27 @@ import {
   and,
   asc,
   clientAccounts,
-  contentApprovalRounds,
   contentFiles,
   contentPosts,
   count,
   desc,
   eq,
-  ilike,
-  isNull,
   sql,
   users,
   withTenant,
   type Db,
   type SQL,
-  type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import { containsPattern, offsetOf } from "../../../core/http/paging";
+import { offsetOf } from "../../../core/http/paging";
 import { isOnClientTeam, isOnPost, postScope, postStage } from "../content-scope";
 import type { ContentViewer } from "../content-viewer";
+import { CARD_ORDER, cardsWhere, filtersOf, toCard } from "./post-cards";
+import { roundsOf, type RoundRow } from "./post-rounds";
 import { teammatesOf, type PostTeammateRow } from "./post-teammates";
 
 export type PostRow = typeof contentPosts.$inferSelect;
 export type ContentFileRow = typeof contentFiles.$inferSelect;
-
-export interface RoundRow {
-  round: typeof contentApprovalRounds.$inferSelect;
-  askedBy: string | null;
-  answeredBy: string | null;
-}
 
 export interface PostRecord {
   post: PostRow;
@@ -46,34 +38,6 @@ export interface PostRecord {
   rounds: RoundRow[];
 }
 
-export interface CardRow {
-  post: PostRow;
-  stage: ContentStage;
-  clientName: string | null;
-  cover: { id: string | null; sha256: string | null };
-  imageCount: number;
-  done: number;
-  team: number;
-}
-
-const ORDER: Record<ContentListQuery["sort"], SQL[]> = {
-  newest: [sql`"content_posts"."created_at" desc`],
-  oldest: [sql`"content_posts"."created_at" asc`],
-  date: [sql`"content_posts"."date" desc nulls last`, sql`"content_posts"."time" desc nulls last`],
-  title: [sql`lower("content_posts"."title") asc`],
-};
-
-const coverId = sql<string | null>`(select f.id from content_files f
-  where f.post_id = "content_posts"."id" and f.purpose = 'image' order by f.position, f.created_at limit 1)`;
-const coverSha = sql<string | null>`(select f.sha256 from content_files f
-  where f.post_id = "content_posts"."id" and f.purpose = 'image' order by f.position, f.created_at limit 1)`;
-const imageCount = sql<number>`(select count(*)::int from content_files f
-  where f.post_id = "content_posts"."id" and f.purpose = 'image')`;
-const doneCount = sql<number>`(select count(*)::int from content_teammates t
-  where t.post_id = "content_posts"."id" and t.status = 'done')`;
-const teamCount = sql<number>`(select count(*)::int from content_teammates t
-  where t.post_id = "content_posts"."id")`;
-
 /** content_posts with what their cards and pages show. Every query runs inside the agency's transaction. */
 @Injectable()
 export class PostsRepository {
@@ -84,7 +48,7 @@ export class PostsRepository {
     const where = and(visible, ...filtersOf(query));
     return withTenant(this.db, agencyId, async (tx) => {
       const rows = await cardsWhere(tx, where)
-        .orderBy(...ORDER[query.sort], desc(contentPosts.id))
+        .orderBy(...CARD_ORDER[query.sort], desc(contentPosts.id))
         .limit(PAGE_SIZE)
         .offset(offsetOf(query.page));
       const [total] = await tx.select({ n: count() }).from(contentPosts).where(where);
@@ -138,75 +102,4 @@ export class PostsRepository {
       };
     });
   }
-}
-
-function filtersOf(query: ContentListQuery): (SQL | undefined)[] {
-  const client =
-    query.client === "public"
-      ? isNull(contentPosts.clientAccountId)
-      : query.client
-        ? eq(contentPosts.clientAccountId, query.client)
-        : undefined;
-  return [
-    query.search ? ilike(contentPosts.title, containsPattern(query.search)) : undefined,
-    query.type ? eq(contentPosts.type, query.type) : undefined,
-    query.stage ? sql`${postStage} = ${query.stage}` : undefined,
-    client,
-  ];
-}
-
-function cardsWhere(tx: TenantTx, where: SQL | undefined) {
-  return tx
-    .select({
-      post: contentPosts,
-      stage: postStage,
-      clientName: clientAccounts.name,
-      coverId,
-      coverSha,
-      imageCount,
-      done: doneCount,
-      team: teamCount,
-    })
-    .from(contentPosts)
-    .leftJoin(clientAccounts, eq(clientAccounts.id, contentPosts.clientAccountId))
-    .where(where)
-    .$dynamic();
-}
-
-function toCard(row: {
-  post: PostRow;
-  stage: ContentStage;
-  clientName: string | null;
-  coverId: string | null;
-  coverSha: string | null;
-  imageCount: number;
-  done: number;
-  team: number;
-}): CardRow {
-  return {
-    post: row.post,
-    stage: row.stage,
-    clientName: row.clientName,
-    cover: { id: row.coverId, sha256: row.coverSha },
-    imageCount: row.imageCount,
-    done: row.done,
-    team: row.team,
-  };
-}
-
-async function roundsOf(tx: TenantTx, postId: string): Promise<RoundRow[]> {
-  const rows = await tx
-    .select({
-      round: contentApprovalRounds,
-      askedBy: sql<
-        string | null
-      >`(select u.name from users u where u.id = ${contentApprovalRounds.askedBy})`,
-      answeredBy: sql<
-        string | null
-      >`(select u.name from users u where u.id = ${contentApprovalRounds.answeredBy})`,
-    })
-    .from(contentApprovalRounds)
-    .where(eq(contentApprovalRounds.postId, postId))
-    .orderBy(desc(contentApprovalRounds.askedAt), desc(contentApprovalRounds.id));
-  return rows;
 }

@@ -12,6 +12,7 @@ import { OwnPartRepository } from "./posts/own-part.repository";
 import { PostWritesRepository } from "./posts/post-writes.repository";
 import { PostsController } from "./posts/posts.controller";
 import { PostsRepository } from "./posts/posts.repository";
+import { PostChecks } from "./posts/post-checks";
 import { PostsService } from "./posts/posts.service";
 import { ClientContentController } from "./profile/client-content.controller";
 import { ClientContentService } from "./profile/client-content.service";
@@ -29,6 +30,7 @@ import { ClientContentService } from "./profile/client-content.service";
     ContentViewerService,
     ContentPeopleRepository,
     PostsService,
+    PostChecks,
     PostsRepository,
     PostWritesRepository,
     OwnPartRepository,

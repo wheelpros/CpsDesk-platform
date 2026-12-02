@@ -1,11 +1,5 @@
+import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
 import {
-  BadRequestException,
-  ConflictException,
-  ForbiddenException,
-  Injectable,
-} from "@nestjs/common";
-import {
-  CONTENT_CAPTION_TEXT_MAX_LENGTH,
   type ContentListQuery,
   type ContentOptions,
   type ContentPage,
@@ -19,16 +13,16 @@ import {
 } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
-import { sanitizeRichText } from "../../../core/html/rich-text";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
 import { StorageService } from "../../../core/storage/storage.service";
 import { ContentPeopleRepository } from "../content-people.repository";
 import { canCreate, canEditPost, canManagePost, canPublish } from "../content-rules";
-import { ContentViewerService, type ContentViewer, type StaffViewer } from "../content-viewer";
+import { ContentViewerService, type ContentViewer } from "../content-viewer";
 import { OwnPartRepository } from "./own-part.repository";
+import { PostChecks } from "./post-checks";
 import { presentCard, presentPost } from "./post-view";
-import { PostWritesRepository, type PostValues } from "./post-writes.repository";
+import { PostWritesRepository } from "./post-writes.repository";
 import { PostsRepository, type PostRecord } from "./posts.repository";
 
 export const STALE_POST = "Someone else changed this post. Reload to see their changes.";
@@ -43,6 +37,7 @@ export class PostsService {
     private readonly ownParts: OwnPartRepository,
     private readonly people: ContentPeopleRepository,
     private readonly storage: StorageService,
+    private readonly checks: PostChecks,
   ) {}
 
   async page(agencyId: string, user: UserRow, query: ContentListQuery): Promise<ContentPage> {
@@ -64,7 +59,7 @@ export class PostsService {
     clientId: string | undefined,
   ): Promise<ContentTeamOptions> {
     const viewer = await this.viewers.staff(agencyId, user);
-    if (clientId) await this.checkClient(agencyId, viewer, clientId);
+    if (clientId) await this.checks.checkClient(agencyId, viewer, clientId);
     const pool = await this.people.pool(agencyId, clientId ?? null);
     return {
       people: pool.map((person) => ({
@@ -88,8 +83,8 @@ export class PostsService {
   ): Promise<CreatedPost> {
     const viewer = await this.viewers.staff(agencyId, user);
     if (!canCreate(viewer)) throw new ForbiddenException("You can't create posts");
-    const values = await this.valuesFor(agencyId, viewer, input);
-    const teammates = await this.checkTeam(agencyId, input.clientId, input.teammates, []);
+    const values = await this.checks.valuesFor(agencyId, viewer, input);
+    const teammates = await this.checks.checkTeam(agencyId, input.clientId, input.teammates, []);
     const id = await this.writes.create(agencyId, values, teammates, input.idempotencyKey, actor);
     return { id };
   }
@@ -105,10 +100,10 @@ export class PostsService {
     const record = await this.visible(agencyId, viewer, postId);
     const facts = factsOf(record);
     if (!canEditPost(viewer, facts)) throw new ForbiddenException("You can't edit this post");
-    const values = await this.valuesFor(agencyId, viewer, input);
+    const values = await this.checks.valuesFor(agencyId, viewer, input);
     const already = record.teammates.map((mate) => mate.id);
     const teammates = canManagePost(viewer, facts)
-      ? await this.checkTeam(agencyId, input.clientId, input.teammates, already)
+      ? await this.checks.checkTeam(agencyId, input.clientId, input.teammates, already)
       : null;
     const outcome = await this.writes.update(
       agencyId,
@@ -154,68 +149,6 @@ export class PostsService {
     const record = await this.posts.find(agencyId, viewer, postId);
     if (!record) throw notFound();
     return record;
-  }
-
-  private async valuesFor(
-    agencyId: string,
-    viewer: StaffViewer,
-    input: CreatePost | UpdatePost,
-  ): Promise<PostValues> {
-    const publishes = input.publishNow || input.date !== null;
-    if (publishes && !canPublish(viewer)) {
-      throw new ForbiddenException("Only someone who can publish schedules or publishes posts");
-    }
-    if (input.clientId === null && !canPublish(viewer)) {
-      throw new ForbiddenException("Only someone who can publish makes a public post");
-    }
-    if (input.clientId) await this.checkClient(agencyId, viewer, input.clientId);
-    const caption = sanitizeRichText(input.caption);
-    if (caption.textLength > CONTENT_CAPTION_TEXT_MAX_LENGTH) {
-      throw new BadRequestException(
-        `caption: keep it to ${CONTENT_CAPTION_TEXT_MAX_LENGTH} characters`,
-      );
-    }
-    return {
-      title: input.title,
-      clientAccountId: input.clientId,
-      platform: input.platform,
-      type: input.type,
-      shape: input.shape,
-      caption: caption.html,
-      link: input.link,
-      priority: input.priority,
-      dueDate: input.dueDate,
-      notes: input.notes,
-      date: input.publishNow ? null : input.date,
-      time: input.publishNow || !input.date ? null : input.time,
-      status: publishes ? "published" : "draft",
-    };
-  }
-
-  private async checkClient(agencyId: string, viewer: StaffViewer, clientId: string) {
-    const [client] = await this.people.clientsFor(agencyId, viewer, clientId);
-    if (!client) throw notFound();
-  }
-
-  /**
-   * Newcomers come from the client's team (any staff for a public post):
-   * anyone else would be told about a post they can't open. Who is already
-   * on the post may stay when the client changes; the form flags them.
-   */
-  private async checkTeam(
-    agencyId: string,
-    clientId: string | null,
-    wanted: readonly { userId: string }[],
-    already: readonly string[],
-  ): Promise<string[]> {
-    const ids = [...new Set(wanted.map((mate) => mate.userId))];
-    const newcomers = ids.filter((id) => !already.includes(id));
-    if (!newcomers.length) return ids;
-    const pool = new Set((await this.people.pool(agencyId, clientId)).map((person) => person.id));
-    if (newcomers.some((id) => !pool.has(id))) {
-      throw new BadRequestException("teammates: only the client's team can work on its posts");
-    }
-    return ids;
   }
 }
 
