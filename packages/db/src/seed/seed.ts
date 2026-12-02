@@ -4,7 +4,7 @@ import { withTenant, type Db } from "../client";
 import { seedDashboard } from "./seed-dashboard";
 import { seedMeetings } from "./seed-meetings";
 import { seedProjects } from "./seed-projects";
-import { demoAgencies, demoEmail } from "./demo-agencies";
+import { demoAgencies, demoEmail, type DemoAgency } from "./demo-agencies";
 import { agencyIdOf } from "./agency-id";
 import { seedClients } from "./seed-clients";
 import { seedBranding } from "./seed-branding";
@@ -17,10 +17,14 @@ export const DEMO_PASSWORD = "demo-password-1";
  * Inserts the demo agencies. Run as cps_owner; idempotent on subdomain, and
  * branding, clients and the invitee are refreshed every run.
  */
-export async function seedDemo(db: Db, password = DEMO_PASSWORD): Promise<Record<string, string>> {
+export async function seedDemo(
+  db: Db,
+  password = DEMO_PASSWORD,
+  agencyList: readonly DemoAgency[] = demoAgencies,
+): Promise<Record<string, string>> {
   const ids: Record<string, string> = {};
   const passwordHash = await hash(password);
-  for (const a of demoAgencies) {
+  for (const a of agencyList) {
     const [row] = await db
       .insert(agencies)
       .values({

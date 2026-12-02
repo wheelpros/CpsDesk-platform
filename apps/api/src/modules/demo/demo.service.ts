@@ -1,0 +1,63 @@
+import { Inject, Injectable, NotFoundException } from "@nestjs/common";
+import type { DemoAccount } from "@cpsdesk/contracts";
+import type { Actor } from "@cpsdesk/db";
+import { APP_CONFIG, type AppConfig } from "../../config";
+import { AuthService } from "../../core/auth/auth.service";
+import type { ActiveSession } from "../../core/auth/session.service";
+import type { UserRow } from "../../core/auth/sessions.repository";
+import { DemoRepository } from "./demo.repository";
+
+const STAFF_ORDER = ["director", "super_admin", "admin", "account_manager"];
+
+/**
+ * Demo sites only: lets whoever is signed in become any other account in the
+ * agency, so a visitor can see each role's view. Everywhere else it doesn't exist.
+ */
+@Injectable()
+export class DemoService {
+  constructor(
+    private readonly accounts: DemoRepository,
+    private readonly auth: AuthService,
+    @Inject(APP_CONFIG) private readonly config: AppConfig,
+  ) {}
+
+  async list(agencyId: string): Promise<DemoAccount[]> {
+    this.requireDemo();
+    const rows = await this.accounts.activeAccounts(agencyId);
+    return rows.sort(byRoleThenName).map(toDemoAccount);
+  }
+
+  /** Starts a session as the chosen account and ends the current one. */
+  async switchTo(
+    agencyId: string,
+    current: ActiveSession,
+    userId: string,
+    userAgent: string | null,
+    actor: Actor,
+  ) {
+    this.requireDemo();
+    const target = await this.accounts.findActive(agencyId, userId);
+    if (!target) throw new NotFoundException("Not found");
+    const started = await this.auth.startSession(agencyId, target, userAgent, actor);
+    await this.auth.signOut(agencyId, current.session.id, actor);
+    return started;
+  }
+
+  private requireDemo() {
+    if (!this.config.DEMO_MODE) throw new NotFoundException("Not found");
+  }
+}
+
+function rank(user: UserRow): number {
+  if (user.kind === "client") return STAFF_ORDER.length;
+  const index = STAFF_ORDER.indexOf(user.role ?? "");
+  return index === -1 ? STAFF_ORDER.length - 1 : index;
+}
+
+function byRoleThenName(a: UserRow, b: UserRow): number {
+  return rank(a) - rank(b) || a.name.localeCompare(b.name);
+}
+
+function toDemoAccount(user: UserRow): DemoAccount {
+  return { id: user.id, name: user.name, email: user.email, kind: user.kind, role: user.role };
+}

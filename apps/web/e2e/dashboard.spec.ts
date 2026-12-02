@@ -186,17 +186,30 @@ for (const { name, subdomain, t, seed } of LANGUAGES) {
       await expectNoViolations(page);
 
       await month.click();
-      const withUpdates = page.getByRole("gridcell").getByRole("button", { name: t.hasUpdates });
-      for (let step = 0; step < 12 && (await withUpdates.count()) === 0; step++) {
-        await page.getByRole("button", { name: t.previousMonth }).click();
-        await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
-      }
-      // A day can hold meetings only; step through the busy days to one with an update.
+      // The sample update is a week old, so early in a month it sits in the one before, and
+      // this month's busy days may hold only meetings. Walk back a month at a time until a
+      // busy day opens onto an update. Only the shown month's own days are tried: picking a
+      // neighbouring month's day at the grid's edge would move the calendar to that month.
+      const grid = page.getByRole("grid");
       const schedule = page.getByRole("region", { name: t.schedule });
       const updateLink = schedule.getByRole("link", { name: t.open }).first();
-      for (let i = 0; i < (await withUpdates.count()); i++) {
-        await withUpdates.nth(i).click();
-        if (await updateLink.isVisible()) break;
+      const openADayWithAnUpdate = async () => {
+        const [monthName, year] = (await grid.getAttribute("aria-label"))!.split(" ");
+        const busyDays = page
+          .getByRole("gridcell", { name: new RegExp(`${monthName}.*${year}`) })
+          .getByRole("button", { name: t.hasUpdates });
+        for (let i = 0; i < (await busyDays.count()); i++) {
+          await busyDays.nth(i).click();
+          if (await updateLink.isVisible()) return true;
+        }
+        return false;
+      };
+      for (let step = 0; step < 12 && !(await openADayWithAnUpdate()); step++) {
+        const shown = await grid.getAttribute("aria-label");
+        await page.getByRole("button", { name: t.previousMonth }).click();
+        // Wait for the new month to render before its data counts, or it reads as empty.
+        await expect(grid).not.toHaveAttribute("aria-label", shown ?? "");
+        await expect(page.locator('[aria-busy="true"]')).toHaveCount(0);
       }
       await expect(updateLink).toBeVisible();
       await expectNoViolations(page);

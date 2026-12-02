@@ -10,8 +10,11 @@ export default defineConfig([
     external: ["@testcontainers/postgresql"],
   },
   {
-    // The release step runs this inside the API image: node packages/db/dist/cli/migrate.js
-    entry: { "cli/migrate": "src/cli/migrate.ts" },
+    // Run inside the API image: node node_modules/@cpsdesk/db/dist/cli/<name>.js
+    entry: {
+      "cli/migrate": "src/cli/migrate.ts",
+      "cli/seed-demo-site": "src/cli/seed-demo-site.ts",
+    },
     format: ["esm"],
     clean: false,
   },

@@ -49,6 +49,7 @@ export async function startTestApp(
     rateLimitPerMinute?: number;
     google?: IdentityProvider;
     s3?: boolean;
+    demo?: boolean;
   } = {},
 ): Promise<TestApp> {
   const database = await startTestDatabase();
@@ -72,6 +73,7 @@ export async function startTestApp(
     SIGN_IN_ATTEMPTS_PER_15_MIN: 10,
     LOG_LEVEL: (process.env.TEST_LOG_LEVEL as AppConfig["LOG_LEVEL"]) ?? "silent",
     TRUST_PROXY: false,
+    DEMO_MODE: options.demo ?? false,
     WEB_URL_TEMPLATE: "https://{subdomain}.cpsdesk.test",
     SMTP_HOST: "127.0.0.1",
     SMTP_PORT: 1025,

@@ -1,6 +1,8 @@
 import { Navigate, Outlet, useLocation } from "@tanstack/react-router";
 import { useSignedInUser } from "@/features/auth/use-session";
+import { DemoSwitcher } from "@/features/demo/demo-switcher";
 import { useDetectTimeZone } from "@/features/settings/use-detect-time-zone";
+import { useAgency } from "@/shared/agency/agency-context";
 import { SidebarProvider } from "@/shared/ui/sidebar";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 import { AppSidebar } from "./app-sidebar";
@@ -14,6 +16,7 @@ import { PhoneTopBar } from "./phone-top-bar";
  */
 export function Shell() {
   const user = useSignedInUser();
+  const { demo } = useAgency();
   const { pathname } = useLocation();
   const counts = useShellCounts();
   useSessionRefresh();
@@ -28,6 +31,7 @@ export function Shell() {
           <div className="min-w-0 flex-1">
             <PhoneTopBar />
             <main className="px-4 py-5 tablet:px-4.5 tablet:py-6 wide:p-8.75">
+              {demo && <DemoSwitcher />}
               <Outlet />
             </main>
           </div>

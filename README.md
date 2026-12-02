@@ -106,3 +106,9 @@ CI builds one image per app (`apps/api/Dockerfile`, `apps/web/Dockerfile`), run 
 ```sh
 node node_modules/@cpsdesk/db/dist/cli/migrate.js
 ```
+
+A demo site sets `DEMO_MODE=true`: every signed-in page then shows a bar to switch to any account in the agency, so a visitor can see each role's view. Leave it unset on a real portal. A demo site's own database gets its sample data once, from Beta Studio, under the site's address and name:
+
+```sh
+SEED_PASSWORD=... DEMO_SUBDOMAIN=demo DEMO_NAME=CpsDesk node node_modules/@cpsdesk/db/dist/cli/seed-demo-site.js
+```
