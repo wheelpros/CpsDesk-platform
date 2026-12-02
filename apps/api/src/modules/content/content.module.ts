@@ -1,0 +1,42 @@
+import { Module } from "@nestjs/common";
+import { ClientsModule } from "../clients/clients.module";
+import { ApprovalController } from "./approval/approval.controller";
+import { ApprovalRepository } from "./approval/approval.repository";
+import { ApprovalService } from "./approval/approval.service";
+import { ContentPeopleRepository } from "./content-people.repository";
+import { ContentViewerService } from "./content-viewer";
+import { ContentFilesController } from "./files/content-files.controller";
+import { ContentFilesRepository } from "./files/content-files.repository";
+import { ContentFilesService } from "./files/content-files.service";
+import { OwnPartRepository } from "./posts/own-part.repository";
+import { PostWritesRepository } from "./posts/post-writes.repository";
+import { PostsController } from "./posts/posts.controller";
+import { PostsRepository } from "./posts/posts.repository";
+import { PostsService } from "./posts/posts.service";
+import { ClientContentController } from "./profile/client-content.controller";
+import { ClientContentService } from "./profile/client-content.service";
+
+@Module({
+  imports: [ClientsModule],
+  // Files first: its static "files/:fileId" must not be read as a post id.
+  controllers: [
+    ContentFilesController,
+    ApprovalController,
+    PostsController,
+    ClientContentController,
+  ],
+  providers: [
+    ContentViewerService,
+    ContentPeopleRepository,
+    PostsService,
+    PostsRepository,
+    PostWritesRepository,
+    OwnPartRepository,
+    ApprovalService,
+    ApprovalRepository,
+    ContentFilesService,
+    ContentFilesRepository,
+    ClientContentService,
+  ],
+})
+export class ContentModule {}
