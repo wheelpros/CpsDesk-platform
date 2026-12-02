@@ -3,12 +3,13 @@ import { useNavigate } from "@tanstack/react-router";
 import type { CurrentUser, DemoAccount } from "@cpsdesk/contracts";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
-import { meQuery, useSignedInUser } from "@/features/auth/use-session";
+import { useSignedInUser } from "@/features/auth/use-session";
 import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Combobox, type ComboboxOption } from "@/shared/ui/combobox";
 import { toast } from "@/shared/ui/sonner";
 import { demoAccountsQuery, demoApi } from "./demo-api";
+import { viewAs } from "./view-as";
 
 /** "Director", "Admin", … or "Client". */
 function roleOf(person: Pick<CurrentUser, "kind" | "role">, t: TFunction): string {
@@ -33,9 +34,8 @@ function useSwitchAccount() {
   return useMutation({
     mutationFn: demoApi.switchTo,
     onSuccess: async (user) => {
-      queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== "agency" });
-      queryClient.setQueryData(meQuery.queryKey, user);
       await navigate({ to: "/", replace: true });
+      await viewAs(queryClient, user);
       toast.success(t("demo.switched", { name: isolate(user.name), role: roleOf(user, t) }));
     },
     onError: (error) => toast.error(errorMessage(error, t)),
