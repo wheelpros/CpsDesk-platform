@@ -40,7 +40,7 @@ export function useVisits() {
 
   return {
     visit,
-    isShown: (key: string) => visited.has(key) && focused !== key,
+    isVisited: (key: string) => visited.has(key),
     isFocused: (key: string) => focused === key,
     handlers: (key: string) => ({
       onFocus: () => afterPointer(() => setFocused(key)),

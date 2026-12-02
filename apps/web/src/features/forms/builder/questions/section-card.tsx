@@ -38,8 +38,8 @@ export function SectionCard({ section, index }: SectionCardProps) {
 
 function ClosedHeader({ section, index }: SectionCardProps) {
   const { t } = useTranslation();
-  const { openSection, visible } = useBuilderContext();
-  const missing = visible.filter((check) => check.sectionKey === section.key).length;
+  const { openSection, outstanding } = useBuilderContext();
+  const missing = outstanding.filter((check) => check.sectionKey === section.key).length;
   return (
     <h2>
       <button
