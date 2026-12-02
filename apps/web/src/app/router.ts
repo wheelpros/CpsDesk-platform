@@ -26,6 +26,7 @@ import {
   editPhaseRoute,
   phaseRoute,
 } from "./routes/project-routes";
+import { contentRoute, newPostRoute, editPostRoute } from "./routes/content-routes";
 import { formsRoute, newFormRoute, editFormRoute, answerFormRoute } from "./routes/form-routes";
 import { COMING_SOON, page } from "./routes/menu-routes";
 
@@ -50,6 +51,9 @@ const routeTree = rootRoute.addChildren([
     newFormRoute,
     editFormRoute,
     answerFormRoute,
+    contentRoute,
+    newPostRoute,
+    editPostRoute,
     newProjectRoute,
     editProjectRoute,
     projectRoute,
