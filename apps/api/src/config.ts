@@ -48,6 +48,11 @@ const envSchema = z
       .enum(["true", "false"])
       .default("false")
       .transform((v) => v === "true"),
+    // Demo sites only: anyone signed in may switch to any account in the agency, to show each role's view.
+    DEMO_MODE: z
+      .enum(["true", "false"])
+      .default("false")
+      .transform((v) => v === "true"),
   })
   .refine((env) => env.NODE_ENV !== "production" || env.REDIS_URL, {
     message: "REDIS_URL is required in production",

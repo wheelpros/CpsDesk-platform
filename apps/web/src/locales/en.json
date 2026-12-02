@@ -1584,5 +1584,13 @@
       "saved": "Your agency now follows {{zone}}.",
       "unknown": "Choose a time zone from the list."
     }
+  },
+  "demo": {
+    "viewingAs": "Demo · viewing as",
+    "switchLabel": "Switch demo account",
+    "search": "Search people…",
+    "empty": "No one found.",
+    "loadFailed": "Couldn't load the accounts. Try again.",
+    "switched": "You're now viewing as {{name}} ({{role}})."
   }
 }

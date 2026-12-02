@@ -29,5 +29,7 @@ export const agencySchema = z.object({
   /** How people can sign in on this agency's page. */
   signInMethods: z.array(z.enum(["password", "google"])),
   brand: agencyBrandSchema,
+  /** A demo site, where signed-in people can switch accounts to see each role. */
+  demo: z.boolean(),
 });
 export type Agency = z.infer<typeof agencySchema>;

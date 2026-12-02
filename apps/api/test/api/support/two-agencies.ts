@@ -5,12 +5,12 @@ import { hostOf, originOf, signIn, startTestApp, type TestApp } from "./test-app
  * The API with both demo agencies and a director signed in to each, for the
  * isolation tests. Call it once at the top of the file.
  */
-export function twoAgencies() {
+export function twoAgencies(options: Parameters<typeof startTestApp>[0] = {}) {
   let testApp: TestApp;
   const cookies: Record<string, string> = {};
 
   beforeAll(async () => {
-    testApp = await startTestApp();
+    testApp = await startTestApp(options);
     cookies.acme = await signIn(testApp.app, "acme");
     cookies.beta = await signIn(testApp.app, "beta");
   }, 120_000);

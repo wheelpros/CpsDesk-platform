@@ -29,6 +29,7 @@ import { SettingsModule } from "./modules/settings/settings.module";
 import { ShellModule } from "./modules/shell/shell.module";
 import { SignUpModule } from "./modules/sign-up/sign-up.module";
 import { HealthModule } from "./modules/health/health.module";
+import { DemoModule } from "./modules/demo/demo.module";
 
 /** Seams for tests: stand-ins for outside services. */
 export interface AppOptions {
@@ -64,6 +65,7 @@ export class AppModule {
         ShellModule,
         SettingsModule,
         HealthModule,
+        DemoModule,
       ],
       providers: [
         { provide: APP_CONFIG, useValue: config },

@@ -29,6 +29,7 @@ export class AgencyService {
         logoUrl: logoUrl("light", hashes.light),
         logoDarkUrl: logoUrl("dark", hashes.dark),
       },
+      demo: this.config.DEMO_MODE,
     };
   }
 

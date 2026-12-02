@@ -106,3 +106,5 @@ CI builds one image per app (`apps/api/Dockerfile`, `apps/web/Dockerfile`), run 
 ```sh
 node node_modules/@cpsdesk/db/dist/cli/migrate.js
 ```
+
+A demo site sets `DEMO_MODE=true`: every signed-in page then shows a bar to switch to any account in the agency, so a visitor can see each role's view. Leave it unset on a real portal.
