@@ -8,10 +8,10 @@ interface QuestionNumberProps {
 
 /** Green once the question is complete, red once it was left unfinished. */
 export function QuestionNumber({ questionKey, number }: QuestionNumberProps) {
-  const { checks, visible } = useBuilderContext();
+  const { checks, outstanding } = useBuilderContext();
   const belongs = (check: { questionKey?: string }) => check.questionKey === questionKey;
   const isDone = !checks.some(belongs);
-  const isMissing = visible.some(belongs);
+  const isMissing = outstanding.some(belongs);
   return (
     <span
       className={cn(

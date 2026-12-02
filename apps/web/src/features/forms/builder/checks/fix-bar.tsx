@@ -32,10 +32,10 @@ const BAR =
 /** Floats over the form while something is missing, one thing at a time, and takes the person to it. */
 export function FixBar() {
   const { t } = useTranslation();
-  const { visible, goTo } = useBuilderContext();
+  const { outstanding, goTo } = useBuilderContext();
   const [at, setAt] = useState(0);
-  const isFixed = useJustFixed(visible.length);
-  if (!visible.length) {
+  const isFixed = useJustFixed(outstanding.length);
+  if (!outstanding.length) {
     return (
       <div role="status">
         {isFixed && (
@@ -47,18 +47,18 @@ export function FixBar() {
       </div>
     );
   }
-  const index = Math.min(at, visible.length - 1);
-  const step = (by: number) => setAt((index + by + visible.length) % visible.length);
+  const index = Math.min(at, outstanding.length - 1);
+  const step = (by: number) => setAt((index + by + outstanding.length) % outstanding.length);
   return (
     <div className={BAR}>
       <span
         className="grid size-8.5 shrink-0 place-items-center rounded-full bg-danger font-bold text-on-solid tabular-nums"
         aria-hidden
       >
-        {visible.length}
+        {outstanding.length}
       </span>
-      <FixText check={visible[index]!} count={visible.length} />
-      {visible.length > 1 && (
+      <FixText check={outstanding[index]!} count={outstanding.length} />
+      {outstanding.length > 1 && (
         <>
           <Button
             variant="ghost"
@@ -80,7 +80,7 @@ export function FixBar() {
           </Button>
         </>
       )}
-      <Button className="h-11 tablet:h-10" onClick={() => goTo(visible[index]!)}>
+      <Button className="h-11 tablet:h-10" onClick={() => goTo(outstanding[index]!)}>
         {t("forms.fix.fix")}
       </Button>
     </div>

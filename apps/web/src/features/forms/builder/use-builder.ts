@@ -34,9 +34,11 @@ export function useBuilder(initial: FormDraft) {
   const focus = useFocusTarget();
 
   const checks = checksOf(draft);
-  const visible = checks.filter(
-    ({ key, step: of }) => visits.isShown(key) || (tried.has(of) && !visits.isFocused(key)),
-  );
+  // What the person has been told is missing. It stays until fixed, so counters and the
+  // fix bar don't drop it while its field has focus.
+  const outstanding = checks.filter(({ key, step: of }) => visits.isVisited(key) || tried.has(of));
+  // A field's own message hides while it is being typed in.
+  const visible = outstanding.filter(({ key }) => !visits.isFocused(key));
   const section = draft.sections.find(({ key }) => key === sectionKey) ?? draft.sections[0]!;
 
   /** Closes the open question, which then shows what it is missing. */
@@ -122,7 +124,7 @@ export function useBuilder(initial: FormDraft) {
     insertAt,
     sectioned: isSectioned(draft),
     checks,
-    visible,
+    outstanding,
     readiness: readiness(draft, checks),
     errorOf: (key: string) => visible.find((check) => check.key === key) ?? null,
     isDone: (key: string) => !checks.some((check) => check.key === key),

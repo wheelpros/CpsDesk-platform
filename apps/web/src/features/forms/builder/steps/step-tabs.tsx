@@ -9,12 +9,12 @@ const STEPS = ["details", "questions", "preview"] as const;
 /** The three steps. A step is ticked when nothing is left in it, and counts what was found missing. */
 export function StepTabs() {
   const { t } = useTranslation();
-  const { step, goToStep, checks, visible } = useBuilderContext();
+  const { step, goToStep, checks, outstanding } = useBuilderContext();
   return (
     <ol className="flex gap-1.5 tablet:gap-2">
       {STEPS.map((name, i) => {
         const number = (i + 1) as BuilderStep;
-        const missing = visible.filter((check) => check.step === number).length;
+        const missing = outstanding.filter((check) => check.step === number).length;
         const isDone = number < 3 && !checks.some((check) => check.step === number);
         return (
           <li key={name} className="min-w-0 flex-1">

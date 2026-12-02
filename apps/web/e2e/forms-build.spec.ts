@@ -14,7 +14,7 @@ import {
 import { expectNoViolations } from "./support/accessibility";
 
 for (const language of LANGUAGES) {
-  const { name, subdomain, m, twoLeft } = language;
+  const { name, subdomain, m, twoLeft, oneLeft } = language;
   const { manager, openForms, find, card, button } = journeysIn(language);
 
   test.describe(`Forms in ${name}: build`, () => {
@@ -32,6 +32,11 @@ for (const language of LANGUAGES) {
       await expectFits(page);
       await page.getByRole("combobox", { name: m.builder.chooseClient }).click();
       await page.getByRole("option").first().click();
+      // Continue takes the person to the name, still missing: nothing claims all is fixed.
+      await button(page, m.builder.continue).click();
+      await expect(page.getByLabel(m.builder.name)).toBeFocused();
+      await expect(page.getByText(oneLeft).first()).toBeVisible();
+      await expect(page.getByText(m.fix.allFixed)).toHaveCount(0);
       await page.getByLabel(m.builder.name).fill(title);
       await button(page, m.builder.continue).click();
 
