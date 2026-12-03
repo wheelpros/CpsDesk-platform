@@ -582,7 +582,7 @@
       "high": "High"
     },
     "assignment": {
-      "todo": "New",
+      "todo": "To do",
       "in_progress": "In progress",
       "done": "Done",
       "mine": "Your status",
@@ -725,7 +725,7 @@
       "client": "Your project updates by day."
     },
     "status": {
-      "todo": "New",
+      "todo": "To do",
       "in_progress": "In progress",
       "done": "Done"
     },
