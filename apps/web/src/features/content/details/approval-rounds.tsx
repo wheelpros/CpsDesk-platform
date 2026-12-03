@@ -11,12 +11,15 @@ export function ApprovalRounds({ rounds }: { rounds: readonly ApprovalRound[] })
     <ol aria-label={t("content.approval.history")} className="grid gap-2">
       {rounds.map((round) => (
         <li key={round.id} className="grid gap-1 rounded-control bg-canvas px-3 py-2.5 text-[13px]">
-          <span className="text-ink-muted">
-            {t("content.approval.askedBy", {
-              name: round.askedBy ?? t("content.someone"),
-              date: formatDate(round.askedAt.slice(0, 10)),
-            })}
-          </span>
+          {/* A taken-back ask says who took it back; who asked is the same story twice. */}
+          {round.outcome !== "withdrawn" && (
+            <span className="text-ink-muted">
+              {t("content.approval.askedBy", {
+                name: round.askedBy ?? t("content.someone"),
+                date: formatDate(round.askedAt.slice(0, 10)),
+              })}
+            </span>
+          )}
           {round.note && (
             <p className="whitespace-pre-line">
               <bdi>{round.note}</bdi>
