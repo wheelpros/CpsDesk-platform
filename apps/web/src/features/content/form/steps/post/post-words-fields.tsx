@@ -9,7 +9,7 @@ import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { RichTextEditor } from "@/shared/ui/rich-text-editor";
 import type { PostFormValues } from "../../model/post-form-schema";
-import { Segmented } from "../../parts/segmented";
+import { Segmented } from "@/shared/ui/segmented";
 import { ShapeFrame } from "./shape-frame";
 
 /** The post's shape, caption and link. */

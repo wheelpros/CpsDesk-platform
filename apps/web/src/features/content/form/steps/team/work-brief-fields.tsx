@@ -12,7 +12,7 @@ import { FormField } from "@/shared/ui/form-field";
 import { Textarea } from "@/shared/ui/textarea";
 import type { PostFormValues } from "../../model/post-form-schema";
 import { FilesBlock } from "../../parts/files-block";
-import { Segmented } from "../../parts/segmented";
+import { Segmented } from "@/shared/ui/segmented";
 
 interface WorkBriefFieldsProps {
   form: UseFormReturn<PostFormValues>;
