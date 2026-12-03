@@ -36,7 +36,7 @@ export function ProjectFilters(props: ProjectFiltersProps) {
         placeholder={t("projects.search")}
         aria-label={t("projects.search")}
       />
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex items-center gap-2">
         <FilterSelect
           label={t("projects.filterStatus")}
           allLabel={t("projects.allStatuses")}
@@ -57,7 +57,7 @@ export function ProjectFilters(props: ProjectFiltersProps) {
             ...clients.map((c) => ({ value: c.id, label: c.name })),
           ]}
           onSelect={(option) => onClient(option.value || null)}
-          className="font-bold text-ink tablet:w-auto tablet:max-w-56"
+          className="min-w-0 flex-1 font-bold text-ink tablet:w-auto tablet:max-w-56 tablet:flex-none"
         />
       </div>
     </div>
