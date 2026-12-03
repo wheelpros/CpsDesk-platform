@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { emptyPost, postBodyOf, postForm, postFormFor, stageAfterSave } from "./post-form-schema";
-import { nextStep, previousStep, stepsPassed, stepsWithErrors } from "./post-steps";
+import { stepsWithErrors } from "@/shared/ui/form-steps/steps";
+import { POST_STEP_FIELDS, POST_STEPS } from "./post-steps";
 
 const values = (overrides: Partial<ReturnType<typeof emptyPost>> = {}) => ({
   ...emptyPost(),
@@ -80,20 +81,6 @@ describe("steps", () => {
     const errors = Object.fromEntries(
       result.error!.issues.map((issue) => [issue.path[0], { message: issue.message }]),
     );
-    expect(stepsWithErrors(errors)).toEqual(["post", "team"]);
-  });
-
-  it("moves between neighbouring steps and stops at the ends", () => {
-    expect(nextStep("post")).toBe("team");
-    expect(nextStep("publish")).toBeNull();
-    expect(previousStep("post")).toBeNull();
-    expect(previousStep("publish")).toBe("team");
-  });
-
-  it("checks the steps left behind when moving on, and none when going back", () => {
-    expect(stepsPassed("post", "team")).toEqual(["post"]);
-    expect(stepsPassed("post", "publish")).toEqual(["post", "team"]);
-    expect(stepsPassed("publish", "post")).toEqual([]);
-    expect(stepsPassed("team", "team")).toEqual([]);
+    expect(stepsWithErrors(POST_STEPS, POST_STEP_FIELDS, errors)).toEqual(["post", "team"]);
   });
 });

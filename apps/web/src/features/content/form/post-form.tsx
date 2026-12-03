@@ -8,6 +8,9 @@ import { ApiRequestError } from "@/shared/lib/api";
 import { errorMessage } from "@/shared/lib/error-message";
 import { formatList } from "@/shared/lib/lists";
 import { noFileChanges, type FileChanges } from "@/shared/ui/files/files-field";
+import { FormAlert } from "@/shared/ui/form-alert";
+import { StepBar } from "@/shared/ui/form-steps/step-bar";
+import { useStepNavigation } from "@/shared/ui/form-steps/use-step-navigation";
 import { contentTeamOptionsQuery } from "../content-queries";
 import {
   emptyPost,
@@ -16,12 +19,10 @@ import {
   type PostFormValues,
   type SaveIntent,
 } from "./model/post-form-schema";
-import { fieldsOf, stepsPassed, stepsWithErrors, type PostStep } from "./model/post-steps";
-import { FormAlert } from "./parts/form-alert";
+import { POST_STEP_FIELDS, POST_STEPS, type PostStep } from "./model/post-steps";
 import { PostFormActions } from "./post-form-actions";
 import { PostStep as PostStepView } from "./steps/post/post-step";
 import { PublishStep } from "./steps/publish/publish-step";
-import { StepBar } from "./steps/step-bar";
 import { TeamStep } from "./steps/team/team-step";
 import { useSavePost } from "./use-save-post";
 
@@ -54,7 +55,13 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
   const clientId = form.watch("clientId");
   const team = useQuery(contentTeamOptionsQuery(clientId || null));
   const canPublish = options.can.publish;
-  const failed = stepsWithErrors(form.formState.errors);
+  const { failed, goTo, openFirstFailed } = useStepNavigation({
+    form,
+    steps: POST_STEPS,
+    fieldsOf: POST_STEP_FIELDS,
+    step,
+    onStep,
+  });
   const save = useSavePost({ post, files });
   const disabled = save.isPending;
   const setFilesOf = (kind: ContentFileKind) => (changes: FileChanges) =>
@@ -71,29 +78,25 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
     form.setValue("teammates", kept, { shouldDirty: true });
   };
 
-  /** Moving on checks each step left behind and stops on the first one with a field to fix. */
-  const goTo = async (target: PostStep) => {
-    for (const passed of stepsPassed(step, target)) {
-      const valid = await form.trigger([...fieldsOf(passed)], { shouldFocus: true });
-      if (!valid) return onStep(passed);
-    }
-    onStep(target);
-  };
-
   const saveAs = (intent: SaveIntent) =>
-    form.handleSubmit(
-      (values) => save.mutate({ values, intent }),
-      (errors) => {
-        const [first] = stepsWithErrors(errors);
-        if (first) onStep(first);
-      },
-    );
+    form.handleSubmit((values) => save.mutate({ values, intent }), openFirstFailed);
   /** Enter in a field keeps the post as it stands: it never publishes a draft. */
   const keeps: SaveIntent = post?.published ? "publish" : "draft";
 
   return (
     <form noValidate onSubmit={saveAs(keeps)} className="grid gap-5 pb-24 tablet:pb-0">
-      <StepBar current={step} failed={failed} onStep={(target) => void goTo(target)} />
+      <StepBar
+        label={t("content.steps.label")}
+        steps={POST_STEPS.map((id) => ({
+          id,
+          title: t(`content.steps.${id}.title`),
+          caption: t(`content.steps.${id}.audience`),
+        }))}
+        current={step}
+        failed={failed}
+        needsFixLabel={t("content.steps.needsFix")}
+        onStep={goTo}
+      />
       {failed.length > 0 && (
         <FormAlert>
           {t("content.form.fixSteps", {
@@ -142,7 +145,7 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
 
       <PostFormActions
         step={step}
-        onStep={(target) => void goTo(target)}
+        onStep={goTo}
         postId={post?.id}
         canPublish={canPublish}
         published={post?.published ?? false}
