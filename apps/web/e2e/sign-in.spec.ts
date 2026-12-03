@@ -63,10 +63,8 @@ test("signing out ends the session and protects the app again", async ({ page })
   await expect(page).toHaveURL(/\/sign-in/);
 });
 
-/** Sign out from the account card, opening the phone drawer first where there is one. */
+/** Sign out from the account menu: the sidebar's card on desktop, the top bar's avatar on phones. */
 async function signOut(page: import("@playwright/test").Page, name: string) {
-  const menu = page.getByRole("button", { name: "فتح القائمة" });
-  if (await menu.isVisible()) await menu.click();
   await page.getByRole("button", { name }).click();
   await page.getByRole("menuitem", { name: "تسجيل الخروج" }).click();
 }
