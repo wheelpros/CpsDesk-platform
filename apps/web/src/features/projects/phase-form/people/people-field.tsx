@@ -1,4 +1,9 @@
-import type { AssignmentStatus, PhaseTeamOptions, StaffPhase } from "@cpsdesk/contracts";
+import {
+  PHASE_TEAMMATE_LIMIT,
+  type AssignmentStatus,
+  type PhaseTeamOptions,
+  type StaffPhase,
+} from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { Combobox } from "@/shared/ui/combobox";
@@ -12,41 +17,45 @@ interface PeopleFieldProps {
   people: PhaseTeamOptions["people"];
   value: Teammate[];
   onChange: (value: Teammate[]) => void;
-  /** The saved phase, for each person's status and note; none while the phase is new. */
+  /** The saved phase, for each person's note; none while the phase is new. */
   phase?: StaffPhase;
+  disabled: boolean;
 }
 
 /**
- * Who works on the phase. Whoever edits the phase adds and removes people
- * (only the project's people); what each person does and how far they
- * are is theirs alone to set, so the signed-in person edits only their own row.
+ * Who works on the phase, from the project's people, and how far each one
+ * is. Whoever edits the phase sets the statuses; what each person does is
+ * theirs to write, so only the signed-in person's own note is editable here.
  */
-export function PeopleField({ people, value, onChange, phase }: PeopleFieldProps) {
+export function PeopleField({ people, value, onChange, phase, disabled }: PeopleFieldProps) {
   const { t } = useTranslation();
   const me = useSignedInUser();
+  const full = value.length >= PHASE_TEAMMATE_LIMIT;
   const saved = new Map(phase?.teammates.map((person) => [person.id, person]));
-  const rows: RowPerson[] = value.map(({ userId }) => {
+  const rows: RowPerson[] = value.map(({ userId, status }) => {
     const savedPerson = saved.get(userId);
-    const option = people.find((p) => p.id === userId);
+    const option = people.find((person) => person.id === userId);
     return {
       id: userId,
       name: option?.name ?? savedPerson?.name ?? "",
       role: option?.role ?? savedPerson?.role ?? null,
       photoUrl: savedPerson?.photoUrl ?? null,
-      status: savedPerson?.status ?? ("todo" as AssignmentStatus),
+      status,
       workNote: savedPerson?.workNote ?? null,
       isMe: userId === me.id,
       isSaved: Boolean(savedPerson),
     };
   });
   const options = people
-    .filter((person) => !value.some((t) => t.userId === person.id))
+    .filter((person) => !value.some((chosen) => chosen.userId === person.id))
     .map((person) => ({
       value: person.id,
       label: person.name,
       description: t(`roles.${person.role}`),
     }));
-  const remove = (id: string) => onChange(value.filter((t) => t.userId !== id));
+  const setStatus = (userId: string, status: AssignmentStatus) =>
+    onChange(value.map((person) => (person.userId === userId ? { ...person, status } : person)));
+  const remove = (userId: string) => onChange(value.filter((person) => person.userId !== userId));
 
   return (
     <div className="grid gap-3.5">
@@ -55,7 +64,14 @@ export function PeopleField({ people, value, onChange, phase }: PeopleFieldProps
           <ProgressHead statuses={rows.map((row) => row.status)} />
           <ul className="overflow-hidden rounded-xl border border-line">
             {rows.map((row) => (
-              <PersonRow key={row.id} person={row} phase={phase} onRemove={() => remove(row.id)} />
+              <PersonRow
+                key={row.id}
+                person={row}
+                phase={phase}
+                onStatus={(status) => setStatus(row.id, status)}
+                onRemove={() => remove(row.id)}
+                disabled={disabled}
+              />
             ))}
           </ul>
         </>
@@ -70,10 +86,11 @@ export function PeopleField({ people, value, onChange, phase }: PeopleFieldProps
         label={t("projects.phaseForm.addPeople")}
         searchPlaceholder={t("projects.form.searchPeople")}
         emptyText={t("projects.phaseForm.noTeamOptions")}
-        onSelect={(option) => onChange([...value, { userId: option.value }])}
+        onSelect={(option) => onChange([...value, { userId: option.value, status: "todo" }])}
+        disabled={disabled || full}
         className="tablet:w-64"
       />
-      <p className="text-xs text-ink-muted">{t("projects.phaseForm.peopleHint")}</p>
+      {full && <p className="text-xs text-ink-muted">{t("projects.phaseForm.tooManyPeople")}</p>}
     </div>
   );
 }

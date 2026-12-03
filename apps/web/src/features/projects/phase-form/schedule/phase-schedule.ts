@@ -1,24 +1,24 @@
 import type { PhaseVisibility } from "@cpsdesk/contracts";
 
+/** What a save does: keep the phase a draft, or publish it, now or on its date. */
+export type SaveIntent = "draft" | "publish";
+
 /**
- * What saving will make of the phase, the rule the API applies: a date or
- * Publish immediately publishes it, neither keeps it a draft, and a date
- * still to come holds it back from the client until then.
+ * Where the phase will stand once saved this way, the rule the API applies:
+ * a draft stays hidden, and a date still to come holds a published phase
+ * back from the client until then.
  */
-export function visibilityOf(
-  date: string | null,
-  publishNow: boolean,
+export function visibilityAfterSave(
+  date: string,
+  intent: SaveIntent,
   today: string,
 ): PhaseVisibility {
-  if (!date && !publishNow) return "draft";
-  if (date && date > today) return "scheduled";
-  return "published";
+  if (intent === "draft") return "draft";
+  return date && date > today ? "scheduled" : "published";
 }
 
-/** The save button says what will happen. */
-export function saveLabelOf(editing: boolean, visibility: PhaseVisibility): string {
-  if (editing) return "projects.phaseForm.update";
-  if (visibility === "draft") return "projects.phaseForm.saveDraft";
-  if (visibility === "scheduled") return "projects.phaseForm.schedule";
-  return "projects.phaseForm.publish";
+/** The publish button says what will happen: schedule, publish, or keep a live phase live. */
+export function publishLabelOf(live: boolean, target: PhaseVisibility): string {
+  if (target === "scheduled") return "projects.phaseForm.schedule";
+  return live ? "projects.phaseForm.saveChanges" : "projects.phaseForm.publish";
 }

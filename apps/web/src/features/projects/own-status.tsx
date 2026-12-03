@@ -1,10 +1,10 @@
 import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
-import { ASSIGNMENT_STATUSES, type AssignmentStatus } from "@cpsdesk/contracts";
+import type { AssignmentStatus } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Badge } from "@/shared/ui/badge";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { toast } from "@/shared/ui/sonner";
+import { AssignmentStatusSelect } from "./assignment-status-select";
 import { projectsApi } from "./projects-api";
 import { PROJECTS } from "./projects-queries";
 
@@ -48,24 +48,12 @@ export function OwnStatusSelect({
     onError: (error) => toast.error(errorMessage(error, t)),
   });
   return (
-    <Select
+    <AssignmentStatusSelect
       value={save.isPending && save.variables ? save.variables : status}
-      onValueChange={(next) => save.mutate(next as AssignmentStatus)}
+      onChange={(next) => save.mutate(next)}
+      label={t("projects.assignment.mine")}
+      wide={wide}
       disabled={save.isPending}
-    >
-      <SelectTrigger
-        className={wide ? "h-11 w-full text-[13px]" : "h-8 w-36 text-[13px]"}
-        aria-label={t("projects.assignment.mine")}
-      >
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {ASSIGNMENT_STATUSES.map((value) => (
-          <SelectItem key={value} value={value}>
-            {t(`projects.assignment.${value}`)}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+    />
   );
 }

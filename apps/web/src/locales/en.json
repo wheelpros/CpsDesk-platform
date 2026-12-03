@@ -608,7 +608,6 @@
       "title": "Title",
       "titleRequired": "Give the phase a title.",
       "link": "Link",
-      "linkHint": "A web address, such as the design file.",
       "linkInvalid": "Enter a web address starting with http:// or https://",
       "description": "Description",
       "noTeamOptions": "No one else on this project.",
@@ -620,35 +619,21 @@
       "priority": "Priority",
       "dueDate": "Due date",
       "notes": "Notes",
-      "notesHint": "For the team only. Markdown works: **bold**, - lists, ## headings.",
       "gallery": "Gallery",
       "cover": "Cover image",
       "clientFiles": "Files for the client",
-      "clientFilesHint": "The client sees these once the phase is live.",
       "scheduling": "Scheduling",
       "date": "Date",
       "time": "Time",
-      "publishNow": "Publish immediately",
-      "visibilityHint": {
-        "draft": "A draft: only you and those who see drafts can open it.",
-        "scheduled": "Scheduled: the client sees it from its date.",
-        "published": "Published: the client sees it now."
-      },
-      "goesLive": "It goes live at midnight in {{zone}}: {{mine}} for you.",
       "saveDraft": "Save as draft",
       "schedule": "Schedule phase",
       "publish": "Publish phase",
-      "update": "Update phase",
-      "discard": "Discard phase",
       "saved": "{{name}} was saved.",
       "filesFailed": "The phase was saved, but these files weren't: {{names}}. Try adding them again.",
       "stale": "Someone else changed this phase. Reload to see their changes.",
-      "clientSees": "Client sees",
-      "teamOnly": "Team only",
       "people": "People",
       "addPeople": "Add people",
       "noPeople": "Nobody is on this phase yet.",
-      "peopleHint": "Only the project's people can be added: its client's team, its members and its manager. Each person sets their own status and note.",
       "you": "you",
       "noNote": "No note yet.",
       "notSavedYet": "They can add their note once the phase is saved.",
@@ -657,7 +642,32 @@
       "filesAndGalleries": "Files and galleries",
       "filesTab": "Files",
       "notesWho": "Only the Director, the phase's creator and staff who can add or edit phases can change them.",
-      "noNotes": "No notes yet."
+      "noNotes": "No notes yet.",
+      "steps": {
+        "label": "Phase steps",
+        "needsFix": "Needs a fix",
+        "details": {
+          "title": "Details",
+          "audience": "The client sees this",
+          "hint": "What the phase is and everything the client will see."
+        },
+        "team": {
+          "title": "Team",
+          "audience": "Team only",
+          "hint": "Who works on it, how far they are and what they need. The client never sees this step."
+        },
+        "publish": {
+          "title": "Publish",
+          "audience": "When it goes out",
+          "hint": "When the client sees the phase."
+        }
+      },
+      "fixSteps": "Fix the marked fields in: {{steps}}.",
+      "next": "Next",
+      "back": "Back",
+      "saveChanges": "Save changes",
+      "statusOf": "Status of {{name}}",
+      "tooManyPeople": "This phase has as many people as it can take."
     },
     "lightbox": {
       "open": "Open {{name}} larger"

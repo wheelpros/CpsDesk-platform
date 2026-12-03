@@ -1,0 +1,50 @@
+import type { PhaseFileKind, StaffPhase } from "@cpsdesk/contracts";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { isolate } from "@/shared/lib/bidi";
+import { formatList } from "@/shared/lib/lists";
+import type { FileChanges } from "@/shared/ui/files/files-field";
+import type { ImageChange } from "@/shared/ui/image-picker";
+import { toast } from "@/shared/ui/sonner";
+import { PROJECTS } from "../projects-queries";
+import type { PhaseFormValues } from "./phase-form-schema";
+import { savePhase } from "./save-phase";
+import type { SaveIntent } from "./schedule/phase-schedule";
+
+interface SavePhaseOptions {
+  projectId: string;
+  phase?: StaffPhase;
+  cover: ImageChange;
+  files: Record<PhaseFileKind, FileChanges>;
+}
+
+/** Saves the phase, says how it went, then opens it. */
+export function useSavePhase({ projectId, phase, cover, files }: SavePhaseOptions) {
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [idempotencyKey] = useState(() => crypto.randomUUID());
+
+  return useMutation({
+    mutationFn: ({ values, intent }: { values: PhaseFormValues; intent: SaveIntent }) =>
+      savePhase({ projectId, phase, idempotencyKey, values, intent, cover, files }),
+    onSuccess: async ({ id, failedFiles }, { values }) => {
+      if (failedFiles.length) {
+        toast.error(
+          t("projects.phaseForm.filesFailed", {
+            names: formatList(failedFiles.map(isolate), i18n.language),
+          }),
+        );
+      } else {
+        toast.success(t("projects.phaseForm.saved", { name: isolate(values.title) }));
+      }
+      await queryClient.invalidateQueries({ queryKey: PROJECTS });
+      await navigate({
+        to: "/projects/$id/phases/$phaseId",
+        params: { id: projectId, phaseId: id },
+      });
+    },
+  });
+}

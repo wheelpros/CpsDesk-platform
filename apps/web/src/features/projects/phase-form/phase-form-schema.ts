@@ -1,11 +1,14 @@
 import { z } from "zod";
 import {
+  ASSIGNMENT_STATUSES,
   PHASE_LINK_MAX_LENGTH,
   PHASE_NOTES_MAX_LENGTH,
   PHASE_PRIORITIES,
+  PHASE_TEAMMATE_LIMIT,
   PHASE_TITLE_MAX_LENGTH,
   type StaffPhase,
 } from "@cpsdesk/contracts";
+import type { SaveIntent } from "./schedule/phase-schedule";
 
 const webLink = (value: string) => {
   if (!value.trim()) return true;
@@ -33,9 +36,10 @@ export const phaseForm = z.object({
   dueDate: z.string(),
   priority: z.enum(PHASE_PRIORITIES),
   notes: z.string().max(PHASE_NOTES_MAX_LENGTH, "projects.form.tooLong"),
-  publishNow: z.boolean(),
-  /** Who is on the phase. What each one does is theirs to write, on the phase itself. */
-  teammates: z.array(z.object({ userId: z.string() })),
+  /** Who is on the phase and how far each one is. What they do is theirs to write. */
+  teammates: z
+    .array(z.object({ userId: z.string(), status: z.enum(ASSIGNMENT_STATUSES) }))
+    .max(PHASE_TEAMMATE_LIMIT, "projects.phaseForm.tooManyPeople"),
 });
 export type PhaseFormValues = z.infer<typeof phaseForm>;
 
@@ -48,7 +52,6 @@ export const emptyPhase = (): PhaseFormValues => ({
   dueDate: "",
   priority: "medium",
   notes: "",
-  publishNow: false,
   teammates: [],
 });
 
@@ -61,16 +64,24 @@ export const phaseValuesOf = (phase: StaffPhase): PhaseFormValues => ({
   dueDate: phase.dueDate ?? "",
   priority: phase.priority,
   notes: phase.notes ?? "",
-  publishNow: phase.visibility !== "draft" && !phase.date,
-  teammates: phase.teammates.map((t) => ({ userId: t.id })),
+  teammates: phase.teammates.map((person) => ({ userId: person.id, status: person.status })),
 });
 
+type SavedTeammate = Pick<StaffPhase["teammates"][number], "id" | "status">;
+
 /**
- * The body the API takes: empty fields are none. Publish immediately hides
- * the date and time, so they go as none whatever was typed before.
+ * The body the API takes: empty fields are none. A draft carries no date,
+ * and publishing without one publishes now. A status goes only where the
+ * editor changed it, so a person's own change made meanwhile isn't undone.
  */
-export const phaseBodyOf = (values: PhaseFormValues) => {
-  const date = values.publishNow ? "" : values.date;
+export const phaseBodyOf = (
+  values: PhaseFormValues,
+  intent: SaveIntent,
+  saved: readonly SavedTeammate[] = [],
+) => {
+  const publishing = intent === "publish";
+  const date = publishing ? values.date : "";
+  const savedStatus = new Map(saved.map((person) => [person.id, person.status]));
   return {
     title: values.title,
     link: values.link.trim() || null,
@@ -80,7 +91,9 @@ export const phaseBodyOf = (values: PhaseFormValues) => {
     dueDate: values.dueDate || null,
     priority: values.priority,
     notes: values.notes.trim() || null,
-    publishNow: values.publishNow,
-    teammates: values.teammates.map((t) => ({ userId: t.userId })),
+    publishNow: publishing && !date,
+    teammates: values.teammates.map(({ userId, status }) =>
+      savedStatus.get(userId) === status ? { userId } : { userId, status },
+    ),
   };
 };

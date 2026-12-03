@@ -1,27 +1,5 @@
-import { Eye, Lock } from "lucide-react";
 import type { ReactNode } from "react";
-import { useTranslation } from "react-i18next";
 import { Card } from "@/shared/ui/card";
-
-/** Who will see what follows: the client, or only the agency's team. */
-export function AudienceHeading({ audience }: { audience: "client" | "team" }) {
-  const { t } = useTranslation();
-  const Icon = audience === "client" ? Eye : Lock;
-  return (
-    <h2 className="flex items-center gap-2.5 text-xs font-extrabold tracking-[0.5px] text-ink-muted uppercase after:h-px after:flex-1 after:bg-line">
-      <span
-        className={
-          audience === "client"
-            ? "inline-flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-success"
-            : "inline-flex items-center gap-1.5 rounded-full bg-field px-2.5 py-1 text-ink"
-        }
-      >
-        <Icon className="size-3.5" aria-hidden />
-        {t(audience === "client" ? "projects.phaseForm.clientSees" : "projects.phaseForm.teamOnly")}
-      </span>
-    </h2>
-  );
-}
 
 interface FormCardProps {
   id?: string;

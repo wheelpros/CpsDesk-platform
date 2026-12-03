@@ -1,21 +1,23 @@
 import {
-  PHASE_FILE_LIMIT,
   PHASE_DESCRIPTION_TEXT_MAX_LENGTH,
+  PHASE_FILE_LIMIT,
   PHASE_LINK_MAX_LENGTH,
   PHASE_TITLE_MAX_LENGTH,
   type StaffPhase,
 } from "@cpsdesk/contracts";
+import { useId } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { FormField } from "@/shared/ui/form-field";
-import { Input } from "@/shared/ui/input";
-import { ImagePicker, type ImageChange } from "@/shared/ui/image-picker";
 import { FilesField, type FileChanges } from "@/shared/ui/files/files-field";
-import { AudienceHeading, FormCard } from "./form-card";
-import type { PhaseFormValues } from "./phase-form-schema";
+import { FormField } from "@/shared/ui/form-field";
+import { ImagePicker, type ImageChange } from "@/shared/ui/image-picker";
+import { Input } from "@/shared/ui/input";
 import { RichTextEditor } from "@/shared/ui/rich-text-editor";
+import { FormCard } from "../../form-card";
+import type { PhaseFormValues } from "../../phase-form-schema";
+import { PhaseStepHeading } from "../phase-step-heading";
 
-interface ClientSectionProps {
+interface DetailsStepProps {
   form: UseFormReturn<PhaseFormValues>;
   phase?: StaffPhase;
   cover: ImageChange;
@@ -25,8 +27,8 @@ interface ClientSectionProps {
   disabled: boolean;
 }
 
-/** What the client sees of the phase: its picture, words, link and files. */
-export function ClientSection({
+/** Step one, what the client sees: the phase's picture, words, link and files. */
+export function DetailsStep({
   form,
   phase,
   cover,
@@ -34,16 +36,17 @@ export function ClientSection({
   files,
   onFiles,
   disabled,
-}: ClientSectionProps) {
+}: DetailsStepProps) {
   const { t } = useTranslation();
+  const descriptionLabel = useId();
   const { errors } = form.formState;
   const errorOf = (name: "title" | "link") => errors[name] && t(errors[name].message!);
   const field = (name: "title" | "link") =>
     form.register(name, { onChange: () => form.clearErrors(name) });
 
   return (
-    <>
-      <AudienceHeading audience="client" />
+    <div className="grid gap-4.5">
+      <PhaseStepHeading step="details" />
       <FormCard>
         <ImagePicker
           label={t("projects.phaseForm.cover")}
@@ -71,23 +74,19 @@ export function ClientSection({
           name="description"
           render={({ field: description }) => (
             <div className="grid gap-2">
-              <span id="phase-description-label" className="text-[13px]">
+              <span id={descriptionLabel} className="text-[13px]">
                 {t("projects.phaseForm.description")}
               </span>
               <RichTextEditor
                 value={description.value}
                 onChange={description.onChange}
-                labelId="phase-description-label"
+                labelId={descriptionLabel}
                 maxText={PHASE_DESCRIPTION_TEXT_MAX_LENGTH}
               />
             </div>
           )}
         />
-        <FormField
-          label={t("projects.phaseForm.link")}
-          error={errorOf("link")}
-          hint={t("projects.phaseForm.linkHint")}
-        >
+        <FormField label={t("projects.phaseForm.link")} error={errorOf("link")}>
           {({ id, describedBy, isInvalid }) => (
             <Input
               id={id}
@@ -101,10 +100,8 @@ export function ClientSection({
             />
           )}
         </FormField>
-        <div className="grid gap-1">
-          <h3 className="text-[13px]">{t("projects.phaseForm.clientFiles")}</h3>
-          <p className="text-xs text-ink-muted">{t("projects.phaseForm.clientFilesHint")}</p>
-        </div>
+      </FormCard>
+      <FormCard id="phase-client-files" title={t("projects.phaseForm.clientFiles")}>
         <FilesField
           uploadLabel={t("projects.files.addClientFiles")}
           hint={t("projects.files.documentHint")}
@@ -116,6 +113,6 @@ export function ClientSection({
           disabled={disabled}
         />
       </FormCard>
-    </>
+    </div>
   );
 }

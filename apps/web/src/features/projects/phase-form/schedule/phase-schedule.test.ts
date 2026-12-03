@@ -1,30 +1,30 @@
 import { describe, expect, it } from "vitest";
-import { saveLabelOf, visibilityOf } from "./phase-schedule";
+import { publishLabelOf, visibilityAfterSave } from "./phase-schedule";
 
 const today = "2026-11-23";
 
-describe("visibilityOf", () => {
-  it("keeps a phase with neither a date nor the switch a draft", () => {
-    expect(visibilityOf(null, false, today)).toBe("draft");
+describe("visibilityAfterSave", () => {
+  it("keeps a draft hidden, whatever date was picked", () => {
+    expect(visibilityAfterSave("", "draft", today)).toBe("draft");
+    expect(visibilityAfterSave("2026-12-01", "draft", today)).toBe("draft");
   });
 
-  it("publishes with the switch or a date that has come", () => {
-    expect(visibilityOf(null, true, today)).toBe("published");
-    expect(visibilityOf(today, false, today)).toBe("published");
-    expect(visibilityOf("2026-11-01", false, today)).toBe("published");
+  it("publishes now without a date, or with one that has come", () => {
+    expect(visibilityAfterSave("", "publish", today)).toBe("published");
+    expect(visibilityAfterSave(today, "publish", today)).toBe("published");
+    expect(visibilityAfterSave("2026-11-01", "publish", today)).toBe("published");
   });
 
-  it("holds back a phase dated later, even with the switch on", () => {
-    expect(visibilityOf("2026-12-01", false, today)).toBe("scheduled");
-    expect(visibilityOf("2026-12-01", true, today)).toBe("scheduled");
+  it("holds back a phase dated later", () => {
+    expect(visibilityAfterSave("2026-12-01", "publish", today)).toBe("scheduled");
   });
 });
 
-describe("saveLabelOf", () => {
-  it("names what saving does", () => {
-    expect(saveLabelOf(false, "draft")).toBe("projects.phaseForm.saveDraft");
-    expect(saveLabelOf(false, "scheduled")).toBe("projects.phaseForm.schedule");
-    expect(saveLabelOf(false, "published")).toBe("projects.phaseForm.publish");
-    expect(saveLabelOf(true, "draft")).toBe("projects.phaseForm.update");
+describe("publishLabelOf", () => {
+  it("names what publishing does", () => {
+    expect(publishLabelOf(false, "published")).toBe("projects.phaseForm.publish");
+    expect(publishLabelOf(false, "scheduled")).toBe("projects.phaseForm.schedule");
+    expect(publishLabelOf(true, "scheduled")).toBe("projects.phaseForm.schedule");
+    expect(publishLabelOf(true, "published")).toBe("projects.phaseForm.saveChanges");
   });
 });
