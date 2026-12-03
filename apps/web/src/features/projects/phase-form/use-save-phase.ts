@@ -9,9 +9,9 @@ import type { FileChanges } from "@/shared/ui/files/files-field";
 import type { ImageChange } from "@/shared/ui/image-picker";
 import { toast } from "@/shared/ui/sonner";
 import { PROJECTS } from "../projects-queries";
-import type { PhaseFormValues } from "./phase-form-schema";
-import { savePhase } from "./save-phase";
-import type { SaveIntent } from "./schedule/phase-schedule";
+import type { PhaseFormValues } from "./model/phase-form-schema";
+import { savePhase } from "./model/save-phase";
+import type { SaveIntent } from "./model/phase-schedule";
 
 interface SavePhaseOptions {
   projectId: string;

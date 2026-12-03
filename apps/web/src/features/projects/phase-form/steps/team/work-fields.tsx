@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { DatePicker } from "@/shared/ui/date-picker";
 import { FormField } from "@/shared/ui/form-field";
 import { Segmented } from "@/shared/ui/segmented";
-import type { PhaseFormValues } from "../../phase-form-schema";
+import type { PhaseFormValues } from "../../model/phase-form-schema";
 
 /** How pressing the phase is, and when the team should have it done. */
 export function WorkFields({ form }: { form: UseFormReturn<PhaseFormValues> }) {

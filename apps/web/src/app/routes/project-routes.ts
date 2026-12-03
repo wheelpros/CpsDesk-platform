@@ -4,7 +4,7 @@ import { EditProjectPage, NewProjectPage } from "@/features/projects/form/projec
 import { ProjectPage } from "@/features/projects/detail/project-page";
 import { PhasePage } from "@/features/projects/phase/phase-page";
 import { EditPhasePage, NewPhasePage } from "@/features/projects/phase-form/phase-form-page";
-import { PHASE_STEPS } from "@/features/projects/phase-form/phase-steps";
+import { PHASE_STEPS } from "@/features/projects/phase-form/model/phase-steps";
 import { appRoute } from "./app-route";
 
 /* Projects: staff and clients share these addresses; each page draws the viewer's own. */

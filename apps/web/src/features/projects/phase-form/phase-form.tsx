@@ -15,9 +15,14 @@ import { useStepNavigation } from "@/shared/ui/form-steps/use-step-navigation";
 import type { ImageChange } from "@/shared/ui/image-picker";
 import { DeletePhaseDialog } from "../dialogs/delete-phase-dialog";
 import { PhaseFormActions } from "./phase-form-actions";
-import { emptyPhase, phaseForm, phaseValuesOf, type PhaseFormValues } from "./phase-form-schema";
-import { PHASE_STEP_FIELDS, PHASE_STEPS, type PhaseStep } from "./phase-steps";
-import { publishLabelOf, visibilityAfterSave, type SaveIntent } from "./schedule/phase-schedule";
+import {
+  emptyPhase,
+  phaseForm,
+  phaseValuesOf,
+  type PhaseFormValues,
+} from "./model/phase-form-schema";
+import { PHASE_STEP_FIELDS, PHASE_STEPS, type PhaseStep } from "./model/phase-steps";
+import { publishLabelOf, visibilityAfterSave, type SaveIntent } from "./model/phase-schedule";
 import { DetailsStep } from "./steps/details/details-step";
 import { PublishStep } from "./steps/publish/publish-step";
 import { TeamStep } from "./steps/team/team-step";

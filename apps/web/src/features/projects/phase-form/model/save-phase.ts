@@ -1,9 +1,9 @@
 import type { PhaseFileKind, StaffPhase } from "@cpsdesk/contracts";
 import type { ImageChange } from "@/shared/ui/image-picker";
-import { projectsApi } from "../projects-api";
+import { projectsApi } from "../../projects-api";
 import type { FileChanges } from "@/shared/ui/files/files-field";
 import { phaseBodyOf, type PhaseFormValues } from "./phase-form-schema";
-import type { SaveIntent } from "./schedule/phase-schedule";
+import type { SaveIntent } from "./phase-schedule";
 
 export interface PhaseSave {
   projectId: string;

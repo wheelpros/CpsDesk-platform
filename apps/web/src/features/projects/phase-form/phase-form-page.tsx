@@ -6,7 +6,7 @@ import { Skeleton } from "@/shared/ui/skeleton";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { phaseQuery, projectQuery, teamOptionsQuery } from "../projects-queries";
 import { PhaseForm } from "./phase-form";
-import type { PhaseStep } from "./phase-steps";
+import type { PhaseStep } from "./model/phase-steps";
 
 export function NewPhasePage() {
   const { t } = useTranslation();

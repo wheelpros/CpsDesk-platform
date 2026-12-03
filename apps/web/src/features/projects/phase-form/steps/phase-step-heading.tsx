@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { StepHeading, type StepAudience } from "@/shared/ui/form-steps/step-heading";
-import type { PhaseStep } from "../phase-steps";
+import type { PhaseStep } from "../model/phase-steps";
 
 const AUDIENCE: Record<PhaseStep, StepAudience> = {
   details: "client",

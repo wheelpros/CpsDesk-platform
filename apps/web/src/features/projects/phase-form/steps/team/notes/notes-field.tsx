@@ -3,7 +3,7 @@ import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { FormField } from "@/shared/ui/form-field";
 import { Textarea } from "@/shared/ui/textarea";
-import type { PhaseFormValues } from "../phase-form-schema";
+import type { PhaseFormValues } from "../../../model/phase-form-schema";
 
 interface NotesFieldProps {
   form: UseFormReturn<PhaseFormValues>;

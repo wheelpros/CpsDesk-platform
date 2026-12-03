@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { DatePicker } from "@/shared/ui/date-picker";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
-import type { PhaseFormValues } from "../../phase-form-schema";
+import type { PhaseFormValues } from "../../model/phase-form-schema";
 
 /** The day and time the client sees the phase; none publishes it as soon as it is saved. */
 export function ScheduleFields({ form }: { form: UseFormReturn<PhaseFormValues> }) {

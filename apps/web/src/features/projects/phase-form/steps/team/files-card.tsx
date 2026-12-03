@@ -2,7 +2,7 @@ import { PHASE_FILE_LIMIT, type PhaseFileKind, type StaffPhase } from "@cpsdesk/
 import { useTranslation } from "react-i18next";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { FilesField, type FileChanges } from "@/shared/ui/files/files-field";
-import { FormCard } from "../form-card";
+import { FormCard } from "../../parts/form-card";
 
 interface FilesCardProps {
   phase?: StaffPhase;

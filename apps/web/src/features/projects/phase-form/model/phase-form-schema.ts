@@ -8,7 +8,7 @@ import {
   PHASE_TITLE_MAX_LENGTH,
   type StaffPhase,
 } from "@cpsdesk/contracts";
-import type { SaveIntent } from "./schedule/phase-schedule";
+import type { SaveIntent } from "./phase-schedule";
 
 const webLink = (value: string) => {
   if (!value.trim()) return true;

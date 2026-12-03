@@ -2,11 +2,11 @@ import type { PhaseFileKind, PhaseTeamOptions, StaffPhase } from "@cpsdesk/contr
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import type { FileChanges } from "@/shared/ui/files/files-field";
-import { FilesCard } from "../../files/files-card";
-import { FormCard } from "../../form-card";
-import { NotesField } from "../../notes/notes-field";
-import { PeopleField } from "../../people/people-field";
-import type { PhaseFormValues } from "../../phase-form-schema";
+import { FilesCard } from "./files-card";
+import { FormCard } from "../../parts/form-card";
+import { NotesField } from "./notes/notes-field";
+import { PeopleField } from "./people/people-field";
+import type { PhaseFormValues } from "../../model/phase-form-schema";
 import { PhaseStepHeading } from "../phase-step-heading";
 import { WorkFields } from "./work-fields";
 

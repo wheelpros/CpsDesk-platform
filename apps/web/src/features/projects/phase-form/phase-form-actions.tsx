@@ -2,8 +2,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { nextStep, previousStep } from "@/shared/ui/form-steps/steps";
-import { PHASE_STEPS, type PhaseStep } from "./phase-steps";
-import type { SaveIntent } from "./schedule/phase-schedule";
+import { PHASE_STEPS, type PhaseStep } from "./model/phase-steps";
+import type { SaveIntent } from "./model/phase-schedule";
 
 interface PhaseFormActionsProps {
   step: PhaseStep;
