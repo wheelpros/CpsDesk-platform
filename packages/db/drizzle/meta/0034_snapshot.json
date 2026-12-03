@@ -1,5 +1,5 @@
 {
-  "id": "504b19b1-b267-4e73-8d53-3409f57351d9",
+  "id": "f3df13cb-46c7-4480-b2ae-5b084d7b235f",
   "prevId": "9af78441-96ae-4ca2-984c-29a71904f7bc",
   "version": "7",
   "dialect": "postgresql",
@@ -3441,7 +3441,7 @@
       "checkConstraints": {
         "stored_files_purpose_check": {
           "name": "stored_files_purpose_check",
-          "value": "(\"stored_files\".\"purpose\" = 'project_image' and \"stored_files\".\"phase_id\" is null) or (\"stored_files\".\"purpose\" in ('phase_cover', 'phase_team', 'phase_client', 'phase_gallery') and \"stored_files\".\"phase_id\" is not null)"
+          "value": "(\"stored_files\".\"purpose\" = 'project_image' and \"stored_files\".\"phase_id\" is null) or (\"stored_files\".\"purpose\" in ('phase_cover', 'phase_team', 'phase_client', 'phase_gallery', 'phase_client_image') and \"stored_files\".\"phase_id\" is not null)"
         },
         "stored_files_name_length": {
           "name": "stored_files_name_length",
@@ -6983,7 +6983,7 @@
       "checkConstraints": {
         "content_files_purpose_check": {
           "name": "content_files_purpose_check",
-          "value": "\"content_files\".\"purpose\" in ('image', 'team', 'team_image', 'client')"
+          "value": "\"content_files\".\"purpose\" in ('image', 'team', 'client')"
         },
         "content_files_name_length": {
           "name": "content_files_name_length",

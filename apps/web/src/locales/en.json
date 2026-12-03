@@ -524,7 +524,8 @@
       "addTeamFiles": "Add team files",
       "addClientFiles": "Add files for the client",
       "addGalleryImages": "Add images to the gallery",
-      "fileRemoved": "{{name}} was taken off. It goes when you save."
+      "fileRemoved": "{{name}} was taken off. It goes when you save.",
+      "addClientImages": "Add images for the client"
     },
     "details": {
       "title": "Project details",
@@ -580,7 +581,7 @@
       "high": "High"
     },
     "assignment": {
-      "todo": "New",
+      "todo": "To do",
       "in_progress": "In progress",
       "done": "Done",
       "mine": "Your status",
@@ -607,11 +608,9 @@
       "title": "Title",
       "titleRequired": "Give the phase a title.",
       "link": "Link",
-      "linkHint": "A web address, such as the design file.",
       "linkInvalid": "Enter a web address starting with http:// or https://",
       "description": "Description",
       "noTeamOptions": "No one else on this project.",
-      "assigned": "Assigned",
       "doneCount_one": "{{count}} of {{total}} done",
       "doneCount_other": "{{count}} of {{total}} done",
       "workNote": "What they do",
@@ -619,44 +618,56 @@
       "priority": "Priority",
       "dueDate": "Due date",
       "notes": "Notes",
-      "notesHint": "For the team only. Markdown works: **bold**, - lists, ## headings.",
-      "gallery": "Gallery",
       "cover": "Cover image",
-      "clientFiles": "Files for the client",
-      "clientFilesHint": "The client sees these once the phase is live.",
+      "clientFiles": "Client files",
       "scheduling": "Scheduling",
       "date": "Date",
       "time": "Time",
-      "publishNow": "Publish immediately",
-      "visibilityHint": {
-        "draft": "A draft: only you and those who see drafts can open it.",
-        "scheduled": "Scheduled: the client sees it from its date.",
-        "published": "Published: the client sees it now."
-      },
-      "goesLive": "It goes live at midnight in {{zone}}: {{mine}} for you.",
       "saveDraft": "Save as draft",
       "schedule": "Schedule phase",
       "publish": "Publish phase",
-      "update": "Update phase",
-      "discard": "Discard phase",
       "saved": "{{name}} was saved.",
       "filesFailed": "The phase was saved, but these files weren't: {{names}}. Try adding them again.",
       "stale": "Someone else changed this phase. Reload to see their changes.",
-      "clientSees": "Client sees",
-      "teamOnly": "Team only",
       "people": "People",
       "addPeople": "Add people",
       "noPeople": "Nobody is on this phase yet.",
-      "peopleHint": "Only the project's people can be added: its client's team, its members and its manager. Each person sets their own status and note.",
       "you": "you",
       "noNote": "No note yet.",
       "notSavedYet": "They can add their note once the phase is saved.",
       "workNotePlaceholder": "What you do on this phase",
       "noteSaved": "Your note was saved.",
-      "filesAndGalleries": "Files and galleries",
-      "filesTab": "Files",
       "notesWho": "Only the Director, the phase's creator and staff who can add or edit phases can change them.",
-      "noNotes": "No notes yet."
+      "noNotes": "No notes yet.",
+      "steps": {
+        "label": "Phase steps",
+        "needsFix": "Needs a fix",
+        "details": {
+          "title": "Details",
+          "audience": "The client sees this",
+          "hint": "What the phase is and everything the client will see."
+        },
+        "team": {
+          "title": "Team",
+          "audience": "Team only",
+          "hint": "Who works on it, how far they are and what they need. The client never sees this step."
+        },
+        "publish": {
+          "title": "Publish",
+          "audience": "When it goes out",
+          "hint": "When the client sees the phase."
+        }
+      },
+      "fixSteps": "Fix the marked fields in: {{steps}}.",
+      "next": "Next",
+      "back": "Back",
+      "saveChanges": "Save changes",
+      "statusOf": "Status of {{name}}",
+      "tooManyPeople": "This phase has as many people as it can take.",
+      "images": "Images",
+      "teamFiles": "Team files",
+      "clientImages": "Client images",
+      "teamImages": "Team images"
     },
     "lightbox": {
       "open": "Open {{name}} larger"
@@ -683,12 +694,19 @@
       "noDescription": "No description yet.",
       "noFiles": "No files yet.",
       "noTeam": "No one is assigned yet.",
-      "facts": "At a glance",
-      "visibility": "Visibility",
-      "person": "Person",
       "inactive": "No longer active",
-      "overview": "Phase overview",
-      "nothingAttached": "No files or pictures yet."
+      "tabs": {
+        "label": "Phase sections",
+        "phase": "Phase",
+        "team": "Team"
+      },
+      "facts": {
+        "visibility": "Status",
+        "progress": "Progress"
+      },
+      "brief": "Brief",
+      "teamMedia": "Team images and files",
+      "noNotes": "No notes for the team."
     },
     "schedule": {
       "appointments": "Appointments",
@@ -708,7 +726,7 @@
       "client": "Your project updates by day."
     },
     "status": {
-      "todo": "New",
+      "todo": "To do",
       "in_progress": "In progress",
       "done": "Done"
     },

@@ -1,5 +1,14 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { and, auditEvents, eq, projectPhases, storedFiles, users, withTenant } from "@cpsdesk/db";
+import {
+  and,
+  auditEvents,
+  eq,
+  phaseAssignmentEvents,
+  projectPhases,
+  storedFiles,
+  users,
+  withTenant,
+} from "@cpsdesk/db";
 import type { MemoryObjectStore } from "../support/memory-object-store";
 import { signInAs } from "../support/people";
 import { projectBody, projectFixtures, type ProjectFixtures } from "../support/project-fixtures";
@@ -242,6 +251,31 @@ describe("each person's own status", () => {
     const second = await mine(admin, "done");
     expect(second.json().isComplete).toBe(true);
     expect((await mine(admin, "in_progress")).json().isComplete).toBe(false);
+  });
+
+  it("can be set by the phase's editor, kept when left out, and completes the phase", async () => {
+    const id = await addPhase(manager, {
+      teammates: [{ userId: ids.superAdmin, status: "in_progress" }],
+    });
+    expect((await getPhase(manager, id)).json().teammates[0].status).toBe("in_progress");
+
+    const marked = await editPhase(manager, id, {
+      teammates: [{ userId: ids.superAdmin, status: "done" }],
+    });
+    expect(marked.statusCode, marked.body).toBe(200);
+    expect(marked.json()).toMatchObject({ isComplete: true, teammates: [{ status: "done" }] });
+
+    const kept = await editPhase(manager, id, { teammates: [{ userId: ids.superAdmin }] });
+    expect(kept.json().teammates[0].status).toBe("done");
+
+    const history = await withTenant(f.owner.db, f.acmeId, (tx) =>
+      tx
+        .select({ status: phaseAssignmentEvents.status })
+        .from(phaseAssignmentEvents)
+        .where(eq(phaseAssignmentEvents.phaseId, id))
+        .orderBy(phaseAssignmentEvents.changedAt),
+    );
+    expect(history.map((row) => row.status)).toEqual(["in_progress", "done"]);
   });
 
   it("doesn't wait for people who were deactivated (D-02)", async () => {

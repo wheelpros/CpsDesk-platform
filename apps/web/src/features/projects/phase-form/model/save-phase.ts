@@ -1,8 +1,9 @@
 import type { PhaseFileKind, StaffPhase } from "@cpsdesk/contracts";
 import type { ImageChange } from "@/shared/ui/image-picker";
-import { projectsApi } from "../projects-api";
+import { projectsApi } from "../../projects-api";
 import type { FileChanges } from "@/shared/ui/files/files-field";
 import { phaseBodyOf, type PhaseFormValues } from "./phase-form-schema";
+import type { SaveIntent } from "./phase-schedule";
 
 export interface PhaseSave {
   projectId: string;
@@ -10,6 +11,7 @@ export interface PhaseSave {
   phase?: StaffPhase;
   idempotencyKey: string;
   values: PhaseFormValues;
+  intent: SaveIntent;
   cover: ImageChange;
   files: Record<PhaseFileKind, FileChanges>;
 }
@@ -25,7 +27,7 @@ export interface PhaseSaved {
  * off it; a file that fails doesn't undo the phase, and is named instead.
  */
 export async function savePhase(save: PhaseSave): Promise<PhaseSaved> {
-  const body = phaseBodyOf(save.values);
+  const body = phaseBodyOf(save.values, save.intent, save.phase?.teammates);
   const id = save.phase
     ? (
         await projectsApi.updatePhase(save.projectId, save.phase.id, {

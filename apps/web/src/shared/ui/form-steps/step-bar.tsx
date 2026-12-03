@@ -1,31 +1,42 @@
 import { Check } from "lucide-react";
-import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
-import { POST_STEPS, type PostStep } from "../model/post-steps";
 
-interface StepBarProps {
-  current: PostStep;
-  /** Steps with a field to fix, marked so the reader can go straight there. */
-  failed: readonly PostStep[];
-  onStep: (step: PostStep) => void;
+export interface StepBarItem<S extends string> {
+  id: S;
+  title: string;
+  /** Who the step is for, shown under its title from a tablet up. */
+  caption: string;
 }
 
-/** The three steps as numbered buttons. Going back is free; going on checks the steps passed. */
-export function StepBar({ current, failed, onStep }: StepBarProps) {
-  const { t } = useTranslation();
-  const at = POST_STEPS.indexOf(current);
+interface StepBarProps<S extends string> {
+  label: string;
+  steps: readonly StepBarItem<S>[];
+  current: S;
+  /** Steps with a field to fix, marked so the reader can go straight there. */
+  failed: readonly S[];
+  needsFixLabel: string;
+  onStep: (step: S) => void;
+}
+
+/** A form's steps as numbered buttons across the page. The form decides what moving on checks. */
+export function StepBar<S extends string>(props: StepBarProps<S>) {
+  const { label, steps, current, failed, needsFixLabel, onStep } = props;
+  const at = steps.findIndex((step) => step.id === current);
   return (
-    <nav aria-label={t("content.steps.label")}>
-      <ol className="grid grid-cols-3 gap-2">
-        {POST_STEPS.map((step, index) => {
-          const isCurrent = step === current;
-          const isFailed = failed.includes(step);
+    <nav aria-label={label}>
+      <ol
+        className="grid gap-2"
+        style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}
+      >
+        {steps.map((step, index) => {
+          const isCurrent = step.id === current;
+          const isFailed = failed.includes(step.id);
           const isPast = index < at;
           return (
-            <li key={step} className="min-w-0">
+            <li key={step.id} className="min-w-0">
               <button
                 type="button"
-                onClick={() => onStep(step)}
+                onClick={() => onStep(step.id)}
                 aria-current={isCurrent ? "step" : undefined}
                 className={cn(
                   "flex w-full min-w-0 items-center gap-2.5 rounded-control border border-line bg-surface px-3 py-2.5 text-start outline-none focus-visible:ring-3 focus-visible:ring-focus/30",
@@ -45,11 +56,9 @@ export function StepBar({ current, failed, onStep }: StepBarProps) {
                   {isPast && !isFailed ? <Check className="size-4" /> : index + 1}
                 </span>
                 <span className="grid min-w-0">
-                  <span className="truncate text-[13px] font-bold">
-                    {t(`content.steps.${step}.title`)}
-                  </span>
+                  <span className="truncate text-[13px] font-bold">{step.title}</span>
                   <span className="truncate text-xs text-ink-muted max-tablet:hidden">
-                    {isFailed ? t("content.steps.needsFix") : t(`content.steps.${step}.audience`)}
+                    {isFailed ? needsFixLabel : step.caption}
                   </span>
                 </span>
               </button>

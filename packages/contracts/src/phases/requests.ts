@@ -20,11 +20,14 @@ const phaseLinkSchema = optionalText(PHASE_LINK_MAX_LENGTH).refine(
 );
 
 /**
- * Who is on the phase. What each person does and how far they are is theirs
- * to say (PUT .../my-note and .../my-status); whoever edits the phase only
- * adds and removes people.
+ * Who is on the phase. Whoever edits the phase may set each person's status;
+ * left out, it stays as it is. What each person does is theirs to write
+ * (PUT .../my-note), and they set their own status too (PUT .../my-status).
  */
-export const phaseTeammateInputSchema = z.object({ userId: z.uuid() });
+export const phaseTeammateInputSchema = z.object({
+  userId: z.uuid(),
+  status: z.enum(ASSIGNMENT_STATUSES).optional(),
+});
 export type PhaseTeammateInput = z.infer<typeof phaseTeammateInputSchema>;
 
 const phaseFields = z.object({
@@ -86,5 +89,7 @@ export const scheduleQuerySchema = z.object({
 export type ScheduleQuery = z.infer<typeof scheduleQuerySchema>;
 
 /** ?kind= on a phase's uploads: which of its file lists the file joins. */
-export const phaseFileQuerySchema = z.object({ kind: z.enum(["team", "client", "gallery"]) });
+export const phaseFileQuerySchema = z.object({
+  kind: z.enum(["team", "client", "gallery", "client_images"]),
+});
 export type PhaseFileKind = z.infer<typeof phaseFileQuerySchema>["kind"];

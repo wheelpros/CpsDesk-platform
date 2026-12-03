@@ -1,7 +1,7 @@
 import { CONTENT_FILE_LIMIT, type StaffPost } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { FilesField, type FileChanges } from "@/shared/ui/files/files-field";
-import { FilesBlock } from "../../parts/files-block";
+import { FilesBlock } from "@/shared/ui/files/files-block";
 
 interface TeamMediaProps {
   post?: StaffPost;

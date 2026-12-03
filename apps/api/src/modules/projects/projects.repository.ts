@@ -172,7 +172,7 @@ export async function clientLocked(tx: TenantTx, projectId: string): Promise<boo
     .execute<{ locked: boolean }>(
       sql`select (
       exists (select 1 from project_phases p where p.project_id = ${projectId} and p.status = 'published')
-      or exists (select 1 from stored_files f where f.project_id = ${projectId} and f.purpose = 'phase_client')
+      or exists (select 1 from stored_files f where f.project_id = ${projectId} and f.purpose in ('phase_client', 'phase_client_image'))
     ) as locked`,
     )
     .then((result) => result.rows);

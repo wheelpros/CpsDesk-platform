@@ -8,7 +8,7 @@ export const PHASE_NOTES_MAX_LENGTH = 5000;
 export const WORK_NOTE_MAX_LENGTH = 2000;
 export const PHASE_TEAMMATE_LIMIT = 30;
 
-/** Each of a phase's file lists: the team's documents, the client's documents and the gallery. */
+/** Each of a phase's file lists: documents and pictures, for the team and for the client. */
 export const PHASE_FILE_LIMIT = 5;
 
 export const PHASE_PRIORITIES = ["low", "medium", "high"] as const;

@@ -3,7 +3,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import type { SaveIntent } from "./model/post-form-schema";
-import { nextStep, previousStep, type PostStep } from "./model/post-steps";
+import { nextStep, previousStep } from "@/shared/ui/form-steps/steps";
+import { POST_STEPS, type PostStep } from "./model/post-steps";
 
 interface PostFormActionsProps {
   step: PostStep;
@@ -27,8 +28,8 @@ export function PostFormActions(props: PostFormActionsProps) {
   const { step, onStep, postId, canPublish, published, scheduled, onSave, disabled } = props;
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const previous = previousStep(step);
-  const next = nextStep(step);
+  const previous = previousStep(POST_STEPS, step);
+  const next = nextStep(POST_STEPS, step);
   const publishLabel = t(
     published && !scheduled
       ? "content.form.saveChanges"
