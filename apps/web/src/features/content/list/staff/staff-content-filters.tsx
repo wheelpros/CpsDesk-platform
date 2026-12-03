@@ -29,6 +29,8 @@ export function StaffContentFilters(props: StaffContentFiltersProps) {
   const { t } = useTranslation();
   const isPhone = useIsPhone();
   const { values, set } = filters;
+  // The phone's box is narrow beside the filter and view buttons, so it takes the short wording.
+  const searchLabel = t(isPhone ? "content.search.short" : "content.search.long");
   const search = (
     <Input
       type="search"
@@ -36,8 +38,8 @@ export function StaffContentFilters(props: StaffContentFiltersProps) {
       dir="auto"
       value={filters.typed}
       onChange={(event) => filters.search(event.target.value)}
-      placeholder={t("content.search.long")}
-      aria-label={t("content.search.long")}
+      placeholder={searchLabel}
+      aria-label={searchLabel}
     />
   );
 
