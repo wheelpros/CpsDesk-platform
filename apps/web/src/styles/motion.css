@@ -1,0 +1,134 @@
+/*
+ * The Sheet (phone drawer) slides in from the reading side and the scrim fades.
+ * Radix keeps the closing sheet mounted until its animation ends.
+ */
+.sheet-overlay[data-state="open"] {
+  animation: fade-in 0.2s ease;
+}
+.sheet-overlay[data-state="closed"] {
+  animation: fade-in 0.2s ease reverse;
+}
+.sheet-content {
+  --slide-from: -100%;
+}
+.sheet-content[data-side="end"],
+[dir="rtl"] .sheet-content {
+  --slide-from: 100%;
+}
+[dir="rtl"] .sheet-content[data-side="end"] {
+  --slide-from: -100%;
+}
+.sheet-content[data-state="open"] {
+  animation: slide-from-start 0.22s ease;
+}
+.sheet-content[data-state="closed"] {
+  animation: slide-from-start 0.22s ease reverse;
+}
+
+/* Dialogs fade in where they stand; Radix keeps a closing one mounted until this ends. */
+.dialog-content[data-state="open"] {
+  animation: fade-in 0.15s ease;
+}
+.dialog-content[data-state="closed"] {
+  animation: fade-in 0.15s ease reverse;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-from-start {
+  from {
+    transform: translateX(var(--slide-from));
+  }
+}
+
+/*
+ * Theme and language switches (src/shared/theme/view-transition.ts). The theme grows
+ * as a circle from the clicked control over the still old page; the language
+ * slides in from the side the new language starts reading on.
+ */
+:root[data-transition]::view-transition-old(root),
+:root[data-transition]::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+:root[data-transition="theme"]::view-transition-old(root) {
+  animation: none;
+}
+
+:root[data-transition="theme"]::view-transition-new(root) {
+  animation: theme-reveal 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+:root[data-transition="language"] {
+  --vt-shift: -1.5rem;
+}
+
+:root[dir="rtl"][data-transition="language"] {
+  --vt-shift: 1.5rem;
+}
+
+:root[data-transition="language"]::view-transition-old(root) {
+  animation: fade-in 200ms ease-out reverse both;
+}
+
+:root[data-transition="language"]::view-transition-new(root) {
+  animation: language-in 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes language-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--vt-shift));
+  }
+}
+
+/* The selected pill in a segmented switch (src/shared/preferences/preferences.tsx) glides between options. */
+.segment-pill {
+  --flip: 1;
+  width: calc((100% - 0.25rem - (var(--count) - 1) * 0.125rem) / var(--count));
+  transform: translateX(calc(var(--index) * (100% + 0.125rem) * var(--flip)));
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:where([dir="rtl"]) .segment-pill {
+  --flip: -1;
+}
+
+/* A language switch mirrors the track; the pill lands in place instead of crossing it. */
+:root[data-transition="language"] .segment-pill {
+  transition: none;
+}
+
+/* A theme icon turns into place when picked. */
+.icon-turn {
+  animation: icon-turn 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes icon-turn {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

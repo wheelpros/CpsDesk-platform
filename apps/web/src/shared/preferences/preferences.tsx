@@ -26,7 +26,7 @@ const LANGUAGE_OPTIONS: { value: Locale; label: string; name: string }[] = [
   { value: "ar", label: "عربي", name: "العربية" },
 ];
 
-// Equal columns, so the pill (styles.css `.segment-pill`) can glide by its own width.
+// Equal columns, so the pill (styles/motion.css `.segment-pill`) can glide by its own width.
 const trackClass =
   "relative grid shrink-0 auto-cols-fr grid-flow-col gap-0.5 rounded-lg bg-nav-hover p-0.5";
 const optionClass =

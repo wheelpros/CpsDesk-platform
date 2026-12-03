@@ -3,7 +3,7 @@ import { runViewTransition, type Point } from "./view-transition";
 
 /*
  * Light, Dark, or System (follow the device). The choice lives in browser
- * storage; the resolved theme is the .dark class on <html>, which styles.css
+ * storage; the resolved theme is the .dark class on <html>, which styles/tokens.css
  * reads. public/theme-init.js applies the same rule before the first paint.
  */
 

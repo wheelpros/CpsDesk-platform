@@ -10,7 +10,7 @@ const VARIABLES: Record<keyof BrandShades, string> = {
 };
 
 /**
- * Paints the app in the agency's colour. styles.css reads these variables for
+ * Paints the app in the agency's colour. styles/tokens.css reads these variables for
  * each theme. They are set through the style API rather than a <style> tag, so
  * the Content-Security-Policy can keep refusing inline styles.
  */
