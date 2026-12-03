@@ -636,7 +636,6 @@
       "linkInvalid": "أدخل عنوان ويب يبدأ بـ http://‎ أو https://‎",
       "description": "الوصف",
       "noTeamOptions": "لا يوجد أحد آخر في هذا المشروع.",
-      "assigned": "المكلفون",
       "doneCount_zero": "لم ينجز أحد بعد من {{total}}",
       "doneCount_one": "أنجز {{count}} من {{total}}",
       "doneCount_two": "أنجز {{count}} من {{total}}",
@@ -667,7 +666,6 @@
       "notSavedYet": "يمكنه إضافة ملاحظته بعد حفظ المرحلة.",
       "workNotePlaceholder": "ما تقوم به في هذه المرحلة",
       "noteSaved": "تم حفظ ملاحظتك.",
-      "filesAndGalleries": "الملفات والمعارض",
       "notesWho": "لا يغيّرها إلا المدير ومنشئ المرحلة ومن يملك صلاحية إضافة المراحل أو تعديلها.",
       "noNotes": "لا توجد ملاحظات بعد.",
       "steps": {
@@ -725,12 +723,8 @@
       "noDescription": "لا يوجد وصف بعد.",
       "noFiles": "لا توجد ملفات بعد.",
       "noTeam": "لم يُكلَّف أحد بعد.",
-      "facts": "نظرة سريعة",
-      "visibility": "الظهور",
-      "person": "الشخص",
       "inactive": "لم يعد نشطًا",
-      "overview": "نظرة عامة على المرحلة",
-      "nothingAttached": "لا توجد ملفات أو صور بعد."
+      "teamOnly": "يراه فريقك فقط"
     },
     "schedule": {
       "appointments": "المواعيد",

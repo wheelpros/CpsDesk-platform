@@ -5,7 +5,7 @@ import { cn } from "@/shared/lib/cn";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
 import { Button } from "@/shared/ui/button";
 import { AssignmentStatusSelect } from "@/features/projects/assignment-status-select";
-import { OwnNote } from "../notes/own-note";
+import { OwnNote } from "@/features/projects/own-note";
 import { STATUS_RING } from "./progress-head";
 
 export interface RowPerson {

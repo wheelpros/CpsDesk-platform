@@ -612,7 +612,6 @@
       "linkInvalid": "Enter a web address starting with http:// or https://",
       "description": "Description",
       "noTeamOptions": "No one else on this project.",
-      "assigned": "Assigned",
       "doneCount_one": "{{count}} of {{total}} done",
       "doneCount_other": "{{count}} of {{total}} done",
       "workNote": "What they do",
@@ -639,7 +638,6 @@
       "notSavedYet": "They can add their note once the phase is saved.",
       "workNotePlaceholder": "What you do on this phase",
       "noteSaved": "Your note was saved.",
-      "filesAndGalleries": "Files and galleries",
       "notesWho": "Only the Director, the phase's creator and staff who can add or edit phases can change them.",
       "noNotes": "No notes yet.",
       "steps": {
@@ -697,12 +695,8 @@
       "noDescription": "No description yet.",
       "noFiles": "No files yet.",
       "noTeam": "No one is assigned yet.",
-      "facts": "At a glance",
-      "visibility": "Visibility",
-      "person": "Person",
       "inactive": "No longer active",
-      "overview": "Phase overview",
-      "nothingAttached": "No files or pictures yet."
+      "teamOnly": "Only your team sees this"
     },
     "schedule": {
       "appointments": "Appointments",
