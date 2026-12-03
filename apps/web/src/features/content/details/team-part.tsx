@@ -6,6 +6,7 @@ import { useSignedInUser } from "@/features/auth/use-session";
 import { useFormatDate } from "@/shared/lib/dates";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
 import { FileList } from "@/shared/ui/file-list";
+import { PictureGrid } from "@/shared/ui/lightbox";
 import { OwnNote, OwnStatusSelect, WorkStatusPill } from "./own-part";
 
 /** What only the agency sees: who works on it, how far each is, the brief and team files. */
@@ -78,6 +79,9 @@ export function TeamPart({ post }: { post: StaffPost }) {
           </ul>
         )}
       </div>
+      {post.teamImages.length > 0 && (
+        <PictureGrid pictures={post.teamImages} label={t("content.details.teamImages")} />
+      )}
       {post.teamFiles.length > 0 && (
         <div className="grid gap-2">
           <span className="text-[13px] text-ink-muted">{t("content.form.teamFiles")}</span>

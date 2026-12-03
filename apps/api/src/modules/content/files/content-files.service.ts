@@ -1,5 +1,5 @@
 import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
-import { type ContentFileKind, type Post } from "@cpsdesk/contracts";
+import { CONTENT_IMAGE_KINDS, type ContentFileKind, type Post } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
@@ -93,9 +93,12 @@ export class ContentFilesService {
   }
 }
 
+const isImageKind = (kind: ContentFileKind) =>
+  (CONTENT_IMAGE_KINDS as readonly ContentFileKind[]).includes(kind);
+
 /** Images are re-encoded so only pixels are kept; documents keep their bytes once their type is known. */
 async function prepare(kind: ContentFileKind, upload: Upload): Promise<Prepared> {
-  if (kind === "image") {
+  if (isImageKind(kind)) {
     const image = await toStoredImage(upload.bytes);
     const base = cleanFileName(upload.name, "image").replace(/\.[^.]*$/, "");
     return {

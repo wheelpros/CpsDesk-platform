@@ -98,6 +98,7 @@ export function presentPost(viewer: ContentViewer, record: PostRecord): Post {
     published: post.status === "published",
     author: record.author,
     teamFiles: filesOf(record, "team"),
+    teamImages: filesOf(record, "team_image"),
     teammates: record.teammates.map((mate) => ({
       id: mate.id,
       name: mate.name,

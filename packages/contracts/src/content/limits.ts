@@ -11,7 +11,7 @@ export const CONTENT_APPROVAL_TEXT_MAX_LENGTH = 2000;
 export const CONTENT_TEAMMATE_LIMIT = 30;
 /** Images per post; the first is the cover. */
 export const CONTENT_IMAGE_LIMIT = 4;
-/** Team files and client files, each. */
+/** Team images, team files and client files, each. */
 export const CONTENT_FILE_LIMIT = 4;
 /** Before re-encoding. */
 export const CONTENT_IMAGE_MAX_BYTES = 10 * 1024 * 1024;
@@ -39,5 +39,7 @@ export const CONTENT_APPROVAL_STATES = [
   "changes_requested",
   "edited",
 ] as const;
-export const CONTENT_FILE_KINDS = ["image", "team", "client"] as const;
+export const CONTENT_FILE_KINDS = ["image", "team", "team_image", "client"] as const;
+/** The kinds stored as re-encoded pictures rather than documents. */
+export const CONTENT_IMAGE_KINDS = ["image", "team_image"] as const;
 export const CONTENT_SORTS = ["newest", "oldest", "date", "title"] as const;

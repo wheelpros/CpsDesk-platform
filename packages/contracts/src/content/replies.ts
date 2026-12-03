@@ -115,6 +115,7 @@ export const staffPostSchema = z.object({
   published: z.boolean(),
   author: z.string().nullable(),
   teamFiles: z.array(storedFileSchema),
+  teamImages: z.array(storedFileSchema),
   teammates: z.array(contentTeammateSchema),
   can: z.object({
     edit: z.boolean(),

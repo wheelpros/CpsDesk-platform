@@ -6,9 +6,25 @@ import { expect, test, type Page } from "./support/fixtures";
 
 type Copy = typeof en.content;
 
+/** A one-pixel PNG. */
+const PIXEL_PNG =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+
 const LANGUAGES = [
-  { name: "English", subdomain: "acme", client: "Northwind Trading", m: en.content },
-  { name: "Arabic", subdomain: "beta", client: "مطاعم الواحة", m: ar.content as unknown as Copy },
+  {
+    name: "English",
+    subdomain: "acme",
+    client: "Northwind Trading",
+    m: en.content,
+    files: en.projects.files,
+  },
+  {
+    name: "Arabic",
+    subdomain: "beta",
+    client: "مطاعم الواحة",
+    m: ar.content as unknown as Copy,
+    files: ar.projects.files as unknown as typeof en.projects.files,
+  },
 ] as const;
 
 /** A unique title per run, so the desktop and phone runs never meet. */
@@ -30,7 +46,7 @@ async function expectNoSideScroll(page: Page) {
   expect(wide).toBeLessThanOrEqual(0);
 }
 
-for (const { name, subdomain, client, m } of LANGUAGES) {
+for (const { name, subdomain, client, m, files } of LANGUAGES) {
   test.describe(`Content in ${name}`, () => {
     test("a post goes from the form to the client's approval and is deleted", async ({ page }) => {
       // Three sign-ins, the form, the list and the dialog: longer than the default allows.
@@ -77,6 +93,18 @@ for (const { name, subdomain, client, m } of LANGUAGES) {
       await page.getByRole("combobox", { name: new RegExp(`^${statusLabel}`) }).click();
       await page.getByRole("option", { name: m.work.in_progress }).click();
       await page.getByLabel(m.form.notes, { exact: true }).fill(teamNote);
+      // The team's own images sit beside its files, as on the post step.
+      await page
+        .getByLabel(files.addImages, { exact: true })
+        .last()
+        .setInputFiles({
+          name: "moodboard.png",
+          mimeType: "image/png",
+          buffer: Buffer.from(PIXEL_PNG, "base64"),
+        });
+      await expect(
+        page.getByRole("button", { name: files.removeNamed.replace("{{name}}", "moodboard.png") }),
+      ).toBeVisible();
       await expectNoViolations(page);
 
       await page.getByRole("button", { name: m.form.next }).click();
@@ -88,6 +116,7 @@ for (const { name, subdomain, client, m } of LANGUAGES) {
       await expect(post.getByRole("heading", { name: title })).toBeVisible();
       await expect(post.getByText(teamNote)).toBeVisible();
       await expect(post.getByText(m.work.in_progress, { exact: true })).toBeVisible();
+      await expect(post.getByRole("list", { name: m.details.teamImages })).toBeVisible();
       const postUrl = page.url().replace(/^https?:\/\/[^/]+/, "");
 
       // The list finds it by title and opens it from its row.
@@ -105,6 +134,7 @@ for (const { name, subdomain, client, m } of LANGUAGES) {
       await page.goto(agencyUrl(subdomain, postUrl));
       await expect(post.getByRole("heading", { name: title })).toBeVisible();
       await expect(post.getByText(teamNote)).toHaveCount(0);
+      await expect(post.getByRole("list", { name: m.details.teamImages })).toHaveCount(0);
       await expectNoViolations(page);
       await expectNoSideScroll(page);
 
