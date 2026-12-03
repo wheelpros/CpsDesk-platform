@@ -648,9 +648,8 @@
       "priority": "الأولوية",
       "dueDate": "تاريخ الانتهاء",
       "notes": "ملاحظات",
-      "gallery": "المعرض",
       "cover": "صورة الغلاف",
-      "clientFiles": "ملفات للعميل",
+      "clientFiles": "ملفات العميل",
       "scheduling": "الجدولة",
       "date": "التاريخ",
       "time": "الوقت",
@@ -697,7 +696,9 @@
       "statusOf": "حالة {{name}}",
       "tooManyPeople": "وصلت هذه المرحلة إلى أقصى عدد من الأشخاص.",
       "images": "الصور",
-      "teamFiles": "ملفات الفريق"
+      "teamFiles": "ملفات الفريق",
+      "clientImages": "صور العميل",
+      "teamImages": "صور الفريق"
     },
     "lightbox": {
       "open": "تكبير {{name}}"

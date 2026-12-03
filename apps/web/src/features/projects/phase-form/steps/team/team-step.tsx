@@ -47,7 +47,7 @@ export function TeamStep({ form, people, phase, files, onFiles, disabled }: Team
       <FormCard>
         <MediaFields
           images={{
-            title: t("projects.phaseForm.images"),
+            title: t("projects.phaseForm.teamImages"),
             uploadLabel: t("projects.files.addGalleryImages"),
             existing: phase?.gallery ?? [],
             changes: files.gallery,

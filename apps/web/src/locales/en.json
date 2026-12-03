@@ -620,9 +620,8 @@
       "priority": "Priority",
       "dueDate": "Due date",
       "notes": "Notes",
-      "gallery": "Gallery",
       "cover": "Cover image",
-      "clientFiles": "Files for the client",
+      "clientFiles": "Client files",
       "scheduling": "Scheduling",
       "date": "Date",
       "time": "Time",
@@ -669,7 +668,9 @@
       "statusOf": "Status of {{name}}",
       "tooManyPeople": "This phase has as many people as it can take.",
       "images": "Images",
-      "teamFiles": "Team files"
+      "teamFiles": "Team files",
+      "clientImages": "Client images",
+      "teamImages": "Team images"
     },
     "lightbox": {
       "open": "Open {{name}} larger"

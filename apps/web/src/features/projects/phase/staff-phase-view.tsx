@@ -107,7 +107,7 @@ export function StaffPhaseView({ phase }: { phase: StaffPhase }) {
                     {phase.clientImages.length > 0 && (
                       <PictureGrid
                         pictures={phase.clientImages}
-                        label={t("projects.phaseForm.images")}
+                        label={t("projects.phaseForm.clientImages")}
                       />
                     )}
                     {phase.clientFiles.length > 0 && (
@@ -127,7 +127,7 @@ export function StaffPhaseView({ phase }: { phase: StaffPhase }) {
                     {phase.gallery.length > 0 && (
                       <PictureGrid
                         pictures={phase.gallery}
-                        label={t("projects.phaseForm.gallery")}
+                        label={t("projects.phaseForm.teamImages")}
                       />
                     )}
                   </div>

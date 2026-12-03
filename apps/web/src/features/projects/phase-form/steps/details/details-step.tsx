@@ -105,7 +105,7 @@ export function DetailsStep({
       <FormCard>
         <MediaFields
           images={{
-            title: t("projects.phaseForm.images"),
+            title: t("projects.phaseForm.clientImages"),
             uploadLabel: t("projects.files.addClientImages"),
             existing: phase?.clientImages ?? [],
             changes: files.client_images,
