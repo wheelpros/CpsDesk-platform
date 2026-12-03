@@ -418,9 +418,9 @@
     },
     "search": "Search projects or clients",
     "filterClient": "Client",
+    "anyClient": "Any client",
     "searchClients": "Search clients…",
     "noClients": "No clients found.",
-    "clearClient": "Show every client",
     "columns": {
       "project": "Project",
       "client": "Client",

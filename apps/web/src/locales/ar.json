@@ -434,9 +434,9 @@
     },
     "search": "ابحث في المشاريع أو العملاء",
     "filterClient": "العميل",
+    "anyClient": "أي عميل",
     "searchClients": "ابحث عن عميل…",
     "noClients": "لا يوجد عملاء.",
-    "clearClient": "عرض كل العملاء",
     "columns": {
       "project": "المشروع",
       "client": "العميل",

@@ -1,8 +1,7 @@
 import { projectBucketSchema, type ProjectBucket } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
-import { Search, X } from "lucide-react";
+import { Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/shared/ui/button";
 import { Combobox } from "@/shared/ui/combobox";
 import { FilterSelect } from "@/shared/ui/filter-select";
 import { Input } from "@/shared/ui/input";
@@ -37,7 +36,7 @@ export function ProjectFilters(props: ProjectFiltersProps) {
         placeholder={t("projects.search")}
         aria-label={t("projects.search")}
       />
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <FilterSelect
           label={t("projects.filterStatus")}
           allLabel={t("projects.allStatuses")}
@@ -48,27 +47,18 @@ export function ProjectFilters(props: ProjectFiltersProps) {
           value={status}
           onChange={onStatus}
         />
-        <div className="flex min-w-0 flex-1 gap-2 tablet:w-60 tablet:flex-none">
-          <Combobox
-            label={t("projects.filterClient")}
-            placeholder={chosen?.name ?? t("projects.filterClient")}
-            searchPlaceholder={t("projects.searchClients")}
-            emptyText={t("projects.noClients")}
-            options={clients.map((c) => ({ value: c.id, label: c.name }))}
-            onSelect={(option) => onClient(option.value)}
-            className={chosen ? "text-ink" : undefined}
-          />
-          {chosen && (
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => onClient(null)}
-              aria-label={t("projects.clearClient")}
-            >
-              <X aria-hidden />
-            </Button>
-          )}
-        </div>
+        <Combobox
+          label={t("projects.filterClient")}
+          placeholder={chosen?.name ?? t("projects.filterClient")}
+          searchPlaceholder={t("projects.searchClients")}
+          emptyText={t("projects.noClients")}
+          options={[
+            { value: "", label: t("projects.anyClient") },
+            ...clients.map((c) => ({ value: c.id, label: c.name })),
+          ]}
+          onSelect={(option) => onClient(option.value || null)}
+          className="font-bold text-ink tablet:w-auto tablet:max-w-56"
+        />
       </div>
     </div>
   );
