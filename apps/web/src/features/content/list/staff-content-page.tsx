@@ -12,7 +12,6 @@ import { LoadingRows } from "@/shared/ui/loading-rows";
 import { PageHeader } from "@/shared/ui/page-header";
 import { useCollectionView } from "@/shared/ui/view-switch";
 import { contentOptionsQuery, contentPageQuery } from "../content-queries";
-import { PostDialog } from "../details/post-dialog";
 import { ContentCollection } from "./collection/content-collection";
 import { ContentEmpty, ContentSkeleton } from "./content-empty";
 import { useContentFilters } from "./filters/use-content-filters";
@@ -29,7 +28,7 @@ function GridPadding({ children }: { children: ReactNode }) {
 export function StaffContentPage() {
   const { t } = useTranslation();
   const filters = useContentFilters();
-  const [opened, open] = useOpenPost();
+  const open = useOpenPost();
   const [view, setView] = useCollectionView("cpsdesk.content-view");
   const grid = view === "grid";
   const options = useQuery(contentOptionsQuery);
@@ -116,7 +115,7 @@ export function StaffContentPage() {
                 />
               </GridPadding>
             ) : (
-              <PostTable posts={items} onOpen={(post) => open(post.id)} />
+              <PostTable posts={items} />
             ))}
         </div>
         {posts.data && (
@@ -129,7 +128,6 @@ export function StaffContentPage() {
           />
         )}
       </Card>
-      <PostDialog postId={opened} onClose={() => open(null)} />
     </section>
   );
 }

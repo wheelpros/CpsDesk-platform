@@ -53,7 +53,11 @@ export function PostFormActions(props: PostFormActionsProps) {
         <Button
           type="button"
           variant="ghost"
-          onClick={() => void navigate({ to: "/content", search: { open: postId } })}
+          onClick={() =>
+            void navigate(
+              postId ? { to: "/content/$id", params: { id: postId } } : { to: "/content" },
+            )
+          }
         >
           {t("shared.cancel")}
         </Button>

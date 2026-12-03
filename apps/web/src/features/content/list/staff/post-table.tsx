@@ -2,7 +2,8 @@ import type { ContentCard } from "@cpsdesk/contracts";
 import { Globe } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
-import { Button } from "@/shared/ui/button";
+import { Link } from "@tanstack/react-router";
+import { buttonVariants } from "@/shared/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { ApprovalBadge, StageBadge } from "../../content-labels";
 import { PostCover } from "../collection/post-cover";
@@ -11,20 +12,15 @@ import { PostRowMenu } from "./post-row-menu";
 
 interface PostTableProps {
   posts: readonly ContentCard[];
-  onOpen: (post: ContentCard) => void;
 }
 
 /** The Projects list's layout: a table on wide screens, one card per post on a phone. */
-export function PostTable({ posts, onOpen }: PostTableProps) {
+export function PostTable({ posts }: PostTableProps) {
   const isPhone = useIsPhone();
-  return isPhone ? (
-    <PostCards posts={posts} onOpen={onOpen} />
-  ) : (
-    <PostRows posts={posts} onOpen={onOpen} />
-  );
+  return isPhone ? <PostCards posts={posts} /> : <PostRows posts={posts} />;
 }
 
-function PostRows({ posts, onOpen }: PostTableProps) {
+function PostRows({ posts }: PostTableProps) {
   const { t } = useTranslation();
   return (
     <Table>
@@ -62,7 +58,7 @@ function PostRows({ posts, onOpen }: PostTableProps) {
             </TableCell>
             <TableCell>
               <span className="flex items-center justify-end gap-1.5">
-                <ViewButton post={post} onOpen={onOpen} />
+                <ViewLink post={post} />
                 <PostRowMenu post={post} />
               </span>
             </TableCell>
@@ -73,7 +69,7 @@ function PostRows({ posts, onOpen }: PostTableProps) {
   );
 }
 
-function PostCards({ posts, onOpen }: PostTableProps) {
+function PostCards({ posts }: PostTableProps) {
   const { t } = useTranslation();
   return (
     <ul className="grid gap-2.5 px-4 pt-3 pb-4">
@@ -94,7 +90,7 @@ function PostCards({ posts, onOpen }: PostTableProps) {
           <span className="flex items-center justify-between gap-2 text-xs text-ink-muted">
             <PostWhen date={post.date} time={post.time} />
             <span className="flex items-center gap-1.5">
-              <ViewButton post={post} onOpen={onOpen} />
+              <ViewLink post={post} />
               <PostRowMenu post={post} />
             </span>
           </span>
@@ -124,15 +120,16 @@ function PostClient({ post }: { post: ContentCard }) {
   );
 }
 
-function ViewButton({ post, onOpen }: { post: ContentCard; onOpen: (post: ContentCard) => void }) {
+function ViewLink({ post }: { post: ContentCard }) {
   const { t } = useTranslation();
   return (
-    <Button
-      size="sm"
-      onClick={() => onOpen(post)}
+    <Link
+      to="/content/$id"
+      params={{ id: post.id }}
+      className={buttonVariants({ size: "sm" })}
       aria-label={t("content.viewNamed", { name: post.title })}
     >
       {t("content.view")}
-    </Button>
+    </Link>
   );
 }

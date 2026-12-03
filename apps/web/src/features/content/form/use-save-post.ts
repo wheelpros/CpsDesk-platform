@@ -16,7 +16,7 @@ interface SavePostOptions {
   files: Record<ContentFileKind, FileChanges>;
 }
 
-/** Saves the post, says how it went, then opens it in the list. */
+/** Saves the post, says how it went, then opens its page. */
 export function useSavePost({ post, files }: SavePostOptions) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
@@ -44,7 +44,7 @@ export function useSavePost({ post, files }: SavePostOptions) {
     onSuccess: async (saved, { values }) => {
       announce(saved, values.title);
       await queryClient.invalidateQueries({ queryKey: CONTENT });
-      await navigate({ to: "/content", search: { open: saved.id } });
+      await navigate({ to: "/content/$id", params: { id: saved.id } });
     },
   });
 }

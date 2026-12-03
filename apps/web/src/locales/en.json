@@ -1735,15 +1735,29 @@
     },
     "details": {
       "title": "Post details",
-      "loading": "Loading the post",
       "images": "Post images",
       "teamImages": "Team images",
       "noCaption": "No caption yet.",
       "files": "Files",
-      "teamOnly": "Only your team sees this",
       "author": "Created by",
       "noPeople": "No one is on this post yet.",
-      "edit": "Edit post"
+      "edit": "Edit post",
+      "tabs": {
+        "label": "Post sections",
+        "post": "Post",
+        "team": "Team",
+        "approval": "Approval and history"
+      },
+      "facts": {
+        "status": "Status",
+        "approval": "Approval",
+        "publish": "Publish date",
+        "notAsked": "Not asked"
+      },
+      "about": "Details",
+      "brief": "Brief",
+      "teamMedia": "Team images and files",
+      "noNotes": "No notes for the team."
     },
     "delete": {
       "action": "Delete post",
