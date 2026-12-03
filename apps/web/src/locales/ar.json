@@ -1774,6 +1774,15 @@
     "public": "عام",
     "someone": "شخص ما",
     "pager": "صفحات المنشورات",
+    "columns": {
+      "post": "المنشور",
+      "client": "العميل",
+      "type": "النوع",
+      "date": "تاريخ النشر",
+      "actions": "الإجراءات"
+    },
+    "view": "عرض",
+    "viewNamed": "عرض {{name}}",
     "backToContent": "العودة إلى المحتوى",
     "search": {
       "long": "ابحث في المنشورات بالعنوان",
@@ -1803,8 +1812,8 @@
     "filters": {
       "type": "النوع",
       "allTypes": "كل الأنواع",
-      "stage": "المرحلة",
-      "allStages": "كل المراحل",
+      "stage": "الحالة",
+      "allStages": "كل الحالات",
       "client": "العميل",
       "anyClient": "أي عميل",
       "searchClients": "ابحث عن عميل",

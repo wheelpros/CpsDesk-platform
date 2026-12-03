@@ -33,6 +33,8 @@ async function expectNoSideScroll(page: Page) {
 for (const { name, subdomain, client, m } of LANGUAGES) {
   test.describe(`Content in ${name}`, () => {
     test("a post goes from the form to the client's approval and is deleted", async ({ page }) => {
+      // Three sign-ins, the form, the list and the dialog: longer than the default allows.
+      test.slow();
       const title = unique("Launch post");
       const teamNote = unique("Team only brief");
       const post = page.getByRole("dialog");
@@ -87,6 +89,16 @@ for (const { name, subdomain, client, m } of LANGUAGES) {
       await expect(post.getByText(teamNote)).toBeVisible();
       await expect(post.getByText(m.work.in_progress, { exact: true })).toBeVisible();
       const postUrl = page.url().replace(/^https?:\/\/[^/]+/, "");
+
+      // The list finds it by title and opens it from its row.
+      await page.goto(agencyUrl(subdomain, "/content"));
+      await page.getByRole("searchbox").first().fill(title);
+      const view = page.getByRole("button", { name: m.viewNamed.replace("{{name}}", title) });
+      await expect(view).toBeVisible();
+      await expectNoViolations(page);
+      await expectNoSideScroll(page);
+      await view.click();
+      await expect(post.getByRole("heading", { name: title })).toBeVisible();
 
       // The client sees the post and its review, never the team's part.
       await signIn(page, subdomain, `client@${subdomain}.test`);

@@ -1610,6 +1610,15 @@
     "public": "Public",
     "someone": "Someone",
     "pager": "Posts pages",
+    "columns": {
+      "post": "Post",
+      "client": "Client",
+      "type": "Type",
+      "date": "Publish date",
+      "actions": "Actions"
+    },
+    "view": "View",
+    "viewNamed": "View {{name}}",
     "backToContent": "Back to Content",
     "search": {
       "long": "Search posts by title",
@@ -1631,8 +1640,8 @@
     "filters": {
       "type": "Type",
       "allTypes": "All types",
-      "stage": "Stage",
-      "allStages": "All stages",
+      "stage": "Status",
+      "allStages": "All statuses",
       "client": "Client",
       "anyClient": "Any client",
       "searchClients": "Search clients",

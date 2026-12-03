@@ -3,24 +3,24 @@ import { Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { buttonVariants } from "@/shared/ui/button";
+import { Card } from "@/shared/ui/card";
 import { Combobox } from "@/shared/ui/combobox";
 import { ListPager } from "@/shared/ui/list-pager";
 import { LoadFailure } from "@/shared/ui/load-failure";
+import { LoadingRows } from "@/shared/ui/loading-rows";
 import { PageHeader } from "@/shared/ui/page-header";
-import { useCollectionView } from "@/shared/ui/view-switch";
 import { contentOptionsQuery, contentPageQuery } from "../content-queries";
 import { PostDialog } from "../details/post-dialog";
-import { ContentCollection } from "./collection/content-collection";
-import { ContentEmpty, ContentSkeleton } from "./content-empty";
-import { ContentToolbar } from "./filters/content-toolbar";
+import { ContentEmpty } from "./content-empty";
 import { useContentFilters } from "./filters/use-content-filters";
+import { PostTable } from "./staff/post-table";
+import { StaffContentFilters } from "./staff/staff-content-filters";
 import { useOpenPost } from "./use-open-post";
 
-/** Every post the staff member may see, with the Files page's search and filters. */
+/** Every post the staff member may see, laid out like the Projects list. */
 export function StaffContentPage() {
   const { t } = useTranslation();
   const filters = useContentFilters();
-  const [view, setView] = useCollectionView("cpsdesk.content-view");
   const [opened, open] = useOpenPost();
   const options = useQuery(contentOptionsQuery);
   const posts = useQuery(contentPageQuery(filters.query));
@@ -52,48 +52,43 @@ export function StaffContentPage() {
         className="flex-nowrap"
         actionsClassName="shrink-0"
       />
-      <ContentToolbar
-        filters={filters}
-        total={posts.data?.total}
-        view={view}
-        onView={setView}
-        client={
-          <Combobox
-            label={t("content.filters.client")}
-            placeholder={clientLabel}
-            searchPlaceholder={t("content.filters.searchClients")}
-            emptyText={t("content.filters.noClients")}
-            options={[
-              { value: "", label: t("content.filters.anyClient") },
-              { value: "public", label: t("content.public") },
-              ...clients.map((item) => ({ value: item.id, label: item.name })),
-            ]}
-            onSelect={(option) => filters.set({ client: option.value || null })}
-            className="font-bold text-ink tablet:w-auto tablet:max-w-56"
-          />
-        }
-      />
-      <div aria-busy={posts.isFetching} aria-live="polite">
-        {posts.isPending && <ContentSkeleton />}
-        {posts.isError && !posts.data && <LoadFailure error={posts.error} />}
-        {posts.data && items.length === 0 && (
-          <ContentEmpty
-            filtered={filters.isFiltered}
-            onClear={filters.clear}
-            hint={t("content.empty.staffHint")}
-          />
-        )}
-        {items.length > 0 && (
-          <ContentCollection
-            posts={items}
-            view={view}
-            label={t("nav.content")}
-            onOpen={(post) => open(post.id)}
-          />
-        )}
-      </div>
-      {posts.data && (
-        <div className="mt-4">
+      <Card aria-labelledby="content-list">
+        <h2 id="content-list" className="sr-only">
+          {t("nav.content")}
+        </h2>
+        <StaffContentFilters
+          filters={filters}
+          total={posts.data?.total}
+          client={
+            <Combobox
+              label={t("content.filters.client")}
+              placeholder={clientLabel}
+              searchPlaceholder={t("content.filters.searchClients")}
+              emptyText={t("content.filters.noClients")}
+              options={[
+                { value: "", label: t("content.filters.anyClient") },
+                { value: "public", label: t("content.public") },
+                ...clients.map((item) => ({ value: item.id, label: item.name })),
+              ]}
+              onSelect={(option) => filters.set({ client: option.value || null })}
+              className="font-bold text-ink tablet:w-auto tablet:max-w-56"
+            />
+          }
+        />
+        <div aria-busy={posts.isFetching} aria-live="polite">
+          {posts.isPending && <LoadingRows />}
+          {posts.isError && !posts.data && <LoadFailure error={posts.error} />}
+          {posts.data && items.length === 0 && (
+            <ContentEmpty
+              filtered={filters.isFiltered}
+              onClear={filters.clear}
+              hint={t("content.empty.staffHint")}
+              bare
+            />
+          )}
+          {items.length > 0 && <PostTable posts={items} onOpen={(post) => open(post.id)} />}
+        </div>
+        {posts.data && (
           <ListPager
             page={posts.data.page}
             pageSize={posts.data.pageSize}
@@ -101,8 +96,8 @@ export function StaffContentPage() {
             onPage={filters.setPage}
             label={t("content.pager")}
           />
-        </div>
-      )}
+        )}
+      </Card>
       <PostDialog postId={opened} onClose={() => open(null)} />
     </section>
   );

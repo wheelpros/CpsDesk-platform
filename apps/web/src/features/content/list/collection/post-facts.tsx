@@ -41,7 +41,7 @@ export function PostFacts({ post }: { post: ContentCard }) {
   );
 }
 
-function PostWhen({ date, time }: { date: string | null; time: string | null }) {
+export function PostWhen({ date, time }: { date: string | null; time: string | null }) {
   const { t } = useTranslation();
   const formatDate = useFormatDate();
   if (!date) return <span>{t("content.card.noDate")}</span>;
