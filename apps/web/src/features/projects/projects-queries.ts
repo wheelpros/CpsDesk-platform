@@ -11,7 +11,7 @@ export const staffProjectPageQuery = (query: ProjectListQuery) =>
     placeholderData: keepPreviousData,
   });
 
-export const clientProjectPageQuery = (query: Omit<ProjectListQuery, "client">) =>
+export const clientProjectPageQuery = (query: Omit<ProjectListQuery, "client" | "status">) =>
   queryOptions({
     queryKey: [...PROJECTS, "client-page", query],
     queryFn: () => projectsApi.clientPage(query),

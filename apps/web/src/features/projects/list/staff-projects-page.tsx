@@ -1,3 +1,4 @@
+import type { ProjectBucket } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
@@ -22,14 +23,16 @@ export function StaffProjectsPage() {
   const can = useCan();
   const [typed, setTyped] = useState("");
   const [client, setClient] = useState<string | null>(null);
+  const [status, setStatus] = useState<ProjectBucket | null>(null);
   const [page, setPage] = useState(1);
   const q = useDebouncedValue(typed.trim());
-  useEffect(() => setPage(1), [q, client]);
-  const projects = useQuery(staffProjectPageQuery({ page, q, client }));
-  const filtered = Boolean(q || client);
+  useEffect(() => setPage(1), [q, client, status]);
+  const projects = useQuery(staffProjectPageQuery({ page, q, client, status }));
+  const filtered = Boolean(q || client || status);
   const clearFilters = () => {
     setTyped("");
     setClient(null);
+    setStatus(null);
   };
   const newProject = can("projects.create") && (
     <Link to="/projects/new" className={buttonVariants()}>
@@ -59,6 +62,8 @@ export function StaffProjectsPage() {
             <ProjectFilters
               typed={typed}
               onSearch={setTyped}
+              status={status}
+              onStatus={setStatus}
               client={client}
               onClient={setClient}
             />

@@ -726,7 +726,9 @@
       "wholeMonth": "الشهر كاملًا",
       "nothing": "لا يوجد شيء مجدول في هذا اليوم.",
       "allDay": "طوال اليوم"
-    }
+    },
+    "filterStatus": "التصفية حسب الحالة",
+    "allStatuses": "كل الحالات"
   },
   "dashboard": {
     "subtitle": {

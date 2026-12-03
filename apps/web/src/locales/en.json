@@ -698,7 +698,9 @@
       "wholeMonth": "The whole month",
       "nothing": "Nothing scheduled for this day.",
       "allDay": "All day"
-    }
+    },
+    "filterStatus": "Filter by status",
+    "allStatuses": "All statuses"
   },
   "dashboard": {
     "subtitle": {
