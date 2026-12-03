@@ -22,6 +22,7 @@ import {
   type PhaseFileKind,
   type PhaseTeamOptions,
   type Project,
+  type ProjectBucket,
   type ProjectFormOptions,
   type StaffPhasePage,
   type StaffProjectPage,
@@ -35,6 +36,7 @@ export interface ProjectListQuery {
   page: number;
   q: string;
   client: string | null;
+  status: ProjectBucket | null;
 }
 
 export interface PhaseListQuery {
@@ -67,7 +69,7 @@ const phase = (projectId: string, phaseId: string) =>
 export const projectsApi = {
   staffPage: (query: ProjectListQuery): Promise<StaffProjectPage> =>
     request(staffProjectPageSchema, withParams("/projects", { ...query, q: query.q.trim() })),
-  clientPage: (query: Omit<ProjectListQuery, "client">): Promise<ClientProjectPage> =>
+  clientPage: (query: Omit<ProjectListQuery, "client" | "status">): Promise<ClientProjectPage> =>
     request(clientProjectPageSchema, withParams("/projects", { ...query, q: query.q.trim() })),
   formOptions: (): Promise<ProjectFormOptions> =>
     request(projectFormOptionsSchema, "/projects/form-options"),

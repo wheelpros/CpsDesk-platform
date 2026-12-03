@@ -62,6 +62,7 @@ export class ProjectsRepository {
     const where = and(
       scope,
       query.client ? eq(projects.clientAccountId, query.client) : undefined,
+      query.status ? sql`${projectBucket} = ${query.status}` : undefined,
       query.q ? matches(query.q) : undefined,
     );
     return withTenant(this.db, agencyId, async (tx) => {

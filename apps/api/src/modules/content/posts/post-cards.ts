@@ -10,7 +10,7 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { containsPattern } from "../../../core/http/paging";
-import { postStage } from "../content-scope";
+import { isOnPost, postStage } from "../content-scope";
 
 type PostRow = typeof contentPosts.$inferSelect;
 
@@ -22,6 +22,8 @@ export interface CardRow {
   imageCount: number;
   done: number;
   team: number;
+  /** The viewer wrote the post or is on it. */
+  isOnPost: boolean;
 }
 
 export const CARD_ORDER: Record<ContentListQuery["sort"], SQL[]> = {
@@ -58,8 +60,8 @@ export function filtersOf(query: ContentListQuery): (SQL | undefined)[] {
   ];
 }
 
-/** Posts with what a card shows: stage, client, cover and the team's progress. */
-export function cardsWhere(tx: TenantTx, where: SQL | undefined) {
+/** Posts with what a card shows: stage, client, cover, the team's progress and the viewer's part. */
+export function cardsWhere(tx: TenantTx, viewerId: string, where: SQL | undefined) {
   return tx
     .select({
       post: contentPosts,
@@ -70,6 +72,7 @@ export function cardsWhere(tx: TenantTx, where: SQL | undefined) {
       imageCount,
       done: doneCount,
       team: teamCount,
+      isOnPost: isOnPost(viewerId),
     })
     .from(contentPosts)
     .leftJoin(clientAccounts, eq(clientAccounts.id, contentPosts.clientAccountId))
@@ -86,6 +89,7 @@ export function toCard(row: {
   imageCount: number;
   done: number;
   team: number;
+  isOnPost: boolean;
 }): CardRow {
   return {
     post: row.post,
@@ -95,5 +99,6 @@ export function toCard(row: {
     imageCount: row.imageCount,
     done: row.done,
     team: row.team,
+    isOnPost: row.isOnPost,
   };
 }

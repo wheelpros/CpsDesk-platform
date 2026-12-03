@@ -417,11 +417,10 @@
       "title": "Projects"
     },
     "search": "Search projects or clients",
-    "filterClient": "Filter by client",
-    "allClients": "All clients",
+    "filterClient": "Client",
+    "anyClient": "Any client",
     "searchClients": "Search clients…",
     "noClients": "No clients found.",
-    "clearClient": "Show every client",
     "columns": {
       "project": "Project",
       "client": "Client",
@@ -716,7 +715,9 @@
       "wholeMonth": "The whole month",
       "nothing": "Nothing scheduled for this day.",
       "allDay": "All day"
-    }
+    },
+    "filterStatus": "Status",
+    "allStatuses": "All statuses"
   },
   "dashboard": {
     "subtitle": {
@@ -1626,6 +1627,16 @@
     "public": "Public",
     "someone": "Someone",
     "pager": "Posts pages",
+    "columns": {
+      "post": "Post",
+      "client": "Client",
+      "type": "Type",
+      "date": "Publish date",
+      "actions": "Actions"
+    },
+    "view": "View",
+    "viewNamed": "View {{name}}",
+    "actionsFor": "More actions for {{name}}",
     "backToContent": "Back to Content",
     "search": {
       "long": "Search posts by title",
@@ -1647,8 +1658,8 @@
     "filters": {
       "type": "Type",
       "allTypes": "All types",
-      "stage": "Stage",
-      "allStages": "All stages",
+      "stage": "Status",
+      "allStages": "All statuses",
       "client": "Client",
       "anyClient": "Any client",
       "searchClients": "Search clients",
@@ -1742,14 +1753,29 @@
     },
     "details": {
       "title": "Post details",
-      "loading": "Loading the post",
       "images": "Post images",
+      "teamImages": "Team images",
       "noCaption": "No caption yet.",
       "files": "Files",
-      "teamOnly": "Only your team sees this",
       "author": "Created by",
       "noPeople": "No one is on this post yet.",
-      "edit": "Edit post"
+      "edit": "Edit post",
+      "tabs": {
+        "label": "Post sections",
+        "post": "Post",
+        "team": "Team",
+        "approval": "Approval and history"
+      },
+      "facts": {
+        "status": "Status",
+        "approval": "Approval",
+        "publish": "Publish date",
+        "notAsked": "Not asked"
+      },
+      "about": "Details",
+      "brief": "Brief",
+      "teamMedia": "Team images and files",
+      "noNotes": "No notes for the team."
     },
     "delete": {
       "action": "Delete post",
@@ -1809,6 +1835,7 @@
       "imagesHint": "Up to 4. The first one is the cover.",
       "clientFiles": "Files",
       "clientFilesHint": "The client can open and download these.",
+      "files": "Files",
       "people": "People on this post",
       "addPeople": "Add a person",
       "searchPeople": "Search people",
@@ -1818,7 +1845,6 @@
       "priority": "Priority",
       "dueDate": "Due date",
       "notes": "Notes for the team",
-      "notesHint": "The brief, references or anything the team should know.",
       "teamFiles": "Team files",
       "when": "When it goes out",
       "date": "Publish date",

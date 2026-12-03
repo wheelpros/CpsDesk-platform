@@ -7,16 +7,16 @@ import { ListPager } from "@/shared/ui/list-pager";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { clientContentQuery } from "../content-queries";
-import { PostDialog } from "../details/post-dialog";
 import { ContentCollection } from "../list/collection/content-collection";
+import { useOpenPost } from "../list/use-open-post";
 
 /** On a client's profile: what waits for the client's answer, and the posts they can see. */
 export function ClientContentPanel({ clientId }: { clientId: string }) {
   const { t } = useTranslation();
   const [page, setPage] = useState(1);
-  const [opened, setOpened] = useState<string | null>(null);
   const content = useQuery(clientContentQuery(clientId, page));
-  const open = (post: ContentCard) => setOpened(post.id);
+  const openPost = useOpenPost();
+  const open = (post: ContentCard) => openPost(post.id);
   const awaiting = content.data?.awaiting ?? [];
   const items = content.data?.items ?? [];
 
@@ -65,7 +65,6 @@ export function ClientContentPanel({ clientId }: { clientId: string }) {
           label={t("content.pager")}
         />
       )}
-      <PostDialog postId={opened} onClose={() => setOpened(null)} />
     </Card>
   );
 }

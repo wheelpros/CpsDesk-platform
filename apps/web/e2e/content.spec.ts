@@ -6,9 +6,27 @@ import { expect, test, type Page } from "./support/fixtures";
 
 type Copy = typeof en.content;
 
+/** A one-pixel PNG. */
+const PIXEL_PNG =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+
 const LANGUAGES = [
-  { name: "English", subdomain: "acme", client: "Northwind Trading", m: en.content },
-  { name: "Arabic", subdomain: "beta", client: "مطاعم الواحة", m: ar.content as unknown as Copy },
+  {
+    name: "English",
+    subdomain: "acme",
+    client: "Northwind Trading",
+    m: en.content,
+    files: en.projects.files,
+    shared: en.shared,
+  },
+  {
+    name: "Arabic",
+    subdomain: "beta",
+    client: "مطاعم الواحة",
+    m: ar.content as unknown as Copy,
+    files: ar.projects.files as unknown as typeof en.projects.files,
+    shared: ar.shared as unknown as typeof en.shared,
+  },
 ] as const;
 
 /** A unique title per run, so the desktop and phone runs never meet. */
@@ -30,12 +48,13 @@ async function expectNoSideScroll(page: Page) {
   expect(wide).toBeLessThanOrEqual(0);
 }
 
-for (const { name, subdomain, client, m } of LANGUAGES) {
+for (const { name, subdomain, client, m, files, shared } of LANGUAGES) {
   test.describe(`Content in ${name}`, () => {
     test("a post goes from the form to the client's approval and is deleted", async ({ page }) => {
+      // Three sign-ins, the form, the list and the post page: longer than the default allows.
+      test.slow();
       const title = unique("Launch post");
       const teamNote = unique("Team only brief");
-      const post = page.getByRole("dialog");
       const statusLabel = m.form.statusOf.split("{{")[0]!.trim();
 
       await signIn(page, subdomain, `director@${subdomain}.test`);
@@ -75,6 +94,18 @@ for (const { name, subdomain, client, m } of LANGUAGES) {
       await page.getByRole("combobox", { name: new RegExp(`^${statusLabel}`) }).click();
       await page.getByRole("option", { name: m.work.in_progress }).click();
       await page.getByLabel(m.form.notes, { exact: true }).fill(teamNote);
+      // The team's own images sit beside its files, as on the post step.
+      await page
+        .getByLabel(files.addImages, { exact: true })
+        .last()
+        .setInputFiles({
+          name: "moodboard.png",
+          mimeType: "image/png",
+          buffer: Buffer.from(PIXEL_PNG, "base64"),
+        });
+      await expect(
+        page.getByRole("button", { name: files.removeNamed.replace("{{name}}", "moodboard.png") }),
+      ).toBeVisible();
       await expectNoViolations(page);
 
       await page.getByRole("button", { name: m.form.next }).click();
@@ -82,35 +113,66 @@ for (const { name, subdomain, client, m } of LANGUAGES) {
       await expectNoViolations(page);
       await page.getByRole("button", { name: m.form.saveDraft, exact: true }).click();
 
-      await expect(page).toHaveURL(/open=/);
-      await expect(post.getByRole("heading", { name: title })).toBeVisible();
-      await expect(post.getByText(teamNote)).toBeVisible();
-      await expect(post.getByText(m.work.in_progress, { exact: true })).toBeVisible();
-      const postUrl = page.url().replace(/^https?:\/\/[^/]+/, "");
+      // Saving opens the post's own page: the post first, the team behind its tab.
+      await expect(page).toHaveURL(/\/content\/[0-9a-f-]{36}$/);
+      const postUrl = new URL(page.url()).pathname;
+      await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+      await expectNoViolations(page);
+      await expectNoSideScroll(page);
+      await page.getByRole("tab", { name: m.details.tabs.team }).click();
+      await expect(page).toHaveURL(/tab=team/);
+      await expect(page.getByText(teamNote)).toBeVisible();
+      await expect(page.getByText(m.work.in_progress, { exact: true })).toBeVisible();
+      await expect(page.getByRole("list", { name: m.details.teamImages })).toBeVisible();
+      await expectNoViolations(page);
 
-      // The client sees the post and its review, never the team's part.
+      // The list finds it by title and opens it from its row.
+      await page.goto(agencyUrl(subdomain, "/content"));
+      await page.getByRole("searchbox").first().fill(title);
+      // Cards by default; the table has the View link and the row's menu.
+      await expect(page.getByRole("button", { name: title })).toBeVisible();
+      await page.getByRole("button", { name: shared.view.list, exact: true }).click();
+      await page.getByRole("button", { name: m.actionsFor.replace("{{name}}", title) }).click();
+      await expect(page.getByRole("menuitem", { name: m.details.edit })).toBeVisible();
+      await expect(page.getByRole("menuitem", { name: m.delete.action })).toBeVisible();
+      await page.keyboard.press("Escape");
+      const view = page.getByRole("link", { name: m.viewNamed.replace("{{name}}", title) });
+      await expect(view).toBeVisible();
+      await expectNoViolations(page);
+      await expectNoSideScroll(page);
+      await view.click();
+      await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+
+      // The client sees the post and their review, never the team's part or its tabs.
       await signIn(page, subdomain, `client@${subdomain}.test`);
       await page.goto(agencyUrl(subdomain, postUrl));
-      await expect(post.getByRole("heading", { name: title })).toBeVisible();
-      await expect(post.getByText(teamNote)).toHaveCount(0);
+      await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+      await expect(page.getByRole("tab")).toHaveCount(0);
+      await expect(page.getByText(teamNote)).toHaveCount(0);
+      await expect(page.getByRole("list", { name: m.details.teamImages })).toHaveCount(0);
       await expectNoViolations(page);
       await expectNoSideScroll(page);
 
-      await post.getByRole("button", { name: m.answer.requestChanges }).click();
-      await expect(post.getByText(m.answer.commentRequired)).toBeVisible();
-      await post.getByRole("button", { name: m.answer.approve }).click();
+      await page.getByRole("button", { name: m.answer.requestChanges }).click();
+      await expect(page.getByText(m.answer.commentRequired)).toBeVisible();
+      await page.getByRole("button", { name: m.answer.approve }).click();
       await expect(page.getByText(m.answer.approved)).toBeVisible();
-      await expect(post.getByRole("heading", { name: m.answer.title })).toHaveCount(0);
+      await expect(page.getByRole("heading", { name: m.answer.title })).toHaveCount(0);
 
-      // The Director sees the answer and removes the post.
+      // The Director sees the answer in the history and removes the post.
       await signIn(page, subdomain, `director@${subdomain}.test`);
       await page.goto(agencyUrl(subdomain, postUrl));
-      await expect(post.getByText(m.approval.approved).first()).toBeVisible();
-      await post.getByRole("button", { name: m.delete.action }).click();
+      await page.getByRole("tab", { name: m.details.tabs.approval }).click();
+      await expect(
+        page.getByRole("tabpanel").getByText(m.approval.outcome.approved.split("{{")[0]!.trim()),
+      ).toBeVisible();
+      await expectNoViolations(page);
+      await page.getByRole("button", { name: m.actionsFor.replace("{{name}}", title) }).click();
+      await page.getByRole("menuitem", { name: m.delete.action }).click();
       const confirm = page.getByRole("alertdialog");
       await confirm.getByRole("textbox").fill("DELETE");
       await confirm.getByRole("button", { name: m.delete.action }).click();
-      await expect(post).toBeHidden();
+      await expect(page).toHaveURL(/\/content$/);
       await page.getByRole("searchbox").first().fill(title);
       await expect(page.getByText(m.empty.noMatch, { exact: true })).toBeVisible();
     });

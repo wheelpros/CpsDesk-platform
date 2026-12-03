@@ -1,0 +1,2 @@
+ALTER TABLE "content_files" DROP CONSTRAINT "content_files_purpose_check";--> statement-breakpoint
+ALTER TABLE "content_files" ADD CONSTRAINT "content_files_purpose_check" CHECK ("content_files"."purpose" in ('image', 'team', 'team_image', 'client'));

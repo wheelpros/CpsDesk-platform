@@ -38,8 +38,8 @@ export class ClientContentService {
       sql`"content_posts"."approval" is distinct from 'pending'`,
     )!;
     const [awaiting, visible] = await Promise.all([
-      this.posts.cards(agencyId, waiting),
-      this.posts.cards(agencyId, seen, page),
+      this.posts.cards(agencyId, viewer.id, waiting),
+      this.posts.cards(agencyId, viewer.id, seen, page),
     ]);
     const items = visible.rows.map((row) => presentCard(viewer, row));
     return {

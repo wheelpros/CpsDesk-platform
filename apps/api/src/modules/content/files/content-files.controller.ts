@@ -37,7 +37,10 @@ export class ContentFilesController {
       .header("content-length", bytes.length)
       .header(
         "content-disposition",
-        contentDisposition(file.purpose === "image" ? "inline" : "attachment", file.name),
+        contentDisposition(
+          file.purpose === "image" || file.purpose === "team_image" ? "inline" : "attachment",
+          file.name,
+        ),
       )
       .header("cache-control", "private, max-age=31536000, immutable")
       .header("etag", `"${file.sha256}"`)

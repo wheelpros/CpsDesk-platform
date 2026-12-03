@@ -356,6 +356,16 @@ describe("the projects list", () => {
     expect(ignored.statusCode).toBe(200);
   });
 
+  it("filters by status, keeps the tiles whole, and ignores an unknown status", async () => {
+    const done = await create(director, { title: "Status filter done", status: "completed" });
+    const page = (await f.call(director, "GET", "/api/projects?status=completed")).json();
+    expect(page.items.map((p: { id: string }) => p.id)).toContain(done);
+    expect(page.items.every((p: { bucket: string }) => p.bucket === "completed")).toBe(true);
+    expect(page.stats.total).toBeGreaterThan(page.total);
+    const unknown = await f.call(director, "GET", "/api/projects?status=nope");
+    expect(unknown.statusCode).toBe(200);
+  });
+
   it("says which rows the viewer may edit and delete", async () => {
     const id = await create(superAdmin, { title: "Row rights" });
     const rows = (await f.call(manager, "GET", "/api/projects?q=Row%20rights")).json().items;

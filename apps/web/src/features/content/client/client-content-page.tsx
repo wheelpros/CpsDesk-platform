@@ -6,7 +6,6 @@ import { LoadFailure } from "@/shared/ui/load-failure";
 import { PageHeader } from "@/shared/ui/page-header";
 import { useCollectionView } from "@/shared/ui/view-switch";
 import { contentPageQuery } from "../content-queries";
-import { PostDialog } from "../details/post-dialog";
 import { ContentCollection } from "../list/collection/content-collection";
 import { ContentEmpty, ContentSkeleton } from "../list/content-empty";
 import { ContentToolbar } from "../list/filters/content-toolbar";
@@ -20,7 +19,7 @@ export function ClientContentPage() {
   const { t, i18n } = useTranslation();
   const filters = useContentFilters("date");
   const [view, setView] = useCollectionView("cpsdesk.content-view");
-  const [opened, open] = useOpenPost();
+  const open = useOpenPost();
   const posts = useQuery(contentPageQuery(filters.query));
   const items = posts.data?.items ?? [];
   const openPost = (post: ContentCard) => open(post.id);
@@ -65,7 +64,6 @@ export function ClientContentPage() {
           />
         </div>
       )}
-      <PostDialog postId={opened} onClose={() => open(null)} />
     </section>
   );
 }

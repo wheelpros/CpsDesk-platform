@@ -1,27 +1,36 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { buttonVariants } from "@/shared/ui/button";
+import { Card } from "@/shared/ui/card";
 import { Combobox } from "@/shared/ui/combobox";
 import { ListPager } from "@/shared/ui/list-pager";
 import { LoadFailure } from "@/shared/ui/load-failure";
+import { LoadingRows } from "@/shared/ui/loading-rows";
 import { PageHeader } from "@/shared/ui/page-header";
 import { useCollectionView } from "@/shared/ui/view-switch";
 import { contentOptionsQuery, contentPageQuery } from "../content-queries";
-import { PostDialog } from "../details/post-dialog";
 import { ContentCollection } from "./collection/content-collection";
 import { ContentEmpty, ContentSkeleton } from "./content-empty";
-import { ContentToolbar } from "./filters/content-toolbar";
 import { useContentFilters } from "./filters/use-content-filters";
+import { PostTable } from "./staff/post-table";
+import { StaffContentFilters } from "./staff/staff-content-filters";
 import { useOpenPost } from "./use-open-post";
 
-/** Every post the staff member may see, with the Files page's search and filters. */
+/** The grid of cards sits inside the list card, away from its edges. */
+function GridPadding({ children }: { children: ReactNode }) {
+  return <div className="px-4 py-4 tablet:px-6">{children}</div>;
+}
+
+/** Every post the staff member may see, laid out like the Projects list, as cards or a table. */
 export function StaffContentPage() {
   const { t } = useTranslation();
   const filters = useContentFilters();
+  const open = useOpenPost();
   const [view, setView] = useCollectionView("cpsdesk.content-view");
-  const [opened, open] = useOpenPost();
+  const grid = view === "grid";
   const options = useQuery(contentOptionsQuery);
   const posts = useQuery(contentPageQuery(filters.query));
   const items = posts.data?.items ?? [];
@@ -52,48 +61,64 @@ export function StaffContentPage() {
         className="flex-nowrap"
         actionsClassName="shrink-0"
       />
-      <ContentToolbar
-        filters={filters}
-        total={posts.data?.total}
-        view={view}
-        onView={setView}
-        client={
-          <Combobox
-            label={t("content.filters.client")}
-            placeholder={clientLabel}
-            searchPlaceholder={t("content.filters.searchClients")}
-            emptyText={t("content.filters.noClients")}
-            options={[
-              { value: "", label: t("content.filters.anyClient") },
-              { value: "public", label: t("content.public") },
-              ...clients.map((item) => ({ value: item.id, label: item.name })),
-            ]}
-            onSelect={(option) => filters.set({ client: option.value || null })}
-            className="font-bold text-ink tablet:w-auto tablet:max-w-56"
-          />
-        }
-      />
-      <div aria-busy={posts.isFetching} aria-live="polite">
-        {posts.isPending && <ContentSkeleton />}
-        {posts.isError && !posts.data && <LoadFailure error={posts.error} />}
-        {posts.data && items.length === 0 && (
-          <ContentEmpty
-            filtered={filters.isFiltered}
-            onClear={filters.clear}
-            hint={t("content.empty.staffHint")}
-          />
-        )}
-        {items.length > 0 && (
-          <ContentCollection
-            posts={items}
-            view={view}
-            label={t("nav.content")}
-            onOpen={(post) => open(post.id)}
-          />
-        )}
-      </div>
-      {posts.data && (
-        <div className="mt-4">
+      <Card aria-labelledby="content-list">
+        <h2 id="content-list" className="sr-only">
+          {t("nav.content")}
+        </h2>
+        <StaffContentFilters
+          filters={filters}
+          total={posts.data?.total}
+          view={view}
+          onView={setView}
+          client={
+            <Combobox
+              label={t("content.filters.client")}
+              placeholder={clientLabel}
+              searchPlaceholder={t("content.filters.searchClients")}
+              emptyText={t("content.filters.noClients")}
+              options={[
+                { value: "", label: t("content.filters.anyClient") },
+                { value: "public", label: t("content.public") },
+                ...clients.map((item) => ({ value: item.id, label: item.name })),
+              ]}
+              onSelect={(option) => filters.set({ client: option.value || null })}
+              className="font-bold text-ink tablet:w-auto tablet:max-w-56"
+            />
+          }
+        />
+        <div aria-busy={posts.isFetching} aria-live="polite">
+          {posts.isPending &&
+            (grid ? (
+              <GridPadding>
+                <ContentSkeleton />
+              </GridPadding>
+            ) : (
+              <LoadingRows />
+            ))}
+          {posts.isError && !posts.data && <LoadFailure error={posts.error} />}
+          {posts.data && items.length === 0 && (
+            <ContentEmpty
+              filtered={filters.isFiltered}
+              onClear={filters.clear}
+              hint={t("content.empty.staffHint")}
+              bare
+            />
+          )}
+          {items.length > 0 &&
+            (grid ? (
+              <GridPadding>
+                <ContentCollection
+                  posts={items}
+                  view="grid"
+                  label={t("nav.content")}
+                  onOpen={(post) => open(post.id)}
+                />
+              </GridPadding>
+            ) : (
+              <PostTable posts={items} />
+            ))}
+        </div>
+        {posts.data && (
           <ListPager
             page={posts.data.page}
             pageSize={posts.data.pageSize}
@@ -101,9 +126,8 @@ export function StaffContentPage() {
             onPage={filters.setPage}
             label={t("content.pager")}
           />
-        </div>
-      )}
-      <PostDialog postId={opened} onClose={() => open(null)} />
+        )}
+      </Card>
     </section>
   );
 }

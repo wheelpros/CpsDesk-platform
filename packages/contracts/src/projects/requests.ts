@@ -1,6 +1,7 @@
 /* What staff send about projects and their phases. */
 import { z } from "zod";
 import { optionalText } from "../shared/contact-fields";
+import { projectBucketSchema } from "./replies";
 import {
   PROJECT_DESCRIPTION_MAX_LENGTH,
   PROJECT_MEMBER_LIMIT,
@@ -11,11 +12,13 @@ import {
 /** A calendar day, YYYY-MM-DD. */
 export const isoDateSchema = z.iso.date();
 
-/** ?page=&q=&client= on the projects list. A malformed client filter is no filter. */
+/** ?page=&q=&client=&status= on the projects list. A malformed filter is no filter. */
 export const projectListQuerySchema = z.object({
   page: z.coerce.number().int().min(1).max(100_000).catch(1),
   q: z.string().trim().max(150).optional(),
   client: z.uuid().optional().catch(undefined),
+  /** Active, upcoming or completed: the bucket each row shows. */
+  status: projectBucketSchema.optional().catch(undefined),
 });
 export type ProjectListQuery = z.infer<typeof projectListQuerySchema>;
 

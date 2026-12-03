@@ -2,10 +2,15 @@ import type { ApprovalRound } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { useFormatDate } from "@/shared/lib/dates";
 
-/** Every ask and how it ended, newest first. */
-export function ApprovalRounds({ rounds }: { rounds: readonly ApprovalRound[] }) {
+/** The asks worth showing: one taken back never reached the client's answer. */
+export const shownRounds = (rounds: readonly ApprovalRound[]) =>
+  rounds.filter((round) => round.outcome !== "withdrawn");
+
+/** The asks and the client's answers, newest first. */
+export function ApprovalRounds({ rounds: all }: { rounds: readonly ApprovalRound[] }) {
   const { t } = useTranslation();
   const formatDate = useFormatDate();
+  const rounds = shownRounds(all);
   if (!rounds.length) return null;
   return (
     <ol aria-label={t("content.approval.history")} className="grid gap-2">

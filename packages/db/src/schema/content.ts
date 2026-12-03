@@ -43,7 +43,7 @@ export const CONTENT_APPROVAL_STATES = [
   "edited",
 ] as const;
 export const CONTENT_ROUND_OUTCOMES = ["approved", "changes_requested", "withdrawn"] as const;
-export const CONTENT_FILE_PURPOSES = ["image", "team", "client"] as const;
+export const CONTENT_FILE_PURPOSES = ["image", "team", "team_image", "client"] as const;
 export const CONTENT_WORK_STATUSES = ["todo", "in_progress", "done"] as const;
 
 const updatedAt = () => timestamp("updated_at", { withTimezone: true }).notNull().defaultNow();
@@ -183,7 +183,10 @@ export const contentFiles = pgTable(
     index("content_files_post_idx").on(t.agencyId, t.postId, t.purpose, t.position),
     unique("content_files_agency_id_id_key").on(t.agencyId, t.id),
     uniqueIndex("content_files_storage_key").on(t.storageKey),
-    check("content_files_purpose_check", sql`${t.purpose} in ('image', 'team', 'client')`),
+    check(
+      "content_files_purpose_check",
+      sql`${t.purpose} in ('image', 'team', 'team_image', 'client')`,
+    ),
     check("content_files_name_length", sql`char_length(${t.name}) between 1 and 255`),
     check("content_files_size_check", sql`${t.sizeBytes} between 1 and 10485760`),
     foreignKey({

@@ -45,6 +45,7 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
     image: noFileChanges(),
     client: noFileChanges(),
     team: noFileChanges(),
+    team_image: noFileChanges(),
   });
   const form = useForm<PostFormValues>({
     resolver: zodResolver(postFormFor(options.can.publish)),
@@ -126,6 +127,8 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
           form={form}
           people={team.data?.people}
           post={post}
+          teamImages={files.team_image}
+          onTeamImages={setFilesOf("team_image")}
           teamFiles={files.team}
           onTeamFiles={setFilesOf("team")}
           disabled={disabled}

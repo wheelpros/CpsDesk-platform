@@ -57,6 +57,13 @@ export function presentCard(viewer: ContentViewer, row: CardRow): ContentCard {
         : null,
     imageCount: row.imageCount,
     progress: viewer.kind === "staff" ? { done: row.done, total: row.team } : null,
+    can:
+      viewer.kind === "staff"
+        ? {
+            edit: canEditPost(viewer, { status: post.status, isOnPost: row.isOnPost }),
+            manage: canManagePost(viewer, post),
+          }
+        : null,
     updatedAt: post.updatedAt.toISOString(),
   };
 }
@@ -98,6 +105,7 @@ export function presentPost(viewer: ContentViewer, record: PostRecord): Post {
     published: post.status === "published",
     author: record.author,
     teamFiles: filesOf(record, "team"),
+    teamImages: filesOf(record, "team_image"),
     teammates: record.teammates.map((mate) => ({
       id: mate.id,
       name: mate.name,

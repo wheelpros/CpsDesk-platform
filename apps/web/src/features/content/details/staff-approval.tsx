@@ -10,7 +10,7 @@ import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
 import { contentApi } from "../content-api";
 import { CONTENT } from "../content-queries";
-import { ApprovalRounds } from "./approval-rounds";
+import { ApprovalRounds, shownRounds } from "./approval-rounds";
 
 /**
  * Asking the client to approve, or taking an ask back. Only for a post with a
@@ -84,7 +84,7 @@ export function StaffApproval({ post }: { post: StaffPost }) {
           </Button>
         </div>
       )}
-      {!waiting && !post.can.askApproval && post.rounds.length === 0 && (
+      {!waiting && !post.can.askApproval && shownRounds(post.rounds).length === 0 && (
         <p className="text-[13px] text-ink-muted">{t("content.approval.notAsked")}</p>
       )}
       <ApprovalRounds rounds={post.rounds} />
