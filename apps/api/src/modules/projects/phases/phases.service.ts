@@ -4,22 +4,18 @@ import {
   ForbiddenException,
   Injectable,
 } from "@nestjs/common";
-import {
-  PHASE_DESCRIPTION_TEXT_MAX_LENGTH,
-  type ClientPhasePage,
-  type CreatePhase,
-  type CreatedPhase,
-  type MyPhaseNote,
-  type MyPhaseStatus,
-  type Phase,
-  type PhaseListQuery,
-  type PhaseTeamOptions,
-  type StaffPhasePage,
-  type UpdatePhase,
+import type {
+  ClientPhasePage,
+  CreatePhase,
+  CreatedPhase,
+  Phase,
+  PhaseListQuery,
+  PhaseTeamOptions,
+  StaffPhasePage,
+  UpdatePhase,
 } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
-import { sanitizeRichText } from "../../../core/html/rich-text";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
 import { StorageService } from "../../../core/storage/storage.service";
@@ -31,9 +27,9 @@ import { ProjectsService } from "../projects.service";
 import type { ProjectRecord } from "../projects.repository";
 import { presentPhase, shortTime } from "./phase-view";
 import { PhasesRepository, type PhaseRecord } from "./phases.repository";
-import { PhaseWritesRepository, type PhaseValues } from "./phase-writes.repository";
+import { phaseValuesOf } from "./phase-values";
+import { PhaseWritesRepository } from "./phase-writes.repository";
 import type { TeammateValues } from "./phase-teammates.repository";
-import { OwnAssignmentRepository } from "./own-assignment.repository";
 
 export const STALE_PHASE = "Someone else changed this phase. Reload to see their changes.";
 
@@ -45,7 +41,6 @@ export class PhasesService {
     private readonly projects: ProjectsService,
     private readonly phases: PhasesRepository,
     private readonly writes: PhaseWritesRepository,
-    private readonly ownAssignments: OwnAssignmentRepository,
     private readonly people: ProjectPeopleRepository,
     private readonly storage: StorageService,
   ) {}
@@ -122,7 +117,7 @@ export class PhasesService {
     const id = await this.writes.create(
       agencyId,
       projectId,
-      valuesOf(input),
+      phaseValuesOf(input),
       teammates,
       input.idempotencyKey,
       actor,
@@ -151,7 +146,7 @@ export class PhasesService {
       agencyId,
       phaseId,
       input.version,
-      valuesOf(input),
+      phaseValuesOf(input),
       teammates,
       actor,
     );
@@ -175,50 +170,6 @@ export class PhasesService {
     const keys = await this.writes.delete(agencyId, phaseId, actor);
     if (!keys) throw notFound();
     await this.storage.removeQuietly(keys);
-  }
-
-  /** Only the person themself sets how far they are; nobody sets it for them. */
-  async setMyStatus(
-    agencyId: string,
-    user: UserRow,
-    projectId: string,
-    phaseId: string,
-    input: MyPhaseStatus,
-    actor: Actor,
-  ): Promise<Phase> {
-    const viewer = await this.viewers.staff(agencyId, user);
-    await this.visible(agencyId, viewer, projectId, phaseId);
-    const saved = await this.ownAssignments.setOwnStatus(
-      agencyId,
-      phaseId,
-      viewer.id,
-      input.status,
-      actor,
-    );
-    if (!saved) throw new ForbiddenException("You aren't assigned to this phase");
-    return this.get(agencyId, user, projectId, phaseId);
-  }
-
-  /** What the person does on the phase is theirs to say, as their status is. */
-  async setMyNote(
-    agencyId: string,
-    user: UserRow,
-    projectId: string,
-    phaseId: string,
-    input: MyPhaseNote,
-    actor: Actor,
-  ): Promise<Phase> {
-    const viewer = await this.viewers.staff(agencyId, user);
-    await this.visible(agencyId, viewer, projectId, phaseId);
-    const saved = await this.ownAssignments.setOwnNote(
-      agencyId,
-      phaseId,
-      viewer.id,
-      input.workNote,
-      actor,
-    );
-    if (!saved) throw new ForbiddenException("You aren't assigned to this phase");
-    return this.get(agencyId, user, projectId, phaseId);
   }
 
   /** The project and the phase, if the viewer may see both. Otherwise the same 404. */
@@ -260,24 +211,4 @@ export class PhasesService {
     }
     return unique;
   }
-}
-
-function valuesOf(input: CreatePhase | UpdatePhase): PhaseValues {
-  const description = sanitizeRichText(input.description);
-  if (description.textLength > PHASE_DESCRIPTION_TEXT_MAX_LENGTH) {
-    throw new BadRequestException(
-      `description: keep it to ${PHASE_DESCRIPTION_TEXT_MAX_LENGTH} characters`,
-    );
-  }
-  return {
-    title: input.title,
-    link: input.link,
-    description: description.html,
-    date: input.date,
-    time: input.time,
-    dueDate: input.dueDate,
-    priority: input.priority,
-    notes: input.notes,
-    status: input.publishNow || input.date ? "published" : "draft",
-  };
 }
