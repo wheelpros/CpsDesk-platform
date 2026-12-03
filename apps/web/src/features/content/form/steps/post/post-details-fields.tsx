@@ -67,11 +67,7 @@ export function PostDetailsFields({ form, options, onClient, disabled }: PostDet
           </FormField>
         )}
       />
-      <FormField
-        label={t("content.form.platform")}
-        error={errorOf("platform")}
-        hint={t("content.form.platformHint")}
-      >
+      <FormField label={t("content.form.platform")} error={errorOf("platform")}>
         {({ id, describedBy, isInvalid }) => (
           <Input
             id={id}
@@ -108,11 +104,7 @@ function ClientField({ form, options, onClient, disabled }: PostDetailsFieldsPro
     ...options.clients.map((client) => ({ value: client.id, label: client.name })),
   ];
   return (
-    <FormField
-      label={t("content.form.client")}
-      hint={t("content.form.clientHint")}
-      error={error && t(error)}
-    >
+    <FormField label={t("content.form.client")} error={error && t(error)}>
       {({ id, describedBy, isInvalid }) => (
         <Combobox
           id={id}

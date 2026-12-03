@@ -85,7 +85,7 @@ export function WorkBriefFields({
           />
         )}
       </FormField>
-      <FilesBlock title={t("content.form.teamFiles")} hint={t("content.form.teamFilesHint")}>
+      <FilesBlock title={t("content.form.teamFiles")}>
         <FilesField
           uploadLabel={t("projects.files.addTeamFiles")}
           hint={t("projects.files.documentHint")}
