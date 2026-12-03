@@ -16,7 +16,7 @@ interface PostMediaProps {
 export function PostMedia(props: PostMediaProps) {
   const { t } = useTranslation();
   return (
-    <>
+    <div className="grid gap-4.5 wide:grid-cols-2 wide:gap-6">
       <FilesBlock title={t("content.form.images")} hint={t("content.form.imagesHint")}>
         <FilesField
           uploadLabel={t("projects.files.addImages")}
@@ -41,6 +41,6 @@ export function PostMedia(props: PostMediaProps) {
           disabled={props.disabled}
         />
       </FilesBlock>
-    </>
+    </div>
   );
 }

@@ -10,9 +10,9 @@ export const CONTENT_WORK_NOTE_MAX_LENGTH = 2000;
 export const CONTENT_APPROVAL_TEXT_MAX_LENGTH = 2000;
 export const CONTENT_TEAMMATE_LIMIT = 30;
 /** Images per post; the first is the cover. */
-export const CONTENT_IMAGE_LIMIT = 5;
+export const CONTENT_IMAGE_LIMIT = 4;
 /** Team files and client files, each. */
-export const CONTENT_FILE_LIMIT = 5;
+export const CONTENT_FILE_LIMIT = 4;
 /** Before re-encoding. */
 export const CONTENT_IMAGE_MAX_BYTES = 10 * 1024 * 1024;
 

@@ -10,6 +10,7 @@ import { Input } from "@/shared/ui/input";
 import { RichTextEditor } from "@/shared/ui/rich-text-editor";
 import type { PostFormValues } from "../../model/post-form-schema";
 import { Segmented } from "../../parts/segmented";
+import { ShapeFrame } from "./shape-frame";
 
 /** The post's shape, caption and link. */
 export function PostWordsFields({ form }: { form: UseFormReturn<PostFormValues> }) {
@@ -30,6 +31,7 @@ export function PostWordsFields({ form }: { form: UseFormReturn<PostFormValues> 
             options={CONTENT_SHAPES.map((value) => ({
               value,
               label: t(`content.shape.${value}`),
+              icon: <ShapeFrame shape={value} />,
             }))}
           />
         )}
@@ -60,11 +62,7 @@ export function PostWordsFields({ form }: { form: UseFormReturn<PostFormValues> 
           </div>
         )}
       />
-      <FormField
-        label={t("content.form.link")}
-        error={linkError && t(linkError)}
-        hint={t("content.form.linkHint")}
-      >
+      <FormField label={t("content.form.link")} error={linkError && t(linkError)}>
         {({ id, describedBy, isInvalid }) => (
           <Input
             id={id}
