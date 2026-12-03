@@ -7,10 +7,9 @@ import {
   pgTable,
   primaryKey,
   text,
-  timestamp,
   uuid,
 } from "drizzle-orm/pg-core";
-import { tenantPolicy } from "./tenancy";
+import { tenantPolicy, updatedAt } from "./tenancy";
 import { agencies } from "./agencies";
 import { users } from "./people";
 
@@ -22,7 +21,7 @@ const permissionChoice = {
   permission: text("permission").notNull(),
   allowed: boolean("allowed").notNull(),
   updatedBy: uuid("updated_by"),
-  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: updatedAt(),
 };
 
 /** Per role, for everyone in it. */

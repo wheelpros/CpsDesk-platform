@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
-import { check, foreignKey, pgTable, primaryKey, text, timestamp, uuid } from "drizzle-orm/pg-core";
-import { bytea, tenantPolicy } from "./tenancy";
+import { check, foreignKey, pgTable, primaryKey, text, uuid } from "drizzle-orm/pg-core";
+import { bytea, tenantPolicy, updatedAt } from "./tenancy";
 import { agencies } from "./agencies";
 import { users } from "./people";
 
@@ -22,7 +22,7 @@ export const agencyLogos = pgTable(
     content: bytea("content").notNull(),
     // SHA-256 of the content, hex: the ETag, and the cache-busting part of the URL.
     sha256: text("sha256").notNull(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: updatedAt(),
   },
   (t) => [
     primaryKey({ columns: [t.agencyId, t.variant] }),
@@ -54,7 +54,7 @@ export const userPhotos = pgTable(
     content: bytea("content").notNull(),
     // SHA-256 of the content, hex: the ETag, and the cache-busting part of the URL.
     sha256: text("sha256").notNull(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: updatedAt(),
   },
   (t) => [
     primaryKey({ columns: [t.agencyId, t.userId] }),

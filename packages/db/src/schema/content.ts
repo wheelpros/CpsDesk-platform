@@ -17,7 +17,7 @@ import {
   uuid,
   type PgTableExtraConfigValue,
 } from "drizzle-orm/pg-core";
-import { createdAt, tenantPolicy } from "./tenancy";
+import { createdAt, tenantPolicy, updatedAt } from "./tenancy";
 import { agencies } from "./agencies";
 import { clientAccounts, users } from "./people";
 
@@ -45,8 +45,6 @@ export const CONTENT_APPROVAL_STATES = [
 export const CONTENT_ROUND_OUTCOMES = ["approved", "changes_requested", "withdrawn"] as const;
 export const CONTENT_FILE_PURPOSES = ["image", "team", "team_image", "client"] as const;
 export const CONTENT_WORK_STATUSES = ["todo", "in_progress", "done"] as const;
-
-const updatedAt = () => timestamp("updated_at", { withTimezone: true }).notNull().defaultNow();
 
 /**
  * A social post or other piece of content, for one client or (with no

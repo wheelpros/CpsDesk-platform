@@ -15,7 +15,7 @@ import {
   uuid,
   type PgTableExtraConfigValue,
 } from "drizzle-orm/pg-core";
-import { createdAt, tenantPolicy } from "./tenancy";
+import { createdAt, tenantPolicy, updatedAt } from "./tenancy";
 import { agencies } from "./agencies";
 import { clientAccounts, users } from "./people";
 
@@ -30,8 +30,6 @@ export type WeeklyHours = Record<
   "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun",
   [string, string][]
 >;
-
-const updatedAt = () => timestamp("updated_at", { withTimezone: true }).notNull().defaultNow();
 
 /**
  * One meeting between the agency and a client account or a guest. A pending

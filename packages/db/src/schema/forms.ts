@@ -15,7 +15,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
-import { createdAt, tenantPolicy } from "./tenancy";
+import { createdAt, tenantPolicy, updatedAt } from "./tenancy";
 import { agencies } from "./agencies";
 import { clientAccounts, users } from "./people";
 
@@ -281,7 +281,7 @@ export const formDrafts = pgTable(
     userId: uuid("user_id").notNull(),
     // Question id to what was typed or ticked.
     answers: jsonb("answers").$type<Record<string, string | string[]>>().notNull(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: updatedAt(),
   },
   (t) => [
     primaryKey({ columns: [t.agencyId, t.formId, t.userId] }),
