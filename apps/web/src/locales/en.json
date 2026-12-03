@@ -1798,7 +1798,6 @@
       "searchPeople": "Search people",
       "noTeamOptions": "No one else on the client's team.",
       "noPeople": "No one is on this post yet.",
-      "peopleHint": "People come from the client's team. Set where each one is; they can update it themselves.",
       "removePerson": "Remove {{name}}",
       "priority": "Priority",
       "dueDate": "Due date",

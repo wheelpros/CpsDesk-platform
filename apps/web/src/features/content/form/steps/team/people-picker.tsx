@@ -93,9 +93,7 @@ export function PeoplePicker({ people, post, value, onChange, disabled }: People
         disabled={disabled || !people || full}
         className="tablet:w-64"
       />
-      <p className="text-xs text-ink-muted">
-        {t(full ? "content.form.tooManyPeople" : "content.form.peopleHint")}
-      </p>
+      {full && <p className="text-xs text-ink-muted">{t("content.form.tooManyPeople")}</p>}
     </div>
   );
 }
