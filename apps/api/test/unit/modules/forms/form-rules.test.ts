@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FORM_STATUSES, type FormQuestion } from "@cpsdesk/contracts";
-import { actionsOn, checkAnswers } from "../../src/modules/forms/form-rules";
+import { actionsOn, checkAnswers } from "../../../../src/modules/forms/form-rules";
 
 const ask = (id: string, input: Partial<FormQuestion> = {}): FormQuestion => ({
   id,

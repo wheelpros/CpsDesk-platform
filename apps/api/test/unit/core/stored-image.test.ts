@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { toStoredImage } from "../../src/core/storage/stored-image";
+import { toStoredImage } from "../../../src/core/storage/stored-image";
 
 const png = (width: number, height: number) =>
   sharp({ create: { width, height, channels: 3, background: "#336699" } })

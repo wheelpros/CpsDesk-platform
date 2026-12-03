@@ -8,8 +8,8 @@ import {
   canEditProject,
   canSeePhase,
   isActingManager,
-} from "../../src/modules/projects/project-rules";
-import type { StaffViewer } from "../../src/modules/projects/project-viewer";
+} from "../../../../src/modules/projects/project-rules";
+import type { StaffViewer } from "../../../../src/modules/projects/project-viewer";
 
 const viewer = (...holds: Permission[]): StaffViewer => ({
   kind: "staff",

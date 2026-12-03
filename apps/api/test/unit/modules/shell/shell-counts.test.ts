@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { UserRow } from "../../src/core/auth/sessions.repository";
-import type { ShellCountSource } from "../../src/modules/shell/shell-counts";
-import { ShellService } from "../../src/modules/shell/shell.service";
+import type { UserRow } from "../../../../src/core/auth/sessions.repository";
+import type { ShellCountSource } from "../../../../src/modules/shell/shell-counts";
+import { ShellService } from "../../../../src/modules/shell/shell.service";
 
 const user = { id: "u1", kind: "staff", role: "admin" } as UserRow;
 

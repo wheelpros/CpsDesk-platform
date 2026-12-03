@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderEmail, type EmailContent } from "../../src/core/mail/email-layout";
+import { renderEmail, type EmailContent } from "../../../src/core/mail/email-layout";
 
 const content = (overrides: Partial<EmailContent> = {}): EmailContent => ({
   locale: "en",

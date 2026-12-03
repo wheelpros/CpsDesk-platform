@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sanitizeRichText } from "../../src/core/html/rich-text";
+import { sanitizeRichText } from "../../../src/core/html/rich-text";
 
 describe("sanitizeRichText", () => {
   it("keeps plain formatting and lists", () => {

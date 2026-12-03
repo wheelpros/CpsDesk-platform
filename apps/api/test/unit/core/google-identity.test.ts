@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { identityFromIdToken, pkceChallenge } from "../../src/core/auth/google/google-identity";
+import { identityFromIdToken, pkceChallenge } from "../../../src/core/auth/google/google-identity";
 
 const NOW = Date.UTC(2026, 10, 22);
 const CLIENT = "client-123";

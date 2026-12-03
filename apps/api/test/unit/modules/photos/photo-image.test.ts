@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import sharp from "sharp";
-import { toProfilePhoto } from "../../src/modules/photos/photo-image";
+import { toProfilePhoto } from "../../../../src/modules/photos/photo-image";
 
 const image = (format: "png" | "jpeg" | "webp" | "gif", width = 900, height = 600) =>
   sharp({ create: { width, height, channels: 3, background: "#336699" } })

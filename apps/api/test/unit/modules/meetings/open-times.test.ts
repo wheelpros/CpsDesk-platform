@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { openTimes, type OpenHours } from "../../src/modules/meetings/time";
+import { openTimes, type OpenHours } from "../../../../src/modules/meetings/time";
 
 const hours = (over: Partial<OpenHours> = {}): OpenHours => ({
   timeZone: "Asia/Riyadh",

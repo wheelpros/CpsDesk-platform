@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { agencySubdomainFromHost } from "../../src/core/tenancy/host";
+import { agencySubdomainFromHost } from "../../../src/core/tenancy/host";
 
 const BASE = "cpsdesk.com";
 

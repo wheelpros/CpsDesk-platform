@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { teamStatus } from "../../src/modules/dashboard/team-work/team-status";
-import { presentTeamWork } from "../../src/modules/dashboard/team-work/team-work-view";
+import { teamStatus } from "../../../../src/modules/dashboard/team-work/team-status";
+import { presentTeamWork } from "../../../../src/modules/dashboard/team-work/team-work-view";
 import type {
   TeamAssignmentRow,
   TeamPhaseRow,
-} from "../../src/modules/dashboard/team-work/team-work.repository";
+} from "../../../../src/modules/dashboard/team-work/team-work.repository";
 
 describe("the team's status of a phase", () => {
   it("is New with nobody on it, unless the phase is complete", () => {

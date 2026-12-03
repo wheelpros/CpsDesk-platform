@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { presentMyWork } from "../../src/modules/dashboard/my-work/my-work-view";
-import type { MyPhaseRow } from "../../src/modules/dashboard/my-work/my-work.repository";
-import { isOverdue } from "../../src/modules/dashboard/work-order";
+import { presentMyWork } from "../../../../src/modules/dashboard/my-work/my-work-view";
+import type { MyPhaseRow } from "../../../../src/modules/dashboard/my-work/my-work.repository";
+import { isOverdue } from "../../../../src/modules/dashboard/work-order";
 
 const row = (
   title: string,

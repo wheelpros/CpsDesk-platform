@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { buildTrend } from "../../src/modules/dashboard/trend/build-trend";
-import { timeline } from "../../src/modules/dashboard/trend/timeline";
-import { startOfWeek, trendPoints } from "../../src/modules/dashboard/trend/weeks";
-import { teamTimelines } from "../../src/modules/dashboard/team-work/team-trend";
-import type { TeamPhaseRow } from "../../src/modules/dashboard/team-work/team-work.repository";
+import { buildTrend } from "../../../../src/modules/dashboard/trend/build-trend";
+import { timeline } from "../../../../src/modules/dashboard/trend/timeline";
+import { startOfWeek, trendPoints } from "../../../../src/modules/dashboard/trend/weeks";
+import { teamTimelines } from "../../../../src/modules/dashboard/team-work/team-trend";
+import type { TeamPhaseRow } from "../../../../src/modules/dashboard/team-work/team-work.repository";
 
 // Wednesday 25 November 2026, noon UTC: this week began on Monday the 23rd.
 const NOW = new Date("2026-11-25T12:00:00Z");

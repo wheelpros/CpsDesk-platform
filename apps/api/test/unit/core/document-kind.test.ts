@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { cleanFileName, sniffDocument } from "../../src/core/storage/document-kind";
-import { contentDisposition } from "../../src/core/storage/content-disposition";
+import { cleanFileName, sniffDocument } from "../../../src/core/storage/document-kind";
+import { contentDisposition } from "../../../src/core/storage/content-disposition";
 
 const OLE = Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1, 0, 0]);
 const zipWith = (...parts: string[]) =>

@@ -1,10 +1,10 @@
 import { NotFoundException } from "@nestjs/common";
 import { describe, expect, it } from "vitest";
-import type { AppConfig } from "../../src/config";
-import type { AuthService } from "../../src/core/auth/auth.service";
-import type { ActiveSession } from "../../src/core/auth/session.service";
-import type { DemoRepository } from "../../src/modules/demo/demo.repository";
-import { DemoService } from "../../src/modules/demo/demo.service";
+import type { AppConfig } from "../../../../src/config";
+import type { AuthService } from "../../../../src/core/auth/auth.service";
+import type { ActiveSession } from "../../../../src/core/auth/session.service";
+import type { DemoRepository } from "../../../../src/modules/demo/demo.repository";
+import { DemoService } from "../../../../src/modules/demo/demo.service";
 
 const untouchable = new Proxy(
   {},

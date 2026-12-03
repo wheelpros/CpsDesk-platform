@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { fileKindOf, nameWithExtension } from "../../src/core/storage/file-kind";
+import { fileKindOf, nameWithExtension } from "../../../src/core/storage/file-kind";
 
 let dir: string;
 const PDF = Buffer.from("%PDF-1.7\n1 0 obj << >> endobj\n%%EOF");

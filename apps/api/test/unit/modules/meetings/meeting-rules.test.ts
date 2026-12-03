@@ -3,11 +3,11 @@ import {
   actionsOf,
   viewerStateOf,
   type MeetingFacts,
-} from "../../src/modules/meetings/meeting-rules";
+} from "../../../../src/modules/meetings/meeting-rules";
 import type {
   ClientMeetingViewer,
   StaffMeetingViewer,
-} from "../../src/modules/meetings/meeting-viewer";
+} from "../../../../src/modules/meetings/meeting-viewer";
 
 const now = new Date("2026-12-01T10:00:00Z");
 const tomorrow = new Date("2026-12-02T10:00:00Z");
