@@ -53,11 +53,7 @@ export function WorkBriefFields({ form, disabled }: WorkBriefFieldsProps) {
           )}
         />
       </div>
-      <FormField
-        label={t("content.form.notes")}
-        hint={t("content.form.notesHint")}
-        error={notesError && t(notesError)}
-      >
+      <FormField label={t("content.form.notes")} error={notesError && t(notesError)}>
         {({ id, describedBy, isInvalid }) => (
           <Textarea
             id={id}

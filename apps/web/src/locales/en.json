@@ -1813,7 +1813,6 @@
       "priority": "Priority",
       "dueDate": "Due date",
       "notes": "Notes for the team",
-      "notesHint": "The brief, references or anything the team should know.",
       "teamFiles": "Team files",
       "when": "When it goes out",
       "date": "Publish date",
