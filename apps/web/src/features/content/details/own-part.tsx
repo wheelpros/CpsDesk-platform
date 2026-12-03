@@ -1,22 +1,18 @@
-import {
-  CONTENT_WORK_NOTE_MAX_LENGTH,
-  CONTENT_WORK_STATUSES,
-  type ContentWorkStatus,
-} from "@cpsdesk/contracts";
+import { CONTENT_WORK_NOTE_MAX_LENGTH, type ContentWorkStatus } from "@cpsdesk/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Badge } from "@/shared/ui/badge";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
 import { contentApi } from "../content-api";
 import { CONTENT } from "../content-queries";
+import { WorkStatusSelect } from "./work-status-select";
 
 const VARIANT = { todo: "neutral", in_progress: "warn", done: "success" } as const;
 
-/** Someone's progress on a post: shown, never set by anyone but them. */
+/** Someone's progress on a post, set by them or by the post's author. */
 export function WorkStatusPill({ status }: { status: ContentWorkStatus }) {
   const { t } = useTranslation();
   return (
@@ -44,22 +40,12 @@ export function OwnStatusSelect({ postId, status }: { postId: string; status: Co
     onError: (error) => toast.error(errorMessage(error, t)),
   });
   return (
-    <Select
+    <WorkStatusSelect
       value={save.isPending && save.variables ? save.variables : status}
-      onValueChange={(next) => save.mutate(next as ContentWorkStatus)}
+      onChange={(next) => save.mutate(next)}
+      label={t("content.work.mine")}
       disabled={save.isPending}
-    >
-      <SelectTrigger className="h-8 w-36 text-[13px]" aria-label={t("content.work.mine")}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {CONTENT_WORK_STATUSES.map((value) => (
-          <SelectItem key={value} value={value}>
-            {t(`content.work.${value}`)}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+    />
   );
 }
 

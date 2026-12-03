@@ -1,4 +1,5 @@
 import { BadRequestException, ForbiddenException, Injectable } from "@nestjs/common";
+import type { WantedTeammate } from "./post-teammates";
 import {
   CONTENT_CAPTION_TEXT_MAX_LENGTH,
   type CreatePost,
@@ -70,16 +71,16 @@ export class PostChecks {
   async checkTeam(
     agencyId: string,
     clientId: string | null,
-    wanted: readonly { userId: string }[],
+    wanted: readonly WantedTeammate[],
     already: readonly string[],
-  ): Promise<string[]> {
-    const ids = [...new Set(wanted.map((mate) => mate.userId))];
-    const newcomers = ids.filter((id) => !already.includes(id));
-    if (!newcomers.length) return ids;
+  ): Promise<WantedTeammate[]> {
+    const team = [...new Map(wanted.map((mate) => [mate.userId, mate])).values()];
+    const newcomers = team.map((mate) => mate.userId).filter((id) => !already.includes(id));
+    if (!newcomers.length) return team;
     const pool = new Set((await this.people.pool(agencyId, clientId)).map((person) => person.id));
     if (newcomers.some((id) => !pool.has(id))) {
       throw new BadRequestException("teammates: only the client's team can work on its posts");
     }
-    return ids;
+    return team;
   }
 }

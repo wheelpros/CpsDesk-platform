@@ -36,6 +36,7 @@ for (const { name, subdomain, client, m } of LANGUAGES) {
       const title = unique("Launch post");
       const teamNote = unique("Team only brief");
       const post = page.getByRole("dialog");
+      const statusLabel = m.form.statusOf.split("{{")[0]!.trim();
 
       await signIn(page, subdomain, `director@${subdomain}.test`);
       await page.goto(agencyUrl(subdomain, "/content/new"));
@@ -68,6 +69,11 @@ for (const { name, subdomain, client, m } of LANGUAGES) {
 
       await page.getByRole("button", { name: m.form.next }).click();
       await expect(page.getByRole("heading", { level: 2, name: m.steps.team.title })).toBeVisible();
+      // The author adds someone from the client's team and sets where they are.
+      await page.getByRole("combobox", { name: m.form.addPeople }).click();
+      await page.getByRole("option").first().click();
+      await page.getByRole("combobox", { name: new RegExp(`^${statusLabel}`) }).click();
+      await page.getByRole("option", { name: m.work.in_progress }).click();
       await page.getByLabel(m.form.notes, { exact: true }).fill(teamNote);
       await expectNoViolations(page);
 
@@ -79,6 +85,7 @@ for (const { name, subdomain, client, m } of LANGUAGES) {
       await expect(page).toHaveURL(/open=/);
       await expect(post.getByRole("heading", { name: title })).toBeVisible();
       await expect(post.getByText(teamNote)).toBeVisible();
+      await expect(post.getByText(m.work.in_progress, { exact: true })).toBeVisible();
       const postUrl = page.url().replace(/^https?:\/\/[^/]+/, "");
 
       // The client sees the post and its review, never the team's part.

@@ -120,6 +120,25 @@ describe("posts", () => {
     expect(options.people.map((p: { id: string }) => p.id)).not.toContain(outsider.id);
   });
 
+  it("lets the author set each person's progress, and keeps it when left out", async () => {
+    const id = await create(bed.as.manager, {
+      teammates: [{ userId: bed.ids.admin, status: "in_progress" }],
+    });
+    const made = (await get(bed.as.manager, id)).json();
+    expect(made.teammates[0].status).toBe("in_progress");
+    const marked = await bed.f.call(bed.as.manager, "PATCH", `/api/content/${id}`, {
+      ...body({ teammates: [{ userId: bed.ids.admin, status: "done" }] }),
+      version: made.version,
+    });
+    expect(marked.statusCode, marked.body).toBe(200);
+    expect(marked.json().teammates[0].status).toBe("done");
+    const kept = await bed.f.call(bed.as.manager, "PATCH", `/api/content/${id}`, {
+      ...body({ teammates: [{ userId: bed.ids.admin }] }),
+      version: marked.json().version,
+    });
+    expect(kept.json().teammates[0].status).toBe("done");
+  });
+
   it("lets each teammate set only their own part", async () => {
     const id = await create(bed.as.manager, { teammates: [{ userId: bed.ids.admin }] });
     const done = await bed.f.call(bed.as.admin, "PUT", `/api/content/${id}/my-status`, {

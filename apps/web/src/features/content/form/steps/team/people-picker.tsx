@@ -7,7 +7,7 @@ import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { Combobox } from "@/shared/ui/combobox";
-import { WorkStatusPill } from "../../../details/own-part";
+import { WorkStatusSelect } from "../../../details/work-status-select";
 import type { PostFormValues } from "../../model/post-form-schema";
 
 type Teammate = PostFormValues["teammates"][number];
@@ -25,16 +25,18 @@ export function PeoplePicker({ people, post, value, onChange, disabled }: People
   const { t } = useTranslation();
   const full = value.length >= CONTENT_TEAMMATE_LIMIT;
   const saved = new Map(post?.teammates.map((person) => [person.id, person]));
-  const rows = value.map(({ userId }) => {
+  const rows = value.map(({ userId, status }) => {
     const option = people?.find((person) => person.id === userId);
     const savedPerson = saved.get(userId);
     return {
       id: userId,
       name: option?.name ?? savedPerson?.name ?? "",
       role: option?.role ?? savedPerson?.role ?? null,
-      status: savedPerson?.status ?? null,
+      status,
     };
   });
+  const setStatus = (userId: string, status: Teammate["status"]) =>
+    onChange(value.map((person) => (person.userId === userId ? { ...person, status } : person)));
   const options = (people ?? [])
     .filter((person) => !value.some((chosen) => chosen.userId === person.id))
     .map((person) => ({
@@ -56,7 +58,12 @@ export function PeoplePicker({ people, post, value, onChange, disabled }: People
                   <span className="text-xs text-ink-muted">{t(`roles.${row.role}`)}</span>
                 )}
               </div>
-              {row.status && <WorkStatusPill status={row.status} />}
+              <WorkStatusSelect
+                value={row.status}
+                onChange={(status) => setStatus(row.id, status)}
+                label={t("content.form.statusOf", { name: row.name })}
+                disabled={disabled}
+              />
               <Button
                 type="button"
                 variant="ghost"
@@ -82,7 +89,7 @@ export function PeoplePicker({ people, post, value, onChange, disabled }: People
         label={t("content.form.addPeople")}
         searchPlaceholder={t("content.form.searchPeople")}
         emptyText={t("content.form.noTeamOptions")}
-        onSelect={(option) => onChange([...value, { userId: option.value }])}
+        onSelect={(option) => onChange([...value, { userId: option.value, status: "todo" }])}
         disabled={disabled || !people || full}
         className="tablet:w-64"
       />

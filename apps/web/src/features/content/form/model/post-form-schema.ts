@@ -9,6 +9,7 @@ import {
   CONTENT_TEAMMATE_LIMIT,
   CONTENT_TITLE_MAX_LENGTH,
   CONTENT_TYPES,
+  CONTENT_WORK_STATUSES,
   type ContentStage,
   type StaffPost,
 } from "@cpsdesk/contracts";
@@ -41,7 +42,7 @@ export const postForm = z.object({
     .max(CONTENT_LINK_MAX_LENGTH, "content.form.tooLong")
     .refine(webLink, "content.form.linkInvalid"),
   teammates: z
-    .array(z.object({ userId: z.string() }))
+    .array(z.object({ userId: z.string(), status: z.enum(CONTENT_WORK_STATUSES) }))
     .max(CONTENT_TEAMMATE_LIMIT, "content.form.tooManyPeople"),
   priority: z.enum(CONTENT_PRIORITIES),
   dueDate: z.string(),
@@ -103,7 +104,7 @@ export const postValuesOf = (post: StaffPost): PostFormValues => ({
   shape: post.shape,
   caption: post.caption,
   link: post.link ?? "",
-  teammates: post.teammates.map((person) => ({ userId: person.id })),
+  teammates: post.teammates.map((person) => ({ userId: person.id, status: person.status })),
   priority: post.priority,
   dueDate: post.dueDate ?? "",
   notes: post.notes ?? "",
@@ -142,6 +143,6 @@ export const postBodyOf = (values: PostFormValues, canPublish: boolean) => {
     date: date || null,
     time: date && values.time ? values.time : null,
     publishNow,
-    teammates: values.teammates.map((person) => ({ userId: person.userId })),
+    teammates: values.teammates.map(({ userId, status }) => ({ userId, status })),
   };
 };

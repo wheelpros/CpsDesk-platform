@@ -1798,7 +1798,7 @@
       "searchPeople": "Search people",
       "noTeamOptions": "No one else on the client's team.",
       "noPeople": "No one is on this post yet.",
-      "peopleHint": "People come from the client's team. Each one sets their own progress.",
+      "peopleHint": "People come from the client's team. Set where each one is; they can update it themselves.",
       "removePerson": "Remove {{name}}",
       "priority": "Priority",
       "dueDate": "Due date",
@@ -1838,7 +1838,8 @@
       "stale": "Someone changed this post while you were editing. Reload it to see their changes.",
       "clientRequired": "Choose the client this post is for.",
       "timeRequired": "Pick the time the post goes out.",
-      "tooManyPeople": "This post has as many people as it can take."
+      "tooManyPeople": "This post has as many people as it can take.",
+      "statusOf": "Progress of {{name}}"
     },
     "profile": {
       "title": "Content visible",

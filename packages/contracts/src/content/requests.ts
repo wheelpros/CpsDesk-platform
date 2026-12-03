@@ -44,7 +44,10 @@ const postFields = z.object({
   date: isoDateSchema.nullable(),
   time: timeSchema.nullable(),
   publishNow: z.boolean(),
-  teammates: z.array(z.object({ userId: z.uuid() })).max(CONTENT_TEAMMATE_LIMIT),
+  /** Who works on it. The author may set each one's progress; left out, it stays as it is. */
+  teammates: z
+    .array(z.object({ userId: z.uuid(), status: z.enum(CONTENT_WORK_STATUSES).optional() }))
+    .max(CONTENT_TEAMMATE_LIMIT),
 });
 
 export const createPostSchema = postFields.extend({ idempotencyKey: idempotencyKeySchema });

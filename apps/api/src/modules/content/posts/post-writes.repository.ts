@@ -10,7 +10,7 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import { syncTeammates } from "./post-teammates";
+import { syncTeammates, type WantedTeammate } from "./post-teammates";
 import type { PostRow } from "./posts.repository";
 
 export type PostValues = Pick<
@@ -44,7 +44,7 @@ export class PostWritesRepository {
   async create(
     agencyId: string,
     values: PostValues,
-    teammates: readonly string[],
+    teammates: readonly WantedTeammate[],
     idempotencyKey: string | undefined,
     actor: Actor,
   ): Promise<string> {
@@ -83,7 +83,7 @@ export class PostWritesRepository {
     postId: string,
     version: number,
     values: PostValues,
-    teammates: readonly string[] | null,
+    teammates: readonly WantedTeammate[] | null,
     actor: Actor,
   ): Promise<PostUpdateOutcome> {
     return withTenant(this.db, agencyId, async (tx) => {
