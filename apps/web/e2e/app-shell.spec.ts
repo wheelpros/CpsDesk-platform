@@ -52,8 +52,8 @@ async function openMenuOnPhone(page: Page, lang: keyof typeof LANGS) {
   if (isPhone(page)) await page.getByRole("button", { name: LANGS[lang].openMenu }).click();
 }
 
-async function openAccountMenu(page: Page, lang: keyof typeof LANGS, name: string) {
-  await openMenuOnPhone(page, lang);
+/** The account sits at the foot of the sidebar, or at the end of the top bar on a phone. */
+async function openAccountMenu(page: Page, name: string) {
   await page.getByRole("button", { name }).click();
   await expect(page.getByRole("menu")).toBeVisible();
 }
@@ -109,7 +109,7 @@ for (const lang of ["en", "ar"] as const) {
       page,
     }) => {
       await page.goto(agencyUrl(L.subdomain));
-      await openAccountMenu(page, lang, L.director);
+      await openAccountMenu(page, L.director);
       await page.getByRole("menuitemradio", { name: L.dark }).click();
       await expect(html(page)).toHaveClass(/\bdark\b/);
       // A pick leaves the menu open, so both can be set in one go.
@@ -135,8 +135,7 @@ for (const lang of ["en", "ar"] as const) {
 
     test("the account menu offers only Sign out to staff", async ({ page }) => {
       await page.goto(agencyUrl(L.subdomain));
-      await openMenuOnPhone(page, lang);
-      await page.getByRole("button", { name: L.director }).click();
+      await openAccountMenu(page, L.director);
       await expect(page.getByRole("menuitem")).toHaveCount(1);
       await expect(page.getByRole("menuitem", { name: L.signOut })).toBeVisible();
     });
@@ -151,9 +150,7 @@ for (const lang of ["en", "ar"] as const) {
 
     test("meets WCAG 2.1 AA with the account menu open", async ({ page }) => {
       await page.goto(agencyUrl(L.subdomain));
-      await openMenuOnPhone(page, lang);
-      await page.getByRole("button", { name: L.director }).click();
-      await expect(page.getByRole("menu")).toBeVisible();
+      await openAccountMenu(page, L.director);
       await expectNoViolations(page);
     });
 
@@ -163,13 +160,13 @@ for (const lang of ["en", "ar"] as const) {
       test("System follows the device and meets WCAG 2.1 AA", async ({ page }) => {
         await page.goto(agencyUrl(L.subdomain));
         await expect(html(page)).toHaveClass(/\bdark\b/);
-        await openAccountMenu(page, lang, L.director);
+        await openAccountMenu(page, L.director);
         await expectNoViolations(page);
       });
 
       test("an explicit Light wins over the device, without a reload", async ({ page }) => {
         await page.goto(agencyUrl(L.subdomain));
-        await openAccountMenu(page, lang, L.director);
+        await openAccountMenu(page, L.director);
         await page.getByRole("menuitemradio", { name: L.light }).click();
         await expect(html(page)).not.toHaveClass(/\bdark\b/);
         await page.reload();
@@ -211,7 +208,10 @@ for (const lang of ["en", "ar"] as const) {
       test("the drawer opens, closes with Escape and gives focus back", async ({ page }) => {
         await page.goto(agencyUrl(L.subdomain));
         const menuButton = page.getByRole("button", { name: L.openMenu });
-        await expect(page.getByRole("banner")).toContainText(L.dashboard);
+        // The bar holds the menu and the account; the page's own heading names it.
+        const bar = page.getByRole("banner");
+        await expect(bar.getByRole("button", { name: L.director })).toBeVisible();
+        await expect(bar).not.toContainText(L.dashboard);
         await menuButton.click();
         await expect(page.getByRole("dialog")).toBeVisible();
         // The open dialog hides the rest of the page from the accessibility tree.
@@ -225,14 +225,14 @@ for (const lang of ["en", "ar"] as const) {
         await expect(menuButton).toBeFocused();
       });
 
-      test("choosing a page closes the drawer and names it in the top bar", async ({ page }) => {
+      test("choosing a page closes the drawer", async ({ page }) => {
         await page.goto(agencyUrl(L.subdomain));
         await openMenuOnPhone(page, lang);
         const files = mainMenu(page).getByRole("link").nth(6);
-        const name = (await files.textContent())!.trim();
+        const href = (await files.getAttribute("href"))!;
         await files.click();
         await expect(page.getByRole("dialog")).toHaveCount(0);
-        await expect(page.getByRole("banner")).toContainText(name);
+        await expect(page).toHaveURL(agencyUrl(L.subdomain, href));
       });
     });
   });
@@ -245,7 +245,8 @@ for (const lang of ["en", "ar"] as const) {
     test("shows the 7 client pages and Profile in the account menu", async ({ page }) => {
       await openMenuOnPhone(page, lang);
       await expect(mainMenu(page).getByRole("link")).toHaveCount(7);
-      await page.getByRole("button", { name: L.client }).click();
+      if (isPhone(page)) await page.keyboard.press("Escape");
+      await openAccountMenu(page, L.client);
       await expect(page.getByRole("menuitem")).toHaveCount(2);
       await page.getByRole("menuitem", { name: L.profile }).click();
       await expect(page).toHaveURL(agencyUrl(L.subdomain, "/profile"));
