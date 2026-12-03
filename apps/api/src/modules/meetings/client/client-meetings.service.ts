@@ -15,18 +15,13 @@ import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { OpenTimesService } from "../availability/open-times.service";
 import { ClientHostsService } from "../client-hosts.service";
+import { applyChange, futureInstant } from "../meeting-changes";
 import { cantDoThat, notAnOpenTime } from "../meeting-errors";
+import { listOf, upcomingOf, visibleMeeting } from "../meeting-queries";
 import { canAnswer, canCancel, canEdit, canWithdraw } from "../meeting-rules";
 import { toMeeting } from "../meeting-view";
 import { MeetingViewerService, type ClientMeetingViewer } from "../meeting-viewer";
 import { MeetingsRepository } from "../meetings.repository";
-import {
-  applyChange,
-  futureInstant,
-  listOf,
-  upcomingOf,
-  visibleMeeting,
-} from "../meetings.service";
 import { MeetingNotifier } from "../notify/meeting-notifier";
 import { MeetingRecipientsRepository } from "../notify/meeting-recipients.repository";
 

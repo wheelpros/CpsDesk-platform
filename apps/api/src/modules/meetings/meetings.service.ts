@@ -1,4 +1,4 @@
-import { ConflictException, Injectable } from "@nestjs/common";
+import { Injectable } from "@nestjs/common";
 import type {
   AnswerMeeting,
   CancelMeeting,
@@ -11,13 +11,14 @@ import type {
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../core/auth/sessions.repository";
-import { isUuid, notFound } from "../../core/http/not-found";
 import { ClientsService } from "../clients/clients.service";
-import { cantDoThat, clashError, STALE_MEETING, timeHasPassed } from "./meeting-errors";
+import { applyChange, futureInstant } from "./meeting-changes";
+import { cantDoThat, clashError } from "./meeting-errors";
+import { listOf, upcomingOf, visibleMeeting } from "./meeting-queries";
 import { canAnswer, canCancel, canEdit } from "./meeting-rules";
 import { countsOf, toMeeting } from "./meeting-view";
-import { MeetingViewerService, type MeetingViewer } from "./meeting-viewer";
-import { MeetingsRepository, type MeetingRecord, type MeetingWrite } from "./meetings.repository";
+import { MeetingViewerService } from "./meeting-viewer";
+import { MeetingsRepository } from "./meetings.repository";
 import { MeetingNotifier } from "./notify/meeting-notifier";
 import { rangeOf } from "./time";
 
@@ -171,65 +172,4 @@ export class MeetingsService {
   private async clientId(agencyId: string, user: UserRow, clientAccountId: string) {
     return (await this.clients.visible(agencyId, user, clientAccountId)).account.id;
   }
-}
-
-/* Shared with the client side, which reads and writes through the same rules. */
-
-export async function listOf(
-  meetings: MeetingsRepository,
-  agencyId: string,
-  viewer: MeetingViewer,
-  query: MeetingsQuery,
-): Promise<MeetingList> {
-  const now = new Date();
-  const { from, to } = rangeOf(query);
-  const [inRange, open] = await Promise.all([
-    meetings.between(agencyId, viewer, from, to),
-    meetings.upcoming(agencyId, viewer, now),
-  ]);
-  return {
-    items: inRange.map((row) => toMeeting(row, viewer, now)),
-    counts: countsOf(open.map((row) => toMeeting(row, viewer, now))),
-  };
-}
-
-export async function upcomingOf(
-  meetings: MeetingsRepository,
-  agencyId: string,
-  viewer: MeetingViewer,
-): Promise<MeetingList> {
-  const now = new Date();
-  const items = (await meetings.upcoming(agencyId, viewer, now)).map((row) =>
-    toMeeting(row, viewer, now),
-  );
-  return { items, counts: countsOf(items) };
-}
-
-export async function visibleMeeting(
-  meetings: MeetingsRepository,
-  agencyId: string,
-  viewer: MeetingViewer,
-  id: string,
-): Promise<MeetingRecord> {
-  const meeting = isUuid(id) ? await meetings.find(agencyId, viewer, id) : null;
-  if (!meeting) throw notFound();
-  return meeting;
-}
-
-export async function applyChange(
-  meetings: MeetingsRepository,
-  agencyId: string,
-  id: string,
-  version: number,
-  write: MeetingWrite,
-) {
-  const outcome = await meetings.change(agencyId, id, version, write);
-  if (outcome.kind === "clash") throw clashError(outcome.clashes);
-  if (outcome.kind === "stale") throw new ConflictException(STALE_MEETING);
-}
-
-export function futureInstant(value: string): Date {
-  const at = new Date(value);
-  if (at <= new Date()) throw timeHasPassed();
-  return at;
 }
