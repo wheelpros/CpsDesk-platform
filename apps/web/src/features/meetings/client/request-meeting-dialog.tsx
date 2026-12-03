@@ -18,57 +18,18 @@ import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
-import { DurationSelect, type Duration } from "../pickers/duration-select";
+import { DurationSelect } from "../pickers/duration-select";
 import { meetingError } from "../meeting-errors";
 import { browserZone } from "@/shared/lib/time-zones";
-import { addDays, dayOf } from "../meeting-time";
 import { clientMeetingsApi } from "../meetings-api";
 import { MEETINGS, openTimesQuery } from "../meetings-queries";
+import {
+  blankRequest,
+  requestFromMeeting,
+  useFirstOpenDay,
+  type RequestDraft,
+} from "./request-meeting-draft";
 import { SlotPicker } from "../pickers/slot-picker";
-
-interface Draft {
-  topic: string;
-  notes: string;
-  duration: Duration;
-  day: string;
-  startsAt: string | null;
-}
-
-const blank = (): Draft => ({
-  topic: "",
-  notes: "",
-  duration: 30,
-  day: addDays(today(), 1),
-  startsAt: null,
-});
-const fromMeeting = (meeting: Meeting): Draft => ({
-  topic: meeting.topic,
-  notes: meeting.notes ?? "",
-  duration: meeting.durationMinutes as Duration,
-  day: dayOf(meeting.startsAt),
-  startsAt: meeting.startsAt,
-});
-
-/** Starts a new request on the first day the team has open times, within the next two weeks. */
-function useFirstOpenDay(
-  enabled: boolean,
-  duration: number,
-  zone: string,
-  onFound: (day: string) => void,
-) {
-  const from = addDays(today(), 1);
-  const ahead = useQuery({
-    ...openTimesQuery("client", from, addDays(from, 13), duration, zone),
-    enabled,
-  });
-  const first = ahead.data?.slots[0]?.startsAt;
-  const found = first ? dayOf(first) : null;
-  useEffect(() => {
-    if (enabled && found) onFound(found);
-    // Only when a first day turns up; the reader's own choice wins after that.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, found]);
-}
 
 interface RequestMeetingDialogProps {
   open: boolean;
@@ -85,11 +46,11 @@ export function RequestMeetingDialog({
 }: RequestMeetingDialogProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const [draft, setDraft] = useState<Draft>(blank);
+  const [draft, setDraft] = useState<RequestDraft>(blankRequest);
   const [errors, setErrors] = useState<{ topic?: string; startsAt?: string }>({});
   useEffect(() => {
     if (open) {
-      setDraft(meeting ? fromMeeting(meeting) : blank());
+      setDraft(meeting ? requestFromMeeting(meeting) : blankRequest());
       setErrors({});
     }
   }, [open, meeting]);
@@ -101,7 +62,7 @@ export function RequestMeetingDialog({
     ...openTimesQuery("client", draft.day, draft.day, draft.duration, zone),
     enabled: open,
   });
-  const set = <K extends keyof Draft>(key: K, value: Draft[K]) =>
+  const set = <K extends keyof RequestDraft>(key: K, value: RequestDraft[K]) =>
     setDraft((d) => ({ ...d, [key]: value }));
 
   const save = useMutation({
