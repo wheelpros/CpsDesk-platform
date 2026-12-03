@@ -47,7 +47,7 @@ export class PostsRepository {
     const visible = postScope(viewer);
     const where = and(visible, ...filtersOf(query));
     return withTenant(this.db, agencyId, async (tx) => {
-      const rows = await cardsWhere(tx, where)
+      const rows = await cardsWhere(tx, viewer.id, where)
         .orderBy(...CARD_ORDER[query.sort], desc(contentPosts.id))
         .limit(PAGE_SIZE)
         .offset(offsetOf(query.page));
@@ -61,9 +61,9 @@ export class PostsRepository {
   }
 
   /** Cards matching a condition of the caller's, newest first: the client profile's lists. */
-  async cards(agencyId: string, where: SQL, page?: number) {
+  async cards(agencyId: string, viewerId: string, where: SQL, page?: number) {
     return withTenant(this.db, agencyId, async (tx) => {
-      const query = cardsWhere(tx, where).orderBy(
+      const query = cardsWhere(tx, viewerId, where).orderBy(
         sql`coalesce("content_posts"."date", "content_posts"."created_at"::date) desc`,
         desc(contentPosts.id),
       );

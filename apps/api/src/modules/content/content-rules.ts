@@ -21,13 +21,19 @@ export const canPublish = (viewer: StaffViewer) => viewer.holds.has("content.pub
 export const canCreate = (viewer: StaffViewer) =>
   viewer.holds.has("content.create") || canPublish(viewer);
 
-export function canEditPost(viewer: StaffViewer, post: PostFacts): boolean {
+export function canEditPost(
+  viewer: StaffViewer,
+  post: Pick<PostFacts, "status" | "isOnPost">,
+): boolean {
   if (canPublish(viewer)) return true;
   return post.status === "draft" && post.isOnPost;
 }
 
 /** Changing the team and deleting: publishers and the author. */
-export function canManagePost(viewer: StaffViewer, post: PostFacts): boolean {
+export function canManagePost(
+  viewer: StaffViewer,
+  post: Pick<PostFacts, "createdBy" | "status">,
+): boolean {
   if (canPublish(viewer)) return true;
   return post.createdBy === viewer.id && post.status === "draft";
 }

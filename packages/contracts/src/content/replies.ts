@@ -42,6 +42,8 @@ export const contentCardSchema = z.object({
   imageCount: z.number().int().nonnegative(),
   /** Teammates done, out of all of them; staff only. */
   progress: z.object({ done: z.number().int(), total: z.number().int() }).nullable(),
+  /** The row's menu: edit, and delete for publishers and the author; staff only. */
+  can: z.object({ edit: z.boolean(), manage: z.boolean() }).nullable(),
   updatedAt: z.iso.datetime({ offset: true }),
 });
 export type ContentCard = z.infer<typeof contentCardSchema>;

@@ -11,7 +11,7 @@ interface DeletePostDialogProps {
   post: { id: string; title: string };
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onDeleted: () => void;
+  onDeleted?: () => void;
 }
 
 /** Permanent, with its pictures and files, so it's typed out. */
@@ -23,7 +23,7 @@ export function DeletePostDialog({ post, open, onOpenChange, onDeleted }: Delete
     onSuccess: async () => {
       toast.warning(t("content.delete.done", { name: isolate(post.title) }));
       onOpenChange(false);
-      onDeleted();
+      onDeleted?.();
       await queryClient.invalidateQueries({ queryKey: CONTENT });
     },
   });

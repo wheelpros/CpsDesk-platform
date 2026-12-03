@@ -7,6 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { ApprovalBadge, StageBadge } from "../../content-labels";
 import { PostCover } from "../collection/post-cover";
 import { PostWhen } from "../collection/post-facts";
+import { PostRowMenu } from "./post-row-menu";
 
 interface PostTableProps {
   posts: readonly ContentCard[];
@@ -60,8 +61,9 @@ function PostRows({ posts, onOpen }: PostTableProps) {
               <PostWhen date={post.date} time={post.time} />
             </TableCell>
             <TableCell>
-              <span className="flex justify-end">
+              <span className="flex items-center justify-end gap-1.5">
                 <ViewButton post={post} onOpen={onOpen} />
+                <PostRowMenu post={post} />
               </span>
             </TableCell>
           </TableRow>
@@ -91,7 +93,10 @@ function PostCards({ posts, onOpen }: PostTableProps) {
           <PostBadges post={post} />
           <span className="flex items-center justify-between gap-2 text-xs text-ink-muted">
             <PostWhen date={post.date} time={post.time} />
-            <ViewButton post={post} onOpen={onOpen} />
+            <span className="flex items-center gap-1.5">
+              <ViewButton post={post} onOpen={onOpen} />
+              <PostRowMenu post={post} />
+            </span>
           </span>
         </li>
       ))}

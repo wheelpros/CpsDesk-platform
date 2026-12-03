@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { buttonVariants } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
@@ -9,19 +10,28 @@ import { ListPager } from "@/shared/ui/list-pager";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { PageHeader } from "@/shared/ui/page-header";
+import { useCollectionView } from "@/shared/ui/view-switch";
 import { contentOptionsQuery, contentPageQuery } from "../content-queries";
 import { PostDialog } from "../details/post-dialog";
-import { ContentEmpty } from "./content-empty";
+import { ContentCollection } from "./collection/content-collection";
+import { ContentEmpty, ContentSkeleton } from "./content-empty";
 import { useContentFilters } from "./filters/use-content-filters";
 import { PostTable } from "./staff/post-table";
 import { StaffContentFilters } from "./staff/staff-content-filters";
 import { useOpenPost } from "./use-open-post";
 
-/** Every post the staff member may see, laid out like the Projects list. */
+/** The grid of cards sits inside the list card, away from its edges. */
+function GridPadding({ children }: { children: ReactNode }) {
+  return <div className="px-4 py-4 tablet:px-6">{children}</div>;
+}
+
+/** Every post the staff member may see, laid out like the Projects list, as cards or a table. */
 export function StaffContentPage() {
   const { t } = useTranslation();
   const filters = useContentFilters();
   const [opened, open] = useOpenPost();
+  const [view, setView] = useCollectionView("cpsdesk.content-view");
+  const grid = view === "grid";
   const options = useQuery(contentOptionsQuery);
   const posts = useQuery(contentPageQuery(filters.query));
   const items = posts.data?.items ?? [];
@@ -59,6 +69,8 @@ export function StaffContentPage() {
         <StaffContentFilters
           filters={filters}
           total={posts.data?.total}
+          view={view}
+          onView={setView}
           client={
             <Combobox
               label={t("content.filters.client")}
@@ -76,7 +88,14 @@ export function StaffContentPage() {
           }
         />
         <div aria-busy={posts.isFetching} aria-live="polite">
-          {posts.isPending && <LoadingRows />}
+          {posts.isPending &&
+            (grid ? (
+              <GridPadding>
+                <ContentSkeleton />
+              </GridPadding>
+            ) : (
+              <LoadingRows />
+            ))}
           {posts.isError && !posts.data && <LoadFailure error={posts.error} />}
           {posts.data && items.length === 0 && (
             <ContentEmpty
@@ -86,7 +105,19 @@ export function StaffContentPage() {
               bare
             />
           )}
-          {items.length > 0 && <PostTable posts={items} onOpen={(post) => open(post.id)} />}
+          {items.length > 0 &&
+            (grid ? (
+              <GridPadding>
+                <ContentCollection
+                  posts={items}
+                  view="grid"
+                  label={t("nav.content")}
+                  onOpen={(post) => open(post.id)}
+                />
+              </GridPadding>
+            ) : (
+              <PostTable posts={items} onOpen={(post) => open(post.id)} />
+            ))}
         </div>
         {posts.data && (
           <ListPager

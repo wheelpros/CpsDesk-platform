@@ -34,6 +34,25 @@ describe("posts", () => {
     expect((await get(bed.as.client, id)).statusCode).toBe(404);
   });
 
+  it("tells each list row what its viewer may do to it", async () => {
+    const title = `Row menu ${Date.now()}`;
+    const cardFor = async (cookie: string, id: string) =>
+      (await bed.f.call(cookie, "GET", `/api/content?search=${encodeURIComponent(title)}`))
+        .json()
+        .items.find((p: { id: string }) => p.id === id);
+    const draft = await create(bed.as.superAdmin, { title });
+    expect((await cardFor(bed.as.superAdmin, draft)).can).toEqual({ edit: true, manage: true });
+    expect((await cardFor(bed.as.manager, draft)).can).toEqual({ edit: true, manage: true });
+
+    const live = await create(bed.as.manager, {
+      title,
+      publishNow: true,
+      teammates: [{ userId: bed.ids.admin }],
+    });
+    expect((await cardFor(bed.as.admin, live)).can).toEqual({ edit: false, manage: false });
+    expect((await cardFor(bed.as.client, live)).can).toBeNull();
+  });
+
   it("lets only publishers schedule, publish or make public posts", async () => {
     const scheduled = { date: inDays(3), time: "18:00" };
     expect(

@@ -7,6 +7,7 @@ import { FilterSelect } from "@/shared/ui/filter-select";
 import { FilterChips } from "@/shared/ui/filters/filter-chips";
 import { FiltersDialog } from "@/shared/ui/filters/filters-dialog";
 import { Input } from "@/shared/ui/input";
+import { ViewSwitch, type CollectionView } from "@/shared/ui/view-switch";
 import { sortOptions, stageOptions, typeOptions } from "../filters/filter-options";
 import type { ContentFilters } from "../filters/use-content-filters";
 
@@ -15,13 +16,16 @@ interface StaffContentFiltersProps {
   total: number | undefined;
   /** The client picker, which needs the options the page loads. */
   client: ReactNode;
+  view: CollectionView;
+  onView: (view: CollectionView) => void;
 }
 
 /**
- * The Projects list's filter bar: search, then the drop-downs beside it. On a
- * phone the drop-downs move into the filter pop-up.
+ * The Projects list's filter bar: search, then the drop-downs beside it and
+ * the cards or table switch. On a phone the drop-downs move into the filter pop-up.
  */
-export function StaffContentFilters({ filters, total, client }: StaffContentFiltersProps) {
+export function StaffContentFilters(props: StaffContentFiltersProps) {
+  const { filters, total, client } = props;
   const { t } = useTranslation();
   const isPhone = useIsPhone();
   const { values, set } = filters;
@@ -69,6 +73,7 @@ export function StaffContentFilters({ filters, total, client }: StaffContentFilt
             onChange={(sort) => set({ sort: sort ?? values.sort })}
           />
         </FiltersDialog>
+        <ViewSwitch value={props.view} onChange={props.onView} />
       </div>
     );
   }
@@ -103,6 +108,9 @@ export function StaffContentFilters({ filters, total, client }: StaffContentFilt
             {t("content.filters.clear")}
           </Button>
         )}
+        <div className="ms-auto">
+          <ViewSwitch value={props.view} onChange={props.onView} />
+        </div>
       </div>
     </div>
   );

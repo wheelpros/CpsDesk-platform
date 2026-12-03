@@ -1619,6 +1619,7 @@
     },
     "view": "View",
     "viewNamed": "View {{name}}",
+    "actionsFor": "More actions for {{name}}",
     "backToContent": "Back to Content",
     "search": {
       "long": "Search posts by title",

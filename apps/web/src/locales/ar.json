@@ -1783,6 +1783,7 @@
     },
     "view": "عرض",
     "viewNamed": "عرض {{name}}",
+    "actionsFor": "إجراءات أخرى لـ {{name}}",
     "backToContent": "العودة إلى المحتوى",
     "search": {
       "long": "ابحث في المنشورات بالعنوان",

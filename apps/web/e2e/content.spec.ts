@@ -17,6 +17,7 @@ const LANGUAGES = [
     client: "Northwind Trading",
     m: en.content,
     files: en.projects.files,
+    shared: en.shared,
   },
   {
     name: "Arabic",
@@ -24,6 +25,7 @@ const LANGUAGES = [
     client: "مطاعم الواحة",
     m: ar.content as unknown as Copy,
     files: ar.projects.files as unknown as typeof en.projects.files,
+    shared: ar.shared as unknown as typeof en.shared,
   },
 ] as const;
 
@@ -46,7 +48,7 @@ async function expectNoSideScroll(page: Page) {
   expect(wide).toBeLessThanOrEqual(0);
 }
 
-for (const { name, subdomain, client, m, files } of LANGUAGES) {
+for (const { name, subdomain, client, m, files, shared } of LANGUAGES) {
   test.describe(`Content in ${name}`, () => {
     test("a post goes from the form to the client's approval and is deleted", async ({ page }) => {
       // Three sign-ins, the form, the list and the dialog: longer than the default allows.
@@ -122,6 +124,13 @@ for (const { name, subdomain, client, m, files } of LANGUAGES) {
       // The list finds it by title and opens it from its row.
       await page.goto(agencyUrl(subdomain, "/content"));
       await page.getByRole("searchbox").first().fill(title);
+      // Cards by default; the table has the View button and the row's menu.
+      await expect(page.getByRole("button", { name: title })).toBeVisible();
+      await page.getByRole("button", { name: shared.view.list, exact: true }).click();
+      await page.getByRole("button", { name: m.actionsFor.replace("{{name}}", title) }).click();
+      await expect(page.getByRole("menuitem", { name: m.details.edit })).toBeVisible();
+      await expect(page.getByRole("menuitem", { name: m.delete.action })).toBeVisible();
+      await page.keyboard.press("Escape");
       const view = page.getByRole("button", { name: m.viewNamed.replace("{{name}}", title) });
       await expect(view).toBeVisible();
       await expectNoViolations(page);
