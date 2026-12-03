@@ -1,32 +1,38 @@
-import { useNavigate } from "@tanstack/react-router";
 import type { StaffPhase } from "@cpsdesk/contracts";
+import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { cn } from "@/shared/lib/cn";
-import { Card } from "@/shared/ui/card";
-import { Lightbox, PictureButton } from "@/shared/ui/lightbox";
 import { PageHeader } from "@/shared/ui/page-header";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { DeletePhaseDialog } from "../dialogs/delete-phase-dialog";
-import { PhaseContent } from "./phase-content";
 import { EditPhaseLink, PhaseMenu, PhaseStepper, PhoneActionBar } from "./phase-nav";
-import { PhaseTeamPart } from "./phase-team-part";
+import { FactsStrip } from "./facts-strip";
+import type { PhasePageTab } from "./phase-page-tabs";
+import { PhaseTab } from "./phase-tab";
+import { TeamTab } from "./team-tab";
+
+interface StaffPhaseViewProps {
+  phase: StaffPhase;
+  tab: PhasePageTab;
+  onTab: (tab: PhasePageTab) => void;
+}
 
 /**
- * A phase for staff, laid out like a content post: one column with what the
- * client sees first, then the part only the team sees. On a phone, moving
- * between phases and editing sit in a bar at the bottom.
+ * A phase for staff, laid out like a content post's page: the facts across the
+ * top, then what the client sees and the team's part in tabs. On a phone,
+ * moving between phases and editing sit in a bar at the bottom.
  */
-export function StaffPhaseView({ phase }: { phase: StaffPhase }) {
+export function StaffPhaseView({ phase, tab, onTab }: StaffPhaseViewProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const isPhone = useIsPhone();
   const [deleting, setDeleting] = useState(false);
-  const [coverOpen, setCoverOpen] = useState(false);
   const menu = <PhaseMenu phase={phase} onDelete={() => setDeleting(true)} withEdit={isPhone} />;
 
   return (
-    <section className={cn(isPhone && "pb-24")}>
+    <section className={cn("grid gap-4 wide:gap-5.5", isPhone && "pb-24")}>
       <PageHeader
         title={phase.title}
         description={<bdi>{phase.clientName}</bdi>}
@@ -35,7 +41,7 @@ export function StaffPhaseView({ phase }: { phase: StaffPhase }) {
           params: { id: phase.projectId },
           label: t("projects.backToProject"),
         }}
-        className={cn(isPhone && "mb-4 flex-nowrap")}
+        className={cn("mb-0", isPhone && "flex-nowrap")}
         actions={
           isPhone ? (
             menu
@@ -48,23 +54,27 @@ export function StaffPhaseView({ phase }: { phase: StaffPhase }) {
           )
         }
       />
-      <Card className="mx-auto max-w-3xl">
-        {phase.cover && (
-          <PictureButton
-            picture={phase.cover}
-            onOpen={() => setCoverOpen(true)}
-            className="aspect-[21/9] rounded-none"
-          />
-        )}
-        <div className="grid gap-5 px-4 py-5 tablet:px-6">
-          <PhaseContent phase={phase} />
-          <PhaseTeamPart phase={phase} />
-        </div>
-      </Card>
+      <FactsStrip phase={phase} />
+      <Tabs
+        value={tab}
+        onValueChange={(next) => onTab(next as PhasePageTab)}
+        className="grid gap-4"
+      >
+        <TabsList
+          aria-label={t("projects.phasePage.tabs.label")}
+          className="max-w-full justify-self-start overflow-x-auto"
+        >
+          <TabsTrigger value="phase">{t("projects.phasePage.tabs.phase")}</TabsTrigger>
+          <TabsTrigger value="team">{t("projects.phasePage.tabs.team")}</TabsTrigger>
+        </TabsList>
+        <TabsContent value="phase">
+          <PhaseTab phase={phase} />
+        </TabsContent>
+        <TabsContent value="team">
+          <TeamTab phase={phase} />
+        </TabsContent>
+      </Tabs>
       {isPhone && <PhoneActionBar phase={phase} />}
-      {phase.cover && (
-        <Lightbox picture={coverOpen ? phase.cover : null} onClose={() => setCoverOpen(false)} />
-      )}
       <DeletePhaseDialog
         projectId={phase.projectId}
         phase={phase}

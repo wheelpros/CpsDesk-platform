@@ -86,6 +86,7 @@ for (const { lang, subdomain } of [
   const status = s.projects!.assignment!;
   const files = s.projects!.files!;
   const steps = (form as unknown as { steps: StepCopy }).steps;
+  const pageTabs = (s.projects!.phasePage as unknown as { tabs: Record<string, string> }).tabs;
 
   test.describe(`The phase form in ${lang === "en" ? "English" : "Arabic"}`, () => {
     test.use({ storageState: sessionFile(subdomain) });
@@ -179,7 +180,15 @@ for (const { lang, subdomain } of [
           page.getByRole("heading", { level: 1, name: `Wireframes ${tag}` }),
         ).toBeVisible();
 
-        await page.goto(`${page.url()}/edit?step=team`);
+        await expect(page.getByRole("tab", { name: pageTabs.phase, selected: true })).toBeVisible();
+        await page.getByRole("tab", { name: pageTabs.team }).click();
+        await expect(page).toHaveURL(/[?&]tab=team/);
+        const myPageStatus = page.getByRole("combobox", { name: status.mine });
+        await expect(myPageStatus).toHaveText(status.in_progress!);
+        await expectNoViolations(page);
+        const phaseUrl = page.url().split("?")[0];
+
+        await page.goto(`${phaseUrl}/edit?step=team`);
         const people = page.getByRole("region", { name: form.people });
         await expect(
           people.getByRole("combobox", { name: form.statusOf!.replace("{{name}}", me) }),

@@ -134,17 +134,9 @@ function StepLink({
   const size = cn(large ? "size-11" : "size-9");
   if (!target) {
     return (
-      <span
-        aria-disabled
-        aria-label={label}
-        className={buttonVariants({
-          variant: "secondary",
-          size: "icon",
-          className: cn(size, "opacity-50"),
-        })}
-      >
+      <Button variant="secondary" size="icon" className={size} disabled aria-label={label}>
         {children}
-      </span>
+      </Button>
     );
   }
   return (

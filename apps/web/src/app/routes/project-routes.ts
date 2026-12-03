@@ -3,6 +3,7 @@ import { z } from "zod";
 import { EditProjectPage, NewProjectPage } from "@/features/projects/form/project-form-page";
 import { ProjectPage } from "@/features/projects/detail/project-page";
 import { PhasePage } from "@/features/projects/phase/phase-page";
+import { PHASE_PAGE_TABS } from "@/features/projects/phase/phase-page-tabs";
 import { EditPhasePage, NewPhasePage } from "@/features/projects/phase-form/phase-form-page";
 import { PHASE_STEPS } from "@/features/projects/phase-form/model/phase-steps";
 import { appRoute } from "./app-route";
@@ -43,8 +44,10 @@ export const editPhaseRoute = createRoute({
   component: EditPhasePage,
 });
 
+/** `tab` keeps the phase page's tab across a reload. */
 export const phaseRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "/projects/$id/phases/$phaseId",
+  validateSearch: z.object({ tab: z.enum(PHASE_PAGE_TABS).optional().catch(undefined) }),
   component: PhasePage,
 });

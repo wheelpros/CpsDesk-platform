@@ -11,9 +11,13 @@ import { PROJECTS } from "./projects-queries";
 const VARIANT = { todo: "neutral", in_progress: "warn", done: "success" } as const;
 
 /** Someone else's progress on a phase: shown, never set by anyone but them. */
-export function StatusPill({ status }: { status: AssignmentStatus }) {
+export function StatusPill({ status, size }: { status: AssignmentStatus; size?: "sm" | "md" }) {
   const { t } = useTranslation();
-  return <Badge variant={VARIANT[status]}>{t(`projects.assignment.${status}`)}</Badge>;
+  return (
+    <Badge variant={VARIANT[status]} size={size}>
+      {t(`projects.assignment.${status}`)}
+    </Badge>
+  );
 }
 
 interface OwnStatusSelectProps {

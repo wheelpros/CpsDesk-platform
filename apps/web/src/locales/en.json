@@ -696,7 +696,18 @@
       "noFiles": "No files yet.",
       "noTeam": "No one is assigned yet.",
       "inactive": "No longer active",
-      "teamOnly": "Only your team sees this"
+      "tabs": {
+        "label": "Phase sections",
+        "phase": "Phase",
+        "team": "Team"
+      },
+      "facts": {
+        "visibility": "Status",
+        "progress": "Progress"
+      },
+      "brief": "Brief",
+      "teamMedia": "Team images and files",
+      "noNotes": "No notes for the team."
     },
     "schedule": {
       "appointments": "Appointments",
