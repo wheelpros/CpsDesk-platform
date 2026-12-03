@@ -38,12 +38,17 @@ export const clientSees = (clientAccountId: string) => sql<boolean>`(
   or ("content_posts"."client_account_id" = ${clientAccountId}
     and (${postIsLive} or "content_posts"."approval" in ('pending', 'approved', 'changes_requested'))))`;
 
+/** A draft stays with its author; the people on it see it once it moves on. */
+const staffSees = (userId: string) => sql<boolean>`("content_posts"."created_by" = ${userId}
+  or (${postStage} <> 'draft' and exists (select 1 from content_teammates ct
+    where ct.post_id = "content_posts"."id" and ct.user_id = ${userId})))`;
+
 /**
  * The posts a viewer may see. Staff: every post with content.view_all,
- * otherwise those they wrote or work on. Clients: see clientSees.
+ * otherwise see staffSees. Clients: see clientSees.
  */
 export function postScope(viewer: ContentViewer): SQL | undefined {
   if (viewer.kind === "client") return clientSees(viewer.clientAccountId);
   if (viewer.holds.has("content.view_all")) return undefined;
-  return isOnPost(viewer.id);
+  return staffSees(viewer.id);
 }

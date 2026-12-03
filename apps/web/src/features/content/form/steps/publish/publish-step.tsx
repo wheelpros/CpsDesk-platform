@@ -35,7 +35,7 @@ export function PublishStep({ form, canPublish, stage, post }: PublishStepProps)
           </p>
         )}
         <p className="text-xs text-ink-muted" aria-live="polite">
-          {t(`content.form.stageHint.${stage}`)}
+          {stage !== "draft" && t(`content.form.stageHint.${stage}`)}
         </p>
       </Card>
       {clientId && <ApprovalCard form={form} post={post} />}
