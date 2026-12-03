@@ -1,14 +1,14 @@
 import type { Locator } from "@playwright/test";
-import { expectNoViolations } from "./support/accessibility";
-import { expect, test, type Page } from "./support/fixtures";
-import { agencyUrl, sessionFile } from "./support/environment";
+import { expectNoViolations } from "../support/accessibility";
+import { expect, test, type Page } from "../support/fixtures";
+import { agencyUrl, sessionFile } from "../support/environment";
 import {
   failSpeech,
   fakeSpeechEngine,
   hear,
   removeSpeechEngine,
   speechLanguage,
-} from "./support/speech";
+} from "../support/speech";
 
 async function openClientNote(page: Page, subdomain: string, client: string, label: string) {
   await page.goto(agencyUrl(subdomain, "/clients"));

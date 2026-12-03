@@ -1,5 +1,5 @@
-import { expect, test } from "./support/fixtures";
-import { agencyUrl } from "./support/environment";
+import { expect, test } from "../support/fixtures";
+import { agencyUrl } from "../support/environment";
 
 test("a client asks for an account from the Register tab and is told what happens next", async ({
   page,

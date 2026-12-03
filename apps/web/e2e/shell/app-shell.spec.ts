@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./support/fixtures";
-import { agencyUrl, DEMO_PASSWORD, sessionFile } from "./support/environment";
+import { expect, test, type Page } from "../support/fixtures";
+import { agencyUrl, DEMO_PASSWORD, sessionFile } from "../support/environment";
 
 /*
  * The app shell on both screen sizes and in both languages: Acme reads in

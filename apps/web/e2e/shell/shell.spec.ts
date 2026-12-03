@@ -1,5 +1,5 @@
-import { expect, test, type Page } from "./support/fixtures";
-import { agencyUrl, browseLikeAgencyVisitors, sessionFile } from "./support/environment";
+import { expect, test, type Page } from "../support/fixtures";
+import { agencyUrl, browseLikeAgencyVisitors, sessionFile } from "../support/environment";
 
 async function openMenuOnPhone(page: Page) {
   const menu = page.getByRole("button", { name: /open menu/i });

@@ -1,5 +1,5 @@
-import { expect, test } from "./support/fixtures";
-import { agencyUrl } from "./support/environment";
+import { expect, test } from "../support/fixtures";
+import { agencyUrl } from "../support/environment";
 import {
   journeysIn,
   LANGUAGES,
@@ -9,8 +9,8 @@ import {
   question,
   sendForm,
   putAdminsOnTeams,
-} from "./support/forms";
-import { expectNoViolations } from "./support/accessibility";
+} from "../support/forms";
+import { expectNoViolations } from "../support/accessibility";
 
 for (const language of LANGUAGES) {
   const { name, subdomain, m } = language;

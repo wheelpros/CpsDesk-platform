@@ -1,5 +1,5 @@
-import { expect, test } from "./support/fixtures";
-import { agencyUrl } from "./support/environment";
+import { expect, test } from "../support/fixtures";
+import { agencyUrl } from "../support/environment";
 
 const buttonColour = (page: import("@playwright/test").Page) =>
   page

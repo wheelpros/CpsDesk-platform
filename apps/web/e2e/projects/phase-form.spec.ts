@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "./support/fixtures";
-import { agencyUrl, sessionFile } from "./support/environment";
+import { expect, test, type Page } from "../support/fixtures";
+import { agencyUrl, sessionFile } from "../support/environment";
 
 /** A one-pixel PNG. */
 const PIXEL_PNG =
@@ -10,7 +10,7 @@ const PIXEL_PNG =
 type Strings = Record<string, Record<string, Record<string, string>>>;
 type StepCopy = Record<"details" | "team" | "publish", { title: string; audience: string }>;
 const strings = (lang: string): Strings =>
-  JSON.parse(readFileSync(new URL(`../src/locales/${lang}.json`, import.meta.url), "utf8"));
+  JSON.parse(readFileSync(new URL(`../../src/locales/${lang}.json`, import.meta.url), "utf8"));
 
 async function expectNoViolations(page: Page) {
   // axe would otherwise measure a toast's colours halfway through its fade-in.

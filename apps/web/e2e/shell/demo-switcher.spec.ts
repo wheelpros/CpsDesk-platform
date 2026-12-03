@@ -1,6 +1,6 @@
-import { expectNoViolations } from "./support/accessibility";
-import { agencyUrl, sessionFile } from "./support/environment";
-import { expect, test, type Page } from "./support/fixtures";
+import { expectNoViolations } from "../support/accessibility";
+import { agencyUrl, sessionFile } from "../support/environment";
+import { expect, test, type Page } from "../support/fixtures";
 
 /*
  * The seeded agencies aren't demo sites, so the agency reply and the demo

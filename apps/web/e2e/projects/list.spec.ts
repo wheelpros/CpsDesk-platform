@@ -1,8 +1,8 @@
-import ar from "../src/locales/ar.json" with { type: "json" };
-import en from "../src/locales/en.json" with { type: "json" };
-import { expectNoViolations } from "./support/accessibility";
-import { agencyUrl, DEMO_PASSWORD } from "./support/environment";
-import { expect, test } from "./support/fixtures";
+import ar from "../../src/locales/ar.json" with { type: "json" };
+import en from "../../src/locales/en.json" with { type: "json" };
+import { expectNoViolations } from "../support/accessibility";
+import { agencyUrl, DEMO_PASSWORD } from "../support/environment";
+import { expect, test } from "../support/fixtures";
 
 type Copy = typeof en.projects;
 

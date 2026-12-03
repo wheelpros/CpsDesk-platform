@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { agencyUrl } from "./support/environment";
+import { agencyUrl } from "../support/environment";
 
 test.describe("an Arabic browser on an English agency", () => {
   test.use({ locale: "ar-EG" });
