@@ -1,22 +1,24 @@
-import { useLocation } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { Button } from "@/shared/ui/button";
+import { DropdownMenu, DropdownMenuTrigger } from "@/shared/ui/dropdown-menu";
 import { useSidebar } from "@/shared/ui/sidebar";
-import { pageAt } from "./navigation";
+import { initialOf } from "./account-menu";
+import { AccountMenuContent } from "./account-menu-content";
 
-/** On phones the sidebar is a drawer: this bar opens it and names the page. */
+/**
+ * On phones the sidebar is a drawer: this bar opens it at the start, and
+ * carries the account at the end. The page's own heading names the page.
+ */
 export function PhoneTopBar() {
   const { t } = useTranslation();
   const user = useSignedInUser();
-  const { pathname } = useLocation();
   const { mode, isDrawerOpen, setDrawerOpen, drawerTriggerRef } = useSidebar();
   if (mode !== "drawer") return null;
 
-  const page = pageAt(user, pathname);
   return (
-    <header className="sticky top-0 z-30 flex h-14.5 items-center gap-2 border-b border-line bg-surface px-2.5">
+    <header className="sticky top-0 z-30 flex h-14.5 items-center justify-between gap-2 border-b border-line bg-surface px-2.5">
       <Button
         ref={drawerTriggerRef}
         variant="ghost"
@@ -29,7 +31,21 @@ export function PhoneTopBar() {
       >
         <Menu className="size-6!" aria-hidden />
       </Button>
-      <p className="min-w-0 flex-1 truncate text-base font-bold">{page && t(page.label)}</p>
+      {/* Not modal, like the sidebar's account menu: the page stays readable. */}
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger
+          aria-label={user.name}
+          className="grid size-10 place-items-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-focus/30"
+        >
+          <span
+            aria-hidden
+            className="grid size-9 place-items-center rounded-full bg-brand-soft text-[13px] font-extrabold text-ink"
+          >
+            {initialOf(user.name)}
+          </span>
+        </DropdownMenuTrigger>
+        <AccountMenuContent side="bottom" align="end" className="min-w-62" />
+      </DropdownMenu>
     </header>
   );
 }

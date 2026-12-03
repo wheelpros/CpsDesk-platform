@@ -19,8 +19,6 @@ test.describe("Beta Studio (Arabic)", () => {
   test("switching language flips the direction and is remembered", async ({ page }) => {
     await page.goto(agencyUrl("beta"));
     await expect(page.getByRole("heading", { name: "لوحة التحكم" })).toBeVisible();
-    const menu = page.getByRole("button", { name: "فتح القائمة" });
-    if (await menu.isVisible()) await menu.click();
     await page.getByRole("button", { name: "مدير بيتا" }).click();
     await page.getByRole("menuitemradio", { name: "EN" }).click();
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");

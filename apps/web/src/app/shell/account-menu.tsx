@@ -1,20 +1,12 @@
 import { useDirection } from "@radix-ui/react-direction";
-import { Link, useNavigate } from "@tanstack/react-router";
 import type { CurrentUser } from "@cpsdesk/contracts";
-import { EllipsisVertical, LogOut } from "lucide-react";
+import { EllipsisVertical } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useSignedInUser, useSignOut } from "@/features/auth/use-session";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/shared/ui/dropdown-menu";
+import { useSignedInUser } from "@/features/auth/use-session";
+import { DropdownMenu, DropdownMenuTrigger } from "@/shared/ui/dropdown-menu";
 import { cn } from "@/shared/lib/cn";
 import { useSidebar } from "@/shared/ui/sidebar";
-import { CLIENT_PROFILE } from "./navigation";
-import { MenuPreferences } from "@/shared/preferences/preferences";
+import { AccountMenuContent } from "./account-menu-content";
 
 /** The first letter of a name, as the original portal's avatar showed it. */
 export function initialOf(name: string): string {
@@ -28,16 +20,17 @@ function useSubtitle(user: CurrentUser): string {
   return user.role ? t(`roles.${user.role}`, { defaultValue: "" }) : "";
 }
 
-/** The account card at the foot of the sidebar, opening Profile (clients) and Sign out. */
+/**
+ * The account card at the foot of the sidebar, opening Profile (clients) and
+ * Sign out. On phones the top bar carries the account instead.
+ */
 export function AccountMenu() {
-  const { t } = useTranslation();
   const user = useSignedInUser();
   const subtitle = useSubtitle(user);
-  const { mode, setDrawerOpen } = useSidebar();
+  const { mode } = useSidebar();
   const direction = useDirection();
-  const signOut = useSignOut();
-  const navigate = useNavigate();
   const isRail = mode === "rail";
+  if (mode === "drawer") return null;
 
   return (
     // Not modal: a menu leaves the page readable, so nothing focusable sits under aria-hidden.
@@ -67,36 +60,11 @@ export function AccountMenu() {
           className="size-4 shrink-0 text-ink-faint group-data-[mode=rail]/sidebar:hidden"
         />
       </DropdownMenuTrigger>
-      <DropdownMenuContent
+      <AccountMenuContent
         side={isRail ? (direction === "rtl" ? "left" : "right") : "top"}
         align={isRail ? "end" : "start"}
         className={cn("min-w-62", !isRail && "w-(--radix-dropdown-menu-trigger-width)")}
-      >
-        <MenuPreferences />
-        <DropdownMenuSeparator />
-        {user.kind === "client" && (
-          <>
-            <DropdownMenuItem asChild>
-              <Link to={CLIENT_PROFILE.to} onClick={() => setDrawerOpen(false)}>
-                <CLIENT_PROFILE.icon aria-hidden />
-                {t(CLIENT_PROFILE.label)}
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-          </>
-        )}
-        <DropdownMenuItem
-          variant="danger"
-          onSelect={() =>
-            signOut.mutate(undefined, {
-              onSettled: () => void navigate({ to: "/sign-in", replace: true }),
-            })
-          }
-        >
-          <LogOut className="rtl:-scale-x-100" aria-hidden />
-          {t("auth.signOut")}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
+      />
     </DropdownMenu>
   );
 }
