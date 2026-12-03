@@ -1822,7 +1822,6 @@
       "timeRequired": "Pick the time the post goes out.",
       "tooManyPeople": "This post has as many people as it can take.",
       "statusOf": "Progress of {{name}}",
-      "dateHint": "Leave the date empty to publish it as soon as you press Publish.",
       "saveDraft": "Save draft",
       "publish": "Publish post",
       "schedule": "Schedule post"
