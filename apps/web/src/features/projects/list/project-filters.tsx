@@ -51,7 +51,7 @@ export function ProjectFilters(props: ProjectFiltersProps) {
         <div className="flex min-w-0 flex-1 gap-2 tablet:w-60 tablet:flex-none">
           <Combobox
             label={t("projects.filterClient")}
-            placeholder={chosen?.name ?? t("projects.allClients")}
+            placeholder={chosen?.name ?? t("projects.filterClient")}
             searchPlaceholder={t("projects.searchClients")}
             emptyText={t("projects.noClients")}
             options={clients.map((c) => ({ value: c.id, label: c.name }))}

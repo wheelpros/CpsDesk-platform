@@ -417,8 +417,7 @@
       "title": "Projects"
     },
     "search": "Search projects or clients",
-    "filterClient": "Filter by client",
-    "allClients": "All clients",
+    "filterClient": "Client",
     "searchClients": "Search clients…",
     "noClients": "No clients found.",
     "clearClient": "Show every client",
@@ -699,7 +698,7 @@
       "nothing": "Nothing scheduled for this day.",
       "allDay": "All day"
     },
-    "filterStatus": "Filter by status",
+    "filterStatus": "Status",
     "allStatuses": "All statuses"
   },
   "dashboard": {

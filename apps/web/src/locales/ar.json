@@ -433,8 +433,7 @@
       "title": "المشاريع"
     },
     "search": "ابحث في المشاريع أو العملاء",
-    "filterClient": "التصفية حسب العميل",
-    "allClients": "كل العملاء",
+    "filterClient": "العميل",
     "searchClients": "ابحث عن عميل…",
     "noClients": "لا يوجد عملاء.",
     "clearClient": "عرض كل العملاء",
@@ -727,7 +726,7 @@
       "nothing": "لا يوجد شيء مجدول في هذا اليوم.",
       "allDay": "طوال اليوم"
     },
-    "filterStatus": "التصفية حسب الحالة",
+    "filterStatus": "الحالة",
     "allStatuses": "كل الحالات"
   },
   "dashboard": {
