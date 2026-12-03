@@ -1186,8 +1186,8 @@
     "filters": {
       "label": "عوامل التصفية",
       "labelActive_zero": "عوامل التصفية",
-      "labelActive_one": "عوامل التصفية، واحد مفعّل",
-      "labelActive_two": "عوامل التصفية، اثنان مفعّلان",
+      "labelActive_one": "عوامل التصفية، {{count}} مفعّل",
+      "labelActive_two": "عوامل التصفية، {{count}} مفعّلان",
       "labelActive_few": "عوامل التصفية، {{count}} مفعّلة",
       "labelActive_many": "عوامل التصفية، {{count}} مفعّلًا",
       "labelActive_other": "عوامل التصفية، {{count}} مفعّل",
