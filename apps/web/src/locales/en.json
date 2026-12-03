@@ -1806,27 +1806,14 @@
       "teamFiles": "Team files",
       "teamFilesHint": "Working files only your team can open.",
       "when": "When it goes out",
-      "publishNow": "Publish now",
-      "publishNowHint": "The client sees it as soon as it's saved.",
       "date": "Publish date",
       "time": "Time",
       "publisherSchedules": "An account manager schedules and publishes posts. Save it as a draft and they'll take it from here.",
-      "stageHint": {
-        "awaiting": "Waiting for the client's answer.",
-        "scheduled": "The client sees it from the publish date.",
-        "live": "The client sees it once it's saved."
-      },
       "askApproval": "Ask the client to approve it",
       "askApprovalHint": "They're asked once it's saved. Approving doesn't publish it.",
       "alreadyWaiting": "This post is already waiting for the client's answer.",
       "back": "Back",
       "next": "Next",
-      "save": {
-        "draft": "Save draft",
-        "awaiting": "Save",
-        "scheduled": "Schedule post",
-        "live": "Publish post"
-      },
       "saveChanges": "Save changes",
       "saved": "{{name}} was saved.",
       "savedAndAsked": "{{name}} was saved and sent to the client for approval.",
@@ -1837,7 +1824,11 @@
       "clientRequired": "Choose the client this post is for.",
       "timeRequired": "Pick the time the post goes out.",
       "tooManyPeople": "This post has as many people as it can take.",
-      "statusOf": "Progress of {{name}}"
+      "statusOf": "Progress of {{name}}",
+      "dateHint": "Leave the date empty to publish it as soon as you press Publish.",
+      "saveDraft": "Save draft",
+      "publish": "Publish post",
+      "schedule": "Schedule post"
     },
     "profile": {
       "title": "Content visible",

@@ -111,6 +111,8 @@ export const staffPostSchema = z.object({
   priority: contentPrioritySchema,
   dueDate: z.iso.date().nullable(),
   notes: z.string().nullable(),
+  /** Published or scheduled, rather than a draft, whatever its approval. */
+  published: z.boolean(),
   author: z.string().nullable(),
   teamFiles: z.array(storedFileSchema),
   teammates: z.array(contentTeammateSchema),

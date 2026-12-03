@@ -13,8 +13,8 @@ import {
   emptyPost,
   postFormFor,
   postValuesOf,
-  stageAfterSave,
   type PostFormValues,
+  type SaveIntent,
 } from "./model/post-form-schema";
 import { fieldsOf, stepsPassed, stepsWithErrors, type PostStep } from "./model/post-steps";
 import { FormAlert } from "./parts/form-alert";
@@ -54,9 +54,8 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
   const clientId = form.watch("clientId");
   const team = useQuery(contentTeamOptionsQuery(clientId || null));
   const canPublish = options.can.publish;
-  const stage = stageAfterSave(form.watch(), canPublish);
   const failed = stepsWithErrors(form.formState.errors);
-  const save = useSavePost({ post, canPublish, files });
+  const save = useSavePost({ post, files });
   const disabled = save.isPending;
   const setFilesOf = (kind: ContentFileKind) => (changes: FileChanges) =>
     setFiles((current) => ({ ...current, [kind]: changes }));
@@ -81,16 +80,19 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
     onStep(target);
   };
 
-  const submit = form.handleSubmit(
-    (values) => save.mutate(values),
-    (errors) => {
-      const [first] = stepsWithErrors(errors);
-      if (first) onStep(first);
-    },
-  );
+  const saveAs = (intent: SaveIntent) =>
+    form.handleSubmit(
+      (values) => save.mutate({ values, intent }),
+      (errors) => {
+        const [first] = stepsWithErrors(errors);
+        if (first) onStep(first);
+      },
+    );
+  /** Enter in a field keeps the post as it stands: it never publishes a draft. */
+  const keeps: SaveIntent = post?.published ? "publish" : "draft";
 
   return (
-    <form noValidate onSubmit={submit} className="grid gap-5 pb-24 tablet:pb-0">
+    <form noValidate onSubmit={saveAs(keeps)} className="grid gap-5 pb-24 tablet:pb-0">
       <StepBar current={step} failed={failed} onStep={(target) => void goTo(target)} />
       {failed.length > 0 && (
         <FormAlert>
@@ -127,7 +129,7 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
         />
       </div>
       <div hidden={step !== "publish"}>
-        <PublishStep form={form} canPublish={canPublish} stage={stage} post={post} />
+        <PublishStep form={form} canPublish={canPublish} post={post} />
       </div>
 
       {save.isError && (
@@ -142,7 +144,10 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
         step={step}
         onStep={(target) => void goTo(target)}
         postId={post?.id}
-        saveLabel={t(post ? "content.form.saveChanges" : `content.form.save.${stage}`)}
+        canPublish={canPublish}
+        published={post?.published ?? false}
+        scheduled={Boolean(form.watch("date"))}
+        onSave={(intent) => void saveAs(intent)()}
         disabled={disabled}
       />
     </form>

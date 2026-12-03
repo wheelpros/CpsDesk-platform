@@ -11,21 +11,25 @@ const values = (overrides: Partial<ReturnType<typeof emptyPost>> = {}) => ({
 
 describe("postBodyOf", () => {
   it("sends empty fields as none and a blank client as a public post", () => {
-    const body = postBodyOf(values({ clientId: "", link: "  ", notes: " " }), true);
+    const body = postBodyOf(values({ clientId: "", link: "  ", notes: " " }), "draft");
     expect(body).toMatchObject({ clientId: null, link: null, notes: null, platform: null });
   });
 
-  it("drops the date when publishing now, and the time without a date", () => {
-    expect(postBodyOf(values({ publishNow: true, date: "2027-01-05" }), true)).toMatchObject({
+  it("publishes now without a date, and schedules with one", () => {
+    expect(postBodyOf(values({ time: "10:00" }), "publish")).toMatchObject({
       publishNow: true,
       date: null,
       time: null,
     });
-    expect(postBodyOf(values({ time: "10:00" }), true).time).toBeNull();
+    expect(postBodyOf(values({ date: "2027-01-05", time: "09:30" }), "publish")).toMatchObject({
+      publishNow: false,
+      date: "2027-01-05",
+      time: "09:30",
+    });
   });
 
-  it("never schedules or publishes for someone who can't publish", () => {
-    const body = postBodyOf(values({ publishNow: true, date: "2027-01-05", time: "09:30" }), false);
+  it("keeps a draft without a date, whatever was picked", () => {
+    const body = postBodyOf(values({ date: "2027-01-05", time: "09:30" }), "draft");
     expect(body).toMatchObject({ publishNow: false, date: null, time: null });
   });
 });
@@ -45,10 +49,9 @@ describe("postFormFor", () => {
     expect(messages(true, { clientId: "" })).toEqual({});
   });
 
-  it("needs the time of a scheduled post, but not when publishing now", () => {
+  it("needs the time of a scheduled post", () => {
     expect(messages(true, { date: "2027-01-05" })).toEqual({ time: "content.form.timeRequired" });
     expect(messages(true, { date: "2027-01-05", time: "09:30" })).toEqual({});
-    expect(messages(true, { date: "2027-01-05", publishNow: true })).toEqual({});
   });
 
   it("counts the caption by its text, not its markup", () => {
@@ -61,11 +64,10 @@ describe("postFormFor", () => {
 });
 
 describe("stageAfterSave", () => {
-  it("follows the publish choice for publishers and stays a draft for others", () => {
-    expect(stageAfterSave(values({ publishNow: true }), true)).toBe("live");
-    expect(stageAfterSave(values({ date: "2027-01-05" }), true)).toBe("scheduled");
-    expect(stageAfterSave(values(), true)).toBe("draft");
-    expect(stageAfterSave(values({ publishNow: true }), false)).toBe("draft");
+  it("follows the button pressed and the date", () => {
+    expect(stageAfterSave(values(), "publish")).toBe("live");
+    expect(stageAfterSave(values({ date: "2027-01-05" }), "publish")).toBe("scheduled");
+    expect(stageAfterSave(values({ date: "2027-01-05" }), "draft")).toBe("draft");
   });
 });
 

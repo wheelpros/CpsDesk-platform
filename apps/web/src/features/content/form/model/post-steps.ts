@@ -8,7 +8,7 @@ export type PostStep = (typeof POST_STEPS)[number];
 const FIELDS_OF: Record<PostStep, readonly (keyof PostFormValues)[]> = {
   post: ["clientId", "title", "type", "platform", "shape", "caption", "link"],
   team: ["teammates", "priority", "dueDate", "notes"],
-  publish: ["publishNow", "date", "time", "askApproval", "approvalNote"],
+  publish: ["date", "time", "askApproval", "approvalNote"],
 };
 
 export const fieldsOf = (step: PostStep) => FIELDS_OF[step];

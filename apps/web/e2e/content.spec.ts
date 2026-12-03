@@ -50,7 +50,7 @@ for (const { name, subdomain, client, m } of LANGUAGES) {
       await expect(page.getByRole("heading", { level: 2, name: m.steps.team.title })).toBeHidden();
 
       // Saving does the same, and names the step to fix.
-      await page.getByRole("button", { name: m.form.save.draft, exact: true }).click();
+      await page.getByRole("button", { name: m.form.saveDraft, exact: true }).click();
       await expect(
         page.getByRole("alert").filter({ hasText: m.form.fixSteps.split("{{")[0]!.trim() }),
       ).toBeVisible();
@@ -80,7 +80,7 @@ for (const { name, subdomain, client, m } of LANGUAGES) {
       await page.getByRole("button", { name: m.form.next }).click();
       await page.getByRole("switch", { name: m.form.askApproval }).click();
       await expectNoViolations(page);
-      await page.getByRole("button", { name: m.form.save.draft, exact: true }).click();
+      await page.getByRole("button", { name: m.form.saveDraft, exact: true }).click();
 
       await expect(page).toHaveURL(/open=/);
       await expect(post.getByRole("heading", { name: title })).toBeVisible();

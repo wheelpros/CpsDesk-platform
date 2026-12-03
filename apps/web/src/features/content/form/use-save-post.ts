@@ -8,17 +8,16 @@ import { formatList } from "@/shared/lib/lists";
 import type { FileChanges } from "@/shared/ui/files/files-field";
 import { toast } from "@/shared/ui/sonner";
 import { CONTENT } from "../content-queries";
-import type { PostFormValues } from "./model/post-form-schema";
+import type { PostFormValues, SaveIntent } from "./model/post-form-schema";
 import { savePost, type PostSaved } from "./model/save-post";
 
 interface SavePostOptions {
   post?: StaffPost;
-  canPublish: boolean;
   files: Record<ContentFileKind, FileChanges>;
 }
 
 /** Saves the post, says how it went, then opens it in the list. */
-export function useSavePost({ post, canPublish, files }: SavePostOptions) {
+export function useSavePost({ post, files }: SavePostOptions) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -40,9 +39,9 @@ export function useSavePost({ post, canPublish, files }: SavePostOptions) {
   }
 
   return useMutation({
-    mutationFn: (values: PostFormValues) =>
-      savePost({ post, idempotencyKey, values, canPublish, files }),
-    onSuccess: async (saved, values) => {
+    mutationFn: ({ values, intent }: { values: PostFormValues; intent: SaveIntent }) =>
+      savePost({ post, idempotencyKey, values, intent, files }),
+    onSuccess: async (saved, { values }) => {
       announce(saved, values.title);
       await queryClient.invalidateQueries({ queryKey: CONTENT });
       await navigate({ to: "/content", search: { open: saved.id } });
