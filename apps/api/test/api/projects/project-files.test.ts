@@ -244,6 +244,25 @@ describe("downloads", () => {
     expect((await download(client, scheduled.url)).statusCode).toBe(404);
   });
 
+  it("give clients a live phase's pictures for them, shown inline", async () => {
+    const live = await newPhase(manager);
+    const res = await upload(manager, "POST", phaseFiles(live, "client_images"), {
+      name: "mock.png",
+      type: "image/png",
+      content: await png(),
+    });
+    const [picture] = res.json().clientImages;
+    expect(picture).toMatchObject({ name: "mock.webp", contentType: "image/webp" });
+    const got = await download(client, picture.url);
+    expect(got.statusCode).toBe(200);
+    expect(got.headers["content-disposition"]).toMatch(/^inline;/);
+    const seen = (await f.call(client, "GET", `/api/projects/${projectId}/phases/${live}`)).json();
+    expect(seen.clientImages.map((file: { id: string }) => file.id)).toEqual([picture.id]);
+    expect(
+      (await upload(manager, "POST", phaseFiles(live, "client_images"), pdf())).statusCode,
+    ).toBe(415);
+  });
+
   it("answer the same 404 for a missing, malformed or other client's file", async () => {
     const blue = await newProject(f.blueDune);
     const phaseId = await newPhase(director, {}, blue);

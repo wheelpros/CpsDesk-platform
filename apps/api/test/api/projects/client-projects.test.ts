@@ -112,6 +112,7 @@ describe("a client's view of phases", () => {
     expect(Object.keys(phase).sort()).toEqual(
       [
         "clientFiles",
+        "clientImages",
         "cover",
         "date",
         "description",

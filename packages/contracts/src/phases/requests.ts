@@ -89,5 +89,7 @@ export const scheduleQuerySchema = z.object({
 export type ScheduleQuery = z.infer<typeof scheduleQuerySchema>;
 
 /** ?kind= on a phase's uploads: which of its file lists the file joins. */
-export const phaseFileQuerySchema = z.object({ kind: z.enum(["team", "client", "gallery"]) });
+export const phaseFileQuerySchema = z.object({
+  kind: z.enum(["team", "client", "gallery", "client_images"]),
+});
 export type PhaseFileKind = z.infer<typeof phaseFileQuerySchema>["kind"];

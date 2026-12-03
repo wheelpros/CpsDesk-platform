@@ -20,6 +20,7 @@ export const FILE_PURPOSES = [
   "phase_team",
   "phase_client",
   "phase_gallery",
+  "phase_client_image",
 ] as const;
 export type FilePurpose = (typeof FILE_PURPOSES)[number];
 
@@ -63,7 +64,7 @@ export const storedFiles = pgTable(
       .where(sql`${t.purpose} = 'phase_cover'`),
     check(
       "stored_files_purpose_check",
-      sql`(${t.purpose} = 'project_image' and ${t.phaseId} is null) or (${t.purpose} in ('phase_cover', 'phase_team', 'phase_client', 'phase_gallery') and ${t.phaseId} is not null)`,
+      sql`(${t.purpose} = 'project_image' and ${t.phaseId} is null) or (${t.purpose} in ('phase_cover', 'phase_team', 'phase_client', 'phase_gallery', 'phase_client_image') and ${t.phaseId} is not null)`,
     ),
     check("stored_files_name_length", sql`char_length(${t.name}) between 1 and 255`),
     check("stored_files_size_check", sql`${t.sizeBytes} between 1 and 8388608`),

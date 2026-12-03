@@ -1,0 +1,2 @@
+ALTER TABLE "stored_files" DROP CONSTRAINT "stored_files_purpose_check";--> statement-breakpoint
+ALTER TABLE "stored_files" ADD CONSTRAINT "stored_files_purpose_check" CHECK (("stored_files"."purpose" = 'project_image' and "stored_files"."phase_id" is null) or ("stored_files"."purpose" in ('phase_cover', 'phase_team', 'phase_client', 'phase_gallery', 'phase_client_image') and "stored_files"."phase_id" is not null));
