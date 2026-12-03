@@ -1,5 +1,6 @@
 import { TZDate } from "@date-fns/tz";
 import type { WeeklyHours } from "@cpsdesk/db";
+import { timeHasPassed } from "./meeting-errors";
 
 const DAY_MS = 86_400_000;
 const MINUTE_MS = 60_000;
@@ -15,6 +16,13 @@ export function rangeOf({ from, to }: { from: string; to: string }) {
     from: new Date(Date.parse(`${from}T00:00:00Z`) - DAY_MS),
     to: new Date(Date.parse(`${to}T00:00:00Z`) + 2 * DAY_MS),
   };
+}
+
+/** A time a person picked, refused once it has passed. */
+export function futureInstant(value: string): Date {
+  const at = new Date(value);
+  if (at <= new Date()) throw timeHasPassed();
+  return at;
 }
 
 export interface OpenHours {

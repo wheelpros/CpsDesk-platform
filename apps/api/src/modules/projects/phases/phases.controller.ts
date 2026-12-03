@@ -35,15 +35,11 @@ import { CurrentSession } from "../../../core/auth/auth.guard";
 import type { ActiveSession } from "../../../core/auth/session.service";
 import { ZodPipe } from "../../../core/http/zod.pipe";
 import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
-import { MyPhaseService } from "./my-phase.service";
 import { PhasesService } from "./phases.service";
 
 @Controller("projects/:projectId/phases")
 export class PhasesController {
-  constructor(
-    private readonly phases: PhasesService,
-    private readonly myPhase: MyPhaseService,
-  ) {}
+  constructor(private readonly phases: PhasesService) {}
 
   @Get()
   page(
@@ -121,7 +117,7 @@ export class PhasesController {
     @Body(new ZodPipe(myPhaseStatusSchema)) input: MyPhaseStatus,
     @CurrentActor() actor: Actor,
   ): Promise<Phase> {
-    return this.myPhase.setStatus(agency.id, session.user, projectId, phaseId, input, actor);
+    return this.phases.setOwn(agency.id, session.user, projectId, phaseId, input, actor);
   }
 
   /** The signed-in person's own note on what they do on the phase. */
@@ -134,6 +130,6 @@ export class PhasesController {
     @Body(new ZodPipe(myPhaseNoteSchema)) input: MyPhaseNote,
     @CurrentActor() actor: Actor,
   ): Promise<Phase> {
-    return this.myPhase.setNote(agency.id, session.user, projectId, phaseId, input, actor);
+    return this.phases.setOwn(agency.id, session.user, projectId, phaseId, input, actor);
   }
 }

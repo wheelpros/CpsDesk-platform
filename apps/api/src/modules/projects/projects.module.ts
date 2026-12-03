@@ -4,7 +4,6 @@ import { ProjectFilesRepository } from "./files/project-files.repository";
 import { ProjectFilesService } from "./files/project-files.service";
 import { PhasesController } from "./phases/phases.controller";
 import { PhasesRepository } from "./phases/phases.repository";
-import { MyPhaseService } from "./phases/my-phase.service";
 import { PhasesService } from "./phases/phases.service";
 import { ClientScheduleController } from "./schedule/client-schedule.controller";
 import { ClientScheduleRepository } from "./schedule/client-schedule.repository";
@@ -35,7 +34,6 @@ import { OwnAssignmentRepository } from "./phases/own-assignment.repository";
     PhasesService,
     PhasesRepository,
     PhaseWritesRepository,
-    MyPhaseService,
     OwnAssignmentRepository,
     ProjectFilesService,
     ProjectFilesRepository,

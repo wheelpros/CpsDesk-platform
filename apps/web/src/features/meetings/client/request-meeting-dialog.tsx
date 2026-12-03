@@ -23,12 +23,8 @@ import { meetingError } from "../meeting-errors";
 import { browserZone } from "@/shared/lib/time-zones";
 import { clientMeetingsApi } from "../meetings-api";
 import { MEETINGS, openTimesQuery } from "../meetings-queries";
-import {
-  blankRequest,
-  requestFromMeeting,
-  useFirstOpenDay,
-  type RequestDraft,
-} from "./request-meeting-draft";
+import { blankRequest, requestFromMeeting, type RequestDraft } from "./request-meeting-draft";
+import { useFirstOpenDay } from "./use-first-open-day";
 import { SlotPicker } from "../pickers/slot-picker";
 
 interface RequestMeetingDialogProps {

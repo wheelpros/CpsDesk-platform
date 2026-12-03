@@ -12,7 +12,7 @@ import type {
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../core/auth/sessions.repository";
 import { ClientsService } from "../clients/clients.service";
-import { applyChange, futureInstant } from "./meeting-changes";
+import { applyChange } from "./meeting-changes";
 import { cantDoThat, clashError } from "./meeting-errors";
 import { listOf, upcomingOf, visibleMeeting } from "./meeting-queries";
 import { canAnswer, canCancel, canEdit } from "./meeting-rules";
@@ -20,7 +20,7 @@ import { countsOf, toMeeting } from "./meeting-view";
 import { MeetingViewerService } from "./meeting-viewer";
 import { MeetingsRepository } from "./meetings.repository";
 import { MeetingNotifier } from "./notify/meeting-notifier";
-import { rangeOf } from "./time";
+import { futureInstant, rangeOf } from "./time";
 
 /** The staff side of meetings: the Appointments page and its dialogs. */
 @Injectable()

@@ -1,8 +1,8 @@
 import { ConflictException } from "@nestjs/common";
-import { clashError, STALE_MEETING, timeHasPassed } from "./meeting-errors";
+import { clashError, STALE_MEETING } from "./meeting-errors";
 import type { MeetingsRepository, MeetingWrite } from "./meetings.repository";
 
-/* Write steps shared by the staff, client and public booking sides. */
+/* A change shared by the staff and client sides, refused on a clash or a stale version. */
 
 export async function applyChange(
   meetings: MeetingsRepository,
@@ -14,10 +14,4 @@ export async function applyChange(
   const outcome = await meetings.change(agencyId, id, version, write);
   if (outcome.kind === "clash") throw clashError(outcome.clashes);
   if (outcome.kind === "stale") throw new ConflictException(STALE_MEETING);
-}
-
-export function futureInstant(value: string): Date {
-  const at = new Date(value);
-  if (at <= new Date()) throw timeHasPassed();
-  return at;
 }

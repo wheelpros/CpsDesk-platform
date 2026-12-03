@@ -22,11 +22,10 @@ import { PermissionService } from "../../core/permissions/permission.service";
 import { StorageService } from "../../core/storage/storage.service";
 import { ProjectPeopleRepository } from "./project-people.repository";
 import { canDeleteProject, canEditProject } from "./project-rules";
-import { projectValuesOf, uniqueIds } from "./project-values";
 import { presentProject, toMember } from "./project-view";
 import { ProjectViewerService, type ProjectViewer, type StaffViewer } from "./project-viewer";
 import { ProjectsRepository, type ProjectRecord, type ProjectRow } from "./projects.repository";
-import { ProjectWritesRepository } from "./project-writes.repository";
+import { ProjectWritesRepository, type ProjectValues } from "./project-writes.repository";
 
 export const STALE_PROJECT = "Someone else changed this project. Reload to see their changes.";
 
@@ -92,11 +91,11 @@ export class ProjectsService {
     if (!viewer.holds.has("projects.create")) {
       throw new ForbiddenException("You don't have permission to do that");
     }
-    const memberIds = uniqueIds(input.memberIds);
+    const memberIds = unique(input.memberIds);
     await this.checkChoices(agencyId, viewer, input, memberIds, null);
     const id = await this.writes.create(
       agencyId,
-      projectValuesOf(input),
+      valuesOf(input),
       memberIds,
       input.idempotencyKey,
       actor,
@@ -126,13 +125,13 @@ export class ProjectsService {
     if (!canEditProject(viewer, record.project)) {
       throw new ForbiddenException("You can't edit this project");
     }
-    const memberIds = uniqueIds(input.memberIds);
+    const memberIds = unique(input.memberIds);
     await this.checkChoices(agencyId, viewer, input, memberIds, record);
     const outcome = await this.writes.update(
       agencyId,
       id,
       input.version,
-      projectValuesOf(input),
+      valuesOf(input),
       memberIds,
       actor,
     );
@@ -207,4 +206,19 @@ export class ProjectsService {
       throw new BadRequestException("memberIds: only active staff can be members");
     }
   }
+}
+
+const unique = (ids: readonly string[]) => [...new Set(ids)];
+
+function valuesOf(input: CreateProject | UpdateProject): ProjectValues {
+  return {
+    clientAccountId: input.clientId,
+    title: input.title,
+    description: input.description,
+    startDate: input.startDate,
+    endDate: input.endDate,
+    status: input.status,
+    progress: input.progress,
+    managerUserId: input.managerId,
+  };
 }

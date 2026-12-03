@@ -12,7 +12,7 @@ import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
 import { todayIn } from "../../../core/time/today-in";
 import { OpenTimesService } from "../availability/open-times.service";
 import { notAnOpenTime } from "../meeting-errors";
-import { futureInstant } from "../meeting-changes";
+import { futureInstant } from "../time";
 import { MeetingNotifier } from "../notify/meeting-notifier";
 import { BookingRequestsRepository } from "./booking-requests.repository";
 
