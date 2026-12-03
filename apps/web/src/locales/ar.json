@@ -541,7 +541,8 @@
       "addTeamFiles": "أضف ملفات للفريق",
       "addClientFiles": "أضف ملفات للعميل",
       "addGalleryImages": "أضف صورًا إلى المعرض",
-      "fileRemoved": "أُزيل {{name}}. يُحذف عند الحفظ."
+      "fileRemoved": "أُزيل {{name}}. يُحذف عند الحفظ.",
+      "addClientImages": "أضف صورًا للعميل"
     },
     "details": {
       "title": "تفاصيل المشروع",
@@ -668,7 +669,6 @@
       "workNotePlaceholder": "ما تقوم به في هذه المرحلة",
       "noteSaved": "تم حفظ ملاحظتك.",
       "filesAndGalleries": "الملفات والمعارض",
-      "filesTab": "الملفات",
       "notesWho": "لا يغيّرها إلا المدير ومنشئ المرحلة ومن يملك صلاحية إضافة المراحل أو تعديلها.",
       "noNotes": "لا توجد ملاحظات بعد.",
       "steps": {
@@ -695,7 +695,9 @@
       "back": "السابق",
       "saveChanges": "حفظ التغييرات",
       "statusOf": "حالة {{name}}",
-      "tooManyPeople": "وصلت هذه المرحلة إلى أقصى عدد من الأشخاص."
+      "tooManyPeople": "وصلت هذه المرحلة إلى أقصى عدد من الأشخاص.",
+      "images": "الصور",
+      "teamFiles": "ملفات الفريق"
     },
     "lightbox": {
       "open": "تكبير {{name}}"

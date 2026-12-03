@@ -50,6 +50,7 @@ export function PhaseForm({ project, people, phase, step, onStep }: PhaseFormPro
     team: noFileChanges(),
     client: noFileChanges(),
     gallery: noFileChanges(),
+    client_images: noFileChanges(),
   });
   const [deleting, setDeleting] = useState(false);
   const form = useForm<PhaseFormValues>({
@@ -119,8 +120,8 @@ export function PhaseForm({ project, people, phase, step, onStep }: PhaseFormPro
           phase={phase}
           cover={cover}
           onCover={setCover}
-          files={files.client}
-          onFiles={setFilesOf("client")}
+          files={files}
+          onFiles={setFilesOf}
           disabled={save.isPending}
         />
       </div>

@@ -2,8 +2,8 @@ import type { PhaseFileKind, PhaseTeamOptions, StaffPhase } from "@cpsdesk/contr
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import type { FileChanges } from "@/shared/ui/files/files-field";
-import { FilesCard } from "./files-card";
 import { FormCard } from "../../parts/form-card";
+import { MediaFields } from "../../parts/media-fields";
 import { NotesField } from "./notes/notes-field";
 import { PeopleField } from "./people/people-field";
 import type { PhaseFormValues } from "../../model/phase-form-schema";
@@ -44,7 +44,25 @@ export function TeamStep({ form, people, phase, files, onFiles, disabled }: Team
         <WorkFields form={form} />
         <NotesField form={form} editable={!phase || phase.can.editNotes} />
       </FormCard>
-      <FilesCard phase={phase} files={files} onFiles={onFiles} disabled={disabled} />
+      <FormCard>
+        <MediaFields
+          images={{
+            title: t("projects.phaseForm.images"),
+            uploadLabel: t("projects.files.addGalleryImages"),
+            existing: phase?.gallery ?? [],
+            changes: files.gallery,
+            onChange: onFiles("gallery"),
+          }}
+          files={{
+            title: t("projects.phaseForm.teamFiles"),
+            uploadLabel: t("projects.files.addTeamFiles"),
+            existing: phase?.teamFiles ?? [],
+            changes: files.team,
+            onChange: onFiles("team"),
+          }}
+          disabled={disabled}
+        />
+      </FormCard>
     </div>
   );
 }

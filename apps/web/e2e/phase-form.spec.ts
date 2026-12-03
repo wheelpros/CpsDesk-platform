@@ -132,11 +132,23 @@ for (const { lang, subdomain } of [
         ).toBeVisible();
         await expect(removePdf).toHaveCount(0);
 
+        // Pictures for the client sit beside the client's files.
+        await page.getByLabel(files.addClientImages!).setInputFiles({
+          name: "mockup.png",
+          mimeType: "image/png",
+          buffer: Buffer.from(PIXEL_PNG, "base64"),
+        });
+        const removeMockup = page.getByRole("button", {
+          name: files.removeNamed!.replace("{{name}}", "mockup.png"),
+        });
+        await expect(removeMockup).toBeVisible();
+        await removeMockup.click();
+        await expect(removeMockup).toHaveCount(0);
+
         await page.getByLabel(form.title!, { exact: true }).fill(`Wireframes ${tag}`);
         await page.getByRole("button", { name: form.next, exact: true }).click();
         await expect(stepHeading("team")).toBeVisible();
 
-        await page.getByRole("tab", { name: new RegExp(form.gallery!) }).click();
         await page.getByLabel(files.addGalleryImages!).setInputFiles({
           name: "moodboard.png",
           mimeType: "image/png",

@@ -5,11 +5,11 @@ import { useTranslation } from "react-i18next";
 import { useFormatDate } from "@/shared/lib/dates";
 import { Card } from "@/shared/ui/card";
 import { FileList } from "@/shared/ui/file-list";
-import { Lightbox, PictureButton } from "@/shared/ui/lightbox";
+import { Lightbox, PictureButton, PictureGrid } from "@/shared/ui/lightbox";
 import { DoneBadge } from "../project-labels";
 
 /**
- * A live phase as the client sees it: picture, words, their files, the date
+ * A live phase as the client sees it: picture, words, their pictures and files, the date
  * and the link. Never the team, notes, team files or gallery.
  */
 export function ClientPhaseDetail({ phase }: { phase: ClientPhase }) {
@@ -65,6 +65,9 @@ export function ClientPhaseDetail({ phase }: { phase: ClientPhase }) {
             </dd>
           </div>
         </dl>
+        {phase.clientImages.length > 0 && (
+          <PictureGrid pictures={phase.clientImages} label={t("projects.phaseForm.images")} />
+        )}
         <section aria-labelledby={`phase-${phase.id}-files`} className="grid gap-2">
           <h3 id={`phase-${phase.id}-files`} className="text-[13px] font-bold">
             {t("projects.clientView.files")}

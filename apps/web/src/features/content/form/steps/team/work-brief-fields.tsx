@@ -11,7 +11,7 @@ import { FilesField, type FileChanges } from "@/shared/ui/files/files-field";
 import { FormField } from "@/shared/ui/form-field";
 import { Textarea } from "@/shared/ui/textarea";
 import type { PostFormValues } from "../../model/post-form-schema";
-import { FilesBlock } from "../../parts/files-block";
+import { FilesBlock } from "@/shared/ui/files/files-block";
 import { Segmented } from "@/shared/ui/segmented";
 
 interface WorkBriefFieldsProps {

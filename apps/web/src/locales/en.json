@@ -525,7 +525,8 @@
       "addTeamFiles": "Add team files",
       "addClientFiles": "Add files for the client",
       "addGalleryImages": "Add images to the gallery",
-      "fileRemoved": "{{name}} was taken off. It goes when you save."
+      "fileRemoved": "{{name}} was taken off. It goes when you save.",
+      "addClientImages": "Add images for the client"
     },
     "details": {
       "title": "Project details",
@@ -640,7 +641,6 @@
       "workNotePlaceholder": "What you do on this phase",
       "noteSaved": "Your note was saved.",
       "filesAndGalleries": "Files and galleries",
-      "filesTab": "Files",
       "notesWho": "Only the Director, the phase's creator and staff who can add or edit phases can change them.",
       "noNotes": "No notes yet.",
       "steps": {
@@ -667,7 +667,9 @@
       "back": "Back",
       "saveChanges": "Save changes",
       "statusOf": "Status of {{name}}",
-      "tooManyPeople": "This phase has as many people as it can take."
+      "tooManyPeople": "This phase has as many people as it can take.",
+      "images": "Images",
+      "teamFiles": "Team files"
     },
     "lightbox": {
       "open": "Open {{name}} larger"

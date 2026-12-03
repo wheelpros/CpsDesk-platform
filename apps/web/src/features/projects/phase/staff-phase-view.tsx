@@ -28,7 +28,11 @@ export function StaffPhaseView({ phase }: { phase: StaffPhase }) {
   const isPhone = useIsPhone();
   const [deleting, setDeleting] = useState(false);
   const [coverOpen, setCoverOpen] = useState(false);
-  const attached = phase.clientFiles.length + phase.teamFiles.length + phase.gallery.length;
+  const attached =
+    phase.clientFiles.length +
+    phase.clientImages.length +
+    phase.teamFiles.length +
+    phase.gallery.length;
   const menu = <PhaseMenu phase={phase} onDelete={() => setDeleting(true)} withEdit={isPhone} />;
 
   return (
@@ -93,13 +97,23 @@ export function StaffPhaseView({ phase }: { phase: StaffPhase }) {
             </p>
           ) : (
             <>
-              {phase.clientFiles.length > 0 && (
+              {(phase.clientFiles.length > 0 || phase.clientImages.length > 0) && (
                 <Panel
                   id="phase-client-files"
                   title={t("projects.phaseForm.clientFiles")}
                   className="order-4"
                 >
-                  <FileList files={phase.clientFiles} empty="" />
+                  <div className="grid gap-4">
+                    {phase.clientImages.length > 0 && (
+                      <PictureGrid
+                        pictures={phase.clientImages}
+                        label={t("projects.phaseForm.images")}
+                      />
+                    )}
+                    {phase.clientFiles.length > 0 && (
+                      <FileList files={phase.clientFiles} empty="" />
+                    )}
+                  </div>
                 </Panel>
               )}
               {(phase.teamFiles.length > 0 || phase.gallery.length > 0) && (
