@@ -102,6 +102,8 @@ export const staffPhaseSchema = z.object({
   teamFiles: z.array(storedFileSchema),
   clientFiles: z.array(storedFileSchema),
   gallery: z.array(storedFileSchema),
+  /** Pictures the client sees on a live phase. */
+  clientImages: z.array(storedFileSchema),
   teammates: z.array(phaseTeammateSchema),
   can: z.object({
     edit: z.boolean(),
@@ -134,6 +136,7 @@ export const clientPhaseSchema = z.object({
   isComplete: z.boolean(),
   cover: storedFileSchema.nullable(),
   clientFiles: z.array(storedFileSchema),
+  clientImages: z.array(storedFileSchema),
 });
 export type ClientPhase = z.infer<typeof clientPhaseSchema>;
 

@@ -8,6 +8,7 @@ const PIXEL_PNG =
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
 
 type Strings = Record<string, Record<string, Record<string, string>>>;
+type StepCopy = Record<"details" | "team" | "publish", { title: string; audience: string }>;
 const strings = (lang: string): Strings =>
   JSON.parse(readFileSync(new URL(`../src/locales/${lang}.json`, import.meta.url), "utf8"));
 
@@ -84,22 +85,30 @@ for (const { lang, subdomain } of [
   const form = s.projects!.phaseForm!;
   const status = s.projects!.assignment!;
   const files = s.projects!.files!;
+  const steps = (form as unknown as { steps: StepCopy }).steps;
+  const pageTabs = (s.projects!.phasePage as unknown as { tabs: Record<string, string> }).tabs;
 
   test.describe(`The phase form in ${lang === "en" ? "English" : "Arabic"}`, () => {
     test.use({ storageState: sessionFile(subdomain) });
 
-    test("is split by who sees what, and each person sets their own part", async ({
+    test("moves step by step, checks each step and lets the editor set each person's status", async ({
       page,
     }, info) => {
       await page.goto(agencyUrl(subdomain, "/"));
       const tag = `${info.project.name}-${Date.now().toString(36)}`;
       const { projectId, me } = await directorsProject(page, `Form ${tag}`);
+      const stepHeading = (step: "details" | "team" | "publish") =>
+        page.getByRole("heading", { level: 2, name: steps[step].title });
       try {
         await page.goto(agencyUrl(subdomain, `/projects/${projectId}/phases/new`));
-        await expect(page.getByRole("heading", { level: 2, name: form.clientSees })).toBeVisible();
-        await expect(page.getByRole("heading", { level: 2, name: form.teamOnly })).toBeVisible();
-        await expect(page.getByRole("tab", { name: new RegExp(form.filesTab!) })).toBeVisible();
+        await expect(stepHeading("details")).toBeVisible();
+        await expect(stepHeading("details")).toContainText(steps.details.audience);
         await expectNoViolations(page);
+
+        // Next checks the step first: without a title it stays here and says why.
+        await page.getByRole("button", { name: form.next, exact: true }).click();
+        await expect(page.getByText(form.titleRequired!)).toBeVisible();
+        await expect(stepHeading("team")).toBeHidden();
 
         // Files and pictures show as preview cards, the upload tile last on the same grid.
         await page.getByLabel(files.addClientFiles!).setInputFiles({
@@ -124,7 +133,23 @@ for (const { lang, subdomain } of [
         ).toBeVisible();
         await expect(removePdf).toHaveCount(0);
 
-        await page.getByRole("tab", { name: new RegExp(form.gallery!) }).click();
+        // Pictures for the client sit beside the client's files.
+        await page.getByLabel(files.addClientImages!).setInputFiles({
+          name: "mockup.png",
+          mimeType: "image/png",
+          buffer: Buffer.from(PIXEL_PNG, "base64"),
+        });
+        const removeMockup = page.getByRole("button", {
+          name: files.removeNamed!.replace("{{name}}", "mockup.png"),
+        });
+        await expect(removeMockup).toBeVisible();
+        await removeMockup.click();
+        await expect(removeMockup).toHaveCount(0);
+
+        await page.getByLabel(form.title!, { exact: true }).fill(`Wireframes ${tag}`);
+        await page.getByRole("button", { name: form.next, exact: true }).click();
+        await expect(stepHeading("team")).toBeVisible();
+
         await page.getByLabel(files.addGalleryImages!).setInputFiles({
           name: "moodboard.png",
           mimeType: "image/png",
@@ -134,29 +159,40 @@ for (const { lang, subdomain } of [
           name: files.removeNamed!.replace("{{name}}", "moodboard.png"),
         });
         await expect(removePng).toBeVisible();
-        await expectNoViolations(page);
         await removePng.click();
         await expect(removePng).toHaveCount(0);
 
-        await page.getByLabel(form.title!, { exact: true }).fill(`Wireframes ${tag}`);
         await page.getByRole("combobox", { name: form.addPeople }).click();
         await page.getByRole("option", { name: new RegExp(me) }).click();
-        const date = page.getByText(form.date!, { exact: true });
-        await expect(date).toBeVisible();
-        await page.getByRole("switch", { name: form.publishNow }).click();
-        await expect(date).toHaveCount(0);
-        await page.getByRole("button", { name: form.publish }).first().click();
+        const myStatus = page.getByRole("combobox", {
+          name: form.statusOf!.replace("{{name}}", me),
+        });
+        await myStatus.click();
+        await page.getByRole("option", { name: status.in_progress }).click();
+        await expect(myStatus).toHaveText(status.in_progress!);
+        await expectNoViolations(page);
+
+        await page.getByRole("button", { name: form.next, exact: true }).click();
+        await expect(stepHeading("publish")).toBeVisible();
+        await expect(page.getByText(form.date!, { exact: true })).toBeVisible();
+        await page.getByRole("button", { name: form.publish, exact: true }).click();
         await expect(
           page.getByRole("heading", { level: 1, name: `Wireframes ${tag}` }),
         ).toBeVisible();
 
-        await page.goto(`${page.url()}/edit`);
+        await expect(page.getByRole("tab", { name: pageTabs.phase, selected: true })).toBeVisible();
+        await page.getByRole("tab", { name: pageTabs.team }).click();
+        await expect(page).toHaveURL(/[?&]tab=team/);
+        const myPageStatus = page.getByRole("combobox", { name: status.mine });
+        await expect(myPageStatus).toHaveText(status.in_progress!);
+        await expectNoViolations(page);
+        const phaseUrl = page.url().split("?")[0];
+
+        await page.goto(`${phaseUrl}/edit?step=team`);
         const people = page.getByRole("region", { name: form.people });
-        const mine = people.getByRole("combobox", { name: status.mine });
-        await expect(mine).toBeVisible();
-        await mine.click();
-        await page.getByRole("option", { name: status.in_progress }).click();
-        await expect(page.getByText(status.saved!)).toBeVisible();
+        await expect(
+          people.getByRole("combobox", { name: form.statusOf!.replace("{{name}}", me) }),
+        ).toHaveText(status.in_progress!);
 
         const note = people.getByRole("textbox", {
           name: form.workNoteFor!.replace("{{name}}", me),

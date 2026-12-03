@@ -17,14 +17,20 @@ import {
   type StoredFileRow,
 } from "./project-files.repository";
 
-/** The three lists a phase keeps, as the API names them. */
+/** The lists a phase keeps, as the API names them. */
 export const PHASE_FILE_KINDS = {
   team: "phase_team",
   client: "phase_client",
   gallery: "phase_gallery",
+  client_images: "phase_client_image",
 } as const satisfies Record<PhaseFileKind, FilePurpose>;
 
-const IMAGE_PURPOSES: readonly FilePurpose[] = ["phase_gallery", "phase_cover", "project_image"];
+const IMAGE_PURPOSES: readonly FilePurpose[] = [
+  "phase_gallery",
+  "phase_client_image",
+  "phase_cover",
+  "project_image",
+];
 
 interface Prepared {
   bytes: Buffer;

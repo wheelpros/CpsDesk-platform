@@ -46,6 +46,10 @@ interface ComboboxProps {
   onOpenChange?: (open: boolean) => void;
   disabled?: boolean;
   id?: string;
+  /** Ties the trigger to its field message and marks it when the choice is missing or wrong. */
+  describedBy?: string;
+  invalid?: boolean;
+  required?: boolean;
   className?: string;
 }
 
@@ -65,6 +69,9 @@ export function Combobox({
   onOpenChange,
   disabled,
   id,
+  describedBy,
+  invalid,
+  required,
   className,
 }: ComboboxProps) {
   const [open, setOpen] = useState(false);
@@ -83,6 +90,9 @@ export function Combobox({
           role="combobox"
           aria-label={label}
           aria-expanded={open}
+          aria-describedby={describedBy}
+          aria-invalid={invalid || undefined}
+          aria-required={required || undefined}
           disabled={disabled}
           className={cn("w-full justify-between font-normal text-ink-muted", className)}
         >

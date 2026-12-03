@@ -1,51 +1,73 @@
-import type { ReactNode } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
+import { nextStep, previousStep } from "@/shared/ui/form-steps/steps";
+import { PHASE_STEPS, type PhaseStep } from "./model/phase-steps";
+import type { SaveIntent } from "./model/phase-schedule";
 
 interface PhaseFormActionsProps {
-  saveLabel: string;
-  pending: boolean;
+  step: PhaseStep;
+  onStep: (step: PhaseStep) => void;
   onCancel: () => void;
+  /** The phase is already out or scheduled: saving keeps it that way. */
+  published: boolean;
+  /** What the publish button does: publish, schedule, or keep a live phase live. */
+  publishLabel: string;
+  onSave: (intent: SaveIntent) => void;
+  pending: boolean;
 }
 
-/** The buttons under the scheduling card, from a tablet up. */
-export function PhaseFormPanel({
-  saveLabel,
-  pending,
-  onCancel,
-  children,
-}: PhaseFormActionsProps & { children: ReactNode }) {
+/**
+ * Back or cancel at the start. Before the last step: save as it stands, and
+ * next. On the last step, a draft or publishing. Pinned to the bottom on phones.
+ */
+export function PhaseFormActions(props: PhaseFormActionsProps) {
+  const { step, onStep, onCancel, published, publishLabel, onSave, pending } = props;
   const { t } = useTranslation();
-  return (
-    <div className="hidden gap-2 rounded-panel bg-surface p-4 shadow-card tablet:grid dark:border dark:border-line dark:shadow-none">
-      <Button type="submit" disabled={pending} aria-busy={pending}>
-        {saveLabel}
-      </Button>
-      <Button type="button" variant="secondary" disabled={pending} onClick={onCancel}>
-        {t("projects.phaseForm.discard")}
-      </Button>
-      {children}
-    </div>
+  const previous = previousStep(PHASE_STEPS, step);
+  const next = nextStep(PHASE_STEPS, step);
+  const saveButton = (intent: SaveIntent, label: string, variant?: "secondary") => (
+    <Button
+      type="button"
+      variant={variant}
+      disabled={pending}
+      aria-busy={pending}
+      onClick={() => onSave(intent)}
+    >
+      {label}
+    </Button>
   );
-}
 
-/** The same buttons as a bar along the bottom of a phone. */
-export function PhaseFormBar({ saveLabel, pending, onCancel }: PhaseFormActionsProps) {
-  const { t } = useTranslation();
   return (
-    <div className="sticky bottom-0 z-10 -mx-4 flex gap-2 border-t border-line bg-surface px-4 py-3 tablet:hidden">
-      <Button
-        type="button"
-        variant="secondary"
-        className="flex-1"
-        disabled={pending}
-        onClick={onCancel}
-      >
-        {t("projects.phaseForm.discard")}
-      </Button>
-      <Button type="submit" className="flex-[1.6]" disabled={pending} aria-busy={pending}>
-        {saveLabel}
-      </Button>
+    <div className="flex items-center gap-2 border-t border-line bg-canvas py-3 max-tablet:fixed max-tablet:inset-x-0 max-tablet:bottom-0 max-tablet:z-20 max-tablet:px-4">
+      {previous ? (
+        <Button type="button" variant="ghost" onClick={() => onStep(previous)}>
+          <ArrowLeft aria-hidden className="rtl:-scale-x-100" />
+          {t("projects.phaseForm.back")}
+        </Button>
+      ) : (
+        <Button type="button" variant="ghost" onClick={onCancel}>
+          {t("shared.cancel")}
+        </Button>
+      )}
+      <div className="ms-auto flex items-center gap-2">
+        {next ? (
+          <>
+            {published
+              ? saveButton("publish", t("projects.phaseForm.saveChanges"), "secondary")
+              : saveButton("draft", t("projects.phaseForm.saveDraft"), "secondary")}
+            <Button type="button" onClick={() => onStep(next)}>
+              {t("projects.phaseForm.next")}
+              <ArrowRight aria-hidden className="rtl:-scale-x-100" />
+            </Button>
+          </>
+        ) : (
+          <>
+            {saveButton("draft", t("projects.phaseForm.saveDraft"), "secondary")}
+            {saveButton("publish", publishLabel)}
+          </>
+        )}
+      </div>
     </div>
   );
 }

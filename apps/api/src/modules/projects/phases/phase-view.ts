@@ -44,6 +44,7 @@ export function presentPhase(
       isComplete: phase.isComplete,
       cover,
       clientFiles: filesOf(record, "phase_client"),
+      clientImages: filesOf(record, "phase_client_image"),
     };
   }
   const mayEdit = canEditPhase(viewer, phase);
@@ -66,6 +67,7 @@ export function presentPhase(
     teamFiles: filesOf(record, "phase_team"),
     clientFiles: filesOf(record, "phase_client"),
     gallery: filesOf(record, "phase_gallery"),
+    clientImages: filesOf(record, "phase_client_image"),
     teammates: record.teammates.map((teammate) => ({
       id: teammate.id,
       name: teammate.name,

@@ -16,8 +16,12 @@ import {
 
 /* A phase's people and their assignments, read and changed in the caller's agency transaction. */
 
+export type AssignmentStatus = "todo" | "in_progress" | "done";
+
+/** Someone the phase should have, and the status its editor set for them, if any. */
 export interface TeammateValues {
   userId: string;
+  status?: AssignmentStatus;
 }
 
 export interface PhaseTeammateRow {
@@ -27,7 +31,7 @@ export interface PhaseTeammateRow {
   active: boolean;
   photoSha256: string | null;
   workNote: string | null;
-  status: "todo" | "in_progress" | "done";
+  status: AssignmentStatus;
 }
 
 export async function teammatesOf(tx: TenantTx, phaseId: string): Promise<PhaseTeammateRow[]> {
@@ -56,8 +60,8 @@ export async function teammatesOf(tx: TenantTx, phaseId: string): Promise<PhaseT
 }
 
 /**
- * Adds teammates with their assignments, and records who is new: only they
- * will hear "you were added to a phase".
+ * Adds teammates with their assignments, starting where the editor put them,
+ * and records who is new: only they will hear "you were added to a phase".
  */
 export async function addTeammates(
   tx: TenantTx,
@@ -73,7 +77,14 @@ export async function addTeammates(
     .onConflictDoNothing();
   const added = await tx
     .insert(phaseAssignments)
-    .values(teammates.map(({ userId }) => ({ agencyId, phaseId, userId })))
+    .values(
+      teammates.map(({ userId, status }) => ({
+        agencyId,
+        phaseId,
+        userId,
+        status: status ?? "todo",
+      })),
+    )
     .onConflictDoNothing()
     .returning({ userId: phaseAssignments.userId, status: phaseAssignments.status });
   if (added.length) {
@@ -89,6 +100,10 @@ export async function addTeammates(
   });
 }
 
+/**
+ * Makes the phase's people exactly these. Those who stay keep their note,
+ * and their status unless the editor set a new one.
+ */
 export async function syncTeammates(
   tx: TenantTx,
   agencyId: string,
@@ -96,14 +111,13 @@ export async function syncTeammates(
   teammates: readonly TeammateValues[],
   actor: Actor,
 ) {
-  const current = (
-    await tx
-      .select({ id: phaseTeammates.userId })
-      .from(phaseTeammates)
-      .where(eq(phaseTeammates.phaseId, phaseId))
-  ).map((row) => row.id);
+  const rows = await tx
+    .select({ id: phaseAssignments.userId, status: phaseAssignments.status })
+    .from(phaseAssignments)
+    .where(eq(phaseAssignments.phaseId, phaseId));
+  const current = new Map(rows.map((row) => [row.id, row.status]));
   const wanted = teammates.map((t) => t.userId);
-  const leaving = current.filter((id) => !wanted.includes(id));
+  const leaving = [...current.keys()].filter((id) => !wanted.includes(id));
   if (leaving.length) {
     await tx
       .delete(phaseTeammates)
@@ -113,7 +127,37 @@ export async function syncTeammates(
     tx,
     agencyId,
     phaseId,
-    teammates.filter((t) => !current.includes(t.userId)),
+    teammates.filter((t) => !current.has(t.userId)),
     actor,
   );
+  const moved = teammates.flatMap(({ userId, status }) =>
+    status && current.has(userId) && status !== current.get(userId) ? [{ userId, status }] : [],
+  );
+  await setStatuses(tx, agencyId, phaseId, moved, actor);
+}
+
+/** The editor's new status for people already on the phase, kept in their history. */
+async function setStatuses(
+  tx: TenantTx,
+  agencyId: string,
+  phaseId: string,
+  moved: readonly Required<TeammateValues>[],
+  actor: Actor,
+) {
+  if (!moved.length) return;
+  for (const { userId, status } of moved) {
+    await tx
+      .update(phaseAssignments)
+      .set({ status, updatedAt: new Date() })
+      .where(and(eq(phaseAssignments.phaseId, phaseId), eq(phaseAssignments.userId, userId)));
+  }
+  await tx
+    .insert(phaseAssignmentEvents)
+    .values(moved.map(({ userId, status }) => ({ agencyId, phaseId, userId, status })));
+  await recordAudit(tx, agencyId, actor, {
+    action: "phase.team_status_set",
+    targetType: "phase",
+    targetId: phaseId,
+    after: { statuses: moved.map(({ userId, status }) => ({ userId, status })) },
+  });
 }

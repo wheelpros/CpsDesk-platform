@@ -20,3 +20,4 @@ export * from "./files";
 export * from "./meetings";
 export * from "./library";
 export * from "./forms";
+export * from "./content";

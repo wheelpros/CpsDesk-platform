@@ -525,7 +525,8 @@
       "addTeamFiles": "Add team files",
       "addClientFiles": "Add files for the client",
       "addGalleryImages": "Add images to the gallery",
-      "fileRemoved": "{{name}} was taken off. It goes when you save."
+      "fileRemoved": "{{name}} was taken off. It goes when you save.",
+      "addClientImages": "Add images for the client"
     },
     "details": {
       "title": "Project details",
@@ -581,7 +582,7 @@
       "high": "High"
     },
     "assignment": {
-      "todo": "New",
+      "todo": "To do",
       "in_progress": "In progress",
       "done": "Done",
       "mine": "Your status",
@@ -608,11 +609,9 @@
       "title": "Title",
       "titleRequired": "Give the phase a title.",
       "link": "Link",
-      "linkHint": "A web address, such as the design file.",
       "linkInvalid": "Enter a web address starting with http:// or https://",
       "description": "Description",
       "noTeamOptions": "No one else on this project.",
-      "assigned": "Assigned",
       "doneCount_one": "{{count}} of {{total}} done",
       "doneCount_other": "{{count}} of {{total}} done",
       "workNote": "What they do",
@@ -620,44 +619,56 @@
       "priority": "Priority",
       "dueDate": "Due date",
       "notes": "Notes",
-      "notesHint": "For the team only. Markdown works: **bold**, - lists, ## headings.",
-      "gallery": "Gallery",
       "cover": "Cover image",
-      "clientFiles": "Files for the client",
-      "clientFilesHint": "The client sees these once the phase is live.",
+      "clientFiles": "Client files",
       "scheduling": "Scheduling",
       "date": "Date",
       "time": "Time",
-      "publishNow": "Publish immediately",
-      "visibilityHint": {
-        "draft": "A draft: only you and those who see drafts can open it.",
-        "scheduled": "Scheduled: the client sees it from its date.",
-        "published": "Published: the client sees it now."
-      },
-      "goesLive": "It goes live at midnight in {{zone}}: {{mine}} for you.",
       "saveDraft": "Save as draft",
       "schedule": "Schedule phase",
       "publish": "Publish phase",
-      "update": "Update phase",
-      "discard": "Discard phase",
       "saved": "{{name}} was saved.",
       "filesFailed": "The phase was saved, but these files weren't: {{names}}. Try adding them again.",
       "stale": "Someone else changed this phase. Reload to see their changes.",
-      "clientSees": "Client sees",
-      "teamOnly": "Team only",
       "people": "People",
       "addPeople": "Add people",
       "noPeople": "Nobody is on this phase yet.",
-      "peopleHint": "Only the project's people can be added: its client's team, its members and its manager. Each person sets their own status and note.",
       "you": "you",
       "noNote": "No note yet.",
       "notSavedYet": "They can add their note once the phase is saved.",
       "workNotePlaceholder": "What you do on this phase",
       "noteSaved": "Your note was saved.",
-      "filesAndGalleries": "Files and galleries",
-      "filesTab": "Files",
       "notesWho": "Only the Director, the phase's creator and staff who can add or edit phases can change them.",
-      "noNotes": "No notes yet."
+      "noNotes": "No notes yet.",
+      "steps": {
+        "label": "Phase steps",
+        "needsFix": "Needs a fix",
+        "details": {
+          "title": "Details",
+          "audience": "The client sees this",
+          "hint": "What the phase is and everything the client will see."
+        },
+        "team": {
+          "title": "Team",
+          "audience": "Team only",
+          "hint": "Who works on it, how far they are and what they need. The client never sees this step."
+        },
+        "publish": {
+          "title": "Publish",
+          "audience": "When it goes out",
+          "hint": "When the client sees the phase."
+        }
+      },
+      "fixSteps": "Fix the marked fields in: {{steps}}.",
+      "next": "Next",
+      "back": "Back",
+      "saveChanges": "Save changes",
+      "statusOf": "Status of {{name}}",
+      "tooManyPeople": "This phase has as many people as it can take.",
+      "images": "Images",
+      "teamFiles": "Team files",
+      "clientImages": "Client images",
+      "teamImages": "Team images"
     },
     "lightbox": {
       "open": "Open {{name}} larger"
@@ -684,12 +695,19 @@
       "noDescription": "No description yet.",
       "noFiles": "No files yet.",
       "noTeam": "No one is assigned yet.",
-      "facts": "At a glance",
-      "visibility": "Visibility",
-      "person": "Person",
       "inactive": "No longer active",
-      "overview": "Phase overview",
-      "nothingAttached": "No files or pictures yet."
+      "tabs": {
+        "label": "Phase sections",
+        "phase": "Phase",
+        "team": "Team"
+      },
+      "facts": {
+        "visibility": "Status",
+        "progress": "Progress"
+      },
+      "brief": "Brief",
+      "teamMedia": "Team images and files",
+      "noNotes": "No notes for the team."
     },
     "schedule": {
       "appointments": "Appointments",
@@ -707,7 +725,7 @@
       "client": "Your project updates by day."
     },
     "status": {
-      "todo": "New",
+      "todo": "To do",
       "in_progress": "In progress",
       "done": "Done"
     },
@@ -1603,5 +1621,236 @@
     "empty": "No one found.",
     "loadFailed": "Couldn't load the accounts. Try again.",
     "switched": "You're now viewing as {{name}} ({{role}})."
+  },
+  "content": {
+    "public": "Public",
+    "someone": "Someone",
+    "pager": "Posts pages",
+    "backToContent": "Back to Content",
+    "search": {
+      "long": "Search posts by title",
+      "short": "Search posts"
+    },
+    "staff": {
+      "subtitle": "Plan, write and schedule posts for your clients.",
+      "awaiting_one": "{{count}} post is waiting for a client's answer.",
+      "awaiting_other": "{{count}} posts are waiting for a client's answer.",
+      "new": "New post"
+    },
+    "client": {
+      "subtitle": "Posts your agency prepared for you, and what's coming up.",
+      "review_one": "{{count}} post needs your review",
+      "review_other": "{{count}} posts need your review",
+      "reviewHint": "Open a post to approve it or say what to change.",
+      "reviewAction": "Review"
+    },
+    "filters": {
+      "type": "Type",
+      "allTypes": "All types",
+      "stage": "Stage",
+      "allStages": "All stages",
+      "client": "Client",
+      "anyClient": "Any client",
+      "searchClients": "Search clients",
+      "noClients": "No clients found.",
+      "sort": "Sort",
+      "clear": "Clear filters"
+    },
+    "sort": {
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "date": "Publish date",
+      "title": "Title A–Z"
+    },
+    "type": {
+      "social": "Social post",
+      "videos": "Video",
+      "articles": "Article",
+      "campaign": "Campaign",
+      "photos": "Photos",
+      "events": "Event",
+      "reports": "Report",
+      "design": "Design",
+      "training": "Training",
+      "newsletter": "Newsletter"
+    },
+    "shape": {
+      "square": "Square",
+      "portrait": "Portrait",
+      "story": "Story",
+      "landscape": "Landscape"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "stage": {
+      "draft": "Draft",
+      "awaiting": "Waiting for client",
+      "scheduled": "Scheduled",
+      "live": "Live"
+    },
+    "approval": {
+      "pending": "Waiting for client",
+      "approved": "Approved",
+      "changes_requested": "Changes requested",
+      "edited": "Edited after approval",
+      "title": "Client approval",
+      "ask": "Ask the client to approve",
+      "note": "Note for the client",
+      "notePlaceholder": "Anything the client should look at (optional)",
+      "asked": "{{name}} was asked to approve the post.",
+      "alreadyAsked": "This post is already waiting for the client.",
+      "waiting": "Waiting for {{name}} to answer.",
+      "withdraw": "Take back",
+      "withdrawn": "The ask for approval was taken back.",
+      "notAsked": "The client hasn't been asked to approve this post.",
+      "history": "Approval history",
+      "askedBy": "Asked by {{name}} on {{date}}",
+      "open": "Waiting for an answer",
+      "outcome": {
+        "approved": "Approved by {{name}}",
+        "changes_requested": "Changes requested by {{name}}",
+        "withdrawn": "Taken back by {{name}}"
+      }
+    },
+    "answer": {
+      "title": "Your review is needed",
+      "hint": "Approve the post as it is, or tell the team what to change.",
+      "comment": "Your comment",
+      "commentPlaceholder": "What should change? (needed to request changes)",
+      "commentRequired": "Say what to change before sending.",
+      "approve": "Approve",
+      "requestChanges": "Request changes",
+      "approved": "Thanks, the post is approved.",
+      "changesSent": "Your changes were sent to the team.",
+      "alreadyAnswered": "This post was already answered."
+    },
+    "card": {
+      "noDate": "No date yet",
+      "progress": "{{done}}/{{total}} done",
+      "images_one": "{{count}} image",
+      "images_other": "{{count}} images"
+    },
+    "empty": {
+      "none": "No posts yet",
+      "noMatch": "No posts match",
+      "noMatchHint": "Try another search or clear the filters.",
+      "staffHint": "Create a post to start planning content for a client.",
+      "clientHint": "Posts your agency shares with you will appear here."
+    },
+    "details": {
+      "title": "Post details",
+      "loading": "Loading the post",
+      "images": "Post images",
+      "noCaption": "No caption yet.",
+      "files": "Files",
+      "teamOnly": "Only your team sees this",
+      "author": "Created by",
+      "noPeople": "No one is on this post yet.",
+      "edit": "Edit post"
+    },
+    "delete": {
+      "action": "Delete post",
+      "title": "Delete this post?",
+      "body": "{{name}}, its images and files will be removed for good.",
+      "done": "{{name}} was deleted.",
+      "failed": "The post couldn't be deleted. Try again."
+    },
+    "work": {
+      "todo": "To do",
+      "in_progress": "In progress",
+      "done": "Done",
+      "mine": "My progress",
+      "saved": "Your progress was saved.",
+      "myNote": "My note on this post",
+      "notePlaceholder": "What you're doing on this post",
+      "noteSaved": "Your note was saved."
+    },
+    "steps": {
+      "label": "Post steps",
+      "needsFix": "Needs a fix",
+      "post": {
+        "title": "Post",
+        "audience": "The client sees this",
+        "hint": "Who it's for and everything the client will see."
+      },
+      "team": {
+        "title": "Team",
+        "audience": "Team only",
+        "hint": "Who works on it and what they need. The client never sees this step."
+      },
+      "publish": {
+        "title": "Publish",
+        "audience": "When it goes out",
+        "hint": "When the client sees the post, and whether to ask them first."
+      }
+    },
+    "form": {
+      "newTitle": "New post",
+      "newSubtitle": "Three short steps: the post, the team, then publishing.",
+      "editTitle": "Edit post",
+      "editSubtitle": "Change the post, its team or when it goes out.",
+      "client": "Client",
+      "pickClient": "Choose a client",
+      "publicClient": "Public, every client",
+      "publicHint": "Every client sees it",
+      "title": "Title",
+      "titleRequired": "Give the post a title.",
+      "tooLong": "This is too long.",
+      "type": "Type",
+      "platform": "Platform",
+      "shape": "Shape",
+      "caption": "Caption",
+      "link": "Link",
+      "linkInvalid": "Enter a web address starting with http:// or https://",
+      "images": "Images",
+      "imagesHint": "Up to 4. The first one is the cover.",
+      "clientFiles": "Files",
+      "clientFilesHint": "The client can open and download these.",
+      "people": "People on this post",
+      "addPeople": "Add a person",
+      "searchPeople": "Search people",
+      "noTeamOptions": "No one else on the client's team.",
+      "noPeople": "No one is on this post yet.",
+      "removePerson": "Remove {{name}}",
+      "priority": "Priority",
+      "dueDate": "Due date",
+      "notes": "Notes for the team",
+      "notesHint": "The brief, references or anything the team should know.",
+      "teamFiles": "Team files",
+      "when": "When it goes out",
+      "date": "Publish date",
+      "time": "Time",
+      "publisherSchedules": "An account manager schedules and publishes posts. Save it as a draft and they'll take it from here.",
+      "askApproval": "Ask the client to approve it",
+      "askApprovalHint": "They're asked once it's saved. Approving doesn't publish it.",
+      "alreadyWaiting": "This post is already waiting for the client's answer.",
+      "back": "Back",
+      "next": "Next",
+      "saveChanges": "Save changes",
+      "saved": "{{name}} was saved.",
+      "savedAndAsked": "{{name}} was saved and sent to the client for approval.",
+      "filesFailed": "The post was saved, but these files weren't: {{names}}. Try adding them again.",
+      "approvalFailed": "The post was saved, but the client couldn't be asked to approve it. Try again from the post.",
+      "fixSteps": "Fix the marked fields in: {{steps}}.",
+      "stale": "Someone changed this post while you were editing. Reload it to see their changes.",
+      "clientRequired": "Choose the client this post is for.",
+      "timeRequired": "Pick the time the post goes out.",
+      "tooManyPeople": "This post has as many people as it can take.",
+      "statusOf": "Progress of {{name}}",
+      "saveDraft": "Save draft",
+      "publish": "Publish post",
+      "schedule": "Schedule post"
+    },
+    "profile": {
+      "title": "Content visible",
+      "hint": "Posts this client can see, and what waits for their answer.",
+      "awaiting_one": "{{count}} waiting for their answer",
+      "awaiting_other": "{{count}} waiting for their answer",
+      "awaitingLabel": "Waiting for the client",
+      "none": "This client can't see any posts yet."
+    }
   }
 }

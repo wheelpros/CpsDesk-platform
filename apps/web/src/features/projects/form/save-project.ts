@@ -1,5 +1,5 @@
 import type { StaffProject } from "@cpsdesk/contracts";
-import type { ImageChange } from "../media/image-picker";
+import type { ImageChange } from "@/shared/ui/image-picker";
 import { projectsApi } from "../projects-api";
 import type { ProjectFormValues } from "./project-form-schema";
 

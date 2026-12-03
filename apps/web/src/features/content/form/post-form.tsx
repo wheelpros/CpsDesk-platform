@@ -1,0 +1,158 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { type ContentFileKind, type ContentOptions, type StaffPost } from "@cpsdesk/contracts";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { ApiRequestError } from "@/shared/lib/api";
+import { errorMessage } from "@/shared/lib/error-message";
+import { formatList } from "@/shared/lib/lists";
+import { noFileChanges, type FileChanges } from "@/shared/ui/files/files-field";
+import { FormAlert } from "@/shared/ui/form-alert";
+import { StepBar } from "@/shared/ui/form-steps/step-bar";
+import { useStepNavigation } from "@/shared/ui/form-steps/use-step-navigation";
+import { contentTeamOptionsQuery } from "../content-queries";
+import {
+  emptyPost,
+  postFormFor,
+  postValuesOf,
+  type PostFormValues,
+  type SaveIntent,
+} from "./model/post-form-schema";
+import { POST_STEP_FIELDS, POST_STEPS, type PostStep } from "./model/post-steps";
+import { PostFormActions } from "./post-form-actions";
+import { PostStep as PostStepView } from "./steps/post/post-step";
+import { PublishStep } from "./steps/publish/publish-step";
+import { TeamStep } from "./steps/team/team-step";
+import { useSavePost } from "./use-save-post";
+
+interface PostFormProps {
+  options: ContentOptions;
+  post?: StaffPost;
+  step: PostStep;
+  onStep: (step: PostStep) => void;
+}
+
+/**
+ * Write or edit a post in three steps on one form: what the client sees, the
+ * team's part, then publishing. Every step can be saved from; a failed field
+ * marks its step and opens it.
+ */
+export function PostForm({ options, post, step, onStep }: PostFormProps) {
+  const { t, i18n } = useTranslation();
+  const queryClient = useQueryClient();
+  const [files, setFiles] = useState<Record<ContentFileKind, FileChanges>>({
+    image: noFileChanges(),
+    client: noFileChanges(),
+    team: noFileChanges(),
+  });
+  const form = useForm<PostFormValues>({
+    resolver: zodResolver(postFormFor(options.can.publish)),
+    mode: "onBlur",
+    reValidateMode: "onBlur",
+    defaultValues: post ? postValuesOf(post) : emptyPost(),
+  });
+  const clientId = form.watch("clientId");
+  const team = useQuery(contentTeamOptionsQuery(clientId || null));
+  const canPublish = options.can.publish;
+  const { failed, goTo, openFirstFailed } = useStepNavigation({
+    form,
+    steps: POST_STEPS,
+    fieldsOf: POST_STEP_FIELDS,
+    step,
+    onStep,
+  });
+  const save = useSavePost({ post, files });
+  const disabled = save.isPending;
+  const setFilesOf = (kind: ContentFileKind) => (changes: FileChanges) =>
+    setFiles((current) => ({ ...current, [kind]: changes }));
+
+  /** A new client brings a new team: people who aren't on it come off the post. */
+  const changeClient = async (next: string) => {
+    form.setValue("clientId", next, { shouldDirty: true });
+    if (!next) form.setValue("askApproval", false);
+    const pool = await queryClient.ensureQueryData(contentTeamOptionsQuery(next || null));
+    const kept = form
+      .getValues("teammates")
+      .filter((person) => pool.people.some((option) => option.id === person.userId));
+    form.setValue("teammates", kept, { shouldDirty: true });
+  };
+
+  const saveAs = (intent: SaveIntent) =>
+    form.handleSubmit((values) => save.mutate({ values, intent }), openFirstFailed);
+  /** Enter in a field keeps the post as it stands: it never publishes a draft. */
+  const keeps: SaveIntent = post?.published ? "publish" : "draft";
+
+  return (
+    <form noValidate onSubmit={saveAs(keeps)} className="grid gap-5 pb-24 tablet:pb-0">
+      <StepBar
+        label={t("content.steps.label")}
+        steps={POST_STEPS.map((id) => ({
+          id,
+          title: t(`content.steps.${id}.title`),
+          caption: t(`content.steps.${id}.audience`),
+        }))}
+        current={step}
+        failed={failed}
+        needsFixLabel={t("content.steps.needsFix")}
+        onStep={goTo}
+      />
+      {failed.length > 0 && (
+        <FormAlert>
+          {t("content.form.fixSteps", {
+            steps: formatList(
+              failed.map((s) => t(`content.steps.${s}.title`)),
+              i18n.language,
+            ),
+          })}
+        </FormAlert>
+      )}
+
+      <div hidden={step !== "post"}>
+        <PostStepView
+          form={form}
+          options={options}
+          post={post}
+          images={files.image}
+          onImages={setFilesOf("image")}
+          clientFiles={files.client}
+          onClientFiles={setFilesOf("client")}
+          onClient={(id) => void changeClient(id)}
+          disabled={disabled}
+        />
+      </div>
+      <div hidden={step !== "team"}>
+        <TeamStep
+          form={form}
+          people={team.data?.people}
+          post={post}
+          teamFiles={files.team}
+          onTeamFiles={setFilesOf("team")}
+          disabled={disabled}
+        />
+      </div>
+      <div hidden={step !== "publish"}>
+        <PublishStep form={form} canPublish={canPublish} post={post} />
+      </div>
+
+      {save.isError && (
+        <FormAlert>
+          {save.error instanceof ApiRequestError && save.error.status === 409
+            ? t("content.form.stale")
+            : errorMessage(save.error, t, { 403: "errors.noAccess" })}
+        </FormAlert>
+      )}
+
+      <PostFormActions
+        step={step}
+        onStep={goTo}
+        postId={post?.id}
+        canPublish={canPublish}
+        published={post?.published ?? false}
+        scheduled={Boolean(form.watch("date"))}
+        onSave={(intent) => void saveAs(intent)()}
+        disabled={disabled}
+      />
+    </form>
+  );
+}

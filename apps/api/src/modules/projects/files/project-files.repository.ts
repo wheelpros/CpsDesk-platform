@@ -134,7 +134,7 @@ export class ProjectFilesRepository {
       if (!file.file.phaseId) return file.file;
       if (
         viewer.kind === "client" &&
-        !["phase_cover", "phase_client"].includes(file.file.purpose)
+        !["phase_cover", "phase_client", "phase_client_image"].includes(file.file.purpose)
       ) {
         return null;
       }
