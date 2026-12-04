@@ -15,6 +15,7 @@ import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { OpenTimesService } from "../availability/open-times.service";
 import { ClientHostsService } from "../client-hosts.service";
+import { futureInstant } from "../future-instant";
 import { applyChange } from "../meeting-changes";
 import { cantDoThat, notAnOpenTime } from "../meeting-errors";
 import { listOf, upcomingOf, visibleMeeting } from "../meeting-queries";
@@ -24,7 +25,6 @@ import { MeetingViewerService, type ClientMeetingViewer } from "../meeting-viewe
 import { MeetingsRepository } from "../meetings.repository";
 import { MeetingNotifier } from "../notify/meeting-notifier";
 import { MeetingRecipientsRepository } from "../notify/meeting-recipients.repository";
-import { futureInstant } from "../time";
 
 /**
  * The client side, on their Dashboard: their account's meetings, requests

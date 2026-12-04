@@ -1,6 +1,6 @@
 import { contrastRatio, fromHsl, isHexColor, toHsl, withLightness } from "./contrast";
 
-/** The surfaces a brand colour has to read against, per theme. Kept in step with styles.css. */
+/** The surfaces a brand colour has to read against, per theme. Kept in step with apps/web/src/styles/tokens.css. */
 export const SURFACES = {
   light: { surface: "#ffffff", canvas: "#f6f7fb", inkOnBrand: "#ffffff" },
   dark: { surface: "#171a23", canvas: "#0f1117", inkOnBrand: "#0f1117" },
