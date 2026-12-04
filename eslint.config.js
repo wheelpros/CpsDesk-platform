@@ -22,4 +22,63 @@ export default tseslint.config(
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
     },
   },
+  // Source files stay small and single-purpose; a file that outgrows this is split by responsibility.
+  {
+    files: ["apps/*/src/**/*.{ts,tsx}", "packages/*/src/**/*.{ts,tsx}"],
+    ignores: ["**/*.test.{ts,tsx}"],
+    rules: {
+      "max-lines": ["error", { max: 300, skipBlankLines: true, skipComments: true }],
+    },
+  },
+  // One copy of the query helpers, and database access only in repositories (CLAUDE.md).
+  {
+    files: ["apps/api/src/**/*.ts"],
+    ignores: ["**/*.repository.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@cpsdesk/db",
+              importNames: ["withTenant"],
+              message: "Database access lives in *.repository.ts files.",
+            },
+          ],
+          patterns: [
+            {
+              group: ["drizzle-orm", "drizzle-orm/*"],
+              message: "Import query helpers from @cpsdesk/db.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ["apps/api/src/**/*.repository.ts", "apps/api/test/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["drizzle-orm", "drizzle-orm/*"],
+              message: "Import query helpers from @cpsdesk/db.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  // The browser bundle never reaches the database package.
+  {
+    files: ["apps/web/src/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { patterns: [{ group: ["@cpsdesk/db", "@cpsdesk/db/*"], message: "Server only." }] },
+      ],
+    },
+  },
 );
