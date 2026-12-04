@@ -16,7 +16,7 @@ import {
   uuid,
   type PgTableExtraConfigValue,
 } from "drizzle-orm/pg-core";
-import { createdAt, tenantPolicy } from "./tenancy";
+import { createdAt, tenantPolicy, updatedAt } from "./tenancy";
 import { agencies } from "./agencies";
 import { clientAccounts, users } from "./people";
 
@@ -24,8 +24,6 @@ export const PROJECT_STATUSES = ["planning", "active", "review", "completed"] as
 export const PHASE_STATUSES = ["draft", "published"] as const;
 export const PHASE_PRIORITIES = ["low", "medium", "high"] as const;
 export const ASSIGNMENT_STATUSES = ["todo", "in_progress", "done"] as const;
-
-const updatedAt = () => timestamp("updated_at", { withTimezone: true }).notNull().defaultNow();
 
 /**
  * A project for one client account, so the whole client team sees it. Its

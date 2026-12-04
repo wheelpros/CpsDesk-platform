@@ -11,8 +11,6 @@ import type {
   Project,
   ProjectFormOptions,
   ProjectListQuery,
-  ProjectStaffMember,
-  StaffProject,
   StaffProjectPage,
   UpdateProject,
 } from "@cpsdesk/contracts";
@@ -22,9 +20,9 @@ import { isUuid, notFound } from "../../core/http/not-found";
 import { pageFrom } from "../../core/http/paging";
 import { PermissionService } from "../../core/permissions/permission.service";
 import { StorageService } from "../../core/storage/storage.service";
-import { fileUrlOf } from "./file-url";
 import { ProjectPeopleRepository } from "./project-people.repository";
-import { canAddPhase, canDeleteProject, canEditProject } from "./project-rules";
+import { canDeleteProject, canEditProject } from "./project-rules";
+import { presentProject, toMember } from "./project-view";
 import { ProjectViewerService, type ProjectViewer, type StaffViewer } from "./project-viewer";
 import { ProjectsRepository, type ProjectRecord, type ProjectRow } from "./projects.repository";
 import { ProjectWritesRepository, type ProjectValues } from "./project-writes.repository";
@@ -107,7 +105,12 @@ export class ProjectsService {
 
   async get(agencyId: string, user: UserRow, id: string): Promise<Project> {
     const viewer = await this.viewers.of(agencyId, user);
-    return this.present(agencyId, viewer, await this.visible(agencyId, viewer, id));
+    const record = await this.visible(agencyId, viewer, id);
+    const managerLostRole =
+      viewer.kind === "staff" &&
+      record.project.managerUserId !== null &&
+      !(await this.actingManagerId(agencyId, record.project));
+    return presentProject(viewer, record, managerLostRole);
   }
 
   async update(
@@ -159,51 +162,6 @@ export class ProjectsService {
     const record = await this.projects.findVisible(agencyId, viewer, id);
     if (!record) throw notFound();
     return record;
-  }
-
-  private async present(
-    agencyId: string,
-    viewer: ProjectViewer,
-    record: ProjectRecord,
-  ): Promise<Project> {
-    const { project } = record;
-    const base = {
-      id: project.id,
-      title: project.title,
-      description: project.description,
-      startDate: project.startDate,
-      endDate: project.endDate,
-      status: project.status,
-      progress: project.progress,
-      bucket: record.bucket,
-      imageUrl: record.image ? fileUrlOf(record.image) : null,
-    };
-    if (viewer.kind === "client") return { ...base, view: "client" };
-    const view: StaffProject = {
-      ...base,
-      view: "staff",
-      client: { id: project.clientAccountId, name: record.clientName },
-      manager:
-        project.managerUserId && record.managerName
-          ? { id: project.managerUserId, name: record.managerName }
-          : null,
-      managerLostRole:
-        project.managerUserId !== null && !(await this.actingManagerId(agencyId, project)),
-      members: record.members.map(toMember),
-      clientLocked: record.clientLocked,
-      phaseCounts: {
-        total: record.phaseCounts.total,
-        completed: record.phaseCounts.completed,
-        inProgress: record.phaseCounts.total - record.phaseCounts.completed,
-      },
-      can: {
-        edit: canEditProject(viewer, project),
-        delete: canDeleteProject(viewer, project),
-        addPhase: canAddPhase(viewer, record.isMember),
-      },
-      version: project.version,
-    };
-    return view;
   }
 
   /** The manager, while they are active and still hold projects.be_manager; otherwise null. */
@@ -262,13 +220,5 @@ function valuesOf(input: CreateProject | UpdateProject): ProjectValues {
     status: input.status,
     progress: input.progress,
     managerUserId: input.managerId,
-  };
-}
-
-function toMember(person: { id: string; name: string; role: string | null }): ProjectStaffMember {
-  return {
-    id: person.id,
-    name: person.name,
-    role: (person.role ?? "admin") as ProjectStaffMember["role"],
   };
 }

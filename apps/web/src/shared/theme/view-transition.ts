@@ -1,6 +1,6 @@
 /*
  * Page-wide changes (theme now, language next) run through the browser's View
- * Transitions API. styles.css picks the animation by `data-transition` on
+ * Transitions API. styles/motion.css picks the animation by `data-transition` on
  * <html>, and the reveal grows from `--vt-x`/`--vt-y` out to `--vt-r`. People
  * who ask for reduced motion, and browsers without the API, get the change at
  * once.

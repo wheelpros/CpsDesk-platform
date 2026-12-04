@@ -4,7 +4,7 @@ import {
   type LibraryFile,
 } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
-import { Folder, Upload } from "lucide-react";
+import { Upload } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadFailure } from "@/shared/ui/load-failure";
@@ -17,6 +17,7 @@ import { audienceOptionsQuery, foldersQuery, libraryPageQuery } from "../files-q
 import { FileToolbar } from "../filters/file-toolbar";
 import { useFileFilters } from "../filters/use-file-filters";
 import { matchingFolders } from "../folders/folder-lists";
+import { FolderHits } from "../folders/folder-hits";
 import { FolderMenu } from "../folders/folder-menu";
 import { FolderPicker } from "../folders/folder-picker";
 import { NameDialog } from "../name-dialog";
@@ -197,28 +198,5 @@ export function StaffFilesPage() {
         savedMessage={t("files.toast.folderCreated")}
       />
     </section>
-  );
-}
-
-interface FolderHitsProps {
-  hits: readonly { id: string; name: string }[];
-  onPick: (id: string) => void;
-}
-
-/** Folders whose name the search matches, to jump to. */
-function FolderHits({ hits, onPick }: FolderHitsProps) {
-  const { t } = useTranslation();
-  if (!hits.length) return null;
-  return (
-    <ul aria-label={t("files.folders.matches")} className="flex flex-wrap gap-2">
-      {hits.map((hit) => (
-        <li key={hit.id} className="min-w-0">
-          <Button variant="soft" size="sm" className="max-w-full" onClick={() => onPick(hit.id)}>
-            <Folder aria-hidden />
-            <bdi className="truncate">{hit.name}</bdi>
-          </Button>
-        </li>
-      ))}
-    </ul>
   );
 }

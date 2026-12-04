@@ -5,7 +5,7 @@ import { cn } from "@/shared/lib/cn";
 /*
  * shadcn/ui Sheet, restyled with the app's tokens. Sides are logical: "start"
  * is the reading side, so the panel slides in from the right in Arabic. The
- * slide and the scrim's fade are keyframes in styles.css, which Radix waits
+ * slide and the scrim's fade are keyframes in styles/motion.css, which Radix waits
  * for before it unmounts.
  */
 

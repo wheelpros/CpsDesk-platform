@@ -9,7 +9,7 @@ import {
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core";
-import { tenantPolicy } from "./tenancy";
+import { tenantPolicy, updatedAt } from "./tenancy";
 import { agencies } from "./agencies";
 import { clientAccounts, users } from "./people";
 
@@ -59,7 +59,7 @@ export const clientNotes = pgTable(
     clientAccountId: uuid("client_account_id").notNull(),
     authorUserId: uuid("author_user_id").notNull(),
     body: text("body").notNull(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: updatedAt(),
   },
   (t) => [
     primaryKey({ columns: [t.agencyId, t.clientAccountId, t.authorUserId] }),

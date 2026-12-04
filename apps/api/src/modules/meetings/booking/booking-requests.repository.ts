@@ -16,7 +16,8 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import { claimTime, type HostTime, type NewMeeting } from "../meetings.repository";
+import { claimTime, type HostTime } from "../host-time.repository";
+import type { NewMeeting } from "../meetings.repository";
 
 export type BookingRequestRow = typeof bookingRequests.$inferSelect;
 type NewBookingRequest = typeof bookingRequests.$inferInsert;

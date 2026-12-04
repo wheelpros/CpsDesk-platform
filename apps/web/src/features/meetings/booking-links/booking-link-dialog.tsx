@@ -1,8 +1,4 @@
-import {
-  BOOKING_WINDOW_DAYS,
-  MEETING_NOTES_MAX_LENGTH,
-  MEETING_TOPIC_MAX_LENGTH,
-} from "@cpsdesk/contracts";
+import { MEETING_NOTES_MAX_LENGTH, MEETING_TOPIC_MAX_LENGTH } from "@cpsdesk/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -18,22 +14,22 @@ import {
 } from "@/shared/ui/dialog";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
-import { ChoiceCards } from "@/shared/ui/choice-cards";
-import { ClientPicker } from "../pickers/client-picker";
-import { DurationSelect } from "../pickers/duration-select";
 import { meetingError } from "../meeting-errors";
 import { staffMeetingsApi } from "../meetings-api";
 import { bookingRequestsQuery, MEETINGS } from "../meetings-queries";
 import {
   blankDraft,
   checkDraft,
-  type WindowDays,
   type BookingLinkDraft,
   type BookingLinkErrors,
 } from "./booking-link-draft";
+import {
+  BookingLinkAttendeeFields,
+  BookingLinkTimingFields,
+  type SetDraftField,
+} from "./booking-link-fields";
 
 /** Staff send a client's owner or a guest a link to pick one of their open times. */
 export function BookingLinkDialog({
@@ -53,7 +49,7 @@ export function BookingLinkDialog({
       setErrors({});
     }
   }, [open]);
-  const set = <K extends keyof BookingLinkDraft>(key: K, value: BookingLinkDraft[K]) => {
+  const set: SetDraftField = (key, value) => {
     setDraft((d) => ({ ...d, [key]: value }));
     setErrors((e) => ({ ...e, [key]: undefined }));
   };
@@ -101,55 +97,7 @@ export function BookingLinkDialog({
           <DialogDescription>{t("meetings.link.description")}</DialogDescription>
         </DialogHeader>
         <form noValidate className="grid gap-4" onSubmit={submit}>
-          <ChoiceCards
-            legend={t("meetings.form.attendee")}
-            value={draft.kind}
-            onChange={(kind) => set("kind", kind)}
-            choices={[
-              { value: "client", label: t("meetings.form.client") },
-              { value: "guest", label: t("meetings.form.guest") },
-            ]}
-          />
-          {draft.kind === "client" ? (
-            <FormField label={t("meetings.form.client")} error={errorOf("client")}>
-              {({ id }) => (
-                <ClientPicker
-                  id={id}
-                  picked={draft.client}
-                  onPick={(client) => set("client", client)}
-                />
-              )}
-            </FormField>
-          ) : (
-            <div className="grid gap-4 tablet:grid-cols-2">
-              <FormField label={t("meetings.form.guestName")} error={errorOf("guestName")}>
-                {({ id, describedBy, isInvalid }) => (
-                  <Input
-                    id={id}
-                    dir="auto"
-                    maxLength={150}
-                    aria-describedby={describedBy}
-                    aria-invalid={isInvalid || undefined}
-                    value={draft.guestName}
-                    onChange={(event) => set("guestName", event.target.value)}
-                  />
-                )}
-              </FormField>
-              <FormField label={t("meetings.form.guestEmail")} error={errorOf("guestEmail")}>
-                {({ id, describedBy, isInvalid }) => (
-                  <Input
-                    id={id}
-                    type="email"
-                    dir="ltr"
-                    aria-describedby={describedBy}
-                    aria-invalid={isInvalid || undefined}
-                    value={draft.guestEmail}
-                    onChange={(event) => set("guestEmail", event.target.value)}
-                  />
-                )}
-              </FormField>
-            </div>
-          )}
+          <BookingLinkAttendeeFields draft={draft} set={set} errorOf={errorOf} />
           <FormField label={t("meetings.topic")} error={errorOf("topic")}>
             {({ id, describedBy, isInvalid }) => (
               <Input
@@ -163,36 +111,7 @@ export function BookingLinkDialog({
               />
             )}
           </FormField>
-          <div className="grid gap-4 tablet:grid-cols-2">
-            <FormField label={t("meetings.duration")}>
-              {({ id }) => (
-                <DurationSelect
-                  id={id}
-                  value={draft.duration}
-                  onChange={(d) => set("duration", d)}
-                />
-              )}
-            </FormField>
-            <FormField label={t("meetings.link.window")}>
-              {({ id }) => (
-                <Select
-                  value={String(draft.windowDays)}
-                  onValueChange={(next) => set("windowDays", Number(next) as WindowDays)}
-                >
-                  <SelectTrigger id={id}>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {BOOKING_WINDOW_DAYS.map((days) => (
-                      <SelectItem key={days} value={String(days)}>
-                        {t("meetings.daysN", { count: days })}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-            </FormField>
-          </div>
+          <BookingLinkTimingFields draft={draft} set={set} />
           <FormField label={t("meetings.notes")}>
             {({ id }) => (
               <Textarea

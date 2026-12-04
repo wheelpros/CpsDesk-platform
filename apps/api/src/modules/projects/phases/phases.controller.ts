@@ -117,7 +117,7 @@ export class PhasesController {
     @Body(new ZodPipe(myPhaseStatusSchema)) input: MyPhaseStatus,
     @CurrentActor() actor: Actor,
   ): Promise<Phase> {
-    return this.phases.setMyStatus(agency.id, session.user, projectId, phaseId, input, actor);
+    return this.phases.setOwn(agency.id, session.user, projectId, phaseId, input, actor);
   }
 
   /** The signed-in person's own note on what they do on the phase. */
@@ -130,6 +130,6 @@ export class PhasesController {
     @Body(new ZodPipe(myPhaseNoteSchema)) input: MyPhaseNote,
     @CurrentActor() actor: Actor,
   ): Promise<Phase> {
-    return this.phases.setMyNote(agency.id, session.user, projectId, phaseId, input, actor);
+    return this.phases.setOwn(agency.id, session.user, projectId, phaseId, input, actor);
   }
 }
