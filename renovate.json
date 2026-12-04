@@ -13,6 +13,7 @@
       "groupName": "non-major dependencies"
     },
     { "matchDepTypes": ["devDependencies"], "matchUpdateTypes": ["patch"], "automerge": true },
-    { "matchManagers": ["dockerfile", "docker-compose"], "groupName": "docker images" }
+    { "matchManagers": ["dockerfile", "docker-compose"], "groupName": "docker images" },
+    { "matchManagers": ["github-actions"], "groupName": "github actions", "pinDigests": true }
   ]
 }

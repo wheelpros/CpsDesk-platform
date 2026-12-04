@@ -5,8 +5,9 @@ on:
   push:
     branches: [main]
 
+# A newer push to a pull request replaces its run; every push to main keeps its own.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 permissions:
@@ -15,11 +16,11 @@ permissions:
 jobs:
   checks:
     name: Lint, types and tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -27,7 +28,16 @@ jobs:
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
+      - run: pnpm build
       - run: pnpm knip
+      - name: Migrations match the schema
+        run: |
+          pnpm --filter @cpsdesk/db generate
+          if [ -n "$(git status --porcelain -- packages/db/drizzle)" ]; then
+            git status --short -- packages/db/drizzle
+            echo "::error::The schema changed without a migration. Run pnpm --filter @cpsdesk/db generate and commit it."
+            exit 1
+          fi
       # High and critical advisories fail the build, in shipped and dev dependencies alike.
       - run: pnpm audit --audit-level=high
       # Unit tests, plus database and API tests on Testcontainers (Docker is on the runner).
@@ -35,7 +45,7 @@ jobs:
 
   e2e:
     name: End-to-end (Arabic and English, part ${{ matrix.shard }} of 4)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # The suite runs one test at a time against a shared seeded database, so it is split
     # across machines instead: each part gets its own database and the sign-in setup.
     strategy:
@@ -43,9 +53,9 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4]
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -57,7 +67,7 @@ jobs:
       - run: pnpm db:seed
       - run: pnpm --filter @cpsdesk/web exec playwright install --with-deps chromium
       - run: pnpm --filter @cpsdesk/web e2e --shard=${{ matrix.shard }}/4
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: playwright-report-${{ matrix.shard }}
@@ -66,9 +76,9 @@ jobs:
 
   secrets:
     name: Secret scan
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       # The CLI directly: the gitleaks GitHub Action needs a paid licence for organisations.
@@ -81,18 +91,26 @@ jobs:
 
   images:
     name: Docker images
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         app: [api, web]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: docker build -f apps/${{ matrix.app }}/Dockerfile -t cpsdesk-${{ matrix.app }}:${{ github.sha }} .
       - name: Scan the image for known vulnerabilities
-        uses: aquasecurity/trivy-action@v0.36.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: cpsdesk-${{ matrix.app }}:${{ github.sha }}
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           trivyignores: .trivyignore.yaml
           exit-code: "1"
+
+  compose:
+    name: Compose file
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: cp .env.example .env
+      - run: docker compose config --quiet
