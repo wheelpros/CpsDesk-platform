@@ -26,6 +26,7 @@ type Team = {
   columns: {
     role: string;
     editable: boolean;
+    single: boolean;
     members: { id: string; name: string }[];
     candidates: { id: string; name: string }[];
   }[];
@@ -117,6 +118,39 @@ describe("a client's staff team", () => {
     const removed = await call(manager, "DELETE", `/api/clients/${northwind}/staff/${newcomer.id}`);
     expect(removed.statusCode).toBe(200);
     expect((await call(cookie, "GET", `/api/clients/${northwind}`)).statusCode).toBe(404);
+  });
+
+  it("holds one account manager: adding another replaces them", async () => {
+    const before = await teamOf(director);
+    expect(before.columns.map((c) => [c.role, c.single])).toEqual([
+      ["account_manager", true],
+      ["super_admin", false],
+      ["admin", false],
+    ]);
+    const sara = column(before, "account_manager").members[0]!;
+    const karim = await staffMember("account_manager", "Karim Manager");
+
+    const res = await call(director, "POST", `/api/clients/${northwind}/staff`, {
+      userId: karim.id,
+    });
+    expect(res.statusCode).toBe(200);
+    expect(column(res.json(), "account_manager").members.map((m: { id: string }) => m.id)).toEqual([
+      karim.id,
+    ]);
+    expect((await call(manager, "GET", `/api/clients/${northwind}`)).statusCode).toBe(404);
+    const audit = await withTenant(owner.db, acmeId, (tx) =>
+      tx.execute(
+        sql`select before, after from audit_events
+            where action = 'client.staff_removed' and target_id = ${northwind}
+            order by created_at desc limit 1`,
+      ),
+    );
+    expect(audit.rows[0]).toEqual({ before: { userId: sara.id }, after: { replacedBy: karim.id } });
+
+    await call(director, "POST", `/api/clients/${northwind}/staff`, { userId: sara.id });
+    expect(column(await teamOf(director), "account_manager").members.map((m) => m.id)).toEqual([
+      sara.id,
+    ]);
   });
 
   it("refuses a column the viewer doesn't manage", async () => {

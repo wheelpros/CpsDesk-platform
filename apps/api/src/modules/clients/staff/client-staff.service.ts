@@ -1,7 +1,13 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
 import type { ClientStaffTeam } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
-import { isTeamRole, teamColumnsFor, TEAM_ROLES, type Role } from "@cpsdesk/permissions";
+import {
+  isSoleTeamRole,
+  isTeamRole,
+  teamColumnsFor,
+  TEAM_ROLES,
+  type Role,
+} from "@cpsdesk/permissions";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { ClientStaffRepository } from "./client-staff.repository";
@@ -35,7 +41,12 @@ export class ClientStaffService {
     const role = await this.staff.activeStaffRole(agencyId, userId);
     if (!isTeamRole(role)) throw notFound();
     this.assertManages(viewer, role);
-    await this.staff.add(agencyId, account.id, userId, actor);
+    await this.staff.add(
+      agencyId,
+      account.id,
+      { userId, role, replacing: isSoleTeamRole(role) },
+      actor,
+    );
     return this.teamOf(agencyId, viewer, account.id);
   }
 
@@ -79,6 +90,7 @@ export class ClientStaffService {
           .filter((m) => m.role === role)
           .map((m) => ({ ...m, addedAt: m.addedAt.toISOString() })),
         editable: editable.includes(role),
+        single: isSoleTeamRole(role),
         candidates: candidates.filter((c) => c.role === role).map(({ id, name }) => ({ id, name })),
       })),
     };

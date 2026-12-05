@@ -314,7 +314,7 @@
       "title": "Team",
       "subtitle": "Who works on this client. Being on the team is what shows the client to them everywhere.",
       "columns": {
-        "account_manager": "Account Managers",
+        "account_manager": "Account Manager",
         "super_admin": "Super Admins",
         "admin": "Admins"
       },
@@ -325,13 +325,18 @@
       },
       "none": "No {{role}} yet",
       "add": "Add {{role}}…",
+      "change": "Change {{role}}…",
       "search": "Search staff",
       "noOneLeft": "No one left to add",
       "added": "{{name}} added to the team.",
+      "replaced": "{{name}} is now the account manager.",
       "removed": "{{name}} taken off the team.",
       "removeNamed": "Take {{name}} off the team",
       "removeTitle": "Remove from the team",
-      "removeBody": "{{name}} will be taken off this client's team and won't see the client in their lists."
+      "removeBody": "{{name}} will be taken off this client's team and won't see the client in their lists.",
+      "replaceTitle": "Change the account manager",
+      "replaceBody": "{{name}} will take over from {{current}} as this client's account manager. A client has one account manager, so {{current}} will leave the team and stop seeing the client.",
+      "replace": "Change"
     },
     "delete": {
       "open": "Delete client",

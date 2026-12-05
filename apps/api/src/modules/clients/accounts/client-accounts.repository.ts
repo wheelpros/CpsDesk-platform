@@ -1,5 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { CLIENT_NOTE_MAX_LENGTH, CLIENT_TEAMMATE_LIMIT } from "@cpsdesk/contracts";
+import type { TeamRole } from "@cpsdesk/permissions";
 import {
   and,
   asc,
@@ -136,11 +137,7 @@ export class ClientAccountsRepository {
         .update(users)
         .set({ clientAccountId: targetId })
         .where(eq(users.clientAccountId, sourceId));
-      await tx.execute(sql`
-        insert into ${clientStaff} (agency_id, client_account_id, user_id, added_by, added_at)
-        select agency_id, ${targetId}::uuid, user_id, added_by, added_at from ${clientStaff}
-        where client_account_id = ${sourceId}
-        on conflict do nothing`);
+      await moveStaff(tx, sourceId, targetId);
       await tx.execute(sql`
         insert into ${clientNotes} (agency_id, client_account_id, author_user_id, body, updated_at)
         select agency_id, ${targetId}::uuid, author_user_id, body, updated_at from ${clientNotes}
@@ -168,6 +165,27 @@ export class ClientAccountsRepository {
       return "merged";
     });
   }
+}
+
+/**
+ * The source's staff join the target's team. A client has one account
+ * manager: the target keeps its own, and only takes the source's latest when
+ * it has none.
+ */
+async function moveStaff(tx: TenantTx, sourceId: string, targetId: string) {
+  const soleRole = "account_manager" satisfies TeamRole;
+  await tx.execute(sql`
+    insert into ${clientStaff} (agency_id, client_account_id, user_id, added_by, added_at)
+    select cs.agency_id, ${targetId}::uuid, cs.user_id, cs.added_by, cs.added_at
+    from ${clientStaff} cs join ${users} u on u.id = cs.user_id
+    where cs.client_account_id = ${sourceId}
+      and (u.role <> ${soleRole} or (
+        not exists (select 1 from ${clientStaff} t join ${users} tu on tu.id = t.user_id
+                    where t.client_account_id = ${targetId} and tu.role = ${soleRole})
+        and cs.user_id = (select s.user_id from ${clientStaff} s join ${users} su on su.id = s.user_id
+                          where s.client_account_id = ${sourceId} and su.role = ${soleRole}
+                          order by s.added_at desc limit 1)))
+    on conflict do nothing`);
 }
 
 async function lockAccount(tx: TenantTx, accountId: string) {

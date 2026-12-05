@@ -3,9 +3,11 @@ import type { TeamRole } from "@cpsdesk/permissions";
 import {
   and,
   asc,
+  clientAccounts,
   clientStaff,
   eq,
   inArray,
+  ne,
   recordAudit,
   sql,
   users,
@@ -80,8 +82,48 @@ export class ClientStaffRepository {
     return rows[0]?.role ?? null;
   }
 
-  async add(agencyId: string, accountId: string, userId: string, actor: Actor): Promise<void> {
+  /**
+   * Puts someone on the team. With `replacing`, whoever else holds that role
+   * leaves in the same transaction; the account row is locked so two
+   * replacements at once can't both stay.
+   */
+  async add(
+    agencyId: string,
+    accountId: string,
+    member: { userId: string; role: TeamRole; replacing: boolean },
+    actor: Actor,
+  ): Promise<void> {
+    const { userId, role } = member;
     await withTenant(this.db, agencyId, async (tx) => {
+      if (member.replacing) {
+        await tx
+          .select({ id: clientAccounts.id })
+          .from(clientAccounts)
+          .where(eq(clientAccounts.id, accountId))
+          .for("update");
+        const replaced = await tx
+          .delete(clientStaff)
+          .where(
+            and(
+              eq(clientStaff.clientAccountId, accountId),
+              ne(clientStaff.userId, userId),
+              inArray(
+                clientStaff.userId,
+                tx.select({ id: users.id }).from(users).where(eq(users.role, role)),
+              ),
+            ),
+          )
+          .returning({ userId: clientStaff.userId });
+        for (const gone of replaced) {
+          await recordAudit(tx, agencyId, actor, {
+            action: "client.staff_removed",
+            targetType: "client_account",
+            targetId: accountId,
+            before: { userId: gone.userId },
+            after: { replacedBy: userId },
+          });
+        }
+      }
       const added = await tx
         .insert(clientStaff)
         .values({ agencyId, clientAccountId: accountId, userId, addedBy: actor.userId })

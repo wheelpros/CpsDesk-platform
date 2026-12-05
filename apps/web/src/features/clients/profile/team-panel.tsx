@@ -15,22 +15,33 @@ import { clientStaffQuery } from "../clients-queries";
 import { useClientMutation } from "./use-client-mutation";
 
 type Column = ClientStaffTeam["columns"][number];
+type Pick = { id: string; name: string };
+type Replacement = { member: Pick; current: ClientStaffMember };
 
 /**
  * The staff who work on the client, in three columns. Being on the team is
  * what shows the client to someone; which columns the viewer may change
- * follows their role, and the API says which.
+ * follows their role, and the API says which. The account manager's column
+ * holds one person, so choosing someone there asks before replacing them.
  */
 export function TeamPanel({ clientId }: { clientId: string }) {
   const { t } = useTranslation();
   const team = useQuery(clientStaffQuery(clientId));
   const [leaving, setLeaving] = useState<ClientStaffMember | null>(null);
+  const [replacing, setReplacing] = useState<Replacement | null>(null);
   const add = useClientMutation(
-    (member: { id: string; name: string }) => clientsApi.addStaff(clientId, member.id),
+    (member: Pick) => clientsApi.addStaff(clientId, member.id),
     (_, member) => {
-      toast.success(t("clientProfile.team.added", { name: isolate(member.name) }));
+      const key = replacing ? "replaced" : "added";
+      toast.success(t(`clientProfile.team.${key}`, { name: isolate(member.name) }));
+      setReplacing(null);
     },
   );
+  const choose = (column: Column, member: Pick) => {
+    const current = column.single ? column.members[0] : undefined;
+    if (current) setReplacing({ member, current });
+    else add.mutate(member);
+  };
   const remove = useClientMutation(
     (member: ClientStaffMember) => clientsApi.removeStaff(clientId, member.id),
     (_, member) => {
@@ -59,13 +70,13 @@ export function TeamPanel({ clientId }: { clientId: string }) {
             <TeamColumn
               key={column.role}
               column={column}
-              onAdd={(member) => add.mutate(member)}
+              onAdd={(member) => choose(column, member)}
               onRemove={setLeaving}
             />
           ))}
         </div>
       )}
-      {add.isError && (
+      {add.isError && !replacing && (
         <p role="alert" className="border-t border-line px-6 py-3 text-[13px] text-danger">
           {errorMessage(add.error, t)}
         </p>
@@ -90,13 +101,36 @@ export function TeamPanel({ clientId }: { clientId: string }) {
           </p>
         )}
       </ConfirmDialog>
+      <ConfirmDialog
+        open={replacing !== null}
+        onOpenChange={(open) => {
+          if (open) return;
+          setReplacing(null);
+          add.reset();
+        }}
+        title={t("clientProfile.team.replaceTitle")}
+        description={t("clientProfile.team.replaceBody", {
+          name: isolate(replacing?.member.name ?? ""),
+          current: isolate(replacing?.current.name ?? ""),
+        })}
+        confirmLabel={t("clientProfile.team.replace")}
+        cancelLabel={t("shared.cancel")}
+        pending={add.isPending}
+        onConfirm={() => replacing && add.mutate(replacing.member)}
+      >
+        {add.isError && (
+          <p role="alert" className="text-[13px] text-danger">
+            {errorMessage(add.error, t)}
+          </p>
+        )}
+      </ConfirmDialog>
     </Card>
   );
 }
 
 interface TeamColumnProps {
   column: Column;
-  onAdd: (member: { id: string; name: string }) => void;
+  onAdd: (member: Pick) => void;
   onRemove: (member: ClientStaffMember) => void;
 }
 
@@ -144,7 +178,12 @@ function TeamColumn({ column, onAdd, onRemove }: TeamColumnProps) {
       )}
       {column.editable && (
         <Combobox
-          placeholder={t("clientProfile.team.add", { role: one })}
+          placeholder={t(
+            column.single && column.members.length
+              ? "clientProfile.team.change"
+              : "clientProfile.team.add",
+            { role: one },
+          )}
           searchPlaceholder={t("clientProfile.team.search")}
           emptyText={t("clientProfile.team.noOneLeft")}
           options={column.candidates.map((c) => ({ value: c.id, label: c.name }))}
