@@ -6,6 +6,7 @@ import { AuthModule } from "./core/auth/auth.module";
 import type { IdentityProvider } from "./core/auth/google/google-identity";
 import { PermissionGuard } from "./core/permissions/permission.guard";
 import { PermissionsModule } from "./core/permissions/permissions.module";
+import { RealtimeModule } from "./core/realtime/realtime.module";
 import { OriginGuard } from "./core/http/origin.guard";
 import { DatabaseModule } from "./core/database/database.module";
 import { loggingModule } from "./core/logging/logging.module";
@@ -53,6 +54,7 @@ export class AppModule {
         StorageModule.register(options.objectStore),
         AuthModule.register(options.identityProvider),
         PermissionsModule,
+        RealtimeModule,
         AgencyModule,
         ClientsModule,
         PhotosModule,
