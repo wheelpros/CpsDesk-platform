@@ -27,10 +27,14 @@ describe("GET /shell/counts", () => {
       const cookie = await signIn(testApp.app, "acme", DEMO_PASSWORD, demoEmail(role, "acme"));
       const res = await counts(cookie);
       expect(res.statusCode).toBe(200);
-      // No module with a badge exists yet, so nobody has a count to see.
-      expect(shellCountsSchema.parse(res.json())).toEqual({});
+      expect(shellCountsSchema.parse(res.json())).toEqual({ messages: 0 });
     },
   );
+
+  it("leaves Messages out for a client's teammate", async () => {
+    const cookie = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
+    expect((await counts(cookie)).json()).toEqual({});
+  });
 
   it("needs a session", async () => {
     const res = await counts();

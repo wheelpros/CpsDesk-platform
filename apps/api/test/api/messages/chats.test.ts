@@ -71,6 +71,7 @@ describe("who a client's owner can message", () => {
     expect((await open(client, { kind: "client", clientId: northwind })).statusCode).toBe(404);
     const teammate = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
     expect((await call(teammate, "GET", "/api/messages/chats")).statusCode).toBe(403);
+    expect((await call(teammate, "GET", "/api/auth/me")).json().ownsCompany).toBe(false);
   });
 
   it("opens one chat per person, the same one from either side", async () => {
@@ -131,6 +132,15 @@ describe("the chat list", () => {
     expect((await listOf(director)).map((c) => c.id)).toContain(chat.id);
     expect((await listOf(client)).map((c) => c.id)).toContain(chat.id);
     expect((await listOf(manager)).map((c) => c.id)).not.toContain(chat.id);
+  });
+
+  it("counts unread messages on the menu badge", async () => {
+    const badge = async (cookie: string) =>
+      (await call(cookie, "GET", "/api/shell/counts")).json().messages;
+    const chat = (await open(client, { kind: "person", userId: ids.director })).json();
+    const before = await badge(client);
+    await sendAs(director, chat.id);
+    expect(await badge(client)).toBe(before + 1);
   });
 
   it("keeps a former account manager's chat for the client to read only", async () => {

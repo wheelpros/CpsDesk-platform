@@ -17,6 +17,7 @@ import { ThreadContextService } from "./thread/thread-context.service";
 import { ThreadController } from "./thread/thread.controller";
 import { ThreadRepository } from "./thread/thread.repository";
 import { ThreadService } from "./thread/thread.service";
+import { UnreadMessagesSource } from "./chats/unread-messages.source";
 
 /** Private chats between staff, and between a client company and the people who answer it. */
 @Module({
@@ -37,6 +38,8 @@ import { ThreadService } from "./thread/thread.service";
     LastSeenRepository,
     PresenceService,
     LiveStreamService,
+    UnreadMessagesSource,
   ],
+  exports: [UnreadMessagesSource],
 })
 export class MessagesModule {}
