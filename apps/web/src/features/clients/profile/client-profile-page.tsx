@@ -15,10 +15,10 @@ import { Skeleton } from "@/shared/ui/skeleton";
 import { ClientHeader } from "../client-header";
 import { clientProfileQuery } from "../clients-queries";
 import { NotFoundOrFailed } from "../not-found-or-failed";
-import { DeleteClientButton } from "./delete-client-button";
-import { DetailsPanel } from "./details-panel";
-import { PeoplePanel } from "./people-panel";
-import { TeamPanel } from "./team-panel";
+import { DeleteClientButton } from "./account/delete-client-button";
+import { DetailsPanel } from "./details/details-panel";
+import { PeoplePanel } from "./account/people-panel";
+import { TeamPanel } from "./team/team-panel";
 
 /**
  * A client's page for staff, the same stacked panels as the original

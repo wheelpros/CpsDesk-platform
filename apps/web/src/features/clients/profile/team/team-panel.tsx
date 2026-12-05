@@ -8,11 +8,11 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { toast } from "@/shared/ui/sonner";
-import { clientsApi } from "../clients-api";
-import { clientStaffQuery } from "../clients-queries";
+import { clientsApi } from "../../clients-api";
+import { clientStaffQuery } from "../../clients-queries";
 import { ReplaceMemberDialog } from "./replace-member-dialog";
 import { TeamColumn, type StaffCandidate, type TeamColumnData } from "./team-column";
-import { useClientMutation } from "./use-client-mutation";
+import { useClientMutation } from "../use-client-mutation";
 
 interface Addition {
   candidate: StaffCandidate;

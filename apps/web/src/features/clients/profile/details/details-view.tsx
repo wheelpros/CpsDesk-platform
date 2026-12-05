@@ -1,7 +1,7 @@
 import { MessageCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { ClientProfile } from "@cpsdesk/contracts";
-import { DetailField, DetailGrid } from "../detail-field";
+import { DetailField, DetailGrid } from "../../detail-field";
 
 /** wa.me wants the number as digits only, country code first. */
 const whatsappLink = (number: string) => `https://wa.me/${number.replace(/\D/g, "")}`;

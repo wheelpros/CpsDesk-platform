@@ -11,9 +11,9 @@ import { Combobox } from "@/shared/ui/combobox";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { Label } from "@/shared/ui/label";
 import { toast } from "@/shared/ui/sonner";
-import { clientsApi } from "../clients-api";
-import { clientPageQuery } from "../clients-queries";
-import { useClientMutation } from "./use-client-mutation";
+import { clientsApi } from "../../clients-api";
+import { clientPageQuery } from "../../clients-queries";
+import { useClientMutation } from "../use-client-mutation";
 
 /** Folding a duplicate account into this one: pick it, read what moves, type MERGE. */
 export function MergeSection({ client }: { client: ClientProfile }) {

@@ -4,8 +4,8 @@ import { CLIENT_NOTE_MAX_LENGTH } from "@cpsdesk/contracts";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Button } from "@/shared/ui/button";
 import { Textarea } from "@/shared/ui/textarea";
-import { clientsApi } from "../clients-api";
-import { useClientMutation } from "./use-client-mutation";
+import { clientsApi } from "../../clients-api";
+import { useClientMutation } from "../use-client-mutation";
 
 /** The viewer's own note about the client. No other staff member sees it, and the client never does. */
 export function PrivateNote({ clientId, note }: { clientId: string; note: string | null }) {

@@ -11,9 +11,9 @@ import { Button } from "@/shared/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { toast } from "@/shared/ui/sonner";
-import { clientsApi } from "../clients-api";
+import { clientsApi } from "../../clients-api";
 import { MergeSection } from "./merge-section";
-import { useClientMutation } from "./use-client-mutation";
+import { useClientMutation } from "../use-client-mutation";
 
 type Asking = { kind: "owner" | "remove"; person: ClientPerson } | null;
 

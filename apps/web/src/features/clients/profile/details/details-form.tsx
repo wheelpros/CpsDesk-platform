@@ -16,8 +16,8 @@ import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
 import { toast } from "@/shared/ui/sonner";
-import { clientsApi } from "../clients-api";
-import { useClientMutation } from "./use-client-mutation";
+import { clientsApi } from "../../clients-api";
+import { useClientMutation } from "../use-client-mutation";
 
 /* The same rules the API checks, with the reader's own messages. */
 const detailsForm = z.object({

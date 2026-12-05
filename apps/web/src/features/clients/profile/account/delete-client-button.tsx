@@ -8,8 +8,8 @@ import { errorMessage } from "@/shared/lib/error-message";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { toast } from "@/shared/ui/sonner";
-import { clientsApi } from "../clients-api";
-import { useClientMutation } from "./use-client-mutation";
+import { clientsApi } from "../../clients-api";
+import { useClientMutation } from "../use-client-mutation";
 
 /**
  * Permanent, for privacy requests: typed DELETE, and the owner's email the
