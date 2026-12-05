@@ -6,9 +6,9 @@ import type {
   ClientMessagingViewer,
   MessagingViewer,
   StaffMessagingViewer,
-} from "../messaging-viewer";
-import { ChatPartiesRepository } from "./chat-parties.repository";
-import { canSee, type ChatPerson } from "./chat-rules";
+} from "../access/messaging-viewer";
+import { ChatPartiesRepository } from "../access/chat-parties.repository";
+import { canSee, type ChatPerson } from "../access/chat-rules";
 import { counterpartFor } from "./chat-summary";
 import { ChatsRepository, type ChatKey } from "./chats.repository";
 

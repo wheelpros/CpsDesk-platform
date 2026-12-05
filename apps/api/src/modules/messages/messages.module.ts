@@ -1,10 +1,10 @@
 import { Module } from "@nestjs/common";
 import { ChatContactsService } from "./chats/chat-contacts.service";
-import { ChatPartiesRepository } from "./chats/chat-parties.repository";
+import { ChatPartiesRepository } from "./access/chat-parties.repository";
 import { ChatsController } from "./chats/chats.controller";
 import { ChatsRepository } from "./chats/chats.repository";
 import { ChatsService } from "./chats/chats.service";
-import { MessagingViewerService } from "./messaging-viewer";
+import { MessagingViewerService } from "./access/messaging-viewer";
 
 /** Private chats between staff, and between a client company and the people who answer it. */
 @Module({

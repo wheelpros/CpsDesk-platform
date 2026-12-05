@@ -1,8 +1,14 @@
 import { MESSAGE_PREVIEW_LENGTH, type ChatCounterpart, type ChatSummary } from "@cpsdesk/contracts";
 import { photoUrlOf } from "../../photos/photo-url";
-import type { MessagingViewer } from "../messaging-viewer";
+import type { MessagingViewer } from "../access/messaging-viewer";
 import { marksOf, senderSideOf, statusOf } from "./chat-marks";
-import { counterpartOf, isReadOnly, otherSide, sideOf, type ChatParties } from "./chat-rules";
+import {
+  counterpartOf,
+  isReadOnly,
+  otherSide,
+  sideOf,
+  type ChatParties,
+} from "../access/chat-rules";
 import type { ChatRecord } from "./chats.repository";
 
 export function counterpartFor(parties: ChatParties, viewer: MessagingViewer): ChatCounterpart {

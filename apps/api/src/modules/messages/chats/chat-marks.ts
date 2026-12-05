@@ -1,5 +1,5 @@
 import type { Message } from "@cpsdesk/contracts";
-import type { ChatSide } from "./chat-rules";
+import type { ChatSide } from "../access/chat-rules";
 import type { ChatRow } from "./chats.repository";
 
 export interface SideMarks {

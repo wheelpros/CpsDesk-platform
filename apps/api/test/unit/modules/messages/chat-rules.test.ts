@@ -6,11 +6,11 @@ import {
   sideOf,
   type ChatParties,
   type ChatPerson,
-} from "../../../../src/modules/messages/chats/chat-rules";
+} from "../../../../src/modules/messages/access/chat-rules";
 import type {
   ClientMessagingViewer,
   StaffMessagingViewer,
-} from "../../../../src/modules/messages/messaging-viewer";
+} from "../../../../src/modules/messages/access/messaging-viewer";
 
 const person = (id: string, role: string, active = true): ChatPerson => ({
   id,

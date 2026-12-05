@@ -1,8 +1,8 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
 import { DIRECTOR_ROLE } from "@cpsdesk/permissions";
-import type { UserRow } from "../../core/auth/sessions.repository";
-import { PermissionService } from "../../core/permissions/permission.service";
-import { ChatPartiesRepository } from "./chats/chat-parties.repository";
+import type { UserRow } from "../../../core/auth/sessions.repository";
+import { PermissionService } from "../../../core/permissions/permission.service";
+import { ChatPartiesRepository } from "./chat-parties.repository";
 
 /** Staff with pages.messages: chats with colleagues, and the clients they answer. */
 export interface StaffMessagingViewer {

@@ -1,6 +1,6 @@
 import type { ChatCounterpart } from "@cpsdesk/contracts";
 import { DIRECTOR_ROLE } from "@cpsdesk/permissions";
-import type { MessagingViewer } from "../messaging-viewer";
+import type { MessagingViewer } from "./messaging-viewer";
 
 export interface ChatPerson {
   id: string;

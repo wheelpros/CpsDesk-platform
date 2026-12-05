@@ -2,9 +2,9 @@ import { Injectable } from "@nestjs/common";
 import type { ChatContact, ChatList, ChatSummary, OpenChat } from "@cpsdesk/contracts";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
-import { MessagingViewerService, type MessagingViewer } from "../messaging-viewer";
+import { MessagingViewerService, type MessagingViewer } from "../access/messaging-viewer";
 import { ChatContactsService } from "./chat-contacts.service";
-import { canSee } from "./chat-rules";
+import { canSee } from "../access/chat-rules";
 import { summaryOf } from "./chat-summary";
 import { ChatsRepository, type ChatRecord } from "./chats.repository";
 

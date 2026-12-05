@@ -19,9 +19,9 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import type { MessagingViewer } from "../messaging-viewer";
-import { managerIdOf } from "./chat-parties.repository";
-import type { ChatParties, ChatPerson } from "./chat-rules";
+import type { MessagingViewer } from "../access/messaging-viewer";
+import { managerIdOf } from "../access/chat-parties.repository";
+import type { ChatParties, ChatPerson } from "../access/chat-rules";
 
 export type ChatRow = typeof chats.$inferSelect;
 
