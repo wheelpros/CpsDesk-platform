@@ -5,16 +5,27 @@ import { ChatsController } from "./chats/chats.controller";
 import { ChatsRepository } from "./chats/chats.repository";
 import { ChatsService } from "./chats/chats.service";
 import { MessagingViewerService } from "./access/messaging-viewer";
+import { MessageWritesRepository } from "./thread/message-writes.repository";
+import { MessageWritesService } from "./thread/message-writes.service";
+import { ThreadContextService } from "./thread/thread-context.service";
+import { ThreadController } from "./thread/thread.controller";
+import { ThreadRepository } from "./thread/thread.repository";
+import { ThreadService } from "./thread/thread.service";
 
 /** Private chats between staff, and between a client company and the people who answer it. */
 @Module({
-  controllers: [ChatsController],
+  controllers: [ChatsController, ThreadController],
   providers: [
     MessagingViewerService,
     ChatPartiesRepository,
     ChatsRepository,
     ChatsService,
     ChatContactsService,
+    ThreadContextService,
+    ThreadRepository,
+    ThreadService,
+    MessageWritesRepository,
+    MessageWritesService,
   ],
 })
 export class MessagesModule {}

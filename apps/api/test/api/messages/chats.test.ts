@@ -1,16 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import {
-  chatMessages,
-  chats,
-  clientAccounts,
-  createDb,
-  DEMO_PASSWORD,
-  eq,
-  sql,
-  users,
-  withTenant,
-  type Db,
-} from "@cpsdesk/db";
+import { clientAccounts, createDb, DEMO_PASSWORD, users, withTenant, type Db } from "@cpsdesk/db";
 import { hash } from "@node-rs/argon2";
 import { agencyIdOf, caller, signInAs } from "../support/people";
 import { signIn, startTestApp, type TestApp } from "../support/test-app";
@@ -58,24 +47,13 @@ const open = (cookie: string, body: object) => call(cookie, "POST", "/api/messag
 const listOf = async (cookie: string): Promise<Summary[]> =>
   (await call(cookie, "GET", "/api/messages/chats")).json().items;
 
-/** Stands in for a sent message until sending has its own tests. */
-async function sendDirect(chatId: string, senderUserId: string) {
-  await withTenant(owner.db, acmeId, async (tx) => {
-    const [chat] = await tx
-      .update(chats)
-      .set({ lastSeq: sql`${chats.lastSeq} + 1`, lastMessageAt: sql`now()` })
-      .where(eq(chats.id, chatId))
-      .returning();
-    await tx.insert(chatMessages).values({
-      agencyId: acmeId,
-      chatId,
-      seq: chat!.lastSeq,
-      senderUserId,
-      senderName: "Someone",
-      body: "Hello",
-    });
+const sendAs = (cookie: string, chatId: string) =>
+  call(cookie, "POST", `/api/messages/chats/${chatId}/messages`, {
+    body: "Hello",
+    replyToId: null,
+    link: null,
+    clientRef: crypto.randomUUID(),
   });
-}
 
 describe("who a client's owner can message", () => {
   it("is the Director and their account manager", async () => {
@@ -149,7 +127,7 @@ describe("the chat list", () => {
   it("shows chats once they have messages, and only to their two sides", async () => {
     const chat = (await open(client, { kind: "person", userId: ids.director })).json();
     expect((await listOf(director)).map((c) => c.id)).not.toContain(chat.id);
-    await sendDirect(chat.id, ids.director!);
+    await sendAs(director, chat.id);
     expect((await listOf(director)).map((c) => c.id)).toContain(chat.id);
     expect((await listOf(client)).map((c) => c.id)).toContain(chat.id);
     expect((await listOf(manager)).map((c) => c.id)).not.toContain(chat.id);
@@ -157,7 +135,7 @@ describe("the chat list", () => {
 
   it("keeps a former account manager's chat for the client to read only", async () => {
     const chat = (await open(manager, { kind: "client", clientId: northwind })).json();
-    await sendDirect(chat.id, ids["account-manager"]!);
+    await sendAs(manager, chat.id);
     const [karim] = await withTenant(owner.db, acmeId, async (tx) =>
       tx
         .insert(users)

@@ -36,4 +36,40 @@ describe("messages across agencies", () => {
     const acmeChats = (await call("GET", "/api/messages/chats", host("acme"))).json().items;
     expect(acmeChats.map((c: { id: string }) => c.id)).not.toContain(betaChat.id);
   });
+
+  it("never reads, writes to or marks another agency's chat", async () => {
+    const [betaClient] = await clientsOf("beta");
+    const betaChat = (
+      await call("POST", "/api/messages/chats", host("beta"), {
+        kind: "client",
+        clientId: betaClient!.id,
+      })
+    ).json();
+    const sent = (
+      await call("POST", `/api/messages/chats/${betaChat.id}/messages`, host("beta"), {
+        body: "Hello",
+        replyToId: null,
+        link: null,
+        clientRef: crypto.randomUUID(),
+      })
+    ).json();
+    const url = `/api/messages/chats/${betaChat.id}`;
+    const tries = [
+      call("GET", url, host("acme")),
+      call("POST", `${url}/messages`, host("acme"), {
+        body: "Taken",
+        replyToId: null,
+        link: null,
+        clientRef: crypto.randomUUID(),
+      }),
+      call("PATCH", `${url}/messages/${sent.id}`, host("acme"), { body: "Taken" }),
+      call("DELETE", `${url}/messages/${sent.id}`, host("acme")),
+      call("POST", `${url}/marks`, host("acme"), { seq: 1, read: true }),
+    ];
+    for (const res of await Promise.all(tries)) {
+      expect(res.statusCode).toBe(404);
+      expect(res.json()).toEqual({ error: { code: "not_found", message: "Not found" } });
+    }
+    expect((await call("GET", url, host("beta"))).json().items).toHaveLength(1);
+  });
 });
