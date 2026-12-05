@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { CLIENT_NOTE_MAX_LENGTH, CLIENT_TEAMMATE_LIMIT } from "@cpsdesk/contracts";
-import type { TeamRole } from "@cpsdesk/permissions";
+import { SOLE_TEAM_ROLES } from "@cpsdesk/permissions";
 import {
   and,
   asc,
@@ -168,23 +168,29 @@ export class ClientAccountsRepository {
 }
 
 /**
- * The source's staff join the target's team. A client has one account
- * manager: the target keeps its own, and only takes the source's latest when
- * it has none.
+ * The source's staff join the target's team. A sole role such as account
+ * manager stays with the target's holder, and only the source's latest holder
+ * moves when the target has none.
  */
 async function moveStaff(tx: TenantTx, sourceId: string, targetId: string) {
-  const soleRole = "account_manager" satisfies TeamRole;
+  const soleRoles = sql.join(
+    SOLE_TEAM_ROLES.map((role) => sql`${role}`),
+    sql`, `,
+  );
   await tx.execute(sql`
     insert into ${clientStaff} (agency_id, client_account_id, user_id, added_by, added_at)
     select cs.agency_id, ${targetId}::uuid, cs.user_id, cs.added_by, cs.added_at
     from ${clientStaff} cs join ${users} u on u.id = cs.user_id
-    where cs.client_account_id = ${sourceId}
-      and (u.role <> ${soleRole} or (
-        not exists (select 1 from ${clientStaff} t join ${users} tu on tu.id = t.user_id
-                    where t.client_account_id = ${targetId} and tu.role = ${soleRole})
-        and cs.user_id = (select s.user_id from ${clientStaff} s join ${users} su on su.id = s.user_id
-                          where s.client_account_id = ${sourceId} and su.role = ${soleRole}
-                          order by s.added_at desc limit 1)))
+    where cs.client_account_id = ${sourceId} and u.role not in (${soleRoles})
+    on conflict do nothing`);
+  await tx.execute(sql`
+    insert into ${clientStaff} (agency_id, client_account_id, user_id, added_by, added_at)
+    select distinct on (u.role) cs.agency_id, ${targetId}::uuid, cs.user_id, cs.added_by, cs.added_at
+    from ${clientStaff} cs join ${users} u on u.id = cs.user_id
+    where cs.client_account_id = ${sourceId} and u.role in (${soleRoles})
+      and not exists (select 1 from ${clientStaff} held join ${users} hu on hu.id = held.user_id
+                      where held.client_account_id = ${targetId} and hu.role = u.role)
+    order by u.role, cs.added_at desc
     on conflict do nothing`);
 }
 

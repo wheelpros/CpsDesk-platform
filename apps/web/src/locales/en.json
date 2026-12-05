@@ -302,7 +302,7 @@
       "choose": "Choose an account…",
       "none": "No other clients match.",
       "title": "Merge accounts",
-      "body": "{{source}} moves into {{target}}: {{people}}, its staff team and its notes. {{source}} is then deleted. This can't be undone.",
+      "body": "{{source}} moves into {{target}}: {{people}}, its staff team and its notes. {{target}} keeps one account manager: its own, or {{source}}'s if it has none. {{source}} is then deleted. This can't be undone.",
       "people_one": "{{count}} person",
       "people_other": "{{count}} people",
       "namesDiffer": "The company names are different, so check these really are the same company.",

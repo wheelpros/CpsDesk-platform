@@ -14,6 +14,7 @@ import {
   withTenant,
   type Actor,
   type Db,
+  type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 
@@ -93,37 +94,9 @@ export class ClientStaffRepository {
     member: { userId: string; role: TeamRole; replacing: boolean },
     actor: Actor,
   ): Promise<void> {
-    const { userId, role } = member;
+    const { userId } = member;
     await withTenant(this.db, agencyId, async (tx) => {
-      if (member.replacing) {
-        await tx
-          .select({ id: clientAccounts.id })
-          .from(clientAccounts)
-          .where(eq(clientAccounts.id, accountId))
-          .for("update");
-        const replaced = await tx
-          .delete(clientStaff)
-          .where(
-            and(
-              eq(clientStaff.clientAccountId, accountId),
-              ne(clientStaff.userId, userId),
-              inArray(
-                clientStaff.userId,
-                tx.select({ id: users.id }).from(users).where(eq(users.role, role)),
-              ),
-            ),
-          )
-          .returning({ userId: clientStaff.userId });
-        for (const gone of replaced) {
-          await recordAudit(tx, agencyId, actor, {
-            action: "client.staff_removed",
-            targetType: "client_account",
-            targetId: accountId,
-            before: { userId: gone.userId },
-            after: { replacedBy: userId },
-          });
-        }
-      }
+      if (member.replacing) await releaseRole(tx, { agencyId, accountId }, member, actor);
       const added = await tx
         .insert(clientStaff)
         .values({ agencyId, clientAccountId: accountId, userId, addedBy: actor.userId })
@@ -159,6 +132,40 @@ export class ClientStaffRepository {
         before: { userId },
       });
       return true;
+    });
+  }
+}
+
+/** Takes whoever else holds the newcomer's role off the team, under a lock on the account. */
+async function releaseRole(
+  tx: TenantTx,
+  { agencyId, accountId }: { agencyId: string; accountId: string },
+  newcomer: { userId: string; role: TeamRole },
+  actor: Actor,
+) {
+  await tx
+    .select({ id: clientAccounts.id })
+    .from(clientAccounts)
+    .where(eq(clientAccounts.id, accountId))
+    .for("update");
+  const holders = tx.select({ id: users.id }).from(users).where(eq(users.role, newcomer.role));
+  const replaced = await tx
+    .delete(clientStaff)
+    .where(
+      and(
+        eq(clientStaff.clientAccountId, accountId),
+        ne(clientStaff.userId, newcomer.userId),
+        inArray(clientStaff.userId, holders),
+      ),
+    )
+    .returning({ userId: clientStaff.userId });
+  for (const { userId } of replaced) {
+    await recordAudit(tx, agencyId, actor, {
+      action: "client.staff_removed",
+      targetType: "client_account",
+      targetId: accountId,
+      before: { userId },
+      after: { replacedBy: newcomer.userId },
     });
   }
 }

@@ -159,6 +159,14 @@ test.describe("Clients Management in English", () => {
     await page.getByRole("alertdialog").getByRole("button", { name: "Remove" }).click();
     await expect(team.getByText("No admin yet")).toBeVisible();
 
+    const manager = team.getByRole("region", { name: "Account Manager" });
+    await manager.getByRole("combobox", { name: "Add account manager…" }).click();
+    await page.getByRole("option", { name: "Sara Account Manager" }).click();
+    await expect(page.getByText("⁨Sara Account Manager⁩ added to the team.")).toBeVisible();
+    await manager.getByRole("combobox", { name: "Change account manager…" }).click();
+    await expect(page.getByText("No one left to add")).toBeVisible();
+    await page.keyboard.press("Escape");
+
     await expectNoViolations(page);
   });
 
@@ -209,7 +217,9 @@ test.describe("Clients Management in Arabic", () => {
     await page.getByRole("link", { name: "عرض مطاعم الواحة" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "ملف العميل" })).toBeVisible();
     const team = page.getByRole("region", { name: "الفريق" });
-    await expect(team.getByText("مديرة الحسابات")).toBeVisible();
+    await expect(
+      team.getByRole("region", { name: "مدير الحساب" }).getByText("مديرة الحسابات"),
+    ).toBeVisible();
     await expectNoViolations(page);
   });
 
