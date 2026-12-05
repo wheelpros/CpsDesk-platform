@@ -100,7 +100,12 @@ describe("catalog defaults, as in the original portal", () => {
     const cookie = await signInAs("client");
     expect((await listClients(cookie)).statusCode).toBe(403);
     const me = await call(cookie, "GET", "/api/auth/me");
-    expect(me.json()).toMatchObject({ kind: "client", role: null, permissions: [] });
+    expect(me.json()).toMatchObject({
+      kind: "client",
+      role: null,
+      permissions: [],
+      ownsCompany: true,
+    });
   });
 });
 

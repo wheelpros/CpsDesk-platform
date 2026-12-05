@@ -1,6 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import {
   and,
+  clientAccounts,
   eq,
   isNull,
   ne,
@@ -37,6 +38,22 @@ export class SessionsRepository {
         .where(sql`lower(${users.email}) = ${email.toLowerCase()}`),
     );
     return rows[0] ?? null;
+  }
+
+  async ownsCompany(agencyId: string, user: UserRow): Promise<boolean> {
+    if (!user.clientAccountId) return false;
+    const [account] = await withTenant(this.db, agencyId, (tx) =>
+      tx
+        .select({ id: clientAccounts.id })
+        .from(clientAccounts)
+        .where(
+          and(
+            eq(clientAccounts.id, user.clientAccountId!),
+            eq(clientAccounts.ownerUserId, user.id),
+          ),
+        ),
+    );
+    return account !== undefined;
   }
 
   async create(agencyId: string, session: NewSession, actor: Actor): Promise<SessionRow> {
