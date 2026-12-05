@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 import { ClientAccountsController } from "./accounts/client-accounts.controller";
 import { ClientAccountsRepository } from "./accounts/client-accounts.repository";
+import { ClientMergeRepository } from "./accounts/client-merge.repository";
 import { ClientAccountsService } from "./accounts/client-accounts.service";
 import { ClientDetailsService } from "./details/client-details.service";
 import { ClientInvitesRepository } from "./invitations/client-invites.repository";
@@ -41,6 +42,7 @@ import { ClientTeamService } from "./team/client-team.service";
     ClientStaffRepository,
     ClientAccountsService,
     ClientAccountsRepository,
+    ClientMergeRepository,
     SignUpQueueService,
     SignUpQueueRepository,
     ClientTeamService,
