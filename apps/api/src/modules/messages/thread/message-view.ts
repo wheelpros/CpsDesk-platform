@@ -1,9 +1,9 @@
 import { MESSAGE_EDIT_WINDOW_MINUTES, type Message } from "@cpsdesk/contracts";
+import { canWrite, otherSide, sideOf, type ChatSide } from "../access/chat-rules";
 import type { MessagingViewer } from "../access/messaging-viewer";
-import type { ChatSide } from "../access/chat-rules";
-import { senderSideOf, statusOf, type SideMarks } from "../chats/chat-marks";
+import { marksOf, senderSideOf, statusOf, type SideMarks } from "../chats/chat-marks";
 import { previewOf } from "../chats/chat-summary";
-import type { ChatRow } from "../chats/chats.repository";
+import type { ChatRecord, ChatRow } from "../chats/chats.repository";
 import type { ThreadMessage } from "./thread.repository";
 
 const WINDOW_MS = MESSAGE_EDIT_WINDOW_MINUTES * 60_000;
@@ -16,6 +16,19 @@ export interface ThreadContext {
   theirs: SideMarks;
   writable: boolean;
   now: Date;
+}
+
+/** The chat as it stands for one of its parties. */
+export function threadContextOf(record: ChatRecord, viewer: MessagingViewer): ThreadContext {
+  const side = sideOf(record.parties, viewer)!;
+  return {
+    chat: record.chat,
+    viewer,
+    side,
+    theirs: marksOf(record.chat, otherSide(side)),
+    writable: canWrite(record.parties, viewer),
+    now: new Date(),
+  };
 }
 
 /** Only the person who wrote it may change it, and only for a few minutes. */

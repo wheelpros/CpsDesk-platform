@@ -86,8 +86,10 @@ export const chatPageSchema = z.object({
   before: z.number().int().positive().nullable(),
   /** How far the other side has received and read, by message number. */
   theirs: z.object({ delivered: z.number().int(), read: z.number().int() }),
-  /** The other person's presence; null for a client company or a read-only chat. */
-  presence: z.object({ online: z.boolean(), lastSeenAt: z.iso.datetime().nullable() }).nullable(),
+  /** The person on the other side (a company's owner); null when nobody can answer. */
+  presence: z
+    .object({ userId: z.uuid(), online: z.boolean(), lastSeenAt: z.iso.datetime().nullable() })
+    .nullable(),
 });
 export type ChatPage = z.infer<typeof chatPageSchema>;
 

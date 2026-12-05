@@ -5,6 +5,12 @@ import { ChatsController } from "./chats/chats.controller";
 import { ChatsRepository } from "./chats/chats.repository";
 import { ChatsService } from "./chats/chats.service";
 import { MessagingViewerService } from "./access/messaging-viewer";
+import { ChatAudienceService } from "./live/chat-audience.service";
+import { LastSeenRepository } from "./live/last-seen.repository";
+import { LiveStreamService } from "./live/live-stream.service";
+import { LiveController } from "./live/live.controller";
+import { MessageEventsService } from "./live/message-events.service";
+import { PresenceService } from "./live/presence.service";
 import { MessageWritesRepository } from "./thread/message-writes.repository";
 import { MessageWritesService } from "./thread/message-writes.service";
 import { ThreadContextService } from "./thread/thread-context.service";
@@ -14,7 +20,7 @@ import { ThreadService } from "./thread/thread.service";
 
 /** Private chats between staff, and between a client company and the people who answer it. */
 @Module({
-  controllers: [ChatsController, ThreadController],
+  controllers: [ChatsController, ThreadController, LiveController],
   providers: [
     MessagingViewerService,
     ChatPartiesRepository,
@@ -26,6 +32,11 @@ import { ThreadService } from "./thread/thread.service";
     ThreadService,
     MessageWritesRepository,
     MessageWritesService,
+    ChatAudienceService,
+    MessageEventsService,
+    LastSeenRepository,
+    PresenceService,
+    LiveStreamService,
   ],
 })
 export class MessagesModule {}

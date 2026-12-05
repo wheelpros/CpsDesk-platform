@@ -7,6 +7,8 @@ import {
 } from "@cpsdesk/contracts";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { summaryOf } from "../chats/chat-summary";
+import { MessageEventsService } from "../live/message-events.service";
+import { PresenceService } from "../live/presence.service";
 import { messageOf } from "./message-view";
 import { ThreadContextService } from "./thread-context.service";
 import { ThreadRepository } from "./thread.repository";
@@ -17,6 +19,8 @@ export class ThreadService {
   constructor(
     private readonly contexts: ThreadContextService,
     private readonly thread: ThreadRepository,
+    private readonly events: MessageEventsService,
+    private readonly presence: PresenceService,
   ) {}
 
   async page(
@@ -34,12 +38,15 @@ export class ThreadService {
       items: items.map((item) => messageOf(item, context)),
       before: hasOlder ? items[0]!.message.seq : null,
       theirs: context.theirs,
-      presence: null,
+      presence: context.writable
+        ? await this.presence.across(agencyId, record, context.viewer)
+        : null,
     };
   }
 
   async mark(agencyId: string, user: UserRow, chatId: string, input: MarkChat): Promise<void> {
     const { record, context } = await this.contexts.open(agencyId, user, chatId);
-    await this.thread.mark(agencyId, record.chat.id, context.side, input);
+    const chat = await this.thread.mark(agencyId, record.chat.id, context.side, input);
+    await this.events.marks(agencyId, record, context.side, chat);
   }
 }

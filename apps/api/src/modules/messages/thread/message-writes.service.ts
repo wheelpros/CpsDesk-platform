@@ -12,13 +12,18 @@ import {
 } from "@cpsdesk/contracts";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
+import type { ChatRecord } from "../chats/chats.repository";
+import { MessageEventsService } from "../live/message-events.service";
 import { messageOf, type ThreadContext } from "./message-view";
 import { MessageWritesRepository, type OwnChange } from "./message-writes.repository";
 import { ThreadContextService } from "./thread-context.service";
-import { ThreadRepository, type MessageRow } from "./thread.repository";
+import { ThreadRepository, type MessageRow, type ThreadMessage } from "./thread.repository";
 
 const READ_ONLY = "This chat is read-only now.";
 const TOO_LATE = `A message can only be changed for ${MESSAGE_EDIT_WINDOW_MINUTES} minutes after it's sent.`;
+
+type MessageIds = { chatId: string; messageId: string };
+type Opened = { record: ChatRecord; context: ThreadContext };
 
 /** Sending, and the sender's own edits and deletes within the window. */
 @Injectable()
@@ -27,6 +32,7 @@ export class MessageWritesService {
     private readonly contexts: ThreadContextService,
     private readonly writes: MessageWritesRepository,
     private readonly thread: ThreadRepository,
+    private readonly events: MessageEventsService,
   ) {}
 
   async send(
@@ -35,47 +41,44 @@ export class MessageWritesService {
     chatId: string,
     input: SendMessage,
   ): Promise<Message> {
-    const { context } = await this.writable(agencyId, user, chatId);
+    const opened = await this.writable(agencyId, user, chatId);
     if (input.link) throw new BadRequestException("Links to portal items aren't available yet.");
     const outcome = await this.writes.send(agencyId, {
-      chatId: context.chat.id,
-      side: context.side,
+      chatId: opened.record.chat.id,
+      side: opened.context.side,
       sender: { id: user.id, name: user.name },
       body: input.body,
       replyToId: input.replyToId,
       clientRef: input.clientRef,
     });
-    if (outcome.kind === "bad_reply")
+    if (outcome.kind === "bad_reply") {
       throw new BadRequestException("That message isn't in this chat.");
-    return this.viewOf(agencyId, outcome.message, context);
+    }
+    const item = await this.withReply(agencyId, outcome.message);
+    if (outcome.kind === "sent") {
+      await this.events.message(agencyId, opened.record, item, "message.created");
+    }
+    return messageOf(item, opened.context);
   }
 
   async edit(
     agencyId: string,
     user: UserRow,
-    ids: { chatId: string; messageId: string },
+    ids: MessageIds,
     input: EditMessage,
   ): Promise<Message> {
-    const { context } = await this.writable(agencyId, user, ids.chatId);
-    const change = await this.ownChange(agencyId, user, context, ids.messageId);
-    const edited = await this.writes.edit(agencyId, change, input.body);
-    if (!edited) throw new ConflictException(TOO_LATE);
-    return this.viewOf(agencyId, edited, context);
+    const opened = await this.writable(agencyId, user, ids.chatId);
+    const change = await this.ownChange(agencyId, user, opened, ids.messageId);
+    return this.changed(agencyId, opened, await this.writes.edit(agencyId, change, input.body));
   }
 
-  async delete(
-    agencyId: string,
-    user: UserRow,
-    ids: { chatId: string; messageId: string },
-  ): Promise<Message> {
-    const { context } = await this.writable(agencyId, user, ids.chatId);
-    const change = await this.ownChange(agencyId, user, context, ids.messageId);
-    const deleted = await this.writes.delete(agencyId, change);
-    if (!deleted) throw new ConflictException(TOO_LATE);
-    return this.viewOf(agencyId, deleted, context);
+  async delete(agencyId: string, user: UserRow, ids: MessageIds): Promise<Message> {
+    const opened = await this.writable(agencyId, user, ids.chatId);
+    const change = await this.ownChange(agencyId, user, opened, ids.messageId);
+    return this.changed(agencyId, opened, await this.writes.delete(agencyId, change));
   }
 
-  private async writable(agencyId: string, user: UserRow, chatId: string) {
+  private async writable(agencyId: string, user: UserRow, chatId: string): Promise<Opened> {
     const opened = await this.contexts.open(agencyId, user, chatId);
     if (!opened.context.writable) throw new ForbiddenException(READ_ONLY);
     return opened;
@@ -85,41 +88,44 @@ export class MessageWritesService {
   private async ownChange(
     agencyId: string,
     user: UserRow,
-    context: ThreadContext,
+    { record }: Opened,
     messageId: string,
   ): Promise<OwnChange> {
     const message = isUuid(messageId)
-      ? await this.thread.message(agencyId, context.chat.id, messageId)
+      ? await this.thread.message(agencyId, record.chat.id, messageId)
       : null;
     if (!message || message.senderUserId !== user.id) throw notFound();
     return {
-      chatId: context.chat.id,
+      chatId: record.chat.id,
       messageId,
       senderId: user.id,
       windowMinutes: MESSAGE_EDIT_WINDOW_MINUTES,
     };
   }
 
-  /** The message as the sender now sees it, with the quoted one if it replies. */
-  private async viewOf(
+  private async changed(
     agencyId: string,
-    message: MessageRow,
-    context: ThreadContext,
+    opened: Opened,
+    message: MessageRow | null,
   ): Promise<Message> {
-    const replyTo = message.replyToId
-      ? await this.thread.message(agencyId, context.chat.id, message.replyToId)
+    if (!message) throw new ConflictException(TOO_LATE);
+    const item = await this.withReply(agencyId, message);
+    await this.events.message(agencyId, opened.record, item, "message.changed");
+    return messageOf(item, { ...opened.context, now: new Date() });
+  }
+
+  private async withReply(agencyId: string, message: MessageRow): Promise<ThreadMessage> {
+    const quoted = message.replyToId
+      ? await this.thread.message(agencyId, message.chatId, message.replyToId)
       : null;
-    return messageOf(
-      {
-        message,
-        replyTo: replyTo && {
-          id: replyTo.id,
-          senderName: replyTo.senderName,
-          body: replyTo.body,
-          deleted: replyTo.deletedAt !== null,
-        },
+    return {
+      message,
+      replyTo: quoted && {
+        id: quoted.id,
+        senderName: quoted.senderName,
+        body: quoted.body,
+        deleted: quoted.deletedAt !== null,
       },
-      { ...context, now: new Date() },
-    );
+    };
   }
 }
