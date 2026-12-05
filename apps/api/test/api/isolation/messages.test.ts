@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import { hostOf as host } from "../support/test-app";
+import { twoAgencies } from "../support/two-agencies";
+
+const agencies = twoAgencies();
+const { call, clientsOf } = agencies;
+
+type Contact = { userId: string | null; clientId: string | null };
+const contactsOf = async (subdomain: string): Promise<Contact[]> =>
+  (await call("GET", "/api/messages/contacts", host(subdomain))).json().items;
+
+describe("messages across agencies", () => {
+  it("never opens a chat with another agency's client or staff", async () => {
+    const [betaClient] = await clientsOf("beta");
+    const betaPerson = (await contactsOf("beta")).find((c) => c.userId)!;
+    for (const body of [
+      { kind: "client", clientId: betaClient!.id },
+      { kind: "person", userId: betaPerson.userId },
+    ]) {
+      const res = await call("POST", "/api/messages/chats", host("acme"), body);
+      expect(res.statusCode).toBe(404);
+      expect(res.json()).toEqual({ error: { code: "not_found", message: "Not found" } });
+    }
+  });
+
+  it("lists only the agency's own people, clients and chats", async () => {
+    const betaChat = (
+      await call("POST", "/api/messages/chats", host("beta"), {
+        kind: "client",
+        clientId: (await clientsOf("beta"))[0]!.id,
+      })
+    ).json();
+    const betaIds = new Set((await contactsOf("beta")).map((c) => c.userId ?? c.clientId));
+    const acme = await contactsOf("acme");
+    expect(acme.some((c) => betaIds.has(c.userId ?? c.clientId))).toBe(false);
+    const acmeChats = (await call("GET", "/api/messages/chats", host("acme"))).json().items;
+    expect(acmeChats.map((c: { id: string }) => c.id)).not.toContain(betaChat.id);
+  });
+});

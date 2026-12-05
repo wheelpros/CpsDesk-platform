@@ -22,5 +22,6 @@ export {
   or,
   sql,
 } from "drizzle-orm";
+export { alias } from "drizzle-orm/pg-core";
 export type { Pool } from "pg";
-export type { SQL } from "drizzle-orm";
+export type { Column, SQL, Table } from "drizzle-orm";
