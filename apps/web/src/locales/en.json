@@ -1991,6 +1991,22 @@
     },
     "searchHit": {
       "title": "Messages"
+    },
+    "toast": {
+      "open": "Open"
+    },
+    "mute": {
+      "label": "Mute notifications",
+      "mutedLabel": "Muted. Change notifications",
+      "off": "Turn notifications back on",
+      "for": {
+        "8h": "Mute for 8 hours",
+        "1w": "Mute for a week",
+        "always": "Mute always"
+      },
+      "done": "Chat muted.",
+      "offDone": "Notifications are back on.",
+      "failed": "Couldn't change this chat's notifications. Try again."
     }
   }
 }

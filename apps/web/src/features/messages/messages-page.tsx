@@ -5,7 +5,6 @@ import { cn } from "@/shared/lib/cn";
 import { SearchBox } from "./search/search-box";
 import { InboxColumn } from "./inbox/inbox-column";
 import { NewChatPicker } from "./inbox/new-chat-picker";
-import { useMessagesStream } from "./live/use-messages-stream";
 import { ChatPanel } from "./thread/chat-panel";
 import { EmptyChat } from "./thread/empty-chat";
 
@@ -20,7 +19,6 @@ export function MessagesPage() {
   const { chat: openId, at, link } = route.useSearch();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
-  useMessagesStream();
   useEffect(() => {
     if (link) void navigate({ to: "/messages", search: { chat: openId, at }, replace: true });
   }, [link, openId, at, navigate]);

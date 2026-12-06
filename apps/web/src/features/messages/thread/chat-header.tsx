@@ -5,6 +5,7 @@ import { Button } from "@/shared/ui/button";
 import { CounterpartAvatar } from "../counterpart/counterpart-avatar";
 import { PresenceText } from "../counterpart/presence-text";
 import { useTypingIn } from "../state/typing-store";
+import { ChatMuteMenu } from "./chat-mute-menu";
 
 interface ChatHeaderProps {
   page: ChatPage;
@@ -39,6 +40,7 @@ export function ChatHeader({ page, detailsOpen, onToggleDetails, onBack }: ChatH
           <PresenceText presence={page.presence} typing={typing} />
         </p>
       </div>
+      <ChatMuteMenu chat={page.chat} />
       <Button
         variant="ghost"
         size="icon-sm"

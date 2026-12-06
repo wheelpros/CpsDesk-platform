@@ -11,6 +11,7 @@ import {
   type ChatSummary,
   type EditMessage,
   type MarkChat,
+  type MuteChat,
   type Message,
   type OpenChat,
   type SendMessage,
@@ -38,6 +39,8 @@ export const messagesApi = {
     request(messageSchema, `${chatPath(chatId)}/messages/${messageId}`, send("DELETE")),
   mark: (chatId: string, input: MarkChat) =>
     request(nothing, `${chatPath(chatId)}/marks`, send("POST", input)),
+  mute: (chatId: string, input: MuteChat): Promise<ChatSummary> =>
+    request(chatSummarySchema, `${chatPath(chatId)}/mute`, send("PUT", input)),
   typing: (chatId: string) => request(nothing, `${chatPath(chatId)}/typing`, send("POST")),
 
   search: (words: string) =>
