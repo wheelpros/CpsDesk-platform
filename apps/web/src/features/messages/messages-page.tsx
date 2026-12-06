@@ -2,7 +2,7 @@ import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
-import { SearchBox } from "./inbox/search-box";
+import { SearchBox } from "./search/search-box";
 import { InboxColumn } from "./inbox/inbox-column";
 import { NewChatPicker } from "./inbox/new-chat-picker";
 import { useMessagesStream } from "./live/use-messages-stream";
@@ -17,13 +17,13 @@ const route = getRouteApi("/app/messages");
  */
 export function MessagesPage() {
   const { t } = useTranslation();
-  const { chat: openId, link } = route.useSearch();
+  const { chat: openId, at, link } = route.useSearch();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   useMessagesStream();
   useEffect(() => {
-    if (link) void navigate({ to: "/messages", search: { chat: openId }, replace: true });
-  }, [link, openId, navigate]);
+    if (link) void navigate({ to: "/messages", search: { chat: openId, at }, replace: true });
+  }, [link, openId, at, navigate]);
 
   const openChat = (chatId: string | undefined) =>
     void navigate({ to: "/messages", search: { chat: chatId } });
@@ -58,7 +58,14 @@ export function MessagesPage() {
             openId && "max-tablet:hidden",
           )}
         >
-          <InboxColumn search={search} selectedId={openId} onOpen={openChat} />
+          <InboxColumn
+            search={search}
+            selectedId={openId}
+            onOpen={openChat}
+            onOpenHit={(hit) =>
+              void navigate({ to: "/messages", search: { chat: hit.chatId, at: hit.messageId } })
+            }
+          />
         </div>
         <div className={cn("flex min-w-0 flex-1", !openId && "max-tablet:hidden")}>
           {openId ? (
@@ -66,6 +73,7 @@ export function MessagesPage() {
               key={openId}
               chatId={openId}
               initialLink={link ?? null}
+              focusMessageId={at ?? null}
               onBack={() => openChat(undefined)}
             />
           ) : (

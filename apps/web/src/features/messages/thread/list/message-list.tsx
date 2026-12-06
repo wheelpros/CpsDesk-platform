@@ -1,5 +1,4 @@
 import type { ChatPage, Message } from "@cpsdesk/contracts";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSendMessage } from "../../composer/use-send-message";
 import { useOutbox } from "../../state/outbox";
@@ -9,10 +8,8 @@ import type { MessageActions } from "../message/actions/message-menu";
 import { PendingBubble } from "../message/pending-bubble";
 import { DayLine, TypingBubble, UnreadLine } from "./thread-lines";
 import { threadRows } from "./thread-rows";
+import { useJumpToMessage } from "./use-jump-to-message";
 import { useThreadScroll } from "./use-thread-scroll";
-
-/** How long a message jumped to from a quote stays lit. */
-const HIGHLIGHT_MS = 1_600;
 
 interface MessageListProps extends MessageActions {
   chatId: string;
@@ -22,6 +19,8 @@ interface MessageListProps extends MessageActions {
   hasOlder: boolean;
   loadingOlder: boolean;
   loadOlder: () => void;
+  /** A message to bring into view, such as a search result. */
+  focusMessageId: string | null;
 }
 
 /** The scrolling conversation: days, the unread line, messages, sends on their way, typing. */
@@ -33,13 +32,13 @@ export function MessageList({
   hasOlder,
   loadingOlder,
   loadOlder,
+  focusMessageId,
   ...actions
 }: MessageListProps) {
   const { t } = useTranslation();
   const outgoing = useOutbox(chatId);
   const typing = useTypingIn(chatId);
   const { retry } = useSendMessage(chatId);
-  const [highlighted, setHighlighted] = useState<string | null>(null);
   const { scroller, topEdge, onScroll } = useThreadScroll({
     oldestKey: messages[0]?.id,
     newestKey: `${messages.at(-1)?.id}:${outgoing.length}:${typing}`,
@@ -48,13 +47,13 @@ export function MessageList({
     loadOlder,
   });
 
-  function jumpTo(messageId: string) {
-    const target = document.getElementById(`message-${messageId}`);
-    if (!target) return;
-    target.scrollIntoView({ block: "center" });
-    setHighlighted(messageId);
-    setTimeout(() => setHighlighted(null), HIGHLIGHT_MS);
-  }
+  const { highlighted, jumpTo } = useJumpToMessage({
+    messages,
+    hasOlder,
+    loadingOlder,
+    loadOlder,
+    focus: focusMessageId,
+  });
 
   return (
     <div

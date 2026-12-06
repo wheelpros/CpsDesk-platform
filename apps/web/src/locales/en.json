@@ -1988,6 +1988,9 @@
         "post": "Post",
         "form": "Form"
       }
+    },
+    "searchHit": {
+      "title": "Messages"
     }
   }
 }

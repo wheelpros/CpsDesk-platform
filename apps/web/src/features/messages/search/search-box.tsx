@@ -8,7 +8,7 @@ interface SearchBoxProps {
   className?: string;
 }
 
-/** Finds a chat by the name of who it is with. */
+/** Finds a chat by who it is with, and messages by their words. */
 export function SearchBox({ value, onChange, className }: SearchBoxProps) {
   const { t } = useTranslation();
   return (

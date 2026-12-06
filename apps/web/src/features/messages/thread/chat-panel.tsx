@@ -16,11 +16,12 @@ import { useThread, useUnreadFrom } from "./use-thread";
 interface ChatPanelProps {
   chatId: string;
   initialLink: LinkOption | null;
+  focusMessageId: string | null;
   onBack: () => void;
 }
 
 /** One open chat: its header, the conversation, the box, and its details beside it. */
-export function ChatPanel({ chatId, initialLink, onBack }: ChatPanelProps) {
+export function ChatPanel({ chatId, initialLink, focusMessageId, onBack }: ChatPanelProps) {
   const { query, newest, messages } = useThread(chatId);
   const unreadFrom = useUnreadFrom(newest);
   const [mode, setMode] = useState<ComposerMode>(null);
@@ -62,6 +63,7 @@ export function ChatPanel({ chatId, initialLink, onBack }: ChatPanelProps) {
           hasOlder={query.hasNextPage}
           loadingOlder={query.isFetchingNextPage}
           loadOlder={() => void query.fetchNextPage()}
+          focusMessageId={focusMessageId}
           onReply={chat.readOnly ? undefined : (message) => setMode({ kind: "reply", message })}
           onEdit={(message) => setMode({ kind: "edit", message })}
           onDelete={setDeleting}

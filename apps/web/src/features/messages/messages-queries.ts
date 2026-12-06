@@ -16,6 +16,13 @@ export const contactsQuery = queryOptions({
   queryFn: messagesApi.contacts,
 });
 
+/** Messages holding these words, in the viewer's chats. */
+export const messageSearchQuery = (words: string) =>
+  queryOptions({
+    queryKey: [...MESSAGES, "search", words],
+    queryFn: () => messagesApi.search(words),
+  });
+
 /** What the # picker offers for the words typed. */
 export const linkOptionsQuery = (search: string) =>
   queryOptions({
