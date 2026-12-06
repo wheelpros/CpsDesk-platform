@@ -1,5 +1,6 @@
 import { Logger, type OnModuleDestroy } from "@nestjs/common";
 import { Redis } from "ioredis";
+import { closeRedis } from "./close-redis";
 import { PresenceTracker, presenceKey } from "./presence";
 
 /** A crashed node's streams stop counting once their heartbeats stop. */
@@ -44,6 +45,6 @@ export class RedisPresenceTracker extends PresenceTracker implements OnModuleDes
   }
 
   async onModuleDestroy(): Promise<void> {
-    await this.redis.quit();
+    await closeRedis(this.redis);
   }
 }

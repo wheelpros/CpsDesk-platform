@@ -1,5 +1,6 @@
 import { Logger, type OnModuleDestroy } from "@nestjs/common";
 import { Redis } from "ioredis";
+import { closeRedis } from "./close-redis";
 import { LiveBus, LocalLiveHub, type LiveListener } from "./live-bus";
 
 const CHANNEL = "cpsdesk:live";
@@ -42,6 +43,6 @@ export class RedisLiveBus extends LiveBus implements OnModuleDestroy {
   }
 
   async onModuleDestroy(): Promise<void> {
-    await Promise.all([this.publisher.quit(), this.subscriber.quit()]);
+    await Promise.all([closeRedis(this.publisher), closeRedis(this.subscriber)]);
   }
 }

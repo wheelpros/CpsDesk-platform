@@ -1,3 +1,4 @@
+import { closeRedis } from "../realtime/close-redis";
 import cookie from "@fastify/cookie";
 import helmet from "@fastify/helmet";
 import rateLimit from "@fastify/rate-limit";
@@ -52,7 +53,7 @@ export async function registerSecurity(app: NestFastifyApplication, config: AppC
     app
       .getHttpAdapter()
       .getInstance()
-      .addHook("onClose", async () => void redis.quit());
+      .addHook("onClose", () => closeRedis(redis));
 }
 
 function connectRedis(url: string): Redis {
