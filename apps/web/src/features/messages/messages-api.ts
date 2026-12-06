@@ -5,6 +5,7 @@ import {
   chatSummarySchema,
   linkOptionsSchema,
   messageSearchSchema,
+  pushKeySchema,
   messageSchema,
   type ChatList,
   type ChatPage,
@@ -12,6 +13,8 @@ import {
   type EditMessage,
   type MarkChat,
   type MuteChat,
+  type PushSubscriptionInput,
+  type PushUnsubscribe,
   type Message,
   type OpenChat,
   type SendMessage,
@@ -42,6 +45,12 @@ export const messagesApi = {
   mute: (chatId: string, input: MuteChat): Promise<ChatSummary> =>
     request(chatSummarySchema, `${chatPath(chatId)}/mute`, send("PUT", input)),
   typing: (chatId: string) => request(nothing, `${chatPath(chatId)}/typing`, send("POST")),
+
+  pushKey: () => request(pushKeySchema, "/messages/push/key"),
+  subscribePush: (input: PushSubscriptionInput) =>
+    request(nothing, "/messages/push/subscription", send("PUT", input)),
+  unsubscribePush: (input: PushUnsubscribe) =>
+    request(nothing, "/messages/push/subscription", send("DELETE", input)),
 
   search: (words: string) =>
     request(messageSearchSchema, `/messages/search?${new URLSearchParams({ q: words })}`),

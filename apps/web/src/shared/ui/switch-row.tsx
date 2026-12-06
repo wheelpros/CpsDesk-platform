@@ -6,10 +6,11 @@ interface SwitchRowProps {
   hint: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
+  disabled?: boolean;
 }
 
 /** A labelled on/off setting with a line explaining it. */
-export function SwitchRow({ label, hint, checked, onChange }: SwitchRowProps) {
+export function SwitchRow({ label, hint, checked, onChange, disabled }: SwitchRowProps) {
   const id = useId();
   return (
     <div className="flex items-start justify-between gap-4">
@@ -25,6 +26,7 @@ export function SwitchRow({ label, hint, checked, onChange }: SwitchRowProps) {
         id={id}
         checked={checked}
         onCheckedChange={onChange}
+        disabled={disabled}
         aria-describedby={`${id}-hint`}
       />
     </div>

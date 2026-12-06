@@ -5,6 +5,7 @@ import { cn } from "@/shared/lib/cn";
 import { SearchBox } from "./search/search-box";
 import { InboxColumn } from "./inbox/inbox-column";
 import { NewChatPicker } from "./inbox/new-chat-picker";
+import { NotificationSettings } from "./settings/notification-settings";
 import { ChatPanel } from "./thread/chat-panel";
 import { EmptyChat } from "./thread/empty-chat";
 
@@ -45,7 +46,8 @@ export function MessagesPage() {
           onChange={setSearch}
           className="order-3 basis-full tablet:order-none tablet:max-w-120 tablet:basis-auto tablet:flex-1"
         />
-        <div className="ms-auto">
+        <div className="ms-auto flex items-center gap-1.5">
+          <NotificationSettings />
           <NewChatPicker onOpen={openChat} />
         </div>
       </header>

@@ -2007,6 +2007,16 @@
       "done": "Chat muted.",
       "offDone": "Notifications are back on.",
       "failed": "Couldn't change this chat's notifications. Try again."
+    },
+    "notify": {
+      "title": "Notifications",
+      "push": "Browser notifications",
+      "pushHint": "New messages pop up on this device while the portal is closed.",
+      "pushUnavailable": "This browser can't show notifications from the portal.",
+      "blocked": "Notifications are blocked for this site. Allow them in the browser's site settings first.",
+      "pushOn": "Browser notifications are on.",
+      "pushOff": "Browser notifications are off.",
+      "failed": "Couldn't change browser notifications. Try again."
     }
   }
 }
