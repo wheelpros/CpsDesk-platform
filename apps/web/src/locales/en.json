@@ -2021,6 +2021,13 @@
       "emailHint": "One email when messages are still unread 15 minutes after they arrive.",
       "emailOn": "Unread message emails are on.",
       "emailOff": "Unread message emails are off."
+    },
+    "profile": {
+      "title": "Messages",
+      "hint": "Your chat with this client.",
+      "none": "No messages yet.",
+      "open": "Open chat",
+      "start": "Start a chat"
     }
   }
 }

@@ -41,6 +41,15 @@ export const linkOptionsQuery = (search: string) =>
     queryFn: () => messagesApi.linkOptions(search),
   });
 
+const CLIENT_CHATS = [...MESSAGES, "client-chat"] as const;
+
+/** The viewer's own chat with a client, for the client's profile. */
+export const clientChatQuery = (clientId: string) =>
+  queryOptions({
+    queryKey: [...CLIENT_CHATS, clientId],
+    queryFn: () => messagesApi.clientChat(clientId),
+  });
+
 /** One chat, newest page first; each next page reaches further back. */
 export const threadQuery = (chatId: string) =>
   infiniteQueryOptions({
@@ -50,10 +59,11 @@ export const threadQuery = (chatId: string) =>
     getNextPageParam: (page: ChatPage) => page.before ?? undefined,
   });
 
-/** The chat list and the menu badge, after anything that moves unread counts or previews. */
+/** The chat lists and the menu badge, after anything that moves unread counts or previews. */
 export async function refreshInbox(queryClient: QueryClient): Promise<void> {
   await Promise.all([
     queryClient.invalidateQueries({ queryKey: chatListQuery.queryKey }),
+    queryClient.invalidateQueries({ queryKey: CLIENT_CHATS }),
     queryClient.invalidateQueries({ queryKey: shellCountsQuery.queryKey }),
   ]);
 }

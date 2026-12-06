@@ -7,6 +7,7 @@ import { ClientContentPanel } from "@/features/content/profile/client-content-pa
 import { ClientFilesPanel } from "@/features/files/profile/client-files-panel";
 import { ClientFormsPanels } from "@/features/forms/profile/client-forms-panel";
 import { ClientMeetingsPanel } from "@/features/meetings/staff/client-meetings-panel";
+import { ClientChatPanel } from "@/features/messages/client-chat/client-chat-panel";
 import { ClientSchedulePanel } from "@/features/projects/schedule/client-schedule-panel";
 import { useFormatDate } from "@/shared/lib/dates";
 import { Badge } from "@/shared/ui/badge";
@@ -60,6 +61,7 @@ function Profile({ client }: { client: ClientProfile }) {
       <DetailsPanel client={client} />
       <PeoplePanel client={client} />
       <TeamPanel clientId={client.id} />
+      {can("pages.messages") && <ClientChatPanel clientId={client.id} />}
       {can("pages.projects") && <ClientSchedulePanel clientId={client.id} />}
       <ClientMeetingsPanel clientId={client.id} />
       <ClientFilesPanel clientId={client.id} />

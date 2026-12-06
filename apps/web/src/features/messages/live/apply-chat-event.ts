@@ -1,6 +1,6 @@
 import type { ChatEvent } from "@cpsdesk/contracts";
 import type { QueryClient } from "@tanstack/react-query";
-import { chatListQuery, MESSAGES, refreshInbox, threadQuery } from "../messages-queries";
+import { MESSAGES, refreshInbox, threadQuery } from "../messages-queries";
 import { withMessage, withPresence, withTheirMarks, type ThreadData } from "./thread-cache";
 import { noteTyping, stopTyping } from "../state/typing-store";
 
@@ -25,7 +25,7 @@ export function applyChatEvent(queryClient: QueryClient, event: ChatEvent): void
     }
     case "chat.marks":
       updateThread(queryClient, event.chatId, (data) => withTheirMarks(data, event));
-      void queryClient.invalidateQueries({ queryKey: chatListQuery.queryKey });
+      void refreshInbox(queryClient);
       return;
     case "chat.typing":
       noteTyping(event.chatId, event.name);
