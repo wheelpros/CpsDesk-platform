@@ -23,6 +23,11 @@ export const messageSearchQuery = (words: string) =>
     queryFn: () => messagesApi.search(words),
   });
 
+export const messageSettingsQuery = queryOptions({
+  queryKey: [...MESSAGES, "settings"],
+  queryFn: messagesApi.settings,
+});
+
 export const pushKeyQuery = queryOptions({
   queryKey: [...MESSAGES, "push-key"],
   queryFn: messagesApi.pushKey,

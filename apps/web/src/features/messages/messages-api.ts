@@ -5,6 +5,7 @@ import {
   chatSummarySchema,
   linkOptionsSchema,
   messageSearchSchema,
+  messageSettingsReplySchema,
   pushKeySchema,
   messageSchema,
   type ChatList,
@@ -12,6 +13,7 @@ import {
   type ChatSummary,
   type EditMessage,
   type MarkChat,
+  type MessageSettings,
   type MuteChat,
   type PushSubscriptionInput,
   type PushUnsubscribe,
@@ -46,6 +48,9 @@ export const messagesApi = {
     request(chatSummarySchema, `${chatPath(chatId)}/mute`, send("PUT", input)),
   typing: (chatId: string) => request(nothing, `${chatPath(chatId)}/typing`, send("POST")),
 
+  settings: () => request(messageSettingsReplySchema, "/messages/settings"),
+  saveSettings: (input: MessageSettings) =>
+    request(messageSettingsReplySchema, "/messages/settings", send("PUT", input)),
   pushKey: () => request(pushKeySchema, "/messages/push/key"),
   subscribePush: (input: PushSubscriptionInput) =>
     request(nothing, "/messages/push/subscription", send("PUT", input)),

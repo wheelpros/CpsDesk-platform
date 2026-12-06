@@ -4,11 +4,13 @@ import { Button } from "@/shared/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 import { SwitchRow } from "@/shared/ui/switch-row";
 import { useBrowserPush } from "./use-browser-push";
+import { useEmailUnread } from "./use-email-unread";
 
 /** How this person hears about new messages when they aren't looking at the chat. */
 export function NotificationSettings() {
   const { t } = useTranslation();
   const push = useBrowserPush();
+  const email = useEmailUnread();
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -33,6 +35,15 @@ export function NotificationSettings() {
           />
         ) : (
           <p className="text-xs text-ink-muted">{t("messages.notify.pushUnavailable")}</p>
+        )}
+        {email.settings.data && (
+          <SwitchRow
+            label={t("messages.notify.email")}
+            hint={t("messages.notify.emailHint")}
+            checked={email.settings.data.emailUnread}
+            onChange={(on) => email.save.mutate(on)}
+            disabled={email.save.isPending}
+          />
         )}
       </PopoverContent>
     </Popover>
