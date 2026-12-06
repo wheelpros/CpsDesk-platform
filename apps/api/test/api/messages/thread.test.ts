@@ -83,7 +83,7 @@ describe("sending", () => {
     expect((await pageOf(manager)).filter((m) => m.body === "Only once")).toHaveLength(1);
   });
 
-  it("refuses blank text, other chats' replies and links for now", async () => {
+  it("refuses blank text and replies to other chats' messages", async () => {
     expect((await send(client, "   ")).statusCode).toBe(400);
     expect((await send(client, "x".repeat(2001))).statusCode).toBe(400);
     const other = (
@@ -101,8 +101,6 @@ describe("sending", () => {
       })
     ).json();
     expect((await send(client, "Re", { replyToId: elsewhere.id })).statusCode).toBe(400);
-    const link = { type: "project", id: crypto.randomUUID() };
-    expect((await send(client, "See this", { link })).statusCode).toBe(400);
   });
 
   it("quotes the message it replies to", async () => {

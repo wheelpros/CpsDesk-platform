@@ -14,7 +14,9 @@ import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import type { ChatRecord } from "../chats/chats.repository";
 import { MessageEventsService } from "../live/message-events.service";
-import { messageOf, type ThreadContext } from "./message-view";
+import { MessageLinksService } from "../links/message-links.service";
+import { MessageRenderService } from "./message-render.service";
+import type { ThreadContext } from "./message-view";
 import { MessageWritesRepository, type OwnChange } from "./message-writes.repository";
 import { ThreadContextService } from "./thread-context.service";
 import { ThreadRepository, type MessageRow, type ThreadMessage } from "./thread.repository";
@@ -33,6 +35,8 @@ export class MessageWritesService {
     private readonly writes: MessageWritesRepository,
     private readonly thread: ThreadRepository,
     private readonly events: MessageEventsService,
+    private readonly links: MessageLinksService,
+    private readonly render: MessageRenderService,
   ) {}
 
   async send(
@@ -42,13 +46,14 @@ export class MessageWritesService {
     input: SendMessage,
   ): Promise<Message> {
     const opened = await this.writable(agencyId, user, chatId);
-    if (input.link) throw new BadRequestException("Links to portal items aren't available yet.");
+    if (input.link) await this.links.check(agencyId, user, input.link);
     const outcome = await this.writes.send(agencyId, {
       chatId: opened.record.chat.id,
       side: opened.context.side,
       sender: { id: user.id, name: user.name },
       body: input.body,
       replyToId: input.replyToId,
+      link: input.link,
       clientRef: input.clientRef,
     });
     if (outcome.kind === "bad_reply") {
@@ -58,7 +63,7 @@ export class MessageWritesService {
     if (outcome.kind === "sent") {
       await this.events.message(agencyId, opened.record, item, "message.created");
     }
-    return messageOf(item, opened.context);
+    return this.render.one(agencyId, user, item, opened.context);
   }
 
   async edit(
@@ -69,13 +74,14 @@ export class MessageWritesService {
   ): Promise<Message> {
     const opened = await this.writable(agencyId, user, ids.chatId);
     const change = await this.ownChange(agencyId, user, opened, ids.messageId);
-    return this.changed(agencyId, opened, await this.writes.edit(agencyId, change, input.body));
+    const message = await this.writes.edit(agencyId, change, input.body);
+    return this.changed(agencyId, user, opened, message);
   }
 
   async delete(agencyId: string, user: UserRow, ids: MessageIds): Promise<Message> {
     const opened = await this.writable(agencyId, user, ids.chatId);
     const change = await this.ownChange(agencyId, user, opened, ids.messageId);
-    return this.changed(agencyId, opened, await this.writes.delete(agencyId, change));
+    return this.changed(agencyId, user, opened, await this.writes.delete(agencyId, change));
   }
 
   private async writable(agencyId: string, user: UserRow, chatId: string): Promise<Opened> {
@@ -105,13 +111,14 @@ export class MessageWritesService {
 
   private async changed(
     agencyId: string,
+    user: UserRow,
     opened: Opened,
     message: MessageRow | null,
   ): Promise<Message> {
     if (!message) throw new ConflictException(TOO_LATE);
     const item = await this.withReply(agencyId, message);
     await this.events.message(agencyId, opened.record, item, "message.changed");
-    return messageOf(item, { ...opened.context, now: new Date() });
+    return this.render.one(agencyId, user, item, { ...opened.context, now: new Date() });
   }
 
   private async withReply(agencyId: string, message: MessageRow): Promise<ThreadMessage> {

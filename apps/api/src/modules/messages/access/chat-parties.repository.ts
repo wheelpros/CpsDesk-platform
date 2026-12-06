@@ -15,6 +15,7 @@ import {
   type Table,
 } from "@cpsdesk/db";
 import { DIRECTOR_ROLE, SOLE_TEAM_ROLES } from "@cpsdesk/permissions";
+import type { UserRow } from "../../../core/auth/sessions.repository";
 import { DB } from "../../../core/database/database.module";
 import type { ChatPerson } from "./chat-rules";
 
@@ -45,6 +46,14 @@ export const personColumns = {
 @Injectable()
 export class ChatPartiesRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
+
+  /** A reader of a live event, so links can be shown as they may see them. */
+  async user(agencyId: string, userId: string): Promise<UserRow | null> {
+    const [row] = await withTenant(this.db, agencyId, (tx) =>
+      tx.select().from(users).where(eq(users.id, userId)),
+    );
+    return row ?? null;
+  }
 
   async ownerOf(agencyId: string, clientAccountId: string): Promise<string | null> {
     const [row] = await withTenant(this.db, agencyId, (tx) =>

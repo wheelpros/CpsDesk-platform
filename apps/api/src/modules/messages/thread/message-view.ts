@@ -1,9 +1,15 @@
-import { MESSAGE_EDIT_WINDOW_MINUTES, messagePreview, type Message } from "@cpsdesk/contracts";
+import {
+  MESSAGE_EDIT_WINDOW_MINUTES,
+  messagePreview,
+  type Message,
+  type MessageLink,
+  type MessageLinkCard,
+} from "@cpsdesk/contracts";
 import { canWrite, otherSide, sideOf, type ChatSide } from "../access/chat-rules";
 import type { MessagingViewer } from "../access/messaging-viewer";
 import { marksOf, senderSideOf, statusOf, type SideMarks } from "../chats/chat-marks";
 import type { ChatRecord, ChatRow } from "../chats/chats.repository";
-import type { ThreadMessage } from "./thread.repository";
+import type { MessageRow, ThreadMessage } from "./thread.repository";
 
 const WINDOW_MS = MESSAGE_EDIT_WINDOW_MINUTES * 60_000;
 
@@ -40,7 +46,17 @@ function changeableUntil(item: ThreadMessage, context: ThreadContext): string | 
   return until > context.now.getTime() ? new Date(until).toISOString() : null;
 }
 
-export function messageOf(item: ThreadMessage, context: ThreadContext): Message {
+/** What a stored message points at; a deleted one points at nothing. */
+export function linkOf(message: MessageRow): MessageLink | null {
+  if (message.deletedAt || !message.linkType || !message.linkId) return null;
+  return { type: message.linkType, id: message.linkId };
+}
+
+export function messageOf(
+  item: ThreadMessage,
+  context: ThreadContext,
+  link: MessageLinkCard | null,
+): Message {
   const { message, replyTo } = item;
   const mine = senderSideOf(context.chat, message.senderUserId) === context.side;
   return {
@@ -58,7 +74,7 @@ export function messageOf(item: ThreadMessage, context: ThreadContext): Message 
       preview: replyTo.deleted ? "" : messagePreview(replyTo.body),
       deleted: replyTo.deleted,
     },
-    link: null,
+    link,
     status: mine ? statusOf(message.seq, context.theirs) : null,
     changeableUntil: changeableUntil(item, context),
   };

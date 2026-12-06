@@ -1,4 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
+import type { MessageLink } from "@cpsdesk/contracts";
 import {
   and,
   chatMessages,
@@ -21,6 +22,7 @@ export interface NewMessage {
   sender: { id: string; name: string };
   body: string;
   replyToId: string | null;
+  link: MessageLink | null;
   clientRef: string;
 }
 
@@ -64,6 +66,8 @@ export class MessageWritesRepository {
           senderName: input.sender.name,
           body: input.body,
           replyToId: input.replyToId,
+          linkType: input.link?.type ?? null,
+          linkId: input.link?.id ?? null,
           clientRef: input.clientRef,
         })
         .returning();

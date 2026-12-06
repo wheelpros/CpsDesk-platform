@@ -49,9 +49,16 @@ export const chatContactsSchema = listOf(chatContactSchema);
 export const messageLinkCardSchema = z.object({
   type: z.enum(MESSAGE_LINK_TYPES),
   id: z.uuid(),
+  /** A phase's project, for its address; null for anything else. */
+  projectId: z.uuid().nullable(),
   title: z.string().nullable(),
 });
 export type MessageLinkCard = z.infer<typeof messageLinkCardSchema>;
+
+/** Something the writer may link, from the # picker. */
+export const linkOptionSchema = messageLinkCardSchema.extend({ title: z.string() });
+export type LinkOption = z.infer<typeof linkOptionSchema>;
+export const linkOptionsSchema = listOf(linkOptionSchema);
 
 export const messageSchema = z.object({
   id: z.uuid(),

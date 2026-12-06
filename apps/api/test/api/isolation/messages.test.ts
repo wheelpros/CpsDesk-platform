@@ -72,4 +72,31 @@ describe("messages across agencies", () => {
     }
     expect((await call("GET", url, host("beta"))).json().items).toHaveLength(1);
   });
+
+  it("never links or offers another agency's portal items", async () => {
+    type Option = { type: string; id: string };
+    const optionsOf = async (subdomain: string): Promise<Option[]> =>
+      (await call("GET", "/api/messages/link-options", host(subdomain))).json().items;
+    const betaItems = await optionsOf("beta");
+    expect(betaItems.length).toBeGreaterThan(0);
+    const acmeIds = new Set((await optionsOf("acme")).map((o) => o.id));
+    expect(betaItems.some((o) => acmeIds.has(o.id))).toBe(false);
+
+    const acmeChat = (
+      await call("POST", "/api/messages/chats", host("acme"), {
+        kind: "client",
+        clientId: (await clientsOf("acme"))[0]!.id,
+      })
+    ).json();
+    for (const item of betaItems) {
+      const res = await call("POST", `/api/messages/chats/${acmeChat.id}/messages`, host("acme"), {
+        body: "See this",
+        replyToId: null,
+        link: { type: item.type, id: item.id },
+        clientRef: crypto.randomUUID(),
+      });
+      expect(res.statusCode).toBe(404);
+      expect(res.json()).toEqual({ error: { code: "not_found", message: "Not found" } });
+    }
+  });
 });

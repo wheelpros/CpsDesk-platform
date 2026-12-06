@@ -1,4 +1,16 @@
 import { Module } from "@nestjs/common";
+import { ContentModule } from "../content/content.module";
+import { FormsModule } from "../forms/forms.module";
+import { ProjectsModule } from "../projects/projects.module";
+import { LINK_TARGETS, type LinkTarget } from "./links/link-target";
+import { LinksController } from "./links/links.controller";
+import { MessageLinksService } from "./links/message-links.service";
+import { FormLinkTarget } from "./links/targets/form-link.target";
+import { PhaseLinkTarget } from "./links/targets/phase-link.target";
+import { PhaseProjectsRepository } from "./links/targets/phase-projects.repository";
+import { PostLinkTarget } from "./links/targets/post-link.target";
+import { ProjectLinkTarget } from "./links/targets/project-link.target";
+import { MessageRenderService } from "./thread/message-render.service";
 import { ChatContactsService } from "./chats/chat-contacts.service";
 import { ChatPartiesRepository } from "./access/chat-parties.repository";
 import { ChatsController } from "./chats/chats.controller";
@@ -20,8 +32,11 @@ import { ThreadService } from "./thread/thread.service";
 import { UnreadMessagesSource } from "./chats/unread-messages.source";
 
 /** Private chats between staff, and between a client company and the people who answer it. */
+const LINK_TARGET_TYPES = [ProjectLinkTarget, PhaseLinkTarget, PostLinkTarget, FormLinkTarget];
+
 @Module({
-  controllers: [ChatsController, ThreadController, LiveController],
+  imports: [ProjectsModule, ContentModule, FormsModule],
+  controllers: [ChatsController, ThreadController, LiveController, LinksController],
   providers: [
     MessagingViewerService,
     ChatPartiesRepository,
@@ -39,6 +54,15 @@ import { UnreadMessagesSource } from "./chats/unread-messages.source";
     PresenceService,
     LiveStreamService,
     UnreadMessagesSource,
+    ...LINK_TARGET_TYPES,
+    PhaseProjectsRepository,
+    {
+      provide: LINK_TARGETS,
+      inject: LINK_TARGET_TYPES,
+      useFactory: (...targets: LinkTarget[]) => targets,
+    },
+    MessageLinksService,
+    MessageRenderService,
   ],
   exports: [UnreadMessagesSource],
 })

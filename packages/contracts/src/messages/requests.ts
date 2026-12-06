@@ -55,6 +55,12 @@ export const messagesPageQuerySchema = z.object({
 });
 export type MessagesPageQuery = z.infer<typeof messagesPageQuerySchema>;
 
+/** ?q= in the # picker; empty lists the newest items. */
+export const linkOptionsQuerySchema = z.object({
+  q: z.string().trim().max(MESSAGE_SEARCH_MAX_LENGTH).catch(""),
+});
+export type LinkOptionsQuery = z.infer<typeof linkOptionsQuerySchema>;
+
 export const messageSearchQuerySchema = z.object({
   q: z.string().trim().min(MESSAGE_SEARCH_MIN_LENGTH).max(MESSAGE_SEARCH_MAX_LENGTH),
 });

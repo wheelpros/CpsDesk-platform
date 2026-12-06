@@ -9,7 +9,7 @@ import type { UserRow } from "../../../core/auth/sessions.repository";
 import { summaryOf } from "../chats/chat-summary";
 import { MessageEventsService } from "../live/message-events.service";
 import { PresenceService } from "../live/presence.service";
-import { messageOf } from "./message-view";
+import { MessageRenderService } from "./message-render.service";
 import { ThreadContextService } from "./thread-context.service";
 import { ThreadRepository } from "./thread.repository";
 
@@ -20,6 +20,7 @@ export class ThreadService {
     private readonly contexts: ThreadContextService,
     private readonly thread: ThreadRepository,
     private readonly events: MessageEventsService,
+    private readonly render: MessageRenderService,
     private readonly presence: PresenceService,
   ) {}
 
@@ -35,7 +36,7 @@ export class ThreadService {
     const hasOlder = rows.length > MESSAGE_PAGE_SIZE;
     return {
       chat: summaryOf(record, context.viewer),
-      items: items.map((item) => messageOf(item, context)),
+      items: await this.render.render(agencyId, user, items, context),
       before: hasOlder ? items[0]!.message.seq : null,
       theirs: context.theirs,
       presence: context.writable

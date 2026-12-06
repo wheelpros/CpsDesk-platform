@@ -12,6 +12,9 @@ export const MESSAGE_PREVIEW_LENGTH = 120;
 export const CHAT_KINDS = ["staff", "client"] as const;
 /** Portal items a message can point at. */
 export const MESSAGE_LINK_TYPES = ["project", "phase", "post", "form"] as const;
+export type MessageLinkType = (typeof MESSAGE_LINK_TYPES)[number];
+/** Items of each kind the # picker offers at a time. */
+export const LINK_OPTIONS_PER_TYPE = 5;
 export const MUTE_DURATIONS = ["8h", "1w", "always", "off"] as const;
 /** Ticks on your own message: sent, delivered to their device, read. */
 export const MESSAGE_STATUSES = ["sent", "delivered", "read"] as const;

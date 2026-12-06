@@ -4,7 +4,10 @@ import { LiveBus } from "../../../core/realtime/live-bus";
 import { otherSide, type ChatSide } from "../access/chat-rules";
 import { marksOf } from "../chats/chat-marks";
 import type { ChatRecord, ChatRow } from "../chats/chats.repository";
-import { messageOf, threadContextOf } from "../thread/message-view";
+import { ChatPartiesRepository } from "../access/chat-parties.repository";
+import type { MessagingViewer } from "../access/messaging-viewer";
+import { MessageRenderService } from "../thread/message-render.service";
+import { linkOf, messageOf, threadContextOf } from "../thread/message-view";
 import type { ThreadMessage } from "../thread/thread.repository";
 import { ChatAudienceService } from "./chat-audience.service";
 
@@ -20,6 +23,8 @@ export class MessageEventsService {
   constructor(
     private readonly audience: ChatAudienceService,
     private readonly bus: LiveBus,
+    private readonly parties: ChatPartiesRepository,
+    private readonly render: MessageRenderService,
   ) {}
 
   message(
@@ -31,12 +36,25 @@ export class MessageEventsService {
     return this.safely(async () => {
       const recipients = await this.audience.of(agencyId, record);
       await Promise.all(
-        recipients.map(({ viewer }) => {
-          const message = messageOf(item, threadContextOf(record, viewer));
-          return this.bus.publish(agencyId, [viewer.id], { type, message } satisfies ChatEvent);
+        recipients.map(async ({ viewer }) => {
+          const message = await this.messageFor(agencyId, record, item, viewer);
+          await this.bus.publish(agencyId, [viewer.id], { type, message } satisfies ChatEvent);
         }),
       );
     });
+  }
+
+  /** A linked item's title depends on who reads it, so only then is the reader looked up. */
+  private async messageFor(
+    agencyId: string,
+    record: ChatRecord,
+    item: ThreadMessage,
+    viewer: MessagingViewer,
+  ) {
+    const context = threadContextOf(record, viewer);
+    const reader = linkOf(item.message) ? await this.parties.user(agencyId, viewer.id) : null;
+    if (!reader) return messageOf(item, context, null);
+    return this.render.one(agencyId, reader, item, context);
   }
 
   /** The marker's side moved its marks; the other side's ticks follow. */
