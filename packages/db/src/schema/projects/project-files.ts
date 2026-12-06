@@ -10,9 +10,10 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
-import { createdAt, tenantPolicy } from "./tenancy";
-import { agencies } from "./agencies";
-import { projectPhases, projects } from "./projects";
+import { createdAt, tenantPolicy } from "../core/tenancy";
+import { agencies } from "../core/agencies";
+import { projects } from "./projects";
+import { projectPhases } from "./phases";
 
 export const FILE_PURPOSES = [
   "project_image",

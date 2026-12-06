@@ -7,10 +7,10 @@ import {
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core";
-import { tenantPolicy } from "./tenancy";
-import { agencies } from "./agencies";
+import { tenantPolicy } from "../core/tenancy";
+import { agencies } from "../core/agencies";
 import { chats } from "./messages";
-import { users } from "./people";
+import { users } from "../core/people";
 
 /** Someone who has muted a chat until a time; no row means notifications are on. */
 export const chatMutes = pgTable(

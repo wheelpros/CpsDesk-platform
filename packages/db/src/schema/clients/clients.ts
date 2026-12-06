@@ -9,9 +9,9 @@ import {
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core";
-import { tenantPolicy, updatedAt } from "./tenancy";
-import { agencies } from "./agencies";
-import { clientAccounts, users } from "./people";
+import { tenantPolicy, updatedAt } from "../core/tenancy";
+import { agencies } from "../core/agencies";
+import { clientAccounts, users } from "../core/people";
 
 /**
  * The staff who work on a client: its Account Managers, Super Admins and

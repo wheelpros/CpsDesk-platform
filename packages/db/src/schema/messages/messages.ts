@@ -11,9 +11,9 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
-import { createdAt, tenantPolicy } from "./tenancy";
-import { agencies } from "./agencies";
-import { clientAccounts, users } from "./people";
+import { createdAt, tenantPolicy } from "../core/tenancy";
+import { agencies } from "../core/agencies";
+import { clientAccounts, users } from "../core/people";
 
 export const CHAT_KINDS = ["staff", "client"] as const;
 /** Portal items a message can point at. */

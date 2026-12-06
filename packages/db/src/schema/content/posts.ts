@@ -1,12 +1,10 @@
 import { sql } from "drizzle-orm";
 import {
-  bigint,
   check,
   date,
   foreignKey,
   index,
   integer,
-  jsonb,
   pgTable,
   primaryKey,
   text,
@@ -17,9 +15,9 @@ import {
   uuid,
   type PgTableExtraConfigValue,
 } from "drizzle-orm/pg-core";
-import { createdAt, tenantPolicy, updatedAt } from "./tenancy";
-import { agencies } from "./agencies";
-import { clientAccounts, users } from "./people";
+import { createdAt, tenantPolicy, updatedAt } from "../core/tenancy";
+import { agencies } from "../core/agencies";
+import { clientAccounts, users } from "../core/people";
 
 export const CONTENT_TYPES = [
   "social",
@@ -42,8 +40,6 @@ export const CONTENT_APPROVAL_STATES = [
   "changes_requested",
   "edited",
 ] as const;
-export const CONTENT_ROUND_OUTCOMES = ["approved", "changes_requested", "withdrawn"] as const;
-export const CONTENT_FILE_PURPOSES = ["image", "team", "team_image", "client"] as const;
 export const CONTENT_WORK_STATUSES = ["todo", "in_progress", "done"] as const;
 
 /**
@@ -149,104 +145,6 @@ export const contentTeammates = pgTable(
       name: "content_teammates_user_fk",
       columns: [t.agencyId, t.userId],
       foreignColumns: [users.agencyId, users.id],
-    }).onDelete("cascade"),
-    tenantPolicy(() => t.agencyId),
-  ],
-);
-
-/**
- * A post's images (in order, the first is the cover), the team's files and
- * the files for the client, kept in S3 and served only through the API.
- */
-export const contentFiles = pgTable(
-  "content_files",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    agencyId: uuid("agency_id")
-      .notNull()
-      .references(() => agencies.id, { onDelete: "restrict" }),
-    postId: uuid("post_id").notNull(),
-    purpose: text("purpose", { enum: CONTENT_FILE_PURPOSES }).notNull(),
-    position: integer("position").notNull().default(0),
-    name: text("name").notNull(),
-    contentType: text("content_type").notNull(),
-    sizeBytes: bigint("size_bytes", { mode: "number" }).notNull(),
-    sha256: text("sha256").notNull(),
-    storageKey: text("storage_key").notNull(),
-    createdBy: uuid("created_by"),
-    createdAt: createdAt(),
-  },
-  (t) => [
-    index("content_files_agency_id_idx").on(t.agencyId),
-    index("content_files_post_idx").on(t.agencyId, t.postId, t.purpose, t.position),
-    unique("content_files_agency_id_id_key").on(t.agencyId, t.id),
-    uniqueIndex("content_files_storage_key").on(t.storageKey),
-    check(
-      "content_files_purpose_check",
-      sql`${t.purpose} in ('image', 'team', 'team_image', 'client')`,
-    ),
-    check("content_files_name_length", sql`char_length(${t.name}) between 1 and 255`),
-    check("content_files_size_check", sql`${t.sizeBytes} between 1 and 10485760`),
-    foreignKey({
-      name: "content_files_post_fk",
-      columns: [t.agencyId, t.postId],
-      foreignColumns: [contentPosts.agencyId, contentPosts.id],
-    }).onDelete("cascade"),
-    tenantPolicy(() => t.agencyId),
-  ],
-);
-
-export interface ContentSnapshot {
-  title: string;
-  caption: string;
-  link: string | null;
-  imageIds: string[];
-}
-
-/**
- * Each time the team asks the client to approve a post: what was asked, the
- * post as it stood, and how it ended. Rounds are kept as the post's history.
- */
-export const contentApprovalRounds = pgTable(
-  "content_approval_rounds",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    agencyId: uuid("agency_id")
-      .notNull()
-      .references(() => agencies.id, { onDelete: "restrict" }),
-    postId: uuid("post_id").notNull(),
-    askedBy: uuid("asked_by"),
-    note: text("note"),
-    postVersion: integer("post_version").notNull(),
-    snapshot: jsonb("snapshot").$type<ContentSnapshot>().notNull(),
-    askedAt: timestamp("asked_at", { withTimezone: true }).notNull().defaultNow(),
-    outcome: text("outcome", { enum: CONTENT_ROUND_OUTCOMES }),
-    answeredBy: uuid("answered_by"),
-    comment: text("comment"),
-    answeredAt: timestamp("answered_at", { withTimezone: true }),
-  },
-  (t) => [
-    index("content_approval_rounds_agency_id_idx").on(t.agencyId),
-    index("content_approval_rounds_post_idx").on(t.agencyId, t.postId, t.askedAt),
-    unique("content_approval_rounds_agency_id_id_key").on(t.agencyId, t.id),
-    // At most one open ask per post.
-    uniqueIndex("content_approval_rounds_one_open")
-      .on(t.agencyId, t.postId)
-      .where(sql`${t.outcome} is null`),
-    check("content_approval_rounds_note_length", sql`char_length(${t.note}) <= 2000`),
-    check("content_approval_rounds_comment_length", sql`char_length(${t.comment}) <= 2000`),
-    check(
-      "content_approval_rounds_outcome_check",
-      sql`${t.outcome} in ('approved', 'changes_requested', 'withdrawn')`,
-    ),
-    check(
-      "content_approval_rounds_changes_need_comment",
-      sql`${t.outcome} is distinct from 'changes_requested' or char_length(${t.comment}) > 0`,
-    ),
-    foreignKey({
-      name: "content_approval_rounds_post_fk",
-      columns: [t.agencyId, t.postId],
-      foreignColumns: [contentPosts.agencyId, contentPosts.id],
     }).onDelete("cascade"),
     tenantPolicy(() => t.agencyId),
   ],
