@@ -6,7 +6,8 @@ import { z } from "zod";
 import { messageSchema } from "./replies";
 
 export const chatEventSchema = z.discriminatedUnion("type", [
-  z.object({ type: z.literal("message.created"), message: messageSchema }),
+  /** muted: the reader has muted the chat, so no toast. */
+  z.object({ type: z.literal("message.created"), message: messageSchema, muted: z.boolean() }),
   z.object({ type: z.literal("message.changed"), message: messageSchema }),
   /** The other side has received or read up to these message numbers. */
   z.object({

@@ -61,7 +61,7 @@ export class MessageWritesService {
     }
     const item = await this.withReply(agencyId, outcome.message);
     if (outcome.kind === "sent") {
-      await this.events.message(agencyId, opened.record, item, "message.created");
+      await this.events.created(agencyId, opened.record, item);
     }
     return this.render.one(agencyId, user, item, opened.context);
   }
@@ -117,7 +117,7 @@ export class MessageWritesService {
   ): Promise<Message> {
     if (!message) throw new ConflictException(TOO_LATE);
     const item = await this.withReply(agencyId, message);
-    await this.events.message(agencyId, opened.record, item, "message.changed");
+    await this.events.changed(agencyId, opened.record, item);
     return this.render.one(agencyId, user, item, { ...opened.context, now: new Date() });
   }
 

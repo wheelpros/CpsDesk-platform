@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { VapidKeys } from "./core/push/push-sender";
 
 /** Unset and empty both mean "not configured". */
 const optional = <T extends z.ZodType>(schema: T) =>
@@ -44,6 +45,12 @@ const envSchema = z
     S3_ACCESS_KEY: z.string().min(1).default("dev_access_key"),
     S3_SECRET_KEY: z.string().min(1).default("dev_secret_key"),
     S3_BUCKET: z.string().min(1).default("cpsdesk"),
+    // Browser push for Messages: all three, or none to turn it off. `npx web-push generate-vapid-keys` makes the pair.
+    PUSH_PUBLIC_KEY: optional(z.string()),
+    PUSH_PRIVATE_KEY: optional(z.string()),
+    PUSH_SUBJECT: optional(
+      z.string().regex(/^(mailto:|https:\/\/)/, "must be a mailto: or https: address"),
+    ),
     TRUST_PROXY: z
       .enum(["true", "false"])
       .default("false")
@@ -58,6 +65,15 @@ const envSchema = z
     message: "REDIS_URL is required in production",
     path: ["REDIS_URL"],
   })
+  .refine(
+    (env) =>
+      [env.PUSH_PUBLIC_KEY, env.PUSH_PRIVATE_KEY, env.PUSH_SUBJECT].every(Boolean) ||
+      ![env.PUSH_PUBLIC_KEY, env.PUSH_PRIVATE_KEY, env.PUSH_SUBJECT].some(Boolean),
+    {
+      message: "set PUSH_PUBLIC_KEY, PUSH_PRIVATE_KEY and PUSH_SUBJECT together",
+      path: ["PUSH_PUBLIC_KEY"],
+    },
+  )
   .refine((env) => !env.GOOGLE_CLIENT_ID || (env.GOOGLE_CLIENT_SECRET && env.GOOGLE_REDIRECT_URI), {
     message: "GOOGLE_CLIENT_ID needs GOOGLE_CLIENT_SECRET and GOOGLE_REDIRECT_URI",
     path: ["GOOGLE_CLIENT_ID"],
@@ -80,6 +96,13 @@ export function googleConfig(config: AppConfig): GoogleConfig | null {
     clientSecret: GOOGLE_CLIENT_SECRET,
     redirectUri: GOOGLE_REDIRECT_URI,
   };
+}
+
+/** The VAPID keys for browser push when configured, otherwise null. */
+export function pushKeys(config: AppConfig): VapidKeys | null {
+  const { PUSH_PUBLIC_KEY, PUSH_PRIVATE_KEY, PUSH_SUBJECT } = config;
+  if (!PUSH_PUBLIC_KEY || !PUSH_PRIVATE_KEY || !PUSH_SUBJECT) return null;
+  return { publicKey: PUSH_PUBLIC_KEY, privateKey: PUSH_PRIVATE_KEY, subject: PUSH_SUBJECT };
 }
 
 /** The agency's web address, for links in emails. */

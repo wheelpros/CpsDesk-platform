@@ -16,6 +16,9 @@ export type MessageLinkType = (typeof MESSAGE_LINK_TYPES)[number];
 /** Items of each kind the # picker offers at a time. */
 export const LINK_OPTIONS_PER_TYPE = 5;
 export const MUTE_DURATIONS = ["8h", "1w", "always", "off"] as const;
+export type MuteDuration = (typeof MUTE_DURATIONS)[number];
+/** A chat muted "always" is muted until this date, so one column covers every mute. */
+export const MUTED_ALWAYS_UNTIL = "9999-12-31T00:00:00.000Z";
 /** Ticks on your own message: sent, delivered to their device, read. */
 export const MESSAGE_STATUSES = ["sent", "delivered", "read"] as const;
 export type MessageStatus = (typeof MESSAGE_STATUSES)[number];

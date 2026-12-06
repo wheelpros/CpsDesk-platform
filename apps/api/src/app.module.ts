@@ -11,6 +11,8 @@ import { OriginGuard } from "./core/http/origin.guard";
 import { DatabaseModule } from "./core/database/database.module";
 import { loggingModule } from "./core/logging/logging.module";
 import { MailModule } from "./core/mail/mail.module";
+import { PushModule } from "./core/push/push.module";
+import type { PushSender } from "./core/push/push-sender";
 import type { Mailer } from "./core/mail/mailer";
 import type { ObjectStore } from "./core/storage/object-store";
 import { StorageModule } from "./core/storage/storage.module";
@@ -39,6 +41,7 @@ export interface AppOptions {
   identityProvider?: IdentityProvider;
   mailer?: Mailer;
   objectStore?: ObjectStore;
+  pushSender?: PushSender;
 }
 
 @Module({})
@@ -51,6 +54,7 @@ export class AppModule {
         loggingModule(config),
         DatabaseModule,
         MailModule.register(options.mailer),
+        PushModule.register(options.pushSender),
         StorageModule.register(options.objectStore),
         AuthModule.register(options.identityProvider),
         PermissionsModule,

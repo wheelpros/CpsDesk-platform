@@ -76,5 +76,9 @@ export const pushSubscriptionSchema = z.object({
 });
 export type PushSubscriptionInput = z.infer<typeof pushSubscriptionSchema>;
 
+/** The browser that no longer wants push, by its address. */
+export const pushUnsubscribeSchema = pushSubscriptionSchema.pick({ endpoint: true });
+export type PushUnsubscribe = z.infer<typeof pushUnsubscribeSchema>;
+
 export const messageSettingsSchema = z.object({ emailUnread: z.boolean() });
 export type MessageSettingsInput = z.infer<typeof messageSettingsSchema>;

@@ -7,6 +7,13 @@ import { LinksController } from "./links/links.controller";
 import { MessageSearchRepository } from "./search/message-search.repository";
 import { MessageSearchService } from "./search/message-search.service";
 import { SearchController } from "./search/search.controller";
+import { ChatMutesRepository } from "./notify/chat-mutes.repository";
+import { MuteController } from "./notify/mute.controller";
+import { MuteService } from "./notify/mute.service";
+import { NewMessagePushService } from "./notify/new-message-push.service";
+import { PushController } from "./notify/push.controller";
+import { PushSubscriptionsRepository } from "./notify/push-subscriptions.repository";
+import { PushSubscriptionsService } from "./notify/push-subscriptions.service";
 import { MessageLinksService } from "./links/message-links.service";
 import { FormLinkTarget } from "./links/targets/form-link.target";
 import { PhaseLinkTarget } from "./links/targets/phase-link.target";
@@ -45,8 +52,15 @@ const LINK_TARGET_TYPES = [ProjectLinkTarget, PhaseLinkTarget, PostLinkTarget, F
     LiveController,
     LinksController,
     SearchController,
+    MuteController,
+    PushController,
   ],
   providers: [
+    ChatMutesRepository,
+    MuteService,
+    PushSubscriptionsRepository,
+    PushSubscriptionsService,
+    NewMessagePushService,
     MessageSearchRepository,
     MessageSearchService,
     MessagingViewerService,

@@ -1,5 +1,5 @@
 import { Injectable, Logger } from "@nestjs/common";
-import type { ChatEvent } from "@cpsdesk/contracts";
+import type { ChatEvent, Message } from "@cpsdesk/contracts";
 import { LiveBus } from "../../../core/realtime/live-bus";
 import { otherSide, type ChatSide } from "../access/chat-rules";
 import { marksOf } from "../chats/chat-marks";
@@ -9,7 +9,9 @@ import type { MessagingViewer } from "../access/messaging-viewer";
 import { MessageRenderService } from "../thread/message-render.service";
 import { linkOf, messageOf, threadContextOf } from "../thread/message-view";
 import type { ThreadMessage } from "../thread/thread.repository";
-import { ChatAudienceService } from "./chat-audience.service";
+import { ChatMutesRepository } from "../notify/chat-mutes.repository";
+import { NewMessagePushService } from "../notify/new-message-push.service";
+import { ChatAudienceService, type Recipient } from "./chat-audience.service";
 
 /**
  * Tells each side of a chat what changed, as that side sees it. Live events
@@ -25,23 +27,50 @@ export class MessageEventsService {
     private readonly bus: LiveBus,
     private readonly parties: ChatPartiesRepository,
     private readonly render: MessageRenderService,
+    private readonly mutes: ChatMutesRepository,
+    private readonly push: NewMessagePushService,
   ) {}
 
-  message(
+  /** A new message: live to both sides, and a push to a recipient who is away and hasn't muted it. */
+  created(agencyId: string, record: ChatRecord, item: ThreadMessage): Promise<void> {
+    return this.safely(async () => {
+      const recipients = await this.audience.of(agencyId, record);
+      const muted = await this.mutes.mutedIn(agencyId, record.chat.id);
+      await this.toEach(agencyId, record, item, recipients, (message, viewer) => ({
+        type: "message.created",
+        message,
+        muted: muted.has(viewer.id),
+      }));
+      const notified = recipients.filter(
+        ({ viewer }) => viewer.id !== item.message.senderUserId && !muted.has(viewer.id),
+      );
+      await this.push.send(agencyId, record, item, notified);
+    });
+  }
+
+  changed(agencyId: string, record: ChatRecord, item: ThreadMessage): Promise<void> {
+    return this.safely(async () => {
+      const recipients = await this.audience.of(agencyId, record);
+      await this.toEach(agencyId, record, item, recipients, (message) => ({
+        type: "message.changed",
+        message,
+      }));
+    });
+  }
+
+  private async toEach(
     agencyId: string,
     record: ChatRecord,
     item: ThreadMessage,
-    type: "message.created" | "message.changed",
-  ): Promise<void> {
-    return this.safely(async () => {
-      const recipients = await this.audience.of(agencyId, record);
-      await Promise.all(
-        recipients.map(async ({ viewer }) => {
-          const message = await this.messageFor(agencyId, record, item, viewer);
-          await this.bus.publish(agencyId, [viewer.id], { type, message } satisfies ChatEvent);
-        }),
-      );
-    });
+    recipients: Recipient[],
+    eventOf: (message: Message, viewer: MessagingViewer) => ChatEvent,
+  ) {
+    await Promise.all(
+      recipients.map(async ({ viewer }) => {
+        const message = await this.messageFor(agencyId, record, item, viewer);
+        await this.bus.publish(agencyId, [viewer.id], eventOf(message, viewer));
+      }),
+    );
   }
 
   /** A linked item's title depends on who reads it, so only then is the reader looked up. */

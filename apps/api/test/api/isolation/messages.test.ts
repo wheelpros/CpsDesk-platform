@@ -118,4 +118,18 @@ describe("messages across agencies", () => {
     expect((await find("beta")).json().items).toHaveLength(1);
     expect((await find("acme")).json().items).toEqual([]);
   });
+
+  it("never mutes another agency's chat", async () => {
+    const betaChat = (
+      await call("POST", "/api/messages/chats", host("beta"), {
+        kind: "client",
+        clientId: (await clientsOf("beta"))[0]!.id,
+      })
+    ).json();
+    const res = await call("PUT", `/api/messages/chats/${betaChat.id}/mute`, host("acme"), {
+      duration: "8h",
+    });
+    expect(res.statusCode).toBe(404);
+    expect(res.json()).toEqual({ error: { code: "not_found", message: "Not found" } });
+  });
 });
