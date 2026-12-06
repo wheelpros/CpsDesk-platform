@@ -37,3 +37,12 @@ export function settle(chatId: string, clientRef: string): void {
 }
 
 export const useOutbox = (chatId: string) => outbox.use(chatId);
+
+/** Sends the chat doesn't show yet: its live copy can arrive before the send's own reply. */
+export function stillOnTheWay(
+  items: readonly OutgoingMessage[],
+  messages: readonly Message[],
+): readonly OutgoingMessage[] {
+  const arrived = new Set(messages.map((message) => message.clientRef));
+  return items.filter((item) => !arrived.has(item.clientRef));
+}

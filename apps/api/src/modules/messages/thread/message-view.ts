@@ -77,5 +77,6 @@ export function messageOf(
     link,
     status: mine ? statusOf(message.seq, context.theirs) : null,
     changeableUntil: changeableUntil(item, context),
+    clientRef: mine ? message.clientRef : null,
   };
 }

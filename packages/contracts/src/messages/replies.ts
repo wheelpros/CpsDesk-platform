@@ -83,6 +83,8 @@ export const messageSchema = z.object({
   status: z.enum(MESSAGE_STATUSES).nullable(),
   /** Until when the sender may still edit or delete it; null when they can't. */
   changeableUntil: z.iso.datetime().nullable(),
+  /** The sender's own id for the send, so their browser can match it to what it queued; null for the other side. */
+  clientRef: z.uuid().nullable(),
 });
 export type Message = z.infer<typeof messageSchema>;
 

@@ -21,6 +21,7 @@ const message = (seq: number, extra: Partial<Message> = {}): Message => ({
   link: null,
   status: null,
   changeableUntil: null,
+  clientRef: null,
   ...extra,
 });
 

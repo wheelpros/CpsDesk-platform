@@ -1,7 +1,7 @@
 import type { ChatPage, Message } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { useSendMessage } from "../../composer/use-send-message";
-import { useOutbox } from "../../state/outbox";
+import { stillOnTheWay, useOutbox } from "../../state/outbox";
 import { useTypingIn } from "../../state/typing-store";
 import { MessageBubble } from "../message/message-bubble";
 import type { MessageActions } from "../message/actions/message-menu";
@@ -36,7 +36,7 @@ export function MessageList({
   ...actions
 }: MessageListProps) {
   const { t } = useTranslation();
-  const outgoing = useOutbox(chatId);
+  const outgoing = stillOnTheWay(useOutbox(chatId), messages);
   const typing = useTypingIn(chatId);
   const { retry } = useSendMessage(chatId);
   const { scroller, topEdge, onScroll } = useThreadScroll({

@@ -21,6 +21,7 @@ type Message = {
   editedAt: string | null;
   status: string | null;
   changeableUntil: string | null;
+  clientRef: string | null;
   sender: { mine: boolean };
   replyTo: { id: string; preview: string; deleted: boolean } | null;
 };
@@ -80,6 +81,8 @@ describe("sending", () => {
     const first = (await send(client, "Only once", { clientRef })).json();
     const again = (await send(client, "Only once", { clientRef })).json();
     expect(again.id).toBe(first.id);
+    expect(first.clientRef).toBe(clientRef);
+    expect((await pageOf(manager)).find((m) => m.id === first.id)?.clientRef).toBeNull();
     expect((await pageOf(manager)).filter((m) => m.body === "Only once")).toHaveLength(1);
   });
 
