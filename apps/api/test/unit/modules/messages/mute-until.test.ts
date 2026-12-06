@@ -1,6 +1,6 @@
 import { MUTED_ALWAYS_UNTIL } from "@cpsdesk/contracts";
 import { describe, expect, it } from "vitest";
-import { muteUntil } from "../../../../src/modules/messages/notify/mute-until";
+import { muteUntil } from "../../../../src/modules/messages/notify/mute/mute-until";
 
 const now = new Date("2026-12-06T10:00:00Z");
 

@@ -3,7 +3,7 @@ import type { ChatRecord } from "../chats/chats.repository";
 import { UnreadDigestService } from "../digest/unread-digest.service";
 import type { Recipient } from "../live/chat-audience.service";
 import type { ThreadMessage } from "../thread/thread.repository";
-import { NewMessagePushService } from "./new-message-push.service";
+import { NewMessagePushService } from "./push/new-message-push.service";
 
 /** Beyond the live event: a push now for whoever is away, and an email later if it stays unread. */
 @Injectable()

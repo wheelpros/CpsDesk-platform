@@ -9,7 +9,7 @@ import type { MessagingViewer } from "../access/messaging-viewer";
 import { MessageRenderService } from "../thread/message-render.service";
 import { linkOf, messageOf, threadContextOf } from "../thread/message-view";
 import type { ThreadMessage } from "../thread/thread.repository";
-import { ChatMutesRepository } from "../notify/chat-mutes.repository";
+import { ChatMutesRepository } from "../notify/mute/chat-mutes.repository";
 import { NewMessageNotifier } from "../notify/new-message-notifier.service";
 import { ChatAudienceService, type Recipient } from "./chat-audience.service";
 

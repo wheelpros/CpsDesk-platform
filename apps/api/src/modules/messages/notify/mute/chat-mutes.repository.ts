@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { and, chatMutes, eq, gt, sql, withTenant, type Db } from "@cpsdesk/db";
-import { DB } from "../../../core/database/database.module";
+import { DB } from "../../../../core/database/database.module";
 
 type MuteKey = { chatId: string; userId: string };
 

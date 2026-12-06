@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common";
 import type { PushKey, PushSubscriptionInput } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../core/auth/sessions.repository";
-import { PushSender } from "../../../core/push/push-sender";
-import { MessagingViewerService } from "../access/messaging-viewer";
+import type { UserRow } from "../../../../core/auth/sessions.repository";
+import { PushSender } from "../../../../core/push/push-sender";
+import { MessagingViewerService } from "../../access/messaging-viewer";
 import { PushSubscriptionsRepository } from "./push-subscriptions.repository";
 
 /** Only people who use Messages keep browsers for its push notifications. */
