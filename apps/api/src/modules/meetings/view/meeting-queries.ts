@@ -1,9 +1,10 @@
 import type { MeetingList, MeetingsQuery } from "@cpsdesk/contracts";
-import { isUuid, notFound } from "../../core/http/not-found";
+import { isUuid, notFound } from "../../../core/http/not-found";
 import { countsOf, toMeeting } from "./meeting-view";
 import type { MeetingViewer } from "./meeting-viewer";
-import type { MeetingRecord, MeetingsRepository } from "./meetings.repository";
-import { rangeOf } from "./time";
+import type { MeetingRecord } from "../meeting-record";
+import type { MeetingsRepository } from "../meetings.repository";
+import { rangeOf } from "../rules/time";
 
 /* Reads shared by the staff and client sides, which see meetings through the same rules. */
 

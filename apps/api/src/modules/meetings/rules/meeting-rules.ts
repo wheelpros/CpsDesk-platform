@@ -1,5 +1,5 @@
 import type { MeetingAction, MeetingStatus, MeetingViewerState } from "@cpsdesk/contracts";
-import type { MeetingViewer } from "./meeting-viewer";
+import type { MeetingViewer } from "../view/meeting-viewer";
 
 /** The parts of a meeting the rules read. */
 export interface MeetingFacts {

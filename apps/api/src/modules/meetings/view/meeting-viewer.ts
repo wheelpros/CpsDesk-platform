@@ -1,6 +1,6 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
-import type { UserRow } from "../../core/auth/sessions.repository";
-import { PermissionService } from "../../core/permissions/permission.service";
+import type { UserRow } from "../../../core/auth/sessions.repository";
+import { PermissionService } from "../../../core/permissions/permission.service";
 
 /**
  * A staff member looking at meetings. Every staff role sees the same ones;

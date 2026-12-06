@@ -14,48 +14,18 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../core/database/database.module";
-import { claimTime, type Clash, type HostTime } from "./host-time.repository";
-import { meetingScope } from "./meeting-scope";
-import type { MeetingViewer } from "./meeting-viewer";
-
-export type MeetingRow = typeof meetings.$inferSelect;
-export type NewMeeting = typeof meetings.$inferInsert;
-
-export interface MeetingWrite {
-  change: MeetingChange;
-  action: string;
-  actor: Actor;
-  needs?: HostTime | null;
-}
-
-/** A meeting with the names the pages show. */
-export interface MeetingRecord extends MeetingRow {
-  clientName: string | null;
-  hostName: string | null;
-  answeredByName: string | null;
-}
-
-/** What a write changes. The version moves on with every one. */
-export type MeetingChange = Partial<
-  Pick<
-    MeetingRow,
-    | "topic"
-    | "notes"
-    | "startsAt"
-    | "durationMinutes"
-    | "timeZone"
-    | "status"
-    | "hostUserId"
-    | "answeredByUserId"
-    | "answeredAt"
-    | "attendeeMessage"
-    | "cancelReason"
-  >
->;
-
-export type InsertOutcome = { kind: "inserted"; id: string } | { kind: "clash"; clashes: Clash[] };
-export type ChangeOutcome =
-  { kind: "changed" } | { kind: "stale" } | { kind: "clash"; clashes: Clash[] };
+import { claimTime, type HostTime } from "./host-time.repository";
+import type {
+  ChangeOutcome,
+  InsertOutcome,
+  MeetingChange,
+  MeetingRecord,
+  MeetingRow,
+  MeetingWrite,
+  NewMeeting,
+} from "./meeting-record";
+import { meetingScope } from "./rules/meeting-scope";
+import type { MeetingViewer } from "./view/meeting-viewer";
 
 const record = {
   meeting: meetings,

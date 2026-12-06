@@ -11,8 +11,8 @@ import { notFound } from "../../../core/http/not-found";
 import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
 import { todayIn } from "../../../core/time/today-in";
 import { OpenTimesService } from "../availability/open-times.service";
-import { notAnOpenTime } from "../meeting-errors";
-import { futureInstant } from "../future-instant";
+import { notAnOpenTime } from "../rules/meeting-errors";
+import { futureInstant } from "../rules/future-instant";
 import { MeetingNotifier } from "../notify/meeting-notifier";
 import { BookingRequestsRepository } from "./booking-requests.repository";
 

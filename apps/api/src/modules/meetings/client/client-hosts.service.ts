@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
-import type { UserRow } from "../../core/auth/sessions.repository";
-import { PermissionService } from "../../core/permissions/permission.service";
-import { MeetingRecipientsRepository } from "./notify/meeting-recipients.repository";
+import type { UserRow } from "../../../core/auth/sessions.repository";
+import { PermissionService } from "../../../core/permissions/permission.service";
+import { MeetingRecipientsRepository } from "../notify/meeting-recipients.repository";
 
 /**
  * Who on the team takes a client's meeting requests: their assigned staff

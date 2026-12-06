@@ -1,7 +1,7 @@
 import type { Meeting } from "@cpsdesk/contracts";
-import { actionsOf, viewerStateOf } from "./meeting-rules";
+import { actionsOf, viewerStateOf } from "../rules/meeting-rules";
 import type { MeetingViewer } from "./meeting-viewer";
-import type { MeetingRecord } from "./meetings.repository";
+import type { MeetingRecord } from "../meeting-record";
 
 const iso = (at: Date) => at.toISOString();
 const person = (id: string | null, name: string | null) => (id && name ? { id, name } : null);

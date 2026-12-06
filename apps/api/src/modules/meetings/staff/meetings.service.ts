@@ -10,18 +10,18 @@ import type {
   MeetingsQuery,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
-import type { UserRow } from "../../core/auth/sessions.repository";
-import { ClientsService } from "../clients/clients.service";
-import { futureInstant } from "./future-instant";
-import { applyChange } from "./meeting-changes";
-import { cantDoThat, clashError } from "./meeting-errors";
-import { listOf, upcomingOf, visibleMeeting } from "./meeting-queries";
-import { canAnswer, canCancel, canEdit } from "./meeting-rules";
-import { countsOf, toMeeting } from "./meeting-view";
-import { MeetingViewerService } from "./meeting-viewer";
-import { MeetingsRepository } from "./meetings.repository";
-import { MeetingNotifier } from "./notify/meeting-notifier";
-import { rangeOf } from "./time";
+import type { UserRow } from "../../../core/auth/sessions.repository";
+import { ClientsService } from "../../clients/clients.service";
+import { futureInstant } from "../rules/future-instant";
+import { applyChange } from "../rules/meeting-changes";
+import { cantDoThat, clashError } from "../rules/meeting-errors";
+import { listOf, upcomingOf, visibleMeeting } from "../view/meeting-queries";
+import { canAnswer, canCancel, canEdit } from "../rules/meeting-rules";
+import { countsOf, toMeeting } from "../view/meeting-view";
+import { MeetingViewerService } from "../view/meeting-viewer";
+import { MeetingsRepository } from "../meetings.repository";
+import { MeetingNotifier } from "../notify/meeting-notifier";
+import { rangeOf } from "../rules/time";
 
 /** The staff side of meetings: the Appointments page and its dialogs. */
 @Injectable()

@@ -1,5 +1,5 @@
 import { eq, sql, meetings, type SQL } from "@cpsdesk/db";
-import type { MeetingViewer } from "./meeting-viewer";
+import type { MeetingViewer } from "../view/meeting-viewer";
 
 /**
  * Which meetings a viewer sees. Clients: their own account's. Staff, whatever

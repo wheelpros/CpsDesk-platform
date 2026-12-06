@@ -1,6 +1,7 @@
 import { ConflictException } from "@nestjs/common";
 import { clashError, STALE_MEETING } from "./meeting-errors";
-import type { MeetingsRepository, MeetingWrite } from "./meetings.repository";
+import type { MeetingWrite } from "../meeting-record";
+import type { MeetingsRepository } from "../meetings.repository";
 
 /* A change shared by the staff and client sides, refused on a clash or a stale version. */
 

@@ -10,13 +10,13 @@ import { BookingRequestsService } from "./booking/booking-requests.service";
 import { PublicBookingController } from "./booking/public-booking.controller";
 import { PublicBookingService } from "./booking/public-booking.service";
 import { ClientProfileMeetingsController } from "./profile/client-profile-meetings.controller";
-import { ClientHostsService } from "./client-hosts.service";
+import { ClientHostsService } from "./client/client-hosts.service";
 import { ClientMeetingsController } from "./client/client-meetings.controller";
 import { ClientMeetingsService } from "./client/client-meetings.service";
-import { MeetingViewerService } from "./meeting-viewer";
-import { MeetingsController } from "./meetings.controller";
+import { MeetingViewerService } from "./view/meeting-viewer";
+import { MeetingsController } from "./staff/meetings.controller";
 import { MeetingsRepository } from "./meetings.repository";
-import { MeetingsService } from "./meetings.service";
+import { MeetingsService } from "./staff/meetings.service";
 import { MeetingNotifier } from "./notify/meeting-notifier";
 import { MeetingRecipientsRepository } from "./notify/meeting-recipients.repository";
 

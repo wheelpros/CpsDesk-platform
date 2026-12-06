@@ -6,7 +6,7 @@ import type { ActiveSession } from "../../../core/auth/session.service";
 import { ZodPipe } from "../../../core/http/zod.pipe";
 import { RequirePermission } from "../../../core/permissions/permission.guard";
 import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
-import { MeetingsService } from "../meetings.service";
+import { MeetingsService } from "../staff/meetings.service";
 
 /** The Appointments section of a client's profile. */
 @Controller("clients/:id/meetings")
