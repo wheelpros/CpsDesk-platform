@@ -1,27 +1,9 @@
 import { Inject, Injectable } from "@nestjs/common";
-import {
-  alias,
-  and,
-  chatMessages,
-  chatMutes,
-  chats,
-  clientAccounts,
-  desc,
-  eq,
-  gt,
-  or,
-  sql,
-  userPhotos,
-  users,
-  withTenant,
-  type Db,
-  type SQL,
-  type TenantTx,
-} from "@cpsdesk/db";
+import { and, chats, eq, or, withTenant, type Db, type SQL } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import type { MessagingViewer } from "../access/messaging-viewer";
-import { managerIdOf } from "../access/chat-parties.repository";
-import type { ChatParties, ChatPerson } from "../access/chat-rules";
+import type { ChatParties } from "../access/chat-rules";
+import { records } from "./chat-records.repository";
 
 export type ChatRow = typeof chats.$inferSelect;
 
@@ -36,11 +18,6 @@ export interface ChatRecord {
 export type ChatKey =
   | { kind: "staff"; userIds: [string, string] }
   | { kind: "client"; staffUserId: string; clientAccountId: string };
-
-const peer = alias(users, "peer");
-const staffPhoto = alias(userPhotos, "staff_photo");
-const peerPhoto = alias(userPhotos, "peer_photo");
-const last = alias(chatMessages, "last_message");
 
 @Injectable()
 export class ChatsRepository {
@@ -86,75 +63,4 @@ function sameChat(values: typeof chats.$inferInsert): SQL | undefined {
     values.peerUserId ? eq(chats.peerUserId, values.peerUserId) : undefined,
     values.clientAccountId ? eq(chats.clientAccountId, values.clientAccountId) : undefined,
   );
-}
-
-async function records(
-  tx: TenantTx,
-  viewerId: string,
-  where: SQL | undefined,
-): Promise<ChatRecord[]> {
-  const rows = await tx
-    .select({
-      chat: chats,
-      staff: users,
-      staffPhoto: staffPhoto.sha256,
-      peer: { id: peer.id, name: peer.name, role: peer.role, status: peer.status },
-      peerPhoto: peerPhoto.sha256,
-      client: { id: clientAccounts.id, name: clientAccounts.name },
-      managerId: managerIdOf(chats, chats.clientAccountId),
-      last: {
-        senderUserId: last.senderUserId,
-        body: last.body,
-        deletedAt: last.deletedAt,
-        createdAt: last.createdAt,
-      },
-      mutedUntil: chatMutes.mutedUntil,
-    })
-    .from(chats)
-    .innerJoin(users, eq(users.id, chats.staffUserId))
-    .leftJoin(staffPhoto, eq(staffPhoto.userId, chats.staffUserId))
-    .leftJoin(peer, eq(peer.id, chats.peerUserId))
-    .leftJoin(peerPhoto, eq(peerPhoto.userId, chats.peerUserId))
-    .leftJoin(clientAccounts, eq(clientAccounts.id, chats.clientAccountId))
-    .leftJoin(last, and(eq(last.chatId, chats.id), eq(last.seq, chats.lastSeq)))
-    .leftJoin(
-      chatMutes,
-      and(
-        eq(chatMutes.chatId, chats.id),
-        eq(chatMutes.userId, viewerId),
-        gt(chatMutes.mutedUntil, sql`now()`),
-      ),
-    )
-    .where(where)
-    .orderBy(desc(sql`coalesce(${chats.lastMessageAt}, ${chats.createdAt})`));
-  return rows.map((row) => ({
-    chat: row.chat,
-    parties: {
-      kind: row.chat.kind,
-      staff: personOf(row.staff, row.staffPhoto),
-      peer: row.peer ? personOf(row.peer, row.peerPhoto) : null,
-      client: row.client,
-      managerId: row.managerId,
-    },
-    last: row.last && {
-      senderUserId: row.last.senderUserId,
-      body: row.last.body,
-      deleted: row.last.deletedAt !== null,
-      createdAt: row.last.createdAt,
-    },
-    mutedUntil: row.mutedUntil,
-  }));
-}
-
-function personOf(
-  user: { id: string; name: string; role: string | null; status: string },
-  photoSha256: string | null,
-): ChatPerson {
-  return {
-    id: user.id,
-    name: user.name,
-    role: user.role,
-    active: user.status === "active",
-    photoSha256,
-  };
 }

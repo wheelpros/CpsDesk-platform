@@ -1,4 +1,4 @@
-import { MESSAGE_PREVIEW_LENGTH, type ChatCounterpart, type ChatSummary } from "@cpsdesk/contracts";
+import { messagePreview, type ChatCounterpart, type ChatSummary } from "@cpsdesk/contracts";
 import { photoUrlOf } from "../../photos/photo-url";
 import type { MessagingViewer } from "../access/messaging-viewer";
 import { marksOf, senderSideOf, statusOf } from "./chat-marks";
@@ -19,14 +19,6 @@ export function counterpartFor(parties: ChatParties, viewer: MessagingViewer): C
   };
 }
 
-/** One line of text, short enough for the chat list. */
-export function previewOf(body: string): string {
-  const line = body.replace(/\s+/g, " ").trim();
-  return line.length > MESSAGE_PREVIEW_LENGTH
-    ? `${line.slice(0, MESSAGE_PREVIEW_LENGTH - 1)}…`
-    : line;
-}
-
 /** A chat as the list shows it to this viewer, who must be one of its parties. */
 export function summaryOf(record: ChatRecord, viewer: MessagingViewer): ChatSummary {
   const { chat, parties, last } = record;
@@ -38,7 +30,7 @@ export function summaryOf(record: ChatRecord, viewer: MessagingViewer): ChatSumm
     counterpart: counterpartFor(parties, viewer),
     readOnly: isReadOnly(parties),
     lastMessage: last && {
-      preview: last.deleted ? "" : previewOf(last.body),
+      preview: last.deleted ? "" : messagePreview(last.body),
       at: last.createdAt.toISOString(),
       mine,
       deleted: last.deleted,

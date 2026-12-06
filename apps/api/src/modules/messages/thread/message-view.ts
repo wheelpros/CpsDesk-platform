@@ -1,8 +1,7 @@
-import { MESSAGE_EDIT_WINDOW_MINUTES, type Message } from "@cpsdesk/contracts";
+import { MESSAGE_EDIT_WINDOW_MINUTES, messagePreview, type Message } from "@cpsdesk/contracts";
 import { canWrite, otherSide, sideOf, type ChatSide } from "../access/chat-rules";
 import type { MessagingViewer } from "../access/messaging-viewer";
 import { marksOf, senderSideOf, statusOf, type SideMarks } from "../chats/chat-marks";
-import { previewOf } from "../chats/chat-summary";
 import type { ChatRecord, ChatRow } from "../chats/chats.repository";
 import type { ThreadMessage } from "./thread.repository";
 
@@ -56,7 +55,7 @@ export function messageOf(item: ThreadMessage, context: ThreadContext): Message 
     replyTo: replyTo && {
       id: replyTo.id,
       senderName: replyTo.senderName,
-      preview: replyTo.deleted ? "" : previewOf(replyTo.body),
+      preview: replyTo.deleted ? "" : messagePreview(replyTo.body),
       deleted: replyTo.deleted,
     },
     link: null,

@@ -15,6 +15,7 @@ export const MESSAGE_LINK_TYPES = ["project", "phase", "post", "form"] as const;
 export const MUTE_DURATIONS = ["8h", "1w", "always", "off"] as const;
 /** Ticks on your own message: sent, delivered to their device, read. */
 export const MESSAGE_STATUSES = ["sent", "delivered", "read"] as const;
+export type MessageStatus = (typeof MESSAGE_STATUSES)[number];
 /**
  * Who the other side is, as the person reading sees them. A former account
  * manager's chat stays for the client to read and can't take new messages.
