@@ -11,6 +11,7 @@ import { OriginGuard } from "./core/http/origin.guard";
 import { DatabaseModule } from "./core/database/database.module";
 import { loggingModule } from "./core/logging/logging.module";
 import { MailModule } from "./core/mail/mail.module";
+import { JobsModule } from "./core/jobs/jobs.module";
 import { PushModule } from "./core/push/push.module";
 import type { PushSender } from "./core/push/push-sender";
 import type { Mailer } from "./core/mail/mailer";
@@ -59,6 +60,7 @@ export class AppModule {
         AuthModule.register(options.identityProvider),
         PermissionsModule,
         RealtimeModule,
+        JobsModule,
         AgencyModule,
         ClientsModule,
         PhotosModule,

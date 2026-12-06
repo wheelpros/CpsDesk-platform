@@ -10,7 +10,7 @@ import { MessageRenderService } from "../thread/message-render.service";
 import { linkOf, messageOf, threadContextOf } from "../thread/message-view";
 import type { ThreadMessage } from "../thread/thread.repository";
 import { ChatMutesRepository } from "../notify/chat-mutes.repository";
-import { NewMessagePushService } from "../notify/new-message-push.service";
+import { NewMessageNotifier } from "../notify/new-message-notifier.service";
 import { ChatAudienceService, type Recipient } from "./chat-audience.service";
 
 /**
@@ -28,10 +28,10 @@ export class MessageEventsService {
     private readonly parties: ChatPartiesRepository,
     private readonly render: MessageRenderService,
     private readonly mutes: ChatMutesRepository,
-    private readonly push: NewMessagePushService,
+    private readonly notifier: NewMessageNotifier,
   ) {}
 
-  /** A new message: live to both sides, and a push to a recipient who is away and hasn't muted it. */
+  /** A new message: live to both sides, then notifications for a recipient who hasn't muted it. */
   created(agencyId: string, record: ChatRecord, item: ThreadMessage): Promise<void> {
     return this.safely(async () => {
       const recipients = await this.audience.of(agencyId, record);
@@ -44,7 +44,7 @@ export class MessageEventsService {
       const notified = recipients.filter(
         ({ viewer }) => viewer.id !== item.message.senderUserId && !muted.has(viewer.id),
       );
-      await this.push.send(agencyId, record, item, notified);
+      await this.notifier.notify(agencyId, record, item, notified);
     });
   }
 
