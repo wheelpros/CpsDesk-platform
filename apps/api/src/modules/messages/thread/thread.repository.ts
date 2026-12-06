@@ -36,8 +36,13 @@ type MarkKey = (typeof MARK_KEYS)[ChatSide][keyof (typeof MARK_KEYS)[ChatSide]];
 export class ThreadRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
-  /** Newest first, one more than a page so the caller knows whether there are older ones. */
-  async page(agencyId: string, chatId: string, before?: number): Promise<ThreadMessage[]> {
+  /** Newest first, one more than asked for so the caller knows whether there are older ones. */
+  async page(
+    agencyId: string,
+    chatId: string,
+    before?: number,
+    size = MESSAGE_PAGE_SIZE,
+  ): Promise<ThreadMessage[]> {
     const rows = await withTenant(this.db, agencyId, (tx) =>
       tx
         .select({
@@ -55,7 +60,7 @@ export class ThreadRepository {
           and(eq(chatMessages.chatId, chatId), before ? lt(chatMessages.seq, before) : undefined),
         )
         .orderBy(desc(chatMessages.seq))
-        .limit(MESSAGE_PAGE_SIZE + 1),
+        .limit(size + 1),
     );
     return rows.map(({ message, replyTo }) => ({
       message,

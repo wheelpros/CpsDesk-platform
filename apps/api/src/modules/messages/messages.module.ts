@@ -34,6 +34,8 @@ import { ChatsService } from "./chats/chats.service";
 import { MessagingViewerService } from "./access/messaging-viewer";
 import { ChatAudienceService } from "./live/chat-audience.service";
 import { LastSeenRepository } from "./live/last-seen.repository";
+import { ClientChatController } from "./client-chat/client-chat.controller";
+import { ClientChatService } from "./client-chat/client-chat.service";
 import { LiveStreamService } from "./live/live-stream.service";
 import { LiveController } from "./live/live.controller";
 import { MessageEventsService } from "./live/message-events.service";
@@ -60,6 +62,7 @@ const LINK_TARGET_TYPES = [ProjectLinkTarget, PhaseLinkTarget, PostLinkTarget, F
     MuteController,
     PushController,
     MessageSettingsController,
+    ClientChatController,
   ],
   providers: [
     ChatMutesRepository,
@@ -98,6 +101,7 @@ const LINK_TARGET_TYPES = [ProjectLinkTarget, PhaseLinkTarget, PostLinkTarget, F
     },
     MessageLinksService,
     MessageRenderService,
+    ClientChatService,
   ],
   exports: [UnreadMessagesSource],
 })

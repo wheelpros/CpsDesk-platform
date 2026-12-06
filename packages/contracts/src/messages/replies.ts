@@ -86,6 +86,15 @@ export const messageSchema = z.object({
 });
 export type Message = z.infer<typeof messageSchema>;
 
+/** A staff member's chat with one client, for the client's profile. */
+export const clientChatPreviewSchema = z.object({
+  /** Null until either side has written. */
+  chat: chatSummarySchema.nullable(),
+  /** The latest few messages, oldest first. */
+  recent: z.array(messageSchema),
+});
+export type ClientChatPreview = z.infer<typeof clientChatPreviewSchema>;
+
 export const chatPageSchema = z.object({
   chat: chatSummarySchema,
   items: z.array(messageSchema),

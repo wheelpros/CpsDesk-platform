@@ -39,6 +39,14 @@ export class ChatsRepository {
     return record ?? null;
   }
 
+  /** The chat for this key, if it has been made. */
+  async byKey(agencyId: string, viewerId: string, key: ChatKey): Promise<ChatRecord | null> {
+    const [record] = await withTenant(this.db, agencyId, (tx) =>
+      records(tx, viewerId, sameChat(valuesOf(agencyId, key))),
+    );
+    return record ?? null;
+  }
+
   /** The chat for this key, made the first time it's asked for. */
   async findOrCreate(agencyId: string, viewerId: string, key: ChatKey): Promise<ChatRecord> {
     return withTenant(this.db, agencyId, async (tx) => {

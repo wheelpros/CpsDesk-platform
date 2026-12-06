@@ -119,6 +119,13 @@ describe("messages across agencies", () => {
     expect((await find("acme")).json().items).toEqual([]);
   });
 
+  it("never shows another agency's client chat on a profile", async () => {
+    const [betaClient] = await clientsOf("beta");
+    const res = await call("GET", `/api/messages/clients/${betaClient!.id}/chat`, host("acme"));
+    expect(res.statusCode).toBe(404);
+    expect(res.json()).toEqual({ error: { code: "not_found", message: "Not found" } });
+  });
+
   it("never mutes another agency's chat", async () => {
     const betaChat = (
       await call("POST", "/api/messages/chats", host("beta"), {
