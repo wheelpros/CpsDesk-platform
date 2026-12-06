@@ -2,10 +2,10 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
-import { PhotoCard } from "./photo-card";
+import { PhotoCard } from "./account/photo-card";
 import { myProfileQuery } from "./profile-api";
-import { ProfileForm } from "./profile-form";
-import { TeamCard } from "./team-card";
+import { ProfileForm } from "./account/profile-form";
+import { TeamCard } from "./team/team-card";
 
 /** A client's Profile & Settings, as the original profile.html: photo, details, company, team. */
 export function ProfilePage() {

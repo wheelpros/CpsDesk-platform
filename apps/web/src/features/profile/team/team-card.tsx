@@ -12,8 +12,8 @@ import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { toast } from "@/shared/ui/sonner";
 import { InviteTeammateDialog } from "./invite-teammate-dialog";
-import { myTeamQuery, profileApi, TEAM } from "./profile-api";
-import { ProfileCard } from "./profile-card";
+import { myTeamQuery, profileApi, TEAM } from "../profile-api";
+import { ProfileCard } from "../profile-card";
 
 type Person = MyTeam["people"][number];
 

@@ -21,7 +21,7 @@ import {
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { toast } from "@/shared/ui/sonner";
-import { profileApi, TEAM } from "./profile-api";
+import { profileApi, TEAM } from "../profile-api";
 
 const inviteForm = z.object({ email: emailField });
 type InviteForm = z.infer<typeof inviteForm>;

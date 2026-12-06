@@ -6,8 +6,8 @@ import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avat
 import { Button } from "@/shared/ui/button";
 import { toast } from "@/shared/ui/sonner";
 import { PHOTO_INPUT_ACCEPT, photoProblem } from "./photo-file";
-import { PROFILE, profileApi, TEAM } from "./profile-api";
-import { ProfileCard } from "./profile-card";
+import { PROFILE, profileApi, TEAM } from "../profile-api";
+import { ProfileCard } from "../profile-card";
 
 interface PhotoCardProps {
   name: string;

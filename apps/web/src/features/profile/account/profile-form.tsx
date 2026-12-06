@@ -16,8 +16,8 @@ import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
 import { toast } from "@/shared/ui/sonner";
-import { PROFILE, profileApi, TEAM } from "./profile-api";
-import { ProfileCard } from "./profile-card";
+import { PROFILE, profileApi, TEAM } from "../profile-api";
+import { ProfileCard } from "../profile-card";
 
 const profileForm = z.object({
   name: z
