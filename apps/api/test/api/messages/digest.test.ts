@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { DEMO_PASSWORD } from "@cpsdesk/db";
 import { UnreadDigestService } from "../../../src/modules/messages/digest/unread-digest.service";
+import { LastSeenRepository } from "../../../src/modules/messages/live/last-seen.repository";
 import { agencyIdOf, caller, signInAs } from "../support/people";
 import { signIn, startTestApp, type TestApp } from "../support/test-app";
 
@@ -47,26 +48,33 @@ async function runDigest() {
 }
 
 describe("the unread messages email", () => {
-  it("names who wrote and how many, never the words", async () => {
-    await sendAs(manager, "The secret launch date is Friday");
+  it("lists each chat with its unread count and newest message", async () => {
+    await sendAs(manager, "The launch date is Friday");
     await sendAs(manager, "Call me");
     await runDigest();
     const [email] = emailsToOwner();
     expect(email?.subject).toBe("You have 2 unread messages");
-    expect(email?.text).toContain("From Sara Account Manager.");
-    expect(email?.text).not.toContain("secret");
+    expect(email?.text).toContain("Sara Account Manager⁩ (2): ⁨Call me");
+    expect(email?.text).not.toContain("launch date");
   });
 
-  it("is sent once for the same messages, and again for new ones", async () => {
+  it("waits for a visit to the portal before the next one, and then only for news", async () => {
     const before = emailsToOwner().length;
     await runDigest();
-    expect(emailsToOwner()).toHaveLength(before);
     await sendAs(manager, "One more thing");
+    await runDigest();
+    expect(emailsToOwner()).toHaveLength(before);
+
+    await testApp.app.get(LastSeenRepository).touch(acmeId, owner.id);
+    await runDigest();
+    expect(emailsToOwner()).toHaveLength(before + 1);
+    await testApp.app.get(LastSeenRepository).touch(acmeId, owner.id);
     await runDigest();
     expect(emailsToOwner()).toHaveLength(before + 1);
   });
 
   it("isn't sent once the messages are read, or while the chat is muted", async () => {
+    await testApp.app.get(LastSeenRepository).touch(acmeId, owner.id);
     const before = emailsToOwner().length;
     const latest = await sendAs(manager, "Read me");
     await call(client, "POST", `/api/messages/chats/${chatId}/marks`, {
@@ -86,6 +94,7 @@ describe("the unread messages email", () => {
     expect((await settings()).json()).toEqual({ emailUnread: true });
     const off = await call(client, "PUT", "/api/messages/settings", { emailUnread: false });
     expect(off.json()).toEqual({ emailUnread: false });
+    await testApp.app.get(LastSeenRepository).touch(acmeId, owner.id);
     const before = emailsToOwner().length;
     await sendAs(manager, "Quietly");
     await runDigest();

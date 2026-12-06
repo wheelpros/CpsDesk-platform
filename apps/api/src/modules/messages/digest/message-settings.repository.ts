@@ -13,10 +13,11 @@ import { DB } from "../../../core/database/database.module";
 export interface DigestSettings {
   emailUnread: boolean;
   lastEmailedAt: Date | null;
+  lastSeenAt: Date | null;
 }
 
 /** No row means the defaults: unread emails on, never emailed. */
-const DEFAULTS: DigestSettings = { emailUnread: true, lastEmailedAt: null };
+const DEFAULTS: DigestSettings = { emailUnread: true, lastEmailedAt: null, lastSeenAt: null };
 
 @Injectable()
 export class MessageSettingsRepository {
@@ -28,6 +29,7 @@ export class MessageSettingsRepository {
         .select({
           emailUnread: messageSettings.emailUnread,
           lastEmailedAt: messageSettings.lastEmailedAt,
+          lastSeenAt: messageSettings.lastSeenAt,
         })
         .from(messageSettings)
         .where(and(eq(messageSettings.agencyId, agencyId), eq(messageSettings.userId, userId))),
@@ -35,7 +37,11 @@ export class MessageSettingsRepository {
     return row ?? DEFAULTS;
   }
 
-  async save(agencyId: string, userId: string, change: Partial<DigestSettings>): Promise<void> {
+  async save(
+    agencyId: string,
+    userId: string,
+    change: Partial<Pick<DigestSettings, "emailUnread" | "lastEmailedAt">>,
+  ): Promise<void> {
     await withTenant(this.db, agencyId, (tx) =>
       tx
         .insert(messageSettings)

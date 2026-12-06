@@ -9,12 +9,18 @@ import { ChatPartiesRepository } from "../access/chat-parties.repository";
 import { MessagingViewerService } from "../access/messaging-viewer";
 import { summaryOf } from "../chats/chat-summary";
 import { ChatsService } from "../chats/chats.service";
-import { MessageSettingsRepository } from "./message-settings.repository";
+import { MessageSettingsRepository, type DigestSettings } from "./message-settings.repository";
 import { unreadDigestEmail } from "./unread-digest.email";
 
 const QUEUE = "unread-digest";
 /** Long enough to read a message in the portal first; short enough to still matter. */
 export const UNREAD_DIGEST_DELAY_MS = 15 * 60 * 1000;
+
+/** Emailed already, and not back in the portal since. */
+function awaitsVisit({ lastEmailedAt, lastSeenAt }: DigestSettings): boolean {
+  if (!lastEmailedAt) return false;
+  return !lastSeenAt || lastSeenAt <= lastEmailedAt;
+}
 
 export interface DigestJob {
   agencyId: string;
@@ -23,7 +29,8 @@ export interface DigestJob {
 
 /**
  * One email per person about messages they haven't read: 15 minutes after a
- * new one, if it is still unread then, and only for news since the last email.
+ * new one, if it is still unread then. After an email, the next waits until
+ * they have been back in the portal and something new has arrived since.
  */
 @Injectable()
 export class UnreadDigestService implements OnModuleInit {
@@ -56,7 +63,7 @@ export class UnreadDigestService implements OnModuleInit {
 
   async send({ agencyId, userId }: DigestJob): Promise<void> {
     const settings = await this.settings.of(agencyId, userId);
-    if (!settings.emailUnread) return;
+    if (!settings.emailUnread || awaitsVisit(settings)) return;
     const user = await this.parties.user(agencyId, userId);
     const unread = user ? await this.unreadChats(agencyId, user) : [];
     if (!user || !unread.length) return;
@@ -71,8 +78,11 @@ export class UnreadDigestService implements OnModuleInit {
         locale,
         brand: { name: agencyNameIn(agency, locale), color: agency.brandColor },
         to: user.email,
-        count: unread.reduce((sum, chat) => sum + chat.unread, 0),
-        names: unread.map((chat) => chat.counterpart.name),
+        chats: unread.map((chat) => ({
+          name: chat.counterpart.name,
+          unread: chat.unread,
+          preview: chat.lastMessage!.preview,
+        })),
         url: webUrlOf(this.config, agency.subdomain, "/messages"),
       }),
     );
