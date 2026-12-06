@@ -185,3 +185,12 @@
   --shadow-button: 0 12px 20px color-mix(in srgb, var(--brand) 18%, transparent);
   --shadow-dialog: 0 20px 60px rgb(0 0 0 / 0.18);
 }
+
+/*
+ * The brand tint as a surface (a selected row, your own message). The plain
+ * muted ink falls just under 4.5:1 on it, so muted text inside reads the ink at 80%.
+ */
+@utility bg-brand-tint {
+  background-color: var(--brand-soft);
+  --ink-muted: color-mix(in oklab, var(--ink) 80%, transparent);
+}

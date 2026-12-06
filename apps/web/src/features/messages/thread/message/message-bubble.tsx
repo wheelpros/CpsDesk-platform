@@ -42,7 +42,7 @@ export function MessageBubble({
       <div
         className={cn(
           "group relative min-w-24 rounded-xl px-2.5 pt-1.5 pb-1 shadow-xs",
-          mine ? "bg-brand-soft" : "border border-line bg-surface",
+          mine ? "bg-brand-tint" : "border border-line bg-surface",
           !follows && (mine ? "rounded-se-sm" : "rounded-ss-sm"),
           highlighted && "ring-3 ring-highlight",
         )}

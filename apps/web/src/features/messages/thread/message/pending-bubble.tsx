@@ -10,7 +10,7 @@ export function PendingBubble({ item, onRetry }: { item: OutgoingMessage; onRetr
   const { t } = useTranslation();
   return (
     <div className="mt-2 flex max-w-[min(35rem,85%)] flex-col items-end self-end">
-      <div className="min-w-24 rounded-xl rounded-se-sm bg-brand-soft px-2.5 pt-1.5 pb-1 opacity-80">
+      <div className="min-w-24 rounded-xl rounded-se-sm bg-brand-tint px-2.5 pt-1.5 pb-1 opacity-80">
         {item.replyTo && (
           <ReplyQuote
             senderName={item.replyTo.sender.mine ? t("messages.you") : item.replyTo.sender.name}

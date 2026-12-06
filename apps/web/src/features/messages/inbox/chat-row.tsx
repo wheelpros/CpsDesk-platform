@@ -24,7 +24,7 @@ export function ChatRow({ chat, selected, onOpen }: ChatRowProps) {
       aria-current={selected || undefined}
       className={cn(
         "flex w-full items-center gap-3 border-s-3 border-transparent px-3 py-2.5 text-start outline-none hover:bg-nav-hover focus-visible:ring-3 focus-visible:ring-focus/30",
-        selected && "border-brand bg-brand-soft hover:bg-brand-soft",
+        selected && "border-brand bg-brand-tint hover:bg-brand-tint",
       )}
     >
       <CounterpartAvatar counterpart={chat.counterpart} size="md" />
