@@ -13,6 +13,8 @@ interface SegmentedProps<T extends string> {
   value: T;
   options: readonly SegmentedOption<T>[];
   onChange: (value: T) => void;
+  /** For a row whose meaning is plain from where it sits: the label is for screen readers only. */
+  hideLabel?: boolean;
 }
 
 /** A row of pressed/unpressed buttons for a short, fixed choice, like a toggle group. */
@@ -21,11 +23,12 @@ export function Segmented<T extends string>({
   value,
   options,
   onChange,
+  hideLabel = false,
 }: SegmentedProps<T>) {
   const labelId = useId();
   return (
     <div className="grid gap-2">
-      <span id={labelId} className="text-[13px]">
+      <span id={labelId} className={hideLabel ? "sr-only" : "text-[13px]"}>
         {label}
       </span>
       <div

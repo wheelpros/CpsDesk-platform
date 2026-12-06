@@ -1,0 +1,40 @@
+import {
+  chatContactsSchema,
+  chatListSchema,
+  chatPageSchema,
+  chatSummarySchema,
+  messageSchema,
+  type ChatList,
+  type ChatPage,
+  type ChatSummary,
+  type EditMessage,
+  type MarkChat,
+  type Message,
+  type OpenChat,
+  type SendMessage,
+} from "@cpsdesk/contracts";
+import { z } from "zod";
+import { request, send } from "@/shared/lib/api";
+
+const nothing = z.null();
+const chatPath = (chatId: string) => `/messages/chats/${chatId}`;
+
+/** Messages: the chat list, one chat's pages, and the writes in a chat. */
+export const messagesApi = {
+  chats: (): Promise<ChatList> => request(chatListSchema, "/messages/chats"),
+  contacts: () => request(chatContactsSchema, "/messages/contacts"),
+  open: (input: OpenChat): Promise<ChatSummary> =>
+    request(chatSummarySchema, "/messages/chats", send("POST", input)),
+
+  page: (chatId: string, before?: number): Promise<ChatPage> =>
+    request(chatPageSchema, before ? `${chatPath(chatId)}?before=${before}` : chatPath(chatId)),
+  send: (chatId: string, input: SendMessage): Promise<Message> =>
+    request(messageSchema, `${chatPath(chatId)}/messages`, send("POST", input)),
+  edit: (chatId: string, messageId: string, input: EditMessage): Promise<Message> =>
+    request(messageSchema, `${chatPath(chatId)}/messages/${messageId}`, send("PATCH", input)),
+  remove: (chatId: string, messageId: string): Promise<Message> =>
+    request(messageSchema, `${chatPath(chatId)}/messages/${messageId}`, send("DELETE")),
+  mark: (chatId: string, input: MarkChat) =>
+    request(nothing, `${chatPath(chatId)}/marks`, send("POST", input)),
+  typing: (chatId: string) => request(nothing, `${chatPath(chatId)}/typing`, send("POST")),
+};

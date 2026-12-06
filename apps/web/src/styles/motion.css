@@ -124,7 +124,31 @@
   }
 }
 
+/* The other side is typing: three dots rise in turn. Opacity and transform only. */
+.typing-dot {
+  animation: typing-dot 1.2s ease-in-out infinite;
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: none;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  /* A loop shortened to nothing would flicker; the dots hold still instead. */
+  .typing-dot {
+    animation: none;
+    opacity: 0.6;
+  }
+
   *,
   *::before,
   *::after {

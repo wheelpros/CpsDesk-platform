@@ -1,0 +1,38 @@
+import type { Message } from "@cpsdesk/contracts";
+import { createKeyedStore } from "./keyed-store";
+
+/** A message on its way from this browser, shown at the bottom until the server has it. */
+export interface OutgoingMessage {
+  /** Sent with every try, so a retry of a send that did land is not a second message. */
+  clientRef: string;
+  chatId: string;
+  body: string;
+  replyTo: Message | null;
+  createdAt: string;
+  failed: boolean;
+}
+
+const NONE: readonly OutgoingMessage[] = [];
+const outbox = createKeyedStore<readonly OutgoingMessage[]>(NONE);
+
+function update(chatId: string, change: (items: readonly OutgoingMessage[]) => OutgoingMessage[]) {
+  const next = change(outbox.get(chatId));
+  if (next.length) outbox.set(chatId, next);
+  else outbox.remove(chatId);
+}
+
+export function queue(message: OutgoingMessage): void {
+  update(message.chatId, (items) => [...items, message]);
+}
+
+export function setFailed(chatId: string, clientRef: string, failed: boolean): void {
+  update(chatId, (items) =>
+    items.map((item) => (item.clientRef === clientRef ? { ...item, failed } : item)),
+  );
+}
+
+export function settle(chatId: string, clientRef: string): void {
+  update(chatId, (items) => items.filter((item) => item.clientRef !== clientRef));
+}
+
+export const useOutbox = (chatId: string) => outbox.use(chatId);

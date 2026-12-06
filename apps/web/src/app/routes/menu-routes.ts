@@ -5,7 +5,6 @@ import { appRoute } from "./app-route";
 /** Menu pages not rebuilt yet, staff and client alike. */
 export const COMING_SOON = [
   "/inquiries",
-  "/messages",
   "/notifications",
   "/tracking",
   "/activity-reports",

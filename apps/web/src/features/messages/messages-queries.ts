@@ -1,0 +1,34 @@
+import type { ChatPage } from "@cpsdesk/contracts";
+import { infiniteQueryOptions, queryOptions, type QueryClient } from "@tanstack/react-query";
+import { shellCountsQuery } from "@/app/shell/shell-queries";
+import { messagesApi } from "./messages-api";
+
+/** Every Messages query starts with this key. */
+export const MESSAGES = ["messages"] as const;
+
+export const chatListQuery = queryOptions({
+  queryKey: [...MESSAGES, "chats"],
+  queryFn: messagesApi.chats,
+});
+
+export const contactsQuery = queryOptions({
+  queryKey: [...MESSAGES, "contacts"],
+  queryFn: messagesApi.contacts,
+});
+
+/** One chat, newest page first; each next page reaches further back. */
+export const threadQuery = (chatId: string) =>
+  infiniteQueryOptions({
+    queryKey: [...MESSAGES, "thread", chatId],
+    queryFn: ({ pageParam }) => messagesApi.page(chatId, pageParam),
+    initialPageParam: undefined as number | undefined,
+    getNextPageParam: (page: ChatPage) => page.before ?? undefined,
+  });
+
+/** The chat list and the menu badge, after anything that moves unread counts or previews. */
+export async function refreshInbox(queryClient: QueryClient): Promise<void> {
+  await Promise.all([
+    queryClient.invalidateQueries({ queryKey: chatListQuery.queryKey }),
+    queryClient.invalidateQueries({ queryKey: shellCountsQuery.queryKey }),
+  ]);
+}
