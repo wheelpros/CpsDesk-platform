@@ -1,0 +1,140 @@
+{
+  "dashboard": {
+    "subtitle": {
+      "mine": "مهامك في مكان واحد.",
+      "team": "كل مهام الشركة.",
+      "client": "تحديثات مشاريعك يوماً بيوم."
+    },
+    "status": {
+      "todo": "للتنفيذ",
+      "in_progress": "قيد التنفيذ",
+      "done": "مكتملة"
+    },
+    "myPanel": {
+      "title": "مهامي"
+    },
+    "filters": {
+      "label": "التصفية حسب الحالة",
+      "all": "الكل"
+    },
+    "columns": {
+      "phase": "المرحلة",
+      "due": "موعد التسليم",
+      "myStatus": "حالتي",
+      "people": "الأشخاص",
+      "status": "الحالة"
+    },
+    "noDue": "بلا موعد تسليم",
+    "overdue": "متأخرة",
+    "empty": {
+      "mine": "لا شيء مطلوب منك الآن",
+      "filtered": "لا شيء هنا"
+    },
+    "pager": {
+      "mine": "صفحات مهامي",
+      "team": "صفحات مهام الفريق"
+    },
+    "tabs": {
+      "label": "قوائم المهام",
+      "mine": "مهامي",
+      "team": "مهام الفريق"
+    },
+    "teamPanel": {
+      "title": "مهام الفريق"
+    },
+    "nobody": "لا أحد بعد",
+    "personStatus": "{{name}} · {{status}}",
+    "morePeople_zero": "+{{count}}",
+    "morePeople_one": "+{{count}}",
+    "morePeople_two": "+{{count}}",
+    "morePeople_few": "+{{count}}",
+    "morePeople_many": "+{{count}}",
+    "morePeople_other": "+{{count}}",
+    "progress": "{{done}}/{{total}} مكتملة",
+    "person": {
+      "label": "تصفية مهام الفريق حسب الشخص",
+      "everyone": "الجميع",
+      "search": "ابحث عن شخص",
+      "empty": "لا يوجد أحد بهذا الاسم."
+    },
+    "attention": {
+      "title": "تحتاج إلى انتباه",
+      "text_zero": "لا توجد مراحل بلا أشخاص مكلّفين.",
+      "text_one": "مرحلة واحدة بلا أي شخص مكلّف، لذلك لن تكتمل أبداً.",
+      "text_two": "مرحلتان بلا أي شخص مكلّف، لذلك لن تكتملا أبداً.",
+      "text_few": "{{count}} مراحل بلا أي شخص مكلّف، لذلك لن تكتمل أبداً.",
+      "text_many": "{{count}} مرحلة بلا أي شخص مكلّف، لذلك لن تكتمل أبداً.",
+      "text_other": "{{count}} مرحلة بلا أي شخص مكلّف، لذلك لن تكتمل أبداً.",
+      "show": "عرض المراحل",
+      "hide": "إخفاء المراحل",
+      "assign": "تكليف أشخاص",
+      "assignLabel": "تكليف أشخاص بالمرحلة {{title}}"
+    },
+    "calendar": {
+      "views": "عرض التقويم",
+      "day": "يوم",
+      "week": "أسبوع",
+      "month": "شهر",
+      "previous": {
+        "day": "اليوم السابق",
+        "week": "الأسبوع السابق",
+        "month": "الشهر السابق"
+      },
+      "next": {
+        "day": "اليوم التالي",
+        "week": "الأسبوع التالي",
+        "month": "الشهر التالي"
+      },
+      "today": "اليوم"
+    },
+    "schedule": {
+      "title": "الجدول اليومي",
+      "allDay": "طوال اليوم",
+      "kind": "تحديث المشروع",
+      "open": "فتح التحديث",
+      "nothing": "لا شيء مجدول في {{date}}."
+    },
+    "kpi": {
+      "label": "أرقام المهام",
+      "open": "المهام المفتوحة",
+      "openCaption": "جديدة وقيد التنفيذ",
+      "inProgressCaption": "يجري العمل عليها الآن",
+      "doneThisWeek": "أُنجزت هذا الأسبوع",
+      "more_zero": "لا زيادة عن الأسبوع الماضي",
+      "more_one": "واحدة أكثر من الأسبوع الماضي",
+      "more_two": "اثنتان أكثر من الأسبوع الماضي",
+      "more_few": "{{count}} أكثر من الأسبوع الماضي",
+      "more_many": "{{count}} أكثر من الأسبوع الماضي",
+      "more_other": "{{count}} أكثر من الأسبوع الماضي",
+      "fewer_zero": "لا نقص عن الأسبوع الماضي",
+      "fewer_one": "واحدة أقل من الأسبوع الماضي",
+      "fewer_two": "اثنتان أقل من الأسبوع الماضي",
+      "fewer_few": "{{count}} أقل من الأسبوع الماضي",
+      "fewer_many": "{{count}} أقل من الأسبوع الماضي",
+      "fewer_other": "{{count}} أقل من الأسبوع الماضي",
+      "same": "مثل الأسبوع الماضي",
+      "rise_zero": "+{{count}}",
+      "rise_one": "+{{count}}",
+      "rise_two": "+{{count}}",
+      "rise_few": "+{{count}}",
+      "rise_many": "+{{count}}",
+      "rise_other": "+{{count}}",
+      "overdueCaption": "تجاوزت تاريخ الاستحقاق",
+      "trend": "آخر 8 أسابيع: {{values}}"
+    },
+    "legend": {
+      "title": "المهام حسب الحالة"
+    },
+    "bar": {
+      "total_zero": "لا مهام",
+      "total_one": "مهمة واحدة",
+      "total_two": "مهمتان",
+      "total_few": "{{count}} مهام",
+      "total_many": "{{count}} مهمة",
+      "total_other": "{{count}} مهمة",
+      "label": "المهام حسب الحالة: {{todo}} جديدة، {{inProgress}} قيد التنفيذ، {{done}} مكتملة",
+      "block": "{{status}}: {{count}} ({{percent}}٪)",
+      "percent": "{{percent}}٪"
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "projects": {
+    "subtitle": "تابع المواعيد ونسبة الإنجاز.",
+    "new": "مشروع جديد",
+    "tiles": {
+      "label": "أرقام المشاريع",
+      "total": "إجمالي المشاريع",
+      "active": "قيد التنفيذ",
+      "completed": "مكتملة",
+      "upcoming": "قادمة"
+    },
+    "list": {
+      "title": "المشاريع"
+    },
+    "search": "ابحث في المشاريع أو العملاء",
+    "filterClient": "العميل",
+    "anyClient": "أي عميل",
+    "searchClients": "ابحث عن عميل…",
+    "noClients": "لا يوجد عملاء.",
+    "columns": {
+      "project": "المشروع",
+      "client": "العميل",
+      "timeline": "المدة",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "bucket": {
+      "active": "قيد التنفيذ",
+      "completed": "مكتمل",
+      "upcoming": "قادم"
+    },
+    "status": {
+      "planning": "مرحلة التخطيط",
+      "active": "قيد التنفيذ",
+      "review": "قيد المراجعة",
+      "completed": "مكتمل"
+    },
+    "timelineTo": "إلى",
+    "view": "عرض",
+    "viewNamed": "عرض {{name}}",
+    "actionsFor": "إجراءات أخرى لـ {{name}}",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "deleteTitle": "حذف هذا المشروع؟",
+    "deleteBody": "سيُحذف {{name}} ومراحله وكل ملفاتها نهائيًا، ولن يراه العميل بعد ذلك.",
+    "deleted": "تم حذف {{name}}.",
+    "deleteFailed": "تعذر حذف المشروع. حاول مرة أخرى.",
+    "empty": {
+      "none": "لا توجد مشاريع بعد",
+      "noneHint": "تظهر هنا المشاريع التي تنشئها أو تُضاف إليها.",
+      "noMatch": "لا توجد مشاريع تطابق هذه التصفية",
+      "noMatchHint": "جرّب بحثًا آخر أو عميلًا آخر.",
+      "clear": "مسح التصفية"
+    },
+    "backToList": "العودة إلى المشاريع",
+    "backToProject": "العودة إلى المشروع",
+    "notFound": "هذا المشروع غير موجود. ربما حُذف، أو أنه ليس من المشاريع المتاحة لك.",
+    "details": {
+      "title": "تفاصيل المشروع",
+      "edit": "تعديل التفاصيل",
+      "lead": "المسؤول",
+      "noLead": "لا يوجد مسؤول بعد"
+    },
+    "calendar": {
+      "title": "التقويم",
+      "subtitle": "المراحل حسب التاريخ. اختر يومًا لترى مراحله فقط.",
+      "previous": "الشهر السابق",
+      "next": "الشهر التالي",
+      "today": "اليوم",
+      "start": "بداية المشروع",
+      "end": "نهاية المشروع",
+      "noPhases": "لا توجد مراحل",
+      "phasesOn_zero": "لا توجد مراحل",
+      "phasesOn_one": "مرحلة واحدة",
+      "phasesOn_two": "مرحلتان",
+      "phasesOn_few": "{{count}} مراحل",
+      "phasesOn_many": "{{count}} مرحلة",
+      "phasesOn_other": "{{count}} مرحلة",
+      "more_zero": "+{{count}}",
+      "more_one": "+{{count}} أخرى",
+      "more_two": "+{{count}} أخريان",
+      "more_few": "+{{count}} أخرى",
+      "more_many": "+{{count}} أخرى",
+      "more_other": "+{{count}} أخرى"
+    },
+    "lightbox": {
+      "open": "تكبير {{name}}"
+    },
+    "clientView": {
+      "files": "ملفات لك",
+      "subtitle": "مشاريعك ومدى تقدمها.",
+      "search": "ابحث في مشاريعك",
+      "tiles": "مدة المشروع",
+      "progress": "نسبة الإنجاز",
+      "percent": "{{value}}٪",
+      "calendarHint": "التحديثات حسب التاريخ. اختر يومًا لترى تحديثاته فقط.",
+      "updates": "التحديثات",
+      "updatesHint": "ما شاركه الفريق معك حتى الآن.",
+      "noUpdates": "لا توجد تحديثات بعد. ستظهر هنا مع تقدم العمل.",
+      "openUpdate": "تفاصيل التحديث"
+    },
+    "schedule": {
+      "appointments": "المواعيد",
+      "appointmentsHint": "مراحل هذا العميل حسب التاريخ. المراحل المتقطعة الإطار لا يراها العميل بعد.",
+      "daily": "الجدول اليومي",
+      "wholeMonth": "الشهر كاملًا",
+      "nothing": "لا يوجد شيء مجدول في هذا اليوم.",
+      "allDay": "طوال اليوم"
+    },
+    "filterStatus": "الحالة",
+    "allStatuses": "كل الحالات"
+  }
+}

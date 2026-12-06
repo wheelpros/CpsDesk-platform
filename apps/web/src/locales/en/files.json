@@ -1,0 +1,103 @@
+{
+  "files": {
+    "staff": {
+      "subtitle": "Your files, and files the team shared with you.",
+      "dropHint": "Drop files anywhere on this page, up to 50 MB each."
+    },
+    "client": {
+      "title": "Files",
+      "subtitle": "Files {{agency}} shared with your team."
+    },
+    "pager": "Pages of files",
+    "open": "Open {{name}}",
+    "download": "Download {{name}}",
+    "downloadShort": "Download",
+    "more": "More for {{name}}",
+    "listSeparator": ", ",
+    "search": {
+      "staff": "Search files and folders",
+      "client": "Search files",
+      "short": "Search"
+    },
+    "kind": {
+      "pdf": "PDF",
+      "document": "Documents",
+      "sheet": "Sheets",
+      "image": "Pictures",
+      "media": "Video and audio",
+      "archive": "Archives"
+    },
+    "status": {
+      "private": "Only you",
+      "team": "Shared with team",
+      "clients": "Shared with clients",
+      "from_team": "From the team",
+      "new": "New"
+    },
+    "sort": {
+      "newest": "Newest",
+      "name": "Name",
+      "largest": "Largest"
+    },
+    "filters": {
+      "label": "Filters",
+      "labelActive_one": "Filters, {{count}} on",
+      "labelActive_other": "Filters, {{count}} on",
+      "folder": "Folder",
+      "type": "Type",
+      "allTypes": "All types",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "client": "Client",
+      "anyClient": "Any client",
+      "sort": "Sort by",
+      "clear": "Clear all",
+      "show_one": "Show {{count}} file",
+      "show_other": "Show {{count}} files"
+    },
+    "preview": {
+      "none": "There is no preview for this type of file. Download it to open it.",
+      "failed": "The preview couldn’t be shown. Download the file to open it.",
+      "page": "Page {{page}} of {{total}}",
+      "morePages": "Showing {{shown}} of {{total}} pages. Download the file to read the rest."
+    },
+    "empty": {
+      "none": "No files yet",
+      "noMatch": "No files match",
+      "noMatchHint": "Try another search, or clear the filters.",
+      "staffHint": "Upload your first file, or drop it on this page.",
+      "clientHint": "Files shared with you will appear here."
+    },
+    "profile": {
+      "title": "Files shared",
+      "hint": "Files this client can download.",
+      "none": "No files shared with this client.",
+      "share": "Share a file",
+      "sharedBy": "Shared by {{name}}",
+      "stopTitle": "Stop sharing this file?",
+      "stopBody": "The client will no longer see {{name}}. The file itself is kept."
+    },
+    "toast": {
+      "uploaded_one": "File uploaded",
+      "uploaded_other": "{{count}} files uploaded",
+      "uploadStopped": "Stopped uploading {{name}}",
+      "audienceSaved": "Sharing saved",
+      "stopped": "Stopped sharing",
+      "renamed": "File renamed",
+      "moved": "File moved",
+      "deleted": "{{name}} deleted",
+      "folderCreated": "Folder created",
+      "folderRenamed": "Folder renamed",
+      "folderDeleted": "{{name}} deleted. Its files are kept."
+    },
+    "errors": {
+      "tooBig": "Files can be up to 50 MB.",
+      "type": "This type of file can’t be uploaded.",
+      "empty": "This file is empty.",
+      "upload": "The upload failed. Try again.",
+      "tooMany": "Up to {{max}} files at once. The rest were left out.",
+      "sharedLater_one": "The file was uploaded but not shared with the client. Share it again.",
+      "sharedLater_other": "{{count}} files were uploaded but not shared with the clients. Share them again."
+    }
+  }
+}

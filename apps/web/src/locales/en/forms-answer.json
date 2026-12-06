@@ -1,0 +1,81 @@
+{
+  "forms": {
+    "answer": {
+      "from": "From {{agency}}",
+      "start": "Start",
+      "continue": "Continue",
+      "contents": "What is asked",
+      "startedBy_one": "{{names}} has also started answering. Your company sends one answer.",
+      "startedBy_other": "{{names}} have also started answering. Your company sends one answer.",
+      "saveAndClose": "Save and close",
+      "backToForms": "Back to Forms",
+      "seeAnswers": "See my answers",
+      "soFar": "Your answers so far",
+      "sections": "Sections",
+      "allSections": "All sections",
+      "skip": "Skip",
+      "next": "Next",
+      "nextSection": "Next section",
+      "review": "Review answers",
+      "back": "Back",
+      "change": "Change this answer",
+      "needed": "Answer this question to continue.",
+      "notYet": "Not answered yet",
+      "typeHere": "Type your answer",
+      "writeHere": "Write as much as you like",
+      "clearChoice": "Clear choice",
+      "chooseOne": "Choose one",
+      "chooseSeveral": "Choose all that apply",
+      "chooseFile": "Choose a file",
+      "dropHint": "or drop it here, up to {{size}}",
+      "fileReady": "ready to send",
+      "removeFile": "Remove file",
+      "fileTooBig": "This file is too large. Choose a smaller one.",
+      "fileBad": "This file can't be used. Choose one other file.",
+      "about_one": "About {{count}} minute",
+      "about_other": "About {{count}} minutes",
+      "gone": "This form is no longer waiting for you.",
+      "changed": "Your team changed this form. Check your answers and send again.",
+      "alreadySent": "A teammate already sent this form.",
+      "fileType": "This type of file can't be sent. Choose another one."
+    },
+    "keys": {
+      "text": "Press Enter to continue",
+      "paragraph": "Press Ctrl + Enter to continue",
+      "file": "One file",
+      "one": "Choose one, or press its letter",
+      "several": "Choose all that apply, or press their letters"
+    },
+    "progress": {
+      "label": "Progress",
+      "answered": "{{done}} of {{total}} answered",
+      "of": "{{done}} of {{total}}",
+      "done": "Done",
+      "question": "Question {{number}} of {{total}}",
+      "section": "Section {{number}} of {{total}}: {{name}}",
+      "requiredLeft_one": "{{count}} required left",
+      "requiredLeft_other": "{{count}} required left",
+      "optionalLeft": "Only optional questions left",
+      "allAnswered": "Everything is answered"
+    },
+    "save": {
+      "saving": "Saving…",
+      "saved": "Saved",
+      "failed": "Not saved yet"
+    },
+    "review": {
+      "title": "Check your answers",
+      "warning": "You can't change them after sending.",
+      "needed_one": "Still needed ({{count}})",
+      "needed_other": "Still needed ({{count}})",
+      "send": "Send answers",
+      "sending": "Sending…"
+    },
+    "sent": {
+      "title": "Thank you, your answers are sent",
+      "body": "{{agency}} will read them and get back to you.",
+      "by": "Sent by {{name}}, {{date}}",
+      "next": "Answer the next form"
+    }
+  }
+}

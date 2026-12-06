@@ -1,0 +1,80 @@
+{
+  "content": {
+    "form": {
+      "newTitle": "New post",
+      "newSubtitle": "Three short steps: the post, the team, then publishing.",
+      "editTitle": "Edit post",
+      "editSubtitle": "Change the post, its team or when it goes out.",
+      "client": "Client",
+      "pickClient": "Choose a client",
+      "publicClient": "Public, every client",
+      "publicHint": "Every client sees it",
+      "title": "Title",
+      "titleRequired": "Give the post a title.",
+      "tooLong": "This is too long.",
+      "type": "Type",
+      "platform": "Platform",
+      "shape": "Shape",
+      "caption": "Caption",
+      "link": "Link",
+      "linkInvalid": "Enter a web address starting with http:// or https://",
+      "images": "Images",
+      "imagesHint": "Up to 4. The first one is the cover.",
+      "clientFiles": "Files",
+      "clientFilesHint": "The client can open and download these.",
+      "files": "Files",
+      "people": "People on this post",
+      "addPeople": "Add a person",
+      "searchPeople": "Search people",
+      "noTeamOptions": "No one else on the client's team.",
+      "noPeople": "No one is on this post yet.",
+      "removePerson": "Remove {{name}}",
+      "priority": "Priority",
+      "dueDate": "Due date",
+      "notes": "Notes for the team",
+      "teamFiles": "Team files",
+      "when": "When it goes out",
+      "date": "Publish date",
+      "time": "Time",
+      "publisherSchedules": "An account manager schedules and publishes posts. Save it as a draft and they'll take it from here.",
+      "askApproval": "Ask the client to approve it",
+      "askApprovalHint": "They're asked once it's saved. Approving doesn't publish it.",
+      "alreadyWaiting": "This post is already waiting for the client's answer.",
+      "back": "Back",
+      "next": "Next",
+      "saveChanges": "Save changes",
+      "saved": "{{name}} was saved.",
+      "savedAndAsked": "{{name}} was saved and sent to the client for approval.",
+      "filesFailed": "The post was saved, but these files weren't: {{names}}. Try adding them again.",
+      "approvalFailed": "The post was saved, but the client couldn't be asked to approve it. Try again from the post.",
+      "fixSteps": "Fix the marked fields in: {{steps}}.",
+      "stale": "Someone changed this post while you were editing. Reload it to see their changes.",
+      "clientRequired": "Choose the client this post is for.",
+      "timeRequired": "Pick the time the post goes out.",
+      "tooManyPeople": "This post has as many people as it can take.",
+      "statusOf": "Progress of {{name}}",
+      "saveDraft": "Save draft",
+      "publish": "Publish post",
+      "schedule": "Schedule post"
+    },
+    "steps": {
+      "label": "Post steps",
+      "needsFix": "Needs a fix",
+      "post": {
+        "title": "Post",
+        "audience": "The client sees this",
+        "hint": "Who it's for and everything the client will see."
+      },
+      "team": {
+        "title": "Team",
+        "audience": "Team only",
+        "hint": "Who works on it and what they need. The client never sees this step."
+      },
+      "publish": {
+        "title": "Publish",
+        "audience": "When it goes out",
+        "hint": "When the client sees the post, and whether to ask them first."
+      }
+    }
+  }
+}

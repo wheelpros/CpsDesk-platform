@@ -1,0 +1,119 @@
+{
+  "content": {
+    "public": "عام",
+    "someone": "شخص ما",
+    "pager": "صفحات المنشورات",
+    "columns": {
+      "post": "المنشور",
+      "client": "العميل",
+      "type": "النوع",
+      "date": "تاريخ النشر",
+      "actions": "الإجراءات"
+    },
+    "view": "عرض",
+    "viewNamed": "عرض {{name}}",
+    "actionsFor": "إجراءات أخرى لـ {{name}}",
+    "backToContent": "العودة إلى المحتوى",
+    "search": {
+      "long": "ابحث في المنشورات بالعنوان",
+      "short": "ابحث في المنشورات"
+    },
+    "staff": {
+      "subtitle": "خطّط واكتب وجدول منشورات عملائك.",
+      "awaiting_zero": "لا توجد منشورات بانتظار رد العميل.",
+      "awaiting_one": "منشور واحد بانتظار رد العميل.",
+      "awaiting_two": "منشوران بانتظار رد العميل.",
+      "awaiting_few": "{{count}} منشورات بانتظار رد العميل.",
+      "awaiting_many": "{{count}} منشورًا بانتظار رد العميل.",
+      "awaiting_other": "{{count}} منشور بانتظار رد العميل.",
+      "new": "منشور جديد"
+    },
+    "client": {
+      "subtitle": "المنشورات التي أعدّتها لك الشركة، وما سيُنشر قريبًا.",
+      "review_zero": "لا توجد منشورات تحتاج إلى مراجعتك",
+      "review_one": "منشور واحد يحتاج إلى مراجعتك",
+      "review_two": "منشوران يحتاجان إلى مراجعتك",
+      "review_few": "{{count}} منشورات تحتاج إلى مراجعتك",
+      "review_many": "{{count}} منشورًا يحتاج إلى مراجعتك",
+      "review_other": "{{count}} منشور يحتاج إلى مراجعتك",
+      "reviewHint": "افتح المنشور لتوافق عليه أو لتطلب تعديلات.",
+      "reviewAction": "مراجعة"
+    },
+    "filters": {
+      "type": "النوع",
+      "allTypes": "كل الأنواع",
+      "stage": "الحالة",
+      "allStages": "كل الحالات",
+      "client": "العميل",
+      "anyClient": "أي عميل",
+      "searchClients": "ابحث عن عميل",
+      "noClients": "لا يوجد عملاء.",
+      "sort": "الترتيب",
+      "clear": "مسح عوامل التصفية"
+    },
+    "sort": {
+      "newest": "الأحدث",
+      "oldest": "الأقدم",
+      "date": "تاريخ النشر",
+      "title": "العنوان أ–ي"
+    },
+    "type": {
+      "social": "منشور اجتماعي",
+      "videos": "فيديو",
+      "articles": "مقال",
+      "campaign": "حملة",
+      "photos": "صور",
+      "events": "فعالية",
+      "reports": "تقرير",
+      "design": "تصميم",
+      "training": "تدريب",
+      "newsletter": "نشرة بريدية"
+    },
+    "shape": {
+      "square": "مربع",
+      "portrait": "طولي",
+      "story": "ستوري",
+      "landscape": "عرضي"
+    },
+    "priority": {
+      "low": "منخفضة",
+      "medium": "متوسطة",
+      "high": "عالية"
+    },
+    "stage": {
+      "draft": "مسودة",
+      "awaiting": "بانتظار العميل",
+      "scheduled": "مجدول",
+      "live": "منشور"
+    },
+    "card": {
+      "noDate": "لا يوجد تاريخ بعد",
+      "progress": "أُنجز {{done}} من {{total}}",
+      "images_zero": "لا توجد صور",
+      "images_one": "صورة واحدة",
+      "images_two": "صورتان",
+      "images_few": "{{count}} صور",
+      "images_many": "{{count}} صورة",
+      "images_other": "{{count}} صورة"
+    },
+    "empty": {
+      "none": "لا توجد منشورات بعد",
+      "noMatch": "لا توجد منشورات مطابقة",
+      "noMatchHint": "جرّب بحثًا آخر أو امسح عوامل التصفية.",
+      "staffHint": "أنشئ منشورًا لتبدأ التخطيط لمحتوى عميل.",
+      "clientHint": "ستظهر هنا المنشورات التي تشاركها الشركة معك."
+    },
+    "profile": {
+      "title": "المحتوى الظاهر",
+      "hint": "المنشورات التي يراها هذا العميل، وما ينتظر رده.",
+      "awaiting_zero": "لا شيء بانتظار رده",
+      "awaiting_one": "منشور واحد بانتظار رده",
+      "awaiting_two": "منشوران بانتظار رده",
+      "awaiting_few": "{{count}} منشورات بانتظار رده",
+      "awaiting_many": "{{count}} منشورًا بانتظار رده",
+      "awaiting_other": "{{count}} منشور بانتظار رده",
+      "awaitingLabel": "بانتظار العميل",
+      "none": "لا يرى هذا العميل أي منشورات بعد."
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "subtitle": "How your agency works.",
+    "timeZone": {
+      "title": "Time zone",
+      "description": "Decides when scheduled phases go live and when work is overdue. Meetings always show in each person's own time.",
+      "current": "Your agency's time now",
+      "change": "Change time zone",
+      "search": "Search time zones",
+      "none": "No time zones found.",
+      "useHere": "Use {{zone}}",
+      "save": "Save time zone",
+      "confirmTitle": "Use {{zone}} for your agency?",
+      "confirmBody": "Phases dated around today may appear or hide for clients, and some work may become overdue or stop being overdue. Booked meetings don't move.",
+      "saved": "Your agency now follows {{zone}}.",
+      "unknown": "Choose a time zone from the list."
+    }
+  }
+}

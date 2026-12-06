@@ -1,0 +1,141 @@
+{
+  "forms": {
+    "title": "النماذج",
+    "new": "نموذج جديد",
+    "subtitle": {
+      "reviewer": "كل النماذج والمراجعات.",
+      "author": "النماذج التي أنشأتها لعملائك.",
+      "client": "نماذج طلبت منك {{agency}} تعبئتها."
+    },
+    "search": "ابحث في النماذج",
+    "pager": "صفحات النماذج",
+    "listSeparator": "، ",
+    "more_zero": "لا مزيد",
+    "more_one": "+ سؤال آخر",
+    "more_two": "+ سؤالان آخران",
+    "more_few": "+ {{count}} أخرى",
+    "more_many": "+ {{count}} أخرى",
+    "more_other": "+ {{count}} أخرى",
+    "questionCount_zero": "بلا أسئلة",
+    "questionCount_one": "سؤال واحد",
+    "questionCount_two": "سؤالان",
+    "questionCount_few": "{{count}} أسئلة",
+    "questionCount_many": "{{count}} سؤالًا",
+    "questionCount_other": "{{count}} سؤال",
+    "filters": {
+      "client": "العميل",
+      "allClients": "كل العملاء",
+      "status": "الحالة",
+      "allStatuses": "كل الحالات"
+    },
+    "status": {
+      "review": "قيد المراجعة",
+      "with_client": "لدى العميل",
+      "returned": "مُعاد للتعديل",
+      "completed": "مُجاب",
+      "withdrawn": "مسحوب"
+    },
+    "heading": {
+      "to_review": "بانتظار مراجعتك",
+      "review": "قيد المراجعة",
+      "with_client": "لدى العملاء",
+      "returned": "مُعادة للتعديل",
+      "completed": "مُجابة",
+      "withdrawn": "مسحوبة",
+      "waiting": "بانتظارك",
+      "answered": "تمت الإجابة"
+    },
+    "since": {
+      "today": "اليوم",
+      "days_zero": "اليوم",
+      "days_one": "يوم واحد",
+      "days_two": "يومان",
+      "days_few": "{{count}} أيام",
+      "days_many": "{{count}} يومًا",
+      "days_other": "{{count}} يوم"
+    },
+    "summary": {
+      "title": "النماذج حسب الحالة",
+      "forms_zero": "نموذج",
+      "forms_one": "نموذج",
+      "forms_two": "نموذجان",
+      "forms_few": "نماذج",
+      "forms_many": "نموذجًا",
+      "forms_other": "نموذج",
+      "longest": "الأطول في المراجعة",
+      "clear": "لا شيء متأخر",
+      "nothing": "لا شيء قيد المراجعة.",
+      "review": "مراجعة",
+      "view": "عرض"
+    },
+    "empty": {
+      "none": "لا توجد نماذج بعد",
+      "noMatch": "لا توجد نماذج مطابقة",
+      "noMatchHint": "غيّر البحث أو عوامل التصفية.",
+      "clear": "مسح التصفية",
+      "staffHint": "أنشئ نموذجًا لتطلب من العميل ما تحتاجه.",
+      "clientHint": "تظهر هنا النماذج التي يرسلها فريقك."
+    },
+    "client": {
+      "sent": "أُرسل {{date}}"
+    },
+    "type": {
+      "text": "نص قصير",
+      "paragraph": "فقرة",
+      "file": "رفع ملف",
+      "checklist": "قائمة اختيار"
+    },
+    "typeHint": {
+      "text": "سطر قصير",
+      "paragraph": "عدة جمل",
+      "file": "يرفع العميل ملفًا",
+      "checklist": "الاختيار من قائمة"
+    },
+    "question": {
+      "options_zero": "بلا خيارات",
+      "options_one": "خيار واحد",
+      "options_two": "خياران",
+      "options_few": "{{count}} خيارات",
+      "options_many": "{{count}} خيارًا",
+      "options_other": "{{count}} خيار",
+      "one": "إجابة واحدة",
+      "several": "عدة إجابات",
+      "required": "مطلوب",
+      "optional": "اختياري",
+      "optionalNote": "· اختياري"
+    },
+    "toast": {
+      "sent": "أُرسل إلى العميل",
+      "sentForReview": "أُرسل للمراجعة",
+      "approved": "قُبل وأُرسل إلى العميل",
+      "returned": "أُعيد إلى كاتبه",
+      "withdrawn": "سُحب النموذج",
+      "questionDeleted": "حُذف السؤال",
+      "moved": "نُقل إلى {{section}}",
+      "sectionDeleted": "حُذف القسم",
+      "sectionDeletedKept": "حُذف القسم وبقيت الأسئلة"
+    },
+    "errors": {
+      "gone": "لم يعد هذا النموذج موجودًا.",
+      "changed": "عدّل شخص آخر هذا النموذج قبلك. راجعه مرة أخرى.",
+      "editClash": "تغيّر هذا النموذج أو بُتّ فيه أثناء تعديلك. افتحه من جديد للمتابعة.",
+      "notAllowed": "لم يعد بإمكانك إرسال هذا النموذج إلى ذلك العميل."
+    },
+    "leave": {
+      "title": "المغادرة دون إرسال؟",
+      "body": "لم يُرسل النموذج. يبقى عملك في هذا المتصفح حتى تعود.",
+      "filesTitle": "المغادرة دون إرسال ملفاتك؟",
+      "filesBody": "إجاباتك المكتوبة محفوظة. تُرسل الملفات مع النموذج فقط، لذا ستختارها من جديد.",
+      "leave": "مغادرة",
+      "stay": "متابعة العمل"
+    },
+    "profile": {
+      "assigned": "النماذج المرسلة",
+      "assignedHint": "كل نموذج أُنشئ لهذا العميل.",
+      "assignedNone": "لم يُنشأ نموذج لهذا العميل بعد.",
+      "responses": "الردود",
+      "responsesHint": "النماذج التي أجاب عنها العميل.",
+      "responsesNone": "لم يجب هذا العميل عن أي نموذج بعد."
+    }
+  }
+}

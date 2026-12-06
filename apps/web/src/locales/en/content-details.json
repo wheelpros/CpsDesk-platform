@@ -1,0 +1,83 @@
+{
+  "content": {
+    "approval": {
+      "pending": "Waiting for client",
+      "approved": "Approved",
+      "changes_requested": "Changes requested",
+      "edited": "Edited after approval",
+      "title": "Client approval",
+      "ask": "Ask the client to approve",
+      "note": "Note for the client",
+      "notePlaceholder": "Anything the client should look at (optional)",
+      "asked": "{{name}} was asked to approve the post.",
+      "alreadyAsked": "This post is already waiting for the client.",
+      "waiting": "Waiting for {{name}} to answer.",
+      "withdraw": "Take back",
+      "withdrawn": "The ask for approval was taken back.",
+      "notAsked": "The client hasn't been asked to approve this post.",
+      "history": "Approval history",
+      "askedBy": "Asked by {{name}} on {{date}}",
+      "open": "Waiting for an answer",
+      "outcome": {
+        "approved": "Approved by {{name}}",
+        "changes_requested": "Changes requested by {{name}}",
+        "withdrawn": "Taken back by {{name}}"
+      }
+    },
+    "answer": {
+      "title": "Your review is needed",
+      "hint": "Approve the post as it is, or tell the team what to change.",
+      "comment": "Your comment",
+      "commentPlaceholder": "What should change? (needed to request changes)",
+      "commentRequired": "Say what to change before sending.",
+      "approve": "Approve",
+      "requestChanges": "Request changes",
+      "approved": "Thanks, the post is approved.",
+      "changesSent": "Your changes were sent to the team.",
+      "alreadyAnswered": "This post was already answered."
+    },
+    "details": {
+      "title": "Post details",
+      "images": "Post images",
+      "teamImages": "Team images",
+      "noCaption": "No caption yet.",
+      "files": "Files",
+      "author": "Created by",
+      "noPeople": "No one is on this post yet.",
+      "edit": "Edit post",
+      "tabs": {
+        "label": "Post sections",
+        "post": "Post",
+        "team": "Team",
+        "approval": "Approval and history"
+      },
+      "facts": {
+        "status": "Status",
+        "approval": "Approval",
+        "publish": "Publish date",
+        "notAsked": "Not asked"
+      },
+      "about": "Details",
+      "brief": "Brief",
+      "teamMedia": "Team images and files",
+      "noNotes": "No notes for the team."
+    },
+    "work": {
+      "todo": "To do",
+      "in_progress": "In progress",
+      "done": "Done",
+      "mine": "My progress",
+      "saved": "Your progress was saved.",
+      "myNote": "My note on this post",
+      "notePlaceholder": "What you're doing on this post",
+      "noteSaved": "Your note was saved."
+    },
+    "delete": {
+      "action": "Delete post",
+      "title": "Delete this post?",
+      "body": "{{name}}, its images and files will be removed for good.",
+      "done": "{{name}} was deleted.",
+      "failed": "The post couldn't be deleted. Try again."
+    }
+  }
+}

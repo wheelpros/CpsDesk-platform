@@ -1,0 +1,53 @@
+{
+  "clients": {
+    "subtitle": {
+      "approve": "Approve or reject new clients.",
+      "all": "Every client.",
+      "mine": "Clients whose team you are on."
+    },
+    "pending": {
+      "title": "Pending sign-ups",
+      "decide": "New clients waiting on your decision. Open one to approve or reject it.",
+      "wait": "New clients waiting on the Director's decision."
+    },
+    "list": {
+      "title": "Clients",
+      "subtitleDelete": "Approved accounts. Open one to manage or delete it.",
+      "subtitle": "Approved accounts you can manage."
+    },
+    "columns": {
+      "client": "Client",
+      "email": "Email",
+      "status": "Status",
+      "registered": "Registered",
+      "created": "Created at",
+      "actions": "Actions"
+    },
+    "status": {
+      "approved": "Approved",
+      "pending": "Pending"
+    },
+    "view": "View",
+    "viewClient": "View {{name}}",
+    "search": "Search by company, name or email",
+    "noMatch": "No clients match “{{search}}”.",
+    "empty": "No clients yet.",
+    "notFound": "This client isn't here, or isn't one of yours.",
+    "backToList": "Back to Clients Management",
+    "invite": {
+      "open": "Invite client",
+      "title": "Invite a client",
+      "description": "Their account is ready straight away. The owner gets an email to choose a password; the link works for 7 days.",
+      "company": "Company name",
+      "ownerName": "Owner's name",
+      "ownerEmail": "Owner's email",
+      "emailHint": "They'll sign in with this address.",
+      "send": "Send invite",
+      "sent": "Invite sent to {{email}}.",
+      "companyRequired": "Enter the company's name.",
+      "nameRequired": "Enter the owner's name.",
+      "tooLong": "That's too long. Shorten it a little.",
+      "emailTaken": "This email already has an account here."
+    }
+  }
+}

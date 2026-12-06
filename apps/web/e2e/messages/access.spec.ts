@@ -1,4 +1,4 @@
-import en from "../../src/locales/en.json" with { type: "json" };
+import en from "../../src/locales/en/index";
 import { agencyUrl } from "../support/environment";
 import { expect, test } from "../support/fixtures";
 import { expectFits, signIn } from "../support/forms";

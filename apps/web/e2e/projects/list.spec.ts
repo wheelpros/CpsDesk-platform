@@ -1,5 +1,5 @@
-import ar from "../../src/locales/ar.json" with { type: "json" };
-import en from "../../src/locales/en.json" with { type: "json" };
+import ar from "../../src/locales/ar/index";
+import en from "../../src/locales/en/index";
 import { expectNoViolations } from "../support/accessibility";
 import { agencyUrl, DEMO_PASSWORD } from "../support/environment";
 import { expect, test } from "../support/fixtures";

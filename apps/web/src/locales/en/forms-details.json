@@ -1,0 +1,53 @@
+{
+  "forms": {
+    "fact": {
+      "questions_one": "Question",
+      "questions_other": "Questions",
+      "required": "Required",
+      "minutes_one": "Minute",
+      "minutes_other": "Minutes",
+      "minutesLeft_one": "Minute left",
+      "minutesLeft_other": "Minutes left",
+      "sections_one": "Section",
+      "sections_other": "Sections",
+      "answered": "Answered",
+      "perCompany": "Answer per company"
+    },
+    "reader": {
+      "title": "Form",
+      "for": "For",
+      "by": "By",
+      "answeredBy": "Answered by",
+      "returned": "Returned:",
+      "noAnswer": "No answer",
+      "chosen": "Chosen",
+      "answersClosed": "You can see this form but not its answers, because you are not on this client's team."
+    },
+    "action": {
+      "export": "Export to Excel",
+      "sendAgain": "Send again",
+      "withdraw": "Withdraw",
+      "edit": "Edit",
+      "return": "Return",
+      "approve": "Approve and send"
+    },
+    "return": {
+      "title": "Return this form",
+      "note": "What should change?",
+      "missing": "Add a short note for the author.",
+      "submit": "Return form"
+    },
+    "withdraw": {
+      "title": "Withdraw this form?",
+      "body": "{{title}} leaves the review flow. You can send a copy later.",
+      "bodyWithClient": "The client can no longer open or answer {{title}}. You can send a copy later.",
+      "submit": "Withdraw form"
+    },
+    "editReleased": {
+      "title": "Edit a form the client has?",
+      "reviewer": "The client keeps the form and sees your changes.",
+      "author": "It leaves the client until a reviewer approves it again.",
+      "submit": "Edit form"
+    }
+  }
+}

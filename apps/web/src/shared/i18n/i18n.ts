@@ -1,8 +1,8 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import type { Locale } from "@cpsdesk/contracts";
-import ar from "@/locales/ar.json";
-import en from "@/locales/en.json";
+import ar from "@/locales/ar";
+import en from "@/locales/en";
 import { browserLocale, navigatorLanguages } from "./initial-locale";
 
 const STORAGE_KEY = "cpsdesk.locale";

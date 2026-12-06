@@ -1,0 +1,59 @@
+{
+  "meetings": {
+    "form": {
+      "titleNew": "New appointment",
+      "titleEdit": "Edit appointment",
+      "description": "Book a client or a guest, or ask a client's owner to confirm a time.",
+      "mode": "How",
+      "direct": "Book it",
+      "directHint": "It goes straight into both calendars.",
+      "proposal": "Ask to confirm",
+      "proposalHint": "The client's owner confirms or declines it.",
+      "attendee": "With",
+      "client": "A client",
+      "guest": "A guest",
+      "chooseClient": "Choose a client",
+      "searchClients": "Search clients",
+      "noClients": "No clients match.",
+      "guestName": "Guest's name",
+      "guestEmail": "Guest's email",
+      "clientRequired": "Choose a client.",
+      "topicRequired": "Enter a topic.",
+      "nameRequired": "Enter their name.",
+      "tooLong": "That's too long.",
+      "dateRequired": "Choose a date.",
+      "timeRequired": "Choose a time.",
+      "clash": "This overlaps another of your meetings.",
+      "bookAnyway": "Book anyway",
+      "book": "Book",
+      "send": "Send",
+      "save": "Save changes",
+      "choose": "Choose"
+    },
+    "requestForm": {
+      "title": "Request a meeting",
+      "editTitle": "Edit your request",
+      "description": "Pick one of the team's open times. They'll confirm it.",
+      "day": "Day",
+      "times": "Open times",
+      "noTimes": "No open times on this day. Try another day.",
+      "loading": "Finding open times…",
+      "send": "Send request"
+    },
+    "answer": {
+      "confirmTitle": "Confirm {{topic}}?",
+      "confirmBody": "It goes into your calendar, and the other side gets an invite.",
+      "declineTitle": "Decline {{topic}}?",
+      "declineBody": "They'll get an email with your message.",
+      "message": "Message (optional)"
+    },
+    "cancel": {
+      "title": "Cancel {{topic}}?",
+      "body": "Everyone gets an email, and the invite is removed from their calendars.",
+      "withdrawTitle": "Withdraw your request for {{topic}}?",
+      "withdrawBody": "The team won't see it any more.",
+      "reason": "Reason (optional)",
+      "keep": "Keep it"
+    }
+  }
+}
