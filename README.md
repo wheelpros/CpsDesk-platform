@@ -78,6 +78,15 @@ Staff with `pages.forms` build forms at `/forms` for clients in their scope, and
 - **Withdrawing** closes a form for good; "Send again" opens the builder with its questions for any client.
 - **A deleted staff account** hands its forms to the Director (a trigger in the `forms_rls` migration); merging clients moves their forms.
 
+## Messages
+
+Private one-to-one chats at `/messages`, text only. Staff with `pages.messages` chat with any colleague. A client company's owner chats with the Director and with the company's one account manager; each of them has a separate chat with the client, and nobody reads anyone else's. Super Admins and Admins don't chat with clients, and a client's teammates have no Messages. When the account manager changes, the new one starts a fresh chat, and the client can still read the old one. Routes are under `/api/messages`.
+
+- **Messages** can be up to 2,000 characters, may quote one earlier message, and may link one portal item (a project, phase, post or form) the sender can see. A reader who can't open that item sees it locked. The sender can edit or delete a message for 5 minutes. A `clientRef` on each send makes a retry land only once.
+- **Live updates** (new messages, ticks, typing, online and last seen) stream over server-sent events from `GET /api/messages/stream`, through Redis pub/sub when `REDIS_URL` is set and in memory otherwise.
+- **Notifications**: a toast in the portal, browser push (`PUSH_PUBLIC_KEY`, `PUSH_PRIVATE_KEY` and `PUSH_SUBJECT`, all three or none; `npx web-push generate-vapid-keys` makes the pair), and one email 15 minutes after a message that is still unread. That email lists each unread chat with its count and newest message. No further email goes out until the person has been back in the portal. Each person can mute a chat, and can turn the email off from Notifications on the Messages page. The email is a delayed BullMQ job in Redis, held in memory when there is no Redis.
+- **On a client's profile**, the Director and the client's account manager see their own chat with the client: its latest three messages, and a button to open it.
+
 ## Tests
 
 ```sh
