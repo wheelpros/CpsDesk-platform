@@ -5,6 +5,7 @@ import { Button } from "@/shared/ui/button";
 import { CounterpartAvatar } from "../counterpart/counterpart-avatar";
 import { PresenceText } from "../counterpart/presence-text";
 import { useTypingIn } from "../state/typing-store";
+import { LinkedItems } from "./linked-items";
 
 /** About the other side of the chat, beside it on wide screens. */
 export function DetailsPanel({ page, onClose }: { page: ChatPage; onClose: () => void }) {
@@ -40,6 +41,7 @@ export function DetailsPanel({ page, onClose }: { page: ChatPage; onClose: () =>
           <dt className="text-[11.5px] text-ink-muted">{t("messages.details.role")}</dt>
           <dd className="mt-0.5">{t(`messages.roles.${counterpart.role}`)}</dd>
         </dl>
+        <LinkedItems chatId={page.chat.id} />
         {page.chat.readOnly && (
           <p className="rounded-lg bg-warn-soft px-3 py-2 text-[13px] text-warn">
             {t("messages.readOnly.short")}

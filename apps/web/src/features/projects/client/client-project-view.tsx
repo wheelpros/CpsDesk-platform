@@ -1,6 +1,7 @@
 import type { ClientProject } from "@cpsdesk/contracts";
 import { CalendarCheck, CalendarDays, Gauge } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { AskManagerButton } from "@/features/messages/ask-manager/ask-manager-button";
 import { cn } from "@/shared/lib/cn";
 import { useFormatDate } from "@/shared/lib/dates";
 import { Card } from "@/shared/ui/card";
@@ -19,6 +20,11 @@ export function ClientProjectView({ project }: { project: ClientProject }) {
         title={project.title}
         description={<StatusPill status={project.status} />}
         back={{ to: "/projects", label: t("projects.backToList") }}
+        actions={
+          <AskManagerButton
+            link={{ type: "project", id: project.id, projectId: null, title: project.title }}
+          />
+        }
       />
       <StatTiles
         label={t("projects.clientView.tiles")}

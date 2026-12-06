@@ -1,4 +1,4 @@
-import type { Message } from "@cpsdesk/contracts";
+import type { LinkOption, Message } from "@cpsdesk/contracts";
 import { createKeyedStore } from "./keyed-store";
 
 /** A message on its way from this browser, shown at the bottom until the server has it. */
@@ -8,6 +8,7 @@ export interface OutgoingMessage {
   chatId: string;
   body: string;
   replyTo: Message | null;
+  link: LinkOption | null;
   createdAt: string;
   failed: boolean;
 }

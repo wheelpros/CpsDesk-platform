@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
+import { AskManagerButton } from "@/features/messages/ask-manager/ask-manager-button";
 import { cn } from "@/shared/lib/cn";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { Skeleton } from "@/shared/ui/skeleton";
@@ -33,7 +34,7 @@ function AnswerLoader({ id }: { id: string }) {
   const [justSent, setJustSent] = useState(false);
   if (form.data?.status === "answered") {
     return (
-      <AnswerFrame title={form.data.title} answered>
+      <AnswerFrame formId={id} title={form.data.title} answered>
         <SentScreen form={form.data} justSent={justSent} />
       </AnswerFrame>
     );
@@ -61,7 +62,7 @@ function Answering({ form, onSent }: { form: MyForm; onSent: () => void }) {
     if (!flow.demandMissing()) submit.mutate();
   };
   return (
-    <AnswerFrame title={form.title}>
+    <AnswerFrame formId={form.id} title={form.title}>
       {flow.stage === "welcome" && <WelcomeScreen flow={flow} />}
       {flow.stage === "ask" &&
         (flow.sectioned ? (
@@ -82,12 +83,13 @@ function Answering({ form, onSent }: { form: MyForm; onSent: () => void }) {
 }
 
 interface AnswerFrameProps {
+  formId: string;
   title: string;
   answered?: boolean;
   children: ReactNode;
 }
 
-function AnswerFrame({ title, answered = false, children }: AnswerFrameProps) {
+function AnswerFrame({ formId, title, answered = false, children }: AnswerFrameProps) {
   const { t } = useTranslation();
   return (
     <section
@@ -109,6 +111,11 @@ function AnswerFrame({ title, answered = false, children }: AnswerFrameProps) {
         <h1 className="truncate text-[15px] font-bold" title={title}>
           <bdi>{title}</bdi>
         </h1>
+        <AskManagerButton
+          link={{ type: "form", id: formId, projectId: null, title }}
+          compact
+          className="ms-auto shrink-0"
+        />
       </header>
       {children}
     </section>

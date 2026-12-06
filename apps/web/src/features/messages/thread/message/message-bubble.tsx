@@ -3,6 +3,7 @@ import { Ban } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
 import { clockTime } from "../../format/chat-time";
+import { LinkCard } from "../../links/link-card";
 import { MessageMenu, type MessageActions } from "./actions/message-menu";
 import { statusFor } from "./message-status";
 import { MessageTicks } from "./message-ticks";
@@ -53,6 +54,7 @@ export function MessageBubble({
             className="mb-1"
           />
         )}
+        {message.link && <LinkCard card={message.link} className="mb-1" />}
         {message.deleted ? (
           <span className="inline-flex items-center gap-1 text-ink-muted italic">
             <Ban className="size-3.5" aria-hidden />

@@ -3,6 +3,7 @@ import {
   chatListSchema,
   chatPageSchema,
   chatSummarySchema,
+  linkOptionsSchema,
   messageSchema,
   type ChatList,
   type ChatPage,
@@ -37,4 +38,7 @@ export const messagesApi = {
   mark: (chatId: string, input: MarkChat) =>
     request(nothing, `${chatPath(chatId)}/marks`, send("POST", input)),
   typing: (chatId: string) => request(nothing, `${chatPath(chatId)}/typing`, send("POST")),
+
+  linkOptions: (search: string) =>
+    request(linkOptionsSchema, `/messages/link-options?${new URLSearchParams({ q: search })}`),
 };

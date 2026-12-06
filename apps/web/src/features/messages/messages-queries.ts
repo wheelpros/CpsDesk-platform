@@ -16,6 +16,13 @@ export const contactsQuery = queryOptions({
   queryFn: messagesApi.contacts,
 });
 
+/** What the # picker offers for the words typed. */
+export const linkOptionsQuery = (search: string) =>
+  queryOptions({
+    queryKey: [...MESSAGES, "link-options", search],
+    queryFn: () => messagesApi.linkOptions(search),
+  });
+
 /** One chat, newest page first; each next page reaches further back. */
 export const threadQuery = (chatId: string) =>
   infiniteQueryOptions({

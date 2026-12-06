@@ -1,5 +1,6 @@
 import { RotateCw } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { LinkCard } from "../../links/link-card";
 import type { OutgoingMessage } from "../../state/outbox";
 import { MessageTicks } from "./message-ticks";
 import { ReplyQuote } from "./reply-quote";
@@ -18,6 +19,7 @@ export function PendingBubble({ item, onRetry }: { item: OutgoingMessage; onRetr
             className="mb-1"
           />
         )}
+        {item.link && <LinkCard card={item.link} opens={false} className="mb-1" />}
         <p className="break-words whitespace-pre-wrap">
           <bdi>{item.body}</bdi>
         </p>

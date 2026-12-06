@@ -1,4 +1,4 @@
-import type { Message } from "@cpsdesk/contracts";
+import type { LinkOption, Message } from "@cpsdesk/contracts";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -21,7 +21,7 @@ export function useSendMessage(chatId: string) {
       const message = await messagesApi.send(chatId, {
         body: item.body,
         replyToId: item.replyTo?.id ?? null,
-        link: null,
+        link: item.link && { type: item.link.type, id: item.link.id },
         clientRef: item.clientRef,
       });
       queryClient.setQueryData(
@@ -37,12 +37,13 @@ export function useSendMessage(chatId: string) {
   }
 
   return {
-    send(body: string, replyTo: Message | null) {
+    send(body: string, replyTo: Message | null, link: LinkOption | null) {
       const item: OutgoingMessage = {
         clientRef: crypto.randomUUID(),
         chatId,
         body,
         replyTo,
+        link,
         createdAt: new Date().toISOString(),
         failed: false,
       };

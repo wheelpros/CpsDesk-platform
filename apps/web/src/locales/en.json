@@ -1966,13 +1966,28 @@
       "title": "Chat info",
       "toggle": "Chat info",
       "close": "Close chat info",
-      "role": "Role"
+      "role": "Role",
+      "linked": "Linked in this chat"
     },
     "errors": {
       "sendFailed": "Your message wasn't sent. Try again.",
       "openFailed": "This chat couldn't be opened. Try again.",
       "notFound": "That message is no longer there.",
       "tooLate": "Messages can only be changed in the first 5 minutes."
+    },
+    "askManager": "Message your account manager",
+    "links": {
+      "add": "Link a project, phase, post or form",
+      "search": "Search projects, posts and forms…",
+      "none": "Nothing to link",
+      "remove": "Remove the link",
+      "hidden": "You can't open this",
+      "types": {
+        "project": "Project",
+        "phase": "Phase",
+        "post": "Post",
+        "form": "Form"
+      }
     }
   }
 }

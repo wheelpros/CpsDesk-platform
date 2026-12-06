@@ -1,5 +1,5 @@
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
 import { SearchBox } from "./inbox/search-box";
@@ -17,10 +17,13 @@ const route = getRouteApi("/app/messages");
  */
 export function MessagesPage() {
   const { t } = useTranslation();
-  const { chat: openId } = route.useSearch();
+  const { chat: openId, link } = route.useSearch();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   useMessagesStream();
+  useEffect(() => {
+    if (link) void navigate({ to: "/messages", search: { chat: openId }, replace: true });
+  }, [link, openId, navigate]);
 
   const openChat = (chatId: string | undefined) =>
     void navigate({ to: "/messages", search: { chat: chatId } });
@@ -59,7 +62,12 @@ export function MessagesPage() {
         </div>
         <div className={cn("flex min-w-0 flex-1", !openId && "max-tablet:hidden")}>
           {openId ? (
-            <ChatPanel key={openId} chatId={openId} onBack={() => openChat(undefined)} />
+            <ChatPanel
+              key={openId}
+              chatId={openId}
+              initialLink={link ?? null}
+              onBack={() => openChat(undefined)}
+            />
           ) : (
             <EmptyChat />
           )}

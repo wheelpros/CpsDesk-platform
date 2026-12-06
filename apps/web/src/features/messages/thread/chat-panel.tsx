@@ -1,4 +1,4 @@
-import type { Message } from "@cpsdesk/contracts";
+import type { LinkOption, Message } from "@cpsdesk/contracts";
 import { useState } from "react";
 import { Composer } from "../composer/composer";
 import type { ComposerMode } from "../composer/composer-mode";
@@ -15,14 +15,17 @@ import { useThread, useUnreadFrom } from "./use-thread";
 
 interface ChatPanelProps {
   chatId: string;
+  initialLink: LinkOption | null;
   onBack: () => void;
 }
 
 /** One open chat: its header, the conversation, the box, and its details beside it. */
-export function ChatPanel({ chatId, onBack }: ChatPanelProps) {
+export function ChatPanel({ chatId, initialLink, onBack }: ChatPanelProps) {
   const { query, newest, messages } = useThread(chatId);
   const unreadFrom = useUnreadFrom(newest);
   const [mode, setMode] = useState<ComposerMode>(null);
+  // Kept here, as the page drops it from the address once the chat is open.
+  const [firstLink] = useState(initialLink);
   const [deleting, setDeleting] = useState<Message | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(() => window.matchMedia(ROOMY_QUERY).matches);
   const { remove } = useChangeMessage(chatId);
@@ -66,7 +69,7 @@ export function ChatPanel({ chatId, onBack }: ChatPanelProps) {
         {chat.readOnly ? (
           <ReadOnlyBar name={chat.counterpart.name} />
         ) : (
-          <Composer chatId={chatId} mode={mode} onModeChange={setMode} />
+          <Composer chatId={chatId} mode={mode} onModeChange={setMode} initialLink={firstLink} />
         )}
       </section>
       <DetailsSlot page={newest} open={detailsOpen} onOpenChange={setDetailsOpen} />
