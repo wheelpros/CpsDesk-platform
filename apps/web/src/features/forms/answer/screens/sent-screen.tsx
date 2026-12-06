@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useAgencyName } from "@/shared/agency/agency-context";
 import { isolate } from "@/shared/lib/bidi";
 import { cn } from "@/shared/lib/cn";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { Button } from "@/shared/ui/button";
 import { PAPER } from "@/features/forms/builder/paper";
 import { myFormsPageQuery } from "@/features/forms/forms-queries";

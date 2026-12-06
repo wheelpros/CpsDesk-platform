@@ -1,7 +1,7 @@
 import type { StaffPhase } from "@cpsdesk/contracts";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { DoneBadge, VisibilityBadge } from "../project-labels";
 
 /** The few things to know at a glance, as tiles across the top: two by two on a phone. */

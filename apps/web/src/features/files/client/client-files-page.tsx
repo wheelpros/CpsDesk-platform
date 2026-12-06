@@ -6,7 +6,7 @@ import { useAgencyName } from "@/shared/agency/agency-context";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { sizeOf } from "@/shared/ui/file-list";
 import { isolate } from "@/shared/lib/bidi";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { Badge } from "@/shared/ui/badge";
 import { ListPager } from "@/shared/ui/list-pager";
 import { PageHeader } from "@/shared/ui/page-header";

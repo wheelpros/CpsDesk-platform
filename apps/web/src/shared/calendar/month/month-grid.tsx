@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { dateLocaleOf } from "@/shared/lib/dates";
+import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { byDay, monthGrid, today, weekdayOrder, weekStartFor } from "../calendar-grid";
 import type { CalendarEntry } from "../calendar-entry";

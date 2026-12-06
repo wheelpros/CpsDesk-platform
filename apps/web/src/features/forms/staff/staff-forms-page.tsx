@@ -10,15 +10,15 @@ import { Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useCan } from "@/features/auth/use-session";
 import { cn } from "@/shared/lib/cn";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { Combobox } from "@/shared/ui/combobox";
 import { ListPager } from "@/shared/ui/list-pager";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { useCollectionView, type CollectionView } from "@/shared/ui/view-switch";
-import { STATUS_PILL, statusHeading } from "../form-status";
-import { clientTint } from "../form-tint";
+import { STATUS_PILL, statusHeading } from "../common/form-status";
+import { clientTint } from "../common/form-tint";
 import { formsPageQuery } from "../forms-queries";
 import { FormCollection, type ListedForm } from "../list/form-collection";
 import { FormGroups } from "../list/form-groups";
@@ -27,7 +27,7 @@ import { FormsSkeleton } from "../list/forms-skeleton";
 import { FILTER_CLASS, FormsToolbar } from "../list/forms-toolbar";
 import { useFormFilters } from "../list/use-form-filters";
 import { FormReader } from "../reader/form-reader";
-import { sinceText } from "../since";
+import { sinceText } from "../common/since";
 import { StatusSummary } from "./status-summary";
 
 /** Every form the viewer may see: what needs them first, then the rest by status. */

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { Button } from "@/shared/ui/button";
 import { CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 

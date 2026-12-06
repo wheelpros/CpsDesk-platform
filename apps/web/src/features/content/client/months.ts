@@ -1,5 +1,5 @@
 import type { ContentCard } from "@cpsdesk/contracts";
-import { dateLocaleOf } from "@/shared/lib/dates";
+import { dateLocaleOf } from "@/shared/lib/time/dates";
 
 export interface MonthGroup {
   /** YYYY-MM. */

@@ -2,7 +2,7 @@ import type { ClientPhase } from "@cpsdesk/contracts";
 import { ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { Card } from "@/shared/ui/card";
 import { FileList } from "@/shared/ui/file-list";
 import { Lightbox, PictureButton, PictureGrid } from "@/shared/ui/lightbox";

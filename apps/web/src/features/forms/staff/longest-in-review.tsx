@@ -1,7 +1,7 @@
 import type { FormPage } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
-import { sinceText } from "../since";
+import { sinceText } from "../common/since";
 
 interface LongestInReviewProps {
   page: FormPage;

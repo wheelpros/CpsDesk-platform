@@ -1,6 +1,6 @@
 import type { ApprovalRound } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 
 /** The asks worth showing: one taken back never reached the client's answer. */
 export const shownRounds = (rounds: readonly ApprovalRound[]) =>

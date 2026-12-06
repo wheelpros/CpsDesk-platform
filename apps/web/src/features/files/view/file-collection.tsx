@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { sizeOf } from "@/shared/ui/file-list";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { FileArt, type ArtFile } from "../file-art";
 import type { CollectionView } from "@/shared/ui/view-switch";
 

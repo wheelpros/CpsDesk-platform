@@ -7,7 +7,7 @@ import { useCan } from "@/features/auth/use-session";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { sizeOf } from "@/shared/ui/file-list";
 import { isolate } from "@/shared/lib/bidi";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Button } from "@/shared/ui/button";
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";

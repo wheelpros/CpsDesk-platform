@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { FORM_SECTION_TITLE_MAX_LENGTH } from "@cpsdesk/contracts";
 import { Button } from "@/shared/ui/button";
 import { toast } from "@/shared/ui/sonner";
-import { LineInput } from "../../line-field";
+import { LineInput } from "../../common/line-field";
 import { useBuilderContext } from "../builder-context";
 import { CheckedField } from "../checks/checked-field";
 import { fieldKey } from "../checks/checks";

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { QuestionKind } from "../../question-kind";
+import { QuestionKind } from "../../common/question-kind";
 import { useBuilderContext } from "../builder-context";
 import { CheckNote } from "../checks/check-note";
 import { fieldKey } from "../checks/checks";

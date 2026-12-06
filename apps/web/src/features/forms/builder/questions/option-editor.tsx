@@ -2,7 +2,7 @@ import { FORM_OPTION_LIMIT, FORM_OPTION_MAX_LENGTH } from "@cpsdesk/contracts";
 import { Plus, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
-import { LineInput } from "../../line-field";
+import { LineInput } from "../../common/line-field";
 import { useBuilderContext } from "../builder-context";
 import { CheckNote } from "../checks/check-note";
 import { fieldId, fieldKey, optionId, repeatedOption } from "../checks/checks";

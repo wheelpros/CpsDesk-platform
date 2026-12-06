@@ -1,6 +1,6 @@
 import type { Meeting, MeetingAction } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
-import { dateLocaleOf } from "@/shared/lib/dates";
+import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,
@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from "@/shared/ui/dialog";
 import { MeetingBadge } from "./meeting-badge";
-import { browserZone } from "@/shared/lib/time-zones";
+import { browserZone } from "@/shared/lib/time/time-zones";
 import { whenOf } from "../meeting-time";
 import type { MeetingSide } from "../meetings-api";
 

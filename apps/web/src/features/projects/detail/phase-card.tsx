@@ -3,7 +3,7 @@ import type { StaffPhaseCard } from "@cpsdesk/contracts";
 import { EllipsisVertical, ImageIcon, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { Button } from "@/shared/ui/button";
 import {
   DropdownMenu,

@@ -1,7 +1,7 @@
 import { FORM_CARD_QUESTIONS } from "@cpsdesk/contracts";
 import { Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { QUESTION_ICON } from "../question-types";
+import { QUESTION_ICON } from "../common/question-types";
 import type { ListedForm } from "./form-collection";
 
 interface FormCardProps {

@@ -6,7 +6,7 @@ import { MonthGrid } from "./month/month-grid";
 import { fullDate, monthTitle } from "./date-names";
 import type { CalendarEntry } from "./calendar-entry";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
-import { dateLocaleOf } from "@/shared/lib/dates";
+import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { rangeOf, shiftDay, weekOf, type CalendarView } from "./calendar-range";

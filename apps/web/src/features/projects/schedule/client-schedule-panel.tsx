@@ -4,7 +4,7 @@ import type { ScheduledPhase } from "@cpsdesk/contracts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { monthOfDate, today } from "@/shared/calendar/calendar-grid";
 import { MonthCalendar } from "@/shared/calendar/month/month-calendar";

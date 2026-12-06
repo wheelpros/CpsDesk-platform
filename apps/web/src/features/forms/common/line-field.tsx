@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import { placeholderFor } from "@/shared/lib/bidi";
 import { WithDictation } from "@/shared/dictation/with-dictation";
 import { cn } from "@/shared/lib/cn";
-import "./forms.css";
+import "../forms.css";
 
 /* Text fields drawn as a line that fills when focused; see forms.css. */
 

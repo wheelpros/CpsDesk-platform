@@ -9,9 +9,9 @@ import { AskManagerButton } from "@/features/messages/ask-manager/ask-manager-bu
 import { cn } from "@/shared/lib/cn";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { Skeleton } from "@/shared/ui/skeleton";
-import { BRAND_TINT, tintStyle } from "../form-tint";
+import { BRAND_TINT, tintStyle } from "../common/form-tint";
 import { myFormQuery } from "../forms-queries";
-import { LeaveDialog } from "../leave-dialog";
+import { LeaveDialog } from "../common/leave-dialog";
 import { QuestionScreen } from "./screens/question-screen";
 import { ReviewScreen } from "./screens/review-screen";
 import { SectionScreen } from "./screens/section-screen";

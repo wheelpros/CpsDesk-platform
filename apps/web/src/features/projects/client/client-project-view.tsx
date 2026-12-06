@@ -3,7 +3,7 @@ import { CalendarCheck, CalendarDays, Gauge } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { AskManagerButton } from "@/features/messages/ask-manager/ask-manager-button";
 import { cn } from "@/shared/lib/cn";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { Card } from "@/shared/ui/card";
 import { PageHeader } from "@/shared/ui/page-header";
 import { StatusPill, Timeline } from "../project-labels";

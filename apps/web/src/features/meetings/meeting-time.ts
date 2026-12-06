@@ -1,5 +1,5 @@
 import { TZDate } from "@date-fns/tz";
-import { browserZone } from "@/shared/lib/time-zones";
+import { browserZone } from "@/shared/lib/time/time-zones";
 
 const parts = (iso: string, zone: string) =>
   new Intl.DateTimeFormat("en-CA", {

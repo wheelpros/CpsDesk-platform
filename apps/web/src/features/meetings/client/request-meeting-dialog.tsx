@@ -20,7 +20,7 @@ import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
 import { DurationSelect } from "../pickers/duration-select";
 import { meetingError } from "../meeting-errors";
-import { browserZone } from "@/shared/lib/time-zones";
+import { browserZone } from "@/shared/lib/time/time-zones";
 import { clientMeetingsApi } from "../meetings-api";
 import { MEETINGS, openTimesQuery } from "../meetings-queries";
 import { blankRequest, requestFromMeeting, type RequestDraft } from "./request-meeting-draft";

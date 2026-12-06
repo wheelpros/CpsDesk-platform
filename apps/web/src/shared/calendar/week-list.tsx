@@ -4,7 +4,7 @@ import { EntryChip } from "./entry-chip";
 import { fullDate, weekdayName } from "./date-names";
 import type { CalendarEntry } from "./calendar-entry";
 import { cn } from "@/shared/lib/cn";
-import { dateLocaleOf } from "@/shared/lib/dates";
+import { dateLocaleOf } from "@/shared/lib/time/dates";
 
 interface WeekListProps {
   days: readonly string[];

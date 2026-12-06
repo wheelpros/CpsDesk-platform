@@ -4,7 +4,7 @@ import { byDay, today } from "../calendar-grid";
 import { fullDate, weekdayName } from "../date-names";
 import type { CalendarEntry } from "../calendar-entry";
 import { cn } from "@/shared/lib/cn";
-import { dateLocaleOf } from "@/shared/lib/dates";
+import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { TimeGridColumn } from "./time-grid-column";
 import { TimeGridEntry } from "./time-grid-entry";
 import {

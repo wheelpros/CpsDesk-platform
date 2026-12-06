@@ -2,10 +2,10 @@ import type { OpenTimes } from "@cpsdesk/contracts";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
-import { dateLocaleOf } from "@/shared/lib/dates";
+import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { DatePicker } from "@/shared/ui/date-picker";
 import { Label } from "@/shared/ui/label";
-import { browserZone } from "@/shared/lib/time-zones";
+import { browserZone } from "@/shared/lib/time/time-zones";
 import { timeLabel } from "../meeting-time";
 
 interface SlotPickerProps {

@@ -11,7 +11,7 @@ import { HEADER_TABS } from "@/shared/ui/header-tabs";
 import { today, weekStartFor } from "@/shared/calendar/calendar-grid";
 import { fullDate } from "@/shared/calendar/date-names";
 import { LoadFailure } from "@/shared/ui/load-failure";
-import { dateLocaleOf } from "@/shared/lib/dates";
+import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
