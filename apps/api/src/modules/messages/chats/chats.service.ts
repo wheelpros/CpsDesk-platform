@@ -19,9 +19,14 @@ export class ChatsService {
   /** The viewer's chats that have messages, newest first. */
   async list(agencyId: string, user: UserRow): Promise<ChatList> {
     const viewer = await this.viewers.of(agencyId, user);
-    const records = await this.chats.involving(agencyId, viewer);
-    const listed = records.filter((r) => r.chat.lastSeq > 0 && canSee(r.parties, viewer));
+    const listed = await this.listed(agencyId, viewer);
     return { items: listed.map((record) => summaryOf(record, viewer)) };
+  }
+
+  /** The chats on the viewer's list: ones they may see that have messages. */
+  async listed(agencyId: string, viewer: MessagingViewer): Promise<ChatRecord[]> {
+    const records = await this.chats.involving(agencyId, viewer);
+    return records.filter((r) => r.chat.lastSeq > 0 && canSee(r.parties, viewer));
   }
 
   async contactList(agencyId: string, user: UserRow): Promise<{ items: ChatContact[] }> {

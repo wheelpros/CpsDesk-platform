@@ -4,6 +4,9 @@ import { FormsModule } from "../forms/forms.module";
 import { ProjectsModule } from "../projects/projects.module";
 import { LINK_TARGETS, type LinkTarget } from "./links/link-target";
 import { LinksController } from "./links/links.controller";
+import { MessageSearchRepository } from "./search/message-search.repository";
+import { MessageSearchService } from "./search/message-search.service";
+import { SearchController } from "./search/search.controller";
 import { MessageLinksService } from "./links/message-links.service";
 import { FormLinkTarget } from "./links/targets/form-link.target";
 import { PhaseLinkTarget } from "./links/targets/phase-link.target";
@@ -36,8 +39,16 @@ const LINK_TARGET_TYPES = [ProjectLinkTarget, PhaseLinkTarget, PostLinkTarget, F
 
 @Module({
   imports: [ProjectsModule, ContentModule, FormsModule],
-  controllers: [ChatsController, ThreadController, LiveController, LinksController],
+  controllers: [
+    ChatsController,
+    ThreadController,
+    LiveController,
+    LinksController,
+    SearchController,
+  ],
   providers: [
+    MessageSearchRepository,
+    MessageSearchService,
     MessagingViewerService,
     ChatPartiesRepository,
     ChatsRepository,

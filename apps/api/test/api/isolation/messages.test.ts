@@ -99,4 +99,23 @@ describe("messages across agencies", () => {
       expect(res.json()).toEqual({ error: { code: "not_found", message: "Not found" } });
     }
   });
+
+  it("never finds another agency's messages", async () => {
+    const betaChat = (
+      await call("POST", "/api/messages/chats", host("beta"), {
+        kind: "client",
+        clientId: (await clientsOf("beta"))[0]!.id,
+      })
+    ).json();
+    await call("POST", `/api/messages/chats/${betaChat.id}/messages`, host("beta"), {
+      body: "Beta-only quarterly numbers",
+      replyToId: null,
+      link: null,
+      clientRef: crypto.randomUUID(),
+    });
+    const find = (subdomain: string) =>
+      call("GET", "/api/messages/search?q=quarterly%20numbers", host(subdomain));
+    expect((await find("beta")).json().items).toHaveLength(1);
+    expect((await find("acme")).json().items).toEqual([]);
+  });
 });
