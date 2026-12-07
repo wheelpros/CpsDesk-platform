@@ -11,6 +11,7 @@ import { PublicBookingController } from "./booking/public-booking.controller";
 import { PublicBookingService } from "./booking/public-booking.service";
 import { ClientProfileMeetingsController } from "./profile/client-profile-meetings.controller";
 import { ClientHostsService } from "./client/client-hosts.service";
+import { ClientOpenTimesService } from "./client/client-open-times.service";
 import { ClientMeetingsController } from "./client/client-meetings.controller";
 import { ClientMeetingsService } from "./client/client-meetings.service";
 import { MeetingViewerService } from "./view/meeting-viewer";
@@ -39,6 +40,7 @@ import { MeetingRecipientsRepository } from "./notify/meeting-recipients.reposit
     MeetingNotifier,
     MeetingRecipientsRepository,
     ClientHostsService,
+    ClientOpenTimesService,
     AvailabilityRepository,
     AvailabilityService,
     OpenTimesService,

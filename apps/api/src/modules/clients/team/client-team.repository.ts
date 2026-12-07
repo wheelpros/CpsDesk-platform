@@ -1,5 +1,4 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { CLIENT_TEAMMATE_LIMIT } from "@cpsdesk/contracts";
 import {
   and,
   clientAccounts,
@@ -12,14 +11,10 @@ import {
   withTenant,
   type Actor,
   type Db,
-  type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { peopleOf, seatsTaken, type ClientPersonRow } from "../clients.repository";
-import {
-  issueInvitation,
-  TEAMMATE_INVITATION_DAYS,
-} from "../invitations/invitation-tokens.repository";
+import { lockAccount } from "./lock-account";
 
 export interface TeamSnapshot {
   ownerUserId: string | null;
@@ -27,17 +22,7 @@ export interface TeamSnapshot {
   seatsUsed: number;
 }
 
-export type InviteOutcome =
-  { kind: "invited"; token: string } | { kind: "full" } | { kind: "email_taken" };
-
-export type ResendOutcome =
-  { kind: "sent"; token: string; email: string } | { kind: "full" } | { kind: "gone" };
-
-/*
- * A client's own team. An invitation is a person on the account with no
- * password yet and a live link; every change locks the account row first, so
- * two requests can't both take the last place.
- */
+/** Who is on a client account's team, and taking people off it. */
 @Injectable()
 export class ClientTeamRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
@@ -61,80 +46,6 @@ export class ClientTeamRepository {
         people: people.map((p) => ({ ...p, sentAt: sentAt.get(p.user.id) ?? null })),
         seatsUsed: await seatsTaken(tx, accountId),
       };
-    });
-  }
-
-  async invite(
-    agencyId: string,
-    accountId: string,
-    email: string,
-    actor: Actor,
-  ): Promise<InviteOutcome> {
-    return withTenant(this.db, agencyId, async (tx) => {
-      await lockAccount(tx, accountId);
-      if ((await seatsTaken(tx, accountId)) >= CLIENT_TEAMMATE_LIMIT) return { kind: "full" };
-      const [taken] = await tx
-        .select({ id: users.id })
-        .from(users)
-        .where(sql`lower(${users.email}) = ${email}`);
-      if (taken) return { kind: "email_taken" };
-      const [person] = await tx
-        .insert(users)
-        .values({
-          agencyId,
-          kind: "client",
-          clientAccountId: accountId,
-          email,
-          // Until they accept and give their own.
-          name: email.split("@")[0]!,
-        })
-        .returning({ id: users.id });
-      const token = await issueInvitation(tx, agencyId, {
-        userId: person!.id,
-        createdBy: actor.userId,
-        days: TEAMMATE_INVITATION_DAYS,
-      });
-      await recordAudit(tx, agencyId, actor, {
-        action: "client.teammate_invited",
-        targetType: "client_account",
-        targetId: accountId,
-        after: { personId: person!.id, email },
-      });
-      return { kind: "invited", token };
-    });
-  }
-
-  /** A new link and three more days. An expired invitation gave up its place, so it must fit again. */
-  async resend(
-    agencyId: string,
-    accountId: string,
-    inviteId: string,
-    actor: Actor,
-  ): Promise<ResendOutcome> {
-    return withTenant(this.db, agencyId, async (tx) => {
-      await lockAccount(tx, accountId);
-      const invited = (await peopleOf(tx, accountId)).find(
-        (p) => p.user.id === inviteId && !p.user.passwordHash,
-      );
-      if (!invited) return { kind: "gone" };
-      if (
-        invited.status === "expired" &&
-        (await seatsTaken(tx, accountId)) >= CLIENT_TEAMMATE_LIMIT
-      ) {
-        return { kind: "full" };
-      }
-      const token = await issueInvitation(tx, agencyId, {
-        userId: inviteId,
-        createdBy: actor.userId,
-        days: TEAMMATE_INVITATION_DAYS,
-      });
-      await recordAudit(tx, agencyId, actor, {
-        action: "client.teammate_invite_resent",
-        targetType: "client_account",
-        targetId: accountId,
-        after: { personId: inviteId },
-      });
-      return { kind: "sent", token, email: invited.user.email };
     });
   }
 
@@ -195,13 +106,4 @@ export class ClientTeamRepository {
       return true;
     });
   }
-}
-
-async function lockAccount(tx: TenantTx, accountId: string) {
-  const [account] = await tx
-    .select({ ownerUserId: clientAccounts.ownerUserId })
-    .from(clientAccounts)
-    .where(eq(clientAccounts.id, accountId))
-    .for("update");
-  return account ?? null;
 }

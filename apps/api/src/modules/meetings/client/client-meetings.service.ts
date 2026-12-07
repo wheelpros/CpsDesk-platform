@@ -13,8 +13,7 @@ import type {
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
-import { OpenTimesService } from "../availability/open-times.service";
-import { ClientHostsService } from "./client-hosts.service";
+import { ClientOpenTimesService } from "./client-open-times.service";
 import { futureInstant } from "../rules/future-instant";
 import { applyChange } from "../rules/meeting-changes";
 import { cantDoThat, notAnOpenTime } from "../rules/meeting-errors";
@@ -37,8 +36,7 @@ export class ClientMeetingsService {
     private readonly viewers: MeetingViewerService,
     private readonly meetings: MeetingsRepository,
     private readonly people: MeetingRecipientsRepository,
-    private readonly hosts: ClientHostsService,
-    private readonly openTimes: OpenTimesService,
+    private readonly openTimes: ClientOpenTimesService,
     private readonly notifier: MeetingNotifier,
   ) {}
 
@@ -60,13 +58,7 @@ export class ClientMeetingsService {
     const agencyId = agency.id;
     const zone = query.zone ?? agency.timeZone;
     const viewer = await this.viewer(agencyId, user);
-    const hosts = await this.hosts.of(agencyId, viewer.clientAccountId);
-    return this.openTimes.of(
-      agencyId,
-      hosts.map((h) => h.id),
-      query,
-      zone,
-    );
+    return this.openTimes.of(agencyId, viewer.clientAccountId, query, zone);
   }
 
   async request(
@@ -76,7 +68,12 @@ export class ClientMeetingsService {
     actor: Actor,
   ): Promise<CreatedMeeting> {
     const viewer = await this.viewer(agency.id, user);
-    const startsAt = await this.openTime(agency.id, viewer, input.startsAt, input.durationMinutes);
+    const startsAt = await this.openTimes.check(
+      agency.id,
+      viewer.clientAccountId,
+      input.startsAt,
+      input.durationMinutes,
+    );
     const outcome = await this.meetings.insert(
       agency.id,
       {
@@ -114,7 +111,12 @@ export class ClientMeetingsService {
       input.durationMinutes === meeting.durationMinutes;
     const startsAt = unchanged
       ? futureInstant(input.startsAt)
-      : await this.openTime(agency.id, viewer, input.startsAt, input.durationMinutes);
+      : await this.openTimes.check(
+          agency.id,
+          viewer.clientAccountId,
+          input.startsAt,
+          input.durationMinutes,
+        );
     const { topic, notes, durationMinutes, timeZone } = input;
     await applyChange(this.meetings, agency.id, id, input.version, {
       change: { topic, notes, startsAt, durationMinutes, timeZone },
@@ -183,25 +185,6 @@ export class ClientMeetingsService {
       input.reason,
     );
     return this.read(agency.id, user, id);
-  }
-
-  /** The time asked for, if it is still one of the team's open times. */
-  private async openTime(
-    agencyId: string,
-    viewer: ClientMeetingViewer,
-    value: string,
-    durationMinutes: number,
-  ) {
-    const startsAt = futureInstant(value);
-    const hosts = await this.hosts.of(agencyId, viewer.clientAccountId);
-    const free = await this.openTimes.hostsFreeAt(
-      agencyId,
-      hosts.map((h) => h.id),
-      startsAt,
-      durationMinutes,
-    );
-    if (free.length === 0) throw notAnOpenTime();
-    return startsAt;
   }
 
   private async viewer(agencyId: string, user: UserRow): Promise<ClientMeetingViewer> {
