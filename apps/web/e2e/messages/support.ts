@@ -45,7 +45,7 @@ export async function secondPerson(browser: Browser, language: Language, role: s
 
 /** Starts or reopens a chat from New chat. */
 export async function openChatWith(page: Page, m: Copy, name: string) {
-  await page.getByRole("combobox", { name: m.newChatLabel }).click();
+  await page.getByRole("button", { name: m.newChat }).click();
   await page.getByPlaceholder(m.searchPeople).fill(name);
   await page.getByRole("option", { name: new RegExp(name) }).click();
   await expect(page.getByRole("textbox", { name: m.typeMessage })).toBeVisible();

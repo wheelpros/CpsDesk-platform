@@ -4,10 +4,14 @@
     "search": "Search chats",
     "chats": "Chats",
     "conversation": "Conversation",
-    "newChat": "New chat…",
+    "newChat": "New chat",
     "newChatLabel": "Start a chat",
     "searchPeople": "Search people and clients",
     "noContacts": "No one to message yet",
+    "contacts": {
+      "existing": "Your chats",
+      "others": "Start a new chat"
+    },
     "tabs": {
       "label": "Show chats",
       "all": "All",
@@ -19,8 +23,7 @@
       "noMatch": "No chats match your search."
     },
     "pick": {
-      "title": "Pick a chat",
-      "body": "Your chats are private between you and the other side."
+      "title": "Pick a chat"
     },
     "roles": {
       "colleague": "Colleague",
