@@ -1,23 +1,18 @@
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
-import { useTranslation } from "react-i18next";
 import { byDay, today } from "../calendar-grid";
-import { fullDate, weekdayName } from "../date-names";
 import type { CalendarEntry } from "../calendar-entry";
 import { cn } from "@/shared/lib/cn";
-import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { TimeGridColumn } from "./time-grid-column";
-import { TimeGridEntry } from "./time-grid-entry";
+import { DayHeading } from "./time-grid-heading";
+import { AllDayRow, HourLabels } from "./time-grid-edges";
 import {
   DAY_MINUTES,
   firstMinute,
   hoursFor,
   placeEntries,
-  rowsOf,
-  timeOfMinute,
-  type HourRange,
   type MinuteSpan,
 } from "./time-grid-layout";
-import { ROW_HEIGHT, topOf } from "./time-grid-size";
+import { topOf } from "./time-grid-size";
 import { useNow } from "../use-now";
 
 /** What a page adds to the hours: what a click does, and when its reader is open. */
@@ -118,90 +113,6 @@ export function TimeGrid({
           ))}
         </div>
       </div>
-    </div>
-  );
-}
-
-interface DayHeadingProps {
-  date: string;
-  count: number;
-  isToday: boolean;
-  isSelected: boolean;
-  onSelect: (day: string) => void;
-}
-
-function DayHeading({ date, count, isToday, isSelected, onSelect }: DayHeadingProps) {
-  const { t, i18n } = useTranslation();
-  const locale = dateLocaleOf(i18n.language);
-  const summary = count ? t("meetings.calendar.on", { count }) : t("meetings.calendar.none");
-  return (
-    <button
-      type="button"
-      aria-pressed={isSelected}
-      onClick={() => onSelect(date)}
-      className={cn(
-        "grid min-w-0 justify-items-center gap-0.5 border-s border-line px-1 py-1.5 text-xs font-bold outline-none focus-visible:ring-3 focus-visible:ring-brand/30 focus-visible:ring-inset",
-        // The muted grey is too faint on the chosen day's tint.
-        isSelected ? "bg-brand-soft text-ink" : "text-ink-muted",
-      )}
-    >
-      <span className="sr-only">{`${fullDate(date, locale)}. ${summary}`}</span>
-      <span aria-hidden className="max-w-full truncate">
-        {weekdayName(locale, new Date(`${date}T00:00:00Z`).getUTCDay(), false)}
-      </span>
-      <span
-        aria-hidden
-        className={cn(
-          "grid size-6 place-items-center rounded-full tabular-nums",
-          isToday ? "bg-brand text-brand-ink" : "text-ink",
-        )}
-      >
-        {Number(date.slice(8))}
-      </span>
-    </button>
-  );
-}
-
-interface AllDayRowProps {
-  days: readonly string[];
-  untimed: readonly (readonly CalendarEntry[])[];
-  template: CSSProperties;
-  onOpen: (entry: CalendarEntry) => void;
-}
-
-function AllDayRow({ days, untimed, template, onOpen }: AllDayRowProps) {
-  const { t } = useTranslation();
-  return (
-    <div style={template} className="grid border-b border-line">
-      <span className="sticky start-0 z-10 bg-surface p-1 text-[11px] text-ink-muted">
-        {t("dashboard.schedule.allDay")}
-      </span>
-      {days.map((date, index) => (
-        <div
-          key={date}
-          className="grid max-h-24 min-w-0 content-start gap-0.5 overflow-y-auto border-s border-line p-0.5"
-        >
-          {untimed[index]!.map((entry) => (
-            <TimeGridEntry key={entry.id} entry={entry} onOpen={onOpen} className="min-h-6" />
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function HourLabels({ hours }: { hours: HourRange }) {
-  return (
-    <div aria-hidden className="sticky start-0 z-10 bg-surface">
-      {rowsOf(hours).map((row) => (
-        <div
-          key={row}
-          style={{ height: ROW_HEIGHT }}
-          className="px-1.5 pt-0.5 text-[11px] text-ink-muted tabular-nums"
-        >
-          {row % 60 === 0 && <span dir="ltr">{timeOfMinute(row)}</span>}
-        </div>
-      ))}
     </div>
   );
 }

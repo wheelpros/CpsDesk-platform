@@ -9,7 +9,6 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { Button } from "@/shared/ui/button";
-import { Combobox } from "@/shared/ui/combobox";
 import { ListPager } from "@/shared/ui/list-pager";
 import { PageHeader } from "@/shared/ui/page-header";
 import { filesApi } from "../files-api";
@@ -28,6 +27,7 @@ import { FilesEmpty } from "../view/files-empty";
 import { FilesSkeleton } from "../view/files-skeleton";
 import { useCollectionView } from "@/shared/ui/view-switch";
 import { AudienceBadges } from "./audience-badges";
+import { ClientFilter } from "./client-filter";
 import { DropOverlay } from "./drop-overlay";
 import { FileActions, type FileAction } from "./file-actions";
 import { FileDialogs } from "./file-dialogs";
@@ -111,19 +111,10 @@ export function StaffFilesPage() {
           </>
         }
         client={
-          <Combobox
-            label={t("files.filters.client")}
-            placeholder={
-              clients.find((item) => item.id === client)?.name ?? t("files.filters.client")
-            }
-            searchPlaceholder={t("files.audience.searchClients")}
-            emptyText={t("files.audience.noClients")}
-            options={[
-              { value: "", label: t("files.filters.anyClient") },
-              ...clients.map((item) => ({ value: item.id, label: item.name })),
-            ]}
-            onSelect={(option) => filters.set({ client: option.value || null })}
-            className="font-bold text-ink tablet:w-auto tablet:max-w-56"
+          <ClientFilter
+            clients={clients}
+            value={client}
+            onChange={(next) => filters.set({ client: next })}
           />
         }
         hits={

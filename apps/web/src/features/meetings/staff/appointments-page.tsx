@@ -12,14 +12,12 @@ import { today, weekStartFor } from "@/shared/calendar/calendar-grid";
 import { fullDate } from "@/shared/calendar/date-names";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { dateLocaleOf } from "@/shared/lib/time/dates";
-import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { AvailabilityDialog } from "../availability/availability-dialog";
 import { BookingLinkDialog } from "../booking-links/booking-link-dialog";
-import { BookingLinksList } from "../booking-links/booking-links-list";
 import { isLive, meetingEntry, onDay } from "../details/meeting-entries";
 import { MeetingFormDialog, type MeetingStart } from "../form/meeting-form-dialog";
 import { MeetingList } from "../details/meeting-list";
@@ -31,8 +29,7 @@ import {
 import { openHoursOn } from "../availability/open-hours";
 import { useLinkedMeeting } from "../use-linked-meeting";
 import { useMeetingDialogs } from "../use-meeting-dialogs";
-
-type ListTab = "needs" | "waiting" | "upcoming" | "links";
+import { MeetingListsCard } from "./meeting-lists-card";
 
 interface FormState {
   open: boolean;
@@ -50,7 +47,6 @@ export function AppointmentsPage() {
   const { t, i18n } = useTranslation();
   const [view, setView] = useState<CalendarView>("week");
   const [day, setDay] = useState(() => today());
-  const [tab, setTab] = useState<ListTab>("needs");
   const [form, setForm] = useState<FormState>(CLOSED_FORM);
   const [availabilityOpen, setAvailabilityOpen] = useState(false);
   const [linkOpen, setLinkOpen] = useState(false);
@@ -70,12 +66,6 @@ export function AppointmentsPage() {
   const openMeeting = (id: string) => {
     const meeting = inRange.find((m) => m.id === id);
     if (meeting) openDetails(meeting);
-  };
-  const all = upcoming.data?.items ?? [];
-  const lists: Record<Exclude<ListTab, "links">, Meeting[]> = {
-    needs: all.filter((m) => m.viewerState === "needs_answer"),
-    waiting: all.filter((m) => m.viewerState === "waiting_on_them"),
-    upcoming: all.filter((m) => m.viewerState === "confirmed"),
   };
   const dayTitle = fullDate(day, dateLocaleOf(i18n.language));
 
@@ -161,48 +151,12 @@ export function AppointmentsPage() {
         </div>
       </Card>
 
-      <Card aria-labelledby="meeting-lists-title">
-        <Tabs value={tab} onValueChange={(next) => setTab(next as ListTab)}>
-          <CardHeader className="flex-wrap gap-3">
-            <CardTitle id="meeting-lists-title" className="sr-only">
-              {t("meetings.tabs.label")}
-            </CardTitle>
-            <TabsList aria-label={t("meetings.tabs.label")} className="max-w-full overflow-x-auto">
-              {(["needs", "waiting", "upcoming"] as const).map((key) => (
-                <TabsTrigger key={key} value={key} className="gap-1.5">
-                  {t(`meetings.tabs.${key}`)}
-                  {upcoming.data && (
-                    <Badge variant="count" size="sm">
-                      {lists[key].length}
-                    </Badge>
-                  )}
-                </TabsTrigger>
-              ))}
-              <TabsTrigger value="links">{t("meetings.tabs.links")}</TabsTrigger>
-            </TabsList>
-          </CardHeader>
-          <div className="px-4 py-4 tablet:px-6">
-            {upcoming.isError ? (
-              <LoadFailure error={upcoming.error} />
-            ) : (
-              (["needs", "waiting", "upcoming"] as const).map((key) => (
-                <TabsContent key={key} value={key}>
-                  <MeetingList
-                    meetings={lists[key]}
-                    side="staff"
-                    empty={t(`meetings.empty.${key}`)}
-                    onOpen={openDetails}
-                    onAction={onAction}
-                  />
-                </TabsContent>
-              ))
-            )}
-            <TabsContent value="links">
-              <BookingLinksList />
-            </TabsContent>
-          </div>
-        </Tabs>
-      </Card>
+      <MeetingListsCard
+        meetings={upcoming.data?.items}
+        error={upcoming.isError ? upcoming.error : null}
+        onOpen={openDetails}
+        onAction={onAction}
+      />
 
       {dialogs}
       <MeetingFormDialog
