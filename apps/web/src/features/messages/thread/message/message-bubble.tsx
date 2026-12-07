@@ -36,7 +36,7 @@ export function MessageBubble({
       className={cn(
         "flex max-w-[min(35rem,85%)] flex-col",
         mine ? "self-end" : "self-start",
-        !follows && "mt-2",
+        follows && "mt-2",
       )}
     >
       <div
@@ -61,7 +61,7 @@ export function MessageBubble({
             {t("messages.deleted")}
           </span>
         ) : (
-          <p className="pe-6 break-words whitespace-pre-wrap">
+          <p className="ps-6 wrap-break-word whitespace-pre-wrap">
             <bdi>{message.body}</bdi>
           </p>
         )}
