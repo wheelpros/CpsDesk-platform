@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { ClientProfile } from "@cpsdesk/contracts";
 import { useCan } from "@/features/auth/use-session";
 import { ClientContentPanel } from "@/features/content/profile/client-content-panel";
+import { ClientLeadSource } from "@/features/inquiries/slots/client-lead-source";
 import { ClientFilesPanel } from "@/features/files/profile/client-files-panel";
 import { ClientFormsPanels } from "@/features/forms/profile/client-forms-panel";
 import { ClientMeetingsPanel } from "@/features/meetings/staff/client-meetings-panel";
@@ -58,6 +59,7 @@ function Profile({ client }: { client: ClientProfile }) {
         badge={<Badge variant="success">{t("clients.status.approved")}</Badge>}
         actions={can("clients.delete") && <DeleteClientButton client={client} />}
       />
+      <ClientLeadSource clientId={client.id} />
       <DetailsPanel client={client} />
       <PeoplePanel client={client} />
       <TeamPanel clientId={client.id} />
