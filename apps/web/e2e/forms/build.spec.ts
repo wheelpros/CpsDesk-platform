@@ -14,7 +14,7 @@ import {
 import { expectNoViolations } from "../support/accessibility";
 
 for (const language of LANGUAGES) {
-  const { name, subdomain, m, twoLeft, oneLeft } = language;
+  const { name, subdomain, m, shared, twoLeft, oneLeft } = language;
   const { manager, openForms, find, card, button } = journeysIn(language);
 
   test.describe(`Forms in ${name}: build`, () => {
@@ -97,10 +97,10 @@ for (const language of LANGUAGES) {
       await page.getByRole("link", { name: m.builder.back }).click();
       const ask = page.getByRole("alertdialog", { name: m.leave.title });
       await expectNoViolations(page);
-      await ask.getByRole("button", { name: m.leave.stay }).click();
+      await ask.getByRole("button", { name: shared.stay }).click();
       await expect(page.getByLabel(m.builder.name)).toHaveValue(title);
       await page.getByRole("link", { name: m.builder.back }).click();
-      await ask.getByRole("button", { name: m.leave.leave }).click();
+      await ask.getByRole("button", { name: shared.leave }).click();
       await page.getByRole("link", { name: m.new }).click();
       await expect(page.getByText(m.builder.restored)).toBeVisible();
       await expect(page.getByLabel(m.builder.name)).toHaveValue(title);
