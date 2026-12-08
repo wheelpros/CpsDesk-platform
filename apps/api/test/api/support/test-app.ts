@@ -14,6 +14,7 @@ import type { Mailer, OutgoingMail } from "../../../src/core/mail/mailer";
 import { S3ObjectStore } from "../../../src/core/storage/s3-object-store";
 import type { ObjectStore } from "../../../src/core/storage/object-store";
 import { MemoryObjectStore } from "./memory-object-store";
+import { RecordingPushSender } from "./recording-push-sender";
 import { S3_ACCESS_KEY, S3_SECRET_KEY, startSeaweedFs } from "./seaweedfs";
 
 /** Keeps every email the API sends, so a test can read the link inside. */
@@ -36,6 +37,7 @@ export interface TestApp {
   database: TestDatabase;
   config: AppConfig;
   mail: RecordingMailer;
+  push: RecordingPushSender;
   /** Where uploads went: SeaweedFS with { s3: true }, otherwise memory. */
   store: ObjectStore;
   /** Resolves once every email the API handed off has been sent. */
@@ -91,10 +93,12 @@ export async function startTestApp(
     }),
   };
   const mail = new RecordingMailer();
+  const push = new RecordingPushSender();
   const store: ObjectStore = s3 ? new S3ObjectStore(config) : new MemoryObjectStore();
   const app = await createApp(config, {
     identityProvider: options.google,
     mailer: mail,
+    pushSender: push,
     objectStore: store,
   });
 
@@ -103,6 +107,7 @@ export async function startTestApp(
     database,
     config,
     mail,
+    push,
     store,
     mailSettled: () => app.get(MailService).settled(),
     close: async () => {

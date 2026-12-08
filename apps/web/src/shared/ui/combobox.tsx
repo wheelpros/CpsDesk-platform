@@ -1,8 +1,8 @@
-import { ChevronsUpDown } from "lucide-react";
+import { ChevronsUpDown, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/shared/lib/cn";
-import { Avatar, AvatarFallback, initialOf } from "./avatar";
 import { Button } from "./button";
+import { ComboboxOptionRow } from "./combobox-option-row";
 import {
   Command,
   CommandEmpty,
@@ -20,6 +20,8 @@ export interface ComboboxOption {
   description?: string;
   /** A word beside the label, such as the person's role. */
   hint?: string;
+  /** Drawn instead of the label's initial, for records rather than people. */
+  icon?: LucideIcon;
 }
 
 /** Hand these over when the list comes from the server as the person types. */
@@ -45,6 +47,8 @@ interface ComboboxProps {
   /** Called when the list opens or closes, so a remote list can load only when needed. */
   onOpenChange?: (open: boolean) => void;
   disabled?: boolean;
+  /** A small icon button instead of the select-like trigger, named by `label`. */
+  triggerIcon?: LucideIcon;
   id?: string;
   /** Ties the trigger to its field message and marks it when the choice is missing or wrong. */
   describedBy?: string;
@@ -68,6 +72,7 @@ export function Combobox({
   remoteSearch,
   onOpenChange,
   disabled,
+  triggerIcon: TriggerIcon,
   id,
   describedBy,
   invalid,
@@ -86,21 +91,35 @@ export function Combobox({
         <Button
           id={id}
           type="button"
-          variant="secondary"
+          variant={TriggerIcon ? "ghost" : "secondary"}
+          size={TriggerIcon ? "icon" : "md"}
           role="combobox"
           aria-label={label}
           aria-expanded={open}
           aria-describedby={describedBy}
           aria-invalid={invalid || undefined}
           aria-required={required || undefined}
+          title={TriggerIcon ? label : undefined}
           disabled={disabled}
-          className={cn("w-full justify-between font-normal text-ink-muted", className)}
+          className={cn(
+            !TriggerIcon && "w-full justify-between font-normal text-ink-muted",
+            className,
+          )}
         >
-          <span className="truncate">{placeholder}</span>
-          <ChevronsUpDown className="opacity-60" aria-hidden />
+          {TriggerIcon ? (
+            <TriggerIcon aria-hidden />
+          ) : (
+            <>
+              <span className="truncate">{placeholder}</span>
+              <ChevronsUpDown className="opacity-60" aria-hidden />
+            </>
+          )}
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-(--radix-popover-trigger-width) min-w-64 p-0">
+      <PopoverContent
+        align={TriggerIcon ? "start" : undefined}
+        className={cn("p-0", TriggerIcon ? "w-80" : "w-(--radix-popover-trigger-width) min-w-64")}
+      >
         <Command shouldFilter={!remoteSearch}>
           <CommandInput
             value={remoteSearch?.value}
@@ -122,7 +141,7 @@ export function Combobox({
                     onSelect(option);
                   }}
                 >
-                  <OptionRow option={option} />
+                  <ComboboxOptionRow option={option} />
                 </CommandItem>
               ))}
             </CommandGroup>
@@ -130,28 +149,5 @@ export function Combobox({
         </Command>
       </PopoverContent>
     </Popover>
-  );
-}
-
-function OptionRow({ option }: { option: ComboboxOption }) {
-  return (
-    <>
-      <Avatar className="size-7 text-xs" aria-hidden>
-        <AvatarFallback>{initialOf(option.label)}</AvatarFallback>
-      </Avatar>
-      <span className="grid min-w-0">
-        <span className="flex min-w-0 items-baseline gap-1.5">
-          <span className="truncate text-start font-bold">
-            <bdi>{option.label}</bdi>
-          </span>
-          {option.hint && <span className="shrink-0 text-xs text-ink-muted">{option.hint}</span>}
-        </span>
-        {option.description && (
-          <span className="truncate text-start text-xs text-ink-muted">
-            <span dir="ltr">{option.description}</span>
-          </span>
-        )}
-      </span>
-    </>
   );
 }

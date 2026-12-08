@@ -26,6 +26,7 @@ import { ClientContentService } from "./profile/client-content.service";
     PostsController,
     ClientContentController,
   ],
+  exports: [PostsService],
   providers: [
     ContentViewerService,
     ContentPeopleRepository,

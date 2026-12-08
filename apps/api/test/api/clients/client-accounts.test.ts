@@ -271,6 +271,63 @@ describe("merging two client accounts", () => {
     expect(await signInStatus(source.teammates[0]!.email)).toBe(200);
   });
 
+  it("keeps one account manager: the target's own, or the other account's when it has none", async () => {
+    const staff = await withTenant(owner.db, acmeId, (tx) =>
+      tx
+        .select()
+        .from(users)
+        .where(
+          sql`${users.email} in ('account-manager@acme.test', 'super-admin@acme.test', 'admin@acme.test')`,
+        ),
+    );
+    const byRole = (role: string) => staff.find((s) => s.role === role)!.id;
+    const [otherManager] = await withTenant(owner.db, acmeId, (tx) =>
+      tx
+        .insert(users)
+        .values({
+          agencyId: acmeId,
+          kind: "staff",
+          role: "account_manager",
+          name: "Hana Manager",
+          email: `hana-${++counter}@accounts.test`,
+          passwordHash,
+        })
+        .returning(),
+    );
+    const onTeam = (accountId: string, userIds: string[]) =>
+      withTenant(owner.db, acmeId, (tx) =>
+        tx
+          .insert(clientStaff)
+          .values(
+            userIds.map((userId) => ({ agencyId: acmeId, clientAccountId: accountId, userId })),
+          ),
+      );
+    const teamOf = async (accountId: string) =>
+      (
+        await withTenant(owner.db, acmeId, (tx) =>
+          tx.select().from(clientStaff).where(eq(clientStaff.clientAccountId, accountId)),
+        )
+      )
+        .map((r) => r.userId)
+        .sort();
+    const merge = (target: string, from: string) =>
+      call(director, "POST", `/api/clients/${target}/merge`, { from, confirm: "MERGE" });
+
+    const kept = await account("Keeps Its Manager");
+    const folded = await account("Keeps Its Manager");
+    await onTeam(kept.id, [byRole("account_manager")]);
+    await onTeam(folded.id, [otherManager!.id, byRole("admin")]);
+    expect((await merge(kept.id, folded.id)).statusCode).toBe(204);
+    expect(await teamOf(kept.id)).toEqual([byRole("account_manager"), byRole("admin")].sort());
+
+    const bare = await account("Has No Manager");
+    const managed = await account("Has No Manager");
+    await onTeam(bare.id, [byRole("super_admin")]);
+    await onTeam(managed.id, [otherManager!.id]);
+    expect((await merge(bare.id, managed.id)).statusCode).toBe(204);
+    expect(await teamOf(bare.id)).toEqual([otherManager!.id, byRole("super_admin")].sort());
+  });
+
   it("refuses when the merged team would be too big", async () => {
     const target = await account("Full Target", { teammates: 2 });
     const source = await account("Full Source", { teammates: 1, invited: 1 });

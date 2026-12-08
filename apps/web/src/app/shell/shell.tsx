@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from "@tanstack/react-router";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { DemoSwitcher } from "@/features/demo/demo-switcher";
+import { useMessagesStream } from "@/features/messages/live/use-messages-stream";
 import { useDetectTimeZone } from "@/features/settings/use-detect-time-zone";
 import { useAgency } from "@/shared/agency/agency-context";
 import { SidebarProvider } from "@/shared/ui/sidebar";
@@ -21,6 +22,7 @@ export function Shell() {
   const counts = useShellCounts();
   useSessionRefresh();
   useDetectTimeZone();
+  useMessagesStream(canOpen(user, "/messages", counts));
   // Permissions change while a page is open (the session refreshes): leave a page that closed.
   if (!canOpen(user, pathname, counts)) return <Navigate to={firstPage(user, counts)} replace />;
   return (

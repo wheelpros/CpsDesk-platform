@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { AskManagerButton } from "@/features/messages/ask-manager/ask-manager-button";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
@@ -32,6 +33,13 @@ export function PostPage() {
         title={post.data?.title ?? t("content.details.title")}
         description={post.data && <PostSubtitle post={post.data} />}
         back={back}
+        actions={
+          post.data && (
+            <AskManagerButton
+              link={{ type: "post", id, projectId: null, title: post.data.title }}
+            />
+          )
+        }
         className="mb-0"
       />
       {post.data?.view === "client" && (

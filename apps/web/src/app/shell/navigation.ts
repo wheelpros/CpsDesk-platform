@@ -54,9 +54,11 @@ export interface MenuItem {
   badge?: keyof ShellCounts;
   /** Shown while its badge has something waiting, even with the page switched off. */
   showWhileWaiting?: true;
+  /** Clients only: the company's owner may open it, their teammates may not. */
+  ownerOnly?: true;
 }
 
-export type MenuPerson = Pick<CurrentUser, "kind" | "permissions">;
+export type MenuPerson = Pick<CurrentUser, "kind" | "permissions" | "ownsCompany">;
 
 const STAFF_MENU: readonly MenuItem[] = [
   { to: "/", label: "nav.dashboard", icon: LayoutDashboard, page: "pages.dashboard" },
@@ -115,6 +117,13 @@ const CLIENT_MENU: readonly MenuItem[] = [
   { to: "/projects", label: "nav.projects", icon: Briefcase },
   { to: "/content", label: "nav.content", icon: PanelsTopLeft },
   { to: "/files", label: "nav.myFiles", icon: Folder },
+  {
+    to: "/messages",
+    label: "nav.messages",
+    icon: MessageCircle,
+    badge: "messages",
+    ownerOnly: true,
+  },
   { to: "/notifications", label: "nav.notifications", icon: Bell, badge: "notifications" },
   { to: "/help", label: "nav.help", icon: CircleHelp },
 ];
@@ -123,13 +132,14 @@ const CLIENT_MENU: readonly MenuItem[] = [
 export const CLIENT_PROFILE: MenuItem = { to: "/profile", label: "nav.profile", icon: User };
 
 function isOpen(person: MenuPerson, item: MenuItem, counts: ShellCounts): boolean {
+  if (item.ownerOnly && !person.ownsCompany) return false;
   if (!item.page || person.permissions.includes(item.page)) return true;
   return Boolean(item.showWhileWaiting && item.badge && (counts[item.badge] ?? 0) > 0);
 }
 
 /** The sidebar for this person: every page they may open, in menu order. */
 export function menuFor(person: MenuPerson, counts: ShellCounts = {}): MenuItem[] {
-  if (person.kind === "client") return [...CLIENT_MENU];
+  if (person.kind === "client") return CLIENT_MENU.filter((item) => isOpen(person, item, counts));
   return STAFF_MENU.filter((item) => isOpen(person, item, counts));
 }
 

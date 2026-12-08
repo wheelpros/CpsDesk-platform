@@ -32,3 +32,10 @@ export function teamColumnsFor(role: Role | null): readonly TeamRole[] {
 export function isTeamRole(value: unknown): value is TeamRole {
   return (TEAM_ROLES as readonly unknown[]).includes(value);
 }
+
+/** Columns that hold one person: adding someone there replaces whoever held it. */
+export const SOLE_TEAM_ROLES: readonly TeamRole[] = ["account_manager"];
+
+export function isSoleTeamRole(role: TeamRole): boolean {
+  return SOLE_TEAM_ROLES.includes(role);
+}

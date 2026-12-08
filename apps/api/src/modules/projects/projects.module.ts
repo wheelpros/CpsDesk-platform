@@ -25,6 +25,7 @@ import { OwnAssignmentRepository } from "./phases/own-assignment.repository";
     FilesController,
     ClientScheduleController,
   ],
+  exports: [ProjectsService, PhasesService],
   providers: [
     ProjectViewerService,
     ProjectsService,

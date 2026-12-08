@@ -3,6 +3,7 @@ import type { AcceptInvitation, CurrentUser, SignIn } from "@cpsdesk/contracts";
 import type { Permission } from "@cpsdesk/permissions";
 import { isUnauthorized } from "@/shared/lib/api";
 import { authApi } from "@/features/auth/auth-api";
+import { stopPushInThisBrowser } from "@/shared/push/browser-push";
 
 const ME = ["me"] as const;
 
@@ -48,7 +49,10 @@ export function useSignIn() {
 export function useSignOut() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: authApi.signOut,
+    mutationFn: async () => {
+      await stopPushInThisBrowser();
+      return authApi.signOut();
+    },
     onSettled: () => {
       queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== "agency" });
       queryClient.setQueryData(ME, null);

@@ -6,10 +6,14 @@ import { AuthModule } from "./core/auth/auth.module";
 import type { IdentityProvider } from "./core/auth/google/google-identity";
 import { PermissionGuard } from "./core/permissions/permission.guard";
 import { PermissionsModule } from "./core/permissions/permissions.module";
+import { RealtimeModule } from "./core/realtime/realtime.module";
 import { OriginGuard } from "./core/http/origin.guard";
 import { DatabaseModule } from "./core/database/database.module";
 import { loggingModule } from "./core/logging/logging.module";
 import { MailModule } from "./core/mail/mail.module";
+import { JobsModule } from "./core/jobs/jobs.module";
+import { PushModule } from "./core/push/push.module";
+import type { PushSender } from "./core/push/push-sender";
 import type { Mailer } from "./core/mail/mailer";
 import type { ObjectStore } from "./core/storage/object-store";
 import { StorageModule } from "./core/storage/storage.module";
@@ -20,6 +24,7 @@ import { AuditModule } from "./modules/audit/audit.module";
 import { ClientsModule } from "./modules/clients/clients.module";
 import { DashboardModule } from "./modules/dashboard/dashboard.module";
 import { ContentModule } from "./modules/content/content.module";
+import { MessagesModule } from "./modules/messages/messages.module";
 import { FormsModule } from "./modules/forms/forms.module";
 import { LibraryModule } from "./modules/library/library.module";
 import { MeetingsModule } from "./modules/meetings/meetings.module";
@@ -37,6 +42,7 @@ export interface AppOptions {
   identityProvider?: IdentityProvider;
   mailer?: Mailer;
   objectStore?: ObjectStore;
+  pushSender?: PushSender;
 }
 
 @Module({})
@@ -49,15 +55,19 @@ export class AppModule {
         loggingModule(config),
         DatabaseModule,
         MailModule.register(options.mailer),
+        PushModule.register(options.pushSender),
         StorageModule.register(options.objectStore),
         AuthModule.register(options.identityProvider),
         PermissionsModule,
+        RealtimeModule,
+        JobsModule,
         AgencyModule,
         ClientsModule,
         PhotosModule,
         ProfileModule,
         ProjectsModule,
         ContentModule,
+        MessagesModule,
         DashboardModule,
         MeetingsModule,
         LibraryModule,

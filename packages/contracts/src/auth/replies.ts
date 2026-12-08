@@ -12,6 +12,8 @@ export const currentUserSchema = z.object({
   locale: localeSchema.nullable(),
   /** Every permission key the person holds, for showing and hiding parts of the app. */
   permissions: z.array(z.string()),
+  /** A client who owns their company's account; only they use Messages. */
+  ownsCompany: z.boolean(),
 });
 export type CurrentUser = z.infer<typeof currentUserSchema>;
 

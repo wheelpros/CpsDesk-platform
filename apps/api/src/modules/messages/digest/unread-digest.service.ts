@@ -1,0 +1,106 @@
+import { ForbiddenException, Inject, Injectable, type OnModuleInit } from "@nestjs/common";
+import type { ChatSummary } from "@cpsdesk/contracts";
+import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
+import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
+import type { UserRow } from "../../../core/auth/sessions.repository";
+import { DelayedJobs } from "../../../core/jobs/delayed-jobs";
+import { MailService } from "../../../core/mail/mail.service";
+import { ChatPartiesRepository } from "../access/chat-parties.repository";
+import { MessagingViewerService } from "../access/messaging-viewer";
+import { summaryOf } from "../chats/chat-summary";
+import { ChatsService } from "../chats/chats.service";
+import { MessageSettingsRepository, type DigestSettings } from "./message-settings.repository";
+import { unreadDigestEmail } from "./unread-digest.email";
+
+const QUEUE = "unread-digest";
+/** Long enough to read a message in the portal first; short enough to still matter. */
+export const UNREAD_DIGEST_DELAY_MS = 15 * 60 * 1000;
+
+/** Emailed already, and not back in the portal since. */
+function awaitsVisit({ lastEmailedAt, lastSeenAt }: DigestSettings): boolean {
+  if (!lastEmailedAt) return false;
+  return !lastSeenAt || lastSeenAt <= lastEmailedAt;
+}
+
+export interface DigestJob {
+  agencyId: string;
+  userId: string;
+}
+
+/**
+ * One email per person about messages they haven't read: 15 minutes after a
+ * new one, if it is still unread then. After an email, the next waits until
+ * they have been back in the portal and something new has arrived since.
+ */
+@Injectable()
+export class UnreadDigestService implements OnModuleInit {
+  constructor(
+    private readonly jobs: DelayedJobs,
+    private readonly settings: MessageSettingsRepository,
+    private readonly parties: ChatPartiesRepository,
+    private readonly viewers: MessagingViewerService,
+    private readonly chats: ChatsService,
+    private readonly mail: MailService,
+    @Inject(APP_CONFIG) private readonly config: AppConfig,
+  ) {}
+
+  onModuleInit(): void {
+    this.jobs.handle<DigestJob>(QUEUE, (job) => this.send(job));
+  }
+
+  async queue(agencyId: string, userIds: string[]): Promise<void> {
+    await Promise.all(
+      userIds.map((userId) =>
+        this.jobs.schedule(
+          QUEUE,
+          `${agencyId}.${userId}`,
+          { agencyId, userId },
+          UNREAD_DIGEST_DELAY_MS,
+        ),
+      ),
+    );
+  }
+
+  async send({ agencyId, userId }: DigestJob): Promise<void> {
+    const settings = await this.settings.of(agencyId, userId);
+    if (!settings.emailUnread || awaitsVisit(settings)) return;
+    const user = await this.parties.user(agencyId, userId);
+    const unread = user ? await this.unreadChats(agencyId, user) : [];
+    if (!user || !unread.length) return;
+    const newest = Math.max(...unread.map((chat) => Date.parse(chat.lastMessage!.at)));
+    if (settings.lastEmailedAt && newest <= settings.lastEmailedAt.getTime()) return;
+
+    const agency = await this.settings.agency(agencyId);
+    if (!agency) return;
+    const locale = user.locale ?? agency.defaultLocale;
+    this.mail.sendInBackground(
+      unreadDigestEmail({
+        locale,
+        brand: { name: agencyNameIn(agency, locale), color: agency.brandColor },
+        to: user.email,
+        chats: unread.map((chat) => ({
+          name: chat.counterpart.name,
+          unread: chat.unread,
+          preview: chat.lastMessage!.preview,
+        })),
+        url: webUrlOf(this.config, agency.subdomain, "/messages"),
+      }),
+    );
+    await this.settings.save(agencyId, userId, { lastEmailedAt: new Date() });
+  }
+
+  /** Chats with unread messages and notifications on, the latest first. */
+  private async unreadChats(agencyId: string, user: UserRow): Promise<ChatSummary[]> {
+    try {
+      const viewer = await this.viewers.of(agencyId, user);
+      const listed = await this.chats.listed(agencyId, viewer);
+      return listed
+        .map((record) => summaryOf(record, viewer))
+        .filter((chat) => chat.unread > 0 && chat.lastMessage && !chat.mutedUntil);
+    } catch (error) {
+      // No longer uses Messages, such as a client who stopped owning the company.
+      if (error instanceof ForbiddenException) return [];
+      throw error;
+    }
+  }
+}

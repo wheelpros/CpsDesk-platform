@@ -5,7 +5,7 @@ import { Card } from "@/shared/ui/card";
 import { FormField } from "@/shared/ui/form-field";
 import { Textarea } from "@/shared/ui/textarea";
 import type { PostFormValues } from "../../model/post-form-schema";
-import { SwitchRow } from "../../parts/switch-row";
+import { SwitchRow } from "@/shared/ui/switch-row";
 
 interface ApprovalCardProps {
   form: UseFormReturn<PostFormValues>;

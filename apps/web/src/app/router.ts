@@ -29,6 +29,7 @@ import {
 import { contentRoute, newPostRoute, editPostRoute, postRoute } from "./routes/content-routes";
 import { formsRoute, newFormRoute, editFormRoute, answerFormRoute } from "./routes/form-routes";
 import { COMING_SOON, page } from "./routes/menu-routes";
+import { messagesRoute } from "./routes/messages-route";
 
 const routeTree = rootRoute.addChildren([
   signInRoute,
@@ -48,6 +49,7 @@ const routeTree = rootRoute.addChildren([
     page("/files", FilesPage),
     page("/settings", SettingsRoute),
     formsRoute,
+    messagesRoute,
     newFormRoute,
     editFormRoute,
     answerFormRoute,

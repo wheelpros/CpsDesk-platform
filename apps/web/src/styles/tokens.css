@@ -57,6 +57,10 @@
   --kind-image: #8a4bb8;
   --kind-media: #b5620a;
   --kind-archive: #5f6875;
+  /* Messages: blue read ticks, the online dot, and a found or jumped-to message. */
+  --tick-read: #1769d1;
+  --online: #12a150;
+  --highlight: #fff3c4;
 }
 
 /*
@@ -106,6 +110,9 @@
   --kind-image: #c795e8;
   --kind-media: #eba95c;
   --kind-archive: #a0a8b8;
+  --tick-read: #6cb4ff;
+  --online: #4ade80;
+  --highlight: #4a3f12;
 }
 
 /*
@@ -166,6 +173,9 @@
   --color-kind-image: var(--kind-image);
   --color-kind-media: var(--kind-media);
   --color-kind-archive: var(--kind-archive);
+  --color-tick-read: var(--tick-read);
+  --color-online: var(--online);
+  --color-highlight: var(--highlight);
   --radius-control: 0.75rem;
   --radius-nav: 0.625rem;
   --radius-panel: 1rem;
@@ -174,4 +184,13 @@
   --shadow-tab: 0 1px 4px rgb(0 0 0 / 0.08);
   --shadow-button: 0 12px 20px color-mix(in srgb, var(--brand) 18%, transparent);
   --shadow-dialog: 0 20px 60px rgb(0 0 0 / 0.18);
+}
+
+/*
+ * The brand tint as a surface (a selected row, your own message). The plain
+ * muted ink falls just under 4.5:1 on it, so muted text inside reads the ink at 80%.
+ */
+@utility bg-brand-tint {
+  background-color: var(--brand-soft);
+  --ink-muted: color-mix(in oklab, var(--ink) 80%, transparent);
 }

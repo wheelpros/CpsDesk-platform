@@ -12,6 +12,7 @@ const client: CurrentUser = {
   email: "client@demo.test",
   locale: null,
   permissions: [],
+  ownsCompany: true,
 };
 
 describe("viewAs", () => {

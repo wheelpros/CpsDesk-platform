@@ -63,6 +63,7 @@ export class AuthService {
       email: user.email,
       locale: user.locale,
       permissions: await this.permissions.held(agencyId, user),
+      ownsCompany: await this.accounts.ownsCompany(agencyId, user),
     };
   }
 }

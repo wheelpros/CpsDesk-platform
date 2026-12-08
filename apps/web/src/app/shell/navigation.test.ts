@@ -18,11 +18,13 @@ const NO_ROWS = { role: {}, person: {} };
 function staff(role: Role, person: Partial<Record<Permission, boolean>> = {}): MenuPerson {
   return {
     kind: "staff",
+    ownsCompany: false,
     permissions: effectivePermissions({ kind: "staff", role }, { ...NO_ROWS, person }),
   };
 }
 
-const client: MenuPerson = { kind: "client", permissions: [] };
+const client: MenuPerson = { kind: "client", permissions: [], ownsCompany: true };
+const teammate: MenuPerson = { ...client, ownsCompany: false };
 const paths = (person: MenuPerson, counts = {}) => menuFor(person, counts).map((item) => item.to);
 
 describe("default menu per role", () => {
@@ -61,16 +63,22 @@ describe("default menu per role", () => {
     );
   });
 
-  it("gives clients their own 7 pages, whatever permissions say", () => {
+  it("gives a company's owner their own 8 pages, whatever permissions say", () => {
     expect(paths(client)).toEqual([
       "/",
       "/forms",
       "/projects",
       "/content",
       "/files",
+      "/messages",
       "/notifications",
       "/help",
     ]);
+  });
+
+  it("keeps Messages from the owner's teammates", () => {
+    expect(paths(teammate)).not.toContain("/messages");
+    expect(canOpen(teammate, "/messages", { messages: 3 })).toBe(false);
   });
 
   it("names staff and client pages that share a URL differently where the portal did", () => {

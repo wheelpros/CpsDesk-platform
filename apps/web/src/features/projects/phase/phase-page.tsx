@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { AskManagerButton } from "@/features/messages/ask-manager/ask-manager-button";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { ClientPhaseDetail } from "../client/client-phase-detail";
@@ -24,7 +25,17 @@ export function PhasePage() {
     return <StaffPhaseView phase={phase.data} tab={tab} onTab={setTab} />;
   return (
     <section>
-      <PageHeader title={phase.data?.title ?? t("projects.phases.title")} back={back} />
+      <PageHeader
+        title={phase.data?.title ?? t("projects.phases.title")}
+        back={back}
+        actions={
+          phase.data && (
+            <AskManagerButton
+              link={{ type: "phase", id: phaseId, projectId: id, title: phase.data.title }}
+            />
+          )
+        }
+      />
       {phase.data?.view === "client" && <ClientPhaseDetail phase={phase.data} />}
       {phase.isPending && <Skeleton className="h-64 rounded-panel" />}
       {phase.isError && <LoadFailure error={phase.error} />}

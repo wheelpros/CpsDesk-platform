@@ -93,7 +93,8 @@ export type ClientStaffMember = z.infer<typeof clientStaffMemberSchema>;
 
 /**
  * The staff who work on a client, by column. A column the viewer may change
- * lists who they could add to it.
+ * lists who they could add to it. A single column holds one person, so adding
+ * someone there replaces whoever holds it.
  */
 export const clientStaffTeamSchema = z.object({
   columns: z.array(
@@ -101,6 +102,7 @@ export const clientStaffTeamSchema = z.object({
       role: teamRoleSchema,
       members: z.array(clientStaffMemberSchema),
       editable: z.boolean(),
+      single: z.boolean(),
       candidates: z.array(z.object({ id: z.uuid(), name: z.string() })),
     }),
   ),

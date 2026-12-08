@@ -302,7 +302,7 @@
       "choose": "Choose an account…",
       "none": "No other clients match.",
       "title": "Merge accounts",
-      "body": "{{source}} moves into {{target}}: {{people}}, its staff team and its notes. {{source}} is then deleted. This can't be undone.",
+      "body": "{{source}} moves into {{target}}: {{people}}, its staff team and its notes. {{target}} keeps one account manager: its own, or {{source}}'s if it has none. {{source}} is then deleted. This can't be undone.",
       "people_one": "{{count}} person",
       "people_other": "{{count}} people",
       "namesDiffer": "The company names are different, so check these really are the same company.",
@@ -314,7 +314,7 @@
       "title": "Team",
       "subtitle": "Who works on this client. Being on the team is what shows the client to them everywhere.",
       "columns": {
-        "account_manager": "Account Managers",
+        "account_manager": "Account Manager",
         "super_admin": "Super Admins",
         "admin": "Admins"
       },
@@ -325,13 +325,18 @@
       },
       "none": "No {{role}} yet",
       "add": "Add {{role}}…",
+      "change": "Change {{role}}…",
       "search": "Search staff",
       "noOneLeft": "No one left to add",
       "added": "{{name}} added to the team.",
+      "replaced": "{{name}} is now the account manager.",
       "removed": "{{name}} taken off the team.",
       "removeNamed": "Take {{name}} off the team",
       "removeTitle": "Remove from the team",
-      "removeBody": "{{name}} will be taken off this client's team and won't see the client in their lists."
+      "removeBody": "{{name}} will be taken off this client's team and won't see the client in their lists.",
+      "replaceTitle": "Change the account manager",
+      "replaceBody": "{{name}} will take over from {{current}} as this client's account manager. A client has one account manager, so {{current}} will leave the team and stop seeing the client.",
+      "replace": "Change"
     },
     "delete": {
       "open": "Delete client",
@@ -1877,6 +1882,152 @@
       "awaiting_other": "{{count}} waiting for their answer",
       "awaitingLabel": "Waiting for the client",
       "none": "This client can't see any posts yet."
+    }
+  },
+  "messages": {
+    "title": "Messages",
+    "search": "Search chats",
+    "chats": "Chats",
+    "conversation": "Conversation",
+    "newChat": "New chat…",
+    "newChatLabel": "Start a chat",
+    "searchPeople": "Search people and clients",
+    "noContacts": "No one to message yet",
+    "tabs": {
+      "label": "Show chats",
+      "all": "All",
+      "clients": "Clients",
+      "team": "Team"
+    },
+    "empty": {
+      "none": "No chats yet. Start one with New chat.",
+      "noMatch": "No chats match your search."
+    },
+    "pick": {
+      "title": "Pick a chat",
+      "body": "Your chats are private between you and the other side."
+    },
+    "roles": {
+      "colleague": "Colleague",
+      "director": "Director",
+      "account_manager": "Account Manager",
+      "former_account_manager": "Former account manager",
+      "client": "Client"
+    },
+    "presence": {
+      "online": "online",
+      "typing": "typing…",
+      "seenToday": "last seen today at {{time}}",
+      "seenYesterday": "last seen yesterday at {{time}}",
+      "seenOn": "last seen {{date}} at {{time}}"
+    },
+    "time": {
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "status": {
+      "pending": "Sending",
+      "sent": "Sent",
+      "delivered": "Delivered",
+      "read": "Read"
+    },
+    "unreadCount_one": "{{count}} unread message",
+    "unreadCount_other": "{{count}} unread messages",
+    "unreadLine": "Unread messages",
+    "typeMessage": "Type a message",
+    "send": "Send",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "back": "Back to chats",
+    "reply": "Reply",
+    "edit": "Edit",
+    "delete": "Delete",
+    "actions": "Message actions",
+    "replyingTo": "Replying to",
+    "editing": "Editing message",
+    "you": "You",
+    "goToQuoted": "Go to the quoted message",
+    "deleted": "This message was deleted",
+    "deletedQuote": "Message deleted",
+    "editedMark": "edited",
+    "edited": "Message edited",
+    "deletedToast": "Message deleted",
+    "retry": "Not sent. Retry",
+    "muted": "Muted",
+    "deleteDialog": {
+      "title": "Delete this message?",
+      "body": "It will show as deleted for both of you. You can't undo this."
+    },
+    "readOnly": {
+      "short": "Read only",
+      "note": "<name>{{name}}</name> is no longer your account manager. You can read this chat but not reply."
+    },
+    "details": {
+      "title": "Chat info",
+      "toggle": "Chat info",
+      "close": "Close chat info",
+      "role": "Role",
+      "linked": "Linked in this chat"
+    },
+    "errors": {
+      "sendFailed": "Your message wasn't sent. Try again.",
+      "openFailed": "This chat couldn't be opened. Try again.",
+      "notFound": "That message is no longer there.",
+      "tooLate": "Messages can only be changed in the first 5 minutes."
+    },
+    "askManager": "Message your account manager",
+    "links": {
+      "add": "Link a project, phase, post or form",
+      "search": "Search projects, posts and forms…",
+      "none": "Nothing to link",
+      "remove": "Remove the link",
+      "hidden": "You can't open this",
+      "types": {
+        "project": "Project",
+        "phase": "Phase",
+        "post": "Post",
+        "form": "Form"
+      }
+    },
+    "searchHit": {
+      "title": "Messages"
+    },
+    "toast": {
+      "open": "Open"
+    },
+    "mute": {
+      "label": "Mute notifications",
+      "mutedLabel": "Muted. Change notifications",
+      "off": "Turn notifications back on",
+      "for": {
+        "8h": "Mute for 8 hours",
+        "1w": "Mute for a week",
+        "always": "Mute always"
+      },
+      "done": "Chat muted.",
+      "offDone": "Notifications are back on.",
+      "failed": "Couldn't change this chat's notifications. Try again."
+    },
+    "notify": {
+      "title": "Notifications",
+      "push": "Browser notifications",
+      "pushHint": "New messages pop up on this device while the portal is closed.",
+      "pushUnavailable": "This browser can't show notifications from the portal.",
+      "blocked": "Notifications are blocked for this site. Allow them in the browser's site settings first.",
+      "pushOn": "Browser notifications are on.",
+      "pushOff": "Browser notifications are off.",
+      "failed": "Couldn't change browser notifications. Try again.",
+      "email": "Email me about unread messages",
+      "emailHint": "One email when messages are still unread 15 minutes after they arrive.",
+      "emailOn": "Unread message emails are on.",
+      "emailOff": "Unread message emails are off."
+    },
+    "profile": {
+      "title": "Messages",
+      "hint": "Your chat with this client.",
+      "none": "No messages yet.",
+      "open": "Open chat",
+      "start": "Start a chat"
     }
   }
 }

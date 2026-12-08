@@ -4,6 +4,7 @@ import type { Actor } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { ClientAccountsRepository } from "./client-accounts.repository";
+import { ClientMergeRepository } from "./client-merge.repository";
 import { ClientsService } from "../clients.service";
 
 const TOO_MANY =
@@ -14,6 +15,7 @@ export class ClientAccountsService {
   constructor(
     private readonly clients: ClientsService,
     private readonly accounts: ClientAccountsRepository,
+    private readonly merges: ClientMergeRepository,
   ) {}
 
   async removePerson(
@@ -56,7 +58,7 @@ export class ClientAccountsService {
     sourceId: string,
   ): Promise<MergePreview> {
     const [target, source] = await this.bothVisible(agencyId, viewer, clientId, sourceId);
-    const plan = await this.accounts.mergePlan(agencyId, target, source);
+    const plan = await this.merges.plan(agencyId, target, source);
     if (!plan) throw notFound();
     return plan;
   }
@@ -69,7 +71,7 @@ export class ClientAccountsService {
     actor: Actor,
   ): Promise<void> {
     const [target, source] = await this.bothVisible(agencyId, viewer, clientId, sourceId);
-    const outcome = await this.accounts.merge(agencyId, target, source, actor);
+    const outcome = await this.merges.merge(agencyId, target, source, actor);
     if (outcome === "gone") throw notFound();
     if (outcome === "too_many") throw new ConflictException(TOO_MANY);
   }
