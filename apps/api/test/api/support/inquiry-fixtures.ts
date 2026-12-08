@@ -1,6 +1,6 @@
-import type { CreateInquiry, InquiryDetail } from "@cpsdesk/contracts";
+import type { CreateInquiry, InquiryDetail, LeadDetail } from "@cpsdesk/contracts";
 import { caller } from "./people";
-import type { TestApp } from "./test-app";
+import { freshAddress, hostOf, originOf, type TestApp } from "./test-app";
 
 type Input = Omit<CreateInquiry, "ownerUserId"> & { ownerUserId?: string };
 
@@ -54,7 +54,35 @@ export function inquiryFixtures(testApp: TestApp) {
     return res.json();
   }
 
-  return { call, create, ownerOf };
+  const idOf = async (cookie: string) =>
+    (await call(cookie, "GET", "/api/auth/me")).json().id as string;
+
+  /** A visitor answering the form, the way the public page does. */
+  async function submit(inquiry: InquiryDetail, input: object = {}): Promise<void> {
+    const [company, goal] = inquiry.questions;
+    const res = await testApp.app.inject({
+      method: "POST",
+      url: `/api/public/inquiries/${inquiry.slug}/leads`,
+      payload: {
+        name: "Sam Lee",
+        email: "sam@example.com",
+        startedAt: Date.now() - 60_000,
+        answers: { [company!.id]: "Northwind", [goal!.id]: ["Brand"] },
+        ...input,
+      },
+      remoteAddress: freshAddress(),
+      headers: { host: hostOf("acme"), origin: originOf("acme") },
+    });
+    if (res.statusCode !== 201) throw new Error(res.body);
+  }
+
+  /** The newest lead of an inquiry, as staff see it. */
+  async function latestLead(cookie: string, inquiry: InquiryDetail): Promise<LeadDetail> {
+    const page = (await call(cookie, "GET", `/api/inquiries/leads?inquiry=${inquiry.id}`)).json();
+    return (await call(cookie, "GET", `/api/inquiries/leads/${page.items[0].id}`)).json();
+  }
+
+  return { call, create, ownerOf, idOf, submit, latestLead };
 }
 
 /** The detail turned back into what the builder sends. */

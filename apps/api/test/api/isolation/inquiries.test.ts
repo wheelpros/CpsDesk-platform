@@ -68,3 +68,41 @@ describe("inquiries across agencies", () => {
     expect((await call("GET", link, host("beta"))).json().title).toBe("Beta's form");
   });
 });
+
+describe("leads across agencies", () => {
+  async function leadOf(subdomain: string) {
+    const inquiry = await inquiryOf(subdomain);
+    const [company, goal] = inquiry.questions;
+    await call("POST", `/api/public/inquiries/${inquiry.slug}/leads`, host(subdomain), {
+      name: "Sam Lee",
+      email: "sam@example.com",
+      startedAt: Date.now() - 60_000,
+      answers: { [company.id]: "Northwind", [goal.id]: ["Brand"] },
+    });
+    const page = (
+      await call("GET", `/api/inquiries/leads?inquiry=${inquiry.id}`, host(subdomain))
+    ).json();
+    return { inquiry, lead: page.items[0] };
+  }
+
+  it("can't read, work, export or delete another agency's leads", async () => {
+    const { inquiry, lead } = await leadOf("beta");
+    const url = `/api/inquiries/leads/${lead.id}`;
+    const client = { company: "Northwind", ownerName: "Sam Lee", ownerEmail: "sam@beta-lead.test" };
+    const attempts = await Promise.all([
+      call("GET", url, host("acme")),
+      call("POST", `${url}/status`, host("acme"), { status: "archived" }),
+      call("POST", `${url}/notes`, host("acme"), { body: "Mine" }),
+      call("POST", `${url}/client`, host("acme"), client),
+      call("DELETE", url, host("acme")),
+      call("GET", `/api/inquiries/${inquiry.id}/leads/export`, host("acme")),
+    ]);
+    expect(attempts.map((res) => res.statusCode)).toEqual(attempts.map(() => 404));
+    const listed = (
+      await call("GET", `/api/inquiries/leads?inquiry=${inquiry.id}`, host("acme"))
+    ).json();
+    expect(listed.items).toEqual([]);
+    const theirs = (await call("GET", url, host("beta"))).json();
+    expect(theirs).toMatchObject({ status: "new", notes: [], client: null });
+  });
+});

@@ -50,6 +50,6 @@ import { ClientTeamService } from "./team/client-team.service";
     ClientTeamRepository,
     ClientTeamInvitesRepository,
   ],
-  exports: [ClientsService, ClientTeamService],
+  exports: [ClientsService, ClientTeamService, ClientInvitesService],
 })
 export class ClientsModule {}
