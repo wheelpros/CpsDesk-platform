@@ -267,6 +267,20 @@
       "when": 1796472111828,
       "tag": "0037_messages_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796764110823,
+      "tag": "0038_inquiries",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796764123761,
+      "tag": "0039_inquiries_rls",
+      "breakpoints": true
     }
   ]
 }
