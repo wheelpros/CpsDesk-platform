@@ -45,8 +45,9 @@ export class LeadsService {
   ) {}
 
   async page(agencyId: string, user: UserRow, query: LeadsQuery): Promise<LeadPage> {
-    await this.viewers.of(agencyId, user);
-    const { items, total, counts } = await this.leads.page(agencyId, query);
+    const viewer = await this.viewers.of(agencyId, user);
+    const ownedBy = query.workable && !viewer.manages ? viewer.id : null;
+    const { items, total, counts } = await this.leads.page(agencyId, query, ownedBy);
     return { ...pageFrom(items, total, query.page), counts };
   }
 

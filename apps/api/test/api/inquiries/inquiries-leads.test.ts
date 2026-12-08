@@ -249,3 +249,30 @@ describe("telling the owner", () => {
     expect(await badge(admin)).toBeUndefined();
   });
 });
+
+describe("narrowing leads", () => {
+  it("keeps only the leads the viewer can work when asked", async () => {
+    const { lead: mine } = await managersLead();
+    const someone = await use.create(director);
+    await use.submit(someone);
+    const theirs = await use.latestLead(director, someone);
+    const workable = await leads(manager, "?workable=true");
+    const ids = workable.items.map((item) => item.id);
+    expect(ids).toContain(mine.id);
+    expect(ids).not.toContain(theirs.id);
+    const everything = await leads(director, "?workable=true");
+    expect(everything.items.map((item) => item.id)).toContain(theirs.id);
+  });
+
+  it("finds the lead a client was made from", async () => {
+    const { lead: seen } = await managersLead();
+    const made = await use.call(director, "POST", `${lead(seen.id)}/client`, {
+      company: "Contoso",
+      ownerName: "Sam Lee",
+      ownerEmail: "sam@contoso.test",
+    });
+    const clientId = made.json().client.id;
+    const found = await leads(director, `?client=${clientId}`);
+    expect(found.items.map((item) => item.id)).toEqual([seen.id]);
+  });
+});

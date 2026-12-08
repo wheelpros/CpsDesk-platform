@@ -25,9 +25,16 @@ export type LeadsPageData = Pick<LeadPage, "items" | "total" | "counts">;
 export class LeadsRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
-  async page(agencyId: string, query: LeadsQuery): Promise<LeadsPageData> {
+  /** `ownerUserId` keeps only the leads of inquiries that person owns. */
+  async page(
+    agencyId: string,
+    query: LeadsQuery,
+    ownerUserId: string | null,
+  ): Promise<LeadsPageData> {
     const scope = and(
       query.inquiry ? eq(inquiryLeads.inquiryId, query.inquiry) : undefined,
+      query.client ? eq(inquiryLeads.clientAccountId, query.client) : undefined,
+      ownerUserId ? eq(inquiries.ownerUserId, ownerUserId) : undefined,
       query.q ? matching(query.q) : undefined,
     );
     const where = and(scope, query.status ? eq(inquiryLeads.status, query.status) : undefined);
@@ -37,7 +44,7 @@ export class LeadsRepository {
         .orderBy(desc(inquiryLeads.submittedAt), asc(inquiryLeads.id))
         .limit(PAGE_SIZE)
         .offset(offsetOf(query.page));
-      const [total] = await tx.select({ n: count() }).from(inquiryLeads).where(where);
+      const [total] = await counted(tx).where(where);
       return { items: rows.map(toSummary), total: total!.n, counts: await countsBy(tx, scope) };
     });
   }
@@ -45,16 +52,12 @@ export class LeadsRepository {
   /** New leads, on every inquiry or only on those one person owns. */
   async countNew(agencyId: string, ownerUserId: string | null): Promise<number> {
     return withTenant(this.db, agencyId, async (tx) => {
-      const [row] = await tx
-        .select({ n: count() })
-        .from(inquiryLeads)
-        .innerJoin(inquiries, eq(inquiries.id, inquiryLeads.inquiryId))
-        .where(
-          and(
-            eq(inquiryLeads.status, "new"),
-            ownerUserId ? eq(inquiries.ownerUserId, ownerUserId) : undefined,
-          ),
-        );
+      const [row] = await counted(tx).where(
+        and(
+          eq(inquiryLeads.status, "new"),
+          ownerUserId ? eq(inquiries.ownerUserId, ownerUserId) : undefined,
+        ),
+      );
       return row!.n;
     });
   }
@@ -86,10 +89,17 @@ export const toSummary = ({ lead, inquiry }: SummaryRow): LeadSummary => ({
   inquiry,
 });
 
+const counted = (tx: TenantTx) =>
+  tx
+    .select({ n: count() })
+    .from(inquiryLeads)
+    .innerJoin(inquiries, eq(inquiries.id, inquiryLeads.inquiryId));
+
 async function countsBy(tx: TenantTx, scope: SQL | undefined): Promise<LeadPage["counts"]> {
   const rows = await tx
     .select({ status: inquiryLeads.status, n: count() })
     .from(inquiryLeads)
+    .innerJoin(inquiries, eq(inquiries.id, inquiryLeads.inquiryId))
     .where(scope)
     .groupBy(inquiryLeads.status);
   const counts = { new: 0, contacted: 0, client: 0, archived: 0 };

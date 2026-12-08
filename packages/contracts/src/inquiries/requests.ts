@@ -34,11 +34,20 @@ export const inquiriesQuerySchema = z.object({
 });
 export type InquiriesQuery = z.infer<typeof inquiriesQuerySchema>;
 
-/** Leads across inquiries, or one inquiry's. */
+/**
+ * Leads across inquiries, or one inquiry's, or the one a client came from.
+ * `workable` keeps only the leads the viewer can follow up.
+ */
 export const leadsQuerySchema = z.object({
   ...listFields,
   status: z.enum(LEAD_STATUSES).optional().catch(undefined),
   inquiry: z.uuid().optional().catch(undefined),
+  client: z.uuid().optional().catch(undefined),
+  workable: z
+    .enum(["true", "false"])
+    .optional()
+    .catch(undefined)
+    .transform((value) => value === "true"),
 });
 export type LeadsQuery = z.infer<typeof leadsQuerySchema>;
 
