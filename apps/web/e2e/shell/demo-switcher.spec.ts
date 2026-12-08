@@ -37,7 +37,7 @@ async function asDemoSite(page: Page) {
   await page.route("**/api/demo/accounts", (route) => route.fulfill({ json: ACCOUNTS }));
   await page.route("**/api/demo/accounts/switch", (route) =>
     route.fulfill({
-      json: { ...ACCOUNTS[1], locale: null, permissions: [] },
+      json: { ...ACCOUNTS[1], locale: null, permissions: [], ownsCompany: true },
     }),
   );
 }
