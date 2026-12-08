@@ -16,6 +16,8 @@ export const shellCountsSchema = z
     notifications: countSchema,
     /** Activity reports waiting on this staff member: today's still open, or sent back. */
     activityReports: countSchema,
+    /** New leads this staff member can work. */
+    inquiries: countSchema,
   })
   .partial();
 export type ShellCounts = z.infer<typeof shellCountsSchema>;

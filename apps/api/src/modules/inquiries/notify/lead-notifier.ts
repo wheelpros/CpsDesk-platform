@@ -1,0 +1,40 @@
+import { Inject, Injectable } from "@nestjs/common";
+import type { AgencyRow } from "@cpsdesk/db";
+import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
+import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
+import { MailService } from "../../../core/mail/mail.service";
+import { leadEmail } from "./lead.email";
+import { LeadRecipientRepository } from "./lead-recipient.repository";
+
+export interface NewLead {
+  id: string;
+  name: string;
+  inquiry: { id: string; title: string; ownerUserId: string };
+}
+
+/** Emails the inquiry's owner about each new lead, until the notifications centre exists. */
+@Injectable()
+export class LeadNotifier {
+  constructor(
+    private readonly recipients: LeadRecipientRepository,
+    private readonly mail: MailService,
+    @Inject(APP_CONFIG) private readonly config: AppConfig,
+  ) {}
+
+  async arrived(agency: AgencyRow, lead: NewLead): Promise<void> {
+    const owner = await this.recipients.ownerOf(agency.id, lead.inquiry.ownerUserId);
+    if (!owner) return;
+    const locale = owner.locale ?? agency.defaultLocale;
+    const path = `/inquiries/${lead.inquiry.id}?lead=${lead.id}`;
+    this.mail.sendInBackground(
+      leadEmail({
+        locale,
+        brand: { name: agencyNameIn(agency, locale), color: agency.brandColor },
+        to: owner.email,
+        title: lead.inquiry.title,
+        name: lead.name,
+        url: webUrlOf(this.config, agency.subdomain, path),
+      }),
+    );
+  }
+}

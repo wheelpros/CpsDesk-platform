@@ -41,6 +41,23 @@ export class LeadsRepository {
       return { items: rows.map(toSummary), total: total!.n, counts: await countsBy(tx, scope) };
     });
   }
+
+  /** New leads, on every inquiry or only on those one person owns. */
+  async countNew(agencyId: string, ownerUserId: string | null): Promise<number> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [row] = await tx
+        .select({ n: count() })
+        .from(inquiryLeads)
+        .innerJoin(inquiries, eq(inquiries.id, inquiryLeads.inquiryId))
+        .where(
+          and(
+            eq(inquiryLeads.status, "new"),
+            ownerUserId ? eq(inquiries.ownerUserId, ownerUserId) : undefined,
+          ),
+        );
+      return row!.n;
+    });
+  }
 }
 
 const matching = (q: string) =>

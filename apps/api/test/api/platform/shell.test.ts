@@ -21,15 +21,16 @@ const counts = (cookie?: string, subdomain = "acme") =>
   });
 
 describe("GET /shell/counts", () => {
-  it.each(["director", "admin", "client"] as const)(
-    "answers the %s with the shared contract",
-    async (role) => {
-      const cookie = await signIn(testApp.app, "acme", DEMO_PASSWORD, demoEmail(role, "acme"));
-      const res = await counts(cookie);
-      expect(res.statusCode).toBe(200);
-      expect(shellCountsSchema.parse(res.json())).toEqual({ messages: 0 });
-    },
-  );
+  it.each([
+    ["director", { messages: 0, inquiries: 0 }],
+    ["admin", { messages: 0 }],
+    ["client", { messages: 0 }],
+  ] as const)("answers the %s with the shared contract", async (role, expected) => {
+    const cookie = await signIn(testApp.app, "acme", DEMO_PASSWORD, demoEmail(role, "acme"));
+    const res = await counts(cookie);
+    expect(res.statusCode).toBe(200);
+    expect(shellCountsSchema.parse(res.json())).toEqual(expected);
+  });
 
   it("leaves Messages out for a client's teammate", async () => {
     const cookie = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");

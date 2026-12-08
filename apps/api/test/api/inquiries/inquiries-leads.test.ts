@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { LeadPage } from "@cpsdesk/contracts";
-import { auditEvents, createDb, eq, withTenant, type Db } from "@cpsdesk/db";
+import { auditEvents, createDb, demoEmail, eq, withTenant, type Db } from "@cpsdesk/db";
 import { inquiryFixtures } from "../support/inquiry-fixtures";
 import { agencyIdOf, signInAs } from "../support/people";
 import { signIn, startTestApp, type TestApp } from "../support/test-app";
@@ -218,5 +218,34 @@ describe("removing and exporting leads", () => {
     expect(res.rawPayload.subarray(0, 2).toString()).toBe("PK");
     const missing = "/api/inquiries/00000000-0000-4000-8000-000000000000/leads/export";
     expect((await use.call(manager, "GET", missing)).statusCode).toBe(404);
+  });
+});
+
+describe("telling the owner", () => {
+  const badge = async (cookie: string) =>
+    (await use.call(cookie, "GET", "/api/shell/counts")).json().inquiries as number | undefined;
+
+  it("emails the inquiry's owner with a link to the new lead, and not the answers", async () => {
+    const { inquiry, lead: seen } = await managersLead();
+    await testApp.mailSettled();
+    const mail = testApp.mail.sent.findLast(
+      (sent) => sent.subject === `New lead: ${inquiry.title}`,
+    );
+    expect(mail?.to).toBe(demoEmail("account_manager", "acme"));
+    expect(mail?.text).toContain(`/inquiries/${inquiry.id}?lead=${seen.id}`);
+    expect(mail?.text).toContain("Sam Lee");
+    expect(mail?.text).not.toContain("Northwind");
+  });
+
+  it("counts new leads the viewer can work on the Inquiries badge", async () => {
+    const before = { director: await badge(director), manager: await badge(manager) };
+    const { lead: mine } = await managersLead();
+    const someone = await use.create(director);
+    await use.submit(someone);
+    expect(await badge(director)).toBe(before.director! + 2);
+    expect(await badge(manager)).toBe(before.manager! + 1);
+    await use.call(manager, "POST", `${lead(mine.id)}/status`, { status: "contacted" });
+    expect(await badge(manager)).toBe(before.manager);
+    expect(await badge(admin)).toBeUndefined();
   });
 });

@@ -8,6 +8,7 @@ import {
 } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
 import { notFound } from "../../../core/http/not-found";
+import { LeadNotifier } from "../notify/lead-notifier";
 import { checkLead } from "./lead-answers";
 import { PublicInquiryRepository, type PublicInquiryRow } from "./public-inquiry.repository";
 
@@ -17,7 +18,10 @@ const closed = () =>
 /** The form behind an inquiry's link, and what a visitor sends through it. */
 @Injectable()
 export class PublicInquiryService {
-  constructor(private readonly inquiries: PublicInquiryRepository) {}
+  constructor(
+    private readonly inquiries: PublicInquiryRepository,
+    private readonly notifier: LeadNotifier,
+  ) {}
 
   async view(agency: AgencyRow, slug: string): Promise<PublicInquiry> {
     const inquiry = await this.find(agency, slug);
@@ -40,7 +44,9 @@ export class PublicInquiryService {
     if (!inquiry.takingAnswers) throw closed();
     const receipt = { thankYou: inquiry.thankYou };
     if (input.website || now - input.startedAt < INQUIRY_MIN_FILL_MS) return receipt;
-    await this.inquiries.addLead(agency.id, inquiry.id, checkLead(inquiry, input));
+    const lead = checkLead(inquiry, input);
+    const id = await this.inquiries.addLead(agency.id, inquiry.id, lead);
+    await this.notifier.arrived(agency, { id, name: lead.name, inquiry });
     return receipt;
   }
 
