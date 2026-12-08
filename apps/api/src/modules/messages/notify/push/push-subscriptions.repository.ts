@@ -4,8 +4,6 @@ import { and, eq, inArray, pushSubscriptions, withTenant, type Db } from "@cpsde
 import { DB } from "../../../../core/database/database.module";
 import type { PushTarget } from "../../../../core/push/push-sender";
 
-export type PushSubscriptionRow = typeof pushSubscriptions.$inferSelect;
-
 @Injectable()
 export class PushSubscriptionsRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
