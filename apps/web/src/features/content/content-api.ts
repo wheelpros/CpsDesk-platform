@@ -20,21 +20,13 @@ import {
 } from "@cpsdesk/contracts";
 import { z } from "zod";
 import { request, send } from "@/shared/lib/api";
+import { withParams } from "@/shared/lib/with-params";
 
 /** What the Content page asks for; unset filters stay out of the address. */
 export type ContentQuery = Partial<Omit<ContentListQuery, "page" | "sort">> &
   Pick<ContentListQuery, "page" | "sort">;
 
 const nothing = z.null();
-
-function withParams(path: string, params: Record<string, string | number | null | undefined>) {
-  const search = new URLSearchParams();
-  for (const [key, value] of Object.entries(params)) {
-    if (value !== null && value !== undefined && value !== "") search.set(key, String(value));
-  }
-  const query = search.toString();
-  return query ? `${path}?${query}` : path;
-}
 
 const formWith = (file: File) => {
   const body = new FormData();
