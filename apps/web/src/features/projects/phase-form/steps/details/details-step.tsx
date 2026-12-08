@@ -13,7 +13,7 @@ import { FormField } from "@/shared/ui/form-field";
 import { ImagePicker, type ImageChange } from "@/shared/ui/image-picker";
 import { Input } from "@/shared/ui/input";
 import { RichTextEditor } from "@/shared/ui/rich-text-editor";
-import { FormCard } from "../../parts/form-card";
+import { FormCard } from "@/shared/ui/form-steps/form-card";
 import { MediaFields } from "../../parts/media-fields";
 import type { PhaseFormValues } from "../../model/phase-form-schema";
 import { PhaseStepHeading } from "../phase-step-heading";

@@ -8,7 +8,7 @@ interface FormCardProps {
   children: ReactNode;
 }
 
-/** One card of the phase form, with an optional titled header. */
+/** One card of a stepped form, with an optional titled header. */
 export function FormCard({ id, title, aside, children }: FormCardProps) {
   return (
     <Card aria-labelledby={title ? id : undefined}>
