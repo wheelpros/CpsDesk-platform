@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toggleChoice } from "./choice-tiles";
+import { toggleChoice } from "./choices";
 
 const several = { single: false, options: ["a", "b", "c"] };
 
