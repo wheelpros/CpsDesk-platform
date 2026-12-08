@@ -1,0 +1,61 @@
+import { describe, expect, it } from "vitest";
+import { inquiryInput } from "../support/inquiry-fixtures";
+import { hostOf as host } from "../support/test-app";
+import { twoAgencies } from "../support/two-agencies";
+
+const agencies = twoAgencies();
+const { call } = agencies;
+
+async function inquiryOf(subdomain: string, input = {}) {
+  const owners = (await call("GET", "/api/inquiries/owners", host(subdomain))).json().items;
+  const res = await call("POST", "/api/inquiries", host(subdomain), {
+    ...inquiryInput(input),
+    ownerUserId: owners[0].id,
+  });
+  return res.json();
+}
+
+describe("inquiries across agencies", () => {
+  it("can't see, change, close, copy or delete another agency's inquiry", async () => {
+    const theirs = await inquiryOf("beta");
+    const url = `/api/inquiries/${theirs.id}`;
+    const attempts = await Promise.all([
+      call("GET", url, host("acme")),
+      call("PUT", url, host("acme"), {
+        ...inquiryInput(),
+        ownerUserId: theirs.owner.id,
+        version: 1,
+      }),
+      call("POST", `${url}/status`, host("acme"), { status: "closed" }),
+      call("POST", `${url}/duplicate`, host("acme")),
+      call("DELETE", url, host("acme")),
+    ]);
+    expect(attempts.map((res) => res.statusCode)).toEqual(attempts.map(() => 404));
+    const listed = (await call("GET", "/api/inquiries", host("acme"))).json();
+    expect(listed.items.map((item: { id: string }) => item.id)).not.toContain(theirs.id);
+    expect((await call("GET", url, host("beta"))).json().status).toBe("open");
+  });
+
+  it("can't give an inquiry to another agency's staff or take its questions", async () => {
+    const theirs = await inquiryOf("beta");
+    const mine = await inquiryOf("acme");
+    const owned = await call("POST", "/api/inquiries", host("acme"), {
+      ...inquiryInput(),
+      ownerUserId: theirs.owner.id,
+    });
+    expect(owned.statusCode).toBe(400);
+    const stolen = await call("PUT", `/api/inquiries/${mine.id}`, host("acme"), {
+      ...inquiryInput({ slug: mine.slug }),
+      ownerUserId: mine.owner.id,
+      version: mine.version,
+      questions: [theirs.questions[0]],
+    });
+    expect(stolen.statusCode).toBe(400);
+  });
+
+  it("lets each agency use the same link", async () => {
+    const theirs = await inquiryOf("beta");
+    const mine = await inquiryOf("acme", { slug: theirs.slug });
+    expect(mine.slug).toBe(theirs.slug);
+  });
+});
