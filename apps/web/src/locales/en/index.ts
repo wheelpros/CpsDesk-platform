@@ -24,6 +24,10 @@ import content from "./content.json" with { type: "json" };
 import contentForm from "./content-form.json" with { type: "json" };
 import contentDetails from "./content-details.json" with { type: "json" };
 import messages from "./messages.json" with { type: "json" };
+import inquiries from "./inquiries.json" with { type: "json" };
+import inquiriesLeads from "./inquiries-leads.json" with { type: "json" };
+import inquiriesBuilder from "./inquiries-builder.json" with { type: "json" };
+import inquiriesAnswer from "./inquiries-answer.json" with { type: "json" };
 
 export default mergeAreas(
   common,
@@ -50,4 +54,8 @@ export default mergeAreas(
   contentForm,
   contentDetails,
   messages,
+  inquiries,
+  inquiriesLeads,
+  inquiriesBuilder,
+  inquiriesAnswer,
 );

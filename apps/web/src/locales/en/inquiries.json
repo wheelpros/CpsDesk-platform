@@ -1,0 +1,127 @@
+{
+  "inquiries": {
+    "subtitle": {
+      "manage": "Public forms that bring in leads, and the leads they brought.",
+      "read": "The leads from your inquiries, ready to follow up."
+    },
+    "new": "New inquiry",
+    "back": "Inquiries",
+    "search": "Search inquiries",
+    "searchLeads": "Search by name, email or phone",
+    "pager": "Inquiry pages",
+    "leadsPager": "Lead pages",
+    "actionsFor": "Actions for {{name}}",
+    "leadCount_one": "{{count}} lead",
+    "leadCount_other": "{{count}} leads",
+    "newCount_one": "{{count}} new",
+    "newCount_other": "{{count}} new",
+    "duplicated": "Copied as {{name}}. It isn't taking answers yet.",
+    "reopened": "The inquiry is taking answers again.",
+    "closed": "The inquiry has stopped taking answers.",
+    "reopenedPastDate": "Its closing day has passed, so it still won't take answers until you change the day.",
+    "tabs": {
+      "label": "Inquiries and leads",
+      "inquiries": "Inquiries",
+      "leads": "All leads",
+      "newCount_one": "{{count}} new lead",
+      "newCount_other": "{{count}} new leads"
+    },
+    "stats": {
+      "taking": "Taking answers",
+      "newLeads": "New leads",
+      "thisMonth": "Leads this month",
+      "lastMonth_one": "{{count}} last month",
+      "lastMonth_other": "{{count}} last month"
+    },
+    "state": {
+      "open": "Open",
+      "ended": "Ended",
+      "closed": "Closed"
+    },
+    "leadStatus": {
+      "all": "All",
+      "new": "New",
+      "contacted": "Contacted",
+      "client": "Client",
+      "archived": "Archived"
+    },
+    "columns": {
+      "inquiry": "Inquiry",
+      "owner": "Owner",
+      "leads": "Leads",
+      "status": "Status",
+      "created": "Created",
+      "actions": "Actions",
+      "lead": "Lead",
+      "from": "From",
+      "submitted": "Submitted"
+    },
+    "filters": {
+      "status": "Status",
+      "anyStatus": "Any status",
+      "open": "Open",
+      "closed": "Closed",
+      "owner": "Owner",
+      "anyOwner": "Anyone",
+      "searchPeople": "Search people",
+      "noPeople": "No one matches",
+      "inquiry": "Inquiry",
+      "anyInquiry": "Every inquiry",
+      "searchInquiries": "Search inquiries",
+      "noInquiries": "No inquiry matches",
+      "leadStatus": "Lead status",
+      "clear": "Clear filters"
+    },
+    "empty": {
+      "title": "No inquiries yet",
+      "body": "Make one, share its link, and the answers arrive here as leads.",
+      "noMatch": "No inquiry matches these filters.",
+      "noLeads": "No leads yet. They appear here as people answer.",
+      "noLeadsMatch": "No lead matches these filters."
+    },
+    "action": {
+      "view": "View",
+      "edit": "Edit",
+      "copyLink": "Copy link",
+      "openForm": "Open form",
+      "duplicate": "Duplicate",
+      "close": "Stop taking answers",
+      "reopen": "Take answers again"
+    },
+    "link": {
+      "copied": "Link copied.",
+      "copyFailed": "The link couldn't be copied. Copy it from the inquiry page instead.",
+      "open": "Anyone with this link can answer.",
+      "ended": "The closing day has passed: the link shows that answers are closed.",
+      "closed": "Answers are stopped: the link shows that the form is closed."
+    },
+    "delete": {
+      "title": "Delete this inquiry?",
+      "body_one": "{{name}} and its {{count}} lead go for good, and the link stops working.",
+      "body_other": "{{name}} and its {{count}} leads go for good, and the link stops working.",
+      "action": "Delete inquiry",
+      "done": "{{name}} was deleted.",
+      "failed": "The inquiry couldn't be deleted. Try again."
+    },
+    "details": {
+      "title": "Inquiry",
+      "owner": "Owner",
+      "reference": "Reference",
+      "created": "Created",
+      "closes": "Closes",
+      "never": "No closing day",
+      "leads": "Leads",
+      "export": "Export to Excel"
+    },
+    "slot": {
+      "title": "New leads",
+      "text_one": "{{count}} new lead is waiting for you.",
+      "text_other": "{{count}} new leads are waiting for you.",
+      "open": "See leads"
+    },
+    "source": {
+      "cameFrom": "Came to you through",
+      "on": "on {{date}}"
+    }
+  }
+}

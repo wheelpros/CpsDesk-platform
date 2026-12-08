@@ -1,0 +1,46 @@
+{
+  "inquiries": {
+    "lead": {
+      "title": "Lead",
+      "open": "Open lead",
+      "openNamed": "Open {{name}}",
+      "submitted": "Sent {{date}}",
+      "viaAi": "Through the assistant",
+      "contact": "Contact",
+      "email": "Email",
+      "call": "Call",
+      "copy": "Copy",
+      "copied": "Copied.",
+      "noEmail": "No email given",
+      "noPhone": "No phone given",
+      "status": "Status",
+      "statusSaved": "Status saved.",
+      "archived": "Lead archived.",
+      "isClient": "This lead is already a client.",
+      "becameClient": "Became the client",
+      "openClient": "Open client",
+      "clientHint": "Make them a client to invite them to the portal.",
+      "readOnly": "Only the owner or a manager can work this lead. Owner:",
+      "makeClient": "Make client",
+      "answers": "Answers",
+      "noAnswers": "They answered only the contact questions.",
+      "questionRemoved": "Question since removed",
+      "notes": "Notes",
+      "noNotes": "No notes yet.",
+      "newNote": "New note",
+      "notePlaceholder": "What happened, what's next",
+      "addNote": "Add note",
+      "noteAdded": "Note added.",
+      "delete": "Delete lead",
+      "deleteTitle": "Delete this lead?",
+      "deleteBody": "{{name}}, their answers and notes go for good.",
+      "deleted": "{{name}} was deleted.",
+      "deleteFailed": "The lead couldn't be deleted. Try again."
+    },
+    "makeClient": {
+      "title": "Make client",
+      "description": "Invites {{name}} to the portal as a client. Check the details first.",
+      "noEmail": "This lead left no email: add one to send the invitation."
+    }
+  }
+}
