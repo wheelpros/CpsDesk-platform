@@ -10,9 +10,9 @@ import { isUuid, notFound } from "../../../core/http/not-found";
 import { MailService } from "../../../core/mail/mail.service";
 import { ClientsService } from "../../clients/clients.service";
 import { AvailabilityService } from "../availability/availability.service";
-import { MeetingViewerService } from "../meeting-viewer";
+import { MeetingViewerService } from "../view/meeting-viewer";
 import { bookingLinkEmail } from "../notify/meeting.email";
-import { addDays } from "../time";
+import { addDays } from "../rules/time";
 import {
   BookingRequestsRepository,
   type BookingRequestRecord,

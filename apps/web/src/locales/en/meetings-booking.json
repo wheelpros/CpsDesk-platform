@@ -1,0 +1,77 @@
+{
+  "meetings": {
+    "availabilityForm": {
+      "title": "Your availability",
+      "description": "When clients and guests can book you.",
+      "zone": "Time zone",
+      "searchZones": "Search time zones",
+      "noZones": "No time zone matches.",
+      "slot": "Slot length",
+      "buffer": "Break between meetings",
+      "notice": "Minimum notice",
+      "horizon": "Bookable up to",
+      "hours": "Weekly hours",
+      "addRange": "Add hours on {{day}}",
+      "removeRange": "Remove these {{day}} hours",
+      "closed": "Unavailable",
+      "from": "From",
+      "to": "To",
+      "badRange": "Each range must end after it starts, without overlapping another.",
+      "timeOff": "Days off",
+      "addTimeOff": "Add days off",
+      "removeTimeOff": "Remove these days off",
+      "firstDay": "First day",
+      "lastDay": "Last day",
+      "label": "Note",
+      "noTimeOff": "No days off planned.",
+      "notSaved": "These are your agency's usual hours. Save them to start taking bookings.",
+      "save": "Save hours",
+      "none": "None"
+    },
+    "weekdays": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    },
+    "link": {
+      "title": "Send a booking link",
+      "description": "They pick one of your open times, and it's booked straight in. A client's link goes to its owner.",
+      "window": "Open for",
+      "send": "Send link",
+      "until": "Until {{date}}",
+      "withdraw": "Withdraw link",
+      "withdrawTitle": "Withdraw the link to {{name}}?",
+      "withdrawBody": "It stops working at once.",
+      "status": {
+        "open": "Open",
+        "picked": "Booked",
+        "closed": "Closed",
+        "cancelled": "Withdrawn",
+        "expired": "Expired"
+      }
+    },
+    "book": {
+      "title": "Pick a time",
+      "hello": "Hello {{name}}",
+      "intro": "{{host}} from {{agency}} would like to meet about:",
+      "pick": "Book this time",
+      "picked": "You're booked",
+      "pickedBody": "{{when}}. A calendar invite is on its way to your inbox.",
+      "closed": "This link is closed",
+      "closedBody": "Ask {{agency}} to send you a new one.",
+      "invalid": "This link doesn't work",
+      "invalidBody": "It may be incomplete, or it was withdrawn.",
+      "chosen": "Chosen: {{when}}"
+    },
+    "staffSlot": {
+      "title": "Meeting requests waiting",
+      "text_one": "{{count}} meeting waits on your answer.",
+      "text_other": "{{count}} meetings wait on your answer.",
+      "open": "Open appointments"
+    }
+  }
+}

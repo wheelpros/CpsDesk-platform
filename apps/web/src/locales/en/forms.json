@@ -1,0 +1,121 @@
+{
+  "forms": {
+    "title": "Forms",
+    "new": "New form",
+    "subtitle": {
+      "reviewer": "All forms and reviews.",
+      "author": "Forms you made for your clients.",
+      "client": "Forms {{agency}} asked you to fill in."
+    },
+    "search": "Search forms",
+    "pager": "Pages of forms",
+    "listSeparator": ", ",
+    "more_one": "+ {{count}} more",
+    "more_other": "+ {{count}} more",
+    "questionCount_one": "{{count}} question",
+    "questionCount_other": "{{count}} questions",
+    "filters": {
+      "client": "Client",
+      "allClients": "All clients",
+      "status": "Status",
+      "allStatuses": "All statuses"
+    },
+    "status": {
+      "review": "In review",
+      "with_client": "With client",
+      "returned": "Returned",
+      "completed": "Answered",
+      "withdrawn": "Withdrawn"
+    },
+    "heading": {
+      "to_review": "To review",
+      "review": "In review",
+      "with_client": "With clients",
+      "returned": "Returned",
+      "completed": "Answered",
+      "withdrawn": "Withdrawn",
+      "waiting": "Waiting for you",
+      "answered": "Answered"
+    },
+    "since": {
+      "today": "today",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days"
+    },
+    "summary": {
+      "title": "Forms by status",
+      "forms_one": "form",
+      "forms_other": "forms",
+      "longest": "Longest in review",
+      "clear": "All clear",
+      "nothing": "Nothing is in review.",
+      "review": "Review",
+      "view": "View"
+    },
+    "empty": {
+      "none": "No forms yet",
+      "noMatch": "No forms match",
+      "noMatchHint": "Change the search or the filters.",
+      "clear": "Clear filters",
+      "staffHint": "Make a form to ask a client for what you need.",
+      "clientHint": "Forms your team sends appear here."
+    },
+    "client": {
+      "sent": "Sent {{date}}"
+    },
+    "type": {
+      "text": "Text",
+      "paragraph": "Paragraph",
+      "file": "File upload",
+      "checklist": "Checklist"
+    },
+    "typeHint": {
+      "text": "One short line",
+      "paragraph": "A few sentences",
+      "file": "The client uploads a file",
+      "checklist": "Choose from options"
+    },
+    "question": {
+      "options_one": "{{count}} option",
+      "options_other": "{{count}} options",
+      "one": "one answer",
+      "several": "several answers",
+      "required": "Required",
+      "optional": "Optional",
+      "optionalNote": "· optional"
+    },
+    "toast": {
+      "sent": "Sent to the client",
+      "sentForReview": "Sent for review",
+      "approved": "Approved and sent to the client",
+      "returned": "Returned to the author",
+      "withdrawn": "Form withdrawn",
+      "questionDeleted": "Question deleted",
+      "moved": "Moved to {{section}}",
+      "sectionDeleted": "Section deleted",
+      "sectionDeletedKept": "Section deleted, questions kept"
+    },
+    "errors": {
+      "gone": "This form is no longer here.",
+      "changed": "Someone changed this form first. Check it again.",
+      "editClash": "Someone changed or decided this form while you were editing. Open it again to continue.",
+      "notAllowed": "You can no longer send this form to that client."
+    },
+    "leave": {
+      "title": "Leave without sending?",
+      "body": "This form is not sent. Your work stays in this browser until you come back.",
+      "filesTitle": "Leave without sending your files?",
+      "filesBody": "Your written answers are saved. Files are only sent with the form, so you will choose them again.",
+      "leave": "Leave",
+      "stay": "Keep working"
+    },
+    "profile": {
+      "assigned": "Surveys assigned",
+      "assignedHint": "Every form made for this client.",
+      "assignedNone": "No form was made for this client yet.",
+      "responses": "Responses",
+      "responsesHint": "Forms this client has answered.",
+      "responsesNone": "This client has not answered a form yet."
+    }
+  }
+}

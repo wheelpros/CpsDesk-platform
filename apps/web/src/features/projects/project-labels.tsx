@@ -1,7 +1,7 @@
 import type { PhaseVisibility, ProjectBucket, ProjectStatus } from "@cpsdesk/contracts";
 import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { Badge } from "@/shared/ui/badge";
 
 const BUCKET_VARIANT = { active: "warn", completed: "success", upcoming: "neutral" } as const;

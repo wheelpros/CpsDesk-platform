@@ -1,6 +1,6 @@
 import type { Meeting } from "@cpsdesk/contracts";
 import type { MeetingFormValues } from "./meeting-form-schema";
-import { browserZone } from "@/shared/lib/time-zones";
+import { browserZone } from "@/shared/lib/time/time-zones";
 import { instantOf } from "../meeting-time";
 import { staffMeetingsApi } from "../meetings-api";
 

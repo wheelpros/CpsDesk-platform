@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { TestInfo } from "@playwright/test";
-import ar from "../src/locales/ar.json" with { type: "json" };
-import en from "../src/locales/en.json" with { type: "json" };
+import ar from "../src/locales/ar/index";
+import en from "../src/locales/en/index";
 import { expect, test, type Page } from "./support/fixtures";
 import { agencyUrl, DEMO_PASSWORD, latestEmailTo } from "./support/environment";
 

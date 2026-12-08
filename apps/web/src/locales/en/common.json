@@ -1,0 +1,91 @@
+{
+  "nav": {
+    "main": "Main",
+    "dashboard": "Dashboard",
+    "forms": "Forms",
+    "content": "Content",
+    "projectManagement": "Project Management",
+    "inquiries": "Inquiries",
+    "clientsManagement": "Clients Management",
+    "files": "Files",
+    "myFiles": "Files",
+    "appointments": "Appointments",
+    "messages": "Messages",
+    "notifications": "Notifications",
+    "tracking": "Tracking",
+    "activityReports": "Activity Reports",
+    "settings": "Settings",
+    "projects": "Projects",
+    "help": "Help Center",
+    "profile": "Profile"
+  },
+  "shell": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "client": "Client"
+  },
+  "errors": {
+    "unknownAgency": "There is no agency at this address. Check the link you were given.",
+    "loadFailed": "This couldn't be loaded. Check your connection and reload the page.",
+    "saveFailed": "This couldn't be saved. Try again.",
+    "network": "Couldn’t reach the server. Check your connection and try again.",
+    "noAccess": "You don’t have access to this page. Ask your Director if you need it."
+  },
+  "loading": "Loading…",
+  "roles": {
+    "director": "Director",
+    "super_admin": "Super Admin",
+    "account_manager": "Account Manager",
+    "admin": "Admin"
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "body": "This page is being rebuilt. It will appear here once it is ready."
+  },
+  "preferences": {
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "language": "Language"
+  },
+  "shared": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save",
+    "typeToConfirm": "Type {{word}} to confirm",
+    "pager": {
+      "showing": "Showing {{from}}–{{to}} of {{total}}",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{page}}"
+    },
+    "view": {
+      "label": "View",
+      "grid": "Grid",
+      "list": "List"
+    },
+    "dictation": {
+      "start": "Dictate",
+      "stop": "Stop dictating (Esc)",
+      "listening": "Listening",
+      "errors": {
+        "blocked": "Microphone access is blocked. Allow it from the lock icon in the address bar.",
+        "no-microphone": "No microphone was found on this device.",
+        "network": "Voice typing needs an internet connection.",
+        "no-speech": "Didn't catch anything. Try again a little closer to the mic.",
+        "failed": "Voice typing stopped. Try again."
+      }
+    }
+  },
+  "demo": {
+    "viewingAs": "Demo · viewing as",
+    "switchLabel": "Switch demo account",
+    "search": "Search people…",
+    "empty": "No one found.",
+    "loadFailed": "Couldn't load the accounts. Try again.",
+    "switched": "You're now viewing as {{name}} ({{role}})."
+  }
+}

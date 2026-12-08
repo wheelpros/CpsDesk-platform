@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ar, enGB } from "react-day-picker/locale";
 import { cn } from "@/shared/lib/cn";
-import { formatDate } from "@/shared/lib/dates";
+import { formatDate } from "@/shared/lib/time/dates";
 import { Button } from "./button";
 import { Calendar } from "./calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";

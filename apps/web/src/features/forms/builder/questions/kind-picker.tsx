@@ -1,6 +1,6 @@
 import { FORM_QUESTION_TYPES } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
-import { QUESTION_ICON } from "../../question-types";
+import { QUESTION_ICON } from "../../common/question-types";
 import { useBuilderContext } from "../builder-context";
 
 /** The four kinds of answer, for a question that goes in at `index`. */

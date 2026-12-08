@@ -1,7 +1,7 @@
 import type { Meeting, MeetingAction } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { useAgencyName } from "@/shared/agency/agency-context";
-import { dateLocaleOf } from "@/shared/lib/dates";
+import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { Button } from "@/shared/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { whenOf } from "../meeting-time";

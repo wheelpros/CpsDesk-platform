@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { fullDate } from "../date-names";
 import type { CalendarEntry } from "../calendar-entry";
 import { cn } from "@/shared/lib/cn";
-import { dateLocaleOf } from "@/shared/lib/dates";
+import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { TimeGridEntry } from "./time-grid-entry";
 import {
   isClosed,

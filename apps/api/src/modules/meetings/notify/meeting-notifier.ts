@@ -4,7 +4,7 @@ import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
 import { MailService } from "../../../core/mail/mail.service";
-import { ClientHostsService } from "../client-hosts.service";
+import { ClientHostsService } from "../client/client-hosts.service";
 import { meetingInvite } from "./meeting-invite";
 import { meetingEmail, type MeetingEvent } from "./meeting.email";
 import { MeetingRecipientsRepository, type MeetingPeople } from "./meeting-recipients.repository";

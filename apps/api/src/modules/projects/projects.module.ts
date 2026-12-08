@@ -5,9 +5,11 @@ import { ProjectFilesService } from "./files/project-files.service";
 import { PhasesController } from "./phases/phases.controller";
 import { PhasesRepository } from "./phases/phases.repository";
 import { PhasesService } from "./phases/phases.service";
+import { PhaseTeamService } from "./phases/phase-team.service";
 import { ClientScheduleController } from "./schedule/client-schedule.controller";
 import { ClientScheduleRepository } from "./schedule/client-schedule.repository";
 import { ClientScheduleService } from "./schedule/client-schedule.service";
+import { ProjectChoicesService } from "./project-choices.service";
 import { ProjectPeopleRepository } from "./project-people.repository";
 import { ProjectViewerService } from "./project-viewer";
 import { ProjectsController } from "./projects.controller";
@@ -29,10 +31,12 @@ import { OwnAssignmentRepository } from "./phases/own-assignment.repository";
   providers: [
     ProjectViewerService,
     ProjectsService,
+    ProjectChoicesService,
     ProjectsRepository,
     ProjectWritesRepository,
     ProjectPeopleRepository,
     PhasesService,
+    PhaseTeamService,
     PhasesRepository,
     PhaseWritesRepository,
     OwnAssignmentRepository,

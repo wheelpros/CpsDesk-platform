@@ -1,7 +1,7 @@
 import type { ContentCard } from "@cpsdesk/contracts";
 import { Globe, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 
 /** Client, type and platform, the date, and how far the team is. */
 export function PostFacts({ post }: { post: ContentCard }) {

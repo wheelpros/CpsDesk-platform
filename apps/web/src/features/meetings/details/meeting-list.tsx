@@ -2,7 +2,7 @@ import type { Meeting, MeetingAction } from "@cpsdesk/contracts";
 import { MoreHorizontal } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { dateLocaleOf } from "@/shared/lib/dates";
+import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { Button } from "@/shared/ui/button";
 import {
   DropdownMenu,

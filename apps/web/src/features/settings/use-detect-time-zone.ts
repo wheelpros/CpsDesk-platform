@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { useCan } from "@/features/auth/use-session";
-import { browserZone } from "@/shared/lib/time-zones";
+import { browserZone } from "@/shared/lib/time/time-zones";
 import { settingsApi, timeZoneQuery } from "./settings-api";
 
 /**

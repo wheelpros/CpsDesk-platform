@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
 import { useTranslation } from "react-i18next";
 import type { Agency } from "@cpsdesk/contracts";
-import { todayIn } from "@/shared/lib/today-in";
+import { todayIn } from "@/shared/lib/time/today-in";
 
 export const AgencyContext = createContext<Agency | null>(null);
 

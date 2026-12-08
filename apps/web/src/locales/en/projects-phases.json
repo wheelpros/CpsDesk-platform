@@ -1,0 +1,149 @@
+{
+  "projects": {
+    "phaseForm": {
+      "newTitle": "New phase",
+      "newSubtitle": "Plan the next step of this project.",
+      "editTitle": "Edit phase",
+      "editSubtitle": "Change the phase, its team or when the client sees it.",
+      "backToPhase": "Back to the phase",
+      "title": "Title",
+      "titleRequired": "Give the phase a title.",
+      "link": "Link",
+      "linkInvalid": "Enter a web address starting with http:// or https://",
+      "description": "Description",
+      "noTeamOptions": "No one else on this project.",
+      "doneCount_one": "{{count}} of {{total}} done",
+      "doneCount_other": "{{count}} of {{total}} done",
+      "workNote": "What they do",
+      "workNoteFor": "What {{name}} does",
+      "priority": "Priority",
+      "dueDate": "Due date",
+      "notes": "Notes",
+      "cover": "Cover image",
+      "clientFiles": "Client files",
+      "scheduling": "Scheduling",
+      "date": "Date",
+      "time": "Time",
+      "saveDraft": "Save as draft",
+      "schedule": "Schedule phase",
+      "publish": "Publish phase",
+      "saved": "{{name}} was saved.",
+      "filesFailed": "The phase was saved, but these files weren't: {{names}}. Try adding them again.",
+      "stale": "Someone else changed this phase. Reload to see their changes.",
+      "people": "People",
+      "addPeople": "Add people",
+      "noPeople": "Nobody is on this phase yet.",
+      "you": "you",
+      "noNote": "No note yet.",
+      "notSavedYet": "They can add their note once the phase is saved.",
+      "workNotePlaceholder": "What you do on this phase",
+      "noteSaved": "Your note was saved.",
+      "notesWho": "Only the Director, the phase's creator and staff who can add or edit phases can change them.",
+      "noNotes": "No notes yet.",
+      "steps": {
+        "label": "Phase steps",
+        "needsFix": "Needs a fix",
+        "details": {
+          "title": "Details",
+          "audience": "The client sees this",
+          "hint": "What the phase is and everything the client will see."
+        },
+        "team": {
+          "title": "Team",
+          "audience": "Team only",
+          "hint": "Who works on it, how far they are and what they need. The client never sees this step."
+        },
+        "publish": {
+          "title": "Publish",
+          "audience": "When it goes out",
+          "hint": "When the client sees the phase."
+        }
+      },
+      "fixSteps": "Fix the marked fields in: {{steps}}.",
+      "next": "Next",
+      "back": "Back",
+      "saveChanges": "Save changes",
+      "statusOf": "Status of {{name}}",
+      "tooManyPeople": "This phase has as many people as it can take.",
+      "images": "Images",
+      "teamFiles": "Team files",
+      "clientImages": "Client images",
+      "teamImages": "Team images"
+    },
+    "editor": {
+      "toolbar": "Formatting",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "bullets": "Bulleted list",
+      "numbers": "Numbered list",
+      "link": "Add a link",
+      "linkAddress": "Link address",
+      "addLink": "Add link",
+      "counter": "{{count}} / {{max}}"
+    },
+    "phasePage": {
+      "position": "Phases of this project",
+      "of": "{{index}} of {{total}}",
+      "previous": "Previous phase",
+      "next": "Next phase",
+      "edit": "Edit phase",
+      "noDescription": "No description yet.",
+      "noFiles": "No files yet.",
+      "noTeam": "No one is assigned yet.",
+      "inactive": "No longer active",
+      "tabs": {
+        "label": "Phase sections",
+        "phase": "Phase",
+        "team": "Team"
+      },
+      "facts": {
+        "visibility": "Status",
+        "progress": "Progress"
+      },
+      "brief": "Brief",
+      "teamMedia": "Team images and files",
+      "noNotes": "No notes for the team."
+    },
+    "phases": {
+      "title": "Phases",
+      "subtitle": "Every phase you can see, by date.",
+      "onDay": "Phases on {{date}}",
+      "showAll": "Show all phases",
+      "none": "No phases yet. Add the first one to start the timeline.",
+      "noneOnDay": "No phases on this day.",
+      "noDate": "No date yet",
+      "new": "New phase",
+      "tiles": "Phase figures",
+      "total": "Total phases",
+      "completed": "Completed",
+      "inProgress": "In progress",
+      "delete": "Delete phase",
+      "deleteTitle": "Delete this phase?",
+      "deleteBody": "{{name}}, its team and its files will be deleted for good.",
+      "deleted": "{{name}} was deleted.",
+      "deleteFailed": "The phase couldn't be deleted. Try again."
+    },
+    "phase": {
+      "active": "Active",
+      "completed": "Completed"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "assignment": {
+      "todo": "To do",
+      "in_progress": "In progress",
+      "done": "Done",
+      "mine": "Your status",
+      "saved": "Your status was saved."
+    },
+    "visibility": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "published": "Published"
+    }
+  }
+}

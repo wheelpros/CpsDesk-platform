@@ -1,0 +1,43 @@
+{
+  "files": {
+    "audience": {
+      "team": "Team",
+      "none": "Only you",
+      "noneHint": "Nobody else on the team sees it.",
+      "everyone": "Everyone with Files access",
+      "everyoneHint": "All staff who can open Files. Never public on the internet.",
+      "people": "Chosen people",
+      "peopleHint": "Only the staff you pick.",
+      "choosePeople": "Choose people",
+      "searchPeople": "Search people",
+      "noPeople": "Nobody found.",
+      "teamNote": "They can preview and download. Only you can rename, share or delete.",
+      "clients": "Clients",
+      "chooseClients": "Choose clients",
+      "searchClients": "Search clients",
+      "noClients": "No clients found.",
+      "clientsNote": "The whole client team sees it and gets one email.",
+      "remove": "Remove {{name}}"
+    },
+    "share": {
+      "title": "Who can see this file",
+      "action": "Share",
+      "actionFor": "Share {{name}}",
+      "with": "Shared with",
+      "stop": "Stop sharing",
+      "stopTeam": "Stop sharing with the team",
+      "stopFor": "Stop sharing with {{name}}"
+    },
+    "badge": {
+      "from": "From {{name}}",
+      "private": "Only you",
+      "everyone": "Everyone in Files",
+      "person": "With {{name}}",
+      "people_one": "With {{count}} person",
+      "people_other": "With {{count}} people",
+      "client": "Shared with {{name}}",
+      "clients_one": "Shared with {{count}} client",
+      "clients_other": "Shared with {{count}} clients"
+    }
+  }
+}

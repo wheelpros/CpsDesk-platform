@@ -1,0 +1,105 @@
+{
+  "projects": {
+    "subtitle": "Track timelines and progress.",
+    "new": "New project",
+    "tiles": {
+      "label": "Project figures",
+      "total": "Total projects",
+      "active": "Active",
+      "completed": "Completed",
+      "upcoming": "Upcoming"
+    },
+    "list": {
+      "title": "Projects"
+    },
+    "search": "Search projects or clients",
+    "filterClient": "Client",
+    "anyClient": "Any client",
+    "searchClients": "Search clients…",
+    "noClients": "No clients found.",
+    "columns": {
+      "project": "Project",
+      "client": "Client",
+      "timeline": "Timeline",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "bucket": {
+      "active": "Active",
+      "completed": "Completed",
+      "upcoming": "Upcoming"
+    },
+    "status": {
+      "planning": "Planning Phase",
+      "active": "In Progress",
+      "review": "In Review",
+      "completed": "Completed"
+    },
+    "timelineTo": "to",
+    "view": "View",
+    "viewNamed": "View {{name}}",
+    "actionsFor": "More actions for {{name}}",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete this project?",
+    "deleteBody": "{{name}}, its phases and every file on them will be deleted for good. The client will no longer see it.",
+    "deleted": "{{name}} was deleted.",
+    "deleteFailed": "The project couldn't be deleted. Try again.",
+    "empty": {
+      "none": "No projects yet",
+      "noneHint": "Projects you create, or are added to, show here.",
+      "noMatch": "No projects match those filters",
+      "noMatchHint": "Try another search or client.",
+      "clear": "Clear filters"
+    },
+    "backToList": "Back to projects",
+    "backToProject": "Back to the project",
+    "notFound": "This project isn't here. It may have been deleted, or it isn't one you can see.",
+    "details": {
+      "title": "Project details",
+      "edit": "Edit details",
+      "lead": "Lead",
+      "noLead": "No lead yet"
+    },
+    "calendar": {
+      "title": "Calendar",
+      "subtitle": "Phases by date. Choose a day to see only its phases.",
+      "previous": "Previous month",
+      "next": "Next month",
+      "today": "Today",
+      "start": "Project start",
+      "end": "Project end",
+      "noPhases": "No phases",
+      "phasesOn_one": "{{count}} phase",
+      "phasesOn_other": "{{count}} phases",
+      "more_one": "+{{count}} more",
+      "more_other": "+{{count}} more"
+    },
+    "lightbox": {
+      "open": "Open {{name}} larger"
+    },
+    "clientView": {
+      "files": "Files for you",
+      "subtitle": "Your projects and their progress.",
+      "search": "Search your projects",
+      "tiles": "Project timeline",
+      "progress": "Progress",
+      "percent": "{{value}}%",
+      "calendarHint": "Updates by date. Choose a day to see only its updates.",
+      "updates": "Updates",
+      "updatesHint": "What the team has shared with you so far.",
+      "noUpdates": "No updates yet. They'll show here as the work goes on.",
+      "openUpdate": "Update details"
+    },
+    "schedule": {
+      "appointments": "Appointments",
+      "appointmentsHint": "This client's phases by date. Dashed ones aren't visible to the client yet.",
+      "daily": "Daily Schedule",
+      "wholeMonth": "The whole month",
+      "nothing": "Nothing scheduled for this day.",
+      "allDay": "All day"
+    },
+    "filterStatus": "Status",
+    "allStatuses": "All statuses"
+  }
+}

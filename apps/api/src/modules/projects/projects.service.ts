@@ -1,9 +1,4 @@
-import {
-  BadRequestException,
-  ConflictException,
-  ForbiddenException,
-  Injectable,
-} from "@nestjs/common";
+import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
 import type {
   ClientProjectPage,
   CreateProject,
@@ -20,12 +15,13 @@ import { isUuid, notFound } from "../../core/http/not-found";
 import { pageFrom } from "../../core/http/paging";
 import { PermissionService } from "../../core/permissions/permission.service";
 import { StorageService } from "../../core/storage/storage.service";
+import { ProjectChoicesService, projectValuesOf, uniqueIds } from "./project-choices.service";
 import { ProjectPeopleRepository } from "./project-people.repository";
 import { canDeleteProject, canEditProject } from "./project-rules";
 import { presentProject, toMember } from "./project-view";
-import { ProjectViewerService, type ProjectViewer, type StaffViewer } from "./project-viewer";
+import { ProjectViewerService, type ProjectViewer } from "./project-viewer";
 import { ProjectsRepository, type ProjectRecord, type ProjectRow } from "./projects.repository";
-import { ProjectWritesRepository, type ProjectValues } from "./project-writes.repository";
+import { ProjectWritesRepository } from "./project-writes.repository";
 
 export const STALE_PROJECT = "Someone else changed this project. Reload to see their changes.";
 
@@ -37,6 +33,7 @@ export class ProjectsService {
     private readonly projects: ProjectsRepository,
     private readonly writes: ProjectWritesRepository,
     private readonly people: ProjectPeopleRepository,
+    private readonly choices: ProjectChoicesService,
     private readonly permissions: PermissionService,
     private readonly storage: StorageService,
   ) {}
@@ -76,7 +73,10 @@ export class ProjectsService {
     const staff = await this.people.activeStaff(agencyId);
     return {
       clients: await this.people.clientsFor(agencyId, viewer),
-      managers: (await this.managersAmong(agencyId, staff)).map(({ id, name }) => ({ id, name })),
+      managers: (await this.choices.managersAmong(agencyId, staff)).map(({ id, name }) => ({
+        id,
+        name,
+      })),
       members: staff.map(toMember),
     };
   }
@@ -91,11 +91,11 @@ export class ProjectsService {
     if (!viewer.holds.has("projects.create")) {
       throw new ForbiddenException("You don't have permission to do that");
     }
-    const memberIds = unique(input.memberIds);
-    await this.checkChoices(agencyId, viewer, input, memberIds, null);
+    const memberIds = uniqueIds(input.memberIds);
+    await this.choices.check(agencyId, viewer, input, memberIds, null);
     const id = await this.writes.create(
       agencyId,
-      valuesOf(input),
+      projectValuesOf(input),
       memberIds,
       input.idempotencyKey,
       actor,
@@ -125,13 +125,13 @@ export class ProjectsService {
     if (!canEditProject(viewer, record.project)) {
       throw new ForbiddenException("You can't edit this project");
     }
-    const memberIds = unique(input.memberIds);
-    await this.checkChoices(agencyId, viewer, input, memberIds, record);
+    const memberIds = uniqueIds(input.memberIds);
+    await this.choices.check(agencyId, viewer, input, memberIds, record);
     const outcome = await this.writes.update(
       agencyId,
       id,
       input.version,
-      valuesOf(input),
+      projectValuesOf(input),
       memberIds,
       actor,
     );
@@ -172,53 +172,4 @@ export class ProjectsService {
     const allowed = await this.permissions.can(agencyId, manager, "projects.be_manager");
     return allowed ? manager.id : null;
   }
-
-  private async managersAmong(agencyId: string, staff: UserRow[]): Promise<UserRow[]> {
-    return this.permissions.holders(agencyId, staff, "projects.be_manager");
-  }
-
-  /**
-   * The client must be one the viewer reaches, a new manager must hold
-   * projects.be_manager, and new members must be active staff. What the
-   * project already had may stay, so a save never fails over someone
-   * else's role change.
-   */
-  private async checkChoices(
-    agencyId: string,
-    viewer: StaffViewer,
-    input: CreateProject | UpdateProject,
-    memberIds: string[],
-    before: ProjectRecord | null,
-  ) {
-    const keepsClient = before?.project.clientAccountId === input.clientId;
-    if (!keepsClient && !(await this.people.clientsFor(agencyId, viewer, input.clientId)).length) {
-      throw notFound();
-    }
-    const keepsManager = before?.project.managerUserId === input.managerId;
-    if (input.managerId && !keepsManager) {
-      const [candidate] = await this.people.activeStaff(agencyId, [input.managerId]);
-      const managers = candidate ? await this.managersAmong(agencyId, [candidate]) : [];
-      if (!managers.length) throw new BadRequestException("managerId: can't manage projects");
-    }
-    const already = new Set(before?.members.map((member) => member.id));
-    const newcomers = memberIds.filter((id) => !already.has(id));
-    if ((await this.people.activeStaff(agencyId, newcomers)).length !== newcomers.length) {
-      throw new BadRequestException("memberIds: only active staff can be members");
-    }
-  }
-}
-
-const unique = (ids: readonly string[]) => [...new Set(ids)];
-
-function valuesOf(input: CreateProject | UpdateProject): ProjectValues {
-  return {
-    clientAccountId: input.clientId,
-    title: input.title,
-    description: input.description,
-    startDate: input.startDate,
-    endDate: input.endDate,
-    status: input.status,
-    progress: input.progress,
-    managerUserId: input.managerId,
-  };
 }

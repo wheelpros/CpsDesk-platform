@@ -1,9 +1,4 @@
-import {
-  BadRequestException,
-  ConflictException,
-  ForbiddenException,
-  Injectable,
-} from "@nestjs/common";
+import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
 import type {
   ClientPhasePage,
   CreatePhase,
@@ -21,18 +16,17 @@ import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
 import { StorageService } from "../../../core/storage/storage.service";
-import { fileUrlOf } from "../file-url";
-import { ProjectPeopleRepository } from "../project-people.repository";
 import { canAddPhase, canEditNotes, canEditPhase } from "../project-rules";
 import { ProjectViewerService, type ProjectViewer } from "../project-viewer";
 import { ProjectsService } from "../projects.service";
 import type { ProjectRecord } from "../projects.repository";
-import { presentPhase, shortTime } from "./phase-view";
+import { clientPhaseRow, staffPhaseRow } from "./phase-list-view";
+import { PhaseTeamService } from "./phase-team.service";
+import { presentPhase } from "./phase-view";
 import { PhasesRepository, type PhaseRecord } from "./phases.repository";
 import { phaseValuesOf } from "./phase-checks";
 import { PhaseWritesRepository } from "./phase-writes.repository";
 import { OwnAssignmentRepository } from "./own-assignment.repository";
-import type { TeammateValues } from "./phase-teammates.repository";
 
 export const STALE_PHASE = "Someone else changed this phase. Reload to see their changes.";
 
@@ -45,7 +39,7 @@ export class PhasesService {
     private readonly phases: PhasesRepository,
     private readonly writes: PhaseWritesRepository,
     private readonly ownAssignments: OwnAssignmentRepository,
-    private readonly people: ProjectPeopleRepository,
+    private readonly team: PhaseTeamService,
     private readonly storage: StorageService,
   ) {}
 
@@ -58,28 +52,11 @@ export class PhasesService {
     const viewer = await this.viewers.of(agencyId, user);
     await this.projects.visible(agencyId, viewer, projectId);
     const { rows, total, calendar } = await this.phases.page(agencyId, viewer, projectId, query);
-    const coverUrl = (cover: { id: string | null; sha256: string | null } | null) =>
-      cover?.id && cover.sha256 ? fileUrlOf({ id: cover.id, sha256: cover.sha256 }) : null;
     if (viewer.kind === "client") {
-      const items = rows.map(({ phase, cover }) => ({
-        id: phase.id,
-        title: phase.title,
-        date: phase.date,
-        isComplete: phase.isComplete,
-        coverUrl: coverUrl(cover),
-      }));
+      const items = rows.map(clientPhaseRow);
       return { ...pageFrom(items, total, query.page), view: "client", calendar };
     }
-    const items = rows.map(({ phase, visibility, cover }) => ({
-      id: phase.id,
-      title: phase.title,
-      date: phase.date,
-      time: shortTime(phase.time),
-      visibility,
-      isComplete: phase.isComplete,
-      coverUrl: coverUrl(cover),
-      canEdit: canEditPhase(viewer, phase),
-    }));
+    const items = rows.map(staffPhaseRow(viewer));
     return { ...pageFrom(items, total, query.page), view: "staff", calendar };
   }
 
@@ -95,14 +72,7 @@ export class PhasesService {
     if (!canAddPhase(viewer, project.isMember) && !viewer.holds.has("tasks.edit_any")) {
       throw new ForbiddenException("You can't add phases to this project");
     }
-    const pool = await this.pool(agencyId, project);
-    return {
-      people: pool.map((person) => ({
-        id: person.id,
-        name: person.name,
-        role: (person.role ?? "admin") as PhaseTeamOptions["people"][number]["role"],
-      })),
-    };
+    return this.team.options(agencyId, project);
   }
 
   async create(
@@ -117,7 +87,7 @@ export class PhasesService {
     if (!canAddPhase(viewer, project.isMember)) {
       throw new ForbiddenException("You can't add phases to this project");
     }
-    const teammates = await this.checkTeam(agencyId, project, input.teammates, []);
+    const teammates = await this.team.check(agencyId, project, input.teammates, []);
     const id = await this.writes.create(
       agencyId,
       projectId,
@@ -145,7 +115,7 @@ export class PhasesService {
       throw new ForbiddenException("You can't change this phase's notes");
     }
     const already = record.teammates.map((teammate) => teammate.id);
-    const teammates = await this.checkTeam(agencyId, project, input.teammates, already);
+    const teammates = await this.team.check(agencyId, project, input.teammates, already);
     const outcome = await this.writes.update(
       agencyId,
       phaseId,
@@ -213,31 +183,5 @@ export class PhasesService {
     const record = await this.phases.find(agencyId, viewer, projectId, phaseId);
     if (!record) throw notFound();
     return { project, record };
-  }
-
-  private async pool(agencyId: string, project: ProjectRecord) {
-    const manager = await this.projects.actingManagerId(agencyId, project.project);
-    return this.people.phasePool(agencyId, project.project, manager);
-  }
-
-  /**
-   * Teammates come from the project's people: anyone else would be
-   * told about a phase they can't open, and it could never complete. Who is
-   * already on the phase may stay.
-   */
-  private async checkTeam(
-    agencyId: string,
-    project: ProjectRecord,
-    wanted: readonly TeammateValues[],
-    already: readonly string[],
-  ): Promise<TeammateValues[]> {
-    const unique = [...new Map(wanted.map((t) => [t.userId, t])).values()];
-    const newcomers = unique.filter((t) => !already.includes(t.userId));
-    if (!newcomers.length) return unique;
-    const pool = new Set((await this.pool(agencyId, project)).map((person) => person.id));
-    if (newcomers.some((t) => !pool.has(t.userId))) {
-      throw new BadRequestException("teammates: only the project's people can work on its phases");
-    }
-    return unique;
   }
 }

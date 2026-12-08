@@ -1,6 +1,6 @@
 import type { MyForm } from "@cpsdesk/contracts";
 import { useState } from "react";
-import { useFocusTarget } from "../use-focus-target";
+import { useFocusTarget } from "../common/use-focus-target";
 import {
   fitAnswers,
   isFilled,

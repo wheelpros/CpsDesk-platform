@@ -3,7 +3,7 @@ import type { ClientPhaseCard, ClientProject } from "@cpsdesk/contracts";
 import { ImageIcon, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";

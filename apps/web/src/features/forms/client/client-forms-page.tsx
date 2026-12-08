@@ -8,13 +8,13 @@ import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useAgencyName } from "@/shared/agency/agency-context";
 import { isolate } from "@/shared/lib/bidi";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { Badge } from "@/shared/ui/badge";
 import { ListPager } from "@/shared/ui/list-pager";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { PageHeader } from "@/shared/ui/page-header";
 import { useCollectionView } from "@/shared/ui/view-switch";
-import { BRAND_TINT } from "../form-tint";
+import { BRAND_TINT } from "../common/form-tint";
 import { myFormsPageQuery } from "../forms-queries";
 import { FormCollection, type ListedForm } from "../list/form-collection";
 import { FormGroups } from "../list/form-groups";
@@ -22,7 +22,7 @@ import { FormsEmpty } from "../list/forms-empty";
 import { FormsSkeleton } from "../list/forms-skeleton";
 import { FormsToolbar } from "../list/forms-toolbar";
 import { useFormFilters } from "../list/use-form-filters";
-import { sinceText } from "../since";
+import { sinceText } from "../common/since";
 
 /** The forms a client was asked to fill in, the waiting ones first. */
 export function ClientFormsPage() {

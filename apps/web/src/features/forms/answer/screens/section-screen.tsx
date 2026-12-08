@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
 import { Button } from "@/shared/ui/button";
 import { PAPER } from "@/features/forms/builder/paper";
-import { minutesFor } from "@/features/forms/question-types";
+import { minutesFor } from "@/features/forms/common/question-types";
 import { SheetDialog } from "@/features/forms/reader/sheet-dialog";
 import { AnswerControl } from "../controls/answer-control";
 import { AnswerNote } from "../controls/answer-note";

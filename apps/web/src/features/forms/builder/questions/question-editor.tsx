@@ -1,6 +1,6 @@
 import { FORM_PROMPT_MAX_LENGTH } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
-import { LineInput } from "../../line-field";
+import { LineInput } from "../../common/line-field";
 import { useBuilderContext } from "../builder-context";
 import { CheckedField } from "../checks/checked-field";
 import { fieldKey } from "../checks/checks";

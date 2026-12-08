@@ -1,4 +1,4 @@
-import en from "../../src/locales/en.json" with { type: "json" };
+import en from "../../src/locales/en/index";
 import { agencyUrl } from "../support/environment";
 import { expect, test } from "../support/fixtures";
 import { expectFits, signIn } from "../support/forms";
@@ -18,7 +18,7 @@ test.describe("who has Messages", () => {
   test("an Admin chats with colleagues, never with clients", async ({ page }) => {
     await signIn(page, "acme", emailOf("admin", english));
     await page.goto(agencyUrl("acme", "/messages"));
-    await page.getByRole("combobox", { name: m.newChatLabel }).click();
+    await page.getByRole("button", { name: m.newChat }).click();
     await expect(page.getByRole("option", { name: new RegExp(english.manager) })).toBeVisible();
     await expectFits(page);
     await page.getByPlaceholder(m.searchPeople).fill(english.client);

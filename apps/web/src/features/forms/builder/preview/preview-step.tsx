@@ -2,9 +2,9 @@ import { Clock, Layers, MessageSquareText, Pencil, Send, Star } from "lucide-rea
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { cn } from "@/shared/lib/cn";
-import { FactTiles } from "../../fact-tiles";
-import { QuestionKind } from "../../question-kind";
-import { minutesFor } from "../../question-types";
+import { FactTiles } from "../../common/fact-tiles";
+import { QuestionKind } from "../../common/question-kind";
+import { minutesFor } from "../../common/question-types";
 import { useBuilderContext } from "../builder-context";
 import { questionsOf, type DraftSection } from "../draft/draft";
 import { PAPER } from "../paper";

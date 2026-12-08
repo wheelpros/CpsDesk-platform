@@ -68,7 +68,7 @@ export function Composer({ chatId, mode, onModeChange, initialLink = null }: Com
     <div className="border-t border-line bg-surface px-3.5 pt-2.5 pb-3">
       {mode && <ComposerStrip mode={mode} onCancel={cancel} />}
       {link && !editing && <AttachedLink card={link} onRemove={() => setLink(null)} />}
-      <form onSubmit={submit} className="flex items-end gap-2">
+      <form onSubmit={submit} className="flex items-center gap-2">
         {!editing && (
           <LinkPicker
             onPick={(picked) => {
@@ -77,7 +77,7 @@ export function Composer({ chatId, mode, onModeChange, initialLink = null }: Com
             }}
           />
         )}
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 mt-2">
           <Textarea
             ref={box}
             rows={1}

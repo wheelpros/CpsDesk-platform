@@ -2,7 +2,7 @@ import { FORM_QUESTION_LIMIT, type FormQuestionType } from "@cpsdesk/contracts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/shared/ui/sonner";
-import { useFocusTarget } from "../use-focus-target";
+import { useFocusTarget } from "../common/use-focus-target";
 import {
   checksOf,
   fieldId,

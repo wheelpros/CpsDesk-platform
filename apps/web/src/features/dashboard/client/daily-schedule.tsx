@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { MeetingBadge } from "@/features/meetings/details/meeting-badge";
 import { clockOf } from "@/features/meetings/meeting-time";
 import { fullDate } from "@/shared/calendar/date-names";
-import { dateLocaleOf } from "@/shared/lib/dates";
+import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { Button } from "@/shared/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 

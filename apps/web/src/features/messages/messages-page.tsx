@@ -2,9 +2,10 @@ import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
+import { PageHeader } from "@/shared/ui/page-header";
 import { SearchBox } from "./search/search-box";
 import { InboxColumn } from "./inbox/inbox-column";
-import { NewChatPicker } from "./inbox/new-chat-picker";
+import { NewChatDialog } from "./inbox/new-chat-dialog";
 import { NotificationSettings } from "./settings/notification-settings";
 import { ChatPanel } from "./thread/chat-panel";
 import { EmptyChat } from "./thread/empty-chat";
@@ -30,34 +31,37 @@ export function MessagesPage() {
   return (
     <div
       className={cn(
-        "-mx-4 -my-5 flex h-[calc(100dvh-3.625rem)] flex-col bg-surface",
-        "tablet:m-0 tablet:h-[calc(100dvh-3rem)] tablet:overflow-hidden tablet:rounded-panel tablet:border tablet:border-line wide:h-[calc(100dvh-4.375rem)]",
+        "-mx-4 -my-5 flex h-[calc(100dvh-3.625rem)] flex-col",
+        "tablet:m-0 tablet:h-[calc(100dvh-3rem)] wide:h-[calc(100dvh-4.375rem)]",
       )}
     >
-      <header
+      <PageHeader
+        title={t("messages.title")}
+        actions={
+          <>
+            <NotificationSettings />
+            <NewChatDialog onOpen={openChat} />
+          </>
+        }
+        actionsClassName="shrink-0 flex-nowrap items-center"
         className={cn(
-          "flex flex-wrap items-center gap-3 border-b border-line px-4 py-3 tablet:flex-nowrap tablet:gap-4",
+          "mb-4 flex-nowrap max-tablet:gap-3 max-tablet:px-4 max-tablet:pt-4",
           openId && "max-tablet:hidden",
         )}
+      />
+      <div
+        className={cn(
+          "flex min-h-0 flex-1 border-t border-line bg-surface",
+          "tablet:overflow-hidden tablet:rounded-panel tablet:border",
+        )}
       >
-        <h1 className="text-xl font-extrabold">{t("messages.title")}</h1>
-        <SearchBox
-          value={search}
-          onChange={setSearch}
-          className="order-3 basis-full tablet:order-none tablet:max-w-120 tablet:basis-auto tablet:flex-1"
-        />
-        <div className="ms-auto flex items-center gap-1.5">
-          <NotificationSettings />
-          <NewChatPicker onOpen={openChat} />
-        </div>
-      </header>
-      <div className="flex min-h-0 flex-1">
         <div
           className={cn(
             "flex w-full flex-col tablet:w-82.5 tablet:shrink-0 tablet:border-e tablet:border-line",
             openId && "max-tablet:hidden",
           )}
         >
+          <SearchBox value={search} onChange={setSearch} className="px-3 pt-3" />
           <InboxColumn
             search={search}
             selectedId={openId}

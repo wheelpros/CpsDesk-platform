@@ -1,0 +1,103 @@
+{
+  "content": {
+    "public": "Public",
+    "someone": "Someone",
+    "pager": "Posts pages",
+    "columns": {
+      "post": "Post",
+      "client": "Client",
+      "type": "Type",
+      "date": "Publish date",
+      "actions": "Actions"
+    },
+    "view": "View",
+    "viewNamed": "View {{name}}",
+    "actionsFor": "More actions for {{name}}",
+    "backToContent": "Back to Content",
+    "search": {
+      "long": "Search posts by title",
+      "short": "Search posts"
+    },
+    "staff": {
+      "subtitle": "Plan, write and schedule posts for your clients.",
+      "awaiting_one": "{{count}} post is waiting for a client's answer.",
+      "awaiting_other": "{{count}} posts are waiting for a client's answer.",
+      "new": "New post"
+    },
+    "client": {
+      "subtitle": "Posts your agency prepared for you, and what's coming up.",
+      "review_one": "{{count}} post needs your review",
+      "review_other": "{{count}} posts need your review",
+      "reviewHint": "Open a post to approve it or say what to change.",
+      "reviewAction": "Review"
+    },
+    "filters": {
+      "type": "Type",
+      "allTypes": "All types",
+      "stage": "Status",
+      "allStages": "All statuses",
+      "client": "Client",
+      "anyClient": "Any client",
+      "searchClients": "Search clients",
+      "noClients": "No clients found.",
+      "sort": "Sort",
+      "clear": "Clear filters"
+    },
+    "sort": {
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "date": "Publish date",
+      "title": "Title A–Z"
+    },
+    "type": {
+      "social": "Social post",
+      "videos": "Video",
+      "articles": "Article",
+      "campaign": "Campaign",
+      "photos": "Photos",
+      "events": "Event",
+      "reports": "Report",
+      "design": "Design",
+      "training": "Training",
+      "newsletter": "Newsletter"
+    },
+    "shape": {
+      "square": "Square",
+      "portrait": "Portrait",
+      "story": "Story",
+      "landscape": "Landscape"
+    },
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "stage": {
+      "draft": "Draft",
+      "awaiting": "Waiting for client",
+      "scheduled": "Scheduled",
+      "live": "Live"
+    },
+    "card": {
+      "noDate": "No date yet",
+      "progress": "{{done}}/{{total}} done",
+      "images_one": "{{count}} image",
+      "images_other": "{{count}} images"
+    },
+    "empty": {
+      "none": "No posts yet",
+      "noMatch": "No posts match",
+      "noMatchHint": "Try another search or clear the filters.",
+      "staffHint": "Create a post to start planning content for a client.",
+      "clientHint": "Posts your agency shares with you will appear here."
+    },
+    "profile": {
+      "title": "Content visible",
+      "hint": "Posts this client can see, and what waits for their answer.",
+      "awaiting_one": "{{count}} waiting for their answer",
+      "awaiting_other": "{{count}} waiting for their answer",
+      "awaitingLabel": "Waiting for the client",
+      "none": "This client can't see any posts yet."
+    }
+  }
+}

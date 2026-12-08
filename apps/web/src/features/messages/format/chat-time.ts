@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { dateLocaleOf } from "@/shared/lib/dates";
+import { dateLocaleOf } from "@/shared/lib/time/dates";
 
 /*
  * Chat times are the reader's own clock, as in any messenger. Arabic keeps

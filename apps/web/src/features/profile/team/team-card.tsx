@@ -3,7 +3,7 @@ import { isolate } from "@/shared/lib/bidi";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { MyTeam } from "@cpsdesk/contracts";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
 import { Badge } from "@/shared/ui/badge";

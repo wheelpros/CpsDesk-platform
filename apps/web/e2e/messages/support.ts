@@ -1,6 +1,6 @@
 import type { Browser } from "@playwright/test";
-import ar from "../../src/locales/ar.json" with { type: "json" };
-import en from "../../src/locales/en.json" with { type: "json" };
+import ar from "../../src/locales/ar/index";
+import en from "../../src/locales/en/index";
 import { browseLikeAgencyVisitors } from "../support/environment";
 import { expect, slideshowIntro, type Page } from "../support/fixtures";
 import { signIn } from "../support/forms";
@@ -45,7 +45,7 @@ export async function secondPerson(browser: Browser, language: Language, role: s
 
 /** Starts or reopens a chat from New chat. */
 export async function openChatWith(page: Page, m: Copy, name: string) {
-  await page.getByRole("combobox", { name: m.newChatLabel }).click();
+  await page.getByRole("button", { name: m.newChat }).click();
   await page.getByPlaceholder(m.searchPeople).fill(name);
   await page.getByRole("option", { name: new RegExp(name) }).click();
   await expect(page.getByRole("textbox", { name: m.typeMessage })).toBeVisible();

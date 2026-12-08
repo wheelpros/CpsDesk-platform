@@ -1,7 +1,7 @@
 import type { FormPage, FormStatus } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
-import { statusHeading } from "../form-status";
+import { statusHeading } from "../common/form-status";
 import { RING_STATUSES, ringArcs, ringTotal, type RingStatus } from "./status-ring";
 
 const RADIUS = 78;

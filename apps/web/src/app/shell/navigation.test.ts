@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { effectivePermissions, type Permission, type Role } from "@cpsdesk/permissions";
-import ar from "@/locales/ar.json";
-import en from "@/locales/en.json";
+import ar from "@/locales/ar";
+import en from "@/locales/en";
 import {
   activeItem,
   canOpen,

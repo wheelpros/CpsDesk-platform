@@ -9,7 +9,7 @@ import { ClientFormsPanels } from "@/features/forms/profile/client-forms-panel";
 import { ClientMeetingsPanel } from "@/features/meetings/staff/client-meetings-panel";
 import { ClientChatPanel } from "@/features/messages/client-chat/client-chat-panel";
 import { ClientSchedulePanel } from "@/features/projects/schedule/client-schedule-panel";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { Badge } from "@/shared/ui/badge";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";

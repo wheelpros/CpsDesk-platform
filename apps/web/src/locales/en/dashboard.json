@@ -1,0 +1,116 @@
+{
+  "dashboard": {
+    "subtitle": {
+      "mine": "Your phases in one place.",
+      "team": "All the agency's tasks.",
+      "client": "Your project updates by day."
+    },
+    "status": {
+      "todo": "To do",
+      "in_progress": "In progress",
+      "done": "Done"
+    },
+    "myPanel": {
+      "title": "My tasks"
+    },
+    "filters": {
+      "label": "Filter by status",
+      "all": "All"
+    },
+    "columns": {
+      "phase": "Phase",
+      "due": "Due",
+      "myStatus": "My status",
+      "people": "People",
+      "status": "Status"
+    },
+    "noDue": "No due date",
+    "overdue": "Overdue",
+    "empty": {
+      "mine": "Nothing on your plate",
+      "filtered": "Nothing here"
+    },
+    "pager": {
+      "mine": "My tasks pages",
+      "team": "Team tasks pages"
+    },
+    "tabs": {
+      "label": "Task lists",
+      "mine": "My tasks",
+      "team": "Team tasks"
+    },
+    "teamPanel": {
+      "title": "Team tasks"
+    },
+    "nobody": "Nobody yet",
+    "personStatus": "{{name}} · {{status}}",
+    "morePeople_one": "+{{count}}",
+    "morePeople_other": "+{{count}}",
+    "progress": "{{done}}/{{total}} done",
+    "person": {
+      "label": "Filter the team's tasks by person",
+      "everyone": "Everyone",
+      "search": "Search people",
+      "empty": "No one by that name."
+    },
+    "attention": {
+      "title": "Needs attention",
+      "text_one": "{{count}} phase has nobody assigned, so it can never complete.",
+      "text_other": "{{count}} phases have nobody assigned, so they can never complete.",
+      "show": "Show phases",
+      "hide": "Hide phases",
+      "assign": "Assign people",
+      "assignLabel": "Assign people to {{title}}"
+    },
+    "calendar": {
+      "views": "Calendar view",
+      "day": "Day",
+      "week": "Week",
+      "month": "Month",
+      "previous": {
+        "day": "Previous day",
+        "week": "Previous week",
+        "month": "Previous month"
+      },
+      "next": {
+        "day": "Next day",
+        "week": "Next week",
+        "month": "Next month"
+      },
+      "today": "Today"
+    },
+    "schedule": {
+      "title": "Daily Schedule",
+      "allDay": "All day",
+      "kind": "Project update",
+      "open": "Open the update",
+      "nothing": "Nothing scheduled on {{date}}."
+    },
+    "kpi": {
+      "label": "Task figures",
+      "open": "Open tasks",
+      "openCaption": "New and in progress",
+      "inProgressCaption": "Being worked on now",
+      "doneThisWeek": "Done this week",
+      "more_one": "{{count}} more than last week",
+      "more_other": "{{count}} more than last week",
+      "fewer_one": "{{count}} fewer than last week",
+      "fewer_other": "{{count}} fewer than last week",
+      "same": "The same as last week",
+      "rise_one": "+{{count}}",
+      "rise_other": "+{{count}}",
+      "overdueCaption": "Past their due date",
+      "trend": "Last 8 weeks: {{values}}"
+    },
+    "legend": {
+      "title": "Tasks by status"
+    },
+    "bar": {
+      "total_one": "{{count}} task",
+      "total_other": "{{count}} tasks",
+      "label": "Tasks by status: {{todo}} new, {{inProgress}} in progress, {{done}} done",
+      "block": "{{status}}: {{count}} ({{percent}}%)",
+      "percent": "{{percent}}%"
+    }
+  }
+}

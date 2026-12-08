@@ -5,7 +5,7 @@ import {
 } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
-import { LineInput, LineTextarea } from "../../line-field";
+import { LineInput, LineTextarea } from "../../common/line-field";
 import type { Answer } from "../answers";
 import { answerId } from "../use-answer-flow";
 import { noteIdOf } from "./answer-note";

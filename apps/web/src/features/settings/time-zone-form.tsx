@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
-import { allZones, browserZone } from "@/shared/lib/time-zones";
+import { allZones, browserZone } from "@/shared/lib/time/time-zones";
 import { Button } from "@/shared/ui/button";
 import { Combobox } from "@/shared/ui/combobox";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";

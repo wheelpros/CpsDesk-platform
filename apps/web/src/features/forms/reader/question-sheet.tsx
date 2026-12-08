@@ -1,6 +1,6 @@
 import type { FormAnswer, FormQuestion, FormSection } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
-import { QuestionKind } from "../question-kind";
+import { QuestionKind } from "../common/question-kind";
 import { AnswerValue, OptionList } from "./answer-value";
 
 interface QuestionSheetProps {

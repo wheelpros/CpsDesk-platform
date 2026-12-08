@@ -7,7 +7,7 @@ import {
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { allZones } from "@/shared/lib/time-zones";
+import { allZones } from "@/shared/lib/time/time-zones";
 import { Button } from "@/shared/ui/button";
 import { Combobox } from "@/shared/ui/combobox";
 import { DialogFooter } from "@/shared/ui/dialog";

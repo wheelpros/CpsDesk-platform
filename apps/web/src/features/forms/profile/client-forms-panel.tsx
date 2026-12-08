@@ -2,13 +2,13 @@ import type { ClientForm, ClientFormsQuery } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useFormatDate } from "@/shared/lib/dates";
+import { useFormatDate } from "@/shared/lib/time/dates";
 import { Badge } from "@/shared/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { Skeleton } from "@/shared/ui/skeleton";
-import { STATUS_PILL } from "../form-status";
+import { STATUS_PILL } from "../common/form-status";
 import { clientFormsQuery } from "../forms-queries";
 import { FormReader } from "../reader/form-reader";
 

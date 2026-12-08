@@ -4,7 +4,7 @@ import {
   minuteOf,
   type MinuteSpan,
 } from "@/shared/calendar/time-grid/time-grid-layout";
-import { browserZone } from "@/shared/lib/time-zones";
+import { browserZone } from "@/shared/lib/time/time-zones";
 import { addDays, clockOf, dayOf, instantOf } from "../meeting-time";
 
 /** Monday first, as WEEKDAYS is; getUTCDay() starts on Sunday. */

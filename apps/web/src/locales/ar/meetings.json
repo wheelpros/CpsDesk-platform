@@ -1,0 +1,129 @@
+{
+  "meetings": {
+    "subtitle": "اجتماعاتك مع العملاء وما ينتظر ردّك.",
+    "new": "موعد جديد",
+    "bookingLink": "إرسال رابط حجز",
+    "availability": "أوقات التوفّر",
+    "request": "طلب اجتماع",
+    "state": {
+      "staff": {
+        "needs_answer": "بانتظار ردّك",
+        "waiting_on_them": "بانتظار العميل",
+        "confirmed": "مؤكَّد",
+        "declined": "معتذَر عنه",
+        "cancelled": "ملغى"
+      },
+      "client": {
+        "needs_answer": "بانتظارك",
+        "waiting_on_them": "بانتظار {{agency}}",
+        "confirmed": "مؤكَّد",
+        "declined": "معتذَر عنه",
+        "cancelled": "ملغى"
+      },
+      "guest": "بانتظار الضيف"
+    },
+    "tabs": {
+      "label": "قوائم الاجتماعات",
+      "needs": "تحتاج إجراءً منك",
+      "waiting": "بانتظار الآخرين",
+      "upcoming": "القادمة",
+      "links": "روابط الحجز",
+      "pending": "قيد الانتظار"
+    },
+    "empty": {
+      "needs": "لا شيء ينتظر ردّك.",
+      "waiting": "لا شيء بانتظار أحد آخر.",
+      "upcoming": "لا اجتماعات قادمة.",
+      "links": "لم ترسل أي روابط حجز بعد.",
+      "pending": "لا طلبات قيد الانتظار.",
+      "day": "لا اجتماعات في هذا اليوم."
+    },
+    "waitingOnYou": "بانتظارك",
+    "waitingOnYouHint": "طلبت {{agency}} اجتماعًا. أكّده أو اعتذر عنه.",
+    "yourMeetings": "اجتماعاتك",
+    "host": "المضيف",
+    "hostNone": "لم يتولَّه أحد بعد",
+    "with": "مع",
+    "guestLabel": "ضيف",
+    "topic": "الموضوع",
+    "notes": "ملاحظات",
+    "when": "الموعد",
+    "duration": "المدة",
+    "date": "التاريخ",
+    "time": "الوقت",
+    "message": "الرسالة",
+    "reason": "السبب",
+    "answeredBy": "ردّ {{name}}",
+    "timesIn": "الأوقات بتوقيتك، {{zone}}.",
+    "minutes_zero": "{{count}} دقيقة",
+    "minutes_one": "دقيقة واحدة",
+    "minutes_two": "دقيقتان",
+    "minutes_few": "{{count}} دقائق",
+    "minutes_many": "{{count}} دقيقة",
+    "minutes_other": "{{count}} دقيقة",
+    "hoursN_zero": "{{count}} ساعة",
+    "hoursN_one": "ساعة واحدة",
+    "hoursN_two": "ساعتان",
+    "hoursN_few": "{{count}} ساعات",
+    "hoursN_many": "{{count}} ساعة",
+    "hoursN_other": "{{count}} ساعة",
+    "daysN_zero": "{{count}} يوم",
+    "daysN_one": "يوم واحد",
+    "daysN_two": "يومان",
+    "daysN_few": "{{count}} أيام",
+    "daysN_many": "{{count}} يومًا",
+    "daysN_other": "{{count}} يوم",
+    "actions": {
+      "confirm": "تأكيد",
+      "decline": "اعتذار",
+      "edit": "تعديل",
+      "withdraw": "سحب الطلب",
+      "cancel": "إلغاء الاجتماع",
+      "details": "التفاصيل",
+      "more": "المزيد عن {{topic}}"
+    },
+    "toast": {
+      "booked": "تم حجز {{topic}}.",
+      "proposed": "أُرسل {{topic}} للتأكيد.",
+      "confirmed": "تم تأكيد {{topic}}.",
+      "declined": "اعتذرت عن {{topic}}.",
+      "cancelled": "أُلغي {{topic}}.",
+      "withdrawn": "سحبت طلب {{topic}}.",
+      "saved": "تم حفظ {{topic}}.",
+      "requested": "أُرسل طلبك لـ {{topic}}.",
+      "availability": "تم حفظ أوقاتك.",
+      "linkSent": "أُرسل الرابط إلى {{email}}.",
+      "linkWithdrawn": "سُحب الرابط المرسل إلى {{name}}."
+    },
+    "errors": {
+      "stale": "غيّر أحدهم هذا الاجتماع للتو. أعد التحميل لرؤيته.",
+      "slotTaken": "هذا الوقت لم يعد متاحًا. اختر وقتًا آخر.",
+      "passed": "اختر وقتًا لم يمضِ بعد.",
+      "noOwner": "ليس لهذا العميل مالك لإرسال الرابط إليه بعد.",
+      "forbidden": "لم يعد بإمكانك فعل ذلك بهذا الاجتماع."
+    },
+    "calendar": {
+      "legend": "الاجتماعات",
+      "legendPending": "بانتظار الرد",
+      "legendUpdates": "تحديثات المشاريع",
+      "legendClosed": "خارج ساعات عملك",
+      "title": "التقويم",
+      "on_zero": "لا عناصر",
+      "on_one": "عنصر واحد",
+      "on_two": "عنصران",
+      "on_few": "{{count}} عناصر",
+      "on_many": "{{count}} عنصرًا",
+      "on_other": "{{count}} عنصر",
+      "none": "لا شيء في هذا اليوم"
+    },
+    "schedule": {
+      "meeting": "اجتماع"
+    },
+    "profile": {
+      "title": "الاجتماعات",
+      "hint": "اجتماعات هذا العميل هذا الشهر.",
+      "none": "لا اجتماعات هذا الشهر."
+    },
+    "pager": "صفحات الاجتماعات"
+  }
+}

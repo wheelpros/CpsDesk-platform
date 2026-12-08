@@ -4,7 +4,7 @@ Multi-agency rebuild of the CpsDesk client portal. See README.md for setup and l
 
 ## Rules that keep agencies apart
 
-- Every agency-owned table: `agency_id uuid NOT NULL` with a foreign key to `agencies`, an index, `UNIQUE (agency_id, id)`, the `tenantPolicy` from `schema/tenancy.ts`, and `FORCE ROW LEVEL SECURITY` in a custom migration. `packages/db/test/rls.test.ts` enforces this.
+- Every agency-owned table: `agency_id uuid NOT NULL` with a foreign key to `agencies`, an index, `UNIQUE (agency_id, id)`, the `tenantPolicy` from `schema/core/tenancy.ts`, and `FORCE ROW LEVEL SECURITY` in a custom migration. `packages/db/test/rls.test.ts` enforces this.
 - Database access lives in `*.repository.ts` files only, and every query runs inside `withTenant(db, agencyId, ...)`. The agency comes from `@CurrentAgency()`, never from a request body or query string.
 - Every new endpoint that reads or writes agency data gets a cross-agency case in `apps/api/test/api/isolation/<module>.test.ts`.
 - Unknown agency, another agency's id and a malformed id all return the same 404.
@@ -16,7 +16,7 @@ Multi-agency rebuild of the CpsDesk client portal. See README.md for setup and l
 - Errors leave the API as `{ error: { code, message } }` (`ApiErrorFilter`); 5xx never includes details.
 - Query helpers (`eq`, `sql`, ...) are imported from `@cpsdesk/db`, not `drizzle-orm`, so there is one copy.
 - Web: semantic colour tokens only (`bg-surface`, `text-ink-muted`, `bg-brand`), defined in `apps/web/src/styles/tokens.css`. Logical properties (`ms-`, `pe-`, `start-`), never `left`/`right`. Never put `dir="ltr"` or `dir="auto"` on a block or table cell: the cell keeps the page direction with `text-start`, and the value goes in an inline isolate, `<bdi>` for names, companies and free text, `<span dir="ltr">` for emails, URLs, phone numbers and IDs. In plain strings (toasts, dialog text) wrap interpolated values with `isolate()` from `shared/lib/bidi`. Inputs: free-text fields take `dir="auto"` (while empty they follow the page, via `styles/base.css`); always-Latin fields (email, password, phone, URL, typed confirm words) take `dir="ltr"` and line up with the reading side in Arabic. Icons and toggles stay on logical sides.
-- Every visible string goes in both `apps/web/src/locales/ar.json` and `en.json`; a test fails if the keys differ. Arabic plurals need `_zero/_one/_two/_few/_many/_other`.
+- Every visible string goes in both `apps/web/src/locales/ar/` and `en/`, in the same area file (`<area>.json`, or `<area>-<part>.json` for a big area; each `index.ts` lists them); a test fails if the files or keys differ. Arabic plurals need `_zero/_one/_two/_few/_many/_other`.
 - Small functions, guard clauses, names over comments. Comments explain why, not what.
 
 ### UI patterns

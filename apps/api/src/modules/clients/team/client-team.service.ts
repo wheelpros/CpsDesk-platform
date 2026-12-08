@@ -6,6 +6,7 @@ import { isUuid, notFound } from "../../../core/http/not-found";
 import { ClientInvitationMailer } from "../invitations/client-invitation.mailer";
 import { TEAMMATE_INVITATION_DAYS } from "../invitations/invitation-tokens.repository";
 import { photoUrlOf } from "../../photos/photo-url";
+import { ClientTeamInvitesRepository } from "./client-team-invites.repository";
 import { ClientTeamRepository, type TeamSnapshot } from "./client-team.repository";
 
 const TEAM_FULL = `A team can have ${CLIENT_TEAMMATE_LIMIT} teammates. Remove someone or revoke an invitation to add another.`;
@@ -15,6 +16,7 @@ const TEAM_FULL = `A team can have ${CLIENT_TEAMMATE_LIMIT} teammates. Remove so
 export class ClientTeamService {
   constructor(
     private readonly teams: ClientTeamRepository,
+    private readonly invites: ClientTeamInvitesRepository,
     private readonly mailer: ClientInvitationMailer,
   ) {}
 
@@ -25,7 +27,7 @@ export class ClientTeamService {
 
   async invite(agency: AgencyRow, owner: UserRow, email: string, actor: Actor): Promise<MyTeam> {
     const accountId = await this.ownedAccount(agency.id, owner);
-    const outcome = await this.teams.invite(agency.id, accountId, email, actor);
+    const outcome = await this.invites.invite(agency.id, accountId, email, actor);
     if (outcome.kind === "full") throw new ConflictException(TEAM_FULL);
     if (outcome.kind === "email_taken") {
       throw new ConflictException("That email already has an account here, so it can't be invited");
@@ -37,7 +39,7 @@ export class ClientTeamService {
   async resend(agency: AgencyRow, owner: UserRow, inviteId: string, actor: Actor): Promise<MyTeam> {
     const accountId = await this.ownedAccount(agency.id, owner);
     if (!isUuid(inviteId)) throw notFound();
-    const outcome = await this.teams.resend(agency.id, accountId, inviteId, actor);
+    const outcome = await this.invites.resend(agency.id, accountId, inviteId, actor);
     if (outcome.kind === "gone") throw notFound();
     if (outcome.kind === "full") throw new ConflictException(TEAM_FULL);
     this.sendLink(agency, owner, outcome.email, outcome.token);

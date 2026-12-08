@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useNow } from "@/shared/calendar/use-now";
-import { dateLocaleOf } from "@/shared/lib/dates";
-import { momentIn } from "@/shared/lib/time-zones";
+import { dateLocaleOf } from "@/shared/lib/time/dates";
+import { momentIn } from "@/shared/lib/time/time-zones";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { Skeleton } from "@/shared/ui/skeleton";

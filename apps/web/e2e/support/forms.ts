@@ -1,6 +1,6 @@
 import type { TestInfo } from "@playwright/test";
-import ar from "../../src/locales/ar.json" with { type: "json" };
-import en from "../../src/locales/en.json" with { type: "json" };
+import ar from "../../src/locales/ar/index";
+import en from "../../src/locales/en/index";
 import { expect, type Page } from "./fixtures";
 import { agencyUrl, DEMO_PASSWORD } from "./environment";
 import { expectNoViolations } from "./accessibility";
