@@ -58,4 +58,13 @@ describe("inquiries across agencies", () => {
     const mine = await inquiryOf("acme", { slug: theirs.slug });
     expect(mine.slug).toBe(theirs.slug);
   });
+
+  it("opens another agency's link only on that agency's address", async () => {
+    const theirs = await inquiryOf("beta", { title: "Beta's form" });
+    const link = `/api/public/inquiries/${theirs.slug}`;
+    expect((await call("GET", link, host("acme"))).statusCode).toBe(404);
+    const lead = { name: "Sam", email: "sam@example.com", answers: {}, startedAt: 0 };
+    expect((await call("POST", `${link}/leads`, host("acme"), lead)).statusCode).toBe(404);
+    expect((await call("GET", link, host("beta"))).json().title).toBe("Beta's form");
+  });
 });
