@@ -25,8 +25,8 @@ export function LeaveDialog({ when, title, body }: LeaveDialogProps) {
       variant="primary"
       title={title}
       description={body}
-      confirmLabel={t("forms.leave.leave")}
-      cancelLabel={t("forms.leave.stay")}
+      confirmLabel={t("shared.leave")}
+      cancelLabel={t("shared.stay")}
       onConfirm={blocker.proceed}
     />
   );

@@ -5,7 +5,7 @@ import { useCan, useSignedInUser } from "@/features/auth/use-session";
 import { Button } from "@/shared/ui/button";
 import { PageHeader } from "@/shared/ui/page-header";
 import { BRAND_TINT, clientTint } from "../common/form-tint";
-import { LeaveDialog } from "../common/leave-dialog";
+import { LeaveDialog } from "@/shared/ui/leave-dialog";
 import { ReviewNote } from "../reader/form-reader";
 import { BuilderContext } from "./builder-context";
 import { DetailsStep } from "./steps/details-step";

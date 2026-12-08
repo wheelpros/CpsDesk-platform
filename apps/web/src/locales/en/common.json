@@ -56,6 +56,8 @@
     "close": "Close",
     "save": "Save",
     "typeToConfirm": "Type {{word}} to confirm",
+    "leave": "Leave",
+    "stay": "Keep working",
     "pager": {
       "showing": "Showing {{from}}–{{to}} of {{total}}",
       "previous": "Previous",
