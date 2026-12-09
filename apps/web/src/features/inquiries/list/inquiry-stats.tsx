@@ -6,12 +6,11 @@ import { inquiryPageQuery } from "../inquiries-queries";
 
 /**
  * Inquiries taking answers, leads waiting for a first call (a shortcut to
- * them), leads this month against last, and leads won this month.
+ * them), leads this month, and leads won this month.
  */
 export function InquiryStats({ onNewLeads }: { onNewLeads: () => void }) {
   const { t } = useTranslation();
   const stats = useQuery(inquiryPageQuery({ page: 1 })).data?.stats;
-  const change = stats ? stats.leadsThisMonth - stats.leadsLastMonth : 0;
   return (
     <StatTiles
       label={t("inquiries.stats.label")}
@@ -28,7 +27,6 @@ export function InquiryStats({ onNewLeads }: { onNewLeads: () => void }) {
           label: t("inquiries.stats.thisMonth"),
           value: stats?.leadsThisMonth ?? "—",
           icon: TrendingUp,
-          trend: stats && { change, label: t("inquiries.stats.onLastMonth") },
         },
         { label: t("inquiries.stats.won"), value: stats?.wonThisMonth ?? "—", icon: Trophy },
       ]}
