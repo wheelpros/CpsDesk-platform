@@ -1,5 +1,8 @@
 import { Module } from "@nestjs/common";
 import { ClientsModule } from "../clients/clients.module";
+import { NotificationsModule } from "../notifications/notifications.module";
+import { ApprovalNotifier } from "./notify/approval-notifier";
+import { ApprovalRecipientsRepository } from "./notify/approval-recipients.repository";
 import { ApprovalController } from "./approval/approval.controller";
 import { ApprovalRepository } from "./approval/approval.repository";
 import { ApprovalService } from "./approval/approval.service";
@@ -18,7 +21,7 @@ import { ClientContentController } from "./profile/client-content.controller";
 import { ClientContentService } from "./profile/client-content.service";
 
 @Module({
-  imports: [ClientsModule],
+  imports: [ClientsModule, NotificationsModule],
   // Files first: its static "files/:fileId" must not be read as a post id.
   controllers: [
     ContentFilesController,
@@ -28,6 +31,8 @@ import { ClientContentService } from "./profile/client-content.service";
   ],
   exports: [PostsService],
   providers: [
+    ApprovalNotifier,
+    ApprovalRecipientsRepository,
     ContentViewerService,
     ContentPeopleRepository,
     PostsService,

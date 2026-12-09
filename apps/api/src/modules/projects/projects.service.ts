@@ -1,3 +1,4 @@
+import { ProjectNotifier } from "./notify/project-notifier";
 import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
 import type {
   ClientProjectPage,
@@ -36,6 +37,7 @@ export class ProjectsService {
     private readonly choices: ProjectChoicesService,
     private readonly permissions: PermissionService,
     private readonly storage: StorageService,
+    private readonly notifier: ProjectNotifier,
   ) {}
 
   async page(
@@ -100,6 +102,7 @@ export class ProjectsService {
       input.idempotencyKey,
       actor,
     );
+    await this.notifier.membersAdded(agencyId, { id, title: input.title }, memberIds, user.id);
     return { id };
   }
 
@@ -142,6 +145,9 @@ export class ProjectsService {
         "The client can't change: this project already has published phases or files for the client.",
       );
     }
+    const before = new Set(record.members.map((member) => member.id));
+    const added = memberIds.filter((memberId) => !before.has(memberId));
+    await this.notifier.membersAdded(agencyId, { id, title: input.title }, added, user.id);
     return this.get(agencyId, user, id);
   }
 
@@ -153,6 +159,7 @@ export class ProjectsService {
     }
     const keys = await this.writes.delete(agencyId, id, actor);
     if (!keys) throw notFound();
+    await this.notifier.projectGone(agencyId, id);
     await this.storage.removeQuietly(keys);
   }
 

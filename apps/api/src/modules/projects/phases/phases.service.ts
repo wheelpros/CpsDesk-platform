@@ -1,3 +1,4 @@
+import { ProjectNotifier } from "../notify/project-notifier";
 import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
 import type {
   ClientPhasePage,
@@ -41,6 +42,7 @@ export class PhasesService {
     private readonly ownAssignments: OwnAssignmentRepository,
     private readonly team: PhaseTeamService,
     private readonly storage: StorageService,
+    private readonly notifier: ProjectNotifier,
   ) {}
 
   async page(
@@ -88,7 +90,7 @@ export class PhasesService {
       throw new ForbiddenException("You can't add phases to this project");
     }
     const teammates = await this.team.check(agencyId, project, input.teammates, []);
-    const id = await this.writes.create(
+    const { id, announced } = await this.writes.create(
       agencyId,
       projectId,
       phaseValuesOf(input),
@@ -96,6 +98,7 @@ export class PhasesService {
       input.idempotencyKey,
       actor,
     );
+    if (announced) await this.notifier.phaseLive(agencyId, id);
     return { id };
   }
 
@@ -126,6 +129,7 @@ export class PhasesService {
     );
     if (outcome === "gone") throw notFound();
     if (outcome === "stale") throw new ConflictException(STALE_PHASE);
+    if (outcome === "announced") await this.notifier.phaseLive(agencyId, phaseId);
     return this.get(agencyId, user, projectId, phaseId);
   }
 
@@ -143,6 +147,7 @@ export class PhasesService {
     }
     const keys = await this.writes.delete(agencyId, phaseId, actor);
     if (!keys) throw notFound();
+    await this.notifier.phaseGone(agencyId, phaseId);
     await this.storage.removeQuietly(keys);
   }
 

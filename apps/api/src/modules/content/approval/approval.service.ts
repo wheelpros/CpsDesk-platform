@@ -6,6 +6,7 @@ import { notFound } from "../../../core/http/not-found";
 import { canAskApproval } from "../content-rules";
 import { ContentViewerService } from "../content-viewer";
 import { factsOf, PostsService } from "../posts/posts.service";
+import { ApprovalNotifier } from "../notify/approval-notifier";
 import { ApprovalRepository, type ApprovalOutcome } from "./approval.repository";
 
 /**
@@ -18,6 +19,7 @@ export class ApprovalService {
     private readonly viewers: ContentViewerService,
     private readonly posts: PostsService,
     private readonly approvals: ApprovalRepository,
+    private readonly notifier: ApprovalNotifier,
   ) {}
 
   async ask(
@@ -32,6 +34,7 @@ export class ApprovalService {
       await this.approvals.ask(agencyId, postId, input.note, actor),
       "This post is already waiting for the client",
     );
+    await this.notifier.asked(agencyId, postId, user);
     return this.posts.get(agencyId, user, postId);
   }
 
@@ -57,6 +60,7 @@ export class ApprovalService {
       await this.approvals.answer(agencyId, postId, viewer.clientAccountId, input, actor),
       "Someone already answered, or the team took the request back",
     );
+    await this.notifier.answered(agencyId, postId, input.answer, user);
     return this.posts.get(agencyId, user, postId);
   }
 

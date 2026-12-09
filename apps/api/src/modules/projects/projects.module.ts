@@ -18,8 +18,12 @@ import { ProjectsService } from "./projects.service";
 import { ProjectWritesRepository } from "./project-writes.repository";
 import { PhaseWritesRepository } from "./phases/phase-writes.repository";
 import { OwnAssignmentRepository } from "./phases/own-assignment.repository";
+import { NotificationsModule } from "../notifications/notifications.module";
+import { PhaseNoticeRepository } from "./notify/phase-notice.repository";
+import { ProjectNotifier } from "./notify/project-notifier";
 
 @Module({
+  imports: [NotificationsModule],
   controllers: [
     ProjectsController,
     PhasesController,
@@ -29,6 +33,8 @@ import { OwnAssignmentRepository } from "./phases/own-assignment.repository";
   ],
   exports: [ProjectsService, PhasesService],
   providers: [
+    ProjectNotifier,
+    PhaseNoticeRepository,
     ProjectViewerService,
     ProjectsService,
     ProjectChoicesService,

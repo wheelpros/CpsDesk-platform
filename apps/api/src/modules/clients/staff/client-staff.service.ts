@@ -11,6 +11,7 @@ import {
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { ClientStaffRepository } from "./client-staff.repository";
+import { NotificationRecorder } from "../../notifications/record/notification-recorder";
 import { ClientsService } from "../clients.service";
 
 /*
@@ -23,6 +24,7 @@ export class ClientStaffService {
   constructor(
     private readonly clients: ClientsService,
     private readonly staff: ClientStaffRepository,
+    private readonly notifications: NotificationRecorder,
   ) {}
 
   async team(agencyId: string, viewer: UserRow, clientId: string): Promise<ClientStaffTeam> {
@@ -47,6 +49,15 @@ export class ClientStaffService {
       { userId, role, replacing: isSoleTeamRole(role) },
       actor,
     );
+    if (role === "account_manager") {
+      await this.notifications.notify(agencyId, {
+        type: "clients.manager_assigned",
+        targetId: account.id,
+        params: { client: account.name },
+        recipientIds: [userId],
+        actorUserId: viewer.id,
+      });
+    }
     return this.teamOf(agencyId, viewer, account.id);
   }
 
