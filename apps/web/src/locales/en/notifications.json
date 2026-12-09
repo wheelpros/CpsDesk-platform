@@ -1,0 +1,102 @@
+{
+  "notifications": {
+    "title": "Notifications",
+    "subtitle": "Everything that needs you, newest first.",
+    "tabs": {
+      "label": "Show",
+      "all": "All",
+      "unread": "Unread"
+    },
+    "filter": {
+      "label": "Category",
+      "all": "All categories"
+    },
+    "days": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "earlier": "Earlier"
+    },
+    "categories": {
+      "forms": "Forms",
+      "calendar": "Calendar",
+      "content": "Content",
+      "projects": "Projects",
+      "files": "Files",
+      "leads": "Leads",
+      "clients": "Clients",
+      "announcements": "Announcements",
+      "reports": "Reports"
+    },
+    "row": {
+      "actions": "Notification actions",
+      "open": "Open",
+      "markRead": "Mark as read",
+      "markUnread": "Mark as unread",
+      "unread": "Unread",
+      "gone": "No longer available"
+    },
+    "actions": {
+      "readAll": "Mark all as read",
+      "allRead": "All notifications marked as read",
+      "markedRead": "Marked as read",
+      "markedUnread": "Marked as unread",
+      "failed": "That didn't work. Please try again."
+    },
+    "empty": {
+      "none": {
+        "title": "No notifications yet",
+        "body": "When something needs you, such as a form to review or a meeting request, it shows up here."
+      },
+      "caughtUp": {
+        "title": "You're all caught up",
+        "body": "Nothing unread. Older notifications stay under All."
+      }
+    },
+    "kinds": {
+      "forms": {
+        "needs_review": "<b>{{actor}}</b> sent <b>{{title}}</b> for review",
+        "released": "A new form is waiting for you: <b>{{title}}</b>",
+        "changed": "<b>{{title}}</b> was updated",
+        "approved": "<b>{{actor}}</b> approved <b>{{title}}</b>",
+        "returned": "<b>{{actor}}</b> sent <b>{{title}}</b> back with changes",
+        "answered_one": "<b>{{actor}}</b> answered <b>{{title}}</b>",
+        "answered_other": "<b>{{actor}}</b> and {{others}} others answered <b>{{title}}</b>"
+      },
+      "meetings": {
+        "booked": "<b>{{actor}}</b> booked <b>{{topic}}</b> for <t>{{when}}</t>",
+        "proposed": "<b>{{actor}}</b> proposed <b>{{topic}}</b> for <t>{{when}}</t>",
+        "moved": "<b>{{actor}}</b> moved <b>{{topic}}</b> to <t>{{when}}</t>",
+        "confirmed": "<b>{{actor}}</b> confirmed <b>{{topic}}</b> on <t>{{when}}</t>",
+        "declined": "<b>{{actor}}</b> declined <b>{{topic}}</b> on <t>{{when}}</t>",
+        "cancelled": "<b>{{actor}}</b> cancelled <b>{{topic}}</b> on <t>{{when}}</t>",
+        "requested": "<b>{{actor}}</b> asked for a meeting: <b>{{topic}}</b>, <t>{{when}}</t>",
+        "request_changed": "<b>{{actor}}</b> changed their request: <b>{{topic}}</b>",
+        "withdrawn": "<b>{{actor}}</b> withdrew their request: <b>{{topic}}</b>",
+        "picked": "<b>{{actor}}</b> booked a time: <t>{{when}}</t>"
+      },
+      "content": {
+        "awaiting_approval": "<b>{{title}}</b> is waiting for your approval",
+        "approved": "<b>{{actor}}</b> approved <b>{{title}}</b>",
+        "changes_requested": "<b>{{actor}}</b> asked for changes to <b>{{title}}</b>"
+      },
+      "projects": {
+        "phase_published": "<b>{{phase}}</b> of <b>{{project}}</b> is ready to view",
+        "added_to_team": "You were added to the team of <b>{{project}}</b>"
+      },
+      "files": {
+        "shared_one": "A new file is waiting for you",
+        "shared_other": "{{count}} new files are waiting for you"
+      },
+      "leads": {
+        "new": "New lead from <b>{{inquiry}}</b>: <b>{{name}}</b>"
+      },
+      "clients": {
+        "manager_assigned": "You are now the account manager for <b>{{client}}</b>",
+        "sign_up_waiting": "<b>{{name}}</b> of <b>{{company}}</b> asked to join"
+      },
+      "announcements": {
+        "sent": "Announcement: <b>{{title}}</b>"
+      }
+    }
+  }
+}

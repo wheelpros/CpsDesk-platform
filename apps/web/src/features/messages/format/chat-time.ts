@@ -1,4 +1,5 @@
 import type { TFunction } from "i18next";
+import { daysAgo } from "@/shared/lib/time/days-ago";
 import { dateLocaleOf } from "@/shared/lib/time/dates";
 
 /*
@@ -6,18 +7,10 @@ import { dateLocaleOf } from "@/shared/lib/time/dates";
  * Western digits, like the rest of the app.
  */
 
-const DAY_MS = 86_400_000;
-
 /** The local calendar day, for grouping messages under a day line. */
 export function dayKey(iso: string): string {
   const at = new Date(iso);
   return `${at.getFullYear()}-${at.getMonth() + 1}-${at.getDate()}`;
-}
-
-/** Whole days between the two local calendar days: 0 today, 1 yesterday. */
-function daysAgo(iso: string, now: Date): number {
-  const start = (at: Date) => new Date(at.getFullYear(), at.getMonth(), at.getDate()).getTime();
-  return Math.round((start(now) - start(new Date(iso))) / DAY_MS);
 }
 
 export function clockTime(iso: string, language: string): string {

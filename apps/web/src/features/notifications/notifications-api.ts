@@ -1,7 +1,9 @@
 import {
   notificationPageSchema,
   notificationPreferencesSchema,
+  notificationSchema,
   type NotificationCategory,
+  type NotificationItem,
   type NotificationPage,
   type NotificationPreferences,
   type NotificationPreferencesInput,
@@ -22,6 +24,8 @@ function pageUrl({ page, status, category }: NotificationsQuery): string {
 export const notificationsApi = {
   page: (query: NotificationsQuery): Promise<NotificationPage> =>
     request(notificationPageSchema, pageUrl(query)),
+  one: (id: string): Promise<NotificationItem> =>
+    request(notificationSchema, `/notifications/${id}`),
   setRead: (id: string, read: boolean) =>
     request(nothing, `/notifications/${id}/${read ? "read" : "unread"}`, send("POST", {})),
   readAll: (category?: NotificationCategory) =>

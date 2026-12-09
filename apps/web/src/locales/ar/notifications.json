@@ -1,0 +1,110 @@
+{
+  "notifications": {
+    "title": "الإشعارات",
+    "subtitle": "كل ما يحتاج إليك، الأحدث أولاً.",
+    "tabs": {
+      "label": "عرض",
+      "all": "الكل",
+      "unread": "غير المقروءة"
+    },
+    "filter": {
+      "label": "الفئة",
+      "all": "كل الفئات"
+    },
+    "days": {
+      "today": "اليوم",
+      "yesterday": "أمس",
+      "earlier": "سابقاً"
+    },
+    "categories": {
+      "forms": "النماذج",
+      "calendar": "التقويم",
+      "content": "المحتوى",
+      "projects": "المشاريع",
+      "files": "الملفات",
+      "leads": "العملاء المحتملون",
+      "clients": "العملاء",
+      "announcements": "الإعلانات",
+      "reports": "التقارير"
+    },
+    "row": {
+      "actions": "إجراءات الإشعار",
+      "open": "فتح",
+      "markRead": "تعليم كمقروء",
+      "markUnread": "تعليم كغير مقروء",
+      "unread": "غير مقروء",
+      "gone": "لم يعد متاحاً"
+    },
+    "actions": {
+      "readAll": "تعليم الكل كمقروء",
+      "allRead": "تم تعليم كل الإشعارات كمقروءة",
+      "markedRead": "تم التعليم كمقروء",
+      "markedUnread": "تم التعليم كغير مقروء",
+      "failed": "لم ينجح ذلك. حاول مرة أخرى."
+    },
+    "empty": {
+      "none": {
+        "title": "لا توجد إشعارات بعد",
+        "body": "عندما يحتاج إليك شيء، مثل نموذج للمراجعة أو طلب اجتماع، سيظهر هنا."
+      },
+      "caughtUp": {
+        "title": "لا يوجد ما يفوتك",
+        "body": "لا شيء غير مقروء. تبقى الإشعارات الأقدم تحت «الكل»."
+      }
+    },
+    "kinds": {
+      "forms": {
+        "needs_review": "أرسل <b>{{actor}}</b> النموذج <b>{{title}}</b> للمراجعة",
+        "released": "نموذج جديد بانتظارك: <b>{{title}}</b>",
+        "changed": "تم تحديث النموذج <b>{{title}}</b>",
+        "approved": "وافق <b>{{actor}}</b> على النموذج <b>{{title}}</b>",
+        "returned": "أعاد <b>{{actor}}</b> النموذج <b>{{title}}</b> مع تعديلات",
+        "answered_zero": "أجاب <b>{{actor}}</b> عن النموذج <b>{{title}}</b>",
+        "answered_one": "أجاب <b>{{actor}}</b> عن النموذج <b>{{title}}</b>",
+        "answered_two": "أجاب <b>{{actor}}</b> وشخص آخر عن النموذج <b>{{title}}</b>",
+        "answered_few": "أجاب <b>{{actor}}</b> و{{others}} آخرون عن النموذج <b>{{title}}</b>",
+        "answered_many": "أجاب <b>{{actor}}</b> و{{others}} آخرون عن النموذج <b>{{title}}</b>",
+        "answered_other": "أجاب <b>{{actor}}</b> و{{others}} آخرون عن النموذج <b>{{title}}</b>"
+      },
+      "meetings": {
+        "booked": "حجز <b>{{actor}}</b> اجتماع <b>{{topic}}</b> في <t>{{when}}</t>",
+        "proposed": "اقترح <b>{{actor}}</b> اجتماع <b>{{topic}}</b> في <t>{{when}}</t>",
+        "moved": "نقل <b>{{actor}}</b> اجتماع <b>{{topic}}</b> إلى <t>{{when}}</t>",
+        "confirmed": "أكّد <b>{{actor}}</b> اجتماع <b>{{topic}}</b> في <t>{{when}}</t>",
+        "declined": "اعتذر <b>{{actor}}</b> عن اجتماع <b>{{topic}}</b> في <t>{{when}}</t>",
+        "cancelled": "ألغى <b>{{actor}}</b> اجتماع <b>{{topic}}</b> في <t>{{when}}</t>",
+        "requested": "طلب <b>{{actor}}</b> اجتماعًا: <b>{{topic}}</b>، <t>{{when}}</t>",
+        "request_changed": "عدّل <b>{{actor}}</b> طلب الاجتماع: <b>{{topic}}</b>",
+        "withdrawn": "سحب <b>{{actor}}</b> طلب الاجتماع: <b>{{topic}}</b>",
+        "picked": "حجز <b>{{actor}}</b> موعدًا: <t>{{when}}</t>"
+      },
+      "content": {
+        "awaiting_approval": "<b>{{title}}</b> بانتظار موافقتك",
+        "approved": "وافق <b>{{actor}}</b> على <b>{{title}}</b>",
+        "changes_requested": "طلب <b>{{actor}}</b> تعديلات على <b>{{title}}</b>"
+      },
+      "projects": {
+        "phase_published": "مرحلة <b>{{phase}}</b> من <b>{{project}}</b> جاهزة للعرض",
+        "added_to_team": "تمت إضافتك إلى فريق <b>{{project}}</b>"
+      },
+      "files": {
+        "shared_zero": "لا ملفات جديدة",
+        "shared_one": "ملف جديد بانتظارك",
+        "shared_two": "ملفان جديدان بانتظارك",
+        "shared_few": "{{count}} ملفات جديدة بانتظارك",
+        "shared_many": "{{count}} ملفًا جديدًا بانتظارك",
+        "shared_other": "{{count}} ملف جديد بانتظارك"
+      },
+      "leads": {
+        "new": "عميل محتمل جديد من <b>{{inquiry}}</b>: <b>{{name}}</b>"
+      },
+      "clients": {
+        "manager_assigned": "أصبحت مدير الحساب للعميل <b>{{client}}</b>",
+        "sign_up_waiting": "طلب <b>{{name}}</b> من <b>{{company}}</b> الانضمام"
+      },
+      "announcements": {
+        "sent": "إعلان: <b>{{title}}</b>"
+      }
+    }
+  }
+}
