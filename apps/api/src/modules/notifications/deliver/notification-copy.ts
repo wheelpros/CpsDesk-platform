@@ -92,5 +92,8 @@ function whenOf(params: Params, locale: Locale): string {
 
 /** The one line a push shows for a notice. */
 export function notificationSentence(type: NotificationType, params: Params, locale: Locale) {
-  return (locale === "ar" ? AR : EN)[type](params, whenOf(params, locale));
+  const sentences = locale === "ar" ? AR : EN;
+  // The type comes from a stored row: only the catalogue's own sentences are called.
+  const sentence = Object.hasOwn(sentences, type) ? sentences[type] : undefined;
+  return typeof sentence === "function" ? sentence(params, whenOf(params, locale)) : "";
 }
