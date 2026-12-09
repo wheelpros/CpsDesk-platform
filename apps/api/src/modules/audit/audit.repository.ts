@@ -8,6 +8,7 @@ import {
   eq,
   ilike,
   inArray,
+  isNamedTarget,
   or,
   sql,
   targetFacts,
@@ -103,7 +104,10 @@ export class AuditRepository {
     });
   }
 
-  /** Which of the page's targets still exist, keyed "type:id". */
+  /**
+   * Which of the page's targets still exist, keyed "type:id". A session or the
+   * agency itself isn't a record that can be deleted, so it always counts.
+   */
   existingTargets(agencyId: string, rows: AuditRow[]): Promise<Set<string>> {
     const keys = [
       ...new Set(
@@ -116,7 +120,7 @@ export class AuditRepository {
       const found = new Set<string>();
       for (const key of keys) {
         const [type, id] = key.split(/:(.*)/) as [string, string];
-        if (await targetFacts(tx, type, id)) found.add(key);
+        if (!isNamedTarget(type) || (await targetFacts(tx, type, id))) found.add(key);
       }
       return found;
     });

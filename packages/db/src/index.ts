@@ -1,7 +1,7 @@
 export * from "./schema";
 export * from "./client";
 export * from "./audit";
-export { targetFacts, type TargetFacts } from "./audit-targets";
+export { isNamedTarget, targetFacts, type TargetFacts } from "./audit-targets";
 export { rolesSql } from "./roles";
 export { seedDemo, DEMO_PASSWORD } from "./seed/seed";
 export { demoAgencies, demoEmail, inviteeEmail } from "./seed/demo-agencies";
