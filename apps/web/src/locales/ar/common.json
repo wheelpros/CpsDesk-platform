@@ -21,6 +21,12 @@
   },
   "shell": {
     "openMenu": "فتح القائمة",
+    "openMenuUnread_zero": "فتح القائمة",
+    "openMenuUnread_one": "فتح القائمة، إشعار واحد غير مقروء",
+    "openMenuUnread_two": "فتح القائمة، إشعاران غير مقروءين",
+    "openMenuUnread_few": "فتح القائمة، {{count}} إشعارات غير مقروءة",
+    "openMenuUnread_many": "فتح القائمة، {{count}} إشعارًا غير مقروء",
+    "openMenuUnread_other": "فتح القائمة، {{count}} إشعار غير مقروء",
     "closeMenu": "إغلاق القائمة",
     "collapse": "طي القائمة",
     "expand": "توسيع القائمة",

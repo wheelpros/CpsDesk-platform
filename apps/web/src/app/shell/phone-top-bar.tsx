@@ -5,16 +5,19 @@ import { Button } from "@/shared/ui/button";
 import { DropdownMenu, DropdownMenuTrigger } from "@/shared/ui/dropdown-menu";
 import { useSidebar } from "@/shared/ui/sidebar";
 import { initialOf } from "./account-menu";
+import { useShellCounts } from "./shell-queries";
 import { AccountMenuContent } from "./account-menu-content";
 
 /**
  * On phones the sidebar is a drawer: this bar opens it at the start, and
- * carries the account at the end. The page's own heading names the page.
+ * carries the account at the end. The page's own heading names the page. A
+ * dot on the menu button says notifications are waiting inside.
  */
 export function PhoneTopBar() {
   const { t } = useTranslation();
   const user = useSignedInUser();
   const { mode, isDrawerOpen, setDrawerOpen, drawerTriggerRef } = useSidebar();
+  const unread = useShellCounts().notifications ?? 0;
   if (mode !== "drawer") return null;
 
   return (
@@ -23,13 +26,19 @@ export function PhoneTopBar() {
         ref={drawerTriggerRef}
         variant="ghost"
         size="icon"
-        className="text-ink hover:bg-nav-hover"
-        aria-label={t("shell.openMenu")}
+        className="relative text-ink hover:bg-nav-hover"
+        aria-label={unread ? t("shell.openMenuUnread", { count: unread }) : t("shell.openMenu")}
         aria-haspopup="dialog"
         aria-expanded={isDrawerOpen}
         onClick={() => setDrawerOpen(true)}
       >
         <Menu className="size-6!" aria-hidden />
+        {unread > 0 && (
+          <span
+            aria-hidden
+            className="absolute end-1.5 top-2 size-2.25 rounded-full bg-badge ring-2 ring-surface"
+          />
+        )}
       </Button>
       {/* Not modal, like the sidebar's account menu: the page stays readable. */}
       <DropdownMenu modal={false}>
