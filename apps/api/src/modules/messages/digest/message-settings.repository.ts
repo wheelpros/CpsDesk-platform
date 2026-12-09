@@ -1,9 +1,9 @@
 import { Inject, Injectable } from "@nestjs/common";
 import {
-  agencies,
   eq,
   messageSettings,
   and,
+  agencyById,
   withTenant,
   type AgencyRow,
   type Db,
@@ -54,21 +54,7 @@ export class MessageSettingsRepository {
   }
 
   /** The agency an email goes out in the name of. */
-  async agency(agencyId: string): Promise<AgencyRow | null> {
-    const [row] = await withTenant(this.db, agencyId, (tx) =>
-      tx
-        .select({
-          id: agencies.id,
-          subdomain: agencies.subdomain,
-          name: agencies.name,
-          nameAr: agencies.nameAr,
-          defaultLocale: agencies.defaultLocale,
-          timeZone: agencies.timeZone,
-          brandColor: agencies.brandColor,
-        })
-        .from(agencies)
-        .where(eq(agencies.id, agencyId)),
-    );
-    return row ?? null;
+  agency(agencyId: string): Promise<AgencyRow | null> {
+    return agencyById(this.db, agencyId);
   }
 }

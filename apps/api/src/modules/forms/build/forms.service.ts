@@ -57,7 +57,7 @@ export class FormsService {
     const id = await this.writes.create(agency.id, viewer, input, status, actor);
     if (!id) throw notFound();
     if (status === "with_client") await this.notifier.released(agency, id, "new");
-    else await this.notifier.needsReview(agency, id, user.id);
+    else await this.notifier.needsReview(agency, id, user);
     return this.visible(agency.id, viewer, id);
   }
 
@@ -78,7 +78,7 @@ export class FormsService {
     if (status === "with_client") {
       await this.notifier.released(agency, id, form.released ? "updated" : "new");
     } else {
-      await this.notifier.needsReview(agency, id, user.id);
+      await this.notifier.needsReview(agency, id, user);
     }
     return this.visible(agency.id, viewer, id);
   }

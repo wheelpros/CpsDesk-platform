@@ -71,7 +71,7 @@ export const NOTIFICATION_KINDS = {
   "projects.phase_published": kind("projects", "phase", project.extend({ phase: text })),
   "projects.added_to_team": kind("projects", "project", project),
 
-  "files.shared": kind("files", "files", z.object({ actor: text })),
+  "files.shared": kind("files", "files", z.object({ count: z.number().int().positive() })),
 
   "leads.new": kind("leads", "lead", z.object({ inquiry: text, name: text })),
 

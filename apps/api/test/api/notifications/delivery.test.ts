@@ -1,16 +1,16 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { notifications, sql, withTenant, type AgencyRow, type Db } from "@cpsdesk/db";
+import { notifications, sql, withTenant, type Db } from "@cpsdesk/db";
 import { DB } from "../../../src/core/database/database.module";
 import { RetentionService } from "../../../src/modules/notifications/retention/retention.service";
 import { openEventStream, type EventStream } from "../support/event-stream";
-import { agencyRowOf, recorderOf } from "../support/notifications";
-import { caller, signInAs } from "../support/people";
+import { recorderOf } from "../support/notifications";
+import { agencyIdOf, caller, signInAs } from "../support/people";
 import { startTestApp, type TestApp } from "../support/test-app";
 
 let testApp: TestApp;
 let baseUrl: string;
 let call: ReturnType<typeof caller>;
-let agency: AgencyRow;
+let agencyId: string;
 let director: string;
 let directorId: string;
 let client: string;
@@ -27,7 +27,7 @@ beforeAll(async () => {
   await testApp.app.listen(0, "127.0.0.1");
   baseUrl = await testApp.app.getUrl();
   call = caller(testApp.app);
-  agency = await agencyRowOf(testApp.app, "acme");
+  agencyId = await agencyIdOf(testApp.app, "acme");
   director = await signInAs(testApp.app, "director");
   client = await signInAs(testApp.app, "client");
   directorId = (await call(director, "GET", "/api/auth/me")).json().id;
@@ -40,7 +40,7 @@ afterAll(async () => {
 });
 
 const formReleased = (recipientIds: string[], title = "Brand questions") =>
-  recorderOf(testApp.app).notify(agency, {
+  recorderOf(testApp.app).notify(agencyId, {
     type: "forms.released",
     targetId: crypto.randomUUID(),
     params: { title },
@@ -53,7 +53,7 @@ describe("delivering a notification", () => {
   it("updates the badge on every open tab, and again when it is read", async () => {
     const tab = await openEventStream(baseUrl, "/api/live/stream", director);
     streams.push(tab);
-    await recorderOf(testApp.app).notify(agency, {
+    await recorderOf(testApp.app).notify(agencyId, {
       type: "leads.new",
       targetId: crypto.randomUUID(),
       params: { inquiry: "Website", name: "Sam" },
@@ -97,11 +97,11 @@ describe("retention", () => {
   it("removes read notices after 90 days and every notice after a year", async () => {
     const db = testApp.app.get<Db>(DB);
     const insert = (createdDaysAgo: number, readDaysAgo: number | null) =>
-      withTenant(db, agency.id, (tx) =>
+      withTenant(db, agencyId, (tx) =>
         tx
           .insert(notifications)
           .values({
-            agencyId: agency.id,
+            agencyId,
             userId: directorId,
             type: "forms.released",
             category: "forms",
@@ -119,7 +119,7 @@ describe("retention", () => {
 
     await testApp.app.get(RetentionService).run();
 
-    const left = await withTenant(db, agency.id, (tx) =>
+    const left = await withTenant(db, agencyId, (tx) =>
       tx.select({ id: notifications.id }).from(notifications),
     );
     const ids = new Set(left.map((row) => row.id));

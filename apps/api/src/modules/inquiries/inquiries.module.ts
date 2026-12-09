@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common";
 import { ClientsModule } from "../clients/clients.module";
+import { NotificationsModule } from "../notifications/notifications.module";
 import { InquiryViewerService } from "./inquiry-viewer";
 import { LeadDetailRepository } from "./leads/lead-detail.repository";
 import { LeadExportRepository } from "./leads/lead-export.repository";
@@ -21,7 +22,7 @@ import { PublicInquiryService } from "./public/public-inquiry.service";
 
 /** Consultation forms shared as one public link, and the leads they bring in. */
 @Module({
-  imports: [ClientsModule],
+  imports: [ClientsModule, NotificationsModule],
   // Leads first, so /inquiries/leads never reads as an inquiry id.
   controllers: [LeadsController, InquiriesController, PublicInquiryController],
   providers: [

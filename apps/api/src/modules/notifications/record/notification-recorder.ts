@@ -5,7 +5,6 @@ import {
   type NotificationCategory,
   type NotificationType,
 } from "@cpsdesk/contracts";
-import type { AgencyRow } from "@cpsdesk/db";
 import { NotificationDelivery } from "../deliver/notification-delivery";
 import type { NotificationEvent } from "./notification-event";
 import { NotificationWritesRepository } from "./notification-writes.repository";
@@ -32,14 +31,14 @@ export class NotificationRecorder {
    * background; answers who got it.
    */
   async notify<T extends NotificationType>(
-    agency: AgencyRow,
+    agencyId: string,
     event: NotificationEvent<T>,
   ): Promise<string[]> {
     const kind = NOTIFICATION_KINDS[event.type];
     const recipients = new Set(event.recipientIds.filter((id): id is string => Boolean(id)));
     if (event.actorUserId) recipients.delete(event.actorUserId);
     const params = kind.params.parse(event.params) as Record<string, string | number>;
-    const notices = await this.writes.record(agency.id, [...recipients], sidesFor(kind.category), {
+    const notices = await this.writes.record(agencyId, [...recipients], sidesFor(kind.category), {
       type: event.type,
       category: kind.category,
       targetType: kind.target,
@@ -47,7 +46,7 @@ export class NotificationRecorder {
       params,
       groupKey: event.groupKey ?? null,
     });
-    this.delivery.deliverInBackground(agency, notices, event.type, params);
+    this.delivery.deliverInBackground(agencyId, notices, event.type, params);
     return notices.map((notice) => notice.userId);
   }
 

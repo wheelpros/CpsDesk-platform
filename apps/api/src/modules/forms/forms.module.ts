@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common";
 import { ClientsModule } from "../clients/clients.module";
+import { NotificationsModule } from "../notifications/notifications.module";
 import { AnswerFilesRepository } from "./answer/answer-files.repository";
 import { MyFormsController } from "./answer/my-forms.controller";
 import { MyFormsRepository } from "./answer/my-forms.repository";
@@ -23,7 +24,7 @@ import { FormReviewService } from "./review/form-review.service";
 
 /** Forms staff build for a client, a reviewer releases and the client's company answers once. */
 @Module({
-  imports: [ClientsModule],
+  imports: [ClientsModule, NotificationsModule],
   controllers: [
     FormsController,
     FormReviewController,

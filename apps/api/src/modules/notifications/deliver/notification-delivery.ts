@@ -4,7 +4,6 @@ import {
   type NotificationsEvent,
   type NotificationType,
 } from "@cpsdesk/contracts";
-import type { AgencyRow } from "@cpsdesk/db";
 import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
 import { PushDelivery } from "../../../core/push/push-delivery";
 import { LiveBus } from "../../../core/realtime/live-bus";
@@ -33,13 +32,13 @@ export class NotificationDelivery {
 
   /** Best effort: the notice is already recorded, so a failure here only loses the alert. */
   deliverInBackground(
-    agency: AgencyRow,
+    agencyId: string,
     notices: RecordedNotice[],
     type: NotificationType,
     params: Record<string, string | number>,
   ) {
     if (notices.length === 0) return;
-    this.deliver(agency, notices, type, params).catch((error: unknown) =>
+    this.deliver(agencyId, notices, type, params).catch((error: unknown) =>
       this.logger.warn({ err: error, type }, "A notification could not be delivered"),
     );
   }
@@ -56,18 +55,18 @@ export class NotificationDelivery {
   }
 
   private async deliver(
-    agency: AgencyRow,
+    agencyId: string,
     notices: RecordedNotice[],
     type: NotificationType,
     params: Record<string, string | number>,
   ): Promise<void> {
     const userIds = notices.map((notice) => notice.userId);
-    await this.changed(agency.id, userIds, true);
-    await this.pushToAway(agency, notices, type, params);
+    await this.changed(agencyId, userIds, true);
+    await this.pushToAway(agencyId, notices, type, params);
   }
 
   private async pushToAway(
-    agency: AgencyRow,
+    agencyId: string,
     notices: RecordedNotice[],
     type: NotificationType,
     params: Record<string, string | number>,
@@ -75,13 +74,14 @@ export class NotificationDelivery {
     if (!this.push.enabled) return;
     const category = NOTIFICATION_KINDS[type].category;
     const userIds = notices.map((notice) => notice.userId);
-    const online = await this.presence.onlineAmong(agency.id, userIds);
+    const online = await this.presence.onlineAmong(agencyId, userIds);
     const away = userIds.filter((id) => !online.has(id));
-    const wanting = await this.preferences.wanting(agency.id, away, category, "push");
-    if (wanting.length === 0) return;
-    const locales = await this.people.locales(agency.id, wanting);
+    const wanting = await this.preferences.wanting(agencyId, away, category, "push");
+    const agency = wanting.length > 0 ? await this.people.agency(agencyId) : null;
+    if (!agency) return;
+    const locales = await this.people.locales(agencyId, wanting);
     const noticeOf = new Map(notices.map((notice) => [notice.userId, notice.id]));
-    await this.push.send(agency.id, wanting, (userId) => {
+    await this.push.send(agencyId, wanting, (userId) => {
       const locale = locales.get(userId) ?? agency.defaultLocale;
       return {
         title: agencyNameIn(agency, locale),

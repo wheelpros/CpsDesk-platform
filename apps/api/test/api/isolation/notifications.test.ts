@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { agencyRowOf, recorderOf } from "../support/notifications";
+import { recorderOf } from "../support/notifications";
+import { agencyIdOf } from "../support/people";
 import { hostOf as host } from "../support/test-app";
 import { twoAgencies } from "../support/two-agencies";
 
@@ -9,7 +10,7 @@ const { call } = agencies;
 async function noticeIn(subdomain: string) {
   const app = agencies.testApp.app;
   const me = (await call("GET", "/api/auth/me", host(subdomain))).json();
-  await recorderOf(app).notify(await agencyRowOf(app, subdomain), {
+  await recorderOf(app).notify(await agencyIdOf(app, subdomain), {
     type: "forms.answered",
     targetId: crypto.randomUUID(),
     params: { title: "Beta form", actor: "Someone" },
@@ -37,7 +38,7 @@ describe("notifications across agencies", () => {
   it("can't send a notice to another agency's people", async () => {
     const app = agencies.testApp.app;
     const outsider = (await call("GET", "/api/auth/me", host("beta"))).json();
-    const got = await recorderOf(app).notify(await agencyRowOf(app, "acme"), {
+    const got = await recorderOf(app).notify(await agencyIdOf(app, "acme"), {
       type: "forms.released",
       targetId: crypto.randomUUID(),
       params: { title: "Acme form" },

@@ -58,6 +58,23 @@ export class PreferencesService {
     return this.get(agencyId, user);
   }
 
+  /** The people here who want this category by email; each module sends its own. */
+  async wantingEmail<T extends { id: string }>(
+    agencyId: string,
+    people: readonly T[],
+    category: NotificationCategory,
+  ): Promise<T[]> {
+    const ids = new Set(
+      await this.wanting(
+        agencyId,
+        people.map((person) => person.id),
+        category,
+        "email",
+      ),
+    );
+    return people.filter((person) => ids.has(person.id));
+  }
+
   /** Of these people, who wants this category by email, or by push. */
   async wanting(
     agencyId: string,

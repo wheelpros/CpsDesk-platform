@@ -4,6 +4,7 @@ import { and, eq, isNotNull, users, withTenant, type Db } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 
 export interface LeadRecipient {
+  id: string;
   email: string;
   locale: Locale | null;
 }
@@ -16,7 +17,7 @@ export class LeadRecipientRepository {
   async ownerOf(agencyId: string, userId: string): Promise<LeadRecipient | null> {
     const [owner] = await withTenant(this.db, agencyId, (tx) =>
       tx
-        .select({ email: users.email, locale: users.locale })
+        .select({ id: users.id, email: users.email, locale: users.locale })
         .from(users)
         .where(
           and(eq(users.id, userId), eq(users.status, "active"), isNotNull(users.passwordHash)),

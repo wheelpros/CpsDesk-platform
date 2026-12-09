@@ -6,6 +6,20 @@ type Sentence = (p: Params, when: string) => string;
 /** Keeps names and titles in their own direction inside the other language's sentence. */
 const iso = (value: string | number | undefined) => `⁨${value ?? ""}⁩`;
 
+/** Arabic counts its nouns in six forms. */
+function arabicFiles(count: number): string {
+  switch (new Intl.PluralRules("ar").select(count)) {
+    case "one":
+      return "ملف جديد بانتظارك";
+    case "two":
+      return "ملفان جديدان بانتظارك";
+    case "few":
+      return `${count} ملفات جديدة بانتظارك`;
+    default:
+      return `${count} ملفًا جديدًا بانتظارك`;
+  }
+}
+
 const EN: Record<NotificationType, Sentence> = {
   "forms.needs_review": (p) => `${iso(p.actor)} sent ${iso(p.title)} for review`,
   "forms.released": (p) => `A new form is waiting for you: ${iso(p.title)}`,
@@ -28,7 +42,8 @@ const EN: Record<NotificationType, Sentence> = {
   "content.changes_requested": (p) => `${iso(p.actor)} asked for changes to ${iso(p.title)}`,
   "projects.phase_published": (p) => `${iso(p.phase)} of ${iso(p.project)} is ready to view`,
   "projects.added_to_team": (p) => `You were added to the team of ${iso(p.project)}`,
-  "files.shared": (p) => `${iso(p.actor)} shared files with you`,
+  "files.shared": (p) =>
+    p.count === 1 ? "A new file is waiting for you" : `${p.count} new files are waiting for you`,
   "leads.new": (p) => `New lead from ${iso(p.inquiry)}: ${iso(p.name)}`,
   "clients.manager_assigned": (p) => `You are now the account manager for ${iso(p.client)}`,
   "clients.sign_up_waiting": (p) => `${iso(p.name)} of ${iso(p.company)} asked to join`,
@@ -57,7 +72,7 @@ const AR: Record<NotificationType, Sentence> = {
   "content.changes_requested": (p) => `طلب ${iso(p.actor)} تعديلات على ${iso(p.title)}`,
   "projects.phase_published": (p) => `مرحلة ${iso(p.phase)} من ${iso(p.project)} جاهزة للعرض`,
   "projects.added_to_team": (p) => `تمت إضافتك إلى فريق ${iso(p.project)}`,
-  "files.shared": (p) => `شارك ${iso(p.actor)} ملفات معك`,
+  "files.shared": (p) => arabicFiles(Number(p.count)),
   "leads.new": (p) => `عميل محتمل جديد من ${iso(p.inquiry)}: ${iso(p.name)}`,
   "clients.manager_assigned": (p) => `أصبحت مدير الحساب للعميل ${iso(p.client)}`,
   "clients.sign_up_waiting": (p) => `طلب ${iso(p.name)} من ${iso(p.company)} الانضمام`,

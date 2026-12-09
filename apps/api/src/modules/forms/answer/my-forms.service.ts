@@ -75,7 +75,7 @@ export class MyFormsService {
         );
       case "sent":
         await this.storage.removeQuietly(outcome.unusedKeys);
-        await this.notifier.answered(agency, id);
+        await this.notifier.answered(agency, id, user);
     }
   }
 

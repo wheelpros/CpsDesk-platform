@@ -1,5 +1,16 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { and, count, inArray, notifications, sql, users, withTenant, type Db } from "@cpsdesk/db";
+import {
+  agencyById,
+  and,
+  count,
+  inArray,
+  notifications,
+  sql,
+  users,
+  withTenant,
+  type AgencyRow,
+  type Db,
+} from "@cpsdesk/db";
 import type { Locale } from "@cpsdesk/contracts";
 import { DB } from "../../../core/database/database.module";
 
@@ -7,6 +18,10 @@ import { DB } from "../../../core/database/database.module";
 @Injectable()
 export class DeliveryRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
+
+  agency(agencyId: string): Promise<AgencyRow | null> {
+    return agencyById(this.db, agencyId);
+  }
 
   async locales(agencyId: string, userIds: readonly string[]): Promise<Map<string, Locale | null>> {
     const rows = await withTenant(this.db, agencyId, (tx) =>

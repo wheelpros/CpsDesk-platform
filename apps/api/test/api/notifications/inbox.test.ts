@@ -1,13 +1,12 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { DEMO_PASSWORD } from "@cpsdesk/db";
-import type { AgencyRow } from "@cpsdesk/db";
-import { agencyRowOf, recorderOf } from "../support/notifications";
-import { caller, signInAs } from "../support/people";
+import { recorderOf } from "../support/notifications";
+import { agencyIdOf, caller, signInAs } from "../support/people";
 import { signIn, startTestApp, type TestApp } from "../support/test-app";
 
 let testApp: TestApp;
 let call: ReturnType<typeof caller>;
-let agency: AgencyRow;
+let agencyId: string;
 let director: string;
 let directorId: string;
 let client: string;
@@ -17,7 +16,7 @@ let teammateId: string;
 beforeAll(async () => {
   testApp = await startTestApp();
   call = caller(testApp.app);
-  agency = await agencyRowOf(testApp.app, "acme");
+  agencyId = await agencyIdOf(testApp.app, "acme");
   director = await signInAs(testApp.app, "director");
   client = await signInAs(testApp.app, "client");
   const teammate = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
@@ -40,7 +39,7 @@ function formAnswered(
   recipientIds: string[],
   extra: { groupKey?: string; actorUserId?: string } = {},
 ) {
-  return recorder().notify(agency, {
+  return recorder().notify(agencyId, {
     type: "forms.answered",
     targetId: crypto.randomUUID(),
     params: { title: "Brand questions", actor: "Northwind Owner" },
@@ -61,7 +60,7 @@ describe("recording a notification", () => {
   });
 
   it("only reaches the side that gets its category", async () => {
-    const got = await recorder().notify(agency, {
+    const got = await recorder().notify(agencyId, {
       type: "leads.new",
       targetId: crypto.randomUUID(),
       params: { inquiry: "Website", name: "Sam" },
@@ -121,7 +120,7 @@ describe("the inbox", () => {
 
   it("reads all in one category only", async () => {
     await formAnswered([directorId]);
-    await recorder().notify(agency, {
+    await recorder().notify(agencyId, {
       type: "leads.new",
       targetId: crypto.randomUUID(),
       params: { inquiry: "Website", name: "Sam" },
@@ -135,13 +134,13 @@ describe("the inbox", () => {
 
   it("marks notices whose target was deleted", async () => {
     const targetId = crypto.randomUUID();
-    await recorder().notify(agency, {
+    await recorder().notify(agencyId, {
       type: "forms.released",
       targetId,
       params: { title: "Old form" },
       recipientIds: [clientId],
     });
-    await recorder().targetGone(agency.id, "forms.released", targetId);
+    await recorder().targetGone(agencyId, "forms.released", targetId);
     const item = (await inbox(client)).items.find(
       (i: { target: { id: string } }) => i.target.id === targetId,
     );
