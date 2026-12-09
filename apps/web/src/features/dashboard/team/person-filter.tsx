@@ -29,7 +29,7 @@ export function PersonFilter({ people, value, onChange }: PersonFilterProps) {
       searchPlaceholder={t("dashboard.person.search")}
       emptyText={t("dashboard.person.empty")}
       onSelect={(option) => onChange(option.value || null)}
-      className="text-ink tablet:w-60"
+      className="min-w-0 flex-1 basis-0 text-ink tablet:w-60 tablet:flex-none tablet:basis-auto"
     />
   );
 }
