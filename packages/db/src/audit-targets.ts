@@ -82,6 +82,9 @@ const LOOKUPS: Record<string, Lookup> = {
   user: fromTable(users, users.id, users.name, users.clientAccountId),
 };
 
+/** Whether a target type is a record that can be looked up, and so can be gone. */
+export const isNamedTarget = (type: string) => Object.hasOwn(LOOKUPS, type);
+
 /** The target as it is now, or undefined when it is gone or not a record Tracking names. */
 export function targetFacts(tx: TenantTx, type: string, id: string) {
   return LOOKUPS[type]?.(tx, id);
