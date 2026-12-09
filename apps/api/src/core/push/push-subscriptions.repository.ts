@@ -1,8 +1,8 @@
 import { Inject, Injectable } from "@nestjs/common";
 import type { PushSubscriptionInput } from "@cpsdesk/contracts";
 import { and, eq, inArray, pushSubscriptions, withTenant, type Db } from "@cpsdesk/db";
-import { DB } from "../../../../core/database/database.module";
-import type { PushTarget } from "../../../../core/push/push-sender";
+import { DB } from "../database/database.module";
+import type { PushTarget } from "./push-sender";
 
 @Injectable()
 export class PushSubscriptionsRepository {

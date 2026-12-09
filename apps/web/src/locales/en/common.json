@@ -21,6 +21,8 @@
   },
   "shell": {
     "openMenu": "Open menu",
+    "openMenuUnread_one": "Open menu, {{count}} unread notification",
+    "openMenuUnread_other": "Open menu, {{count}} unread notifications",
     "closeMenu": "Close menu",
     "collapse": "Collapse sidebar",
     "expand": "Expand sidebar",
@@ -89,5 +91,11 @@
     "empty": "No one found.",
     "loadFailed": "Couldn't load the accounts. Try again.",
     "switched": "You're now viewing as {{name}} ({{role}})."
+  },
+  "push": {
+    "blocked": "Notifications are blocked for this site. Allow them in the browser's site settings first.",
+    "on": "Browser notifications are on.",
+    "off": "Browser notifications are off.",
+    "failed": "Couldn't change browser notifications. Try again."
   }
 }

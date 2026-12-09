@@ -41,7 +41,7 @@ const sendAs = (cookie: string, body: string) =>
     clientRef: crypto.randomUUID(),
   });
 const subscribe = (cookie: string, name: string) =>
-  call(cookie, "PUT", "/api/messages/push/subscription", browser(name));
+  call(cookie, "PUT", "/api/push/subscription", browser(name));
 
 describe("muting a chat", () => {
   it("lasts eight hours, a week or always, and can be turned off", async () => {
@@ -66,11 +66,11 @@ describe("muting a chat", () => {
 
 describe("browser push", () => {
   it("offers the server's key only to people who use Messages", async () => {
-    expect((await call(client, "GET", "/api/messages/push/key")).json()).toEqual({
+    expect((await call(client, "GET", "/api/push/key")).json()).toEqual({
       publicKey: "test-public-key",
     });
     const teammate = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
-    expect((await call(teammate, "GET", "/api/messages/push/key")).statusCode).toBe(403);
+    expect((await call(teammate, "GET", "/api/push/key")).statusCode).toBe(403);
     expect((await subscribe(teammate, "teammate")).statusCode).toBe(403);
   });
 
@@ -93,7 +93,7 @@ describe("browser push", () => {
     await mute(client, "8h");
     await sendAs(manager, "While muted");
     await mute(client, "off");
-    await call(client, "DELETE", "/api/messages/push/subscription", { endpoint });
+    await call(client, "DELETE", "/api/push/subscription", { endpoint });
     await sendAs(manager, "After unsubscribing");
     expect(testApp.push.to(endpoint)).toHaveLength(before);
   });

@@ -5,30 +5,51 @@ import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { MailService } from "../../../core/mail/mail.service";
 import { PermissionService } from "../../../core/permissions/permission.service";
+import { PreferencesService } from "../../notifications/preferences/preferences.service";
+import { NotificationRecorder } from "../../notifications/record/notification-recorder";
 import { formEmail, type FormEvent } from "./form.email";
 import { FormRecipientsRepository } from "./form-recipients.repository";
 
+interface FormNotice {
+  event: FormEvent;
+  formId: string;
+  title: string;
+  path: string;
+  to: readonly (UserRow | null)[];
+  actor: UserRow | null;
+}
+
 /**
- * Emails about forms until the notifications centre exists. Each carries the
- * form's title and a link, never a question or an answer, and nobody gets
- * two about one event.
+ * Tells people about forms: a notification, and an email for those who
+ * want forms by email. Each carries the form's title and a link, never a
+ * question or an answer, and nobody hears twice about one event.
  */
 @Injectable()
 export class FormNotifier {
   constructor(
     private readonly people: FormRecipientsRepository,
     private readonly permissions: PermissionService,
+    private readonly notifications: NotificationRecorder,
+    private readonly preferences: PreferencesService,
     private readonly mail: MailService,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
   /** The reviewers, except whoever sent it for review. */
-  async needsReview(agency: AgencyRow, formId: string, actorUserId: string): Promise<void> {
+  async needsReview(agency: AgencyRow, formId: string, actor: UserRow): Promise<void> {
     const found = await this.people.peopleOf(agency.id, formId);
     if (!found) return;
     const staff = await this.people.activeStaff(agency.id);
     const reviewers = await this.permissions.holders(agency.id, staff, "forms.review");
-    this.send(agency, "needs_review", found.title, `/forms?open=${formId}`, reviewers, actorUserId);
+    const path = `/forms?open=${formId}`;
+    await this.send(agency, {
+      event: "needs_review",
+      formId,
+      title: found.title,
+      path,
+      to: reviewers,
+      actor,
+    });
   }
 
   /** The client's people, when a form reaches them or one they have changes. */
@@ -36,7 +57,15 @@ export class FormNotifier {
     const found = await this.people.peopleOf(agency.id, formId);
     if (!found) return;
     const event = how === "new" ? "released" : "changed";
-    this.send(agency, event, found.title, `/forms/${formId}/answer`, found.clientPeople, null);
+    const path = `/forms/${formId}/answer`;
+    await this.send(agency, {
+      event,
+      formId,
+      title: found.title,
+      path,
+      to: found.clientPeople,
+      actor: null,
+    });
   }
 
   /** The author, unless they made the decision themselves. */
@@ -44,43 +73,50 @@ export class FormNotifier {
     agency: AgencyRow,
     formId: string,
     event: "approved" | "returned",
-    actorUserId: string,
+    actor: UserRow,
   ): Promise<void> {
     const found = await this.people.peopleOf(agency.id, formId);
     if (!found) return;
-    this.send(agency, event, found.title, `/forms?open=${formId}`, [found.author], actorUserId);
+    const path = `/forms?open=${formId}`;
+    await this.send(agency, { event, formId, title: found.title, path, to: [found.author], actor });
   }
 
   /** The author and the Director. */
-  async answered(agency: AgencyRow, formId: string): Promise<void> {
+  async answered(agency: AgencyRow, formId: string, by: UserRow): Promise<void> {
     const found = await this.people.peopleOf(agency.id, formId);
     if (!found) return;
     const to = [found.author, found.director];
-    this.send(agency, "answered", found.title, `/forms?open=${formId}`, to, null);
+    const path = `/forms?open=${formId}`;
+    await this.send(agency, { event: "answered", formId, title: found.title, path, to, actor: by });
   }
 
-  private send(
-    agency: AgencyRow,
-    event: FormEvent,
-    title: string,
-    path: string,
-    to: readonly (UserRow | null)[],
-    exceptUserId: string | null,
-  ): void {
-    const people = new Map(to.flatMap((person) => (person ? [[person.id, person] as const] : [])));
-    for (const person of people.values()) {
-      if (person.id === exceptUserId) continue;
-      const locale = person.locale ?? agency.defaultLocale;
-      this.mail.sendInBackground(
-        formEmail({
-          event,
-          locale,
-          brand: { name: agencyNameIn(agency, locale), color: agency.brandColor },
-          to: person.email,
-          title,
-          url: webUrlOf(this.config, agency.subdomain, path),
-        }),
-      );
-    }
+  private async send(agency: AgencyRow, notice: FormNotice): Promise<void> {
+    const people = new Map(
+      notice.to.flatMap((person) => (person ? [[person.id, person] as const] : [])),
+    );
+    if (notice.actor) people.delete(notice.actor.id);
+    await this.notifications.notify(agency.id, {
+      type: `forms.${notice.event}`,
+      targetId: notice.formId,
+      params: { title: notice.title, actor: notice.actor?.name ?? "" },
+      recipientIds: [...people.keys()],
+      groupKey: notice.event === "answered" ? `forms.answered:${notice.formId}` : undefined,
+    });
+    const emailed = await this.preferences.wantingEmail(agency.id, [...people.values()], "forms");
+    for (const person of emailed) this.email(agency, notice, person);
+  }
+
+  private email(agency: AgencyRow, notice: FormNotice, person: UserRow): void {
+    const locale = person.locale ?? agency.defaultLocale;
+    this.mail.sendInBackground(
+      formEmail({
+        event: notice.event,
+        locale,
+        brand: { name: agencyNameIn(agency, locale), color: agency.brandColor },
+        to: person.email,
+        title: notice.title,
+        url: webUrlOf(this.config, agency.subdomain, notice.path),
+      }),
+    );
   }
 }

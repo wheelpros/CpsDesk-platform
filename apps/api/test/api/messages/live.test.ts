@@ -36,7 +36,7 @@ afterAll(async () => {
 });
 
 async function stream(cookie: string): Promise<EventStream> {
-  const opened = await openEventStream(baseUrl, "/api/messages/stream", cookie);
+  const opened = await openEventStream(baseUrl, "/api/live/stream", cookie);
   streams.push(opened);
   return opened;
 }
@@ -103,7 +103,7 @@ describe("the live stream", () => {
     expect(page.presence).toMatchObject({ userId: managerId, online: false });
   });
 
-  it("is only for people who may use Messages", async () => {
+  it("is for staff and the client company's owner, not their teammates", async () => {
     const teammate = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
     const refused = await stream(teammate);
     expect(refused.status).toBe(403);

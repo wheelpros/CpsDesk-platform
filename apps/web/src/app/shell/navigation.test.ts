@@ -77,9 +77,11 @@ describe("default menu per role", () => {
     ]);
   });
 
-  it("keeps Messages from the owner's teammates", () => {
+  it("keeps Messages and Notifications from the owner's teammates", () => {
     expect(paths(teammate)).not.toContain("/messages");
+    expect(paths(teammate)).not.toContain("/notifications");
     expect(canOpen(teammate, "/messages", { messages: 3 })).toBe(false);
+    expect(canOpen(teammate, "/notifications", { notifications: 3 })).toBe(false);
   });
 
   it("names staff and client pages that share a URL differently where the portal did", () => {

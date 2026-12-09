@@ -27,7 +27,13 @@ export interface PhaseValues {
   status: PhaseRow["status"];
 }
 
-export type PhaseUpdateOutcome = "updated" | "stale" | "gone";
+/** "announced": saved, and this save made it live for the client for the first time. */
+export type PhaseUpdateOutcome = "updated" | "announced" | "stale" | "gone";
+
+export interface CreatedPhaseRow {
+  id: string;
+  announced: boolean;
+}
 
 /** Changes to phases and their teams. Every query runs inside the agency's transaction. */
 @Injectable()
@@ -41,7 +47,7 @@ export class PhaseWritesRepository {
     teammates: readonly TeammateValues[],
     idempotencyKey: string | undefined,
     actor: Actor,
-  ): Promise<string> {
+  ): Promise<CreatedPhaseRow> {
     return withTenant(this.db, agencyId, async (tx) => {
       const [made] = await tx
         .insert(projectPhases)
@@ -59,7 +65,7 @@ export class PhaseWritesRepository {
               eq(projectPhases.idempotencyKey, idempotencyKey!),
             ),
           );
-        return earlier!.id;
+        return { id: earlier!.id, announced: false };
       }
       await addTeammates(tx, agencyId, made.id, teammates, actor);
       await recomputeCompletion(tx, made.id);
@@ -69,8 +75,8 @@ export class PhaseWritesRepository {
         targetId: made.id,
         after: { projectId, title: values.title, status: values.status, date: values.date },
       });
-      await claimClientNotice(tx, agencyId, made.id, actor);
-      return made.id;
+      const announced = await claimClientNotice(tx, agencyId, made.id, actor);
+      return { id: made.id, announced };
     });
   }
 
@@ -103,8 +109,8 @@ export class PhaseWritesRepository {
         before: { title: before.title, status: before.status, date: before.date },
         after: { title: values.title, status: values.status, date: values.date },
       });
-      await claimClientNotice(tx, agencyId, phaseId, actor);
-      return "updated";
+      const announced = await claimClientNotice(tx, agencyId, phaseId, actor);
+      return announced ? "announced" : "updated";
     });
   }
 

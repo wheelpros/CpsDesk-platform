@@ -27,7 +27,7 @@ export class FormReviewService {
     const form = await this.reviewable(agency.id, user, id);
     await this.writes.decide(agency.id, id, version, { status: "with_client", note: null }, actor);
     await this.notifier.released(agency, id, form.released ? "updated" : "new");
-    await this.notifier.decided(agency, id, "approved", user.id);
+    await this.notifier.decided(agency, id, "approved", user);
   }
 
   async sendBack(
@@ -40,7 +40,7 @@ export class FormReviewService {
     await this.reviewable(agency.id, user, id);
     const decision = { status: "returned", note: input.note } as const;
     await this.writes.decide(agency.id, id, input.version, decision, actor);
-    await this.notifier.decided(agency, id, "returned", user.id);
+    await this.notifier.decided(agency, id, "returned", user);
   }
 
   private async reviewable(agencyId: string, user: UserRow, id: string) {

@@ -7,7 +7,6 @@ import {
   linkOptionsSchema,
   messageSearchSchema,
   messageSettingsReplySchema,
-  pushKeySchema,
   messageSchema,
   type ChatList,
   type ChatPage,
@@ -16,8 +15,6 @@ import {
   type MarkChat,
   type MessageSettings,
   type MuteChat,
-  type PushSubscriptionInput,
-  type PushUnsubscribe,
   type Message,
   type OpenChat,
   type SendMessage,
@@ -52,11 +49,6 @@ export const messagesApi = {
   settings: () => request(messageSettingsReplySchema, "/messages/settings"),
   saveSettings: (input: MessageSettings) =>
     request(messageSettingsReplySchema, "/messages/settings", send("PUT", input)),
-  pushKey: () => request(pushKeySchema, "/messages/push/key"),
-  subscribePush: (input: PushSubscriptionInput) =>
-    request(nothing, "/messages/push/subscription", send("PUT", input)),
-  unsubscribePush: (input: PushUnsubscribe) =>
-    request(nothing, "/messages/push/subscription", send("DELETE", input)),
 
   search: (words: string) =>
     request(messageSearchSchema, `/messages/search?${new URLSearchParams({ q: words })}`),

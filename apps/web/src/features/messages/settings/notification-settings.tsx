@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 import { SwitchRow } from "@/shared/ui/switch-row";
-import { useBrowserPush } from "./use-browser-push";
+import { useBrowserPush } from "@/shared/push/use-browser-push";
 import { useEmailUnread } from "./use-email-unread";
 
 /** How this person hears about new messages when they aren't looking at the chat. */
@@ -28,7 +28,7 @@ export function NotificationSettings() {
         {push.available ? (
           <SwitchRow
             label={t("messages.notify.push")}
-            hint={t(push.blocked ? "messages.notify.blocked" : "messages.notify.pushHint")}
+            hint={t(push.blocked ? "push.blocked" : "messages.notify.pushHint")}
             checked={push.subscribed}
             onChange={(on) => push.toggle.mutate(on)}
             disabled={push.toggle.isPending || (push.blocked && !push.subscribed)}

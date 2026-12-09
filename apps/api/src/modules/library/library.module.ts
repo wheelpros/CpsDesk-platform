@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common";
 import { ClientsModule } from "../clients/clients.module";
+import { NotificationsModule } from "../notifications/notifications.module";
 import { LibraryAudienceController } from "./audience/library-audience.controller";
 import { LibraryAudienceRepository } from "./audience/library-audience.repository";
 import { LibraryAudienceService } from "./audience/library-audience.service";
@@ -24,7 +25,7 @@ import { LibraryFileWritesRepository } from "./files/library-file-writes.reposit
 
 /** The Files library: private files, shared with the team and with clients. */
 @Module({
-  imports: [ClientsModule],
+  imports: [ClientsModule, NotificationsModule],
   controllers: [
     LibraryAudienceController,
     LibraryFoldersController,

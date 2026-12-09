@@ -11,6 +11,7 @@ import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
 import { ClientInvitesService } from "../../clients/invitations/client-invites.service";
+import { NotificationRecorder } from "../../notifications/record/notification-recorder";
 import { alreadyClient } from "../inquiry-errors";
 import { InquiryViewerService, requireManager, type InquiryViewer } from "../inquiry-viewer";
 import { LeadDetailRepository, type StoredLead } from "./lead-detail.repository";
@@ -42,6 +43,7 @@ export class LeadsService {
     private readonly writes: LeadWritesRepository,
     private readonly exports: LeadExportRepository,
     private readonly clients: ClientInvitesService,
+    private readonly notifications: NotificationRecorder,
   ) {}
 
   async page(agencyId: string, user: UserRow, query: LeadsQuery): Promise<LeadPage> {
@@ -93,6 +95,7 @@ export class LeadsService {
   async delete(agencyId: string, user: UserRow, id: string, actor: Actor): Promise<void> {
     requireManager(await this.viewers.of(agencyId, user));
     if (!isUuid(id) || !(await this.writes.delete(agencyId, id, actor))) throw notFound();
+    await this.notifications.targetGone(agencyId, "leads.new", id);
   }
 
   async export(agency: AgencyRow, user: UserRow, inquiryId: string, actor: Actor) {

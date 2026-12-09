@@ -129,11 +129,8 @@
     "notify": {
       "title": "Notifications",
       "push": "Browser notifications",
-      "pushHint": "New messages pop up on this device while the portal is closed.",
+      "pushHint": "New messages and notifications pop up on this device while the portal is closed.",
       "pushUnavailable": "This browser can't show notifications from the portal.",
-      "blocked": "Notifications are blocked for this site. Allow them in the browser's site settings first.",
-      "pushOn": "Browser notifications are on.",
-      "pushOff": "Browser notifications are off.",
       "failed": "Couldn't change browser notifications. Try again.",
       "email": "Email me about unread messages",
       "emailHint": "One email when messages are still unread 15 minutes after they arrive.",

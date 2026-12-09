@@ -12,21 +12,29 @@ export type NewSignUpRequest = Omit<
 export class SignUpRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
-  /** Adds a pending request; an address that already has one is left as it is. */
-  async addPending(agencyId: string, request: NewSignUpRequest, actor: Actor): Promise<void> {
-    await withTenant(this.db, agencyId, async (tx) => {
+  /**
+   * Adds a pending request and answers its id; an address that already has
+   * one is left as it is, and answers null.
+   */
+  async addPending(
+    agencyId: string,
+    request: NewSignUpRequest,
+    actor: Actor,
+  ): Promise<string | null> {
+    return withTenant(this.db, agencyId, async (tx) => {
       const [row] = await tx
         .insert(signUpRequests)
         .values({ agencyId, ...request })
         .onConflictDoNothing()
         .returning({ id: signUpRequests.id });
-      if (!row) return;
+      if (!row) return null;
       await recordAudit(tx, agencyId, actor, {
         action: "auth.sign_up_requested",
         targetType: "sign_up_request",
         targetId: row.id,
         after: { name: request.name, email: request.email, company: request.companyName },
       });
+      return row.id;
     });
   }
 }

@@ -125,7 +125,13 @@ const CLIENT_MENU: readonly MenuItem[] = [
     badge: "messages",
     ownerOnly: true,
   },
-  { to: "/notifications", label: "nav.notifications", icon: Bell, badge: "notifications" },
+  {
+    to: "/notifications",
+    label: "nav.notifications",
+    icon: Bell,
+    badge: "notifications",
+    ownerOnly: true,
+  },
   { to: "/help", label: "nav.help", icon: CircleHelp },
 ];
 

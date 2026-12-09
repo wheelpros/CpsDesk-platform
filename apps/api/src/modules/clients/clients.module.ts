@@ -1,4 +1,5 @@
 import { Module } from "@nestjs/common";
+import { NotificationsModule } from "../notifications/notifications.module";
 import { ClientAccountsController } from "./accounts/client-accounts.controller";
 import { ClientAccountsRepository } from "./accounts/client-accounts.repository";
 import { ClientMergeRepository } from "./accounts/client-merge.repository";
@@ -23,6 +24,7 @@ import { ClientTeamRepository } from "./team/client-team.repository";
 import { ClientTeamService } from "./team/client-team.service";
 
 @Module({
+  imports: [NotificationsModule],
   // The sign-up queue first, so /clients/sign-ups never reads as a client id.
   controllers: [
     SignUpQueueController,

@@ -4,6 +4,8 @@ import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
 import { MailService } from "../../../core/mail/mail.service";
+import { PreferencesService } from "../../notifications/preferences/preferences.service";
+import { NotificationRecorder } from "../../notifications/record/notification-recorder";
 import { ClientHostsService } from "../client/client-hosts.service";
 import { meetingInvite } from "./meeting-invite";
 import { meetingEmail, type MeetingEvent } from "./meeting.email";
@@ -19,6 +21,8 @@ const INVITES: Partial<Record<MeetingEvent, "request" | "cancel">> = {
 };
 
 interface Recipient {
+  /** Null for a guest, who has no account and so only gets the email. */
+  userId: string | null;
   email: string;
   name: string;
   locale: "ar" | "en" | null;
@@ -31,13 +35,17 @@ interface Recipient {
  * the meeting are emailed: the client account's owner and whoever asked on
  * the client side; on the team, the host, or while nobody hosts it the
  * client's team with calendar.use, or for a client nobody is assigned to the
- * staff who see unassigned requests. The audit log already records the change.
+ * staff who see unassigned requests. People with an account also get a
+ * notification, and the email only if they want calendar news by email.
+ * The audit log already records the change.
  */
 @Injectable()
 export class MeetingNotifier {
   constructor(
     private readonly people: MeetingRecipientsRepository,
     private readonly hosts: ClientHostsService,
+    private readonly notifications: NotificationRecorder,
+    private readonly preferences: PreferencesService,
     private readonly mail: MailService,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
@@ -52,7 +60,7 @@ export class MeetingNotifier {
   ) {
     const found = await this.people.peopleOf(agency.id, meetingId, actorUserId);
     if (!found) return;
-    this.send(agency, found, event, this.clientSide(found, actorUserId), note);
+    await this.send(agency, found, event, this.clientSide(found, actorUserId), note);
   }
 
   /** Something the client side did, told to the team. */
@@ -65,7 +73,7 @@ export class MeetingNotifier {
   ) {
     const found = await this.people.peopleOf(agency.id, meetingId, actorUserId);
     if (!found) return;
-    this.send(agency, found, event, await this.teamSide(agency.id, found, actorUserId), note);
+    await this.send(agency, found, event, await this.teamSide(agency.id, found, actorUserId), note);
   }
 
   private clientSide(
@@ -74,7 +82,15 @@ export class MeetingNotifier {
   ): Recipient[] {
     if (!meeting.clientAccountId) {
       return meeting.guestEmail
-        ? [{ email: meeting.guestEmail, name: meeting.guestName ?? "", locale: null, path: null }]
+        ? [
+            {
+              userId: null,
+              email: meeting.guestEmail,
+              name: meeting.guestName ?? "",
+              locale: null,
+              path: null,
+            },
+          ]
         : [];
     }
     const people = [owner, requester?.kind === "client" ? requester : null];
@@ -98,18 +114,48 @@ export class MeetingNotifier {
   }
 
   private person(user: UserRow, path: string): Recipient {
-    return { email: user.email, name: user.name, locale: user.locale, path };
+    return { userId: user.id, email: user.email, name: user.name, locale: user.locale, path };
   }
 
-  private send(
+  private async send(
     agency: AgencyRow,
     found: MeetingPeople,
     event: MeetingEvent,
     to: Recipient[],
     note: string | null,
   ) {
-    const { meeting, host, actor } = found;
+    const { meeting, actor } = found;
     const actorName = actor?.name ?? meeting.guestName ?? agency.name;
+    await this.notifications.notify(agency.id, {
+      type: `meetings.${event}`,
+      targetId: meeting.id,
+      params: {
+        topic: meeting.topic,
+        actor: actorName,
+        startsAt: meeting.startsAt.toISOString(),
+        timeZone: meeting.timeZone,
+      },
+      recipientIds: to.map((recipient) => recipient.userId),
+    });
+    const emailed = await this.emailable(agency.id, to);
+    this.email(agency, found, event, emailed, actorName, note);
+  }
+
+  /** Guests always; people with an account if they want calendar news by email. */
+  private async emailable(agencyId: string, to: Recipient[]): Promise<Recipient[]> {
+    const accounts = to.flatMap((r) => (r.userId ? [{ ...r, id: r.userId }] : []));
+    const wanting = await this.preferences.wantingEmail(agencyId, accounts, "calendar");
+    return [...to.filter((r) => !r.userId), ...wanting];
+  }
+
+  private email(
+    agency: AgencyRow,
+    { meeting, host }: MeetingPeople,
+    event: MeetingEvent,
+    to: Recipient[],
+    actorName: string,
+    note: string | null,
+  ) {
     const kind = INVITES[event];
     const invite = kind
       ? meetingInvite(

@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import pg from "pg";
@@ -41,6 +41,32 @@ export interface AgencyRow {
 }
 
 /** Host-to-agency lookup. The one read that runs before an agency is known. */
+/** One agency by id, as the API works with it, for work that starts without a request. */
+export async function agencyById(db: Db, agencyId: string): Promise<AgencyRow | null> {
+  const { agencies } = schema;
+  const [row] = await withTenant(db, agencyId, (tx) =>
+    tx
+      .select({
+        id: agencies.id,
+        subdomain: agencies.subdomain,
+        name: agencies.name,
+        nameAr: agencies.nameAr,
+        defaultLocale: agencies.defaultLocale,
+        timeZone: agencies.timeZone,
+        brandColor: agencies.brandColor,
+      })
+      .from(agencies)
+      .where(eq(agencies.id, agencyId)),
+  );
+  return row ?? null;
+}
+
+/** Every active agency, for work that visits each in turn. */
+export async function activeAgencyIds(db: Db): Promise<string[]> {
+  const result = await db.execute<{ id: string }>(sql`select id from active_agency_ids()`);
+  return result.rows.map((row) => row.id);
+}
+
 export async function agencyBySubdomain(db: Db, subdomain: string): Promise<AgencyRow | null> {
   const result = await db.execute<{
     id: string;

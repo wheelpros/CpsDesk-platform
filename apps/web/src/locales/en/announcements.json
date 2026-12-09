@@ -1,0 +1,62 @@
+{
+  "announcements": {
+    "new": "New announcement",
+    "compose": {
+      "heading": "New announcement",
+      "subheading": "Send a notice to your team or your clients.",
+      "steps": "Announcement steps",
+      "step": {
+        "audience": "Audience",
+        "message": "Message",
+        "review": "Review"
+      },
+      "audience": "Audience",
+      "team": "Team",
+      "teamHint": "Staff in this agency",
+      "clients": "Clients",
+      "clientsHint": "The owner of each client company",
+      "who": "Who gets it",
+      "everyone": "Everyone",
+      "chosen": "Chosen people",
+      "pick": {
+        "team": "Team members",
+        "clients": "Client companies"
+      },
+      "pickPlaceholder": "Add people…",
+      "search": "Search…",
+      "nobody": "Nobody found",
+      "remove": "Remove {{name}}",
+      "title": "Title",
+      "body": "Message",
+      "eventDate": "Event date",
+      "optional": "Optional",
+      "pickDate": "Pick a date",
+      "clearDate": "Clear the date",
+      "image": "Image",
+      "email": "Also send it by email",
+      "emailHint": "Recipients who get announcement emails find it in their inbox too.",
+      "emailShort": "Email",
+      "yes": "Yes",
+      "no": "No",
+      "back": "Back",
+      "next": "Next",
+      "send": "Send announcement",
+      "sent_one": "Announcement sent to {{count}} person",
+      "sent_other": "Announcement sent to {{count}} people",
+      "imageFailed": "The announcement was sent, but its picture couldn't be added.",
+      "failed": "The announcement couldn't be sent. Please try again.",
+      "errors": {
+        "pickSomeone": "Pick at least one.",
+        "required": "Fill this in.",
+        "tooLong": "This is too long."
+      }
+    },
+    "detail": {
+      "eyebrow": "Announcement",
+      "eventDate": "Event date",
+      "sentBy": "Sent by",
+      "sentOn": "Sent on",
+      "gone": "This announcement is no longer available."
+    }
+  }
+}

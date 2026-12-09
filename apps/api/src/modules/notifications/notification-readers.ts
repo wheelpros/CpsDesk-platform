@@ -1,0 +1,26 @@
+import { ForbiddenException, Injectable } from "@nestjs/common";
+import type { UserRow } from "../../core/auth/sessions.repository";
+import { PermissionService } from "../../core/permissions/permission.service";
+import { LiveListenerPolicy } from "../../core/realtime/live-listener";
+
+/**
+ * Who reads notifications: staff with the Notifications page, and a client
+ * company's owner, as for live updates. Their teammates have none.
+ */
+@Injectable()
+export class NotificationReaders {
+  constructor(
+    private readonly listeners: LiveListenerPolicy,
+    private readonly permissions: PermissionService,
+  ) {}
+
+  async allows(agencyId: string, user: UserRow): Promise<boolean> {
+    if (user.kind === "staff") return this.permissions.can(agencyId, user, "pages.notifications");
+    return this.listeners.allows(agencyId, user);
+  }
+
+  async assert(agencyId: string, user: UserRow): Promise<void> {
+    if (await this.allows(agencyId, user)) return;
+    throw new ForbiddenException("You don't have Notifications");
+  }
+}

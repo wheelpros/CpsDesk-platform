@@ -11,8 +11,9 @@ import { LastSeenRepository } from "./last-seen.repository";
 type Presence = NonNullable<ChatPage["presence"]>;
 
 /**
- * Online while a stream is open, last seen when the last one closes. Changes
- * go to the people on the other side of the person's chats.
+ * Online while a stream is open, last seen when the last one closes (the
+ * shared stream counts them). Changes go to the people on the other side of
+ * the person's chats.
  */
 @Injectable()
 export class PresenceService {
@@ -24,23 +25,17 @@ export class PresenceService {
     private readonly bus: LiveBus,
   ) {}
 
-  async connected(agencyId: string, viewer: MessagingViewer): Promise<void> {
-    if (!(await this.tracker.connect(agencyId, viewer.id))) return;
+  async cameOnline(agencyId: string, viewer: MessagingViewer): Promise<void> {
     await this.announce(agencyId, viewer, { userId: viewer.id, online: true, lastSeenAt: null });
   }
 
-  async disconnected(agencyId: string, viewer: MessagingViewer): Promise<void> {
-    if (!(await this.tracker.disconnect(agencyId, viewer.id))) return;
+  async wentOffline(agencyId: string, viewer: MessagingViewer): Promise<void> {
     const at = await this.lastSeen.touch(agencyId, viewer.id);
     await this.announce(agencyId, viewer, {
       userId: viewer.id,
       online: false,
       lastSeenAt: at.toISOString(),
     });
-  }
-
-  refresh(agencyId: string, viewer: MessagingViewer): Promise<void> {
-    return this.tracker.refresh(agencyId, viewer.id);
   }
 
   /** The person on the other side of a chat the viewer can write in; null otherwise. */

@@ -1,8 +1,8 @@
 import { sql } from "drizzle-orm";
 import { check, foreignKey, index, pgTable, text, unique, uuid } from "drizzle-orm/pg-core";
-import { createdAt, tenantPolicy } from "../core/tenancy";
-import { agencies } from "../core/agencies";
-import { users } from "../core/people";
+import { createdAt, tenantPolicy } from "./tenancy";
+import { agencies } from "./agencies";
+import { users } from "./people";
 
 /** A browser that asked for push notifications, as the Push API describes it. */
 export const pushSubscriptions = pgTable(
