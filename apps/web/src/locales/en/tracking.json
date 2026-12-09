@@ -1,0 +1,171 @@
+{
+  "tracking": {
+    "title": "Tracking",
+    "subtitle": "Who changed what in your agency, and when.",
+    "listLabel": "Changes",
+    "days": {
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "someone": "Someone",
+    "theSystem": "The system",
+    "unnamed": "an item",
+    "removed": "removed",
+    "clientRole": "Client",
+    "deletedSince": "Deleted since",
+    "viaAi": "Through the AI assistant",
+    "open": "Show details",
+    "close": "Hide details",
+    "changed": "What changed",
+    "field": "Field",
+    "before": "Before",
+    "after": "After",
+    "nothing": "Nothing else was recorded for this change.",
+    "when": "When",
+    "madeThrough": "Made through",
+    "none": "None",
+    "added": "Added",
+    "takenOff": "Removed",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "areas": {
+      "clients": "Clients",
+      "projects": "Projects",
+      "phases": "Phases",
+      "content": "Content",
+      "forms": "Forms",
+      "inquiries": "Inquiries",
+      "meetings": "Meetings",
+      "files": "Files",
+      "announcements": "Announcements",
+      "account": "Sign-in and account",
+      "settings": "Settings"
+    },
+    "ways": {
+      "browser": "Browser",
+      "ai": "AI assistant",
+      "system": "The system"
+    },
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "owner": "Account owner",
+      "website": "Website",
+      "description": "Description",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "people": "People",
+      "ownerUserId": "Account owner",
+      "userId": "Team member",
+      "replacedBy": "Replaced by",
+      "title": "Title",
+      "startDate": "Start date",
+      "endDate": "Due date",
+      "status": "Status",
+      "progress": "Progress",
+      "managerUserId": "Project manager",
+      "memberIds": "Team",
+      "files": "Files",
+      "userIds": "People",
+      "date": "Date",
+      "added": "Added",
+      "removed": "Removed",
+      "answer": "Client answer",
+      "answers": "Answers",
+      "slug": "Link",
+      "topic": "Topic",
+      "startsAt": "Time",
+      "durationMinutes": "Length",
+      "hostUserId": "Host",
+      "windowFrom": "From",
+      "windowTo": "To",
+      "timeZone": "Time zone"
+    },
+    "status": {
+      "project": {
+        "planning": "Planning",
+        "active": "In progress",
+        "review": "In review",
+        "completed": "Completed"
+      },
+      "publish": {
+        "draft": "Draft",
+        "published": "Published"
+      },
+      "work": {
+        "todo": "To do",
+        "in_progress": "In progress",
+        "done": "Done"
+      },
+      "form": {
+        "review": "In review",
+        "with_client": "With the client",
+        "returned": "Sent back",
+        "completed": "Completed",
+        "withdrawn": "Withdrawn"
+      },
+      "inquiry": {
+        "open": "Open",
+        "closed": "Closed"
+      },
+      "lead": {
+        "new": "New",
+        "contacted": "Contacted",
+        "client": "Client",
+        "archived": "Archived"
+      },
+      "meeting": {
+        "pending": "Waiting for an answer",
+        "confirmed": "Confirmed",
+        "declined": "Declined",
+        "cancelled": "Cancelled"
+      },
+      "approval": {
+        "approved": "Approved",
+        "changes_requested": "Changes asked for"
+      }
+    },
+    "filters": {
+      "search": "Search names, projects, files…",
+      "searchShort": "Search",
+      "person": "Person",
+      "anyone": "Anyone",
+      "searchPeople": "Search people",
+      "noPeople": "No one matches",
+      "area": "Area",
+      "allAreas": "All areas",
+      "client": "Client",
+      "allClients": "All clients",
+      "searchClients": "Search clients",
+      "noClients": "No client matches",
+      "via": "Made through",
+      "anyWay": "Any way",
+      "time": "Time",
+      "anyTime": "Any time",
+      "from": "From",
+      "to": "To",
+      "clearDate": "Clear date",
+      "ranges": {
+        "today": "Today",
+        "week": "Last 7 days",
+        "month": "Last 30 days",
+        "custom": "Custom dates"
+      },
+      "label": "Filters",
+      "labelActive_one": "Filters, {{count}} on",
+      "labelActive_other": "Filters, {{count}} on",
+      "clear": "Clear all",
+      "show_one": "Show {{count}} change",
+      "show_other": "Show {{count}} changes"
+    },
+    "empty": {
+      "title": "Nothing has been recorded yet",
+      "body": "Changes your team and clients make will show here, newest first."
+    },
+    "noMatch": {
+      "title": "No changes match these filters",
+      "body": "Try a wider date range, or clear a filter."
+    }
+  }
+}
