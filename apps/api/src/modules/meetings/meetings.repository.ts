@@ -1,4 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
+import type { MeetingSource } from "@cpsdesk/contracts";
 import {
   and,
   asc,
@@ -43,6 +44,13 @@ type Selected = {
   answeredByName: string | null;
 };
 const flatten = ({ meeting, ...names }: Selected): MeetingRecord => ({ ...meeting, ...names });
+
+const CREATED_ACTION = {
+  direct: "meeting.scheduled",
+  proposal: "meeting.proposed",
+  request: "meeting.requested",
+  booking: "meeting.booked",
+} as const satisfies Record<MeetingSource, string>;
 
 @Injectable()
 export class MeetingsRepository {
@@ -118,7 +126,7 @@ export class MeetingsRepository {
       if (clashes.length) return { kind: "clash", clashes };
       const [row] = await tx.insert(meetings).values(meeting).returning({ id: meetings.id });
       await recordAudit(tx, agencyId, actor, {
-        action: `meeting.${meeting.source}`,
+        action: CREATED_ACTION[meeting.source],
         targetType: "meeting",
         targetId: row!.id,
         after: auditView(meeting),

@@ -120,7 +120,7 @@ export class ClientMeetingsService {
     const { topic, notes, durationMinutes, timeZone } = input;
     await applyChange(this.meetings, agency.id, id, input.version, {
       change: { topic, notes, startsAt, durationMinutes, timeZone },
-      action: "meeting.edit",
+      action: "meeting.updated",
       actor,
     });
     await this.notifier.toTeam(agency, id, "request_changed", viewer.id);
@@ -139,7 +139,7 @@ export class ClientMeetingsService {
         answeredAt: new Date(),
         attendeeMessage: input.message,
       },
-      action: `meeting.${input.answer}`,
+      action: confirmed ? "meeting.confirmed" : "meeting.declined",
       actor,
     });
     await this.notifier.toTeam(
@@ -174,7 +174,7 @@ export class ClientMeetingsService {
     if (!allowed(viewer, meeting, new Date())) throw cantDoThat();
     await applyChange(this.meetings, agency.id, id, input.version, {
       change: { status: "cancelled", cancelReason: input.reason },
-      action: `meeting.${how}`,
+      action: how === "withdraw" ? "meeting.withdrawn" : "meeting.cancelled",
       actor,
     });
     await this.notifier.toTeam(
