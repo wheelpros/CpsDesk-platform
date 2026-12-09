@@ -31,9 +31,8 @@
       "newLeads": "New leads",
       "thisMonth": "Leads this month",
       "label": "Inquiry figures",
-      "change": "{{change}} on last month",
-      "same": "Same as last month",
-      "won": "Won this month"
+      "won": "Won this month",
+      "onLastMonth": "on last month"
     },
     "state": {
       "open": "Open",

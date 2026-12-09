@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Inbox, Radio, TrendingUp, Trophy } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { isolate } from "@/shared/lib/bidi";
 import { StatTiles } from "@/shared/ui/stat-tiles";
 import { inquiryPageQuery } from "../inquiries-queries";
 
@@ -29,13 +28,7 @@ export function InquiryStats({ onNewLeads }: { onNewLeads: () => void }) {
           label: t("inquiries.stats.thisMonth"),
           value: stats?.leadsThisMonth ?? "—",
           icon: TrendingUp,
-          hint: stats
-            ? change === 0
-              ? t("inquiries.stats.same")
-              : t("inquiries.stats.change", {
-                  change: isolate(`${change > 0 ? "+" : "−"}${Math.abs(change)}`),
-                })
-            : undefined,
+          trend: stats && { change, label: t("inquiries.stats.onLastMonth") },
         },
         { label: t("inquiries.stats.won"), value: stats?.wonThisMonth ?? "—", icon: Trophy },
       ]}

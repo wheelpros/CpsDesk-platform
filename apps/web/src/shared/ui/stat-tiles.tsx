@@ -6,8 +6,8 @@ export interface StatTile {
   label: string;
   value: ReactNode;
   icon: LucideIcon;
-  /** A short line under the label, such as the change on last month. */
-  hint?: string;
+  /** A change beside the figure, such as +4, with what it compares to for screen readers. */
+  trend?: { change: number; label: string };
   /** "warn" when the figure asks for attention. */
   tone?: "warn";
   /** Makes the tile a shortcut to the list behind its figure. */
@@ -64,12 +64,27 @@ function TileBody({ tile }: { tile: StatTile }) {
         <tile.icon className="size-5" aria-hidden />
       </span>
       <span className="grid min-w-0">
-        <span className={cn("text-xl font-extrabold tabular-nums", isWarn && "text-warn")}>
-          {tile.value}
+        <span className="flex items-baseline gap-1.5">
+          <span className={cn("text-xl font-extrabold tabular-nums", isWarn && "text-warn")}>
+            {tile.value}
+          </span>
+          {tile.trend && <Trend {...tile.trend} />}
         </span>
         <span className="truncate text-xs text-ink-muted">{tile.label}</span>
-        {tile.hint && <span className="truncate text-xs text-ink-muted">{tile.hint}</span>}
       </span>
     </>
+  );
+}
+
+/** +4 in green, −2 in red; nothing when the figure has not moved. */
+function Trend({ change, label }: { change: number; label: string }) {
+  if (change === 0) return null;
+  return (
+    <span
+      className={cn("text-xs font-bold tabular-nums", change > 0 ? "text-success" : "text-danger")}
+    >
+      <span dir="ltr">{`${change > 0 ? "+" : "−"}${Math.abs(change)}`}</span>
+      <span className="sr-only"> {label}</span>
+    </span>
   );
 }
