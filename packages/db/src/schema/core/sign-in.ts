@@ -12,6 +12,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { createdAt, tenantPolicy } from "./tenancy";
 import { agencies } from "./agencies";
+import { isKnownLocale, LOCALES } from "./locales";
 import { users } from "./people";
 
 /**
@@ -107,7 +108,7 @@ export const signUpRequests = pgTable(
     name: text("name").notNull(),
     email: text("email").notNull(),
     companyName: text("company_name").notNull(),
-    locale: text("locale", { enum: ["ar", "en"] }).notNull(),
+    locale: text("locale", { enum: LOCALES }).notNull(),
     // argon2id, so approval can turn it into the person's password without asking again.
     passwordHash: text("password_hash").notNull(),
     status: text("status", { enum: ["pending", "approved", "declined"] })
@@ -125,7 +126,7 @@ export const signUpRequests = pgTable(
       .on(t.agencyId, sql`lower(${t.email})`)
       .where(sql`${t.status} = 'pending'`),
     check("sign_up_requests_status_check", sql`${t.status} in ('pending', 'approved', 'declined')`),
-    check("sign_up_requests_locale_check", sql`${t.locale} in ('ar', 'en')`),
+    check("sign_up_requests_locale_check", isKnownLocale(t.locale)),
     tenantPolicy(() => t.agencyId),
   ],
 );

@@ -9,6 +9,7 @@
  */
 export { agencyToday, currentAgency } from "./core/tenancy";
 export * from "./core/agencies";
+export { LOCALES, type DbLocale } from "./core/locales";
 export * from "./core/people";
 export * from "./core/sessions";
 export * from "./clients/clients";

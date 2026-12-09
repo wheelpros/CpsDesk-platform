@@ -13,6 +13,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { createdAt, tenantPolicy } from "./tenancy";
 import { agencies } from "./agencies";
+import { LOCALES } from "./locales";
 
 export const USER_ROLES = ["director", "admin", "super_admin", "account_manager"] as const;
 
@@ -32,7 +33,7 @@ export const users = pgTable(
     role: text("role", { enum: USER_ROLES }),
     email: text("email").notNull(),
     name: text("name").notNull(),
-    locale: text("locale", { enum: ["ar", "en"] }),
+    locale: text("locale", { enum: LOCALES }),
     status: text("status", { enum: ["active", "deactivated"] })
       .notNull()
       .default("active"),
