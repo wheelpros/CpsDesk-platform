@@ -1,9 +1,9 @@
 import type { AuditEvent } from "@cpsdesk/contracts";
 import { ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { AreaIcon } from "./area-icon";
+import { AreaIcon } from "../event/area-icon";
 import { eventTime } from "./event-day";
-import { EventSentence } from "./event-sentence";
+import { EventSentence } from "../event/event-sentence";
 
 /** One change on a phone: a compact row that opens its details in a sheet. */
 export function PhoneEventRow({ event, onOpen }: { event: AuditEvent; onOpen: () => void }) {

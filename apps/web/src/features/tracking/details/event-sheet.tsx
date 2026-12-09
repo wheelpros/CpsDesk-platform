@@ -1,8 +1,8 @@
 import type { AuditEvent } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { SheetDialog } from "@/shared/ui/sheet-dialog";
-import { ActorRole, EventClient, EventTags } from "../list/event-meta";
-import { EventSentence } from "../list/event-sentence";
+import { ActorRole, EventClient, EventTags } from "../event/event-meta";
+import { EventSentence } from "../event/event-sentence";
 import { ChangeTable } from "./change-table";
 import { EventFacts } from "./event-facts";
 
