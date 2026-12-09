@@ -1,5 +1,5 @@
 import { CONTENT_WORK_NOTE_MAX_LENGTH, type ContentWorkStatus } from "@cpsdesk/contracts";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/shared/lib/error-message";
@@ -22,15 +22,27 @@ export function WorkStatusPill({ status }: { status: ContentWorkStatus }) {
   );
 }
 
-function useRefresh() {
+function useRefresh(alsoRefresh?: QueryKey) {
   const queryClient = useQueryClient();
-  return () => queryClient.invalidateQueries({ queryKey: CONTENT });
+  return () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: CONTENT }),
+      alsoRefresh && queryClient.invalidateQueries({ queryKey: alsoRefresh }),
+    ]);
+}
+
+interface OwnStatusSelectProps {
+  postId: string;
+  status: ContentWorkStatus;
+  wide?: boolean;
+  /** Other lists showing this status, such as the dashboard's, to refresh after a save. */
+  alsoRefresh?: QueryKey;
 }
 
 /** The viewer's own progress. Saves the moment it changes. */
-export function OwnStatusSelect({ postId, status }: { postId: string; status: ContentWorkStatus }) {
+export function OwnStatusSelect({ postId, status, wide, alsoRefresh }: OwnStatusSelectProps) {
   const { t } = useTranslation();
-  const refresh = useRefresh();
+  const refresh = useRefresh(alsoRefresh);
   const save = useMutation({
     mutationFn: (next: ContentWorkStatus) => contentApi.setMyStatus(postId, next),
     onSuccess: async () => {
@@ -44,6 +56,7 @@ export function OwnStatusSelect({ postId, status }: { postId: string; status: Co
       value={save.isPending && save.variables ? save.variables : status}
       onChange={(next) => save.mutate(next)}
       label={t("content.work.mine")}
+      wide={wide}
       disabled={save.isPending}
     />
   );

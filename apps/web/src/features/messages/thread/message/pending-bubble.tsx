@@ -20,7 +20,7 @@ export function PendingBubble({ item, onRetry }: { item: OutgoingMessage; onRetr
           />
         )}
         {item.link && <LinkCard card={item.link} opens={false} className="mb-1" />}
-        <p className="break-words whitespace-pre-wrap">
+        <p className="wrap-break-word whitespace-pre-wrap">
           <bdi>{item.body}</bdi>
         </p>
         {!item.failed && (

@@ -1,18 +1,61 @@
 import type { AssignmentStatus } from "@cpsdesk/contracts";
 import { useState } from "react";
-import { byFilter, filterCounts, groupByStatus, pageOf, type StatusFilter } from "./task-list";
+import { byFilter, filterCounts, groupByStatus, pageOf } from "./task-list";
 
-/** A task list's status filter and page, and the rows they leave. */
-export function useTaskList<T>(items: readonly T[], statusOf: (item: T) => AssignmentStatus) {
-  const [filter, setFilter] = useState<StatusFilter>("all");
+interface TaskListOptions<T, K extends string> {
+  statusOf: (item: T) => AssignmentStatus;
+  /** The words a search looks through. */
+  searchText: (item: T) => string;
+  /** The item's kind, where the list mixes kinds. */
+  typeOf?: (item: T) => K;
+}
+
+/**
+ * A task list's search, type and status filters and its page, and the rows
+ * they leave. Status counts follow the search and type, so they add up to
+ * what the list can show.
+ */
+export function useTaskList<T, K extends string = never>(
+  items: readonly T[],
+  { statusOf, searchText, typeOf }: TaskListOptions<T, K>,
+) {
+  const [status, setStatus] = useState<AssignmentStatus | null>(null);
+  const [type, setType] = useState<K | null>(null);
+  const [typed, setTyped] = useState("");
   const [page, setPage] = useState(1);
-  const counts = filterCounts(items, statusOf);
-  const shown = byFilter(items, filter, statusOf);
+  const q = typed.trim().toLocaleLowerCase();
+  const narrowed = items.filter(
+    (item) =>
+      (!type || typeOf?.(item) === type) &&
+      (!q || searchText(item).toLocaleLowerCase().includes(q)),
+  );
+  const counts = filterCounts(narrowed, statusOf);
+  const shown = byFilter(narrowed, status ?? "all", statusOf);
   const current = pageOf(shown, page);
-  const groups = groupByStatus(current.rows, statusOf);
-  const choose = (next: StatusFilter) => {
-    setFilter(next);
-    setPage(1);
+  const firstPage =
+    <V>(set: (value: V) => void) =>
+    (value: V) => {
+      set(value);
+      setPage(1);
+    };
+  return {
+    status,
+    setStatus: firstPage(setStatus),
+    type,
+    setType: firstPage(setType),
+    typed,
+    search: firstPage(setTyped),
+    isFiltered: Boolean(status || type || q),
+    clear: () => {
+      setStatus(null);
+      setType(null);
+      setTyped("");
+      setPage(1);
+    },
+    counts,
+    shown,
+    groups: groupByStatus(current.rows, statusOf),
+    page: current.page,
+    setPage,
   };
-  return { filter, choose, counts, shown, groups, page: current.page, setPage };
 }

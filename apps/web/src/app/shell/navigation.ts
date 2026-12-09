@@ -81,6 +81,7 @@ const STAFF_MENU: readonly MenuItem[] = [
     label: "nav.inquiries",
     icon: MessageCircleQuestion,
     page: "inquiries.read",
+    badge: "inquiries",
   },
   { to: "/clients", label: "nav.clientsManagement", icon: Users, page: "clients.details" },
   { to: "/files", label: "nav.files", icon: Folder, page: "pages.files" },

@@ -14,15 +14,20 @@
       "title": "My tasks"
     },
     "filters": {
-      "label": "Filter by status",
-      "all": "All"
+      "search": "Search tasks",
+      "status": "Status",
+      "anyStatus": "Any status",
+      "type": "Type",
+      "anyType": "Any type",
+      "clear": "Clear filters"
     },
     "columns": {
-      "phase": "Phase",
       "due": "Due",
       "myStatus": "My status",
       "people": "People",
-      "status": "Status"
+      "status": "Status",
+      "task": "Task",
+      "type": "Type"
     },
     "noDue": "No due date",
     "overdue": "Overdue",
@@ -46,21 +51,11 @@
     "personStatus": "{{name}} · {{status}}",
     "morePeople_one": "+{{count}}",
     "morePeople_other": "+{{count}}",
-    "progress": "{{done}}/{{total}} done",
     "person": {
       "label": "Filter the team's tasks by person",
       "everyone": "Everyone",
       "search": "Search people",
       "empty": "No one by that name."
-    },
-    "attention": {
-      "title": "Needs attention",
-      "text_one": "{{count}} phase has nobody assigned, so it can never complete.",
-      "text_other": "{{count}} phases have nobody assigned, so they can never complete.",
-      "show": "Show phases",
-      "hide": "Hide phases",
-      "assign": "Assign people",
-      "assignLabel": "Assign people to {{title}}"
     },
     "calendar": {
       "views": "Calendar view",
@@ -111,6 +106,11 @@
       "label": "Tasks by status: {{todo}} new, {{inProgress}} in progress, {{done}} done",
       "block": "{{status}}: {{count}} ({{percent}}%)",
       "percent": "{{percent}}%"
+    },
+    "type": {
+      "phase": "Phase",
+      "content": "Content",
+      "inquiry": "Inquiry"
     }
   }
 }

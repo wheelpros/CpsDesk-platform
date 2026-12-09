@@ -8,6 +8,7 @@ type Role = "director" | "manager" | "superAdmin" | "admin" | "client";
 type Staff = Exclude<Role, "client">;
 
 export interface ContentTestbed {
+  testApp: TestApp;
   f: ProjectFixtures;
   /** Session cookies, by who is signed in. */
   as: Record<Role, string>;
@@ -25,6 +26,7 @@ export function contentTestbed(): ContentTestbed {
 
   beforeAll(async () => {
     testApp = await startTestApp();
+    bed.testApp = testApp;
     bed.f = await projectFixtures(testApp);
     bed.as = {
       director: await signIn(testApp.app, "acme"),

@@ -7,7 +7,7 @@ import { useFormatDate } from "@/shared/lib/time/dates";
 import { Card } from "@/shared/ui/card";
 import { PageHeader } from "@/shared/ui/page-header";
 import { StatusPill, Timeline } from "../project-labels";
-import { StatTiles } from "../stat-tiles";
+import { StatTiles } from "@/shared/ui/stat-tiles";
 import { ClientUpdates } from "./client-updates";
 
 /** A client's own project, as the original user-project-details.html. */

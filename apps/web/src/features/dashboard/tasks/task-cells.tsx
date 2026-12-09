@@ -1,6 +1,5 @@
 import type { AssignmentStatus } from "@cpsdesk/contracts";
 import { Link } from "@tanstack/react-router";
-import { CircleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
 import { useFormatDate } from "@/shared/lib/time/dates";
@@ -32,19 +31,16 @@ export function PhaseCell({ projectId, phaseId, title, projectTitle, clientName 
   );
 }
 
-/** When it is due, in red with "Overdue" once that day has passed. */
+/** When it is due, in red once that day has passed. */
 export function DueCell({ dueDate, overdue }: { dueDate: string | null; overdue: boolean }) {
   const { t } = useTranslation();
   const formatDate = useFormatDate();
   if (!dueDate) return <span className="text-ink-muted">{t("dashboard.noDue")}</span>;
   if (!overdue) return <span className="whitespace-nowrap">{formatDate(dueDate)}</span>;
   return (
-    <span className="grid gap-0.5 font-bold text-danger">
-      <span className="whitespace-nowrap">{formatDate(dueDate)}</span>
-      <span className="flex items-center gap-1 text-xs">
-        <CircleAlert className="size-3.5 shrink-0" aria-hidden />
-        {t("dashboard.overdue")}
-      </span>
+    <span className="font-bold whitespace-nowrap text-danger">
+      {formatDate(dueDate)}
+      <span className="sr-only"> {t("dashboard.overdue")}</span>
     </span>
   );
 }

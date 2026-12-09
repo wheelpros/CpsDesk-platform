@@ -5,11 +5,10 @@ import { LoadingRows } from "@/shared/ui/loading-rows";
 import { teamWorkQuery } from "../dashboard-queries";
 import { OverviewSkeleton } from "../overview/overview-skeleton";
 import { StatusOverview } from "../overview/status-overview";
-import { NeedsAttention } from "./needs-attention";
 import { TeamTasksPanel } from "./team-tasks-panel";
 
 /**
- * Team tasks: the team's figures, what needs attention, then every phase.
+ * Team tasks: the team's figures, then every task.
  * Picking a person narrows the figures and the list to that person's phases.
  */
 export function TeamWorkView() {
@@ -24,7 +23,7 @@ export function TeamWorkView() {
       </>
     );
   }
-  const { items, counts, unassigned, people, trend, doneThisWeek, doneLastWeek } = work.data;
+  const { items, counts, people, trend, doneThisWeek, doneLastWeek } = work.data;
   return (
     <div aria-busy={work.isFetching}>
       <StatusOverview
@@ -34,7 +33,6 @@ export function TeamWorkView() {
         doneThisWeek={doneThisWeek}
         doneLastWeek={doneLastWeek}
       />
-      <NeedsAttention phases={unassigned} />
       <TeamTasksPanel items={items} people={people} person={person} onPerson={setPerson} />
     </div>
   );

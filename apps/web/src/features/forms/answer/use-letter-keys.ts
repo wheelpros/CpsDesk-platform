@@ -1,7 +1,7 @@
 import type { FormQuestion } from "@cpsdesk/contracts";
 import { useEffect } from "react";
 import type { Answer } from "./answers";
-import { toggleChoice } from "./controls/choice-tiles";
+import { toggleChoice } from "@/shared/lib/choices";
 
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement &&

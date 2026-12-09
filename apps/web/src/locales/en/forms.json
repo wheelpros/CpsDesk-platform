@@ -105,9 +105,7 @@
       "title": "Leave without sending?",
       "body": "This form is not sent. Your work stays in this browser until you come back.",
       "filesTitle": "Leave without sending your files?",
-      "filesBody": "Your written answers are saved. Files are only sent with the form, so you will choose them again.",
-      "leave": "Leave",
-      "stay": "Keep working"
+      "filesBody": "Your written answers are saved. Files are only sent with the form, so you will choose them again."
     },
     "profile": {
       "assigned": "Surveys assigned",

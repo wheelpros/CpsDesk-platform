@@ -4,7 +4,7 @@ import { CircleCheck, Layers, Plus, Timer } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { buttonVariants } from "@/shared/ui/button";
 import { PageHeader } from "@/shared/ui/page-header";
-import { StatTiles } from "../stat-tiles";
+import { StatTiles } from "@/shared/ui/stat-tiles";
 import { ProjectDetailsCard } from "./project-details-card";
 import { ProjectPhases } from "./project-phases";
 

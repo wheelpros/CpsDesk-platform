@@ -1,6 +1,6 @@
-import type { FormQuestion } from "@cpsdesk/contracts";
 import { Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { toggleChoice } from "@/shared/lib/choices";
 import { cn } from "@/shared/lib/cn";
 import { Button } from "@/shared/ui/button";
 import type { Answer } from "../answers";
@@ -9,19 +9,6 @@ import type { AnswerControlProps } from "./answer-control";
 import { noteIdOf } from "./answer-note";
 
 const chosenIn = (answer: Answer | undefined) => (Array.isArray(answer) ? answer : []);
-
-/** The choices after picking one, in the order the form lists them. */
-export function toggleChoice(
-  question: Pick<FormQuestion, "single" | "options">,
-  answer: Answer | undefined,
-  option: string,
-): string[] {
-  if (question.single) return [option];
-  const chosen = chosenIn(answer);
-  return question.options.filter((item) =>
-    item === option ? !chosen.includes(option) : chosen.includes(item),
-  );
-}
 
 /** A checklist as tiles: radio buttons when only one may be chosen. */
 export function ChoiceTiles({
@@ -50,7 +37,7 @@ export function ChoiceTiles({
           <label
             key={option}
             className={cn(
-              "group relative flex min-h-14 items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3.5 text-base [overflow-wrap:anywhere] hover:border-[color-mix(in_srgb,var(--tint)_35%,var(--surface))] has-checked:border-(--tint) has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus",
+              "group relative flex min-h-14 items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3.5 text-base wrap-anywhere hover:border-[color-mix(in_srgb,var(--tint)_35%,var(--surface))] has-checked:border-(--tint) has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus",
               size === "large" ? "bg-surface tablet:rounded-[1.25rem] tablet:p-4.5" : "bg-field",
             )}
           >

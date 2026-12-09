@@ -57,11 +57,11 @@ for (const language of LANGUAGES) {
       await page.getByRole("button").filter({ hasText: "Second?" }).click();
       await page.getByRole("textbox", { name: m.builder.questionText }).fill("");
       await button(page, m.builder.done).click();
-      await expect(button(page, m.fix.fix)).toBeVisible();
+      await expect(page.getByText(m.check.prompt)).toBeVisible();
       await expectFits(page);
       await page.getByRole("button", { name: m.builder.addSection }).click();
       await page.getByRole("link", { name: m.builder.back }).click();
-      await page.getByRole("alertdialog").getByRole("button", { name: m.leave.leave }).click();
+      await page.getByRole("alertdialog").getByRole("button", { name: shared.leave }).click();
 
       await signIn(page, subdomain, client);
       await answer(page, form.id);

@@ -1,0 +1,140 @@
+{
+  "inquiries": {
+    "builder": {
+      "newTitle": "New inquiry",
+      "newSubtitle": "A public form that turns answers into leads.",
+      "editTitle": "Edit inquiry",
+      "editSubtitle": "Changes show on the form straight away.",
+      "backToInquiry": "Back to inquiry",
+      "back": "Back",
+      "next": "Next",
+      "create": "Create inquiry",
+      "save": "Save changes",
+      "created": "{{name}} is ready to share.",
+      "saved": "{{name}} was saved.",
+      "stale": "Someone else changed this inquiry while you were editing. Reload to see their changes, then make yours again.",
+      "fixSteps": "Check {{steps}} before saving.",
+      "leave": {
+        "title": "Leave without saving?",
+        "body": "Your changes to this inquiry will be lost."
+      },
+      "steps": {
+        "label": "Inquiry steps",
+        "needsFix": "needs a fix",
+        "details": {
+          "title": "Details",
+          "audience": "Visitors see",
+          "hint": "The title and introduction open the form; the link is where people find it."
+        },
+        "questions": {
+          "title": "Questions",
+          "audience": "Visitors answer",
+          "hint": "How to reach them, what to ask, and what they read once they've sent it."
+        },
+        "settings": {
+          "title": "Settings",
+          "audience": "Team only",
+          "hint": "Who follows the leads up, and when the form stops taking answers."
+        },
+        "preview": {
+          "title": "Preview",
+          "audience": "Last look",
+          "hint": "The form as visitors will see it. Try it: nothing is sent."
+        }
+      },
+      "title": "Title",
+      "intro": "Introduction",
+      "introHint": "A few lines under the title saying what this is for.",
+      "slug": "Link",
+      "slugHint": "Lowercase letters, numbers and hyphens.",
+      "linkPreview": "People answer at",
+      "slugMoved": "The old link will stop working. Anyone who has it will need the new one.",
+      "contact": {
+        "title": "Contact details",
+        "nameAlways": "Their name is always asked. Ask for an email, a phone number or both.",
+        "emailRule": "Email",
+        "phoneRule": "Phone",
+        "rules": {
+          "required": "Required",
+          "optional": "Optional",
+          "off": "Don't ask"
+        }
+      },
+      "questions": {
+        "title_one": "{{count}} question",
+        "title_other": "{{count}} questions",
+        "answersKept_one": "The {{count}} lead already in keeps its answers, even to questions you take out.",
+        "answersKept_other": "The {{count}} leads already in keep their answers, even to questions you take out.",
+        "heading": "Question {{number}} · {{kind}}",
+        "prompt": "Question {{number}}",
+        "type": "Type",
+        "types": {
+          "text": "Short answer",
+          "paragraph": "Paragraph",
+          "checklist": "Checklist"
+        },
+        "add": {
+          "text": "Add short answer",
+          "paragraph": "Add paragraph",
+          "checklist": "Add checklist"
+        },
+        "required": "Required",
+        "single": "One choice only",
+        "singleHint": "Radio buttons instead of tick boxes.",
+        "moveUp": "Move question {{number}} up",
+        "moveDown": "Move question {{number}} down",
+        "remove": "Remove question {{number}}",
+        "full_one": "An inquiry holds up to {{count}} question.",
+        "full_other": "An inquiry holds up to {{count}} questions.",
+        "untitled": "Untitled question"
+      },
+      "options": {
+        "title": "Choices",
+        "option": "Choice {{number}}",
+        "remove": "Remove choice {{number}}",
+        "add": "Add choice"
+      },
+      "thankYou": "Thank-you message",
+      "thankYouHint": "Shown once they've sent the form. Leave it empty for the usual one.",
+      "owner": "Owner",
+      "ownerHint": "Gets an email about each new lead and follows it up.",
+      "pickOwner": "Pick an owner",
+      "searchPeople": "Search people",
+      "noPeople": "No one matches",
+      "reference": "Reference",
+      "referenceHint": "Your own code for it, such as a campaign. Visitors don't see it.",
+      "takingAnswers": "Taking answers",
+      "takingAnswersHint": "Turn off to close the form without deleting it.",
+      "closesOn": "Closing day",
+      "closesOnHint": "The last day answers are taken. Leave empty to keep it open.",
+      "noClosingDay": "No closing day",
+      "clearClosingDay": "No closing day",
+      "preview": {
+        "link": "Link",
+        "yes": "Yes",
+        "no": "No",
+        "form": "The form",
+        "untitled": "Untitled inquiry",
+        "tryIt": "Check my answers",
+        "nothingSent": "This is a preview: nothing is sent.",
+        "allGood": "Those answers would go through."
+      },
+      "errors": {
+        "title": "Give the inquiry a title.",
+        "tooLong": "That's too long.",
+        "slug": "Use lowercase letters, numbers and single hyphens, like free-audit.",
+        "slugTaken": "Another inquiry already uses this link. Pick another.",
+        "prompt": "Write the question.",
+        "optionEmpty": "Fill in every choice, or remove the empty ones.",
+        "optionNeeded": "Add at least one choice.",
+        "optionTwice": "Each choice must be different.",
+        "optionLimit": "A checklist holds up to 20 choices.",
+        "questionNeeded": "Add at least one question.",
+        "questionLimit": "An inquiry holds up to 30 questions.",
+        "owner": "Pick who follows the leads up.",
+        "closesInThePast": "Pick today or a later day.",
+        "contact": "Ask for an email or a phone number, so the lead can be reached."
+      }
+    }
+  }
+}

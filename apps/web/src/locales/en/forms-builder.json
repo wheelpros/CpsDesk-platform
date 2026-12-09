@@ -6,8 +6,6 @@
       "back": "Back to Forms",
       "direct": "Goes straight to the client.",
       "viaReview": "A reviewer checks it before the client sees it.",
-      "ready": "Ready to send",
-      "percentReady": "{{percent}}% ready",
       "restored": "Your unsent work is back.",
       "startOver": "Start over",
       "step": {
@@ -64,7 +62,24 @@
       "done": "Done",
       "full": "A form holds up to {{max}} questions.",
       "nextDirect": "The client gets an email and can answer straight away.",
-      "nextReview": "A reviewer checks it first. The client sees it after approval."
+      "nextReview": "A reviewer checks it first. The client sees it after approval.",
+      "steps": {
+        "label": "Form steps",
+        "needsFix": "needs a fix",
+        "details": {
+          "audience": "Client sees",
+          "hint": "Who the form is for, its name, and a few words on why it is asked."
+        },
+        "questions": {
+          "audience": "Client answers",
+          "hint": "What to ask, in one list or in sections."
+        },
+        "preview": {
+          "audience": "Last look",
+          "hint": "The form as the client will see it. Open any question to change it."
+        }
+      },
+      "fixSteps": "Check {{steps}} before sending."
     },
     "check": {
       "client": "Choose who receives this form.",
@@ -75,16 +90,6 @@
       "prompt": "Write this question.",
       "noOption": "Add at least one option.",
       "repeatedOption": "“{{option}}” is already an option."
-    },
-    "fix": {
-      "count_one": "{{count}} thing to finish",
-      "count_other": "{{count}} things to finish",
-      "question": "Question {{number}}:",
-      "section": "Section {{number}}:",
-      "previous": "Previous one",
-      "next": "Next one",
-      "fix": "Fix it",
-      "allFixed": "All fixed"
     },
     "deleteSection": {
       "title": "Delete this section?",

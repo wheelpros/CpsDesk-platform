@@ -10,6 +10,7 @@ import { questionsOf, type DraftSection } from "../draft/draft";
 import { PAPER } from "../paper";
 import { QuestionNumber } from "../questions/question-number";
 import { QuestionTitle } from "../questions/question-line";
+import { BuilderStepHeading } from "../steps/builder-step-heading";
 
 interface PreviewStepProps {
   clientName: string;
@@ -24,48 +25,55 @@ export function PreviewStep({ clientName, reviews }: PreviewStepProps) {
   const required = questions.filter((question) => question.required).length;
   const minutes = minutesFor(questions);
   return (
-    <article className={cn(PAPER, "grid gap-4 tablet:p-8")}>
-      <header className="grid gap-1">
-        <p className="text-sm text-ink-muted">
-          {t("forms.reader.for")} <bdi>{clientName}</bdi>
-        </p>
-        <h2 className="text-[22px] font-bold [overflow-wrap:anywhere] tablet:text-2xl">
-          <bdi>{draft.title}</bdi>
-        </h2>
-        {draft.description.trim() && (
-          <p className="text-sm whitespace-pre-line">
-            <bdi>{draft.description}</bdi>
+    <div className="grid gap-4.5">
+      <BuilderStepHeading step="preview" />
+      <article className={cn(PAPER, "grid gap-4 tablet:p-8")}>
+        <header className="grid gap-1">
+          <p className="text-sm text-ink-muted">
+            {t("forms.reader.for")} <bdi>{clientName}</bdi>
           </p>
-        )}
-      </header>
-      <FactTiles
-        facts={[
-          {
-            icon: MessageSquareText,
-            value: questions.length,
-            label: t("forms.fact.questions", { count: questions.length }),
-          },
-          { icon: Star, value: required, label: t("forms.fact.required") },
-          { icon: Clock, value: `~${minutes}`, label: t("forms.fact.minutes", { count: minutes }) },
-          ...(sectioned
-            ? [
-                {
-                  icon: Layers,
-                  value: draft.sections.length,
-                  label: t("forms.fact.sections", { count: draft.sections.length }),
-                },
-              ]
-            : []),
-        ]}
-      />
-      {draft.sections.map((section) => (
-        <PreviewSection key={section.key} section={section} />
-      ))}
-      <p className="flex items-center gap-2.5 rounded-control bg-success-soft p-3.5 text-sm text-success">
-        <Send className="size-4 shrink-0 rtl:-scale-x-100" aria-hidden />
-        {t(reviews ? "forms.builder.nextDirect" : "forms.builder.nextReview")}
-      </p>
-    </article>
+          <h2 className="text-[22px] font-bold [overflow-wrap:anywhere] tablet:text-2xl">
+            <bdi>{draft.title}</bdi>
+          </h2>
+          {draft.description.trim() && (
+            <p className="text-sm whitespace-pre-line">
+              <bdi>{draft.description}</bdi>
+            </p>
+          )}
+        </header>
+        <FactTiles
+          facts={[
+            {
+              icon: MessageSquareText,
+              value: questions.length,
+              label: t("forms.fact.questions", { count: questions.length }),
+            },
+            { icon: Star, value: required, label: t("forms.fact.required") },
+            {
+              icon: Clock,
+              value: `~${minutes}`,
+              label: t("forms.fact.minutes", { count: minutes }),
+            },
+            ...(sectioned
+              ? [
+                  {
+                    icon: Layers,
+                    value: draft.sections.length,
+                    label: t("forms.fact.sections", { count: draft.sections.length }),
+                  },
+                ]
+              : []),
+          ]}
+        />
+        {draft.sections.map((section) => (
+          <PreviewSection key={section.key} section={section} />
+        ))}
+        <p className="flex items-center gap-2.5 rounded-control bg-success-soft p-3.5 text-sm text-success">
+          <Send className="size-4 shrink-0 rtl:-scale-x-100" aria-hidden />
+          {t(reviews ? "forms.builder.nextDirect" : "forms.builder.nextReview")}
+        </p>
+      </article>
+    </div>
   );
 }
 

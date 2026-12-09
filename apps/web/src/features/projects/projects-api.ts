@@ -31,6 +31,7 @@ import {
 } from "@cpsdesk/contracts";
 import { z } from "zod";
 import { request, send } from "@/shared/lib/api";
+import { withParams } from "@/shared/lib/with-params";
 
 export interface ProjectListQuery {
   page: number;
@@ -46,14 +47,6 @@ export interface PhaseListQuery {
 }
 
 const nothing = z.null();
-
-function withParams(path: string, params: Record<string, string | number | null>) {
-  const search = new URLSearchParams();
-  for (const [key, value] of Object.entries(params)) {
-    if (value !== null && value !== "") search.set(key, String(value));
-  }
-  return `${path}?${search}`;
-}
 
 const formWith = (file: File) => {
   const body = new FormData();

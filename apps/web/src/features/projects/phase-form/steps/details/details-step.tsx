@@ -9,11 +9,11 @@ import { useId } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import type { FileChanges } from "@/shared/ui/files/files-field";
-import { FormField } from "@/shared/ui/form-field";
+import { FIELD_LABEL, FormField } from "@/shared/ui/form-field";
 import { ImagePicker, type ImageChange } from "@/shared/ui/image-picker";
 import { Input } from "@/shared/ui/input";
 import { RichTextEditor } from "@/shared/ui/rich-text-editor";
-import { FormCard } from "../../parts/form-card";
+import { FormCard } from "@/shared/ui/form-steps/form-card";
 import { MediaFields } from "../../parts/media-fields";
 import type { PhaseFormValues } from "../../model/phase-form-schema";
 import { PhaseStepHeading } from "../phase-step-heading";
@@ -75,7 +75,7 @@ export function DetailsStep({
           name="description"
           render={({ field: description }) => (
             <div className="grid gap-2">
-              <span id={descriptionLabel} className="text-[13px]">
+              <span id={descriptionLabel} className={FIELD_LABEL}>
                 {t("projects.phaseForm.description")}
               </span>
               <RichTextEditor

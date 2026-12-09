@@ -4,7 +4,7 @@ import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { VisibilityBadge } from "@/features/projects/project-labels";
-import { FormCard } from "../../parts/form-card";
+import { FormCard } from "@/shared/ui/form-steps/form-card";
 import type { PhaseFormValues } from "../../model/phase-form-schema";
 import { PhaseStepHeading } from "../phase-step-heading";
 import { ScheduleFields } from "./schedule-fields";

@@ -1,4 +1,4 @@
-import { expect, test } from "../support/fixtures";
+import { expect, test, type Page } from "../support/fixtures";
 import { agencyUrl } from "../support/environment";
 import {
   journeysIn,
@@ -14,7 +14,9 @@ import {
 import { expectNoViolations } from "../support/accessibility";
 
 for (const language of LANGUAGES) {
-  const { name, subdomain, m, twoLeft, oneLeft } = language;
+  const { name, subdomain, m, shared } = language;
+  const fixAlert = (page: Page) =>
+    page.getByRole("alert").filter({ hasText: m.builder.fixSteps.split("{{")[0]!.trim() });
   const { manager, openForms, find, card, button } = journeysIn(language);
 
   test.describe(`Forms in ${name}: build`, () => {
@@ -25,18 +27,17 @@ for (const language of LANGUAGES) {
       await expectFits(page);
       await page.getByRole("link", { name: m.new }).click();
 
-      // Nothing is blocked silently: Continue goes to what is missing.
+      // Nothing is blocked silently: Continue marks the step and goes to what is missing.
       await button(page, m.builder.continue).click();
       await expect(page.getByText(m.check.client).first()).toBeVisible();
-      await expect(page.getByText(twoLeft).first()).toBeVisible();
+      await expect(fixAlert(page)).toContainText(m.builder.step.details);
       await expectFits(page);
       await page.getByRole("combobox", { name: m.builder.chooseClient }).click();
       await page.getByRole("option").first().click();
       // Continue takes the person to the name, still missing: nothing claims all is fixed.
       await button(page, m.builder.continue).click();
       await expect(page.getByLabel(m.builder.name)).toBeFocused();
-      await expect(page.getByText(oneLeft).first()).toBeVisible();
-      await expect(page.getByText(m.fix.allFixed)).toHaveCount(0);
+      await expect(fixAlert(page)).toContainText(m.builder.step.details);
       await page.getByLabel(m.builder.name).fill(title);
       await button(page, m.builder.continue).click();
 
@@ -81,7 +82,7 @@ for (const language of LANGUAGES) {
 
       await button(page, m.builder.continue).click();
       await expect(page.getByRole("heading", { level: 2, name: title })).toBeVisible();
-      await expect(page.getByText(m.builder.ready)).toBeVisible();
+      await expect(fixAlert(page)).toHaveCount(0);
       await expectFits(page);
       await button(page, m.builder.send).click();
       await expect(page.getByText(m.toast.sent)).toBeVisible();
@@ -97,10 +98,10 @@ for (const language of LANGUAGES) {
       await page.getByRole("link", { name: m.builder.back }).click();
       const ask = page.getByRole("alertdialog", { name: m.leave.title });
       await expectNoViolations(page);
-      await ask.getByRole("button", { name: m.leave.stay }).click();
+      await ask.getByRole("button", { name: shared.stay }).click();
       await expect(page.getByLabel(m.builder.name)).toHaveValue(title);
       await page.getByRole("link", { name: m.builder.back }).click();
-      await ask.getByRole("button", { name: m.leave.leave }).click();
+      await ask.getByRole("button", { name: shared.leave }).click();
       await page.getByRole("link", { name: m.new }).click();
       await expect(page.getByText(m.builder.restored)).toBeVisible();
       await expect(page.getByLabel(m.builder.name)).toHaveValue(title);

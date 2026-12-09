@@ -3,14 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/shared/ui/sonner";
 import { useFocusTarget } from "../common/use-focus-target";
-import {
-  checksOf,
-  fieldId,
-  fieldKey,
-  readiness,
-  type BuilderStep,
-  type Check,
-} from "./checks/checks";
+import { checksOf, fieldId, fieldKey, type BuilderStep, type Check } from "./checks/checks";
 import { isSectioned, newQuestion, questionsOf, type FormDraft } from "./draft/draft";
 import {
   addQuestion,
@@ -34,11 +27,15 @@ export function useBuilder(initial: FormDraft) {
   const focus = useFocusTarget();
 
   const checks = checksOf(draft);
-  // What the person has been told is missing. It stays until fixed, so counters and the
-  // fix bar don't drop it while its field has focus.
+  // What the person has been told is missing. It stays until fixed, so a step's mark
+  // doesn't drop while its field has focus.
   const outstanding = checks.filter(({ key, step: of }) => visits.isVisited(key) || tried.has(of));
   // A field's own message hides while it is being typed in.
   const visible = outstanding.filter(({ key }) => !visits.isFocused(key));
+  /** Steps that were checked on moving on and still have something to fix. */
+  const failedSteps = [
+    ...new Set(checks.filter((check) => tried.has(check.step)).map((check) => check.step)),
+  ];
   const section = draft.sections.find(({ key }) => key === sectionKey) ?? draft.sections[0]!;
 
   /** Closes the open question, which then shows what it is missing. */
@@ -70,13 +67,21 @@ export function useBuilder(initial: FormDraft) {
     focus(check.fieldId ?? fieldId(fieldKey.questions));
   };
 
-  /** Moves to a step, or to the first thing an earlier step still needs. */
+  /** Marks each step before this one that still needs something, and opens the first thing. */
+  const stopsBefore = (to: BuilderStep) => {
+    const missing = checks.filter((check) => check.step < to);
+    if (!missing.length) return false;
+    setTried((current) => new Set([...current, ...missing.map((check) => check.step)]));
+    goTo(missing[0]!);
+    return true;
+  };
+
+  /**
+   * Going back is free. Moving on checks the steps left behind: each one with
+   * something missing is marked, and the first thing missing is opened.
+   */
   const goToStep = (to: BuilderStep) => {
-    const missing = checks.find((check) => check.step < to);
-    if (missing) {
-      setTried((current) => new Set([...current, missing.step]));
-      return goTo(missing);
-    }
+    if (to > step && stopsBefore(to)) return;
     leaveQuestion();
     setQuestionKey(null);
     setStep(to);
@@ -125,14 +130,15 @@ export function useBuilder(initial: FormDraft) {
     sectioned: isSectioned(draft),
     checks,
     outstanding,
-    readiness: readiness(draft, checks),
+    failedSteps,
     errorOf: (key: string) => visible.find((check) => check.key === key) ?? null,
-    isDone: (key: string) => !checks.some((check) => check.key === key),
     fieldHandlers: visits.handlers,
     visit: visits.visit,
     focus,
     goTo,
     goToStep,
+    /** True when nothing is missing; otherwise it shows what is. */
+    readyToSend: () => !stopsBefore(3),
     openQuestion,
     openSection,
     insertQuestion,

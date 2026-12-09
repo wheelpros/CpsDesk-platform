@@ -75,7 +75,7 @@ export const PERMISSIONS = {
   "tasks.edit_any": { area: "projects", roles: ["account_manager"] },
   "tasks.see_drafts": { area: "projects", roles: ["account_manager"] },
 
-  "inquiries.read": { area: "inquiries", roles: [] },
+  "inquiries.read": { area: "inquiries", roles: ["account_manager"] },
   "inquiries.write": { area: "inquiries", roles: [] },
 
   "clients.details": { area: "clients", roles: ["super_admin", "account_manager"] },

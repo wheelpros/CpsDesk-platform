@@ -7,7 +7,6 @@ import {
   FORM_OPTION_LIMIT,
   FORM_OPTION_MAX_LENGTH,
   FORM_PARAGRAPH_MAX_LENGTH,
-  FORM_PROMPT_MAX_LENGTH,
   FORM_QUESTION_LIMIT,
   FORM_QUESTION_TYPES,
   FORM_SECTION_LIMIT,
@@ -16,6 +15,7 @@ import {
   FORM_TITLE_MAX_LENGTH,
 } from "./limits";
 import { optionalText } from "../shared/contact-fields";
+import { isUnique, questionInputSchema } from "../shared/questions";
 
 const listFields = {
   page: z.coerce.number().int().min(1).max(100_000).catch(1),
@@ -46,29 +46,11 @@ export type ClientFormsQuery = z.infer<typeof clientFormsQuerySchema>;
 
 const version = z.number().int().positive();
 
-const isUnique = (values: readonly string[]) => new Set(values).size === values.length;
-
-/** A question as the builder sends it. `id` is null until it has been saved once. */
-export const formQuestionInputSchema = z
-  .object({
-    id: z.uuid().nullable(),
-    type: z.enum(FORM_QUESTION_TYPES),
-    prompt: z.string().trim().min(1).max(FORM_PROMPT_MAX_LENGTH),
-    required: z.boolean(),
-    options: z
-      .array(z.string().trim().min(1).max(FORM_OPTION_MAX_LENGTH))
-      .max(FORM_OPTION_LIMIT)
-      .refine(isUnique, "The same option is there twice"),
-    single: z.boolean(),
-  })
-  // Only a checklist has options, so another type's leftovers are dropped.
-  .transform((question) =>
-    question.type === "checklist" ? question : { ...question, options: [], single: false },
-  )
-  .refine((question) => question.type !== "checklist" || question.options.length > 0, {
-    message: "A checklist needs an option",
-    path: ["options"],
-  });
+/** A question as the Forms builder sends it. */
+export const formQuestionInputSchema = questionInputSchema({
+  types: FORM_QUESTION_TYPES,
+  optionLimit: FORM_OPTION_LIMIT,
+});
 export type FormQuestionInput = z.infer<typeof formQuestionInputSchema>;
 
 /** One section, or the whole of a simple form when it is the only one and has no title. */

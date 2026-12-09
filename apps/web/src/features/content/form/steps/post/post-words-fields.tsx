@@ -5,7 +5,7 @@ import {
 } from "@cpsdesk/contracts";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { FormField } from "@/shared/ui/form-field";
+import { FIELD_LABEL, FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { RichTextEditor } from "@/shared/ui/rich-text-editor";
 import type { PostFormValues } from "../../model/post-form-schema";
@@ -41,7 +41,7 @@ export function PostWordsFields({ form }: { form: UseFormReturn<PostFormValues> 
         name="caption"
         render={({ field: caption }) => (
           <div className="grid gap-2">
-            <span id="post-caption-label" className="text-[13px]">
+            <span id="post-caption-label" className={FIELD_LABEL}>
               {t("content.form.caption")}
             </span>
             <RichTextEditor

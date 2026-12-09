@@ -2,7 +2,7 @@ import type { PhaseFileKind, PhaseTeamOptions, StaffPhase } from "@cpsdesk/contr
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import type { FileChanges } from "@/shared/ui/files/files-field";
-import { FormCard } from "../../parts/form-card";
+import { FormCard } from "@/shared/ui/form-steps/form-card";
 import { MediaFields } from "../../parts/media-fields";
 import { NotesField } from "./notes/notes-field";
 import { PeopleField } from "./people/people-field";

@@ -26,7 +26,14 @@ export class TeamWorkService {
     if (!viewer.holds.has("pages.dashboard") || !viewer.holds.has("team.overview")) {
       throw notFound();
     }
-    const snapshot = await this.work.snapshot(agency.id, viewer);
+    const snapshot = await this.work.snapshot(agency.id, viewer, {
+      content: viewer.holds.has("pages.content"),
+      leads: viewer.holds.has("inquiries.write")
+        ? "all"
+        : viewer.holds.has("inquiries.read")
+          ? "own"
+          : "none",
+    });
     const now = new Date();
     return presentTeamWork(snapshot, query.person, now, todayIn(agency.timeZone, now));
   }

@@ -28,6 +28,13 @@ import {
 } from "./routes/project-routes";
 import { contentRoute, newPostRoute, editPostRoute, postRoute } from "./routes/content-routes";
 import { formsRoute, newFormRoute, editFormRoute, answerFormRoute } from "./routes/form-routes";
+import {
+  inquiriesRoute,
+  inquiryRoute,
+  newInquiryRoute,
+  editInquiryRoute,
+  publicInquiryRoute,
+} from "./routes/inquiry-routes";
 import { COMING_SOON, page } from "./routes/menu-routes";
 import { messagesRoute } from "./routes/messages-route";
 
@@ -38,6 +45,7 @@ const routeTree = rootRoute.addChildren([
   resetPasswordRoute,
   acceptInvitationRoute,
   bookRoute,
+  publicInquiryRoute,
   appRoute.addChildren([
     page("/", DashboardPage),
     page("/clients", ClientsPage),
@@ -53,6 +61,10 @@ const routeTree = rootRoute.addChildren([
     newFormRoute,
     editFormRoute,
     answerFormRoute,
+    inquiriesRoute,
+    newInquiryRoute,
+    inquiryRoute,
+    editInquiryRoute,
     contentRoute,
     newPostRoute,
     postRoute,

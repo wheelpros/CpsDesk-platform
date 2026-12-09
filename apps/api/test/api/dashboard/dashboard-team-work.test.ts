@@ -16,7 +16,6 @@ interface Item {
   projectId: string;
   status: string;
   overdue: boolean;
-  progress: { done: number; total: number };
   people: { userId: string; name: string; status: string }[];
 }
 
@@ -58,11 +57,11 @@ describe("the team's work on the Director's dashboard", () => {
     const res = await teamWork(director);
     expect(res.statusCode).toBe(200);
     const items = ours(res.json().items);
-    expect(items.map((i) => [i.title, i.status, i.overdue, i.progress])).toEqual([
-      ["Hidden draft", "todo", false, { done: 0, total: 0 }],
-      ["Waiting for people", "todo", false, { done: 0, total: 0 }],
-      ["Shared design", "in_progress", true, { done: 1, total: 2 }],
-      ["Solo copy", "done", false, { done: 1, total: 1 }],
+    expect(items.map((i) => [i.title, i.status, i.overdue])).toEqual([
+      ["Hidden draft", "todo", false],
+      ["Waiting for people", "todo", false],
+      ["Shared design", "in_progress", true],
+      ["Solo copy", "done", false],
     ]);
     const shared = items.find((i) => i.title === "Shared design")!;
     expect(shared.people.map((p) => [p.name, p.status])).toEqual([
@@ -71,17 +70,8 @@ describe("the team's work on the Director's dashboard", () => {
     ]);
   });
 
-  it("flags the phases nobody is on and lists everyone on one", async () => {
+  it("lists everyone on a phase", async () => {
     const work = (await teamWork(director)).json();
-    const unassigned = work.unassigned.filter(
-      (p: { projectId: string }) => p.projectId === projectId,
-    );
-    expect(
-      unassigned.map((p: { title: string; clientName: string }) => [p.title, p.clientName]),
-    ).toEqual([
-      ["Hidden draft", "Northwind Trading"],
-      ["Waiting for people", "Northwind Trading"],
-    ]);
     const names = work.people.map((p: { name: string }) => p.name);
     expect(names).toEqual(expect.arrayContaining(["Amal Teamwork", "Badr Teamwork"]));
     expect(work.projects).toBeGreaterThanOrEqual(1);

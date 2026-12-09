@@ -35,3 +35,7 @@ export * from "./content/approval-rounds";
 export * from "./messages/messages";
 export * from "./messages/message-settings";
 export * from "./messages/push";
+export * from "./inquiries/inquiries";
+export * from "./inquiries/inquiry-questions";
+export * from "./inquiries/inquiry-leads";
+export * from "./inquiries/inquiry-lead-details";

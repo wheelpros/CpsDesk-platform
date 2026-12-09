@@ -1,0 +1,28 @@
+{
+  "inquiries": {
+    "answer": {
+      "loading": "Opening the form",
+      "missing": "This form isn't here",
+      "missingBody": "The link may be mistyped, or the form has been taken down.",
+      "failed": "The form didn't open",
+      "failedBody": "Something went wrong on our side. Try again in a moment.",
+      "closedBody": "This form isn't taking answers any more.",
+      "name": "Your name",
+      "email": "Email",
+      "phone": "Phone",
+      "optional": "Optional",
+      "send": "Send",
+      "sendFailed": "Your answers didn't send. Check your connection and try again.",
+      "tooMany": "That's a lot of forms in a short time. Wait a minute, then send again.",
+      "sent": "Thank you",
+      "sentBody": "Your answers are in. We'll be in touch soon.",
+      "errors": {
+        "required": "This needs an answer.",
+        "pickOne": "Pick at least one.",
+        "tooLong": "That's too long.",
+        "email": "Enter an email address, like name@example.com.",
+        "phone": "Use digits, spaces and + ( ) - only."
+      }
+    }
+  }
+}

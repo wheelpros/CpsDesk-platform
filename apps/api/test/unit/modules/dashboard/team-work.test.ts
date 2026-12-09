@@ -55,26 +55,26 @@ describe("team work", () => {
   const snapshot = {
     phases: [phase("Design", "2026-11-01"), phase("Copy", "2026-12-01"), phase("Nobody's")],
     assignments: [on("Design", "u1", "done"), on("Design", "u2", "todo"), on("Copy", "u2", "todo")],
+    posts: [],
+    postParts: [],
+    leads: [],
     projects: 2,
     history: [],
   };
 
-  it("works out each phase's status, progress and overdue flag", () => {
+  it("works out each phase's status and overdue flag", () => {
     const work = presentTeamWork(snapshot, undefined, NOW, TODAY);
-    expect(
-      work.items.map((i) => [i.title, i.status, i.overdue, i.progress.done, i.progress.total]),
-    ).toEqual([
-      ["Copy", "todo", false, 0, 1],
-      ["Nobody's", "todo", false, 0, 0],
-      ["Design", "in_progress", true, 1, 2],
+    expect(work.items.map((i) => [i.title, i.status, i.overdue])).toEqual([
+      ["Copy", "todo", false],
+      ["Nobody's", "todo", false],
+      ["Design", "in_progress", true],
     ]);
     expect(work.counts).toEqual({ todo: 2, in_progress: 1, done: 0, overdue: 1 });
     expect(work.projects).toBe(2);
   });
 
-  it("lists the phases nobody is on, and everyone who is on one", () => {
+  it("lists everyone who is on a phase", () => {
     const work = presentTeamWork(snapshot, undefined, NOW, TODAY);
-    expect(work.unassigned.map((p) => p.title)).toEqual(["Nobody's"]);
     expect(work.people.map((p) => p.name)).toEqual(["Amal", "Badr"]);
   });
 
@@ -84,7 +84,51 @@ describe("team work", () => {
       ["Design", "done", false],
     ]);
     expect(work.counts).toEqual({ todo: 0, in_progress: 0, done: 1, overdue: 0 });
-    expect(work.unassigned).toHaveLength(1);
     expect(work.people).toHaveLength(2);
+  });
+});
+
+describe("team work across kinds", () => {
+  const person = (userId: string) => ({ userId, name: userId, role: "admin", photoSha256: null });
+  const snapshot = {
+    phases: [phase("Design", "2026-12-01")],
+    assignments: [on("Design", "u1", "todo")],
+    posts: [{ postId: "post", title: "Reel", clientName: null, dueDate: "2026-11-01" }],
+    postParts: [
+      { postId: "post", ...person("u1"), status: "done" as const },
+      { postId: "post", ...person("u3"), status: "todo" as const },
+    ],
+    leads: [
+      {
+        leadId: "lead",
+        title: "Sam Lee",
+        inquiryId: "i",
+        inquiryTitle: "Brief",
+        owner: person("u4"),
+      },
+    ],
+    projects: 1,
+    history: [],
+  };
+
+  it("adds posts and new leads, each with its type and people", () => {
+    const work = presentTeamWork(snapshot, undefined, NOW, TODAY);
+    expect(work.items.map((i) => [i.type, i.title, i.status, i.overdue])).toEqual([
+      ["phase", "Design", "todo", false],
+      ["inquiry", "Sam Lee", "todo", false],
+      ["content", "Reel", "in_progress", true],
+    ]);
+    expect(work.people.map((p) => p.userId)).toEqual(["u1", "u3", "u4"]);
+  });
+
+  it("narrows posts and leads to one person", () => {
+    const work = presentTeamWork(snapshot, "u1", NOW, TODAY);
+    expect(work.items.map((i) => [i.type, i.status])).toEqual([
+      ["phase", "todo"],
+      ["content", "done"],
+    ]);
+    expect(presentTeamWork(snapshot, "u4", NOW, TODAY).items.map((i) => i.type)).toEqual([
+      "inquiry",
+    ]);
   });
 });
