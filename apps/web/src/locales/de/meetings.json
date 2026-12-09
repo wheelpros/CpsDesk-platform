@@ -1,0 +1,113 @@
+{
+  "meetings": {
+    "subtitle": "Ihre Termine mit Kunden und was auf Sie wartet.",
+    "new": "Neuer Termin",
+    "bookingLink": "Buchungslink senden",
+    "availability": "Verfügbarkeit",
+    "request": "Termin anfragen",
+    "state": {
+      "staff": {
+        "needs_answer": "Braucht Ihre Antwort",
+        "waiting_on_them": "Wartet auf den Kunden",
+        "confirmed": "Bestätigt",
+        "declined": "Abgelehnt",
+        "cancelled": "Abgesagt"
+      },
+      "client": {
+        "needs_answer": "Wartet auf Sie",
+        "waiting_on_them": "Wartet auf {{agency}}",
+        "confirmed": "Bestätigt",
+        "declined": "Abgelehnt",
+        "cancelled": "Abgesagt"
+      },
+      "guest": "Wartet auf den Gast"
+    },
+    "tabs": {
+      "label": "Terminlisten",
+      "needs": "Braucht Ihr Handeln",
+      "waiting": "Wartet auf andere",
+      "upcoming": "Anstehend",
+      "links": "Buchungslinks",
+      "pending": "Offen"
+    },
+    "empty": {
+      "needs": "Nichts wartet auf Sie.",
+      "waiting": "Nichts wartet auf andere.",
+      "upcoming": "Keine anstehenden Termine.",
+      "links": "Sie haben noch keine Buchungslinks gesendet.",
+      "pending": "Keine offenen Anfragen.",
+      "day": "Keine Termine an diesem Tag."
+    },
+    "waitingOnYou": "Wartet auf Sie",
+    "waitingOnYouHint": "{{agency}} möchte einen Termin. Bestätigen oder ablehnen.",
+    "yourMeetings": "Ihre Termine",
+    "host": "Gastgeber",
+    "hostNone": "Noch nicht übernommen",
+    "with": "Mit",
+    "guestLabel": "Gast",
+    "topic": "Thema",
+    "notes": "Notizen",
+    "when": "Wann",
+    "duration": "Dauer",
+    "date": "Datum",
+    "time": "Uhrzeit",
+    "message": "Nachricht",
+    "reason": "Grund",
+    "answeredBy": "Beantwortet von {{name}}",
+    "timesIn": "Die Zeiten sind in Ihrer Zeitzone, {{zone}}.",
+    "minutes_one": "{{count}} Minute",
+    "minutes_other": "{{count}} Minuten",
+    "hoursN_one": "{{count}} Stunde",
+    "hoursN_other": "{{count}} Stunden",
+    "daysN_one": "{{count}} Tag",
+    "daysN_other": "{{count}} Tage",
+    "actions": {
+      "confirm": "Bestätigen",
+      "decline": "Ablehnen",
+      "edit": "Bearbeiten",
+      "withdraw": "Zurückziehen",
+      "cancel": "Termin absagen",
+      "details": "Details",
+      "more": "Mehr zu {{topic}}"
+    },
+    "toast": {
+      "booked": "{{topic}} ist gebucht.",
+      "proposed": "{{topic}} wurde zur Bestätigung gesendet.",
+      "confirmed": "{{topic}} ist bestätigt.",
+      "declined": "Sie haben {{topic}} abgelehnt.",
+      "cancelled": "{{topic}} wurde abgesagt.",
+      "withdrawn": "Sie haben {{topic}} zurückgezogen.",
+      "saved": "{{topic}} wurde gespeichert.",
+      "requested": "Ihre Anfrage für {{topic}} wurde gesendet.",
+      "availability": "Ihre Zeiten wurden gespeichert.",
+      "linkSent": "Der Link wurde an {{email}} gesendet.",
+      "linkWithdrawn": "Der Link an {{name}} wurde zurückgezogen."
+    },
+    "errors": {
+      "stale": "Jemand hat diesen Termin gerade geändert. Laden Sie neu, um ihn zu sehen.",
+      "slotTaken": "Diese Zeit ist nicht mehr frei. Wählen Sie eine andere.",
+      "passed": "Wählen Sie eine Zeit, die noch nicht vorbei ist.",
+      "noOwner": "Dieser Kunde hat noch keinen Inhaber, an den es gesendet werden kann.",
+      "forbidden": "Das können Sie mit diesem Termin nicht mehr tun."
+    },
+    "calendar": {
+      "legend": "Termine",
+      "legendPending": "Wartet auf eine Antwort",
+      "legendUpdates": "Projekt-Updates",
+      "legendClosed": "Außerhalb Ihrer Zeiten",
+      "title": "Kalender",
+      "on_one": "{{count}} Eintrag",
+      "on_other": "{{count}} Einträge",
+      "none": "Nichts an diesem Tag"
+    },
+    "schedule": {
+      "meeting": "Termin"
+    },
+    "profile": {
+      "title": "Termine",
+      "hint": "Die Termine dieses Kunden in diesem Monat.",
+      "none": "Keine Termine in diesem Monat."
+    },
+    "pager": "Seiten der Termine"
+  }
+}

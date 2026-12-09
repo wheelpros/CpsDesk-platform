@@ -1,0 +1,107 @@
+{
+  "content": {
+    "public": "Público",
+    "someone": "Alguien",
+    "pager": "Páginas de publicaciones",
+    "columns": {
+      "post": "Publicación",
+      "client": "Cliente",
+      "type": "Tipo",
+      "date": "Fecha de publicación",
+      "actions": "Acciones"
+    },
+    "view": "Ver",
+    "viewNamed": "Ver {{name}}",
+    "actionsFor": "Más acciones para {{name}}",
+    "backToContent": "Volver a Contenido",
+    "search": {
+      "long": "Buscar publicaciones por título",
+      "short": "Buscar publicaciones"
+    },
+    "staff": {
+      "subtitle": "Planifica, redacta y programa publicaciones para tus clientes.",
+      "awaiting_one": "{{count}} publicación espera la respuesta de un cliente.",
+      "awaiting_many": "{{count}} publicaciones esperan la respuesta de un cliente.",
+      "awaiting_other": "{{count}} publicaciones esperan la respuesta de un cliente.",
+      "new": "Nueva publicación"
+    },
+    "client": {
+      "subtitle": "Publicaciones que tu agencia ha preparado para ti y lo que está por llegar.",
+      "review_one": "{{count}} publicación necesita tu revisión",
+      "review_many": "{{count}} publicaciones necesitan tu revisión",
+      "review_other": "{{count}} publicaciones necesitan tu revisión",
+      "reviewHint": "Abre una publicación para aprobarla o indicar qué cambiar.",
+      "reviewAction": "Revisar"
+    },
+    "filters": {
+      "type": "Tipo",
+      "allTypes": "Todos los tipos",
+      "stage": "Estado",
+      "allStages": "Todos los estados",
+      "client": "Cliente",
+      "anyClient": "Cualquier cliente",
+      "searchClients": "Buscar clientes",
+      "noClients": "No se han encontrado clientes.",
+      "sort": "Ordenar",
+      "clear": "Borrar filtros"
+    },
+    "sort": {
+      "newest": "Más recientes",
+      "oldest": "Más antiguas",
+      "date": "Fecha de publicación",
+      "title": "Título A–Z"
+    },
+    "type": {
+      "social": "Publicación en redes",
+      "videos": "Vídeo",
+      "articles": "Artículo",
+      "campaign": "Campaña",
+      "photos": "Fotos",
+      "events": "Evento",
+      "reports": "Informe",
+      "design": "Diseño",
+      "training": "Formación",
+      "newsletter": "Boletín"
+    },
+    "shape": {
+      "square": "Cuadrado",
+      "portrait": "Vertical",
+      "story": "Historia",
+      "landscape": "Horizontal"
+    },
+    "priority": {
+      "low": "Baja",
+      "medium": "Media",
+      "high": "Alta"
+    },
+    "stage": {
+      "draft": "Borrador",
+      "awaiting": "Esperando al cliente",
+      "scheduled": "Programada",
+      "live": "Publicada"
+    },
+    "card": {
+      "noDate": "Aún sin fecha",
+      "progress": "{{done}}/{{total}} hechas",
+      "images_one": "{{count}} imagen",
+      "images_many": "{{count}} imágenes",
+      "images_other": "{{count}} imágenes"
+    },
+    "empty": {
+      "none": "Aún no hay publicaciones",
+      "noMatch": "Ninguna publicación coincide",
+      "noMatchHint": "Prueba otra búsqueda o borra los filtros.",
+      "staffHint": "Crea una publicación para empezar a planificar el contenido de un cliente.",
+      "clientHint": "Aquí aparecerán las publicaciones que tu agencia comparta contigo."
+    },
+    "profile": {
+      "title": "Contenido visible",
+      "hint": "Publicaciones que este cliente puede ver y las que esperan su respuesta.",
+      "awaiting_one": "{{count}} esperando su respuesta",
+      "awaiting_many": "{{count}} esperando su respuesta",
+      "awaiting_other": "{{count}} esperando su respuesta",
+      "awaitingLabel": "Esperando al cliente",
+      "none": "Este cliente aún no puede ver ninguna publicación."
+    }
+  }
+}

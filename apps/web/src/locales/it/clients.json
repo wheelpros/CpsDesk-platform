@@ -1,0 +1,53 @@
+{
+  "clients": {
+    "subtitle": {
+      "approve": "Approva o rifiuta i nuovi clienti.",
+      "all": "Tutti i clienti.",
+      "mine": "I clienti del cui team fai parte."
+    },
+    "pending": {
+      "title": "Registrazioni in attesa",
+      "decide": "Nuovi clienti attendono la tua decisione. Aprine uno per approvarlo o rifiutarlo.",
+      "wait": "Nuovi clienti attendono la decisione del direttore."
+    },
+    "list": {
+      "title": "Clienti",
+      "subtitleDelete": "Account approvati. Aprine uno per gestirlo o eliminarlo.",
+      "subtitle": "Account approvati che puoi gestire."
+    },
+    "columns": {
+      "client": "Cliente",
+      "email": "Email",
+      "status": "Stato",
+      "registered": "Registrato",
+      "created": "Creato il",
+      "actions": "Azioni"
+    },
+    "status": {
+      "approved": "Approvato",
+      "pending": "In attesa"
+    },
+    "view": "Visualizza",
+    "viewClient": "Visualizza {{name}}",
+    "search": "Cerca per azienda, nome o email",
+    "noMatch": "Nessun cliente corrisponde a «{{search}}».",
+    "empty": "Ancora nessun cliente.",
+    "notFound": "Questo cliente non è qui, oppure non è uno dei tuoi.",
+    "backToList": "Torna alla gestione clienti",
+    "invite": {
+      "open": "Invita cliente",
+      "title": "Invita un cliente",
+      "description": "L'account è pronto subito. Il titolare riceve un'email per scegliere una password; il link vale 7 giorni.",
+      "company": "Nome dell'azienda",
+      "ownerName": "Nome del titolare",
+      "ownerEmail": "Email del titolare",
+      "emailHint": "Accederà con questo indirizzo.",
+      "send": "Invia invito",
+      "sent": "Invito inviato a {{email}}.",
+      "companyRequired": "Inserisci il nome dell'azienda.",
+      "nameRequired": "Inserisci il nome del titolare.",
+      "tooLong": "È troppo lungo. Accorcialo un po'.",
+      "emailTaken": "Questa email ha già un account qui."
+    }
+  }
+}

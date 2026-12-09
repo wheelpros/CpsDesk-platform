@@ -1,0 +1,46 @@
+{
+  "inquiries": {
+    "lead": {
+      "title": "Lead",
+      "open": "Lead öffnen",
+      "openNamed": "Lead öffnen: {{name}}",
+      "submitted": "Gesendet am {{date}}",
+      "viaAi": "Über den Assistenten",
+      "contact": "Kontakt",
+      "email": "E-Mail",
+      "call": "Anrufen",
+      "copy": "Kopieren",
+      "copied": "Kopiert.",
+      "noEmail": "Keine E-Mail angegeben",
+      "noPhone": "Kein Telefon angegeben",
+      "status": "Status",
+      "statusSaved": "Status gespeichert.",
+      "archived": "Lead archiviert.",
+      "isClient": "Dieser Lead ist bereits Kunde.",
+      "becameClient": "Wurde zum Kunden",
+      "openClient": "Kunden öffnen",
+      "clientHint": "Machen Sie den Lead zum Kunden, um ihn ins Portal einzuladen.",
+      "readOnly": "Nur der Verantwortliche oder eine Führungskraft kann diesen Lead bearbeiten. Verantwortlich:",
+      "makeClient": "Zum Kunden machen",
+      "answers": "Antworten",
+      "noAnswers": "Es wurden nur die Kontaktfragen beantwortet.",
+      "questionRemoved": "Frage inzwischen entfernt",
+      "notes": "Notizen",
+      "noNotes": "Noch keine Notizen.",
+      "newNote": "Neue Notiz",
+      "notePlaceholder": "Was passiert ist, wie es weitergeht",
+      "addNote": "Notiz hinzufügen",
+      "noteAdded": "Notiz hinzugefügt.",
+      "delete": "Lead löschen",
+      "deleteTitle": "Diesen Lead löschen?",
+      "deleteBody": "{{name}}, die Antworten und Notizen werden endgültig gelöscht.",
+      "deleted": "{{name}} wurde gelöscht.",
+      "deleteFailed": "Der Lead konnte nicht gelöscht werden. Versuchen Sie es erneut."
+    },
+    "makeClient": {
+      "title": "Zum Kunden machen",
+      "description": "Lädt {{name}} als Kunden ins Portal ein. Prüfen Sie zuerst die Angaben.",
+      "noEmail": "Dieser Lead hat keine E-Mail hinterlassen: Fügen Sie eine hinzu, um die Einladung zu senden."
+    }
+  }
+}

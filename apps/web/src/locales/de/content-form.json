@@ -1,0 +1,80 @@
+{
+  "content": {
+    "form": {
+      "newTitle": "Neuer Beitrag",
+      "newSubtitle": "Drei kurze Schritte: der Beitrag, das Team, dann die Veröffentlichung.",
+      "editTitle": "Beitrag bearbeiten",
+      "editSubtitle": "Ändern Sie den Beitrag, sein Team oder wann er erscheint.",
+      "client": "Kunde",
+      "pickClient": "Kunden auswählen",
+      "publicClient": "Öffentlich, alle Kunden",
+      "publicHint": "Alle Kunden sehen ihn",
+      "title": "Titel",
+      "titleRequired": "Geben Sie dem Beitrag einen Titel.",
+      "tooLong": "Das ist zu lang.",
+      "type": "Typ",
+      "platform": "Plattform",
+      "shape": "Format",
+      "caption": "Bildunterschrift",
+      "link": "Link",
+      "linkInvalid": "Geben Sie eine Webadresse ein, die mit http:// oder https:// beginnt",
+      "images": "Bilder",
+      "imagesHint": "Bis zu 4. Das erste ist das Titelbild.",
+      "clientFiles": "Dateien",
+      "clientFilesHint": "Der Kunde kann diese öffnen und herunterladen.",
+      "files": "Dateien",
+      "people": "Personen an diesem Beitrag",
+      "addPeople": "Person hinzufügen",
+      "searchPeople": "Personen suchen",
+      "noTeamOptions": "Sonst niemand im Team des Kunden.",
+      "noPeople": "Noch niemand arbeitet an diesem Beitrag.",
+      "removePerson": "{{name}} entfernen",
+      "priority": "Priorität",
+      "dueDate": "Fälligkeitsdatum",
+      "notes": "Notizen für das Team",
+      "teamFiles": "Teamdateien",
+      "when": "Wann er erscheint",
+      "date": "Veröffentlichungsdatum",
+      "time": "Uhrzeit",
+      "publisherSchedules": "Die Kundenbetreuung plant und veröffentlicht Beiträge. Speichern Sie ihn als Entwurf, sie übernimmt dann.",
+      "askApproval": "Kunden um Freigabe bitten",
+      "askApprovalHint": "Die Anfrage geht beim Speichern raus. Eine Freigabe veröffentlicht den Beitrag nicht.",
+      "alreadyWaiting": "Dieser Beitrag wartet bereits auf die Antwort des Kunden.",
+      "back": "Zurück",
+      "next": "Weiter",
+      "saveChanges": "Änderungen speichern",
+      "saved": "{{name}} wurde gespeichert.",
+      "savedAndAsked": "{{name}} wurde gespeichert und dem Kunden zur Freigabe gesendet.",
+      "filesFailed": "Der Beitrag wurde gespeichert, diese Dateien jedoch nicht: {{names}}. Versuchen Sie, sie erneut hinzuzufügen.",
+      "approvalFailed": "Der Beitrag wurde gespeichert, aber der Kunde konnte nicht um Freigabe gebeten werden. Versuchen Sie es im Beitrag erneut.",
+      "fixSteps": "Korrigieren Sie die markierten Felder in: {{steps}}.",
+      "stale": "Jemand hat diesen Beitrag geändert, während Sie ihn bearbeitet haben. Laden Sie ihn neu, um die Änderungen zu sehen.",
+      "clientRequired": "Wählen Sie den Kunden, für den dieser Beitrag ist.",
+      "timeRequired": "Wählen Sie die Uhrzeit, zu der der Beitrag erscheint.",
+      "tooManyPeople": "An diesem Beitrag arbeiten schon so viele Personen wie möglich.",
+      "statusOf": "Fortschritt von {{name}}",
+      "saveDraft": "Entwurf speichern",
+      "publish": "Beitrag veröffentlichen",
+      "schedule": "Beitrag planen"
+    },
+    "steps": {
+      "label": "Schritte des Beitrags",
+      "needsFix": "Muss korrigiert werden",
+      "post": {
+        "title": "Beitrag",
+        "audience": "Das sieht der Kunde",
+        "hint": "Für wen er ist und alles, was der Kunde sehen wird."
+      },
+      "team": {
+        "title": "Team",
+        "audience": "Nur das Team",
+        "hint": "Wer daran arbeitet und was gebraucht wird. Der Kunde sieht diesen Schritt nie."
+      },
+      "publish": {
+        "title": "Veröffentlichen",
+        "audience": "Wann er erscheint",
+        "hint": "Wann der Kunde den Beitrag sieht und ob er vorher gefragt wird."
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "forms": {
+    "builder": {
+      "newTitle": "Nuovo modulo",
+      "editTitle": "Modifica modulo",
+      "back": "Torna ai moduli",
+      "direct": "Va direttamente al cliente.",
+      "viaReview": "Un revisore lo controlla prima che il cliente lo veda.",
+      "restored": "Il tuo lavoro non inviato è stato ripristinato.",
+      "startOver": "Ricomincia",
+      "step": {
+        "details": "Dettagli",
+        "questions": "Domande",
+        "preview": "Anteprima"
+      },
+      "continue": "Continua",
+      "previous": "Indietro",
+      "send": "Invia al cliente",
+      "sendForReview": "Invia in revisione",
+      "client": "Cliente",
+      "chooseClient": "Scegli un cliente",
+      "clientChosen": "Cliente: {{name}}",
+      "searchClients": "Cerca clienti",
+      "noClients": "Nessun cliente con quel nome.",
+      "name": "Nome del modulo",
+      "namePlaceholder": "Ad esempio Questionario sul brand",
+      "message": "Messaggio al cliente",
+      "messagePlaceholder": "Perché lo chiedi",
+      "longForm": "Questo modulo sta diventando lungo. Le sezioni lo rendono più facile da compilare.",
+      "addSection": "Aggiungi sezione",
+      "split": "Dividi in sezioni",
+      "firstSection": "Prima sezione",
+      "untitledSection": "Sezione senza titolo",
+      "nameSection": "Dai un nome a questa sezione",
+      "sectionTitle": "Titolo della sezione",
+      "sectionUp": "Sposta sezione su",
+      "sectionDown": "Sposta sezione giù",
+      "sectionDelete": "Elimina sezione",
+      "emptySection": "Questa sezione è vuota",
+      "addFirst": "Aggiungi la tua prima domanda",
+      "whatKind": "Che tipo di risposta ti serve?",
+      "addQuestion": "Aggiungi domanda",
+      "insertHere": "Inserisci una domanda qui",
+      "question": "Domanda {{number}}",
+      "editQuestion": "Modifica domanda {{number}}:",
+      "untitledQuestion": "Domanda senza titolo",
+      "writeQuestion": "Scrivi la tua domanda",
+      "questionText": "Testo della domanda",
+      "options": "Opzioni",
+      "option": "Opzione {{number}}",
+      "addOption": "Aggiungi opzione",
+      "removeOption": "Rimuovi opzione {{number}}",
+      "answerType": "Tipo di risposta",
+      "clientChooses": "Il cliente può scegliere",
+      "several": "Più risposte",
+      "one": "Una risposta",
+      "section": "Sezione",
+      "up": "Sposta su",
+      "down": "Sposta giù",
+      "duplicate": "Duplica",
+      "deleteQuestion": "Elimina domanda",
+      "done": "Fatto",
+      "full": "Un modulo contiene fino a {{max}} domande.",
+      "nextDirect": "Il cliente riceve un'email e può rispondere subito.",
+      "nextReview": "Un revisore lo controlla prima. Il cliente lo vede dopo l'approvazione.",
+      "steps": {
+        "label": "Passaggi del modulo",
+        "needsFix": "da correggere",
+        "details": {
+          "audience": "Il cliente vede",
+          "hint": "Per chi è il modulo, il suo nome e due parole sul perché lo chiedi."
+        },
+        "questions": {
+          "audience": "Il cliente risponde",
+          "hint": "Cosa chiedere, in un unico elenco o in sezioni."
+        },
+        "preview": {
+          "audience": "Ultimo sguardo",
+          "hint": "Il modulo come lo vedrà il cliente. Apri una domanda per modificarla."
+        }
+      },
+      "fixSteps": "Controlla {{steps}} prima di inviare."
+    },
+    "check": {
+      "client": "Scegli chi riceve questo modulo.",
+      "title": "Dai un nome al modulo così il cliente sa di cosa si tratta.",
+      "noQuestion": "Aggiungi almeno una domanda.",
+      "sectionTitle": "Dai un nome a questa sezione.",
+      "sectionEmpty": "Aggiungi una domanda o elimina questa sezione.",
+      "prompt": "Scrivi questa domanda.",
+      "noOption": "Aggiungi almeno un'opzione.",
+      "repeatedOption": "«{{option}}» è già un'opzione."
+    },
+    "deleteSection": {
+      "title": "Eliminare questa sezione?",
+      "body_one": "{{name}} ha {{count}} domanda. Tienila in un'altra sezione o eliminala insieme.",
+      "body_many": "{{name}} ha {{count}} domande. Tienile in un'altra sezione o eliminale insieme.",
+      "body_other": "{{name}} ha {{count}} domande. Tienile in un'altra sezione o eliminale insieme.",
+      "delete": "Elimina anche le domande",
+      "keep": "Tieni le domande"
+    }
+  }
+}

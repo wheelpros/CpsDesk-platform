@@ -1,0 +1,46 @@
+{
+  "inquiries": {
+    "lead": {
+      "title": "Prospect",
+      "open": "Ouvrir le prospect",
+      "openNamed": "Ouvrir le prospect : {{name}}",
+      "submitted": "Envoyé le {{date}}",
+      "viaAi": "Via l'assistant",
+      "contact": "Contact",
+      "email": "E-mail",
+      "call": "Appeler",
+      "copy": "Copier",
+      "copied": "Copié.",
+      "noEmail": "Aucun e-mail indiqué",
+      "noPhone": "Aucun téléphone indiqué",
+      "status": "Statut",
+      "statusSaved": "Statut enregistré.",
+      "archived": "Prospect archivé.",
+      "isClient": "Ce prospect est déjà client.",
+      "becameClient": "Est devenu le client",
+      "openClient": "Ouvrir le client",
+      "clientHint": "Faites-en un client pour l'inviter sur le portail.",
+      "readOnly": "Seul le responsable ou un manager peut traiter ce prospect. Responsable :",
+      "makeClient": "Convertir en client",
+      "answers": "Réponses",
+      "noAnswers": "Il n'a répondu qu'aux questions de contact.",
+      "questionRemoved": "Question supprimée depuis",
+      "notes": "Notes",
+      "noNotes": "Aucune note pour l'instant.",
+      "newNote": "Nouvelle note",
+      "notePlaceholder": "Ce qui s'est passé, la suite",
+      "addNote": "Ajouter la note",
+      "noteAdded": "Note ajoutée.",
+      "delete": "Supprimer le prospect",
+      "deleteTitle": "Supprimer ce prospect ?",
+      "deleteBody": "{{name}}, ses réponses et ses notes seront définitivement supprimés.",
+      "deleted": "{{name}} a été supprimé.",
+      "deleteFailed": "Le prospect n'a pas pu être supprimé. Réessayez."
+    },
+    "makeClient": {
+      "title": "Convertir en client",
+      "description": "Invite {{name}} sur le portail en tant que client. Vérifiez d'abord les informations.",
+      "noEmail": "Ce prospect n'a pas laissé d'e-mail : ajoutez-en un pour envoyer l'invitation."
+    }
+  }
+}

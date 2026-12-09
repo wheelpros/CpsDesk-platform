@@ -1,0 +1,59 @@
+{
+  "meetings": {
+    "form": {
+      "titleNew": "Nouveau rendez-vous",
+      "titleEdit": "Modifier le rendez-vous",
+      "description": "Réservez un client ou un invité, ou demandez au titulaire d'un client de confirmer un horaire.",
+      "mode": "Comment",
+      "direct": "Réserver",
+      "directHint": "Il s'ajoute directement aux deux agendas.",
+      "proposal": "Demander confirmation",
+      "proposalHint": "Le titulaire du client le confirme ou le refuse.",
+      "attendee": "Avec",
+      "client": "Un client",
+      "guest": "Un invité",
+      "chooseClient": "Choisir un client",
+      "searchClients": "Rechercher des clients",
+      "noClients": "Aucun client ne correspond.",
+      "guestName": "Nom de l'invité",
+      "guestEmail": "E-mail de l'invité",
+      "clientRequired": "Choisissez un client.",
+      "topicRequired": "Saisissez un sujet.",
+      "nameRequired": "Saisissez son nom.",
+      "tooLong": "C'est trop long.",
+      "dateRequired": "Choisissez une date.",
+      "timeRequired": "Choisissez une heure.",
+      "clash": "Cela chevauche une autre de vos réunions.",
+      "bookAnyway": "Réserver quand même",
+      "book": "Réserver",
+      "send": "Envoyer",
+      "save": "Enregistrer les modifications",
+      "choose": "Choisir"
+    },
+    "requestForm": {
+      "title": "Demander une réunion",
+      "editTitle": "Modifier votre demande",
+      "description": "Choisissez l'un des créneaux libres de l'équipe. Elle le confirmera.",
+      "day": "Jour",
+      "times": "Créneaux libres",
+      "noTimes": "Aucun créneau libre ce jour-là. Essayez un autre jour.",
+      "loading": "Recherche des créneaux libres…",
+      "send": "Envoyer la demande"
+    },
+    "answer": {
+      "confirmTitle": "Confirmer {{topic}} ?",
+      "confirmBody": "Elle s'ajoute à votre agenda, et l'autre partie reçoit une invitation.",
+      "declineTitle": "Refuser {{topic}} ?",
+      "declineBody": "Ils recevront un e-mail avec votre message.",
+      "message": "Message (facultatif)"
+    },
+    "cancel": {
+      "title": "Annuler {{topic}} ?",
+      "body": "Tout le monde reçoit un e-mail, et l'invitation est retirée de leurs agendas.",
+      "withdrawTitle": "Retirer votre demande pour {{topic}} ?",
+      "withdrawBody": "L'équipe ne la verra plus.",
+      "reason": "Motif (facultatif)",
+      "keep": "La garder"
+    }
+  }
+}

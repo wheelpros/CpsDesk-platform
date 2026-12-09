@@ -1,0 +1,124 @@
+{
+  "inquiries": {
+    "subtitle": {
+      "manage": "Des formulaires publics qui attirent des prospects, et les prospects qu'ils ont apportés.",
+      "read": "Les prospects issus de vos demandes, prêts à être relancés."
+    },
+    "new": "Nouvelle demande",
+    "back": "Demandes",
+    "search": "Rechercher des demandes",
+    "searchLeads": "Rechercher par nom, e-mail ou téléphone",
+    "pager": "Pages des demandes",
+    "leadsPager": "Pages des prospects",
+    "actionsFor": "Actions pour {{name}}",
+    "leadCount_one": "{{count}} prospect",
+    "leadCount_many": "{{count}} prospects",
+    "leadCount_other": "{{count}} prospects",
+    "newCount_one": "{{count}} nouveau",
+    "newCount_many": "{{count}} nouveaux",
+    "newCount_other": "{{count}} nouveaux",
+    "duplicated": "Copiée sous le nom {{name}}. Elle n'accepte pas encore de réponses.",
+    "reopened": "La demande accepte à nouveau des réponses.",
+    "closed": "La demande n'accepte plus de réponses.",
+    "reopenedPastDate": "Sa date de clôture est passée : elle n'acceptera pas de réponses tant que vous ne changerez pas la date.",
+    "tabs": {
+      "label": "Demandes et prospects",
+      "inquiries": "Demandes",
+      "leads": "Tous les prospects",
+      "newCount_one": "{{count}} nouveau prospect",
+      "newCount_many": "{{count}} nouveaux prospects",
+      "newCount_other": "{{count}} nouveaux prospects"
+    },
+    "stats": {
+      "taking": "Accepte des réponses",
+      "newLeads": "Nouveaux prospects",
+      "thisMonth": "Prospects ce mois-ci",
+      "label": "Chiffres des demandes",
+      "won": "Gagnés ce mois-ci"
+    },
+    "state": {
+      "open": "Ouverte",
+      "ended": "Terminée",
+      "closed": "Fermée"
+    },
+    "leadStatus": {
+      "all": "Tous",
+      "new": "Nouveau",
+      "contacted": "Contacté",
+      "client": "Client",
+      "archived": "Archivé"
+    },
+    "columns": {
+      "inquiry": "Demande",
+      "owner": "Responsable",
+      "leads": "Prospects",
+      "status": "Statut",
+      "created": "Créée",
+      "actions": "Actions",
+      "lead": "Prospect",
+      "from": "Provenance",
+      "submitted": "Envoyé"
+    },
+    "filters": {
+      "status": "Statut",
+      "anyStatus": "Tous les statuts",
+      "open": "Ouverte",
+      "closed": "Fermée",
+      "owner": "Responsable",
+      "anyOwner": "Tout le monde",
+      "searchPeople": "Rechercher des personnes",
+      "noPeople": "Personne ne correspond",
+      "inquiry": "Demande",
+      "anyInquiry": "Toutes les demandes",
+      "searchInquiries": "Rechercher des demandes",
+      "noInquiries": "Aucune demande ne correspond",
+      "clear": "Effacer les filtres"
+    },
+    "empty": {
+      "title": "Aucune demande pour l'instant",
+      "body": "Créez-en une, partagez son lien, et les réponses arrivent ici sous forme de prospects.",
+      "noMatch": "Aucune demande ne correspond à ces filtres.",
+      "noLeads": "Aucun prospect pour l'instant. Ils apparaissent ici à mesure que les gens répondent.",
+      "noLeadsMatch": "Aucun prospect ne correspond à ces filtres."
+    },
+    "action": {
+      "view": "Voir",
+      "edit": "Modifier",
+      "copyLink": "Copier le lien",
+      "openForm": "Ouvrir le formulaire",
+      "duplicate": "Dupliquer",
+      "close": "Ne plus accepter de réponses",
+      "reopen": "Accepter à nouveau des réponses"
+    },
+    "link": {
+      "copied": "Lien copié.",
+      "copyFailed": "Le lien n'a pas pu être copié. Copiez-le depuis la page de la demande.",
+      "open": "Toute personne ayant ce lien peut répondre.",
+      "ended": "La date de clôture est passée : le lien indique que les réponses sont closes.",
+      "closed": "Les réponses sont arrêtées : le lien indique que le formulaire est fermé."
+    },
+    "delete": {
+      "title": "Supprimer cette demande ?",
+      "body_one": "{{name}} et son {{count}} prospect seront définitivement supprimés, et le lien cessera de fonctionner.",
+      "body_many": "{{name}} et ses {{count}} prospects seront définitivement supprimés, et le lien cessera de fonctionner.",
+      "body_other": "{{name}} et ses {{count}} prospects seront définitivement supprimés, et le lien cessera de fonctionner.",
+      "action": "Supprimer la demande",
+      "done": "{{name}} a été supprimée.",
+      "failed": "La demande n'a pas pu être supprimée. Réessayez."
+    },
+    "details": {
+      "title": "Demande",
+      "owner": "Responsable",
+      "reference": "Référence",
+      "created": "Créée",
+      "closes": "Clôture",
+      "never": "Pas de date de clôture",
+      "leads": "Prospects",
+      "export": "Exporter vers Excel"
+    },
+    "source": {
+      "cameFrom": "Arrivé par",
+      "on": "le {{date}}"
+    }
+  }
+}

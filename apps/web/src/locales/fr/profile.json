@@ -1,0 +1,64 @@
+{
+  "profile": {
+    "title": "Profil et paramètres",
+    "subtitle": "Vos informations, votre entreprise et votre équipe.",
+    "photo": {
+      "title": "Photo de profil",
+      "hint": "Affichée sur votre compte et vos réponses.",
+      "change": "Changer la photo",
+      "save": "Enregistrer la photo",
+      "undo": "Annuler",
+      "remove": "Supprimer la photo",
+      "rule": "JPG, PNG ou WEBP, jusqu'à 5 Mo.",
+      "saved": "Photo enregistrée.",
+      "removed": "Photo supprimée.",
+      "wrongType": "Utilisez une image JPG, PNG ou WEBP.",
+      "tooBig": "Cette image dépasse 5 Mo. Choisissez-en une plus petite."
+    },
+    "details": {
+      "title": "Vos informations",
+      "hint": "Comment nous nous adressons à vous et vous joignons.",
+      "name": "Nom complet",
+      "email": "E-mail",
+      "emailFixed": "Contactez un administrateur pour changer votre e-mail.",
+      "whatsappHint": "Commencez par l'indicatif du pays, comme +33. Les espaces et les tirets sont acceptés.",
+      "nameRequired": "Saisissez votre nom.",
+      "tooLong": "C'est trop long. Raccourcissez un peu.",
+      "save": "Enregistrer les modifications",
+      "saved": "Modifications enregistrées."
+    },
+    "company": {
+      "title": "Entreprise",
+      "hint": "Affichée sur les rapports et les avis.",
+      "ownerOnly": "Seul le titulaire du compte peut modifier ces informations.",
+      "name": "Nom de l'entreprise",
+      "nameFixed": "Demandez à votre équipe de compte de le modifier.",
+      "description": "Description"
+    },
+    "team": {
+      "title": "Équipe",
+      "hint": "Les personnes de votre entreprise qui ont un accès.",
+      "seats_one": "{{count}} place sur {{limit}} utilisée",
+      "seats_many": "{{count}} places sur {{limit}} utilisées",
+      "seats_other": "{{count}} places sur {{limit}} utilisées",
+      "invite": "Inviter un collègue",
+      "inviteTitle": "Inviter un collègue",
+      "inviteHint": "Il recevra un lien pour choisir un mot de passe, valable 3 jours.",
+      "inviteEmail": "Son e-mail professionnel",
+      "send": "Envoyer l'invitation",
+      "invited": "Invitation envoyée à {{email}}.",
+      "cantInvite": "Impossible d'envoyer l'invitation : l'équipe est peut-être complète, ou cet e-mail a déjà un compte ou une invitation ici.",
+      "full": "Votre équipe est complète. Retirez quelqu'un ou révoquez une invitation pour en ajouter un autre.",
+      "you": "Vous",
+      "pendingTitle": "Invitations en attente",
+      "pendingHint": "Une invitation réserve une place jusqu'à son utilisation.",
+      "sentOn": "Envoyée le {{date}}",
+      "resend": "Renvoyer",
+      "resendTo": "Renvoyer l'invitation à {{email}}",
+      "resent": "Invitation renvoyée.",
+      "revoke": "Révoquer",
+      "revokeFor": "Révoquer l'invitation à {{email}}",
+      "revoked": "Invitation révoquée."
+    }
+  }
+}

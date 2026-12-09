@@ -1,0 +1,54 @@
+{
+  "files": {
+    "folders": {
+      "allFiles": "Tous les fichiers",
+      "noFolder": "Aucun dossier",
+      "search": "Rechercher des dossiers",
+      "none": "Aucun dossier de ce nom.",
+      "recent": "Récents",
+      "all_one": "Tous les dossiers ({{count}})",
+      "all_many": "Tous les dossiers ({{count}})",
+      "all_other": "Tous les dossiers ({{count}})",
+      "matches": "Dossiers correspondants",
+      "create": "Nouveau dossier",
+      "name": "Nom du dossier",
+      "submit": "Créer le dossier",
+      "options": "Options de {{name}}",
+      "rename": "Renommer le dossier",
+      "delete": "Supprimer le dossier",
+      "deleteTitle": "Supprimer ce dossier ?",
+      "deleteBody": "{{name}} sera supprimé. Ses fichiers sont conservés et restent dans Tous les fichiers."
+    },
+    "upload": {
+      "action": "Importer",
+      "choose": "Choisir des fichiers",
+      "title": "Importer",
+      "hint": "Choisissez qui peut voir ces fichiers. Vous pourrez le modifier plus tard.",
+      "submit_one": "Importer {{count}} fichier",
+      "submit_many": "Importer {{count}} fichiers",
+      "submit_other": "Importer {{count}} fichiers",
+      "drop": "Déposez pour importer"
+    },
+    "tray": {
+      "title": "Imports",
+      "retry": "Réessayer {{name}}",
+      "cancel": "Annuler {{name}}"
+    },
+    "rename": {
+      "action": "Renommer",
+      "title": "Renommer le fichier",
+      "label": "Nom du fichier"
+    },
+    "move": {
+      "action": "Déplacer vers un dossier",
+      "title": "Déplacer vers un dossier",
+      "submit": "Déplacer"
+    },
+    "delete": {
+      "action": "Supprimer",
+      "title": "Supprimer le fichier",
+      "body": "{{name}} sera supprimé pour vous et pour toutes les personnes avec qui il est partagé. Cette action est irréversible.",
+      "submit": "Supprimer le fichier"
+    }
+  }
+}

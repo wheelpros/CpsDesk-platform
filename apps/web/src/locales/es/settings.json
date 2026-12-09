@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "subtitle": "Cómo funciona tu agencia.",
+    "timeZone": {
+      "title": "Zona horaria",
+      "description": "Decide cuándo se publican las fases programadas y cuándo el trabajo está atrasado. Las reuniones siempre se muestran en la hora local de cada persona.",
+      "current": "La hora actual de tu agencia",
+      "change": "Cambiar zona horaria",
+      "search": "Buscar zonas horarias",
+      "none": "No se han encontrado zonas horarias.",
+      "useHere": "Usar {{zone}}",
+      "save": "Guardar zona horaria",
+      "confirmTitle": "¿Usar {{zone}} para tu agencia?",
+      "confirmBody": "Las fases con fechas cercanas a hoy pueden aparecer u ocultarse para los clientes, y algunos trabajos pueden pasar a estar atrasados o dejar de estarlo. Las reuniones reservadas no se mueven.",
+      "saved": "Tu agencia usa ahora {{zone}}.",
+      "unknown": "Elige una zona horaria de la lista."
+    }
+  }
+}

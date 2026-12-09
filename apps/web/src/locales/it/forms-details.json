@@ -1,0 +1,57 @@
+{
+  "forms": {
+    "fact": {
+      "questions_one": "Domanda",
+      "questions_many": "Domande",
+      "questions_other": "Domande",
+      "required": "Obbligatorie",
+      "minutes_one": "Minuto",
+      "minutes_many": "Minuti",
+      "minutes_other": "Minuti",
+      "minutesLeft_one": "Minuto rimasto",
+      "minutesLeft_many": "Minuti rimasti",
+      "minutesLeft_other": "Minuti rimasti",
+      "sections_one": "Sezione",
+      "sections_many": "Sezioni",
+      "sections_other": "Sezioni",
+      "answered": "Compilato",
+      "perCompany": "Una risposta per azienda"
+    },
+    "reader": {
+      "title": "Modulo",
+      "for": "Per",
+      "by": "Da",
+      "answeredBy": "Compilato da",
+      "returned": "Restituito:",
+      "noAnswer": "Nessuna risposta",
+      "chosen": "Scelto",
+      "answersClosed": "Puoi vedere questo modulo ma non le sue risposte, perché non fai parte del team di questo cliente."
+    },
+    "action": {
+      "export": "Esporta in Excel",
+      "sendAgain": "Invia di nuovo",
+      "withdraw": "Ritira",
+      "edit": "Modifica",
+      "return": "Restituisci",
+      "approve": "Approva e invia"
+    },
+    "return": {
+      "title": "Restituisci questo modulo",
+      "note": "Cosa deve cambiare?",
+      "missing": "Aggiungi una breve nota per l'autore.",
+      "submit": "Restituisci modulo"
+    },
+    "withdraw": {
+      "title": "Ritirare questo modulo?",
+      "body": "{{title}} esce dal flusso di revisione. Puoi inviarne una copia in seguito.",
+      "bodyWithClient": "Il cliente non può più aprire né compilare {{title}}. Puoi inviarne una copia in seguito.",
+      "submit": "Ritira modulo"
+    },
+    "editReleased": {
+      "title": "Modificare un modulo che il cliente ha già?",
+      "reviewer": "Il cliente conserva il modulo e vede le tue modifiche.",
+      "author": "Il cliente non lo vede più finché un revisore non lo approva di nuovo.",
+      "submit": "Modifica modulo"
+    }
+  }
+}

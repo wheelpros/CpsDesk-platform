@@ -1,0 +1,150 @@
+{
+  "projects": {
+    "phaseForm": {
+      "newTitle": "Nouvelle phase",
+      "newSubtitle": "Planifiez la prochaine étape de ce projet.",
+      "editTitle": "Modifier la phase",
+      "editSubtitle": "Modifiez la phase, son équipe ou le moment où le client la voit.",
+      "backToPhase": "Retour à la phase",
+      "title": "Titre",
+      "titleRequired": "Donnez un titre à la phase.",
+      "link": "Lien",
+      "linkInvalid": "Saisissez une adresse web commençant par http:// ou https://",
+      "description": "Description",
+      "noTeamOptions": "Personne d'autre sur ce projet.",
+      "doneCount_one": "{{count}} sur {{total}} terminée",
+      "doneCount_many": "{{count}} sur {{total}} terminées",
+      "doneCount_other": "{{count}} sur {{total}} terminées",
+      "workNote": "Ce qu'ils font",
+      "workNoteFor": "Ce que fait {{name}}",
+      "priority": "Priorité",
+      "dueDate": "Échéance",
+      "notes": "Notes",
+      "cover": "Image de couverture",
+      "clientFiles": "Fichiers du client",
+      "scheduling": "Programmation",
+      "date": "Date",
+      "time": "Heure",
+      "saveDraft": "Enregistrer comme brouillon",
+      "schedule": "Programmer la phase",
+      "publish": "Publier la phase",
+      "saved": "{{name}} a été enregistrée.",
+      "filesFailed": "La phase a été enregistrée, mais pas ces fichiers : {{names}}. Essayez de les ajouter à nouveau.",
+      "stale": "Quelqu'un d'autre a modifié cette phase. Rechargez pour voir ses changements.",
+      "people": "Personnes",
+      "addPeople": "Ajouter des personnes",
+      "noPeople": "Personne n'est encore sur cette phase.",
+      "you": "vous",
+      "noNote": "Pas encore de note.",
+      "notSavedYet": "Ils pourront ajouter leur note une fois la phase enregistrée.",
+      "workNotePlaceholder": "Ce que vous faites sur cette phase",
+      "noteSaved": "Votre note a été enregistrée.",
+      "notesWho": "Seuls le directeur, le créateur de la phase et les membres de l'équipe qui peuvent ajouter ou modifier des phases peuvent les changer.",
+      "noNotes": "Pas encore de notes.",
+      "steps": {
+        "label": "Étapes de la phase",
+        "needsFix": "À corriger",
+        "details": {
+          "title": "Informations",
+          "audience": "Le client voit ceci",
+          "hint": "Ce qu'est la phase et tout ce que le client verra."
+        },
+        "team": {
+          "title": "Équipe",
+          "audience": "Équipe uniquement",
+          "hint": "Qui y travaille, où ils en sont et ce dont ils ont besoin. Le client ne voit jamais cette étape."
+        },
+        "publish": {
+          "title": "Mise en ligne",
+          "audience": "Date de sortie",
+          "hint": "Quand le client voit la phase."
+        }
+      },
+      "fixSteps": "Corrigez les champs signalés dans : {{steps}}.",
+      "next": "Suivant",
+      "back": "Retour",
+      "saveChanges": "Enregistrer les modifications",
+      "statusOf": "Statut de {{name}}",
+      "tooManyPeople": "Cette phase a déjà le nombre maximal de personnes.",
+      "images": "Images",
+      "teamFiles": "Fichiers de l'équipe",
+      "clientImages": "Images du client",
+      "teamImages": "Images de l'équipe"
+    },
+    "editor": {
+      "toolbar": "Mise en forme",
+      "bold": "Gras",
+      "italic": "Italique",
+      "underline": "Souligné",
+      "bullets": "Liste à puces",
+      "numbers": "Liste numérotée",
+      "link": "Ajouter un lien",
+      "linkAddress": "Adresse du lien",
+      "addLink": "Ajouter le lien",
+      "counter": "{{count}} / {{max}}"
+    },
+    "phasePage": {
+      "position": "Phases de ce projet",
+      "of": "{{index}} sur {{total}}",
+      "previous": "Phase précédente",
+      "next": "Phase suivante",
+      "edit": "Modifier la phase",
+      "noDescription": "Pas encore de description.",
+      "noFiles": "Pas encore de fichiers.",
+      "noTeam": "Personne n'est encore affecté.",
+      "inactive": "N'est plus actif",
+      "tabs": {
+        "label": "Sections de la phase",
+        "phase": "Phase",
+        "team": "Équipe"
+      },
+      "facts": {
+        "visibility": "Statut",
+        "progress": "Avancement"
+      },
+      "brief": "Brief",
+      "teamMedia": "Images et fichiers de l'équipe",
+      "noNotes": "Aucune note pour l'équipe."
+    },
+    "phases": {
+      "title": "Phases",
+      "subtitle": "Toutes les phases que vous pouvez voir, par date.",
+      "onDay": "Phases du {{date}}",
+      "showAll": "Afficher toutes les phases",
+      "none": "Pas encore de phase. Ajoutez la première pour lancer le calendrier.",
+      "noneOnDay": "Aucune phase ce jour-là.",
+      "noDate": "Pas encore de date",
+      "new": "Nouvelle phase",
+      "tiles": "Chiffres des phases",
+      "total": "Total des phases",
+      "completed": "Terminées",
+      "inProgress": "En cours",
+      "delete": "Supprimer la phase",
+      "deleteTitle": "Supprimer cette phase ?",
+      "deleteBody": "{{name}}, son équipe et ses fichiers seront définitivement supprimés.",
+      "deleted": "{{name}} a été supprimée.",
+      "deleteFailed": "La phase n'a pas pu être supprimée. Réessayez."
+    },
+    "phase": {
+      "active": "Active",
+      "completed": "Terminée"
+    },
+    "priority": {
+      "low": "Basse",
+      "medium": "Moyenne",
+      "high": "Haute"
+    },
+    "assignment": {
+      "todo": "À faire",
+      "in_progress": "En cours",
+      "done": "Terminé",
+      "mine": "Votre statut",
+      "saved": "Votre statut a été enregistré."
+    },
+    "visibility": {
+      "draft": "Brouillon",
+      "scheduled": "Programmée",
+      "published": "Publiée"
+    }
+  }
+}

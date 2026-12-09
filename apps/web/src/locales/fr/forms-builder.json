@@ -1,0 +1,103 @@
+{
+  "forms": {
+    "builder": {
+      "newTitle": "Nouveau formulaire",
+      "editTitle": "Modifier le formulaire",
+      "back": "Retour aux formulaires",
+      "direct": "Part directement au client.",
+      "viaReview": "Un relecteur le vérifie avant que le client ne le voie.",
+      "restored": "Votre travail non envoyé est revenu.",
+      "startOver": "Recommencer",
+      "step": {
+        "details": "Informations",
+        "questions": "Questions",
+        "preview": "Aperçu"
+      },
+      "continue": "Continuer",
+      "previous": "Retour",
+      "send": "Envoyer au client",
+      "sendForReview": "Envoyer en relecture",
+      "client": "Client",
+      "chooseClient": "Choisir un client",
+      "clientChosen": "Client : {{name}}",
+      "searchClients": "Rechercher des clients",
+      "noClients": "Aucun client à ce nom.",
+      "name": "Nom du formulaire",
+      "namePlaceholder": "Par exemple Questionnaire de marque",
+      "message": "Message au client",
+      "messagePlaceholder": "Pourquoi vous le demandez",
+      "longForm": "Ce formulaire devient long. Des sections le rendent plus facile à remplir.",
+      "addSection": "Ajouter une section",
+      "split": "Diviser en sections",
+      "firstSection": "Première section",
+      "untitledSection": "Section sans titre",
+      "nameSection": "Nommer cette section",
+      "sectionTitle": "Titre de la section",
+      "sectionUp": "Monter la section",
+      "sectionDown": "Descendre la section",
+      "sectionDelete": "Supprimer la section",
+      "emptySection": "Cette section est vide",
+      "addFirst": "Ajoutez votre première question",
+      "whatKind": "Quel type de réponse vous faut-il ?",
+      "addQuestion": "Ajouter une question",
+      "insertHere": "Insérer une question ici",
+      "question": "Question {{number}}",
+      "editQuestion": "Modifier la question {{number}} :",
+      "untitledQuestion": "Question sans titre",
+      "writeQuestion": "Rédigez votre question",
+      "questionText": "Texte de la question",
+      "options": "Options",
+      "option": "Option {{number}}",
+      "addOption": "Ajouter une option",
+      "removeOption": "Retirer l'option {{number}}",
+      "answerType": "Type de réponse",
+      "clientChooses": "Le client peut choisir",
+      "several": "Plusieurs réponses",
+      "one": "Une réponse",
+      "section": "Section",
+      "up": "Monter",
+      "down": "Descendre",
+      "duplicate": "Dupliquer",
+      "deleteQuestion": "Supprimer la question",
+      "done": "Terminé",
+      "full": "Un formulaire contient jusqu'à {{max}} questions.",
+      "nextDirect": "Le client reçoit un e-mail et peut répondre tout de suite.",
+      "nextReview": "Un relecteur le vérifie d'abord. Le client le voit après approbation.",
+      "steps": {
+        "label": "Étapes du formulaire",
+        "needsFix": "à corriger",
+        "details": {
+          "audience": "Le client voit",
+          "hint": "À qui s'adresse le formulaire, son nom, et quelques mots sur la raison de la demande."
+        },
+        "questions": {
+          "audience": "Le client répond",
+          "hint": "Ce qu'il faut demander, en une liste ou en sections."
+        },
+        "preview": {
+          "audience": "Dernier coup d'œil",
+          "hint": "Le formulaire tel que le client le verra. Ouvrez une question pour la modifier."
+        }
+      },
+      "fixSteps": "Vérifiez {{steps}} avant l'envoi."
+    },
+    "check": {
+      "client": "Choisissez qui reçoit ce formulaire.",
+      "title": "Donnez un nom au formulaire pour que le client sache de quoi il s'agit.",
+      "noQuestion": "Ajoutez au moins une question.",
+      "sectionTitle": "Nommez cette section.",
+      "sectionEmpty": "Ajoutez une question, ou supprimez cette section.",
+      "prompt": "Rédigez cette question.",
+      "noOption": "Ajoutez au moins une option.",
+      "repeatedOption": "« {{option}} » est déjà une option."
+    },
+    "deleteSection": {
+      "title": "Supprimer cette section ?",
+      "body_one": "{{name}} contient {{count}} question. Gardez-la dans une autre section, ou supprimez-la aussi.",
+      "body_many": "{{name}} contient {{count}} questions. Gardez-les dans une autre section, ou supprimez-les aussi.",
+      "body_other": "{{name}} contient {{count}} questions. Gardez-les dans une autre section, ou supprimez-les aussi.",
+      "delete": "Supprimer aussi les questions",
+      "keep": "Garder les questions"
+    }
+  }
+}

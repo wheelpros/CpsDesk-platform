@@ -1,0 +1,103 @@
+{
+  "files": {
+    "staff": {
+      "subtitle": "Ihre Dateien und die Dateien, die das Team mit Ihnen geteilt hat.",
+      "dropHint": "Legen Sie Dateien irgendwo auf dieser Seite ab, jeweils bis 50 MB."
+    },
+    "client": {
+      "title": "Dateien",
+      "subtitle": "Dateien, die {{agency}} mit Ihrem Team geteilt hat."
+    },
+    "pager": "Seiten der Dateien",
+    "open": "{{name}} öffnen",
+    "download": "{{name}} herunterladen",
+    "downloadShort": "Herunterladen",
+    "more": "Mehr zu {{name}}",
+    "listSeparator": ", ",
+    "search": {
+      "staff": "Dateien und Ordner suchen",
+      "client": "Dateien suchen",
+      "short": "Suchen"
+    },
+    "kind": {
+      "pdf": "PDF",
+      "document": "Dokumente",
+      "sheet": "Tabellen",
+      "image": "Bilder",
+      "media": "Video und Audio",
+      "archive": "Archive"
+    },
+    "status": {
+      "private": "Nur Sie",
+      "team": "Mit dem Team geteilt",
+      "clients": "Mit Kunden geteilt",
+      "from_team": "Vom Team",
+      "new": "Neu"
+    },
+    "sort": {
+      "newest": "Neueste",
+      "name": "Name",
+      "largest": "Größte"
+    },
+    "filters": {
+      "label": "Filter",
+      "labelActive_one": "Filter, {{count}} aktiv",
+      "labelActive_other": "Filter, {{count}} aktiv",
+      "folder": "Ordner",
+      "type": "Typ",
+      "allTypes": "Alle Typen",
+      "status": "Status",
+      "allStatuses": "Alle Status",
+      "client": "Kunde",
+      "anyClient": "Alle Kunden",
+      "sort": "Sortieren nach",
+      "clear": "Alle zurücksetzen",
+      "show_one": "{{count}} Datei anzeigen",
+      "show_other": "{{count}} Dateien anzeigen"
+    },
+    "preview": {
+      "none": "Für diesen Dateityp gibt es keine Vorschau. Laden Sie die Datei herunter, um sie zu öffnen.",
+      "failed": "Die Vorschau konnte nicht angezeigt werden. Laden Sie die Datei herunter, um sie zu öffnen.",
+      "page": "Seite {{page}} von {{total}}",
+      "morePages": "{{shown}} von {{total}} Seiten angezeigt. Laden Sie die Datei herunter, um den Rest zu lesen."
+    },
+    "empty": {
+      "none": "Noch keine Dateien",
+      "noMatch": "Keine passenden Dateien",
+      "noMatchHint": "Versuchen Sie eine andere Suche oder setzen Sie die Filter zurück.",
+      "staffHint": "Laden Sie Ihre erste Datei hoch oder legen Sie sie auf dieser Seite ab.",
+      "clientHint": "Mit Ihnen geteilte Dateien erscheinen hier."
+    },
+    "profile": {
+      "title": "Geteilte Dateien",
+      "hint": "Dateien, die dieser Kunde herunterladen kann.",
+      "none": "Keine Dateien mit diesem Kunden geteilt.",
+      "share": "Datei teilen",
+      "sharedBy": "Geteilt von {{name}}",
+      "stopTitle": "Teilen dieser Datei beenden?",
+      "stopBody": "Der Kunde sieht {{name}} nicht mehr. Die Datei selbst bleibt erhalten."
+    },
+    "toast": {
+      "uploaded_one": "Datei hochgeladen",
+      "uploaded_other": "{{count}} Dateien hochgeladen",
+      "uploadStopped": "Hochladen von {{name}} gestoppt",
+      "audienceSaved": "Freigabe gespeichert",
+      "stopped": "Teilen beendet",
+      "renamed": "Datei umbenannt",
+      "moved": "Datei verschoben",
+      "deleted": "{{name}} gelöscht",
+      "folderCreated": "Ordner erstellt",
+      "folderRenamed": "Ordner umbenannt",
+      "folderDeleted": "{{name}} gelöscht. Die Dateien bleiben erhalten."
+    },
+    "errors": {
+      "tooBig": "Dateien dürfen bis zu 50 MB groß sein.",
+      "type": "Dieser Dateityp kann nicht hochgeladen werden.",
+      "empty": "Diese Datei ist leer.",
+      "upload": "Das Hochladen ist fehlgeschlagen. Versuchen Sie es erneut.",
+      "tooMany": "Bis zu {{max}} Dateien auf einmal. Die übrigen wurden ausgelassen.",
+      "sharedLater_one": "Die Datei wurde hochgeladen, aber nicht mit dem Kunden geteilt. Teilen Sie sie erneut.",
+      "sharedLater_other": "{{count}} Dateien wurden hochgeladen, aber nicht mit den Kunden geteilt. Teilen Sie sie erneut."
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "profile": {
+    "title": "Profilo e impostazioni",
+    "subtitle": "I tuoi dati, la tua azienda e il tuo team.",
+    "photo": {
+      "title": "Foto del profilo",
+      "hint": "Mostrata sul tuo account e sulle tue risposte.",
+      "change": "Cambia foto",
+      "save": "Salva foto",
+      "undo": "Annulla",
+      "remove": "Rimuovi foto",
+      "rule": "JPG, PNG o WEBP, fino a 5 MB.",
+      "saved": "Foto salvata.",
+      "removed": "Foto rimossa.",
+      "wrongType": "Usa un'immagine JPG, PNG o WEBP.",
+      "tooBig": "L'immagine supera 5 MB. Scegline una più piccola."
+    },
+    "details": {
+      "title": "I tuoi dati",
+      "hint": "Come ci rivolgiamo a te e ti contattiamo.",
+      "name": "Nome completo",
+      "email": "Email",
+      "emailFixed": "Contatta un amministratore per cambiare la tua email.",
+      "whatsappHint": "Inizia con il prefisso internazionale, ad esempio +39. Spazi e trattini vanno bene.",
+      "nameRequired": "Inserisci il tuo nome.",
+      "tooLong": "È troppo lungo. Accorcialo un po'.",
+      "save": "Salva modifiche",
+      "saved": "Modifiche salvate."
+    },
+    "company": {
+      "title": "Azienda",
+      "hint": "Mostrata su report e revisioni.",
+      "ownerOnly": "Solo il titolare dell'account può modificare questi dati.",
+      "name": "Nome dell'azienda",
+      "nameFixed": "Chiedi al tuo team di riferimento di modificarlo.",
+      "description": "Descrizione"
+    },
+    "team": {
+      "title": "Team",
+      "hint": "Le persone della tua azienda con un accesso.",
+      "seats_one": "{{count}} posto su {{limit}} usato",
+      "seats_many": "{{count}} posti su {{limit}} usati",
+      "seats_other": "{{count}} posti su {{limit}} usati",
+      "invite": "Invita un collega",
+      "inviteTitle": "Invita un collega",
+      "inviteHint": "Riceverà un link per impostare una password. Vale 3 giorni.",
+      "inviteEmail": "La sua email di lavoro",
+      "send": "Invia invito",
+      "invited": "Invito inviato a {{email}}.",
+      "cantInvite": "Impossibile inviarlo: il team potrebbe essere al completo, oppure l'email ha già un account o un invito qui.",
+      "full": "Il tuo team è al completo. Rimuovi qualcuno o revoca un invito per aggiungere un'altra persona.",
+      "you": "Tu",
+      "pendingTitle": "Inviti in sospeso",
+      "pendingHint": "Gli inviti occupano un posto finché non vengono usati.",
+      "sentOn": "Inviato il {{date}}",
+      "resend": "Invia di nuovo",
+      "resendTo": "Invia di nuovo l'invito a {{email}}",
+      "resent": "Invito inviato di nuovo.",
+      "revoke": "Revoca",
+      "revokeFor": "Revoca l'invito a {{email}}",
+      "revoked": "Invito revocato."
+    }
+  }
+}

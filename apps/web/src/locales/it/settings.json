@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "subtitle": "Come lavora la tua agenzia.",
+    "timeZone": {
+      "title": "Fuso orario",
+      "description": "Decide quando le fasi programmate vengono pubblicate e quando il lavoro è in ritardo. Le riunioni sono sempre mostrate nell'ora locale di ciascuno.",
+      "current": "L'ora attuale della tua agenzia",
+      "change": "Cambia fuso orario",
+      "search": "Cerca fusi orari",
+      "none": "Nessun fuso orario trovato.",
+      "useHere": "Usa {{zone}}",
+      "save": "Salva fuso orario",
+      "confirmTitle": "Usare {{zone}} per la tua agenzia?",
+      "confirmBody": "Le fasi con date vicine a oggi possono comparire o sparire per i clienti, e alcuni lavori possono andare in ritardo o smettere di esserlo. Le riunioni prenotate non si spostano.",
+      "saved": "La tua agenzia ora segue {{zone}}.",
+      "unknown": "Scegli un fuso orario dall'elenco."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "inquiries": {
+    "answer": {
+      "loading": "Formular wird geöffnet",
+      "missing": "Dieses Formular gibt es hier nicht",
+      "missingBody": "Der Link ist vielleicht falsch geschrieben, oder das Formular wurde entfernt.",
+      "failed": "Das Formular konnte nicht geöffnet werden",
+      "failedBody": "Bei uns ist etwas schiefgelaufen. Versuchen Sie es gleich noch einmal.",
+      "closedBody": "Dieses Formular nimmt keine Antworten mehr an.",
+      "name": "Ihr Name",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "optional": "Optional",
+      "send": "Senden",
+      "sendFailed": "Ihre Antworten wurden nicht gesendet. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "tooMany": "Das sind viele Formulare in kurzer Zeit. Warten Sie eine Minute und senden Sie dann erneut.",
+      "sent": "Vielen Dank",
+      "sentBody": "Ihre Antworten sind angekommen. Wir melden uns bald.",
+      "errors": {
+        "required": "Diese Frage braucht eine Antwort.",
+        "pickOne": "Wählen Sie mindestens eine Option.",
+        "tooLong": "Das ist zu lang.",
+        "email": "Geben Sie eine E-Mail-Adresse ein, z. B. name@example.com.",
+        "phone": "Verwenden Sie nur Ziffern, Leerzeichen und + ( ) -."
+      }
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "dashboard": {
+    "subtitle": {
+      "mine": "Le tue fasi in un unico posto.",
+      "team": "Tutte le attività dell'agenzia.",
+      "client": "Gli aggiornamenti dei tuoi progetti, giorno per giorno."
+    },
+    "status": {
+      "todo": "Da fare",
+      "in_progress": "In corso",
+      "done": "Fatto"
+    },
+    "myPanel": {
+      "title": "Le mie attività"
+    },
+    "filters": {
+      "search": "Cerca attività",
+      "status": "Stato",
+      "anyStatus": "Qualsiasi stato",
+      "type": "Tipo",
+      "anyType": "Qualsiasi tipo",
+      "clear": "Cancella filtri"
+    },
+    "columns": {
+      "due": "Scadenza",
+      "myStatus": "Il mio stato",
+      "people": "Persone",
+      "status": "Stato",
+      "task": "Attività",
+      "type": "Tipo"
+    },
+    "noDue": "Nessuna scadenza",
+    "overdue": "In ritardo",
+    "empty": {
+      "mine": "Niente da fare per te",
+      "filtered": "Niente qui"
+    },
+    "pager": {
+      "mine": "Pagine delle mie attività",
+      "team": "Pagine delle attività del team"
+    },
+    "tabs": {
+      "label": "Elenchi di attività",
+      "mine": "Le mie attività",
+      "team": "Attività del team"
+    },
+    "teamPanel": {
+      "title": "Attività del team"
+    },
+    "nobody": "Ancora nessuno",
+    "personStatus": "{{name}} · {{status}}",
+    "morePeople_one": "+{{count}}",
+    "morePeople_many": "+{{count}}",
+    "morePeople_other": "+{{count}}",
+    "person": {
+      "label": "Filtra le attività del team per persona",
+      "everyone": "Tutti",
+      "search": "Cerca persone",
+      "empty": "Nessuno con questo nome."
+    },
+    "calendar": {
+      "views": "Vista calendario",
+      "day": "Giorno",
+      "week": "Settimana",
+      "month": "Mese",
+      "previous": {
+        "day": "Giorno precedente",
+        "week": "Settimana precedente",
+        "month": "Mese precedente"
+      },
+      "next": {
+        "day": "Giorno successivo",
+        "week": "Settimana successiva",
+        "month": "Mese successivo"
+      },
+      "today": "Oggi"
+    },
+    "schedule": {
+      "title": "Programma del giorno",
+      "allDay": "Tutto il giorno",
+      "kind": "Aggiornamento del progetto",
+      "open": "Apri l'aggiornamento",
+      "nothing": "Niente in programma il {{date}}."
+    },
+    "kpi": {
+      "label": "Numeri delle attività",
+      "open": "Attività aperte",
+      "openCaption": "Nuove e in corso",
+      "inProgressCaption": "In lavorazione ora",
+      "doneThisWeek": "Completate questa settimana",
+      "more_one": "{{count}} in più della settimana scorsa",
+      "more_many": "{{count}} in più della settimana scorsa",
+      "more_other": "{{count}} in più della settimana scorsa",
+      "fewer_one": "{{count}} in meno della settimana scorsa",
+      "fewer_many": "{{count}} in meno della settimana scorsa",
+      "fewer_other": "{{count}} in meno della settimana scorsa",
+      "same": "Come la settimana scorsa",
+      "rise_one": "+{{count}}",
+      "rise_many": "+{{count}}",
+      "rise_other": "+{{count}}",
+      "overdueCaption": "Oltre la scadenza",
+      "trend": "Ultime 8 settimane: {{values}}"
+    },
+    "legend": {
+      "title": "Attività per stato"
+    },
+    "bar": {
+      "total_one": "{{count}} attività",
+      "total_many": "{{count}} attività",
+      "total_other": "{{count}} attività",
+      "label": "Attività per stato: {{todo}} nuove, {{inProgress}} in corso, {{done}} completate",
+      "block": "{{status}}: {{count}} ({{percent}}%)",
+      "percent": "{{percent}}%"
+    },
+    "type": {
+      "phase": "Fase",
+      "content": "Contenuto",
+      "inquiry": "Richiesta"
+    }
+  }
+}

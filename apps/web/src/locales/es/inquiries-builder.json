@@ -1,0 +1,143 @@
+{
+  "inquiries": {
+    "builder": {
+      "newTitle": "Nueva consulta",
+      "newSubtitle": "Un formulario público que convierte respuestas en leads.",
+      "editTitle": "Editar consulta",
+      "editSubtitle": "Los cambios aparecen en el formulario al instante.",
+      "backToInquiry": "Volver a la consulta",
+      "back": "Atrás",
+      "next": "Siguiente",
+      "create": "Crear consulta",
+      "save": "Guardar cambios",
+      "created": "{{name}} está lista para compartir.",
+      "saved": "Se ha guardado {{name}}.",
+      "stale": "Otra persona ha cambiado esta consulta mientras la editabas. Recarga para ver sus cambios y vuelve a hacer los tuyos.",
+      "fixSteps": "Revisa {{steps}} antes de guardar.",
+      "leave": {
+        "title": "¿Salir sin guardar?",
+        "body": "Se perderán tus cambios en esta consulta."
+      },
+      "steps": {
+        "label": "Pasos de la consulta",
+        "needsFix": "hay que corregirlo",
+        "details": {
+          "title": "Datos",
+          "audience": "Los visitantes ven",
+          "hint": "El título y la introducción abren el formulario; el enlace es donde la gente lo encuentra."
+        },
+        "questions": {
+          "title": "Preguntas",
+          "audience": "Los visitantes responden",
+          "hint": "Cómo contactarles, qué preguntar y qué leen después de enviarlo."
+        },
+        "settings": {
+          "title": "Ajustes",
+          "audience": "Solo el equipo",
+          "hint": "Quién hace el seguimiento de los leads y cuándo deja el formulario de aceptar respuestas."
+        },
+        "preview": {
+          "title": "Vista previa",
+          "audience": "Último vistazo",
+          "hint": "El formulario tal como lo verán los visitantes. Pruébalo: no se envía nada."
+        }
+      },
+      "title": "Título",
+      "intro": "Introducción",
+      "introHint": "Unas líneas bajo el título que expliquen para qué es.",
+      "slug": "Enlace",
+      "slugHint": "Letras minúsculas, números y guiones.",
+      "linkPreview": "La gente responde en",
+      "slugMoved": "El enlace antiguo dejará de funcionar. Quien lo tenga necesitará el nuevo.",
+      "contact": {
+        "title": "Datos de contacto",
+        "nameAlways": "Siempre se pide el nombre. Pide un correo, un teléfono o ambos.",
+        "emailRule": "Correo",
+        "phoneRule": "Teléfono",
+        "rules": {
+          "required": "Obligatorio",
+          "optional": "Opcional",
+          "off": "No preguntar"
+        }
+      },
+      "questions": {
+        "title_one": "{{count}} pregunta",
+        "title_many": "{{count}} preguntas",
+        "title_other": "{{count}} preguntas",
+        "answersKept_one": "El {{count}} lead que ya ha llegado conserva sus respuestas, incluso a las preguntas que quites.",
+        "answersKept_many": "Los {{count}} leads que ya han llegado conservan sus respuestas, incluso a las preguntas que quites.",
+        "answersKept_other": "Los {{count}} leads que ya han llegado conservan sus respuestas, incluso a las preguntas que quites.",
+        "heading": "Pregunta {{number}} · {{kind}}",
+        "prompt": "Pregunta {{number}}",
+        "type": "Tipo",
+        "types": {
+          "text": "Respuesta corta",
+          "paragraph": "Párrafo",
+          "checklist": "Lista de opciones"
+        },
+        "add": {
+          "text": "Añadir respuesta corta",
+          "paragraph": "Añadir párrafo",
+          "checklist": "Añadir lista de opciones"
+        },
+        "required": "Obligatoria",
+        "single": "Una sola opción",
+        "singleHint": "Botones de opción en lugar de casillas.",
+        "moveUp": "Subir la pregunta {{number}}",
+        "moveDown": "Bajar la pregunta {{number}}",
+        "remove": "Quitar la pregunta {{number}}",
+        "full_one": "Una consulta admite hasta {{count}} pregunta.",
+        "full_many": "Una consulta admite hasta {{count}} preguntas.",
+        "full_other": "Una consulta admite hasta {{count}} preguntas.",
+        "untitled": "Pregunta sin título"
+      },
+      "options": {
+        "title": "Opciones",
+        "option": "Opción {{number}}",
+        "remove": "Quitar la opción {{number}}",
+        "add": "Añadir opción"
+      },
+      "thankYou": "Mensaje de agradecimiento",
+      "thankYouHint": "Se muestra después de enviar el formulario. Déjalo vacío para usar el habitual.",
+      "owner": "Responsable",
+      "ownerHint": "Recibe un correo por cada lead nuevo y hace su seguimiento.",
+      "pickOwner": "Elegir un responsable",
+      "searchPeople": "Buscar personas",
+      "noPeople": "No coincide nadie",
+      "reference": "Referencia",
+      "referenceHint": "Tu propio código para ella, como una campaña. Los visitantes no lo ven.",
+      "takingAnswers": "Aceptando respuestas",
+      "takingAnswersHint": "Desactívalo para cerrar el formulario sin eliminarlo.",
+      "closesOn": "Fecha de cierre",
+      "closesOnHint": "El último día en que se aceptan respuestas. Déjalo vacío para mantenerlo abierto.",
+      "noClosingDay": "Sin fecha de cierre",
+      "clearClosingDay": "Sin fecha de cierre",
+      "preview": {
+        "link": "Enlace",
+        "yes": "Sí",
+        "no": "No",
+        "form": "El formulario",
+        "untitled": "Consulta sin título",
+        "tryIt": "Comprobar mis respuestas",
+        "nothingSent": "Esto es una vista previa: no se envía nada.",
+        "allGood": "Esas respuestas se aceptarían."
+      },
+      "errors": {
+        "title": "Pon un título a la consulta.",
+        "tooLong": "Es demasiado largo.",
+        "slug": "Usa letras minúsculas, números y guiones sueltos, como free-audit.",
+        "slugTaken": "Otra consulta ya usa este enlace. Elige otro.",
+        "prompt": "Escribe la pregunta.",
+        "optionEmpty": "Rellena todas las opciones o quita las vacías.",
+        "optionNeeded": "Añade al menos una opción.",
+        "optionTwice": "Cada opción debe ser distinta.",
+        "optionLimit": "Una lista de opciones admite hasta 20 opciones.",
+        "questionNeeded": "Añade al menos una pregunta.",
+        "questionLimit": "Una consulta admite hasta 30 preguntas.",
+        "owner": "Elige quién hace el seguimiento de los leads.",
+        "closesInThePast": "Elige hoy o un día posterior.",
+        "contact": "Pide un correo o un teléfono para poder contactar con el lead."
+      }
+    }
+  }
+}

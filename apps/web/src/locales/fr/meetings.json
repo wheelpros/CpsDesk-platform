@@ -1,0 +1,117 @@
+{
+  "meetings": {
+    "subtitle": "Vos réunions avec les clients, et ce qui attend votre réponse.",
+    "new": "Nouveau rendez-vous",
+    "bookingLink": "Envoyer un lien de réservation",
+    "availability": "Disponibilités",
+    "request": "Demander une réunion",
+    "state": {
+      "staff": {
+        "needs_answer": "Attend votre réponse",
+        "waiting_on_them": "En attente du client",
+        "confirmed": "Confirmée",
+        "declined": "Refusée",
+        "cancelled": "Annulée"
+      },
+      "client": {
+        "needs_answer": "Attend votre réponse",
+        "waiting_on_them": "En attente de {{agency}}",
+        "confirmed": "Confirmée",
+        "declined": "Refusée",
+        "cancelled": "Annulée"
+      },
+      "guest": "En attente de l'invité"
+    },
+    "tabs": {
+      "label": "Listes de réunions",
+      "needs": "Action requise",
+      "waiting": "En attente des autres",
+      "upcoming": "À venir",
+      "links": "Liens de réservation",
+      "pending": "En attente"
+    },
+    "empty": {
+      "needs": "Rien n'attend votre réponse.",
+      "waiting": "Rien n'attend quelqu'un d'autre.",
+      "upcoming": "Aucune réunion à venir.",
+      "links": "Vous n'avez envoyé aucun lien de réservation.",
+      "pending": "Aucune demande en attente.",
+      "day": "Aucune réunion ce jour-là."
+    },
+    "waitingOnYou": "Attend votre réponse",
+    "waitingOnYouHint": "{{agency}} propose une réunion. Confirmez ou refusez.",
+    "yourMeetings": "Vos réunions",
+    "host": "Hôte",
+    "hostNone": "Pas encore pris en charge",
+    "with": "Avec",
+    "guestLabel": "Invité",
+    "topic": "Sujet",
+    "notes": "Notes",
+    "when": "Quand",
+    "duration": "Durée",
+    "date": "Date",
+    "time": "Heure",
+    "message": "Message",
+    "reason": "Motif",
+    "answeredBy": "Réponse de {{name}}",
+    "timesIn": "Les heures sont dans votre fuseau horaire, {{zone}}.",
+    "minutes_one": "{{count}} minute",
+    "minutes_many": "{{count}} minutes",
+    "minutes_other": "{{count}} minutes",
+    "hoursN_one": "{{count}} heure",
+    "hoursN_many": "{{count}} heures",
+    "hoursN_other": "{{count}} heures",
+    "daysN_one": "{{count}} jour",
+    "daysN_many": "{{count}} jours",
+    "daysN_other": "{{count}} jours",
+    "actions": {
+      "confirm": "Confirmer",
+      "decline": "Refuser",
+      "edit": "Modifier",
+      "withdraw": "Retirer",
+      "cancel": "Annuler la réunion",
+      "details": "Détails",
+      "more": "Plus pour {{topic}}"
+    },
+    "toast": {
+      "booked": "{{topic}} est réservée.",
+      "proposed": "{{topic}} a été envoyée pour confirmation.",
+      "confirmed": "{{topic}} est confirmée.",
+      "declined": "Vous avez refusé {{topic}}.",
+      "cancelled": "{{topic}} a été annulée.",
+      "withdrawn": "Vous avez retiré {{topic}}.",
+      "saved": "{{topic}} a été enregistrée.",
+      "requested": "Votre demande pour {{topic}} a été envoyée.",
+      "availability": "Vos horaires ont été enregistrés.",
+      "linkSent": "Le lien a été envoyé à {{email}}.",
+      "linkWithdrawn": "Le lien envoyé à {{name}} a été retiré."
+    },
+    "errors": {
+      "stale": "Quelqu'un vient de modifier cette réunion. Rechargez pour la voir.",
+      "slotTaken": "Ce créneau n'est plus libre. Choisissez-en un autre.",
+      "passed": "Choisissez un horaire qui n'est pas passé.",
+      "noOwner": "Ce client n'a pas encore de titulaire à qui l'envoyer.",
+      "forbidden": "Vous ne pouvez plus faire cela avec cette réunion."
+    },
+    "calendar": {
+      "legend": "Réunions",
+      "legendPending": "En attente de réponse",
+      "legendUpdates": "Nouvelles des projets",
+      "legendClosed": "En dehors de vos horaires",
+      "title": "Calendrier",
+      "on_one": "{{count}} élément",
+      "on_many": "{{count}} éléments",
+      "on_other": "{{count}} éléments",
+      "none": "Rien ce jour-là"
+    },
+    "schedule": {
+      "meeting": "Réunion"
+    },
+    "profile": {
+      "title": "Réunions",
+      "hint": "Les réunions de ce client ce mois-ci.",
+      "none": "Aucune réunion ce mois-ci."
+    },
+    "pager": "Pages des réunions"
+  }
+}

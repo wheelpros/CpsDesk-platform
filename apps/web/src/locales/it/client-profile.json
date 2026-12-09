@@ -1,0 +1,107 @@
+{
+  "clientProfile": {
+    "title": "Profilo cliente",
+    "subtitle": "Tutto ciò che questo cliente ha compilato e chi lavora per lui.",
+    "joined": "Iscritto il {{date}}",
+    "details": {
+      "title": "Dettagli",
+      "fromProfile": "Dalla pagina del profilo del cliente.",
+      "editing": "Modifica dei dettagli del profilo del cliente.",
+      "name": "Nome",
+      "email": "Email",
+      "phone": "Telefono",
+      "whatsapp": "WhatsApp",
+      "website": "Sito web",
+      "about": "Informazioni",
+      "company": "Azienda"
+    },
+    "edit": {
+      "open": "Modifica dettagli",
+      "save": "Salva dettagli",
+      "saved": "Dettagli salvati.",
+      "whatsappHint": "Serve il prefisso internazionale, ad esempio +39.",
+      "websiteHint": "Se lo ometti, viene aggiunto https://.",
+      "companyRequired": "Inserisci il nome dell'azienda.",
+      "phoneInvalid": "Usa solo cifre, spazi e + ( ) -.",
+      "whatsappInvalid": "Inizia con il prefisso internazionale, ad esempio +39.",
+      "websiteInvalid": "Inserisci un indirizzo web, ad esempio example.com.",
+      "tooLong": "È troppo lungo. Accorcialo un po'."
+    },
+    "note": {
+      "title": "Nota interna",
+      "private": "Visibile solo a te. Nessun altro del team la vede, e il cliente mai.",
+      "placeholder": "Qualsiasi cosa tu voglia ricordare su questo cliente la prossima volta…",
+      "save": "Salva nota",
+      "saved": "Salvata.",
+      "count": "{{length}} / {{max}}"
+    },
+    "people": {
+      "title": "Persone del cliente",
+      "subtitle": "Le persone sull'account di questo cliente.",
+      "owner": "Titolare",
+      "invited": "Invitato",
+      "expired": "Invito scaduto",
+      "joined": "Iscritto il {{date}}",
+      "makeOwner": "Rendi titolare",
+      "remove": "Rimuovi",
+      "removeNamed": "Rimuovi {{name}}",
+      "ownerTitle": "Cambia il titolare dell'account",
+      "ownerBody": "{{name}} gestirà il team e i dati aziendali di questo account. L'attuale titolare diventa un membro del team. Entrambi mantengono il proprio accesso.",
+      "removeTitle": "Rimuovi dal team del cliente",
+      "removeBody": "{{name}} perderà subito l'accesso. Ciò che ha già inviato resta sull'account.",
+      "ownerChanged": "{{name}} ora è il titolare.",
+      "removed": "{{name}} è stato rimosso.",
+      "cantChange": "Non è possibile ora: il titolare non può essere rimosso, e solo chi ha configurato il proprio account può diventare titolare."
+    },
+    "merge": {
+      "open": "Unisci un altro account a questo",
+      "choose": "Scegli un account…",
+      "none": "Nessun altro cliente corrisponde.",
+      "title": "Unisci account",
+      "body": "{{source}} confluisce in {{target}}: {{people}}, il suo team interno e le sue note. {{target}} mantiene un solo account manager: il suo, oppure quello di {{source}} se non ne ha. {{source}} viene poi eliminato. L'operazione non si può annullare.",
+      "people_one": "{{count}} persona",
+      "people_many": "{{count}} persone",
+      "people_other": "{{count}} persone",
+      "namesDiffer": "I nomi delle aziende sono diversi: verifica che si tratti davvero della stessa azienda.",
+      "tooMany": "Insieme avrebbero più di 4 membri, inviti in sospeso compresi. Rimuovi prima qualcuno.",
+      "confirm": "Unisci account",
+      "done": "Account uniti."
+    },
+    "team": {
+      "title": "Team",
+      "subtitle": "Chi lavora per questo cliente. Far parte del team gli fa vedere il cliente ovunque.",
+      "columns": {
+        "account_manager": "Account manager",
+        "super_admin": "Super amministratori",
+        "admin": "Amministratori"
+      },
+      "one": {
+        "account_manager": "account manager",
+        "super_admin": "super amministratore",
+        "admin": "amministratore"
+      },
+      "none": "Ancora nessun {{role}}",
+      "add": "Aggiungi {{role}}…",
+      "change": "Cambia {{role}}…",
+      "search": "Cerca nel personale",
+      "noOneLeft": "Nessun altro da aggiungere",
+      "added": "{{name}} è stato aggiunto al team.",
+      "replaced": "{{name}} ora è l'account manager.",
+      "removed": "{{name}} è stato tolto dal team.",
+      "removeNamed": "Togli {{name}} dal team",
+      "removeTitle": "Rimuovi dal team",
+      "removeBody": "{{name}} verrà tolto dal team di questo cliente e non lo vedrà più nei suoi elenchi.",
+      "replaceTitle": "Cambia l'account manager",
+      "replaceBody": "{{name}} subentrerà a {{current}} come account manager di questo cliente. Un cliente ha un solo account manager, quindi {{current}} lascerà il team e non vedrà più il cliente.",
+      "replace": "Cambia"
+    },
+    "delete": {
+      "open": "Elimina cliente",
+      "title": "Elimina cliente",
+      "body": "{{company}} verrà cancellato con tutto ciò che gli è collegato: le sue persone e i loro accessi, foto, team interno e note. L'operazione non si può annullare.",
+      "confirm": "Elimina cliente",
+      "done": "{{company}} è stato eliminato.",
+      "changed": "Il titolare di questo cliente è cambiato da quando hai aperto la pagina. Ricarica e riprova."
+    }
+  }
+}

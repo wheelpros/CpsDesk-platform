@@ -1,0 +1,120 @@
+{
+  "inquiries": {
+    "subtitle": {
+      "manage": "Öffentliche Formulare, die Leads bringen, und die Leads, die sie gebracht haben.",
+      "read": "Die Leads aus Ihren Anfragen, bereit zur Nachverfolgung."
+    },
+    "new": "Neue Anfrage",
+    "back": "Anfragen",
+    "search": "Anfragen suchen",
+    "searchLeads": "Nach Name, E-Mail oder Telefon suchen",
+    "pager": "Seiten der Anfragen",
+    "leadsPager": "Seiten der Leads",
+    "actionsFor": "Aktionen für {{name}}",
+    "leadCount_one": "{{count}} Lead",
+    "leadCount_other": "{{count}} Leads",
+    "newCount_one": "{{count}} neu",
+    "newCount_other": "{{count}} neu",
+    "duplicated": "Als {{name}} kopiert. Sie nimmt noch keine Antworten an.",
+    "reopened": "Die Anfrage nimmt wieder Antworten an.",
+    "closed": "Die Anfrage nimmt keine Antworten mehr an.",
+    "reopenedPastDate": "Ihr Schlusstag ist vorbei, daher nimmt sie erst wieder Antworten an, wenn Sie den Tag ändern.",
+    "tabs": {
+      "label": "Anfragen und Leads",
+      "inquiries": "Anfragen",
+      "leads": "Alle Leads",
+      "newCount_one": "{{count}} neuer Lead",
+      "newCount_other": "{{count}} neue Leads"
+    },
+    "stats": {
+      "taking": "Nimmt Antworten an",
+      "newLeads": "Neue Leads",
+      "thisMonth": "Leads in diesem Monat",
+      "label": "Anfragezahlen",
+      "won": "In diesem Monat gewonnen"
+    },
+    "state": {
+      "open": "Offen",
+      "ended": "Beendet",
+      "closed": "Geschlossen"
+    },
+    "leadStatus": {
+      "all": "Alle",
+      "new": "Neu",
+      "contacted": "Kontaktiert",
+      "client": "Kunde",
+      "archived": "Archiviert"
+    },
+    "columns": {
+      "inquiry": "Anfrage",
+      "owner": "Inhaber",
+      "leads": "Leads",
+      "status": "Status",
+      "created": "Erstellt",
+      "actions": "Aktionen",
+      "lead": "Lead",
+      "from": "Quelle",
+      "submitted": "Gesendet"
+    },
+    "filters": {
+      "status": "Status",
+      "anyStatus": "Alle Status",
+      "open": "Offen",
+      "closed": "Geschlossen",
+      "owner": "Inhaber",
+      "anyOwner": "Alle",
+      "searchPeople": "Personen suchen",
+      "noPeople": "Niemand passt",
+      "inquiry": "Anfrage",
+      "anyInquiry": "Alle Anfragen",
+      "searchInquiries": "Anfragen suchen",
+      "noInquiries": "Keine Anfrage passt",
+      "clear": "Filter zurücksetzen"
+    },
+    "empty": {
+      "title": "Noch keine Anfragen",
+      "body": "Erstellen Sie eine, teilen Sie ihren Link, und die Antworten kommen hier als Leads an.",
+      "noMatch": "Keine Anfrage passt zu diesen Filtern.",
+      "noLeads": "Noch keine Leads. Sie erscheinen hier, sobald Personen antworten.",
+      "noLeadsMatch": "Kein Lead passt zu diesen Filtern."
+    },
+    "action": {
+      "view": "Ansehen",
+      "edit": "Bearbeiten",
+      "copyLink": "Link kopieren",
+      "openForm": "Formular öffnen",
+      "duplicate": "Duplizieren",
+      "close": "Keine Antworten mehr annehmen",
+      "reopen": "Wieder Antworten annehmen"
+    },
+    "link": {
+      "copied": "Link kopiert.",
+      "copyFailed": "Der Link konnte nicht kopiert werden. Kopieren Sie ihn stattdessen auf der Seite der Anfrage.",
+      "open": "Jeder mit diesem Link kann antworten.",
+      "ended": "Der Schlusstag ist vorbei: Der Link zeigt, dass keine Antworten mehr möglich sind.",
+      "closed": "Antworten sind gestoppt: Der Link zeigt, dass das Formular geschlossen ist."
+    },
+    "delete": {
+      "title": "Diese Anfrage löschen?",
+      "body_one": "{{name}} und ihr {{count}} Lead werden endgültig gelöscht, und der Link funktioniert nicht mehr.",
+      "body_other": "{{name}} und ihre {{count}} Leads werden endgültig gelöscht, und der Link funktioniert nicht mehr.",
+      "action": "Anfrage löschen",
+      "done": "{{name}} wurde gelöscht.",
+      "failed": "Die Anfrage konnte nicht gelöscht werden. Versuchen Sie es erneut."
+    },
+    "details": {
+      "title": "Anfrage",
+      "owner": "Inhaber",
+      "reference": "Referenz",
+      "created": "Erstellt",
+      "closes": "Endet",
+      "never": "Kein Schlusstag",
+      "leads": "Leads",
+      "export": "Nach Excel exportieren"
+    },
+    "source": {
+      "cameFrom": "Kam über",
+      "on": "am {{date}}"
+    }
+  }
+}

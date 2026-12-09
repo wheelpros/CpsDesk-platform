@@ -1,0 +1,63 @@
+{
+  "announcements": {
+    "new": "Nuovo annuncio",
+    "compose": {
+      "heading": "Nuovo annuncio",
+      "subheading": "Invia un avviso al tuo team o ai tuoi clienti.",
+      "steps": "Passaggi dell'annuncio",
+      "step": {
+        "audience": "Destinatari",
+        "message": "Messaggio",
+        "review": "Riepilogo"
+      },
+      "audience": "Destinatari",
+      "team": "Team",
+      "teamHint": "Lo staff di questa agenzia",
+      "clients": "Clienti",
+      "clientsHint": "Il titolare di ogni azienda cliente",
+      "who": "Chi lo riceve",
+      "everyone": "Tutti",
+      "chosen": "Persone scelte",
+      "pick": {
+        "team": "Membri del team",
+        "clients": "Aziende clienti"
+      },
+      "pickPlaceholder": "Aggiungi persone…",
+      "search": "Cerca…",
+      "nobody": "Nessuno trovato",
+      "remove": "Rimuovi {{name}}",
+      "title": "Titolo",
+      "body": "Messaggio",
+      "eventDate": "Data dell'evento",
+      "optional": "Facoltativo",
+      "pickDate": "Scegli una data",
+      "clearDate": "Cancella la data",
+      "image": "Immagine",
+      "email": "Invialo anche via email",
+      "emailHint": "I destinatari che ricevono le email degli annunci lo troveranno anche nella loro casella di posta.",
+      "emailShort": "Email",
+      "yes": "Sì",
+      "no": "No",
+      "back": "Indietro",
+      "next": "Avanti",
+      "send": "Invia annuncio",
+      "sent_one": "Annuncio inviato a {{count}} persona",
+      "sent_many": "Annuncio inviato a {{count}} persone",
+      "sent_other": "Annuncio inviato a {{count}} persone",
+      "imageFailed": "L'annuncio è stato inviato, ma non è stato possibile aggiungere l'immagine.",
+      "failed": "Non è stato possibile inviare l'annuncio. Riprova.",
+      "errors": {
+        "pickSomeone": "Scegline almeno uno.",
+        "required": "Compila questo campo.",
+        "tooLong": "È troppo lungo."
+      }
+    },
+    "detail": {
+      "eyebrow": "Annuncio",
+      "eventDate": "Data dell'evento",
+      "sentBy": "Inviato da",
+      "sentOn": "Inviato il",
+      "gone": "Questo annuncio non è più disponibile."
+    }
+  }
+}

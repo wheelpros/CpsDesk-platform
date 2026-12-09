@@ -1,0 +1,103 @@
+{
+  "nav": {
+    "main": "Principale",
+    "dashboard": "Dashboard",
+    "forms": "Moduli",
+    "content": "Contenuti",
+    "projectManagement": "Gestione progetti",
+    "inquiries": "Richieste",
+    "clientsManagement": "Gestione clienti",
+    "files": "File",
+    "myFiles": "File",
+    "appointments": "Appuntamenti",
+    "messages": "Messaggi",
+    "notifications": "Notifiche",
+    "tracking": "Monitoraggio",
+    "activityReports": "Report attività",
+    "settings": "Impostazioni",
+    "projects": "Progetti",
+    "help": "Centro assistenza",
+    "profile": "Profilo"
+  },
+  "shell": {
+    "openMenu": "Apri menu",
+    "openMenuUnread_one": "Apri menu, {{count}} notifica non letta",
+    "openMenuUnread_many": "Apri menu, {{count}} notifiche non lette",
+    "openMenuUnread_other": "Apri menu, {{count}} notifiche non lette",
+    "closeMenu": "Chiudi menu",
+    "collapse": "Comprimi barra laterale",
+    "expand": "Espandi barra laterale",
+    "client": "Cliente"
+  },
+  "errors": {
+    "unknownAgency": "Non c'è nessuna agenzia a questo indirizzo. Controlla il link che hai ricevuto.",
+    "loadFailed": "Impossibile caricare. Controlla la connessione e ricarica la pagina.",
+    "saveFailed": "Impossibile salvare. Riprova.",
+    "network": "Impossibile raggiungere il server. Controlla la connessione e riprova.",
+    "noAccess": "Non hai accesso a questa pagina. Chiedi al tuo direttore se ti serve."
+  },
+  "loading": "Caricamento…",
+  "roles": {
+    "director": "Direttore",
+    "super_admin": "Super amministratore",
+    "account_manager": "Account manager",
+    "admin": "Amministratore"
+  },
+  "comingSoon": {
+    "title": "In arrivo",
+    "body": "Questa pagina è in fase di rifacimento. Comparirà qui appena sarà pronta."
+  },
+  "preferences": {
+    "theme": "Tema",
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "system": "Sistema",
+    "language": "Lingua",
+    "languageNamed": "Lingua: {{name}}"
+  },
+  "shared": {
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "save": "Salva",
+    "typeToConfirm": "Scrivi {{word}} per confermare",
+    "leave": "Esci",
+    "stay": "Continua a lavorare",
+    "pager": {
+      "showing": "{{from}}–{{to}} di {{total}}",
+      "previous": "Precedente",
+      "next": "Successiva",
+      "page": "Pagina {{page}}"
+    },
+    "view": {
+      "label": "Vista",
+      "grid": "Griglia",
+      "list": "Elenco"
+    },
+    "dictation": {
+      "start": "Detta",
+      "stop": "Interrompi la dettatura (Esc)",
+      "listening": "In ascolto",
+      "errors": {
+        "blocked": "L'accesso al microfono è bloccato. Consentilo dall'icona del lucchetto nella barra degli indirizzi.",
+        "no-microphone": "Nessun microfono trovato su questo dispositivo.",
+        "network": "La dettatura vocale richiede una connessione a internet.",
+        "no-speech": "Non ho sentito nulla. Riprova un po' più vicino al microfono.",
+        "failed": "La dettatura vocale si è interrotta. Riprova."
+      }
+    }
+  },
+  "demo": {
+    "viewingAs": "Demo · visualizzi come",
+    "switchLabel": "Cambia account demo",
+    "search": "Cerca persone…",
+    "empty": "Nessuno trovato.",
+    "loadFailed": "Impossibile caricare gli account. Riprova.",
+    "switched": "Ora visualizzi il portale come {{name}} ({{role}})."
+  },
+  "push": {
+    "blocked": "Le notifiche sono bloccate per questo sito. Consentile prima nelle impostazioni del sito del browser.",
+    "on": "Le notifiche del browser sono attive.",
+    "off": "Le notifiche del browser sono disattivate.",
+    "failed": "Impossibile modificare le notifiche del browser. Riprova."
+  }
+}

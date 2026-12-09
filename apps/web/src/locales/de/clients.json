@@ -1,0 +1,53 @@
+{
+  "clients": {
+    "subtitle": {
+      "approve": "Neue Kunden freigeben oder ablehnen.",
+      "all": "Alle Kunden.",
+      "mine": "Kunden, in deren Team Sie sind."
+    },
+    "pending": {
+      "title": "Offene Registrierungen",
+      "decide": "Neue Kunden warten auf Ihre Entscheidung. Öffnen Sie einen, um ihn freizugeben oder abzulehnen.",
+      "wait": "Neue Kunden warten auf die Entscheidung der Geschäftsführung."
+    },
+    "list": {
+      "title": "Kunden",
+      "subtitleDelete": "Freigegebene Konten. Öffnen Sie eines, um es zu verwalten oder zu löschen.",
+      "subtitle": "Freigegebene Konten, die Sie verwalten können."
+    },
+    "columns": {
+      "client": "Kunde",
+      "email": "E-Mail",
+      "status": "Status",
+      "registered": "Registriert",
+      "created": "Erstellt am",
+      "actions": "Aktionen"
+    },
+    "status": {
+      "approved": "Freigegeben",
+      "pending": "Ausstehend"
+    },
+    "view": "Ansehen",
+    "viewClient": "{{name}} ansehen",
+    "search": "Nach Unternehmen, Name oder E-Mail suchen",
+    "noMatch": "Keine Kunden passen zu „{{search}}“.",
+    "empty": "Noch keine Kunden.",
+    "notFound": "Diesen Kunden gibt es hier nicht, oder er gehört nicht zu Ihren.",
+    "backToList": "Zurück zur Kundenverwaltung",
+    "invite": {
+      "open": "Kunden einladen",
+      "title": "Einen Kunden einladen",
+      "description": "Das Konto ist sofort bereit. Die Inhaberin oder der Inhaber erhält eine E-Mail, um ein Passwort zu wählen; der Link gilt 7 Tage.",
+      "company": "Name des Unternehmens",
+      "ownerName": "Name des Inhabers",
+      "ownerEmail": "E-Mail des Inhabers",
+      "emailHint": "Mit dieser Adresse wird sich die Person anmelden.",
+      "send": "Einladung senden",
+      "sent": "Einladung an {{email}} gesendet.",
+      "companyRequired": "Geben Sie den Namen des Unternehmens ein.",
+      "nameRequired": "Geben Sie den Namen des Inhabers ein.",
+      "tooLong": "Das ist zu lang. Kürzen Sie es etwas.",
+      "emailTaken": "Für diese E-Mail gibt es hier bereits ein Konto."
+    }
+  }
+}

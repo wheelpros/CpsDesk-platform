@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "subtitle": "Le fonctionnement de votre agence.",
+    "timeZone": {
+      "title": "Fuseau horaire",
+      "description": "Détermine quand les phases programmées sont publiées et quand le travail est en retard. Les réunions s'affichent toujours à l'heure locale de chacun.",
+      "current": "L'heure actuelle de votre agence",
+      "change": "Changer de fuseau horaire",
+      "search": "Rechercher un fuseau horaire",
+      "none": "Aucun fuseau horaire trouvé.",
+      "useHere": "Utiliser {{zone}}",
+      "save": "Enregistrer le fuseau horaire",
+      "confirmTitle": "Utiliser {{zone}} pour votre agence ?",
+      "confirmBody": "Les phases datées autour d'aujourd'hui peuvent apparaître ou disparaître pour les clients, et certains travaux peuvent passer en retard ou ne plus l'être. Les réunions réservées ne bougent pas.",
+      "saved": "Votre agence suit désormais {{zone}}.",
+      "unknown": "Choisissez un fuseau horaire dans la liste."
+    }
+  }
+}

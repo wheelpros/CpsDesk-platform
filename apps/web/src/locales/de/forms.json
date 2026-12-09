@@ -1,0 +1,119 @@
+{
+  "forms": {
+    "title": "Formulare",
+    "new": "Neues Formular",
+    "subtitle": {
+      "reviewer": "Alle Formulare und Prüfungen.",
+      "author": "Formulare, die Sie für Ihre Kunden erstellt haben.",
+      "client": "Formulare, die {{agency}} Sie auszufüllen bittet."
+    },
+    "search": "Formulare suchen",
+    "pager": "Seiten der Formulare",
+    "listSeparator": ", ",
+    "more_one": "+ {{count}} weiteres",
+    "more_other": "+ {{count}} weitere",
+    "questionCount_one": "{{count}} Frage",
+    "questionCount_other": "{{count}} Fragen",
+    "filters": {
+      "client": "Kunde",
+      "allClients": "Alle Kunden",
+      "status": "Status",
+      "allStatuses": "Alle Status"
+    },
+    "status": {
+      "review": "In Prüfung",
+      "with_client": "Beim Kunden",
+      "returned": "Zurückgegeben",
+      "completed": "Beantwortet",
+      "withdrawn": "Zurückgezogen"
+    },
+    "heading": {
+      "to_review": "Zu prüfen",
+      "review": "In Prüfung",
+      "with_client": "Bei Kunden",
+      "returned": "Zurückgegeben",
+      "completed": "Beantwortet",
+      "withdrawn": "Zurückgezogen",
+      "waiting": "Warten auf Sie",
+      "answered": "Beantwortet"
+    },
+    "since": {
+      "today": "heute",
+      "days_one": "{{count}} Tag",
+      "days_other": "{{count}} Tage"
+    },
+    "summary": {
+      "title": "Formulare nach Status",
+      "forms_one": "Formular",
+      "forms_other": "Formulare",
+      "longest": "Am längsten in Prüfung",
+      "clear": "Alles erledigt",
+      "nothing": "Nichts ist in Prüfung.",
+      "review": "Prüfen",
+      "view": "Ansehen"
+    },
+    "empty": {
+      "none": "Noch keine Formulare",
+      "noMatch": "Keine passenden Formulare",
+      "noMatchHint": "Ändern Sie die Suche oder die Filter.",
+      "clear": "Filter zurücksetzen",
+      "staffHint": "Erstellen Sie ein Formular, um von einem Kunden zu erfragen, was Sie brauchen.",
+      "clientHint": "Formulare, die Ihr Team sendet, erscheinen hier."
+    },
+    "client": {
+      "sent": "Gesendet am {{date}}"
+    },
+    "type": {
+      "text": "Text",
+      "paragraph": "Absatz",
+      "file": "Datei-Upload",
+      "checklist": "Auswahlliste"
+    },
+    "typeHint": {
+      "text": "Eine kurze Zeile",
+      "paragraph": "Ein paar Sätze",
+      "file": "Der Kunde lädt eine Datei hoch",
+      "checklist": "Aus Optionen wählen"
+    },
+    "question": {
+      "options_one": "{{count}} Option",
+      "options_other": "{{count}} Optionen",
+      "one": "eine Antwort",
+      "several": "mehrere Antworten",
+      "required": "Pflichtfeld",
+      "optional": "Optional",
+      "optionalNote": "· optional"
+    },
+    "toast": {
+      "sent": "An den Kunden gesendet",
+      "sentForReview": "Zur Prüfung gesendet",
+      "approved": "Freigegeben und an den Kunden gesendet",
+      "returned": "An den Autor zurückgegeben",
+      "withdrawn": "Formular zurückgezogen",
+      "questionDeleted": "Frage gelöscht",
+      "moved": "Nach {{section}} verschoben",
+      "sectionDeleted": "Abschnitt gelöscht",
+      "sectionDeletedKept": "Abschnitt gelöscht, Fragen behalten"
+    },
+    "errors": {
+      "gone": "Dieses Formular ist nicht mehr da.",
+      "changed": "Jemand hat dieses Formular zuerst geändert. Prüfen Sie es erneut.",
+      "editClash": "Jemand hat dieses Formular geändert oder darüber entschieden, während Sie es bearbeitet haben. Öffnen Sie es erneut, um fortzufahren.",
+      "notAllowed": "Sie können dieses Formular nicht mehr an diesen Kunden senden."
+    },
+    "leave": {
+      "title": "Ohne Senden verlassen?",
+      "body": "Dieses Formular ist nicht gesendet. Ihre Arbeit bleibt in diesem Browser, bis Sie zurückkommen.",
+      "filesTitle": "Verlassen, ohne Ihre Dateien zu senden?",
+      "filesBody": "Ihre geschriebenen Antworten sind gespeichert. Dateien werden nur mit dem Formular gesendet, daher müssen Sie sie erneut auswählen."
+    },
+    "profile": {
+      "assigned": "Zugewiesene Umfragen",
+      "assignedHint": "Alle Formulare, die für diesen Kunden erstellt wurden.",
+      "assignedNone": "Für diesen Kunden wurde noch kein Formular erstellt.",
+      "responses": "Antworten",
+      "responsesHint": "Formulare, die dieser Kunde beantwortet hat.",
+      "responsesNone": "Dieser Kunde hat noch kein Formular beantwortet."
+    }
+  }
+}

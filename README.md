@@ -1,19 +1,19 @@
 # CpsDesk platform
 
-Client portal software for agencies, in Arabic and English. One deployment serves many agencies; each one lives on its own subdomain (`acme.cpsdesk.com`) and can never see another's data.
+Client portal software for agencies, in English, Arabic, French, German, Spanish and Italian. One deployment serves many agencies; each one lives on its own subdomain (`acme.cpsdesk.com`) and can never see another's data.
 
 This is the rebuild of the original single-agency PHP portal, which remains the reference for features and permissions.
 
 ## Layout
 
-| Path                 | What it is                                                                           |
-| -------------------- | ------------------------------------------------------------------------------------ |
-| `apps/web`           | React + Vite single-page app, Tailwind, shadcn/ui, i18next (Arabic and English, RTL) |
-| `apps/api`           | NestJS API on Fastify                                                                |
-| `packages/contracts` | Zod schemas shared by the web app and the API                                        |
-| `packages/theme`     | Brand colour to theme shades, with WCAG contrast checks                              |
-| `packages/db`        | Drizzle schema, migrations, row-level security, seed, test database helper           |
-| `packages/config`    | Shared TypeScript settings                                                           |
+| Path                 | What it is                                                                             |
+| -------------------- | -------------------------------------------------------------------------------------- |
+| `apps/web`           | React + Vite single-page app, Tailwind, shadcn/ui, i18next (six languages, Arabic RTL) |
+| `apps/api`           | NestJS API on Fastify                                                                  |
+| `packages/contracts` | Zod schemas shared by the web app and the API                                          |
+| `packages/theme`     | Brand colour to theme shades, with WCAG contrast checks                                |
+| `packages/db`        | Drizzle schema, migrations, row-level security, seed, test database helper             |
+| `packages/config`    | Shared TypeScript settings                                                             |
 
 ## Getting started
 
@@ -44,9 +44,19 @@ Three layers, so one mistake can't leak data:
 
 Each agency has an optional brand colour (`agencies.brand_color`) and a logo per theme (`agency_logos`, PNG, JPEG or WebP up to 512 KB; SVG is refused because it can carry script). `GET /api/agency` returns both; the web app derives the shades with `@cpsdesk/theme` and sets them as CSS variables through the style API, so the Content-Security-Policy stays free of inline styles. Logos are served from `GET /api/agency/logo` under a content-hashed URL. Design tokens are in `apps/web/src/styles/tokens.css`.
 
+## Languages
+
+The portal speaks English (`en`), Arabic (`ar`), French (`fr`), German (`de`), Spanish (`es`) and Italian (`it`). `LOCALES` in `@cpsdesk/contracts` is the list; the database keeps its own copy for its check constraints, and a unit test keeps the two equal. Arabic is the only right-to-left language (`textDirectionOf`), and `INTL_LOCALES` picks the region used for dates, numbers and lists in every language.
+
+- **Which language a visitor sees**: their own pick from the language menu, else the first browser language the portal speaks, else the agency's default (`agencies.default_locale`). Emails and push notifications go out in the language stored for each person, falling back to the agency's default.
+- **Web strings** live in `apps/web/src/locales/<language>/`, one JSON file per area, the same files and keys in every language (a test fails otherwise). A key missing in a language shows its English text.
+- **Server copy** (emails, push lines, spreadsheet headings) is typed `Record<Locale, ...>`, so a language can't be left out.
+- **Translation status**: French, German, Spanish and Italian were drafted by machine and are waiting for a native speaker's review. English and Arabic are the reviewed languages. Register: French and German use the formal "vous" and "Sie"; Spanish and Italian use "tú" and "tu".
+- **Adding a language**: add it to `LOCALES` and `INTL_LOCALES` in contracts and to the database copy (then `pnpm db:generate` for the new check constraint), add a folder under `apps/web/src/locales/`, a date-picker locale and a menu option on the web, and its copy to each server `Record<Locale, ...>`. The compiler and the locale tests point at anything missed.
+
 ## Email
 
-`MailService.sendInBackground()` sends over SMTP (Mailpit locally, any provider in production via `SMTP_*`) with the agency's name as the sender and `MAIL_FROM` as the address. It never holds up the request, so a page that mustn't reveal whether an account exists answers in the same time either way; a queue with retries replaces it when background jobs arrive. `renderEmail()` is the one layout: Arabic right to left, the button in the agency's colour, and a plain-text part. Links use `WEB_URL_TEMPLATE`.
+`MailService.sendInBackground()` sends over SMTP (Mailpit locally, any provider in production via `SMTP_*`) with the agency's name as the sender and `MAIL_FROM` as the address. It never holds up the request, so a page that mustn't reveal whether an account exists answers in the same time either way; a queue with retries replaces it when background jobs arrive. `renderEmail()` is the one layout: in the reader's language, Arabic right to left, the button in the agency's colour, and a plain-text part. Links use `WEB_URL_TEMPLATE`.
 
 ## Sign-in
 

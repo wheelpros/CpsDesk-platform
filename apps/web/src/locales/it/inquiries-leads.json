@@ -1,0 +1,46 @@
+{
+  "inquiries": {
+    "lead": {
+      "title": "Contatto",
+      "open": "Apri contatto",
+      "openNamed": "Apri contatto: {{name}}",
+      "submitted": "Inviato il {{date}}",
+      "viaAi": "Tramite l'assistente",
+      "contact": "Contatti",
+      "email": "Email",
+      "call": "Chiama",
+      "copy": "Copia",
+      "copied": "Copiato.",
+      "noEmail": "Nessuna email indicata",
+      "noPhone": "Nessun telefono indicato",
+      "status": "Stato",
+      "statusSaved": "Stato salvato.",
+      "archived": "Contatto archiviato.",
+      "isClient": "Questo contatto è già un cliente.",
+      "becameClient": "È diventato il cliente",
+      "openClient": "Apri cliente",
+      "clientHint": "Rendilo un cliente per invitarlo al portale.",
+      "readOnly": "Solo il responsabile o un manager può gestire questo contatto. Responsabile:",
+      "makeClient": "Rendi cliente",
+      "answers": "Risposte",
+      "noAnswers": "Ha risposto solo alle domande di contatto.",
+      "questionRemoved": "Domanda rimossa in seguito",
+      "notes": "Note",
+      "noNotes": "Ancora nessuna nota.",
+      "newNote": "Nuova nota",
+      "notePlaceholder": "Cosa è successo, cosa succede ora",
+      "addNote": "Aggiungi nota",
+      "noteAdded": "Nota aggiunta.",
+      "delete": "Elimina contatto",
+      "deleteTitle": "Eliminare questo contatto?",
+      "deleteBody": "{{name}}, le sue risposte e le note verranno eliminate definitivamente.",
+      "deleted": "{{name}} è stato eliminato.",
+      "deleteFailed": "Non è stato possibile eliminare il contatto. Riprova."
+    },
+    "makeClient": {
+      "title": "Rendi cliente",
+      "description": "Invita {{name}} al portale come cliente. Controlla prima i dati.",
+      "noEmail": "Questo contatto non ha lasciato un'email: aggiungine una per inviare l'invito."
+    }
+  }
+}

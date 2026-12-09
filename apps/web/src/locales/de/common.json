@@ -1,0 +1,102 @@
+{
+  "nav": {
+    "main": "Hauptmenü",
+    "dashboard": "Dashboard",
+    "forms": "Formulare",
+    "content": "Inhalte",
+    "projectManagement": "Projektmanagement",
+    "inquiries": "Anfragen",
+    "clientsManagement": "Kundenverwaltung",
+    "files": "Dateien",
+    "myFiles": "Dateien",
+    "appointments": "Termine",
+    "messages": "Nachrichten",
+    "notifications": "Benachrichtigungen",
+    "tracking": "Tracking",
+    "activityReports": "Aktivitätsberichte",
+    "settings": "Einstellungen",
+    "projects": "Projekte",
+    "help": "Hilfe-Center",
+    "profile": "Profil"
+  },
+  "shell": {
+    "openMenu": "Menü öffnen",
+    "openMenuUnread_one": "Menü öffnen, {{count}} ungelesene Benachrichtigung",
+    "openMenuUnread_other": "Menü öffnen, {{count}} ungelesene Benachrichtigungen",
+    "closeMenu": "Menü schließen",
+    "collapse": "Seitenleiste einklappen",
+    "expand": "Seitenleiste ausklappen",
+    "client": "Kunde"
+  },
+  "errors": {
+    "unknownAgency": "Unter dieser Adresse gibt es keine Agentur. Prüfen Sie den Link, den Sie erhalten haben.",
+    "loadFailed": "Das konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und laden Sie die Seite neu.",
+    "saveFailed": "Das konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+    "network": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "noAccess": "Sie haben keinen Zugriff auf diese Seite. Fragen Sie Ihre Geschäftsführung, falls Sie ihn brauchen."
+  },
+  "loading": "Wird geladen…",
+  "roles": {
+    "director": "Geschäftsführung",
+    "super_admin": "Super-Admin",
+    "account_manager": "Kundenbetreuung",
+    "admin": "Admin"
+  },
+  "comingSoon": {
+    "title": "Demnächst verfügbar",
+    "body": "Diese Seite wird gerade neu gebaut. Sie erscheint hier, sobald sie fertig ist."
+  },
+  "preferences": {
+    "theme": "Design",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System",
+    "language": "Sprache",
+    "languageNamed": "Sprache: {{name}}"
+  },
+  "shared": {
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "save": "Speichern",
+    "typeToConfirm": "Geben Sie {{word}} zur Bestätigung ein",
+    "leave": "Verlassen",
+    "stay": "Weiterarbeiten",
+    "pager": {
+      "showing": "{{from}}–{{to}} von {{total}}",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "page": "Seite {{page}}"
+    },
+    "view": {
+      "label": "Ansicht",
+      "grid": "Raster",
+      "list": "Liste"
+    },
+    "dictation": {
+      "start": "Diktieren",
+      "stop": "Diktieren beenden (Esc)",
+      "listening": "Hört zu",
+      "errors": {
+        "blocked": "Der Mikrofonzugriff ist blockiert. Erlauben Sie ihn über das Schloss-Symbol in der Adressleiste.",
+        "no-microphone": "Auf diesem Gerät wurde kein Mikrofon gefunden.",
+        "network": "Die Spracheingabe braucht eine Internetverbindung.",
+        "no-speech": "Es wurde nichts erkannt. Versuchen Sie es etwas näher am Mikrofon.",
+        "failed": "Die Spracheingabe wurde beendet. Versuchen Sie es erneut."
+      }
+    }
+  },
+  "demo": {
+    "viewingAs": "Demo · Ansicht als",
+    "switchLabel": "Demo-Konto wechseln",
+    "search": "Personen suchen…",
+    "empty": "Niemand gefunden.",
+    "loadFailed": "Die Konten konnten nicht geladen werden. Versuchen Sie es erneut.",
+    "switched": "Sie sehen das Portal jetzt als {{name}} ({{role}})."
+  },
+  "push": {
+    "blocked": "Benachrichtigungen sind für diese Seite blockiert. Erlauben Sie sie zuerst in den Website-Einstellungen Ihres Browsers.",
+    "on": "Browser-Benachrichtigungen sind eingeschaltet.",
+    "off": "Browser-Benachrichtigungen sind ausgeschaltet.",
+    "failed": "Die Browser-Benachrichtigungen konnten nicht geändert werden. Versuchen Sie es erneut."
+  }
+}

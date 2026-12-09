@@ -1,0 +1,124 @@
+{
+  "inquiries": {
+    "subtitle": {
+      "manage": "Formularios públicos que atraen leads, y los leads que han traído.",
+      "read": "Los leads de tus consultas, listos para hacer seguimiento."
+    },
+    "new": "Nueva consulta",
+    "back": "Consultas",
+    "search": "Buscar consultas",
+    "searchLeads": "Buscar por nombre, correo o teléfono",
+    "pager": "Páginas de consultas",
+    "leadsPager": "Páginas de leads",
+    "actionsFor": "Acciones para {{name}}",
+    "leadCount_one": "{{count}} lead",
+    "leadCount_many": "{{count}} leads",
+    "leadCount_other": "{{count}} leads",
+    "newCount_one": "{{count}} nuevo",
+    "newCount_many": "{{count}} nuevos",
+    "newCount_other": "{{count}} nuevos",
+    "duplicated": "Copiada como {{name}}. Todavía no acepta respuestas.",
+    "reopened": "La consulta vuelve a aceptar respuestas.",
+    "closed": "La consulta ha dejado de aceptar respuestas.",
+    "reopenedPastDate": "Su fecha de cierre ya ha pasado, así que no aceptará respuestas hasta que cambies la fecha.",
+    "tabs": {
+      "label": "Consultas y leads",
+      "inquiries": "Consultas",
+      "leads": "Todos los leads",
+      "newCount_one": "{{count}} lead nuevo",
+      "newCount_many": "{{count}} leads nuevos",
+      "newCount_other": "{{count}} leads nuevos"
+    },
+    "stats": {
+      "taking": "Aceptando respuestas",
+      "newLeads": "Leads nuevos",
+      "thisMonth": "Leads este mes",
+      "label": "Cifras de consultas",
+      "won": "Ganados este mes"
+    },
+    "state": {
+      "open": "Abierta",
+      "ended": "Finalizada",
+      "closed": "Cerrada"
+    },
+    "leadStatus": {
+      "all": "Todos",
+      "new": "Nuevo",
+      "contacted": "Contactado",
+      "client": "Cliente",
+      "archived": "Archivado"
+    },
+    "columns": {
+      "inquiry": "Consulta",
+      "owner": "Responsable",
+      "leads": "Leads",
+      "status": "Estado",
+      "created": "Creada",
+      "actions": "Acciones",
+      "lead": "Lead",
+      "from": "Origen",
+      "submitted": "Enviado"
+    },
+    "filters": {
+      "status": "Estado",
+      "anyStatus": "Cualquier estado",
+      "open": "Abierta",
+      "closed": "Cerrada",
+      "owner": "Responsable",
+      "anyOwner": "Cualquiera",
+      "searchPeople": "Buscar personas",
+      "noPeople": "No coincide nadie",
+      "inquiry": "Consulta",
+      "anyInquiry": "Todas las consultas",
+      "searchInquiries": "Buscar consultas",
+      "noInquiries": "Ninguna consulta coincide",
+      "clear": "Borrar filtros"
+    },
+    "empty": {
+      "title": "Aún no hay consultas",
+      "body": "Crea una, comparte su enlace y las respuestas llegarán aquí como leads.",
+      "noMatch": "Ninguna consulta coincide con estos filtros.",
+      "noLeads": "Aún no hay leads. Irán apareciendo aquí a medida que la gente responda.",
+      "noLeadsMatch": "Ningún lead coincide con estos filtros."
+    },
+    "action": {
+      "view": "Ver",
+      "edit": "Editar",
+      "copyLink": "Copiar enlace",
+      "openForm": "Abrir formulario",
+      "duplicate": "Duplicar",
+      "close": "Dejar de aceptar respuestas",
+      "reopen": "Volver a aceptar respuestas"
+    },
+    "link": {
+      "copied": "Enlace copiado.",
+      "copyFailed": "No se ha podido copiar el enlace. Cópialo desde la página de la consulta.",
+      "open": "Cualquiera con este enlace puede responder.",
+      "ended": "La fecha de cierre ha pasado: el enlace indica que las respuestas están cerradas.",
+      "closed": "Las respuestas están detenidas: el enlace indica que el formulario está cerrado."
+    },
+    "delete": {
+      "title": "¿Eliminar esta consulta?",
+      "body_one": "{{name}} y su {{count}} lead se eliminarán para siempre, y el enlace dejará de funcionar.",
+      "body_many": "{{name}} y sus {{count}} leads se eliminarán para siempre, y el enlace dejará de funcionar.",
+      "body_other": "{{name}} y sus {{count}} leads se eliminarán para siempre, y el enlace dejará de funcionar.",
+      "action": "Eliminar consulta",
+      "done": "Se ha eliminado {{name}}.",
+      "failed": "No se ha podido eliminar la consulta. Inténtalo de nuevo."
+    },
+    "details": {
+      "title": "Consulta",
+      "owner": "Responsable",
+      "reference": "Referencia",
+      "created": "Creada",
+      "closes": "Cierra",
+      "never": "Sin fecha de cierre",
+      "leads": "Leads",
+      "export": "Exportar a Excel"
+    },
+    "source": {
+      "cameFrom": "Llegó a través de",
+      "on": "el {{date}}"
+    }
+  }
+}

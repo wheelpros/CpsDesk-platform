@@ -1,0 +1,45 @@
+{
+  "files": {
+    "audience": {
+      "team": "Team",
+      "none": "Solo tu",
+      "noneHint": "Nessun altro del team lo vede.",
+      "everyone": "Tutti con accesso a File",
+      "everyoneHint": "Tutto lo staff che può aprire File. Mai pubblico su internet.",
+      "people": "Persone scelte",
+      "peopleHint": "Solo i membri dello staff che scegli.",
+      "choosePeople": "Scegli persone",
+      "searchPeople": "Cerca persone",
+      "noPeople": "Nessuno trovato.",
+      "teamNote": "Possono visualizzare l'anteprima e scaricare. Solo tu puoi rinominare, condividere o eliminare.",
+      "clients": "Clienti",
+      "chooseClients": "Scegli clienti",
+      "searchClients": "Cerca clienti",
+      "noClients": "Nessun cliente trovato.",
+      "clientsNote": "Tutto il team del cliente lo vede e riceve un'email.",
+      "remove": "Rimuovi {{name}}"
+    },
+    "share": {
+      "title": "Chi può vedere questo file",
+      "action": "Condividi",
+      "actionFor": "Condividi {{name}}",
+      "with": "Condiviso con",
+      "stop": "Interrompi condivisione",
+      "stopTeam": "Interrompi la condivisione con il team",
+      "stopFor": "Interrompi la condivisione con {{name}}"
+    },
+    "badge": {
+      "from": "Da {{name}}",
+      "private": "Solo tu",
+      "everyone": "Tutti in File",
+      "person": "Con {{name}}",
+      "people_one": "Con {{count}} persona",
+      "people_many": "Con {{count}} persone",
+      "people_other": "Con {{count}} persone",
+      "client": "Condiviso con {{name}}",
+      "clients_one": "Condiviso con {{count}} cliente",
+      "clients_many": "Condiviso con {{count}} clienti",
+      "clients_other": "Condiviso con {{count}} clienti"
+    }
+  }
+}

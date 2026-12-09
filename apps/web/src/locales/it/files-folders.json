@@ -1,0 +1,54 @@
+{
+  "files": {
+    "folders": {
+      "allFiles": "Tutti i file",
+      "noFolder": "Nessuna cartella",
+      "search": "Cerca cartelle",
+      "none": "Nessuna cartella con questo nome.",
+      "recent": "Recenti",
+      "all_one": "Tutte le cartelle ({{count}})",
+      "all_many": "Tutte le cartelle ({{count}})",
+      "all_other": "Tutte le cartelle ({{count}})",
+      "matches": "Cartelle corrispondenti",
+      "create": "Nuova cartella",
+      "name": "Nome della cartella",
+      "submit": "Crea cartella",
+      "options": "Opzioni per {{name}}",
+      "rename": "Rinomina cartella",
+      "delete": "Elimina cartella",
+      "deleteTitle": "Eliminare questa cartella?",
+      "deleteBody": "{{name}} verrà eliminata. I suoi file vengono conservati e restano in Tutti i file."
+    },
+    "upload": {
+      "action": "Carica",
+      "choose": "Scegli file",
+      "title": "Carica",
+      "hint": "Scegli chi può vedere questi file. Puoi cambiarlo in seguito.",
+      "submit_one": "Carica {{count}} file",
+      "submit_many": "Carica {{count}} file",
+      "submit_other": "Carica {{count}} file",
+      "drop": "Rilascia per caricare"
+    },
+    "tray": {
+      "title": "Caricamenti",
+      "retry": "Riprova {{name}}",
+      "cancel": "Annulla {{name}}"
+    },
+    "rename": {
+      "action": "Rinomina",
+      "title": "Rinomina file",
+      "label": "Nome del file"
+    },
+    "move": {
+      "action": "Sposta nella cartella",
+      "title": "Sposta nella cartella",
+      "submit": "Sposta"
+    },
+    "delete": {
+      "action": "Elimina",
+      "title": "Elimina file",
+      "body": "{{name}} verrà eliminato per te e per tutte le persone con cui è condiviso. Questa azione non può essere annullata.",
+      "submit": "Elimina file"
+    }
+  }
+}

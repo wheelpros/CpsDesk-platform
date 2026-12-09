@@ -1,0 +1,77 @@
+{
+  "meetings": {
+    "availabilityForm": {
+      "title": "Ihre Verfügbarkeit",
+      "description": "Wann Kunden und Gäste Termine bei Ihnen buchen können.",
+      "zone": "Zeitzone",
+      "searchZones": "Zeitzonen suchen",
+      "noZones": "Keine passende Zeitzone.",
+      "slot": "Länge eines Termins",
+      "buffer": "Pause zwischen Terminen",
+      "notice": "Mindestvorlauf",
+      "horizon": "Buchbar bis",
+      "hours": "Wöchentliche Zeiten",
+      "addRange": "Zeiten am {{day}} hinzufügen",
+      "removeRange": "Diese Zeiten am {{day}} entfernen",
+      "closed": "Nicht verfügbar",
+      "from": "Von",
+      "to": "Bis",
+      "badRange": "Jeder Zeitraum muss nach seinem Beginn enden und darf sich nicht mit einem anderen überschneiden.",
+      "timeOff": "Freie Tage",
+      "addTimeOff": "Freie Tage hinzufügen",
+      "removeTimeOff": "Diese freien Tage entfernen",
+      "firstDay": "Erster Tag",
+      "lastDay": "Letzter Tag",
+      "label": "Notiz",
+      "noTimeOff": "Keine freien Tage geplant.",
+      "notSaved": "Das sind die üblichen Zeiten Ihrer Agentur. Speichern Sie sie, um Buchungen anzunehmen.",
+      "save": "Zeiten speichern",
+      "none": "Keine"
+    },
+    "weekdays": {
+      "mon": "Montag",
+      "tue": "Dienstag",
+      "wed": "Mittwoch",
+      "thu": "Donnerstag",
+      "fri": "Freitag",
+      "sat": "Samstag",
+      "sun": "Sonntag"
+    },
+    "link": {
+      "title": "Buchungslink senden",
+      "description": "Die Person wählt eine Ihrer freien Zeiten, und der Termin wird direkt gebucht. Der Link eines Kunden geht an dessen Inhaber.",
+      "window": "Geöffnet für",
+      "send": "Link senden",
+      "until": "Bis {{date}}",
+      "withdraw": "Link zurückziehen",
+      "withdrawTitle": "Den Link an {{name}} zurückziehen?",
+      "withdrawBody": "Er funktioniert sofort nicht mehr.",
+      "status": {
+        "open": "Offen",
+        "picked": "Gebucht",
+        "closed": "Geschlossen",
+        "cancelled": "Zurückgezogen",
+        "expired": "Abgelaufen"
+      }
+    },
+    "book": {
+      "title": "Zeit wählen",
+      "hello": "Hallo {{name}}",
+      "intro": "{{host}} von {{agency}} möchte sich mit Ihnen treffen zum Thema:",
+      "pick": "Diese Zeit buchen",
+      "picked": "Ihr Termin ist gebucht",
+      "pickedBody": "{{when}}. Eine Kalendereinladung ist auf dem Weg in Ihren Posteingang.",
+      "closed": "Dieser Link ist geschlossen",
+      "closedBody": "Bitten Sie {{agency}}, Ihnen einen neuen zu senden.",
+      "invalid": "Dieser Link funktioniert nicht",
+      "invalidBody": "Er ist vielleicht unvollständig oder wurde zurückgezogen.",
+      "chosen": "Gewählt: {{when}}"
+    },
+    "staffSlot": {
+      "title": "Offene Terminanfragen",
+      "text_one": "{{count}} Termin wartet auf Ihre Antwort.",
+      "text_other": "{{count}} Termine warten auf Ihre Antwort.",
+      "open": "Termine öffnen"
+    }
+  }
+}

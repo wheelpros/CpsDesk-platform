@@ -1,0 +1,80 @@
+{
+  "content": {
+    "form": {
+      "newTitle": "Nouvelle publication",
+      "newSubtitle": "Trois courtes étapes : la publication, l'équipe, puis la publication en ligne.",
+      "editTitle": "Modifier la publication",
+      "editSubtitle": "Modifiez la publication, son équipe ou sa date de sortie.",
+      "client": "Client",
+      "pickClient": "Choisir un client",
+      "publicClient": "Publique, tous les clients",
+      "publicHint": "Tous les clients la voient",
+      "title": "Titre",
+      "titleRequired": "Donnez un titre à la publication.",
+      "tooLong": "C'est trop long.",
+      "type": "Type",
+      "platform": "Plateforme",
+      "shape": "Format",
+      "caption": "Légende",
+      "link": "Lien",
+      "linkInvalid": "Saisissez une adresse web commençant par http:// ou https://",
+      "images": "Images",
+      "imagesHint": "Jusqu'à 4. La première sert de couverture.",
+      "clientFiles": "Fichiers",
+      "clientFilesHint": "Le client peut les ouvrir et les télécharger.",
+      "files": "Fichiers",
+      "people": "Personnes sur cette publication",
+      "addPeople": "Ajouter une personne",
+      "searchPeople": "Rechercher des personnes",
+      "noTeamOptions": "Personne d'autre dans l'équipe du client.",
+      "noPeople": "Personne ne travaille encore sur cette publication.",
+      "removePerson": "Retirer {{name}}",
+      "priority": "Priorité",
+      "dueDate": "Échéance",
+      "notes": "Notes pour l'équipe",
+      "teamFiles": "Fichiers de l'équipe",
+      "when": "Date de sortie",
+      "date": "Date de publication",
+      "time": "Heure",
+      "publisherSchedules": "Un chargé de compte programme et publie les publications. Enregistrez-la comme brouillon et il prendra le relais.",
+      "askApproval": "Demander l'approbation du client",
+      "askApprovalHint": "La demande part à l'enregistrement. L'approbation ne la publie pas.",
+      "alreadyWaiting": "Cette publication attend déjà la réponse du client.",
+      "back": "Retour",
+      "next": "Suivant",
+      "saveChanges": "Enregistrer les modifications",
+      "saved": "{{name}} a été enregistrée.",
+      "savedAndAsked": "{{name}} a été enregistrée et envoyée au client pour approbation.",
+      "filesFailed": "La publication a été enregistrée, mais pas ces fichiers : {{names}}. Essayez de les ajouter à nouveau.",
+      "approvalFailed": "La publication a été enregistrée, mais la demande d'approbation n'a pas pu être envoyée au client. Réessayez depuis la publication.",
+      "fixSteps": "Corrigez les champs signalés dans : {{steps}}.",
+      "stale": "Quelqu'un a modifié cette publication pendant que vous l'éditiez. Rechargez-la pour voir ses changements.",
+      "clientRequired": "Choisissez le client concerné par cette publication.",
+      "timeRequired": "Choisissez l'heure de sortie de la publication.",
+      "tooManyPeople": "Cette publication a déjà le nombre maximal de personnes.",
+      "statusOf": "Avancement de {{name}}",
+      "saveDraft": "Enregistrer le brouillon",
+      "publish": "Publier",
+      "schedule": "Programmer"
+    },
+    "steps": {
+      "label": "Étapes de la publication",
+      "needsFix": "À corriger",
+      "post": {
+        "title": "Publication",
+        "audience": "Le client voit ceci",
+        "hint": "À qui elle s'adresse et tout ce que le client verra."
+      },
+      "team": {
+        "title": "Équipe",
+        "audience": "Équipe uniquement",
+        "hint": "Qui y travaille et ce dont ils ont besoin. Le client ne voit jamais cette étape."
+      },
+      "publish": {
+        "title": "Mise en ligne",
+        "audience": "Date de sortie",
+        "hint": "Quand le client voit la publication, et s'il faut lui demander son avis avant."
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "announcements": {
+    "new": "Neue Mitteilung",
+    "compose": {
+      "heading": "Neue Mitteilung",
+      "subheading": "Senden Sie eine Nachricht an Ihr Team oder Ihre Kunden.",
+      "steps": "Schritte der Mitteilung",
+      "step": {
+        "audience": "Empfänger",
+        "message": "Nachricht",
+        "review": "Prüfen"
+      },
+      "audience": "Empfänger",
+      "team": "Team",
+      "teamHint": "Mitarbeitende dieser Agentur",
+      "clients": "Kunden",
+      "clientsHint": "Die Inhaber jedes Kundenunternehmens",
+      "who": "Wer sie erhält",
+      "everyone": "Alle",
+      "chosen": "Ausgewählte Personen",
+      "pick": {
+        "team": "Teammitglieder",
+        "clients": "Kundenunternehmen"
+      },
+      "pickPlaceholder": "Personen hinzufügen…",
+      "search": "Suchen…",
+      "nobody": "Niemand gefunden",
+      "remove": "{{name}} entfernen",
+      "title": "Titel",
+      "body": "Nachricht",
+      "eventDate": "Datum der Veranstaltung",
+      "optional": "Optional",
+      "pickDate": "Datum wählen",
+      "clearDate": "Datum entfernen",
+      "image": "Bild",
+      "email": "Auch per E-Mail senden",
+      "emailHint": "Empfänger, die Mitteilungs-E-Mails erhalten, finden sie auch in ihrem Posteingang.",
+      "emailShort": "E-Mail",
+      "yes": "Ja",
+      "no": "Nein",
+      "back": "Zurück",
+      "next": "Weiter",
+      "send": "Mitteilung senden",
+      "sent_one": "Mitteilung an {{count}} Person gesendet",
+      "sent_other": "Mitteilung an {{count}} Personen gesendet",
+      "imageFailed": "Die Mitteilung wurde gesendet, aber das Bild konnte nicht hinzugefügt werden.",
+      "failed": "Die Mitteilung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+      "errors": {
+        "pickSomeone": "Wählen Sie mindestens eine Person.",
+        "required": "Füllen Sie dieses Feld aus.",
+        "tooLong": "Das ist zu lang."
+      }
+    },
+    "detail": {
+      "eyebrow": "Mitteilung",
+      "eventDate": "Datum der Veranstaltung",
+      "sentBy": "Gesendet von",
+      "sentOn": "Gesendet am",
+      "gone": "Diese Mitteilung ist nicht mehr verfügbar."
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "subtitle": "Alles, was Sie braucht, das Neueste zuerst.",
+    "tabs": {
+      "label": "Anzeigen",
+      "all": "Alle",
+      "unread": "Ungelesen"
+    },
+    "filter": {
+      "label": "Kategorie",
+      "all": "Alle Kategorien"
+    },
+    "days": {
+      "today": "Heute",
+      "yesterday": "Gestern",
+      "earlier": "Früher"
+    },
+    "categories": {
+      "forms": "Formulare",
+      "calendar": "Kalender",
+      "content": "Inhalte",
+      "projects": "Projekte",
+      "files": "Dateien",
+      "leads": "Leads",
+      "clients": "Kunden",
+      "announcements": "Ankündigungen",
+      "reports": "Berichte"
+    },
+    "row": {
+      "actions": "Aktionen für die Benachrichtigung",
+      "open": "Öffnen",
+      "markRead": "Als gelesen markieren",
+      "markUnread": "Als ungelesen markieren",
+      "unread": "Ungelesen",
+      "gone": "Nicht mehr verfügbar"
+    },
+    "actions": {
+      "readAll": "Alle als gelesen markieren",
+      "allRead": "Alle Benachrichtigungen als gelesen markiert",
+      "markedRead": "Als gelesen markiert",
+      "markedUnread": "Als ungelesen markiert",
+      "failed": "Das hat nicht geklappt. Bitte versuchen Sie es erneut."
+    },
+    "empty": {
+      "none": {
+        "title": "Noch keine Benachrichtigungen",
+        "body": "Wenn etwas Sie braucht, etwa ein zu prüfendes Formular oder eine Terminanfrage, erscheint es hier."
+      },
+      "caughtUp": {
+        "title": "Sie sind auf dem neuesten Stand",
+        "body": "Nichts Ungelesenes. Ältere Benachrichtigungen bleiben unter Alle."
+      }
+    },
+    "kinds": {
+      "forms": {
+        "needs_review": "<b>{{actor}}</b> hat <b>{{title}}</b> zur Prüfung gesendet",
+        "released": "Ein neues Formular wartet auf Sie: <b>{{title}}</b>",
+        "changed": "<b>{{title}}</b> wurde aktualisiert",
+        "approved": "<b>{{actor}}</b> hat <b>{{title}}</b> freigegeben",
+        "returned": "<b>{{actor}}</b> hat <b>{{title}}</b> mit Änderungen zurückgegeben",
+        "answered_one": "<b>{{actor}}</b> hat <b>{{title}}</b> beantwortet",
+        "answered_other": "<b>{{actor}}</b> und {{others}} weitere haben <b>{{title}}</b> beantwortet"
+      },
+      "meetings": {
+        "booked": "<b>{{actor}}</b> hat <b>{{topic}}</b> für <t>{{when}}</t> gebucht",
+        "proposed": "<b>{{actor}}</b> hat <b>{{topic}}</b> für <t>{{when}}</t> vorgeschlagen",
+        "moved": "<b>{{actor}}</b> hat <b>{{topic}}</b> auf <t>{{when}}</t> verschoben",
+        "confirmed": "<b>{{actor}}</b> hat <b>{{topic}}</b> am <t>{{when}}</t> bestätigt",
+        "declined": "<b>{{actor}}</b> hat <b>{{topic}}</b> am <t>{{when}}</t> abgelehnt",
+        "cancelled": "<b>{{actor}}</b> hat <b>{{topic}}</b> am <t>{{when}}</t> abgesagt",
+        "requested": "<b>{{actor}}</b> bittet um einen Termin: <b>{{topic}}</b>, <t>{{when}}</t>",
+        "request_changed": "<b>{{actor}}</b> hat die Anfrage geändert: <b>{{topic}}</b>",
+        "withdrawn": "<b>{{actor}}</b> hat die Anfrage zurückgezogen: <b>{{topic}}</b>",
+        "picked": "<b>{{actor}}</b> hat eine Zeit gebucht: <t>{{when}}</t>"
+      },
+      "content": {
+        "awaiting_approval": "<b>{{title}}</b> wartet auf Ihre Freigabe",
+        "approved": "<b>{{actor}}</b> hat <b>{{title}}</b> freigegeben",
+        "changes_requested": "<b>{{actor}}</b> bittet um Änderungen an <b>{{title}}</b>"
+      },
+      "projects": {
+        "phase_published": "<b>{{phase}}</b> von <b>{{project}}</b> ist bereit zum Ansehen",
+        "added_to_team": "Sie wurden dem Team von <b>{{project}}</b> hinzugefügt"
+      },
+      "files": {
+        "shared_one": "Eine neue Datei wartet auf Sie",
+        "shared_other": "{{count}} neue Dateien warten auf Sie"
+      },
+      "leads": {
+        "new": "Neuer Lead aus <b>{{inquiry}}</b>: <b>{{name}}</b>"
+      },
+      "clients": {
+        "manager_assigned": "Sie betreuen jetzt <b>{{client}}</b>",
+        "sign_up_waiting": "<b>{{name}}</b> von <b>{{company}}</b> möchte beitreten"
+      },
+      "announcements": {
+        "sent": "Ankündigung: <b>{{title}}</b>"
+      }
+    },
+    "preferences": {
+      "open": "Einstellungen",
+      "title": "Benachrichtigungseinstellungen",
+      "subtitle": "Wählen Sie, wie Sie über jede Art von Benachrichtigung informiert werden. Im Portal erscheinen sie immer.",
+      "portalAlways": "Im Portal: immer an",
+      "email": "E-Mail",
+      "push": "Push",
+      "emailFor": "E-Mail für {{category}}",
+      "pushFor": "Push für {{category}}",
+      "noEmail": "Nicht per E-Mail",
+      "pushOff": "Browser-Benachrichtigungen sind auf diesem Gerät aus.",
+      "pushOn": "Einschalten",
+      "sound": "Ton abspielen",
+      "soundHint": "Ein kurzer Ton, wenn bei geöffnetem Portal eine Benachrichtigung eintrifft.",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "saved": "Einstellungen gespeichert",
+      "hints": {
+        "forms": "Prüfungen, Antworten und zurückgegebene Formulare",
+        "calendar": "Anfragen, Buchungen und Änderungen",
+        "content": "Beiträge zur Freigabe und Entscheidungen",
+        "projects": "Teams und veröffentlichte Phasen",
+        "files": "Mit Ihnen geteilte Dateien",
+        "leads": "Neue Leads zu Ihren Anfragen",
+        "clients": "Kundenbetreuung und Registrierungen",
+        "announcements": "Nachrichten Ihrer Agentur",
+        "reports": "Aktivitätsberichte"
+      }
+    }
+  }
+}

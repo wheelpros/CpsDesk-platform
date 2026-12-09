@@ -1,0 +1,78 @@
+{
+  "meetings": {
+    "availabilityForm": {
+      "title": "Vos disponibilités",
+      "description": "Quand les clients et les invités peuvent vous réserver.",
+      "zone": "Fuseau horaire",
+      "searchZones": "Rechercher un fuseau horaire",
+      "noZones": "Aucun fuseau horaire ne correspond.",
+      "slot": "Durée d'un créneau",
+      "buffer": "Pause entre les réunions",
+      "notice": "Délai de prévenance minimum",
+      "horizon": "Réservable jusqu'à",
+      "hours": "Horaires hebdomadaires",
+      "addRange": "Ajouter des horaires le {{day}}",
+      "removeRange": "Supprimer ces horaires du {{day}}",
+      "closed": "Indisponible",
+      "from": "De",
+      "to": "À",
+      "badRange": "Chaque plage doit finir après son début, sans en chevaucher une autre.",
+      "timeOff": "Jours de congé",
+      "addTimeOff": "Ajouter des jours de congé",
+      "removeTimeOff": "Supprimer ces jours de congé",
+      "firstDay": "Premier jour",
+      "lastDay": "Dernier jour",
+      "label": "Note",
+      "noTimeOff": "Aucun jour de congé prévu.",
+      "notSaved": "Ce sont les horaires habituels de votre agence. Enregistrez-les pour commencer à recevoir des réservations.",
+      "save": "Enregistrer les horaires",
+      "none": "Aucun"
+    },
+    "weekdays": {
+      "mon": "Lundi",
+      "tue": "Mardi",
+      "wed": "Mercredi",
+      "thu": "Jeudi",
+      "fri": "Vendredi",
+      "sat": "Samedi",
+      "sun": "Dimanche"
+    },
+    "link": {
+      "title": "Envoyer un lien de réservation",
+      "description": "La personne choisit l'un de vos créneaux libres, et la réservation est faite directement. Le lien d'un client est envoyé à son titulaire.",
+      "window": "Ouvert pendant",
+      "send": "Envoyer le lien",
+      "until": "Jusqu'au {{date}}",
+      "withdraw": "Retirer le lien",
+      "withdrawTitle": "Retirer le lien envoyé à {{name}} ?",
+      "withdrawBody": "Il cesse de fonctionner immédiatement.",
+      "status": {
+        "open": "Ouvert",
+        "picked": "Réservé",
+        "closed": "Fermé",
+        "cancelled": "Retiré",
+        "expired": "Expiré"
+      }
+    },
+    "book": {
+      "title": "Choisissez un créneau",
+      "hello": "Bonjour {{name}}",
+      "intro": "{{host}} de {{agency}} aimerait vous rencontrer au sujet de :",
+      "pick": "Réserver ce créneau",
+      "picked": "C'est réservé",
+      "pickedBody": "{{when}}. Une invitation d'agenda arrive dans votre boîte de réception.",
+      "closed": "Ce lien est fermé",
+      "closedBody": "Demandez à {{agency}} de vous en envoyer un nouveau.",
+      "invalid": "Ce lien ne fonctionne pas",
+      "invalidBody": "Il est peut-être incomplet, ou il a été retiré.",
+      "chosen": "Choisi : {{when}}"
+    },
+    "staffSlot": {
+      "title": "Demandes de réunion en attente",
+      "text_one": "{{count}} réunion attend votre réponse.",
+      "text_many": "{{count}} réunions attendent votre réponse.",
+      "text_other": "{{count}} réunions attendent votre réponse.",
+      "open": "Ouvrir les rendez-vous"
+    }
+  }
+}

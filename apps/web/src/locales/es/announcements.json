@@ -1,0 +1,63 @@
+{
+  "announcements": {
+    "new": "Nuevo anuncio",
+    "compose": {
+      "heading": "Nuevo anuncio",
+      "subheading": "Envía un aviso a tu equipo o a tus clientes.",
+      "steps": "Pasos del anuncio",
+      "step": {
+        "audience": "Destinatarios",
+        "message": "Mensaje",
+        "review": "Revisión"
+      },
+      "audience": "Destinatarios",
+      "team": "Equipo",
+      "teamHint": "El personal de esta agencia",
+      "clients": "Clientes",
+      "clientsHint": "El titular de cada empresa cliente",
+      "who": "Quién lo recibe",
+      "everyone": "Todos",
+      "chosen": "Personas elegidas",
+      "pick": {
+        "team": "Miembros del equipo",
+        "clients": "Empresas cliente"
+      },
+      "pickPlaceholder": "Añadir personas…",
+      "search": "Buscar…",
+      "nobody": "No se ha encontrado a nadie",
+      "remove": "Quitar a {{name}}",
+      "title": "Título",
+      "body": "Mensaje",
+      "eventDate": "Fecha del evento",
+      "optional": "Opcional",
+      "pickDate": "Elegir una fecha",
+      "clearDate": "Borrar la fecha",
+      "image": "Imagen",
+      "email": "Enviarlo también por correo",
+      "emailHint": "Los destinatarios que reciben correos de anuncios también lo encontrarán en su bandeja de entrada.",
+      "emailShort": "Correo",
+      "yes": "Sí",
+      "no": "No",
+      "back": "Atrás",
+      "next": "Siguiente",
+      "send": "Enviar anuncio",
+      "sent_one": "Anuncio enviado a {{count}} persona",
+      "sent_many": "Anuncio enviado a {{count}} personas",
+      "sent_other": "Anuncio enviado a {{count}} personas",
+      "imageFailed": "El anuncio se ha enviado, pero no se ha podido añadir su imagen.",
+      "failed": "No se ha podido enviar el anuncio. Inténtalo de nuevo.",
+      "errors": {
+        "pickSomeone": "Elige al menos uno.",
+        "required": "Rellena este campo.",
+        "tooLong": "Es demasiado largo."
+      }
+    },
+    "detail": {
+      "eyebrow": "Anuncio",
+      "eventDate": "Fecha del evento",
+      "sentBy": "Enviado por",
+      "sentOn": "Enviado el",
+      "gone": "Este anuncio ya no está disponible."
+    }
+  }
+}

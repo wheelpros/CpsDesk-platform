@@ -1,0 +1,80 @@
+{
+  "content": {
+    "form": {
+      "newTitle": "Nuovo post",
+      "newSubtitle": "Tre brevi passaggi: il post, il team, poi la pubblicazione.",
+      "editTitle": "Modifica post",
+      "editSubtitle": "Cambia il post, il suo team o quando esce.",
+      "client": "Cliente",
+      "pickClient": "Scegli un cliente",
+      "publicClient": "Pubblico, tutti i clienti",
+      "publicHint": "Tutti i clienti lo vedono",
+      "title": "Titolo",
+      "titleRequired": "Dai un titolo al post.",
+      "tooLong": "È troppo lungo.",
+      "type": "Tipo",
+      "platform": "Piattaforma",
+      "shape": "Formato",
+      "caption": "Didascalia",
+      "link": "Link",
+      "linkInvalid": "Inserisci un indirizzo web che inizi con http:// o https://",
+      "images": "Immagini",
+      "imagesHint": "Fino a 4. La prima è la copertina.",
+      "clientFiles": "File",
+      "clientFilesHint": "Il cliente può aprirli e scaricarli.",
+      "files": "File",
+      "people": "Persone su questo post",
+      "addPeople": "Aggiungi una persona",
+      "searchPeople": "Cerca persone",
+      "noTeamOptions": "Nessun altro nel team del cliente.",
+      "noPeople": "Nessuno lavora ancora su questo post.",
+      "removePerson": "Rimuovi {{name}}",
+      "priority": "Priorità",
+      "dueDate": "Scadenza",
+      "notes": "Note per il team",
+      "teamFiles": "File del team",
+      "when": "Quando esce",
+      "date": "Data di pubblicazione",
+      "time": "Ora",
+      "publisherSchedules": "Un account manager programma e pubblica i post. Salvalo come bozza e se ne occuperà lui.",
+      "askApproval": "Chiedi l'approvazione del cliente",
+      "askApprovalHint": "La richiesta parte al salvataggio. L'approvazione non lo pubblica.",
+      "alreadyWaiting": "Questo post è già in attesa della risposta del cliente.",
+      "back": "Indietro",
+      "next": "Avanti",
+      "saveChanges": "Salva modifiche",
+      "saved": "{{name}} è stato salvato.",
+      "savedAndAsked": "{{name}} è stato salvato e inviato al cliente per l'approvazione.",
+      "filesFailed": "Il post è stato salvato, ma questi file no: {{names}}. Prova ad aggiungerli di nuovo.",
+      "approvalFailed": "Il post è stato salvato, ma non è stato possibile chiedere l'approvazione al cliente. Riprova dal post.",
+      "fixSteps": "Correggi i campi segnalati in: {{steps}}.",
+      "stale": "Qualcuno ha modificato questo post mentre lo stavi modificando. Ricaricalo per vedere le modifiche.",
+      "clientRequired": "Scegli il cliente di questo post.",
+      "timeRequired": "Scegli l'ora in cui esce il post.",
+      "tooManyPeople": "Questo post ha già il numero massimo di persone.",
+      "statusOf": "Avanzamento di {{name}}",
+      "saveDraft": "Salva bozza",
+      "publish": "Pubblica post",
+      "schedule": "Programma post"
+    },
+    "steps": {
+      "label": "Passaggi del post",
+      "needsFix": "Da correggere",
+      "post": {
+        "title": "Post",
+        "audience": "Il cliente vede questo",
+        "hint": "Per chi è e tutto ciò che il cliente vedrà."
+      },
+      "team": {
+        "title": "Team",
+        "audience": "Solo il team",
+        "hint": "Chi ci lavora e cosa gli serve. Il cliente non vede mai questo passaggio."
+      },
+      "publish": {
+        "title": "Pubblicazione",
+        "audience": "Quando esce",
+        "hint": "Quando il cliente vede il post e se chiedergli prima un parere."
+      }
+    }
+  }
+}

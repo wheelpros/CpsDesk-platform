@@ -1,0 +1,117 @@
+{
+  "meetings": {
+    "subtitle": "Tus reuniones con clientes y lo que espera tu respuesta.",
+    "new": "Nueva cita",
+    "bookingLink": "Enviar enlace de reserva",
+    "availability": "Disponibilidad",
+    "request": "Solicitar una reunión",
+    "state": {
+      "staff": {
+        "needs_answer": "Necesita tu respuesta",
+        "waiting_on_them": "Esperando al cliente",
+        "confirmed": "Confirmada",
+        "declined": "Rechazada",
+        "cancelled": "Cancelada"
+      },
+      "client": {
+        "needs_answer": "Esperando tu respuesta",
+        "waiting_on_them": "Esperando a {{agency}}",
+        "confirmed": "Confirmada",
+        "declined": "Rechazada",
+        "cancelled": "Cancelada"
+      },
+      "guest": "Esperando al invitado"
+    },
+    "tabs": {
+      "label": "Listas de reuniones",
+      "needs": "Necesita tu acción",
+      "waiting": "Esperando a otros",
+      "upcoming": "Próximas",
+      "links": "Enlaces de reserva",
+      "pending": "Pendientes"
+    },
+    "empty": {
+      "needs": "No hay nada esperándote.",
+      "waiting": "No hay nada esperando a nadie más.",
+      "upcoming": "No hay reuniones próximas.",
+      "links": "No has enviado ningún enlace de reserva.",
+      "pending": "No hay solicitudes pendientes.",
+      "day": "No hay reuniones este día."
+    },
+    "waitingOnYou": "Esperando tu respuesta",
+    "waitingOnYouHint": "{{agency}} ha propuesto una reunión. Confírmala o recházala.",
+    "yourMeetings": "Tus reuniones",
+    "host": "Anfitrión",
+    "hostNone": "Aún sin asignar",
+    "with": "Con",
+    "guestLabel": "Invitado",
+    "topic": "Tema",
+    "notes": "Notas",
+    "when": "Cuándo",
+    "duration": "Duración",
+    "date": "Fecha",
+    "time": "Hora",
+    "message": "Mensaje",
+    "reason": "Motivo",
+    "answeredBy": "Respondida por {{name}}",
+    "timesIn": "Las horas están en tu zona horaria, {{zone}}.",
+    "minutes_one": "{{count}} minuto",
+    "minutes_many": "{{count}} minutos",
+    "minutes_other": "{{count}} minutos",
+    "hoursN_one": "{{count}} hora",
+    "hoursN_many": "{{count}} horas",
+    "hoursN_other": "{{count}} horas",
+    "daysN_one": "{{count}} día",
+    "daysN_many": "{{count}} días",
+    "daysN_other": "{{count}} días",
+    "actions": {
+      "confirm": "Confirmar",
+      "decline": "Rechazar",
+      "edit": "Editar",
+      "withdraw": "Retirar",
+      "cancel": "Cancelar reunión",
+      "details": "Detalles",
+      "more": "Más opciones para {{topic}}"
+    },
+    "toast": {
+      "booked": "{{topic}} está reservada.",
+      "proposed": "Se ha enviado {{topic}} para confirmar.",
+      "confirmed": "{{topic}} está confirmada.",
+      "declined": "Has rechazado {{topic}}.",
+      "cancelled": "Se ha cancelado {{topic}}.",
+      "withdrawn": "Has retirado {{topic}}.",
+      "saved": "Se ha guardado {{topic}}.",
+      "requested": "Se ha enviado tu solicitud para {{topic}}.",
+      "availability": "Se ha guardado tu horario.",
+      "linkSent": "Se ha enviado el enlace a {{email}}.",
+      "linkWithdrawn": "Se ha retirado el enlace enviado a {{name}}."
+    },
+    "errors": {
+      "stale": "Alguien acaba de cambiar esta reunión. Recarga para verla.",
+      "slotTaken": "Ese horario ya no está libre. Elige otro.",
+      "passed": "Elige un horario que no haya pasado.",
+      "noOwner": "Este cliente aún no tiene titular a quien enviarlo.",
+      "forbidden": "Ya no puedes hacer eso con esta reunión."
+    },
+    "calendar": {
+      "legend": "Reuniones",
+      "legendPending": "Esperando respuesta",
+      "legendUpdates": "Novedades de proyectos",
+      "legendClosed": "Fuera de tu horario",
+      "title": "Calendario",
+      "on_one": "{{count}} elemento",
+      "on_many": "{{count}} elementos",
+      "on_other": "{{count}} elementos",
+      "none": "Nada este día"
+    },
+    "schedule": {
+      "meeting": "Reunión"
+    },
+    "profile": {
+      "title": "Reuniones",
+      "hint": "Las reuniones de este cliente este mes.",
+      "none": "No hay reuniones este mes."
+    },
+    "pager": "Páginas de reuniones"
+  }
+}

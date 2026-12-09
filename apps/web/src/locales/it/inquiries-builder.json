@@ -1,0 +1,143 @@
+{
+  "inquiries": {
+    "builder": {
+      "newTitle": "Nuova richiesta",
+      "newSubtitle": "Un modulo pubblico che trasforma le risposte in lead.",
+      "editTitle": "Modifica richiesta",
+      "editSubtitle": "Le modifiche compaiono subito sul modulo.",
+      "backToInquiry": "Torna alla richiesta",
+      "back": "Indietro",
+      "next": "Avanti",
+      "create": "Crea richiesta",
+      "save": "Salva modifiche",
+      "created": "{{name}} è pronta per essere condivisa.",
+      "saved": "{{name}} è stata salvata.",
+      "stale": "Qualcun altro ha modificato questa richiesta mentre la stavi modificando. Ricarica per vedere le modifiche, poi rifai le tue.",
+      "fixSteps": "Controlla {{steps}} prima di salvare.",
+      "leave": {
+        "title": "Uscire senza salvare?",
+        "body": "Le modifiche a questa richiesta andranno perse."
+      },
+      "steps": {
+        "label": "Passaggi della richiesta",
+        "needsFix": "da correggere",
+        "details": {
+          "title": "Dettagli",
+          "audience": "I visitatori vedono",
+          "hint": "Il titolo e l'introduzione aprono il modulo; il link è dove le persone lo trovano."
+        },
+        "questions": {
+          "title": "Domande",
+          "audience": "I visitatori rispondono",
+          "hint": "Come contattarli, cosa chiedere e cosa leggono dopo l'invio."
+        },
+        "settings": {
+          "title": "Impostazioni",
+          "audience": "Solo il team",
+          "hint": "Chi segue i lead e quando il modulo smette di accettare risposte."
+        },
+        "preview": {
+          "title": "Anteprima",
+          "audience": "Ultimo sguardo",
+          "hint": "Il modulo come lo vedranno i visitatori. Provalo: non viene inviato nulla."
+        }
+      },
+      "title": "Titolo",
+      "intro": "Introduzione",
+      "introHint": "Qualche riga sotto il titolo che spieghi a cosa serve.",
+      "slug": "Link",
+      "slugHint": "Lettere minuscole, numeri e trattini.",
+      "linkPreview": "Le persone rispondono su",
+      "slugMoved": "Il vecchio link smetterà di funzionare. Chi lo ha avrà bisogno di quello nuovo.",
+      "contact": {
+        "title": "Dati di contatto",
+        "nameAlways": "Il nome viene sempre chiesto. Chiedi un'email, un numero di telefono o entrambi.",
+        "emailRule": "Email",
+        "phoneRule": "Telefono",
+        "rules": {
+          "required": "Obbligatorio",
+          "optional": "Facoltativo",
+          "off": "Non chiedere"
+        }
+      },
+      "questions": {
+        "title_one": "{{count}} domanda",
+        "title_many": "{{count}} domande",
+        "title_other": "{{count}} domande",
+        "answersKept_one": "Il {{count}} lead già arrivato conserva le sue risposte, anche alle domande che rimuovi.",
+        "answersKept_many": "I {{count}} lead già arrivati conservano le loro risposte, anche alle domande che rimuovi.",
+        "answersKept_other": "I {{count}} lead già arrivati conservano le loro risposte, anche alle domande che rimuovi.",
+        "heading": "Domanda {{number}} · {{kind}}",
+        "prompt": "Domanda {{number}}",
+        "type": "Tipo",
+        "types": {
+          "text": "Risposta breve",
+          "paragraph": "Paragrafo",
+          "checklist": "Elenco di scelte"
+        },
+        "add": {
+          "text": "Aggiungi risposta breve",
+          "paragraph": "Aggiungi paragrafo",
+          "checklist": "Aggiungi elenco di scelte"
+        },
+        "required": "Obbligatoria",
+        "single": "Una sola scelta",
+        "singleHint": "Pulsanti di opzione invece di caselle di controllo.",
+        "moveUp": "Sposta su la domanda {{number}}",
+        "moveDown": "Sposta giù la domanda {{number}}",
+        "remove": "Rimuovi la domanda {{number}}",
+        "full_one": "Una richiesta contiene fino a {{count}} domanda.",
+        "full_many": "Una richiesta contiene fino a {{count}} domande.",
+        "full_other": "Una richiesta contiene fino a {{count}} domande.",
+        "untitled": "Domanda senza titolo"
+      },
+      "options": {
+        "title": "Scelte",
+        "option": "Scelta {{number}}",
+        "remove": "Rimuovi la scelta {{number}}",
+        "add": "Aggiungi scelta"
+      },
+      "thankYou": "Messaggio di ringraziamento",
+      "thankYouHint": "Mostrato dopo l'invio del modulo. Lascia vuoto per quello predefinito.",
+      "owner": "Responsabile",
+      "ownerHint": "Riceve un'email per ogni nuovo lead e lo segue.",
+      "pickOwner": "Scegli un responsabile",
+      "searchPeople": "Cerca persone",
+      "noPeople": "Nessuno corrisponde",
+      "reference": "Riferimento",
+      "referenceHint": "Il tuo codice interno, ad esempio una campagna. I visitatori non lo vedono.",
+      "takingAnswers": "Accetta risposte",
+      "takingAnswersHint": "Disattiva per chiudere il modulo senza eliminarlo.",
+      "closesOn": "Data di chiusura",
+      "closesOnHint": "L'ultimo giorno in cui si accettano risposte. Lascia vuoto per tenerlo aperto.",
+      "noClosingDay": "Nessuna data di chiusura",
+      "clearClosingDay": "Nessuna data di chiusura",
+      "preview": {
+        "link": "Link",
+        "yes": "Sì",
+        "no": "No",
+        "form": "Il modulo",
+        "untitled": "Richiesta senza titolo",
+        "tryIt": "Verifica le mie risposte",
+        "nothingSent": "Questa è un'anteprima: non viene inviato nulla.",
+        "allGood": "Queste risposte verrebbero accettate."
+      },
+      "errors": {
+        "title": "Dai un titolo alla richiesta.",
+        "tooLong": "È troppo lungo.",
+        "slug": "Usa lettere minuscole, numeri e trattini singoli, come free-audit.",
+        "slugTaken": "Un'altra richiesta usa già questo link. Scegline un altro.",
+        "prompt": "Scrivi la domanda.",
+        "optionEmpty": "Compila ogni scelta o rimuovi quelle vuote.",
+        "optionNeeded": "Aggiungi almeno una scelta.",
+        "optionTwice": "Ogni scelta deve essere diversa.",
+        "optionLimit": "Un elenco di scelte contiene fino a 20 scelte.",
+        "questionNeeded": "Aggiungi almeno una domanda.",
+        "questionLimit": "Una richiesta contiene fino a 30 domande.",
+        "owner": "Scegli chi segue i lead.",
+        "closesInThePast": "Scegli oggi o un giorno successivo.",
+        "contact": "Chiedi un'email o un numero di telefono, così il lead è raggiungibile."
+      }
+    }
+  }
+}

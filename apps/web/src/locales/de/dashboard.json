@@ -1,0 +1,116 @@
+{
+  "dashboard": {
+    "subtitle": {
+      "mine": "Ihre Phasen an einem Ort.",
+      "team": "Alle Aufgaben der Agentur.",
+      "client": "Neuigkeiten zu Ihren Projekten, Tag für Tag."
+    },
+    "status": {
+      "todo": "Zu erledigen",
+      "in_progress": "In Arbeit",
+      "done": "Erledigt"
+    },
+    "myPanel": {
+      "title": "Meine Aufgaben"
+    },
+    "filters": {
+      "search": "Aufgaben suchen",
+      "status": "Status",
+      "anyStatus": "Alle Status",
+      "type": "Typ",
+      "anyType": "Alle Typen",
+      "clear": "Filter zurücksetzen"
+    },
+    "columns": {
+      "due": "Fällig",
+      "myStatus": "Mein Status",
+      "people": "Personen",
+      "status": "Status",
+      "task": "Aufgabe",
+      "type": "Typ"
+    },
+    "noDue": "Kein Fälligkeitsdatum",
+    "overdue": "Überfällig",
+    "empty": {
+      "mine": "Nichts zu tun für Sie",
+      "filtered": "Hier ist nichts"
+    },
+    "pager": {
+      "mine": "Seiten meiner Aufgaben",
+      "team": "Seiten der Teamaufgaben"
+    },
+    "tabs": {
+      "label": "Aufgabenlisten",
+      "mine": "Meine Aufgaben",
+      "team": "Teamaufgaben"
+    },
+    "teamPanel": {
+      "title": "Teamaufgaben"
+    },
+    "nobody": "Noch niemand",
+    "personStatus": "{{name}} · {{status}}",
+    "morePeople_one": "+{{count}}",
+    "morePeople_other": "+{{count}}",
+    "person": {
+      "label": "Teamaufgaben nach Person filtern",
+      "everyone": "Alle",
+      "search": "Personen suchen",
+      "empty": "Niemand mit diesem Namen."
+    },
+    "calendar": {
+      "views": "Kalenderansicht",
+      "day": "Tag",
+      "week": "Woche",
+      "month": "Monat",
+      "previous": {
+        "day": "Vorheriger Tag",
+        "week": "Vorherige Woche",
+        "month": "Vorheriger Monat"
+      },
+      "next": {
+        "day": "Nächster Tag",
+        "week": "Nächste Woche",
+        "month": "Nächster Monat"
+      },
+      "today": "Heute"
+    },
+    "schedule": {
+      "title": "Tagesplan",
+      "allDay": "Ganztägig",
+      "kind": "Projekt-Update",
+      "open": "Update öffnen",
+      "nothing": "Am {{date}} ist nichts geplant."
+    },
+    "kpi": {
+      "label": "Aufgabenzahlen",
+      "open": "Offene Aufgaben",
+      "openCaption": "Neu und in Arbeit",
+      "inProgressCaption": "Wird gerade bearbeitet",
+      "doneThisWeek": "Diese Woche erledigt",
+      "more_one": "{{count}} mehr als letzte Woche",
+      "more_other": "{{count}} mehr als letzte Woche",
+      "fewer_one": "{{count}} weniger als letzte Woche",
+      "fewer_other": "{{count}} weniger als letzte Woche",
+      "same": "Genauso viele wie letzte Woche",
+      "rise_one": "+{{count}}",
+      "rise_other": "+{{count}}",
+      "overdueCaption": "Fälligkeitsdatum überschritten",
+      "trend": "Letzte 8 Wochen: {{values}}"
+    },
+    "legend": {
+      "title": "Aufgaben nach Status"
+    },
+    "bar": {
+      "total_one": "{{count}} Aufgabe",
+      "total_other": "{{count}} Aufgaben",
+      "label": "Aufgaben nach Status: {{todo}} neu, {{inProgress}} in Arbeit, {{done}} erledigt",
+      "block": "{{status}}: {{count}} ({{percent}} %)",
+      "percent": "{{percent}} %"
+    },
+    "type": {
+      "phase": "Phase",
+      "content": "Inhalt",
+      "inquiry": "Anfrage"
+    }
+  }
+}

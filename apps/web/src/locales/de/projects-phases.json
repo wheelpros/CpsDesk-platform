@@ -1,0 +1,149 @@
+{
+  "projects": {
+    "phaseForm": {
+      "newTitle": "Neue Phase",
+      "newSubtitle": "Planen Sie den nächsten Schritt dieses Projekts.",
+      "editTitle": "Phase bearbeiten",
+      "editSubtitle": "Ändern Sie die Phase, ihr Team oder wann der Kunde sie sieht.",
+      "backToPhase": "Zurück zur Phase",
+      "title": "Titel",
+      "titleRequired": "Geben Sie der Phase einen Titel.",
+      "link": "Link",
+      "linkInvalid": "Geben Sie eine Webadresse ein, die mit http:// oder https:// beginnt",
+      "description": "Beschreibung",
+      "noTeamOptions": "Sonst niemand in diesem Projekt.",
+      "doneCount_one": "{{count}} von {{total}} erledigt",
+      "doneCount_other": "{{count}} von {{total}} erledigt",
+      "workNote": "Was sie tun",
+      "workNoteFor": "Was {{name}} tut",
+      "priority": "Priorität",
+      "dueDate": "Fälligkeitsdatum",
+      "notes": "Notizen",
+      "cover": "Titelbild",
+      "clientFiles": "Kundendateien",
+      "scheduling": "Planung",
+      "date": "Datum",
+      "time": "Uhrzeit",
+      "saveDraft": "Als Entwurf speichern",
+      "schedule": "Phase planen",
+      "publish": "Phase veröffentlichen",
+      "saved": "{{name}} wurde gespeichert.",
+      "filesFailed": "Die Phase wurde gespeichert, diese Dateien jedoch nicht: {{names}}. Versuchen Sie, sie erneut hinzuzufügen.",
+      "stale": "Jemand anderes hat diese Phase geändert. Laden Sie neu, um die Änderungen zu sehen.",
+      "people": "Personen",
+      "addPeople": "Personen hinzufügen",
+      "noPeople": "Noch niemand ist in dieser Phase.",
+      "you": "Sie",
+      "noNote": "Noch keine Notiz.",
+      "notSavedYet": "Sie können ihre Notiz hinzufügen, sobald die Phase gespeichert ist.",
+      "workNotePlaceholder": "Was Sie in dieser Phase tun",
+      "noteSaved": "Ihre Notiz wurde gespeichert.",
+      "notesWho": "Nur die Geschäftsführung, wer die Phase erstellt hat, und Mitarbeitende, die Phasen hinzufügen oder bearbeiten dürfen, können sie ändern.",
+      "noNotes": "Noch keine Notizen.",
+      "steps": {
+        "label": "Schritte der Phase",
+        "needsFix": "Muss korrigiert werden",
+        "details": {
+          "title": "Angaben",
+          "audience": "Das sieht der Kunde",
+          "hint": "Worum es in der Phase geht und alles, was der Kunde sehen wird."
+        },
+        "team": {
+          "title": "Team",
+          "audience": "Nur das Team",
+          "hint": "Wer daran arbeitet, wie weit sie sind und was sie brauchen. Der Kunde sieht diesen Schritt nie."
+        },
+        "publish": {
+          "title": "Veröffentlichen",
+          "audience": "Wann sie erscheint",
+          "hint": "Wann der Kunde die Phase sieht."
+        }
+      },
+      "fixSteps": "Korrigieren Sie die markierten Felder in: {{steps}}.",
+      "next": "Weiter",
+      "back": "Zurück",
+      "saveChanges": "Änderungen speichern",
+      "statusOf": "Status von {{name}}",
+      "tooManyPeople": "In dieser Phase sind schon so viele Personen wie möglich.",
+      "images": "Bilder",
+      "teamFiles": "Teamdateien",
+      "clientImages": "Kundenbilder",
+      "teamImages": "Teambilder"
+    },
+    "editor": {
+      "toolbar": "Formatierung",
+      "bold": "Fett",
+      "italic": "Kursiv",
+      "underline": "Unterstrichen",
+      "bullets": "Aufzählung",
+      "numbers": "Nummerierte Liste",
+      "link": "Link hinzufügen",
+      "linkAddress": "Linkadresse",
+      "addLink": "Link einfügen",
+      "counter": "{{count}} / {{max}}"
+    },
+    "phasePage": {
+      "position": "Phasen dieses Projekts",
+      "of": "{{index}} von {{total}}",
+      "previous": "Vorherige Phase",
+      "next": "Nächste Phase",
+      "edit": "Phase bearbeiten",
+      "noDescription": "Noch keine Beschreibung.",
+      "noFiles": "Noch keine Dateien.",
+      "noTeam": "Noch niemand zugewiesen.",
+      "inactive": "Nicht mehr aktiv",
+      "tabs": {
+        "label": "Bereiche der Phase",
+        "phase": "Phase",
+        "team": "Team"
+      },
+      "facts": {
+        "visibility": "Status",
+        "progress": "Fortschritt"
+      },
+      "brief": "Briefing",
+      "teamMedia": "Teambilder und -dateien",
+      "noNotes": "Keine Notizen für das Team."
+    },
+    "phases": {
+      "title": "Phasen",
+      "subtitle": "Alle Phasen, die Sie sehen können, nach Datum.",
+      "onDay": "Phasen am {{date}}",
+      "showAll": "Alle Phasen anzeigen",
+      "none": "Noch keine Phasen. Fügen Sie die erste hinzu, um den Zeitplan zu beginnen.",
+      "noneOnDay": "Keine Phasen an diesem Tag.",
+      "noDate": "Noch kein Datum",
+      "new": "Neue Phase",
+      "tiles": "Phasenzahlen",
+      "total": "Phasen gesamt",
+      "completed": "Abgeschlossen",
+      "inProgress": "In Arbeit",
+      "delete": "Phase löschen",
+      "deleteTitle": "Diese Phase löschen?",
+      "deleteBody": "{{name}}, ihr Team und ihre Dateien werden endgültig gelöscht.",
+      "deleted": "{{name}} wurde gelöscht.",
+      "deleteFailed": "Die Phase konnte nicht gelöscht werden. Versuchen Sie es erneut."
+    },
+    "phase": {
+      "active": "Aktiv",
+      "completed": "Abgeschlossen"
+    },
+    "priority": {
+      "low": "Niedrig",
+      "medium": "Mittel",
+      "high": "Hoch"
+    },
+    "assignment": {
+      "todo": "Zu erledigen",
+      "in_progress": "In Arbeit",
+      "done": "Erledigt",
+      "mine": "Ihr Status",
+      "saved": "Ihr Status wurde gespeichert."
+    },
+    "visibility": {
+      "draft": "Entwurf",
+      "scheduled": "Geplant",
+      "published": "Veröffentlicht"
+    }
+  }
+}

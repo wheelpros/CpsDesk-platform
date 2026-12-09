@@ -1,0 +1,107 @@
+{
+  "content": {
+    "public": "Pubblico",
+    "someone": "Qualcuno",
+    "pager": "Pagine dei post",
+    "columns": {
+      "post": "Post",
+      "client": "Cliente",
+      "type": "Tipo",
+      "date": "Data di pubblicazione",
+      "actions": "Azioni"
+    },
+    "view": "Visualizza",
+    "viewNamed": "Visualizza {{name}}",
+    "actionsFor": "Altre azioni per {{name}}",
+    "backToContent": "Torna ai contenuti",
+    "search": {
+      "long": "Cerca post per titolo",
+      "short": "Cerca post"
+    },
+    "staff": {
+      "subtitle": "Pianifica, scrivi e programma i post per i tuoi clienti.",
+      "awaiting_one": "{{count}} post attende la risposta di un cliente.",
+      "awaiting_many": "{{count}} post attendono la risposta di un cliente.",
+      "awaiting_other": "{{count}} post attendono la risposta di un cliente.",
+      "new": "Nuovo post"
+    },
+    "client": {
+      "subtitle": "I post che la tua agenzia ha preparato per te, e cosa arriverà.",
+      "review_one": "{{count}} post richiede la tua revisione",
+      "review_many": "{{count}} post richiedono la tua revisione",
+      "review_other": "{{count}} post richiedono la tua revisione",
+      "reviewHint": "Apri un post per approvarlo o dire cosa cambiare.",
+      "reviewAction": "Rivedi"
+    },
+    "filters": {
+      "type": "Tipo",
+      "allTypes": "Tutti i tipi",
+      "stage": "Stato",
+      "allStages": "Tutti gli stati",
+      "client": "Cliente",
+      "anyClient": "Qualsiasi cliente",
+      "searchClients": "Cerca clienti",
+      "noClients": "Nessun cliente trovato.",
+      "sort": "Ordina",
+      "clear": "Cancella filtri"
+    },
+    "sort": {
+      "newest": "Più recenti",
+      "oldest": "Meno recenti",
+      "date": "Data di pubblicazione",
+      "title": "Titolo A–Z"
+    },
+    "type": {
+      "social": "Post social",
+      "videos": "Video",
+      "articles": "Articolo",
+      "campaign": "Campagna",
+      "photos": "Foto",
+      "events": "Evento",
+      "reports": "Report",
+      "design": "Design",
+      "training": "Formazione",
+      "newsletter": "Newsletter"
+    },
+    "shape": {
+      "square": "Quadrato",
+      "portrait": "Verticale",
+      "story": "Storia",
+      "landscape": "Orizzontale"
+    },
+    "priority": {
+      "low": "Bassa",
+      "medium": "Media",
+      "high": "Alta"
+    },
+    "stage": {
+      "draft": "Bozza",
+      "awaiting": "In attesa del cliente",
+      "scheduled": "Programmato",
+      "live": "Pubblicato"
+    },
+    "card": {
+      "noDate": "Ancora nessuna data",
+      "progress": "{{done}}/{{total}} completati",
+      "images_one": "{{count}} immagine",
+      "images_many": "{{count}} immagini",
+      "images_other": "{{count}} immagini"
+    },
+    "empty": {
+      "none": "Ancora nessun post",
+      "noMatch": "Nessun post corrisponde",
+      "noMatchHint": "Prova un'altra ricerca o cancella i filtri.",
+      "staffHint": "Crea un post per iniziare a pianificare i contenuti di un cliente.",
+      "clientHint": "I post che la tua agenzia condivide con te appariranno qui."
+    },
+    "profile": {
+      "title": "Contenuti visibili",
+      "hint": "I post che questo cliente può vedere, e quelli che attendono la sua risposta.",
+      "awaiting_one": "{{count}} in attesa della sua risposta",
+      "awaiting_many": "{{count}} in attesa della sua risposta",
+      "awaiting_other": "{{count}} in attesa della sua risposta",
+      "awaitingLabel": "In attesa del cliente",
+      "none": "Questo cliente non vede ancora nessun post."
+    }
+  }
+}

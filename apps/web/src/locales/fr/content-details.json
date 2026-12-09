@@ -1,0 +1,83 @@
+{
+  "content": {
+    "approval": {
+      "pending": "En attente du client",
+      "approved": "Approuvé",
+      "changes_requested": "Modifications demandées",
+      "edited": "Modifié après approbation",
+      "title": "Approbation du client",
+      "ask": "Demander l'approbation du client",
+      "note": "Note pour le client",
+      "notePlaceholder": "Ce que le client doit regarder (facultatif)",
+      "asked": "{{name}} a été invité à approuver la publication.",
+      "alreadyAsked": "Cette publication attend déjà le client.",
+      "waiting": "En attente de la réponse de {{name}}.",
+      "withdraw": "Retirer la demande",
+      "withdrawn": "La demande d'approbation a été retirée.",
+      "notAsked": "Le client n'a pas été invité à approuver cette publication.",
+      "history": "Historique des approbations",
+      "askedBy": "Demandé par {{name}} le {{date}}",
+      "open": "En attente de réponse",
+      "outcome": {
+        "approved": "Approuvé par {{name}}",
+        "changes_requested": "Modifications demandées par {{name}}",
+        "withdrawn": "Retiré par {{name}}"
+      }
+    },
+    "answer": {
+      "title": "Votre avis est nécessaire",
+      "hint": "Approuvez la publication telle quelle, ou dites à l'équipe ce qu'il faut changer.",
+      "comment": "Votre commentaire",
+      "commentPlaceholder": "Que faut-il changer ? (obligatoire pour demander des modifications)",
+      "commentRequired": "Indiquez ce qu'il faut changer avant d'envoyer.",
+      "approve": "Approuver",
+      "requestChanges": "Demander des modifications",
+      "approved": "Merci, la publication est approuvée.",
+      "changesSent": "Vos modifications ont été envoyées à l'équipe.",
+      "alreadyAnswered": "Cette publication a déjà reçu une réponse."
+    },
+    "details": {
+      "title": "Détails de la publication",
+      "images": "Images de la publication",
+      "teamImages": "Images de l'équipe",
+      "noCaption": "Pas encore de légende.",
+      "files": "Fichiers",
+      "author": "Créée par",
+      "noPeople": "Personne ne travaille encore sur cette publication.",
+      "edit": "Modifier la publication",
+      "tabs": {
+        "label": "Sections de la publication",
+        "post": "Publication",
+        "team": "Équipe",
+        "approval": "Approbation et historique"
+      },
+      "facts": {
+        "status": "Statut",
+        "approval": "Approbation",
+        "publish": "Date de publication",
+        "notAsked": "Non demandée"
+      },
+      "about": "Détails",
+      "brief": "Brief",
+      "teamMedia": "Images et fichiers de l'équipe",
+      "noNotes": "Aucune note pour l'équipe."
+    },
+    "work": {
+      "todo": "À faire",
+      "in_progress": "En cours",
+      "done": "Terminé",
+      "mine": "Mon avancement",
+      "saved": "Votre avancement a été enregistré.",
+      "myNote": "Ma note sur cette publication",
+      "notePlaceholder": "Ce que vous faites sur cette publication",
+      "noteSaved": "Votre note a été enregistrée."
+    },
+    "delete": {
+      "action": "Supprimer la publication",
+      "title": "Supprimer cette publication ?",
+      "body": "{{name}}, ses images et ses fichiers seront définitivement supprimés.",
+      "done": "{{name}} a été supprimée.",
+      "failed": "La publication n'a pas pu être supprimée. Réessayez."
+    }
+  }
+}

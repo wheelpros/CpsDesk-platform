@@ -1,0 +1,124 @@
+{
+  "inquiries": {
+    "subtitle": {
+      "manage": "Moduli pubblici che portano lead, e i lead che hanno portato.",
+      "read": "I lead delle tue richieste, pronti per essere ricontattati."
+    },
+    "new": "Nuova richiesta",
+    "back": "Richieste",
+    "search": "Cerca richieste",
+    "searchLeads": "Cerca per nome, email o telefono",
+    "pager": "Pagine delle richieste",
+    "leadsPager": "Pagine dei lead",
+    "actionsFor": "Azioni per {{name}}",
+    "leadCount_one": "{{count}} lead",
+    "leadCount_many": "{{count}} lead",
+    "leadCount_other": "{{count}} lead",
+    "newCount_one": "{{count}} nuovo",
+    "newCount_many": "{{count}} nuovi",
+    "newCount_other": "{{count}} nuovi",
+    "duplicated": "Copiata come {{name}}. Non accetta ancora risposte.",
+    "reopened": "La richiesta accetta di nuovo risposte.",
+    "closed": "La richiesta non accetta più risposte.",
+    "reopenedPastDate": "La data di chiusura è passata, quindi non accetterà risposte finché non cambi la data.",
+    "tabs": {
+      "label": "Richieste e lead",
+      "inquiries": "Richieste",
+      "leads": "Tutti i lead",
+      "newCount_one": "{{count}} nuovo lead",
+      "newCount_many": "{{count}} nuovi lead",
+      "newCount_other": "{{count}} nuovi lead"
+    },
+    "stats": {
+      "taking": "Accetta risposte",
+      "newLeads": "Nuovi lead",
+      "thisMonth": "Lead questo mese",
+      "label": "Numeri delle richieste",
+      "won": "Acquisiti questo mese"
+    },
+    "state": {
+      "open": "Aperta",
+      "ended": "Terminata",
+      "closed": "Chiusa"
+    },
+    "leadStatus": {
+      "all": "Tutti",
+      "new": "Nuovo",
+      "contacted": "Contattato",
+      "client": "Cliente",
+      "archived": "Archiviato"
+    },
+    "columns": {
+      "inquiry": "Richiesta",
+      "owner": "Responsabile",
+      "leads": "Lead",
+      "status": "Stato",
+      "created": "Creata",
+      "actions": "Azioni",
+      "lead": "Lead",
+      "from": "Provenienza",
+      "submitted": "Inviato"
+    },
+    "filters": {
+      "status": "Stato",
+      "anyStatus": "Qualsiasi stato",
+      "open": "Aperta",
+      "closed": "Chiusa",
+      "owner": "Responsabile",
+      "anyOwner": "Chiunque",
+      "searchPeople": "Cerca persone",
+      "noPeople": "Nessuno corrisponde",
+      "inquiry": "Richiesta",
+      "anyInquiry": "Tutte le richieste",
+      "searchInquiries": "Cerca richieste",
+      "noInquiries": "Nessuna richiesta corrisponde",
+      "clear": "Cancella filtri"
+    },
+    "empty": {
+      "title": "Ancora nessuna richiesta",
+      "body": "Creane una, condividi il link e le risposte arriveranno qui come lead.",
+      "noMatch": "Nessuna richiesta corrisponde a questi filtri.",
+      "noLeads": "Ancora nessun lead. Compariranno qui man mano che le persone rispondono.",
+      "noLeadsMatch": "Nessun lead corrisponde a questi filtri."
+    },
+    "action": {
+      "view": "Visualizza",
+      "edit": "Modifica",
+      "copyLink": "Copia link",
+      "openForm": "Apri modulo",
+      "duplicate": "Duplica",
+      "close": "Non accettare più risposte",
+      "reopen": "Accetta di nuovo risposte"
+    },
+    "link": {
+      "copied": "Link copiato.",
+      "copyFailed": "Non è stato possibile copiare il link. Copialo dalla pagina della richiesta.",
+      "open": "Chiunque abbia questo link può rispondere.",
+      "ended": "La data di chiusura è passata: il link indica che le risposte sono chiuse.",
+      "closed": "Le risposte sono sospese: il link indica che il modulo è chiuso."
+    },
+    "delete": {
+      "title": "Eliminare questa richiesta?",
+      "body_one": "{{name}} e il suo {{count}} lead verranno eliminati definitivamente e il link smetterà di funzionare.",
+      "body_many": "{{name}} e i suoi {{count}} lead verranno eliminati definitivamente e il link smetterà di funzionare.",
+      "body_other": "{{name}} e i suoi {{count}} lead verranno eliminati definitivamente e il link smetterà di funzionare.",
+      "action": "Elimina richiesta",
+      "done": "{{name}} è stata eliminata.",
+      "failed": "Non è stato possibile eliminare la richiesta. Riprova."
+    },
+    "details": {
+      "title": "Richiesta",
+      "owner": "Responsabile",
+      "reference": "Riferimento",
+      "created": "Creata",
+      "closes": "Chiude",
+      "never": "Nessuna data di chiusura",
+      "leads": "Lead",
+      "export": "Esporta in Excel"
+    },
+    "source": {
+      "cameFrom": "Arrivato tramite",
+      "on": "il {{date}}"
+    }
+  }
+}

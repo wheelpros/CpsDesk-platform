@@ -1,0 +1,107 @@
+{
+  "clientProfile": {
+    "title": "Perfil del cliente",
+    "subtitle": "Todo lo que ha rellenado este cliente y quién trabaja con él.",
+    "joined": "Se unió el {{date}}",
+    "details": {
+      "title": "Datos",
+      "fromProfile": "De la página de perfil del cliente.",
+      "editing": "Editando los datos del perfil del cliente.",
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "whatsapp": "WhatsApp",
+      "website": "Sitio web",
+      "about": "Acerca de",
+      "company": "Empresa"
+    },
+    "edit": {
+      "open": "Editar datos",
+      "save": "Guardar datos",
+      "saved": "Datos guardados.",
+      "whatsappHint": "Necesita el prefijo del país, como +34.",
+      "websiteHint": "Se añade https:// si no lo pones.",
+      "companyRequired": "Introduce el nombre de la empresa.",
+      "phoneInvalid": "Usa solo dígitos, espacios y + ( ) -.",
+      "whatsappInvalid": "Empieza por el prefijo del país, como +34.",
+      "websiteInvalid": "Introduce una dirección web, como example.com.",
+      "tooLong": "Es demasiado largo. Acórtalo un poco."
+    },
+    "note": {
+      "title": "Nota interna",
+      "private": "Solo para ti. Ningún otro miembro del equipo la ve, y el cliente nunca.",
+      "placeholder": "Cualquier cosa que quieras recordar sobre este cliente la próxima vez…",
+      "save": "Guardar nota",
+      "saved": "Guardada.",
+      "count": "{{length}} / {{max}}"
+    },
+    "people": {
+      "title": "Personas del cliente",
+      "subtitle": "Personas en la cuenta de este cliente.",
+      "owner": "Titular",
+      "invited": "Invitado",
+      "expired": "Invitación caducada",
+      "joined": "Se unió el {{date}}",
+      "makeOwner": "Hacer titular",
+      "remove": "Quitar",
+      "removeNamed": "Quitar a {{name}}",
+      "ownerTitle": "Cambiar el titular de la cuenta",
+      "ownerBody": "{{name}} gestionará el equipo y los datos de empresa de esta cuenta. El titular actual pasa a ser un compañero. Ambos conservan su propio acceso.",
+      "removeTitle": "Quitar del equipo del cliente",
+      "removeBody": "{{name}} perderá el acceso de inmediato. Lo que ya haya enviado se queda en la cuenta.",
+      "ownerChanged": "{{name}} es ahora el titular.",
+      "removed": "Se ha quitado a {{name}}.",
+      "cantChange": "No se puede hacer ahora: no se puede quitar al titular, y solo quien ha configurado su cuenta puede pasar a ser titular."
+    },
+    "merge": {
+      "open": "Fusionar otra cuenta con esta",
+      "choose": "Elige una cuenta…",
+      "none": "No coincide ningún otro cliente.",
+      "title": "Fusionar cuentas",
+      "body": "{{source}} pasa a {{target}}: {{people}}, su equipo interno y sus notas. {{target}} conserva un gestor de cuenta: el suyo, o el de {{source}} si no tiene. Después se elimina {{source}}. No se puede deshacer.",
+      "people_one": "{{count}} persona",
+      "people_many": "{{count}} personas",
+      "people_other": "{{count}} personas",
+      "namesDiffer": "Los nombres de empresa son distintos, así que comprueba que de verdad es la misma empresa.",
+      "tooMany": "Juntas tendrían más de 4 compañeros, contando las invitaciones pendientes. Quita a alguien primero.",
+      "confirm": "Fusionar cuentas",
+      "done": "Cuentas fusionadas."
+    },
+    "team": {
+      "title": "Equipo",
+      "subtitle": "Quién trabaja con este cliente. Estar en el equipo hace que vean al cliente en todas partes.",
+      "columns": {
+        "account_manager": "Gestor de cuenta",
+        "super_admin": "Superadministradores",
+        "admin": "Administradores"
+      },
+      "one": {
+        "account_manager": "gestor de cuenta",
+        "super_admin": "superadministrador",
+        "admin": "administrador"
+      },
+      "none": "Aún sin {{role}}",
+      "add": "Añadir {{role}}…",
+      "change": "Cambiar {{role}}…",
+      "search": "Buscar en el equipo",
+      "noOneLeft": "No queda nadie por añadir",
+      "added": "{{name}} se ha añadido al equipo.",
+      "replaced": "{{name}} es ahora el gestor de cuenta.",
+      "removed": "{{name}} ha salido del equipo.",
+      "removeNamed": "Sacar a {{name}} del equipo",
+      "removeTitle": "Quitar del equipo",
+      "removeBody": "{{name}} saldrá del equipo de este cliente y ya no lo verá en sus listas.",
+      "replaceTitle": "Cambiar el gestor de cuenta",
+      "replaceBody": "{{name}} sustituirá a {{current}} como gestor de cuenta de este cliente. Un cliente tiene un solo gestor de cuenta, así que {{current}} saldrá del equipo y dejará de ver al cliente.",
+      "replace": "Cambiar"
+    },
+    "delete": {
+      "open": "Eliminar cliente",
+      "title": "Eliminar cliente",
+      "body": "{{company}} se borrará con todo lo relacionado: sus personas y sus accesos, fotos, equipo interno y notas. No se puede deshacer.",
+      "confirm": "Eliminar cliente",
+      "done": "Se ha eliminado {{company}}.",
+      "changed": "El titular de este cliente ha cambiado desde que se abrió la página. Recarga e inténtalo de nuevo."
+    }
+  }
+}

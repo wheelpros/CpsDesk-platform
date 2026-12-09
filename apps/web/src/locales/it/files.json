@@ -1,0 +1,107 @@
+{
+  "files": {
+    "staff": {
+      "subtitle": "I tuoi file e quelli che il team ha condiviso con te.",
+      "dropHint": "Rilascia i file in un punto qualsiasi della pagina, fino a 50 MB ciascuno."
+    },
+    "client": {
+      "title": "File",
+      "subtitle": "I file che {{agency}} ha condiviso con il tuo team."
+    },
+    "pager": "Pagine dei file",
+    "open": "Apri {{name}}",
+    "download": "Scarica {{name}}",
+    "downloadShort": "Scarica",
+    "more": "Altro per {{name}}",
+    "listSeparator": ", ",
+    "search": {
+      "staff": "Cerca file e cartelle",
+      "client": "Cerca file",
+      "short": "Cerca"
+    },
+    "kind": {
+      "pdf": "PDF",
+      "document": "Documenti",
+      "sheet": "Fogli di calcolo",
+      "image": "Immagini",
+      "media": "Video e audio",
+      "archive": "Archivi"
+    },
+    "status": {
+      "private": "Solo tu",
+      "team": "Condiviso con il team",
+      "clients": "Condiviso con clienti",
+      "from_team": "Dal team",
+      "new": "Nuovo"
+    },
+    "sort": {
+      "newest": "Più recenti",
+      "name": "Nome",
+      "largest": "Più grandi"
+    },
+    "filters": {
+      "label": "Filtri",
+      "labelActive_one": "Filtri, {{count}} attivo",
+      "labelActive_many": "Filtri, {{count}} attivi",
+      "labelActive_other": "Filtri, {{count}} attivi",
+      "folder": "Cartella",
+      "type": "Tipo",
+      "allTypes": "Tutti i tipi",
+      "status": "Stato",
+      "allStatuses": "Tutti gli stati",
+      "client": "Cliente",
+      "anyClient": "Qualsiasi cliente",
+      "sort": "Ordina per",
+      "clear": "Cancella tutto",
+      "show_one": "Mostra {{count}} file",
+      "show_many": "Mostra {{count}} file",
+      "show_other": "Mostra {{count}} file"
+    },
+    "preview": {
+      "none": "Non c'è anteprima per questo tipo di file. Scaricalo per aprirlo.",
+      "failed": "Non è stato possibile mostrare l'anteprima. Scarica il file per aprirlo.",
+      "page": "Pagina {{page}} di {{total}}",
+      "morePages": "Mostrate {{shown}} pagine su {{total}}. Scarica il file per leggere il resto."
+    },
+    "empty": {
+      "none": "Ancora nessun file",
+      "noMatch": "Nessun file corrisponde",
+      "noMatchHint": "Prova un'altra ricerca o cancella i filtri.",
+      "staffHint": "Carica il tuo primo file o rilascialo su questa pagina.",
+      "clientHint": "I file condivisi con te appariranno qui."
+    },
+    "profile": {
+      "title": "File condivisi",
+      "hint": "I file che questo cliente può scaricare.",
+      "none": "Nessun file condiviso con questo cliente.",
+      "share": "Condividi un file",
+      "sharedBy": "Condiviso da {{name}}",
+      "stopTitle": "Interrompere la condivisione di questo file?",
+      "stopBody": "Il cliente non vedrà più {{name}}. Il file viene comunque conservato."
+    },
+    "toast": {
+      "uploaded_one": "File caricato",
+      "uploaded_many": "{{count}} file caricati",
+      "uploaded_other": "{{count}} file caricati",
+      "uploadStopped": "Caricamento di {{name}} interrotto",
+      "audienceSaved": "Condivisione salvata",
+      "stopped": "Condivisione interrotta",
+      "renamed": "File rinominato",
+      "moved": "File spostato",
+      "deleted": "{{name}} eliminato",
+      "folderCreated": "Cartella creata",
+      "folderRenamed": "Cartella rinominata",
+      "folderDeleted": "{{name}} eliminata. I suoi file vengono conservati."
+    },
+    "errors": {
+      "tooBig": "I file possono arrivare a 50 MB.",
+      "type": "Questo tipo di file non può essere caricato.",
+      "empty": "Questo file è vuoto.",
+      "upload": "Il caricamento non è riuscito. Riprova.",
+      "tooMany": "Fino a {{max}} file alla volta. Gli altri sono stati esclusi.",
+      "sharedLater_one": "Il file è stato caricato ma non condiviso con il cliente. Condividilo di nuovo.",
+      "sharedLater_many": "{{count}} file sono stati caricati ma non condivisi con i clienti. Condividili di nuovo.",
+      "sharedLater_other": "{{count}} file sono stati caricati ma non condivisi con i clienti. Condividili di nuovo."
+    }
+  }
+}
