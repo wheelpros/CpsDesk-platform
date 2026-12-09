@@ -22,8 +22,9 @@ interface TaskToolbarProps {
 }
 
 /**
- * A task panel's top row: its title, the search, then the filters. On a
- * desktop they share one line; on a phone each takes its own.
+ * A task panel's top row: its title at the start, then a compact search
+ * beside the filters at the end. On a desktop they share one line; on a
+ * phone each takes its own.
  */
 export function TaskToolbar(props: TaskToolbarProps) {
   const { title, typed, onSearch, status, onStatus, counts, children, isFiltered, onClear } = props;
@@ -31,7 +32,7 @@ export function TaskToolbar(props: TaskToolbarProps) {
   return (
     <div className="grid gap-3 border-b border-line px-4 py-3.5 tablet:px-6 wide:flex wide:items-center">
       <div className="shrink-0">{title}</div>
-      <div className="wide:min-w-48 wide:flex-1">
+      <div className="wide:ms-auto wide:w-64">
         <Input
           type="search"
           icon={Search}
