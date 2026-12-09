@@ -7,11 +7,19 @@ interface WorkStatusSelectProps {
   onChange: (status: ContentWorkStatus) => void;
   /** Says whose progress it is, since the select shows only the status. */
   label: string;
+  /** Full width on a phone card; a fixed width in a row. */
+  wide?: boolean;
   disabled?: boolean;
 }
 
 /** To do, in progress or done: someone's progress on a post. */
-export function WorkStatusSelect({ value, onChange, label, disabled }: WorkStatusSelectProps) {
+export function WorkStatusSelect({
+  value,
+  onChange,
+  label,
+  wide,
+  disabled,
+}: WorkStatusSelectProps) {
   const { t } = useTranslation();
   return (
     <Select
@@ -19,7 +27,10 @@ export function WorkStatusSelect({ value, onChange, label, disabled }: WorkStatu
       onValueChange={(next) => onChange(next as ContentWorkStatus)}
       disabled={disabled}
     >
-      <SelectTrigger className="h-8 w-36 text-[13px]" aria-label={label}>
+      <SelectTrigger
+        className={wide ? "h-11 w-full text-[13px]" : "h-8 w-36 text-[13px]"}
+        aria-label={label}
+      >
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

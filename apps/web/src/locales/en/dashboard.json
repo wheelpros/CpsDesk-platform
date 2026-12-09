@@ -14,15 +14,21 @@
       "title": "My tasks"
     },
     "filters": {
-      "label": "Filter by status",
-      "all": "All"
+      "search": "Search tasks",
+      "status": "Status",
+      "anyStatus": "Any status",
+      "type": "Type",
+      "anyType": "Any type",
+      "clear": "Clear filters"
     },
     "columns": {
       "phase": "Phase",
       "due": "Due",
       "myStatus": "My status",
       "people": "People",
-      "status": "Status"
+      "status": "Status",
+      "task": "Task",
+      "type": "Type"
     },
     "noDue": "No due date",
     "overdue": "Overdue",
@@ -110,6 +116,11 @@
       "label": "Tasks by status: {{todo}} new, {{inProgress}} in progress, {{done}} done",
       "block": "{{status}}: {{count}} ({{percent}}%)",
       "percent": "{{percent}}%"
+    },
+    "type": {
+      "phase": "Phase",
+      "content": "Content",
+      "inquiry": "Inquiry"
     }
   }
 }

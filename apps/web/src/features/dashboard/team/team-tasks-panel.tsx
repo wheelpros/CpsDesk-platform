@@ -5,9 +5,10 @@ import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { Card, CardHeader, CardTitle } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
-import { StatusChips } from "../tasks/status-chips";
+
 import { DueCell, EmptyTasks, GroupLabel, PhaseCell } from "../tasks/task-cells";
 import type { FilterCounts, StatusGroup } from "../tasks/task-list";
+import { TaskToolbar } from "../tasks/task-toolbar";
 import { useTaskList } from "../tasks/use-task-list";
 import { PeopleStack } from "./people-stack";
 import { PersonFilter } from "./person-filter";
@@ -26,7 +27,10 @@ interface TeamTasksPanelProps {
 export function TeamTasksPanel({ items, people, person, onPerson }: TeamTasksPanelProps) {
   const { t } = useTranslation();
   const isPhone = useIsPhone();
-  const { filter, choose, counts, shown, groups, page, setPage } = useTaskList(items, statusOf);
+  const { counts, shown, groups, page, setPage, ...list } = useTaskList(items, {
+    statusOf,
+    searchText: (item) => `${item.title} ${item.projectTitle} ${item.clientName}`,
+  });
   const choosePerson = (next: string | null) => {
     onPerson(next);
     setPage(1);
@@ -35,13 +39,23 @@ export function TeamTasksPanel({ items, people, person, onPerson }: TeamTasksPan
 
   return (
     <Card aria-labelledby="team-tasks-title">
-      <CardHeader className="items-center">
+      <CardHeader>
         <CardTitle id="team-tasks-title">{t("dashboard.teamPanel.title")}</CardTitle>
-        <div className="flex w-full flex-wrap items-center gap-2 tablet:w-auto">
-          <StatusChips value={filter} onChange={choose} counts={counts} />
-          <PersonFilter people={people} value={person} onChange={choosePerson} />
-        </div>
       </CardHeader>
+      <TaskToolbar
+        typed={list.typed}
+        onSearch={list.search}
+        status={list.status}
+        onStatus={list.setStatus}
+        counts={counts}
+        isFiltered={list.isFiltered || Boolean(person)}
+        onClear={() => {
+          list.clear();
+          onPerson(null);
+        }}
+      >
+        <PersonFilter people={people} value={person} onChange={choosePerson} />
+      </TaskToolbar>
       {shown.length === 0 ? (
         <EmptyTasks text={t("dashboard.empty.filtered")} />
       ) : (

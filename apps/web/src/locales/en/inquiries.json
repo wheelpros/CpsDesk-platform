@@ -112,12 +112,6 @@
       "leads": "Leads",
       "export": "Export to Excel"
     },
-    "slot": {
-      "title": "New leads",
-      "text_one": "{{count}} new lead is waiting for you.",
-      "text_other": "{{count}} new leads are waiting for you.",
-      "open": "See leads"
-    },
     "source": {
       "cameFrom": "Came to you through",
       "on": "on {{date}}"

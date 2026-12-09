@@ -14,15 +14,21 @@
       "title": "مهامي"
     },
     "filters": {
-      "label": "التصفية حسب الحالة",
-      "all": "الكل"
+      "search": "ابحث في المهام",
+      "status": "الحالة",
+      "anyStatus": "أي حالة",
+      "type": "النوع",
+      "anyType": "أي نوع",
+      "clear": "امسح الفلاتر"
     },
     "columns": {
       "phase": "المرحلة",
       "due": "موعد التسليم",
       "myStatus": "حالتي",
       "people": "الأشخاص",
-      "status": "الحالة"
+      "status": "الحالة",
+      "task": "المهمة",
+      "type": "النوع"
     },
     "noDue": "بلا موعد تسليم",
     "overdue": "متأخرة",
@@ -134,6 +140,11 @@
       "label": "المهام حسب الحالة: {{todo}} جديدة، {{inProgress}} قيد التنفيذ، {{done}} مكتملة",
       "block": "{{status}}: {{count}} ({{percent}}٪)",
       "percent": "{{percent}}٪"
+    },
+    "type": {
+      "phase": "مرحلة",
+      "content": "محتوى",
+      "inquiry": "استفسار"
     }
   }
 }
