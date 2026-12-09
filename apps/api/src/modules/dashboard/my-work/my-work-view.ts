@@ -1,25 +1,35 @@
 import type { MyWork, MyWorkItem } from "@cpsdesk/contracts";
 import { buildTrend } from "../trend/build-trend";
-import type { AssignmentEventRow } from "../trend/assignment-history.repository";
 import { timelinesBy } from "../trend/timeline";
 import { byStatusThenDue, countByStatus, isOverdue } from "../work-order";
-import type { MyPhaseRow } from "./my-work.repository";
+import type { MyTaskRows } from "./my-work.repository";
 
 /**
- * My tasks: ordered by my own status, then by when they are due, with the
- * figures above them and how they moved over the last eight weeks.
+ * My tasks: phases, posts and new leads together, ordered by my own status,
+ * then by when they are due, with the figures above them. The eight-week
+ * trend follows phases, the only work with a recorded history.
  */
 export function presentMyWork(
-  rows: readonly MyPhaseRow[],
-  history: readonly AssignmentEventRow[],
+  { phases, posts, leads, history }: MyTaskRows,
   now: Date,
   today: string,
 ): MyWork {
-  const items: MyWorkItem[] = rows
-    .map((row) => ({ ...row, overdue: isOverdue(row.myStatus, row.dueDate, today) }))
-    .sort((a, b) => byStatusThenDue({ ...a, status: a.myStatus }, { ...b, status: b.myStatus }));
+  const dated = (row: { myStatus: MyWorkItem["myStatus"]; dueDate: string | null }) => ({
+    overdue: isOverdue(row.myStatus, row.dueDate, today),
+  });
+  const items: MyWorkItem[] = [
+    ...phases.map((row) => ({ type: "phase" as const, ...row, ...dated(row) })),
+    ...posts.map((row) => ({ type: "content" as const, ...row, ...dated(row) })),
+    ...leads.map((row) => ({
+      type: "inquiry" as const,
+      ...row,
+      dueDate: null,
+      myStatus: "todo" as const,
+      overdue: false,
+    })),
+  ].sort((a, b) => byStatusThenDue({ ...a, status: a.myStatus }, { ...b, status: b.myStatus }));
   const timelines = timelinesBy(history, (event) => event.phaseId);
-  const tracked = rows.map((row) => ({
+  const tracked = phases.map((row) => ({
     dueDate: row.dueDate,
     statusAt: timelines.get(row.phaseId) ?? (() => undefined),
   }));
@@ -27,7 +37,7 @@ export function presentMyWork(
     items,
     counts: countByStatus(items.map((item) => item.myStatus)),
     overdue: items.filter((item) => item.overdue).length,
-    projects: new Set(items.map((item) => item.projectId)).size,
+    projects: new Set(phases.map((row) => row.projectId)).size,
     ...buildTrend(tracked, now, today),
   };
 }

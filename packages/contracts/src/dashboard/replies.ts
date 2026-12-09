@@ -31,18 +31,53 @@ const trendFields = {
   doneLastWeek: z.number().int().nonnegative(),
 };
 
+export const MY_TASK_TYPES = ["phase", "content", "inquiry"] as const;
+export type MyTaskType = (typeof MY_TASK_TYPES)[number];
+
+const taskFields = {
+  title: z.string(),
+  /** The due date, or the day the work is for when it has none. */
+  dueDate: z.iso.date().nullable(),
+  myStatus: assignmentStatusSchema,
+  overdue: z.boolean(),
+};
+
 /** A phase the signed-in person is on, with their own progress. */
-export const myWorkItemSchema = z.object({
+const myPhaseTaskSchema = z.object({
+  type: z.literal("phase"),
   phaseId: z.uuid(),
   projectId: z.uuid(),
   projectTitle: z.string(),
   clientName: z.string(),
-  title: z.string(),
-  /** The due date, or the phase's date when it has none. */
-  dueDate: z.iso.date().nullable(),
-  myStatus: assignmentStatusSchema,
-  overdue: z.boolean(),
+  ...taskFields,
 });
+
+/** A post the person is a teammate on, with their own progress. */
+const myContentTaskSchema = z.object({
+  type: z.literal("content"),
+  postId: z.uuid(),
+  /** Null for a public post. */
+  clientName: z.string().nullable(),
+  ...taskFields,
+});
+
+/**
+ * A new lead on an inquiry the person owns, waiting for a first call. Its
+ * title is the lead's name; it is always to do, and leaves once followed up.
+ */
+const myLeadTaskSchema = z.object({
+  type: z.literal("inquiry"),
+  leadId: z.uuid(),
+  inquiryId: z.uuid(),
+  inquiryTitle: z.string(),
+  ...taskFields,
+});
+
+export const myWorkItemSchema = z.discriminatedUnion("type", [
+  myPhaseTaskSchema,
+  myContentTaskSchema,
+  myLeadTaskSchema,
+]);
 export type MyWorkItem = z.infer<typeof myWorkItemSchema>;
 
 export const myWorkSchema = z.object({

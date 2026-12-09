@@ -1,0 +1,56 @@
+import { describe, expect, it } from "vitest";
+import type { MyWork } from "@cpsdesk/contracts";
+import { contentTestbed, createPost } from "../content/content-testbed";
+import { inquiryFixtures } from "../support/inquiry-fixtures";
+
+const bed = contentTestbed();
+
+const myWork = async (cookie: string): Promise<MyWork> =>
+  (await bed.f.call(cookie, "GET", "/api/dashboard/my-work")).json();
+
+const ofType = (work: MyWork, type: MyWork["items"][number]["type"]) =>
+  work.items.filter((item) => item.type === type).map((item) => item.title);
+
+describe("my tasks beyond phases", () => {
+  it("lists the posts I'm on, but not someone else's draft", async () => {
+    const shared = await createPost(bed, bed.as.director, {
+      title: "Teammate post",
+      publishNow: true,
+      teammates: [{ userId: bed.ids.manager }],
+    });
+    await createPost(bed, bed.as.director, {
+      title: "Someone's draft post",
+      teammates: [{ userId: bed.ids.manager }],
+    });
+    const work = await myWork(bed.as.manager);
+    expect(ofType(work, "content")).toContain("Teammate post");
+    expect(ofType(work, "content")).not.toContain("Someone's draft post");
+    expect(
+      work.items.find((item) => item.type === "content" && item.postId === shared),
+    ).toMatchObject({ myStatus: "todo", clientName: "Northwind Trading" });
+  });
+
+  it("lists new leads on my inquiries until they are contacted", async () => {
+    const use = inquiryFixtures(bed.testApp);
+    const inquiry = await use.create(bed.as.director, { ownerUserId: bed.ids.manager });
+    await use.submit(inquiry, { name: "Lena Fresh" });
+    expect(ofType(await myWork(bed.as.manager), "inquiry")).toContain("Lena Fresh");
+    expect(ofType(await myWork(bed.as.director), "inquiry")).not.toContain("Lena Fresh");
+
+    const lead = await use.latestLead(bed.as.director, inquiry);
+    await use.call(bed.as.manager, "POST", `/api/inquiries/leads/${lead.id}/status`, {
+      status: "contacted",
+    });
+    expect(ofType(await myWork(bed.as.manager), "inquiry")).not.toContain("Lena Fresh");
+  });
+
+  it("leaves out the kinds a person may not open", async () => {
+    await bed.f.grant(bed.ids.manager, "pages.content", false);
+    await bed.f.grant(bed.ids.manager, "inquiries.read", false);
+    const work = await myWork(bed.as.manager);
+    expect(ofType(work, "content")).toEqual([]);
+    expect(ofType(work, "inquiry")).toEqual([]);
+    await bed.f.grant(bed.ids.manager, "pages.content", true);
+    await bed.f.grant(bed.ids.manager, "inquiries.read", true);
+  });
+});

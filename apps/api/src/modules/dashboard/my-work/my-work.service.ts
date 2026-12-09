@@ -7,7 +7,7 @@ import { DashboardViewerService } from "../dashboard-viewer";
 import { presentMyWork } from "./my-work-view";
 import { MyWorkRepository } from "./my-work.repository";
 
-/** The staff dashboard's My tasks: every phase the person is assigned to. */
+/** The staff dashboard's My tasks: the person's phases, posts and new leads. */
 @Injectable()
 export class MyWorkService {
   constructor(
@@ -17,8 +17,11 @@ export class MyWorkService {
 
   async mine(agency: AgencyRow, user: UserRow): Promise<MyWork> {
     const viewer = await this.viewers.staff(agency.id, user);
-    const { rows, history } = await this.work.mine(agency.id, viewer);
+    const rows = await this.work.mine(agency.id, viewer, {
+      content: viewer.holds.has("pages.content"),
+      inquiries: viewer.holds.has("inquiries.read"),
+    });
     const now = new Date();
-    return presentMyWork(rows, history, now, todayIn(agency.timeZone, now));
+    return presentMyWork(rows, now, todayIn(agency.timeZone, now));
   }
 }
