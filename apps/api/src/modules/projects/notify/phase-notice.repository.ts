@@ -13,6 +13,7 @@ export class PhaseNoticeRepository {
         .select({
           phase: projectPhases.title,
           project: projects.title,
+          projectId: projects.id,
           clientOwnerId: clientAccounts.ownerUserId,
         })
         .from(projectPhases)

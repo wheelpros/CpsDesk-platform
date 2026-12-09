@@ -63,7 +63,7 @@ describe("recording a notification", () => {
     const got = await recorder().notify(agencyId, {
       type: "leads.new",
       targetId: crypto.randomUUID(),
-      params: { inquiry: "Website", name: "Sam" },
+      params: { inquiry: "Website", name: "Sam", inquiryId: crypto.randomUUID() },
       recipientIds: [directorId, clientId],
     });
     expect(got).toEqual([directorId]);
@@ -123,7 +123,7 @@ describe("the inbox", () => {
     await recorder().notify(agencyId, {
       type: "leads.new",
       targetId: crypto.randomUUID(),
-      params: { inquiry: "Website", name: "Sam" },
+      params: { inquiry: "Website", name: "Sam", inquiryId: crypto.randomUUID() },
       recipientIds: [directorId],
     });
     await call(director, "POST", "/api/notifications/read-all", { category: "forms" });

@@ -31,7 +31,7 @@ export class LeadNotifier {
     await this.notifications.notify(agency.id, {
       type: "leads.new",
       targetId: lead.id,
-      params: { inquiry: lead.inquiry.title, name: lead.name },
+      params: { inquiry: lead.inquiry.title, name: lead.name, inquiryId: lead.inquiry.id },
       recipientIds: [owner.id],
     });
     const [emailed] = await this.preferences.wantingEmail(agency.id, [owner], "leads");

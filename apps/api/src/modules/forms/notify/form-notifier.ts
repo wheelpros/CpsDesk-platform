@@ -100,6 +100,7 @@ export class FormNotifier {
       targetId: notice.formId,
       params: { title: notice.title, actor: notice.actor?.name ?? "" },
       recipientIds: [...people.keys()],
+      groupKey: notice.event === "answered" ? `forms.answered:${notice.formId}` : undefined,
     });
     const emailed = await this.preferences.wantingEmail(agency.id, [...people.values()], "forms");
     for (const person of emailed) this.email(agency, notice, person);

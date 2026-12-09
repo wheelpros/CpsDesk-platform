@@ -56,7 +56,7 @@ describe("delivering a notification", () => {
     await recorderOf(testApp.app).notify(agencyId, {
       type: "leads.new",
       targetId: crypto.randomUUID(),
-      params: { inquiry: "Website", name: "Sam" },
+      params: { inquiry: "Website", name: "Sam", inquiryId: crypto.randomUUID() },
       recipientIds: [directorId],
     });
     const arrived = await tab.next<Changed>((e) => e.type === "notifications.changed");

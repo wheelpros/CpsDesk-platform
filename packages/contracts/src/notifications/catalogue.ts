@@ -68,12 +68,16 @@ export const NOTIFICATION_KINDS = {
   "content.approved": kind("content", "post", byActor),
   "content.changes_requested": kind("content", "post", byActor),
 
-  "projects.phase_published": kind("projects", "phase", project.extend({ phase: text })),
+  "projects.phase_published": kind(
+    "projects",
+    "phase",
+    project.extend({ phase: text, projectId: z.uuid() }),
+  ),
   "projects.added_to_team": kind("projects", "project", project),
 
   "files.shared": kind("files", "files", z.object({ count: z.number().int().positive() })),
 
-  "leads.new": kind("leads", "lead", z.object({ inquiry: text, name: text })),
+  "leads.new": kind("leads", "lead", z.object({ inquiry: text, name: text, inquiryId: z.uuid() })),
 
   "clients.manager_assigned": kind("clients", "client", z.object({ client: text })),
   "clients.sign_up_waiting": kind("clients", "sign_up", z.object({ name: text, company: text })),

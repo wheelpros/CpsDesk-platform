@@ -16,7 +16,7 @@ export class ProjectNotifier {
     await this.notifications.notify(agencyId, {
       type: "projects.phase_published",
       targetId: phaseId,
-      params: { project: found.project, phase: found.phase },
+      params: { project: found.project, phase: found.phase, projectId: found.projectId },
       recipientIds: [found.clientOwnerId],
     });
   }
