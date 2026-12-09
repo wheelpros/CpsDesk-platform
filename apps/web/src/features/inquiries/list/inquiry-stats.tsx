@@ -1,32 +1,44 @@
 import { useQuery } from "@tanstack/react-query";
+import { Inbox, Radio, TrendingUp, Trophy } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Skeleton } from "@/shared/ui/skeleton";
+import { isolate } from "@/shared/lib/bidi";
+import { StatTiles } from "@/shared/ui/stat-tiles";
 import { inquiryPageQuery } from "../inquiries-queries";
 
-/** Inquiries taking answers, leads waiting for a first call, and leads this month against last. */
-export function InquiryStats() {
+/**
+ * Inquiries taking answers, leads waiting for a first call (a shortcut to
+ * them), leads this month against last, and leads won this month.
+ */
+export function InquiryStats({ onNewLeads }: { onNewLeads: () => void }) {
   const { t } = useTranslation();
   const stats = useQuery(inquiryPageQuery({ page: 1 })).data?.stats;
-  if (!stats) return <Skeleton className="mb-4 h-21 rounded-panel" />;
-  const tiles = [
-    { key: "open", label: t("inquiries.stats.taking"), value: stats.takingAnswers },
-    { key: "new", label: t("inquiries.stats.newLeads"), value: stats.newLeads },
-    {
-      key: "month",
-      label: t("inquiries.stats.thisMonth"),
-      value: stats.leadsThisMonth,
-      caption: t("inquiries.stats.lastMonth", { count: stats.leadsLastMonth }),
-    },
-  ];
+  const change = stats ? stats.leadsThisMonth - stats.leadsLastMonth : 0;
   return (
-    <dl className="mb-4 grid grid-cols-3 gap-2.5 tablet:gap-3.5">
-      {tiles.map((tile) => (
-        <div key={tile.key} className="grid content-start gap-1 rounded-panel bg-surface p-3.5">
-          <dt className="text-xs font-bold text-ink-muted">{tile.label}</dt>
-          <dd className="text-2xl font-extrabold tabular-nums">{tile.value}</dd>
-          {tile.caption && <dd className="text-xs text-ink-muted">{tile.caption}</dd>}
-        </div>
-      ))}
-    </dl>
+    <StatTiles
+      label={t("inquiries.stats.label")}
+      tiles={[
+        { label: t("inquiries.stats.taking"), value: stats?.takingAnswers ?? "—", icon: Radio },
+        {
+          label: t("inquiries.stats.newLeads"),
+          value: stats?.newLeads ?? "—",
+          icon: Inbox,
+          tone: stats?.newLeads ? "warn" : undefined,
+          onClick: onNewLeads,
+        },
+        {
+          label: t("inquiries.stats.thisMonth"),
+          value: stats?.leadsThisMonth ?? "—",
+          icon: TrendingUp,
+          hint: stats
+            ? change === 0
+              ? t("inquiries.stats.same")
+              : t("inquiries.stats.change", {
+                  change: isolate(`${change > 0 ? "+" : "−"}${Math.abs(change)}`),
+                })
+            : undefined,
+        },
+        { label: t("inquiries.stats.won"), value: stats?.wonThisMonth ?? "—", icon: Trophy },
+      ]}
+    />
   );
 }

@@ -1,4 +1,5 @@
 import { createRoute } from "@tanstack/react-router";
+import { LEAD_STATUSES } from "@cpsdesk/contracts";
 import { z } from "zod";
 import { INQUIRY_STEPS } from "@/features/inquiries/builder/model/inquiry-steps";
 import { EditInquiryPage, NewInquiryPage } from "@/features/inquiries/builder/inquiry-builder-page";
@@ -16,6 +17,8 @@ export const inquiriesRoute = createRoute({
   path: "/inquiries",
   validateSearch: z.object({
     tab: z.enum(["leads"]).optional().catch(undefined),
+    /** The leads tab opens on this status, as the New leads figure asks. */
+    status: z.enum(LEAD_STATUSES).optional().catch(undefined),
     ...leadSearch,
   }),
   component: InquiriesPage,

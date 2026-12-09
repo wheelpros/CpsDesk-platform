@@ -6,14 +6,15 @@ import { useTranslation } from "react-i18next";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
-import { Combobox } from "@/shared/ui/combobox";
 import { FilterSelect } from "@/shared/ui/filter-select";
 import { Input } from "@/shared/ui/input";
 import { ListPager } from "@/shared/ui/list-pager";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { inquiryPageQuery } from "../inquiries-queries";
+import { FilterBar } from "./filter-bar";
 import { InquiryTable } from "./inquiry-table";
+import { OwnerFilter } from "./owner-filter";
 
 interface Filters {
   status: InquiryStatus | null;
@@ -46,7 +47,6 @@ export function InquiriesTab() {
     setFilters(NO_FILTERS);
     setPage(1);
   };
-  const owners = inquiries.data?.owners ?? [];
   const isFiltered = Boolean(q || filters.status || filters.owner);
   const items = inquiries.data?.items ?? [];
 
@@ -55,45 +55,39 @@ export function InquiriesTab() {
       <h2 id="inquiries-list" className="sr-only">
         {t("inquiries.tabs.inquiries")}
       </h2>
-      <div className="flex flex-wrap gap-2.5 border-b border-line px-4 py-3.5 tablet:px-6">
-        <Input
-          type="search"
-          icon={Search}
-          dir="auto"
-          value={typed}
-          onChange={(event) => {
-            setTyped(event.target.value);
-            setPage(1);
-          }}
-          placeholder={t("inquiries.search")}
-          aria-label={t("inquiries.search")}
-          className="min-w-52 flex-1"
-        />
-        <FilterSelect
-          label={t("inquiries.filters.status")}
-          allLabel={t("inquiries.filters.anyStatus")}
-          value={filters.status}
-          onChange={(status) => filter({ status })}
-          options={[
-            { value: "open", label: t("inquiries.filters.open") },
-            { value: "closed", label: t("inquiries.filters.closed") },
-          ]}
-        />
-        <Combobox
-          label={t("inquiries.filters.owner")}
-          placeholder={
-            owners.find((owner) => owner.id === filters.owner)?.name ?? t("inquiries.filters.owner")
-          }
-          searchPlaceholder={t("inquiries.filters.searchPeople")}
-          emptyText={t("inquiries.filters.noPeople")}
-          options={[
-            { value: "", label: t("inquiries.filters.anyOwner") },
-            ...owners.map((owner) => ({ value: owner.id, label: owner.name })),
-          ]}
-          onSelect={(option) => filter({ owner: option.value || null })}
-          className="font-bold text-ink tablet:w-auto tablet:max-w-56"
-        />
-      </div>
+      <FilterBar
+        isFiltered={isFiltered}
+        onClear={clear}
+        search={
+          <Input
+            type="search"
+            icon={Search}
+            dir="auto"
+            value={typed}
+            onChange={(event) => {
+              setTyped(event.target.value);
+              setPage(1);
+            }}
+            placeholder={t("inquiries.search")}
+            aria-label={t("inquiries.search")}
+          />
+        }
+        filters={
+          <>
+            <FilterSelect
+              label={t("inquiries.filters.status")}
+              allLabel={t("inquiries.filters.anyStatus")}
+              value={filters.status}
+              onChange={(status) => filter({ status })}
+              options={[
+                { value: "open", label: t("inquiries.filters.open") },
+                { value: "closed", label: t("inquiries.filters.closed") },
+              ]}
+            />
+            <OwnerFilter value={filters.owner} onChange={(owner) => filter({ owner })} />
+          </>
+        }
+      />
       <div aria-busy={inquiries.isFetching} aria-live="polite">
         {inquiries.isPending && <LoadingRows />}
         {inquiries.isError && !inquiries.data && <LoadFailure error={inquiries.error} />}

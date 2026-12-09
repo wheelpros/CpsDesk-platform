@@ -30,8 +30,10 @@
       "taking": "Taking answers",
       "newLeads": "New leads",
       "thisMonth": "Leads this month",
-      "lastMonth_one": "{{count}} last month",
-      "lastMonth_other": "{{count}} last month"
+      "label": "Inquiry figures",
+      "change": "{{change}} on last month",
+      "same": "Same as last month",
+      "won": "Won this month"
     },
     "state": {
       "open": "Open",

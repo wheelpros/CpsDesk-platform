@@ -42,12 +42,10 @@
       "taking": "تستقبل إجابات",
       "newLeads": "عملاء محتملون جدد",
       "thisMonth": "عملاء محتملون هذا الشهر",
-      "lastMonth_zero": "لا أحد الشهر الماضي",
-      "lastMonth_one": "واحد الشهر الماضي",
-      "lastMonth_two": "اثنان الشهر الماضي",
-      "lastMonth_few": "{{count}} الشهر الماضي",
-      "lastMonth_many": "{{count}} الشهر الماضي",
-      "lastMonth_other": "{{count}} الشهر الماضي"
+      "label": "أرقام الاستفسارات",
+      "change": "{{change}} عن الشهر الماضي",
+      "same": "مثل الشهر الماضي",
+      "won": "صاروا عملاء هذا الشهر"
     },
     "state": {
       "open": "مفتوح",

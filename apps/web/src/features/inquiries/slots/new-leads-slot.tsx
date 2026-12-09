@@ -29,7 +29,7 @@ export function NewLeadsSlot() {
         <p className="text-[13px] text-ink-muted">{t("inquiries.slot.text", { count: waiting })}</p>
       </div>
       <Button asChild variant="secondary" size="sm" className="w-full tablet:w-auto">
-        <Link to="/inquiries" search={{ tab: "leads" }}>
+        <Link to="/inquiries" search={{ tab: "leads", status: "new" }}>
           {t("inquiries.slot.open")}
         </Link>
       </Button>

@@ -32,6 +32,7 @@ export interface LeadListQuery {
   status?: LeadStatus;
   inquiry?: string;
   client?: string;
+  owner?: string;
   workable?: boolean;
 }
 

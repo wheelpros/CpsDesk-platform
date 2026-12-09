@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useCan } from "@/features/auth/use-session";
 import { buttonVariants } from "@/shared/ui/button";
+import { HEADER_ROW } from "@/shared/ui/header-tabs";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Tabs, TabsContent } from "@/shared/ui/tabs";
 import { LeadSheet } from "../leads/sheet/lead-sheet";
@@ -14,11 +15,12 @@ import { ListTabs, type ListTab } from "./list-tabs";
 /** Inquiries and every lead they brought in, a tab each. A lead opens in a sheet over the list. */
 export function InquiriesPage() {
   const { t } = useTranslation();
-  const { tab = "inquiries", lead } = useSearch({ from: "/app/inquiries" });
+  const { tab = "inquiries", status, lead } = useSearch({ from: "/app/inquiries" });
   const navigate = useNavigate({ from: "/inquiries" });
   const manages = useCan()("inquiries.write");
   const setTab = (next: ListTab) =>
     void navigate({ search: { tab: next === "leads" ? next : undefined }, replace: true });
+  const showNewLeads = () => void navigate({ search: { tab: "leads", status: "new" } });
   const setLead = (id: string | undefined) =>
     void navigate({ search: (current) => ({ ...current, lead: id }) });
 
@@ -28,22 +30,25 @@ export function InquiriesPage() {
         <PageHeader
           title={t("nav.inquiries")}
           description={t(manages ? "inquiries.subtitle.manage" : "inquiries.subtitle.read")}
+          actionsClassName={`${HEADER_ROW} items-center`}
           actions={
-            manages && (
-              <Link to="/inquiries/new" className={buttonVariants()}>
-                <Plus aria-hidden />
-                {t("inquiries.new")}
-              </Link>
-            )
+            <>
+              <ListTabs />
+              {manages && (
+                <Link to="/inquiries/new" className={buttonVariants()}>
+                  <Plus aria-hidden />
+                  {t("inquiries.new")}
+                </Link>
+              )}
+            </>
           }
         />
-        <InquiryStats />
-        <ListTabs />
+        <InquiryStats onNewLeads={showNewLeads} />
         <TabsContent value="inquiries">
           <InquiriesTab />
         </TabsContent>
         <TabsContent value="leads">
-          <AllLeadsTab onOpen={setLead} />
+          <AllLeadsTab key={status} initialStatus={status} onOpen={setLead} />
         </TabsContent>
         <LeadSheet leadId={lead} onClose={() => setLead(undefined)} />
       </section>

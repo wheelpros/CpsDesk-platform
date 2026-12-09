@@ -8,10 +8,11 @@ import { leadPageQuery } from "../inquiries-queries";
  * A page of leads with its search box and status chips, for one inquiry or
  * across them. Any change goes back to page one.
  */
-export function useLeadList(fixedInquiry?: string) {
+export function useLeadList(fixedInquiry?: string, initialStatus: LeadStatus | null = null) {
   const [typed, setTyped] = useState("");
-  const [status, setStatus] = useState<LeadStatus | null>(null);
+  const [status, setStatus] = useState<LeadStatus | null>(initialStatus);
   const [inquiry, setInquiry] = useState<string | null>(null);
+  const [owner, setOwner] = useState<string | null>(null);
   const [page, setPage] = useState(1);
   const q = useDebouncedValue(typed.trim());
   const leads = useQuery(
@@ -20,6 +21,7 @@ export function useLeadList(fixedInquiry?: string) {
       q: q || undefined,
       status: status ?? undefined,
       inquiry: fixedInquiry ?? inquiry ?? undefined,
+      owner: owner ?? undefined,
     }),
   );
   const firstPage =
@@ -31,6 +33,8 @@ export function useLeadList(fixedInquiry?: string) {
 
   return {
     leads,
+    owner,
+    setOwner: firstPage(setOwner),
     typed,
     status,
     inquiry,
@@ -38,7 +42,14 @@ export function useLeadList(fixedInquiry?: string) {
     search: firstPage(setTyped),
     setStatus: firstPage(setStatus),
     setInquiry: firstPage(setInquiry),
-    isFiltered: Boolean(q || status || inquiry),
+    isFiltered: Boolean(q || status || inquiry || owner),
+    clear: () => {
+      setTyped("");
+      setStatus(null);
+      setInquiry(null);
+      setOwner(null);
+      setPage(1);
+    },
   };
 }
 
