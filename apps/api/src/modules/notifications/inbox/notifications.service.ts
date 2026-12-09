@@ -1,5 +1,10 @@
 import { Injectable } from "@nestjs/common";
-import type { NotificationPage, NotificationsQuery, ReadAll } from "@cpsdesk/contracts";
+import type {
+  NotificationItem,
+  NotificationPage,
+  NotificationsQuery,
+  ReadAll,
+} from "@cpsdesk/contracts";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { notFound, isUuid } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
@@ -28,6 +33,14 @@ export class NotificationsService {
       this.notices.countUnread(agencyId, user.id),
     ]);
     return { ...pageFrom(items.map(toNotificationItem), total, query.page), unread };
+  }
+
+  /** One of the person's notices, such as the one a push opened. */
+  async one(agencyId: string, user: UserRow, id: string): Promise<NotificationItem> {
+    await this.readers.assert(agencyId, user);
+    const row = isUuid(id) ? await this.notices.find(agencyId, user.id, id) : null;
+    if (!row) throw notFound();
+    return toNotificationItem(row);
   }
 
   async setRead(agencyId: string, user: UserRow, id: string, read: boolean): Promise<void> {

@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { DEMO_PASSWORD } from "@cpsdesk/db";
+import { createDb, DEMO_PASSWORD, userPermissionOverrides, withTenant } from "@cpsdesk/db";
 import { recorderOf } from "../support/notifications";
 import { agencyIdOf, caller, signInAs } from "../support/people";
 import { signIn, startTestApp, type TestApp } from "../support/test-app";
@@ -155,6 +155,31 @@ describe("the inbox", () => {
       call(client, "POST", "/api/notifications/not-an-id/read"),
     ]);
     expect(tries.map((res) => res.statusCode)).toEqual([404, 404]);
+  });
+
+  it("opens one of the person's notices, and nobody else's", async () => {
+    await formAnswered([directorId]);
+    const [mine] = (await inbox(director)).items;
+    const one = await call(director, "GET", `/api/notifications/${mine.id}`);
+    expect(one.json()).toEqual(mine);
+    expect((await call(client, "GET", `/api/notifications/${mine.id}`)).statusCode).toBe(404);
+  });
+
+  it("isn't for staff the Director took the page from", async () => {
+    const owner = createDb(testApp.database.ownerUrl, 1);
+    const admin = await signInAs(testApp.app, "admin");
+    const adminId = (await call(admin, "GET", "/api/auth/me")).json().id;
+    await withTenant(owner.db, agencyId, (tx) =>
+      tx.insert(userPermissionOverrides).values({
+        agencyId,
+        userId: adminId,
+        permission: "pages.notifications",
+        allowed: false,
+      }),
+    );
+    await owner.pool.end();
+    expect((await call(admin, "GET", "/api/notifications")).statusCode).toBe(403);
+    expect((await call(admin, "GET", "/api/shell/counts")).json().notifications).toBeUndefined();
   });
 
   it("isn't for a client company's teammates", async () => {

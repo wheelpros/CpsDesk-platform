@@ -2,6 +2,7 @@ import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post, Query } from 
 import {
   notificationsQuerySchema,
   readAllSchema,
+  type NotificationItem,
   type NotificationPage,
   type NotificationsQuery,
   type ReadAll,
@@ -24,6 +25,15 @@ export class NotificationsController {
     @Query(new ZodPipe(notificationsQuerySchema)) query: NotificationsQuery,
   ): Promise<NotificationPage> {
     return this.notifications.page(agency.id, session.user, query);
+  }
+
+  @Get(":id")
+  one(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Param("id") id: string,
+  ): Promise<NotificationItem> {
+    return this.notifications.one(agency.id, session.user, id);
   }
 
   @Post("read-all")

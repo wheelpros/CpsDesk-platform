@@ -32,6 +32,16 @@ export class NotificationsRepository {
     });
   }
 
+  async find(agencyId: string, userId: string, id: string): Promise<NotificationRow | null> {
+    const [row] = await withTenant(this.db, agencyId, (tx) =>
+      tx
+        .select()
+        .from(notifications)
+        .where(and(eq(notifications.id, id), eq(notifications.userId, userId))),
+    );
+    return row ?? null;
+  }
+
   async countUnread(agencyId: string, userId: string): Promise<number> {
     const [row] = await withTenant(this.db, agencyId, (tx) =>
       tx
