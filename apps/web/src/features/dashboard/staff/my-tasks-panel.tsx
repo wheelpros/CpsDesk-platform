@@ -1,19 +1,25 @@
-import { MY_TASK_TYPES, PAGE_SIZE, type MyTaskType, type MyWorkItem } from "@cpsdesk/contracts";
+import { PAGE_SIZE, type MyTaskType, type MyWorkItem } from "@cpsdesk/contracts";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { Card, CardHeader, CardTitle } from "@/shared/ui/card";
-import { FilterSelect } from "@/shared/ui/filter-select";
 import { ListPager } from "@/shared/ui/list-pager";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { DueCell, EmptyTasks, GroupLabel } from "../tasks/task-cells";
 import type { FilterCounts, StatusGroup } from "../tasks/task-list";
 import { TaskToolbar } from "../tasks/task-toolbar";
 import { useTaskList } from "../tasks/use-task-list";
-import { MyStatusCell, TaskCell, TaskTypeBadge, taskKey, taskSearchText } from "./my-task-cells";
+import {
+  TaskCell,
+  TaskTypeBadge,
+  TaskTypeFilter,
+  taskKey,
+  taskSearchText,
+  taskTypeOf,
+} from "../tasks/task-kinds";
+import { MyStatusCell } from "./my-status-cell";
 
 const statusOf = (item: MyWorkItem) => item.myStatus;
-const typeOf = (item: MyWorkItem) => item.type;
 
 /** My tasks: my phases, posts and new leads, grouped by my own status, which I change right here. */
 export function MyTasksPanel({ items }: { items: readonly MyWorkItem[] }) {
@@ -21,7 +27,7 @@ export function MyTasksPanel({ items }: { items: readonly MyWorkItem[] }) {
   const isPhone = useIsPhone();
   const list = useTaskList<MyWorkItem, MyTaskType>(items, {
     statusOf,
-    typeOf,
+    typeOf: taskTypeOf,
     searchText: taskSearchText,
   });
   const Groups = isPhone ? PhoneGroups : TableGroups;
@@ -40,16 +46,7 @@ export function MyTasksPanel({ items }: { items: readonly MyWorkItem[] }) {
         isFiltered={list.isFiltered}
         onClear={list.clear}
       >
-        <FilterSelect
-          label={t("dashboard.filters.type")}
-          allLabel={t("dashboard.filters.anyType")}
-          value={list.type}
-          onChange={list.setType}
-          options={MY_TASK_TYPES.map((value) => ({
-            value,
-            label: t(`dashboard.type.${value}`),
-          }))}
-        />
+        <TaskTypeFilter value={list.type} onChange={list.setType} />
       </TaskToolbar>
       {list.shown.length === 0 ? (
         <EmptyTasks

@@ -22,7 +22,6 @@
       "clear": "Clear filters"
     },
     "columns": {
-      "phase": "Phase",
       "due": "Due",
       "myStatus": "My status",
       "people": "People",

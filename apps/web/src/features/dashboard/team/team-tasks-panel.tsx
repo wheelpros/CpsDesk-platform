@@ -1,12 +1,19 @@
-import { PAGE_SIZE, type TeamMember, type TeamWorkItem } from "@cpsdesk/contracts";
+import { PAGE_SIZE, type MyTaskType, type TeamMember, type TeamWorkItem } from "@cpsdesk/contracts";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { Card, CardHeader, CardTitle } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
-
-import { DueCell, EmptyTasks, GroupLabel, PhaseCell } from "../tasks/task-cells";
+import { DueCell, EmptyTasks, GroupLabel } from "../tasks/task-cells";
+import {
+  TaskCell,
+  TaskTypeBadge,
+  TaskTypeFilter,
+  taskKey,
+  taskSearchText,
+  taskTypeOf,
+} from "../tasks/task-kinds";
 import type { FilterCounts, StatusGroup } from "../tasks/task-list";
 import { TaskToolbar } from "../tasks/task-toolbar";
 import { useTaskList } from "../tasks/use-task-list";
@@ -23,14 +30,14 @@ interface TeamTasksPanelProps {
   onPerson: (person: string | null) => void;
 }
 
-/** Every phase in scope, with who is on it, filtered by status and by person. */
+/** Every task in scope, with who is on it, filtered by search, status, type and person. */
 export function TeamTasksPanel({ items, people, person, onPerson }: TeamTasksPanelProps) {
   const { t } = useTranslation();
   const isPhone = useIsPhone();
-  const { counts, shown, groups, page, setPage, ...list } = useTaskList(items, {
-    statusOf,
-    searchText: (item) => `${item.title} ${item.projectTitle} ${item.clientName}`,
-  });
+  const { counts, shown, groups, page, setPage, ...list } = useTaskList<TeamWorkItem, MyTaskType>(
+    items,
+    { statusOf, typeOf: taskTypeOf, searchText: taskSearchText },
+  );
   const choosePerson = (next: string | null) => {
     onPerson(next);
     setPage(1);
@@ -54,6 +61,7 @@ export function TeamTasksPanel({ items, people, person, onPerson }: TeamTasksPan
           onPerson(null);
         }}
       >
+        <TaskTypeFilter value={list.type} onChange={list.setType} />
         <PersonFilter people={people} value={person} onChange={choosePerson} />
       </TaskToolbar>
       {shown.length === 0 ? (
@@ -83,7 +91,8 @@ function TableGroups({ groups, counts }: GroupsProps) {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>{t("dashboard.columns.phase")}</TableHead>
+          <TableHead>{t("dashboard.columns.task")}</TableHead>
+          <TableHead className="w-32">{t("dashboard.columns.type")}</TableHead>
           <TableHead className="w-56">{t("dashboard.columns.people")}</TableHead>
           <TableHead className="w-36">{t("dashboard.columns.due")}</TableHead>
           <TableHead className="w-40">{t("dashboard.columns.status")}</TableHead>
@@ -93,14 +102,17 @@ function TableGroups({ groups, counts }: GroupsProps) {
         {groups.map((group) => (
           <Fragment key={group.status}>
             <TableRow className="bg-canvas/60">
-              <TableHead colSpan={4} scope="colgroup" className="py-2">
+              <TableHead colSpan={5} scope="colgroup" className="py-2">
                 <GroupLabel status={group.status} count={counts[group.status]} />
               </TableHead>
             </TableRow>
             {group.rows.map((item) => (
-              <TableRow key={item.phaseId}>
+              <TableRow key={taskKey(item)}>
                 <TableCell className="max-w-0">
-                  <PhaseCell {...item} />
+                  <TaskCell item={item} />
+                </TableCell>
+                <TableCell>
+                  <TaskTypeBadge type={item.type} />
                 </TableCell>
                 <TableCell className="max-w-56">
                   <PeopleStack people={item.people} />
@@ -130,9 +142,12 @@ function PhoneGroups({ groups, counts }: GroupsProps) {
           </h3>
           <ul className="grid gap-2.5">
             {group.rows.map((item) => (
-              <li key={item.phaseId} className="grid gap-2.5 rounded-xl border border-line p-3">
-                <PhaseCell {...item} />
-                <PeopleStack people={item.people} />
+              <li key={taskKey(item)} className="grid gap-2.5 rounded-xl border border-line p-3">
+                <TaskCell item={item} />
+                <span className="flex flex-wrap items-center gap-2">
+                  <TaskTypeBadge type={item.type} />
+                  <PeopleStack people={item.people} />
+                </span>
                 <span className="flex flex-wrap items-center justify-between gap-2">
                   <DueCell dueDate={item.dueDate} overdue={item.overdue} />
                   <TeamStatusCell item={item} />

@@ -1,13 +1,18 @@
-import type { MyTaskType, MyWorkItem } from "@cpsdesk/contracts";
+import {
+  MY_TASK_TYPES,
+  type MyTaskType,
+  type MyWorkItem,
+  type TeamWorkItem,
+} from "@cpsdesk/contracts";
 import { Link } from "@tanstack/react-router";
 import { FolderKanban, Inbox, Newspaper, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { OwnStatusSelect as OwnPostStatus } from "@/features/content/details/own-part";
-import { LeadTaskStatus } from "@/features/inquiries/slots/lead-task-status";
-import { OwnStatusSelect as OwnPhaseStatus } from "@/features/projects/own-status";
 import { Badge } from "@/shared/ui/badge";
-import { DASHBOARD } from "../dashboard-queries";
-import { PhaseCell } from "../tasks/task-cells";
+import { FilterSelect } from "@/shared/ui/filter-select";
+import { PhaseCell } from "./task-cells";
+
+/** A task on either list: mine or the team's. */
+type Task = MyWorkItem | TeamWorkItem;
 
 const TYPE_ICON: Record<MyTaskType, LucideIcon> = {
   phase: FolderKanban,
@@ -27,8 +32,27 @@ export function TaskTypeBadge({ type }: { type: MyTaskType }) {
   );
 }
 
+interface TaskTypeFilterProps {
+  value: MyTaskType | null;
+  onChange: (type: MyTaskType | null) => void;
+}
+
+/** Phase, Content or Inquiry, beside the status filter. */
+export function TaskTypeFilter({ value, onChange }: TaskTypeFilterProps) {
+  const { t } = useTranslation();
+  return (
+    <FilterSelect
+      label={t("dashboard.filters.type")}
+      allLabel={t("dashboard.filters.anyType")}
+      value={value}
+      onChange={onChange}
+      options={MY_TASK_TYPES.map((type) => ({ value: type, label: t(`dashboard.type.${type}`) }))}
+    />
+  );
+}
+
 /** The task's title, opening it, with where it belongs under it. */
-export function TaskCell({ item }: { item: MyWorkItem }) {
+export function TaskCell({ item }: { item: Task }) {
   const { t } = useTranslation();
   if (item.type === "phase") return <PhaseCell {...item} />;
   const link =
@@ -49,36 +73,12 @@ export function TaskCell({ item }: { item: MyWorkItem }) {
   );
 }
 
-/** The viewer's own progress, in the terms of the task's kind. */
-export function MyStatusCell({ item, wide }: { item: MyWorkItem; wide?: boolean }) {
-  if (item.type === "phase") {
-    return (
-      <OwnPhaseStatus
-        projectId={item.projectId}
-        phaseId={item.phaseId}
-        status={item.myStatus}
-        alsoRefresh={DASHBOARD}
-        wide={wide}
-      />
-    );
-  }
-  if (item.type === "content") {
-    return (
-      <OwnPostStatus
-        postId={item.postId}
-        status={item.myStatus}
-        alsoRefresh={DASHBOARD}
-        wide={wide}
-      />
-    );
-  }
-  return <LeadTaskStatus leadId={item.leadId} alsoRefresh={DASHBOARD} wide={wide} />;
-}
-
-export const taskKey = (item: MyWorkItem) =>
+export const taskKey = (item: Task) =>
   item.type === "phase" ? item.phaseId : item.type === "content" ? item.postId : item.leadId;
 
-export const taskSearchText = (item: MyWorkItem) =>
+export const taskTypeOf = (item: Task) => item.type;
+
+export const taskSearchText = (item: Task) =>
   [
     item.title,
     item.type === "phase" && `${item.projectTitle} ${item.clientName}`,
