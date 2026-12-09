@@ -47,13 +47,14 @@ describe("default menu per role", () => {
   });
 
   it.each([
-    ["account_manager", 11],
-    ["super_admin", 11],
-    ["admin", 9],
-  ] as const)("gives %s %i pages", (role, count) => {
+    ["account_manager", 12, true],
+    ["super_admin", 11, false],
+    ["admin", 9, false],
+  ] as const)("gives %s %i pages", (role, count, worksLeads) => {
     const menu = paths(staff(role));
     expect(menu).toHaveLength(count);
-    expect(menu).not.toContain("/inquiries");
+    // Account managers follow up the leads of the inquiries they own.
+    expect(menu.includes("/inquiries")).toBe(worksLeads);
     expect(menu).not.toContain("/tracking");
   });
 
