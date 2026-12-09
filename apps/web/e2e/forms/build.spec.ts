@@ -37,7 +37,7 @@ for (const language of LANGUAGES) {
       // Continue takes the person to the name, still missing: nothing claims all is fixed.
       await button(page, m.builder.continue).click();
       await expect(page.getByLabel(m.builder.name)).toBeFocused();
-      await expect(page.getByText(m.check.title)).toBeVisible();
+      await expect(fixAlert(page)).toContainText(m.builder.step.details);
       await page.getByLabel(m.builder.name).fill(title);
       await button(page, m.builder.continue).click();
 
