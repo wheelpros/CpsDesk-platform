@@ -35,6 +35,9 @@ export * from "./content/content-files";
 export * from "./content/approval-rounds";
 export * from "./messages/messages";
 export * from "./messages/message-settings";
+export * from "./notifications/notifications";
+export * from "./notifications/notification-preferences";
+export * from "./notifications/announcements";
 
 export * from "./inquiries/inquiries";
 export * from "./inquiries/inquiry-questions";
