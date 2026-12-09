@@ -35,6 +35,12 @@ import { RetentionService } from "./retention/retention.service";
     RetentionRepository,
     RetentionService,
   ],
-  exports: [NotificationRecorder, PreferencesService, AudienceService, UnreadNotificationsSource],
+  exports: [
+    NotificationRecorder,
+    NotificationReaders,
+    PreferencesService,
+    AudienceService,
+    UnreadNotificationsSource,
+  ],
 })
 export class NotificationsModule {}
