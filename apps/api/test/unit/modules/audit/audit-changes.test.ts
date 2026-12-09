@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { changesOf, peopleIn, withNames } from "../../../../src/modules/audit/audit-changes";
+import {
+  changesOf,
+  peopleIn,
+  withNames,
+} from "../../../../src/modules/audit/presenting/audit-changes";
 
 describe("the values Tracking shows", () => {
   it("shows a new record's listed values and nothing else", () => {
