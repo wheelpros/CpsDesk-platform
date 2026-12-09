@@ -1,3 +1,4 @@
+import type { AuditAction } from "@cpsdesk/contracts";
 import { Inject, Injectable } from "@nestjs/common";
 import {
   and,
@@ -80,7 +81,7 @@ export class ClientTeamRepository {
     accountId: string,
     personId: string,
     actor: Actor,
-    action: string,
+    action: AuditAction,
     joined: boolean,
   ): Promise<boolean> {
     return withTenant(this.db, agencyId, async (tx) => {

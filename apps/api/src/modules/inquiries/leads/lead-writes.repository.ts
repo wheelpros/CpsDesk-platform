@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import type { LeadStatus } from "@cpsdesk/contracts";
+import type { AuditAction, LeadStatus } from "@cpsdesk/contracts";
 import {
   eq,
   inquiryLeadNotes,
@@ -61,7 +61,7 @@ export class LeadWritesRepository {
     id: string,
     change: { status: LeadStatus; clientAccountId?: string },
     actor: Actor,
-    action: string,
+    action: AuditAction,
   ): Promise<void> {
     await withTenant(this.db, agencyId, async (tx) => {
       const [before] = await tx
