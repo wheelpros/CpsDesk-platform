@@ -13,7 +13,7 @@ import { EditReleasedDialog } from "./edit-released-dialog";
 import { QuestionSheet } from "./question-sheet";
 import { ReaderActions, type ReaderTask } from "./reader-actions";
 import { ReturnDialog } from "./return-dialog";
-import { SheetDialog } from "./sheet-dialog";
+import { SheetDialog } from "@/shared/ui/sheet-dialog";
 import { WithdrawDialog } from "./withdraw-dialog";
 
 interface FormReaderProps {
