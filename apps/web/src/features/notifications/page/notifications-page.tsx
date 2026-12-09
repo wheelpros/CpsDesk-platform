@@ -1,10 +1,12 @@
 import type { NotificationCategory } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
+import { Settings2 } from "lucide-react";
 import { useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { Badge } from "@/shared/ui/badge";
+import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { HEADER_TABS } from "@/shared/ui/header-tabs";
 import { ListPager } from "@/shared/ui/list-pager";
@@ -13,6 +15,7 @@ import { LoadingRows } from "@/shared/ui/loading-rows";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Tabs, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { notificationPageQuery } from "../notifications-queries";
+import { PreferencesDialog } from "../preferences/preferences-dialog";
 import { NoticeList } from "./notice-list";
 import { NoticesEmpty } from "./notices-empty";
 import { NoticesToolbar } from "./notices-toolbar";
@@ -30,6 +33,7 @@ export function NotificationsPage() {
   const [status, setStatus] = useState<Status>("all");
   const [category, setCategory] = useState<NotificationCategory | null>(null);
   const [page, setPage] = useState(1);
+  const [preferences, setPreferences] = useState(false);
   const notices = useQuery(
     notificationPageQuery({ page, status, category: category ?? undefined }),
   );
@@ -47,17 +51,27 @@ export function NotificationsPage() {
         title={t("notifications.title")}
         description={t("notifications.subtitle")}
         actions={
-          <TabsList aria-label={t("notifications.tabs.label")} className={HEADER_TABS}>
-            <TabsTrigger value="all">{t("notifications.tabs.all")}</TabsTrigger>
-            <TabsTrigger value="unread">
-              {t("notifications.tabs.unread")}
-              {unread > 0 && (
-                <Badge variant="count" size="sm" className="tabular-nums">
-                  {unread}
-                </Badge>
-              )}
-            </TabsTrigger>
-          </TabsList>
+          <div className="flex w-full flex-wrap items-center gap-2 tablet:w-auto">
+            <TabsList aria-label={t("notifications.tabs.label")} className={HEADER_TABS}>
+              <TabsTrigger value="all">{t("notifications.tabs.all")}</TabsTrigger>
+              <TabsTrigger value="unread">
+                {t("notifications.tabs.unread")}
+                {unread > 0 && (
+                  <Badge variant="count" size="sm" className="tabular-nums">
+                    {unread}
+                  </Badge>
+                )}
+              </TabsTrigger>
+            </TabsList>
+            <Button
+              variant="secondary"
+              className="w-full tablet:w-auto"
+              onClick={() => setPreferences(true)}
+            >
+              <Settings2 aria-hidden />
+              {t("notifications.preferences.open")}
+            </Button>
+          </div>
         }
       />
       <Card aria-label={t("notifications.title")}>
@@ -93,6 +107,7 @@ export function NotificationsPage() {
           </>
         )}
       </Card>
+      <PreferencesDialog open={preferences} onOpenChange={setPreferences} />
     </Tabs>
   );
 }

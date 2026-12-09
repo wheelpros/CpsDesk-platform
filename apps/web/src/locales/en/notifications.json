@@ -97,6 +97,35 @@
       "announcements": {
         "sent": "Announcement: <b>{{title}}</b>"
       }
+    },
+    "preferences": {
+      "open": "Preferences",
+      "title": "Notification preferences",
+      "subtitle": "Choose how you hear about each kind of notification. They always appear in the portal.",
+      "portalAlways": "In the portal: always on",
+      "email": "Email",
+      "push": "Push",
+      "emailFor": "Email for {{category}}",
+      "pushFor": "Push for {{category}}",
+      "noEmail": "Not sent by email",
+      "pushOff": "Browser notifications are off on this device.",
+      "pushOn": "Turn on",
+      "sound": "Play a sound",
+      "soundHint": "A short tone when a notification arrives while the portal is open.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "Preferences saved",
+      "hints": {
+        "forms": "Reviews, answers and returned forms",
+        "calendar": "Requests, bookings and changes",
+        "content": "Posts to approve and decisions",
+        "projects": "Teams and published phases",
+        "files": "Files shared with you",
+        "leads": "New leads on your inquiries",
+        "clients": "Account managers and sign-ups",
+        "announcements": "Messages from your agency",
+        "reports": "Activity reports"
+      }
     }
   }
 }
