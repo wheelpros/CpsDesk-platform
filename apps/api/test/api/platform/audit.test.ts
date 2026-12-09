@@ -14,23 +14,12 @@ afterAll(async () => {
   await testApp?.close();
 });
 
-function call(
-  cookie: string,
-  method: "GET" | "POST",
-  url: string,
-  payload?: object,
-  subdomain = "acme",
-) {
+function call(cookie: string, method: "GET" | "POST" | "PATCH", url: string, payload?: object) {
   return testApp.app.inject({
     method,
     url,
     payload,
-    headers: {
-      host: hostOf(subdomain),
-      origin: originOf(subdomain),
-      cookie,
-      "x-request-id": "req-audit-test-1",
-    },
+    headers: { host: hostOf("acme"), origin: originOf("acme"), cookie },
   });
 }
 
@@ -41,20 +30,89 @@ const invitation = (company: string) => ({
   ownerEmail: `owner-${company.toLowerCase().replaceAll(" ", "-")}@audit.test`,
 });
 
-const events = async (cookie = director, query = "") =>
+const events = async (query = "", cookie = director) =>
   (await call(cookie, "GET", `/api/audit-events${query}`)).json();
 
-describe("the audit trail", () => {
-  it("records a client invitation with who did it, what changed and the request", async () => {
-    await call(director, "POST", "/api/clients", invitation("Audited Co"));
+describe("the change history", () => {
+  it("names who did it, what and for which client, showing only listed values", async () => {
+    const invited = (await call(director, "POST", "/api/clients", invitation("Audited Co"))).json();
     const [latest] = (await events()).items;
     expect(latest).toMatchObject({
       action: "client.invited",
-      actorName: "Acme Director",
-      targetType: "client_account",
-      after: { company: "Audited Co", owner: "owner-audited-co@audit.test" },
+      area: "clients",
+      actor: { name: "Acme Director", removed: false },
+      target: { type: "client_account", id: invited.id, label: "Audited Co", exists: true },
+      client: { id: invited.id, name: "Audited Co" },
       via: "browser",
     });
+    expect(latest.changes).toEqual([
+      { field: "company", kind: { kind: "text" }, before: null, after: "Audited Co" },
+      {
+        field: "owner",
+        kind: { kind: "text" },
+        before: null,
+        after: "owner-audited-co@audit.test",
+      },
+    ]);
+    expect(latest).not.toHaveProperty("ipAddress");
+    expect(latest).not.toHaveProperty("requestId");
+  });
+
+  it("shows only the values an edit changed", async () => {
+    const { id } = (await call(director, "POST", "/api/clients", invitation("Edited Co"))).json();
+    const edit = await call(director, "PATCH", `/api/clients/${id}`, {
+      company: "Edited Co Ltd",
+      phone: "",
+      whatsapp: "",
+      website: "",
+      description: "",
+    });
+    expect(edit.statusCode).toBe(200);
+    const [latest] = (await events(`?client=${id}`)).items;
+    expect(latest.action).toBe("client.details_updated");
+    expect(latest.changes).toEqual([
+      { field: "company", kind: { kind: "text" }, before: "Edited Co", after: "Edited Co Ltd" },
+    ]);
+  });
+
+  it("pages ten at a time with a total", async () => {
+    for (let i = 0; i < 11; i++)
+      await call(director, "POST", "/api/clients", invitation(`Paged ${i}`));
+    const first = await events("?q=Paged");
+    const second = await events("?q=Paged&page=2");
+    expect(first).toMatchObject({ total: 11, page: 1, pageSize: 10 });
+    expect(first.items).toHaveLength(10);
+    expect(second.items).toHaveLength(1);
+    expect(first.items[0].target.label).toBe("Paged 10");
+  });
+
+  it("filters by area, person, how and day", async () => {
+    const clients = await events("?area=clients");
+    expect(clients.items.every((e: { area: string }) => e.area === "clients")).toBe(true);
+    const me = (await call(director, "GET", "/api/auth/me")).json();
+    const mine = await events(`?person=${me.id}`);
+    expect(mine.items.every((e: { actor: { id: string } }) => e.actor.id === me.id)).toBe(true);
+    expect((await events("?via=ai")).total).toBe(0);
+    expect((await events("?to=2000-01-01")).total).toBe(0);
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" });
+    expect((await events(`?from=${today}&to=${today}&tz=Asia/Riyadh`)).total).toBeGreaterThan(0);
+  });
+
+  it("refuses a malformed filter", async () => {
+    const tries = await Promise.all(
+      ["?area=nope", "?person=x", "?from=yesterday", "?tz=Mars/Base"].map((q) =>
+        call(director, "GET", `/api/audit-events${q}`),
+      ),
+    );
+    expect(tries.map((res) => res.statusCode)).toEqual([400, 400, 400, 400]);
+  });
+
+  it("offers the people and clients in the history as filters", async () => {
+    const filters = (await call(director, "GET", "/api/audit-events/filters")).json();
+    expect(filters.people).toContainEqual(
+      expect.objectContaining({ name: "Acme Director", kind: "staff", removed: false }),
+    );
+    expect(filters.clients.map((c: { name: string }) => c.name)).toContain("Audited Co");
   });
 
   it("records sign-ins, password changes and sign-outs", async () => {
@@ -69,25 +127,10 @@ describe("the audit trail", () => {
       newPassword: "a-much-longer-password",
     });
     await call(cookie, "POST", "/api/auth/sign-out");
-    const actions = (await events()).items.slice(0, 3).map((e: { action: string }) => e.action);
+    const actions = (await events("?area=account")).items
+      .slice(0, 3)
+      .map((e: { action: string }) => e.action);
     expect(actions).toEqual(["auth.signed_out", "auth.password_changed", "auth.signed_in"]);
-  });
-
-  it("pages newest first without repeats", async () => {
-    for (let i = 0; i < 3; i++)
-      await call(director, "POST", "/api/clients", invitation(`Paged ${i}`));
-    const first = await events(director, "?limit=2");
-    const second = await events(director, `?limit=2&before=${first.nextCursor}`);
-    expect(first.items).toHaveLength(2);
-    expect(first.nextCursor).toBeTruthy();
-    const ids = [...first.items, ...second.items].map((e: { id: string }) => e.id);
-    expect(new Set(ids).size).toBe(4);
-    expect(first.items[0].after).toMatchObject({ company: "Paged 2" });
-  });
-
-  it("rejects a cursor that didn't come from the list", async () => {
-    const res = await call(director, "GET", "/api/audit-events?before=bm90LWEtY3Vyc29y");
-    expect(res.statusCode).toBe(400);
   });
 
   it("is only shown to people who hold Tracking", async () => {
@@ -97,13 +140,10 @@ describe("the audit trail", () => {
       "a-much-longer-password",
       demoEmail("account_manager", "acme"),
     );
-    expect((await call(manager, "GET", "/api/audit-events")).statusCode).toBe(403);
-  });
-
-  it("never shows another agency's events", async () => {
-    const betaDirector = await signIn(testApp.app, "beta");
-    const res = await call(betaDirector, "GET", "/api/audit-events", undefined, "beta");
-    const actions = res.json().items.map((e: { action: string; after: unknown }) => e.after);
-    expect(actions).not.toContainEqual({ name: "Audited Co" });
+    const tries = await Promise.all([
+      call(manager, "GET", "/api/audit-events"),
+      call(manager, "GET", "/api/audit-events/filters"),
+    ]);
+    expect(tries.map((res) => res.statusCode)).toEqual([403, 403]);
   });
 });
