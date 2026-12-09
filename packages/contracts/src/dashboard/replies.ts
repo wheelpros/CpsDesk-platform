@@ -141,16 +141,6 @@ export const teamWorkItemSchema = z.discriminatedUnion("type", [
 ]);
 export type TeamWorkItem = z.infer<typeof teamWorkItemSchema>;
 
-/** A phase nobody is on: it can never complete. */
-export const unassignedPhaseSchema = z.object({
-  phaseId: z.uuid(),
-  title: z.string(),
-  projectId: z.uuid(),
-  projectTitle: z.string(),
-  clientName: z.string(),
-});
-export type UnassignedPhase = z.infer<typeof unassignedPhaseSchema>;
-
 /** Someone on at least one task, for the person filter. */
 export const teamMemberSchema = z.object({
   userId: z.uuid(),
@@ -164,7 +154,6 @@ export const teamWorkSchema = z.object({
   counts: statusCountsSchema.extend({ overdue: z.number().int().nonnegative() }),
   /** How many projects the viewer can see. */
   projects: z.number().int().nonnegative(),
-  unassigned: z.array(unassignedPhaseSchema),
   people: z.array(teamMemberSchema),
   ...trendFields,
 });

@@ -1,10 +1,4 @@
-import type {
-  TeamMember,
-  TeamPerson,
-  TeamWork,
-  TeamWorkItem,
-  UnassignedPhase,
-} from "@cpsdesk/contracts";
+import type { TeamMember, TeamPerson, TeamWork, TeamWorkItem } from "@cpsdesk/contracts";
 import { photoUrlOf } from "../../photos/photo-url";
 import { buildTrend } from "../trend/build-trend";
 import { byStatusThenDue, countByStatus, isOverdue } from "../work-order";
@@ -65,21 +59,9 @@ function everyoneOn(
   return [...members.values()];
 }
 
-const unassignedOf = (phases: readonly TeamPhaseRow[], byPhase: Map<string, TeamPerson[]>) =>
-  phases
-    .filter((phase) => !byPhase.has(phase.phaseId))
-    .map((phase): UnassignedPhase => ({
-      phaseId: phase.phaseId,
-      title: phase.title,
-      projectId: phase.projectId,
-      projectTitle: phase.projectTitle,
-      clientName: phase.clientName,
-    }))
-    .sort((a, b) => a.projectTitle.localeCompare(b.projectTitle) || a.title.localeCompare(b.title));
-
 /**
  * Team tasks: every phase in scope with its people, and the posts and new
- * leads within reach. The person filter keeps the tasks that person is on; what needs attention and the people to pick
+ * leads within reach. The person filter keeps the tasks that person is on; the people to pick
  * from stay the whole team's.
  */
 export function presentTeamWork(
@@ -105,7 +87,6 @@ export function presentTeamWork(
       overdue: items.filter((item) => item.overdue).length,
     },
     projects: snapshot.projects,
-    unassigned: unassignedOf(snapshot.phases, byPhase),
     people: everyoneOn([
       ...snapshot.assignments,
       ...otherPeople(snapshot.postParts, snapshot.leads),

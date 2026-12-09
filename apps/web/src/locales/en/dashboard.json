@@ -57,15 +57,6 @@
       "search": "Search people",
       "empty": "No one by that name."
     },
-    "attention": {
-      "title": "Needs attention",
-      "text_one": "{{count}} phase has nobody assigned, so it can never complete.",
-      "text_other": "{{count}} phases have nobody assigned, so they can never complete.",
-      "show": "Show phases",
-      "hide": "Hide phases",
-      "assign": "Assign people",
-      "assignLabel": "Assign people to {{title}}"
-    },
     "calendar": {
       "views": "Calendar view",
       "day": "Day",

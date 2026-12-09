@@ -73,9 +73,8 @@ describe("team work", () => {
     expect(work.projects).toBe(2);
   });
 
-  it("lists the phases nobody is on, and everyone who is on one", () => {
+  it("lists everyone who is on a phase", () => {
     const work = presentTeamWork(snapshot, undefined, NOW, TODAY);
-    expect(work.unassigned.map((p) => p.title)).toEqual(["Nobody's"]);
     expect(work.people.map((p) => p.name)).toEqual(["Amal", "Badr"]);
   });
 
@@ -85,7 +84,6 @@ describe("team work", () => {
       ["Design", "done", false],
     ]);
     expect(work.counts).toEqual({ todo: 0, in_progress: 0, done: 1, overdue: 0 });
-    expect(work.unassigned).toHaveLength(1);
     expect(work.people).toHaveLength(2);
   });
 });

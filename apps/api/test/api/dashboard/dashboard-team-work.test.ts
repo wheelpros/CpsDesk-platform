@@ -70,17 +70,8 @@ describe("the team's work on the Director's dashboard", () => {
     ]);
   });
 
-  it("flags the phases nobody is on and lists everyone on one", async () => {
+  it("lists everyone on a phase", async () => {
     const work = (await teamWork(director)).json();
-    const unassigned = work.unassigned.filter(
-      (p: { projectId: string }) => p.projectId === projectId,
-    );
-    expect(
-      unassigned.map((p: { title: string; clientName: string }) => [p.title, p.clientName]),
-    ).toEqual([
-      ["Hidden draft", "Northwind Trading"],
-      ["Waiting for people", "Northwind Trading"],
-    ]);
     const names = work.people.map((p: { name: string }) => p.name);
     expect(names).toEqual(expect.arrayContaining(["Amal Teamwork", "Badr Teamwork"]));
     expect(work.projects).toBeGreaterThanOrEqual(1);

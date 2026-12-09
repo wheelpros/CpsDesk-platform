@@ -41,9 +41,6 @@ const LANGUAGES = [
       statuses: ["To do", "In progress", "Done"],
       saved: "Your status was saved.",
       person: "Filter the team's tasks by person",
-      attention: "Needs attention",
-      show: "Show phases",
-      assign: /^Assign people to/,
       day: "Day",
       week: "Week",
       month: "Month",
@@ -58,7 +55,6 @@ const LANGUAGES = [
       person: /Omar Super Admin/,
       personsPhase: "Discovery workshop",
       notPersons: "Build and content entry",
-      unassigned: "Launch checklist",
       manager: "super-admin@acme.test",
       client: "client@acme.test",
     },
@@ -77,9 +73,6 @@ const LANGUAGES = [
       statuses: ["للتنفيذ", "قيد التنفيذ", "مكتملة"],
       saved: "تم حفظ حالتك.",
       person: "تصفية مهام الفريق حسب الشخص",
-      attention: "تحتاج إلى انتباه",
-      show: "عرض المراحل",
-      assign: /^تكليف أشخاص بالمرحلة/,
       day: "يوم",
       week: "أسبوع",
       month: "شهر",
@@ -94,7 +87,6 @@ const LANGUAGES = [
       person: /مديرة الحسابات/,
       personsPhase: "ورشة التخطيط",
       notPersons: "مسودة خطة الإطلاق",
-      unassigned: "مسودة خطة الإطلاق",
       manager: "super-admin@beta.test",
       client: "client@beta.test",
     },
@@ -145,18 +137,6 @@ for (const { name, subdomain, t, seed } of LANGUAGES) {
       await page.getByRole("option", { name: seed.person }).click();
       await expect(panel.getByRole("link", { name: seed.personsPhase })).toBeVisible();
       await expect(panel.getByRole("link", { name: seed.notPersons })).toHaveCount(0);
-      await expectNoViolations(page);
-    });
-
-    test("shows the phases that need someone assigned", async ({ page }) => {
-      await page.goto(agencyUrl(subdomain, "/"));
-      const box = page.getByRole("region", { name: t.attention });
-      const toggle = box.getByRole("button", { name: t.show });
-      await expect(toggle).toHaveAttribute("aria-expanded", "false");
-      await toggle.click();
-      await expect(box.getByRole("button")).toHaveAttribute("aria-expanded", "true");
-      await expect(box.getByText(seed.unassigned).first()).toBeVisible();
-      await expect(box.getByRole("link", { name: t.assign }).first()).toBeVisible();
       await expectNoViolations(page);
     });
   });
