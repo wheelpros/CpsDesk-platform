@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { and, eq } from "drizzle-orm";
 import { pruneAuditEvents, recordAudit } from "../src/audit";
 import { withTenant } from "../src/client";
-import { auditEvents, users } from "../src/schema";
+import { auditEvents, projects, users } from "../src/schema";
 import { postgresError } from "./support/postgres-error";
 import { seededDatabase } from "./support/seeded-database";
 
@@ -67,6 +67,41 @@ describe("audit events", () => {
     const [row] = await rowsOf(db.acme, "test.client");
     expect(row).toMatchObject({ actorRole: "client", clientAccountId: client.clientAccountId });
     expect(row!.actorCompany).toEqual(expect.any(String));
+  });
+});
+
+describe("the audited target", () => {
+  it("names the target and its client from the record itself", async () => {
+    const project = await withTenant(db.app.db, db.acme, async (tx) => {
+      const [row] = await tx.select().from(projects).limit(1);
+      return row!;
+    });
+    await withTenant(db.app.db, db.acme, (tx) =>
+      recordAudit(tx, db.acme, system, {
+        action: "test.project",
+        targetType: "project",
+        targetId: project.id,
+      }),
+    );
+    const [row] = await rowsOf(db.acme, "test.project");
+    expect(row).toMatchObject({
+      targetLabel: project.title,
+      clientAccountId: project.clientAccountId,
+    });
+  });
+
+  it("keeps what a delete passes, since the record is already gone", async () => {
+    const gone = "00000000-0000-4000-8000-000000000000";
+    await withTenant(db.app.db, db.acme, (tx) =>
+      recordAudit(tx, db.acme, system, {
+        action: "test.deleted",
+        targetType: "project",
+        targetId: gone,
+        label: "Old site",
+      }),
+    );
+    const [row] = await rowsOf(db.acme, "test.deleted");
+    expect(row).toMatchObject({ targetLabel: "Old site", clientAccountId: null });
   });
 });
 

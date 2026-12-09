@@ -88,6 +88,7 @@ export class InquiryLifecycleRepository {
         action: "inquiry.deleted",
         targetType: "inquiry",
         targetId: id,
+        label: gone.title,
         before: gone,
       });
       return true;

@@ -156,6 +156,8 @@ export class ClientDetailsRepository {
         action: "client.deleted",
         targetType: "client_account",
         targetId: accountId,
+        label: found.account.name,
+        clientAccountId: accountId,
         before: { company: found.account.name, owner: found.ownerEmail, people: people!.n },
       });
       return { kind: "deleted", fileKeys: [...files, ...answerFiles].map((file) => file.key) };
