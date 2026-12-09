@@ -1,3 +1,4 @@
+import type { AuditAction } from "@cpsdesk/contracts";
 import { Inject, Injectable } from "@nestjs/common";
 import {
   accountTokens,
@@ -33,7 +34,7 @@ export class AccountTokensRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
   /** Replaces any unused token of the same purpose, so only the newest link works. */
-  async issue(agencyId: string, token: NewAccountToken, actor: Actor, action: string) {
+  async issue(agencyId: string, token: NewAccountToken, actor: Actor, action: AuditAction) {
     await withTenant(this.db, agencyId, async (tx) => {
       await tx
         .update(accountTokens)
@@ -100,7 +101,7 @@ export class AccountTokensRepository {
     agencyId: string,
     change: { tokenHash: string; purpose: TokenPurpose; passwordHash: string; name?: string },
     actor: Actor,
-    action: string,
+    action: AuditAction,
   ): Promise<UserRow | null> {
     return withTenant(this.db, agencyId, async (tx) => {
       const [found] = await liveToken(tx, change.tokenHash, change.purpose);

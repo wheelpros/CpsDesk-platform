@@ -1,3 +1,4 @@
+import type { AuditAction } from "@cpsdesk/contracts";
 import { Inject, Injectable } from "@nestjs/common";
 import {
   agencies,
@@ -63,7 +64,7 @@ async function save(
   before: TimeZoneRow,
   timeZone: string,
   actor: Actor,
-  action: string,
+  action: AuditAction,
 ): Promise<TimeZoneRow> {
   const [row] = await tx
     .update(agencies)

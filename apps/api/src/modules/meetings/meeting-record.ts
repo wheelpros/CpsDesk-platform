@@ -1,3 +1,4 @@
+import type { AuditAction } from "@cpsdesk/contracts";
 import type { Actor, meetings } from "@cpsdesk/db";
 import type { Clash, HostTime } from "./host-time.repository";
 
@@ -6,7 +7,7 @@ export type NewMeeting = typeof meetings.$inferInsert;
 
 export interface MeetingWrite {
   change: MeetingChange;
-  action: string;
+  action: AuditAction;
   actor: Actor;
   needs?: HostTime | null;
 }

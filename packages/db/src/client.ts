@@ -110,8 +110,19 @@ export interface Actor {
   requestId: string | null;
 }
 
+/**
+ * Apps narrow the action names by declaring this interface's `action` member
+ * (the API points it at the contracts catalogue), so a mistyped action fails
+ * to compile without this package depending on the catalogue.
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface AuditActionRegistry {}
+export type AuditActionName = AuditActionRegistry extends { action: infer A extends string }
+  ? A
+  : string;
+
 export interface AuditEntry {
-  action: string;
+  action: AuditActionName;
   targetType?: string;
   targetId?: string;
   before?: unknown;
