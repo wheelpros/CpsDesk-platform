@@ -3,7 +3,6 @@ import { cn } from "@/shared/lib/cn";
 import { useBuilderContext } from "../builder-context";
 import { CheckNote } from "./check-note";
 import { fieldId } from "./checks";
-import { FieldTick } from "./field-tick";
 
 interface FieldControl {
   id: string;
@@ -20,24 +19,19 @@ interface CheckedFieldProps {
   className?: string;
 }
 
-/** A field with its live check: a note once left unfinished, a tick once complete. */
+/** A field with its live check: what it still needs, under it, once left unfinished. */
 export function CheckedField({ name, children, className }: CheckedFieldProps) {
-  const { errorOf, isDone, fieldHandlers } = useBuilderContext();
+  const { errorOf, fieldHandlers } = useBuilderContext();
   const error = errorOf(name);
   const noteId = `${fieldId(name)}-note`;
   return (
     <div className={cn("min-w-0", className)}>
-      <div className="flex items-center gap-2">
-        <div className="min-w-0 flex-1">
-          {children({
-            id: fieldId(name),
-            "aria-invalid": Boolean(error),
-            "aria-describedby": error ? noteId : undefined,
-            ...fieldHandlers(name),
-          })}
-        </div>
-        {isDone(name) && <FieldTick />}
-      </div>
+      {children({
+        id: fieldId(name),
+        "aria-invalid": Boolean(error),
+        "aria-describedby": error ? noteId : undefined,
+        ...fieldHandlers(name),
+      })}
       <CheckNote check={error} id={noteId} />
     </div>
   );

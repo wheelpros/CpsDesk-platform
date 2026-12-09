@@ -10,7 +10,6 @@ import { CheckedField } from "../checks/checked-field";
 import { fieldKey } from "../checks/checks";
 import type { DraftSection } from "../draft/draft";
 import { moveSection, removeSection, renameSection } from "../draft/draft-edits";
-import { MissingBadge } from "../steps/step-tabs";
 import { DeleteSectionDialog } from "./delete-section-dialog";
 import { QuestionList } from "./question-list";
 
@@ -39,7 +38,7 @@ export function SectionCard({ section, index }: SectionCardProps) {
 function ClosedHeader({ section, index }: SectionCardProps) {
   const { t } = useTranslation();
   const { openSection, outstanding } = useBuilderContext();
-  const missing = outstanding.filter((check) => check.sectionKey === section.key).length;
+  const needsFix = outstanding.some((check) => check.sectionKey === section.key);
   return (
     <h2>
       <button
@@ -58,7 +57,11 @@ function ClosedHeader({ section, index }: SectionCardProps) {
         <span className="shrink-0 text-[13px] text-ink-muted">
           {t("forms.questionCount", { count: section.questions.length })}
         </span>
-        {missing > 0 && <MissingBadge count={missing} inline />}
+        {needsFix && (
+          <span className="shrink-0 text-[13px] text-danger">
+            {t("forms.builder.steps.needsFix")}
+          </span>
+        )}
       </button>
     </h2>
   );

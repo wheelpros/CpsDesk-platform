@@ -1,4 +1,4 @@
-import { Send } from "lucide-react";
+import { ArrowLeft, ArrowRight, Send } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { useBuilderContext } from "../builder-context";
@@ -8,33 +8,45 @@ interface StepNavProps {
   sendLabel: string;
   onSend: () => void;
   isSending: boolean;
+  onCancel: () => void;
 }
 
-/** Back and Continue, at the bottom of the screen on a phone. Continue always answers, by going to what is missing. */
-export function StepNav({ sendLabel, onSend, isSending }: StepNavProps) {
+/**
+ * Back, or Cancel on the first step, then Next or Send. Moving on checks the
+ * steps behind it. Pinned to the bottom on phones.
+ */
+export function StepNav({ sendLabel, onSend, isSending, onCancel }: StepNavProps) {
   const { t } = useTranslation();
-  const { step, goToStep, checks } = useBuilderContext();
-  const send = () => (checks.length ? goToStep(3) : onSend());
+  const { step, goToStep, readyToSend } = useBuilderContext();
   return (
-    <div className="sticky bottom-0 z-10 -mx-4 mt-auto flex justify-between gap-2.5 border-t border-line bg-canvas px-4 py-2.5 tablet:static tablet:mx-0 tablet:mt-0 tablet:border-0 tablet:px-0">
-      {step > 1 && (
-        <Button
-          variant="secondary"
-          className="h-12.5 flex-1 rounded-2xl tablet:h-11 tablet:flex-none"
-          onClick={() => goToStep((step - 1) as BuilderStep)}
-        >
+    <div className="mt-auto flex items-center gap-2 border-t border-line bg-canvas py-3 max-tablet:fixed max-tablet:inset-x-0 max-tablet:bottom-0 max-tablet:z-20 max-tablet:px-4">
+      {step > 1 ? (
+        <Button variant="ghost" onClick={() => goToStep((step - 1) as BuilderStep)}>
+          <ArrowLeft aria-hidden className="rtl:-scale-x-100" />
           {t("forms.builder.previous")}
         </Button>
+      ) : (
+        <Button variant="ghost" onClick={onCancel}>
+          {t("shared.cancel")}
+        </Button>
       )}
-      <Button
-        className="ms-auto h-12.5 flex-2 rounded-2xl tablet:h-11 tablet:flex-none"
-        disabled={isSending}
-        aria-busy={isSending}
-        onClick={step === 3 ? send : () => goToStep((step + 1) as BuilderStep)}
-      >
-        {step === 3 && <Send className="rtl:-scale-x-100" aria-hidden />}
-        {step === 3 ? sendLabel : t("forms.builder.continue")}
-      </Button>
+      {step < 3 ? (
+        <Button key="next" className="ms-auto" onClick={() => goToStep((step + 1) as BuilderStep)}>
+          {t("forms.builder.continue")}
+          <ArrowRight aria-hidden className="rtl:-scale-x-100" />
+        </Button>
+      ) : (
+        <Button
+          key="send"
+          className="ms-auto"
+          disabled={isSending}
+          aria-busy={isSending}
+          onClick={() => readyToSend() && onSend()}
+        >
+          <Send className="rtl:-scale-x-100" aria-hidden />
+          {sendLabel}
+        </Button>
+      )}
     </div>
   );
 }

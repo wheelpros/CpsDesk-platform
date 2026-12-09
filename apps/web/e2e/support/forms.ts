@@ -95,16 +95,12 @@ export const LANGUAGES = [
     subdomain: "acme",
     m: en.forms,
     shared: en.shared,
-    twoLeft: fill(en.forms.fix.count_other, { count: 2 }),
-    oneLeft: fill(en.forms.fix.count_one, { count: 1 }),
   },
   {
     name: "Arabic",
     subdomain: "beta",
     m: ar.forms as unknown as Copy,
     shared: ar.shared,
-    twoLeft: ar.forms.fix.count_two,
-    oneLeft: ar.forms.fix.count_one,
   },
 ] as const;
 

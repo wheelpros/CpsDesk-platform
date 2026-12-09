@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checksOf, readiness, repeatedOption } from "./checks";
+import { checksOf, repeatedOption } from "./checks";
 import { blankDraft, newQuestion, type FormDraft } from "../draft/draft";
 import { addQuestion, addSection } from "../draft/draft-edits";
 
@@ -42,18 +42,5 @@ describe("repeatedOption", () => {
   it("ignores empty options", () => {
     expect(repeatedOption(["", ""])).toBe(-1);
     expect(repeatedOption(["a", "b", "a"])).toBe(2);
-  });
-});
-
-describe("readiness", () => {
-  it("runs from 0 to 100", () => {
-    expect(readiness(blankDraft(), checksOf(blankDraft()))).toBe(0);
-    expect(readiness(complete(), checksOf(complete()))).toBe(100);
-  });
-
-  it("counts a question once, however much it is missing", () => {
-    const draft = complete();
-    const worse = addQuestion(draft, draft.sections[0]!.key, 1, newQuestion("checklist"));
-    expect(readiness(worse, checksOf(worse))).toBe(75);
   });
 });

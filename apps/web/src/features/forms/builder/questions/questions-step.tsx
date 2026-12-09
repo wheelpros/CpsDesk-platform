@@ -4,17 +4,20 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { useBuilderContext } from "../builder-context";
 import { questionsOf } from "../draft/draft";
+import { BuilderStepHeading } from "../steps/builder-step-heading";
 import { SectionCard } from "./section-card";
 
 /** From this many questions on, splitting into sections is suggested. */
 const LONG_FORM = 10;
 
+/** Step two: the questions, in one list or in sections. */
 export function QuestionsStep() {
   const { t } = useTranslation();
   const { draft, sectioned, splitOff } = useBuilderContext();
   const isLong = !sectioned && questionsOf(draft).length > LONG_FORM;
   return (
     <div className="grid gap-3">
+      <BuilderStepHeading step="questions" />
       {isLong && (
         <p className="rounded-control bg-brand-soft p-3 text-[13px]">
           {t("forms.builder.longForm")}

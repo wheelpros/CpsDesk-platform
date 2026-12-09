@@ -1,4 +1,4 @@
-import { isSectioned, questionsOf, type DraftQuestion, type FormDraft } from "../draft/draft";
+import { isSectioned, type DraftQuestion, type FormDraft } from "../draft/draft";
 
 export type BuilderStep = 1 | 2 | 3;
 
@@ -101,14 +101,4 @@ function optionCheck({ key, options }: DraftQuestion) {
     values: { option: options[repeated]!.trim() },
     fieldId: optionId(key, repeated),
   };
-}
-
-/** How much of the form is ready, from 0 to 100: its details, its sections and each question. */
-export function readiness(draft: FormDraft, checks: readonly Check[]): number {
-  const questions = Math.max(1, questionsOf(draft).length);
-  const parts = 2 + questions + (isSectioned(draft) ? draft.sections.length : 0);
-  const unfinished = new Set(
-    checks.map((check) => check.questionKey ?? (check.step === 2 ? check.sectionKey : check.key)),
-  );
-  return Math.max(0, Math.round((100 * (parts - unfinished.size)) / parts));
 }

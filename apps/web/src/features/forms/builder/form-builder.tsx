@@ -1,6 +1,9 @@
 import type { FormClients, FormDetail } from "@cpsdesk/contracts";
 import { useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { formatList } from "@/shared/lib/lists";
+import { FormAlert } from "@/shared/ui/form-alert";
 import { useCan, useSignedInUser } from "@/features/auth/use-session";
 import { Button } from "@/shared/ui/button";
 import { PageHeader } from "@/shared/ui/page-header";
@@ -11,12 +14,10 @@ import { BuilderContext } from "./builder-context";
 import { DetailsStep } from "./steps/details-step";
 import type { FormDraft } from "./draft/draft";
 import { loadDraft, type DraftSlot } from "./draft/draft-storage";
-import { FixBar } from "./checks/fix-bar";
 import { PreviewStep } from "./preview/preview-step";
 import { QuestionsStep } from "./questions/questions-step";
-import { ReadinessRing } from "./checks/readiness-ring";
 import { StepNav } from "./steps/step-nav";
-import { StepTabs } from "./steps/step-tabs";
+import { BuilderSteps, nameOf } from "./steps/builder-steps";
 import { useBuilder } from "./use-builder";
 import { useKeepDraft } from "./draft/use-keep-draft";
 import { useSendForm } from "./use-send-form";
@@ -63,33 +64,42 @@ interface BuilderWorkProps {
 }
 
 function BuilderWork({ clients, origin, start, editing, slot, onStartOver }: BuilderWorkProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
   const reviews = useCan()("forms.review");
   const builder = useBuilder(start);
   const { isDirty, release } = useKeepDraft(slot, origin, builder.draft);
   const send = useSendForm({ draft: builder.draft, version: slot.version, editing, release });
-  const { draft, step } = builder;
+  const { draft, step, failedSteps } = builder;
   return (
     <BuilderContext value={builder}>
       <section className="flex min-h-[calc(100dvh-6rem)] flex-col">
         <PageHeader
-          className="flex-nowrap items-center gap-3 tablet:gap-5"
           title={t(editing ? "forms.builder.editTitle" : "forms.builder.newTitle")}
           description={t(reviews ? "forms.builder.direct" : "forms.builder.viaReview")}
           back={{ to: "/forms", label: t("forms.builder.back") }}
-          actions={<ReadinessRing percent={builder.readiness} />}
         />
         {onStartOver && <RestoredNote onStartOver={onStartOver} />}
         {editing?.reviewNote && (
-          <div className="mx-auto mb-4 w-full max-w-190">
+          <div className="mb-4 w-full">
             <ReviewNote note={editing.reviewNote} />
           </div>
         )}
         <div
-          className="mx-auto flex w-full max-w-190 flex-1 flex-col gap-4"
+          className="flex w-full flex-1 flex-col gap-5 pb-24 tablet:pb-0"
           style={draft.clientId ? clientTint(draft.clientId) : BRAND_TINT}
         >
-          <StepTabs />
+          <BuilderSteps />
+          {failedSteps.length > 0 && (
+            <FormAlert>
+              {t("forms.builder.fixSteps", {
+                steps: formatList(
+                  failedSteps.map((s) => t(`forms.builder.step.${nameOf(s)}`)),
+                  i18n.language,
+                ),
+              })}
+            </FormAlert>
+          )}
           {step === 1 && (
             <DetailsStep
               clients={clients}
@@ -105,11 +115,11 @@ function BuilderWork({ clients, origin, start, editing, slot, onStartOver }: Bui
               reviews={reviews}
             />
           )}
-          <FixBar />
           <StepNav
             sendLabel={t(reviews ? "forms.builder.send" : "forms.builder.sendForReview")}
             onSend={() => send.mutate()}
             isSending={send.isPending}
+            onCancel={() => void navigate({ to: "/forms" })}
           />
         </div>
       </section>
@@ -121,7 +131,7 @@ function BuilderWork({ clients, origin, start, editing, slot, onStartOver }: Bui
 function RestoredNote({ onStartOver }: { onStartOver: () => void }) {
   const { t } = useTranslation();
   return (
-    <div className="mx-auto mb-4 flex w-full max-w-190 flex-wrap items-center justify-between gap-2 rounded-control bg-brand-soft py-2 ps-3.5 pe-2 text-[13px]">
+    <div className="mb-4 flex w-full flex-wrap items-center justify-between gap-2 rounded-control bg-brand-soft py-2 ps-3.5 pe-2 text-[13px]">
       <p role="status">{t("forms.builder.restored")}</p>
       <Button variant="ghost" size="sm" className="h-11 tablet:h-8" onClick={onStartOver}>
         {t("forms.builder.startOver")}
