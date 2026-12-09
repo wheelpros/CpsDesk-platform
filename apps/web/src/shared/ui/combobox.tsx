@@ -1,4 +1,4 @@
-import { ChevronsUpDown, type LucideIcon } from "lucide-react";
+import { ChevronDown, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/shared/lib/cn";
 import { Button } from "./button";
@@ -111,7 +111,7 @@ export function Combobox({
           ) : (
             <>
               <span className="truncate">{placeholder}</span>
-              <ChevronsUpDown className="opacity-60" aria-hidden />
+              <ChevronDown className="size-4 shrink-0 opacity-60" aria-hidden />
             </>
           )}
         </Button>

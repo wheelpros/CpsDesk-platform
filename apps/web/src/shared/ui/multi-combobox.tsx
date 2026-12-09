@@ -1,4 +1,4 @@
-import { Check, ChevronsUpDown, X } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/shared/lib/cn";
 import { Avatar, AvatarFallback, initialOf } from "./avatar";
@@ -72,7 +72,7 @@ export function MultiCombobox({
             className="w-full justify-between font-normal text-ink-muted"
           >
             <span className="truncate">{placeholder}</span>
-            <ChevronsUpDown className="opacity-60" aria-hidden />
+            <ChevronDown className="size-4 shrink-0 opacity-60" aria-hidden />
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-(--radix-popover-trigger-width) min-w-64 p-0">
