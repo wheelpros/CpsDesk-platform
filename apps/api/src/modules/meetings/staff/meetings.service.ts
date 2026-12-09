@@ -117,7 +117,7 @@ export class MeetingsService {
     const { hostUserId } = meeting;
     await applyChange(this.meetings, agency.id, id, input.version, {
       change: { topic, notes, startsAt, durationMinutes, timeZone },
-      action: "meeting.edit",
+      action: "meeting.updated",
       actor,
       needs:
         hostUserId && !input.force ? { hostUserId, startsAt, durationMinutes, exceptId: id } : null,
@@ -141,7 +141,7 @@ export class MeetingsService {
         answeredAt: new Date(),
         attendeeMessage: input.message,
       },
-      action: `meeting.${input.answer}`,
+      action: confirmed ? "meeting.confirmed" : "meeting.declined",
       actor,
       needs:
         confirmed && !input.force ? { hostUserId, startsAt, durationMinutes, exceptId: id } : null,
@@ -162,7 +162,7 @@ export class MeetingsService {
     if (!canCancel(viewer, meeting, new Date())) throw cantDoThat();
     await applyChange(this.meetings, agency.id, id, input.version, {
       change: { status: "cancelled", cancelReason: input.reason },
-      action: "meeting.cancel",
+      action: "meeting.cancelled",
       actor,
     });
     await this.notifier.toClient(agency, id, "cancelled", viewer.id, input.reason);

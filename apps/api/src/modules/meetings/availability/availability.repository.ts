@@ -60,7 +60,7 @@ export class AvailabilityRepository {
         await tx.insert(staffTimeOff).values(timeOff.map((off) => ({ agencyId, userId, ...off })));
       }
       await recordAudit(tx, agencyId, actor, {
-        action: "availability.save",
+        action: "availability.saved",
         targetType: "user",
         targetId: userId,
         after: { ...hours, timeOff: timeOff.length },
