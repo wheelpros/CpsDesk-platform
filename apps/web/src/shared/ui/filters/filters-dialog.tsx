@@ -10,11 +10,13 @@ interface FiltersDialogProps {
   /** How many files they leave. */
   total: number | undefined;
   onClear: () => void;
+  /** The button that closes the pop-up, naming what the filters leave. Files by default. */
+  showLabel?: string;
   children: ReactNode;
 }
 
 /** The phone's filters behind one icon, with how many are on. Stays open while choosing. */
-export function FiltersDialog({ active, total, onClear, children }: FiltersDialogProps) {
+export function FiltersDialog({ active, total, onClear, showLabel, children }: FiltersDialogProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   return (
@@ -48,7 +50,7 @@ export function FiltersDialog({ active, total, onClear, children }: FiltersDialo
               {t("files.filters.clear")}
             </Button>
             <Button onClick={() => setOpen(false)}>
-              {t("files.filters.show", { count: total ?? 0 })}
+              {showLabel ?? t("files.filters.show", { count: total ?? 0 })}
             </Button>
           </DialogFooter>
         </DialogContent>

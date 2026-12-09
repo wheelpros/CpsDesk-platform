@@ -9,6 +9,8 @@ import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { PageHeader } from "@/shared/ui/page-header";
 import { EventSheet } from "../details/event-sheet";
+import { TrackingToolbar } from "../filters/tracking-toolbar";
+import { activeFilters } from "../filters/tracking-search";
 import { EventList } from "../list/event-list";
 import { EventRow } from "../list/event-row";
 import { PhoneEventRow } from "../list/phone-event-row";
@@ -23,6 +25,7 @@ export function TrackingPage() {
   const changes = useQuery(trackingPageQuery(filters.query));
   const data = changes.data;
   const isPhone = useIsPhone();
+  const filtered = activeFilters(filters.search) > 0 || Boolean(filters.query.q);
   const [opened, setOpened] = useState<AuditEvent | null>(null);
   const row = (event: AuditEvent) =>
     isPhone ? (
@@ -33,13 +36,19 @@ export function TrackingPage() {
   return (
     <>
       <PageHeader title={t("tracking.title")} description={t("tracking.subtitle")} />
+      <TrackingToolbar
+        search={filters.search}
+        set={filters.set}
+        clear={filters.clear}
+        total={data?.total}
+      />
       <Card aria-label={t("tracking.listLabel")} aria-busy={changes.isFetching}>
         {changes.isError && !data ? (
           <LoadFailure error={changes.error} />
         ) : !data ? (
           <LoadingRows rows={6} />
         ) : data.items.length === 0 ? (
-          <TrackingEmpty />
+          <TrackingEmpty onClear={filtered ? filters.clear : undefined} />
         ) : (
           <>
             <EventList events={data.items} row={row} />
