@@ -13,7 +13,8 @@ interface LeaveDialogProps {
 export function LeaveDialog({ when, title, body }: LeaveDialogProps) {
   const { t } = useTranslation();
   const blocker = useBlocker({
-    shouldBlockFn: when,
+    // Moving within the page, such as a form step kept in the address, isn't leaving it.
+    shouldBlockFn: ({ current, next }) => current.pathname !== next.pathname && when(),
     enableBeforeUnload: when,
     withResolver: true,
   });
