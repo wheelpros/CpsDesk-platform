@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from "react";
 import { cn } from "@/shared/lib/cn";
+import { FIELD_LABEL } from "./form-field";
 
 interface SegmentedOption<T extends string> {
   value: T;
@@ -28,7 +29,7 @@ export function Segmented<T extends string>({
   const labelId = useId();
   return (
     <div className="grid gap-2">
-      <span id={labelId} className={hideLabel ? "sr-only" : "text-[13px]"}>
+      <span id={labelId} className={hideLabel ? "sr-only" : FIELD_LABEL}>
         {label}
       </span>
       <div

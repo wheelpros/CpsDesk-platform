@@ -1,5 +1,8 @@
 import { useId, type ReactNode } from "react";
 
+/** How every field names itself: readable at a glance, above its control. */
+export const FIELD_LABEL = "text-sm font-semibold text-ink";
+
 interface FormFieldProps {
   label: string;
   error?: string;
@@ -17,7 +20,7 @@ export function FormField({ label, error, hint, aside, children }: FormFieldProp
   return (
     <div>
       <div className="mb-2 flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="block text-[13px]">
+        <label htmlFor={id} className={`block ${FIELD_LABEL}`}>
           {label}
         </label>
         {aside}
