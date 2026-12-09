@@ -2,7 +2,7 @@ import { PAGE_SIZE, type MyTaskType, type MyWorkItem } from "@cpsdesk/contracts"
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
-import { Card, CardHeader, CardTitle } from "@/shared/ui/card";
+import { Card, CardTitle } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { DueCell, EmptyTasks, GroupLabel } from "../tasks/task-cells";
@@ -34,10 +34,8 @@ export function MyTasksPanel({ items }: { items: readonly MyWorkItem[] }) {
 
   return (
     <Card aria-labelledby="my-tasks-title">
-      <CardHeader>
-        <CardTitle id="my-tasks-title">{t("dashboard.myPanel.title")}</CardTitle>
-      </CardHeader>
       <TaskToolbar
+        title={<CardTitle id="my-tasks-title">{t("dashboard.myPanel.title")}</CardTitle>}
         typed={list.typed}
         onSearch={list.search}
         status={list.status}

@@ -8,6 +8,8 @@ import { Input } from "@/shared/ui/input";
 import type { FilterCounts } from "./task-list";
 
 interface TaskToolbarProps {
+  /** The panel's heading, at the start of the row. */
+  title: ReactNode;
   typed: string;
   onSearch: (value: string) => void;
   status: AssignmentStatus | null;
@@ -19,21 +21,27 @@ interface TaskToolbarProps {
   onClear: () => void;
 }
 
-/** Under a task panel's title: the search at the start, the filters at the end, as on the lists. */
+/**
+ * A task panel's top row: its title, the search, then the filters. On a
+ * desktop they share one line; on a phone each takes its own.
+ */
 export function TaskToolbar(props: TaskToolbarProps) {
-  const { typed, onSearch, status, onStatus, counts, children, isFiltered, onClear } = props;
+  const { title, typed, onSearch, status, onStatus, counts, children, isFiltered, onClear } = props;
   const { t } = useTranslation();
   return (
-    <div className="grid gap-3 border-b border-line px-4 py-3.5 tablet:grid-cols-[minmax(0,1fr)_auto] tablet:px-6">
-      <Input
-        type="search"
-        icon={Search}
-        dir="auto"
-        value={typed}
-        onChange={(event) => onSearch(event.target.value)}
-        placeholder={t("dashboard.filters.search")}
-        aria-label={t("dashboard.filters.search")}
-      />
+    <div className="grid gap-3 border-b border-line px-4 py-3.5 tablet:px-6 wide:flex wide:items-center">
+      <div className="shrink-0">{title}</div>
+      <div className="wide:min-w-48 wide:flex-1">
+        <Input
+          type="search"
+          icon={Search}
+          dir="auto"
+          value={typed}
+          onChange={(event) => onSearch(event.target.value)}
+          placeholder={t("dashboard.filters.search")}
+          aria-label={t("dashboard.filters.search")}
+        />
+      </div>
       <div className="flex flex-wrap items-center gap-2">
         <FilterSelect
           label={t("dashboard.filters.status")}

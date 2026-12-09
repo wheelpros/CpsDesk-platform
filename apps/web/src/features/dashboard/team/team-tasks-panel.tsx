@@ -2,7 +2,7 @@ import { PAGE_SIZE, type MyTaskType, type TeamMember, type TeamWorkItem } from "
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
-import { Card, CardHeader, CardTitle } from "@/shared/ui/card";
+import { Card, CardTitle } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { DueCell, EmptyTasks, GroupLabel } from "../tasks/task-cells";
@@ -46,10 +46,8 @@ export function TeamTasksPanel({ items, people, person, onPerson }: TeamTasksPan
 
   return (
     <Card aria-labelledby="team-tasks-title">
-      <CardHeader>
-        <CardTitle id="team-tasks-title">{t("dashboard.teamPanel.title")}</CardTitle>
-      </CardHeader>
       <TaskToolbar
+        title={<CardTitle id="team-tasks-title">{t("dashboard.teamPanel.title")}</CardTitle>}
         typed={list.typed}
         onSearch={list.search}
         status={list.status}
