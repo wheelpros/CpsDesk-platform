@@ -28,12 +28,6 @@ export const messageSettingsQuery = queryOptions({
   queryFn: messagesApi.settings,
 });
 
-export const pushKeyQuery = queryOptions({
-  queryKey: [...MESSAGES, "push-key"],
-  queryFn: messagesApi.pushKey,
-  staleTime: Infinity,
-});
-
 /** What the # picker offers for the words typed. */
 export const linkOptionsQuery = (search: string) =>
   queryOptions({

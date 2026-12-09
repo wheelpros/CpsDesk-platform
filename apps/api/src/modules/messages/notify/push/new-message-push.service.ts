@@ -6,7 +6,7 @@ import { counterpartFor } from "../../chats/chat-summary";
 import type { ChatRecord } from "../../chats/chats.repository";
 import type { Recipient } from "../../live/chat-audience.service";
 import type { ThreadMessage } from "../../thread/thread.repository";
-import { PushSubscriptionsRepository } from "./push-subscriptions.repository";
+import { PushSubscriptionsRepository } from "../../../../core/push/push-subscriptions.repository";
 
 /**
  * A new message reaches the browsers of a recipient who isn't in the portal

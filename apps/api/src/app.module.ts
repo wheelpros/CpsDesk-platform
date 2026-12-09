@@ -26,6 +26,7 @@ import { DashboardModule } from "./modules/dashboard/dashboard.module";
 import { ContentModule } from "./modules/content/content.module";
 import { MessagesModule } from "./modules/messages/messages.module";
 import { InquiriesModule } from "./modules/inquiries/inquiries.module";
+import { LiveModule } from "./modules/live/live.module";
 import { FormsModule } from "./modules/forms/forms.module";
 import { LibraryModule } from "./modules/library/library.module";
 import { MeetingsModule } from "./modules/meetings/meetings.module";
@@ -69,6 +70,7 @@ export class AppModule {
         ProjectsModule,
         ContentModule,
         MessagesModule,
+        LiveModule,
         InquiriesModule,
         DashboardModule,
         MeetingsModule,

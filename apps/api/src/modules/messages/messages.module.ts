@@ -16,9 +16,6 @@ import { NewMessageNotifier } from "./notify/new-message-notifier.service";
 import { MuteController } from "./notify/mute/mute.controller";
 import { MuteService } from "./notify/mute/mute.service";
 import { NewMessagePushService } from "./notify/push/new-message-push.service";
-import { PushController } from "./notify/push/push.controller";
-import { PushSubscriptionsRepository } from "./notify/push/push-subscriptions.repository";
-import { PushSubscriptionsService } from "./notify/push/push-subscriptions.service";
 import { MessageLinksService } from "./links/message-links.service";
 import { FormLinkTarget } from "./links/targets/form-link.target";
 import { PhaseLinkTarget } from "./links/targets/phase-link.target";
@@ -36,8 +33,9 @@ import { ChatAudienceService } from "./live/chat-audience.service";
 import { LastSeenRepository } from "./live/last-seen.repository";
 import { ClientChatController } from "./client-chat/client-chat.controller";
 import { ClientChatService } from "./client-chat/client-chat.service";
-import { LiveStreamService } from "./live/live-stream.service";
 import { LiveController } from "./live/live.controller";
+import { ChatPresenceHook } from "./live/chat-presence.hook";
+import { TypingService } from "./live/typing.service";
 import { MessageEventsService } from "./live/message-events.service";
 import { PresenceService } from "./live/presence.service";
 import { MessageWritesRepository } from "./thread/message-writes.repository";
@@ -60,15 +58,12 @@ const LINK_TARGET_TYPES = [ProjectLinkTarget, PhaseLinkTarget, PostLinkTarget, F
     LinksController,
     SearchController,
     MuteController,
-    PushController,
     MessageSettingsController,
     ClientChatController,
   ],
   providers: [
     ChatMutesRepository,
     MuteService,
-    PushSubscriptionsRepository,
-    PushSubscriptionsService,
     NewMessagePushService,
     NewMessageNotifier,
     MessageSettingsRepository,
@@ -90,7 +85,8 @@ const LINK_TARGET_TYPES = [ProjectLinkTarget, PhaseLinkTarget, PostLinkTarget, F
     MessageEventsService,
     LastSeenRepository,
     PresenceService,
-    LiveStreamService,
+    TypingService,
+    ChatPresenceHook,
     UnreadMessagesSource,
     ...LINK_TARGET_TYPES,
     PhaseProjectsRepository,
@@ -103,6 +99,6 @@ const LINK_TARGET_TYPES = [ProjectLinkTarget, PhaseLinkTarget, PostLinkTarget, F
     MessageRenderService,
     ClientChatService,
   ],
-  exports: [UnreadMessagesSource],
+  exports: [UnreadMessagesSource, ChatPresenceHook],
 })
 export class MessagesModule {}

@@ -3,12 +3,11 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { listenLive } from "@/shared/live/live-stream";
 import { messagesApi } from "../messages-api";
 import { MESSAGES } from "../messages-queries";
 import { applyChatEvent } from "./apply-chat-event";
 import { toastNewMessage } from "./new-message-toast";
-
-const STREAM_URL = "/api/messages/stream";
 
 function parse(data: string): ChatEvent | null {
   try {
@@ -31,8 +30,8 @@ function acknowledge(event: ChatEvent): void {
 
 /**
  * Listens for live chat events anywhere in the portal, for someone who uses
- * Messages: the badge, ticks and toasts stay current on every page. The
- * browser reconnects by itself after a drop; whatever was missed is loaded again.
+ * Messages: the badge, ticks and toasts stay current on every page. After a
+ * reconnect, whatever was missed is loaded again.
  */
 export function useMessagesStream(enabled: boolean): void {
   const queryClient = useQueryClient();
@@ -47,19 +46,15 @@ export function useMessagesStream(enabled: boolean): void {
     };
     const open = (chatId: string) =>
       void router.navigate({ to: "/messages", search: { chat: chatId } });
-    const source = new EventSource(STREAM_URL);
-    let reconnecting = false;
-    source.onopen = () => {
-      if (reconnecting) void queryClient.invalidateQueries({ queryKey: MESSAGES });
-      reconnecting = true;
-    };
-    source.onmessage = ({ data }: MessageEvent<string>) => {
-      const event = parse(data);
-      if (!event) return;
-      applyChatEvent(queryClient, event);
-      acknowledge(event);
-      toastNewMessage(event, { isWatching, open, t });
-    };
-    return () => source.close();
+    return listenLive({
+      event(data) {
+        const event = parse(data);
+        if (!event) return;
+        applyChatEvent(queryClient, event);
+        acknowledge(event);
+        toastNewMessage(event, { isWatching, open, t });
+      },
+      reconnected: () => void queryClient.invalidateQueries({ queryKey: MESSAGES }),
+    });
   }, [enabled, queryClient, router, t]);
 }

@@ -1,7 +1,7 @@
 /*
- * The service worker for Messages push notifications. It only shows what the
- * API pushed (title, words, the chat's address) and opens that chat on a click,
- * in a portal tab already open when there is one.
+ * The service worker for push notifications from Messages and Notifications.
+ * It only shows what the API pushed (title, words, the page's address) and
+ * opens that page on a click, in a portal tab already open when there is one.
  */
 /* global self, clients, URL */
 
@@ -12,7 +12,7 @@ self.addEventListener("push", (event) => {
       body: data.body,
       tag: data.tag,
       renotify: Boolean(data.tag),
-      data: { url: data.url || "/messages" },
+      data: { url: data.url || "/" },
     }),
   );
 });

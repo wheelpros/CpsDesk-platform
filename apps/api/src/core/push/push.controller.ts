@@ -7,14 +7,14 @@ import {
   type PushUnsubscribe,
 } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
-import { CurrentSession } from "../../../../core/auth/auth.guard";
-import type { ActiveSession } from "../../../../core/auth/session.service";
-import { ZodPipe } from "../../../../core/http/zod.pipe";
-import { CurrentAgency } from "../../../../core/tenancy/tenant.guard";
+import { CurrentSession } from "../auth/auth.guard";
+import type { ActiveSession } from "../auth/session.service";
+import { ZodPipe } from "../http/zod.pipe";
+import { CurrentAgency } from "../tenancy/tenant.guard";
 import { PushSubscriptionsService } from "./push-subscriptions.service";
 
-/** This browser asking for, or giving up, push notifications of new messages. */
-@Controller("messages/push")
+/** This browser asking for, or giving up, push notifications. */
+@Controller("push")
 export class PushController {
   constructor(private readonly push: PushSubscriptionsService) {}
 
