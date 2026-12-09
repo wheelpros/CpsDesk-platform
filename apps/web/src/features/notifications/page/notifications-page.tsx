@@ -9,7 +9,7 @@ import { Card } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
-import { Tabs } from "@/shared/ui/tabs";
+import { Tabs, TabsContent } from "@/shared/ui/tabs";
 import { notificationPageQuery } from "../notifications-queries";
 import { NoticeList } from "./notice-list";
 import { NoticesEmpty } from "./notices-empty";
@@ -18,7 +18,8 @@ import { NotificationsHeader } from "./notifications-header";
 import { useNoticeActions } from "./use-notice-actions";
 import { useOpenFromPush } from "./use-open-from-push";
 
-type Status = "all" | "unread";
+const STATUSES = ["all", "unread"] as const;
+type Status = (typeof STATUSES)[number];
 
 /** Everything that needs the person, newest first, filtered by read state and category. */
 export function NotificationsPage() {
@@ -43,39 +44,43 @@ export function NotificationsPage() {
   return (
     <Tabs value={status} onValueChange={(next) => filter(() => setStatus(next as Status))}>
       <NotificationsHeader unread={data?.unread ?? 0} />
-      <Card aria-label={t("notifications.title")}>
-        <NoticesToolbar
-          side={side}
-          category={category}
-          onCategory={(next) => filter(() => setCategory(next))}
-          unread={data?.unread ?? 0}
-          onReadAll={() => actions.readAll(category ?? undefined)}
-          readingAll={actions.readingAll}
-        />
-        {notices.isError && !data ? (
-          <LoadFailure error={notices.error} />
-        ) : !data ? (
-          <LoadingRows rows={5} />
-        ) : data.items.length === 0 ? (
-          <NoticesEmpty caughtUp={status === "unread"} />
-        ) : (
-          <>
-            <NoticeList
-              items={data.items}
+      {STATUSES.map((value) => (
+        <TabsContent key={value} value={value}>
+          <Card aria-label={t("notifications.title")}>
+            <NoticesToolbar
               side={side}
-              onOpen={actions.opened}
-              onToggle={actions.toggle}
+              category={category}
+              onCategory={(next) => filter(() => setCategory(next))}
+              unread={data?.unread ?? 0}
+              onReadAll={() => actions.readAll(category ?? undefined)}
+              readingAll={actions.readingAll}
             />
-            <ListPager
-              page={data.page}
-              pageSize={data.pageSize}
-              total={data.total}
-              onPage={setPage}
-              label={t("notifications.title")}
-            />
-          </>
-        )}
-      </Card>
+            {notices.isError && !data ? (
+              <LoadFailure error={notices.error} />
+            ) : !data ? (
+              <LoadingRows rows={5} />
+            ) : data.items.length === 0 ? (
+              <NoticesEmpty caughtUp={status === "unread"} />
+            ) : (
+              <>
+                <NoticeList
+                  items={data.items}
+                  side={side}
+                  onOpen={actions.opened}
+                  onToggle={actions.toggle}
+                />
+                <ListPager
+                  page={data.page}
+                  pageSize={data.pageSize}
+                  total={data.total}
+                  onPage={setPage}
+                  label={t("notifications.title")}
+                />
+              </>
+            )}
+          </Card>
+        </TabsContent>
+      ))}
       <AnnouncementDialog
         id={announcement}
         onClose={() => void navigate({ search: {}, replace: true })}
