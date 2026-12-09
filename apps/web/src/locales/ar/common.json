@@ -55,7 +55,8 @@
     "light": "فاتح",
     "dark": "داكن",
     "system": "حسب الجهاز",
-    "language": "اللغة"
+    "language": "اللغة",
+    "languageNamed": "اللغة: {{name}}"
   },
   "shared": {
     "cancel": "إلغاء",

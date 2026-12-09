@@ -7,6 +7,18 @@ describe("formatDate", () => {
     expect(formatDate("2026-09-02T10:00:00Z", "ar")).toMatch(/^2 .+ 2026$/);
   });
 
+  it("uses each language's own date order and month names", () => {
+    expect(formatDate("2026-09-02T10:00:00Z", "fr")).toMatch(/^2 sept\.? 2026$/);
+    expect(formatDate("2026-09-02T10:00:00Z", "de")).toMatch(/^2\. Sept\.? 2026$/);
+    expect(formatDate("2026-09-02T10:00:00Z", "es")).toMatch(/^2 sept\.? 2026$/);
+    expect(formatDate("2026-09-02T10:00:00Z", "it")).toMatch(/^2 set\.? 2026$/);
+  });
+
+  it("formats an unknown language tag as English", () => {
+    expect(dateLocaleOf("ja")).toBe("en-GB");
+    expect(dateLocaleOf("fr-CA")).toBe("fr-FR");
+  });
+
   it("keeps Western digits in Arabic", () => {
     expect(dateLocaleOf("ar")).toBe("ar-EG-u-nu-latn");
     expect(formatDate("2026-11-21T10:00:00Z", "ar")).not.toMatch(/[٠-٩]/);

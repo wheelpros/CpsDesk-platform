@@ -20,7 +20,8 @@ test.describe("Beta Studio (Arabic)", () => {
     await page.goto(agencyUrl("beta"));
     await expect(page.getByRole("heading", { name: "لوحة التحكم" })).toBeVisible();
     await page.getByRole("button", { name: "مدير بيتا" }).click();
-    await page.getByRole("menuitemradio", { name: "EN" }).click();
+    await page.getByRole("menuitem", { name: /^اللغة/ }).click();
+    await page.getByRole("menuitemradio", { name: "English" }).click();
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
     await page.reload();
     await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();

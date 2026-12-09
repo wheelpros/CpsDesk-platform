@@ -22,7 +22,8 @@ const LANGS = {
     client: "Northwind Owner",
     light: "Light",
     dark: "Dark",
-    otherLanguage: "عربي",
+    language: "Language",
+    otherLanguage: "العربية",
     otherDir: "rtl",
   },
   ar: {
@@ -38,7 +39,8 @@ const LANGS = {
     client: "صاحب مطاعم الواحة",
     light: "فاتح",
     dark: "داكن",
-    otherLanguage: "EN",
+    language: "اللغة",
+    otherLanguage: "English",
     otherDir: "ltr",
   },
 } as const;
@@ -117,9 +119,10 @@ for (const lang of ["en", "ar"] as const) {
         "aria-checked",
         "true",
       );
+      await page.getByRole("menuitem", { name: new RegExp(`^${L.language}`) }).click();
       await page.getByRole("menuitemradio", { name: L.otherLanguage }).click();
       await expect(html(page)).toHaveAttribute("dir", L.otherDir);
-      await expect(page.getByRole("menu")).toBeVisible();
+      await expect(page.getByRole("menu").first()).toBeVisible();
 
       await page.reload();
       await expect(html(page)).toHaveClass(/\bdark\b/);
@@ -130,13 +133,16 @@ for (const lang of ["en", "ar"] as const) {
       page,
     }) => {
       await page.goto(agencyUrl(L.subdomain));
-      await expect(page.getByRole("button", { name: L.otherLanguage, exact: true })).toHaveCount(0);
+      await expect(page.getByRole("button", { name: new RegExp(`^${L.language}`) })).toHaveCount(0);
     });
 
-    test("the account menu offers only Sign out to staff", async ({ page }) => {
+    test("the account menu offers only the language and Sign out to staff", async ({ page }) => {
       await page.goto(agencyUrl(L.subdomain));
       await openAccountMenu(page, L.director);
-      await expect(page.getByRole("menuitem")).toHaveCount(1);
+      await expect(page.getByRole("menuitem")).toHaveCount(2);
+      await expect(
+        page.getByRole("menuitem", { name: new RegExp(`^${L.language}`) }),
+      ).toBeVisible();
       await expect(page.getByRole("menuitem", { name: L.signOut })).toBeVisible();
     });
 
@@ -247,7 +253,8 @@ for (const lang of ["en", "ar"] as const) {
       await expect(mainMenu(page).getByRole("link")).toHaveCount(8);
       if (isPhone(page)) await page.keyboard.press("Escape");
       await openAccountMenu(page, L.client);
-      await expect(page.getByRole("menuitem")).toHaveCount(2);
+      // Profile, the language row and Sign out.
+      await expect(page.getByRole("menuitem")).toHaveCount(3);
       await page.getByRole("menuitem", { name: L.profile }).click();
       await expect(page).toHaveURL(agencyUrl(L.subdomain, "/profile"));
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(L.profileTitle);

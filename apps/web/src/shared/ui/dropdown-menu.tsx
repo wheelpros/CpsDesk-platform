@@ -70,3 +70,42 @@ export function DropdownMenuRadioItem({
     />
   );
 }
+
+export const DropdownMenuSub = DropdownMenuPrimitive.Sub;
+
+/** Opens a nested menu; styled like an item, with the caller's content inside. */
+export function DropdownMenuSubTrigger({
+  className,
+  ...props
+}: ComponentProps<typeof DropdownMenuPrimitive.SubTrigger>) {
+  return (
+    <DropdownMenuPrimitive.SubTrigger
+      className={cn(
+        "flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] outline-none select-none data-[highlighted]:bg-nav-hover data-[state=open]:bg-nav-hover [&_svg]:size-4 [&_svg]:shrink-0",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export function DropdownMenuSubContent({
+  className,
+  sideOffset = 6,
+  ...props
+}: ComponentProps<typeof DropdownMenuPrimitive.SubContent>) {
+  return (
+    <DropdownMenuPrimitive.Portal>
+      <DropdownMenuPrimitive.SubContent
+        sideOffset={sideOffset}
+        className={cn(
+          "z-50 min-w-44 rounded-control border border-line bg-surface p-1.5 text-ink shadow-card",
+          className,
+        )}
+        {...props}
+      />
+    </DropdownMenuPrimitive.Portal>
+  );
+}
+
+export const DropdownMenuItemIndicator = DropdownMenuPrimitive.ItemIndicator;
