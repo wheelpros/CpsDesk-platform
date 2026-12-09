@@ -96,6 +96,14 @@ Everything that needs a person, at `/notifications`, reached from its menu item 
 - **Delivery**: the menu badge updates live on the shared stream, with a short sound in the visible tab (on by default). Browser push goes to people who are away and want that category by push (on by default for forms, calendar and leads); it opens `/notifications?open=<id>`, which reads the notice and goes on to its page. Emails stay where the portal already sent them (forms, calendar, files, leads and announcements), and each can be turned off per category under Preferences.
 - **Announcements**: people with `announcements.send` (the Director, unless granted) write one to the team or to client companies, everyone or picked by name, with an optional date, picture (sent straight after, up to 3 MB) and email. Each recipient gets a notice that opens it in full.
 
+## Tracking
+
+Who changed what in the agency, and when, at `/tracking` for people with `events.view` (the Director, unless granted). Routes are under `/api/audit-events`.
+
+- **Recording**: every audited write calls `recordAudit` inside its own transaction, so a change and its record commit together. The action must be listed in the catalogue in `packages/contracts/src/audit/catalogue.ts` (the API narrows the type, so an unlisted name fails to compile), which gives its area and the before/after values Tracking may show. `recordAudit` copies in the actor's name, role and company and reads the target's label and client from the record itself; a delete passes them, since the record is gone by then. The API's database role can add audit rows but never change or remove them.
+- **Reading**: changes grouped by day, ten a page, each a sentence in the reader's language (`locales/<lang>/tracking-sentences.json`, one per action, checked by a test). A row opens what changed, field by field; on a phone it opens a sheet. Search, person, area, client, how it was made and time filter the list and stay in the address. IP address and request id are stored but never leave the API.
+- **Keeping**: a daily job removes changes older than 12 months through `prune_audit_events()`, the only way the API can delete audit rows.
+
 ## Tests
 
 ```sh
