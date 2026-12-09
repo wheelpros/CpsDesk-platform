@@ -29,6 +29,7 @@ import inquiriesLeads from "./inquiries-leads.json" with { type: "json" };
 import inquiriesBuilder from "./inquiries-builder.json" with { type: "json" };
 import inquiriesAnswer from "./inquiries-answer.json" with { type: "json" };
 import notifications from "./notifications.json" with { type: "json" };
+import announcements from "./announcements.json" with { type: "json" };
 
 export default mergeAreas(
   common,
@@ -60,4 +61,5 @@ export default mergeAreas(
   inquiriesBuilder,
   inquiriesAnswer,
   notifications,
+  announcements,
 );

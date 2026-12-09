@@ -1,10 +1,11 @@
 import type { NotificationCategory } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
-import { Settings2 } from "lucide-react";
+import { Megaphone, Settings2 } from "lucide-react";
 import { useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSignedInUser } from "@/features/auth/use-session";
+import { ComposeDialog } from "@/features/announcements/compose/compose-dialog";
+import { useCan, useSignedInUser } from "@/features/auth/use-session";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
@@ -34,6 +35,8 @@ export function NotificationsPage() {
   const [category, setCategory] = useState<NotificationCategory | null>(null);
   const [page, setPage] = useState(1);
   const [preferences, setPreferences] = useState(false);
+  const [composing, setComposing] = useState(false);
+  const announces = useCan()("announcements.send");
   const notices = useQuery(
     notificationPageQuery({ page, status, category: category ?? undefined }),
   );
@@ -71,6 +74,12 @@ export function NotificationsPage() {
               <Settings2 aria-hidden />
               {t("notifications.preferences.open")}
             </Button>
+            {announces && (
+              <Button className="w-full tablet:w-auto" onClick={() => setComposing(true)}>
+                <Megaphone aria-hidden />
+                {t("announcements.new")}
+              </Button>
+            )}
           </div>
         }
       />
@@ -108,6 +117,7 @@ export function NotificationsPage() {
         )}
       </Card>
       <PreferencesDialog open={preferences} onOpenChange={setPreferences} />
+      {announces && <ComposeDialog open={composing} onOpenChange={setComposing} />}
     </Tabs>
   );
 }
