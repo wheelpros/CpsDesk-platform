@@ -18,6 +18,15 @@ export const CATEGORIES_FOR: Record<"staff" | "client", readonly NotificationCat
   client: ["forms", "calendar", "content", "projects", "files", "announcements"],
 };
 
+/** Categories the portal emails about; the rest are in the portal and by push only. */
+export const EMAIL_CATEGORIES: readonly NotificationCategory[] = [
+  "forms",
+  "calendar",
+  "files",
+  "leads",
+  "announcements",
+];
+
 export interface Channels {
   email: boolean;
   push: boolean;

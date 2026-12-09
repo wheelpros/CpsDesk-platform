@@ -41,6 +41,12 @@ export interface AgencyRow {
 }
 
 /** Host-to-agency lookup. The one read that runs before an agency is known. */
+/** Every active agency, for work that visits each in turn. */
+export async function activeAgencyIds(db: Db): Promise<string[]> {
+  const result = await db.execute<{ id: string }>(sql`select id from active_agency_ids()`);
+  return result.rows.map((row) => row.id);
+}
+
 export async function agencyBySubdomain(db: Db, subdomain: string): Promise<AgencyRow | null> {
   const result = await db.execute<{
     id: string;

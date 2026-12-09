@@ -1,9 +1,10 @@
-import { ForbiddenException, Injectable } from "@nestjs/common";
+import { Injectable } from "@nestjs/common";
 import type { NotificationPage, NotificationsQuery, ReadAll } from "@cpsdesk/contracts";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { notFound, isUuid } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
-import { LiveListenerPolicy } from "../../../core/realtime/live-listener";
+import { NotificationDelivery } from "../deliver/notification-delivery";
+import { NotificationReaders } from "../notification-readers";
 import { toNotificationItem } from "./notification-item";
 import { NotificationsRepository } from "./notifications.repository";
 
@@ -11,8 +12,9 @@ import { NotificationsRepository } from "./notifications.repository";
 @Injectable()
 export class NotificationsService {
   constructor(
-    private readonly readers: LiveListenerPolicy,
+    private readonly readers: NotificationReaders,
     private readonly notices: NotificationsRepository,
+    private readonly delivery: NotificationDelivery,
   ) {}
 
   async page(
@@ -20,7 +22,7 @@ export class NotificationsService {
     user: UserRow,
     query: NotificationsQuery,
   ): Promise<NotificationPage> {
-    await this.assertReader(agencyId, user);
+    await this.readers.assert(agencyId, user);
     const [{ items, total }, unread] = await Promise.all([
       this.notices.page(agencyId, user.id, query),
       this.notices.countUnread(agencyId, user.id),
@@ -29,27 +31,24 @@ export class NotificationsService {
   }
 
   async setRead(agencyId: string, user: UserRow, id: string, read: boolean): Promise<void> {
-    await this.assertReader(agencyId, user);
+    await this.readers.assert(agencyId, user);
     if (!isUuid(id)) throw notFound();
     const found = read
       ? await this.notices.markRead(agencyId, user.id, id)
       : await this.notices.markUnread(agencyId, user.id, id);
     if (!found) throw notFound();
+    await this.delivery.changed(agencyId, [user.id], false);
   }
 
   async readAll(agencyId: string, user: UserRow, { category }: ReadAll): Promise<void> {
-    await this.assertReader(agencyId, user);
+    await this.readers.assert(agencyId, user);
     await this.notices.readAll(agencyId, user.id, category);
+    await this.delivery.changed(agencyId, [user.id], false);
   }
 
   /** The badge: undefined for someone without notifications. */
   async unreadFor(agencyId: string, user: UserRow): Promise<number | undefined> {
     if (!(await this.readers.allows(agencyId, user))) return undefined;
     return this.notices.countUnread(agencyId, user.id);
-  }
-
-  private async assertReader(agencyId: string, user: UserRow): Promise<void> {
-    if (await this.readers.allows(agencyId, user)) return;
-    throw new ForbiddenException("Notifications go to your company's owner");
   }
 }

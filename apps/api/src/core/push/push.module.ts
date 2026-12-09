@@ -1,5 +1,6 @@
 import { Global, Module, type DynamicModule } from "@nestjs/common";
 import { APP_CONFIG, pushKeys, type AppConfig } from "../../config";
+import { PushDelivery } from "./push-delivery";
 import { NoPushSender, PushSender, WebPushSender } from "./push-sender";
 import { PushSubscriptionsRepository } from "./push-subscriptions.repository";
 import { PushSubscriptionsService } from "./push-subscriptions.service";
@@ -15,6 +16,7 @@ export class PushModule {
       providers: [
         PushSubscriptionsRepository,
         PushSubscriptionsService,
+        PushDelivery,
         sender
           ? { provide: PushSender, useValue: sender }
           : {
@@ -26,7 +28,7 @@ export class PushModule {
               inject: [APP_CONFIG],
             },
       ],
-      exports: [PushSender, PushSubscriptionsRepository],
+      exports: [PushSender, PushDelivery],
     };
   }
 }

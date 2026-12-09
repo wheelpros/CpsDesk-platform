@@ -12,6 +12,7 @@ import {
 } from "@cpsdesk/db";
 import type { NotificationCategory, NotificationTarget } from "@cpsdesk/contracts";
 import { DB } from "../../../core/database/database.module";
+import type { RecordedNotice } from "./notification-event";
 
 export interface NewNotice {
   type: string;
@@ -30,14 +31,14 @@ export class NotificationWritesRepository {
   /**
    * Gives the notice to whichever of these people may receive it: active,
    * on a side that gets this category, and on the client side only the
-   * company's owner. Answers who got it.
+   * company's owner. Answers each notice given, and to whom.
    */
   async record(
     agencyId: string,
     userIds: readonly string[],
     kinds: readonly ("staff" | "client")[],
     notice: NewNotice,
-  ): Promise<string[]> {
+  ): Promise<RecordedNotice[]> {
     if (userIds.length === 0 || kinds.length === 0) return [];
     return withTenant(this.db, agencyId, async (tx) => {
       const recipients = await tx
@@ -59,7 +60,7 @@ export class NotificationWritesRepository {
           ),
         );
       if (recipients.length === 0) return [];
-      const rows = await tx
+      return tx
         .insert(notifications)
         .values(recipients.map((person) => ({ agencyId, userId: person.id, ...notice })))
         .onConflictDoUpdate({
@@ -71,8 +72,7 @@ export class NotificationWritesRepository {
             createdAt: sql`now()`,
           },
         })
-        .returning({ userId: notifications.userId });
-      return rows.map((row) => row.userId);
+        .returning({ id: notifications.id, userId: notifications.userId });
     });
   }
 

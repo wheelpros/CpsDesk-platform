@@ -13,3 +13,9 @@ export interface NotificationEvent<T extends NotificationType = NotificationType
   actorUserId?: string | null;
   groupKey?: string;
 }
+
+/** One recorded notice and its reader. */
+export interface RecordedNotice {
+  id: string;
+  userId: string;
+}
