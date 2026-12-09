@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "../support/fixtures";
 import { agencyUrl, DEMO_PASSWORD, sessionFile } from "../support/environment";
+import { pickLanguage } from "../support/language-menu";
 
 /*
  * The app shell on both screen sizes and in both languages: Acme reads in
@@ -119,8 +120,7 @@ for (const lang of ["en", "ar"] as const) {
         "aria-checked",
         "true",
       );
-      await page.getByRole("menuitem", { name: new RegExp(`^${L.language}`) }).click();
-      await page.getByRole("menuitemradio", { name: L.otherLanguage }).click();
+      await pickLanguage(page, new RegExp(`^${L.language}`), L.otherLanguage);
       await expect(html(page)).toHaveAttribute("dir", L.otherDir);
       await expect(page.getByRole("menu").first()).toBeVisible();
 

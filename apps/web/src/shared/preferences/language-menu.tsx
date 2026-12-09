@@ -80,7 +80,6 @@ export function CornerLanguage({ className }: { className?: string }) {
     // Not modal, like the account menu: nothing on the page goes under aria-hidden.
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger
-        aria-label={t("preferences.languageNamed", { name: current.name })}
         title={t("preferences.language")}
         className={cn(
           "flex h-8 items-center gap-1.5 rounded-lg bg-nav-hover px-2.5 text-xs font-bold text-ink hover:text-ink [&_svg]:size-3.75",
@@ -88,7 +87,11 @@ export function CornerLanguage({ className }: { className?: string }) {
         )}
       >
         <Languages aria-hidden />
-        <span lang={locale}>{current.short}</span>
+        {/* The visible code is short; the name read out says what the button is. */}
+        <span className="sr-only">{t("preferences.languageNamed", { name: current.name })}</span>
+        <span aria-hidden lang={locale}>
+          {current.short}
+        </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-44">
         <LanguageItems keepOpen={false} />
