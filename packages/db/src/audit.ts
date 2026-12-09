@@ -1,4 +1,5 @@
 import { and, eq, sql } from "drizzle-orm";
+import { targetFacts } from "./audit-targets";
 import type { TenantTx } from "./client";
 import { auditEvents, clientAccounts, users } from "./schema";
 
@@ -27,9 +28,12 @@ export interface AuditEntry {
   action: AuditActionName;
   targetType?: string;
   targetId?: string;
-  /** How a person recognises the target today, kept for when it is renamed or deleted. */
+  /**
+   * How a person recognises the target, and the client it concerns. Both are
+   * read from the target itself when left out; a deleted target is gone by
+   * the time this runs, so deletes pass them.
+   */
   label?: string | null;
-  /** The client the change concerns. A client's own actions fill it in themselves. */
   clientAccountId?: string | null;
   before?: unknown;
   after?: unknown;
@@ -38,10 +42,15 @@ export interface AuditEntry {
 /**
  * Records an audit event inside the caller's transaction, so the change and
  * its record commit or roll back together. The actor's name, role and company
- * are copied in, so the row still reads right after they change or leave.
+ * and the target's label are copied in, so the row still reads right after
+ * they change or leave.
  */
 export async function recordAudit(tx: TenantTx, agencyId: string, actor: Actor, entry: AuditEntry) {
   const who = actor.userId ? await actorSnapshot(tx, agencyId, actor.userId) : undefined;
+  const target =
+    entry.targetType && entry.targetId
+      ? await targetFacts(tx, entry.targetType, entry.targetId)
+      : undefined;
   await tx.insert(auditEvents).values({
     agencyId,
     actorUserId: actor.userId,
@@ -54,8 +63,9 @@ export async function recordAudit(tx: TenantTx, agencyId: string, actor: Actor, 
     action: entry.action,
     targetType: entry.targetType ?? null,
     targetId: entry.targetId ?? null,
-    targetLabel: entry.label ?? null,
-    clientAccountId: entry.clientAccountId ?? who?.clientAccountId ?? null,
+    targetLabel: entry.label ?? target?.label ?? null,
+    clientAccountId:
+      entry.clientAccountId ?? target?.clientAccountId ?? who?.clientAccountId ?? null,
     before: entry.before ?? null,
     after: entry.after ?? null,
   });

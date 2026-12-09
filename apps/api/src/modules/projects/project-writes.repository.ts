@@ -136,6 +136,8 @@ export class ProjectWritesRepository {
         action: "project.deleted",
         targetType: "project",
         targetId: id,
+        label: found.title,
+        clientAccountId: found.clientAccountId,
         before: { title: found.title, clientAccountId: found.clientAccountId, files: files.length },
       });
       return files.map((file) => file.key);

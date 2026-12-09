@@ -132,6 +132,8 @@ export class PostWritesRepository {
         action: "content.deleted",
         targetType: "content_post",
         targetId: postId,
+        label: found.title,
+        clientAccountId: found.clientAccountId,
         before: { title: found.title, client: found.clientAccountId, files: files.length },
       });
       return files.map((file) => file.key);
