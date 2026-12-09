@@ -1,5 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { DEMO_PASSWORD, demoEmail } from "@cpsdesk/db";
+import { DEMO_PASSWORD, auditEvents, demoEmail, sql, withTenant, type Db } from "@cpsdesk/db";
+import { DB } from "../../../src/core/database/database.module";
+import { AuditRetentionService } from "../../../src/modules/audit/retention/audit-retention.service";
+import { agencyIdOf } from "../support/people";
 import { hostOf, originOf, signIn, startTestApp, type TestApp } from "../support/test-app";
 
 let testApp: TestApp;
@@ -145,5 +148,30 @@ describe("the change history", () => {
       call(manager, "GET", "/api/audit-events/filters"),
     ]);
     expect(tries.map((res) => res.statusCode)).toEqual([403, 403]);
+  });
+
+  it("forgets changes after 12 months", async () => {
+    const db = testApp.app.get<Db>(DB);
+    const agencyId = await agencyIdOf(testApp.app, "acme");
+    const aged = (action: string, months: number) =>
+      withTenant(db, agencyId, (tx) =>
+        tx.insert(auditEvents).values({
+          agencyId,
+          action,
+          via: "system",
+          createdAt: sql`now() - make_interval(months => ${months})`,
+        }),
+      );
+    await aged("test.year_and_a_month", 13);
+    await aged("test.eleven_months", 11);
+
+    await testApp.app.get(AuditRetentionService).run();
+
+    const left = await withTenant(db, agencyId, (tx) =>
+      tx.select({ action: auditEvents.action }).from(auditEvents),
+    );
+    const actions = left.map((row) => row.action);
+    expect(actions).toContain("test.eleven_months");
+    expect(actions).not.toContain("test.year_and_a_month");
   });
 });
