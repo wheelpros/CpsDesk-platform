@@ -44,6 +44,13 @@ describe("inquiryForm", () => {
     });
   });
 
+  it("says so even while another field still needs fixing", () => {
+    expect(errorsOf(filled({ title: "", emailRule: "off", phoneRule: "off" }))).toEqual({
+      title: "inquiries.builder.errors.title",
+      phoneRule: "inquiries.builder.errors.contact",
+    });
+  });
+
   it("needs a prompt per question and filled, different options per checklist", () => {
     const checklist = (options: string[]) => ({
       ...blankQuestion("checklist"),

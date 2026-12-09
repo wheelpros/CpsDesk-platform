@@ -3,6 +3,7 @@ import { Plus, X } from "lucide-react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
+import { FIELD_LABEL } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import type { InquiryFormValues } from "../../model/inquiry-form-schema";
 import { useErrorOf } from "../../../common/use-error-of";
@@ -32,7 +33,9 @@ export function ChecklistOptions({ form, index }: ChecklistOptionsProps) {
         };
         return (
           <fieldset className="grid gap-2" aria-describedby={error ? errorId : undefined}>
-            <legend className="mb-2 text-[13px]">{t("inquiries.builder.options.title")}</legend>
+            <legend className={`mb-2 ${FIELD_LABEL}`}>
+              {t("inquiries.builder.options.title")}
+            </legend>
             {options.map((option, at) => (
               <div key={at} className="flex items-center gap-2">
                 <Input

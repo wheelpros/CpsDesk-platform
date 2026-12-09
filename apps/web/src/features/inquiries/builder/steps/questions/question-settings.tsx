@@ -49,7 +49,6 @@ export function QuestionSettings({ form, index }: QuestionSettingsProps) {
         render={({ field }) => (
           <SwitchRow
             label={t("inquiries.builder.questions.required")}
-            hint={t("inquiries.builder.questions.requiredHint")}
             checked={field.value}
             onChange={field.onChange}
           />

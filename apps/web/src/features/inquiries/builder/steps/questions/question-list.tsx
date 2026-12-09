@@ -8,17 +8,19 @@ import type { InquiryFormValues } from "../../model/inquiry-form-schema";
 import { blankQuestion } from "../../model/inquiry-values";
 import { useErrorOf } from "../../../common/use-error-of";
 import { QuestionEditor } from "./question-editor";
+import { useOpenQuestion } from "./use-open-question";
 
 interface QuestionListProps {
   form: UseFormReturn<InquiryFormValues>;
   leadCount: number;
 }
 
-/** The inquiry's own questions, in order, with a button per kind to add another. */
+/** The inquiry's own questions, in order, one open at a time, with a button per type to add another. */
 export function QuestionList({ form, leadCount }: QuestionListProps) {
   const { t } = useTranslation();
   const errorOf = useErrorOf(form);
   const questions = useFieldArray({ control: form.control, name: "questions", keyName: "key" });
+  const opened = useOpenQuestion(form.formState.errors.questions);
   const full = questions.fields.length >= INQUIRY_QUESTION_LIMIT;
   const listError = errorOf("questions");
 
@@ -39,8 +41,16 @@ export function QuestionList({ form, leadCount }: QuestionListProps) {
             form={form}
             index={index}
             total={questions.fields.length}
-            onMove={(to) => questions.move(index, to)}
-            onRemove={() => questions.remove(index)}
+            open={opened.open === index}
+            onToggle={() => opened.toggle(index)}
+            onMove={(to) => {
+              questions.move(index, to);
+              opened.moved(index, to);
+            }}
+            onRemove={() => {
+              questions.remove(index);
+              opened.removed(index);
+            }}
           />
         ))}
       </ol>
@@ -59,6 +69,7 @@ export function QuestionList({ form, leadCount }: QuestionListProps) {
             disabled={full}
             onClick={() => {
               questions.append(blankQuestion(type));
+              opened.added(questions.fields.length);
               form.clearErrors("questions");
             }}
           >

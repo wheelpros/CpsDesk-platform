@@ -3,7 +3,7 @@
     "lead": {
       "title": "Lead",
       "open": "Open lead",
-      "openNamed": "Open {{name}}",
+      "openNamed": "Open lead: {{name}}",
       "submitted": "Sent {{date}}",
       "viaAi": "Through the assistant",
       "contact": "Contact",

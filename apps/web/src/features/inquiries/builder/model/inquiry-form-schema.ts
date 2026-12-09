@@ -72,7 +72,12 @@ export const inquiryForm = ({ today, savedClosesOn }: FormRules) =>
     .refine((values) => values.emailRule !== "off" || values.phoneRule !== "off", {
       message: `${E}.contact`,
       path: ["phoneRule"],
+      // Checked even while other fields still need fixing, so the step shows it at once.
+      when: ({ value }) => isContactPair(value),
     });
+
+const isContactPair = (value: unknown): value is { emailRule: string; phoneRule: string } =>
+  typeof value === "object" && value !== null && "emailRule" in value && "phoneRule" in value;
 
 export type InquiryFormValues = z.infer<ReturnType<typeof inquiryForm>>;
 export type QuestionValues = InquiryFormValues["questions"][number];

@@ -31,7 +31,11 @@ export function ContactRules({ form }: { form: UseFormReturn<InquiryFormValues> 
       )}
     />
   );
-  const error = errorOf("phoneRule");
+  const [emailRule, phoneRule] = form.watch(["emailRule", "phoneRule"]);
+  /** Said as soon as both are off, not only on moving on. */
+  const unreachable = emailRule === "off" && phoneRule === "off";
+  const error =
+    errorOf("phoneRule") ?? (unreachable ? t("inquiries.builder.errors.contact") : undefined);
 
   return (
     <FormCard id="inquiry-contact" title={t("inquiries.builder.contact.title")}>

@@ -3,6 +3,7 @@ import { useId } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toggleChoice } from "@/shared/lib/choices";
+import { FIELD_LABEL } from "@/shared/ui/form-field";
 import type { LeadFormValues } from "../model/lead-form-schema";
 
 interface ChecklistFieldProps {
@@ -30,7 +31,7 @@ export function ChecklistField({ form, question, error }: ChecklistFieldProps) {
           aria-invalid={Boolean(error) || undefined}
           className="grid gap-2"
         >
-          <legend className="mb-2 text-[13px]">
+          <legend className={`mb-2 ${FIELD_LABEL}`}>
             <bdi>{question.prompt}</bdi>
           </legend>
           {question.options.map((option) => (

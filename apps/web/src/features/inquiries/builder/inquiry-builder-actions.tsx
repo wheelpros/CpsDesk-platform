@@ -41,12 +41,14 @@ export function InquiryBuilderActions(props: InquiryBuilderActionsProps) {
           </Button>
         )}
         {next ? (
-          <Button type="button" onClick={() => onStep(next)}>
+          // Its own key: reusing this button as the submit one would let the click that
+          // opens the last step also submit the form.
+          <Button key="next" type="button" onClick={() => onStep(next)}>
             {t("inquiries.builder.next")}
             <ArrowRight aria-hidden className="rtl:-scale-x-100" />
           </Button>
         ) : (
-          <Button type="submit" disabled={pending} aria-busy={pending}>
+          <Button key="submit" type="submit" disabled={pending} aria-busy={pending}>
             {saveLabel}
           </Button>
         )}

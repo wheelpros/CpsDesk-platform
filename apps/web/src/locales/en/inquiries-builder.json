@@ -67,26 +67,26 @@
         "answersKept_other": "The {{count}} leads already in keep their answers, even to questions you take out.",
         "heading": "Question {{number}} · {{kind}}",
         "prompt": "Question {{number}}",
-        "type": "Kind",
+        "type": "Type",
         "types": {
           "text": "Short answer",
           "paragraph": "Paragraph",
           "checklist": "Checklist"
         },
         "add": {
-          "text": "Short answer",
-          "paragraph": "Paragraph",
-          "checklist": "Checklist"
+          "text": "Add short answer",
+          "paragraph": "Add paragraph",
+          "checklist": "Add checklist"
         },
-        "required": "Must be answered",
-        "requiredHint": "The form won't send until this is answered.",
+        "required": "Required",
         "single": "One choice only",
         "singleHint": "Radio buttons instead of tick boxes.",
         "moveUp": "Move question {{number}} up",
         "moveDown": "Move question {{number}} down",
         "remove": "Remove question {{number}}",
         "full_one": "An inquiry holds up to {{count}} question.",
-        "full_other": "An inquiry holds up to {{count}} questions."
+        "full_other": "An inquiry holds up to {{count}} questions.",
+        "untitled": "Untitled question"
       },
       "options": {
         "title": "Choices",

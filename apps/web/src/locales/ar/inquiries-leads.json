@@ -3,7 +3,7 @@
     "lead": {
       "title": "عميل محتمل",
       "open": "افتح العميل المحتمل",
-      "openNamed": "افتح {{name}}",
+      "openNamed": "افتح العميل المحتمل: {{name}}",
       "submitted": "أُرسل {{date}}",
       "viaAi": "عبر المساعد",
       "contact": "التواصل",

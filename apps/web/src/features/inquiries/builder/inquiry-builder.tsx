@@ -64,7 +64,7 @@ export function InquiryBuilder({ owners, inquiry, step, onStep }: InquiryBuilder
       : navigate({ to: "/inquiries" });
 
   return (
-    <form noValidate onSubmit={submit} className="mx-auto grid max-w-190 gap-5 pb-24 tablet:pb-0">
+    <form noValidate onSubmit={submit} className="grid gap-5 pb-24 tablet:pb-0">
       <StepBar
         label={t("inquiries.builder.steps.label")}
         steps={INQUIRY_STEPS.map((id) => ({
@@ -106,7 +106,7 @@ export function InquiryBuilder({ owners, inquiry, step, onStep }: InquiryBuilder
         pending={save.isPending}
       />
       <LeaveDialog
-        when={() => form.formState.isDirty && !save.isSuccess}
+        when={() => form.formState.isDirty && !save.hasSaved()}
         title={t("inquiries.builder.leave.title")}
         body={t("inquiries.builder.leave.body")}
       />

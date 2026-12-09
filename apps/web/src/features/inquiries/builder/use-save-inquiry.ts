@@ -1,6 +1,7 @@
 import type { InquiryDetail } from "@cpsdesk/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
+import { useRef } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { ApiRequestError } from "@/shared/lib/api";
@@ -40,6 +41,8 @@ export function useSaveInquiry({ form, inquiry, onStep }: SaveInquiryOptions) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  /** Set before opening the saved inquiry, which the leave check reads before the next render. */
+  const opened = useRef(false);
 
   const mutation = useMutation({
     mutationFn: (values: InquiryFormValues) =>
@@ -49,6 +52,7 @@ export function useSaveInquiry({ form, inquiry, onStep }: SaveInquiryOptions) {
     onSuccess: async (saved) => {
       const done = inquiry ? "inquiries.builder.saved" : "inquiries.builder.created";
       toast.success(t(done, { name: isolate(saved.title) }));
+      opened.current = true;
       await queryClient.invalidateQueries({ queryKey: INQUIRIES });
       await navigate({ to: "/inquiries/$id", params: { id: saved.id } });
     },
@@ -60,7 +64,7 @@ export function useSaveInquiry({ form, inquiry, onStep }: SaveInquiryOptions) {
     },
   });
 
-  return { ...mutation, problem: problemOf(mutation.error) };
+  return { ...mutation, problem: problemOf(mutation.error), hasSaved: () => opened.current };
 
   function problemOf(error: unknown): string | null {
     if (!error || fieldRefusalOf(error)) return null;
