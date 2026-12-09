@@ -37,7 +37,7 @@ export function ChoiceTiles({
           <label
             key={option}
             className={cn(
-              "group relative flex min-h-14 items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3.5 text-base [overflow-wrap:anywhere] hover:border-[color-mix(in_srgb,var(--tint)_35%,var(--surface))] has-checked:border-(--tint) has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus",
+              "group relative flex min-h-14 items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3.5 text-base wrap-anywhere hover:border-[color-mix(in_srgb,var(--tint)_35%,var(--surface))] has-checked:border-(--tint) has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus",
               size === "large" ? "bg-surface tablet:rounded-[1.25rem] tablet:p-4.5" : "bg-field",
             )}
           >
