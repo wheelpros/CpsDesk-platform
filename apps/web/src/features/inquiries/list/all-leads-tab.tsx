@@ -36,7 +36,7 @@ export function AllLeadsTab({ onOpen, initialStatus }: AllLeadsTabProps) {
         filters={
           <>
             <FilterSelect
-              label={t("inquiries.filters.leadStatus")}
+              label={t("inquiries.filters.status")}
               allLabel={t("inquiries.leadStatus.all")}
               value={list.status}
               onChange={list.setStatus}

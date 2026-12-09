@@ -21,11 +21,7 @@ export function LeadStatusChips({ value, onChange, counts }: LeadStatusChipsProp
     })),
   ];
   return (
-    <div
-      role="group"
-      aria-label={t("inquiries.filters.leadStatus")}
-      className="flex flex-wrap gap-1.5"
-    >
+    <div role="group" aria-label={t("inquiries.filters.status")} className="flex flex-wrap gap-1.5">
       {chips.map((chip) => {
         const pressed = chip.status === value;
         return (
