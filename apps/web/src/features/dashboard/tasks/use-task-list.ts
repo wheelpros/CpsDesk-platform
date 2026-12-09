@@ -59,5 +59,3 @@ export function useTaskList<T, K extends string = never>(
     setPage,
   };
 }
-
-export type TaskList = ReturnType<typeof useTaskList>;
