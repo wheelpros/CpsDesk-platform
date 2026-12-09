@@ -1,0 +1,174 @@
+{
+  "tracking": {
+    "title": "Seguimiento",
+    "subtitle": "Quién cambió qué en tu agencia, y cuándo.",
+    "listLabel": "Cambios",
+    "days": {
+      "today": "Hoy",
+      "yesterday": "Ayer"
+    },
+    "someone": "Alguien",
+    "theSystem": "El sistema",
+    "unnamed": "un elemento",
+    "removed": "eliminado",
+    "clientRole": "Cliente",
+    "deletedSince": "Eliminado después",
+    "viaAi": "A través del asistente de IA",
+    "open": "Mostrar detalles",
+    "close": "Ocultar detalles",
+    "changed": "Qué cambió",
+    "field": "Campo",
+    "before": "Antes",
+    "after": "Después",
+    "nothing": "No se registró nada más sobre este cambio.",
+    "when": "Cuándo",
+    "madeThrough": "Hecho a través de",
+    "none": "Ninguno",
+    "added": "Añadido",
+    "takenOff": "Quitado",
+    "minutes_one": "{{count}} minuto",
+    "minutes_many": "{{count}} minutos",
+    "minutes_other": "{{count}} minutos",
+    "areas": {
+      "clients": "Clientes",
+      "projects": "Proyectos",
+      "phases": "Fases",
+      "content": "Contenido",
+      "forms": "Formularios",
+      "inquiries": "Consultas",
+      "meetings": "Reuniones",
+      "files": "Archivos",
+      "announcements": "Anuncios",
+      "account": "Acceso y cuenta",
+      "settings": "Ajustes"
+    },
+    "ways": {
+      "browser": "Navegador",
+      "ai": "Asistente de IA",
+      "system": "El sistema"
+    },
+    "fields": {
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "company": "Empresa",
+      "owner": "Titular de la cuenta",
+      "website": "Sitio web",
+      "description": "Descripción",
+      "phone": "Teléfono",
+      "whatsapp": "WhatsApp",
+      "people": "Personas",
+      "ownerUserId": "Titular de la cuenta",
+      "userId": "Miembro del equipo",
+      "replacedBy": "Sustituido por",
+      "title": "Título",
+      "startDate": "Fecha de inicio",
+      "endDate": "Fecha límite",
+      "status": "Estado",
+      "progress": "Progreso",
+      "managerUserId": "Jefe de proyecto",
+      "memberIds": "Equipo",
+      "files": "Archivos",
+      "userIds": "Personas",
+      "date": "Fecha",
+      "added": "Añadido",
+      "removed": "Quitado",
+      "answer": "Respuesta del cliente",
+      "answers": "Respuestas",
+      "slug": "Enlace",
+      "topic": "Tema",
+      "startsAt": "Hora",
+      "durationMinutes": "Duración",
+      "hostUserId": "Anfitrión",
+      "windowFrom": "Desde",
+      "windowTo": "Hasta",
+      "timeZone": "Zona horaria"
+    },
+    "status": {
+      "project": {
+        "planning": "Planificación",
+        "active": "En curso",
+        "review": "En revisión",
+        "completed": "Completado"
+      },
+      "publish": {
+        "draft": "Borrador",
+        "published": "Publicado"
+      },
+      "work": {
+        "todo": "Pendiente",
+        "in_progress": "En curso",
+        "done": "Hecho"
+      },
+      "form": {
+        "review": "En revisión",
+        "with_client": "Con el cliente",
+        "returned": "Devuelto",
+        "completed": "Completado",
+        "withdrawn": "Retirado"
+      },
+      "inquiry": {
+        "open": "Abierto",
+        "closed": "Cerrado"
+      },
+      "lead": {
+        "new": "Nuevo",
+        "contacted": "Contactado",
+        "client": "Cliente",
+        "archived": "Archivado"
+      },
+      "meeting": {
+        "pending": "Esperando respuesta",
+        "confirmed": "Confirmada",
+        "declined": "Rechazada",
+        "cancelled": "Cancelada"
+      },
+      "approval": {
+        "approved": "Aprobado",
+        "changes_requested": "Cambios solicitados"
+      }
+    },
+    "filters": {
+      "search": "Busca nombres, proyectos, archivos…",
+      "searchShort": "Buscar",
+      "person": "Persona",
+      "anyone": "Cualquiera",
+      "searchPeople": "Buscar personas",
+      "noPeople": "Nadie coincide",
+      "area": "Área",
+      "allAreas": "Todas las áreas",
+      "client": "Cliente",
+      "allClients": "Todos los clientes",
+      "searchClients": "Buscar clientes",
+      "noClients": "Ningún cliente coincide",
+      "via": "Hecho a través de",
+      "anyWay": "Cualquier medio",
+      "time": "Periodo",
+      "anyTime": "Cualquier fecha",
+      "from": "Desde",
+      "to": "Hasta",
+      "clearDate": "Borrar fecha",
+      "ranges": {
+        "today": "Hoy",
+        "week": "Últimos 7 días",
+        "month": "Últimos 30 días",
+        "custom": "Fechas personalizadas"
+      },
+      "label": "Filtros",
+      "labelActive_one": "Filtros, {{count}} activo",
+      "labelActive_many": "Filtros, {{count}} activos",
+      "labelActive_other": "Filtros, {{count}} activos",
+      "clear": "Borrar todo",
+      "show_one": "Mostrar {{count}} cambio",
+      "show_many": "Mostrar {{count}} cambios",
+      "show_other": "Mostrar {{count}} cambios"
+    },
+    "empty": {
+      "title": "Aún no se ha registrado nada",
+      "body": "Los cambios de tu equipo y tus clientes aparecerán aquí, los más recientes primero."
+    },
+    "noMatch": {
+      "title": "Ningún cambio coincide con estos filtros",
+      "body": "Prueba un periodo más amplio o borra un filtro."
+    }
+  }
+}

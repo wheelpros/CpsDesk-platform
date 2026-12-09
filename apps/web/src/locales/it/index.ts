@@ -30,6 +30,8 @@ import inquiriesBuilder from "./inquiries-builder.json" with { type: "json" };
 import inquiriesAnswer from "./inquiries-answer.json" with { type: "json" };
 import notifications from "./notifications.json" with { type: "json" };
 import announcements from "./announcements.json" with { type: "json" };
+import tracking from "./tracking.json" with { type: "json" };
+import trackingSentences from "./tracking-sentences.json" with { type: "json" };
 
 export default mergeAreas(
   common,
@@ -62,4 +64,6 @@ export default mergeAreas(
   inquiriesAnswer,
   notifications,
   announcements,
+  tracking,
+  trackingSentences,
 );

@@ -1,0 +1,132 @@
+{
+  "tracking": {
+    "sentence": {
+      "auth": {
+        "signed_in": "<who>{{who}}</who> inició sesión",
+        "signed_out": "<who>{{who}}</who> cerró sesión",
+        "password_changed": "<who>{{who}}</who> cambió su contraseña",
+        "password_reset_requested": "<who>{{who}}</who> pidió restablecer la contraseña de <what>{{what}}</what>",
+        "password_reset": "<who>{{who}}</who> estableció una contraseña nueva",
+        "invitation_sent": "<who>{{who}}</who> envió una invitación a <what>{{what}}</what>",
+        "invitation_accepted": "<who>{{who}}</who> aceptó su invitación",
+        "sign_up_requested": "<who>{{who}}</who> pidió registrarse como <what>{{what}}</what>"
+      },
+      "profile": {
+        "updated": "<who>{{who}}</who> actualizó su perfil",
+        "photo_changed": "<who>{{who}}</who> cambió su foto",
+        "photo_removed": "<who>{{who}}</who> quitó su foto"
+      },
+      "client": {
+        "invited": "<who>{{who}}</who> invitó al cliente <what>{{what}}</what>",
+        "sign_up_approved": "<who>{{who}}</who> aprobó el registro de <what>{{what}}</what>",
+        "sign_up_rejected": "<who>{{who}}</who> rechazó el registro de <what>{{what}}</what>",
+        "details_updated": "<who>{{who}}</who> editó los datos de <what>{{what}}</what>",
+        "note_saved": "<who>{{who}}</who> guardó una nota sobre <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> eliminó el cliente <what>{{what}}</what>",
+        "merged": "<who>{{who}}</who> fusionó otro cliente con <what>{{what}}</what>",
+        "owner_changed": "<who>{{who}}</who> cambió el titular de la cuenta de <what>{{what}}</what>",
+        "person_removed": "<who>{{who}}</who> quitó a alguien de <what>{{what}}</what>",
+        "staff_added": "<who>{{who}}</who> añadió un miembro del equipo a <what>{{what}}</what>",
+        "staff_removed": "<who>{{who}}</who> quitó un miembro del equipo de <what>{{what}}</what>",
+        "teammate_invited": "<who>{{who}}</who> invitó a un compañero a <what>{{what}}</what>",
+        "teammate_invite_resent": "<who>{{who}}</who> volvió a enviar una invitación de compañero para <what>{{what}}</what>",
+        "teammate_invite_revoked": "<who>{{who}}</who> retiró una invitación de compañero para <what>{{what}}</what>",
+        "teammate_removed": "<who>{{who}}</who> quitó a un compañero de <what>{{what}}</what>"
+      },
+      "project": {
+        "created": "<who>{{who}}</who> creó el proyecto <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> editó el proyecto <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> eliminó el proyecto <what>{{what}}</what>",
+        "members_added": "<who>{{who}}</who> añadió personas al proyecto <what>{{what}}</what>"
+      },
+      "file": {
+        "added": "<who>{{who}}</who> añadió un archivo a <what>{{what}}</what>",
+        "removed": "<who>{{who}}</who> quitó un archivo de <what>{{what}}</what>"
+      },
+      "phase": {
+        "created": "<who>{{who}}</who> añadió la fase <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> editó la fase <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> eliminó la fase <what>{{what}}</what>",
+        "teammates_added": "<who>{{who}}</who> añadió compañeros a la fase <what>{{what}}</what>",
+        "team_status_set": "<who>{{who}}</who> fijó el progreso del equipo en <what>{{what}}</what>",
+        "own_status_changed": "<who>{{who}}</who> actualizó su progreso en <what>{{what}}</what>",
+        "own_note_changed": "<who>{{who}}</who> actualizó su nota en <what>{{what}}</what>",
+        "client_notified": "<who>{{who}}</who> avisó al cliente de <what>{{what}}</what>"
+      },
+      "content": {
+        "created": "<who>{{who}}</who> creó la publicación <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> editó la publicación <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> eliminó la publicación <what>{{what}}</what>",
+        "team_changed": "<who>{{who}}</who> cambió el equipo de <what>{{what}}</what>",
+        "own_status_changed": "<who>{{who}}</who> actualizó su progreso en <what>{{what}}</what>",
+        "own_note_changed": "<who>{{who}}</who> actualizó su nota en <what>{{what}}</what>",
+        "file_added": "<who>{{who}}</who> añadió un archivo a <what>{{what}}</what>",
+        "file_removed": "<who>{{who}}</who> quitó un archivo de <what>{{what}}</what>",
+        "approval_asked": "<who>{{who}}</who> pidió al cliente que aprobara <what>{{what}}</what>",
+        "approval_withdrawn": "<who>{{who}}</who> retiró la solicitud de aprobación de <what>{{what}}</what>",
+        "approval_answered": "<who>{{who}}</who> respondió a la solicitud de aprobación de <what>{{what}}</what>"
+      },
+      "form": {
+        "created": "<who>{{who}}</who> creó el formulario <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> editó el formulario <what>{{what}}</what>",
+        "approved": "<who>{{who}}</who> envió el formulario <what>{{what}}</what> al cliente",
+        "returned": "<who>{{who}}</who> devolvió el formulario <what>{{what}}</what> para cambios",
+        "withdrawn": "<who>{{who}}</who> retiró el formulario <what>{{what}}</what>",
+        "answered": "<who>{{who}}</who> respondió el formulario <what>{{what}}</what>",
+        "response_exported": "<who>{{who}}</who> exportó las respuestas de <what>{{what}}</what>",
+        "file_downloaded": "<who>{{who}}</who> descargó un archivo de <what>{{what}}</what>"
+      },
+      "inquiry": {
+        "created": "<who>{{who}}</who> creó el formulario de consulta <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> editó el formulario de consulta <what>{{what}}</what>",
+        "opened": "<who>{{who}}</who> abrió el formulario de consulta <what>{{what}}</what>",
+        "closed": "<who>{{who}}</who> cerró el formulario de consulta <what>{{what}}</what>",
+        "duplicated": "<who>{{who}}</who> copió un formulario de consulta como <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> eliminó el formulario de consulta <what>{{what}}</what>",
+        "leads_exported": "<who>{{who}}</who> exportó los contactos de <what>{{what}}</what>"
+      },
+      "lead": {
+        "status_changed": "<who>{{who}}</who> movió el contacto <what>{{what}}</what>",
+        "made_client": "<who>{{who}}</who> convirtió el contacto <what>{{what}}</what> en cliente",
+        "deleted": "<who>{{who}}</who> eliminó el contacto <what>{{what}}</what>"
+      },
+      "meeting": {
+        "scheduled": "<who>{{who}}</who> programó la reunión <what>{{what}}</what>",
+        "proposed": "<who>{{who}}</who> propuso la reunión <what>{{what}}</what>",
+        "requested": "<who>{{who}}</who> solicitó la reunión <what>{{what}}</what>",
+        "booked": "<who>{{who}}</who> reservó la reunión <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> cambió la reunión <what>{{what}}</what>",
+        "confirmed": "<who>{{who}}</who> confirmó la reunión <what>{{what}}</what>",
+        "declined": "<who>{{who}}</who> rechazó la reunión <what>{{what}}</what>",
+        "withdrawn": "<who>{{who}}</who> retiró la reunión <what>{{what}}</what>",
+        "cancelled": "<who>{{who}}</who> canceló la reunión <what>{{what}}</what>"
+      },
+      "availability": {
+        "saved": "<who>{{who}}</who> guardó sus horas disponibles"
+      },
+      "booking_request": {
+        "sent": "<who>{{who}}</who> envió un enlace de reserva para <what>{{what}}</what>",
+        "cancelled": "<who>{{who}}</who> canceló el enlace de reserva para <what>{{what}}</what>"
+      },
+      "library": {
+        "file_uploaded": "<who>{{who}}</who> subió <what>{{what}}</what>",
+        "file_changed": "<who>{{who}}</who> cambió el archivo <what>{{what}}</what>",
+        "file_deleted": "<who>{{who}}</who> eliminó el archivo <what>{{what}}</what>",
+        "file_downloaded": "<who>{{who}}</who> descargó <what>{{what}}</what>",
+        "team_changed": "<who>{{who}}</who> cambió quién del equipo ve <what>{{what}}</what>",
+        "shared_with_client": "<who>{{who}}</who> compartió <what>{{what}}</what> con un cliente",
+        "client_share_stopped": "<who>{{who}}</who> dejó de compartir <what>{{what}}</what> con un cliente",
+        "folder_created": "<who>{{who}}</who> creó la carpeta <what>{{what}}</what>",
+        "folder_renamed": "<who>{{who}}</who> renombró la carpeta <what>{{what}}</what>",
+        "folder_deleted": "<who>{{who}}</who> eliminó la carpeta <what>{{what}}</what>"
+      },
+      "announcement": {
+        "sent": "<who>{{who}}</who> envió el anuncio <what>{{what}}</what>"
+      },
+      "agency": {
+        "time_zone_changed": "<who>{{who}}</who> cambió la zona horaria de la agencia",
+        "time_zone_detected": "<who>{{who}}</who> fijó la zona horaria de la agencia"
+      }
+    }
+  }
+}

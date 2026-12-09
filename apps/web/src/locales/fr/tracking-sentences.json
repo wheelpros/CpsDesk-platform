@@ -1,0 +1,132 @@
+{
+  "tracking": {
+    "sentence": {
+      "auth": {
+        "signed_in": "<who>{{who}}</who> s’est connecté",
+        "signed_out": "<who>{{who}}</who> s’est déconnecté",
+        "password_changed": "<who>{{who}}</who> a changé son mot de passe",
+        "password_reset_requested": "<who>{{who}}</who> a demandé la réinitialisation du mot de passe de <what>{{what}}</what>",
+        "password_reset": "<who>{{who}}</who> a défini un nouveau mot de passe",
+        "invitation_sent": "<who>{{who}}</who> a envoyé une invitation à <what>{{what}}</what>",
+        "invitation_accepted": "<who>{{who}}</who> a accepté son invitation",
+        "sign_up_requested": "<who>{{who}}</who> a demandé à s’inscrire en tant que <what>{{what}}</what>"
+      },
+      "profile": {
+        "updated": "<who>{{who}}</who> a mis à jour son profil",
+        "photo_changed": "<who>{{who}}</who> a changé sa photo",
+        "photo_removed": "<who>{{who}}</who> a supprimé sa photo"
+      },
+      "client": {
+        "invited": "<who>{{who}}</who> a invité le client <what>{{what}}</what>",
+        "sign_up_approved": "<who>{{who}}</who> a approuvé l’inscription de <what>{{what}}</what>",
+        "sign_up_rejected": "<who>{{who}}</who> a refusé l’inscription de <what>{{what}}</what>",
+        "details_updated": "<who>{{who}}</who> a modifié les informations de <what>{{what}}</what>",
+        "note_saved": "<who>{{who}}</who> a enregistré une note sur <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> a supprimé le client <what>{{what}}</what>",
+        "merged": "<who>{{who}}</who> a fusionné un autre client dans <what>{{what}}</what>",
+        "owner_changed": "<who>{{who}}</who> a changé le titulaire du compte de <what>{{what}}</what>",
+        "person_removed": "<who>{{who}}</who> a retiré quelqu’un de <what>{{what}}</what>",
+        "staff_added": "<who>{{who}}</who> a ajouté un membre de l’équipe à <what>{{what}}</what>",
+        "staff_removed": "<who>{{who}}</who> a retiré un membre de l’équipe de <what>{{what}}</what>",
+        "teammate_invited": "<who>{{who}}</who> a invité un collaborateur sur <what>{{what}}</what>",
+        "teammate_invite_resent": "<who>{{who}}</who> a renvoyé une invitation de collaborateur pour <what>{{what}}</what>",
+        "teammate_invite_revoked": "<who>{{who}}</who> a annulé une invitation de collaborateur pour <what>{{what}}</what>",
+        "teammate_removed": "<who>{{who}}</who> a retiré un collaborateur de <what>{{what}}</what>"
+      },
+      "project": {
+        "created": "<who>{{who}}</who> a créé le projet <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> a modifié le projet <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> a supprimé le projet <what>{{what}}</what>",
+        "members_added": "<who>{{who}}</who> a ajouté des personnes au projet <what>{{what}}</what>"
+      },
+      "file": {
+        "added": "<who>{{who}}</who> a ajouté un fichier à <what>{{what}}</what>",
+        "removed": "<who>{{who}}</who> a retiré un fichier de <what>{{what}}</what>"
+      },
+      "phase": {
+        "created": "<who>{{who}}</who> a ajouté la phase <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> a modifié la phase <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> a supprimé la phase <what>{{what}}</what>",
+        "teammates_added": "<who>{{who}}</who> a ajouté des collaborateurs à la phase <what>{{what}}</what>",
+        "team_status_set": "<who>{{who}}</who> a défini l’avancement de l’équipe sur <what>{{what}}</what>",
+        "own_status_changed": "<who>{{who}}</who> a mis à jour son avancement sur <what>{{what}}</what>",
+        "own_note_changed": "<who>{{who}}</who> a mis à jour sa note sur <what>{{what}}</what>",
+        "client_notified": "<who>{{who}}</who> a informé le client de <what>{{what}}</what>"
+      },
+      "content": {
+        "created": "<who>{{who}}</who> a créé la publication <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> a modifié la publication <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> a supprimé la publication <what>{{what}}</what>",
+        "team_changed": "<who>{{who}}</who> a changé l’équipe de <what>{{what}}</what>",
+        "own_status_changed": "<who>{{who}}</who> a mis à jour son avancement sur <what>{{what}}</what>",
+        "own_note_changed": "<who>{{who}}</who> a mis à jour sa note sur <what>{{what}}</what>",
+        "file_added": "<who>{{who}}</who> a ajouté un fichier à <what>{{what}}</what>",
+        "file_removed": "<who>{{who}}</who> a retiré un fichier de <what>{{what}}</what>",
+        "approval_asked": "<who>{{who}}</who> a demandé au client d’approuver <what>{{what}}</what>",
+        "approval_withdrawn": "<who>{{who}}</who> a retiré la demande d’approbation de <what>{{what}}</what>",
+        "approval_answered": "<who>{{who}}</who> a répondu à la demande d’approbation de <what>{{what}}</what>"
+      },
+      "form": {
+        "created": "<who>{{who}}</who> a créé le formulaire <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> a modifié le formulaire <what>{{what}}</what>",
+        "approved": "<who>{{who}}</who> a envoyé le formulaire <what>{{what}}</what> au client",
+        "returned": "<who>{{who}}</who> a renvoyé le formulaire <what>{{what}}</what> pour modifications",
+        "withdrawn": "<who>{{who}}</who> a retiré le formulaire <what>{{what}}</what>",
+        "answered": "<who>{{who}}</who> a répondu au formulaire <what>{{what}}</what>",
+        "response_exported": "<who>{{who}}</who> a exporté les réponses à <what>{{what}}</what>",
+        "file_downloaded": "<who>{{who}}</who> a téléchargé un fichier de <what>{{what}}</what>"
+      },
+      "inquiry": {
+        "created": "<who>{{who}}</who> a créé le formulaire de demande <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> a modifié le formulaire de demande <what>{{what}}</what>",
+        "opened": "<who>{{who}}</who> a ouvert le formulaire de demande <what>{{what}}</what>",
+        "closed": "<who>{{who}}</who> a fermé le formulaire de demande <what>{{what}}</what>",
+        "duplicated": "<who>{{who}}</who> a copié un formulaire de demande sous le nom <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> a supprimé le formulaire de demande <what>{{what}}</what>",
+        "leads_exported": "<who>{{who}}</who> a exporté les prospects de <what>{{what}}</what>"
+      },
+      "lead": {
+        "status_changed": "<who>{{who}}</who> a déplacé le prospect <what>{{what}}</what>",
+        "made_client": "<who>{{who}}</who> a fait du prospect <what>{{what}}</what> un client",
+        "deleted": "<who>{{who}}</who> a supprimé le prospect <what>{{what}}</what>"
+      },
+      "meeting": {
+        "scheduled": "<who>{{who}}</who> a planifié la réunion <what>{{what}}</what>",
+        "proposed": "<who>{{who}}</who> a proposé la réunion <what>{{what}}</what>",
+        "requested": "<who>{{who}}</who> a demandé la réunion <what>{{what}}</what>",
+        "booked": "<who>{{who}}</who> a réservé la réunion <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> a modifié la réunion <what>{{what}}</what>",
+        "confirmed": "<who>{{who}}</who> a confirmé la réunion <what>{{what}}</what>",
+        "declined": "<who>{{who}}</who> a refusé la réunion <what>{{what}}</what>",
+        "withdrawn": "<who>{{who}}</who> a retiré la réunion <what>{{what}}</what>",
+        "cancelled": "<who>{{who}}</who> a annulé la réunion <what>{{what}}</what>"
+      },
+      "availability": {
+        "saved": "<who>{{who}}</who> a enregistré ses disponibilités"
+      },
+      "booking_request": {
+        "sent": "<who>{{who}}</who> a envoyé un lien de réservation pour <what>{{what}}</what>",
+        "cancelled": "<who>{{who}}</who> a annulé le lien de réservation pour <what>{{what}}</what>"
+      },
+      "library": {
+        "file_uploaded": "<who>{{who}}</who> a importé <what>{{what}}</what>",
+        "file_changed": "<who>{{who}}</who> a modifié le fichier <what>{{what}}</what>",
+        "file_deleted": "<who>{{who}}</who> a supprimé le fichier <what>{{what}}</what>",
+        "file_downloaded": "<who>{{who}}</who> a téléchargé <what>{{what}}</what>",
+        "team_changed": "<who>{{who}}</who> a changé qui dans l’équipe voit <what>{{what}}</what>",
+        "shared_with_client": "<who>{{who}}</who> a partagé <what>{{what}}</what> avec un client",
+        "client_share_stopped": "<who>{{who}}</who> a cessé de partager <what>{{what}}</what> avec un client",
+        "folder_created": "<who>{{who}}</who> a créé le dossier <what>{{what}}</what>",
+        "folder_renamed": "<who>{{who}}</who> a renommé le dossier <what>{{what}}</what>",
+        "folder_deleted": "<who>{{who}}</who> a supprimé le dossier <what>{{what}}</what>"
+      },
+      "announcement": {
+        "sent": "<who>{{who}}</who> a envoyé l’annonce <what>{{what}}</what>"
+      },
+      "agency": {
+        "time_zone_changed": "<who>{{who}}</who> a changé le fuseau horaire de l’agence",
+        "time_zone_detected": "<who>{{who}}</who> a défini le fuseau horaire de l’agence"
+      }
+    }
+  }
+}
