@@ -1,7 +1,7 @@
 import type { ProjectStats } from "@cpsdesk/contracts";
 import { CalendarClock, CircleCheck, FolderKanban, Timer } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { StatTiles } from "./stat-tiles";
+import { StatTiles } from "@/shared/ui/stat-tiles";
 
 /** How many projects there are, and where they stand. */
 export function ProjectTiles({ stats }: { stats: ProjectStats | undefined }) {
