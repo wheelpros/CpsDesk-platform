@@ -1,0 +1,91 @@
+import { z } from "zod";
+import type { NotificationCategory } from "./categories";
+
+/** What a notification points at; the web turns it into a page address. */
+export const NOTIFICATION_TARGETS = [
+  "form",
+  "meeting",
+  "post",
+  "phase",
+  "project",
+  "files",
+  "lead",
+  "client",
+  "sign_up",
+  "announcement",
+] as const;
+export type NotificationTarget = (typeof NOTIFICATION_TARGETS)[number];
+
+const text = z.string().max(300);
+const titled = z.object({ title: text });
+const byActor = titled.extend({ actor: text });
+const meeting = z.object({
+  topic: text,
+  actor: text,
+  startsAt: z.iso.datetime({ offset: true }),
+  timeZone: z.string().max(64),
+});
+const project = z.object({ project: text });
+
+interface Kind {
+  category: NotificationCategory;
+  target: NotificationTarget;
+  params: z.ZodObject;
+}
+
+const kind = <P extends z.ZodObject>(
+  category: NotificationCategory,
+  target: NotificationTarget,
+  params: P,
+) => ({ category, target, params }) satisfies Kind;
+
+const meetingKind = () => kind("calendar", "meeting", meeting);
+
+/**
+ * Every kind of notification, with its category, what it points at and the
+ * values its sentence needs. The words themselves live in the web's locales.
+ */
+export const NOTIFICATION_KINDS = {
+  "forms.needs_review": kind("forms", "form", byActor),
+  "forms.released": kind("forms", "form", titled),
+  "forms.changed": kind("forms", "form", titled),
+  "forms.approved": kind("forms", "form", byActor),
+  "forms.returned": kind("forms", "form", byActor),
+  "forms.answered": kind("forms", "form", byActor),
+
+  "meetings.booked": meetingKind(),
+  "meetings.proposed": meetingKind(),
+  "meetings.moved": meetingKind(),
+  "meetings.confirmed": meetingKind(),
+  "meetings.declined": meetingKind(),
+  "meetings.cancelled": meetingKind(),
+  "meetings.requested": meetingKind(),
+  "meetings.request_changed": meetingKind(),
+  "meetings.withdrawn": meetingKind(),
+  "meetings.picked": meetingKind(),
+
+  "content.awaiting_approval": kind("content", "post", titled),
+  "content.approved": kind("content", "post", byActor),
+  "content.changes_requested": kind("content", "post", byActor),
+
+  "projects.phase_published": kind("projects", "phase", project.extend({ phase: text })),
+  "projects.added_to_team": kind("projects", "project", project),
+
+  "files.shared": kind("files", "files", z.object({ actor: text })),
+
+  "leads.new": kind("leads", "lead", z.object({ inquiry: text, name: text })),
+
+  "clients.manager_assigned": kind("clients", "client", z.object({ client: text })),
+  "clients.sign_up_waiting": kind("clients", "sign_up", z.object({ name: text, company: text })),
+
+  "announcements.sent": kind("announcements", "announcement", titled),
+} as const;
+
+export type NotificationType = keyof typeof NOTIFICATION_KINDS;
+export const NOTIFICATION_TYPES = Object.keys(NOTIFICATION_KINDS) as [
+  NotificationType,
+  ...NotificationType[],
+];
+export type NotificationParams<T extends NotificationType> = z.infer<
+  (typeof NOTIFICATION_KINDS)[T]["params"]
+>;
