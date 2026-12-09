@@ -10,6 +10,7 @@ import { buildTrend } from "../trend/build-trend";
 import { byStatusThenDue, countByStatus, isOverdue } from "../work-order";
 import type { TeamAssignmentRow, TeamPhaseRow, TeamSnapshot } from "./team-work.repository";
 import { teamStatus } from "./team-status";
+import { leadItems, otherPeople, postItems } from "./team-other-items";
 import { teamTimelines } from "./team-trend";
 
 const toPerson = (row: TeamAssignmentRow): TeamPerson => ({
@@ -36,11 +37,12 @@ function toItem(
   people: TeamPerson[],
   person: string | undefined,
   today: string,
-): TeamWorkItem {
+): TeamWorkItem & { type: "phase" } {
   const own = person ? people.find((p) => p.userId === person)?.status : undefined;
   const statuses = people.map((p) => p.status);
   const status = own ?? teamStatus(statuses, phase.isComplete);
   return {
+    type: "phase",
     phaseId: phase.phaseId,
     projectId: phase.projectId,
     projectTitle: phase.projectTitle,
@@ -49,12 +51,13 @@ function toItem(
     dueDate: phase.dueDate,
     status,
     overdue: isOverdue(status, phase.dueDate, today),
-    progress: { done: people.filter((p) => p.status === "done").length, total: people.length },
     people,
   };
 }
 
-function everyoneOn(assignments: readonly TeamAssignmentRow[]): TeamMember[] {
+function everyoneOn(
+  assignments: readonly Omit<TeamAssignmentRow, "phaseId" | "status">[],
+): TeamMember[] {
   const members = new Map<string, TeamMember>();
   for (const row of assignments) {
     members.set(row.userId, { userId: row.userId, name: row.name, role: row.role });
@@ -75,8 +78,8 @@ const unassignedOf = (phases: readonly TeamPhaseRow[], byPhase: Map<string, Team
     .sort((a, b) => a.projectTitle.localeCompare(b.projectTitle) || a.title.localeCompare(b.title));
 
 /**
- * Team tasks: every phase in scope with its people. The person filter keeps
- * the phases that person is on; what needs attention and the people to pick
+ * Team tasks: every phase in scope with its people, and the posts and new
+ * leads within reach. The person filter keeps the tasks that person is on; what needs attention and the people to pick
  * from stay the whole team's.
  */
 export function presentTeamWork(
@@ -86,11 +89,15 @@ export function presentTeamWork(
   today: string,
 ): TeamWork {
   const byPhase = peopleByPhase(snapshot.assignments);
-  const items = snapshot.phases
+  const phaseItems = snapshot.phases
     .map((phase) => ({ phase, people: byPhase.get(phase.phaseId) ?? [] }))
     .filter(({ people }) => !person || people.some((p) => p.userId === person))
-    .map(({ phase, people }) => toItem(phase, people, person, today))
-    .sort(byStatusThenDue);
+    .map(({ phase, people }) => toItem(phase, people, person, today));
+  const items = [
+    ...phaseItems,
+    ...postItems(snapshot.posts, snapshot.postParts, person, today),
+    ...leadItems(snapshot.leads, person),
+  ].sort(byStatusThenDue);
   return {
     items,
     counts: {
@@ -99,15 +106,18 @@ export function presentTeamWork(
     },
     projects: snapshot.projects,
     unassigned: unassignedOf(snapshot.phases, byPhase),
-    people: everyoneOn(snapshot.assignments),
-    ...trendOf(snapshot, items, person, now, today),
+    people: everyoneOn([
+      ...snapshot.assignments,
+      ...otherPeople(snapshot.postParts, snapshot.leads),
+    ]),
+    ...trendOf(snapshot, phaseItems, person, now, today),
   };
 }
 
 /** The listed phases' last eight weeks, each judged as the list judges it today. */
 function trendOf(
   snapshot: TeamSnapshot,
-  items: readonly TeamWorkItem[],
+  items: readonly (TeamWorkItem & { type: "phase" })[],
   person: string | undefined,
   now: Date,
   today: string,

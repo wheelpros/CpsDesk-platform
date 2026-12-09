@@ -19,6 +19,13 @@ import { DB } from "../../../core/database/database.module";
 import { phaseScope, projectScope } from "../../projects/project-scope";
 import type { StaffViewer } from "../../projects/project-viewer";
 import { assignmentHistory, type AssignmentEventRow } from "../trend/assignment-history.repository";
+import {
+  teamNewLeads,
+  teamPosts,
+  type TeamLeadRow,
+  type TeamPostPartRow,
+  type TeamPostRow,
+} from "./team-other-tasks";
 
 export interface TeamPhaseRow {
   phaseId: string;
@@ -40,22 +47,31 @@ export interface TeamAssignmentRow {
   status: AssignmentStatus;
 }
 
+/** Which kinds of work beyond phases the viewer may see; leads may be only their own. */
+export interface TeamReach {
+  content: boolean;
+  leads: "all" | "own" | "none";
+}
+
 export interface TeamSnapshot {
   phases: TeamPhaseRow[];
   assignments: TeamAssignmentRow[];
+  posts: TeamPostRow[];
+  postParts: TeamPostPartRow[];
+  leads: TeamLeadRow[];
   projects: number;
   history: AssignmentEventRow[];
 }
 
 /**
  * Every phase the viewer may see, its active people and their own statuses,
- * read in one transaction so the three agree.
+ * with the posts and new leads within reach, read in one transaction so they agree.
  */
 @Injectable()
 export class TeamWorkRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
-  async snapshot(agencyId: string, viewer: StaffViewer): Promise<TeamSnapshot> {
+  async snapshot(agencyId: string, viewer: StaffViewer, reach: TeamReach): Promise<TeamSnapshot> {
     const visible = and(projectScope(viewer), phaseScope(viewer));
     return withTenant(this.db, agencyId, async (tx) => {
       const phases = await tx
@@ -97,7 +113,22 @@ export class TeamWorkRepository {
         .from(projects)
         .where(projectScope(viewer));
       const history = await assignmentHistory(tx, visible);
-      return { phases, assignments, projects: projectCount!.n, history };
+      const { posts, parts } = reach.content
+        ? await teamPosts(tx, viewer)
+        : { posts: [], parts: [] };
+      const leads =
+        reach.leads === "none"
+          ? []
+          : await teamNewLeads(tx, reach.leads === "own" ? viewer.id : null);
+      return {
+        phases,
+        assignments,
+        posts,
+        postParts: parts,
+        leads,
+        projects: projectCount!.n,
+        history,
+      };
     });
   }
 }

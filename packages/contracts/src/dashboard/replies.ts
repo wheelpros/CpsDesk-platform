@@ -98,22 +98,47 @@ export const teamPersonSchema = z.object({
 });
 export type TeamPerson = z.infer<typeof teamPersonSchema>;
 
-/** A phase across the agency: where it stands and who is on it. */
-export const teamWorkItemSchema = z.object({
-  phaseId: z.uuid(),
-  projectId: z.uuid(),
-  projectTitle: z.string(),
-  clientName: z.string(),
+const teamTaskFields = {
   title: z.string(),
   dueDate: z.iso.date().nullable(),
   status: assignmentStatusSchema,
   overdue: z.boolean(),
-  progress: z.object({
-    done: z.number().int().nonnegative(),
-    total: z.number().int().nonnegative(),
-  }),
   people: z.array(teamPersonSchema),
+};
+
+/** A phase across the agency: where it stands and who is on it. */
+const teamPhaseTaskSchema = z.object({
+  type: z.literal("phase"),
+  phaseId: z.uuid(),
+  projectId: z.uuid(),
+  projectTitle: z.string(),
+  clientName: z.string(),
+  ...teamTaskFields,
 });
+
+/** A post with people on it, standing where their parts stand together. */
+const teamContentTaskSchema = z.object({
+  type: z.literal("content"),
+  postId: z.uuid(),
+  /** Null for a public post. */
+  clientName: z.string().nullable(),
+  ...teamTaskFields,
+});
+
+/** A new lead waiting for a first call; its one person is the inquiry's owner. */
+const teamLeadTaskSchema = z.object({
+  type: z.literal("inquiry"),
+  leadId: z.uuid(),
+  inquiryId: z.uuid(),
+  inquiryTitle: z.string(),
+  ...teamTaskFields,
+});
+
+export const teamWorkItemSchema = z.discriminatedUnion("type", [
+  teamPhaseTaskSchema,
+  teamContentTaskSchema,
+  teamLeadTaskSchema,
+]);
 export type TeamWorkItem = z.infer<typeof teamWorkItemSchema>;
 
 /** A phase nobody is on: it can never complete. */
@@ -126,7 +151,7 @@ export const unassignedPhaseSchema = z.object({
 });
 export type UnassignedPhase = z.infer<typeof unassignedPhaseSchema>;
 
-/** Someone on at least one phase, for the person filter. */
+/** Someone on at least one task, for the person filter. */
 export const teamMemberSchema = z.object({
   userId: z.uuid(),
   name: z.string(),

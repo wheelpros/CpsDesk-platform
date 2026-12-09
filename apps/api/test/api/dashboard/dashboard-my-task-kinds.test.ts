@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { MyWork } from "@cpsdesk/contracts";
+import type { MyWork, TeamWork } from "@cpsdesk/contracts";
 import { contentTestbed, createPost } from "../content/content-testbed";
 import { inquiryFixtures } from "../support/inquiry-fixtures";
 
@@ -42,6 +42,22 @@ describe("my tasks beyond phases", () => {
       status: "contacted",
     });
     expect(ofType(await myWork(bed.as.manager), "inquiry")).not.toContain("Lena Fresh");
+  });
+
+  it("shows posts and new leads on the team's tasks, with who is on them", async () => {
+    const use = inquiryFixtures(bed.testApp);
+    const inquiry = await use.create(bed.as.director, { ownerUserId: bed.ids.manager });
+    await use.submit(inquiry, { name: "Team Lead Lina" });
+    const team: TeamWork = (
+      await bed.f.call(bed.as.director, "GET", "/api/dashboard/team-work")
+    ).json();
+    const named = (title: string) => team.items.find((item) => item.title === title);
+    expect(named("Teammate post")).toMatchObject({ type: "content" });
+    expect(named("Team Lead Lina")).toMatchObject({
+      type: "inquiry",
+      status: "todo",
+      people: [{ userId: bed.ids.manager }],
+    });
   });
 
   it("leaves out the kinds a person may not open", async () => {
