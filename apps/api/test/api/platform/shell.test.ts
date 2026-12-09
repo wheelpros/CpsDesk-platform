@@ -22,9 +22,9 @@ const counts = (cookie?: string, subdomain = "acme") =>
 
 describe("GET /shell/counts", () => {
   it.each([
-    ["director", { messages: 0, inquiries: 0 }],
-    ["admin", { messages: 0 }],
-    ["client", { messages: 0 }],
+    ["director", { messages: 0, notifications: 0, inquiries: 0 }],
+    ["admin", { messages: 0, notifications: 0 }],
+    ["client", { messages: 0, notifications: 0 }],
   ] as const)("answers the %s with the shared contract", async (role, expected) => {
     const cookie = await signIn(testApp.app, "acme", DEMO_PASSWORD, demoEmail(role, "acme"));
     const res = await counts(cookie);
@@ -32,7 +32,7 @@ describe("GET /shell/counts", () => {
     expect(shellCountsSchema.parse(res.json())).toEqual(expected);
   });
 
-  it("leaves Messages out for a client's teammate", async () => {
+  it("leaves Messages and Notifications out for a client's teammate", async () => {
     const cookie = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
     expect((await counts(cookie)).json()).toEqual({});
   });
