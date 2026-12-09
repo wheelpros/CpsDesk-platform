@@ -35,6 +35,9 @@ const leads = async (cookie: string, query = ""): Promise<LeadPage> =>
 
 const lead = (id: string) => `/api/inquiries/leads/${id}`;
 
+const wonThisMonth = async (): Promise<number> =>
+  (await use.call(director, "GET", "/api/inquiries")).json().stats.wonThisMonth;
+
 /** An inquiry the account manager owns, with one lead in it. */
 async function managersLead() {
   const inquiry = await use.create(director, { ownerUserId: managerId });
@@ -62,6 +65,15 @@ describe("reading leads", () => {
     const found = await leads(director, `?q=ben@example`);
     expect(found.items.map((item) => item.name)).toContain("Ben Hall");
     expect(found.items.map((item) => item.name)).not.toContain("Ada Stone");
+  });
+
+  it("narrows to the leads of one owner's inquiries", async () => {
+    const { lead: managers } = await managersLead();
+    const others = await use.create(director);
+    await use.submit(others);
+    const owned = (await leads(director, `?owner=${managerId}`)).items.map((item) => item.id);
+    expect(owned).toContain(managers.id);
+    expect(owned).not.toContain((await use.latestLead(director, others)).id);
   });
 
   it("opens one with its answers, notes, owner and what the viewer may do", async () => {
@@ -151,6 +163,7 @@ describe("making a client from a lead", () => {
 
   it("invites the client, ties the lead to it and locks its status", async () => {
     const { lead: seen } = await managersLead();
+    const wonBefore = await wonThisMonth();
     const made = await use.call(
       director,
       "POST",
@@ -159,6 +172,7 @@ describe("making a client from a lead", () => {
     );
     expect(made.statusCode).toBe(201);
     expect(made.json()).toMatchObject({ status: "client", client: { name: "Northwind" } });
+    expect(await wonThisMonth()).toBe(wonBefore + 1);
     await testApp.mailSettled();
     expect(testApp.mail.lastTo("sam@northwind.test")).toBeDefined();
 

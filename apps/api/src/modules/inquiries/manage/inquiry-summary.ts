@@ -44,6 +44,8 @@ export async function statsOf(tx: TenantTx): Promise<InquiryStats> {
       leadsThisMonth: sql<number>`count(*) filter (where ${inquiryLeads.submittedAt} >= ${thisMonth})::int`,
       leadsLastMonth: sql<number>`count(*) filter (where ${inquiryLeads.submittedAt} >= ${lastMonth}
         and ${inquiryLeads.submittedAt} < ${thisMonth})::int`,
+      wonThisMonth: sql<number>`count(*) filter (where ${inquiryLeads.status} = 'client'
+        and ${inquiryLeads.statusSince} >= ${thisMonth})::int`,
     })
     .from(inquiryLeads);
   return { takingAnswers: open!.n, ...leads! };

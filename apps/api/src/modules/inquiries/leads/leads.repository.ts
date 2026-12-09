@@ -34,6 +34,7 @@ export class LeadsRepository {
     const scope = and(
       query.inquiry ? eq(inquiryLeads.inquiryId, query.inquiry) : undefined,
       query.client ? eq(inquiryLeads.clientAccountId, query.client) : undefined,
+      query.owner ? eq(inquiries.ownerUserId, query.owner) : undefined,
       ownerUserId ? eq(inquiries.ownerUserId, ownerUserId) : undefined,
       query.q ? matching(query.q) : undefined,
     );

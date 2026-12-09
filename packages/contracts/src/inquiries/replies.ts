@@ -43,6 +43,8 @@ export const inquiryStatsSchema = z.object({
   newLeads: countSchema,
   leadsThisMonth: countSchema,
   leadsLastMonth: countSchema,
+  /** Leads made clients since the month began. */
+  wonThisMonth: countSchema,
 });
 export type InquiryStats = z.infer<typeof inquiryStatsSchema>;
 

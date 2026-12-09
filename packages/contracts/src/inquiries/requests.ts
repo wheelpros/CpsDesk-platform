@@ -43,6 +43,8 @@ export const leadsQuerySchema = z.object({
   status: z.enum(LEAD_STATUSES).optional().catch(undefined),
   inquiry: z.uuid().optional().catch(undefined),
   client: z.uuid().optional().catch(undefined),
+  /** Leads of the inquiries this person owns. */
+  owner: z.uuid().optional().catch(undefined),
   workable: z
     .enum(["true", "false"])
     .optional()
