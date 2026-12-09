@@ -1,19 +1,22 @@
-import type { FormAnswer, Locale } from "@cpsdesk/contracts";
+import { textDirectionOf, type FormAnswer, type Locale } from "@cpsdesk/contracts";
+import { listSeparatorOf } from "../../../core/i18n/list-separator";
 import type { ReadableResponse } from "./form-responses.repository";
 
 const LABELS: Record<Locale, { question: string; answer: string; section: string; sheet: string }> =
   {
     en: { question: "Question", answer: "Answer", section: "Section", sheet: "Answers" },
     ar: { question: "السؤال", answer: "الإجابة", section: "القسم", sheet: "الإجابات" },
+    fr: { question: "Question", answer: "Réponse", section: "Section", sheet: "Réponses" },
+    de: { question: "Frage", answer: "Antwort", section: "Abschnitt", sheet: "Antworten" },
+    es: { question: "Pregunta", answer: "Respuesta", section: "Sección", sheet: "Respuestas" },
+    it: { question: "Domanda", answer: "Risposta", section: "Sezione", sheet: "Risposte" },
   };
-
-const LIST_SEPARATOR: Record<Locale, string> = { en: ", ", ar: "، " };
 
 /** One answer as a person would write it in a cell. */
 function answerText(answer: FormAnswer | undefined, locale: Locale): string {
   if (!answer) return "";
   if (answer.file) return answer.file.name;
-  return answer.text ?? (answer.choices ?? []).join(LIST_SEPARATOR[locale]);
+  return answer.text ?? (answer.choices ?? []).join(listSeparatorOf(locale));
 }
 
 /**
@@ -49,6 +52,6 @@ export async function responseSheet(
   return writeXlsxFile([header, ...rows], {
     columns,
     sheet: label.sheet,
-    rightToLeft: locale === "ar",
+    rightToLeft: textDirectionOf(locale) === "rtl",
   }).toBuffer();
 }

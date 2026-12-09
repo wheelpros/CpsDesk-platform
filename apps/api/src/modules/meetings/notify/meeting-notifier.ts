@@ -1,4 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
+import type { Locale } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
 import type { UserRow } from "../../../core/auth/sessions.repository";
@@ -25,7 +26,7 @@ interface Recipient {
   userId: string | null;
   email: string;
   name: string;
-  locale: "ar" | "en" | null;
+  locale: Locale | null;
   /** Where the button goes; null for a guest, who has no account. */
   path: string | null;
 }

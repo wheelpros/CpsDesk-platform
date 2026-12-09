@@ -86,10 +86,21 @@ describe("asking for a client account", () => {
     expect(res.statusCode).toBe(401);
   });
 
+  it.each(["fr", "de", "es", "it"])(
+    "keeps a request made in %s in that language",
+    async (locale) => {
+      const email = `${locale}@desert-rose.test`;
+      expect((await request("acme", { email, locale })).statusCode).toBe(202);
+      const saved = (await requestsOf("acme")).find((r) => r.email === email);
+      expect(saved?.locale).toBe(locale);
+    },
+  );
+
   it.each([
     ["no company", { company: "  " }],
     ["a short password", { password: "short" }],
     ["a bad email", { email: "huda" }],
+    ["a language the portal does not offer", { email: "ja@desert-rose.test", locale: "ja" }],
   ])("refuses %s", async (_, overrides) => {
     expect((await request("acme", overrides)).statusCode).toBe(400);
   });

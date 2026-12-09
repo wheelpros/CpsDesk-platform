@@ -1,5 +1,5 @@
 import { DEFAULT_BRAND, deriveBrandTheme } from "@cpsdesk/theme";
-import type { Locale } from "@cpsdesk/contracts";
+import { textDirectionOf, type Locale } from "@cpsdesk/contracts";
 
 export interface EmailBrand {
   name: string;
@@ -29,7 +29,7 @@ const escapeHtml = (value: string) =>
  * buttons. Inline styles and tables, because that is what mail clients read.
  */
 export function renderEmail(content: EmailContent): { html: string; text: string } {
-  const dir = content.locale === "ar" ? "rtl" : "ltr";
+  const dir = textDirectionOf(content.locale);
   const align = dir === "rtl" ? "right" : "left";
   const { brand, brandInk } = deriveBrandTheme(content.brand.color ?? DEFAULT_BRAND).light;
   const name = escapeHtml(content.brand.name);
