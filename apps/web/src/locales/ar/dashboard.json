@@ -50,7 +50,6 @@
     "morePeople_few": "+{{count}}",
     "morePeople_many": "+{{count}}",
     "morePeople_other": "+{{count}}",
-    "progress": "{{done}}/{{total}} مكتملة",
     "person": {
       "label": "تصفية مهام الفريق حسب الشخص",
       "everyone": "الجميع",

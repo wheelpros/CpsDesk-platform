@@ -45,7 +45,7 @@ export function TeamTasksPanel({ items, people, person, onPerson }: TeamTasksPan
       {shown.length === 0 ? (
         <EmptyTasks text={t("dashboard.empty.filtered")} />
       ) : (
-        <Groups groups={groups} counts={counts} showProgress={!person} />
+        <Groups groups={groups} counts={counts} />
       )}
       <ListPager
         page={page}
@@ -61,10 +61,9 @@ export function TeamTasksPanel({ items, people, person, onPerson }: TeamTasksPan
 interface GroupsProps {
   groups: StatusGroup<TeamWorkItem>[];
   counts: FilterCounts;
-  showProgress: boolean;
 }
 
-function TableGroups({ groups, counts, showProgress }: GroupsProps) {
+function TableGroups({ groups, counts }: GroupsProps) {
   const { t } = useTranslation();
   return (
     <Table>
@@ -96,7 +95,7 @@ function TableGroups({ groups, counts, showProgress }: GroupsProps) {
                   <DueCell dueDate={item.dueDate} overdue={item.overdue} />
                 </TableCell>
                 <TableCell>
-                  <TeamStatusCell item={item} showProgress={showProgress} />
+                  <TeamStatusCell item={item} />
                 </TableCell>
               </TableRow>
             ))}
@@ -107,7 +106,7 @@ function TableGroups({ groups, counts, showProgress }: GroupsProps) {
   );
 }
 
-function PhoneGroups({ groups, counts, showProgress }: GroupsProps) {
+function PhoneGroups({ groups, counts }: GroupsProps) {
   return (
     <div className="grid gap-4 px-4 py-4">
       {groups.map((group) => (
@@ -122,7 +121,7 @@ function PhoneGroups({ groups, counts, showProgress }: GroupsProps) {
                 <PeopleStack people={item.people} />
                 <span className="flex flex-wrap items-center justify-between gap-2">
                   <DueCell dueDate={item.dueDate} overdue={item.overdue} />
-                  <TeamStatusCell item={item} showProgress={showProgress} />
+                  <TeamStatusCell item={item} />
                 </span>
               </li>
             ))}

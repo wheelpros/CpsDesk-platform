@@ -46,7 +46,6 @@
     "personStatus": "{{name}} · {{status}}",
     "morePeople_one": "+{{count}}",
     "morePeople_other": "+{{count}}",
-    "progress": "{{done}}/{{total}} done",
     "person": {
       "label": "Filter the team's tasks by person",
       "everyone": "Everyone",
