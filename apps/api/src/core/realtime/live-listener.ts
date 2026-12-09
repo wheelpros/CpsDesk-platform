@@ -11,9 +11,12 @@ import { SessionsRepository } from "../auth/sessions.repository";
 export class LiveListenerPolicy {
   constructor(private readonly sessions: SessionsRepository) {}
 
+  async allows(agencyId: string, user: UserRow): Promise<boolean> {
+    return user.kind === "staff" || this.sessions.ownsCompany(agencyId, user);
+  }
+
   async assert(agencyId: string, user: UserRow): Promise<void> {
-    if (user.kind === "staff") return;
-    if (await this.sessions.ownsCompany(agencyId, user)) return;
+    if (await this.allows(agencyId, user)) return;
     throw new ForbiddenException("Only your company's owner gets live updates");
   }
 }
