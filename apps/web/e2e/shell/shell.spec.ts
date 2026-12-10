@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "../support/fixtures";
 import { agencyUrl, browseLikeAgencyVisitors, sessionFile } from "../support/environment";
+import { pickLanguage } from "../support/language-menu";
 
 async function openMenuOnPhone(page: Page) {
   const menu = page.getByRole("button", { name: /open menu/i });
@@ -20,7 +21,7 @@ test.describe("Beta Studio (Arabic)", () => {
     await page.goto(agencyUrl("beta"));
     await expect(page.getByRole("heading", { name: "لوحة التحكم" })).toBeVisible();
     await page.getByRole("button", { name: "مدير بيتا" }).click();
-    await page.getByRole("menuitemradio", { name: "EN" }).click();
+    await pickLanguage(page, /^اللغة/, "English");
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
     await page.reload();
     await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();

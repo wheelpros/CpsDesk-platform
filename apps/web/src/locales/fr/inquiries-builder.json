@@ -1,0 +1,143 @@
+{
+  "inquiries": {
+    "builder": {
+      "newTitle": "Nouvelle demande",
+      "newSubtitle": "Un formulaire public qui transforme les réponses en prospects.",
+      "editTitle": "Modifier la demande",
+      "editSubtitle": "Les changements apparaissent immédiatement sur le formulaire.",
+      "backToInquiry": "Retour à la demande",
+      "back": "Retour",
+      "next": "Suivant",
+      "create": "Créer la demande",
+      "save": "Enregistrer les modifications",
+      "created": "{{name}} est prête à être partagée.",
+      "saved": "{{name}} a été enregistrée.",
+      "stale": "Quelqu'un d'autre a modifié cette demande pendant que vous l'éditiez. Rechargez pour voir ses changements, puis refaites les vôtres.",
+      "fixSteps": "Vérifiez {{steps}} avant d'enregistrer.",
+      "leave": {
+        "title": "Quitter sans enregistrer ?",
+        "body": "Vos modifications de cette demande seront perdues."
+      },
+      "steps": {
+        "label": "Étapes de la demande",
+        "needsFix": "à corriger",
+        "details": {
+          "title": "Informations",
+          "audience": "Les visiteurs voient",
+          "hint": "Le titre et l'introduction ouvrent le formulaire ; le lien est l'endroit où on le trouve."
+        },
+        "questions": {
+          "title": "Questions",
+          "audience": "Les visiteurs répondent",
+          "hint": "Comment les joindre, quoi leur demander, et ce qu'ils lisent après l'envoi."
+        },
+        "settings": {
+          "title": "Paramètres",
+          "audience": "Équipe uniquement",
+          "hint": "Qui relance les prospects, et quand le formulaire cesse d'accepter des réponses."
+        },
+        "preview": {
+          "title": "Aperçu",
+          "audience": "Dernier coup d'œil",
+          "hint": "Le formulaire tel que les visiteurs le verront. Essayez-le : rien n'est envoyé."
+        }
+      },
+      "title": "Titre",
+      "intro": "Introduction",
+      "introHint": "Quelques lignes sous le titre pour dire à quoi sert ce formulaire.",
+      "slug": "Lien",
+      "slugHint": "Lettres minuscules, chiffres et tirets.",
+      "linkPreview": "Les gens répondent à l'adresse",
+      "slugMoved": "L'ancien lien cessera de fonctionner. Toute personne qui l'a aura besoin du nouveau.",
+      "contact": {
+        "title": "Coordonnées",
+        "nameAlways": "Le nom est toujours demandé. Demandez un e-mail, un numéro de téléphone ou les deux.",
+        "emailRule": "E-mail",
+        "phoneRule": "Téléphone",
+        "rules": {
+          "required": "Obligatoire",
+          "optional": "Facultatif",
+          "off": "Ne pas demander"
+        }
+      },
+      "questions": {
+        "title_one": "{{count}} question",
+        "title_many": "{{count}} questions",
+        "title_other": "{{count}} questions",
+        "answersKept_one": "Le prospect déjà reçu garde ses réponses, même aux questions que vous retirez.",
+        "answersKept_many": "Les {{count}} prospects déjà reçus gardent leurs réponses, même aux questions que vous retirez.",
+        "answersKept_other": "Les {{count}} prospects déjà reçus gardent leurs réponses, même aux questions que vous retirez.",
+        "heading": "Question {{number}} · {{kind}}",
+        "prompt": "Question {{number}}",
+        "type": "Type",
+        "types": {
+          "text": "Réponse courte",
+          "paragraph": "Paragraphe",
+          "checklist": "Liste de choix"
+        },
+        "add": {
+          "text": "Ajouter une réponse courte",
+          "paragraph": "Ajouter un paragraphe",
+          "checklist": "Ajouter une liste de choix"
+        },
+        "required": "Obligatoire",
+        "single": "Un seul choix",
+        "singleHint": "Des boutons radio au lieu de cases à cocher.",
+        "moveUp": "Monter la question {{number}}",
+        "moveDown": "Descendre la question {{number}}",
+        "remove": "Retirer la question {{number}}",
+        "full_one": "Une demande contient jusqu'à {{count}} question.",
+        "full_many": "Une demande contient jusqu'à {{count}} questions.",
+        "full_other": "Une demande contient jusqu'à {{count}} questions.",
+        "untitled": "Question sans titre"
+      },
+      "options": {
+        "title": "Choix",
+        "option": "Choix {{number}}",
+        "remove": "Retirer le choix {{number}}",
+        "add": "Ajouter un choix"
+      },
+      "thankYou": "Message de remerciement",
+      "thankYouHint": "Affiché après l'envoi du formulaire. Laissez vide pour le message habituel.",
+      "owner": "Responsable",
+      "ownerHint": "Reçoit un e-mail pour chaque nouveau prospect et le relance.",
+      "pickOwner": "Choisir un responsable",
+      "searchPeople": "Rechercher des personnes",
+      "noPeople": "Personne ne correspond",
+      "reference": "Référence",
+      "referenceHint": "Votre propre code, par exemple une campagne. Les visiteurs ne le voient pas.",
+      "takingAnswers": "Accepte des réponses",
+      "takingAnswersHint": "Désactivez pour fermer le formulaire sans le supprimer.",
+      "closesOn": "Date de clôture",
+      "closesOnHint": "Le dernier jour où les réponses sont acceptées. Laissez vide pour le garder ouvert.",
+      "noClosingDay": "Pas de date de clôture",
+      "clearClosingDay": "Pas de date de clôture",
+      "preview": {
+        "link": "Lien",
+        "yes": "Oui",
+        "no": "Non",
+        "form": "Le formulaire",
+        "untitled": "Demande sans titre",
+        "tryIt": "Vérifier mes réponses",
+        "nothingSent": "Ceci est un aperçu : rien n'est envoyé.",
+        "allGood": "Ces réponses seraient acceptées."
+      },
+      "errors": {
+        "title": "Donnez un titre à la demande.",
+        "tooLong": "C'est trop long.",
+        "slug": "Utilisez des lettres minuscules, des chiffres et des tirets simples, comme free-audit.",
+        "slugTaken": "Une autre demande utilise déjà ce lien. Choisissez-en un autre.",
+        "prompt": "Rédigez la question.",
+        "optionEmpty": "Remplissez chaque choix, ou retirez ceux qui sont vides.",
+        "optionNeeded": "Ajoutez au moins un choix.",
+        "optionTwice": "Chaque choix doit être différent.",
+        "optionLimit": "Une liste de choix contient jusqu'à 20 choix.",
+        "questionNeeded": "Ajoutez au moins une question.",
+        "questionLimit": "Une demande contient jusqu'à 30 questions.",
+        "owner": "Choisissez qui relance les prospects.",
+        "closesInThePast": "Choisissez aujourd'hui ou une date ultérieure.",
+        "contact": "Demandez un e-mail ou un numéro de téléphone, pour pouvoir joindre le prospect."
+      }
+    }
+  }
+}

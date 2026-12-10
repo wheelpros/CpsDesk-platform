@@ -1,0 +1,85 @@
+{
+  "forms": {
+    "answer": {
+      "from": "De {{agency}}",
+      "start": "Empezar",
+      "continue": "Continuar",
+      "contents": "Qué se pregunta",
+      "startedBy_one": "{{names}} también ha empezado a responder. Tu empresa envía una sola respuesta.",
+      "startedBy_many": "{{names}} también han empezado a responder. Tu empresa envía una sola respuesta.",
+      "startedBy_other": "{{names}} también han empezado a responder. Tu empresa envía una sola respuesta.",
+      "saveAndClose": "Guardar y cerrar",
+      "backToForms": "Volver a Formularios",
+      "seeAnswers": "Ver mis respuestas",
+      "soFar": "Tus respuestas hasta ahora",
+      "sections": "Secciones",
+      "allSections": "Todas las secciones",
+      "skip": "Omitir",
+      "next": "Siguiente",
+      "nextSection": "Siguiente sección",
+      "review": "Revisar respuestas",
+      "back": "Atrás",
+      "change": "Cambiar esta respuesta",
+      "needed": "Responde esta pregunta para continuar.",
+      "notYet": "Aún sin responder",
+      "typeHere": "Escribe tu respuesta",
+      "writeHere": "Escribe todo lo que quieras",
+      "clearChoice": "Borrar selección",
+      "chooseOne": "Elige una",
+      "chooseSeveral": "Elige todas las que correspondan",
+      "chooseFile": "Elegir un archivo",
+      "dropHint": "o suéltalo aquí, hasta {{size}}",
+      "fileReady": "listo para enviar",
+      "removeFile": "Quitar archivo",
+      "fileTooBig": "Este archivo es demasiado grande. Elige uno más pequeño.",
+      "fileBad": "Este archivo no se puede usar. Elige otro.",
+      "about_one": "Unos {{count}} minuto",
+      "about_many": "Unos {{count}} minutos",
+      "about_other": "Unos {{count}} minutos",
+      "gone": "Este formulario ya no te está esperando.",
+      "changed": "Tu equipo ha cambiado este formulario. Revisa tus respuestas y vuelve a enviarlo.",
+      "alreadySent": "Un compañero ya ha enviado este formulario.",
+      "fileType": "Este tipo de archivo no se puede enviar. Elige otro."
+    },
+    "keys": {
+      "text": "Pulsa Intro para continuar",
+      "paragraph": "Pulsa Ctrl + Intro para continuar",
+      "file": "Un archivo",
+      "one": "Elige una o pulsa su letra",
+      "several": "Elige todas las que correspondan o pulsa sus letras"
+    },
+    "progress": {
+      "label": "Progreso",
+      "answered": "{{done}} de {{total}} respondidas",
+      "of": "{{done}} de {{total}}",
+      "done": "Hecho",
+      "question": "Pregunta {{number}} de {{total}}",
+      "section": "Sección {{number}} de {{total}}: {{name}}",
+      "requiredLeft_one": "Falta {{count}} obligatoria",
+      "requiredLeft_many": "Faltan {{count}} obligatorias",
+      "requiredLeft_other": "Faltan {{count}} obligatorias",
+      "optionalLeft": "Solo quedan preguntas opcionales",
+      "allAnswered": "Todo está respondido"
+    },
+    "save": {
+      "saving": "Guardando…",
+      "saved": "Guardado",
+      "failed": "Aún no se ha guardado"
+    },
+    "review": {
+      "title": "Revisa tus respuestas",
+      "warning": "No podrás cambiarlas después de enviarlas.",
+      "needed_one": "Aún pendiente ({{count}})",
+      "needed_many": "Aún pendientes ({{count}})",
+      "needed_other": "Aún pendientes ({{count}})",
+      "send": "Enviar respuestas",
+      "sending": "Enviando…"
+    },
+    "sent": {
+      "title": "Gracias, tus respuestas se han enviado",
+      "body": "{{agency}} las leerá y se pondrá en contacto contigo.",
+      "by": "Enviado por {{name}}, {{date}}",
+      "next": "Responder al siguiente formulario"
+    }
+  }
+}

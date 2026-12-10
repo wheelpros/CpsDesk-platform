@@ -1,0 +1,83 @@
+{
+  "content": {
+    "approval": {
+      "pending": "Esperando al cliente",
+      "approved": "Aprobado",
+      "changes_requested": "Cambios solicitados",
+      "edited": "Editado tras la aprobación",
+      "title": "Aprobación del cliente",
+      "ask": "Pedir la aprobación del cliente",
+      "note": "Nota para el cliente",
+      "notePlaceholder": "Algo que el cliente deba revisar (opcional)",
+      "asked": "Se ha pedido a {{name}} que apruebe la publicación.",
+      "alreadyAsked": "Esta publicación ya está esperando al cliente.",
+      "waiting": "Esperando la respuesta de {{name}}.",
+      "withdraw": "Retirar",
+      "withdrawn": "Se ha retirado la solicitud de aprobación.",
+      "notAsked": "No se ha pedido al cliente que apruebe esta publicación.",
+      "history": "Historial de aprobación",
+      "askedBy": "Solicitado por {{name}} el {{date}}",
+      "open": "Esperando respuesta",
+      "outcome": {
+        "approved": "Aprobado por {{name}}",
+        "changes_requested": "Cambios solicitados por {{name}}",
+        "withdrawn": "Retirado por {{name}}"
+      }
+    },
+    "answer": {
+      "title": "Necesitamos tu revisión",
+      "hint": "Aprueba la publicación tal como está o di al equipo qué cambiar.",
+      "comment": "Tu comentario",
+      "commentPlaceholder": "¿Qué hay que cambiar? (necesario para solicitar cambios)",
+      "commentRequired": "Indica qué cambiar antes de enviar.",
+      "approve": "Aprobar",
+      "requestChanges": "Solicitar cambios",
+      "approved": "Gracias, la publicación está aprobada.",
+      "changesSent": "Tus cambios se han enviado al equipo.",
+      "alreadyAnswered": "Esta publicación ya tiene respuesta."
+    },
+    "details": {
+      "title": "Detalles de la publicación",
+      "images": "Imágenes de la publicación",
+      "teamImages": "Imágenes del equipo",
+      "noCaption": "Aún no hay texto.",
+      "files": "Archivos",
+      "author": "Creada por",
+      "noPeople": "Todavía no hay nadie en esta publicación.",
+      "edit": "Editar publicación",
+      "tabs": {
+        "label": "Secciones de la publicación",
+        "post": "Publicación",
+        "team": "Equipo",
+        "approval": "Aprobación e historial"
+      },
+      "facts": {
+        "status": "Estado",
+        "approval": "Aprobación",
+        "publish": "Fecha de publicación",
+        "notAsked": "No solicitada"
+      },
+      "about": "Detalles",
+      "brief": "Brief",
+      "teamMedia": "Imágenes y archivos del equipo",
+      "noNotes": "No hay notas para el equipo."
+    },
+    "work": {
+      "todo": "Por hacer",
+      "in_progress": "En curso",
+      "done": "Hecho",
+      "mine": "Mi progreso",
+      "saved": "Se ha guardado tu progreso.",
+      "myNote": "Mi nota sobre esta publicación",
+      "notePlaceholder": "Lo que estás haciendo en esta publicación",
+      "noteSaved": "Se ha guardado tu nota."
+    },
+    "delete": {
+      "action": "Eliminar publicación",
+      "title": "¿Eliminar esta publicación?",
+      "body": "{{name}}, sus imágenes y archivos se eliminarán para siempre.",
+      "done": "Se ha eliminado {{name}}.",
+      "failed": "No se ha podido eliminar la publicación. Inténtalo de nuevo."
+    }
+  }
+}

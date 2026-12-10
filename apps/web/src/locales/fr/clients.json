@@ -1,0 +1,53 @@
+{
+  "clients": {
+    "subtitle": {
+      "approve": "Approuvez ou refusez les nouveaux clients.",
+      "all": "Tous les clients.",
+      "mine": "Les clients dont vous faites partie de l'équipe."
+    },
+    "pending": {
+      "title": "Inscriptions en attente",
+      "decide": "De nouveaux clients attendent votre décision. Ouvrez-en un pour l'approuver ou le refuser.",
+      "wait": "De nouveaux clients attendent la décision du directeur."
+    },
+    "list": {
+      "title": "Clients",
+      "subtitleDelete": "Comptes approuvés. Ouvrez-en un pour le gérer ou le supprimer.",
+      "subtitle": "Comptes approuvés que vous pouvez gérer."
+    },
+    "columns": {
+      "client": "Client",
+      "email": "E-mail",
+      "status": "Statut",
+      "registered": "Inscrit le",
+      "created": "Créé le",
+      "actions": "Actions"
+    },
+    "status": {
+      "approved": "Approuvé",
+      "pending": "En attente"
+    },
+    "view": "Voir",
+    "viewClient": "Voir {{name}}",
+    "search": "Rechercher par entreprise, nom ou e-mail",
+    "noMatch": "Aucun client ne correspond à « {{search}} ».",
+    "empty": "Aucun client pour l'instant.",
+    "notFound": "Ce client est introuvable, ou ne fait pas partie des vôtres.",
+    "backToList": "Retour à la gestion des clients",
+    "invite": {
+      "open": "Inviter un client",
+      "title": "Inviter un client",
+      "description": "Son compte est prêt immédiatement. Le titulaire reçoit un e-mail pour choisir un mot de passe ; le lien est valable 7 jours.",
+      "company": "Nom de l'entreprise",
+      "ownerName": "Nom du titulaire",
+      "ownerEmail": "E-mail du titulaire",
+      "emailHint": "Il se connectera avec cette adresse.",
+      "send": "Envoyer l'invitation",
+      "sent": "Invitation envoyée à {{email}}.",
+      "companyRequired": "Saisissez le nom de l'entreprise.",
+      "nameRequired": "Saisissez le nom du titulaire.",
+      "tooLong": "C'est trop long. Raccourcissez un peu.",
+      "emailTaken": "Cet e-mail a déjà un compte ici."
+    }
+  }
+}

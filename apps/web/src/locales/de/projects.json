@@ -1,0 +1,105 @@
+{
+  "projects": {
+    "subtitle": "Zeitpläne und Fortschritt im Blick behalten.",
+    "new": "Neues Projekt",
+    "tiles": {
+      "label": "Projektzahlen",
+      "total": "Projekte gesamt",
+      "active": "Aktiv",
+      "completed": "Abgeschlossen",
+      "upcoming": "Anstehend"
+    },
+    "list": {
+      "title": "Projekte"
+    },
+    "search": "Projekte oder Kunden suchen",
+    "filterClient": "Kunde",
+    "anyClient": "Alle Kunden",
+    "searchClients": "Kunden suchen…",
+    "noClients": "Keine Kunden gefunden.",
+    "columns": {
+      "project": "Projekt",
+      "client": "Kunde",
+      "timeline": "Zeitraum",
+      "status": "Status",
+      "actions": "Aktionen"
+    },
+    "bucket": {
+      "active": "Aktiv",
+      "completed": "Abgeschlossen",
+      "upcoming": "Anstehend"
+    },
+    "status": {
+      "planning": "Planungsphase",
+      "active": "In Arbeit",
+      "review": "In Prüfung",
+      "completed": "Abgeschlossen"
+    },
+    "timelineTo": "bis",
+    "view": "Ansehen",
+    "viewNamed": "{{name}} ansehen",
+    "actionsFor": "Weitere Aktionen für {{name}}",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "deleteTitle": "Dieses Projekt löschen?",
+    "deleteBody": "{{name}}, seine Phasen und alle zugehörigen Dateien werden endgültig gelöscht. Der Kunde sieht es nicht mehr.",
+    "deleted": "{{name}} wurde gelöscht.",
+    "deleteFailed": "Das Projekt konnte nicht gelöscht werden. Versuchen Sie es erneut.",
+    "empty": {
+      "none": "Noch keine Projekte",
+      "noneHint": "Projekte, die Sie erstellen oder denen Sie hinzugefügt werden, erscheinen hier.",
+      "noMatch": "Keine Projekte passen zu diesen Filtern",
+      "noMatchHint": "Versuchen Sie eine andere Suche oder einen anderen Kunden.",
+      "clear": "Filter zurücksetzen"
+    },
+    "backToList": "Zurück zu den Projekten",
+    "backToProject": "Zurück zum Projekt",
+    "notFound": "Dieses Projekt gibt es hier nicht. Vielleicht wurde es gelöscht, oder Sie können es nicht sehen.",
+    "details": {
+      "title": "Projektangaben",
+      "edit": "Angaben bearbeiten",
+      "lead": "Leitung",
+      "noLead": "Noch keine Leitung"
+    },
+    "calendar": {
+      "title": "Kalender",
+      "subtitle": "Phasen nach Datum. Wählen Sie einen Tag, um nur dessen Phasen zu sehen.",
+      "previous": "Vorheriger Monat",
+      "next": "Nächster Monat",
+      "today": "Heute",
+      "start": "Projektstart",
+      "end": "Projektende",
+      "noPhases": "Keine Phasen",
+      "phasesOn_one": "{{count}} Phase",
+      "phasesOn_other": "{{count}} Phasen",
+      "more_one": "+{{count}} weitere",
+      "more_other": "+{{count}} weitere"
+    },
+    "lightbox": {
+      "open": "{{name}} vergrößert öffnen"
+    },
+    "clientView": {
+      "files": "Dateien für Sie",
+      "subtitle": "Ihre Projekte und ihr Fortschritt.",
+      "search": "Ihre Projekte durchsuchen",
+      "tiles": "Projektzeitplan",
+      "progress": "Fortschritt",
+      "percent": "{{value}} %",
+      "calendarHint": "Updates nach Datum. Wählen Sie einen Tag, um nur dessen Updates zu sehen.",
+      "updates": "Updates",
+      "updatesHint": "Was das Team bisher mit Ihnen geteilt hat.",
+      "noUpdates": "Noch keine Updates. Sie erscheinen hier, sobald die Arbeit vorangeht.",
+      "openUpdate": "Details zum Update"
+    },
+    "schedule": {
+      "appointments": "Termine",
+      "appointmentsHint": "Die Phasen dieses Kunden nach Datum. Gestrichelte sind für den Kunden noch nicht sichtbar.",
+      "daily": "Tagesplan",
+      "wholeMonth": "Der ganze Monat",
+      "nothing": "Für diesen Tag ist nichts geplant.",
+      "allDay": "Ganztägig"
+    },
+    "filterStatus": "Status",
+    "allStatuses": "Alle Status"
+  }
+}

@@ -3,6 +3,7 @@ import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import pg from "pg";
 import * as schema from "./schema";
+import type { DbLocale } from "./schema/core/locales";
 
 export type Db = NodePgDatabase<typeof schema>;
 /** A transaction with the agency already set. The only handle repositories get. */
@@ -35,7 +36,7 @@ export interface AgencyRow {
   subdomain: string;
   name: string;
   nameAr: string | null;
-  defaultLocale: "ar" | "en";
+  defaultLocale: DbLocale;
   timeZone: string;
   brandColor: string | null;
 }
@@ -73,7 +74,7 @@ export async function agencyBySubdomain(db: Db, subdomain: string): Promise<Agen
     subdomain: string;
     name: string;
     name_ar: string | null;
-    default_locale: "ar" | "en";
+    default_locale: DbLocale;
     time_zone: string;
     brand_color: string | null;
   }>(sql`select * from agency_by_subdomain(${subdomain})`);

@@ -1,0 +1,81 @@
+{
+  "forms": {
+    "answer": {
+      "from": "Von {{agency}}",
+      "start": "Starten",
+      "continue": "Weiter",
+      "contents": "Was gefragt wird",
+      "startedBy_one": "{{names}} hat ebenfalls mit dem Beantworten begonnen. Ihr Unternehmen sendet eine gemeinsame Antwort.",
+      "startedBy_other": "{{names}} haben ebenfalls mit dem Beantworten begonnen. Ihr Unternehmen sendet eine gemeinsame Antwort.",
+      "saveAndClose": "Speichern und schließen",
+      "backToForms": "Zurück zu Formularen",
+      "seeAnswers": "Meine Antworten ansehen",
+      "soFar": "Ihre bisherigen Antworten",
+      "sections": "Abschnitte",
+      "allSections": "Alle Abschnitte",
+      "skip": "Überspringen",
+      "next": "Weiter",
+      "nextSection": "Nächster Abschnitt",
+      "review": "Antworten prüfen",
+      "back": "Zurück",
+      "change": "Diese Antwort ändern",
+      "needed": "Beantworten Sie diese Frage, um fortzufahren.",
+      "notYet": "Noch nicht beantwortet",
+      "typeHere": "Ihre Antwort eingeben",
+      "writeHere": "Schreiben Sie so viel, wie Sie möchten",
+      "clearChoice": "Auswahl löschen",
+      "chooseOne": "Eine Option wählen",
+      "chooseSeveral": "Alle zutreffenden wählen",
+      "chooseFile": "Datei auswählen",
+      "dropHint": "oder hier ablegen, bis {{size}}",
+      "fileReady": "bereit zum Senden",
+      "removeFile": "Datei entfernen",
+      "fileTooBig": "Diese Datei ist zu groß. Wählen Sie eine kleinere.",
+      "fileBad": "Diese Datei kann nicht verwendet werden. Wählen Sie eine andere.",
+      "about_one": "Etwa {{count}} Minute",
+      "about_other": "Etwa {{count}} Minuten",
+      "gone": "Dieses Formular wartet nicht mehr auf Sie.",
+      "changed": "Ihr Team hat dieses Formular geändert. Prüfen Sie Ihre Antworten und senden Sie erneut.",
+      "alreadySent": "Jemand aus Ihrem Team hat dieses Formular bereits gesendet.",
+      "fileType": "Dieser Dateityp kann nicht gesendet werden. Wählen Sie einen anderen."
+    },
+    "keys": {
+      "text": "Drücken Sie Enter, um fortzufahren",
+      "paragraph": "Drücken Sie Strg + Enter, um fortzufahren",
+      "file": "Eine Datei",
+      "one": "Eine Option wählen oder ihren Buchstaben drücken",
+      "several": "Alle zutreffenden wählen oder ihre Buchstaben drücken"
+    },
+    "progress": {
+      "label": "Fortschritt",
+      "answered": "{{done}} von {{total}} beantwortet",
+      "of": "{{done}} von {{total}}",
+      "done": "Fertig",
+      "question": "Frage {{number}} von {{total}}",
+      "section": "Abschnitt {{number}} von {{total}}: {{name}}",
+      "requiredLeft_one": "Noch {{count}} Pflichtfrage",
+      "requiredLeft_other": "Noch {{count}} Pflichtfragen",
+      "optionalLeft": "Nur noch optionale Fragen übrig",
+      "allAnswered": "Alles ist beantwortet"
+    },
+    "save": {
+      "saving": "Wird gespeichert…",
+      "saved": "Gespeichert",
+      "failed": "Noch nicht gespeichert"
+    },
+    "review": {
+      "title": "Prüfen Sie Ihre Antworten",
+      "warning": "Nach dem Senden können Sie sie nicht mehr ändern.",
+      "needed_one": "Noch offen ({{count}})",
+      "needed_other": "Noch offen ({{count}})",
+      "send": "Antworten senden",
+      "sending": "Wird gesendet…"
+    },
+    "sent": {
+      "title": "Danke, Ihre Antworten sind gesendet",
+      "body": "{{agency}} wird sie lesen und sich bei Ihnen melden.",
+      "by": "Gesendet von {{name}}, {{date}}",
+      "next": "Nächstes Formular beantworten"
+    }
+  }
+}

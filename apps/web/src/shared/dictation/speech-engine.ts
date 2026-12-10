@@ -43,7 +43,14 @@ interface Recognition {
 
 type RecognitionConstructor = new () => Recognition;
 
-const SPEECH_LANGUAGES: Record<string, string> = { ar: "ar-EG", en: "en-US" };
+const SPEECH_LANGUAGES: Record<string, string> = {
+  ar: "ar-EG",
+  en: "en-US",
+  fr: "fr-FR",
+  de: "de-DE",
+  es: "es-ES",
+  it: "it-IT",
+};
 
 const ERROR_CODES: Record<string, DictationErrorCode> = {
   "not-allowed": "blocked",

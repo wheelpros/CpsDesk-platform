@@ -1,0 +1,69 @@
+/* The Spanish strings, in one file per area of the app. */
+import { mergeAreas } from "../merge-areas";
+import common from "./common.json" with { type: "json" };
+import auth from "./auth.json" with { type: "json" };
+import clients from "./clients.json" with { type: "json" };
+import clientProfile from "./client-profile.json" with { type: "json" };
+import profile from "./profile.json" with { type: "json" };
+import settings from "./settings.json" with { type: "json" };
+import dashboard from "./dashboard.json" with { type: "json" };
+import projects from "./projects.json" with { type: "json" };
+import projectsForm from "./projects-form.json" with { type: "json" };
+import projectsPhases from "./projects-phases.json" with { type: "json" };
+import meetings from "./meetings.json" with { type: "json" };
+import meetingsForms from "./meetings-forms.json" with { type: "json" };
+import meetingsBooking from "./meetings-booking.json" with { type: "json" };
+import files from "./files.json" with { type: "json" };
+import filesFolders from "./files-folders.json" with { type: "json" };
+import filesSharing from "./files-sharing.json" with { type: "json" };
+import forms from "./forms.json" with { type: "json" };
+import formsDetails from "./forms-details.json" with { type: "json" };
+import formsBuilder from "./forms-builder.json" with { type: "json" };
+import formsAnswer from "./forms-answer.json" with { type: "json" };
+import content from "./content.json" with { type: "json" };
+import contentForm from "./content-form.json" with { type: "json" };
+import contentDetails from "./content-details.json" with { type: "json" };
+import messages from "./messages.json" with { type: "json" };
+import inquiries from "./inquiries.json" with { type: "json" };
+import inquiriesLeads from "./inquiries-leads.json" with { type: "json" };
+import inquiriesBuilder from "./inquiries-builder.json" with { type: "json" };
+import inquiriesAnswer from "./inquiries-answer.json" with { type: "json" };
+import notifications from "./notifications.json" with { type: "json" };
+import announcements from "./announcements.json" with { type: "json" };
+import tracking from "./tracking.json" with { type: "json" };
+import trackingSentences from "./tracking-sentences.json" with { type: "json" };
+
+export default mergeAreas(
+  common,
+  auth,
+  clients,
+  clientProfile,
+  profile,
+  settings,
+  dashboard,
+  projects,
+  projectsForm,
+  projectsPhases,
+  meetings,
+  meetingsForms,
+  meetingsBooking,
+  files,
+  filesFolders,
+  filesSharing,
+  forms,
+  formsDetails,
+  formsBuilder,
+  formsAnswer,
+  content,
+  contentForm,
+  contentDetails,
+  messages,
+  inquiries,
+  inquiriesLeads,
+  inquiriesBuilder,
+  inquiriesAnswer,
+  notifications,
+  announcements,
+  tracking,
+  trackingSentences,
+);

@@ -1,0 +1,43 @@
+{
+  "files": {
+    "audience": {
+      "team": "Team",
+      "none": "Nur Sie",
+      "noneHint": "Niemand sonst im Team sieht es.",
+      "everyone": "Alle mit Zugriff auf Dateien",
+      "everyoneHint": "Alle Mitarbeitenden, die Dateien öffnen können. Nie öffentlich im Internet.",
+      "people": "Ausgewählte Personen",
+      "peopleHint": "Nur die Mitarbeitenden, die Sie auswählen.",
+      "choosePeople": "Personen auswählen",
+      "searchPeople": "Personen suchen",
+      "noPeople": "Niemand gefunden.",
+      "teamNote": "Sie können die Datei ansehen und herunterladen. Nur Sie können umbenennen, teilen oder löschen.",
+      "clients": "Kunden",
+      "chooseClients": "Kunden auswählen",
+      "searchClients": "Kunden suchen",
+      "noClients": "Keine Kunden gefunden.",
+      "clientsNote": "Das ganze Kundenteam sieht es und erhält eine E-Mail.",
+      "remove": "{{name}} entfernen"
+    },
+    "share": {
+      "title": "Wer diese Datei sehen kann",
+      "action": "Teilen",
+      "actionFor": "{{name}} teilen",
+      "with": "Geteilt mit",
+      "stop": "Teilen beenden",
+      "stopTeam": "Teilen mit dem Team beenden",
+      "stopFor": "Teilen mit {{name}} beenden"
+    },
+    "badge": {
+      "from": "Von {{name}}",
+      "private": "Nur Sie",
+      "everyone": "Alle in Dateien",
+      "person": "Mit {{name}}",
+      "people_one": "Mit {{count}} Person",
+      "people_other": "Mit {{count}} Personen",
+      "client": "Geteilt mit {{name}}",
+      "clients_one": "Geteilt mit {{count}} Kunden",
+      "clients_other": "Geteilt mit {{count}} Kunden"
+    }
+  }
+}

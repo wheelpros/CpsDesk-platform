@@ -1,0 +1,149 @@
+{
+  "messages": {
+    "title": "Mensajes",
+    "search": "Buscar chats",
+    "chats": "Chats",
+    "conversation": "Conversación",
+    "newChat": "Nuevo chat",
+    "newChatLabel": "Iniciar un chat",
+    "searchPeople": "Buscar personas y clientes",
+    "noContacts": "Todavía no hay nadie a quien escribir",
+    "contacts": {
+      "existing": "Tus chats",
+      "others": "Iniciar un chat nuevo"
+    },
+    "tabs": {
+      "label": "Mostrar chats",
+      "all": "Todos",
+      "clients": "Clientes",
+      "team": "Equipo"
+    },
+    "empty": {
+      "none": "Aún no hay chats. Inicia uno con Nuevo chat.",
+      "noMatch": "Ningún chat coincide con tu búsqueda."
+    },
+    "pick": {
+      "title": "Elige un chat"
+    },
+    "roles": {
+      "colleague": "Compañero",
+      "director": "Director",
+      "account_manager": "Gestor de cuenta",
+      "former_account_manager": "Antiguo gestor de cuenta",
+      "client": "Cliente"
+    },
+    "presence": {
+      "online": "en línea",
+      "typing": "escribiendo…",
+      "seenToday": "visto hoy a las {{time}}",
+      "seenYesterday": "visto ayer a las {{time}}",
+      "seenOn": "visto el {{date}} a las {{time}}"
+    },
+    "time": {
+      "today": "Hoy",
+      "yesterday": "Ayer"
+    },
+    "status": {
+      "pending": "Enviando",
+      "sent": "Enviado",
+      "delivered": "Entregado",
+      "read": "Leído"
+    },
+    "unreadCount_one": "{{count}} mensaje sin leer",
+    "unreadCount_many": "{{count}} mensajes sin leer",
+    "unreadCount_other": "{{count}} mensajes sin leer",
+    "unreadLine": "Mensajes sin leer",
+    "typeMessage": "Escribe un mensaje",
+    "send": "Enviar",
+    "save": "Guardar cambios",
+    "cancel": "Cancelar",
+    "back": "Volver a los chats",
+    "reply": "Responder",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "actions": "Acciones del mensaje",
+    "replyingTo": "Respondiendo a",
+    "editing": "Editando mensaje",
+    "you": "Tú",
+    "goToQuoted": "Ir al mensaje citado",
+    "deleted": "Este mensaje se ha eliminado",
+    "deletedQuote": "Mensaje eliminado",
+    "editedMark": "editado",
+    "edited": "Mensaje editado",
+    "deletedToast": "Mensaje eliminado",
+    "retry": "No enviado. Reintentar",
+    "muted": "Silenciado",
+    "deleteDialog": {
+      "title": "¿Eliminar este mensaje?",
+      "body": "Aparecerá como eliminado para los dos. No se puede deshacer."
+    },
+    "readOnly": {
+      "short": "Solo lectura",
+      "note": "<name>{{name}}</name> ya no es tu gestor de cuenta. Puedes leer este chat, pero no responder."
+    },
+    "details": {
+      "title": "Información del chat",
+      "toggle": "Información del chat",
+      "close": "Cerrar la información del chat",
+      "role": "Rol",
+      "linked": "Vinculado en este chat"
+    },
+    "errors": {
+      "sendFailed": "Tu mensaje no se ha enviado. Inténtalo de nuevo.",
+      "openFailed": "No se ha podido abrir este chat. Inténtalo de nuevo.",
+      "notFound": "Ese mensaje ya no está.",
+      "tooLate": "Los mensajes solo se pueden cambiar durante los primeros 5 minutos."
+    },
+    "askManager": "Escribe a tu gestor de cuenta",
+    "links": {
+      "add": "Vincular un proyecto, fase, publicación o formulario",
+      "search": "Buscar proyectos, publicaciones y formularios…",
+      "none": "Nada que vincular",
+      "remove": "Quitar el vínculo",
+      "hidden": "No puedes abrir esto",
+      "types": {
+        "project": "Proyecto",
+        "phase": "Fase",
+        "post": "Publicación",
+        "form": "Formulario"
+      }
+    },
+    "searchHit": {
+      "title": "Mensajes"
+    },
+    "toast": {
+      "open": "Abrir"
+    },
+    "mute": {
+      "label": "Silenciar notificaciones",
+      "mutedLabel": "Silenciado. Cambiar notificaciones",
+      "off": "Volver a activar las notificaciones",
+      "for": {
+        "8h": "Silenciar durante 8 horas",
+        "1w": "Silenciar durante una semana",
+        "always": "Silenciar siempre"
+      },
+      "done": "Chat silenciado.",
+      "offDone": "Las notificaciones vuelven a estar activadas.",
+      "failed": "No se han podido cambiar las notificaciones de este chat. Inténtalo de nuevo."
+    },
+    "notify": {
+      "title": "Notificaciones",
+      "push": "Notificaciones del navegador",
+      "pushHint": "Los mensajes y notificaciones nuevos aparecen en este dispositivo aunque el portal esté cerrado.",
+      "pushUnavailable": "Este navegador no puede mostrar notificaciones del portal.",
+      "failed": "No se han podido cambiar las notificaciones del navegador. Inténtalo de nuevo.",
+      "email": "Enviarme un correo sobre los mensajes sin leer",
+      "emailHint": "Un correo cuando los mensajes siguen sin leer 15 minutos después de llegar.",
+      "emailOn": "Los correos de mensajes sin leer están activados.",
+      "emailOff": "Los correos de mensajes sin leer están desactivados."
+    },
+    "profile": {
+      "title": "Mensajes",
+      "hint": "Tu chat con este cliente.",
+      "none": "Aún no hay mensajes.",
+      "open": "Abrir chat",
+      "start": "Iniciar un chat"
+    }
+  }
+}

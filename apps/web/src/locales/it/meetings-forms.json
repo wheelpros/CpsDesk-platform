@@ -1,0 +1,59 @@
+{
+  "meetings": {
+    "form": {
+      "titleNew": "Nuovo appuntamento",
+      "titleEdit": "Modifica appuntamento",
+      "description": "Prenota con un cliente o un ospite, oppure chiedi al titolare di un cliente di confermare un orario.",
+      "mode": "Come",
+      "direct": "Prenota",
+      "directHint": "Viene aggiunto subito a entrambi i calendari.",
+      "proposal": "Chiedi conferma",
+      "proposalHint": "Il titolare del cliente lo conferma o lo rifiuta.",
+      "attendee": "Con",
+      "client": "Un cliente",
+      "guest": "Un ospite",
+      "chooseClient": "Scegli un cliente",
+      "searchClients": "Cerca clienti",
+      "noClients": "Nessun cliente corrisponde.",
+      "guestName": "Nome dell'ospite",
+      "guestEmail": "Email dell'ospite",
+      "clientRequired": "Scegli un cliente.",
+      "topicRequired": "Inserisci un argomento.",
+      "nameRequired": "Inserisci il nome.",
+      "tooLong": "È troppo lungo.",
+      "dateRequired": "Scegli una data.",
+      "timeRequired": "Scegli un orario.",
+      "clash": "Si sovrappone a un'altra tua riunione.",
+      "bookAnyway": "Prenota comunque",
+      "book": "Prenota",
+      "send": "Invia",
+      "save": "Salva modifiche",
+      "choose": "Scegli"
+    },
+    "requestForm": {
+      "title": "Richiedi una riunione",
+      "editTitle": "Modifica la richiesta",
+      "description": "Scegli uno degli orari liberi del team. Te lo confermeranno.",
+      "day": "Giorno",
+      "times": "Orari liberi",
+      "noTimes": "Nessun orario libero in questo giorno. Prova un altro giorno.",
+      "loading": "Ricerca degli orari liberi…",
+      "send": "Invia richiesta"
+    },
+    "answer": {
+      "confirmTitle": "Confermare {{topic}}?",
+      "confirmBody": "Viene aggiunta al tuo calendario e l'altra parte riceve un invito.",
+      "declineTitle": "Rifiutare {{topic}}?",
+      "declineBody": "Riceveranno un'email con il tuo messaggio.",
+      "message": "Messaggio (facoltativo)"
+    },
+    "cancel": {
+      "title": "Annullare {{topic}}?",
+      "body": "Tutti ricevono un'email e l'invito viene rimosso dai loro calendari.",
+      "withdrawTitle": "Ritirare la tua richiesta per {{topic}}?",
+      "withdrawBody": "Il team non la vedrà più.",
+      "reason": "Motivo (facoltativo)",
+      "keep": "Mantienila"
+    }
+  }
+}

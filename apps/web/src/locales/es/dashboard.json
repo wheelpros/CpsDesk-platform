@@ -1,0 +1,121 @@
+{
+  "dashboard": {
+    "subtitle": {
+      "mine": "Tus fases en un solo lugar.",
+      "team": "Todas las tareas de la agencia.",
+      "client": "Las novedades de tus proyectos, día a día."
+    },
+    "status": {
+      "todo": "Por hacer",
+      "in_progress": "En curso",
+      "done": "Hecho"
+    },
+    "myPanel": {
+      "title": "Mis tareas"
+    },
+    "filters": {
+      "search": "Buscar tareas",
+      "status": "Estado",
+      "anyStatus": "Cualquier estado",
+      "type": "Tipo",
+      "anyType": "Cualquier tipo",
+      "clear": "Borrar filtros"
+    },
+    "columns": {
+      "due": "Vence",
+      "myStatus": "Mi estado",
+      "people": "Personas",
+      "status": "Estado",
+      "task": "Tarea",
+      "type": "Tipo"
+    },
+    "noDue": "Sin fecha límite",
+    "overdue": "Atrasada",
+    "empty": {
+      "mine": "No tienes nada pendiente",
+      "filtered": "No hay nada aquí"
+    },
+    "pager": {
+      "mine": "Páginas de mis tareas",
+      "team": "Páginas de las tareas del equipo"
+    },
+    "tabs": {
+      "label": "Listas de tareas",
+      "mine": "Mis tareas",
+      "team": "Tareas del equipo"
+    },
+    "teamPanel": {
+      "title": "Tareas del equipo"
+    },
+    "nobody": "Nadie aún",
+    "personStatus": "{{name}} · {{status}}",
+    "morePeople_one": "+{{count}}",
+    "morePeople_many": "+{{count}}",
+    "morePeople_other": "+{{count}}",
+    "person": {
+      "label": "Filtrar las tareas del equipo por persona",
+      "everyone": "Todos",
+      "search": "Buscar personas",
+      "empty": "Nadie con ese nombre."
+    },
+    "calendar": {
+      "views": "Vista del calendario",
+      "day": "Día",
+      "week": "Semana",
+      "month": "Mes",
+      "previous": {
+        "day": "Día anterior",
+        "week": "Semana anterior",
+        "month": "Mes anterior"
+      },
+      "next": {
+        "day": "Día siguiente",
+        "week": "Semana siguiente",
+        "month": "Mes siguiente"
+      },
+      "today": "Hoy"
+    },
+    "schedule": {
+      "title": "Agenda del día",
+      "allDay": "Todo el día",
+      "kind": "Novedad del proyecto",
+      "open": "Abrir la novedad",
+      "nothing": "No hay nada programado el {{date}}."
+    },
+    "kpi": {
+      "label": "Cifras de tareas",
+      "open": "Tareas abiertas",
+      "openCaption": "Nuevas y en curso",
+      "inProgressCaption": "En curso ahora",
+      "doneThisWeek": "Hechas esta semana",
+      "more_one": "{{count}} más que la semana pasada",
+      "more_many": "{{count}} más que la semana pasada",
+      "more_other": "{{count}} más que la semana pasada",
+      "fewer_one": "{{count}} menos que la semana pasada",
+      "fewer_many": "{{count}} menos que la semana pasada",
+      "fewer_other": "{{count}} menos que la semana pasada",
+      "same": "Igual que la semana pasada",
+      "rise_one": "+{{count}}",
+      "rise_many": "+{{count}}",
+      "rise_other": "+{{count}}",
+      "overdueCaption": "Con la fecha límite pasada",
+      "trend": "Últimas 8 semanas: {{values}}"
+    },
+    "legend": {
+      "title": "Tareas por estado"
+    },
+    "bar": {
+      "total_one": "{{count}} tarea",
+      "total_many": "{{count}} tareas",
+      "total_other": "{{count}} tareas",
+      "label": "Tareas por estado: {{todo}} nuevas, {{inProgress}} en curso, {{done}} hechas",
+      "block": "{{status}}: {{count}} ({{percent}} %)",
+      "percent": "{{percent}} %"
+    },
+    "type": {
+      "phase": "Fase",
+      "content": "Contenido",
+      "inquiry": "Consulta"
+    }
+  }
+}

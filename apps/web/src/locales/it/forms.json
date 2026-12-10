@@ -1,0 +1,124 @@
+{
+  "forms": {
+    "title": "Moduli",
+    "new": "Nuovo modulo",
+    "subtitle": {
+      "reviewer": "Tutti i moduli e le revisioni.",
+      "author": "I moduli che hai creato per i tuoi clienti.",
+      "client": "I moduli che {{agency}} ti ha chiesto di compilare."
+    },
+    "search": "Cerca moduli",
+    "pager": "Pagine dei moduli",
+    "listSeparator": ", ",
+    "more_one": "+ {{count}} altro",
+    "more_many": "+ {{count}} altri",
+    "more_other": "+ {{count}} altri",
+    "questionCount_one": "{{count}} domanda",
+    "questionCount_many": "{{count}} domande",
+    "questionCount_other": "{{count}} domande",
+    "filters": {
+      "client": "Cliente",
+      "allClients": "Tutti i clienti",
+      "status": "Stato",
+      "allStatuses": "Tutti gli stati"
+    },
+    "status": {
+      "review": "In revisione",
+      "with_client": "Presso il cliente",
+      "returned": "Restituito",
+      "completed": "Compilato",
+      "withdrawn": "Ritirato"
+    },
+    "heading": {
+      "to_review": "Da rivedere",
+      "review": "In revisione",
+      "with_client": "Presso i clienti",
+      "returned": "Restituiti",
+      "completed": "Compilati",
+      "withdrawn": "Ritirati",
+      "waiting": "Ti aspettano",
+      "answered": "Compilati"
+    },
+    "since": {
+      "today": "oggi",
+      "days_one": "{{count}} giorno",
+      "days_many": "{{count}} giorni",
+      "days_other": "{{count}} giorni"
+    },
+    "summary": {
+      "title": "Moduli per stato",
+      "forms_one": "modulo",
+      "forms_many": "moduli",
+      "forms_other": "moduli",
+      "longest": "Da più tempo in revisione",
+      "clear": "Tutto in ordine",
+      "nothing": "Niente è in revisione.",
+      "review": "Rivedi",
+      "view": "Visualizza"
+    },
+    "empty": {
+      "none": "Ancora nessun modulo",
+      "noMatch": "Nessun modulo corrisponde",
+      "noMatchHint": "Cambia la ricerca o i filtri.",
+      "clear": "Cancella filtri",
+      "staffHint": "Crea un modulo per chiedere a un cliente ciò che ti serve.",
+      "clientHint": "Qui compaiono i moduli inviati dal tuo team."
+    },
+    "client": {
+      "sent": "Inviato il {{date}}"
+    },
+    "type": {
+      "text": "Testo",
+      "paragraph": "Paragrafo",
+      "file": "Caricamento file",
+      "checklist": "Elenco di scelte"
+    },
+    "typeHint": {
+      "text": "Una riga breve",
+      "paragraph": "Qualche frase",
+      "file": "Il cliente carica un file",
+      "checklist": "Scegli tra le opzioni"
+    },
+    "question": {
+      "options_one": "{{count}} opzione",
+      "options_many": "{{count}} opzioni",
+      "options_other": "{{count}} opzioni",
+      "one": "una risposta",
+      "several": "più risposte",
+      "required": "Obbligatoria",
+      "optional": "Facoltativa",
+      "optionalNote": "· facoltativa"
+    },
+    "toast": {
+      "sent": "Inviato al cliente",
+      "sentForReview": "Inviato in revisione",
+      "approved": "Approvato e inviato al cliente",
+      "returned": "Restituito all'autore",
+      "withdrawn": "Modulo ritirato",
+      "questionDeleted": "Domanda eliminata",
+      "moved": "Spostata in {{section}}",
+      "sectionDeleted": "Sezione eliminata",
+      "sectionDeletedKept": "Sezione eliminata, domande conservate"
+    },
+    "errors": {
+      "gone": "Questo modulo non è più qui.",
+      "changed": "Qualcuno ha modificato questo modulo prima di te. Controllalo di nuovo.",
+      "editClash": "Qualcuno ha modificato o gestito questo modulo mentre lo stavi modificando. Riaprilo per continuare.",
+      "notAllowed": "Non puoi più inviare questo modulo a quel cliente."
+    },
+    "leave": {
+      "title": "Uscire senza inviare?",
+      "body": "Questo modulo non è stato inviato. Il tuo lavoro resta in questo browser finché non torni.",
+      "filesTitle": "Uscire senza inviare i file?",
+      "filesBody": "Le tue risposte scritte sono salvate. I file vengono inviati solo con il modulo, quindi dovrai sceglierli di nuovo."
+    },
+    "profile": {
+      "assigned": "Questionari assegnati",
+      "assignedHint": "Tutti i moduli creati per questo cliente.",
+      "assignedNone": "Non è ancora stato creato nessun modulo per questo cliente.",
+      "responses": "Risposte",
+      "responsesHint": "I moduli compilati da questo cliente.",
+      "responsesNone": "Questo cliente non ha ancora compilato nessun modulo."
+    }
+  }
+}

@@ -51,7 +51,8 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System",
-    "language": "Language"
+    "language": "Language",
+    "languageNamed": "Language: {{name}}"
   },
   "shared": {
     "cancel": "Cancel",

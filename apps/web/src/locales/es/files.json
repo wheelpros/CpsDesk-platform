@@ -1,0 +1,107 @@
+{
+  "files": {
+    "staff": {
+      "subtitle": "Tus archivos y los que el equipo ha compartido contigo.",
+      "dropHint": "Suelta archivos en cualquier parte de esta página, hasta 50 MB cada uno."
+    },
+    "client": {
+      "title": "Archivos",
+      "subtitle": "Archivos que {{agency}} ha compartido con tu equipo."
+    },
+    "pager": "Páginas de archivos",
+    "open": "Abrir {{name}}",
+    "download": "Descargar {{name}}",
+    "downloadShort": "Descargar",
+    "more": "Más opciones para {{name}}",
+    "listSeparator": ", ",
+    "search": {
+      "staff": "Buscar archivos y carpetas",
+      "client": "Buscar archivos",
+      "short": "Buscar"
+    },
+    "kind": {
+      "pdf": "PDF",
+      "document": "Documentos",
+      "sheet": "Hojas de cálculo",
+      "image": "Imágenes",
+      "media": "Vídeo y audio",
+      "archive": "Archivos comprimidos"
+    },
+    "status": {
+      "private": "Solo tú",
+      "team": "Compartido con el equipo",
+      "clients": "Compartido con clientes",
+      "from_team": "Del equipo",
+      "new": "Nuevo"
+    },
+    "sort": {
+      "newest": "Más recientes",
+      "name": "Nombre",
+      "largest": "Más grandes"
+    },
+    "filters": {
+      "label": "Filtros",
+      "labelActive_one": "Filtros, {{count}} activo",
+      "labelActive_many": "Filtros, {{count}} activos",
+      "labelActive_other": "Filtros, {{count}} activos",
+      "folder": "Carpeta",
+      "type": "Tipo",
+      "allTypes": "Todos los tipos",
+      "status": "Estado",
+      "allStatuses": "Todos los estados",
+      "client": "Cliente",
+      "anyClient": "Cualquier cliente",
+      "sort": "Ordenar por",
+      "clear": "Borrar todo",
+      "show_one": "Mostrar {{count}} archivo",
+      "show_many": "Mostrar {{count}} archivos",
+      "show_other": "Mostrar {{count}} archivos"
+    },
+    "preview": {
+      "none": "No hay vista previa para este tipo de archivo. Descárgalo para abrirlo.",
+      "failed": "No se ha podido mostrar la vista previa. Descarga el archivo para abrirlo.",
+      "page": "Página {{page}} de {{total}}",
+      "morePages": "Mostrando {{shown}} de {{total}} páginas. Descarga el archivo para leer el resto."
+    },
+    "empty": {
+      "none": "Aún no hay archivos",
+      "noMatch": "Ningún archivo coincide",
+      "noMatchHint": "Prueba otra búsqueda o borra los filtros.",
+      "staffHint": "Sube tu primer archivo o suéltalo en esta página.",
+      "clientHint": "Aquí aparecerán los archivos compartidos contigo."
+    },
+    "profile": {
+      "title": "Archivos compartidos",
+      "hint": "Archivos que este cliente puede descargar.",
+      "none": "No hay archivos compartidos con este cliente.",
+      "share": "Compartir un archivo",
+      "sharedBy": "Compartido por {{name}}",
+      "stopTitle": "¿Dejar de compartir este archivo?",
+      "stopBody": "El cliente ya no verá {{name}}. El archivo en sí se conserva."
+    },
+    "toast": {
+      "uploaded_one": "Archivo subido",
+      "uploaded_many": "{{count}} archivos subidos",
+      "uploaded_other": "{{count}} archivos subidos",
+      "uploadStopped": "Se ha detenido la subida de {{name}}",
+      "audienceSaved": "Uso compartido guardado",
+      "stopped": "Se ha dejado de compartir",
+      "renamed": "Archivo renombrado",
+      "moved": "Archivo movido",
+      "deleted": "{{name}} eliminado",
+      "folderCreated": "Carpeta creada",
+      "folderRenamed": "Carpeta renombrada",
+      "folderDeleted": "{{name}} eliminada. Sus archivos se conservan."
+    },
+    "errors": {
+      "tooBig": "Los archivos pueden ocupar hasta 50 MB.",
+      "type": "Este tipo de archivo no se puede subir.",
+      "empty": "Este archivo está vacío.",
+      "upload": "La subida ha fallado. Inténtalo de nuevo.",
+      "tooMany": "Hasta {{max}} archivos a la vez. El resto se ha dejado fuera.",
+      "sharedLater_one": "El archivo se ha subido pero no se ha compartido con el cliente. Vuelve a compartirlo.",
+      "sharedLater_many": "{{count}} archivos se han subido pero no se han compartido con los clientes. Vuelve a compartirlos.",
+      "sharedLater_other": "{{count}} archivos se han subido pero no se han compartido con los clientes. Vuelve a compartirlos."
+    }
+  }
+}

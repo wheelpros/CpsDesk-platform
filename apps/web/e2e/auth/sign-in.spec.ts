@@ -116,6 +116,6 @@ test("buttons, tabs and the password toggle show the pointing hand", async ({ pa
     locator.evaluate((element) => getComputedStyle(element).cursor);
   expect(await cursorOf(page.getByRole("button", { name: "Log In" }))).toBe("pointer");
   expect(await cursorOf(page.getByRole("button", { name: "Show password" }))).toBe("pointer");
-  expect(await cursorOf(page.getByRole("button", { name: "عربي" }))).toBe("pointer");
+  expect(await cursorOf(page.getByRole("button", { name: /^Language:/ }))).toBe("pointer");
   expect(await cursorOf(page.getByRole("link", { name: "Register" }))).toBe("pointer");
 });

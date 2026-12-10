@@ -1,0 +1,107 @@
+{
+  "clientProfile": {
+    "title": "Fiche client",
+    "subtitle": "Tout ce que ce client a renseigné, et qui travaille pour lui.",
+    "joined": "Inscrit le {{date}}",
+    "details": {
+      "title": "Informations",
+      "fromProfile": "Depuis la page de profil du client.",
+      "editing": "Modification des informations du profil du client.",
+      "name": "Nom",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "whatsapp": "WhatsApp",
+      "website": "Site web",
+      "about": "À propos",
+      "company": "Entreprise"
+    },
+    "edit": {
+      "open": "Modifier les informations",
+      "save": "Enregistrer les informations",
+      "saved": "Informations enregistrées.",
+      "whatsappHint": "Avec l'indicatif du pays, par exemple +33.",
+      "websiteHint": "https:// est ajouté si vous l'omettez.",
+      "companyRequired": "Saisissez le nom de l'entreprise.",
+      "phoneInvalid": "Utilisez uniquement des chiffres, des espaces et + ( ) -.",
+      "whatsappInvalid": "Commencez par l'indicatif du pays, par exemple +33.",
+      "websiteInvalid": "Saisissez une adresse web, par exemple example.com.",
+      "tooLong": "C'est trop long. Raccourcissez un peu."
+    },
+    "note": {
+      "title": "Note interne",
+      "private": "Visible par vous seul. Aucun autre membre de l'équipe ne la voit, et le client jamais.",
+      "placeholder": "Tout ce que vous voulez vous rappeler sur ce client la prochaine fois…",
+      "save": "Enregistrer la note",
+      "saved": "Enregistrée.",
+      "count": "{{length}} / {{max}}"
+    },
+    "people": {
+      "title": "Personnes du client",
+      "subtitle": "Les personnes sur le compte de ce client.",
+      "owner": "Titulaire",
+      "invited": "Invité",
+      "expired": "Invitation expirée",
+      "joined": "Inscrit le {{date}}",
+      "makeOwner": "Nommer titulaire",
+      "remove": "Retirer",
+      "removeNamed": "Retirer {{name}}",
+      "ownerTitle": "Changer le titulaire du compte",
+      "ownerBody": "{{name}} gérera l'équipe et les informations de l'entreprise de ce compte. Le titulaire actuel devient un coéquipier. Chacun garde sa propre connexion.",
+      "removeTitle": "Retirer de l'équipe du client",
+      "removeBody": "{{name}} perdra l'accès immédiatement. Ce qui a déjà été envoyé reste sur le compte.",
+      "ownerChanged": "{{name}} est maintenant titulaire.",
+      "removed": "{{name}} a été retiré.",
+      "cantChange": "Impossible pour le moment : le titulaire ne peut pas être retiré, et seule une personne ayant configuré son compte peut devenir titulaire."
+    },
+    "merge": {
+      "open": "Fusionner un autre compte dans celui-ci",
+      "choose": "Choisir un compte…",
+      "none": "Aucun autre client ne correspond.",
+      "title": "Fusionner des comptes",
+      "body": "{{source}} est intégré à {{target}} : {{people}}, son équipe interne et ses notes. {{target}} garde un seul chargé de compte : le sien, ou celui de {{source}} s'il n'en a pas. {{source}} est ensuite supprimé. Cette action est irréversible.",
+      "people_one": "{{count}} personne",
+      "people_many": "{{count}} personnes",
+      "people_other": "{{count}} personnes",
+      "namesDiffer": "Les noms d'entreprise sont différents : vérifiez qu'il s'agit bien de la même entreprise.",
+      "tooMany": "Ensemble, ils auraient plus de 4 coéquipiers, invitations en attente comprises. Retirez d'abord quelqu'un.",
+      "confirm": "Fusionner les comptes",
+      "done": "Comptes fusionnés."
+    },
+    "team": {
+      "title": "Équipe",
+      "subtitle": "Qui travaille pour ce client. Faire partie de l'équipe fait apparaître le client partout pour eux.",
+      "columns": {
+        "account_manager": "Chargé de compte",
+        "super_admin": "Super administrateurs",
+        "admin": "Administrateurs"
+      },
+      "one": {
+        "account_manager": "chargé de compte",
+        "super_admin": "super administrateur",
+        "admin": "administrateur"
+      },
+      "none": "Pas encore de {{role}}",
+      "add": "Ajouter un {{role}}…",
+      "change": "Changer de {{role}}…",
+      "search": "Rechercher dans l'équipe",
+      "noOneLeft": "Plus personne à ajouter",
+      "added": "{{name}} a été ajouté à l'équipe.",
+      "replaced": "{{name}} est maintenant le chargé de compte.",
+      "removed": "{{name}} a été retiré de l'équipe.",
+      "removeNamed": "Retirer {{name}} de l'équipe",
+      "removeTitle": "Retirer de l'équipe",
+      "removeBody": "{{name}} sera retiré de l'équipe de ce client et ne le verra plus dans ses listes.",
+      "replaceTitle": "Changer le chargé de compte",
+      "replaceBody": "{{name}} remplacera {{current}} comme chargé de compte de ce client. Un client n'a qu'un chargé de compte : {{current}} quittera donc l'équipe et ne verra plus le client.",
+      "replace": "Changer"
+    },
+    "delete": {
+      "open": "Supprimer le client",
+      "title": "Supprimer le client",
+      "body": "{{company}} sera effacé avec tout ce qui lui est lié : ses personnes et leurs connexions, ses photos, son équipe interne et ses notes. Cette action est irréversible.",
+      "confirm": "Supprimer le client",
+      "done": "{{company}} a été supprimé.",
+      "changed": "Le titulaire de ce client a changé depuis l'ouverture de la page. Rechargez et réessayez."
+    }
+  }
+}

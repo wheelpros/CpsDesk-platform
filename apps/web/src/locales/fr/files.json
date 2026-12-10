@@ -1,0 +1,107 @@
+{
+  "files": {
+    "staff": {
+      "subtitle": "Vos fichiers, et ceux que l'équipe a partagés avec vous.",
+      "dropHint": "Déposez des fichiers n'importe où sur cette page, jusqu'à 50 Mo chacun."
+    },
+    "client": {
+      "title": "Fichiers",
+      "subtitle": "Les fichiers que {{agency}} a partagés avec votre équipe."
+    },
+    "pager": "Pages de fichiers",
+    "open": "Ouvrir {{name}}",
+    "download": "Télécharger {{name}}",
+    "downloadShort": "Télécharger",
+    "more": "Plus pour {{name}}",
+    "listSeparator": ", ",
+    "search": {
+      "staff": "Rechercher des fichiers et des dossiers",
+      "client": "Rechercher des fichiers",
+      "short": "Rechercher"
+    },
+    "kind": {
+      "pdf": "PDF",
+      "document": "Documents",
+      "sheet": "Feuilles de calcul",
+      "image": "Images",
+      "media": "Vidéo et audio",
+      "archive": "Archives"
+    },
+    "status": {
+      "private": "Vous seul",
+      "team": "Partagé avec l'équipe",
+      "clients": "Partagé avec des clients",
+      "from_team": "De l'équipe",
+      "new": "Nouveau"
+    },
+    "sort": {
+      "newest": "Plus récents",
+      "name": "Nom",
+      "largest": "Plus volumineux"
+    },
+    "filters": {
+      "label": "Filtres",
+      "labelActive_one": "Filtres, {{count}} actif",
+      "labelActive_many": "Filtres, {{count}} actifs",
+      "labelActive_other": "Filtres, {{count}} actifs",
+      "folder": "Dossier",
+      "type": "Type",
+      "allTypes": "Tous les types",
+      "status": "Statut",
+      "allStatuses": "Tous les statuts",
+      "client": "Client",
+      "anyClient": "Tous les clients",
+      "sort": "Trier par",
+      "clear": "Tout effacer",
+      "show_one": "Afficher {{count}} fichier",
+      "show_many": "Afficher {{count}} fichiers",
+      "show_other": "Afficher {{count}} fichiers"
+    },
+    "preview": {
+      "none": "Il n'y a pas d'aperçu pour ce type de fichier. Téléchargez-le pour l'ouvrir.",
+      "failed": "L'aperçu n'a pas pu s'afficher. Téléchargez le fichier pour l'ouvrir.",
+      "page": "Page {{page}} sur {{total}}",
+      "morePages": "{{shown}} pages affichées sur {{total}}. Téléchargez le fichier pour lire la suite."
+    },
+    "empty": {
+      "none": "Aucun fichier pour l'instant",
+      "noMatch": "Aucun fichier ne correspond",
+      "noMatchHint": "Essayez une autre recherche, ou effacez les filtres.",
+      "staffHint": "Importez votre premier fichier, ou déposez-le sur cette page.",
+      "clientHint": "Les fichiers partagés avec vous apparaîtront ici."
+    },
+    "profile": {
+      "title": "Fichiers partagés",
+      "hint": "Les fichiers que ce client peut télécharger.",
+      "none": "Aucun fichier partagé avec ce client.",
+      "share": "Partager un fichier",
+      "sharedBy": "Partagé par {{name}}",
+      "stopTitle": "Arrêter de partager ce fichier ?",
+      "stopBody": "Le client ne verra plus {{name}}. Le fichier lui-même est conservé."
+    },
+    "toast": {
+      "uploaded_one": "Fichier importé",
+      "uploaded_many": "{{count}} fichiers importés",
+      "uploaded_other": "{{count}} fichiers importés",
+      "uploadStopped": "Import de {{name}} arrêté",
+      "audienceSaved": "Partage enregistré",
+      "stopped": "Partage arrêté",
+      "renamed": "Fichier renommé",
+      "moved": "Fichier déplacé",
+      "deleted": "{{name}} supprimé",
+      "folderCreated": "Dossier créé",
+      "folderRenamed": "Dossier renommé",
+      "folderDeleted": "{{name}} supprimé. Ses fichiers sont conservés."
+    },
+    "errors": {
+      "tooBig": "Les fichiers peuvent faire jusqu'à 50 Mo.",
+      "type": "Ce type de fichier ne peut pas être importé.",
+      "empty": "Ce fichier est vide.",
+      "upload": "L'import a échoué. Réessayez.",
+      "tooMany": "Jusqu'à {{max}} fichiers à la fois. Les autres ont été laissés de côté.",
+      "sharedLater_one": "Le fichier a été importé mais pas partagé avec le client. Partagez-le à nouveau.",
+      "sharedLater_many": "{{count}} fichiers ont été importés mais pas partagés avec les clients. Partagez-les à nouveau.",
+      "sharedLater_other": "{{count}} fichiers ont été importés mais pas partagés avec les clients. Partagez-les à nouveau."
+    }
+  }
+}

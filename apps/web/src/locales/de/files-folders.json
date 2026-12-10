@@ -1,0 +1,52 @@
+{
+  "files": {
+    "folders": {
+      "allFiles": "Alle Dateien",
+      "noFolder": "Kein Ordner",
+      "search": "Ordner suchen",
+      "none": "Kein Ordner mit diesem Namen.",
+      "recent": "Zuletzt verwendet",
+      "all_one": "Alle Ordner ({{count}})",
+      "all_other": "Alle Ordner ({{count}})",
+      "matches": "Passende Ordner",
+      "create": "Neuer Ordner",
+      "name": "Ordnername",
+      "submit": "Ordner erstellen",
+      "options": "Optionen für {{name}}",
+      "rename": "Ordner umbenennen",
+      "delete": "Ordner löschen",
+      "deleteTitle": "Diesen Ordner löschen?",
+      "deleteBody": "{{name}} wird gelöscht. Die Dateien bleiben erhalten und unter Alle Dateien."
+    },
+    "upload": {
+      "action": "Hochladen",
+      "choose": "Dateien auswählen",
+      "title": "Hochladen",
+      "hint": "Legen Sie fest, wer diese Dateien sehen kann. Sie können das später ändern.",
+      "submit_one": "{{count}} Datei hochladen",
+      "submit_other": "{{count}} Dateien hochladen",
+      "drop": "Zum Hochladen ablegen"
+    },
+    "tray": {
+      "title": "Uploads",
+      "retry": "{{name}} erneut versuchen",
+      "cancel": "{{name}} abbrechen"
+    },
+    "rename": {
+      "action": "Umbenennen",
+      "title": "Datei umbenennen",
+      "label": "Dateiname"
+    },
+    "move": {
+      "action": "In Ordner verschieben",
+      "title": "In Ordner verschieben",
+      "submit": "Verschieben"
+    },
+    "delete": {
+      "action": "Löschen",
+      "title": "Datei löschen",
+      "body": "{{name}} wird für Sie und alle, mit denen die Datei geteilt ist, gelöscht. Das kann nicht rückgängig gemacht werden.",
+      "submit": "Datei löschen"
+    }
+  }
+}

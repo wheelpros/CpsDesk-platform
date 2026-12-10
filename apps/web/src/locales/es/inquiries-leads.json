@@ -1,0 +1,46 @@
+{
+  "inquiries": {
+    "lead": {
+      "title": "Contacto potencial",
+      "open": "Abrir contacto",
+      "openNamed": "Abrir contacto: {{name}}",
+      "submitted": "Enviado el {{date}}",
+      "viaAi": "A través del asistente",
+      "contact": "Contacto",
+      "email": "Correo electrónico",
+      "call": "Llamar",
+      "copy": "Copiar",
+      "copied": "Copiado.",
+      "noEmail": "No se ha indicado correo",
+      "noPhone": "No se ha indicado teléfono",
+      "status": "Estado",
+      "statusSaved": "Estado guardado.",
+      "archived": "Contacto archivado.",
+      "isClient": "Este contacto ya es cliente.",
+      "becameClient": "Se convirtió en el cliente",
+      "openClient": "Abrir cliente",
+      "clientHint": "Conviértelo en cliente para invitarlo al portal.",
+      "readOnly": "Solo el responsable o un gestor puede trabajar este contacto. Responsable:",
+      "makeClient": "Convertir en cliente",
+      "answers": "Respuestas",
+      "noAnswers": "Solo respondió las preguntas de contacto.",
+      "questionRemoved": "Pregunta eliminada después",
+      "notes": "Notas",
+      "noNotes": "Aún no hay notas.",
+      "newNote": "Nueva nota",
+      "notePlaceholder": "Qué ha pasado y qué sigue",
+      "addNote": "Añadir nota",
+      "noteAdded": "Nota añadida.",
+      "delete": "Eliminar contacto",
+      "deleteTitle": "¿Eliminar este contacto?",
+      "deleteBody": "{{name}}, sus respuestas y notas se eliminarán para siempre.",
+      "deleted": "Se ha eliminado a {{name}}.",
+      "deleteFailed": "No se ha podido eliminar el contacto. Inténtalo de nuevo."
+    },
+    "makeClient": {
+      "title": "Convertir en cliente",
+      "description": "Invita a {{name}} al portal como cliente. Revisa los datos primero.",
+      "noEmail": "Este contacto no dejó correo: añade uno para enviar la invitación."
+    }
+  }
+}

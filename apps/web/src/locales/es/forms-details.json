@@ -1,0 +1,57 @@
+{
+  "forms": {
+    "fact": {
+      "questions_one": "Pregunta",
+      "questions_many": "Preguntas",
+      "questions_other": "Preguntas",
+      "required": "Obligatorias",
+      "minutes_one": "Minuto",
+      "minutes_many": "Minutos",
+      "minutes_other": "Minutos",
+      "minutesLeft_one": "Minuto restante",
+      "minutesLeft_many": "Minutos restantes",
+      "minutesLeft_other": "Minutos restantes",
+      "sections_one": "Sección",
+      "sections_many": "Secciones",
+      "sections_other": "Secciones",
+      "answered": "Respondido",
+      "perCompany": "Una respuesta por empresa"
+    },
+    "reader": {
+      "title": "Formulario",
+      "for": "Para",
+      "by": "Por",
+      "answeredBy": "Respondido por",
+      "returned": "Devuelto:",
+      "noAnswer": "Sin respuesta",
+      "chosen": "Elegido",
+      "answersClosed": "Puedes ver este formulario pero no sus respuestas, porque no estás en el equipo de este cliente."
+    },
+    "action": {
+      "export": "Exportar a Excel",
+      "sendAgain": "Enviar de nuevo",
+      "withdraw": "Retirar",
+      "edit": "Editar",
+      "return": "Devolver",
+      "approve": "Aprobar y enviar"
+    },
+    "return": {
+      "title": "Devolver este formulario",
+      "note": "¿Qué hay que cambiar?",
+      "missing": "Añade una nota breve para el autor.",
+      "submit": "Devolver formulario"
+    },
+    "withdraw": {
+      "title": "¿Retirar este formulario?",
+      "body": "{{title}} sale del proceso de revisión. Puedes enviar una copia más tarde.",
+      "bodyWithClient": "El cliente ya no podrá abrir ni responder {{title}}. Puedes enviar una copia más tarde.",
+      "submit": "Retirar formulario"
+    },
+    "editReleased": {
+      "title": "¿Editar un formulario que ya tiene el cliente?",
+      "reviewer": "El cliente conserva el formulario y ve tus cambios.",
+      "author": "El cliente deja de verlo hasta que un revisor lo vuelva a aprobar.",
+      "submit": "Editar formulario"
+    }
+  }
+}

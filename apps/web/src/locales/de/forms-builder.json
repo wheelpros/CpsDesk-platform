@@ -1,0 +1,102 @@
+{
+  "forms": {
+    "builder": {
+      "newTitle": "Neues Formular",
+      "editTitle": "Formular bearbeiten",
+      "back": "Zurück zu den Formularen",
+      "direct": "Geht direkt an den Kunden.",
+      "viaReview": "Eine prüfende Person sieht es an, bevor der Kunde es sieht.",
+      "restored": "Ihre nicht gesendete Arbeit ist wieder da.",
+      "startOver": "Neu beginnen",
+      "step": {
+        "details": "Angaben",
+        "questions": "Fragen",
+        "preview": "Vorschau"
+      },
+      "continue": "Weiter",
+      "previous": "Zurück",
+      "send": "An den Kunden senden",
+      "sendForReview": "Zur Prüfung senden",
+      "client": "Kunde",
+      "chooseClient": "Kunden auswählen",
+      "clientChosen": "Kunde: {{name}}",
+      "searchClients": "Kunden suchen",
+      "noClients": "Kein Kunde mit diesem Namen.",
+      "name": "Name des Formulars",
+      "namePlaceholder": "Zum Beispiel Marken-Fragebogen",
+      "message": "Nachricht an den Kunden",
+      "messagePlaceholder": "Warum Sie fragen",
+      "longForm": "Dieses Formular wird lang. Abschnitte machen das Ausfüllen leichter.",
+      "addSection": "Abschnitt hinzufügen",
+      "split": "In Abschnitte aufteilen",
+      "firstSection": "Erster Abschnitt",
+      "untitledSection": "Abschnitt ohne Titel",
+      "nameSection": "Diesen Abschnitt benennen",
+      "sectionTitle": "Titel des Abschnitts",
+      "sectionUp": "Abschnitt nach oben",
+      "sectionDown": "Abschnitt nach unten",
+      "sectionDelete": "Abschnitt löschen",
+      "emptySection": "Dieser Abschnitt ist leer",
+      "addFirst": "Fügen Sie Ihre erste Frage hinzu",
+      "whatKind": "Welche Art von Antwort brauchen Sie?",
+      "addQuestion": "Frage hinzufügen",
+      "insertHere": "Frage hier einfügen",
+      "question": "Frage {{number}}",
+      "editQuestion": "Frage {{number}} bearbeiten:",
+      "untitledQuestion": "Frage ohne Titel",
+      "writeQuestion": "Schreiben Sie Ihre Frage",
+      "questionText": "Fragetext",
+      "options": "Optionen",
+      "option": "Option {{number}}",
+      "addOption": "Option hinzufügen",
+      "removeOption": "Option {{number}} entfernen",
+      "answerType": "Antworttyp",
+      "clientChooses": "Der Kunde kann wählen",
+      "several": "Mehrere Antworten",
+      "one": "Eine Antwort",
+      "section": "Abschnitt",
+      "up": "Nach oben",
+      "down": "Nach unten",
+      "duplicate": "Duplizieren",
+      "deleteQuestion": "Frage löschen",
+      "done": "Fertig",
+      "full": "Ein Formular hat bis zu {{max}} Fragen.",
+      "nextDirect": "Der Kunde bekommt eine E-Mail und kann sofort antworten.",
+      "nextReview": "Eine prüfende Person sieht es zuerst an. Der Kunde sieht es nach der Freigabe.",
+      "steps": {
+        "label": "Schritte des Formulars",
+        "needsFix": "muss korrigiert werden",
+        "details": {
+          "audience": "Der Kunde sieht",
+          "hint": "Für wen das Formular ist, sein Name und ein paar Worte dazu, warum gefragt wird."
+        },
+        "questions": {
+          "audience": "Der Kunde antwortet",
+          "hint": "Was gefragt wird, in einer Liste oder in Abschnitten."
+        },
+        "preview": {
+          "audience": "Letzter Blick",
+          "hint": "Das Formular, wie der Kunde es sieht. Öffnen Sie eine Frage, um sie zu ändern."
+        }
+      },
+      "fixSteps": "Prüfen Sie {{steps}} vor dem Senden."
+    },
+    "check": {
+      "client": "Wählen Sie, wer dieses Formular erhält.",
+      "title": "Geben Sie dem Formular einen Namen, damit der Kunde weiß, worum es geht.",
+      "noQuestion": "Fügen Sie mindestens eine Frage hinzu.",
+      "sectionTitle": "Benennen Sie diesen Abschnitt.",
+      "sectionEmpty": "Fügen Sie eine Frage hinzu oder löschen Sie diesen Abschnitt.",
+      "prompt": "Schreiben Sie diese Frage.",
+      "noOption": "Fügen Sie mindestens eine Option hinzu.",
+      "repeatedOption": "„{{option}}“ ist bereits eine Option."
+    },
+    "deleteSection": {
+      "title": "Diesen Abschnitt löschen?",
+      "body_one": "{{name}} hat {{count}} Frage. Behalten Sie sie in einem anderen Abschnitt oder löschen Sie sie ebenfalls.",
+      "body_other": "{{name}} hat {{count}} Fragen. Behalten Sie sie in einem anderen Abschnitt oder löschen Sie sie ebenfalls.",
+      "delete": "Fragen auch löschen",
+      "keep": "Fragen behalten"
+    }
+  }
+}

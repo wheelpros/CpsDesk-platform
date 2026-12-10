@@ -1,29 +1,22 @@
 import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
 import { useId, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import type { Locale } from "@cpsdesk/contracts";
 import { cn } from "@/shared/lib/cn";
 import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/shared/ui/dropdown-menu";
-import { applyLocale } from "../i18n/i18n";
 import { switchTheme, useTheme, type Theme } from "../theme/theme";
-import { centreOf, runViewTransition } from "../theme/view-transition";
+import { centreOf } from "../theme/view-transition";
+import { CornerLanguage, MenuLanguage } from "./language-menu";
 
 /*
  * Theme and language, together: as two rows at the top of the account menu in
  * the app, and as two compact switches in the corner of the signed-out pages.
- * A pick applies at once; in the menu it leaves the menu open.
+ * A theme pick applies at once; in the menu it leaves the menu open.
  */
 
 const THEME_OPTIONS: { value: Theme; icon: LucideIcon }[] = [
   { value: "light", icon: Sun },
   { value: "dark", icon: Moon },
   { value: "system", icon: Monitor },
-];
-
-/** Each language names itself, so the people who need it can read it. */
-const LANGUAGE_OPTIONS: { value: Locale; label: string; name: string }[] = [
-  { value: "en", label: "EN", name: "English" },
-  { value: "ar", label: "عربي", name: "العربية" },
 ];
 
 // Equal columns, so the pill (styles/motion.css `.segment-pill`) can glide by its own width.
@@ -60,35 +53,14 @@ function useThemePick(): [Theme | null, (theme: Theme, control: Element) => void
   ];
 }
 
-function useLanguage(): [Locale, (locale: Locale) => void] {
-  const { i18n } = useTranslation();
-  const locale: Locale = i18n.language === "ar" ? "ar" : "en";
-  const switchLanguage = (next: Locale) => {
-    if (next === locale) return;
-    runViewTransition(
-      async () => {
-        await applyLocale(next, true);
-        // Let React commit the new language before the browser takes the new snapshot.
-        await new Promise((resolve) => setTimeout(resolve, 0));
-      },
-      { kind: "language" },
-    );
-  };
-  return [locale, switchLanguage];
-}
-
 const indexOfTheme = (theme: Theme) => THEME_OPTIONS.findIndex((option) => option.value === theme);
-const indexOfLocale = (locale: Locale) =>
-  LANGUAGE_OPTIONS.findIndex((option) => option.value === locale);
 
 /** The two rows at the top of the account menu. */
 export function MenuPreferences() {
   const { t } = useTranslation();
   const theme = useTheme();
   const [picked, pickTheme] = useThemePick();
-  const [locale, setLocale] = useLanguage();
   const themeLabel = useId();
-  const languageLabel = useId();
 
   return (
     <>
@@ -113,31 +85,7 @@ export function MenuPreferences() {
           ))}
         </DropdownMenuRadioGroup>
       </div>
-      <div className={rowClass}>
-        <span id={languageLabel}>{t("preferences.language")}</span>
-        <DropdownMenuRadioGroup
-          aria-labelledby={languageLabel}
-          value={locale}
-          className={trackClass}
-        >
-          <SelectedPill index={indexOfLocale(locale)} count={LANGUAGE_OPTIONS.length} />
-          {LANGUAGE_OPTIONS.map(({ value, label, name }) => (
-            <DropdownMenuRadioItem
-              key={value}
-              value={value}
-              lang={value}
-              title={name}
-              onSelect={(event) => {
-                event.preventDefault();
-                setLocale(value);
-              }}
-              className={menuOptionClass}
-            >
-              {label}
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
-      </div>
+      <MenuLanguage />
     </>
   );
 }
@@ -147,7 +95,6 @@ export function CornerPreferences({ className }: { className?: string }) {
   const { t } = useTranslation();
   const theme = useTheme();
   const [picked, pickTheme] = useThemePick();
-  const [locale, setLocale] = useLanguage();
 
   return (
     <div className={cn("flex items-center gap-2", className)}>
@@ -167,22 +114,7 @@ export function CornerPreferences({ className }: { className?: string }) {
           </button>
         ))}
       </div>
-      <div role="group" aria-label={t("preferences.language")} className={trackClass}>
-        <SelectedPill index={indexOfLocale(locale)} count={LANGUAGE_OPTIONS.length} />
-        {LANGUAGE_OPTIONS.map(({ value, label, name }) => (
-          <button
-            key={value}
-            type="button"
-            lang={value}
-            aria-pressed={locale === value}
-            title={name}
-            onClick={() => setLocale(value)}
-            className={cn(optionClass, locale === value && "text-ink")}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <CornerLanguage />
     </div>
   );
 }

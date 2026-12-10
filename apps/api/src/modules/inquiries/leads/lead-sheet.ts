@@ -1,33 +1,11 @@
 import { TZDate } from "@date-fns/tz";
-import type { LeadStatus, Locale } from "@cpsdesk/contracts";
+import { textDirectionOf, type Locale } from "@cpsdesk/contracts";
+import { listSeparatorOf } from "../../../core/i18n/list-separator";
 import type { ExportedAnswer, InquiryLeads } from "./lead-export.repository";
-
-interface SheetLabels {
-  sheet: string;
-  fixed: string[];
-  removed: string;
-  status: Record<LeadStatus, string>;
-}
-
-const LABELS: Record<Locale, SheetLabels> = {
-  en: {
-    sheet: "Leads",
-    fixed: ["Name", "Email", "Phone", "Status", "Submitted"],
-    removed: "Removed questions",
-    status: { new: "New", contacted: "Contacted", client: "Client", archived: "Archived" },
-  },
-  ar: {
-    sheet: "العملاء المحتملون",
-    fixed: ["الاسم", "البريد الإلكتروني", "الهاتف", "الحالة", "تاريخ الإرسال"],
-    removed: "أسئلة محذوفة",
-    status: { new: "جديد", contacted: "تم التواصل", client: "عميل", archived: "مؤرشف" },
-  },
-};
-
-const LIST_SEPARATOR: Record<Locale, string> = { en: ", ", ar: "، " };
+import { LEAD_SHEET_LABELS } from "./lead-sheet.labels";
 
 const answerText = (answer: ExportedAnswer | undefined, locale: Locale) =>
-  answer ? (answer.text ?? (answer.choices ?? []).join(LIST_SEPARATOR[locale])) : "";
+  answer ? (answer.text ?? (answer.choices ?? []).join(listSeparatorOf(locale))) : "";
 
 /** The agency's own clock, to the minute: "2026-12-08 14:05". */
 const localTime = (at: Date, timeZone: string) =>
@@ -42,7 +20,7 @@ export function leadRows(
   locale: Locale,
   timeZone: string,
 ): string[][] {
-  const label = LABELS[locale];
+  const label = LEAD_SHEET_LABELS[locale];
   const asked = new Set(questions.map((question) => question.id));
   const removedOf = (answers: ExportedAnswer[]) =>
     answers.filter((answer) => !answer.questionId || !asked.has(answer.questionId));
@@ -90,7 +68,7 @@ export async function leadSheet(
   ];
   return writeXlsxFile(cells, {
     columns: header!.map((_, index) => ({ width: index < 5 ? 24 : 40 })),
-    sheet: LABELS[locale].sheet,
-    rightToLeft: locale === "ar",
+    sheet: LEAD_SHEET_LABELS[locale].sheet,
+    rightToLeft: textDirectionOf(locale) === "rtl",
   }).toBuffer();
 }

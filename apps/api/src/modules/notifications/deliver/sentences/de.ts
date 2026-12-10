@@ -1,0 +1,32 @@
+import { iso, type Sentences } from "./sentence";
+
+export const de: Sentences = {
+  "forms.needs_review": (p) => `${iso(p.actor)} hat ${iso(p.title)} zur Prüfung gesendet`,
+  "forms.released": (p) => `Ein neues Formular wartet auf Sie: ${iso(p.title)}`,
+  "forms.changed": (p) => `${iso(p.title)} wurde aktualisiert`,
+  "forms.approved": (p) => `${iso(p.actor)} hat ${iso(p.title)} freigegeben`,
+  "forms.returned": (p) => `${iso(p.actor)} hat ${iso(p.title)} mit Änderungen zurückgegeben`,
+  "forms.answered": (p) => `${iso(p.actor)} hat ${iso(p.title)} beantwortet`,
+  "meetings.booked": (p, w) => `${iso(p.actor)} hat ${iso(p.topic)} für ${w} gebucht`,
+  "meetings.proposed": (p, w) => `${iso(p.actor)} hat ${iso(p.topic)} für ${w} vorgeschlagen`,
+  "meetings.moved": (p, w) => `${iso(p.actor)} hat ${iso(p.topic)} auf ${w} verschoben`,
+  "meetings.confirmed": (p, w) => `${iso(p.actor)} hat ${iso(p.topic)} am ${w} bestätigt`,
+  "meetings.declined": (p, w) => `${iso(p.actor)} hat ${iso(p.topic)} am ${w} abgelehnt`,
+  "meetings.cancelled": (p, w) => `${iso(p.actor)} hat ${iso(p.topic)} am ${w} abgesagt`,
+  "meetings.requested": (p, w) =>
+    `${iso(p.actor)} hat einen Termin angefragt: ${iso(p.topic)}, ${w}`,
+  "meetings.request_changed": (p) => `${iso(p.actor)} hat die Anfrage geändert: ${iso(p.topic)}`,
+  "meetings.withdrawn": (p) => `${iso(p.actor)} hat die Anfrage zurückgezogen: ${iso(p.topic)}`,
+  "meetings.picked": (p, w) => `${iso(p.actor)} hat eine Zeit gebucht: ${w}`,
+  "content.awaiting_approval": (p) => `${iso(p.title)} wartet auf Ihre Freigabe`,
+  "content.approved": (p) => `${iso(p.actor)} hat ${iso(p.title)} freigegeben`,
+  "content.changes_requested": (p) => `${iso(p.actor)} hat Änderungen an ${iso(p.title)} angefragt`,
+  "projects.phase_published": (p) => `${iso(p.phase)} von ${iso(p.project)} ist bereit zur Ansicht`,
+  "projects.added_to_team": (p) => `Sie wurden dem Team von ${iso(p.project)} hinzugefügt`,
+  "files.shared": (p) =>
+    p.count === 1 ? "Eine neue Datei wartet auf Sie" : `${p.count} neue Dateien warten auf Sie`,
+  "leads.new": (p) => `Neuer Lead aus ${iso(p.inquiry)}: ${iso(p.name)}`,
+  "clients.manager_assigned": (p) => `Sie betreuen jetzt das Konto von ${iso(p.client)}`,
+  "clients.sign_up_waiting": (p) => `${iso(p.name)} von ${iso(p.company)} möchte beitreten`,
+  "announcements.sent": (p) => `Mitteilung: ${iso(p.title)}`,
+};

@@ -1,0 +1,148 @@
+{
+  "messages": {
+    "title": "Nachrichten",
+    "search": "Chats suchen",
+    "chats": "Chats",
+    "conversation": "Unterhaltung",
+    "newChat": "Neuer Chat",
+    "newChatLabel": "Chat beginnen",
+    "searchPeople": "Personen und Kunden suchen",
+    "noContacts": "Noch niemand, dem Sie schreiben können",
+    "contacts": {
+      "existing": "Ihre Chats",
+      "others": "Neuen Chat beginnen"
+    },
+    "tabs": {
+      "label": "Chats anzeigen",
+      "all": "Alle",
+      "clients": "Kunden",
+      "team": "Team"
+    },
+    "empty": {
+      "none": "Noch keine Chats. Beginnen Sie einen mit „Neuer Chat“.",
+      "noMatch": "Keine Chats passen zu Ihrer Suche."
+    },
+    "pick": {
+      "title": "Wählen Sie einen Chat"
+    },
+    "roles": {
+      "colleague": "Kollege",
+      "director": "Geschäftsführung",
+      "account_manager": "Kundenbetreuung",
+      "former_account_manager": "Ehemalige Kundenbetreuung",
+      "client": "Kunde"
+    },
+    "presence": {
+      "online": "online",
+      "typing": "schreibt…",
+      "seenToday": "zuletzt heute um {{time}} gesehen",
+      "seenYesterday": "zuletzt gestern um {{time}} gesehen",
+      "seenOn": "zuletzt am {{date}} um {{time}} gesehen"
+    },
+    "time": {
+      "today": "Heute",
+      "yesterday": "Gestern"
+    },
+    "status": {
+      "pending": "Wird gesendet",
+      "sent": "Gesendet",
+      "delivered": "Zugestellt",
+      "read": "Gelesen"
+    },
+    "unreadCount_one": "{{count}} ungelesene Nachricht",
+    "unreadCount_other": "{{count}} ungelesene Nachrichten",
+    "unreadLine": "Ungelesene Nachrichten",
+    "typeMessage": "Nachricht schreiben",
+    "send": "Senden",
+    "save": "Änderungen speichern",
+    "cancel": "Abbrechen",
+    "back": "Zurück zu den Chats",
+    "reply": "Antworten",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "actions": "Aktionen für die Nachricht",
+    "replyingTo": "Antwort auf",
+    "editing": "Nachricht bearbeiten",
+    "you": "Sie",
+    "goToQuoted": "Zur zitierten Nachricht",
+    "deleted": "Diese Nachricht wurde gelöscht",
+    "deletedQuote": "Nachricht gelöscht",
+    "editedMark": "bearbeitet",
+    "edited": "Nachricht bearbeitet",
+    "deletedToast": "Nachricht gelöscht",
+    "retry": "Nicht gesendet. Erneut versuchen",
+    "muted": "Stumm",
+    "deleteDialog": {
+      "title": "Diese Nachricht löschen?",
+      "body": "Sie wird für Sie beide als gelöscht angezeigt. Das lässt sich nicht rückgängig machen."
+    },
+    "readOnly": {
+      "short": "Nur lesen",
+      "note": "<name>{{name}}</name> ist nicht mehr Ihre Kundenbetreuung. Sie können diesen Chat lesen, aber nicht antworten."
+    },
+    "details": {
+      "title": "Chat-Infos",
+      "toggle": "Chat-Infos",
+      "close": "Chat-Infos schließen",
+      "role": "Rolle",
+      "linked": "In diesem Chat verknüpft"
+    },
+    "errors": {
+      "sendFailed": "Ihre Nachricht wurde nicht gesendet. Versuchen Sie es erneut.",
+      "openFailed": "Dieser Chat konnte nicht geöffnet werden. Versuchen Sie es erneut.",
+      "notFound": "Diese Nachricht ist nicht mehr da.",
+      "tooLate": "Nachrichten können nur in den ersten 5 Minuten geändert werden."
+    },
+    "askManager": "Ihrer Kundenbetreuung schreiben",
+    "links": {
+      "add": "Projekt, Phase, Beitrag oder Formular verknüpfen",
+      "search": "Projekte, Beiträge und Formulare suchen…",
+      "none": "Nichts zum Verknüpfen",
+      "remove": "Verknüpfung entfernen",
+      "hidden": "Sie können das nicht öffnen",
+      "types": {
+        "project": "Projekt",
+        "phase": "Phase",
+        "post": "Beitrag",
+        "form": "Formular"
+      }
+    },
+    "searchHit": {
+      "title": "Nachrichten"
+    },
+    "toast": {
+      "open": "Öffnen"
+    },
+    "mute": {
+      "label": "Benachrichtigungen stummschalten",
+      "mutedLabel": "Stumm. Benachrichtigungen ändern",
+      "off": "Benachrichtigungen wieder einschalten",
+      "for": {
+        "8h": "8 Stunden stummschalten",
+        "1w": "Eine Woche stummschalten",
+        "always": "Immer stummschalten"
+      },
+      "done": "Chat stummgeschaltet.",
+      "offDone": "Benachrichtigungen sind wieder an.",
+      "failed": "Die Benachrichtigungen dieses Chats konnten nicht geändert werden. Versuchen Sie es erneut."
+    },
+    "notify": {
+      "title": "Benachrichtigungen",
+      "push": "Browser-Benachrichtigungen",
+      "pushHint": "Neue Nachrichten und Benachrichtigungen erscheinen auf diesem Gerät, auch wenn das Portal geschlossen ist.",
+      "pushUnavailable": "Dieser Browser kann keine Benachrichtigungen des Portals anzeigen.",
+      "failed": "Die Browser-Benachrichtigungen konnten nicht geändert werden. Versuchen Sie es erneut.",
+      "email": "Per E-Mail über ungelesene Nachrichten informieren",
+      "emailHint": "Eine E-Mail, wenn Nachrichten 15 Minuten nach Eingang noch ungelesen sind.",
+      "emailOn": "E-Mails zu ungelesenen Nachrichten sind an.",
+      "emailOff": "E-Mails zu ungelesenen Nachrichten sind aus."
+    },
+    "profile": {
+      "title": "Nachrichten",
+      "hint": "Ihr Chat mit diesem Kunden.",
+      "none": "Noch keine Nachrichten.",
+      "open": "Chat öffnen",
+      "start": "Chat beginnen"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "forms": {
+    "fact": {
+      "questions_one": "Frage",
+      "questions_other": "Fragen",
+      "required": "Pflichtfelder",
+      "minutes_one": "Minute",
+      "minutes_other": "Minuten",
+      "minutesLeft_one": "Minute übrig",
+      "minutesLeft_other": "Minuten übrig",
+      "sections_one": "Abschnitt",
+      "sections_other": "Abschnitte",
+      "answered": "Beantwortet",
+      "perCompany": "Eine Antwort pro Unternehmen"
+    },
+    "reader": {
+      "title": "Formular",
+      "for": "Für",
+      "by": "Von",
+      "answeredBy": "Beantwortet von",
+      "returned": "Zurückgegeben:",
+      "noAnswer": "Keine Antwort",
+      "chosen": "Ausgewählt",
+      "answersClosed": "Sie können dieses Formular sehen, aber nicht die Antworten, weil Sie nicht zum Team dieses Kunden gehören."
+    },
+    "action": {
+      "export": "Nach Excel exportieren",
+      "sendAgain": "Erneut senden",
+      "withdraw": "Zurückziehen",
+      "edit": "Bearbeiten",
+      "return": "Zurückgeben",
+      "approve": "Freigeben und senden"
+    },
+    "return": {
+      "title": "Dieses Formular zurückgeben",
+      "note": "Was soll sich ändern?",
+      "missing": "Fügen Sie eine kurze Notiz für die Autorin oder den Autor hinzu.",
+      "submit": "Formular zurückgeben"
+    },
+    "withdraw": {
+      "title": "Dieses Formular zurückziehen?",
+      "body": "{{title}} verlässt den Prüfablauf. Sie können später eine Kopie senden.",
+      "bodyWithClient": "Der Kunde kann {{title}} nicht mehr öffnen oder beantworten. Sie können später eine Kopie senden.",
+      "submit": "Formular zurückziehen"
+    },
+    "editReleased": {
+      "title": "Ein Formular bearbeiten, das der Kunde schon hat?",
+      "reviewer": "Der Kunde behält das Formular und sieht Ihre Änderungen.",
+      "author": "Der Kunde sieht es erst wieder, wenn es erneut freigegeben wird.",
+      "submit": "Formular bearbeiten"
+    }
+  }
+}

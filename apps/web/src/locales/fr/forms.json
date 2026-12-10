@@ -1,0 +1,124 @@
+{
+  "forms": {
+    "title": "Formulaires",
+    "new": "Nouveau formulaire",
+    "subtitle": {
+      "reviewer": "Tous les formulaires et relectures.",
+      "author": "Les formulaires que vous avez créés pour vos clients.",
+      "client": "Les formulaires que {{agency}} vous a demandé de remplir."
+    },
+    "search": "Rechercher des formulaires",
+    "pager": "Pages des formulaires",
+    "listSeparator": ", ",
+    "more_one": "+ {{count}} autre",
+    "more_many": "+ {{count}} autres",
+    "more_other": "+ {{count}} autres",
+    "questionCount_one": "{{count}} question",
+    "questionCount_many": "{{count}} questions",
+    "questionCount_other": "{{count}} questions",
+    "filters": {
+      "client": "Client",
+      "allClients": "Tous les clients",
+      "status": "Statut",
+      "allStatuses": "Tous les statuts"
+    },
+    "status": {
+      "review": "En relecture",
+      "with_client": "Chez le client",
+      "returned": "Renvoyé",
+      "completed": "Rempli",
+      "withdrawn": "Retiré"
+    },
+    "heading": {
+      "to_review": "À relire",
+      "review": "En relecture",
+      "with_client": "Chez les clients",
+      "returned": "Renvoyés",
+      "completed": "Remplis",
+      "withdrawn": "Retirés",
+      "waiting": "Vous attendent",
+      "answered": "Remplis"
+    },
+    "since": {
+      "today": "aujourd'hui",
+      "days_one": "{{count}} jour",
+      "days_many": "{{count}} jours",
+      "days_other": "{{count}} jours"
+    },
+    "summary": {
+      "title": "Formulaires par statut",
+      "forms_one": "formulaire",
+      "forms_many": "formulaires",
+      "forms_other": "formulaires",
+      "longest": "Le plus long en relecture",
+      "clear": "Tout est à jour",
+      "nothing": "Rien n'est en relecture.",
+      "review": "Relire",
+      "view": "Voir"
+    },
+    "empty": {
+      "none": "Aucun formulaire pour l'instant",
+      "noMatch": "Aucun formulaire ne correspond",
+      "noMatchHint": "Modifiez la recherche ou les filtres.",
+      "clear": "Effacer les filtres",
+      "staffHint": "Créez un formulaire pour demander à un client ce dont vous avez besoin.",
+      "clientHint": "Les formulaires envoyés par votre équipe apparaissent ici."
+    },
+    "client": {
+      "sent": "Envoyé le {{date}}"
+    },
+    "type": {
+      "text": "Texte",
+      "paragraph": "Paragraphe",
+      "file": "Envoi de fichier",
+      "checklist": "Liste de choix"
+    },
+    "typeHint": {
+      "text": "Une ligne courte",
+      "paragraph": "Quelques phrases",
+      "file": "Le client envoie un fichier",
+      "checklist": "Choisir parmi des options"
+    },
+    "question": {
+      "options_one": "{{count}} option",
+      "options_many": "{{count}} options",
+      "options_other": "{{count}} options",
+      "one": "une réponse",
+      "several": "plusieurs réponses",
+      "required": "Obligatoire",
+      "optional": "Facultatif",
+      "optionalNote": "· facultatif"
+    },
+    "toast": {
+      "sent": "Envoyé au client",
+      "sentForReview": "Envoyé en relecture",
+      "approved": "Approuvé et envoyé au client",
+      "returned": "Renvoyé à l'auteur",
+      "withdrawn": "Formulaire retiré",
+      "questionDeleted": "Question supprimée",
+      "moved": "Déplacée vers {{section}}",
+      "sectionDeleted": "Section supprimée",
+      "sectionDeletedKept": "Section supprimée, questions conservées"
+    },
+    "errors": {
+      "gone": "Ce formulaire n'est plus là.",
+      "changed": "Quelqu'un a modifié ce formulaire avant vous. Vérifiez-le à nouveau.",
+      "editClash": "Quelqu'un a modifié ou traité ce formulaire pendant que vous l'éditiez. Rouvrez-le pour continuer.",
+      "notAllowed": "Vous ne pouvez plus envoyer ce formulaire à ce client."
+    },
+    "leave": {
+      "title": "Quitter sans envoyer ?",
+      "body": "Ce formulaire n'est pas envoyé. Votre travail reste dans ce navigateur jusqu'à votre retour.",
+      "filesTitle": "Quitter sans envoyer vos fichiers ?",
+      "filesBody": "Vos réponses écrites sont enregistrées. Les fichiers ne partent qu'avec le formulaire, vous devrez donc les choisir à nouveau."
+    },
+    "profile": {
+      "assigned": "Questionnaires attribués",
+      "assignedHint": "Tous les formulaires créés pour ce client.",
+      "assignedNone": "Aucun formulaire n'a encore été créé pour ce client.",
+      "responses": "Réponses",
+      "responsesHint": "Les formulaires que ce client a remplis.",
+      "responsesNone": "Ce client n'a encore rempli aucun formulaire."
+    }
+  }
+}

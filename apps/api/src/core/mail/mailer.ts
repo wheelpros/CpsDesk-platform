@@ -1,4 +1,5 @@
 import nodemailer, { type Transporter } from "nodemailer";
+import type { Locale } from "@cpsdesk/contracts";
 import type { AppConfig } from "../../config";
 
 export interface OutgoingMail {
@@ -8,7 +9,7 @@ export interface OutgoingMail {
   subject: string;
   html: string;
   text: string;
-  locale: "ar" | "en";
+  locale: Locale;
   /** Calendar invites, mostly. Kept small: they travel inside the message. */
   attachments?: MailAttachment[];
 }

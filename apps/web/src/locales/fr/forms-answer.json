@@ -1,0 +1,85 @@
+{
+  "forms": {
+    "answer": {
+      "from": "De la part de {{agency}}",
+      "start": "Commencer",
+      "continue": "Continuer",
+      "contents": "Ce qui est demandé",
+      "startedBy_one": "{{names}} a aussi commencé à répondre. Votre entreprise envoie une seule réponse.",
+      "startedBy_many": "{{names}} ont aussi commencé à répondre. Votre entreprise envoie une seule réponse.",
+      "startedBy_other": "{{names}} ont aussi commencé à répondre. Votre entreprise envoie une seule réponse.",
+      "saveAndClose": "Enregistrer et fermer",
+      "backToForms": "Retour aux formulaires",
+      "seeAnswers": "Voir mes réponses",
+      "soFar": "Vos réponses jusqu'ici",
+      "sections": "Sections",
+      "allSections": "Toutes les sections",
+      "skip": "Passer",
+      "next": "Suivant",
+      "nextSection": "Section suivante",
+      "review": "Vérifier les réponses",
+      "back": "Retour",
+      "change": "Modifier cette réponse",
+      "needed": "Répondez à cette question pour continuer.",
+      "notYet": "Pas encore de réponse",
+      "typeHere": "Saisissez votre réponse",
+      "writeHere": "Écrivez autant que vous voulez",
+      "clearChoice": "Effacer le choix",
+      "chooseOne": "Choisissez une réponse",
+      "chooseSeveral": "Choisissez toutes les réponses qui conviennent",
+      "chooseFile": "Choisir un fichier",
+      "dropHint": "ou déposez-le ici, jusqu'à {{size}}",
+      "fileReady": "prêt à être envoyé",
+      "removeFile": "Retirer le fichier",
+      "fileTooBig": "Ce fichier est trop volumineux. Choisissez-en un plus petit.",
+      "fileBad": "Ce fichier ne peut pas être utilisé. Choisissez-en un autre.",
+      "about_one": "Environ {{count}} minute",
+      "about_many": "Environ {{count}} minutes",
+      "about_other": "Environ {{count}} minutes",
+      "gone": "Ce formulaire ne vous attend plus.",
+      "changed": "Votre équipe a modifié ce formulaire. Vérifiez vos réponses et renvoyez-le.",
+      "alreadySent": "Un collègue a déjà envoyé ce formulaire.",
+      "fileType": "Ce type de fichier ne peut pas être envoyé. Choisissez-en un autre."
+    },
+    "keys": {
+      "text": "Appuyez sur Entrée pour continuer",
+      "paragraph": "Appuyez sur Ctrl + Entrée pour continuer",
+      "file": "Un seul fichier",
+      "one": "Choisissez une réponse, ou appuyez sur sa lettre",
+      "several": "Choisissez toutes les réponses qui conviennent, ou appuyez sur leurs lettres"
+    },
+    "progress": {
+      "label": "Progression",
+      "answered": "{{done}} sur {{total}} répondues",
+      "of": "{{done}} sur {{total}}",
+      "done": "Terminé",
+      "question": "Question {{number}} sur {{total}}",
+      "section": "Section {{number}} sur {{total}} : {{name}}",
+      "requiredLeft_one": "{{count}} obligatoire restante",
+      "requiredLeft_many": "{{count}} obligatoires restantes",
+      "requiredLeft_other": "{{count}} obligatoires restantes",
+      "optionalLeft": "Il ne reste que des questions facultatives",
+      "allAnswered": "Tout est répondu"
+    },
+    "save": {
+      "saving": "Enregistrement…",
+      "saved": "Enregistré",
+      "failed": "Pas encore enregistré"
+    },
+    "review": {
+      "title": "Vérifiez vos réponses",
+      "warning": "Vous ne pourrez plus les modifier après l'envoi.",
+      "needed_one": "Encore à remplir ({{count}})",
+      "needed_many": "Encore à remplir ({{count}})",
+      "needed_other": "Encore à remplir ({{count}})",
+      "send": "Envoyer les réponses",
+      "sending": "Envoi…"
+    },
+    "sent": {
+      "title": "Merci, vos réponses sont envoyées",
+      "body": "{{agency}} va les lire et reviendra vers vous.",
+      "by": "Envoyé par {{name}}, {{date}}",
+      "next": "Répondre au formulaire suivant"
+    }
+  }
+}

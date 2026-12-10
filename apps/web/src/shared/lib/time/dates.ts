@@ -1,11 +1,14 @@
 import { useTranslation } from "react-i18next";
+import { INTL_LOCALES } from "@cpsdesk/contracts";
+import { localeOf } from "@/shared/i18n/current-locale";
 
 /*
- * Dates follow the reading language: "2 Sept 2026" in English, Arabic month
- * names in Arabic. Arabic keeps Western digits, as the original portal did.
+ * Dates follow the reading language: "2 Sept 2026" in English, "2 sept. 2026"
+ * in French, Arabic month names in Arabic. Arabic keeps Western digits, as
+ * the original portal did.
  */
 export function dateLocaleOf(language: string): string {
-  return language.startsWith("ar") ? "ar-EG-u-nu-latn" : "en-GB";
+  return INTL_LOCALES[localeOf(language)];
 }
 
 export function formatDate(iso: string, language: string): string {

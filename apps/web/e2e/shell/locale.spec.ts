@@ -18,8 +18,19 @@ test.describe("an Arabic browser on an English agency", () => {
   });
 });
 
-test.describe("a browser in a language the portal doesn't offer", () => {
+test.describe("a French browser", () => {
   test.use({ locale: "fr-FR" });
+
+  test("opens in French, left to right, on an Arabic agency", async ({ page }) => {
+    await page.goto(agencyUrl("beta", "/sign-in"));
+    await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+    await expect(page.getByRole("button", { name: "Langue : Français" })).toBeVisible();
+  });
+});
+
+test.describe("a browser in a language the portal doesn't offer", () => {
+  test.use({ locale: "ja-JP" });
 
   test("falls back to the agency's default", async ({ page }) => {
     await page.goto(agencyUrl("beta", "/sign-in"));

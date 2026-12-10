@@ -1,0 +1,85 @@
+{
+  "forms": {
+    "answer": {
+      "from": "Da {{agency}}",
+      "start": "Inizia",
+      "continue": "Continua",
+      "contents": "Cosa viene chiesto",
+      "startedBy_one": "Anche {{names}} ha iniziato a rispondere. La tua azienda invia una sola risposta.",
+      "startedBy_many": "Anche {{names}} hanno iniziato a rispondere. La tua azienda invia una sola risposta.",
+      "startedBy_other": "Anche {{names}} hanno iniziato a rispondere. La tua azienda invia una sola risposta.",
+      "saveAndClose": "Salva e chiudi",
+      "backToForms": "Torna ai moduli",
+      "seeAnswers": "Vedi le mie risposte",
+      "soFar": "Le tue risposte finora",
+      "sections": "Sezioni",
+      "allSections": "Tutte le sezioni",
+      "skip": "Salta",
+      "next": "Avanti",
+      "nextSection": "Sezione successiva",
+      "review": "Rivedi le risposte",
+      "back": "Indietro",
+      "change": "Cambia questa risposta",
+      "needed": "Rispondi a questa domanda per continuare.",
+      "notYet": "Ancora senza risposta",
+      "typeHere": "Scrivi la tua risposta",
+      "writeHere": "Scrivi quanto vuoi",
+      "clearChoice": "Cancella scelta",
+      "chooseOne": "Scegline una",
+      "chooseSeveral": "Scegli tutte quelle pertinenti",
+      "chooseFile": "Scegli un file",
+      "dropHint": "o rilascialo qui, fino a {{size}}",
+      "fileReady": "pronto per l'invio",
+      "removeFile": "Rimuovi file",
+      "fileTooBig": "Questo file è troppo grande. Scegline uno più piccolo.",
+      "fileBad": "Questo file non può essere usato. Scegline un altro.",
+      "about_one": "Circa {{count}} minuto",
+      "about_many": "Circa {{count}} minuti",
+      "about_other": "Circa {{count}} minuti",
+      "gone": "Questo modulo non ti sta più aspettando.",
+      "changed": "Il tuo team ha modificato questo modulo. Controlla le risposte e invia di nuovo.",
+      "alreadySent": "Un collega ha già inviato questo modulo.",
+      "fileType": "Questo tipo di file non può essere inviato. Scegline un altro."
+    },
+    "keys": {
+      "text": "Premi Invio per continuare",
+      "paragraph": "Premi Ctrl + Invio per continuare",
+      "file": "Un solo file",
+      "one": "Scegline una o premi la sua lettera",
+      "several": "Scegli tutte quelle pertinenti o premi le loro lettere"
+    },
+    "progress": {
+      "label": "Avanzamento",
+      "answered": "{{done}} di {{total}} con risposta",
+      "of": "{{done}} di {{total}}",
+      "done": "Fatto",
+      "question": "Domanda {{number}} di {{total}}",
+      "section": "Sezione {{number}} di {{total}}: {{name}}",
+      "requiredLeft_one": "Manca {{count}} obbligatoria",
+      "requiredLeft_many": "Mancano {{count}} obbligatorie",
+      "requiredLeft_other": "Mancano {{count}} obbligatorie",
+      "optionalLeft": "Restano solo domande facoltative",
+      "allAnswered": "Hai risposto a tutto"
+    },
+    "save": {
+      "saving": "Salvataggio…",
+      "saved": "Salvato",
+      "failed": "Non ancora salvato"
+    },
+    "review": {
+      "title": "Controlla le tue risposte",
+      "warning": "Non potrai modificarle dopo l'invio.",
+      "needed_one": "Ancora da compilare ({{count}})",
+      "needed_many": "Ancora da compilare ({{count}})",
+      "needed_other": "Ancora da compilare ({{count}})",
+      "send": "Invia risposte",
+      "sending": "Invio…"
+    },
+    "sent": {
+      "title": "Grazie, le tue risposte sono state inviate",
+      "body": "{{agency}} le leggerà e ti ricontatterà.",
+      "by": "Inviato da {{name}}, {{date}}",
+      "next": "Rispondi al modulo successivo"
+    }
+  }
+}

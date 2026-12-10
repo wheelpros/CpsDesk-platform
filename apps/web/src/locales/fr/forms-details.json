@@ -1,0 +1,57 @@
+{
+  "forms": {
+    "fact": {
+      "questions_one": "Question",
+      "questions_many": "Questions",
+      "questions_other": "Questions",
+      "required": "Obligatoires",
+      "minutes_one": "Minute",
+      "minutes_many": "Minutes",
+      "minutes_other": "Minutes",
+      "minutesLeft_one": "Minute restante",
+      "minutesLeft_many": "Minutes restantes",
+      "minutesLeft_other": "Minutes restantes",
+      "sections_one": "Section",
+      "sections_many": "Sections",
+      "sections_other": "Sections",
+      "answered": "Répondu",
+      "perCompany": "Une réponse par entreprise"
+    },
+    "reader": {
+      "title": "Formulaire",
+      "for": "Pour",
+      "by": "Par",
+      "answeredBy": "Répondu par",
+      "returned": "Renvoyé :",
+      "noAnswer": "Pas de réponse",
+      "chosen": "Choisi",
+      "answersClosed": "Vous pouvez voir ce formulaire mais pas ses réponses, car vous ne faites pas partie de l'équipe de ce client."
+    },
+    "action": {
+      "export": "Exporter vers Excel",
+      "sendAgain": "Renvoyer",
+      "withdraw": "Retirer",
+      "edit": "Modifier",
+      "return": "Renvoyer à l'auteur",
+      "approve": "Approuver et envoyer"
+    },
+    "return": {
+      "title": "Renvoyer ce formulaire",
+      "note": "Que faut-il changer ?",
+      "missing": "Ajoutez une courte note pour l'auteur.",
+      "submit": "Renvoyer le formulaire"
+    },
+    "withdraw": {
+      "title": "Retirer ce formulaire ?",
+      "body": "{{title}} quitte le circuit de relecture. Vous pourrez en envoyer une copie plus tard.",
+      "bodyWithClient": "Le client ne peut plus ouvrir ni remplir {{title}}. Vous pourrez en envoyer une copie plus tard.",
+      "submit": "Retirer le formulaire"
+    },
+    "editReleased": {
+      "title": "Modifier un formulaire que le client a reçu ?",
+      "reviewer": "Le client garde le formulaire et voit vos modifications.",
+      "author": "Il est retiré au client jusqu'à ce qu'un relecteur l'approuve à nouveau.",
+      "submit": "Modifier le formulaire"
+    }
+  }
+}

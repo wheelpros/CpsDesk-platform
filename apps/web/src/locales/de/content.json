@@ -1,0 +1,103 @@
+{
+  "content": {
+    "public": "Öffentlich",
+    "someone": "Jemand",
+    "pager": "Seiten der Beiträge",
+    "columns": {
+      "post": "Beitrag",
+      "client": "Kunde",
+      "type": "Typ",
+      "date": "Veröffentlichung",
+      "actions": "Aktionen"
+    },
+    "view": "Ansehen",
+    "viewNamed": "{{name}} ansehen",
+    "actionsFor": "Weitere Aktionen für {{name}}",
+    "backToContent": "Zurück zu Inhalte",
+    "search": {
+      "long": "Beiträge nach Titel suchen",
+      "short": "Beiträge suchen"
+    },
+    "staff": {
+      "subtitle": "Planen, schreiben und terminieren Sie Beiträge für Ihre Kunden.",
+      "awaiting_one": "{{count}} Beitrag wartet auf die Antwort eines Kunden.",
+      "awaiting_other": "{{count}} Beiträge warten auf die Antwort eines Kunden.",
+      "new": "Neuer Beitrag"
+    },
+    "client": {
+      "subtitle": "Beiträge, die Ihre Agentur für Sie vorbereitet hat, und was als Nächstes kommt.",
+      "review_one": "{{count}} Beitrag braucht Ihre Prüfung",
+      "review_other": "{{count}} Beiträge brauchen Ihre Prüfung",
+      "reviewHint": "Öffnen Sie einen Beitrag, um ihn freizugeben oder Änderungen zu nennen.",
+      "reviewAction": "Prüfen"
+    },
+    "filters": {
+      "type": "Typ",
+      "allTypes": "Alle Typen",
+      "stage": "Status",
+      "allStages": "Alle Status",
+      "client": "Kunde",
+      "anyClient": "Alle Kunden",
+      "searchClients": "Kunden suchen",
+      "noClients": "Keine Kunden gefunden.",
+      "sort": "Sortieren",
+      "clear": "Filter zurücksetzen"
+    },
+    "sort": {
+      "newest": "Neueste",
+      "oldest": "Älteste",
+      "date": "Veröffentlichung",
+      "title": "Titel A–Z"
+    },
+    "type": {
+      "social": "Social-Media-Beitrag",
+      "videos": "Video",
+      "articles": "Artikel",
+      "campaign": "Kampagne",
+      "photos": "Fotos",
+      "events": "Veranstaltung",
+      "reports": "Bericht",
+      "design": "Design",
+      "training": "Schulung",
+      "newsletter": "Newsletter"
+    },
+    "shape": {
+      "square": "Quadrat",
+      "portrait": "Hochformat",
+      "story": "Story",
+      "landscape": "Querformat"
+    },
+    "priority": {
+      "low": "Niedrig",
+      "medium": "Mittel",
+      "high": "Hoch"
+    },
+    "stage": {
+      "draft": "Entwurf",
+      "awaiting": "Wartet auf Kunden",
+      "scheduled": "Geplant",
+      "live": "Live"
+    },
+    "card": {
+      "noDate": "Noch kein Datum",
+      "progress": "{{done}}/{{total}} erledigt",
+      "images_one": "{{count}} Bild",
+      "images_other": "{{count}} Bilder"
+    },
+    "empty": {
+      "none": "Noch keine Beiträge",
+      "noMatch": "Keine passenden Beiträge",
+      "noMatchHint": "Versuchen Sie eine andere Suche oder setzen Sie die Filter zurück.",
+      "staffHint": "Erstellen Sie einen Beitrag, um Inhalte für einen Kunden zu planen.",
+      "clientHint": "Beiträge, die Ihre Agentur mit Ihnen teilt, erscheinen hier."
+    },
+    "profile": {
+      "title": "Sichtbare Inhalte",
+      "hint": "Beiträge, die dieser Kunde sehen kann, und was auf seine Antwort wartet.",
+      "awaiting_one": "{{count}} wartet auf seine Antwort",
+      "awaiting_other": "{{count}} warten auf seine Antwort",
+      "awaitingLabel": "Wartet auf den Kunden",
+      "none": "Dieser Kunde sieht noch keine Beiträge."
+    }
+  }
+}

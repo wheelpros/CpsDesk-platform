@@ -1,10 +1,10 @@
-import type { Locale } from "@cpsdesk/contracts";
+import { localeOfTag, type Locale } from "@cpsdesk/contracts";
 
 /** The first of the browser's preferred languages that the app speaks, if any. */
 export function browserLocale(languages: readonly string[]): Locale | null {
   for (const language of languages) {
-    const primary = language.toLowerCase().split("-")[0];
-    if (primary === "ar" || primary === "en") return primary;
+    const locale = localeOfTag(language);
+    if (locale) return locale;
   }
   return null;
 }

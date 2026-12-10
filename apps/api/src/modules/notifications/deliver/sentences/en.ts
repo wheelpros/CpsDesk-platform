@@ -1,0 +1,31 @@
+import { iso, type Sentences } from "./sentence";
+
+export const en: Sentences = {
+  "forms.needs_review": (p) => `${iso(p.actor)} sent ${iso(p.title)} for review`,
+  "forms.released": (p) => `A new form is waiting for you: ${iso(p.title)}`,
+  "forms.changed": (p) => `${iso(p.title)} was updated`,
+  "forms.approved": (p) => `${iso(p.actor)} approved ${iso(p.title)}`,
+  "forms.returned": (p) => `${iso(p.actor)} sent ${iso(p.title)} back with changes`,
+  "forms.answered": (p) => `${iso(p.actor)} answered ${iso(p.title)}`,
+  "meetings.booked": (p, w) => `${iso(p.actor)} booked ${iso(p.topic)} for ${w}`,
+  "meetings.proposed": (p, w) => `${iso(p.actor)} proposed ${iso(p.topic)} for ${w}`,
+  "meetings.moved": (p, w) => `${iso(p.actor)} moved ${iso(p.topic)} to ${w}`,
+  "meetings.confirmed": (p, w) => `${iso(p.actor)} confirmed ${iso(p.topic)} on ${w}`,
+  "meetings.declined": (p, w) => `${iso(p.actor)} declined ${iso(p.topic)} on ${w}`,
+  "meetings.cancelled": (p, w) => `${iso(p.actor)} cancelled ${iso(p.topic)} on ${w}`,
+  "meetings.requested": (p, w) => `${iso(p.actor)} asked for a meeting: ${iso(p.topic)}, ${w}`,
+  "meetings.request_changed": (p) => `${iso(p.actor)} changed their request: ${iso(p.topic)}`,
+  "meetings.withdrawn": (p) => `${iso(p.actor)} withdrew their request: ${iso(p.topic)}`,
+  "meetings.picked": (p, w) => `${iso(p.actor)} booked a time: ${w}`,
+  "content.awaiting_approval": (p) => `${iso(p.title)} is waiting for your approval`,
+  "content.approved": (p) => `${iso(p.actor)} approved ${iso(p.title)}`,
+  "content.changes_requested": (p) => `${iso(p.actor)} asked for changes to ${iso(p.title)}`,
+  "projects.phase_published": (p) => `${iso(p.phase)} of ${iso(p.project)} is ready to view`,
+  "projects.added_to_team": (p) => `You were added to the team of ${iso(p.project)}`,
+  "files.shared": (p) =>
+    p.count === 1 ? "A new file is waiting for you" : `${p.count} new files are waiting for you`,
+  "leads.new": (p) => `New lead from ${iso(p.inquiry)}: ${iso(p.name)}`,
+  "clients.manager_assigned": (p) => `You are now the account manager for ${iso(p.client)}`,
+  "clients.sign_up_waiting": (p) => `${iso(p.name)} of ${iso(p.company)} asked to join`,
+  "announcements.sent": (p) => `Announcement: ${iso(p.title)}`,
+};

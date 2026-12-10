@@ -1,0 +1,140 @@
+{
+  "inquiries": {
+    "builder": {
+      "newTitle": "Neue Anfrage",
+      "newSubtitle": "Ein öffentliches Formular, das Antworten in Leads verwandelt.",
+      "editTitle": "Anfrage bearbeiten",
+      "editSubtitle": "Änderungen erscheinen sofort im Formular.",
+      "backToInquiry": "Zurück zur Anfrage",
+      "back": "Zurück",
+      "next": "Weiter",
+      "create": "Anfrage erstellen",
+      "save": "Änderungen speichern",
+      "created": "{{name}} ist bereit zum Teilen.",
+      "saved": "{{name}} wurde gespeichert.",
+      "stale": "Jemand anderes hat diese Anfrage geändert, während Sie sie bearbeitet haben. Laden Sie neu, um die Änderungen zu sehen, und nehmen Sie Ihre dann erneut vor.",
+      "fixSteps": "Prüfen Sie {{steps}} vor dem Speichern.",
+      "leave": {
+        "title": "Ohne Speichern verlassen?",
+        "body": "Ihre Änderungen an dieser Anfrage gehen verloren."
+      },
+      "steps": {
+        "label": "Schritte der Anfrage",
+        "needsFix": "muss korrigiert werden",
+        "details": {
+          "title": "Angaben",
+          "audience": "Besucher sehen",
+          "hint": "Titel und Einleitung eröffnen das Formular; über den Link findet man es."
+        },
+        "questions": {
+          "title": "Fragen",
+          "audience": "Besucher antworten",
+          "hint": "Wie man sie erreicht, was gefragt wird und was sie nach dem Senden lesen."
+        },
+        "settings": {
+          "title": "Einstellungen",
+          "audience": "Nur das Team",
+          "hint": "Wer die Leads nachverfolgt und wann das Formular keine Antworten mehr annimmt."
+        },
+        "preview": {
+          "title": "Vorschau",
+          "audience": "Letzter Blick",
+          "hint": "Das Formular, wie Besucher es sehen. Probieren Sie es aus: Es wird nichts gesendet."
+        }
+      },
+      "title": "Titel",
+      "intro": "Einleitung",
+      "introHint": "Ein paar Zeilen unter dem Titel, wofür das Formular gedacht ist.",
+      "slug": "Link",
+      "slugHint": "Kleinbuchstaben, Ziffern und Bindestriche.",
+      "linkPreview": "Antworten unter",
+      "slugMoved": "Der alte Link funktioniert dann nicht mehr. Wer ihn hat, braucht den neuen.",
+      "contact": {
+        "title": "Kontaktdaten",
+        "nameAlways": "Der Name wird immer abgefragt. Fragen Sie nach E-Mail, Telefonnummer oder beidem.",
+        "emailRule": "E-Mail",
+        "phoneRule": "Telefon",
+        "rules": {
+          "required": "Pflichtfeld",
+          "optional": "Optional",
+          "off": "Nicht fragen"
+        }
+      },
+      "questions": {
+        "title_one": "{{count}} Frage",
+        "title_other": "{{count}} Fragen",
+        "answersKept_one": "Der {{count}} bereits eingegangene Lead behält seine Antworten, auch auf Fragen, die Sie entfernen.",
+        "answersKept_other": "Die {{count}} bereits eingegangenen Leads behalten ihre Antworten, auch auf Fragen, die Sie entfernen.",
+        "heading": "Frage {{number}} · {{kind}}",
+        "prompt": "Frage {{number}}",
+        "type": "Typ",
+        "types": {
+          "text": "Kurze Antwort",
+          "paragraph": "Absatz",
+          "checklist": "Auswahlliste"
+        },
+        "add": {
+          "text": "Kurze Antwort hinzufügen",
+          "paragraph": "Absatz hinzufügen",
+          "checklist": "Auswahlliste hinzufügen"
+        },
+        "required": "Pflichtfeld",
+        "single": "Nur eine Auswahl",
+        "singleHint": "Optionsfelder statt Kontrollkästchen.",
+        "moveUp": "Frage {{number}} nach oben",
+        "moveDown": "Frage {{number}} nach unten",
+        "remove": "Frage {{number}} entfernen",
+        "full_one": "Eine Anfrage hat bis zu {{count}} Frage.",
+        "full_other": "Eine Anfrage hat bis zu {{count}} Fragen.",
+        "untitled": "Frage ohne Titel"
+      },
+      "options": {
+        "title": "Auswahlmöglichkeiten",
+        "option": "Auswahl {{number}}",
+        "remove": "Auswahl {{number}} entfernen",
+        "add": "Auswahl hinzufügen"
+      },
+      "thankYou": "Dankesnachricht",
+      "thankYouHint": "Wird nach dem Senden angezeigt. Leer lassen für die übliche Nachricht.",
+      "owner": "Inhaber",
+      "ownerHint": "Erhält zu jedem neuen Lead eine E-Mail und verfolgt ihn nach.",
+      "pickOwner": "Inhaber auswählen",
+      "searchPeople": "Personen suchen",
+      "noPeople": "Niemand passt",
+      "reference": "Referenz",
+      "referenceHint": "Ihr eigener Code dafür, etwa eine Kampagne. Besucher sehen ihn nicht.",
+      "takingAnswers": "Nimmt Antworten an",
+      "takingAnswersHint": "Ausschalten, um das Formular zu schließen, ohne es zu löschen.",
+      "closesOn": "Schlusstag",
+      "closesOnHint": "Der letzte Tag, an dem Antworten angenommen werden. Leer lassen, damit es offen bleibt.",
+      "noClosingDay": "Kein Schlusstag",
+      "clearClosingDay": "Kein Schlusstag",
+      "preview": {
+        "link": "Link",
+        "yes": "Ja",
+        "no": "Nein",
+        "form": "Das Formular",
+        "untitled": "Anfrage ohne Titel",
+        "tryIt": "Meine Antworten prüfen",
+        "nothingSent": "Das ist eine Vorschau: Es wird nichts gesendet.",
+        "allGood": "Diese Antworten würden angenommen."
+      },
+      "errors": {
+        "title": "Geben Sie der Anfrage einen Titel.",
+        "tooLong": "Das ist zu lang.",
+        "slug": "Verwenden Sie Kleinbuchstaben, Ziffern und einzelne Bindestriche, wie free-audit.",
+        "slugTaken": "Eine andere Anfrage verwendet diesen Link bereits. Wählen Sie einen anderen.",
+        "prompt": "Schreiben Sie die Frage.",
+        "optionEmpty": "Füllen Sie jede Auswahl aus oder entfernen Sie die leeren.",
+        "optionNeeded": "Fügen Sie mindestens eine Auswahl hinzu.",
+        "optionTwice": "Jede Auswahl muss anders sein.",
+        "optionLimit": "Eine Auswahlliste hat bis zu 20 Auswahlmöglichkeiten.",
+        "questionNeeded": "Fügen Sie mindestens eine Frage hinzu.",
+        "questionLimit": "Eine Anfrage hat bis zu 30 Fragen.",
+        "owner": "Wählen Sie, wer die Leads nachverfolgt.",
+        "closesInThePast": "Wählen Sie heute oder einen späteren Tag.",
+        "contact": "Fragen Sie nach E-Mail oder Telefonnummer, damit der Lead erreichbar ist."
+      }
+    }
+  }
+}

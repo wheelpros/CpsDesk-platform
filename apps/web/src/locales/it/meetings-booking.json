@@ -1,0 +1,78 @@
+{
+  "meetings": {
+    "availabilityForm": {
+      "title": "La tua disponibilità",
+      "description": "Quando clienti e ospiti possono prenotarti.",
+      "zone": "Fuso orario",
+      "searchZones": "Cerca fusi orari",
+      "noZones": "Nessun fuso orario corrisponde.",
+      "slot": "Durata dello slot",
+      "buffer": "Pausa tra le riunioni",
+      "notice": "Preavviso minimo",
+      "horizon": "Prenotabile fino a",
+      "hours": "Orari settimanali",
+      "addRange": "Aggiungi orari di {{day}}",
+      "removeRange": "Rimuovi questi orari di {{day}}",
+      "closed": "Non disponibile",
+      "from": "Dalle",
+      "to": "Alle",
+      "badRange": "Ogni fascia deve finire dopo l'inizio, senza sovrapporsi a un'altra.",
+      "timeOff": "Giorni di assenza",
+      "addTimeOff": "Aggiungi giorni di assenza",
+      "removeTimeOff": "Rimuovi questi giorni di assenza",
+      "firstDay": "Primo giorno",
+      "lastDay": "Ultimo giorno",
+      "label": "Nota",
+      "noTimeOff": "Nessun giorno di assenza previsto.",
+      "notSaved": "Questi sono gli orari abituali della tua agenzia. Salvali per iniziare a ricevere prenotazioni.",
+      "save": "Salva orari",
+      "none": "Nessuno"
+    },
+    "weekdays": {
+      "mon": "Lunedì",
+      "tue": "Martedì",
+      "wed": "Mercoledì",
+      "thu": "Giovedì",
+      "fri": "Venerdì",
+      "sat": "Sabato",
+      "sun": "Domenica"
+    },
+    "link": {
+      "title": "Invia un link di prenotazione",
+      "description": "Scelgono uno dei tuoi orari liberi e la prenotazione è fatta. Il link di un cliente va al suo titolare.",
+      "window": "Aperto per",
+      "send": "Invia link",
+      "until": "Fino al {{date}}",
+      "withdraw": "Ritira link",
+      "withdrawTitle": "Ritirare il link inviato a {{name}}?",
+      "withdrawBody": "Smette di funzionare subito.",
+      "status": {
+        "open": "Aperto",
+        "picked": "Prenotato",
+        "closed": "Chiuso",
+        "cancelled": "Ritirato",
+        "expired": "Scaduto"
+      }
+    },
+    "book": {
+      "title": "Scegli un orario",
+      "hello": "Ciao {{name}}",
+      "intro": "{{host}} di {{agency}} vorrebbe incontrarti per parlare di:",
+      "pick": "Prenota questo orario",
+      "picked": "Prenotazione fatta",
+      "pickedBody": "{{when}}. Un invito di calendario sta arrivando nella tua casella di posta.",
+      "closed": "Questo link è chiuso",
+      "closedBody": "Chiedi a {{agency}} di inviartene uno nuovo.",
+      "invalid": "Questo link non funziona",
+      "invalidBody": "Potrebbe essere incompleto, oppure è stato ritirato.",
+      "chosen": "Scelto: {{when}}"
+    },
+    "staffSlot": {
+      "title": "Richieste di riunione in attesa",
+      "text_one": "{{count}} riunione attende la tua risposta.",
+      "text_many": "{{count}} riunioni attendono la tua risposta.",
+      "text_other": "{{count}} riunioni attendono la tua risposta.",
+      "open": "Apri appuntamenti"
+    }
+  }
+}

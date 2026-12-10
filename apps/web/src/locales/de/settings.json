@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "subtitle": "So arbeitet Ihre Agentur.",
+    "timeZone": {
+      "title": "Zeitzone",
+      "description": "Legt fest, wann geplante Phasen live gehen und wann Arbeit überfällig ist. Termine werden immer in der Ortszeit jeder Person angezeigt.",
+      "current": "Aktuelle Uhrzeit Ihrer Agentur",
+      "change": "Zeitzone ändern",
+      "search": "Zeitzonen suchen",
+      "none": "Keine Zeitzonen gefunden.",
+      "useHere": "{{zone}} verwenden",
+      "save": "Zeitzone speichern",
+      "confirmTitle": "{{zone}} für Ihre Agentur verwenden?",
+      "confirmBody": "Phasen mit einem Datum um heute können für Kunden erscheinen oder verschwinden, und manche Arbeit kann überfällig werden oder es nicht mehr sein. Gebuchte Termine bleiben, wo sie sind.",
+      "saved": "Ihre Agentur verwendet jetzt {{zone}}.",
+      "unknown": "Wählen Sie eine Zeitzone aus der Liste."
+    }
+  }
+}

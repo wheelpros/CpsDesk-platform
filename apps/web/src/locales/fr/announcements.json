@@ -1,0 +1,63 @@
+{
+  "announcements": {
+    "new": "Nouvelle annonce",
+    "compose": {
+      "heading": "Nouvelle annonce",
+      "subheading": "Envoyez un avis à votre équipe ou à vos clients.",
+      "steps": "Étapes de l'annonce",
+      "step": {
+        "audience": "Destinataires",
+        "message": "Message",
+        "review": "Vérification"
+      },
+      "audience": "Destinataires",
+      "team": "Équipe",
+      "teamHint": "Le personnel de cette agence",
+      "clients": "Clients",
+      "clientsHint": "Le titulaire de chaque entreprise cliente",
+      "who": "Qui la reçoit",
+      "everyone": "Tout le monde",
+      "chosen": "Personnes choisies",
+      "pick": {
+        "team": "Membres de l'équipe",
+        "clients": "Entreprises clientes"
+      },
+      "pickPlaceholder": "Ajouter des personnes…",
+      "search": "Rechercher…",
+      "nobody": "Personne trouvé",
+      "remove": "Retirer {{name}}",
+      "title": "Titre",
+      "body": "Message",
+      "eventDate": "Date de l'événement",
+      "optional": "Facultatif",
+      "pickDate": "Choisir une date",
+      "clearDate": "Effacer la date",
+      "image": "Image",
+      "email": "L'envoyer aussi par e-mail",
+      "emailHint": "Les destinataires qui reçoivent les e-mails d'annonce la trouveront aussi dans leur boîte de réception.",
+      "emailShort": "E-mail",
+      "yes": "Oui",
+      "no": "Non",
+      "back": "Retour",
+      "next": "Suivant",
+      "send": "Envoyer l'annonce",
+      "sent_one": "Annonce envoyée à {{count}} personne",
+      "sent_many": "Annonce envoyée à {{count}} personnes",
+      "sent_other": "Annonce envoyée à {{count}} personnes",
+      "imageFailed": "L'annonce a été envoyée, mais son image n'a pas pu être ajoutée.",
+      "failed": "L'annonce n'a pas pu être envoyée. Veuillez réessayer.",
+      "errors": {
+        "pickSomeone": "Choisissez au moins une personne.",
+        "required": "Remplissez ce champ.",
+        "tooLong": "C'est trop long."
+      }
+    },
+    "detail": {
+      "eyebrow": "Annonce",
+      "eventDate": "Date de l'événement",
+      "sentBy": "Envoyée par",
+      "sentOn": "Envoyée le",
+      "gone": "Cette annonce n'est plus disponible."
+    }
+  }
+}

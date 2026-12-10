@@ -1,0 +1,78 @@
+{
+  "meetings": {
+    "availabilityForm": {
+      "title": "Tu disponibilidad",
+      "description": "Cuándo pueden reservar contigo los clientes y los invitados.",
+      "zone": "Zona horaria",
+      "searchZones": "Buscar zonas horarias",
+      "noZones": "Ninguna zona horaria coincide.",
+      "slot": "Duración de cada hueco",
+      "buffer": "Descanso entre reuniones",
+      "notice": "Antelación mínima",
+      "horizon": "Reservable hasta",
+      "hours": "Horario semanal",
+      "addRange": "Añadir horas el {{day}}",
+      "removeRange": "Quitar estas horas del {{day}}",
+      "closed": "No disponible",
+      "from": "Desde",
+      "to": "Hasta",
+      "badRange": "Cada franja debe terminar después de empezar, sin solaparse con otra.",
+      "timeOff": "Días libres",
+      "addTimeOff": "Añadir días libres",
+      "removeTimeOff": "Quitar estos días libres",
+      "firstDay": "Primer día",
+      "lastDay": "Último día",
+      "label": "Nota",
+      "noTimeOff": "No hay días libres previstos.",
+      "notSaved": "Este es el horario habitual de tu agencia. Guárdalo para empezar a aceptar reservas.",
+      "save": "Guardar horario",
+      "none": "Ninguno"
+    },
+    "weekdays": {
+      "mon": "Lunes",
+      "tue": "Martes",
+      "wed": "Miércoles",
+      "thu": "Jueves",
+      "fri": "Viernes",
+      "sat": "Sábado",
+      "sun": "Domingo"
+    },
+    "link": {
+      "title": "Enviar un enlace de reserva",
+      "description": "Eligen uno de tus horarios libres y queda reservado directamente. El enlace de un cliente va a su titular.",
+      "window": "Abierto durante",
+      "send": "Enviar enlace",
+      "until": "Hasta el {{date}}",
+      "withdraw": "Retirar enlace",
+      "withdrawTitle": "¿Retirar el enlace enviado a {{name}}?",
+      "withdrawBody": "Deja de funcionar al instante.",
+      "status": {
+        "open": "Abierto",
+        "picked": "Reservado",
+        "closed": "Cerrado",
+        "cancelled": "Retirado",
+        "expired": "Caducado"
+      }
+    },
+    "book": {
+      "title": "Elige un horario",
+      "hello": "Hola, {{name}}",
+      "intro": "{{host}}, de {{agency}}, quiere reunirse contigo para hablar de:",
+      "pick": "Reservar este horario",
+      "picked": "Reserva confirmada",
+      "pickedBody": "{{when}}. Te llegará una invitación de calendario a tu bandeja de entrada.",
+      "closed": "Este enlace está cerrado",
+      "closedBody": "Pide a {{agency}} que te envíe uno nuevo.",
+      "invalid": "Este enlace no funciona",
+      "invalidBody": "Puede que esté incompleto o que se haya retirado.",
+      "chosen": "Elegido: {{when}}"
+    },
+    "staffSlot": {
+      "title": "Solicitudes de reunión pendientes",
+      "text_one": "{{count}} reunión espera tu respuesta.",
+      "text_many": "{{count}} reuniones esperan tu respuesta.",
+      "text_other": "{{count}} reuniones esperan tu respuesta.",
+      "open": "Abrir citas"
+    }
+  }
+}

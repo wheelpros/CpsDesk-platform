@@ -1,0 +1,124 @@
+{
+  "forms": {
+    "title": "Formularios",
+    "new": "Nuevo formulario",
+    "subtitle": {
+      "reviewer": "Todos los formularios y revisiones.",
+      "author": "Formularios que has creado para tus clientes.",
+      "client": "Formularios que {{agency}} te ha pedido que rellenes."
+    },
+    "search": "Buscar formularios",
+    "pager": "Páginas de formularios",
+    "listSeparator": ", ",
+    "more_one": "+ {{count}} más",
+    "more_many": "+ {{count}} más",
+    "more_other": "+ {{count}} más",
+    "questionCount_one": "{{count}} pregunta",
+    "questionCount_many": "{{count}} preguntas",
+    "questionCount_other": "{{count}} preguntas",
+    "filters": {
+      "client": "Cliente",
+      "allClients": "Todos los clientes",
+      "status": "Estado",
+      "allStatuses": "Todos los estados"
+    },
+    "status": {
+      "review": "En revisión",
+      "with_client": "Con el cliente",
+      "returned": "Devuelto",
+      "completed": "Respondido",
+      "withdrawn": "Retirado"
+    },
+    "heading": {
+      "to_review": "Por revisar",
+      "review": "En revisión",
+      "with_client": "Con los clientes",
+      "returned": "Devueltos",
+      "completed": "Respondidos",
+      "withdrawn": "Retirados",
+      "waiting": "Esperándote",
+      "answered": "Respondidos"
+    },
+    "since": {
+      "today": "hoy",
+      "days_one": "{{count}} día",
+      "days_many": "{{count}} días",
+      "days_other": "{{count}} días"
+    },
+    "summary": {
+      "title": "Formularios por estado",
+      "forms_one": "formulario",
+      "forms_many": "formularios",
+      "forms_other": "formularios",
+      "longest": "Más tiempo en revisión",
+      "clear": "Todo al día",
+      "nothing": "No hay nada en revisión.",
+      "review": "Revisar",
+      "view": "Ver"
+    },
+    "empty": {
+      "none": "Aún no hay formularios",
+      "noMatch": "Ningún formulario coincide",
+      "noMatchHint": "Cambia la búsqueda o los filtros.",
+      "clear": "Borrar filtros",
+      "staffHint": "Crea un formulario para pedirle a un cliente lo que necesitas.",
+      "clientHint": "Aquí aparecen los formularios que envía tu equipo."
+    },
+    "client": {
+      "sent": "Enviado el {{date}}"
+    },
+    "type": {
+      "text": "Texto",
+      "paragraph": "Párrafo",
+      "file": "Subida de archivo",
+      "checklist": "Lista de opciones"
+    },
+    "typeHint": {
+      "text": "Una línea corta",
+      "paragraph": "Unas cuantas frases",
+      "file": "El cliente sube un archivo",
+      "checklist": "Elegir entre opciones"
+    },
+    "question": {
+      "options_one": "{{count}} opción",
+      "options_many": "{{count}} opciones",
+      "options_other": "{{count}} opciones",
+      "one": "una respuesta",
+      "several": "varias respuestas",
+      "required": "Obligatoria",
+      "optional": "Opcional",
+      "optionalNote": "· opcional"
+    },
+    "toast": {
+      "sent": "Enviado al cliente",
+      "sentForReview": "Enviado a revisión",
+      "approved": "Aprobado y enviado al cliente",
+      "returned": "Devuelto al autor",
+      "withdrawn": "Formulario retirado",
+      "questionDeleted": "Pregunta eliminada",
+      "moved": "Movida a {{section}}",
+      "sectionDeleted": "Sección eliminada",
+      "sectionDeletedKept": "Sección eliminada, preguntas conservadas"
+    },
+    "errors": {
+      "gone": "Este formulario ya no está aquí.",
+      "changed": "Alguien ha cambiado este formulario antes. Vuelve a revisarlo.",
+      "editClash": "Alguien ha cambiado o decidido sobre este formulario mientras lo editabas. Ábrelo de nuevo para continuar.",
+      "notAllowed": "Ya no puedes enviar este formulario a ese cliente."
+    },
+    "leave": {
+      "title": "¿Salir sin enviar?",
+      "body": "Este formulario no se ha enviado. Tu trabajo se queda en este navegador hasta que vuelvas.",
+      "filesTitle": "¿Salir sin enviar tus archivos?",
+      "filesBody": "Tus respuestas escritas están guardadas. Los archivos solo se envían con el formulario, así que tendrás que elegirlos de nuevo."
+    },
+    "profile": {
+      "assigned": "Encuestas asignadas",
+      "assignedHint": "Todos los formularios creados para este cliente.",
+      "assignedNone": "Aún no se ha creado ningún formulario para este cliente.",
+      "responses": "Respuestas",
+      "responsesHint": "Formularios que ha respondido este cliente.",
+      "responsesNone": "Este cliente aún no ha respondido ningún formulario."
+    }
+  }
+}

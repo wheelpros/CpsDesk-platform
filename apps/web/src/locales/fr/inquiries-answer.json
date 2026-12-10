@@ -1,0 +1,28 @@
+{
+  "inquiries": {
+    "answer": {
+      "loading": "Ouverture du formulaire",
+      "missing": "Ce formulaire est introuvable",
+      "missingBody": "Le lien est peut-être mal saisi, ou le formulaire a été retiré.",
+      "failed": "Le formulaire ne s'est pas ouvert",
+      "failedBody": "Un problème est survenu de notre côté. Réessayez dans un instant.",
+      "closedBody": "Ce formulaire n'accepte plus de réponses.",
+      "name": "Votre nom",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "optional": "Facultatif",
+      "send": "Envoyer",
+      "sendFailed": "Vos réponses n'ont pas été envoyées. Vérifiez votre connexion et réessayez.",
+      "tooMany": "Cela fait beaucoup de formulaires en peu de temps. Attendez une minute, puis renvoyez.",
+      "sent": "Merci",
+      "sentBody": "Vos réponses sont bien arrivées. Nous vous recontacterons bientôt.",
+      "errors": {
+        "required": "Cette question demande une réponse.",
+        "pickOne": "Choisissez-en au moins un.",
+        "tooLong": "C'est trop long.",
+        "email": "Saisissez une adresse e-mail, comme nom@exemple.com.",
+        "phone": "Utilisez uniquement des chiffres, des espaces et + ( ) -."
+      }
+    }
+  }
+}

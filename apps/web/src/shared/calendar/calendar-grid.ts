@@ -18,8 +18,8 @@ const parseMonth = (month: string) => {
   return { year, monthIndex: m - 1 };
 };
 
-/** Monday in English, Saturday in Arabic, as the original portal's calendars did. */
-export const weekStartFor = (language: string): number => (language.startsWith("ar") ? 6 : 1);
+/** Saturday in Arabic, as the original portal's calendars did; Monday in every other language. */
+export const weekStartFor = (language: string): 1 | 6 => (language.startsWith("ar") ? 6 : 1);
 
 /** The weeks covering a month, whole weeks from the first weekday to the last. */
 export function monthGrid(month: string, weekStart: number): GridDay[][] {

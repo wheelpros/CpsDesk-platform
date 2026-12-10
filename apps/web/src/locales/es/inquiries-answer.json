@@ -1,0 +1,28 @@
+{
+  "inquiries": {
+    "answer": {
+      "loading": "Abriendo el formulario",
+      "missing": "Este formulario no está aquí",
+      "missingBody": "Puede que el enlace esté mal escrito o que el formulario se haya retirado.",
+      "failed": "El formulario no se ha abierto",
+      "failedBody": "Algo ha fallado por nuestra parte. Inténtalo de nuevo en un momento.",
+      "closedBody": "Este formulario ya no acepta respuestas.",
+      "name": "Tu nombre",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "optional": "Opcional",
+      "send": "Enviar",
+      "sendFailed": "Tus respuestas no se han enviado. Comprueba tu conexión e inténtalo de nuevo.",
+      "tooMany": "Son muchos formularios en poco tiempo. Espera un minuto y vuelve a enviarlo.",
+      "sent": "Gracias",
+      "sentBody": "Hemos recibido tus respuestas. Nos pondremos en contacto pronto.",
+      "errors": {
+        "required": "Esta pregunta necesita una respuesta.",
+        "pickOne": "Elige al menos una.",
+        "tooLong": "Es demasiado largo.",
+        "email": "Introduce una dirección de correo, como nombre@ejemplo.com.",
+        "phone": "Usa solo dígitos, espacios y + ( ) -."
+      }
+    }
+  }
+}

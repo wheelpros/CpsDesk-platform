@@ -1,0 +1,107 @@
+{
+  "projects": {
+    "subtitle": "Segui tempistiche e avanzamento.",
+    "new": "Nuovo progetto",
+    "tiles": {
+      "label": "Numeri dei progetti",
+      "total": "Progetti totali",
+      "active": "Attivi",
+      "completed": "Completati",
+      "upcoming": "In arrivo"
+    },
+    "list": {
+      "title": "Progetti"
+    },
+    "search": "Cerca progetti o clienti",
+    "filterClient": "Cliente",
+    "anyClient": "Qualsiasi cliente",
+    "searchClients": "Cerca clienti…",
+    "noClients": "Nessun cliente trovato.",
+    "columns": {
+      "project": "Progetto",
+      "client": "Cliente",
+      "timeline": "Tempistiche",
+      "status": "Stato",
+      "actions": "Azioni"
+    },
+    "bucket": {
+      "active": "Attivo",
+      "completed": "Completato",
+      "upcoming": "In arrivo"
+    },
+    "status": {
+      "planning": "Pianificazione",
+      "active": "In corso",
+      "review": "In revisione",
+      "completed": "Completato"
+    },
+    "timelineTo": "al",
+    "view": "Visualizza",
+    "viewNamed": "Visualizza {{name}}",
+    "actionsFor": "Altre azioni per {{name}}",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "deleteTitle": "Eliminare questo progetto?",
+    "deleteBody": "{{name}}, le sue fasi e tutti i loro file verranno eliminati definitivamente. Il cliente non lo vedrà più.",
+    "deleted": "{{name}} è stato eliminato.",
+    "deleteFailed": "Non è stato possibile eliminare il progetto. Riprova.",
+    "empty": {
+      "none": "Ancora nessun progetto",
+      "noneHint": "Qui compaiono i progetti che crei o a cui vieni aggiunto.",
+      "noMatch": "Nessun progetto corrisponde a questi filtri",
+      "noMatchHint": "Prova un'altra ricerca o un altro cliente.",
+      "clear": "Cancella filtri"
+    },
+    "backToList": "Torna ai progetti",
+    "backToProject": "Torna al progetto",
+    "notFound": "Questo progetto non è qui. Potrebbe essere stato eliminato, oppure non puoi vederlo.",
+    "details": {
+      "title": "Dettagli del progetto",
+      "edit": "Modifica dettagli",
+      "lead": "Responsabile",
+      "noLead": "Ancora nessun responsabile"
+    },
+    "calendar": {
+      "title": "Calendario",
+      "subtitle": "Fasi per data. Scegli un giorno per vedere solo le sue fasi.",
+      "previous": "Mese precedente",
+      "next": "Mese successivo",
+      "today": "Oggi",
+      "start": "Inizio del progetto",
+      "end": "Fine del progetto",
+      "noPhases": "Nessuna fase",
+      "phasesOn_one": "{{count}} fase",
+      "phasesOn_many": "{{count}} fasi",
+      "phasesOn_other": "{{count}} fasi",
+      "more_one": "+{{count}} altra",
+      "more_many": "+{{count}} altre",
+      "more_other": "+{{count}} altre"
+    },
+    "lightbox": {
+      "open": "Apri {{name}} più grande"
+    },
+    "clientView": {
+      "files": "File per te",
+      "subtitle": "I tuoi progetti e il loro avanzamento.",
+      "search": "Cerca nei tuoi progetti",
+      "tiles": "Tempistiche dei progetti",
+      "progress": "Avanzamento",
+      "percent": "{{value}}%",
+      "calendarHint": "Aggiornamenti per data. Scegli un giorno per vedere solo i suoi aggiornamenti.",
+      "updates": "Aggiornamenti",
+      "updatesHint": "Ciò che il team ha condiviso con te finora.",
+      "noUpdates": "Ancora nessun aggiornamento. Compariranno qui man mano che il lavoro procede.",
+      "openUpdate": "Dettagli dell'aggiornamento"
+    },
+    "schedule": {
+      "appointments": "Appuntamenti",
+      "appointmentsHint": "Le fasi di questo cliente per data. Quelle tratteggiate non sono ancora visibili al cliente.",
+      "daily": "Programma del giorno",
+      "wholeMonth": "Tutto il mese",
+      "nothing": "Niente in programma per questo giorno.",
+      "allDay": "Tutto il giorno"
+    },
+    "filterStatus": "Stato",
+    "allStatuses": "Tutti gli stati"
+  }
+}

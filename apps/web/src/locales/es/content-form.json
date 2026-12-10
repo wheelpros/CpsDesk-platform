@@ -1,0 +1,80 @@
+{
+  "content": {
+    "form": {
+      "newTitle": "Nueva publicación",
+      "newSubtitle": "Tres pasos cortos: la publicación, el equipo y la publicación final.",
+      "editTitle": "Editar publicación",
+      "editSubtitle": "Cambia la publicación, su equipo o cuándo sale.",
+      "client": "Cliente",
+      "pickClient": "Elegir un cliente",
+      "publicClient": "Pública, todos los clientes",
+      "publicHint": "Todos los clientes la ven",
+      "title": "Título",
+      "titleRequired": "Pon un título a la publicación.",
+      "tooLong": "Es demasiado largo.",
+      "type": "Tipo",
+      "platform": "Plataforma",
+      "shape": "Formato",
+      "caption": "Texto",
+      "link": "Enlace",
+      "linkInvalid": "Introduce una dirección web que empiece por http:// o https://",
+      "images": "Imágenes",
+      "imagesHint": "Hasta 4. La primera es la portada.",
+      "clientFiles": "Archivos",
+      "clientFilesHint": "El cliente puede abrirlos y descargarlos.",
+      "files": "Archivos",
+      "people": "Personas en esta publicación",
+      "addPeople": "Añadir una persona",
+      "searchPeople": "Buscar personas",
+      "noTeamOptions": "No hay nadie más en el equipo del cliente.",
+      "noPeople": "Todavía no hay nadie en esta publicación.",
+      "removePerson": "Quitar a {{name}}",
+      "priority": "Prioridad",
+      "dueDate": "Fecha límite",
+      "notes": "Notas para el equipo",
+      "teamFiles": "Archivos del equipo",
+      "when": "Cuándo sale",
+      "date": "Fecha de publicación",
+      "time": "Hora",
+      "publisherSchedules": "Un gestor de cuenta programa y publica las publicaciones. Guárdala como borrador y se encargará a partir de aquí.",
+      "askApproval": "Pedir la aprobación del cliente",
+      "askApprovalHint": "Se le pide al guardar. Aprobarla no la publica.",
+      "alreadyWaiting": "Esta publicación ya está esperando la respuesta del cliente.",
+      "back": "Atrás",
+      "next": "Siguiente",
+      "saveChanges": "Guardar cambios",
+      "saved": "Se ha guardado {{name}}.",
+      "savedAndAsked": "Se ha guardado {{name}} y se ha enviado al cliente para su aprobación.",
+      "filesFailed": "La publicación se ha guardado, pero estos archivos no: {{names}}. Intenta añadirlos de nuevo.",
+      "approvalFailed": "La publicación se ha guardado, pero no se ha podido pedir la aprobación del cliente. Inténtalo de nuevo desde la publicación.",
+      "fixSteps": "Corrige los campos marcados en: {{steps}}.",
+      "stale": "Alguien ha cambiado esta publicación mientras la editabas. Recárgala para ver sus cambios.",
+      "clientRequired": "Elige el cliente de esta publicación.",
+      "timeRequired": "Elige la hora a la que sale la publicación.",
+      "tooManyPeople": "Esta publicación ya tiene el máximo de personas.",
+      "statusOf": "Progreso de {{name}}",
+      "saveDraft": "Guardar borrador",
+      "publish": "Publicar",
+      "schedule": "Programar"
+    },
+    "steps": {
+      "label": "Pasos de la publicación",
+      "needsFix": "Hay que corregirlo",
+      "post": {
+        "title": "Publicación",
+        "audience": "El cliente ve esto",
+        "hint": "Para quién es y todo lo que verá el cliente."
+      },
+      "team": {
+        "title": "Equipo",
+        "audience": "Solo el equipo",
+        "hint": "Quién trabaja en ella y qué necesita. El cliente nunca ve este paso."
+      },
+      "publish": {
+        "title": "Publicar",
+        "audience": "Cuándo sale",
+        "hint": "Cuándo ve el cliente la publicación y si hay que preguntarle antes."
+      }
+    }
+  }
+}

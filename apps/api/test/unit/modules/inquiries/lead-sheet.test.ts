@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { InquiryQuestion } from "@cpsdesk/contracts";
 import type { InquiryLeads } from "../../../../src/modules/inquiries/leads/lead-export.repository";
 import { leadRows } from "../../../../src/modules/inquiries/leads/lead-sheet";
+import { LEAD_SHEET_LABELS } from "../../../../src/modules/inquiries/leads/lead-sheet.labels";
 
 const COMPANY = "00000000-0000-4000-8000-000000000001";
 const GOAL = "00000000-0000-4000-8000-000000000002";
@@ -71,5 +72,12 @@ describe("leadRows", () => {
       "",
       "Budget: 5k",
     ]);
+  });
+
+  it("heads the columns in the reader's language", () => {
+    const rows = leadRows(data([]), "de", "UTC");
+    expect(rows[0]!.slice(0, 5)).toEqual(LEAD_SHEET_LABELS.de.fixed);
+    expect(rows[1]![3]).toBe(LEAD_SHEET_LABELS.de.status.contacted);
+    expect(rows[1]![3]).not.toBe("Contacted");
   });
 });

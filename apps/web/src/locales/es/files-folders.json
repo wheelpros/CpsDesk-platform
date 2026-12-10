@@ -1,0 +1,54 @@
+{
+  "files": {
+    "folders": {
+      "allFiles": "Todos los archivos",
+      "noFolder": "Sin carpeta",
+      "search": "Buscar carpetas",
+      "none": "No hay ninguna carpeta con ese nombre.",
+      "recent": "Recientes",
+      "all_one": "Todas las carpetas ({{count}})",
+      "all_many": "Todas las carpetas ({{count}})",
+      "all_other": "Todas las carpetas ({{count}})",
+      "matches": "Carpetas que coinciden",
+      "create": "Nueva carpeta",
+      "name": "Nombre de la carpeta",
+      "submit": "Crear carpeta",
+      "options": "Opciones de {{name}}",
+      "rename": "Renombrar carpeta",
+      "delete": "Eliminar carpeta",
+      "deleteTitle": "¿Eliminar esta carpeta?",
+      "deleteBody": "Se eliminará {{name}}. Sus archivos se conservan y siguen en Todos los archivos."
+    },
+    "upload": {
+      "action": "Subir",
+      "choose": "Elegir archivos",
+      "title": "Subir",
+      "hint": "Elige quién puede ver estos archivos. Puedes cambiarlo más tarde.",
+      "submit_one": "Subir {{count}} archivo",
+      "submit_many": "Subir {{count}} archivos",
+      "submit_other": "Subir {{count}} archivos",
+      "drop": "Suelta para subir"
+    },
+    "tray": {
+      "title": "Subidas",
+      "retry": "Reintentar {{name}}",
+      "cancel": "Cancelar {{name}}"
+    },
+    "rename": {
+      "action": "Renombrar",
+      "title": "Renombrar archivo",
+      "label": "Nombre del archivo"
+    },
+    "move": {
+      "action": "Mover a carpeta",
+      "title": "Mover a carpeta",
+      "submit": "Mover"
+    },
+    "delete": {
+      "action": "Eliminar",
+      "title": "Eliminar archivo",
+      "body": "{{name}} se eliminará para ti y para todas las personas con quienes se comparte. No se puede deshacer.",
+      "submit": "Eliminar archivo"
+    }
+  }
+}

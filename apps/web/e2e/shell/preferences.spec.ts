@@ -16,10 +16,8 @@ for (const path of ["/sign-in", "/forgot-password"]) {
     );
     await theme.getByRole("button", { name: "Dark" }).click();
     await expect(html(page)).toHaveClass(/\bdark\b/);
-    await page
-      .getByRole("group", { name: "Language" })
-      .getByRole("button", { name: "عربي" })
-      .click();
+    await page.getByRole("button", { name: "Language: English" }).click();
+    await page.getByRole("menuitemradio", { name: "العربية" }).click();
     await expect(html(page)).toHaveAttribute("dir", "rtl");
 
     // In Arabic the corner is on the left: the reading side's end.

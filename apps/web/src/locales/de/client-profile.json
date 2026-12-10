@@ -1,0 +1,106 @@
+{
+  "clientProfile": {
+    "title": "Kundenprofil",
+    "subtitle": "Alles, was dieser Kunde ausgefüllt hat, und wer für ihn arbeitet.",
+    "joined": "Dabei seit {{date}}",
+    "details": {
+      "title": "Angaben",
+      "fromProfile": "Aus der Profilseite des Kunden.",
+      "editing": "Die Profilangaben des Kunden bearbeiten.",
+      "name": "Name",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "whatsapp": "WhatsApp",
+      "website": "Website",
+      "about": "Über",
+      "company": "Unternehmen"
+    },
+    "edit": {
+      "open": "Angaben bearbeiten",
+      "save": "Angaben speichern",
+      "saved": "Angaben gespeichert.",
+      "whatsappHint": "Mit Ländervorwahl, zum Beispiel +49.",
+      "websiteHint": "https:// wird ergänzt, wenn Sie es weglassen.",
+      "companyRequired": "Geben Sie den Namen des Unternehmens ein.",
+      "phoneInvalid": "Nur Ziffern, Leerzeichen und + ( ) - verwenden.",
+      "whatsappInvalid": "Beginnen Sie mit der Ländervorwahl, zum Beispiel +49.",
+      "websiteInvalid": "Geben Sie eine Webadresse ein, zum Beispiel example.com.",
+      "tooLong": "Das ist zu lang. Kürzen Sie es etwas."
+    },
+    "note": {
+      "title": "Interne Notiz",
+      "private": "Nur für Sie. Niemand sonst im Team sieht sie, der Kunde nie.",
+      "placeholder": "Alles, was Sie sich für das nächste Mal über diesen Kunden merken möchten…",
+      "save": "Notiz speichern",
+      "saved": "Gespeichert.",
+      "count": "{{length}} / {{max}}"
+    },
+    "people": {
+      "title": "Personen des Kunden",
+      "subtitle": "Personen im Konto dieses Kunden.",
+      "owner": "Inhaber",
+      "invited": "Eingeladen",
+      "expired": "Einladung abgelaufen",
+      "joined": "Dabei seit {{date}}",
+      "makeOwner": "Zum Inhaber machen",
+      "remove": "Entfernen",
+      "removeNamed": "{{name}} entfernen",
+      "ownerTitle": "Inhaber des Kontos ändern",
+      "ownerBody": "{{name}} verwaltet dann das Team und die Unternehmensangaben dieses Kontos. Der bisherige Inhaber wird Teammitglied. Beide behalten ihre eigene Anmeldung.",
+      "removeTitle": "Aus dem Team des Kunden entfernen",
+      "removeBody": "{{name}} verliert sofort den Zugriff. Was bereits gesendet wurde, bleibt im Konto.",
+      "ownerChanged": "{{name}} ist jetzt Inhaber.",
+      "removed": "{{name}} wurde entfernt.",
+      "cantChange": "Das geht gerade nicht: Der Inhaber kann nicht entfernt werden, und nur wer sein Konto eingerichtet hat, kann Inhaber werden."
+    },
+    "merge": {
+      "open": "Ein anderes Konto in dieses zusammenführen",
+      "choose": "Konto auswählen…",
+      "none": "Keine anderen Kunden passen.",
+      "title": "Konten zusammenführen",
+      "body": "{{source}} geht in {{target}} auf: {{people}}, sein Betreuungsteam und seine Notizen. {{target}} behält eine Kundenbetreuung: die eigene oder, falls keine vorhanden ist, die von {{source}}. {{source}} wird danach gelöscht. Das lässt sich nicht rückgängig machen.",
+      "people_one": "{{count}} Person",
+      "people_other": "{{count}} Personen",
+      "namesDiffer": "Die Unternehmensnamen unterscheiden sich. Prüfen Sie, ob es wirklich dasselbe Unternehmen ist.",
+      "tooMany": "Zusammen hätten sie mehr als 4 Teammitglieder, offene Einladungen mitgezählt. Entfernen Sie zuerst jemanden.",
+      "confirm": "Konten zusammenführen",
+      "done": "Konten zusammengeführt."
+    },
+    "team": {
+      "title": "Team",
+      "subtitle": "Wer für diesen Kunden arbeitet. Wer im Team ist, sieht den Kunden überall.",
+      "columns": {
+        "account_manager": "Kundenbetreuung",
+        "super_admin": "Super-Admins",
+        "admin": "Admins"
+      },
+      "one": {
+        "account_manager": "Kundenbetreuung",
+        "super_admin": "Super-Admin",
+        "admin": "Admin"
+      },
+      "none": "{{role}}: noch niemand",
+      "add": "{{role}} hinzufügen…",
+      "change": "{{role}} ändern…",
+      "search": "Mitarbeitende suchen",
+      "noOneLeft": "Niemand mehr zum Hinzufügen",
+      "added": "{{name}} wurde zum Team hinzugefügt.",
+      "replaced": "{{name}} ist jetzt die Kundenbetreuung.",
+      "removed": "{{name}} wurde aus dem Team genommen.",
+      "removeNamed": "{{name}} aus dem Team nehmen",
+      "removeTitle": "Aus dem Team entfernen",
+      "removeBody": "{{name}} wird aus dem Team dieses Kunden genommen und sieht den Kunden nicht mehr in den eigenen Listen.",
+      "replaceTitle": "Kundenbetreuung ändern",
+      "replaceBody": "{{name}} übernimmt von {{current}} die Betreuung dieses Kunden. Ein Kunde hat eine Kundenbetreuung, daher verlässt {{current}} das Team und sieht den Kunden nicht mehr.",
+      "replace": "Ändern"
+    },
+    "delete": {
+      "open": "Kunden löschen",
+      "title": "Kunden löschen",
+      "body": "{{company}} wird mit allem, was dazugehört, gelöscht: seinen Personen und deren Anmeldungen, Fotos, Betreuungsteam und Notizen. Das lässt sich nicht rückgängig machen.",
+      "confirm": "Kunden löschen",
+      "done": "{{company}} wurde gelöscht.",
+      "changed": "Der Inhaber dieses Kunden hat sich geändert, seit die Seite geöffnet wurde. Laden Sie neu und versuchen Sie es erneut."
+    }
+  }
+}

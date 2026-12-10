@@ -1,0 +1,59 @@
+{
+  "meetings": {
+    "form": {
+      "titleNew": "Neuer Termin",
+      "titleEdit": "Termin bearbeiten",
+      "description": "Buchen Sie einen Kunden oder Gast, oder bitten Sie den Inhaber eines Kunden, eine Zeit zu bestätigen.",
+      "mode": "Wie",
+      "direct": "Direkt buchen",
+      "directHint": "Er wird sofort in beide Kalender eingetragen.",
+      "proposal": "Um Bestätigung bitten",
+      "proposalHint": "Der Inhaber des Kunden bestätigt oder lehnt ab.",
+      "attendee": "Mit",
+      "client": "Einem Kunden",
+      "guest": "Einem Gast",
+      "chooseClient": "Kunden auswählen",
+      "searchClients": "Kunden suchen",
+      "noClients": "Keine passenden Kunden.",
+      "guestName": "Name des Gastes",
+      "guestEmail": "E-Mail des Gastes",
+      "clientRequired": "Wählen Sie einen Kunden.",
+      "topicRequired": "Geben Sie ein Thema ein.",
+      "nameRequired": "Geben Sie den Namen ein.",
+      "tooLong": "Das ist zu lang.",
+      "dateRequired": "Wählen Sie ein Datum.",
+      "timeRequired": "Wählen Sie eine Uhrzeit.",
+      "clash": "Das überschneidet sich mit einem anderen Ihrer Termine.",
+      "bookAnyway": "Trotzdem buchen",
+      "book": "Buchen",
+      "send": "Senden",
+      "save": "Änderungen speichern",
+      "choose": "Auswählen"
+    },
+    "requestForm": {
+      "title": "Termin anfragen",
+      "editTitle": "Anfrage bearbeiten",
+      "description": "Wählen Sie eine der freien Zeiten des Teams. Das Team bestätigt sie.",
+      "day": "Tag",
+      "times": "Freie Zeiten",
+      "noTimes": "An diesem Tag gibt es keine freien Zeiten. Versuchen Sie einen anderen Tag.",
+      "loading": "Freie Zeiten werden gesucht…",
+      "send": "Anfrage senden"
+    },
+    "answer": {
+      "confirmTitle": "{{topic}} bestätigen?",
+      "confirmBody": "Der Termin kommt in Ihren Kalender, und die andere Seite erhält eine Einladung.",
+      "declineTitle": "{{topic}} ablehnen?",
+      "declineBody": "Die andere Seite erhält eine E-Mail mit Ihrer Nachricht.",
+      "message": "Nachricht (optional)"
+    },
+    "cancel": {
+      "title": "{{topic}} absagen?",
+      "body": "Alle erhalten eine E-Mail, und die Einladung wird aus ihren Kalendern entfernt.",
+      "withdrawTitle": "Ihre Anfrage für {{topic}} zurückziehen?",
+      "withdrawBody": "Das Team sieht sie dann nicht mehr.",
+      "reason": "Grund (optional)",
+      "keep": "Behalten"
+    }
+  }
+}

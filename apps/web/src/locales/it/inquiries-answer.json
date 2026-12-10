@@ -1,0 +1,28 @@
+{
+  "inquiries": {
+    "answer": {
+      "loading": "Apertura del modulo",
+      "missing": "Questo modulo non è qui",
+      "missingBody": "Il link potrebbe essere scritto male, oppure il modulo è stato rimosso.",
+      "failed": "Il modulo non si è aperto",
+      "failedBody": "Qualcosa è andato storto da parte nostra. Riprova tra un momento.",
+      "closedBody": "Questo modulo non accetta più risposte.",
+      "name": "Il tuo nome",
+      "email": "Email",
+      "phone": "Telefono",
+      "optional": "Facoltativo",
+      "send": "Invia",
+      "sendFailed": "Le tue risposte non sono state inviate. Controlla la connessione e riprova.",
+      "tooMany": "Sono tanti moduli in poco tempo. Attendi un minuto, poi invia di nuovo.",
+      "sent": "Grazie",
+      "sentBody": "Abbiamo ricevuto le tue risposte. Ti contatteremo presto.",
+      "errors": {
+        "required": "Questa domanda richiede una risposta.",
+        "pickOne": "Scegline almeno una.",
+        "tooLong": "È troppo lungo.",
+        "email": "Inserisci un indirizzo email, ad esempio nome@esempio.com.",
+        "phone": "Usa solo cifre, spazi e + ( ) -."
+      }
+    }
+  }
+}

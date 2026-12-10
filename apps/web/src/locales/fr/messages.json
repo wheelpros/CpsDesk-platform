@@ -1,0 +1,149 @@
+{
+  "messages": {
+    "title": "Messages",
+    "search": "Rechercher des discussions",
+    "chats": "Discussions",
+    "conversation": "Conversation",
+    "newChat": "Nouvelle discussion",
+    "newChatLabel": "Démarrer une discussion",
+    "searchPeople": "Rechercher des personnes et des clients",
+    "noContacts": "Personne à qui écrire pour l'instant",
+    "contacts": {
+      "existing": "Vos discussions",
+      "others": "Démarrer une nouvelle discussion"
+    },
+    "tabs": {
+      "label": "Afficher les discussions",
+      "all": "Toutes",
+      "clients": "Clients",
+      "team": "Équipe"
+    },
+    "empty": {
+      "none": "Aucune discussion pour l'instant. Démarrez-en une avec Nouvelle discussion.",
+      "noMatch": "Aucune discussion ne correspond à votre recherche."
+    },
+    "pick": {
+      "title": "Choisissez une discussion"
+    },
+    "roles": {
+      "colleague": "Collègue",
+      "director": "Directeur",
+      "account_manager": "Chargé de compte",
+      "former_account_manager": "Ancien chargé de compte",
+      "client": "Client"
+    },
+    "presence": {
+      "online": "en ligne",
+      "typing": "écrit…",
+      "seenToday": "vu aujourd'hui à {{time}}",
+      "seenYesterday": "vu hier à {{time}}",
+      "seenOn": "vu le {{date}} à {{time}}"
+    },
+    "time": {
+      "today": "Aujourd'hui",
+      "yesterday": "Hier"
+    },
+    "status": {
+      "pending": "Envoi",
+      "sent": "Envoyé",
+      "delivered": "Distribué",
+      "read": "Lu"
+    },
+    "unreadCount_one": "{{count}} message non lu",
+    "unreadCount_many": "{{count}} messages non lus",
+    "unreadCount_other": "{{count}} messages non lus",
+    "unreadLine": "Messages non lus",
+    "typeMessage": "Écrivez un message",
+    "send": "Envoyer",
+    "save": "Enregistrer les modifications",
+    "cancel": "Annuler",
+    "back": "Retour aux discussions",
+    "reply": "Répondre",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "actions": "Actions du message",
+    "replyingTo": "En réponse à",
+    "editing": "Modification du message",
+    "you": "Vous",
+    "goToQuoted": "Aller au message cité",
+    "deleted": "Ce message a été supprimé",
+    "deletedQuote": "Message supprimé",
+    "editedMark": "modifié",
+    "edited": "Message modifié",
+    "deletedToast": "Message supprimé",
+    "retry": "Non envoyé. Réessayer",
+    "muted": "Sourdine",
+    "deleteDialog": {
+      "title": "Supprimer ce message ?",
+      "body": "Il apparaîtra comme supprimé pour vous deux. Cette action est irréversible."
+    },
+    "readOnly": {
+      "short": "Lecture seule",
+      "note": "<name>{{name}}</name> n'est plus votre chargé de compte. Vous pouvez lire cette discussion mais pas y répondre."
+    },
+    "details": {
+      "title": "Infos de la discussion",
+      "toggle": "Infos de la discussion",
+      "close": "Fermer les infos de la discussion",
+      "role": "Rôle",
+      "linked": "Liés dans cette discussion"
+    },
+    "errors": {
+      "sendFailed": "Votre message n'a pas été envoyé. Réessayez.",
+      "openFailed": "Cette discussion n'a pas pu être ouverte. Réessayez.",
+      "notFound": "Ce message n'est plus là.",
+      "tooLate": "Les messages ne peuvent être modifiés que dans les 5 premières minutes."
+    },
+    "askManager": "Écrire à votre chargé de compte",
+    "links": {
+      "add": "Lier un projet, une phase, une publication ou un formulaire",
+      "search": "Rechercher des projets, publications et formulaires…",
+      "none": "Rien à lier",
+      "remove": "Retirer le lien",
+      "hidden": "Vous ne pouvez pas l'ouvrir",
+      "types": {
+        "project": "Projet",
+        "phase": "Phase",
+        "post": "Publication",
+        "form": "Formulaire"
+      }
+    },
+    "searchHit": {
+      "title": "Messages"
+    },
+    "toast": {
+      "open": "Ouvrir"
+    },
+    "mute": {
+      "label": "Désactiver les notifications",
+      "mutedLabel": "En sourdine. Modifier les notifications",
+      "off": "Réactiver les notifications",
+      "for": {
+        "8h": "Sourdine pendant 8 heures",
+        "1w": "Sourdine pendant une semaine",
+        "always": "Toujours en sourdine"
+      },
+      "done": "Discussion mise en sourdine.",
+      "offDone": "Les notifications sont réactivées.",
+      "failed": "Impossible de modifier les notifications de cette discussion. Réessayez."
+    },
+    "notify": {
+      "title": "Notifications",
+      "push": "Notifications du navigateur",
+      "pushHint": "Les nouveaux messages et notifications s'affichent sur cet appareil même quand le portail est fermé.",
+      "pushUnavailable": "Ce navigateur ne peut pas afficher les notifications du portail.",
+      "failed": "Impossible de modifier les notifications du navigateur. Réessayez.",
+      "email": "M'envoyer un e-mail pour les messages non lus",
+      "emailHint": "Un e-mail quand des messages sont encore non lus 15 minutes après leur arrivée.",
+      "emailOn": "Les e-mails de messages non lus sont activés.",
+      "emailOff": "Les e-mails de messages non lus sont désactivés."
+    },
+    "profile": {
+      "title": "Messages",
+      "hint": "Votre discussion avec ce client.",
+      "none": "Aucun message pour l'instant.",
+      "open": "Ouvrir la discussion",
+      "start": "Démarrer une discussion"
+    }
+  }
+}
