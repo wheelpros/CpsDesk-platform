@@ -119,6 +119,16 @@ describe("who gets in", () => {
     });
   });
 
+  it("offers reviewers to someone who requests reports but writes none", async () => {
+    const person = await bed.f.staff("admin", "Hala Nabil");
+    await bed.f.grant(person.id, "reports.create", true);
+    const options = await ok(bed, person.cookie, "GET", "/options");
+    expect(options.can).toMatchObject({ createOwn: false, request: true });
+    const reviewers = options.reviewers.map((p: { id: string }) => p.id);
+    expect(reviewers).toContain(bed.ids.director);
+    expect(reviewers).not.toContain(person.id);
+  });
+
   it("keeps clients out", async () => {
     for (const path of ["/mine", "/team", "/options"]) {
       expect((await call(bed, bed.as.client, "GET", path)).statusCode).toBe(403);

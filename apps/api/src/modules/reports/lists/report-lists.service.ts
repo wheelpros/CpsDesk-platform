@@ -51,7 +51,7 @@ export class ReportListsService {
     };
     const [people, reviewers, waiting] = await Promise.all([
       can.seeTeam ? this.staff.peopleFor(agency.id, viewer.id) : [],
-      can.createOwn ? this.staff.reviewersFor(agency.id, viewer.id) : [],
+      can.createOwn || can.request ? this.staff.reviewersFor(agency.id, viewer.id) : [],
       this.waiting.countFor(agency.id, viewer),
     ]);
     return {

@@ -73,7 +73,7 @@ export const reportOptionsSchema = z.object({
   toReview: tally,
   /** Who a report can be requested from. */
   people: z.array(projectStaffMemberSchema),
-  /** Who can review the viewer's own report. */
+  /** Who can review a report of the viewer's, or one they requested. Never the viewer themself. */
   reviewers: z.array(projectStaffMemberSchema),
 });
 export type ReportOptions = z.infer<typeof reportOptionsSchema>;
