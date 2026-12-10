@@ -1,7 +1,7 @@
-import { and, eq, sql } from "drizzle-orm";
-import { targetFacts } from "./audit-targets";
-import type { TenantTx } from "./client";
-import { auditEvents, clientAccounts, users } from "./schema";
+import type { TenantTx } from "../client";
+import { auditEvents } from "../schema";
+import { actorSnapshot } from "./actor-snapshot";
+import { targetFacts } from "./targets";
 
 export type AuditVia = "browser" | "ai" | "system";
 
@@ -47,8 +47,9 @@ export interface AuditEntry {
  */
 export async function recordAudit(tx: TenantTx, agencyId: string, actor: Actor, entry: AuditEntry) {
   const who = actor.userId ? await actorSnapshot(tx, agencyId, actor.userId) : undefined;
+  const named = entry.label !== undefined && entry.clientAccountId !== undefined;
   const target =
-    entry.targetType && entry.targetId
+    !named && entry.targetType && entry.targetId
       ? await targetFacts(tx, entry.targetType, entry.targetId)
       : undefined;
   await tx.insert(auditEvents).values({
@@ -69,37 +70,4 @@ export async function recordAudit(tx: TenantTx, agencyId: string, actor: Actor, 
     before: entry.before ?? null,
     after: entry.after ?? null,
   });
-}
-
-async function actorSnapshot(tx: TenantTx, agencyId: string, userId: string) {
-  const [row] = await tx
-    .select({
-      name: users.name,
-      role: sql<
-        string | null
-      >`case when ${users.kind} = 'client' then 'client' else ${users.role} end`,
-      company: clientAccounts.name,
-      clientAccountId: clientAccounts.id,
-    })
-    .from(users)
-    .leftJoin(
-      clientAccounts,
-      and(
-        eq(users.kind, "client"),
-        eq(clientAccounts.agencyId, users.agencyId),
-        eq(clientAccounts.id, users.clientAccountId),
-      ),
-    )
-    .where(and(eq(users.agencyId, agencyId), eq(users.id, userId)));
-  return row;
-}
-
-/**
- * Removes up to 5,000 audit rows older than the 12 months Tracking keeps, for
- * the agency on the transaction, and answers how many went. The API's role
- * can't delete audit rows itself; prune_audit_events() does only this.
- */
-export async function pruneAuditEvents(tx: TenantTx): Promise<number> {
-  const result = await tx.execute<{ removed: number }>(sql`select prune_audit_events() as removed`);
-  return result.rows[0]?.removed ?? 0;
 }

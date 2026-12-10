@@ -1,7 +1,8 @@
 import { Module } from "@nestjs/common";
 import { AuditController } from "./audit.controller";
-import { AuditFiltersRepository } from "./audit-filters.repository";
-import { AuditRepository } from "./audit.repository";
+import { AuditFiltersRepository } from "./history/audit-filters.repository";
+import { AuditReferencesRepository } from "./history/audit-references.repository";
+import { AuditRepository } from "./history/audit.repository";
 import { AuditService } from "./audit.service";
 import { AuditRetentionRepository } from "./retention/audit-retention.repository";
 import { AuditRetentionService } from "./retention/audit-retention.service";
@@ -11,6 +12,7 @@ import { AuditRetentionService } from "./retention/audit-retention.service";
   providers: [
     AuditService,
     AuditRepository,
+    AuditReferencesRepository,
     AuditFiltersRepository,
     AuditRetentionService,
     AuditRetentionRepository,

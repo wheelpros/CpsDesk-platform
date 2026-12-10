@@ -11,7 +11,7 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import type { AuditFilters } from "@cpsdesk/contracts";
-import { DB } from "../../core/database/database.module";
+import { DB } from "../../../core/database/database.module";
 
 @Injectable()
 export class AuditFiltersRepository {

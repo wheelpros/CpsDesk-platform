@@ -8,8 +8,8 @@ import { Button } from "@/shared/ui/button";
 import { ChangeTable } from "../details/change-table";
 import { EventFacts } from "../details/event-facts";
 import { eventTime } from "./event-day";
-import { ActorRole, EventClient, EventTags } from "./event-meta";
-import { EventSentence, useActorName } from "./event-sentence";
+import { ActorRole, EventClient, EventTags } from "../event/event-meta";
+import { EventSentence, useActorName } from "../event/event-sentence";
 
 /** One change on a wide screen: who, the sentence, its tags and the time; details open below. */
 export function EventRow({ event }: { event: AuditEvent }) {

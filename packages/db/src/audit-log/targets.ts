@@ -1,6 +1,6 @@
 import { eq, sql } from "drizzle-orm";
 import type { PgColumn, PgTable } from "drizzle-orm/pg-core";
-import type { TenantTx } from "./client";
+import type { TenantTx } from "../client";
 import {
   announcements,
   bookingRequests,
@@ -16,7 +16,7 @@ import {
   projects,
   signUpRequests,
   users,
-} from "./schema";
+} from "../schema";
 
 /** How a person recognises a target, and the client it belongs to. */
 export interface TargetFacts {

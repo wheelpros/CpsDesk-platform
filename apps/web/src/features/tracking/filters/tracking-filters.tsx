@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { DatePicker } from "@/shared/ui/date-picker";
 import { FilterSelect } from "@/shared/ui/filter-select";
 import { trackingFiltersQuery } from "../tracking-queries";
-import { areaOptions, personOptions, timeOptions, viaOptions } from "./filter-options";
+import { areaOptions, personOptions, viaOptions } from "./filter-options";
 import { RecordFilter } from "./record-filter";
+import { TimeFilter } from "./time-filter";
 import type { TrackingSearch } from "./tracking-search";
 
 interface TrackingFiltersProps {
@@ -12,7 +12,7 @@ interface TrackingFiltersProps {
   set: (change: Partial<TrackingSearch>) => void;
 }
 
-/** Person, area, client, how it was made and time, with dates when the range is custom. */
+/** Person, area, client, how it was made and time. */
 export function TrackingFilters({ search, set }: TrackingFiltersProps) {
   const { t } = useTranslation();
   const options = useQuery(trackingFiltersQuery).data;
@@ -50,31 +50,7 @@ export function TrackingFilters({ search, set }: TrackingFiltersProps) {
         value={search.via ?? null}
         onChange={(via) => set({ via: via ?? undefined })}
       />
-      <FilterSelect
-        label={t("tracking.filters.time")}
-        allLabel={t("tracking.filters.anyTime")}
-        options={timeOptions(t)}
-        value={search.time ?? null}
-        onChange={(time) => set({ time: time ?? undefined, from: undefined, to: undefined })}
-      />
-      {search.time === "custom" && (
-        <>
-          <DatePicker
-            value={search.from ?? ""}
-            onChange={(from) => set({ from: from || undefined })}
-            placeholder={t("tracking.filters.from")}
-            clearLabel={t("tracking.filters.clearDate")}
-            max={search.to}
-          />
-          <DatePicker
-            value={search.to ?? ""}
-            onChange={(to) => set({ to: to || undefined })}
-            placeholder={t("tracking.filters.to")}
-            clearLabel={t("tracking.filters.clearDate")}
-            min={search.from}
-          />
-        </>
-      )}
+      <TimeFilter search={search} set={set} />
     </>
   );
 }

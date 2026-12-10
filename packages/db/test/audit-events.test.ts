@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { and, eq } from "drizzle-orm";
-import { pruneAuditEvents, recordAudit } from "../src/audit";
+import { pruneAuditEvents, recordAudit } from "../src/audit-log";
 import { withTenant } from "../src/client";
 import { auditEvents, projects, users } from "../src/schema";
 import { postgresError } from "./support/postgres-error";

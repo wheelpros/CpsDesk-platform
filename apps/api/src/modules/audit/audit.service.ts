@@ -1,22 +1,18 @@
 import { Injectable } from "@nestjs/common";
-import {
-  AUDIT_ACTIONS,
-  isAuditAction,
-  type AuditEvent,
-  type AuditFilters,
-  type AuditPage,
-  type AuditQuery,
-} from "@cpsdesk/contracts";
+import type { AuditFilters, AuditPage, AuditQuery } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
 import { pageFrom } from "../../core/http/paging";
-import { changesOf, peopleIn, withNames } from "./audit-changes";
-import { AuditFiltersRepository } from "./audit-filters.repository";
-import { AuditRepository, type AuditRow } from "./audit.repository";
+import { AuditFiltersRepository } from "./history/audit-filters.repository";
+import { AuditReferencesRepository } from "./history/audit-references.repository";
+import { AuditRepository } from "./history/audit.repository";
+import { changesOf, peopleIn, withNames } from "./presenting/audit-changes";
+import { toAuditEvent } from "./presenting/audit-event";
 
 @Injectable()
 export class AuditService {
   constructor(
     private readonly events: AuditRepository,
+    private readonly references: AuditReferencesRepository,
     private readonly filters: AuditFiltersRepository,
   ) {}
 
@@ -29,11 +25,11 @@ export class AuditService {
       items.map((row) => [row.id, changesOf(row.action, row.before, row.after)]),
     );
     const [names, existing] = await Promise.all([
-      this.events.names(agency.id, peopleIn([...changes.values()].flat())),
-      this.events.existingTargets(agency.id, items),
+      this.references.names(agency.id, peopleIn([...changes.values()].flat())),
+      this.references.existingTargets(agency.id, items),
     ]);
     const events = items.map((row) =>
-      toEvent(row, withNames(changes.get(row.id) ?? [], names), existing),
+      toAuditEvent(row, withNames(changes.get(row.id) ?? [], names), existing),
     );
     return pageFrom(events, total, page);
   }
@@ -41,32 +37,4 @@ export class AuditService {
   options(agency: AgencyRow): Promise<AuditFilters> {
     return this.filters.options(agency.id);
   }
-}
-
-function toEvent(row: AuditRow, changes: AuditEvent["changes"], existing: Set<string>): AuditEvent {
-  return {
-    id: row.id,
-    action: row.action,
-    area: isAuditAction(row.action) ? AUDIT_ACTIONS[row.action].area : null,
-    actor: {
-      id: row.actorUserId,
-      name: row.actorName,
-      role: row.actorRole,
-      company: row.actorCompany,
-      removed: row.actorUserId !== null && !row.actorExists,
-    },
-    via: row.via,
-    target: {
-      type: row.targetType,
-      id: row.targetId,
-      label: row.targetLabel,
-      exists: existing.has(`${row.targetType}:${row.targetId}`),
-    },
-    client:
-      row.clientAccountId && row.clientName
-        ? { id: row.clientAccountId, name: row.clientName }
-        : null,
-    changes,
-    createdAt: row.createdAt.toISOString(),
-  };
 }

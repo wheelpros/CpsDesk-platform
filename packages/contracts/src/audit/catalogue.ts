@@ -1,16 +1,6 @@
 import type { AuditArea } from "./areas";
-import {
-  count,
-  date,
-  datetime,
-  minutes,
-  people,
-  percent,
-  person,
-  status,
-  text,
-  type AuditFieldKind,
-} from "./fields";
+import { fileName, form, meeting, phase, post, project } from "./record-fields";
+import { count, date, people, person, status, text, type AuditFieldKind } from "./fields";
 
 export interface AuditActionKind {
   area: AuditArea;
@@ -21,31 +11,10 @@ export interface AuditActionKind {
 const action = (area: AuditArea, fields: AuditActionKind["fields"] = {}) =>
   ({ area, fields }) satisfies AuditActionKind;
 
-const project = {
-  title: text,
-  startDate: date,
-  endDate: date,
-  status: status("project"),
-  progress: percent,
-  managerUserId: person,
-  memberIds: people,
-};
-const phase = { title: text, status: status("publish"), date };
-const post = { title: text, status: status("publish"), date };
-const form = { title: text, status: status("form") };
-const meeting = {
-  topic: text,
-  startsAt: datetime,
-  durationMinutes: minutes,
-  status: status("meeting"),
-  hostUserId: person,
-};
-const fileName = { name: text };
-
 /**
  * Every action the audit trail records, with the area it belongs to and the
- * values Tracking shows. Sentences live in the web's locales. A test fails
- * when the API records an action that is not listed here.
+ * values Tracking shows. Sentences live in the web's locales. The API's
+ * recordAudit only accepts these names, so an unlisted action fails to compile.
  */
 export const AUDIT_ACTIONS = {
   "auth.signed_in": action("account"),
