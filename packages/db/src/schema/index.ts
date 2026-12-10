@@ -44,3 +44,8 @@ export * from "./inquiries/inquiries";
 export * from "./inquiries/inquiry-questions";
 export * from "./inquiries/inquiry-leads";
 export * from "./inquiries/inquiry-lead-details";
+export * from "./reports/reports";
+export * from "./reports/report-activities";
+export * from "./reports/report-reviews";
+export * from "./reports/report-files";
+export * from "./reports/report-templates";

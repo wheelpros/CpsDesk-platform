@@ -2,6 +2,7 @@ import { eq, sql } from "drizzle-orm";
 import type { PgColumn, PgTable } from "drizzle-orm/pg-core";
 import type { TenantTx } from "../client";
 import {
+  activityReports,
   announcements,
   bookingRequests,
   clientAccounts,
@@ -14,6 +15,7 @@ import {
   meetings,
   projectPhases,
   projects,
+  reportTemplates,
   signUpRequests,
   users,
 } from "../schema";
@@ -77,6 +79,8 @@ const LOOKUPS: Record<string, Lookup> = {
   ),
   library_file: fromTable(libraryFiles, libraryFiles.id, libraryFiles.name),
   library_folder: fromTable(libraryFolders, libraryFolders.id, libraryFolders.name),
+  activity_report: fromTable(activityReports, activityReports.id, activityReports.title),
+  report_template: fromTable(reportTemplates, reportTemplates.id, reportTemplates.name),
   announcement: fromTable(announcements, announcements.id, announcements.title),
   sign_up_request: fromTable(signUpRequests, signUpRequests.id, signUpRequests.companyName),
   user: fromTable(users, users.id, users.name, users.clientAccountId),
