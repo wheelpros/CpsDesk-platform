@@ -1,16 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { activeFilters, auditQueryOf, daysBefore } from "./tracking-search";
+import { activeFilters, auditQueryOf } from "./tracking-search";
 
 const TODAY = "2026-12-09";
 const query = (search: Parameters<typeof auditQueryOf>[0]) =>
   auditQueryOf(search, TODAY, "Asia/Riyadh");
 
 describe("tracking's filters", () => {
-  it("counts back across months and years", () => {
-    expect(daysBefore("2026-03-01", 1)).toBe("2026-02-28");
-    expect(daysBefore("2027-01-05", 6)).toBe("2026-12-30");
-  });
-
   it("turns each time range into days, today included", () => {
     expect(query({ time: "today" })).toMatchObject({ from: TODAY, to: TODAY });
     expect(query({ time: "week" })).toMatchObject({ from: "2026-12-03", to: TODAY });

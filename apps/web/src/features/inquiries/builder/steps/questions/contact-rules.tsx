@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { FormCard } from "@/shared/ui/form-steps/form-card";
 import { Segmented } from "@/shared/ui/segmented";
 import type { InquiryFormValues } from "../../model/inquiry-form-schema";
-import { useErrorOf } from "../../../common/use-error-of";
+import { useErrorOf } from "@/shared/hooks/use-error-of";
 
 /** The name is always asked; email and phone are each required, optional or left out, but not both left out. */
 export function ContactRules({ form }: { form: UseFormReturn<InquiryFormValues> }) {

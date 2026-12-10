@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { Button } from "@/shared/ui/button";
 import { FiltersDialog } from "@/shared/ui/filters/filters-dialog";
-import { SearchBox } from "./search-box";
+import { SettledSearch } from "@/shared/ui/filters/settled-search";
 import { TrackingFilters } from "./tracking-filters";
 import { activeFilters, type TrackingSearch } from "./tracking-search";
 
@@ -26,7 +26,11 @@ export function TrackingToolbar(props: TrackingToolbarProps) {
     return (
       <div className="mb-3.5 flex items-center gap-2">
         <div className="min-w-0 flex-1">
-          <SearchBox {...props} label={t("tracking.filters.searchShort")} />
+          <SettledSearch
+            value={props.search.q}
+            onChange={(q) => props.set({ q })}
+            label={t("tracking.filters.searchShort")}
+          />
         </div>
         <FiltersDialog
           active={active}
@@ -44,7 +48,11 @@ export function TrackingToolbar(props: TrackingToolbarProps) {
   return (
     <div className="mb-4 flex flex-wrap items-center gap-2.5">
       <div className="min-w-64 flex-1">
-        <SearchBox {...props} label={t("tracking.filters.search")} />
+        <SettledSearch
+          value={props.search.q}
+          onChange={(q) => props.set({ q })}
+          label={t("tracking.filters.search")}
+        />
       </div>
       <TrackingFilters search={props.search} set={props.set} />
       {(active > 0 || props.search.q) && (

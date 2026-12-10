@@ -2,25 +2,24 @@ import { Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { Input } from "@/shared/ui/input";
-import type { TrackingSearch } from "./tracking-search";
 
-interface SearchBoxProps {
-  search: TrackingSearch;
-  set: (change: Partial<TrackingSearch>) => void;
+interface SettledSearchProps {
+  value: string | undefined;
+  onChange: (value: string | undefined) => void;
   label: string;
 }
 
-/** Types into the address once the person pauses, so each key press isn't a request. */
-export function SearchBox({ search, set, label }: SearchBoxProps) {
-  const [typed, setTyped] = useState(search.q ?? "");
+/** Hands the search over once the person pauses, so each key press isn't a request. */
+export function SettledSearch({ value, onChange, label }: SettledSearchProps) {
+  const [typed, setTyped] = useState(value ?? "");
   const settled = useDebouncedValue(typed.trim());
-  useEffect(() => setTyped(search.q ?? ""), [search.q]);
+  useEffect(() => setTyped(value ?? ""), [value]);
   const sent = useRef(settled);
   useEffect(() => {
     if (settled === sent.current) return;
     sent.current = settled;
-    set({ q: settled || undefined });
-  }, [settled, set]);
+    onChange(settled || undefined);
+  }, [settled, onChange]);
   return (
     <Input
       type="search"

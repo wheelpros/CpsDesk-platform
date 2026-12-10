@@ -83,6 +83,19 @@
         "no-speech": "Es wurde nichts erkannt. Versuchen Sie es etwas näher am Mikrofon.",
         "failed": "Die Spracheingabe wurde beendet. Versuchen Sie es erneut."
       }
+    },
+    "time": {
+      "label": "Zeitraum",
+      "anyTime": "Jederzeit",
+      "from": "Von",
+      "to": "Bis",
+      "clearDate": "Datum löschen",
+      "ranges": {
+        "today": "Heute",
+        "week": "Letzte 7 Tage",
+        "month": "Letzte 30 Tage",
+        "custom": "Eigener Zeitraum"
+      }
     }
   },
   "demo": {

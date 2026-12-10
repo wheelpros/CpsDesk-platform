@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avat
 import { FileList } from "@/shared/ui/file-list";
 import { PictureGrid } from "@/shared/ui/lightbox";
 import { OwnNote, OwnStatusSelect, WorkStatusPill } from "../own-part";
-import { DetailFact, DetailPanel } from "./detail-panel";
+import { DetailFact, DetailPanel } from "@/shared/ui/detail-panel";
 
 /** What only the agency sees: who works on it and how far each is, the brief, and the team's files. */
 export function TeamTab({ post }: { post: StaffPost }) {

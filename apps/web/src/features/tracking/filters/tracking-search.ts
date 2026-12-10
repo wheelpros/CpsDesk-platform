@@ -1,8 +1,7 @@
 import { AUDIT_AREAS, type AuditQuery } from "@cpsdesk/contracts";
 import { z } from "zod";
+import { daysOf, timeSearch } from "@/shared/ui/filters/time-range";
 
-export const TIME_RANGES = ["today", "week", "month", "custom"] as const;
-export type TimeRange = (typeof TIME_RANGES)[number];
 export const VIAS = ["browser", "ai", "system"] as const;
 
 /** Tracking's filters as they sit in the address, so a reload or a shared link keeps them. */
@@ -13,9 +12,7 @@ export const trackingSearchSchema = z.object({
   area: z.enum(AUDIT_AREAS).optional().catch(undefined),
   client: z.uuid().optional().catch(undefined),
   via: z.enum(VIAS).optional().catch(undefined),
-  time: z.enum(TIME_RANGES).optional().catch(undefined),
-  from: z.iso.date().optional().catch(undefined),
-  to: z.iso.date().optional().catch(undefined),
+  ...timeSearch,
 });
 export type TrackingSearch = z.infer<typeof trackingSearchSchema>;
 
@@ -24,29 +21,6 @@ export const FILTER_KEYS = ["person", "area", "client", "via", "time"] as const;
 
 export const activeFilters = (search: TrackingSearch) =>
   FILTER_KEYS.filter((key) => search[key] !== undefined).length;
-
-/** A calendar day some days before another, both YYYY-MM-DD. */
-export function daysBefore(day: string, days: number): string {
-  const date = new Date(`${day}T00:00:00Z`);
-  date.setUTCDate(date.getUTCDate() - days);
-  return date.toISOString().slice(0, 10);
-}
-
-/** The first and last day a time range covers, counting today. */
-function daysOf(search: TrackingSearch, today: string): { from?: string; to?: string } {
-  switch (search.time) {
-    case "today":
-      return { from: today, to: today };
-    case "week":
-      return { from: daysBefore(today, 6), to: today };
-    case "month":
-      return { from: daysBefore(today, 29), to: today };
-    case "custom":
-      return { from: search.from, to: search.to };
-    default:
-      return {};
-  }
-}
 
 /** What the API is asked for the filters in the address, days in the viewer's time zone. */
 export function auditQueryOf(search: TrackingSearch, today: string, timeZone: string): AuditQuery {

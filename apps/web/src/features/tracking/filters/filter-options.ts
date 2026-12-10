@@ -2,7 +2,7 @@ import { AUDIT_AREAS, type AuditArea, type AuditFilters } from "@cpsdesk/contrac
 import type { TFunction } from "i18next";
 import type { ComboboxOption } from "@/shared/ui/combobox";
 import type { FilterOption } from "@/shared/ui/filter-select";
-import { TIME_RANGES, VIAS, type TimeRange } from "./tracking-search";
+import { VIAS } from "./tracking-search";
 
 type Via = (typeof VIAS)[number];
 
@@ -11,9 +11,6 @@ export const areaOptions = (t: TFunction): FilterOption<AuditArea>[] =>
 
 export const viaOptions = (t: TFunction): FilterOption<Via>[] =>
   VIAS.map((via) => ({ value: via, label: t(`tracking.ways.${via}`) }));
-
-export const timeOptions = (t: TFunction): FilterOption<TimeRange>[] =>
-  TIME_RANGES.map((range) => ({ value: range, label: t(`tracking.filters.ranges.${range}`) }));
 
 type Person = AuditFilters["people"][number];
 

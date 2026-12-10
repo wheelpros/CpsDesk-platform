@@ -6,7 +6,7 @@ import { Button } from "@/shared/ui/button";
 import { FIELD_LABEL } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import type { InquiryFormValues } from "../../model/inquiry-form-schema";
-import { useErrorOf } from "../../../common/use-error-of";
+import { useErrorOf } from "@/shared/hooks/use-error-of";
 
 interface ChecklistOptionsProps {
   form: UseFormReturn<InquiryFormValues>;

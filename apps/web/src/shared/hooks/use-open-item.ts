@@ -1,17 +1,13 @@
 import { useEffect, useState } from "react";
-import type { FieldErrors } from "react-hook-form";
-import type { InquiryFormValues } from "../../model/inquiry-form-schema";
 
-type QuestionErrors = FieldErrors<InquiryFormValues>["questions"];
-
-const firstFailed = (errors: QuestionErrors) =>
-  Array.isArray(errors) ? errors.findIndex(Boolean) : -1;
+const firstFailed = (errors: unknown) => (Array.isArray(errors) ? errors.findIndex(Boolean) : -1);
 
 /**
- * Which question is open: one at a time, following it when it moves, and
- * opening the first one with something to fix when a check fails.
+ * Which item of an editable list is open: one at a time, following it when it
+ * moves, and opening the first one with something to fix when a check fails.
+ * `errors` is the list's own entry in the form's errors.
  */
-export function useOpenQuestion(errors: QuestionErrors) {
+export function useOpenItem(errors: unknown) {
   const [open, setOpen] = useState<number | null>(0);
 
   useEffect(() => {
@@ -26,6 +22,7 @@ export function useOpenQuestion(errors: QuestionErrors) {
     open,
     toggle: (index: number) => setOpen((current) => (current === index ? null : index)),
     added: (index: number) => setOpen(index),
+    closed: () => setOpen(null),
     moved: (from: number, to: number) =>
       setOpen((current) => (current === from ? to : current === to ? from : current)),
     removed: (index: number) =>

@@ -144,17 +144,6 @@
       "noClients": "Nessun cliente corrisponde",
       "via": "Effettuata tramite",
       "anyWay": "Qualsiasi mezzo",
-      "time": "Periodo",
-      "anyTime": "Qualsiasi periodo",
-      "from": "Dal",
-      "to": "Al",
-      "clearDate": "Cancella data",
-      "ranges": {
-        "today": "Oggi",
-        "week": "Ultimi 7 giorni",
-        "month": "Ultimi 30 giorni",
-        "custom": "Date personalizzate"
-      },
       "label": "Filtri",
       "labelActive_one": "Filtri, {{count}} attivo",
       "labelActive_many": "Filtri, {{count}} attivi",

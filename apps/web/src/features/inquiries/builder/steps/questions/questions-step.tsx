@@ -5,7 +5,7 @@ import { FormField } from "@/shared/ui/form-field";
 import { FormCard } from "@/shared/ui/form-steps/form-card";
 import { Textarea } from "@/shared/ui/textarea";
 import type { InquiryFormValues } from "../../model/inquiry-form-schema";
-import { useErrorOf } from "../../../common/use-error-of";
+import { useErrorOf } from "@/shared/hooks/use-error-of";
 import { InquiryStepHeading } from "../inquiry-step-heading";
 import { ContactRules } from "./contact-rules";
 import { QuestionList } from "./question-list";

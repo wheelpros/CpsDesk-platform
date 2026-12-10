@@ -2,7 +2,7 @@ import type { StaffPhase } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { FileList } from "@/shared/ui/file-list";
 import { PictureGrid } from "@/shared/ui/lightbox";
-import { DetailFact, DetailPanel } from "./detail-panel";
+import { DetailFact, DetailPanel } from "@/shared/ui/detail-panel";
 import { PhaseNotes } from "./phase-notes";
 import { TeamPeople } from "./team-people";
 

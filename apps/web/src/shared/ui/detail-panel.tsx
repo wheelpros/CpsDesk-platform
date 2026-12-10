@@ -8,7 +8,7 @@ interface DetailPanelProps {
   children: ReactNode;
 }
 
-/** A titled card of the phase page, drawn like the content post page's panels. */
+/** A titled card of a record's page, such as a phase, a post or a report. */
 export function DetailPanel({ id, title, className, children }: DetailPanelProps) {
   return (
     <Card aria-labelledby={id} className={className}>

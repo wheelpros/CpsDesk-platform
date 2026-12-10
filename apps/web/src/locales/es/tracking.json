@@ -144,17 +144,6 @@
       "noClients": "Ningún cliente coincide",
       "via": "Hecho a través de",
       "anyWay": "Cualquier medio",
-      "time": "Periodo",
-      "anyTime": "Cualquier fecha",
-      "from": "Desde",
-      "to": "Hasta",
-      "clearDate": "Borrar fecha",
-      "ranges": {
-        "today": "Hoy",
-        "week": "Últimos 7 días",
-        "month": "Últimos 30 días",
-        "custom": "Fechas personalizadas"
-      },
       "label": "Filtros",
       "labelActive_one": "Filtros, {{count}} activo",
       "labelActive_many": "Filtros, {{count}} activos",

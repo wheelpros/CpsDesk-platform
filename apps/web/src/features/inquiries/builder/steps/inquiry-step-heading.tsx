@@ -15,8 +15,7 @@ export function InquiryStepHeading({ step }: { step: InquiryStep }) {
   return (
     <StepHeading
       title={t(`inquiries.builder.steps.${step}.title`)}
-      audience={AUDIENCE[step]}
-      audienceLabel={t(`inquiries.builder.steps.${step}.audience`)}
+      audience={{ kind: AUDIENCE[step], label: t(`inquiries.builder.steps.${step}.audience`) }}
       description={t(`inquiries.builder.steps.${step}.hint`)}
     />
   );
