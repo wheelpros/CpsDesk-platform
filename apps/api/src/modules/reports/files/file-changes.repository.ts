@@ -4,7 +4,7 @@ import { and, count, eq, reportFiles, type TenantTx } from "@cpsdesk/db";
 import { notFound } from "../../../core/http/not-found";
 import type { PutResult } from "../../../core/storage/storage.service";
 import type { LockedReport } from "../access/report-writes.repository";
-import { touch } from "../work/work-changes";
+import { touch } from "../parts/report-state.repository";
 
 export type NewReportFile = PutResult & { name: string; contentType: string };
 

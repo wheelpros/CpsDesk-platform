@@ -5,41 +5,15 @@ import {
   type EndOfDay,
   type PlannedActivity,
 } from "@cpsdesk/contracts";
-import {
-  activityReports,
-  and,
-  eq,
-  recordAudit,
-  reportActivities,
-  type Actor,
-  type TenantTx,
-} from "@cpsdesk/db";
+import { and, eq, recordAudit, reportActivities, type Actor, type TenantTx } from "@cpsdesk/db";
 import { notFound } from "../../../core/http/not-found";
 import { canRemoveActivity, canWorkOn, isOwnReport } from "../access/report-rules";
 import type { ReportViewer } from "../access/report-viewer";
 import { reportChanged, type LockedReport } from "../access/report-writes.repository";
-import { standingVerdicts } from "../open/report-reviews";
-import { activitiesOf, tooManyActivities } from "../plan/report-activities";
-import { reviewerIdsOf } from "../plan/report-reviewers";
-
-/*
- * The author's work on a report, inside the transaction that locked it. Saves
- * leave the version alone: it guards the plan and the review, and an author
- * typing must not make the requester's open form stale.
- */
-
-/** Marks work on the report: it has started, and just changed. */
-export async function touch(
-  tx: TenantTx,
-  report: LockedReport,
-  changes: Partial<typeof activityReports.$inferInsert> = {},
-) {
-  const now = new Date();
-  await tx
-    .update(activityReports)
-    .set({ ...changes, startedAt: report.startedAt ?? now, updatedAt: now })
-    .where(eq(activityReports.id, report.id));
-}
+import { activitiesOf, tooManyActivities } from "../parts/report-activities.repository";
+import { reviewerIdsOf } from "../parts/report-reviewers.repository";
+import { standingVerdicts } from "../parts/report-reviews.repository";
+import { touch } from "../parts/report-state.repository";
 
 async function activityOn(tx: TenantTx, report: LockedReport, activityId: string) {
   const [activity] = await tx

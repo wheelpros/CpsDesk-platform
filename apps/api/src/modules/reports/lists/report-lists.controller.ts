@@ -4,7 +4,6 @@ import {
   teamReportsQuerySchema,
   type MyReportsPage,
   type PageQuery,
-  type ReportOptions,
   type TeamReportsPage,
   type TeamReportsQuery,
 } from "@cpsdesk/contracts";
@@ -35,13 +34,5 @@ export class ReportListsController {
     @Query(new ZodPipe(teamReportsQuerySchema)) query: TeamReportsQuery,
   ): Promise<TeamReportsPage> {
     return this.lists.team(agency.id, session.user, query);
-  }
-
-  @Get("options")
-  options(
-    @CurrentAgency() agency: AgencyRow,
-    @CurrentSession() session: ActiveSession,
-  ): Promise<ReportOptions> {
-    return this.lists.options(agency, session.user);
   }
 }

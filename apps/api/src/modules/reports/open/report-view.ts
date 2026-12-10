@@ -15,7 +15,7 @@ import {
   type ReportFacts,
 } from "../access/report-rules";
 import type { ReportViewer } from "../access/report-viewer";
-import { presentSummary } from "../lists/report-rows";
+import { presentSummary } from "../parts/report-summary";
 import { historyOf } from "./report-history";
 import type { ReportRecord } from "./report.repository";
 

@@ -19,7 +19,7 @@ import { DB } from "../../../core/database/database.module";
 import { phaseScope, projectScope } from "../../projects/project-scope";
 import type { StaffViewer } from "../../projects/project-viewer";
 import type { ReportViewer } from "../../reports/access/report-viewer";
-import { teamReports, type TeamReportRow } from "../reports/team-reports";
+import { teamReports, type TeamReportRow } from "../reports/team-reports.repository";
 import { assignmentHistory, type AssignmentEventRow } from "../trend/assignment-history.repository";
 import {
   teamNewLeads,

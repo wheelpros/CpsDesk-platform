@@ -26,17 +26,23 @@ export async function reviewsOf(tx: TenantTx, reportId: string): Promise<ReviewR
   return rows.map(({ review, changes }) => ({ ...review, changes }));
 }
 
-/** What the latest review that still stands said about each activity. */
-export async function standingVerdicts(
-  tx: TenantTx,
-  reportId: string,
-): Promise<ReadonlyMap<string, Verdict>> {
+/** The latest review that a reopening hasn't set aside. */
+export async function latestStanding(tx: TenantTx, reportId: string) {
   const [latest] = await tx
     .select({ id: reportReviews.id })
     .from(reportReviews)
     .where(and(eq(reportReviews.reportId, reportId), isNull(reportReviews.reopenedAt)))
     .orderBy(desc(reportReviews.createdAt), desc(reportReviews.id))
     .limit(1);
+  return latest;
+}
+
+/** What the latest review that still stands said about each activity. */
+export async function standingVerdicts(
+  tx: TenantTx,
+  reportId: string,
+): Promise<ReadonlyMap<string, Verdict>> {
+  const latest = await latestStanding(tx, reportId);
   if (!latest) return new Map();
   const rows = await tx
     .select()

@@ -10,7 +10,7 @@ import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { canRequest, canUseTemplates } from "../access/report-rules";
 import { ReportViewerService } from "../access/report-viewer";
-import { requireRight } from "../plan/plan-checks";
+import { requireRight } from "../access/require-right";
 import { ReportTemplatesRepository } from "./report-templates.repository";
 
 /** Anyone who writes a plan loads templates; whoever requests reports keeps them. */

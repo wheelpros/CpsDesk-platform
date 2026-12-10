@@ -11,10 +11,11 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
-import { peopleOf } from "../people/report-people";
 import { awaitsReviewBy, mineScope, needsAuthor, teamScope } from "../access/report-scope";
 import type { ReportViewer } from "../access/report-viewer";
-import { filtersOf, hasStatus, reportsWhere, type ListedReport } from "./report-rows";
+import { reportsWhere, type ListedReport } from "../parts/listed-reports.repository";
+import { peopleOf } from "../people/report-people.repository";
+import { filtersOf, hasStatus } from "./team-filters";
 
 const countWhere = (condition: SQL) => sql<number>`(count(*) filter (where ${condition}))::int`;
 

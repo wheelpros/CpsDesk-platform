@@ -7,8 +7,8 @@ import { ReportViewerService } from "../access/report-viewer";
 import { ReportWritesRepository } from "../access/report-writes.repository";
 import { ReportNotifier } from "../notify/report-notifier";
 import { ReportReader } from "../open/report-reader";
-import { PlanChecks } from "../plan/plan-checks";
-import { changeReviewers, reopenReport, saveReview } from "./review-changes";
+import { PeopleChecks } from "../people/people-checks";
+import { changeReviewers, reopenReport, saveReview } from "./review-changes.repository";
 
 /** Reviewing a sent report, choosing who reviews it, and reopening a finished one. */
 @Injectable()
@@ -16,7 +16,7 @@ export class ReviewService {
   constructor(
     private readonly viewers: ReportViewerService,
     private readonly writes: ReportWritesRepository,
-    private readonly checks: PlanChecks,
+    private readonly checks: PeopleChecks,
     private readonly reader: ReportReader,
     private readonly notifier: ReportNotifier,
   ) {}
@@ -47,8 +47,7 @@ export class ReviewService {
   ): Promise<ActivityReport> {
     const viewer = await this.viewers.of(agencyId, user);
     const current = await this.reader.open(agencyId, viewer, reportId);
-    const already = current.reviewers.map((reviewer) => reviewer.id);
-    await this.checks.reviewers(agencyId, current.author.id, input.reviewerIds, already);
+    await this.checks.reviewersOn(agencyId, current, input.reviewerIds);
     const check = { allowed: canChangeReviewers, version: input.version };
     const joined = await this.writes.change(agencyId, viewer, reportId, check, (tx, report) =>
       changeReviewers(tx, report, input.reviewerIds, actor),

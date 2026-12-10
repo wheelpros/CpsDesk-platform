@@ -1,7 +1,5 @@
 import { Module } from "@nestjs/common";
 import { NotificationsModule } from "../notifications/notifications.module";
-import { ReportStaffRepository } from "./people/report-staff.repository";
-import { ReportStaffService } from "./people/report-staff.service";
 import { ReportViewerService } from "./access/report-viewer";
 import { ReportWritesRepository } from "./access/report-writes.repository";
 import { WaitingReportsRepository } from "./access/waiting-reports.repository";
@@ -12,17 +10,26 @@ import { ReportFilesService } from "./files/report-files.service";
 import { ReportListsController } from "./lists/report-lists.controller";
 import { ReportListsRepository } from "./lists/report-lists.repository";
 import { ReportListsService } from "./lists/report-lists.service";
+import { ReportOptionsController } from "./options/report-options.controller";
+import { ReportOptionsService } from "./options/report-options.service";
 import { DueReminderRepository } from "./notify/due-reminder.repository";
 import { DueReminderService } from "./notify/due-reminder.service";
 import { ReportNotifier } from "./notify/report-notifier";
 import { ReportReader } from "./open/report-reader";
 import { ReportController } from "./open/report.controller";
 import { ReportRepository } from "./open/report.repository";
-import { NewReportsRepository } from "./plan/new-reports.repository";
-import { PlanChecks } from "./plan/plan-checks";
-import { PlanController } from "./plan/plan.controller";
-import { PlanService } from "./plan/plan.service";
-import { UnfinishedRepository } from "./plan/unfinished.repository";
+import { PeopleChecks } from "./people/people-checks";
+import { ReportStaffRepository } from "./people/report-staff.repository";
+import { ReportStaffService } from "./people/report-staff.service";
+import { OwnReportsController } from "./plan/own/own-reports.controller";
+import { OwnReportsRepository } from "./plan/own/own-reports.repository";
+import { OwnReportsService } from "./plan/own/own-reports.service";
+import { UnfinishedRepository } from "./plan/own/unfinished.repository";
+import { RequestsController } from "./plan/requests/requests.controller";
+import { RequestsRepository } from "./plan/requests/requests.repository";
+import { RequestsService } from "./plan/requests/requests.service";
+import { WithdrawController } from "./plan/withdraw/withdraw.controller";
+import { WithdrawService } from "./plan/withdraw/withdraw.service";
 import { ReviewController } from "./review/review.controller";
 import { ReviewService } from "./review/review.service";
 import { ReportTemplatesController } from "./templates/report-templates.controller";
@@ -37,28 +44,35 @@ import { WorkService } from "./work/work.service";
   // The report's own ":id" routes come last, so no static path is read as an id.
   controllers: [
     ReportListsController,
+    ReportOptionsController,
     ReportTemplatesController,
     ReportFilesController,
-    PlanController,
+    OwnReportsController,
+    RequestsController,
+    WithdrawController,
     WorkController,
     ReviewController,
     ReportController,
   ],
   providers: [
     ReportViewerService,
+    PeopleChecks,
     ReportStaffService,
     ReportStaffRepository,
     WaitingReportsRepository,
     WaitingReportsSource,
     ReportWritesRepository,
     ReportListsService,
+    ReportOptionsService,
     ReportListsRepository,
     ReportReader,
     ReportRepository,
-    PlanService,
-    PlanChecks,
-    NewReportsRepository,
+    OwnReportsService,
+    OwnReportsRepository,
     UnfinishedRepository,
+    RequestsService,
+    RequestsRepository,
+    WithdrawService,
     WorkService,
     ReviewService,
     ReportFilesService,

@@ -6,16 +6,22 @@ import {
   eq,
   reportActivities,
   reportFiles,
-  reportReviewers,
   withTenant,
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import { peopleOf, type PersonLookup } from "../people/report-people";
 import { reportScope } from "../access/report-scope";
 import type { ReportViewer } from "../access/report-viewer";
-import { reportsWhere, type ListedReport } from "../lists/report-rows";
-import { reviewsOf, standingVerdicts, type ReviewRow, type Verdict } from "./report-reviews";
+import { reportsWhere, type ListedReport } from "../parts/listed-reports.repository";
+import { activitiesOf } from "../parts/report-activities.repository";
+import { reviewerIdsOf } from "../parts/report-reviewers.repository";
+import {
+  reviewsOf,
+  standingVerdicts,
+  type ReviewRow,
+  type Verdict,
+} from "../parts/report-reviews.repository";
+import { peopleOf, type PersonLookup } from "../people/report-people.repository";
 
 export interface ReportRecord extends ListedReport {
   activities: (typeof reportActivities.$inferSelect)[];
@@ -37,23 +43,15 @@ export class ReportRepository {
       const visible = and(eq(activityReports.id, id), reportScope(viewer));
       const [found] = await reportsWhere(tx, viewer.id, visible);
       if (!found) return null;
-      const activities = await tx
-        .select()
-        .from(reportActivities)
-        .where(eq(reportActivities.reportId, id))
-        .orderBy(asc(reportActivities.position), asc(reportActivities.id));
+      const activities = await activitiesOf(tx, id);
       const files = await tx
         .select()
         .from(reportFiles)
         .where(eq(reportFiles.reportId, id))
         .orderBy(asc(reportFiles.createdAt), asc(reportFiles.id));
-      const reviewers = await tx
-        .select({ id: reportReviewers.userId })
-        .from(reportReviewers)
-        .where(eq(reportReviewers.reportId, id));
+      const reviewerIds = await reviewerIdsOf(tx, id);
       const reviews = await reviewsOf(tx, id);
       const verdicts = await standingVerdicts(tx, id);
-      const reviewerIds = reviewers.map((reviewer) => reviewer.id);
       const person = await peopleOf(tx, [
         found.report.authorUserId,
         found.report.createdBy,

@@ -12,7 +12,7 @@ import {
   withTenant,
   type Db,
 } from "@cpsdesk/db";
-import { DB } from "../../../core/database/database.module";
+import { DB } from "../../../../core/database/database.module";
 
 /** What someone left undone on the last report they sent. */
 @Injectable()

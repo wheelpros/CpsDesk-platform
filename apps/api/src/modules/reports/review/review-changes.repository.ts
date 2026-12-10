@@ -1,11 +1,7 @@
 import { BadRequestException } from "@nestjs/common";
 import type { ReviewReport } from "@cpsdesk/contracts";
 import {
-  activityReports,
-  and,
-  desc,
   eq,
-  isNull,
   recordAudit,
   reportActivityReviews,
   reportReviews,
@@ -14,19 +10,12 @@ import {
 } from "@cpsdesk/db";
 import { isOwnReport } from "../access/report-rules";
 import type { LockedReport } from "../access/report-writes.repository";
-import { activitiesOf } from "../plan/report-activities";
-import { setReviewers } from "../plan/report-reviewers";
+import { activitiesOf } from "../parts/report-activities.repository";
+import { setReviewers } from "../parts/report-reviewers.repository";
+import { latestStanding } from "../parts/report-reviews.repository";
+import { moveTo } from "../parts/report-state.repository";
 
 /* Reviewing and what surrounds it, inside the transaction that locked the report. */
-
-type ReportStatus = LockedReport["status"];
-
-async function moveTo(tx: TenantTx, report: LockedReport, status: ReportStatus) {
-  await tx
-    .update(activityReports)
-    .set({ status, version: report.version + 1, updatedAt: new Date() })
-    .where(eq(activityReports.id, report.id));
-}
 
 /** One verdict for each activity, no more and no fewer. */
 async function checkVerdicts(tx: TenantTx, report: LockedReport, input: ReviewReport) {
@@ -86,12 +75,7 @@ export async function reopenReport(
   directorId: string,
   actor: Actor,
 ) {
-  const [latest] = await tx
-    .select({ id: reportReviews.id })
-    .from(reportReviews)
-    .where(and(eq(reportReviews.reportId, report.id), isNull(reportReviews.reopenedAt)))
-    .orderBy(desc(reportReviews.createdAt), desc(reportReviews.id))
-    .limit(1);
+  const latest = await latestStanding(tx, report.id);
   await tx
     .update(reportReviews)
     .set({ reopenedBy: directorId, reopenedAt: new Date() })

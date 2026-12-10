@@ -8,7 +8,13 @@ import { ReportViewerService, type ReportViewer } from "../access/report-viewer"
 import { ReportWritesRepository, type LockedReport } from "../access/report-writes.repository";
 import { ReportNotifier } from "../notify/report-notifier";
 import { ReportReader } from "../open/report-reader";
-import { addOwnActivity, removeActivity, saveEndOfDay, saveWork, sendReport } from "./work-changes";
+import {
+  addOwnActivity,
+  removeActivity,
+  saveEndOfDay,
+  saveWork,
+  sendReport,
+} from "./work-changes.repository";
 
 type Rule = typeof canFillIn;
 type Write = (tx: TenantTx, report: LockedReport, viewer: ReportViewer) => Promise<void>;

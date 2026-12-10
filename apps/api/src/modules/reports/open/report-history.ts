@@ -1,8 +1,8 @@
 import type { ReportEvent } from "@cpsdesk/contracts";
 import type { activityReports } from "@cpsdesk/db";
-import type { PersonLookup } from "../people/report-people";
 import { isOwnReport } from "../access/report-rules";
-import type { ReviewRow } from "./report-reviews";
+import type { ReviewRow } from "../parts/report-reviews.repository";
+import type { PersonLookup } from "../people/report-people.repository";
 
 type ReportRow = typeof activityReports.$inferSelect;
 

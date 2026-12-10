@@ -7,9 +7,9 @@ import { StorageService } from "../../../core/storage/storage.service";
 import { canAddFiles, canRemoveFiles } from "../access/report-rules";
 import { ReportViewerService } from "../access/report-viewer";
 import { ReportWritesRepository } from "../access/report-writes.repository";
+import { requireRight } from "../access/require-right";
 import { ReportReader } from "../open/report-reader";
-import { requireRight } from "../plan/plan-checks";
-import { addFile, removeFile } from "./file-changes";
+import { addFile, removeFile } from "./file-changes.repository";
 import { prepareFile } from "./prepare-file";
 import { ReportFilesRepository, type ReportFileRow } from "./report-files.repository";
 
