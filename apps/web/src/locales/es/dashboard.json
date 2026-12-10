@@ -115,7 +115,8 @@
     "type": {
       "phase": "Fase",
       "content": "Contenido",
-      "inquiry": "Consulta"
+      "inquiry": "Consulta",
+      "report": "Informe"
     }
   }
 }

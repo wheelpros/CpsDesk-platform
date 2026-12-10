@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, expect } from "vitest";
-import { users, withTenant } from "@cpsdesk/db";
+import { activityReports, eq, users, withTenant } from "@cpsdesk/db";
 import { signInAs } from "../support/people";
 import { projectFixtures, type ProjectFixtures } from "../support/project-fixtures";
 import { signIn, startTestApp, type TestApp } from "../support/test-app";
@@ -120,6 +120,15 @@ export const requestOne = async (
   overrides: Record<string, unknown> = {},
 ): Promise<string> =>
   (await ok(bed, bed.as.director, "POST", "/requests", requestBody(bed, overrides))).ids[0];
+
+/** Moves the due day into the past, which a request can't ask for. */
+export const makeLate = (bed: ReportsTestbed, id: string) =>
+  withTenant(bed.f.owner.db, bed.f.acmeId, (tx) =>
+    tx
+      .update(activityReports)
+      .set({ dueDate: inDays(-3) })
+      .where(eq(activityReports.id, id)),
+  );
 
 export const open = (bed: ReportsTestbed, cookie: string, id: string) =>
   ok(bed, cookie, "GET", `/${id}`);

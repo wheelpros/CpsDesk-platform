@@ -4,14 +4,8 @@ import { Card, CardTitle } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
 import { DueCell, EmptyTasks } from "../tasks/task-cells";
 import { TaskGroups } from "../tasks/task-groups";
-import {
-  TaskCell,
-  TaskTypeBadge,
-  TaskTypeFilter,
-  taskKey,
-  taskSearchText,
-  taskTypeOf,
-} from "../tasks/task-kinds";
+import { taskKey, taskSearchText, taskTypeOf } from "../tasks/task-details";
+import { TaskCell, TaskTypeBadge, TaskTypeFilter } from "../tasks/task-kinds";
 import { TaskToolbar } from "../tasks/task-toolbar";
 import { useTaskList } from "../tasks/use-task-list";
 import { PeopleStack } from "./people-stack";

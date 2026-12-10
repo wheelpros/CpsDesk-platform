@@ -12,6 +12,11 @@ export interface ReportViewer {
   holds: ReadonlySet<Permission>;
 }
 
+export const reportViewerOf = (
+  user: Pick<UserRow, "id" | "name" | "role">,
+  holds: ReadonlySet<Permission>,
+): ReportViewer => ({ id: user.id, name: user.name, isDirector: user.role === "director", holds });
+
 /**
  * Who is asking, decided once per request. Someone whose page is switched off
  * still gets in while a report waits for them, as their menu shows it.
@@ -34,11 +39,6 @@ export class ReportViewerService {
 
   /** The viewer without the page check, for the menu count that opens the page. */
   async describe(agencyId: string, user: UserRow): Promise<ReportViewer> {
-    return {
-      id: user.id,
-      name: user.name,
-      isDirector: user.role === "director",
-      holds: new Set(await this.permissions.held(agencyId, user)),
-    };
+    return reportViewerOf(user, new Set(await this.permissions.held(agencyId, user)));
   }
 }

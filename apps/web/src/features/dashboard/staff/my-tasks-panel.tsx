@@ -6,19 +6,13 @@ import { DueCell, EmptyTasks } from "../tasks/task-cells";
 import { TaskGroups } from "../tasks/task-groups";
 import { TaskToolbar } from "../tasks/task-toolbar";
 import { useTaskList } from "../tasks/use-task-list";
-import {
-  TaskCell,
-  TaskTypeBadge,
-  TaskTypeFilter,
-  taskKey,
-  taskSearchText,
-  taskTypeOf,
-} from "../tasks/task-kinds";
+import { taskKey, taskSearchText, taskTypeOf } from "../tasks/task-details";
+import { TaskCell, TaskTypeBadge, TaskTypeFilter } from "../tasks/task-kinds";
 import { MyStatusCell } from "./my-status-cell";
 
 const statusOf = (item: MyWorkItem) => item.myStatus;
 
-/** My tasks: my phases, posts and new leads, grouped by my own status, which I change right here. */
+/** My tasks: what needs me, grouped by my own status. All but a report's changes right here. */
 export function MyTasksPanel({ items }: { items: readonly MyWorkItem[] }) {
   const { t } = useTranslation();
   const list = useTaskList<MyWorkItem, MyTaskType>(items, {

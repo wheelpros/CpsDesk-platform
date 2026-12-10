@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { activityReports, eq, withTenant } from "@cpsdesk/db";
 import {
   call,
   createOwn,
   idsIn,
   inDays,
+  makeLate,
   NO_ANSWERS,
   ok,
   open,
@@ -13,15 +13,6 @@ import {
 } from "./reports-testbed";
 
 const bed = reportsTestbed();
-
-/** Moves a due day into the past, which no form can do. */
-const makeLate = (id: string) =>
-  withTenant(bed.f.owner.db, bed.f.acmeId, (tx) =>
-    tx
-      .update(activityReports)
-      .set({ dueDate: inDays(-3) })
-      .where(eq(activityReports.id, id)),
-  );
 
 const team = (cookie: string, query = "") => ok(bed, cookie, "GET", `/team${query}`);
 
@@ -66,7 +57,7 @@ describe("the Team list", () => {
     const author = await bed.f.staff("account_manager", "Hana Saleh");
     const ask = (title: string) => requestOne(bed, { personIds: [author.id], title });
     const late = await ask("Late 100%");
-    await makeLate(late);
+    await makeLate(bed, late);
     const waiting = await ask("Waiting");
     await ok(bed, author.cookie, "PUT", `/${waiting}/end-of-day`, {
       ...NO_ANSWERS,
