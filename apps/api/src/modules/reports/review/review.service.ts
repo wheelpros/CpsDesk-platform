@@ -5,6 +5,7 @@ import type { UserRow } from "../../../core/auth/sessions.repository";
 import { canChangeReviewers, canReopen, canReview } from "../access/report-rules";
 import { ReportViewerService } from "../access/report-viewer";
 import { ReportWritesRepository } from "../access/report-writes.repository";
+import { ReportNotifier } from "../notify/report-notifier";
 import { ReportReader } from "../open/report-reader";
 import { PlanChecks } from "../plan/plan-checks";
 import { changeReviewers, reopenReport, saveReview } from "./review-changes";
@@ -17,6 +18,7 @@ export class ReviewService {
     private readonly writes: ReportWritesRepository,
     private readonly checks: PlanChecks,
     private readonly reader: ReportReader,
+    private readonly notifier: ReportNotifier,
   ) {}
 
   async review(
@@ -31,7 +33,9 @@ export class ReviewService {
     await this.writes.change(agencyId, viewer, reportId, check, (tx, report) =>
       saveReview(tx, report, viewer.id, input, actor),
     );
-    return this.reader.open(agencyId, viewer, reportId);
+    const reviewed = await this.reader.open(agencyId, viewer, reportId);
+    await this.notifier.reviewed(agencyId, reviewed, viewer);
+    return reviewed;
   }
 
   async changeReviewers(
@@ -46,10 +50,12 @@ export class ReviewService {
     const already = current.reviewers.map((reviewer) => reviewer.id);
     await this.checks.reviewers(agencyId, current.author.id, input.reviewerIds, already);
     const check = { allowed: canChangeReviewers, version: input.version };
-    await this.writes.change(agencyId, viewer, reportId, check, (tx, report) =>
+    const joined = await this.writes.change(agencyId, viewer, reportId, check, (tx, report) =>
       changeReviewers(tx, report, input.reviewerIds, actor),
     );
-    return this.reader.open(agencyId, viewer, reportId);
+    const changed = await this.reader.open(agencyId, viewer, reportId);
+    await this.notifier.reviewersJoined(agencyId, changed, joined);
+    return changed;
   }
 
   async reopen(

@@ -12,9 +12,18 @@ export const NOTIFICATION_CATEGORIES = [
 ] as const;
 export type NotificationCategory = (typeof NOTIFICATION_CATEGORIES)[number];
 
-/** The categories each side of the portal can receive; activity reports join when that module lands. */
+/** The categories each side of the portal can receive. */
 export const CATEGORIES_FOR: Record<"staff" | "client", readonly NotificationCategory[]> = {
-  staff: ["forms", "calendar", "content", "projects", "leads", "clients", "announcements"],
+  staff: [
+    "forms",
+    "calendar",
+    "content",
+    "projects",
+    "leads",
+    "clients",
+    "announcements",
+    "reports",
+  ],
   client: ["forms", "calendar", "content", "projects", "files", "announcements"],
 };
 

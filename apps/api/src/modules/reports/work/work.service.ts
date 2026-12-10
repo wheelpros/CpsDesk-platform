@@ -6,6 +6,7 @@ import { isUuid, notFound } from "../../../core/http/not-found";
 import { canAddActivity, canFillIn, canSend } from "../access/report-rules";
 import { ReportViewerService, type ReportViewer } from "../access/report-viewer";
 import { ReportWritesRepository, type LockedReport } from "../access/report-writes.repository";
+import { ReportNotifier } from "../notify/report-notifier";
 import { ReportReader } from "../open/report-reader";
 import { addOwnActivity, removeActivity, saveEndOfDay, saveWork, sendReport } from "./work-changes";
 
@@ -19,6 +20,7 @@ export class WorkService {
     private readonly viewers: ReportViewerService,
     private readonly writes: ReportWritesRepository,
     private readonly reader: ReportReader,
+    private readonly notifier: ReportNotifier,
   ) {}
 
   saveWork(
@@ -69,10 +71,17 @@ export class WorkService {
     );
   }
 
-  send(agencyId: string, user: UserRow, reportId: string, actor: Actor): Promise<ActivityReport> {
-    return this.change(agencyId, user, reportId, canSend, (tx, report) =>
+  async send(
+    agencyId: string,
+    user: UserRow,
+    reportId: string,
+    actor: Actor,
+  ): Promise<ActivityReport> {
+    const sent = await this.change(agencyId, user, reportId, canSend, (tx, report) =>
       sendReport(tx, report, actor),
     );
+    await this.notifier.sent(agencyId, sent, user);
+    return sent;
   }
 
   private async change(

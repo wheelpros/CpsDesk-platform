@@ -29,4 +29,12 @@ export const es: Sentences = {
   "clients.manager_assigned": (p) => `Ahora eres el gestor de la cuenta de ${iso(p.client)}`,
   "clients.sign_up_waiting": (p) => `${iso(p.name)}, de ${iso(p.company)}, ha pedido unirse`,
   "announcements.sent": (p) => `Anuncio: ${iso(p.title)}`,
+  "reports.requested": (p) => `${iso(p.actor)} te ha pedido un informe: ${iso(p.title)}`,
+  "reports.plan_changed": (p) =>
+    `${iso(p.actor)} ha cambiado el plan de tu informe ${iso(p.title)}`,
+  "reports.withdrawn": (p) => `${iso(p.actor)} ha retirado el informe ${iso(p.title)}`,
+  "reports.due_today": (p) => `${iso(p.title)} vence hoy y aún no se ha enviado`,
+  "reports.sent": (p) => `${iso(p.actor)} te ha enviado ${iso(p.title)} para revisar`,
+  "reports.returned": (p) => `${iso(p.actor)} ha devuelto tu informe ${iso(p.title)} con cambios`,
+  "reports.reviewed": (p) => `${iso(p.actor)} ha revisado tu informe ${iso(p.title)}`,
 };

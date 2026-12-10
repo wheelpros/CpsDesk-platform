@@ -22,6 +22,8 @@ import {
 } from "../access/report-rules";
 import { ReportViewerService, type ReportViewer } from "../access/report-viewer";
 import { ReportWritesRepository } from "../access/report-writes.repository";
+import { DueReminderService } from "../notify/due-reminder.service";
+import { ReportNotifier } from "../notify/report-notifier";
 import { ReportReader } from "../open/report-reader";
 import { NewReportsRepository } from "./new-reports.repository";
 import { PlanChecks, requireRight } from "./plan-checks";
@@ -44,6 +46,8 @@ export class PlanService {
     private readonly writes: ReportWritesRepository,
     private readonly reader: ReportReader,
     private readonly storage: StorageService,
+    private readonly notifier: ReportNotifier,
+    private readonly reminders: DueReminderService,
   ) {}
 
   async createOwn(agencyId: string, user: UserRow, input: CreateOwnReport): Promise<CreatedReport> {
@@ -68,7 +72,11 @@ export class PlanService {
     requireRight(canRequest(viewer));
     this.checks.dueDate(agency, input.dueDate);
     await this.checks.people(agency.id, viewer.id, input.personIds);
-    const { ids } = await this.newReports.request(agency.id, viewer.id, input, actor);
+    const { ids, made } = await this.newReports.request(agency.id, viewer.id, input, actor);
+    for (const { id, authorId } of made) {
+      await this.notifier.requested(agency.id, { id, title: input.title }, authorId, viewer);
+      await this.reminders.schedule(agency, id, input.dueDate);
+    }
     return { ids };
   }
 
@@ -102,15 +110,25 @@ export class PlanService {
       if (input.dueDate !== report.dueDate) this.checks.dueDate(agency, input.dueDate);
       await savePlan(tx, report, input, actor);
     });
-    return this.reader.open(agency.id, viewer, reportId);
+    const changed = await this.reader.open(agency.id, viewer, reportId);
+    await this.notifier.planChanged(agency.id, changed, viewer);
+    await this.reminders.schedule(agency, reportId, input.dueDate);
+    return changed;
   }
 
   async withdraw(agencyId: string, user: UserRow, reportId: string, actor: Actor): Promise<void> {
     const viewer = await this.viewers.of(agencyId, user);
     const check = { allowed: canWithdraw };
-    const keys = await this.writes.change(agencyId, viewer, reportId, check, (tx, report) =>
-      withdrawReport(tx, report, actor),
+    const { report, keys } = await this.writes.change(
+      agencyId,
+      viewer,
+      reportId,
+      check,
+      async (tx, report) => ({ report, keys: await withdrawReport(tx, report, actor) }),
     );
     await this.storage.removeQuietly(keys);
+    if (!isOwnReport(report)) {
+      await this.notifier.withdrawn(agencyId, report, report.authorUserId, viewer);
+    }
   }
 }

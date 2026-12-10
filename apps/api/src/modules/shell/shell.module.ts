@@ -5,19 +5,26 @@ import { MessagesModule } from "../messages/messages.module";
 import { NotificationsModule } from "../notifications/notifications.module";
 import { UnreadNotificationsSource } from "../notifications/inbox/unread-notifications.source";
 import { UnreadMessagesSource } from "../messages/chats/unread-messages.source";
+import { WaitingReportsSource } from "../reports/access/waiting-reports.source";
+import { ReportsModule } from "../reports/reports.module";
 import { SHELL_COUNT_SOURCES, type ShellCountSource } from "./shell-counts";
 import { ShellController } from "./shell.controller";
 import { ShellService } from "./shell.service";
 
 @Module({
-  imports: [MessagesModule, InquiriesModule, NotificationsModule],
+  imports: [MessagesModule, InquiriesModule, NotificationsModule, ReportsModule],
   controllers: [ShellController],
   providers: [
     ShellService,
     // Each module with a menu badge adds its source here when it lands.
     {
       provide: SHELL_COUNT_SOURCES,
-      inject: [UnreadMessagesSource, NewLeadsSource, UnreadNotificationsSource],
+      inject: [
+        UnreadMessagesSource,
+        NewLeadsSource,
+        UnreadNotificationsSource,
+        WaitingReportsSource,
+      ],
       useFactory: (...sources: ShellCountSource[]) => sources,
     },
   ],

@@ -29,4 +29,14 @@ export const de: Sentences = {
   "clients.manager_assigned": (p) => `Sie betreuen jetzt das Konto von ${iso(p.client)}`,
   "clients.sign_up_waiting": (p) => `${iso(p.name)} von ${iso(p.company)} möchte beitreten`,
   "announcements.sent": (p) => `Mitteilung: ${iso(p.title)}`,
+  "reports.requested": (p) =>
+    `${iso(p.actor)} hat einen Bericht von Ihnen angefordert: ${iso(p.title)}`,
+  "reports.plan_changed": (p) =>
+    `${iso(p.actor)} hat den Plan Ihres Berichts ${iso(p.title)} geändert`,
+  "reports.withdrawn": (p) => `${iso(p.actor)} hat den Bericht ${iso(p.title)} zurückgezogen`,
+  "reports.due_today": (p) => `${iso(p.title)} ist heute fällig und noch nicht gesendet`,
+  "reports.sent": (p) => `${iso(p.actor)} hat Ihnen ${iso(p.title)} zur Prüfung gesendet`,
+  "reports.returned": (p) =>
+    `${iso(p.actor)} hat Ihren Bericht ${iso(p.title)} mit Änderungen zurückgeschickt`,
+  "reports.reviewed": (p) => `${iso(p.actor)} hat Ihren Bericht ${iso(p.title)} geprüft`,
 };
