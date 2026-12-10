@@ -28,7 +28,8 @@ import { reviewerIdsOf } from "../plan/report-reviewers";
  * typing must not make the requester's open form stale.
  */
 
-async function touch(
+/** Marks work on the report: it has started, and just changed. */
+export async function touch(
   tx: TenantTx,
   report: LockedReport,
   changes: Partial<typeof activityReports.$inferInsert> = {},

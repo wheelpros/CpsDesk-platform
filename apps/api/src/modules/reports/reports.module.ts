@@ -4,6 +4,9 @@ import { ReportStaffService } from "./access/report-staff.service";
 import { ReportViewerService } from "./access/report-viewer";
 import { ReportWritesRepository } from "./access/report-writes.repository";
 import { WaitingReportsRepository } from "./access/waiting-reports.repository";
+import { ReportFilesController } from "./files/report-files.controller";
+import { ReportFilesRepository } from "./files/report-files.repository";
+import { ReportFilesService } from "./files/report-files.service";
 import { ReportListsController } from "./lists/report-lists.controller";
 import { ReportListsRepository } from "./lists/report-lists.repository";
 import { ReportListsService } from "./lists/report-lists.service";
@@ -15,12 +18,25 @@ import { PlanChecks } from "./plan/plan-checks";
 import { PlanController } from "./plan/plan.controller";
 import { PlanService } from "./plan/plan.service";
 import { UnfinishedRepository } from "./plan/unfinished.repository";
+import { ReviewController } from "./review/review.controller";
+import { ReviewService } from "./review/review.service";
+import { ReportTemplatesController } from "./templates/report-templates.controller";
+import { ReportTemplatesRepository } from "./templates/report-templates.repository";
+import { ReportTemplatesService } from "./templates/report-templates.service";
 import { WorkController } from "./work/work.controller";
 import { WorkService } from "./work/work.service";
 
 @Module({
   // The report's own ":id" routes come last, so no static path is read as an id.
-  controllers: [ReportListsController, PlanController, WorkController, ReportController],
+  controllers: [
+    ReportListsController,
+    ReportTemplatesController,
+    ReportFilesController,
+    PlanController,
+    WorkController,
+    ReviewController,
+    ReportController,
+  ],
   providers: [
     ReportViewerService,
     ReportStaffService,
@@ -36,6 +52,11 @@ import { WorkService } from "./work/work.service";
     NewReportsRepository,
     UnfinishedRepository,
     WorkService,
+    ReviewService,
+    ReportFilesService,
+    ReportFilesRepository,
+    ReportTemplatesService,
+    ReportTemplatesRepository,
   ],
 })
 export class ReportsModule {}
