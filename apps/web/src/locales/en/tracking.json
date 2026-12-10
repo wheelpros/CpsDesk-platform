@@ -37,6 +37,7 @@
       "inquiries": "Inquiries",
       "meetings": "Meetings",
       "files": "Files",
+      "reports": "Activity reports",
       "announcements": "Announcements",
       "account": "Sign-in and account",
       "settings": "Settings"
@@ -62,6 +63,7 @@
       "title": "Title",
       "startDate": "Start date",
       "endDate": "Due date",
+      "dueDate": "Due date",
       "status": "Status",
       "progress": "Progress",
       "managerUserId": "Project manager",

@@ -37,6 +37,7 @@
       "inquiries": "Anfragen",
       "meetings": "Termine",
       "files": "Dateien",
+      "reports": "Aktivitätsberichte",
       "announcements": "Mitteilungen",
       "account": "Anmeldung und Konto",
       "settings": "Einstellungen"
@@ -62,6 +63,7 @@
       "title": "Titel",
       "startDate": "Startdatum",
       "endDate": "Fälligkeitsdatum",
+      "dueDate": "Fälligkeitsdatum",
       "status": "Status",
       "progress": "Fortschritt",
       "managerUserId": "Projektleitung",

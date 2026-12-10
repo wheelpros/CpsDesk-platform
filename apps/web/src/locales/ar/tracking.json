@@ -41,6 +41,7 @@
       "inquiries": "الاستفسارات",
       "meetings": "المواعيد",
       "files": "الملفات",
+      "reports": "تقارير النشاط",
       "announcements": "الإعلانات",
       "account": "الدخول والحساب",
       "settings": "الإعدادات"
@@ -66,6 +67,7 @@
       "title": "العنوان",
       "startDate": "تاريخ البدء",
       "endDate": "تاريخ التسليم",
+      "dueDate": "تاريخ التسليم",
       "status": "الحالة",
       "progress": "التقدّم",
       "managerUserId": "مدير المشروع",

@@ -38,6 +38,7 @@
       "inquiries": "Demandes",
       "meetings": "Réunions",
       "files": "Fichiers",
+      "reports": "Rapports d’activité",
       "announcements": "Annonces",
       "account": "Connexion et compte",
       "settings": "Paramètres"
@@ -63,6 +64,7 @@
       "title": "Titre",
       "startDate": "Date de début",
       "endDate": "Échéance",
+      "dueDate": "Échéance",
       "status": "Statut",
       "progress": "Avancement",
       "managerUserId": "Chef de projet",

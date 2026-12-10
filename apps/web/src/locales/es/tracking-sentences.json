@@ -120,6 +120,19 @@
         "folder_renamed": "<who>{{who}}</who> renombró la carpeta <what>{{what}}</what>",
         "folder_deleted": "<who>{{who}}</who> eliminó la carpeta <what>{{what}}</what>"
       },
+      "report": {
+        "requested": "<who>{{who}}</who> solicitó el informe <what>{{what}}</what>",
+        "plan_changed": "<who>{{who}}</who> cambió el plan del informe <what>{{what}}</what>",
+        "withdrawn": "<who>{{who}}</who> retiró el informe <what>{{what}}</what>",
+        "sent": "<who>{{who}}</who> envió el informe <what>{{what}}</what>",
+        "returned": "<who>{{who}}</who> devolvió el informe <what>{{what}}</what> para cambios",
+        "reviewed": "<who>{{who}}</who> revisó el informe <what>{{what}}</what>",
+        "reopened": "<who>{{who}}</who> reabrió el informe <what>{{what}}</what>",
+        "reviewers_changed": "<who>{{who}}</who> cambió los revisores del informe <what>{{what}}</what>",
+        "template_created": "<who>{{who}}</who> creó la plantilla de informe <what>{{what}}</what>",
+        "template_changed": "<who>{{who}}</who> editó la plantilla de informe <what>{{what}}</what>",
+        "template_deleted": "<who>{{who}}</who> eliminó la plantilla de informe <what>{{what}}</what>"
+      },
       "announcement": {
         "sent": "<who>{{who}}</who> envió el anuncio <what>{{what}}</what>"
       },
