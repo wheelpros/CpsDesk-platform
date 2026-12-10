@@ -147,7 +147,7 @@ for (const lang of ["en", "ar"] as const) {
     });
 
     test("a page not rebuilt yet says it is coming", async ({ page }) => {
-      await page.goto(agencyUrl(L.subdomain, "/activity-reports"));
+      await page.goto(agencyUrl(L.subdomain, "/help"));
       await expect(page.getByRole("heading", { level: 2 })).toHaveText(
         lang === "en" ? "Coming soon" : "قريبًا",
       );
