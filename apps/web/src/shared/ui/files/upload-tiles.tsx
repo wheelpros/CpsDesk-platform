@@ -2,7 +2,7 @@ import type { StoredFile } from "@cpsdesk/contracts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ACCEPTED, type AcceptedFiles } from "./accepted-files";
-import { FileTiles } from "./file-tiles";
+import { FileTiles } from "./tiles/file-tiles";
 
 export interface UploadTilesProps {
   /** The upload input's name, such as "Add team files". */
