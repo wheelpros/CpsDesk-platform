@@ -1,6 +1,6 @@
 import type { TeamWorkItem } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
-import { StageBadge } from "@/features/reports/common/report-badges";
+import { StageBadge } from "@/features/reports/common/badges/stage-badge";
 import { Badge } from "@/shared/ui/badge";
 import { STATUS_BADGE } from "../status-tone";
 
