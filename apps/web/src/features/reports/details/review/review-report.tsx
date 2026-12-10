@@ -1,16 +1,17 @@
 import type { ActivityReport } from "@cpsdesk/contracts";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Check, Undo2 } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
+import { Check, Undo2 } from "lucide-react";
 import { FormProvider, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { FormAlert } from "@/shared/ui/form-alert";
 import { LeaveDialog } from "@/shared/ui/leave-dialog";
-import { FormBar } from "../../form/common/form-bar";
+import { FormBar } from "../../common/form-bar";
 import { ReportLayout } from "../page/report-layout";
 import { ReadDay } from "../read/read-day";
 import { ReviewActivities } from "./review-activities";
+import { ReviewNote } from "./review-note";
 import { changesAsked, reviewForm, reviewValuesOf, type ReviewValues } from "./review-values";
 import { useFinishReview } from "./use-finish-review";
 
@@ -34,7 +35,12 @@ export function ReviewReport({ report }: { report: ActivityReport }) {
     <FormProvider {...form}>
       <ReportLayout
         report={report}
-        activities={<ReviewActivities activities={report.activities} />}
+        activities={
+          <div className="grid gap-4">
+            <ReviewActivities activities={report.activities} />
+            <ReviewNote />
+          </div>
+        }
         endOfDay={<ReadDay report={report} />}
         footer={
           <>

@@ -2,9 +2,9 @@ import type { ActivityReport, ReportActivity } from "@cpsdesk/contracts";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DetailPanel } from "@/shared/ui/detail-panel";
-import { ReadActivity } from "../read/read-activity";
+import { ReadActivity } from "../../read/read-activity";
+import type { ReportSaves } from "../saves/use-report-saves";
 import { AddActivity } from "./add-activity";
-import type { ReportSaves } from "./saves/use-report-saves";
 import { WorkActivity } from "./work-activity";
 
 interface WorkActivitiesProps {

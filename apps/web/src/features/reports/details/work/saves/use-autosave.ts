@@ -12,12 +12,20 @@ interface AutosaveOptions<T> {
 const isSame = <T extends object>(a: T, b: T) =>
   (Object.keys(a) as (keyof T)[]).every((key) => a[key] === b[key]);
 
+export interface Autosave<T> {
+  value: T;
+  change: (patch: Partial<T>) => void;
+  commit: () => void;
+  /** For a choice, which is final as soon as it is made. */
+  choose: (patch: Partial<T>) => void;
+}
+
 /**
  * A part's fields as typed. `change` keeps them, `commit` saves them when
  * they differ from what was last sent. Answers from the server never
  * overwrite what is being typed.
  */
-export function useAutosave<T extends object>(options: AutosaveOptions<T>) {
+export function useAutosave<T extends object>(options: AutosaveOptions<T>): Autosave<T> {
   const { saves, part, saved, send } = options;
   const [value, setValue] = useState(saved);
   const latest = useRef(saved);
@@ -39,8 +47,7 @@ export function useAutosave<T extends object>(options: AutosaveOptions<T>) {
     value,
     change,
     commit,
-    /** For a choice, which is final as soon as it is made. */
-    choose: (patch: Partial<T>) => {
+    choose: (patch) => {
       change(patch);
       commit();
     },

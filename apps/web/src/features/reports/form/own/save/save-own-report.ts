@@ -1,7 +1,7 @@
 import type { ActivityReport } from "@cpsdesk/contracts";
 import type { FileChanges } from "@/shared/ui/files/files-field";
-import { reportsApi } from "../../reports-api";
-import { ownInputOf, type OwnReportValues } from "./own-report-values";
+import { reportsApi } from "../../../reports-api";
+import { ownInputOf, type OwnReportValues } from "../own-report-values";
 
 export interface OwnReportSave {
   /** The draft being edited; none for a new one. */

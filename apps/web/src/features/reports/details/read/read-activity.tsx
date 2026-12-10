@@ -1,7 +1,7 @@
 import type { ReportActivity } from "@cpsdesk/contracts";
-import { useTranslation } from "react-i18next";
-import { ActivityNumber } from "../../activities/activity-line";
-import { WorkBadge } from "../../common/report-badges";
+import { ActivityNumber } from "../../activities/activity-number";
+import { WorkBadge } from "../../common/badges/work-badge";
+import { ActivityText } from "./activity-text";
 import { Feedback } from "./feedback";
 
 interface ReadActivityProps {
@@ -21,26 +21,5 @@ export function ReadActivity({ activity, number }: ReadActivityProps) {
       </div>
       <WorkBadge status={activity.status} />
     </li>
-  );
-}
-
-/** What was to be done, and what came of it. */
-export function ActivityText({ activity }: { activity: ReportActivity }) {
-  const { t } = useTranslation();
-  return (
-    <>
-      {activity.details && (
-        <p className="text-[13px] whitespace-pre-line text-ink-muted">
-          <bdi>{activity.details}</bdi>
-        </p>
-      )}
-      {activity.outcome ? (
-        <p className="text-[13px] whitespace-pre-line">
-          <bdi>{activity.outcome}</bdi>
-        </p>
-      ) : (
-        <p className="text-[13px] text-ink-muted">{t("reports.details.noOutcome")}</p>
-      )}
-    </>
   );
 }

@@ -1,11 +1,8 @@
 import type { ActivityReport, ReportOptions } from "@cpsdesk/contracts";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
-import { noFileChanges } from "@/shared/ui/files/files-field";
-import { useStepNavigation } from "@/shared/ui/form-steps/use-step-navigation";
 import { ActivityList } from "../../activities/editor/activity-list";
 import { BringUnfinished } from "../../activities/editor/bring-unfinished";
 import { LoadTemplate } from "../../activities/editor/load-template";
@@ -17,14 +14,7 @@ import { OWN_STEPS, type OwnStep } from "../common/report-steps";
 import { SteppedForm } from "../common/stepped-form";
 import { OwnDayStep } from "./own-day-step";
 import { OwnDetailsStep } from "./own-details-step";
-import {
-  draftProblems,
-  OWN_STEP_FIELDS,
-  ownReportForm,
-  ownValuesOf,
-  type OwnReportValues,
-} from "./own-report-values";
-import { useSaveOwnReport } from "./use-save-own-report";
+import { useOwnReportForm } from "./use-own-report-form";
 
 interface OwnReportFormProps {
   options: ReportOptions;
@@ -37,58 +27,33 @@ interface OwnReportFormProps {
 /** Someone's own report in three steps, kept as a draft from any of them or sent from the last. */
 export function OwnReportForm({ options, report, step, onStep }: OwnReportFormProps) {
   const { t } = useTranslation();
-  const form = useForm<OwnReportValues>({
-    resolver: zodResolver(ownReportForm),
-    mode: "onBlur",
-    reValidateMode: "onBlur",
-    defaultValues: ownValuesOf(report),
-  });
-  const [files, setFiles] = useState(noFileChanges);
+  const { form, files, isPending, ...own } = useOwnReportForm({ report, step, onStep });
   const [sending, setSending] = useState(false);
-  const { save, isPending, hasSaved, problem } = useSaveOwnReport(report);
-  const { failed, goTo, openFirstFailed } = useStepNavigation({
-    form,
-    steps: OWN_STEPS,
-    fieldsOf: OWN_STEP_FIELDS,
-    step,
-    onStep,
-  });
-  const { isDirty } = form.formState;
-  const unsaved = isDirty || files.add.length > 0 || files.remove.length > 0;
-
-  function saveDraft() {
-    const values = form.getValues();
-    const problems = draftProblems(values);
-    form.clearErrors();
-    if (!problems.length) return save({ values, files, send: false });
-    problems.forEach(({ field, message }) => form.setError(field, { message }));
-    onStep(problems[0]!.field === "title" ? "details" : "activities");
-  }
 
   return (
     <FormProvider {...form}>
       <SteppedForm
         steps={OWN_STEPS}
         step={step}
-        failed={failed}
-        onStep={goTo}
-        onSubmit={() => void form.handleSubmit(() => setSending(true), openFirstFailed)()}
+        failed={own.failed}
+        onStep={own.goTo}
+        onSubmit={() => own.whenComplete(() => setSending(true))}
         submitLabel={t("reports.form.sendForReview")}
         cancel={<CancelLink reportId={report?.id} tab="mine" />}
         aside={
           <Button
             type="button"
             variant="secondary"
-            onClick={saveDraft}
+            onClick={own.saveDraft}
             disabled={isPending}
             aria-busy={isPending}
           >
             {t("reports.form.saveDraft")}
           </Button>
         }
-        problem={problem}
+        problem={own.problem}
         pending={isPending}
-        unsaved={() => unsaved && !hasSaved()}
+        unsaved={own.unsaved}
       >
         <div hidden={step !== "details"}>
           <OwnDetailsStep
@@ -115,7 +80,7 @@ export function OwnReportForm({ options, report, step, onStep }: OwnReportFormPr
           <OwnDayStep
             existing={report?.files ?? []}
             files={files}
-            onFiles={setFiles}
+            onFiles={own.setFiles}
             disabled={isPending}
           />
         </div>
@@ -124,12 +89,7 @@ export function OwnReportForm({ options, report, step, onStep }: OwnReportFormPr
         open={sending}
         onOpenChange={setSending}
         activities={form.getValues("activities")}
-        onSend={() =>
-          save(
-            { values: form.getValues(), files, send: true },
-            { onError: () => setSending(false) },
-          )
-        }
+        onSend={() => own.send(() => setSending(false))}
         pending={isPending}
       />
     </FormProvider>

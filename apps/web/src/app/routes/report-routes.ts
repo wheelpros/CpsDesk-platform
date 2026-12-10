@@ -3,14 +3,13 @@ import { z } from "zod";
 import { REPORT_PAGE_TABS } from "@/features/reports/details/report-page-tabs";
 import { ReportPage } from "@/features/reports/details/report-page";
 import { REPORT_FORM_STEPS } from "@/features/reports/form/common/report-steps";
-import { EditReportPage } from "@/features/reports/form/edit-report-page";
-import { CreateReportPage, RequestReportPage } from "@/features/reports/form/new-report-pages";
+import { EditReportPage } from "@/features/reports/form/pages/edit-report-page";
+import { CreateReportPage } from "@/features/reports/form/pages/create-report-page";
+import { RequestReportPage } from "@/features/reports/form/pages/request-report-page";
 import { ReportsPage } from "@/features/reports/list/reports-page";
 import { reportsSearchSchema } from "@/features/reports/list/reports-search";
-import {
-  EditTemplatePage,
-  NewTemplatePage,
-} from "@/features/reports/templates/form/template-form-page";
+import { NewTemplatePage } from "@/features/reports/templates/form/new-template-page";
+import { EditTemplatePage } from "@/features/reports/templates/form/edit-template-page";
 import { appRoute } from "./app-route";
 
 export const reportsRoute = createRoute({

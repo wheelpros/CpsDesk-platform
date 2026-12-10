@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
 import { formatList } from "@/shared/lib/lists";
 import { FactTile } from "@/shared/ui/fact-tile";
+import { ReportBadges } from "../../common/badges/report-badges";
 import { DueDate } from "../../common/due-date";
-import { usePersonName } from "../../common/person-name";
-import { ReportBadges } from "../../common/report-badges";
+import { usePersonName } from "../../people/use-person-name";
 
 export function ReportFacts({ report }: { report: ActivityReport }) {
   const { t, i18n } = useTranslation();

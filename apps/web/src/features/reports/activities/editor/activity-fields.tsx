@@ -8,7 +8,8 @@ import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
 import { OptionalTag } from "../../common/optional-tag";
 import type { WithActivities } from "../activity-values";
-import { OutcomeField, StatusField } from "../work-fields";
+import { OutcomeField } from "../outcome-field";
+import { StatusField } from "../status-field";
 
 interface ActivityFieldsProps {
   index: number;

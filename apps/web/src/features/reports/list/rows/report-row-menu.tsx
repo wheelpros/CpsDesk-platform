@@ -10,7 +10,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
-import { RemoveReportDialog, removalWords } from "../../common/remove-report-dialog";
+import { removalWords } from "../../common/removal-words";
+import { RemoveReportDialog } from "../../common/remove-report-dialog";
 
 /** Open, and for whoever planned it Edit and Withdraw, or Delete for an own draft. */
 export function ReportRowMenu({ report }: { report: ReportRow }) {

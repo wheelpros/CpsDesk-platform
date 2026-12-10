@@ -1,6 +1,6 @@
 import type { ActivityReport } from "@cpsdesk/contracts";
-import { usePersonName } from "../../common/person-name";
 import { ReportSource } from "../../common/report-source";
+import { usePersonName } from "../../people/use-person-name";
 
 interface ReportSubtitleProps {
   report: ActivityReport;

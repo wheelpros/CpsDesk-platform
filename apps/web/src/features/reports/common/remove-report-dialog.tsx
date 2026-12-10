@@ -7,11 +7,8 @@ import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { FormAlert } from "@/shared/ui/form-alert";
 import { toast } from "@/shared/ui/sonner";
 import { reportsApi } from "../reports-api";
+import { removalWords } from "./removal-words";
 import { useRefreshReports } from "./use-refresh-reports";
-
-/** An own draft is deleted; a request nobody started is withdrawn, and its person is told. */
-export const removalWords = (report: Pick<ReportRow, "requestedBy">) =>
-  report.requestedBy ? "reports.withdraw" : "reports.delete";
 
 interface RemoveReportDialogProps {
   report: Pick<ReportRow, "id" | "title" | "requestedBy">;

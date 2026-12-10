@@ -7,7 +7,7 @@ import { FormAlert } from "@/shared/ui/form-alert";
 import { StepBar } from "@/shared/ui/form-steps/step-bar";
 import { nextStep, previousStep } from "@/shared/ui/form-steps/steps";
 import { LeaveDialog } from "@/shared/ui/leave-dialog";
-import { FormBar } from "./form-bar";
+import { FormBar } from "../../common/form-bar";
 import type { ReportFormStep } from "./report-steps";
 
 interface SteppedFormProps<S extends ReportFormStep> {

@@ -1,10 +1,10 @@
 import { useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { WorkBadge } from "../../common/report-badges";
-import { ActivityFields } from "./activity-fields";
+import { WorkBadge } from "../../common/badges/work-badge";
 import { ActivityLine } from "../activity-line";
-import { ActivityTools } from "./activity-tools";
 import type { WithActivities } from "../activity-values";
+import { ActivityFields } from "./activity-fields";
+import { ActivityTools } from "./activity-tools";
 
 interface ActivityEditorProps {
   index: number;

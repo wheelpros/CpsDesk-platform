@@ -14,9 +14,9 @@ import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
-import { OptionalTag } from "../../common/optional-tag";
-import { reportsApi } from "../../reports-api";
-import { changesTo, reportQuery } from "../../reports-queries";
+import { OptionalTag } from "../../../common/optional-tag";
+import { reportsApi } from "../../../reports-api";
+import { changesTo, reportQuery } from "../../../reports-queries";
 
 interface AddActivityFormProps {
   report: ActivityReport;

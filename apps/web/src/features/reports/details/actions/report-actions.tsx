@@ -10,7 +10,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
-import { RemoveReportDialog, removalWords } from "../../common/remove-report-dialog";
+import { removalWords } from "../../common/removal-words";
+import { RemoveReportDialog } from "../../common/remove-report-dialog";
 import { ReopenDialog } from "./reopen-dialog";
 import { ReviewersDialog } from "./reviewers-dialog";
 

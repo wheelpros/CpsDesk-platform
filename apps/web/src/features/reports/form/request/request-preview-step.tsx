@@ -1,11 +1,11 @@
 import { useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { isolate } from "@/shared/lib/bidi";
 import { formatList } from "@/shared/lib/lists";
 import { useFormatDate } from "@/shared/lib/time/dates";
 import { DetailFact } from "@/shared/ui/detail-panel";
 import { FormCard } from "@/shared/ui/form-steps/form-card";
-import { isolate } from "@/shared/lib/bidi";
-import { ActivityNumber } from "../../activities/activity-line";
+import { ActivityNumber } from "../../activities/activity-number";
 import { ReportStepHeading } from "../common/report-step-heading";
 import type { RequestValues } from "./request-values";
 

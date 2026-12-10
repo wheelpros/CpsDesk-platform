@@ -10,8 +10,8 @@ import { FormCard } from "@/shared/ui/form-steps/form-card";
 import { Input } from "@/shared/ui/input";
 import { LeaveDialog } from "@/shared/ui/leave-dialog";
 import { ActivityList } from "../../activities/editor/activity-list";
+import { FormBar } from "../../common/form-bar";
 import { CancelLink } from "../../form/common/cancel-link";
-import { FormBar } from "../../form/common/form-bar";
 import { templateForm, templateValuesOf, type TemplateValues } from "./template-values";
 import { useSaveTemplate } from "./use-save-template";
 

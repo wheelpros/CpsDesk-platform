@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { reportsApi } from "../../reports-api";
-import { ownValuesOf } from "./own-report-values";
+import { reportsApi } from "../../../reports-api";
+import { ownValuesOf } from "../own-report-values";
 import { saveOwnReport } from "./save-own-report";
 
-vi.mock("../../reports-api", () => ({
+vi.mock("../../../reports-api", () => ({
   reportsApi: { createOwn: vi.fn(), addFile: vi.fn(), removeFile: vi.fn(), send: vi.fn() },
 }));
 const api = vi.mocked(reportsApi);

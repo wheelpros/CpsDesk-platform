@@ -6,8 +6,8 @@ import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
 import { formatList } from "@/shared/lib/lists";
 import { toast } from "@/shared/ui/sonner";
-import { useRefreshReports } from "../../common/use-refresh-reports";
-import { saveProblem } from "../common/save-problem";
+import { useRefreshReports } from "../../../common/use-refresh-reports";
+import { saveProblem } from "../../common/save-problem";
 import { saveOwnReport, type OwnReportSave, type OwnReportSaved } from "./save-own-report";
 
 /** Saves or sends the report, says what happened, then opens it. */

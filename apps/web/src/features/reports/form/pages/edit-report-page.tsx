@@ -4,10 +4,10 @@ import { useTranslation } from "react-i18next";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
-import { reportOptionsQuery, reportQuery, TO_EDIT } from "../reports-queries";
-import { OWN_STEPS, REQUEST_STEPS, stepIn, type ReportFormStep } from "./common/report-steps";
-import { OwnReportForm } from "./own/own-report-form";
-import { RequestForm } from "./request/request-form";
+import { reportOptionsQuery, reportQuery, TO_EDIT } from "../../reports-queries";
+import { OWN_STEPS, REQUEST_STEPS, stepIn, type ReportFormStep } from "../common/report-steps";
+import { OwnReportForm } from "../own/own-report-form";
+import { RequestForm } from "../request/request-form";
 
 /** An own draft opens in the form it was written in; a requested report opens its plan. */
 export function EditReportPage() {

@@ -1,22 +1,7 @@
 import type { ReportPerson } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
-import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
-
-/** Someone's name, or that they have left once their account is deleted. */
-export function usePersonName() {
-  const { t } = useTranslation();
-  return (person: Pick<ReportPerson, "name">) => person.name ?? t("reports.formerMember");
-}
-
-export function PersonAvatar({ person }: { person: ReportPerson }) {
-  const nameOf = usePersonName();
-  return (
-    <Avatar>
-      {person.photoUrl && <AvatarImage src={person.photoUrl} alt="" />}
-      <AvatarFallback aria-hidden>{initialOf(nameOf(person))}</AvatarFallback>
-    </Avatar>
-  );
-}
+import { PersonAvatar } from "./person-avatar";
+import { usePersonName } from "./use-person-name";
 
 /** A person in a table cell: picture, name and role. */
 export function PersonCell({ person }: { person: ReportPerson }) {

@@ -4,8 +4,8 @@ import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
 import { toast } from "@/shared/ui/sonner";
-import { usePersonName } from "../../common/person-name";
 import { useRefreshReports } from "../../common/use-refresh-reports";
+import { usePersonName } from "../../people/use-person-name";
 import { reportsApi } from "../../reports-api";
 import { changesAsked, reviewInputOf, type ReviewValues } from "./review-values";
 
