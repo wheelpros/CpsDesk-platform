@@ -21,7 +21,7 @@ export function useOpenItem(errors: unknown) {
   return {
     open,
     toggle: (index: number) => setOpen((current) => (current === index ? null : index)),
-    added: (index: number) => setOpen(index),
+    show: (index: number) => setOpen(index),
     closed: () => setOpen(null),
     moved: (from: number, to: number) =>
       setOpen((current) => (current === from ? to : current === to ? from : current)),

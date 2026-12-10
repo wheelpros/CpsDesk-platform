@@ -69,7 +69,7 @@ export function QuestionList({ form, leadCount }: QuestionListProps) {
             disabled={full}
             onClick={() => {
               questions.append(blankQuestion(type));
-              opened.added(questions.fields.length);
+              opened.show(questions.fields.length);
               form.clearErrors("questions");
             }}
           >

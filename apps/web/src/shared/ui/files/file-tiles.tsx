@@ -1,8 +1,6 @@
 import type { StoredFile } from "@cpsdesk/contracts";
 import { FileText, ImagePlus, Upload, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { isolate } from "@/shared/lib/bidi";
-import { toast } from "@/shared/ui/sonner";
 import { sizeOf } from "@/shared/ui/file-list";
 import { usePreview } from "@/shared/ui/image-picker";
 
@@ -12,8 +10,9 @@ interface FileTilesProps {
   kind: TileKind;
   kept: readonly StoredFile[];
   added: readonly File[];
-  onRemoveKept: (id: string) => void;
-  onRemoveAdded: (index: number) => void;
+  /** No remove button without them. */
+  onRemoveKept?: (file: StoredFile) => void;
+  onRemoveAdded?: (index: number) => void;
   /** The chooser laid over the upload tile; none once the list is full. */
   upload?: {
     accept: string;
@@ -38,11 +37,6 @@ export function FileTiles({
   upload,
   disabled,
 }: FileTilesProps) {
-  const { t } = useTranslation();
-  const removed = (name: string, remove: () => void) => () => {
-    remove();
-    toast.warning(t("projects.files.fileRemoved", { name: isolate(name) }));
-  };
   return (
     <ul className="grid grid-cols-2 gap-2.5 tablet:grid-cols-[repeat(auto-fill,minmax(140px,1fr))]">
       {kept.map((file) => (
@@ -52,7 +46,7 @@ export function FileTiles({
           name={file.name}
           size={file.sizeBytes}
           url={file.url}
-          onRemove={removed(file.name, () => onRemoveKept(file.id))}
+          onRemove={onRemoveKept && (() => onRemoveKept(file))}
           disabled={disabled}
         />
       ))}
@@ -61,7 +55,7 @@ export function FileTiles({
           key={`${file.name}-${index}`}
           kind={kind}
           file={file}
-          onRemove={removed(file.name, () => onRemoveAdded(index))}
+          onRemove={onRemoveAdded && (() => onRemoveAdded(index))}
           disabled={disabled}
         />
       ))}
@@ -114,7 +108,7 @@ function PendingCard({
 }: {
   kind: TileKind;
   file: File;
-  onRemove: () => void;
+  onRemove?: () => void;
   disabled?: boolean;
 }) {
   const preview = usePreview(kind === "images" ? file : null);
@@ -137,7 +131,7 @@ interface TileCardProps {
   size: number;
   url: string | null;
   pending?: boolean;
-  onRemove: () => void;
+  onRemove?: () => void;
   disabled?: boolean;
 }
 
@@ -164,15 +158,17 @@ function TileCard({ kind, name, size, url, pending, onRemove, disabled }: TileCa
             )}
           </span>
         )}
-        <button
-          type="button"
-          onClick={onRemove}
-          disabled={disabled}
-          aria-label={t("projects.files.removeNamed", { name })}
-          className="absolute end-1.5 top-1.5 grid size-7 place-items-center rounded-full border border-line bg-surface text-ink after:absolute after:-inset-2 hover:bg-danger-soft hover:text-danger"
-        >
-          <X className="size-3.5" aria-hidden />
-        </button>
+        {onRemove && (
+          <button
+            type="button"
+            onClick={onRemove}
+            disabled={disabled}
+            aria-label={t("projects.files.removeNamed", { name })}
+            className="absolute end-1.5 top-1.5 grid size-7 place-items-center rounded-full border border-line bg-surface text-ink after:absolute after:-inset-2 hover:bg-danger-soft hover:text-danger"
+          >
+            <X className="size-3.5" aria-hidden />
+          </button>
+        )}
         {pending && (
           <span className="absolute start-1.5 bottom-1.5 rounded-full border border-line bg-surface px-2 py-0.5 text-[11px] font-bold text-ink">
             {t("projects.files.notSaved")}
