@@ -1,0 +1,128 @@
+{
+  "reports": {
+    "form": {
+      "createSubtitle": "Descrivi il tuo lavoro e invialo in revisione.",
+      "requestSubtitle": "Pianifica le attività. Ognuno compila la propria copia.",
+      "editTitle": "Modifica report",
+      "editPlanSubtitle": "Modifica il piano. La persona verrà avvisata.",
+      "steps": {
+        "label": "Passaggi del report",
+        "needsFix": "Da correggere",
+        "details": {
+          "title": "Dettagli",
+          "own": "Come si chiama il report e chi lo revisiona.",
+          "request": "Cosa chiedi, a chi ed entro quando."
+        },
+        "activities": {
+          "title": "Attività",
+          "own": "A cosa hai lavorato, a che punto è e cosa ne è uscito.",
+          "request": "Cosa fare. Stato e risultato li aggiungono loro."
+        },
+        "endOfDay": {
+          "title": "Fine giornata",
+          "own": "Cosa resta, cosa viene dopo e dove ti serve aiuto."
+        },
+        "preview": {
+          "title": "Anteprima",
+          "request": "Dai un'occhiata, poi invia."
+        }
+      },
+      "fixSteps": "Correggi prima questi passaggi: {{steps}}.",
+      "back": "Indietro",
+      "next": "Avanti",
+      "saveDraft": "Salva bozza",
+      "sendForReview": "Invia in revisione",
+      "sendRequest": "Invia richiesta",
+      "saveChanges": "Salva modifiche",
+      "title": "Titolo",
+      "titlePlaceholder": "Contatti con i clienti della settimana",
+      "titleRequired": "Dai un titolo al report.",
+      "optional": "Facoltativo",
+      "reviewers": "Revisori",
+      "reviewersHint": "Chiunque di loro può completare la revisione.",
+      "noReviewers": "Nessun revisore scelto.",
+      "addReviewer": "Aggiungi un revisore",
+      "reviewersRequired": "Scegli almeno un revisore.",
+      "people": "Persone",
+      "addPerson": "Aggiungi una persona",
+      "everyoneAdded": "Sono tutti aggiunti",
+      "peopleRequired": "Scegli almeno una persona.",
+      "removePerson": "Rimuovi {{name}}",
+      "dueDate": "Scadenza",
+      "dueRequired": "Scegli oggi o un giorno successivo.",
+      "notSet": "Non ancora impostato",
+      "saved": "{{name}} è stato salvato come bozza",
+      "planSaved": "Il piano di {{name}} è stato salvato",
+      "filesFailed": "Il report è stato salvato come bozza, ma questi file non sono stati aggiornati: {{names}}",
+      "sendFailed": "Il report è stato salvato come bozza, ma non è stato inviato. Aprilo e riprova.",
+      "stale": "Questo report è cambiato mentre lo modificavi. Ricaricalo per vedere le novità.",
+      "activityStarted": "È iniziato il lavoro su un'attività che hai modificato o rimosso. Ricarica il report e lasciala com'era.",
+      "leave": {
+        "title": "Uscire senza salvare?",
+        "body": "Ciò che hai scritto non è ancora salvato."
+      },
+      "requested_one": "Richiesta inviata a {{count}} persona",
+      "requested_other": "Richiesta inviata a {{count}} persone",
+      "requested_many": "Richiesta inviata a {{count}} persone",
+      "backToReport": "Torna al report"
+    },
+    "activity": {
+      "heading": "Attività {{number}}",
+      "untitled": "Nuova attività",
+      "missing": "Qui manca qualcosa.",
+      "title": "Cosa fare",
+      "titleRequired": "Scrivi cosa fare o rimuovi questa attività.",
+      "required": "Aggiungi almeno un'attività.",
+      "details": "Dettagli",
+      "status": "Stato",
+      "outcome": "Risultato",
+      "outcomePlaceholder": "Cosa ne è uscito",
+      "add": "Aggiungi attività",
+      "full": "Un report contiene al massimo {{max}} attività.",
+      "moveUp": "Sposta su l'attività {{number}}",
+      "moveDown": "Sposta giù l'attività {{number}}",
+      "remove": "Rimuovi l'attività {{number}}",
+      "removed": "Attività rimossa",
+      "loadTemplate": "Carica modello",
+      "noTemplates": "Ancora nessun modello",
+      "bringUnfinished": "Riporta il lavoro in sospeso",
+      "nothingUnfinished": "Nulla in sospeso nel tuo ultimo report.",
+      "brought_one": "{{count}} attività in sospeso aggiunta dal tuo ultimo report",
+      "brought_other": "{{count}} attività in sospeso aggiunte dal tuo ultimo report",
+      "brought_many": "{{count}} attività in sospeso aggiunte dal tuo ultimo report"
+    },
+    "work": {
+      "todo": "Da fare",
+      "in_progress": "In corso",
+      "follow_up": "Da seguire",
+      "done": "Fatto"
+    },
+    "day": {
+      "outstanding": "Lavoro in sospeso",
+      "outstandingPlaceholder": "Cosa resta e cosa attende",
+      "priorities": "Priorità di domani",
+      "prioritiesPlaceholder": "Da cosa inizi domani",
+      "challenges": "Difficoltà o aiuto richiesto",
+      "challengesPlaceholder": "Problemi, ritardi o aiuto di cui hai bisogno",
+      "priority": "Priorità",
+      "priorityRequired": "Scegli quanto è urgente.",
+      "level": {
+        "low": "Bassa",
+        "medium": "Media",
+        "high": "Alta"
+      },
+      "files": "File",
+      "addFiles": "Aggiungi file al report",
+      "filesHint": "Fino a {{max}} file, 8 MB ciascuno"
+    },
+    "send": {
+      "title": "Inviare questo report?",
+      "notDone": "Queste non sono finite. Verranno inviate così come sono.",
+      "allDone": "Tutte le attività sono finite.",
+      "action": "Invia report",
+      "again": "Invia di nuovo",
+      "keepWorking": "Continua a lavorare",
+      "done": "Report inviato. I tuoi revisori sono stati avvisati."
+    }
+  }
+}

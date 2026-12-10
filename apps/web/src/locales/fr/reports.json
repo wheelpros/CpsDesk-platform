@@ -1,0 +1,133 @@
+{
+  "reports": {
+    "subtitle": {
+      "mine": "Votre travail, et ce qui vous attend encore.",
+      "team": "Le travail de votre équipe, et ce que vous devez relire.",
+      "templates": "Les activités que vous réutilisez souvent."
+    },
+    "tabs": {
+      "label": "Afficher",
+      "mine": "Mes rapports",
+      "team": "Équipe",
+      "templates": "Modèles",
+      "waiting": "À relire : {{total}}"
+    },
+    "back": {
+      "mine": "Retour à Mes rapports",
+      "team": "Retour à Équipe",
+      "templates": "Retour à Modèles"
+    },
+    "create": "Créer un rapport",
+    "request": "Demander un rapport",
+    "groups": {
+      "needsYou": "À faire ({{total}})",
+      "sent": "Envoyés"
+    },
+    "columns": {
+      "report": "Rapport",
+      "person": "Personne",
+      "due": "Échéance",
+      "done": "Fait",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "stage": {
+      "todo": "À remplir",
+      "progress": "En cours",
+      "review": "À relire",
+      "changes": "À modifier",
+      "reviewed": "Relu"
+    },
+    "statusFilter": {
+      "unsent": "Non envoyés",
+      "overdue": "En retard"
+    },
+    "overdue": "En retard",
+    "needsHelp": "Besoin d'aide",
+    "noDue": "Sans échéance",
+    "progress": "{{done}} sur {{total}}",
+    "progressDone": "{{done}} sur {{total}} faits",
+    "dueOn": "Échéance : {{date}}",
+    "source": {
+      "mine": "Créé par vous",
+      "own": "Son propre rapport",
+      "requested": "Demandé par <b>{{name}}</b>"
+    },
+    "formerMember": "Ancien membre de l'équipe",
+    "actionsFor": "Actions pour {{name}}",
+    "open": "Ouvrir",
+    "edit": "Modifier",
+    "tiles": {
+      "label": "Les rapports en un coup d'œil"
+    },
+    "filters": {
+      "search": "Chercher par titre ou personne",
+      "person": "Personne",
+      "everyone": "Tout le monde",
+      "searchPeople": "Chercher une personne",
+      "noPeople": "Aucune personne trouvée",
+      "status": "Statut",
+      "anyStatus": "Tous les statuts",
+      "clear": "Effacer les filtres",
+      "show": "Afficher les rapports"
+    },
+    "empty": {
+      "mine": {
+        "title": "Aucun rapport pour l'instant",
+        "canCreate": "Créez-en un pour votre travail, ou attendez une demande.",
+        "wait": "Un rapport s'affiche ici quand on vous en demande un."
+      },
+      "team": {
+        "title": "Aucun rapport d'équipe pour l'instant",
+        "body": "Les rapports que vous demandez et ceux qu'on vous envoie s'affichent ici."
+      },
+      "noMatch": {
+        "title": "Aucun rapport ne correspond",
+        "body": "Modifiez la recherche ou effacez les filtres."
+      }
+    },
+    "pager": {
+      "mine": "Pages de mes rapports",
+      "team": "Pages des rapports d'équipe"
+    },
+    "withdraw": {
+      "action": "Retirer",
+      "title": "Retirer ce rapport ?",
+      "body": "Personne n'a commencé {{name}}. Il sera supprimé et la personne saura qu'elle n'a plus à le remplir.",
+      "done": "{{name}} a été retiré",
+      "failed": "Ce rapport ne peut pas être supprimé maintenant. Rechargez la page pour voir ce qui a changé.",
+      "keep": "Le garder"
+    },
+    "delete": {
+      "action": "Supprimer le brouillon",
+      "title": "Supprimer ce brouillon ?",
+      "body": "{{name}} et ses fichiers seront supprimés définitivement.",
+      "done": "{{name}} a été supprimé"
+    },
+    "templates": {
+      "new": "Nouveau modèle",
+      "editTitle": "Modifier le modèle",
+      "formSubtitle": "Chargez-le dans un rapport, puis adaptez-le.",
+      "by": "Par <b>{{name}}</b>",
+      "name": "Nom",
+      "nameRequired": "Donnez un nom au modèle.",
+      "save": "Enregistrer le modèle",
+      "saved": "{{name}} a été enregistré",
+      "stale": "Quelqu'un a modifié ce modèle pendant que vous l'éditiez. Rechargez-le pour voir ses changements.",
+      "pager": "Pages des modèles",
+      "empty": {
+        "title": "Aucun modèle pour l'instant",
+        "body": "Enregistrez une liste d'activités et chargez-la dans un rapport."
+      },
+      "delete": {
+        "action": "Supprimer",
+        "title": "Supprimer ce modèle ?",
+        "body": "{{name}} sera supprimé. Les rapports créés avec lui ne changent pas.",
+        "done": "{{name}} a été supprimé"
+      },
+      "count_one": "{{count}} activité",
+      "count_other": "{{count}} activités",
+      "count_many": "{{count}} activités"
+    }
+  }
+}

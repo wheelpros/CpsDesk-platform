@@ -1,0 +1,126 @@
+{
+  "reports": {
+    "form": {
+      "createSubtitle": "Write up your own work and send it for review.",
+      "requestSubtitle": "Plan the activities. Each person fills in their own copy.",
+      "editTitle": "Edit report",
+      "editPlanSubtitle": "Change the plan. The person is told about it.",
+      "steps": {
+        "label": "Report steps",
+        "needsFix": "Needs a fix",
+        "details": {
+          "title": "Details",
+          "own": "What the report is called, and who reviews it.",
+          "request": "What you ask for, from whom, and by when."
+        },
+        "activities": {
+          "title": "Activities",
+          "own": "What you worked on, how far it is and what came of it.",
+          "request": "What to do. They add the status and outcome themselves."
+        },
+        "endOfDay": {
+          "title": "End of day",
+          "own": "What is left, what comes next and where you need help."
+        },
+        "preview": {
+          "title": "Preview",
+          "request": "Look it over, then send it."
+        }
+      },
+      "fixSteps": "Fix these steps first: {{steps}}.",
+      "back": "Back",
+      "next": "Next",
+      "saveDraft": "Save draft",
+      "sendForReview": "Send for review",
+      "sendRequest": "Send request",
+      "saveChanges": "Save changes",
+      "title": "Title",
+      "titlePlaceholder": "Client follow-ups for the week",
+      "titleRequired": "Give the report a title.",
+      "optional": "Optional",
+      "reviewers": "Reviewers",
+      "reviewersHint": "Any one of them can finish the review.",
+      "noReviewers": "No reviewer is chosen yet.",
+      "addReviewer": "Add a reviewer",
+      "reviewersRequired": "Choose at least one reviewer.",
+      "people": "People",
+      "addPerson": "Add a person",
+      "everyoneAdded": "Everyone is added",
+      "peopleRequired": "Choose at least one person.",
+      "removePerson": "Remove {{name}}",
+      "dueDate": "Due date",
+      "dueRequired": "Choose today or a later day.",
+      "notSet": "Not set yet",
+      "saved": "{{name}} was saved as a draft",
+      "planSaved": "The plan of {{name}} was saved",
+      "filesFailed": "The report was saved as a draft, but these files weren't updated: {{names}}",
+      "sendFailed": "The report was saved as a draft, but it wasn't sent. Open it and try again.",
+      "stale": "This report changed while you were editing. Reload it to see what is new.",
+      "activityStarted": "Work has started on an activity you changed or removed. Reload the report and keep that activity as it was.",
+      "leave": {
+        "title": "Leave without saving?",
+        "body": "What you wrote here isn't saved yet."
+      },
+      "requested_one": "Request sent to {{count}} person",
+      "requested_other": "Request sent to {{count}} people",
+      "backToReport": "Back to the report"
+    },
+    "activity": {
+      "heading": "Activity {{number}}",
+      "untitled": "New activity",
+      "missing": "Something is missing here.",
+      "title": "What to do",
+      "titleRequired": "Write what to do, or remove this activity.",
+      "required": "Add at least one activity.",
+      "details": "Details",
+      "status": "Status",
+      "outcome": "Outcome",
+      "outcomePlaceholder": "What came of it",
+      "add": "Add activity",
+      "full": "A report holds up to {{max}} activities.",
+      "moveUp": "Move activity {{number}} up",
+      "moveDown": "Move activity {{number}} down",
+      "remove": "Remove activity {{number}}",
+      "removed": "Activity removed",
+      "loadTemplate": "Load template",
+      "noTemplates": "No templates yet",
+      "bringUnfinished": "Bring unfinished work",
+      "nothingUnfinished": "Nothing is unfinished on your last report.",
+      "brought_one": "{{count}} unfinished activity added from your last report",
+      "brought_other": "{{count}} unfinished activities added from your last report"
+    },
+    "work": {
+      "todo": "To do",
+      "in_progress": "In progress",
+      "follow_up": "Follow up",
+      "done": "Done"
+    },
+    "day": {
+      "outstanding": "Outstanding work",
+      "outstandingPlaceholder": "What is left, and what it waits for",
+      "priorities": "Tomorrow's priorities",
+      "prioritiesPlaceholder": "What you start with tomorrow",
+      "challenges": "Challenges or assistance required",
+      "challengesPlaceholder": "Any problem, delay or help you need",
+      "priority": "Priority",
+      "priorityRequired": "Choose how pressing it is.",
+      "level": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      },
+      "files": "Files",
+      "addFiles": "Add files to the report",
+      "filesHint": "Up to {{max}} files, 8 MB each"
+    },
+    "send": {
+      "title": "Send this report?",
+      "notDone": "These are not done. They will be sent as they are.",
+      "allDone": "Every activity is done.",
+      "action": "Send report",
+      "again": "Send again",
+      "keepWorking": "Keep working",
+      "done": "Report sent. Your reviewers have been told."
+    }
+  }
+}

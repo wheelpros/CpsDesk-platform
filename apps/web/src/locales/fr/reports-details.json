@@ -1,0 +1,87 @@
+{
+  "reports": {
+    "details": {
+      "tabs": {
+        "label": "Rapport",
+        "activities": "Activités",
+        "endOfDay": "Fin de journée",
+        "history": "Historique"
+      },
+      "facts": {
+        "status": "Statut",
+        "due": "Échéance",
+        "done": "Fait",
+        "reviewers": "Relecteurs"
+      },
+      "noReviewer": "Aucun choisi",
+      "next": "Activité suivante",
+      "noActivities": "Aucune activité pour l'instant.",
+      "noOutcome": "Aucun résultat indiqué.",
+      "noAnswer": "Rien d'indiqué.",
+      "noFiles": "Aucun fichier.",
+      "filesStay": "Les fichiers déjà envoyés restent avec le rapport. Vous pouvez en ajouter.",
+      "fileFailed": "{{name}} n'a pas pu être ajouté. Réessayez.",
+      "priority": {
+        "low": "Priorité basse",
+        "medium": "Priorité moyenne",
+        "high": "Priorité haute"
+      }
+    },
+    "fill": {
+      "note": "Personne ne le relit avant son envoi.",
+      "fixNote": "Seules les activités renvoyées peuvent changer.",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré",
+      "notSaved": "Non enregistré",
+      "retry": "Réessayer",
+      "leave": {
+        "title": "Quitter sans enregistrer ?",
+        "body": "Votre dernière modification n'a pas atteint le serveur."
+      },
+      "addOwn": "Ajouter une activité à vous",
+      "addTitle": "Ajouter une activité",
+      "added": "Activité ajoutée",
+      "toFix": "À corriger",
+      "approved": "Approuvé",
+      "feedback": "Commentaire"
+    },
+    "review": {
+      "verdictFor": "Votre avis sur l'activité {{number}}",
+      "approve": "Approuver",
+      "needsChanges": "À modifier",
+      "feedback": "Que faut-il changer ?",
+      "feedbackRequired": "Dites ce qui doit changer.",
+      "note": "Note à l'auteur",
+      "allApproved": "Tout est approuvé sauf si vous demandez des modifications.",
+      "tally": "{{changes}} à corriger, {{approved}} approuvées",
+      "finish": "Marquer comme relu",
+      "sendBack": "Renvoyer",
+      "finished": "Relu. {{name}} est au courant.",
+      "sentBack": "Renvoyé à {{name}} avec vos commentaires.",
+      "changed": "Ce rapport a changé ou a été relu par quelqu'un d'autre. Rechargez-le.",
+      "leave": {
+        "title": "Quitter sans terminer la relecture ?",
+        "body": "Vos avis et commentaires ne sont pas encore envoyés."
+      }
+    },
+    "reopen": {
+      "action": "Rouvrir",
+      "title": "Rouvrir ce rapport ?",
+      "body": "Il repasse à « À relire ». La relecture précédente reste dans l'historique.",
+      "done": "Rouvert pour relecture"
+    },
+    "changeReviewers": {
+      "action": "Changer les relecteurs",
+      "done": "Relecteurs enregistrés"
+    },
+    "history": {
+      "created": "Créé",
+      "requested": "Demandé par <b>{{name}}</b>",
+      "started": "Travail commencé",
+      "sent": "Envoyé",
+      "reviewed": "Relu par <b>{{name}}</b>",
+      "reopened": "Rouvert par <b>{{name}}</b>",
+      "returned": "Renvoyé par <b>{{name}}</b>, activités à corriger : {{changes}}"
+    }
+  }
+}
