@@ -5,7 +5,7 @@ import { Button } from "@/shared/ui/button";
 import { FormField } from "@/shared/ui/form-field";
 import { Textarea } from "@/shared/ui/textarea";
 import { formsApi } from "../forms-api";
-import { SheetDialog } from "./sheet-dialog";
+import { SheetDialog } from "@/shared/ui/sheet-dialog";
 import { useFormAction } from "./use-form-action";
 
 interface TaskDialogProps {

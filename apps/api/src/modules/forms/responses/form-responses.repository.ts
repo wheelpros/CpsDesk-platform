@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import type { FormAnswer, FormResponse, FormSection } from "@cpsdesk/contracts";
+import type { AuditAction, FormAnswer, FormResponse, FormSection } from "@cpsdesk/contracts";
 import {
   and,
   eq,
@@ -90,7 +90,7 @@ export class FormResponsesRepository {
   private async record(
     agencyId: string,
     formId: string,
-    action: string,
+    action: AuditAction,
     after: object | undefined,
     actor: Actor,
   ): Promise<void> {

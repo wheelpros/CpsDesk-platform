@@ -1,10 +1,21 @@
 import { Module } from "@nestjs/common";
 import { AuditController } from "./audit.controller";
-import { AuditRepository } from "./audit.repository";
+import { AuditFiltersRepository } from "./history/audit-filters.repository";
+import { AuditReferencesRepository } from "./history/audit-references.repository";
+import { AuditRepository } from "./history/audit.repository";
 import { AuditService } from "./audit.service";
+import { AuditRetentionRepository } from "./retention/audit-retention.repository";
+import { AuditRetentionService } from "./retention/audit-retention.service";
 
 @Module({
   controllers: [AuditController],
-  providers: [AuditService, AuditRepository],
+  providers: [
+    AuditService,
+    AuditRepository,
+    AuditReferencesRepository,
+    AuditFiltersRepository,
+    AuditRetentionService,
+    AuditRetentionRepository,
+  ],
 })
 export class AuditModule {}

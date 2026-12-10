@@ -302,6 +302,27 @@
       "when": 1796809604687,
       "tag": "0042_agency_ids",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796826841616,
+      "tag": "0043_audit_past_tense",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1796827279841,
+      "tag": "0044_audit_snapshots",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1796827290437,
+      "tag": "0045_audit_backfill_and_pruning",
+      "breakpoints": true
     }
   ]
 }

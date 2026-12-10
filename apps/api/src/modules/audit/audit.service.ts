@@ -1,48 +1,40 @@
-import { BadRequestException, Injectable } from "@nestjs/common";
-import type { AuditEvent, AuditPage } from "@cpsdesk/contracts";
-import { AuditRepository, type AuditCursor, type AuditRow } from "./audit.repository";
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+import { Injectable } from "@nestjs/common";
+import type { AuditFilters, AuditPage, AuditQuery } from "@cpsdesk/contracts";
+import type { AgencyRow } from "@cpsdesk/db";
+import { pageFrom } from "../../core/http/paging";
+import { AuditFiltersRepository } from "./history/audit-filters.repository";
+import { AuditReferencesRepository } from "./history/audit-references.repository";
+import { AuditRepository } from "./history/audit.repository";
+import { changesOf, peopleIn, withNames } from "./presenting/audit-changes";
+import { toAuditEvent } from "./presenting/audit-event";
 
 @Injectable()
 export class AuditService {
-  constructor(private readonly events: AuditRepository) {}
+  constructor(
+    private readonly events: AuditRepository,
+    private readonly references: AuditReferencesRepository,
+    private readonly filters: AuditFiltersRepository,
+  ) {}
 
-  async page(agencyId: string, limit: number, before: string | undefined): Promise<AuditPage> {
-    const rows = await this.events.page(agencyId, limit + 1, before ? decodeCursor(before) : null);
-    const items = rows.slice(0, limit);
-    const last = items.at(-1);
-    return {
-      items: items.map(toContract),
-      nextCursor: rows.length > limit && last ? encodeCursor(last) : null,
-    };
+  /** A page of the history, each event with only the values Tracking may show. */
+  async page(agency: AgencyRow, query: AuditQuery): Promise<AuditPage> {
+    const { page, tz, ...filter } = query;
+    const timeZone = tz ?? agency.timeZone;
+    const { items, total } = await this.events.page(agency.id, { ...filter, timeZone }, page);
+    const changes = new Map(
+      items.map((row) => [row.id, changesOf(row.action, row.before, row.after)]),
+    );
+    const [names, existing] = await Promise.all([
+      this.references.names(agency.id, peopleIn([...changes.values()].flat())),
+      this.references.existingTargets(agency.id, items),
+    ]);
+    const events = items.map((row) =>
+      toAuditEvent(row, withNames(changes.get(row.id) ?? [], names), existing),
+    );
+    return pageFrom(events, total, page);
   }
-}
 
-function encodeCursor(row: AuditRow): string {
-  return Buffer.from(`${row.createdAt.toISOString()}|${row.id}`).toString("base64url");
-}
-
-function decodeCursor(cursor: string): AuditCursor {
-  const [createdAt, id] = Buffer.from(cursor, "base64url").toString().split("|");
-  const date = new Date(createdAt ?? "");
-  if (!id || !UUID.test(id) || Number.isNaN(date.getTime())) {
-    throw new BadRequestException("before: not a cursor from this list");
+  options(agency: AgencyRow): Promise<AuditFilters> {
+    return this.filters.options(agency.id);
   }
-  return { createdAt: date, id };
-}
-
-function toContract(row: AuditRow): AuditEvent {
-  return {
-    id: row.id,
-    action: row.action,
-    actorUserId: row.actorUserId,
-    actorName: row.actorName,
-    targetType: row.targetType,
-    targetId: row.targetId,
-    before: row.before,
-    after: row.after,
-    via: row.via,
-    createdAt: row.createdAt.toISOString(),
-  };
 }

@@ -316,7 +316,7 @@ describe("downloading", () => {
     const events = (await f.call(director, "GET", "/api/audit-events")).json().items;
     expect(
       events
-        .filter((event: { targetId: string }) => event.targetId === file.id)
+        .filter((event: { target: { id: string } }) => event.target.id === file.id)
         .map((event: { action: string }) => event.action),
     ).toEqual(["library.file_downloaded", "library.file_uploaded"]);
   });

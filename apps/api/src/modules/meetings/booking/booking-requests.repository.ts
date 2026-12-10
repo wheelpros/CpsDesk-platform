@@ -53,7 +53,7 @@ export class BookingRequestsRepository {
         .returning({ id: bookingRequests.id });
       await tx.insert(bookingRequestLinks).values({ agencyId, bookingRequestId: row!.id, ...link });
       await recordAudit(tx, agencyId, actor, {
-        action: "booking_request.send",
+        action: "booking_request.sent",
         targetType: "booking_request",
         targetId: row!.id,
         after: { topic: request.topic, windowFrom: request.windowFrom, windowTo: request.windowTo },
@@ -93,7 +93,7 @@ export class BookingRequestsRepository {
         .returning({ id: bookingRequests.id });
       if (!row) return false;
       await recordAudit(tx, agencyId, actor, {
-        action: "booking_request.cancel",
+        action: "booking_request.cancelled",
         targetType: "booking_request",
         targetId: id,
       });
@@ -163,7 +163,7 @@ export class BookingRequestsRepository {
         .set({ usedAt: new Date() })
         .where(eq(bookingRequestLinks.id, linkId));
       await recordAudit(tx, agencyId, actor, {
-        action: "meeting.booking",
+        action: "meeting.booked",
         targetType: "meeting",
         targetId: row!.id,
         after: { topic: meeting.topic, startsAt: meeting.startsAt, hostUserId: meeting.hostUserId },

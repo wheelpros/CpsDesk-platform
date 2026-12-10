@@ -1,0 +1,132 @@
+{
+  "tracking": {
+    "sentence": {
+      "auth": {
+        "signed_in": "سجّل <who>{{who}}</who> الدخول",
+        "signed_out": "سجّل <who>{{who}}</who> الخروج",
+        "password_changed": "غيّر <who>{{who}}</who> كلمة المرور",
+        "password_reset_requested": "طلب <who>{{who}}</who> إعادة تعيين كلمة المرور لـ <what>{{what}}</what>",
+        "password_reset": "عيّن <who>{{who}}</who> كلمة مرور جديدة",
+        "invitation_sent": "أرسل <who>{{who}}</who> دعوة إلى <what>{{what}}</what>",
+        "invitation_accepted": "قبل <who>{{who}}</who> الدعوة",
+        "sign_up_requested": "طلب <who>{{who}}</who> التسجيل باسم <what>{{what}}</what>"
+      },
+      "profile": {
+        "updated": "حدّث <who>{{who}}</who> ملفه الشخصي",
+        "photo_changed": "غيّر <who>{{who}}</who> صورته",
+        "photo_removed": "أزال <who>{{who}}</who> صورته"
+      },
+      "client": {
+        "invited": "دعا <who>{{who}}</who> العميل <what>{{what}}</what>",
+        "sign_up_approved": "وافق <who>{{who}}</who> على تسجيل <what>{{what}}</what>",
+        "sign_up_rejected": "رفض <who>{{who}}</who> تسجيل <what>{{what}}</what>",
+        "details_updated": "عدّل <who>{{who}}</who> بيانات <what>{{what}}</what>",
+        "note_saved": "حفظ <who>{{who}}</who> ملاحظة على <what>{{what}}</what>",
+        "deleted": "حذف <who>{{who}}</who> العميل <what>{{what}}</what>",
+        "merged": "دمج <who>{{who}}</who> عميلًا آخر في <what>{{what}}</what>",
+        "owner_changed": "غيّر <who>{{who}}</who> مالك حساب <what>{{what}}</what>",
+        "person_removed": "أزال <who>{{who}}</who> شخصًا من <what>{{what}}</what>",
+        "staff_added": "أضاف <who>{{who}}</who> عضوًا من الفريق إلى <what>{{what}}</what>",
+        "staff_removed": "أزال <who>{{who}}</who> عضوًا من الفريق عن <what>{{what}}</what>",
+        "teammate_invited": "دعا <who>{{who}}</who> زميلًا إلى <what>{{what}}</what>",
+        "teammate_invite_resent": "أعاد <who>{{who}}</who> إرسال دعوة زميل لـ <what>{{what}}</what>",
+        "teammate_invite_revoked": "سحب <who>{{who}}</who> دعوة زميل لـ <what>{{what}}</what>",
+        "teammate_removed": "أزال <who>{{who}}</who> زميلًا من <what>{{what}}</what>"
+      },
+      "project": {
+        "created": "أنشأ <who>{{who}}</who> المشروع <what>{{what}}</what>",
+        "updated": "عدّل <who>{{who}}</who> المشروع <what>{{what}}</what>",
+        "deleted": "حذف <who>{{who}}</who> المشروع <what>{{what}}</what>",
+        "members_added": "أضاف <who>{{who}}</who> أشخاصًا إلى المشروع <what>{{what}}</what>"
+      },
+      "file": {
+        "added": "أضاف <who>{{who}}</who> ملفًا إلى <what>{{what}}</what>",
+        "removed": "أزال <who>{{who}}</who> ملفًا من <what>{{what}}</what>"
+      },
+      "phase": {
+        "created": "أضاف <who>{{who}}</who> المرحلة <what>{{what}}</what>",
+        "updated": "عدّل <who>{{who}}</who> المرحلة <what>{{what}}</what>",
+        "deleted": "حذف <who>{{who}}</who> المرحلة <what>{{what}}</what>",
+        "teammates_added": "أضاف <who>{{who}}</who> زملاء إلى المرحلة <what>{{what}}</what>",
+        "team_status_set": "حدّد <who>{{who}}</who> تقدّم الفريق في <what>{{what}}</what>",
+        "own_status_changed": "حدّث <who>{{who}}</who> تقدّمه في <what>{{what}}</what>",
+        "own_note_changed": "حدّث <who>{{who}}</who> ملاحظته على <what>{{what}}</what>",
+        "client_notified": "أبلغ <who>{{who}}</who> العميل بـ <what>{{what}}</what>"
+      },
+      "content": {
+        "created": "أنشأ <who>{{who}}</who> المنشور <what>{{what}}</what>",
+        "updated": "عدّل <who>{{who}}</who> المنشور <what>{{what}}</what>",
+        "deleted": "حذف <who>{{who}}</who> المنشور <what>{{what}}</what>",
+        "team_changed": "غيّر <who>{{who}}</who> الفريق في <what>{{what}}</what>",
+        "own_status_changed": "حدّث <who>{{who}}</who> تقدّمه في <what>{{what}}</what>",
+        "own_note_changed": "حدّث <who>{{who}}</who> ملاحظته على <what>{{what}}</what>",
+        "file_added": "أضاف <who>{{who}}</who> ملفًا إلى <what>{{what}}</what>",
+        "file_removed": "أزال <who>{{who}}</who> ملفًا من <what>{{what}}</what>",
+        "approval_asked": "طلب <who>{{who}}</who> موافقة العميل على <what>{{what}}</what>",
+        "approval_withdrawn": "سحب <who>{{who}}</who> طلب الموافقة على <what>{{what}}</what>",
+        "approval_answered": "ردّ <who>{{who}}</who> على طلب الموافقة على <what>{{what}}</what>"
+      },
+      "form": {
+        "created": "أنشأ <who>{{who}}</who> النموذج <what>{{what}}</what>",
+        "updated": "عدّل <who>{{who}}</who> النموذج <what>{{what}}</what>",
+        "approved": "أرسل <who>{{who}}</who> النموذج <what>{{what}}</what> إلى العميل",
+        "returned": "أعاد <who>{{who}}</who> النموذج <what>{{what}}</what> للتعديل",
+        "withdrawn": "سحب <who>{{who}}</who> النموذج <what>{{what}}</what>",
+        "answered": "أجاب <who>{{who}}</who> على النموذج <what>{{what}}</what>",
+        "response_exported": "صدّر <who>{{who}}</who> إجابات <what>{{what}}</what>",
+        "file_downloaded": "نزّل <who>{{who}}</who> ملفًا من <what>{{what}}</what>"
+      },
+      "inquiry": {
+        "created": "أنشأ <who>{{who}}</who> نموذج الاستفسار <what>{{what}}</what>",
+        "updated": "عدّل <who>{{who}}</who> نموذج الاستفسار <what>{{what}}</what>",
+        "opened": "فتح <who>{{who}}</who> نموذج الاستفسار <what>{{what}}</what>",
+        "closed": "أغلق <who>{{who}}</who> نموذج الاستفسار <what>{{what}}</what>",
+        "duplicated": "أنشأ <who>{{who}}</who> نسخة من نموذج استفسار باسم <what>{{what}}</what>",
+        "deleted": "حذف <who>{{who}}</who> نموذج الاستفسار <what>{{what}}</what>",
+        "leads_exported": "صدّر <who>{{who}}</who> العملاء المحتملين من <what>{{what}}</what>"
+      },
+      "lead": {
+        "status_changed": "نقل <who>{{who}}</who> العميل المحتمل <what>{{what}}</what>",
+        "made_client": "حوّل <who>{{who}}</who> العميل المحتمل <what>{{what}}</what> إلى عميل",
+        "deleted": "حذف <who>{{who}}</who> العميل المحتمل <what>{{what}}</what>"
+      },
+      "meeting": {
+        "scheduled": "حدّد <who>{{who}}</who> الموعد <what>{{what}}</what>",
+        "proposed": "اقترح <who>{{who}}</who> الموعد <what>{{what}}</what>",
+        "requested": "طلب <who>{{who}}</who> الموعد <what>{{what}}</what>",
+        "booked": "حجز <who>{{who}}</who> الموعد <what>{{what}}</what>",
+        "updated": "عدّل <who>{{who}}</who> الموعد <what>{{what}}</what>",
+        "confirmed": "أكّد <who>{{who}}</who> الموعد <what>{{what}}</what>",
+        "declined": "رفض <who>{{who}}</who> الموعد <what>{{what}}</what>",
+        "withdrawn": "سحب <who>{{who}}</who> الموعد <what>{{what}}</what>",
+        "cancelled": "ألغى <who>{{who}}</who> الموعد <what>{{what}}</what>"
+      },
+      "availability": {
+        "saved": "حفظ <who>{{who}}</who> أوقات توفّره"
+      },
+      "booking_request": {
+        "sent": "أرسل <who>{{who}}</who> رابط حجز لـ <what>{{what}}</what>",
+        "cancelled": "ألغى <who>{{who}}</who> رابط الحجز لـ <what>{{what}}</what>"
+      },
+      "library": {
+        "file_uploaded": "رفع <who>{{who}}</who> الملف <what>{{what}}</what>",
+        "file_changed": "عدّل <who>{{who}}</who> الملف <what>{{what}}</what>",
+        "file_deleted": "حذف <who>{{who}}</who> الملف <what>{{what}}</what>",
+        "file_downloaded": "نزّل <who>{{who}}</who> الملف <what>{{what}}</what>",
+        "team_changed": "غيّر <who>{{who}}</who> من يرى <what>{{what}}</what> من الفريق",
+        "shared_with_client": "شارك <who>{{who}}</who> الملف <what>{{what}}</what> مع عميل",
+        "client_share_stopped": "أوقف <who>{{who}}</who> مشاركة <what>{{what}}</what> مع عميل",
+        "folder_created": "أنشأ <who>{{who}}</who> المجلد <what>{{what}}</what>",
+        "folder_renamed": "أعاد <who>{{who}}</who> تسمية المجلد <what>{{what}}</what>",
+        "folder_deleted": "حذف <who>{{who}}</who> المجلد <what>{{what}}</what>"
+      },
+      "announcement": {
+        "sent": "أرسل <who>{{who}}</who> الإعلان <what>{{what}}</what>"
+      },
+      "agency": {
+        "time_zone_changed": "غيّر <who>{{who}}</who> المنطقة الزمنية للشركة",
+        "time_zone_detected": "حدّد <who>{{who}}</who> المنطقة الزمنية للشركة"
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import type { LeadStatus } from "@cpsdesk/contracts";
+import type { AuditAction, LeadStatus } from "@cpsdesk/contracts";
 import {
   eq,
   inquiryLeadNotes,
@@ -41,16 +41,19 @@ export class LeadWritesRepository {
   /** False when there is no such lead. */
   async delete(agencyId: string, id: string, actor: Actor): Promise<boolean> {
     return withTenant(this.db, agencyId, async (tx) => {
-      const [gone] = await tx
-        .delete(inquiryLeads)
-        .where(eq(inquiryLeads.id, id))
-        .returning({ name: inquiryLeads.name, inquiryId: inquiryLeads.inquiryId });
+      const [gone] = await tx.delete(inquiryLeads).where(eq(inquiryLeads.id, id)).returning({
+        name: inquiryLeads.name,
+        inquiryId: inquiryLeads.inquiryId,
+        clientAccountId: inquiryLeads.clientAccountId,
+      });
       if (!gone) return false;
       await recordAudit(tx, agencyId, actor, {
         action: "lead.deleted",
         targetType: "inquiry_lead",
         targetId: id,
-        before: gone,
+        label: gone.name,
+        clientAccountId: gone.clientAccountId,
+        before: { name: gone.name, inquiryId: gone.inquiryId },
       });
       return true;
     });
@@ -61,7 +64,7 @@ export class LeadWritesRepository {
     id: string,
     change: { status: LeadStatus; clientAccountId?: string },
     actor: Actor,
-    action: string,
+    action: AuditAction,
   ): Promise<void> {
     await withTenant(this.db, agencyId, async (tx) => {
       const [before] = await tx

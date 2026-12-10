@@ -6,7 +6,7 @@ import { cn } from "@/shared/lib/cn";
 import { Button } from "@/shared/ui/button";
 import { PAPER } from "@/features/forms/builder/paper";
 import { minutesFor } from "@/features/forms/common/question-types";
-import { SheetDialog } from "@/features/forms/reader/sheet-dialog";
+import { SheetDialog } from "@/shared/ui/sheet-dialog";
 import { AnswerControl } from "../controls/answer-control";
 import { AnswerNote } from "../controls/answer-note";
 import { JourneyPath } from "../journey/journey-path";

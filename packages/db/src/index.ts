@@ -1,5 +1,6 @@
 export * from "./schema";
 export * from "./client";
+export * from "./audit-log";
 export { rolesSql } from "./roles";
 export { seedDemo, DEMO_PASSWORD } from "./seed/seed";
 export { demoAgencies, demoEmail, inviteeEmail } from "./seed/demo-agencies";

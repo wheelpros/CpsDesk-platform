@@ -1,0 +1,146 @@
+import type { AuditArea } from "./areas";
+import { fileName, form, meeting, phase, post, project } from "./record-fields";
+import { count, date, people, person, status, text, type AuditFieldKind } from "./fields";
+
+export interface AuditActionKind {
+  area: AuditArea;
+  /** The before/after values Tracking may show. Anything else never leaves the API. */
+  fields: Readonly<Record<string, AuditFieldKind>>;
+}
+
+const action = (area: AuditArea, fields: AuditActionKind["fields"] = {}) =>
+  ({ area, fields }) satisfies AuditActionKind;
+
+/**
+ * Every action the audit trail records, with the area it belongs to and the
+ * values Tracking shows. Sentences live in the web's locales. The API's
+ * recordAudit only accepts these names, so an unlisted action fails to compile.
+ */
+export const AUDIT_ACTIONS = {
+  "auth.signed_in": action("account"),
+  "auth.signed_out": action("account"),
+  "auth.password_changed": action("account"),
+  "auth.password_reset_requested": action("account"),
+  "auth.password_reset": action("account"),
+  "auth.invitation_sent": action("account"),
+  "auth.invitation_accepted": action("account"),
+  "auth.sign_up_requested": action("clients", { name: text, email: text, company: text }),
+  "profile.updated": action("account"),
+  "profile.photo_changed": action("account"),
+  "profile.photo_removed": action("account"),
+
+  "client.invited": action("clients", { company: text, owner: text }),
+  "client.sign_up_approved": action("clients", { company: text, owner: text }),
+  "client.sign_up_rejected": action("clients", { name: text, email: text, company: text }),
+  "client.details_updated": action("clients", {
+    company: text,
+    website: text,
+    description: text,
+    phone: text,
+    whatsapp: text,
+  }),
+  "client.note_saved": action("clients"),
+  "client.deleted": action("clients", { company: text, people: count }),
+  "client.merged": action("clients"),
+  "client.owner_changed": action("clients", { ownerUserId: person }),
+  "client.person_removed": action("clients", { name: text, email: text }),
+  "client.staff_added": action("clients", { userId: person }),
+  "client.staff_removed": action("clients", { userId: person, replacedBy: person }),
+  "client.teammate_invited": action("clients", { email: text }),
+  "client.teammate_invite_resent": action("clients"),
+  "client.teammate_invite_revoked": action("clients", { email: text }),
+  "client.teammate_removed": action("clients", { email: text }),
+
+  "project.created": action("projects", project),
+  "project.updated": action("projects", project),
+  "project.deleted": action("projects", { title: text, files: count }),
+  "project.members_added": action("projects", { userIds: people }),
+  "file.added": action("projects", fileName),
+  "file.removed": action("projects", fileName),
+
+  "phase.created": action("phases", phase),
+  "phase.updated": action("phases", phase),
+  "phase.deleted": action("phases", { title: text, files: count }),
+  "phase.teammates_added": action("phases", { userIds: people }),
+  "phase.team_status_set": action("phases"),
+  "phase.own_status_changed": action("phases", { status: status("work") }),
+  "phase.own_note_changed": action("phases"),
+  "phase.client_notified": action("phases"),
+
+  "content.created": action("content", post),
+  "content.updated": action("content", post),
+  "content.deleted": action("content", { title: text, files: count }),
+  "content.team_changed": action("content", { added: people, removed: people }),
+  "content.own_status_changed": action("content", { status: status("work") }),
+  "content.own_note_changed": action("content"),
+  "content.file_added": action("content", fileName),
+  "content.file_removed": action("content", fileName),
+  "content.approval_asked": action("content"),
+  "content.approval_withdrawn": action("content"),
+  "content.approval_answered": action("content", { answer: status("approval") }),
+
+  "form.created": action("forms", form),
+  "form.updated": action("forms", form),
+  "form.approved": action("forms", { status: status("form") }),
+  "form.returned": action("forms", { status: status("form") }),
+  "form.withdrawn": action("forms", { status: status("form") }),
+  "form.answered": action("forms", { answers: count, files: count }),
+  "form.response_exported": action("forms"),
+  "form.file_downloaded": action("forms", fileName),
+
+  "inquiry.created": action("inquiries", { title: text, slug: text }),
+  "inquiry.updated": action("inquiries", {
+    title: text,
+    slug: text,
+    status: status("inquiry"),
+  }),
+  "inquiry.opened": action("inquiries", { status: status("inquiry") }),
+  "inquiry.closed": action("inquiries", { status: status("inquiry") }),
+  "inquiry.duplicated": action("inquiries"),
+  "inquiry.deleted": action("inquiries", { title: text }),
+  "inquiry.leads_exported": action("inquiries"),
+  "lead.status_changed": action("inquiries", { status: status("lead") }),
+  "lead.made_client": action("inquiries", { status: status("lead") }),
+  "lead.deleted": action("inquiries", { name: text }),
+
+  "meeting.scheduled": action("meetings", meeting),
+  "meeting.proposed": action("meetings", meeting),
+  "meeting.requested": action("meetings", meeting),
+  "meeting.booked": action("meetings", meeting),
+  "meeting.updated": action("meetings", meeting),
+  "meeting.confirmed": action("meetings", meeting),
+  "meeting.declined": action("meetings", meeting),
+  "meeting.withdrawn": action("meetings", meeting),
+  "meeting.cancelled": action("meetings", meeting),
+  "availability.saved": action("meetings"),
+  "booking_request.sent": action("meetings", { topic: text, windowFrom: date, windowTo: date }),
+  "booking_request.cancelled": action("meetings"),
+
+  "library.file_uploaded": action("files", fileName),
+  "library.file_changed": action("files", fileName),
+  "library.file_deleted": action("files", fileName),
+  "library.file_downloaded": action("files", fileName),
+  "library.team_changed": action("files"),
+  "library.shared_with_client": action("files"),
+  "library.client_share_stopped": action("files"),
+  "library.folder_created": action("files", fileName),
+  "library.folder_renamed": action("files", fileName),
+  "library.folder_deleted": action("files", fileName),
+
+  "announcement.sent": action("announcements", { title: text }),
+
+  "agency.time_zone_changed": action("settings", { timeZone: text }),
+  "agency.time_zone_detected": action("settings", { timeZone: text }),
+} as const satisfies Record<string, AuditActionKind>;
+
+export type AuditAction = keyof typeof AUDIT_ACTIONS;
+export const AUDIT_ACTION_KEYS = Object.keys(AUDIT_ACTIONS) as AuditAction[];
+
+export function isAuditAction(value: string): value is AuditAction {
+  return Object.hasOwn(AUDIT_ACTIONS, value);
+}
+
+/** The actions that belong to an area, for filtering by it. */
+export function auditActionsIn(area: AuditArea): AuditAction[] {
+  return AUDIT_ACTION_KEYS.filter((key) => AUDIT_ACTIONS[key].area === area);
+}

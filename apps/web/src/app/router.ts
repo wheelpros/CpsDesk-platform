@@ -38,6 +38,7 @@ import {
 import { COMING_SOON, page } from "./routes/menu-routes";
 import { messagesRoute } from "./routes/messages-route";
 import { notificationsRoute } from "./routes/notification-routes";
+import { trackingRoute } from "./routes/tracking-route";
 
 const routeTree = rootRoute.addChildren([
   signInRoute,
@@ -60,6 +61,7 @@ const routeTree = rootRoute.addChildren([
     formsRoute,
     messagesRoute,
     notificationsRoute,
+    trackingRoute,
     newFormRoute,
     editFormRoute,
     answerFormRoute,

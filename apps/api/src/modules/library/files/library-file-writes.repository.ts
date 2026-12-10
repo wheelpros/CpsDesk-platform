@@ -91,6 +91,7 @@ export class LibraryFileWritesRepository {
         action: "library.file_deleted",
         targetType: "library_file",
         targetId: file.id,
+        label: file.name,
         before: { name: file.name, size: file.sizeBytes },
       });
       return [file.storageKey, file.previewKey].filter((key): key is string => key !== null);

@@ -127,13 +127,14 @@ export class PhaseWritesRepository {
         .select({ key: storedFiles.storageKey })
         .from(storedFiles)
         .where(eq(storedFiles.phaseId, phaseId));
-      await tx.delete(projectPhases).where(eq(projectPhases.id, phaseId));
+      // Recorded first, while the phase can still name its project's client.
       await recordAudit(tx, agencyId, actor, {
         action: "phase.deleted",
         targetType: "phase",
         targetId: phaseId,
         before: { projectId: found.projectId, title: found.title, files: files.length },
       });
+      await tx.delete(projectPhases).where(eq(projectPhases.id, phaseId));
       return files.map((file) => file.key);
     });
   }

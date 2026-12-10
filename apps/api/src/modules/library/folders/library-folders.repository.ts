@@ -112,6 +112,7 @@ export class LibraryFoldersRepository {
         action: "library.folder_deleted",
         targetType: "library_folder",
         targetId: id,
+        label: removed.name,
         before: { name: removed.name },
       });
       return true;
