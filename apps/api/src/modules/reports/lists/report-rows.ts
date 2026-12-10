@@ -1,7 +1,7 @@
 import type { ReportRow, ReportStage, TeamReportsQuery } from "@cpsdesk/contracts";
 import { activityReports, eq, sql, type SQL, type TenantTx } from "@cpsdesk/db";
 import { containsPattern } from "../../../core/http/paging";
-import type { PersonLookup } from "../access/report-people";
+import type { PersonLookup } from "../people/report-people";
 import { canEdit, canWithdraw, isOwnReport } from "../access/report-rules";
 import { isOverdue, isReviewer, reportStage } from "../access/report-scope";
 import type { ReportViewer } from "../access/report-viewer";

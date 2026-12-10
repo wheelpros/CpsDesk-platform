@@ -11,7 +11,7 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import { peopleOf, type PersonLookup } from "../access/report-people";
+import { peopleOf, type PersonLookup } from "../people/report-people";
 import { reportScope } from "../access/report-scope";
 import type { ReportViewer } from "../access/report-viewer";
 import { reportsWhere, type ListedReport } from "../lists/report-rows";

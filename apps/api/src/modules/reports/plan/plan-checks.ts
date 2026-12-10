@@ -1,7 +1,7 @@
 import { BadRequestException, ForbiddenException, Injectable } from "@nestjs/common";
 import type { AgencyRow } from "@cpsdesk/db";
 import { todayIn } from "../../../core/time/today-in";
-import { ReportStaffService } from "../access/report-staff.service";
+import { ReportStaffService } from "../people/report-staff.service";
 
 /** What a report's people and due day must be, beyond their shape. */
 @Injectable()

@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { ActivityReport, NotificationType } from "@cpsdesk/contracts";
 import { NotificationRecorder } from "../../notifications/record/notification-recorder";
-import { ReportStaffRepository } from "../access/report-staff.repository";
+import { ReportStaffRepository } from "../people/report-staff.repository";
 
 type ReportNotice = Extract<NotificationType, `reports.${string}`>;
 type Person = { id: string; name: string };

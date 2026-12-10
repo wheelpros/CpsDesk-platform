@@ -1,7 +1,7 @@
 import { Module } from "@nestjs/common";
 import { NotificationsModule } from "../notifications/notifications.module";
-import { ReportStaffRepository } from "./access/report-staff.repository";
-import { ReportStaffService } from "./access/report-staff.service";
+import { ReportStaffRepository } from "./people/report-staff.repository";
+import { ReportStaffService } from "./people/report-staff.service";
 import { ReportViewerService } from "./access/report-viewer";
 import { ReportWritesRepository } from "./access/report-writes.repository";
 import { WaitingReportsRepository } from "./access/waiting-reports.repository";

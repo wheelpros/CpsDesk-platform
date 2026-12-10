@@ -11,7 +11,6 @@ export type DayValues = z.infer<typeof dayFields>;
 
 /** The written answers, in the order they are asked. */
 export const DAY_QUESTIONS = ["outstanding", "priorities", "challenges"] as const;
-export type DayQuestion = (typeof DAY_QUESTIONS)[number];
 
 export const dayValuesOf = (day?: ActivityReport["endOfDay"]): DayValues => ({
   outstanding: day?.outstanding ?? "",

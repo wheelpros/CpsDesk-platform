@@ -1,6 +1,6 @@
 import type { ReportEvent } from "@cpsdesk/contracts";
 import type { activityReports } from "@cpsdesk/db";
-import type { PersonLookup } from "../access/report-people";
+import type { PersonLookup } from "../people/report-people";
 import { isOwnReport } from "../access/report-rules";
 import type { ReviewRow } from "./report-reviews";
 

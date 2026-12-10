@@ -10,7 +10,7 @@ import type { UserRow } from "../../../core/auth/sessions.repository";
 import { pageFrom } from "../../../core/http/paging";
 import { todayIn } from "../../../core/time/today-in";
 import { canCreateOwn, canRequest, canSeeTeam } from "../access/report-rules";
-import { ReportStaffService } from "../access/report-staff.service";
+import { ReportStaffService } from "../people/report-staff.service";
 import { ReportViewerService } from "../access/report-viewer";
 import { WaitingReportsRepository } from "../access/waiting-reports.repository";
 import { ReportListsRepository } from "./report-lists.repository";

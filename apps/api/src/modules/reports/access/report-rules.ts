@@ -67,7 +67,8 @@ export const canAddFiles = (viewer: ReportViewer, report: ReportFacts) =>
   isAuthor(viewer, report) && report.status !== "reviewed";
 
 /** What reviewers have seen stays with the report. */
-export const canRemoveFiles = canFillIn;
+export const canRemoveFiles = (viewer: ReportViewer, report: ReportFacts) =>
+  canFillIn(viewer, report);
 
 export const canSend = (viewer: ReportViewer, report: ReportFacts) =>
   isAuthor(viewer, report) && (report.status === "open" || report.status === "returned");

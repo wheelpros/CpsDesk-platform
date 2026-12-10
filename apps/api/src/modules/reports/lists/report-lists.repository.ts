@@ -11,7 +11,7 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
-import { peopleOf } from "../access/report-people";
+import { peopleOf } from "../people/report-people";
 import { awaitsReviewBy, mineScope, needsAuthor, teamScope } from "../access/report-scope";
 import type { ReportViewer } from "../access/report-viewer";
 import { filtersOf, hasStatus, reportsWhere, type ListedReport } from "./report-rows";
