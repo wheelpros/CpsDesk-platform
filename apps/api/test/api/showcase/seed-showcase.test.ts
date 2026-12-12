@@ -59,6 +59,8 @@ const PAGES = [
   "/api/notifications",
   "/api/audit-events",
   "/api/dashboard/my-work",
+  "/api/activity-reports/team",
+  "/api/activity-reports/options",
   "/api/demo/accounts",
 ];
 
@@ -70,6 +72,13 @@ describe("the demo site's showcase", () => {
     expect((await read("/api/library/files", "ar")).items).toHaveLength(4);
     expect((await read("/api/inquiries/leads", "ar")).items).toHaveLength(3);
     expect((await read("/api/forms", "ar")).items).toHaveLength(2);
+    const reports = (await read("/api/activity-reports/team", "ar")).items as { stage: string }[];
+    expect(reports.map((report) => report.stage).sort()).toEqual([
+      "changes",
+      "progress",
+      "reviewed",
+      "todo",
+    ]);
   });
 
   it("shows no Arabic to an English, French, German, Spanish or Italian reader", async () => {

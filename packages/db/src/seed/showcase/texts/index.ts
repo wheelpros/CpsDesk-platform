@@ -10,6 +10,7 @@ import { meetingTexts } from "./meetings";
 import { people } from "./people";
 import { foodAndHealthProjects } from "./projects-food-health";
 import { propertyAndRetailProjects } from "./projects-property-retail";
+import { reportTexts } from "./reports";
 import { workNotes } from "./work-notes";
 
 /** The showcase's values by area, for the steps that write them through the API. */
@@ -23,6 +24,7 @@ export const showcaseCopy = {
   forms: formTexts,
   inquiries: inquiryTexts,
   library: libraryTexts,
+  reports: reportTexts,
 };
 
 /** Every value the showcase stores, in each portal language. */
@@ -39,4 +41,5 @@ export const showcaseTexts: readonly DemoText[] = [
   formTexts,
   inquiryTexts,
   libraryTexts,
+  reportTexts,
 ].flatMap((group) => Object.values(group));
