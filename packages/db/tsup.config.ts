@@ -13,7 +13,6 @@ export default defineConfig([
     // Run inside the API image: node node_modules/@cpsdesk/db/dist/cli/<name>.js
     entry: {
       "cli/migrate": "src/cli/migrate.ts",
-      "cli/seed-demo-site": "src/cli/seed-demo-site.ts",
     },
     format: ["esm"],
     clean: false,

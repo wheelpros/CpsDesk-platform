@@ -1,40 +1,7 @@
 import { and, eq, sql } from "drizzle-orm";
-import { clientAccounts, meetings, staffAvailability, users, type WeeklyHours } from "../schema";
+import { clientAccounts, meetings, staffAvailability, users } from "../schema";
 import { withTenant, type Db, type TenantTx } from "../client";
-
-const WORK_WEEK: Record<string, WeeklyHours> = {
-  acme: {
-    mon: [["09:00", "17:00"]],
-    tue: [["09:00", "17:00"]],
-    wed: [["09:00", "17:00"]],
-    thu: [["09:00", "17:00"]],
-    fri: [["09:00", "13:00"]],
-    sat: [],
-    sun: [],
-  },
-  // The Gulf week: Sunday to Thursday.
-  beta: {
-    sun: [["09:00", "17:00"]],
-    mon: [["09:00", "17:00"]],
-    tue: [["09:00", "17:00"]],
-    wed: [["09:00", "17:00"]],
-    thu: [["09:00", "17:00"]],
-    fri: [],
-    sat: [],
-  },
-};
-
-const ZONE: Record<string, string> = { acme: "Europe/London", beta: "Asia/Riyadh" };
-
-const TOPICS: Record<string, string[]> = {
-  acme: ["Q1 campaign kickoff", "Website copy review", "Ad budget sign-off", "New season offers"],
-  beta: [
-    "انطلاق حملة الربع الأول",
-    "مراجعة نصوص الموقع",
-    "اعتماد ميزانية الإعلانات",
-    "عروض الموسم الجديد",
-  ],
-};
+import { demoMeetings } from "./data/demo-meetings";
 
 /** A day from today at a whole UTC hour, so the demo stays in the near future whenever it runs. */
 function daysFromNow(days: number, hourUtc: number): Date {
@@ -51,10 +18,9 @@ function daysFromNow(days: number, hourUtc: number): Date {
  * agency with no meetings yet, so reseeding never piles them up.
  */
 export async function seedMeetings(db: Db, agencyId: string, subdomain: string) {
-  const hours = WORK_WEEK[subdomain];
-  const topics = TOPICS[subdomain];
-  const zone = ZONE[subdomain];
-  if (!hours || !topics || !zone) return;
+  const demo = demoMeetings[subdomain];
+  if (!demo) return;
+  const { zone, week: hours, topics } = demo;
   await withTenant(db, agencyId, async (tx) => {
     const manager = await staffByEmail(tx, `account-manager@${subdomain}.test`);
     if (!manager) return;
@@ -81,7 +47,7 @@ export async function seedMeetings(db: Db, agencyId: string, subdomain: string) 
         requestedBy: "staff",
         source: "direct",
         requestedByUserId: manager,
-        topic: topics[0]!,
+        topic: topics[0],
         startsAt: daysFromNow(2, 9),
         status: "confirmed",
       },
@@ -91,8 +57,8 @@ export async function seedMeetings(db: Db, agencyId: string, subdomain: string) 
         requestedBy: "client",
         source: "request",
         requestedByUserId: first.owner,
-        topic: topics[1]!,
-        notes: subdomain === "beta" ? "الصفحة الرئيسية وصفحة من نحن." : "Homepage and About page.",
+        topic: topics[1],
+        notes: demo.requestNote,
         startsAt: daysFromNow(3, 12),
       },
       {
@@ -102,7 +68,7 @@ export async function seedMeetings(db: Db, agencyId: string, subdomain: string) 
         requestedBy: "staff",
         source: "proposal",
         requestedByUserId: manager,
-        topic: topics[2]!,
+        topic: topics[2],
         startsAt: daysFromNow(4, 11),
       },
       ...(second?.owner
@@ -113,7 +79,7 @@ export async function seedMeetings(db: Db, agencyId: string, subdomain: string) 
               requestedBy: "client" as const,
               source: "request" as const,
               requestedByUserId: second.owner,
-              topic: topics[3]!,
+              topic: topics[3],
               startsAt: daysFromNow(5, 14),
             },
           ]

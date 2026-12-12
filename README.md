@@ -153,8 +153,10 @@ CI builds one image per app (`apps/api/Dockerfile`, `apps/web/Dockerfile`), run 
 node node_modules/@cpsdesk/db/dist/cli/migrate.js
 ```
 
-A demo site sets `DEMO_MODE=true`: every signed-in page then shows a bar to switch to any account in the agency, so a visitor can see each role's view. Leave it unset on a real portal. A demo site's own database gets its sample data once, from Beta Studio, under the site's address and name:
+A demo site sets `DEMO_MODE=true`: every signed-in page then shows a bar to switch to any account in the agency, so a visitor can see each role's view. The sample data is stored in one language, and the API shows it in the reader's language (English for one the portal doesn't speak): every seeded value has all six languages, in `packages/db/src/seed/data/translations/` and `packages/db/src/seed/showcase/texts/`, and a test fails when one is missing. Leave it unset on a real portal.
+
+A demo site's own database gets the showcase once: a Riyadh studio with five clients, eight projects, meetings, chats, posts, forms, an inquiry, shared files and a photo for everyone, written through the API so tracking and notifications fill in too. Run it in the API container, with `DATABASE_OWNER_URL` set; `DEMO_RESET=yes` empties the demo database first, to start over (it refuses on a database holding any other agency). Sign in as `director@demo.test` with the seed password:
 
 ```sh
-SEED_PASSWORD=... DEMO_SUBDOMAIN=demo DEMO_NAME=CpsDesk node node_modules/@cpsdesk/db/dist/cli/seed-demo-site.js
+SEED_PASSWORD=... DEMO_SUBDOMAIN=demo DEMO_NAME=CpsDesk node dist/cli/seed-demo-site.js
 ```

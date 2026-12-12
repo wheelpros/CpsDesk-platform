@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { users } from "../schema";
 import { withTenant, type Db } from "../client";
-import { inviteeEmail, type DemoAgency } from "./demo-agencies";
+import { inviteeEmail, type DemoAgency } from "./data/demo-agencies";
 import { agencyIdOf } from "./agency-id";
 
 /** The invitee starts every run without a password, so the invitation can be accepted again. */

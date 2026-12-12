@@ -7,6 +7,7 @@ import { AppModule, type AppOptions } from "./app.module";
 import type { AppConfig } from "./config";
 import { registerSecurity } from "./core/http/security";
 import { assignRequestId } from "./core/logging/request-id";
+import { registerDemoLanguage } from "./modules/demo/demo-language.hook";
 
 const BODY_LIMIT_BYTES = 1_000_000;
 
@@ -27,6 +28,7 @@ export async function createApp(
   );
   app.useLogger(app.get(Logger));
   await registerSecurity(app, config);
+  registerDemoLanguage(app, config);
   // Uploads (profile photos) only; each route sets its own size limit.
   await app.register(multipart);
   app.setGlobalPrefix("api");
