@@ -29,6 +29,10 @@ export const agencySchema = z.object({
   /** How people can sign in on this agency's page. */
   signInMethods: z.array(z.enum(["password", "google"])),
   brand: agencyBrandSchema,
+  /** For the footer and the sign-in page. */
+  legalName: z.string().nullable(),
+  websiteUrl: z.string().nullable(),
+  support: z.object({ email: z.string().nullable(), whatsapp: z.string().nullable() }),
   /** A demo site, where signed-in people can switch accounts to see each role. */
   demo: z.boolean(),
 });

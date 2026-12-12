@@ -1,11 +1,11 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { agencyLogos, and, eq, withTenant, type Db } from "@cpsdesk/db";
+import { agencies, agencyLogos, and, eq, withTenant, type Db } from "@cpsdesk/db";
 import { DB } from "../../core/database/database.module";
 
 export type LogoVariant = (typeof agencyLogos.$inferSelect)["variant"];
 export type LogoRow = typeof agencyLogos.$inferSelect;
 
-/** The agency's own branding rows. */
+/** The agency's own branding rows, and the contacts its public pages show. */
 @Injectable()
 export class AgencyRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
@@ -26,5 +26,20 @@ export class AgencyRepository {
         .where(and(eq(agencyLogos.agencyId, agencyId), eq(agencyLogos.variant, variant))),
     );
     return rows[0] ?? null;
+  }
+
+  async contact(agencyId: string) {
+    const [row] = await withTenant(this.db, agencyId, (tx) =>
+      tx
+        .select({
+          legalName: agencies.legalName,
+          websiteUrl: agencies.websiteUrl,
+          supportEmail: agencies.supportEmail,
+          supportWhatsapp: agencies.supportWhatsapp,
+        })
+        .from(agencies)
+        .where(eq(agencies.id, agencyId)),
+    );
+    return row!;
   }
 }

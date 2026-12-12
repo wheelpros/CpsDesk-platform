@@ -8,6 +8,7 @@ export const AUDIT_STATUS_SETS = [
   "lead",
   "meeting",
   "approval",
+  "role",
 ] as const;
 export type AuditStatusSet = (typeof AUDIT_STATUS_SETS)[number];
 
