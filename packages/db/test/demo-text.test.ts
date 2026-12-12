@@ -3,8 +3,9 @@ import { demoAgencies } from "../src/seed/data/demo-agencies";
 import { directorPhases } from "../src/seed/data/demo-dashboard";
 import { demoMeetings } from "../src/seed/data/demo-meetings";
 import { demoProjects } from "../src/seed/data/demo-projects";
-import { demoTranslations } from "../src/seed/data/demo-translations";
+import { demoTranslations } from "../src/seed/data/translations";
 import { demoTextIn } from "../src/seed/demo-text";
+import { LOCALES } from "../src/schema";
 
 /** Every sample value a visitor reads: names, companies, titles, notes. */
 function seededValues(): string[] {
@@ -37,23 +38,36 @@ function seededValues(): string[] {
 }
 
 describe("demo translations", () => {
-  it("cover every seeded value in both languages", () => {
-    const missing = seededValues().filter(
-      (value) => demoTextIn(value, "ar") === demoTextIn(value, "en"),
-    );
-    expect(missing).toEqual([]);
+  it("cover every seeded value", () => {
+    const known = new Set(demoTranslations.flatMap((entry) => Object.values(entry)));
+    expect(seededValues().filter((value) => !known.has(value))).toEqual([]);
   });
 
   it("give each value one meaning", () => {
-    const forms = demoTranslations.flatMap((entry) => [entry.ar, entry.en]);
-    const repeated = forms.filter((form, index) => forms.indexOf(form) !== index);
-    expect(repeated).toEqual([]);
+    const owners = new Map<string, number>();
+    const shared = demoTranslations.flatMap((entry, index) =>
+      [...new Set(Object.values(entry))].filter((form) => {
+        const owner = owners.get(form);
+        owners.set(form, index);
+        return owner !== undefined && owner !== index;
+      }),
+    );
+    expect(shared).toEqual([]);
+  });
+
+  it("have every language filled in", () => {
+    const blank = demoTranslations.filter((entry) =>
+      LOCALES.some((locale) => !entry[locale]?.trim()),
+    );
+    expect(blank).toEqual([]);
   });
 
   it("read the stored value in the visitor's language, either way round", () => {
     expect(demoTextIn("مطاعم الواحة", "en")).toBe("Oasis Restaurants");
     expect(demoTextIn("مطاعم الواحة", "ar")).toBe("مطاعم الواحة");
     expect(demoTextIn("Falcon Logistics", "ar")).toBe("فالكون للخدمات اللوجستية");
+    expect(demoTextIn("مطاعم الواحة", "fr")).toBe("Restaurants Oasis");
+    expect(demoTextIn("Oasis Restaurants", "it")).toBe("Ristoranti Oasis");
   });
 
   it("leave anything a visitor typed alone", () => {

@@ -2,13 +2,14 @@ import { describe, expect, it } from "vitest";
 import { demoLanguageOf, inDemoLanguage } from "../../../../src/modules/demo/demo-language";
 
 describe("demoLanguageOf", () => {
-  it("reads Arabic from the first language asked for", () => {
+  it("takes the first language asked for", () => {
     expect(demoLanguageOf("ar-SA,en;q=0.8")).toBe("ar");
     expect(demoLanguageOf("en-GB,ar;q=0.8")).toBe("en");
   });
 
-  it("shows English to every other language", () => {
-    expect(demoLanguageOf("fr")).toBe("en");
+  it("reads every portal language, and English for any other", () => {
+    expect(demoLanguageOf("fr-CA")).toBe("fr");
+    expect(demoLanguageOf("de")).toBe("de");
     expect(demoLanguageOf("ja")).toBe("en");
   });
 
@@ -30,6 +31,7 @@ describe("inDemoLanguage", () => {
       "مطاعم الواحة": null,
     });
     expect(inDemoLanguage(reply, "ar")).toMatchObject({ items: [{ tags: ["التخطيطات"] }] });
+    expect(inDemoLanguage(reply, "es")).toMatchObject({ items: [{ title: "Restaurantes Oasis" }] });
   });
 
   it("leaves files and other objects alone", () => {

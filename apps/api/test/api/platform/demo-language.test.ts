@@ -53,6 +53,13 @@ describe("demo sample data in the visitor's language", () => {
     expect(phase).not.toMatch(/[\u0600-\u06FF]/);
   });
 
+  it("shows it in French, German, Spanish and Italian too", async () => {
+    expect(await projectTitles("fr-FR")).toEqual(["Lancement du nouveau site"]);
+    expect(await projectTitles("de")).toEqual(["Start der neuen Website"]);
+    expect(await projectTitles("es")).toEqual(["Lanzamiento del nuevo sitio web"]);
+    expect(await projectTitles("it")).toEqual(["Lancio del nuovo sito"]);
+  });
+
   it("keeps it in Arabic for an Arabic reader", async () => {
     expect(await projectTitles("ar")).toEqual(["إطلاق الموقع الجديد"]);
   });
