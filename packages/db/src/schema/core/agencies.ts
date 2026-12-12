@@ -20,11 +20,23 @@ export const agencies = pgTable(
       .default("active"),
     // #rrggbb, or null for the default theme. The app derives every other shade from it.
     brandColor: text("brand_color"),
+    // Shown in the footer, on reports and on the sign-in page; the Director's to set.
+    legalName: text("legal_name"),
+    websiteUrl: text("website_url"),
+    supportEmail: text("support_email"),
+    // Starts with the country code, as wa.me needs.
+    supportWhatsapp: text("support_whatsapp"),
     createdAt: createdAt(),
   },
   (t) => [
     uniqueIndex("agencies_subdomain_key").on(t.subdomain),
     check("agencies_brand_color_format", sql`${t.brandColor} ~ '^#[0-9a-f]{6}$'`),
+    check("agencies_name_length", sql`char_length(${t.name}) between 1 and 80`),
+    check("agencies_name_ar_length", sql`char_length(${t.nameAr}) between 1 and 80`),
+    check("agencies_legal_name_length", sql`char_length(${t.legalName}) <= 150`),
+    check("agencies_website_url_length", sql`char_length(${t.websiteUrl}) <= 300`),
+    check("agencies_support_email_length", sql`char_length(${t.supportEmail}) <= 254`),
+    check("agencies_support_whatsapp_length", sql`char_length(${t.supportWhatsapp}) <= 40`),
     check(
       "agencies_subdomain_format",
       sql`${t.subdomain} ~ '^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$'`,
@@ -38,7 +50,7 @@ export const agencies = pgTable(
       for: "select",
       using: sql`${t.id} = ${currentAgency}`,
     }),
-    // The API may only change the columns granted to it: the time zone.
+    // The API may only change the columns granted to it: the Director's settings.
     pgPolicy("tenant_settings", {
       as: "permissive",
       for: "update",
