@@ -5,8 +5,8 @@ import { useTranslation } from "react-i18next";
 import type { ImageChange } from "@/shared/ui/image-picker";
 import { toast } from "@/shared/ui/sonner";
 import { slideErrorMessage } from "./slide-errors";
-import { slidesApi } from "./slides-api";
-import { useSlidesRefresh } from "./use-slides-refresh";
+import { slidesApi } from "../slides-api";
+import { useSlidesRefresh } from "../use-slides-refresh";
 
 /** The slide dialog's values, what is missing once they try to save, and the save itself. */
 export function useSlideForm(slide: LoginSlide | null, onDone: () => void) {

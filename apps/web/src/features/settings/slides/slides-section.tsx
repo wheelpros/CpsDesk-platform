@@ -11,7 +11,7 @@ import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { toast } from "@/shared/ui/sonner";
 import { moved } from "./moved";
-import { SlideDialog } from "./slide-dialog";
+import { SlideDialog } from "./dialog/slide-dialog";
 import { SlideRow } from "./slide-row";
 import { slidesApi, slidesQuery } from "./slides-api";
 import { useSlidesRefresh } from "./use-slides-refresh";
