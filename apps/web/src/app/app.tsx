@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiRequestError, isUnauthorized } from "@/shared/lib/api";
 import { Toaster } from "@/shared/ui/sonner";
-import { AgencyContext } from "../shared/agency/agency-context";
+import { AGENCY_KEY, AgencyContext } from "../shared/agency/agency-context";
 import { applyBrand } from "../shared/agency/brand";
 import { applyLocale, savedLocale } from "../shared/i18n/i18n";
 import { initialLocale, navigatorLanguages } from "../shared/i18n/initial-locale";
@@ -38,7 +38,7 @@ export function App() {
 /** Nothing renders until the host's agency is known; then the starting language is settled. */
 function AgencyGate() {
   const { t, i18n } = useTranslation();
-  const agency = useQuery({ queryKey: ["agency"], queryFn: shellApi.agency, staleTime: Infinity });
+  const agency = useQuery({ queryKey: AGENCY_KEY, queryFn: shellApi.agency, staleTime: Infinity });
 
   useEffect(() => {
     if (!agency.data) return;

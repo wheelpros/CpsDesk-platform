@@ -17,6 +17,11 @@
   --field-line: #dfe3ea;
   /* The Log In / Register page: a plain page with no card, and its own tab track. */
   --canvas-plain: #f6f6f6;
+  /* Settings > Branding previews each logo on the page it is for, whichever theme is on. */
+  --logo-frame-light: #ffffff;
+  --logo-frame-dark: #171a23;
+  --logo-frame-light-ink: #667085;
+  --logo-frame-dark-ink: #a0a8b8;
   --tab-track: #eef0f3;
   --tab-ink: #5f6875;
   --ink-faint: #98a1ad;
@@ -139,6 +144,10 @@
   --color-field: var(--field);
   --color-field-line: var(--field-line);
   --color-canvas-plain: var(--canvas-plain);
+  --color-logo-frame-light: var(--logo-frame-light);
+  --color-logo-frame-dark: var(--logo-frame-dark);
+  --color-logo-frame-light-ink: var(--logo-frame-light-ink);
+  --color-logo-frame-dark-ink: var(--logo-frame-dark-ink);
   --color-tab-track: var(--tab-track);
   --color-tab-ink: var(--tab-ink);
   --color-ink-faint: var(--ink-faint);

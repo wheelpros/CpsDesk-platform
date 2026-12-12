@@ -17,12 +17,26 @@ interface ImagePickerProps {
   disabled?: boolean;
   /** The frame's shape; a 16:9 frame unless the page wants a banner. */
   frameClassName?: string;
+  /** A size limit of the page's own, with the sentences that state it. */
+  limit?: ImageLimit;
 }
 
+export interface ImageLimit {
+  maxBytes: number;
+  hint: string;
+  tooBig: string;
+}
+
+const PROJECT_IMAGE_LIMIT: ImageLimit = {
+  maxBytes: IMAGE_MAX_BYTES,
+  hint: "projects.files.imageHint",
+  tooBig: "projects.files.imageTooBig",
+};
+
 /** Why a picked file can't be used, before it's sent: the API checks the bytes again. */
-export function imageProblem(file: File): string | null {
+export function imageProblem(file: File, limit = PROJECT_IMAGE_LIMIT): string | null {
   if (!(IMAGE_ACCEPT as readonly string[]).includes(file.type)) return "projects.files.imageType";
-  if (file.size > IMAGE_MAX_BYTES) return "projects.files.imageTooBig";
+  if (file.size > limit.maxBytes) return limit.tooBig;
   return null;
 }
 
@@ -38,6 +52,7 @@ export function ImagePicker({
   onChange,
   disabled,
   frameClassName,
+  limit = PROJECT_IMAGE_LIMIT,
 }: ImagePickerProps) {
   const { t } = useTranslation();
   const inputId = useId();
@@ -49,7 +64,7 @@ export function ImagePicker({
 
   function pick(file: File | undefined) {
     if (!file) return;
-    const why = imageProblem(file);
+    const why = imageProblem(file, limit);
     setProblem(why);
     if (!why) onChange({ file });
     if (input.current) input.current.value = "";
@@ -115,7 +130,7 @@ export function ImagePicker({
         role={problem ? "alert" : undefined}
         className={problem ? "text-[13px] text-danger" : "text-xs text-ink-muted"}
       >
-        {t(problem ?? "projects.files.imageHint")}
+        {t(problem ?? limit.hint)}
       </p>
     </div>
   );
