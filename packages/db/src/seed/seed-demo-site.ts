@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import type { Db } from "../client";
 import { agencies } from "../schema";
-import { demoAgencies } from "./demo-agencies";
+import { demoAgencies } from "./data/demo-agencies";
 import { seedDemo } from "./seed";
 
 export interface DemoSite {

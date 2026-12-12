@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { eq } from "drizzle-orm";
 import { agencies, agencyLogos } from "../schema";
 import { withTenant, type Db } from "../client";
-import type { DemoAgency } from "./demo-agencies";
+import type { DemoAgency } from "./data/demo-agencies";
 import { assetUrl } from "../demo-assets";
 
 /** The demo colour and logos, written every run so an older local database picks them up. */

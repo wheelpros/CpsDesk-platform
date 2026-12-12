@@ -1,4 +1,4 @@
-import { USER_ROLES } from "../schema";
+import { USER_ROLES } from "../../schema";
 
 type StaffRoleName = (typeof USER_ROLES)[number];
 

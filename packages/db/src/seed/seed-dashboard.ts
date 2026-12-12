@@ -7,12 +7,7 @@ import {
   users,
 } from "../schema";
 import { withTenant, type Db } from "../client";
-
-/** A demo phase the agency's Director works on, so their My tasks isn't empty. */
-const DIRECTOR_PHASE: Record<string, { title: string; note: string }> = {
-  acme: { title: "Build and content entry", note: "Signs off the templates" },
-  beta: { title: "تصميم الصفحة الرئيسية", note: "اعتماد التصميم" },
-};
+import { directorPhases } from "./data/demo-dashboard";
 
 /**
  * Puts the Director on one seeded phase. Runs after seedProjects and on
@@ -20,7 +15,7 @@ const DIRECTOR_PHASE: Record<string, { title: string; note: string }> = {
  * they are on it.
  */
 export async function seedDashboard(db: Db, agencyId: string, subdomain: string) {
-  const demo = DIRECTOR_PHASE[subdomain];
+  const demo = directorPhases[subdomain];
   if (!demo) return;
   await withTenant(db, agencyId, async (tx) => {
     const [phase] = await tx

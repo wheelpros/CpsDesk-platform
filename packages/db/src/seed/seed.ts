@@ -4,7 +4,7 @@ import { withTenant, type Db } from "../client";
 import { seedDashboard } from "./seed-dashboard";
 import { seedMeetings } from "./seed-meetings";
 import { seedProjects } from "./seed-projects";
-import { demoAgencies, demoEmail, type DemoAgency } from "./demo-agencies";
+import { demoAgencies, demoEmail, type DemoAgency } from "./data/demo-agencies";
 import { agencyIdOf } from "./agency-id";
 import { seedClients } from "./seed-clients";
 import { seedBranding } from "./seed-branding";

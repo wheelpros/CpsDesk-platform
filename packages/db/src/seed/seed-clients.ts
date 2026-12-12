@@ -6,7 +6,7 @@ import {
   type DemoClientPerson,
   type DemoClient,
   type DemoAgency,
-} from "./demo-agencies";
+} from "./data/demo-agencies";
 import { agencyIdOf } from "./agency-id";
 
 const byEmail = (email: string) => sql`lower(${users.email}) = ${email.toLowerCase()}`;
