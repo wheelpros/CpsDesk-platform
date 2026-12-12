@@ -1,7 +1,7 @@
 import { BadRequestException, ConflictException, Injectable } from "@nestjs/common";
 import type { MergePreview } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { ClientAccountsRepository } from "./client-accounts.repository";
 import { ClientMergeRepository } from "./client-merge.repository";

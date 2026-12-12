@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { ClientFormPage, ClientFormsQuery } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { pageFrom } from "../../../core/http/paging";
 import { ClientsService } from "../../clients/clients.service";
 import { FormsViewerService } from "../forms-viewer";

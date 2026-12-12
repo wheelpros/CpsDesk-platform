@@ -4,7 +4,7 @@ import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../../config";
 import { MailService } from "../../../mail/mail.service";
 import { hashPassword } from "../../password";
-import { SessionsRepository } from "../../sessions.repository";
+import { SessionsRepository } from "../../sessions/sessions.repository";
 import { hashToken, newToken } from "../../tokens";
 import { AccountTokensRepository } from "../account-tokens.repository";
 import { agencyNameIn } from "../agency-name";

@@ -13,7 +13,7 @@ import {
   type Actor,
   type Db,
 } from "@cpsdesk/db";
-import { DB } from "../database/database.module";
+import { DB } from "../../database/database.module";
 
 export type SessionRow = typeof sessions.$inferSelect;
 export type UserRow = typeof users.$inferSelect;

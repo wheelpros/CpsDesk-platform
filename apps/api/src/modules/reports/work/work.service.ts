@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { ActivityReport, ActivityWork, EndOfDay, PlannedActivity } from "@cpsdesk/contracts";
 import type { Actor, TenantTx } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { canAddActivity, canFillIn, canSend } from "../access/report-rules";
 import { ReportViewerService, type ReportViewer } from "../access/report-viewer";

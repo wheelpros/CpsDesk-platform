@@ -5,7 +5,7 @@ import {
   type MarkChat,
   type MessagesPageQuery,
 } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { summaryOf } from "../chats/chat-summary";
 import { MessageEventsService } from "../live/message-events.service";
 import { PresenceService } from "../live/presence.service";

@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import type { ShellCounts } from "@cpsdesk/contracts";
-import type { UserRow } from "../../core/auth/sessions.repository";
+import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { SHELL_COUNT_SOURCES, type ShellCountSource } from "./shell-counts";
 
 @Injectable()

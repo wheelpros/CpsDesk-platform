@@ -10,7 +10,7 @@ import type {
   MeetingsQuery,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { ClientsService } from "../../clients/clients.service";
 import { futureInstant } from "../rules/future-instant";
 import { applyChange } from "../rules/meeting-changes";

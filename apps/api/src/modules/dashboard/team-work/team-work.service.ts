@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { TeamWork, TeamWorkQuery } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { notFound } from "../../../core/http/not-found";
 import { todayIn } from "../../../core/time/today-in";
 import { canSeeTeam } from "../../reports/access/report-rules";

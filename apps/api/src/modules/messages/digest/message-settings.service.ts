@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { MessageSettings, MessageSettingsInput } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { MessagingViewerService } from "../access/messaging-viewer";
 import { MessageSettingsRepository } from "./message-settings.repository";
 

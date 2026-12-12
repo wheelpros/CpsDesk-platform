@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { ChatContact, ChatList, ChatSummary, OpenChat } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { MessagingViewerService, type MessagingViewer } from "../access/messaging-viewer";
 import { ChatContactsService } from "./chat-contacts.service";

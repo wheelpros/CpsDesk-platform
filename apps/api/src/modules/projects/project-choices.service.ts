@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable } from "@nestjs/common";
 import type { CreateProject, UpdateProject } from "@cpsdesk/contracts";
-import type { UserRow } from "../../core/auth/sessions.repository";
+import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { notFound } from "../../core/http/not-found";
 import { PermissionService } from "../../core/permissions/permission.service";
 import { ProjectPeopleRepository } from "./project-people.repository";

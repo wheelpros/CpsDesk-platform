@@ -20,8 +20,8 @@ import { RequirePermission } from "../../../permissions/permission.guard";
 import { CurrentAgency } from "../../../tenancy/tenant.guard";
 import { CurrentSession, Public } from "../../auth.guard";
 import { AuthService } from "../../auth.service";
-import type { ActiveSession } from "../../session.service";
-import { sessionCookieName, sessionCookieOptions } from "../../session-cookie";
+import type { ActiveSession } from "../../sessions/session.service";
+import { sessionCookieName, sessionCookieOptions } from "../../sessions/session-cookie";
 import { SIGN_IN_RATE_LIMIT } from "../../sign-in-rate-limit";
 import { InvitationService } from "./invitation.service";
 

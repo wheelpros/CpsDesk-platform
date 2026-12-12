@@ -8,8 +8,8 @@ import { AuthController } from "./auth.controller";
 import { AuthService } from "./auth.service";
 import type { IdentityProvider } from "./google/google-identity";
 import { GoogleModule } from "./google/google.module";
-import { SessionService } from "./session.service";
-import { SessionsRepository } from "./sessions.repository";
+import { SessionService } from "./sessions/session.service";
+import { SessionsRepository } from "./sessions/sessions.repository";
 
 @Global()
 @Module({})

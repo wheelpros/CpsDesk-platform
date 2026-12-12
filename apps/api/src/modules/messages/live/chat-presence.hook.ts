@@ -1,5 +1,5 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import type { LiveStreamHook } from "../../live/live-stream-hooks";
 import { MessagingViewerService, type MessagingViewer } from "../access/messaging-viewer";
 import { PresenceService } from "./presence.service";

@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { ClientContent } from "@cpsdesk/contracts";
 import { and, sql } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { pageFrom } from "../../../core/http/paging";
 import { ClientsService } from "../../clients/clients.service";
 import { clientSees } from "../content-scope";

@@ -8,7 +8,7 @@ import {
 } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
 import { CurrentSession } from "../auth/auth.guard";
-import type { ActiveSession } from "../auth/session.service";
+import type { ActiveSession } from "../auth/sessions/session.service";
 import { ZodPipe } from "../http/zod.pipe";
 import { CurrentAgency } from "../tenancy/tenant.guard";
 import { PushSubscriptionsService } from "./push-subscriptions.service";

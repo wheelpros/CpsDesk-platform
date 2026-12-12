@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { MyWork } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { todayIn } from "../../../core/time/today-in";
 import { reportViewerOf } from "../../reports/access/report-viewer";
 import { DashboardViewerService } from "../dashboard-viewer";

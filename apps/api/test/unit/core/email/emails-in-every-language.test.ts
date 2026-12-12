@@ -1,16 +1,19 @@
 import { LOCALES, type Locale } from "@cpsdesk/contracts";
 import { describe, expect, it } from "vitest";
-import { invitationEmail } from "../../../src/core/auth/account-tokens/invitation/invitation.email";
-import { passwordResetEmail } from "../../../src/core/auth/account-tokens/password-reset/password-reset.email";
-import type { OutgoingMail } from "../../../src/core/mail/mailer";
-import { announcementEmail } from "../../../src/modules/announcements/notify/announcement.email";
-import { formEmail } from "../../../src/modules/forms/notify/form.email";
-import { FORM_COPY, type FormEvent } from "../../../src/modules/forms/notify/form-copy";
-import { leadEmail } from "../../../src/modules/inquiries/notify/lead.email";
-import { shareEmail } from "../../../src/modules/library/notify/share.email";
-import { meetingEmail } from "../../../src/modules/meetings/notify/meeting.email";
-import { MEETING_COPY, type MeetingEvent } from "../../../src/modules/meetings/notify/meeting-copy";
-import { unreadDigestEmail } from "../../../src/modules/messages/digest/unread-digest.email";
+import { invitationEmail } from "../../../../src/core/auth/account-tokens/invitation/invitation.email";
+import { passwordResetEmail } from "../../../../src/core/auth/account-tokens/password-reset/password-reset.email";
+import type { OutgoingMail } from "../../../../src/core/mail/mailer";
+import { announcementEmail } from "../../../../src/modules/announcements/notify/announcement.email";
+import { formEmail } from "../../../../src/modules/forms/notify/form.email";
+import { FORM_COPY, type FormEvent } from "../../../../src/modules/forms/notify/form-copy";
+import { leadEmail } from "../../../../src/modules/inquiries/notify/lead.email";
+import { shareEmail } from "../../../../src/modules/library/notify/share.email";
+import { meetingEmail } from "../../../../src/modules/meetings/notify/meeting.email";
+import {
+  MEETING_COPY,
+  type MeetingEvent,
+} from "../../../../src/modules/meetings/notify/meeting-copy";
+import { unreadDigestEmail } from "../../../../src/modules/messages/digest/unread-digest.email";
 
 const brand = { name: "Acme", color: null };
 const url = "https://acme.cpsdesk.test/open";

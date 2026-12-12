@@ -9,7 +9,7 @@ import {
   type NotificationPreferences,
   type NotificationPreferencesInput,
 } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { NotificationReaders } from "../notification-readers";
 import { PreferencesRepository } from "./preferences.repository";
 

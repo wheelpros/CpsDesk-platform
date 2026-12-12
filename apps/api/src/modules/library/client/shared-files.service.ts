@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { SharedFilePage, SharedFilesQuery } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
 import { fileFields } from "../file-view";

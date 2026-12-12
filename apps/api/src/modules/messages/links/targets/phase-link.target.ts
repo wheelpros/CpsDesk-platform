@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { LinkOption, MessageLinkCard } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../../core/auth/sessions/sessions.repository";
 import { PhasesService } from "../../../projects/phases/phases.service";
 import { unlessHidden, type LinkTarget } from "../link-target";
 import { PhaseProjectsRepository } from "./phase-projects.repository";

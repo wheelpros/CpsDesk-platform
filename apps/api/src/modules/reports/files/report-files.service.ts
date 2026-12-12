@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { ActivityReport } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import type { Upload } from "../../../core/storage/upload/read-upload";
 import { StorageService } from "../../../core/storage/storage.service";

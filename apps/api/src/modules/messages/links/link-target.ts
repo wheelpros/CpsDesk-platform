@@ -1,6 +1,6 @@
 import { ForbiddenException, NotFoundException } from "@nestjs/common";
 import type { LinkOption, MessageLinkCard, MessageLinkType } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 
 /**
  * One kind of portal item a message can point at. Each asks its own module,

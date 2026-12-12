@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { Availability, OpenTimes, OpenTimesQuery, SaveAvailability } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow, WeeklyHours } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { MeetingViewerService } from "../view/meeting-viewer";
 import { AvailabilityRepository } from "./availability.repository";
 import { OpenTimesService } from "./open-times.service";

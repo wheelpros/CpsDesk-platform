@@ -1,5 +1,5 @@
 import type { CookieSerializeOptions } from "@fastify/cookie";
-import type { AppConfig } from "../../config";
+import type { AppConfig } from "../../../config";
 
 /**
  * In production the cookie is "__Host-" prefixed: Secure, path "/", and no

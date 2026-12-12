@@ -3,8 +3,8 @@ import type { DemoAccount } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
 import { APP_CONFIG, type AppConfig } from "../../config";
 import { AuthService } from "../../core/auth/auth.service";
-import type { ActiveSession } from "../../core/auth/session.service";
-import type { UserRow } from "../../core/auth/sessions.repository";
+import type { ActiveSession } from "../../core/auth/sessions/session.service";
+import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { DemoRepository } from "./demo.repository";
 
 const STAFF_ORDER = ["director", "super_admin", "admin", "account_manager"];

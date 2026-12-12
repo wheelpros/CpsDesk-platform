@@ -5,7 +5,7 @@ import type {
   NotificationsQuery,
   ReadAll,
 } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { notFound, isUuid } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
 import { NotificationDelivery } from "../deliver/notification-delivery";

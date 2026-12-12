@@ -1,5 +1,5 @@
 import type { ShellCounts } from "@cpsdesk/contracts";
-import type { UserRow } from "../../core/auth/sessions.repository";
+import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 
 /**
  * One module's menu badge. Each module that has one (team forms, messages,

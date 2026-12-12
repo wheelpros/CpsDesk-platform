@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { Actor } from "@cpsdesk/db";
 import { SessionsRepository, type SessionRow, type UserRow } from "./sessions.repository";
-import { hashToken, newToken } from "./tokens";
+import { hashToken, newToken } from "../tokens";
 
 const HOUR_MS = 60 * 60 * 1000;
 /** Signed out after this long without a request. */

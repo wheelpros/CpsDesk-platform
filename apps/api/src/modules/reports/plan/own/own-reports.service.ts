@@ -6,7 +6,7 @@ import type {
   UnfinishedActivities,
   UpdateOwnReport,
 } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../../core/auth/sessions/sessions.repository";
 import { canCreateOwn, canEdit, isOwnReport, type ReportFacts } from "../../access/report-rules";
 import { ReportViewerService, type ReportViewer } from "../../access/report-viewer";
 import { ReportWritesRepository } from "../../access/report-writes.repository";

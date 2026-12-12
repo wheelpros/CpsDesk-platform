@@ -10,8 +10,8 @@ import {
 import { Reflector } from "@nestjs/core";
 import { APP_CONFIG, type AppConfig } from "../../config";
 import { apiRequestOf } from "../http/api-request";
-import { SessionService, type ActiveSession } from "./session.service";
-import { sessionCookieName } from "./session-cookie";
+import { SessionService, type ActiveSession } from "./sessions/session.service";
+import { sessionCookieName } from "./sessions/session-cookie";
 
 const PUBLIC = "cpsdesk:public";
 /** Opens a route to people who aren't signed in. Everything else needs a session. */

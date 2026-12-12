@@ -1,7 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { and, eq, gt, isNull, oauthLogins, sql, users, withTenant, type Db } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
-import type { UserRow } from "../sessions.repository";
+import type { UserRow } from "../sessions/sessions.repository";
 
 export type GoogleLoginRow = typeof oauthLogins.$inferSelect;
 

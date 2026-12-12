@@ -10,7 +10,7 @@ import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../../config";
 import { MailService } from "../../../mail/mail.service";
 import { hashPassword } from "../../password";
-import { SessionsRepository, type UserRow } from "../../sessions.repository";
+import { SessionsRepository, type UserRow } from "../../sessions/sessions.repository";
 import { hashToken, newToken } from "../../tokens";
 import { AccountTokensRepository } from "../account-tokens.repository";
 import { invitationEmail } from "./invitation.email";

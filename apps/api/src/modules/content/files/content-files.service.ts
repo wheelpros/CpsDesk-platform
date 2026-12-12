@@ -1,7 +1,7 @@
 import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
 import { CONTENT_IMAGE_KINDS, type ContentFileKind, type Post } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { cleanFileName, sniffDocument } from "../../../core/storage/upload/document-kind";
 import type { Upload } from "../../../core/storage/upload/read-upload";
