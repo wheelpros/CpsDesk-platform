@@ -12,7 +12,7 @@ export function SettingsHub() {
   const sections = sectionsFor(useCan());
   if (sections.length === 0) return <ComingSoonPage />;
   return (
-    <section className="max-w-260">
+    <section>
       <PageHeader title={t("nav.settings")} description={t("settings.subtitle")} />
       <ul className="grid gap-4 tablet:grid-cols-2 xl:grid-cols-3">
         {sections.map((section) => (

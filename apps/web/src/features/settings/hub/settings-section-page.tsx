@@ -30,7 +30,7 @@ export function SettingsSectionPage() {
   const { key, permission } = SECTIONS[section];
   const Content = CONTENT[section];
   return (
-    <section className="max-w-260">
+    <section>
       <PageHeader
         title={t(`settings.sections.${key}.title`)}
         description={t(`settings.sections.${key}.description`)}
