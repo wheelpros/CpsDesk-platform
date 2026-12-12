@@ -1,9 +1,9 @@
 import { Global, Module, type DynamicModule } from "@nestjs/common";
 import { AccountTokensRepository } from "./account-tokens/account-tokens.repository";
-import { InvitationController } from "./account-tokens/invitation.controller";
-import { InvitationService } from "./account-tokens/invitation.service";
-import { PasswordResetController } from "./account-tokens/password-reset.controller";
-import { PasswordResetService } from "./account-tokens/password-reset.service";
+import { InvitationController } from "./account-tokens/invitation/invitation.controller";
+import { InvitationService } from "./account-tokens/invitation/invitation.service";
+import { PasswordResetController } from "./account-tokens/password-reset/password-reset.controller";
+import { PasswordResetService } from "./account-tokens/password-reset/password-reset.service";
 import { AuthController } from "./auth.controller";
 import { AuthService } from "./auth.service";
 import type { IdentityProvider } from "./google/google-identity";

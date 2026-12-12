@@ -24,7 +24,7 @@ import { CurrentActor } from "../../../core/audit/current-actor";
 import type { ApiRequest } from "../../../core/http/api-request";
 import { ZodPipe } from "../../../core/http/zod.pipe";
 import { RequirePermission } from "../../../core/permissions/permission.guard";
-import { readUploadForm } from "../../../core/storage/read-upload";
+import { readUploadForm } from "../../../core/storage/upload/read-upload";
 import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
 import { SlidesService } from "./slides.service";
 

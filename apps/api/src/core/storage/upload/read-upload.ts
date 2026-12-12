@@ -4,7 +4,7 @@ import {
   UnsupportedMediaTypeException,
 } from "@nestjs/common";
 import type { MultipartFile, MultipartValue } from "@fastify/multipart";
-import type { ApiRequest } from "../http/api-request";
+import type { ApiRequest } from "../../http/api-request";
 
 export interface Upload {
   bytes: Buffer;

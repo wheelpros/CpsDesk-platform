@@ -1,7 +1,7 @@
 import { extname } from "node:path";
-import { cleanFileName, sniffDocument } from "../../../core/storage/document-kind";
-import type { Upload } from "../../../core/storage/read-upload";
-import { toStoredImage } from "../../../core/storage/stored-image";
+import { cleanFileName, sniffDocument } from "../../../core/storage/upload/document-kind";
+import type { Upload } from "../../../core/storage/upload/read-upload";
+import { toStoredImage } from "../../../core/storage/image/stored-image";
 
 export interface PreparedFile {
   bytes: Buffer;

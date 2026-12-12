@@ -1,6 +1,6 @@
 import type { Locale } from "@cpsdesk/contracts";
-import { renderEmail, type EmailBrand } from "../../mail/email-layout";
-import type { OutgoingMail } from "../../mail/mailer";
+import { renderEmail, type EmailBrand } from "../../../mail/email-layout";
+import type { OutgoingMail } from "../../../mail/mailer";
 import { PASSWORD_RESET_COPY } from "./password-reset.copy";
 
 export function passwordResetEmail(input: {

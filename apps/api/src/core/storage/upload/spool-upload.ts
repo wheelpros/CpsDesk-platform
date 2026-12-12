@@ -11,7 +11,7 @@ import {
   UnsupportedMediaTypeException,
 } from "@nestjs/common";
 import type { MultipartFile } from "@fastify/multipart";
-import type { ApiRequest } from "../http/api-request";
+import type { ApiRequest } from "../../http/api-request";
 
 /** An upload waiting on disk, so its type can be read before anything is kept. */
 export interface SpooledUpload {

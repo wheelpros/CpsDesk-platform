@@ -14,7 +14,7 @@ import { DB } from "../../../core/database/database.module";
 import {
   CLIENT_INVITATION_DAYS,
   issueInvitation,
-} from "../../../core/auth/account-tokens/issue-invitation";
+} from "../../../core/auth/account-tokens/invitation/issue-invitation";
 
 export type InviteClientOutcome =
   { kind: "invited"; clientId: string; token: string } | { kind: "email_taken" };

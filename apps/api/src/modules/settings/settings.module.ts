@@ -1,5 +1,5 @@
 import { Module } from "@nestjs/common";
-import { InvitationMailer } from "../../core/auth/account-tokens/invitation.mailer";
+import { InvitationMailer } from "../../core/auth/account-tokens/invitation/invitation.mailer";
 import { AgencyModule } from "../agency/agency.module";
 import { StaffMembersRepository } from "./access/staff-members.repository";
 import { BrandingController } from "./branding/branding.controller";

@@ -17,7 +17,7 @@ import type { ActiveSession } from "../../core/auth/session.service";
 import type { ApiRequest } from "../../core/http/api-request";
 import { ZodPipe } from "../../core/http/zod.pipe";
 import { RequirePermission } from "../../core/permissions/permission.guard";
-import { readUpload } from "../../core/storage/read-upload";
+import { readUpload } from "../../core/storage/upload/read-upload";
 import { CurrentAgency } from "../../core/tenancy/tenant.guard";
 import { AnnouncementsService } from "./announcements.service";
 

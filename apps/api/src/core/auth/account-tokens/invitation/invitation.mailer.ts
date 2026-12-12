@@ -1,10 +1,10 @@
 import { Inject, Injectable } from "@nestjs/common";
 import type { Locale } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
-import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
-import { agencyNameIn } from "./agency-name";
+import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../../config";
+import { agencyNameIn } from "../agency-name";
 import { invitationEmail } from "./invitation.email";
-import { MailService } from "../../mail/mail.service";
+import { MailService } from "../../../mail/mail.service";
 
 export interface InvitationLetter {
   to: { email: string; name: string; locale: Locale | null };

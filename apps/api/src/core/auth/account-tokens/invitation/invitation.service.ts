@@ -7,15 +7,15 @@ import {
 } from "@nestjs/common";
 import type { AcceptInvitation, Invitation, SendInvitation } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
-import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
-import { MailService } from "../../mail/mail.service";
-import { hashPassword } from "../password";
-import { SessionsRepository, type UserRow } from "../sessions.repository";
-import { hashToken, newToken } from "../tokens";
-import { AccountTokensRepository } from "./account-tokens.repository";
+import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../../config";
+import { MailService } from "../../../mail/mail.service";
+import { hashPassword } from "../../password";
+import { SessionsRepository, type UserRow } from "../../sessions.repository";
+import { hashToken, newToken } from "../../tokens";
+import { AccountTokensRepository } from "../account-tokens.repository";
 import { invitationEmail } from "./invitation.email";
-import { agencyNameIn } from "./agency-name";
-import { LINK_GONE } from "./password-reset.service";
+import { agencyNameIn } from "../agency-name";
+import { LINK_GONE } from "../password-reset/password-reset.service";
 
 const INVITATION_DAYS = 7;
 

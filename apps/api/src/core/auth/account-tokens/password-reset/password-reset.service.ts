@@ -1,13 +1,13 @@
 import { GoneException, Inject, Injectable } from "@nestjs/common";
 import type { CompletePasswordReset, RequestPasswordReset } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
-import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
-import { MailService } from "../../mail/mail.service";
-import { hashPassword } from "../password";
-import { SessionsRepository } from "../sessions.repository";
-import { hashToken, newToken } from "../tokens";
-import { AccountTokensRepository } from "./account-tokens.repository";
-import { agencyNameIn } from "./agency-name";
+import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../../config";
+import { MailService } from "../../../mail/mail.service";
+import { hashPassword } from "../../password";
+import { SessionsRepository } from "../../sessions.repository";
+import { hashToken, newToken } from "../../tokens";
+import { AccountTokensRepository } from "../account-tokens.repository";
+import { agencyNameIn } from "../agency-name";
 import { passwordResetEmail } from "./password-reset.email";
 
 const LINK_MINUTES = 30;

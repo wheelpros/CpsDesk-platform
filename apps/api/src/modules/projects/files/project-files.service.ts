@@ -3,9 +3,9 @@ import { PHASE_FILE_LIMIT, type Phase, type PhaseFileKind, type Project } from "
 import type { Actor, FilePurpose } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
-import { cleanFileName, sniffDocument } from "../../../core/storage/document-kind";
-import type { Upload } from "../../../core/storage/read-upload";
-import { toStoredImage } from "../../../core/storage/stored-image";
+import { cleanFileName, sniffDocument } from "../../../core/storage/upload/document-kind";
+import type { Upload } from "../../../core/storage/upload/read-upload";
+import { toStoredImage } from "../../../core/storage/image/stored-image";
 import { StorageService } from "../../../core/storage/storage.service";
 import { PhasesService } from "../phases/phases.service";
 import { canEditPhase, canEditProject } from "../project-rules";

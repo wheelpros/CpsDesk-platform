@@ -2,7 +2,7 @@ import { Injectable } from "@nestjs/common";
 import type { ActivityReport } from "@cpsdesk/contracts";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
-import type { Upload } from "../../../core/storage/read-upload";
+import type { Upload } from "../../../core/storage/upload/read-upload";
 import { StorageService } from "../../../core/storage/storage.service";
 import { canAddFiles, canRemoveFiles } from "../access/report-rules";
 import { ReportViewerService } from "../access/report-viewer";

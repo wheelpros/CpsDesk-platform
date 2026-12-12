@@ -73,7 +73,7 @@ The portal speaks English (`en`), Arabic (`ar`), French (`fr`), German (`de`), S
 
 Staff keep files at `/files`, private to whoever uploaded them, the Director included. The owner shares a file with the team (everyone who holds `pages.files`, or chosen people) and, separately, with client accounts; others may look and download, never change it. Clients see what was shared with their company on the same address, and staff with `clients.details` see it on the client's profile. Routes are under `/api/library` (project and phase files keep `/api/files`).
 
-- **Uploads** (up to 50 MB) are spooled to a temporary file, their type is read from the bytes (`core/storage/file-kind.ts`), and only then do they reach storage under `agencies/<id>/library/`. Programs, HTML and SVG are refused.
+- **Uploads** (up to 50 MB) are spooled to a temporary file, their type is read from the bytes (`core/storage/upload/file-kind.ts`), and only then do they reach storage under `agencies/<id>/library/`. Programs, HTML and SVG are refused.
 - **Downloads** are checked and audited, then redirected to a signed storage link that works for 60 seconds. Previews (a re-encoded picture, a PDF, the start of a text file) go through the API.
 - **Sharing with a client** emails its people once per batch, with a count and no file names.
 - **A deleted staff account** hands its files to the Director (a trigger in the `library_rls` migration); merging clients moves their shares.

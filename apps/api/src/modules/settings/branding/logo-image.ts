@@ -1,4 +1,4 @@
-import { reencodeImage, type WebpImage } from "../../../core/storage/reencode-image";
+import { reencodeImage, type WebpImage } from "../../../core/storage/image/reencode-image";
 
 /** Wide enough for a sharp sidebar logo on a high-density screen; transparency is kept. */
 export function toLogoImage(upload: Buffer): Promise<WebpImage> {

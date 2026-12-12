@@ -9,11 +9,11 @@ import {
   type RequestPasswordReset,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
-import { CurrentActor } from "../../audit/current-actor";
-import { ZodPipe } from "../../http/zod.pipe";
-import { CurrentAgency } from "../../tenancy/tenant.guard";
-import { Public } from "../auth.guard";
-import { SIGN_IN_RATE_LIMIT } from "../sign-in-rate-limit";
+import { CurrentActor } from "../../../audit/current-actor";
+import { ZodPipe } from "../../../http/zod.pipe";
+import { CurrentAgency } from "../../../tenancy/tenant.guard";
+import { Public } from "../../auth.guard";
+import { SIGN_IN_RATE_LIMIT } from "../../sign-in-rate-limit";
 import { PasswordResetService } from "./password-reset.service";
 
 /** Forgot password: ask for a link, check it, set the new password. */

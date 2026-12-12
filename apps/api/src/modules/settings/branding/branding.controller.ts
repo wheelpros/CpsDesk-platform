@@ -13,7 +13,7 @@ import type { ApiRequest } from "../../../core/http/api-request";
 import { notFound } from "../../../core/http/not-found";
 import { ZodPipe } from "../../../core/http/zod.pipe";
 import { RequirePermission } from "../../../core/permissions/permission.guard";
-import { readUpload } from "../../../core/storage/read-upload";
+import { readUpload } from "../../../core/storage/upload/read-upload";
 import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
 import { BrandingService } from "./branding.service";
 

@@ -3,8 +3,8 @@ import type { CreatedClient, InviteClient } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { ClientInvitesRepository } from "./client-invites.repository";
-import { InvitationMailer } from "../../../core/auth/account-tokens/invitation.mailer";
-import { CLIENT_INVITATION_DAYS } from "../../../core/auth/account-tokens/issue-invitation";
+import { InvitationMailer } from "../../../core/auth/account-tokens/invitation/invitation.mailer";
+import { CLIENT_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/issue-invitation";
 
 /**
  * Staff adding a client without a sign-up. Gated like approving one

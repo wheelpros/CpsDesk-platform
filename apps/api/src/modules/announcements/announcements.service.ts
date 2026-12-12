@@ -10,7 +10,7 @@ import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../core/http/not-found";
 import { StorageService } from "../../core/storage/storage.service";
-import { toStoredImage } from "../../core/storage/stored-image";
+import { toStoredImage } from "../../core/storage/image/stored-image";
 import { NotificationReaders } from "../notifications/notification-readers";
 import { AnnouncementsRepository, type AnnouncementRow } from "./announcements.repository";
 import { AnnouncementNotifier } from "./notify/announcement-notifier";

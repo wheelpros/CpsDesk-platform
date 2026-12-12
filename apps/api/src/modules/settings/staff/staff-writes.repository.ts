@@ -16,7 +16,7 @@ import {
 import {
   issueInvitation,
   STAFF_INVITATION_DAYS,
-} from "../../../core/auth/account-tokens/issue-invitation";
+} from "../../../core/auth/account-tokens/invitation/issue-invitation";
 import { DB } from "../../../core/database/database.module";
 import { isUniqueViolation } from "../../../core/database/unique-violation";
 

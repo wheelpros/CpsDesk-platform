@@ -6,7 +6,7 @@ import { peopleOf, seatsTaken } from "../clients.repository";
 import {
   issueInvitation,
   TEAMMATE_INVITATION_DAYS,
-} from "../../../core/auth/account-tokens/issue-invitation";
+} from "../../../core/auth/account-tokens/invitation/issue-invitation";
 import { lockAccount } from "./lock-account";
 
 export type InviteOutcome =

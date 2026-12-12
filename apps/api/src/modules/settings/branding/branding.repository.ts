@@ -12,7 +12,7 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import type { WebpImage } from "../../../core/storage/reencode-image";
+import type { WebpImage } from "../../../core/storage/image/reencode-image";
 
 /** The agency's logos and colour, as Settings > Branding changes them. */
 @Injectable()

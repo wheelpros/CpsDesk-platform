@@ -9,7 +9,7 @@ import {
 } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
 import { isUuid, notFound } from "../../../core/http/not-found";
-import type { UploadForm } from "../../../core/storage/read-upload";
+import type { UploadForm } from "../../../core/storage/upload/read-upload";
 import { toSlideImage } from "./slide-image";
 import { slideImageUrl } from "./slide-url";
 import { SlidesRepository, type SlideImageRow, type SlideRow } from "./slides.repository";

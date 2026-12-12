@@ -12,17 +12,17 @@ import {
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { FastifyReply } from "fastify";
-import { APP_CONFIG, type AppConfig } from "../../../config";
-import { CurrentActor } from "../../audit/current-actor";
-import type { ApiRequest } from "../../http/api-request";
-import { ZodPipe } from "../../http/zod.pipe";
-import { RequirePermission } from "../../permissions/permission.guard";
-import { CurrentAgency } from "../../tenancy/tenant.guard";
-import { CurrentSession, Public } from "../auth.guard";
-import { AuthService } from "../auth.service";
-import type { ActiveSession } from "../session.service";
-import { sessionCookieName, sessionCookieOptions } from "../session-cookie";
-import { SIGN_IN_RATE_LIMIT } from "../sign-in-rate-limit";
+import { APP_CONFIG, type AppConfig } from "../../../../config";
+import { CurrentActor } from "../../../audit/current-actor";
+import type { ApiRequest } from "../../../http/api-request";
+import { ZodPipe } from "../../../http/zod.pipe";
+import { RequirePermission } from "../../../permissions/permission.guard";
+import { CurrentAgency } from "../../../tenancy/tenant.guard";
+import { CurrentSession, Public } from "../../auth.guard";
+import { AuthService } from "../../auth.service";
+import type { ActiveSession } from "../../session.service";
+import { sessionCookieName, sessionCookieOptions } from "../../session-cookie";
+import { SIGN_IN_RATE_LIMIT } from "../../sign-in-rate-limit";
 import { InvitationService } from "./invitation.service";
 
 @Controller("invitations")

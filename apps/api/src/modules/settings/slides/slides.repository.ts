@@ -13,7 +13,7 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import type { WebpImage } from "../../../core/storage/reencode-image";
+import type { WebpImage } from "../../../core/storage/image/reencode-image";
 
 const listed = {
   id: loginSlides.id,
