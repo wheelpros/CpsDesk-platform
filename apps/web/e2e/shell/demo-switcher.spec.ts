@@ -1,4 +1,5 @@
 import { expectNoViolations } from "../support/accessibility";
+import { pickLanguage } from "../support/language-menu";
 import { agencyUrl, sessionFile } from "../support/environment";
 import { expect, test, type Page } from "../support/fixtures";
 
@@ -85,3 +86,33 @@ for (const [subdomain, locale] of [
     });
   });
 }
+
+test.describe("demo switcher after a language change", () => {
+  test.use({ storageState: sessionFile("beta") });
+
+  test("lists the accounts in the language picked", async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) <= 768, "one run, on desktop, covers the reload");
+    await asDemoSite(page);
+    // A demo site answers in the language each call asks for.
+    await page.route("**/api/demo/accounts", (route) => {
+      const english = route.request().headers()["accept-language"]?.startsWith("en");
+      return route.fulfill({
+        json: [{ ...ACCOUNTS[0], name: english ? "Lina Admin" : "لينا المسؤولة" }],
+      });
+    });
+    await page.goto(agencyUrl("beta"));
+    await page.getByRole("combobox", { name: copy.ar.switchLabel }).click();
+    await expect(page.getByRole("option", { name: /لينا المسؤولة/ })).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    await page.getByRole("button", { name: "مدير بيتا" }).click();
+    await pickLanguage(page, /^اللغة/, "English");
+    await page.keyboard.press("Escape");
+
+    await page.getByRole("combobox", { name: copy.en.switchLabel }).click();
+    await expect(page.getByRole("option", { name: /Lina Admin/ })).toBeVisible();
+    await expect(page.getByRole("option", { name: /لينا المسؤولة/ })).toHaveCount(0);
+    // The new language reloads the agency too; let that call end with the page.
+    await page.unrouteAll({ behavior: "ignoreErrors" });
+  });
+});

@@ -9,6 +9,7 @@ import { errorMessage } from "@/shared/lib/error-message";
 import { Combobox, type ComboboxOption } from "@/shared/ui/combobox";
 import { toast } from "@/shared/ui/sonner";
 import { demoAccountsQuery, demoApi } from "./demo-api";
+import { useReloadOnLanguageChange } from "./use-reload-on-language-change";
 import { viewAs } from "./view-as";
 
 /** "Director", "Admin", … or "Client". */
@@ -48,6 +49,7 @@ export function DemoSwitcher() {
   const user = useSignedInUser();
   const accounts = useQuery(demoAccountsQuery);
   const switchAccount = useSwitchAccount();
+  useReloadOnLanguageChange();
   const options = (accounts.data ?? [])
     .filter((account) => account.id !== user.id)
     .map((account) => toOption(account, t));

@@ -1,4 +1,5 @@
 import { apiErrorSchema } from "@cpsdesk/contracts";
+import i18n from "i18next";
 import { z } from "zod";
 
 export class ApiRequestError extends Error {
@@ -19,8 +20,7 @@ export async function request<T extends z.ZodType>(
 ): Promise<z.infer<T>> {
   const response = await fetch(`/api${path}`, {
     ...init,
-    // A string body is JSON; FormData sets its own multipart boundary.
-    headers: typeof init?.body === "string" ? { "content-type": "application/json" } : undefined,
+    headers: headersFor(init),
     credentials: "same-origin",
   });
   const body: unknown = await response.json().catch(() => null);
@@ -32,6 +32,17 @@ export async function request<T extends z.ZodType>(
     throw new ApiRequestError(response.status, error.code, error.message);
   }
   return schema.parse(body);
+}
+
+/**
+ * The reading language goes with every call (a demo site answers in it). A
+ * string body is JSON; FormData sets its own multipart boundary.
+ */
+function headersFor(init?: RequestInit): Record<string, string> {
+  return {
+    ...(i18n.language && { "accept-language": i18n.language }),
+    ...(typeof init?.body === "string" && { "content-type": "application/json" }),
+  };
 }
 
 /** A write with a JSON body (or none). */
