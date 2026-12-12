@@ -8,3 +8,12 @@ vulnerabilities:
       serves static files (no templates or markdown handlers), so the parser
       is not reached. Waiting on a Caddy release built with x/net >= 0.62.0.
     expired_at: 2026-12-31
+  - id: CVE-2026-116591
+    paths:
+      - usr/bin/caddy
+    statement: >-
+      klauspost/compress zstd decoder in the Caddy binary panics on a crafted
+      frame. Our Caddyfile only compresses responses with encode and never
+      decompresses request bodies, so the decoder is not reached. Waiting on a
+      Caddy release built with klauspost/compress >= 1.20.2.
+    expired_at: 2026-12-31
