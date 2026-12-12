@@ -29,7 +29,7 @@ export function PersonPermissionRow({ row, draft, onDraft, query }: PersonPermis
   const choice = choiceOf(row, draft);
   const allowed = allowedWith(row, choice);
   return (
-    <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
+    <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 text-[13px]">
       <div className="grid min-w-0 flex-1 basis-60 gap-0.5">
         <PermissionName permission={permission} risky={isRisky(permission)} query={query} />
         <span id={resultId} className={allowed ? "text-xs text-success" : "text-xs text-ink-muted"}>

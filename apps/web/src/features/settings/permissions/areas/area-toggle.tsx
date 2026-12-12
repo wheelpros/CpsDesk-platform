@@ -22,7 +22,7 @@ export function AreaToggle({ area, open, unsaved, onToggle }: AreaToggleProps) {
         type="button"
         aria-expanded={open}
         onClick={onToggle}
-        className="flex w-full items-center gap-2 text-start text-[13px] font-semibold text-ink outline-none focus-visible:underline"
+        className="flex w-full items-center gap-2 text-start text-sm font-semibold text-ink outline-none focus-visible:underline"
       >
         <ChevronDown
           aria-hidden

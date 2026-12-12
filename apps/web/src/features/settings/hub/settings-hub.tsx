@@ -38,7 +38,7 @@ function SectionTile({ section }: { section: SettingsSection }) {
         <Icon className="size-5" aria-hidden />
       </span>
       <span className="grid min-w-0 flex-1 gap-1">
-        <span className="font-bold">{t(`settings.sections.${key}.title`)}</span>
+        <span className="text-[15px] font-bold">{t(`settings.sections.${key}.title`)}</span>
         <span className="text-[13px] leading-normal text-ink-muted">
           {t(`settings.sections.${key}.description`)}
         </span>

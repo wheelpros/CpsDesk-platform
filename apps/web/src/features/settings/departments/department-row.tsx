@@ -25,7 +25,7 @@ export function DepartmentRow({ department }: { department: Department }) {
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3.5 tablet:px-6">
       <div className="grid min-w-0 flex-1 gap-0.5">
-        <span className="flex flex-wrap items-center gap-2 font-bold">
+        <span className="flex flex-wrap items-center gap-2 text-[15px] font-bold">
           <bdi className="truncate">{department.name}</bdi>
           {department.archived && (
             <Badge variant="warn">{t("settings.departments.archivedBadge")}</Badge>

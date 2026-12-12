@@ -37,7 +37,10 @@ export function RoleList({ saved, draft, onDraft, groups, folding, query }: Matr
             {folding.isOpen(area) && (
               <ul className="divide-y divide-line ps-6">
                 {rows.map(({ permission }) => (
-                  <li key={permission} className="flex items-center justify-between gap-4 py-3">
+                  <li
+                    key={permission}
+                    className="flex items-center justify-between gap-4 py-3 text-[13px]"
+                  >
                     <PermissionName
                       permission={permission as Permission}
                       risky={isRisky(permission as Permission)}

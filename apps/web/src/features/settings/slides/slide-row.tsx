@@ -25,7 +25,7 @@ export function SlideRow({ slide, position, moving, onMove, onEdit }: SlideRowPr
         className="aspect-video w-24 rounded-lg border border-line object-cover tablet:w-32"
       />
       <div className="grid min-w-0 gap-1">
-        <span className="flex flex-wrap items-center gap-2 font-bold">
+        <span className="flex flex-wrap items-center gap-2 text-[15px] font-bold">
           <bdi className="truncate">{slide.title}</bdi>
           {slide.hidden && <Badge variant="warn">{t("settings.slides.hidden")}</Badge>}
         </span>

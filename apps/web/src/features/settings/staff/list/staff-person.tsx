@@ -12,7 +12,7 @@ export function StaffPerson({ person }: { person: StaffMember }) {
         <AvatarFallback>{initialOf(person.name)}</AvatarFallback>
       </Avatar>
       <div className="grid min-w-0">
-        <bdi className="truncate font-bold">{person.name}</bdi>
+        <bdi className="truncate text-[15px] font-bold tablet:text-[13px]">{person.name}</bdi>
         <span className="truncate text-xs text-ink-muted">
           <span dir="ltr">{person.email}</span>
         </span>

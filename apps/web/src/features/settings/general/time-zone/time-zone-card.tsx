@@ -41,7 +41,7 @@ function CurrentZone({ timeZone }: { timeZone: string }) {
   return (
     <dl className="grid gap-0.5">
       <dt className="text-xs text-ink-muted">{t("settings.timeZone.current")}</dt>
-      <dd className="flex flex-wrap gap-x-2 font-bold">
+      <dd className="flex flex-wrap gap-x-2 text-[15px] font-bold">
         <span dir="ltr">{timeZone}</span>
         <bdi className="font-normal text-ink-muted">
           {momentIn(now, timeZone, dateLocaleOf(i18n.language))}
