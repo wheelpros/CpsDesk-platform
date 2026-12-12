@@ -2,9 +2,9 @@ import { Inject, Injectable } from "@nestjs/common";
 import type { Locale } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
-import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
-import { invitationEmail } from "../../../core/auth/account-tokens/invitation.email";
-import { MailService } from "../../../core/mail/mail.service";
+import { agencyNameIn } from "./agency-name";
+import { invitationEmail } from "./invitation.email";
+import { MailService } from "../../mail/mail.service";
 
 export interface InvitationLetter {
   to: { email: string; name: string; locale: Locale | null };
@@ -13,9 +13,9 @@ export interface InvitationLetter {
   days: number;
 }
 
-/** Emails a client person their link to the accept-invitation page. */
+/** Emails someone their link to the accept-invitation page: staff, clients and their teammates. */
 @Injectable()
-export class ClientInvitationMailer {
+export class InvitationMailer {
   constructor(
     private readonly mail: MailService,
     @Inject(APP_CONFIG) private readonly config: AppConfig,

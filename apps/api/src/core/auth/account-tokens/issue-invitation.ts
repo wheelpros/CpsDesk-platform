@@ -1,12 +1,13 @@
 import { accountTokens, and, eq, isNull, type TenantTx } from "@cpsdesk/db";
-import { hashToken, newToken } from "../../../core/auth/tokens";
+import { hashToken, newToken } from "../tokens";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** A client's teammate has three days, as in the original portal. */
 export const TEAMMATE_INVITATION_DAYS = 3;
-/** A client staff brought in gets the week staff invitations get. */
+/** Staff, and a client staff brought in, get a week. */
 export const CLIENT_INVITATION_DAYS = 7;
+export const STAFF_INVITATION_DAYS = 7;
 
 /**
  * Issues a fresh invitation link inside the caller's transaction, so the

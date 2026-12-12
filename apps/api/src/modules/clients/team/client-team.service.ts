@@ -3,8 +3,8 @@ import { CLIENT_TEAMMATE_LIMIT, type MyTeam } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
-import { ClientInvitationMailer } from "../invitations/client-invitation.mailer";
-import { TEAMMATE_INVITATION_DAYS } from "../invitations/invitation-tokens.repository";
+import { InvitationMailer } from "../../../core/auth/account-tokens/invitation.mailer";
+import { TEAMMATE_INVITATION_DAYS } from "../../../core/auth/account-tokens/issue-invitation";
 import { photoUrlOf } from "../../photos/photo-url";
 import { ClientTeamInvitesRepository } from "./client-team-invites.repository";
 import { ClientTeamRepository, type TeamSnapshot } from "./client-team.repository";
@@ -17,7 +17,7 @@ export class ClientTeamService {
   constructor(
     private readonly teams: ClientTeamRepository,
     private readonly invites: ClientTeamInvitesRepository,
-    private readonly mailer: ClientInvitationMailer,
+    private readonly mailer: InvitationMailer,
   ) {}
 
   async team(agencyId: string, user: UserRow): Promise<MyTeam> {
