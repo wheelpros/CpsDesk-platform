@@ -4,9 +4,9 @@ import { useTranslation } from "react-i18next";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { PermissionName } from "../../permission-name";
 import { RoleSwitch } from "../role-switch";
-import { AreaToggle } from "./area-toggle";
-import { HeldCount } from "./held-count";
-import { hasUnsaved, heldIn } from "./role-areas";
+import { AreaToggle } from "../../areas/area-toggle";
+import { HeldCount } from "../../areas/held-count";
+import { hasUnsaved, heldIn, roleHeld } from "./role-areas";
 import type { MatrixViewProps } from "./role-matrix";
 
 /** Every role side by side; each area is a header row that opens its permissions. */
@@ -40,9 +40,7 @@ export function RoleTable({ saved, draft, onDraft, groups, folding, query }: Mat
               {ASSIGNABLE_STAFF_ROLES.map((role) => (
                 <TableCell key={role} className="py-2.5 text-center">
                   <HeldCount
-                    role={role}
-                    held={heldIn(saved, draft, role, rows)}
-                    total={rows.length}
+                    {...roleHeld(t, role, heldIn(saved, draft, role, rows), rows.length)}
                   />
                 </TableCell>
               ))}

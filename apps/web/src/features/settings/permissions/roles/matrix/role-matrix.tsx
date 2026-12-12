@@ -6,10 +6,10 @@ import { isolate } from "@/shared/lib/bidi";
 import { EmptyState } from "@/shared/ui/empty-state";
 import { groupByArea, permissionLabel, type PermissionGroup } from "../../permission-groups";
 import type { RoleDraft } from "../role-draft";
-import { matchingGroups } from "./role-areas";
+import { matchingGroups } from "../../areas/matching-groups";
 import { RoleList } from "./role-list";
 import { RoleTable } from "./role-table";
-import type { AreaFolding } from "./use-area-folding";
+import type { AreaFolding } from "../../areas/use-area-folding";
 
 interface RoleMatrixProps {
   saved: RolePermissions;

@@ -132,7 +132,8 @@
       "noMatch": "Aucune autorisation ne correspond à {{query}}.",
       "noMatchBody": "Essayez un autre mot ou effacez la recherche.",
       "held": "{{role}} : {{held}} sur {{total}} autorisées",
-      "areaUnsaved": "Modifications non enregistrées"
+      "areaUnsaved": "Modifications non enregistrées",
+      "personHeld": "{{held}} sur {{total}} autorisées"
     }
   }
 }

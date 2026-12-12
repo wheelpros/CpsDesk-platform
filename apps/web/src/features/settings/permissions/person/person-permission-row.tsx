@@ -19,9 +19,10 @@ interface PersonPermissionRowProps {
   row: PersonPermissions["rows"][number];
   draft: PersonDraft;
   onDraft: (draft: PersonDraft) => void;
+  query: string;
 }
 
-export function PersonPermissionRow({ row, draft, onDraft }: PersonPermissionRowProps) {
+export function PersonPermissionRow({ row, draft, onDraft, query }: PersonPermissionRowProps) {
   const { t } = useTranslation();
   const resultId = useId();
   const permission = row.permission as Permission;
@@ -30,7 +31,7 @@ export function PersonPermissionRow({ row, draft, onDraft }: PersonPermissionRow
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
       <div className="grid min-w-0 flex-1 basis-60 gap-0.5">
-        <PermissionName permission={permission} risky={isRisky(permission)} />
+        <PermissionName permission={permission} risky={isRisky(permission)} query={query} />
         <span id={resultId} className={allowed ? "text-xs text-success" : "text-xs text-ink-muted"}>
           {t(allowed ? "settings.permissions.allowed" : "settings.permissions.notAllowed")}
         </span>

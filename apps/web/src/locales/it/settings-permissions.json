@@ -132,7 +132,8 @@
       "noMatch": "Nessun permesso corrisponde a {{query}}.",
       "noMatchBody": "Prova un'altra parola o cancella la ricerca.",
       "held": "{{role}}: {{held}} su {{total}} consentiti",
-      "areaUnsaved": "Modifiche non salvate"
+      "areaUnsaved": "Modifiche non salvate",
+      "personHeld": "{{held}} su {{total}} consentiti"
     }
   }
 }

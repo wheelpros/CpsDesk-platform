@@ -6,15 +6,21 @@ import { LoadingRows } from "@/shared/ui/loading-rows";
 import { toast } from "@/shared/ui/sonner";
 import { isolate } from "@/shared/lib/bidi";
 import { staffErrorMessage } from "../../staff/staff-errors";
-import { groupByArea } from "../permission-groups";
+import type { AreaFolding } from "../areas/use-area-folding";
 import { personPermissionsQuery, permissionsApi } from "../permissions-api";
 import { allowedWith, personChanges, type PersonDraft } from "./person-draft";
-import { PersonPermissionRow } from "./person-permission-row";
+import { PersonAreaList } from "./person-area-list";
 import { RiskyConfirm } from "../risky-confirm";
 import { riskyGrants } from "../roles/role-draft";
 import { SaveBar } from "../save-bar";
 
-export function PersonPermissionsForm({ personId }: { personId: string }) {
+interface PersonPermissionsFormProps {
+  personId: string;
+  query: string;
+  folding: AreaFolding;
+}
+
+export function PersonPermissionsForm({ personId, query, folding }: PersonPermissionsFormProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const person = useQuery(personPermissionsQuery(personId));
@@ -47,25 +53,13 @@ export function PersonPermissionsForm({ personId }: { personId: string }) {
 
   return (
     <>
-      <div className="grid gap-5 px-4 py-4 tablet:px-6">
-        {groupByArea(rows, { withDirector: true }).map(({ area, rows: areaRows }) => (
-          <section key={area} aria-labelledby={`person-area-${area}`} className="grid gap-1">
-            <h3 id={`person-area-${area}`} className="text-xs font-bold text-ink-muted uppercase">
-              {t(`settings.permissions.areas.${area}`)}
-            </h3>
-            <ul className="divide-y divide-line">
-              {areaRows.map((row) => (
-                <PersonPermissionRow
-                  key={row.permission}
-                  row={row}
-                  draft={draft}
-                  onDraft={setDraft}
-                />
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
+      <PersonAreaList
+        rows={rows}
+        draft={draft}
+        onDraft={setDraft}
+        query={query}
+        folding={folding}
+      />
       <SaveBar
         count={Object.keys(draft).length}
         pending={save.isPending}

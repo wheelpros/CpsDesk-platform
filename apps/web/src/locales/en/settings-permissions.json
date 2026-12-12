@@ -131,7 +131,8 @@
       "noMatch": "No permission matches {{query}}.",
       "noMatchBody": "Try another word, or clear the search.",
       "held": "{{role}}: {{held}} of {{total}} allowed",
-      "areaUnsaved": "Has unsaved changes"
+      "areaUnsaved": "Has unsaved changes",
+      "personHeld": "{{held}} of {{total}} allowed"
     }
   }
 }

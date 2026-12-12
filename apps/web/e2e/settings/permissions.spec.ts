@@ -5,6 +5,8 @@ import { copy, LANGUAGES, type Copy } from "./settings-copy";
 import { openSection } from "./settings-pages";
 
 async function chooseAnnouncements(page: Page, m: Copy, choice: string) {
+  const area = page.getByRole("button", { name: m.notificationsArea, exact: true });
+  if ((await area.getAttribute("aria-expanded")) === "false") await area.click();
   await page.getByRole("combobox", { name: m.sendAnnouncements, exact: true }).click();
   await page.getByRole("option", { name: choice, exact: true }).click();
 }
@@ -43,12 +45,17 @@ for (const lang of LANGUAGES) {
       await expect(page.getByText(m.noPermission)).toBeVisible();
     });
 
-    test("gives one person a permission their role lacks, then takes it back", async ({ page }) => {
+    test("gives one person a permission their role lacks, then takes it back", async ({
+      page,
+      isMobile,
+    }) => {
+      // Each project takes its own person, so desktop and phone never save over each other.
+      const person = isMobile ? m.superAdmin : m.invitee;
       await openSection(page, m, m.permissions);
       await page.getByRole("tab", { name: m.byPerson }).click();
       await page.getByRole("combobox", { name: m.choosePerson }).click();
-      await page.getByPlaceholder(m.searchPeople).fill(m.invitee);
-      await page.getByRole("option", { name: m.invitee }).click();
+      await page.getByPlaceholder(m.searchPeople).fill(person);
+      await page.getByRole("option", { name: person }).click();
 
       await chooseAnnouncements(page, m, m.allow);
       await expect(page.getByText(m.unsaved)).toBeVisible();

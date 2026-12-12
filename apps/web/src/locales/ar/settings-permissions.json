@@ -134,7 +134,8 @@
       "noMatch": "لا توجد صلاحية تطابق {{query}}.",
       "noMatchBody": "جرّب كلمة أخرى، أو امسح البحث.",
       "held": "{{role}}: {{held}} من {{total}} مسموح بها",
-      "areaUnsaved": "فيه تغييرات غير محفوظة"
+      "areaUnsaved": "فيه تغييرات غير محفوظة",
+      "personHeld": "{{held}} من {{total}} مسموح بها"
     }
   }
 }

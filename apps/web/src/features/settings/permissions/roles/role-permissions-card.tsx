@@ -10,9 +10,9 @@ import { staffErrorMessage } from "../../staff/staff-errors";
 import { PERMISSIONS_KEY, permissionsApi, rolePermissionsQuery } from "../permissions-api";
 import { RiskyConfirm } from "../risky-confirm";
 import { draftSwitches, riskyGrants, roleChanges, type RoleDraft } from "./role-draft";
-import { PermissionSearch } from "./matrix/permission-search";
+import { PermissionSearch } from "../areas/permission-search";
 import { RoleMatrix } from "./matrix/role-matrix";
-import { useAreaFolding } from "./matrix/use-area-folding";
+import { useAreaFolding } from "../areas/use-area-folding";
 import { SaveBar } from "../save-bar";
 
 const ROLE_AREAS = PERMISSION_AREAS.filter((area) => area !== "director");

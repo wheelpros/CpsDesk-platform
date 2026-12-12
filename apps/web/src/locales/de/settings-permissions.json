@@ -131,7 +131,8 @@
       "noMatch": "Keine Berechtigung passt zu {{query}}.",
       "noMatchBody": "Versuchen Sie ein anderes Wort oder leeren Sie die Suche.",
       "held": "{{role}}: {{held}} von {{total}} erlaubt",
-      "areaUnsaved": "Ungespeicherte Änderungen"
+      "areaUnsaved": "Ungespeicherte Änderungen",
+      "personHeld": "{{held}} von {{total}} erlaubt"
     }
   }
 }
