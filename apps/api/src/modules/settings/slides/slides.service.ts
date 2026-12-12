@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable } from "@nestjs/common";
+import { BadRequestException, ConflictException, Injectable } from "@nestjs/common";
 import {
   MAX_LOGIN_SLIDES,
   slideTextSchema,
@@ -44,7 +44,12 @@ export class SlidesService {
     }
     const image = await toSlideImage(upload.bytes);
     const slide = await this.slides.add(agencyId, text.data, image, MAX_LOGIN_SLIDES, actor);
-    if (!slide) throw new BadRequestException(`You can have up to ${MAX_LOGIN_SLIDES} slides`);
+    if (!slide) {
+      throw new ConflictException({
+        code: "slides_full",
+        message: `You can have up to ${MAX_LOGIN_SLIDES} slides`,
+      });
+    }
     return toSlide(slide);
   }
 

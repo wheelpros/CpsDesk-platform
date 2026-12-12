@@ -1,3 +1,4 @@
+import { MAX_LOGIN_SLIDES } from "@cpsdesk/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { caller, signInAs } from "../support/people";
 import { hostOf, signIn, startTestApp, type TestApp } from "../support/test-app";
@@ -157,6 +158,12 @@ describe("Settings > Sign-in page", () => {
       ids: [crypto.randomUUID()],
     });
     expect(res.statusCode).toBe(400);
+  });
+
+  it("stops at the slideshow's limit", async () => {
+    const { items } = (await call(director, "GET", "/api/settings/slides")).json();
+    for (let n = items.length; n < MAX_LOGIN_SLIDES; n++) await add(`Slide ${n}`);
+    expect((await add("One too many")).json().error.code).toBe("slides_full");
   });
 });
 
