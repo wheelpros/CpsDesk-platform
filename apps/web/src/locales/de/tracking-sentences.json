@@ -138,7 +138,34 @@
       },
       "agency": {
         "time_zone_changed": "<who>{{who}}</who> hat die Zeitzone der Agentur geändert",
-        "time_zone_detected": "<who>{{who}}</who> hat die Zeitzone der Agentur festgelegt"
+        "time_zone_detected": "<who>{{who}}</who> hat die Zeitzone der Agentur festgelegt",
+        "details_changed": "<who>{{who}}</who> hat die Firmendaten bearbeitet",
+        "logo_changed": "<who>{{who}}</who> hat das Logo geändert",
+        "logo_removed": "<who>{{who}}</who> hat ein Logo entfernt",
+        "brand_color_changed": "<who>{{who}}</who> hat die Markenfarbe geändert"
+      },
+      "login_slide": {
+        "added": "<who>{{who}}</who> hat die Anmeldefolie <what>{{what}}</what> hinzugefügt",
+        "changed": "<who>{{who}}</who> hat die Anmeldefolie <what>{{what}}</what> bearbeitet",
+        "removed": "<who>{{who}}</who> hat die Anmeldefolie <what>{{what}}</what> entfernt",
+        "reordered": "<who>{{who}}</who> hat die Anmeldefolien neu angeordnet"
+      },
+      "staff": {
+        "invited": "<who>{{who}}</who> hat <what>{{what}}</what> als Mitarbeitende eingeladen",
+        "invite_resent": "<who>{{who}}</who> hat die Einladung an <what>{{what}}</what> erneut gesendet",
+        "updated": "<who>{{who}}</who> hat die Daten von <what>{{what}}</what> bearbeitet",
+        "deactivated": "<who>{{who}}</who> hat <what>{{what}}</what> deaktiviert",
+        "reactivated": "<who>{{who}}</who> hat <what>{{what}}</what> reaktiviert"
+      },
+      "permissions": {
+        "role_changed": "<who>{{who}}</who> hat Rollenberechtigungen geändert",
+        "person_changed": "<who>{{who}}</who> hat die Berechtigungen von <what>{{what}}</what> geändert"
+      },
+      "department": {
+        "created": "<who>{{who}}</who> hat die Abteilung <what>{{what}}</what> hinzugefügt",
+        "renamed": "<who>{{who}}</who> hat die Abteilung <what>{{what}}</what> umbenannt",
+        "archived": "<who>{{who}}</who> hat die Abteilung <what>{{what}}</what> archiviert",
+        "restored": "<who>{{who}}</who> hat die Abteilung <what>{{what}}</what> wiederhergestellt"
       }
     }
   }

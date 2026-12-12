@@ -1,19 +1,170 @@
 {
   "settings": {
-    "subtitle": "So arbeitet Ihre Agentur.",
+    "subtitle": "Wie Ihr Unternehmen arbeitet, aussieht und wer was macht.",
+    "backToSettings": "Zurück zu den Einstellungen",
+    "tooLong": "Dieser Text ist zu lang.",
+    "sections": {
+      "general": {
+        "title": "Allgemein",
+        "description": "Firmenname, Kontaktdaten, Startsprache und Zeitzone."
+      },
+      "branding": {
+        "title": "Branding",
+        "description": "Ihre Logos und Markenfarbe im Portal und in seinen E-Mails."
+      },
+      "signIn": { "title": "Anmeldeseite", "description": "Die Folien neben dem Anmeldeformular." },
+      "staff": {
+        "title": "Mitarbeitende",
+        "description": "Personen einladen, Rollen, Abteilungen und Vorgesetzte festlegen."
+      },
+      "permissions": {
+        "title": "Rollen und Berechtigungen",
+        "description": "Was jede Rolle darf, und Ausnahmen für einzelne Personen."
+      },
+      "departments": {
+        "title": "Abteilungen",
+        "description": "Die Teams, zu denen Ihre Mitarbeitenden gehören."
+      }
+    },
+    "company": {
+      "title": "Firmendaten",
+      "description": "Werden Kunden im Portal, auf der Anmeldeseite und in E-Mails angezeigt.",
+      "fields": {
+        "name": "Portalname",
+        "nameAr": "Name auf arabischen Seiten",
+        "legalName": "Firmierung",
+        "websiteUrl": "Website",
+        "supportEmail": "Support-E-Mail",
+        "supportWhatsapp": "Support-WhatsApp",
+        "defaultLocale": "Startsprache"
+      },
+      "hints": {
+        "nameAr": "Leer lassen, um den Portalnamen zu verwenden.",
+        "legalName": "Für den Copyright-Hinweis, falls abweichend vom Portalnamen.",
+        "supportEmail": "Wohin Kunden schreiben können, wenn sie Hilfe brauchen.",
+        "supportWhatsapp": "Mit der Ländervorwahl beginnen, etwa +49.",
+        "defaultLocale": "Neue Personen starten darin, bis sie ihre eigene wählen."
+      },
+      "nameRequired": "Geben Sie dem Portal einen Namen.",
+      "emailInvalid": "Geben Sie eine E-Mail-Adresse ein, etwa help@example.com.",
+      "websiteInvalid": "Geben Sie eine Webadresse ein, etwa example.com.",
+      "whatsappInvalid": "Mit der Ländervorwahl beginnen, etwa +49.",
+      "save": "Daten speichern",
+      "saved": "Firmendaten gespeichert."
+    },
     "timeZone": {
       "title": "Zeitzone",
-      "description": "Legt fest, wann geplante Phasen live gehen und wann Arbeit überfällig ist. Termine werden immer in der Ortszeit jeder Person angezeigt.",
-      "current": "Aktuelle Uhrzeit Ihrer Agentur",
+      "description": "Bestimmt, wann geplante Phasen online gehen und wann Arbeit überfällig ist. Termine erscheinen immer in der Ortszeit jeder Person.",
+      "current": "Aktuelle Uhrzeit Ihres Unternehmens",
       "change": "Zeitzone ändern",
-      "search": "Zeitzonen suchen",
+      "search": "Zeitzonen durchsuchen",
       "none": "Keine Zeitzonen gefunden.",
       "useHere": "{{zone}} verwenden",
       "save": "Zeitzone speichern",
-      "confirmTitle": "{{zone}} für Ihre Agentur verwenden?",
-      "confirmBody": "Phasen mit einem Datum um heute können für Kunden erscheinen oder verschwinden, und manche Arbeit kann überfällig werden oder es nicht mehr sein. Gebuchte Termine bleiben, wo sie sind.",
-      "saved": "Ihre Agentur verwendet jetzt {{zone}}.",
+      "confirmTitle": "{{zone}} für Ihr Unternehmen verwenden?",
+      "confirmBody": "Phasen mit einem Datum um heute können für Kunden erscheinen oder verschwinden, und manche Arbeit kann überfällig werden oder es nicht mehr sein. Gebuchte Termine verschieben sich nicht.",
+      "saved": "Ihr Unternehmen folgt jetzt {{zone}}.",
       "unknown": "Wählen Sie eine Zeitzone aus der Liste."
+    },
+    "branding": {
+      "logos": {
+        "title": "Logos",
+        "description": "Eines für helle Hintergründe und bei Bedarf eine Version für dunkle.",
+        "light": "Auf hellem Hintergrund",
+        "dark": "Auf dunklem Hintergrund",
+        "empty": {
+          "light": "Noch kein Logo: Stattdessen erscheint Ihr Firmenname.",
+          "dark": "Keines: Hier wird ebenfalls das helle Logo verwendet."
+        },
+        "alt": "Logo von {{name}}",
+        "upload": "Logo hochladen",
+        "replace": "Ersetzen",
+        "remove": "Entfernen",
+        "hint": "PNG, JPG oder WebP bis 5 MB. Ein breites Logo mit transparentem Hintergrund wirkt am besten.",
+        "saved": "Logo aktualisiert.",
+        "removed": "Logo entfernt.",
+        "tooBig": "Logos dürfen bis zu 5 MB groß sein.",
+        "wrongType": "Verwenden Sie ein PNG-, JPG- oder WebP-Bild."
+      },
+      "color": {
+        "title": "Markenfarbe",
+        "description": "Schaltflächen, Links und Hervorhebungen erscheinen für alle in dieser Farbe.",
+        "label": "Farbe",
+        "picker": "Farbe wählen",
+        "hint": "Ein Hex-Code, etwa #1b1e3a.",
+        "invalid": "Verwenden Sie einen Hex-Code: # und sechs Ziffern oder Buchstaben a–f.",
+        "preview": "Vorschau",
+        "on": { "light": "Helles Design", "dark": "Dunkles Design" },
+        "sampleButton": "Schaltfläche",
+        "sampleLink": "Ein Link",
+        "adjusted": "Wo nötig, passen wir den Farbton leicht an, damit Text darauf gut lesbar bleibt.",
+        "save": "Farbe speichern",
+        "useDefault": "Standardfarbe verwenden",
+        "saved": "Markenfarbe auf {{color}} gesetzt.",
+        "reset": "Zurück zur Standardfarbe."
+      }
+    },
+    "slides": {
+      "title": "Anmeldefolien",
+      "description": "Bis zu {{count}} Bilder mit Bildunterschrift laufen in dieser Reihenfolge neben dem Anmeldeformular.",
+      "add": "Folie hinzufügen",
+      "emptyTitle": "Die eingebauten Folien werden angezeigt",
+      "emptyBody": "Fügen Sie eigene Bilder hinzu; sie ersetzen die eingebauten.",
+      "full": "Sie haben die Höchstzahl an Folien ({{count}}). Entfernen Sie eine, um eine weitere hinzuzufügen.",
+      "hidden": "Ausgeblendet",
+      "moveUp": "{{title}} nach oben verschieben",
+      "moveDown": "{{title}} nach unten verschieben",
+      "edit": "Bearbeiten",
+      "remove": "{{title}} entfernen",
+      "removeTitle": "Diese Folie entfernen?",
+      "removeBody": "{{title}} erscheint nicht mehr auf der Anmeldeseite. Das lässt sich nicht rückgängig machen.",
+      "removeConfirm": "Folie entfernen",
+      "removed": "Folie {{title}} entfernt.",
+      "addTitle": "Folie hinzufügen",
+      "editTitle": "Folie bearbeiten",
+      "dialogDescription": "Die Bildunterschrift liegt über dem unteren Bildrand, halten Sie das Motiv daher in der Mitte.",
+      "image": "Bild",
+      "imageHint": "JPG, PNG oder WebP bis 10 MB. Hoch- oder quadratische Bilder füllen die Spalte am besten.",
+      "imageTooBig": "Bilder dürfen bis zu 10 MB groß sein.",
+      "imageRequired": "Wählen Sie ein Bild.",
+      "titleField": "Bildunterschrift",
+      "titleRequired": "Schreiben Sie eine Bildunterschrift.",
+      "subtitleField": "Zweite Zeile",
+      "subtitleHint": "Optional.",
+      "show": "Auf der Anmeldeseite anzeigen",
+      "showHint": "Eine ausgeblendete Folie behält ihren Platz für später.",
+      "addConfirm": "Folie hinzufügen",
+      "save": "Folie speichern",
+      "added": "Folie hinzugefügt.",
+      "saved": "Folie gespeichert."
+    },
+    "departments": {
+      "title": "Abteilungen",
+      "description": "Gruppieren Sie Ihre Mitarbeitenden in Teams. Eine archivierte Abteilung behält ihre Mitglieder, nimmt aber keine neuen auf.",
+      "newLabel": "Neue Abteilung",
+      "newPlaceholder": "Etwa Design oder Entwicklung",
+      "add": "Hinzufügen",
+      "added": "Abteilung {{name}} hinzugefügt.",
+      "taken": "Es gibt bereits eine Abteilung mit diesem Namen.",
+      "emptyTitle": "Noch keine Abteilungen",
+      "emptyBody": "Fügen Sie die Teams Ihrer Mitarbeitenden hinzu und wählen Sie dann unter Mitarbeitende eines für jede Person.",
+      "people_zero": "Noch niemand",
+      "people_one": "{{count}} Person",
+      "people_other": "{{count}} Personen",
+      "archivedBadge": "Archiviert",
+      "showArchived_one": "{{count}} archivierte Abteilung anzeigen",
+      "showArchived_other": "{{count}} archivierte Abteilungen anzeigen",
+      "rename": "{{name}} umbenennen",
+      "renameTitle": "Abteilung umbenennen",
+      "nameLabel": "Name",
+      "saveName": "Namen speichern",
+      "renamed": "Abteilung in {{name}} umbenannt.",
+      "archive": "Archivieren",
+      "archiveNamed": "{{name}} archivieren",
+      "archived": "{{name}} archiviert.",
+      "restore": "Wiederherstellen",
+      "restoreNamed": "{{name}} wiederherstellen",
+      "restored": "{{name}} wiederhergestellt."
     }
   }
 }

@@ -1,0 +1,117 @@
+{
+  "settings": {
+    "permissions": {
+      "byRole": "Por rol",
+      "byPerson": "Una persona",
+      "rolesTitle": "Permisos por rol",
+      "rolesDescription": "Cada interruptor es lo que puede hacer todo el que tiene ese rol. El Director puede hacerlo todo.",
+      "personTitle": "Permisos de una persona",
+      "personDescription": "Permite o deniega un solo permiso a una persona, diga lo que diga su rol.",
+      "choosePerson": "Elegir una persona",
+      "noPersonTitle": "Elige a alguien para ver sus permisos",
+      "noPersonBody": "Las excepciones definidas aquí solo le afectan a esa persona y prevalecen sobre su rol.",
+      "permission": "Permiso",
+      "showRole": "Rol",
+      "switchLabel": "{{role}}: {{permission}}",
+      "changedFromDefault": "Cambiado respecto al valor predeterminado",
+      "risky": "Acceso más amplio",
+      "allowed": "Permitido",
+      "notAllowed": "No permitido",
+      "choice": {
+        "roleAllows": "Según su rol (permitido)",
+        "roleDenies": "Según su rol (no permitido)",
+        "allow": "Permitir",
+        "deny": "Denegar"
+      },
+      "unsaved_zero": "No hay cambios sin guardar",
+      "unsaved_one": "{{count}} cambio sin guardar",
+      "unsaved_many": "{{count}} cambios sin guardar",
+      "unsaved_other": "{{count}} cambios sin guardar",
+      "discard": "Descartar",
+      "save": "Guardar cambios",
+      "rolesSaved": "Permisos de los roles guardados.",
+      "personSaved": "Permisos de {{name}} guardados.",
+      "riskyTitle": "¿Dar un acceso más amplio?",
+      "riskyBody": "Con estos permisos se pueden ver registros que no son propios, o borrarlos o moverlos:",
+      "riskyConfirm": "Guardar de todos modos",
+      "areas": {
+        "dashboard": "Panel",
+        "forms": "Formularios",
+        "content": "Contenido",
+        "projects": "Proyectos",
+        "inquiries": "Consultas",
+        "clients": "Clientes",
+        "files": "Archivos",
+        "calendar": "Citas",
+        "messages": "Mensajes",
+        "notifications": "Notificaciones",
+        "tracking": "Seguimiento",
+        "reports": "Informes de actividad",
+        "everywhere": "En todo el portal",
+        "director": "Los poderes del Director"
+      },
+      "keys": {
+        "pages": {
+          "dashboard": "Abrir el panel",
+          "forms": "Abrir Formularios",
+          "content": "Abrir Contenido",
+          "projects": "Abrir Proyectos",
+          "files": "Abrir Archivos",
+          "messages": "Abrir Mensajes",
+          "notifications": "Abrir Notificaciones",
+          "daily_reports": "Abrir Informes de actividad"
+        },
+        "team": { "overview": "Ver el resumen del equipo" },
+        "forms": {
+          "review": "Revisar las respuestas de los clientes",
+          "responses": "Ver las respuestas de todos los clientes"
+        },
+        "team_forms": {
+          "send": "Enviar formularios al equipo",
+          "responses": "Ver las respuestas del equipo"
+        },
+        "content": {
+          "view_all": "Ver el contenido de todos los clientes",
+          "create": "Crear contenido",
+          "publish": "Publicar contenido"
+        },
+        "projects": {
+          "view_all": "Ver todos los proyectos",
+          "create": "Crear proyectos",
+          "manage_any": "Gestionar cualquier proyecto",
+          "delete_any": "Eliminar cualquier proyecto",
+          "be_manager": "Ser responsable de proyecto"
+        },
+        "tasks": {
+          "write": "Añadir y editar tareas",
+          "edit_any": "Editar tareas de cualquiera",
+          "see_drafts": "Ver tareas en borrador"
+        },
+        "inquiries": {
+          "read": "Abrir Consultas",
+          "write": "Crear y gestionar formularios de consulta"
+        },
+        "clients": {
+          "details": "Abrir Gestión de clientes",
+          "edit": "Editar datos de clientes",
+          "approve": "Aprobar registros",
+          "delete": "Eliminar clientes",
+          "manage_accounts": "Gestionar cuentas de clientes y sus titulares",
+          "view_all": "Ver todos los clientes, no solo los suyos"
+        },
+        "calendar": { "use": "Usar las citas" },
+        "announcements": { "send": "Enviar anuncios" },
+        "events": { "view": "Abrir Seguimiento" },
+        "reports": {
+          "create": "Solicitar informes de actividad",
+          "self": "Escribir sus propios informes",
+          "review": "Revisar informes",
+          "view_all": "Ver los informes de todos"
+        },
+        "settings": { "manage": "Cambiar los ajustes de la empresa" },
+        "staff": { "manage": "Gestionar el equipo" },
+        "permissions": { "manage": "Cambiar permisos" }
+      }
+    }
+  }
+}

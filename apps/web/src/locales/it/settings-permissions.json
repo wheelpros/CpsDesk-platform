@@ -1,0 +1,117 @@
+{
+  "settings": {
+    "permissions": {
+      "byRole": "Per ruolo",
+      "byPerson": "Una persona",
+      "rolesTitle": "Permessi per ruolo",
+      "rolesDescription": "Ogni interruttore indica cosa può fare chiunque abbia quel ruolo. Il Direttore può fare tutto.",
+      "personTitle": "Permessi di una persona",
+      "personDescription": "Consenti o nega un singolo permesso a una persona, qualunque cosa preveda il suo ruolo.",
+      "choosePerson": "Scegli una persona",
+      "noPersonTitle": "Scegli qualcuno per vederne i permessi",
+      "noPersonBody": "Le eccezioni impostate qui valgono solo per quella persona e prevalgono sul suo ruolo.",
+      "permission": "Permesso",
+      "showRole": "Ruolo",
+      "switchLabel": "{{role}}: {{permission}}",
+      "changedFromDefault": "Diverso dal predefinito",
+      "risky": "Accesso più ampio",
+      "allowed": "Consentito",
+      "notAllowed": "Non consentito",
+      "choice": {
+        "roleAllows": "Come il suo ruolo (consentito)",
+        "roleDenies": "Come il suo ruolo (non consentito)",
+        "allow": "Consenti",
+        "deny": "Nega"
+      },
+      "unsaved_zero": "Nessuna modifica non salvata",
+      "unsaved_one": "{{count}} modifica non salvata",
+      "unsaved_many": "{{count}} modifiche non salvate",
+      "unsaved_other": "{{count}} modifiche non salvate",
+      "discard": "Annulla modifiche",
+      "save": "Salva modifiche",
+      "rolesSaved": "Permessi dei ruoli salvati.",
+      "personSaved": "Permessi di {{name}} salvati.",
+      "riskyTitle": "Concedere un accesso più ampio?",
+      "riskyBody": "Questi permessi consentono di vedere record non propri, o di eliminarli o spostarli:",
+      "riskyConfirm": "Salva comunque",
+      "areas": {
+        "dashboard": "Dashboard",
+        "forms": "Moduli",
+        "content": "Contenuti",
+        "projects": "Progetti",
+        "inquiries": "Richieste",
+        "clients": "Clienti",
+        "files": "File",
+        "calendar": "Appuntamenti",
+        "messages": "Messaggi",
+        "notifications": "Notifiche",
+        "tracking": "Monitoraggio",
+        "reports": "Report attività",
+        "everywhere": "In tutto il portale",
+        "director": "I poteri del Direttore"
+      },
+      "keys": {
+        "pages": {
+          "dashboard": "Aprire la dashboard",
+          "forms": "Aprire Moduli",
+          "content": "Aprire Contenuti",
+          "projects": "Aprire Progetti",
+          "files": "Aprire File",
+          "messages": "Aprire Messaggi",
+          "notifications": "Aprire Notifiche",
+          "daily_reports": "Aprire Report attività"
+        },
+        "team": { "overview": "Vedere la panoramica del team" },
+        "forms": {
+          "review": "Esaminare le risposte dei clienti",
+          "responses": "Vedere le risposte di tutti i clienti"
+        },
+        "team_forms": {
+          "send": "Inviare moduli al team",
+          "responses": "Vedere le risposte del team"
+        },
+        "content": {
+          "view_all": "Vedere i contenuti di tutti i clienti",
+          "create": "Creare contenuti",
+          "publish": "Pubblicare contenuti"
+        },
+        "projects": {
+          "view_all": "Vedere tutti i progetti",
+          "create": "Creare progetti",
+          "manage_any": "Gestire qualsiasi progetto",
+          "delete_any": "Eliminare qualsiasi progetto",
+          "be_manager": "Essere project manager"
+        },
+        "tasks": {
+          "write": "Aggiungere e modificare attività",
+          "edit_any": "Modificare le attività di chiunque",
+          "see_drafts": "Vedere le attività in bozza"
+        },
+        "inquiries": {
+          "read": "Aprire Richieste",
+          "write": "Creare e gestire i moduli di richiesta"
+        },
+        "clients": {
+          "details": "Aprire Gestione clienti",
+          "edit": "Modificare i dati dei clienti",
+          "approve": "Approvare le iscrizioni",
+          "delete": "Eliminare clienti",
+          "manage_accounts": "Gestire gli account dei clienti e i titolari",
+          "view_all": "Vedere tutti i clienti, non solo i propri"
+        },
+        "calendar": { "use": "Usare gli appuntamenti" },
+        "announcements": { "send": "Inviare annunci" },
+        "events": { "view": "Aprire Monitoraggio" },
+        "reports": {
+          "create": "Richiedere report di attività",
+          "self": "Scrivere i propri report",
+          "review": "Esaminare i report",
+          "view_all": "Vedere i report di tutti"
+        },
+        "settings": { "manage": "Cambiare le impostazioni aziendali" },
+        "staff": { "manage": "Gestire lo staff" },
+        "permissions": { "manage": "Cambiare i permessi" }
+      }
+    }
+  }
+}

@@ -83,7 +83,19 @@
       "hostUserId": "Organizzatore",
       "windowFrom": "Da",
       "windowTo": "A",
-      "timeZone": "Fuso orario"
+      "timeZone": "Fuso orario",
+      "nameAr": "Nome nelle pagine in arabo",
+      "legalName": "Ragione sociale",
+      "websiteUrl": "Sito web",
+      "supportEmail": "Email di assistenza",
+      "supportWhatsapp": "WhatsApp di assistenza",
+      "defaultLocale": "Lingua iniziale",
+      "color": "Colore",
+      "subtitle": "Seconda riga",
+      "role": "Ruolo",
+      "department": "Reparto",
+      "reportsTo": "Responsabile",
+      "changes": "Modifiche"
     },
     "status": {
       "project": {
@@ -127,6 +139,12 @@
       "approval": {
         "approved": "Approvato",
         "changes_requested": "Modifiche richieste"
+      },
+      "role": {
+        "director": "Direttore",
+        "super_admin": "Super amministratore",
+        "account_manager": "Account manager",
+        "admin": "Amministratore"
       }
     },
     "filters": {

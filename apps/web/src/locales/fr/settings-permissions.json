@@ -1,0 +1,117 @@
+{
+  "settings": {
+    "permissions": {
+      "byRole": "Par rôle",
+      "byPerson": "Une personne",
+      "rolesTitle": "Autorisations par rôle",
+      "rolesDescription": "Chaque interrupteur indique ce que peut faire chaque personne de ce rôle. Le directeur peut tout faire.",
+      "personTitle": "Autorisations d'une personne",
+      "personDescription": "Autorisez ou refusez une seule autorisation pour une personne, quel que soit son rôle.",
+      "choosePerson": "Choisir une personne",
+      "noPersonTitle": "Choisissez une personne pour voir ses autorisations",
+      "noPersonBody": "Les exceptions définies ici ne concernent qu'elle et priment sur son rôle.",
+      "permission": "Autorisation",
+      "showRole": "Rôle",
+      "switchLabel": "{{role}} : {{permission}}",
+      "changedFromDefault": "Modifié par rapport à la valeur par défaut",
+      "risky": "Accès élargi",
+      "allowed": "Autorisé",
+      "notAllowed": "Non autorisé",
+      "choice": {
+        "roleAllows": "Selon son rôle (autorisé)",
+        "roleDenies": "Selon son rôle (non autorisé)",
+        "allow": "Autoriser",
+        "deny": "Refuser"
+      },
+      "unsaved_zero": "Aucune modification non enregistrée",
+      "unsaved_one": "{{count}} modification non enregistrée",
+      "unsaved_many": "{{count}} modifications non enregistrées",
+      "unsaved_other": "{{count}} modifications non enregistrées",
+      "discard": "Annuler les modifications",
+      "save": "Enregistrer",
+      "rolesSaved": "Autorisations des rôles enregistrées.",
+      "personSaved": "Autorisations de {{name}} enregistrées.",
+      "riskyTitle": "Accorder un accès élargi ?",
+      "riskyBody": "Ces autorisations permettent de voir d'autres dossiers que les siens, ou de les supprimer ou déplacer :",
+      "riskyConfirm": "Enregistrer quand même",
+      "areas": {
+        "dashboard": "Tableau de bord",
+        "forms": "Formulaires",
+        "content": "Contenu",
+        "projects": "Projets",
+        "inquiries": "Demandes",
+        "clients": "Clients",
+        "files": "Fichiers",
+        "calendar": "Rendez-vous",
+        "messages": "Messages",
+        "notifications": "Notifications",
+        "tracking": "Suivi",
+        "reports": "Rapports d'activité",
+        "everywhere": "Dans tout le portail",
+        "director": "Les pouvoirs du directeur"
+      },
+      "keys": {
+        "pages": {
+          "dashboard": "Ouvrir le tableau de bord",
+          "forms": "Ouvrir Formulaires",
+          "content": "Ouvrir Contenu",
+          "projects": "Ouvrir Projets",
+          "files": "Ouvrir Fichiers",
+          "messages": "Ouvrir Messages",
+          "notifications": "Ouvrir Notifications",
+          "daily_reports": "Ouvrir Rapports d'activité"
+        },
+        "team": { "overview": "Voir la vue d'ensemble de l'équipe" },
+        "forms": {
+          "review": "Examiner les réponses des clients",
+          "responses": "Voir les réponses de tous les clients"
+        },
+        "team_forms": {
+          "send": "Envoyer des formulaires à l'équipe",
+          "responses": "Voir les réponses de l'équipe"
+        },
+        "content": {
+          "view_all": "Voir le contenu de tous les clients",
+          "create": "Créer du contenu",
+          "publish": "Publier du contenu"
+        },
+        "projects": {
+          "view_all": "Voir tous les projets",
+          "create": "Créer des projets",
+          "manage_any": "Gérer n'importe quel projet",
+          "delete_any": "Supprimer n'importe quel projet",
+          "be_manager": "Être chef de projet"
+        },
+        "tasks": {
+          "write": "Ajouter et modifier des tâches",
+          "edit_any": "Modifier les tâches de tous",
+          "see_drafts": "Voir les tâches en brouillon"
+        },
+        "inquiries": {
+          "read": "Ouvrir Demandes",
+          "write": "Créer et gérer les formulaires de demande"
+        },
+        "clients": {
+          "details": "Ouvrir la gestion des clients",
+          "edit": "Modifier les informations des clients",
+          "approve": "Approuver les inscriptions",
+          "delete": "Supprimer des clients",
+          "manage_accounts": "Gérer les comptes clients et leurs titulaires",
+          "view_all": "Voir tous les clients, pas seulement les siens"
+        },
+        "calendar": { "use": "Utiliser les rendez-vous" },
+        "announcements": { "send": "Envoyer des annonces" },
+        "events": { "view": "Ouvrir Suivi" },
+        "reports": {
+          "create": "Demander des rapports d'activité",
+          "self": "Rédiger ses propres rapports",
+          "review": "Examiner les rapports",
+          "view_all": "Voir les rapports de tous"
+        },
+        "settings": { "manage": "Modifier les paramètres de l'entreprise" },
+        "staff": { "manage": "Gérer l'équipe" },
+        "permissions": { "manage": "Modifier les autorisations" }
+      }
+    }
+  }
+}

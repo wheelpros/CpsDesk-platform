@@ -138,7 +138,34 @@
       },
       "agency": {
         "time_zone_changed": "<who>{{who}}</who> a changé le fuseau horaire de l’agence",
-        "time_zone_detected": "<who>{{who}}</who> a défini le fuseau horaire de l’agence"
+        "time_zone_detected": "<who>{{who}}</who> a défini le fuseau horaire de l’agence",
+        "details_changed": "<who>{{who}}</who> a modifié les informations de l'entreprise",
+        "logo_changed": "<who>{{who}}</who> a changé le logo",
+        "logo_removed": "<who>{{who}}</who> a retiré un logo",
+        "brand_color_changed": "<who>{{who}}</who> a changé la couleur de marque"
+      },
+      "login_slide": {
+        "added": "<who>{{who}}</who> a ajouté la diapositive de connexion <what>{{what}}</what>",
+        "changed": "<who>{{who}}</who> a modifié la diapositive de connexion <what>{{what}}</what>",
+        "removed": "<who>{{who}}</who> a retiré la diapositive de connexion <what>{{what}}</what>",
+        "reordered": "<who>{{who}}</who> a réordonné les diapositives de connexion"
+      },
+      "staff": {
+        "invited": "<who>{{who}}</who> a invité <what>{{what}}</what> dans l'équipe",
+        "invite_resent": "<who>{{who}}</who> a renvoyé son invitation à <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> a modifié les informations de <what>{{what}}</what>",
+        "deactivated": "<who>{{who}}</who> a désactivé <what>{{what}}</what>",
+        "reactivated": "<who>{{who}}</who> a réactivé <what>{{what}}</what>"
+      },
+      "permissions": {
+        "role_changed": "<who>{{who}}</who> a modifié les autorisations des rôles",
+        "person_changed": "<who>{{who}}</who> a modifié les autorisations de <what>{{what}}</what>"
+      },
+      "department": {
+        "created": "<who>{{who}}</who> a ajouté le service <what>{{what}}</what>",
+        "renamed": "<who>{{who}}</who> a renommé le service <what>{{what}}</what>",
+        "archived": "<who>{{who}}</who> a archivé le service <what>{{what}}</what>",
+        "restored": "<who>{{who}}</who> a restauré le service <what>{{what}}</what>"
       }
     }
   }

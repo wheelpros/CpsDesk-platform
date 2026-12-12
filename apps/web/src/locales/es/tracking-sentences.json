@@ -138,7 +138,34 @@
       },
       "agency": {
         "time_zone_changed": "<who>{{who}}</who> cambió la zona horaria de la agencia",
-        "time_zone_detected": "<who>{{who}}</who> fijó la zona horaria de la agencia"
+        "time_zone_detected": "<who>{{who}}</who> fijó la zona horaria de la agencia",
+        "details_changed": "<who>{{who}}</who> editó los datos de la empresa",
+        "logo_changed": "<who>{{who}}</who> cambió el logotipo",
+        "logo_removed": "<who>{{who}}</who> quitó un logotipo",
+        "brand_color_changed": "<who>{{who}}</who> cambió el color de marca"
+      },
+      "login_slide": {
+        "added": "<who>{{who}}</who> añadió la diapositiva de acceso <what>{{what}}</what>",
+        "changed": "<who>{{who}}</who> editó la diapositiva de acceso <what>{{what}}</what>",
+        "removed": "<who>{{who}}</who> quitó la diapositiva de acceso <what>{{what}}</what>",
+        "reordered": "<who>{{who}}</who> reordenó las diapositivas de acceso"
+      },
+      "staff": {
+        "invited": "<who>{{who}}</who> invitó a <what>{{what}}</what> al equipo",
+        "invite_resent": "<who>{{who}}</who> reenvió la invitación a <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> editó los datos de <what>{{what}}</what>",
+        "deactivated": "<who>{{who}}</who> desactivó a <what>{{what}}</what>",
+        "reactivated": "<who>{{who}}</who> reactivó a <what>{{what}}</what>"
+      },
+      "permissions": {
+        "role_changed": "<who>{{who}}</who> cambió los permisos de los roles",
+        "person_changed": "<who>{{who}}</who> cambió los permisos de <what>{{what}}</what>"
+      },
+      "department": {
+        "created": "<who>{{who}}</who> añadió el departamento <what>{{what}}</what>",
+        "renamed": "<who>{{who}}</who> cambió el nombre del departamento <what>{{what}}</what>",
+        "archived": "<who>{{who}}</who> archivó el departamento <what>{{what}}</what>",
+        "restored": "<who>{{who}}</who> restauró el departamento <what>{{what}}</what>"
       }
     }
   }

@@ -138,7 +138,34 @@
       },
       "agency": {
         "time_zone_changed": "<who>{{who}}</who> changed the agency's time zone",
-        "time_zone_detected": "<who>{{who}}</who> set the agency's time zone"
+        "time_zone_detected": "<who>{{who}}</who> set the agency's time zone",
+        "details_changed": "<who>{{who}}</who> edited the company details",
+        "logo_changed": "<who>{{who}}</who> changed the logo",
+        "logo_removed": "<who>{{who}}</who> removed a logo",
+        "brand_color_changed": "<who>{{who}}</who> changed the brand colour"
+      },
+      "login_slide": {
+        "added": "<who>{{who}}</who> added the sign-in slide <what>{{what}}</what>",
+        "changed": "<who>{{who}}</who> edited the sign-in slide <what>{{what}}</what>",
+        "removed": "<who>{{who}}</who> removed the sign-in slide <what>{{what}}</what>",
+        "reordered": "<who>{{who}}</who> reordered the sign-in slides"
+      },
+      "staff": {
+        "invited": "<who>{{who}}</who> invited <what>{{what}}</what> to the staff",
+        "invite_resent": "<who>{{who}}</who> sent <what>{{what}}</what> their invitation again",
+        "updated": "<who>{{who}}</who> edited the staff details of <what>{{what}}</what>",
+        "deactivated": "<who>{{who}}</who> deactivated <what>{{what}}</what>",
+        "reactivated": "<who>{{who}}</who> reactivated <what>{{what}}</what>"
+      },
+      "permissions": {
+        "role_changed": "<who>{{who}}</who> changed role permissions",
+        "person_changed": "<who>{{who}}</who> changed the permissions of <what>{{what}}</what>"
+      },
+      "department": {
+        "created": "<who>{{who}}</who> added the department <what>{{what}}</what>",
+        "renamed": "<who>{{who}}</who> renamed the department <what>{{what}}</what>",
+        "archived": "<who>{{who}}</who> archived the department <what>{{what}}</what>",
+        "restored": "<who>{{who}}</who> restored the department <what>{{what}}</what>"
       }
     }
   }

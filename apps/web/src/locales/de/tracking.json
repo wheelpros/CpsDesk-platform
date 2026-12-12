@@ -82,7 +82,19 @@
       "hostUserId": "Gastgeber",
       "windowFrom": "Von",
       "windowTo": "Bis",
-      "timeZone": "Zeitzone"
+      "timeZone": "Zeitzone",
+      "nameAr": "Name auf arabischen Seiten",
+      "legalName": "Firmierung",
+      "websiteUrl": "Website",
+      "supportEmail": "Support-E-Mail",
+      "supportWhatsapp": "Support-WhatsApp",
+      "defaultLocale": "Startsprache",
+      "color": "Farbe",
+      "subtitle": "Zweite Zeile",
+      "role": "Rolle",
+      "department": "Abteilung",
+      "reportsTo": "Vorgesetzt",
+      "changes": "Änderungen"
     },
     "status": {
       "project": {
@@ -126,6 +138,12 @@
       "approval": {
         "approved": "Freigegeben",
         "changes_requested": "Änderungen erbeten"
+      },
+      "role": {
+        "director": "Geschäftsführung",
+        "super_admin": "Super-Admin",
+        "account_manager": "Kundenbetreuung",
+        "admin": "Admin"
       }
     },
     "filters": {

@@ -1,19 +1,172 @@
 {
   "settings": {
-    "subtitle": "Come lavora la tua agenzia.",
+    "subtitle": "Come lavora la tua azienda, il suo aspetto e chi fa cosa.",
+    "backToSettings": "Torna alle impostazioni",
+    "tooLong": "Questo testo è troppo lungo.",
+    "sections": {
+      "general": {
+        "title": "Generale",
+        "description": "Nome dell'azienda, contatti, lingua iniziale e fuso orario."
+      },
+      "branding": {
+        "title": "Brand",
+        "description": "I tuoi loghi e il colore del brand, nel portale e nelle sue email."
+      },
+      "signIn": {
+        "title": "Pagina di accesso",
+        "description": "Le slide accanto al modulo di accesso."
+      },
+      "staff": {
+        "title": "Staff",
+        "description": "Invita persone, imposta ruoli, reparti e responsabili."
+      },
+      "permissions": {
+        "title": "Ruoli e permessi",
+        "description": "Cosa può fare ogni ruolo, ed eccezioni per una singola persona."
+      },
+      "departments": { "title": "Reparti", "description": "I team a cui appartiene il tuo staff." }
+    },
+    "company": {
+      "title": "Dati aziendali",
+      "description": "Mostrati ai clienti nel portale, nella pagina di accesso e nelle email.",
+      "fields": {
+        "name": "Nome del portale",
+        "nameAr": "Nome nelle pagine in arabo",
+        "legalName": "Ragione sociale",
+        "websiteUrl": "Sito web",
+        "supportEmail": "Email di assistenza",
+        "supportWhatsapp": "WhatsApp di assistenza",
+        "defaultLocale": "Lingua iniziale"
+      },
+      "hints": {
+        "nameAr": "Lascia vuoto per usare il nome del portale.",
+        "legalName": "Per la riga del copyright, se diversa dal nome del portale.",
+        "supportEmail": "Dove i clienti possono scrivere per chiedere aiuto.",
+        "supportWhatsapp": "Inizia con il prefisso internazionale, come +39.",
+        "defaultLocale": "Le nuove persone partono in questa lingua finché non scelgono la propria."
+      },
+      "nameRequired": "Dai un nome al portale.",
+      "emailInvalid": "Inserisci un indirizzo email, come help@example.com.",
+      "websiteInvalid": "Inserisci un indirizzo web, come example.com.",
+      "whatsappInvalid": "Inizia con il prefisso internazionale, come +39.",
+      "save": "Salva i dati",
+      "saved": "Dati aziendali salvati."
+    },
     "timeZone": {
       "title": "Fuso orario",
-      "description": "Decide quando le fasi programmate vengono pubblicate e quando il lavoro è in ritardo. Le riunioni sono sempre mostrate nell'ora locale di ciascuno.",
-      "current": "L'ora attuale della tua agenzia",
+      "description": "Decide quando le fasi programmate vengono pubblicate e quando il lavoro è in ritardo. Le riunioni appaiono sempre nell'ora di ciascuno.",
+      "current": "L'ora attuale della tua azienda",
       "change": "Cambia fuso orario",
       "search": "Cerca fusi orari",
       "none": "Nessun fuso orario trovato.",
       "useHere": "Usa {{zone}}",
       "save": "Salva fuso orario",
-      "confirmTitle": "Usare {{zone}} per la tua agenzia?",
-      "confirmBody": "Le fasi con date vicine a oggi possono comparire o sparire per i clienti, e alcuni lavori possono andare in ritardo o smettere di esserlo. Le riunioni prenotate non si spostano.",
-      "saved": "La tua agenzia ora segue {{zone}}.",
+      "confirmTitle": "Usare {{zone}} per la tua azienda?",
+      "confirmBody": "Le fasi con date vicine a oggi possono apparire o sparire per i clienti, e alcuni lavori possono finire in ritardo o non esserlo più. Le riunioni prenotate non si spostano.",
+      "saved": "La tua azienda ora segue {{zone}}.",
       "unknown": "Scegli un fuso orario dall'elenco."
+    },
+    "branding": {
+      "logos": {
+        "title": "Loghi",
+        "description": "Uno per gli sfondi chiari e, se serve, una versione per quelli scuri.",
+        "light": "Su sfondi chiari",
+        "dark": "Su sfondi scuri",
+        "empty": {
+          "light": "Nessun logo ancora: al suo posto appare il nome dell'azienda.",
+          "dark": "Nessuno: anche qui si usa il logo chiaro."
+        },
+        "alt": "Logo di {{name}}",
+        "upload": "Carica logo",
+        "replace": "Sostituisci",
+        "remove": "Rimuovi",
+        "hint": "PNG, JPG o WebP fino a 5 MB. Rende meglio un logo largo su sfondo trasparente.",
+        "saved": "Logo aggiornato.",
+        "removed": "Logo rimosso.",
+        "tooBig": "I loghi possono pesare fino a 5 MB.",
+        "wrongType": "Usa un'immagine PNG, JPG o WebP."
+      },
+      "color": {
+        "title": "Colore del brand",
+        "description": "Pulsanti, link ed evidenziazioni usano questo colore per tutti.",
+        "label": "Colore",
+        "picker": "Scegli un colore",
+        "hint": "Un codice esadecimale, come #1b1e3a.",
+        "invalid": "Usa un codice esadecimale: # e sei cifre o lettere da a a f.",
+        "preview": "Anteprima",
+        "on": { "light": "Tema chiaro", "dark": "Tema scuro" },
+        "sampleButton": "Pulsante",
+        "sampleLink": "Un link",
+        "adjusted": "Dove serve, regoliamo leggermente la tonalità perché il testo resti facile da leggere.",
+        "save": "Salva colore",
+        "useDefault": "Usa il colore predefinito",
+        "saved": "Colore del brand impostato su {{color}}.",
+        "reset": "Tornati al colore predefinito."
+      }
+    },
+    "slides": {
+      "title": "Slide di accesso",
+      "description": "Fino a {{count}} immagini con didascalia scorrono accanto al modulo di accesso, in quest'ordine.",
+      "add": "Aggiungi slide",
+      "emptyTitle": "Sono visibili le slide incluse",
+      "emptyBody": "Aggiungi le tue immagini: sostituiranno quelle incluse.",
+      "full": "Hai il numero massimo di slide ({{count}}). Rimuovine una per aggiungerne un'altra.",
+      "hidden": "Nascosta",
+      "moveUp": "Sposta {{title}} su",
+      "moveDown": "Sposta {{title}} giù",
+      "edit": "Modifica",
+      "remove": "Rimuovi {{title}}",
+      "removeTitle": "Rimuovere questa slide?",
+      "removeBody": "{{title}} non apparirà più nella pagina di accesso. L'operazione non si può annullare.",
+      "removeConfirm": "Rimuovi slide",
+      "removed": "Slide {{title}} rimossa.",
+      "addTitle": "Aggiungi una slide",
+      "editTitle": "Modifica slide",
+      "dialogDescription": "La didascalia appare sulla parte bassa dell'immagine, quindi tieni il soggetto verso il centro.",
+      "image": "Immagine",
+      "imageHint": "JPG, PNG o WebP fino a 10 MB. Le immagini verticali o quadrate riempiono meglio la colonna.",
+      "imageTooBig": "Le immagini possono pesare fino a 10 MB.",
+      "imageRequired": "Scegli un'immagine.",
+      "titleField": "Didascalia",
+      "titleRequired": "Scrivi una didascalia.",
+      "subtitleField": "Seconda riga",
+      "subtitleHint": "Facoltativa.",
+      "show": "Mostra nella pagina di accesso",
+      "showHint": "Una slide nascosta mantiene il suo posto per dopo.",
+      "addConfirm": "Aggiungi slide",
+      "save": "Salva slide",
+      "added": "Slide aggiunta.",
+      "saved": "Slide salvata."
+    },
+    "departments": {
+      "title": "Reparti",
+      "description": "Raggruppa lo staff in team. Un reparto archiviato mantiene i suoi membri ma non ne accoglie di nuovi.",
+      "newLabel": "Nuovo reparto",
+      "newPlaceholder": "Come Design o Sviluppo",
+      "add": "Aggiungi",
+      "added": "Reparto {{name}} aggiunto.",
+      "taken": "Esiste già un reparto con questo nome.",
+      "emptyTitle": "Ancora nessun reparto",
+      "emptyBody": "Aggiungi i team in cui lavora il tuo staff, poi scegline uno per ogni persona in Staff.",
+      "people_zero": "Ancora nessuno",
+      "people_one": "{{count}} persona",
+      "people_many": "{{count}} persone",
+      "people_other": "{{count}} persone",
+      "archivedBadge": "Archiviato",
+      "showArchived_one": "Mostra {{count}} reparto archiviato",
+      "showArchived_many": "Mostra {{count}} reparti archiviati",
+      "showArchived_other": "Mostra {{count}} reparti archiviati",
+      "rename": "Rinomina {{name}}",
+      "renameTitle": "Rinomina reparto",
+      "nameLabel": "Nome",
+      "saveName": "Salva nome",
+      "renamed": "Reparto rinominato in {{name}}.",
+      "archive": "Archivia",
+      "archiveNamed": "Archivia {{name}}",
+      "archived": "{{name}} archiviato.",
+      "restore": "Ripristina",
+      "restoreNamed": "Ripristina {{name}}",
+      "restored": "{{name}} ripristinato."
     }
   }
 }

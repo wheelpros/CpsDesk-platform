@@ -1,6 +1,5 @@
 import { createRouter } from "@tanstack/react-router";
 import { ClientsPage } from "@/features/clients/list/clients-page";
-import { SettingsRoute } from "./routes/settings-route";
 import { DashboardPage } from "@/features/dashboard/dashboard-page";
 import { FilesPage } from "@/features/files/files-page";
 import { AppointmentsPage } from "@/features/meetings/staff/appointments-page";
@@ -47,6 +46,7 @@ import {
   newTemplateRoute,
   editTemplateRoute,
 } from "./routes/report-routes";
+import { settingsRoute, settingsSectionRoute } from "./routes/settings-routes";
 import { trackingRoute } from "./routes/tracking-route";
 
 const routeTree = rootRoute.addChildren([
@@ -66,7 +66,8 @@ const routeTree = rootRoute.addChildren([
     page("/projects", ProjectsPage),
     page("/appointments", AppointmentsPage),
     page("/files", FilesPage),
-    page("/settings", SettingsRoute),
+    settingsRoute,
+    settingsSectionRoute,
     formsRoute,
     messagesRoute,
     notificationsRoute,

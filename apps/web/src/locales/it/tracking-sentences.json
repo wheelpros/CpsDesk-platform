@@ -138,7 +138,34 @@
       },
       "agency": {
         "time_zone_changed": "<who>{{who}}</who> ha cambiato il fuso orario dell’agenzia",
-        "time_zone_detected": "<who>{{who}}</who> ha impostato il fuso orario dell’agenzia"
+        "time_zone_detected": "<who>{{who}}</who> ha impostato il fuso orario dell’agenzia",
+        "details_changed": "<who>{{who}}</who> ha modificato i dati aziendali",
+        "logo_changed": "<who>{{who}}</who> ha cambiato il logo",
+        "logo_removed": "<who>{{who}}</who> ha rimosso un logo",
+        "brand_color_changed": "<who>{{who}}</who> ha cambiato il colore del brand"
+      },
+      "login_slide": {
+        "added": "<who>{{who}}</who> ha aggiunto la slide di accesso <what>{{what}}</what>",
+        "changed": "<who>{{who}}</who> ha modificato la slide di accesso <what>{{what}}</what>",
+        "removed": "<who>{{who}}</who> ha rimosso la slide di accesso <what>{{what}}</what>",
+        "reordered": "<who>{{who}}</who> ha riordinato le slide di accesso"
+      },
+      "staff": {
+        "invited": "<who>{{who}}</who> ha invitato <what>{{what}}</what> nello staff",
+        "invite_resent": "<who>{{who}}</who> ha inviato di nuovo l'invito a <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> ha modificato i dati di <what>{{what}}</what>",
+        "deactivated": "<who>{{who}}</who> ha disattivato <what>{{what}}</what>",
+        "reactivated": "<who>{{who}}</who> ha riattivato <what>{{what}}</what>"
+      },
+      "permissions": {
+        "role_changed": "<who>{{who}}</who> ha cambiato i permessi dei ruoli",
+        "person_changed": "<who>{{who}}</who> ha cambiato i permessi di <what>{{what}}</what>"
+      },
+      "department": {
+        "created": "<who>{{who}}</who> ha aggiunto il reparto <what>{{what}}</what>",
+        "renamed": "<who>{{who}}</who> ha rinominato il reparto <what>{{what}}</what>",
+        "archived": "<who>{{who}}</who> ha archiviato il reparto <what>{{what}}</what>",
+        "restored": "<who>{{who}}</who> ha ripristinato il reparto <what>{{what}}</what>"
       }
     }
   }
