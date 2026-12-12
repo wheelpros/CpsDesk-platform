@@ -1,38 +1,16 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { CompanyDetails, Locale } from "@cpsdesk/contracts";
-import { Controller, useForm, type UseFormReturn } from "react-hook-form";
+import type { CompanyDetails } from "@cpsdesk/contracts";
+import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AGENCY_KEY } from "@/shared/agency/agency-context";
 import { errorMessage } from "@/shared/lib/error-message";
-import { LANGUAGE_OPTIONS } from "@/shared/preferences/language-options";
 import { Button } from "@/shared/ui/button";
-import { FormField } from "@/shared/ui/form-field";
-import { Input } from "@/shared/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { toast } from "@/shared/ui/sonner";
 import { companyApi, companyQuery } from "./company-api";
 import { companyForm, companyFormValues, type CompanyForm } from "./company-form-schema";
-
-type TextField = Exclude<keyof CompanyForm, "defaultLocale">;
-
-interface TextFieldSpec {
-  name: TextField;
-  /** Latin-only values type left to right; names follow what is typed. */
-  dir: "auto" | "ltr";
-  type?: "email" | "tel";
-  inputMode?: "url";
-  hint?: boolean;
-}
-
-const TEXT_FIELDS: readonly TextFieldSpec[] = [
-  { name: "name", dir: "auto" },
-  { name: "nameAr", dir: "auto", hint: true },
-  { name: "legalName", dir: "auto", hint: true },
-  { name: "websiteUrl", dir: "ltr", inputMode: "url" },
-  { name: "supportEmail", dir: "ltr", type: "email", hint: true },
-  { name: "supportWhatsapp", dir: "ltr", type: "tel", hint: true },
-];
+import { CompanyTextField, TEXT_FIELDS } from "./company-text-field";
+import { LanguageField } from "./language-field";
 
 export function CompanyForm({ saved }: { saved: CompanyDetails }) {
   const { t } = useTranslation();
@@ -78,64 +56,5 @@ export function CompanyForm({ saved }: { saved: CompanyDetails }) {
         )}
       </div>
     </form>
-  );
-}
-
-interface FieldProps {
-  form: UseFormReturn<CompanyForm>;
-}
-
-function CompanyTextField({ form, spec }: FieldProps & { spec: TextFieldSpec }) {
-  const { t } = useTranslation();
-  const error = form.formState.errors[spec.name];
-  return (
-    <FormField
-      label={t(`settings.company.fields.${spec.name}`)}
-      error={error && t(error.message!)}
-      hint={spec.hint ? t(`settings.company.hints.${spec.name}`) : undefined}
-    >
-      {({ id, describedBy, isInvalid }) => (
-        <Input
-          id={id}
-          dir={spec.dir}
-          type={spec.type}
-          inputMode={spec.inputMode}
-          aria-describedby={describedBy}
-          aria-invalid={isInvalid || undefined}
-          {...form.register(spec.name, { onChange: () => form.clearErrors(spec.name) })}
-        />
-      )}
-    </FormField>
-  );
-}
-
-function LanguageField({ form }: FieldProps) {
-  const { t } = useTranslation();
-  return (
-    <FormField
-      label={t("settings.company.fields.defaultLocale")}
-      hint={t("settings.company.hints.defaultLocale")}
-    >
-      {({ id, describedBy }) => (
-        <Controller
-          control={form.control}
-          name="defaultLocale"
-          render={({ field }) => (
-            <Select value={field.value} onValueChange={(value) => field.onChange(value as Locale)}>
-              <SelectTrigger id={id} aria-describedby={describedBy}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {LANGUAGE_OPTIONS.map((option) => (
-                  <SelectItem key={option.value} value={option.value} lang={option.value}>
-                    {option.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          )}
-        />
-      )}
-    </FormField>
   );
 }

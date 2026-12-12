@@ -1,14 +1,11 @@
-import { LOGO_MAX_UPLOAD_BYTES, type LogoVariant } from "@cpsdesk/contracts";
+import type { LogoVariant } from "@cpsdesk/contracts";
 import { ImageUp, Trash2 } from "lucide-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useAgencyName } from "@/shared/agency/agency-context";
 import { cn } from "@/shared/lib/cn";
-import { errorMessage } from "@/shared/lib/error-message";
 import { Button } from "@/shared/ui/button";
-import { toast } from "@/shared/ui/sonner";
-import { brandingApi } from "./branding-api";
-import { useBrandingChange } from "./use-branding-change";
+import { useLogoActions } from "./use-logo-actions";
 
 const ACCEPT = "image/png,image/jpeg,image/webp";
 
@@ -27,24 +24,7 @@ export function LogoSlot({ variant, url }: LogoSlotProps) {
   const { t } = useTranslation();
   const name = useAgencyName();
   const input = useRef<HTMLInputElement>(null);
-  const upload = useBrandingChange(
-    (file: File) => brandingApi.uploadLogo(variant, file),
-    () => toast.success(t("settings.branding.logos.saved")),
-  );
-  const remove = useBrandingChange(
-    () => brandingApi.removeLogo(variant),
-    () => toast.warning(t("settings.branding.logos.removed")),
-  );
-  const failure = upload.error ?? remove.error;
-
-  const pick = (file: File | undefined) => {
-    if (!file) return;
-    if (file.size > LOGO_MAX_UPLOAD_BYTES) {
-      toast.error(t("settings.branding.logos.tooBig"));
-      return;
-    }
-    upload.mutate(file);
-  };
+  const logo = useLogoActions(variant);
 
   return (
     <div className="grid gap-3">
@@ -73,7 +53,7 @@ export function LogoSlot({ variant, url }: LogoSlotProps) {
         tabIndex={-1}
         aria-hidden
         onChange={(event) => {
-          pick(event.target.files?.[0]);
+          logo.pick(event.target.files?.[0]);
           event.target.value = "";
         }}
       />
@@ -81,32 +61,23 @@ export function LogoSlot({ variant, url }: LogoSlotProps) {
         <Button
           variant="secondary"
           size="sm"
-          disabled={upload.isPending}
-          aria-busy={upload.isPending}
+          disabled={logo.isUploading}
+          aria-busy={logo.isUploading}
           onClick={() => input.current?.click()}
         >
           <ImageUp aria-hidden />
           {t(url ? "settings.branding.logos.replace" : "settings.branding.logos.upload")}
         </Button>
         {url && (
-          <Button
-            variant="soft"
-            size="sm"
-            disabled={remove.isPending}
-            onClick={() => remove.mutate(undefined)}
-          >
+          <Button variant="soft" size="sm" disabled={logo.isRemoving} onClick={logo.remove}>
             <Trash2 aria-hidden />
             {t("settings.branding.logos.remove")}
           </Button>
         )}
       </div>
-      {failure && (
+      {logo.failure && (
         <p role="alert" className="text-[13px] text-danger">
-          {errorMessage(failure, t, {
-            413: "settings.branding.logos.tooBig",
-            415: "settings.branding.logos.wrongType",
-            400: "settings.branding.logos.wrongType",
-          })}
+          {logo.failure}
         </p>
       )}
       <p className="text-xs text-ink-muted">{t("settings.branding.logos.hint")}</p>
