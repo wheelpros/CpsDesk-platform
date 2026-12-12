@@ -3,7 +3,7 @@ import { useSignedInUser } from "@/features/auth/use-session";
 import { DemoSwitcher } from "@/features/demo/demo-switcher";
 import { useMessagesStream } from "@/features/messages/live/use-messages-stream";
 import { useNotificationsStream } from "@/features/notifications/live/use-notifications-stream";
-import { useDetectTimeZone } from "@/features/settings/use-detect-time-zone";
+import { useDetectTimeZone } from "@/features/settings/general/use-detect-time-zone";
 import { useAgency } from "@/shared/agency/agency-context";
 import { SidebarProvider } from "@/shared/ui/sidebar";
 import { TooltipProvider } from "@/shared/ui/tooltip";

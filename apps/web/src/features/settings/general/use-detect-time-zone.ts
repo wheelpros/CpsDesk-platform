@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { useCan } from "@/features/auth/use-session";
 import { browserZone } from "@/shared/lib/time/time-zones";
-import { settingsApi, timeZoneQuery } from "./settings-api";
+import { timeZoneApi, timeZoneQuery } from "./time-zone-api";
 
 /**
  * Settles the agency's zone from the Director's browser the first time they
@@ -12,7 +12,7 @@ export function useDetectTimeZone() {
   const queryClient = useQueryClient();
   const zone = useQuery({ ...timeZoneQuery, enabled: useCan()("settings.manage") });
   const { mutate } = useMutation({
-    mutationFn: () => settingsApi.detectTimeZone(browserZone()),
+    mutationFn: () => timeZoneApi.detectTimeZone(browserZone()),
     onSuccess: (next) => {
       queryClient.setQueryData(timeZoneQuery.queryKey, next);
       void queryClient.invalidateQueries();

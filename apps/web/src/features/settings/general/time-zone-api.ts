@@ -4,8 +4,8 @@ import { request, send } from "@/shared/lib/api";
 
 const TIME_ZONE = "/settings/time-zone";
 
-/** The Director's settings for the agency. */
-export const settingsApi = {
+/** The zone the agency's day follows. */
+export const timeZoneApi = {
   timeZone: (): Promise<AgencyTimeZone> => request(agencyTimeZoneSchema, TIME_ZONE),
   chooseTimeZone: (timeZone: string): Promise<AgencyTimeZone> =>
     request(agencyTimeZoneSchema, TIME_ZONE, send("PUT", { timeZone })),
@@ -15,6 +15,6 @@ export const settingsApi = {
 
 export const timeZoneQuery = queryOptions({
   queryKey: ["settings", "time-zone"],
-  queryFn: settingsApi.timeZone,
+  queryFn: timeZoneApi.timeZone,
   staleTime: Infinity,
 });

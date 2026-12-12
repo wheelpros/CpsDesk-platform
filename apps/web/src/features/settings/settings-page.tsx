@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/shared/ui/page-header";
-import { TimeZoneCard } from "./time-zone-card";
+import { TimeZoneCard } from "./general/time-zone-card";
 
 /** The Director's settings. */
 export function SettingsPage() {

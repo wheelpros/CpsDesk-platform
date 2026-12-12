@@ -9,7 +9,7 @@ import { Combobox } from "@/shared/ui/combobox";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { FormField } from "@/shared/ui/form-field";
 import { toast } from "@/shared/ui/sonner";
-import { settingsApi, timeZoneQuery } from "./settings-api";
+import { timeZoneApi, timeZoneQuery } from "./time-zone-api";
 
 /** Picks another zone, says what moves with it, then saves. */
 export function TimeZoneForm({ saved }: { saved: string }) {
@@ -20,7 +20,7 @@ export function TimeZoneForm({ saved }: { saved: string }) {
   const options = useMemo(() => allZones().map((zone) => ({ value: zone, label: zone })), []);
   const here = browserZone();
   const save = useMutation({
-    mutationFn: settingsApi.chooseTimeZone,
+    mutationFn: timeZoneApi.chooseTimeZone,
     onSuccess: (next) => {
       toast.success(t("settings.timeZone.saved", { zone: isolate(next.timeZone) }));
       setConfirming(false);

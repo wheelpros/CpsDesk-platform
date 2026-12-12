@@ -6,7 +6,7 @@ import { momentIn } from "@/shared/lib/time/time-zones";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { Skeleton } from "@/shared/ui/skeleton";
-import { timeZoneQuery } from "./settings-api";
+import { timeZoneQuery } from "./time-zone-api";
 import { TimeZoneForm } from "./time-zone-form";
 
 /** Which zone the agency's day follows, and the time there now. */
