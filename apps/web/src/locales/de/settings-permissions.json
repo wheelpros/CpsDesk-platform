@@ -60,7 +60,9 @@
           "notifications": "Benachrichtigungen öffnen",
           "daily_reports": "Aktivitätsberichte öffnen"
         },
-        "team": { "overview": "Teamübersicht sehen" },
+        "team": {
+          "overview": "Teamübersicht sehen"
+        },
         "forms": {
           "review": "Kundenantworten prüfen",
           "responses": "Antworten aller Kunden sehen"
@@ -98,19 +100,38 @@
           "manage_accounts": "Kundenkonten und Inhaber verwalten",
           "view_all": "Alle Kunden sehen, nicht nur die eigenen"
         },
-        "calendar": { "use": "Termine nutzen" },
-        "announcements": { "send": "Mitteilungen senden" },
-        "events": { "view": "Tracking öffnen" },
+        "calendar": {
+          "use": "Termine nutzen"
+        },
+        "announcements": {
+          "send": "Mitteilungen senden"
+        },
+        "events": {
+          "view": "Tracking öffnen"
+        },
         "reports": {
           "create": "Aktivitätsberichte anfordern",
           "self": "Eigene Berichte schreiben",
           "review": "Berichte prüfen",
           "view_all": "Berichte aller sehen"
         },
-        "settings": { "manage": "Firmeneinstellungen ändern" },
-        "staff": { "manage": "Mitarbeitende verwalten" },
-        "permissions": { "manage": "Berechtigungen ändern" }
-      }
+        "settings": {
+          "manage": "Firmeneinstellungen ändern"
+        },
+        "staff": {
+          "manage": "Mitarbeitende verwalten"
+        },
+        "permissions": {
+          "manage": "Berechtigungen ändern"
+        }
+      },
+      "search": "Berechtigungen suchen",
+      "openAll": "Alle öffnen",
+      "closeAll": "Alle schließen",
+      "noMatch": "Keine Berechtigung passt zu {{query}}.",
+      "noMatchBody": "Versuchen Sie ein anderes Wort oder leeren Sie die Suche.",
+      "held": "{{role}}: {{held}} von {{total}} erlaubt",
+      "areaUnsaved": "Ungespeicherte Änderungen"
     }
   }
 }

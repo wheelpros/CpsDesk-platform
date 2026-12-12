@@ -60,7 +60,9 @@
           "notifications": "Open Notifications",
           "daily_reports": "Open Activity reports"
         },
-        "team": { "overview": "See the team overview" },
+        "team": {
+          "overview": "See the team overview"
+        },
         "forms": {
           "review": "Review client answers",
           "responses": "See every client's answers"
@@ -98,19 +100,38 @@
           "manage_accounts": "Manage client accounts and owners",
           "view_all": "See every client, not only their own"
         },
-        "calendar": { "use": "Use appointments" },
-        "announcements": { "send": "Send announcements" },
-        "events": { "view": "Open Tracking" },
+        "calendar": {
+          "use": "Use appointments"
+        },
+        "announcements": {
+          "send": "Send announcements"
+        },
+        "events": {
+          "view": "Open Tracking"
+        },
         "reports": {
           "create": "Request activity reports",
           "self": "Write their own reports",
           "review": "Review reports",
           "view_all": "See everyone's reports"
         },
-        "settings": { "manage": "Change company settings" },
-        "staff": { "manage": "Manage staff" },
-        "permissions": { "manage": "Change permissions" }
-      }
+        "settings": {
+          "manage": "Change company settings"
+        },
+        "staff": {
+          "manage": "Manage staff"
+        },
+        "permissions": {
+          "manage": "Change permissions"
+        }
+      },
+      "search": "Search permissions",
+      "openAll": "Open all",
+      "closeAll": "Close all",
+      "noMatch": "No permission matches {{query}}.",
+      "noMatchBody": "Try another word, or clear the search.",
+      "held": "{{role}}: {{held}} of {{total}} allowed",
+      "areaUnsaved": "Has unsaved changes"
     }
   }
 }

@@ -61,7 +61,9 @@
           "notifications": "Ouvrir Notifications",
           "daily_reports": "Ouvrir Rapports d'activité"
         },
-        "team": { "overview": "Voir la vue d'ensemble de l'équipe" },
+        "team": {
+          "overview": "Voir la vue d'ensemble de l'équipe"
+        },
         "forms": {
           "review": "Examiner les réponses des clients",
           "responses": "Voir les réponses de tous les clients"
@@ -99,19 +101,38 @@
           "manage_accounts": "Gérer les comptes clients et leurs titulaires",
           "view_all": "Voir tous les clients, pas seulement les siens"
         },
-        "calendar": { "use": "Utiliser les rendez-vous" },
-        "announcements": { "send": "Envoyer des annonces" },
-        "events": { "view": "Ouvrir Suivi" },
+        "calendar": {
+          "use": "Utiliser les rendez-vous"
+        },
+        "announcements": {
+          "send": "Envoyer des annonces"
+        },
+        "events": {
+          "view": "Ouvrir Suivi"
+        },
         "reports": {
           "create": "Demander des rapports d'activité",
           "self": "Rédiger ses propres rapports",
           "review": "Examiner les rapports",
           "view_all": "Voir les rapports de tous"
         },
-        "settings": { "manage": "Modifier les paramètres de l'entreprise" },
-        "staff": { "manage": "Gérer l'équipe" },
-        "permissions": { "manage": "Modifier les autorisations" }
-      }
+        "settings": {
+          "manage": "Modifier les paramètres de l'entreprise"
+        },
+        "staff": {
+          "manage": "Gérer l'équipe"
+        },
+        "permissions": {
+          "manage": "Modifier les autorisations"
+        }
+      },
+      "search": "Rechercher une autorisation",
+      "openAll": "Tout ouvrir",
+      "closeAll": "Tout fermer",
+      "noMatch": "Aucune autorisation ne correspond à {{query}}.",
+      "noMatchBody": "Essayez un autre mot ou effacez la recherche.",
+      "held": "{{role}} : {{held}} sur {{total}} autorisées",
+      "areaUnsaved": "Modifications non enregistrées"
     }
   }
 }

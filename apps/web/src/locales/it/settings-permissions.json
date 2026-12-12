@@ -61,7 +61,9 @@
           "notifications": "Aprire Notifiche",
           "daily_reports": "Aprire Report attività"
         },
-        "team": { "overview": "Vedere la panoramica del team" },
+        "team": {
+          "overview": "Vedere la panoramica del team"
+        },
         "forms": {
           "review": "Esaminare le risposte dei clienti",
           "responses": "Vedere le risposte di tutti i clienti"
@@ -99,19 +101,38 @@
           "manage_accounts": "Gestire gli account dei clienti e i titolari",
           "view_all": "Vedere tutti i clienti, non solo i propri"
         },
-        "calendar": { "use": "Usare gli appuntamenti" },
-        "announcements": { "send": "Inviare annunci" },
-        "events": { "view": "Aprire Monitoraggio" },
+        "calendar": {
+          "use": "Usare gli appuntamenti"
+        },
+        "announcements": {
+          "send": "Inviare annunci"
+        },
+        "events": {
+          "view": "Aprire Monitoraggio"
+        },
         "reports": {
           "create": "Richiedere report di attività",
           "self": "Scrivere i propri report",
           "review": "Esaminare i report",
           "view_all": "Vedere i report di tutti"
         },
-        "settings": { "manage": "Cambiare le impostazioni aziendali" },
-        "staff": { "manage": "Gestire lo staff" },
-        "permissions": { "manage": "Cambiare i permessi" }
-      }
+        "settings": {
+          "manage": "Cambiare le impostazioni aziendali"
+        },
+        "staff": {
+          "manage": "Gestire lo staff"
+        },
+        "permissions": {
+          "manage": "Cambiare i permessi"
+        }
+      },
+      "search": "Cerca permessi",
+      "openAll": "Apri tutto",
+      "closeAll": "Chiudi tutto",
+      "noMatch": "Nessun permesso corrisponde a {{query}}.",
+      "noMatchBody": "Prova un'altra parola o cancella la ricerca.",
+      "held": "{{role}}: {{held}} su {{total}} consentiti",
+      "areaUnsaved": "Modifiche non salvate"
     }
   }
 }

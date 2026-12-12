@@ -9,7 +9,7 @@ import { staffErrorMessage } from "../../staff/staff-errors";
 import { PERMISSIONS_KEY, permissionsApi, rolePermissionsQuery } from "../permissions-api";
 import { RiskyConfirm } from "../risky-confirm";
 import { draftSwitches, riskyGrants, roleChanges, type RoleDraft } from "./role-draft";
-import { RoleMatrix } from "./role-matrix";
+import { RoleMatrix } from "./matrix/role-matrix";
 import { SaveBar } from "../save-bar";
 
 export function RolePermissionsCard() {
