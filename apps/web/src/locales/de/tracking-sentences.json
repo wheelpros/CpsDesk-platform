@@ -120,6 +120,19 @@
         "folder_renamed": "<who>{{who}}</who> hat den Ordner <what>{{what}}</what> umbenannt",
         "folder_deleted": "<who>{{who}}</who> hat den Ordner <what>{{what}}</what> gelöscht"
       },
+      "report": {
+        "requested": "<who>{{who}}</who> hat den Bericht <what>{{what}}</what> angefordert",
+        "plan_changed": "<who>{{who}}</who> hat den Plan des Berichts <what>{{what}}</what> geändert",
+        "withdrawn": "<who>{{who}}</who> hat den Bericht <what>{{what}}</what> zurückgezogen",
+        "sent": "<who>{{who}}</who> hat den Bericht <what>{{what}}</what> gesendet",
+        "returned": "<who>{{who}}</who> hat den Bericht <what>{{what}}</what> zur Überarbeitung zurückgeschickt",
+        "reviewed": "<who>{{who}}</who> hat den Bericht <what>{{what}}</what> geprüft",
+        "reopened": "<who>{{who}}</who> hat den Bericht <what>{{what}}</what> wieder geöffnet",
+        "reviewers_changed": "<who>{{who}}</who> hat die Prüfer des Berichts <what>{{what}}</what> geändert",
+        "template_created": "<who>{{who}}</who> hat die Berichtsvorlage <what>{{what}}</what> erstellt",
+        "template_changed": "<who>{{who}}</who> hat die Berichtsvorlage <what>{{what}}</what> bearbeitet",
+        "template_deleted": "<who>{{who}}</who> hat die Berichtsvorlage <what>{{what}}</what> gelöscht"
+      },
       "announcement": {
         "sent": "<who>{{who}}</who> hat die Mitteilung <what>{{what}}</what> gesendet"
       },

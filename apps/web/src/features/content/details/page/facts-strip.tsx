@@ -1,6 +1,6 @@
 import type { Post } from "@cpsdesk/contracts";
-import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { FactTile } from "@/shared/ui/fact-tile";
 import { useFormatDate } from "@/shared/lib/time/dates";
 import { ApprovalBadge, StageBadge } from "../../content-labels";
 
@@ -10,17 +10,17 @@ export function FactsStrip({ post }: { post: Post }) {
   const formatDate = useFormatDate();
   return (
     <dl className="grid grid-cols-2 gap-3 tablet:grid-cols-4">
-      <Tile label={t("content.details.facts.status")}>
+      <FactTile label={t("content.details.facts.status")}>
         <StageBadge stage={post.stage} />
-      </Tile>
-      <Tile label={t("content.details.facts.approval")}>
+      </FactTile>
+      <FactTile label={t("content.details.facts.approval")}>
         {post.approval ? (
           <ApprovalBadge approval={post.approval} />
         ) : (
           t("content.details.facts.notAsked")
         )}
-      </Tile>
-      <Tile label={t("content.details.facts.publish")}>
+      </FactTile>
+      <FactTile label={t("content.details.facts.publish")}>
         {post.date ? (
           <span className="tabular-nums">
             {formatDate(post.date)}
@@ -34,23 +34,14 @@ export function FactsStrip({ post }: { post: Post }) {
         ) : (
           t("content.card.noDate")
         )}
-      </Tile>
+      </FactTile>
       {post.view === "staff" ? (
-        <Tile label={t("content.form.dueDate")}>
+        <FactTile label={t("content.form.dueDate")}>
           {post.dueDate ? formatDate(post.dueDate) : "—"}
-        </Tile>
+        </FactTile>
       ) : (
-        <Tile label={t("content.form.type")}>{t(`content.type.${post.type}`)}</Tile>
+        <FactTile label={t("content.form.type")}>{t(`content.type.${post.type}`)}</FactTile>
       )}
     </dl>
-  );
-}
-
-function Tile({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="grid content-start gap-1.5 rounded-panel bg-surface px-4 py-3 shadow-card dark:border dark:border-line dark:shadow-none">
-      <dt className="text-xs text-ink-muted">{label}</dt>
-      <dd className="text-[14px] font-bold">{children}</dd>
-    </div>
   );
 }

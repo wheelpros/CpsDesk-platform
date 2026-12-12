@@ -83,6 +83,19 @@
         "no-speech": "Didn't catch anything. Try again a little closer to the mic.",
         "failed": "Voice typing stopped. Try again."
       }
+    },
+    "time": {
+      "label": "Time",
+      "anyTime": "Any time",
+      "from": "From",
+      "to": "To",
+      "clearDate": "Clear date",
+      "ranges": {
+        "today": "Today",
+        "week": "Last 7 days",
+        "month": "Last 30 days",
+        "custom": "Custom dates"
+      }
     }
   },
   "demo": {

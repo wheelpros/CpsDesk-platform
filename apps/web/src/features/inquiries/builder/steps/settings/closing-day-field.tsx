@@ -4,7 +4,7 @@ import { useAgencyToday } from "@/shared/agency/agency-context";
 import { DatePicker } from "@/shared/ui/date-picker";
 import { FormField } from "@/shared/ui/form-field";
 import type { InquiryFormValues } from "../../model/inquiry-form-schema";
-import { useErrorOf } from "../../../common/use-error-of";
+import { useErrorOf } from "@/shared/hooks/use-error-of";
 
 interface ClosingDayFieldProps {
   form: UseFormReturn<InquiryFormValues>;

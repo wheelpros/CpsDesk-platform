@@ -13,6 +13,7 @@ export const NOTIFICATION_TARGETS = [
   "client",
   "sign_up",
   "announcement",
+  "report",
 ] as const;
 export type NotificationTarget = (typeof NOTIFICATION_TARGETS)[number];
 
@@ -83,6 +84,14 @@ export const NOTIFICATION_KINDS = {
   "clients.sign_up_waiting": kind("clients", "sign_up", z.object({ name: text, company: text })),
 
   "announcements.sent": kind("announcements", "announcement", titled),
+
+  "reports.requested": kind("reports", "report", byActor),
+  "reports.plan_changed": kind("reports", "report", byActor),
+  "reports.withdrawn": kind("reports", "report", byActor),
+  "reports.due_today": kind("reports", "report", titled),
+  "reports.sent": kind("reports", "report", byActor),
+  "reports.returned": kind("reports", "report", byActor),
+  "reports.reviewed": kind("reports", "report", byActor),
 } as const;
 
 export type NotificationType = keyof typeof NOTIFICATION_KINDS;

@@ -11,7 +11,8 @@ interface SegmentedOption<T extends string> {
 
 interface SegmentedProps<T extends string> {
   label: string;
-  value: T;
+  /** null while nothing is chosen yet. */
+  value: T | null;
   options: readonly SegmentedOption<T>[];
   onChange: (value: T) => void;
   /** For a row whose meaning is plain from where it sits: the label is for screen readers only. */

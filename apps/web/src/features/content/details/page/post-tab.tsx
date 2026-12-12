@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Card } from "@/shared/ui/card";
 import { FileList } from "@/shared/ui/file-list";
 import { PictureGrid } from "@/shared/ui/lightbox";
-import { DetailFact, DetailPanel } from "./detail-panel";
+import { DetailFact, DetailPanel } from "@/shared/ui/detail-panel";
 
 /** What the client sees of a post, the same for staff and client: pictures and words, then its facts and files. */
 export function PostTab({ post }: { post: Post }) {

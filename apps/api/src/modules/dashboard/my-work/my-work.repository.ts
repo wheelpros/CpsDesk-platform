@@ -14,6 +14,8 @@ import {
 import { DB } from "../../../core/database/database.module";
 import { phaseScope, projectScope } from "../../projects/project-scope";
 import type { StaffViewer } from "../../projects/project-viewer";
+import type { ReportViewer } from "../../reports/access/report-viewer";
+import { myReports, type MyReportRow } from "../reports/my-reports.repository";
 import { assignmentHistory, type AssignmentEventRow } from "../trend/assignment-history.repository";
 import { myNewLeads, myPosts, type MyLeadRow, type MyPostRow } from "./other-tasks";
 
@@ -31,18 +33,22 @@ export interface MyPhaseRow {
 export interface TaskReach {
   content: boolean;
   inquiries: boolean;
+  /** Whoever a report waits for may open it, even with the page switched off. */
+  reportsAs: ReportViewer;
 }
 
 export interface MyTaskRows {
   phases: MyPhaseRow[];
   posts: MyPostRow[];
   leads: MyLeadRow[];
+  reports: MyReportRow[];
   history: AssignmentEventRow[];
 }
 
 /**
  * The phases a person is assigned to, inside the projects and drafts they
- * may see, and the posts and new leads that are theirs where they may open them.
+ * may see, the posts and new leads that are theirs where they may open them,
+ * and the reports that wait for them.
  */
 @Injectable()
 export class MyWorkRepository {
@@ -76,6 +82,7 @@ export class MyWorkRepository {
         phases,
         posts: reach.content ? await myPosts(tx, viewer.id) : [],
         leads: reach.inquiries ? await myNewLeads(tx, viewer.id) : [],
+        reports: await myReports(tx, reach.reportsAs),
         history: await assignmentHistory(tx, visible),
       };
     });

@@ -1,0 +1,128 @@
+{
+  "reports": {
+    "form": {
+      "createSubtitle": "Describe tu trabajo y envíalo a revisión.",
+      "requestSubtitle": "Planifica las actividades. Cada persona rellena su copia.",
+      "editTitle": "Editar informe",
+      "editPlanSubtitle": "Cambia el plan. Se avisará a la persona.",
+      "steps": {
+        "label": "Pasos del informe",
+        "needsFix": "Hay que corregirlo",
+        "details": {
+          "title": "Detalles",
+          "own": "Cómo se llama el informe y quién lo revisa.",
+          "request": "Qué pides, a quién y para cuándo."
+        },
+        "activities": {
+          "title": "Actividades",
+          "own": "En qué has trabajado, cómo va y qué ha resultado.",
+          "request": "Qué hay que hacer. Ellos añaden el estado y el resultado."
+        },
+        "endOfDay": {
+          "title": "Fin del día",
+          "own": "Qué queda, qué sigue y dónde necesitas ayuda."
+        },
+        "preview": {
+          "title": "Vista previa",
+          "request": "Échale un vistazo y envíalo."
+        }
+      },
+      "fixSteps": "Corrige antes estos pasos: {{steps}}.",
+      "back": "Atrás",
+      "next": "Siguiente",
+      "saveDraft": "Guardar borrador",
+      "sendForReview": "Enviar a revisión",
+      "sendRequest": "Enviar petición",
+      "saveChanges": "Guardar cambios",
+      "title": "Título",
+      "titlePlaceholder": "Seguimiento de clientes de la semana",
+      "titleRequired": "Ponle un título al informe.",
+      "optional": "Opcional",
+      "reviewers": "Revisores",
+      "reviewersHint": "Cualquiera de ellos puede terminar la revisión.",
+      "noReviewers": "Aún no has elegido revisor.",
+      "addReviewer": "Añadir un revisor",
+      "reviewersRequired": "Elige al menos un revisor.",
+      "people": "Personas",
+      "addPerson": "Añadir una persona",
+      "everyoneAdded": "Ya están todos",
+      "peopleRequired": "Elige al menos una persona.",
+      "removePerson": "Quitar a {{name}}",
+      "dueDate": "Fecha límite",
+      "dueRequired": "Elige hoy o un día posterior.",
+      "notSet": "Sin definir",
+      "saved": "{{name}} se ha guardado como borrador",
+      "planSaved": "Se ha guardado el plan de {{name}}",
+      "filesFailed": "El informe se ha guardado como borrador, pero estos archivos no se han actualizado: {{names}}",
+      "sendFailed": "El informe se ha guardado como borrador, pero no se ha enviado. Ábrelo e inténtalo de nuevo.",
+      "stale": "Este informe ha cambiado mientras lo editabas. Recárgalo para ver las novedades.",
+      "activityStarted": "Ya se ha empezado a trabajar en una actividad que has cambiado o quitado. Recarga el informe y déjala como estaba.",
+      "leave": {
+        "title": "¿Salir sin guardar?",
+        "body": "Lo que has escrito aún no se ha guardado."
+      },
+      "requested_one": "Petición enviada a {{count}} persona",
+      "requested_other": "Petición enviada a {{count}} personas",
+      "requested_many": "Petición enviada a {{count}} personas",
+      "backToReport": "Volver al informe"
+    },
+    "activity": {
+      "heading": "Actividad {{number}}",
+      "untitled": "Nueva actividad",
+      "missing": "Falta algo aquí.",
+      "title": "Qué hacer",
+      "titleRequired": "Escribe qué hacer o quita esta actividad.",
+      "required": "Añade al menos una actividad.",
+      "details": "Detalles",
+      "status": "Estado",
+      "outcome": "Resultado",
+      "outcomePlaceholder": "Qué ha resultado",
+      "add": "Añadir actividad",
+      "full": "Un informe admite hasta {{max}} actividades.",
+      "moveUp": "Subir la actividad {{number}}",
+      "moveDown": "Bajar la actividad {{number}}",
+      "remove": "Quitar la actividad {{number}}",
+      "removed": "Actividad quitada",
+      "loadTemplate": "Cargar plantilla",
+      "noTemplates": "Aún no hay plantillas",
+      "bringUnfinished": "Traer lo pendiente",
+      "nothingUnfinished": "No queda nada pendiente en tu último informe.",
+      "brought_one": "{{count}} actividad pendiente añadida de tu último informe",
+      "brought_other": "{{count}} actividades pendientes añadidas de tu último informe",
+      "brought_many": "{{count}} actividades pendientes añadidas de tu último informe"
+    },
+    "work": {
+      "todo": "Por hacer",
+      "in_progress": "En curso",
+      "follow_up": "Seguimiento",
+      "done": "Hecho"
+    },
+    "day": {
+      "outstanding": "Trabajo pendiente",
+      "outstandingPlaceholder": "Qué queda y a qué espera",
+      "priorities": "Prioridades de mañana",
+      "prioritiesPlaceholder": "Con qué empiezas mañana",
+      "challenges": "Dificultades o ayuda necesaria",
+      "challengesPlaceholder": "Cualquier problema, retraso o ayuda que necesites",
+      "priority": "Prioridad",
+      "priorityRequired": "Elige lo urgente que es.",
+      "level": {
+        "low": "Baja",
+        "medium": "Media",
+        "high": "Alta"
+      },
+      "files": "Archivos",
+      "addFiles": "Añadir archivos al informe",
+      "filesHint": "Hasta {{max}} archivos de 8 MB cada uno"
+    },
+    "send": {
+      "title": "¿Enviar este informe?",
+      "notDone": "Estas no están hechas. Se enviarán tal como están.",
+      "allDone": "Todas las actividades están hechas.",
+      "action": "Enviar informe",
+      "again": "Enviar de nuevo",
+      "keepWorking": "Seguir trabajando",
+      "done": "Informe enviado. Se ha avisado a tus revisores."
+    }
+  }
+}

@@ -20,4 +20,5 @@ export const meeting = {
   status: status("meeting"),
   hostUserId: person,
 };
+export const report = { title: text, userId: person, dueDate: date };
 export const fileName = { name: text };

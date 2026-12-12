@@ -1,0 +1,29 @@
+import { Check, CircleAlert } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { Button } from "@/shared/ui/button";
+import type { SaveState } from "./use-report-saves";
+
+/** Whether the last changes are saved, with a way to try again when they aren't. */
+export function SaveStatus({ state, onRetry }: { state: SaveState; onRetry: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <span role="status" className="flex items-center gap-1.5 text-[13px] text-ink-muted">
+      {state === "saving" && t("reports.fill.saving")}
+      {state === "saved" && (
+        <>
+          <Check aria-hidden className="size-4 text-success" />
+          {t("reports.fill.saved")}
+        </>
+      )}
+      {state === "failed" && (
+        <>
+          <CircleAlert aria-hidden className="size-4 text-danger" />
+          <span className="text-danger">{t("reports.fill.notSaved")}</span>
+          <Button type="button" variant="ghost" size="sm" onClick={onRetry}>
+            {t("reports.fill.retry")}
+          </Button>
+        </>
+      )}
+    </span>
+  );
+}

@@ -28,4 +28,13 @@ export const it: Sentences = {
   "clients.manager_assigned": (p) => `Ora sei l'account manager di ${iso(p.client)}`,
   "clients.sign_up_waiting": (p) => `${iso(p.name)} di ${iso(p.company)} ha chiesto di unirsi`,
   "announcements.sent": (p) => `Annuncio: ${iso(p.title)}`,
+  "reports.requested": (p) => `${iso(p.actor)} ti ha chiesto un report: ${iso(p.title)}`,
+  "reports.plan_changed": (p) =>
+    `${iso(p.actor)} ha modificato il piano del tuo report ${iso(p.title)}`,
+  "reports.withdrawn": (p) => `${iso(p.actor)} ha ritirato il report ${iso(p.title)}`,
+  "reports.due_today": (p) => `${iso(p.title)} scade oggi e non è ancora stato inviato`,
+  "reports.sent": (p) => `${iso(p.actor)} ti ha inviato ${iso(p.title)} da revisionare`,
+  "reports.returned": (p) =>
+    `${iso(p.actor)} ha rimandato il tuo report ${iso(p.title)} con modifiche`,
+  "reports.reviewed": (p) => `${iso(p.actor)} ha revisionato il tuo report ${iso(p.title)}`,
 };

@@ -10,7 +10,7 @@ import { TeamWorkController } from "./team-work/team-work.controller";
 import { TeamWorkRepository } from "./team-work/team-work.repository";
 import { TeamWorkService } from "./team-work/team-work.service";
 
-/** The dashboard: read-only views over the projects' phases. */
+/** The dashboard: read-only views over phases, posts, leads and reports. */
 @Module({
   controllers: [MyWorkController, TeamWorkController, ClientCalendarController],
   providers: [

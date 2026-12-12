@@ -37,6 +37,7 @@
       "inquiries": "Inquiries",
       "meetings": "Meetings",
       "files": "Files",
+      "reports": "Activity reports",
       "announcements": "Announcements",
       "account": "Sign-in and account",
       "settings": "Settings"
@@ -62,6 +63,7 @@
       "title": "Title",
       "startDate": "Start date",
       "endDate": "Due date",
+      "dueDate": "Due date",
       "status": "Status",
       "progress": "Progress",
       "managerUserId": "Project manager",
@@ -141,17 +143,6 @@
       "noClients": "No client matches",
       "via": "Made through",
       "anyWay": "Any way",
-      "time": "Time",
-      "anyTime": "Any time",
-      "from": "From",
-      "to": "To",
-      "clearDate": "Clear date",
-      "ranges": {
-        "today": "Today",
-        "week": "Last 7 days",
-        "month": "Last 30 days",
-        "custom": "Custom dates"
-      },
       "label": "Filters",
       "labelActive_one": "Filters, {{count}} on",
       "labelActive_other": "Filters, {{count}} on",

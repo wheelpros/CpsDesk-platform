@@ -16,8 +16,7 @@ export function BuilderStepHeading({ step }: { step: StepName }) {
   return (
     <StepHeading
       title={t(`forms.builder.step.${step}`)}
-      audience={AUDIENCE[step]}
-      audienceLabel={t(`forms.builder.steps.${step}.audience`)}
+      audience={{ kind: AUDIENCE[step], label: t(`forms.builder.steps.${step}.audience`) }}
       description={t(`forms.builder.steps.${step}.hint`)}
     />
   );

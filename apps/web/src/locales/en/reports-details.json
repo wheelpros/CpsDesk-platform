@@ -1,0 +1,87 @@
+{
+  "reports": {
+    "details": {
+      "tabs": {
+        "label": "Report",
+        "activities": "Activities",
+        "endOfDay": "End of day",
+        "history": "History"
+      },
+      "facts": {
+        "status": "Status",
+        "due": "Due",
+        "done": "Done",
+        "reviewers": "Reviewers"
+      },
+      "noReviewer": "None chosen",
+      "next": "Next activity",
+      "noActivities": "No activities yet.",
+      "noOutcome": "No outcome written.",
+      "noAnswer": "Nothing written.",
+      "noFiles": "No files.",
+      "filesStay": "Files already sent stay with the report. You can add more.",
+      "fileFailed": "{{name}} couldn't be added. Try again.",
+      "priority": {
+        "low": "Low priority",
+        "medium": "Medium priority",
+        "high": "High priority"
+      }
+    },
+    "fill": {
+      "note": "Nobody reviews it until you send it.",
+      "fixNote": "Only the activities sent back can change.",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "notSaved": "Not saved",
+      "retry": "Try again",
+      "leave": {
+        "title": "Leave without saving?",
+        "body": "Your last change didn't reach the server."
+      },
+      "addOwn": "Add an activity of your own",
+      "addTitle": "Add an activity",
+      "added": "Activity added",
+      "toFix": "To fix",
+      "approved": "Approved",
+      "feedback": "Feedback"
+    },
+    "review": {
+      "verdictFor": "Your review of activity {{number}}",
+      "approve": "Approve",
+      "needsChanges": "Needs changes",
+      "feedback": "What should change?",
+      "feedbackRequired": "Say what should change.",
+      "note": "Note to the author",
+      "allApproved": "All approved unless you ask for changes.",
+      "tally": "{{changes}} to fix, {{approved}} approved",
+      "finish": "Mark as reviewed",
+      "sendBack": "Send back",
+      "finished": "Reviewed. {{name}} has been told.",
+      "sentBack": "Sent back to {{name}} with your feedback.",
+      "changed": "This report changed or was reviewed by someone else. Reload it to see.",
+      "leave": {
+        "title": "Leave without finishing the review?",
+        "body": "Your verdicts and feedback aren't sent yet."
+      }
+    },
+    "reopen": {
+      "action": "Reopen",
+      "title": "Reopen this report?",
+      "body": "It goes back to To review. The earlier review stays in its history.",
+      "done": "Reopened for review"
+    },
+    "changeReviewers": {
+      "action": "Change reviewers",
+      "done": "Reviewers saved"
+    },
+    "history": {
+      "created": "Created",
+      "requested": "Requested by <b>{{name}}</b>",
+      "started": "Work started",
+      "sent": "Sent",
+      "reviewed": "Reviewed by <b>{{name}}</b>",
+      "reopened": "Reopened by <b>{{name}}</b>",
+      "returned": "Sent back by <b>{{name}}</b>, activities to fix: {{changes}}"
+    }
+  }
+}

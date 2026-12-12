@@ -1,5 +1,5 @@
 import type { AuditArea } from "./areas";
-import { fileName, form, meeting, phase, post, project } from "./record-fields";
+import { fileName, form, meeting, phase, post, project, report } from "./record-fields";
 import { count, date, people, person, status, text, type AuditFieldKind } from "./fields";
 
 export interface AuditActionKind {
@@ -126,6 +126,18 @@ export const AUDIT_ACTIONS = {
   "library.folder_created": action("files", fileName),
   "library.folder_renamed": action("files", fileName),
   "library.folder_deleted": action("files", fileName),
+
+  "report.requested": action("reports", report),
+  "report.plan_changed": action("reports", report),
+  "report.withdrawn": action("reports", { title: text, userId: person }),
+  "report.sent": action("reports"),
+  "report.returned": action("reports"),
+  "report.reviewed": action("reports"),
+  "report.reopened": action("reports"),
+  "report.reviewers_changed": action("reports", { added: people, removed: people }),
+  "report.template_created": action("reports", { name: text }),
+  "report.template_changed": action("reports", { name: text }),
+  "report.template_deleted": action("reports", { name: text }),
 
   "announcement.sent": action("announcements", { title: text }),
 

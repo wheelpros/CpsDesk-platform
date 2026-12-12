@@ -110,7 +110,8 @@
     "type": {
       "phase": "Phase",
       "content": "Inhalt",
-      "inquiry": "Anfrage"
+      "inquiry": "Anfrage",
+      "report": "Bericht"
     }
   }
 }

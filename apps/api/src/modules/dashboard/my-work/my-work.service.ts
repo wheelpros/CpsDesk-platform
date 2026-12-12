@@ -3,11 +3,12 @@ import type { MyWork } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions.repository";
 import { todayIn } from "../../../core/time/today-in";
+import { reportViewerOf } from "../../reports/access/report-viewer";
 import { DashboardViewerService } from "../dashboard-viewer";
 import { presentMyWork } from "./my-work-view";
 import { MyWorkRepository } from "./my-work.repository";
 
-/** The staff dashboard's My tasks: the person's phases, posts and new leads. */
+/** The staff dashboard's My tasks: the person's phases, posts, new leads and reports. */
 @Injectable()
 export class MyWorkService {
   constructor(
@@ -20,6 +21,7 @@ export class MyWorkService {
     const rows = await this.work.mine(agency.id, viewer, {
       content: viewer.holds.has("pages.content"),
       inquiries: viewer.holds.has("inquiries.read"),
+      reportsAs: reportViewerOf(user, viewer.holds),
     });
     const now = new Date();
     return presentMyWork(rows, now, todayIn(agency.timeZone, now));

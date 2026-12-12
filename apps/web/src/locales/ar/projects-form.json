@@ -55,6 +55,7 @@
       "removeNamed": "إزالة {{name}}",
       "documentHint": "PDF أو TXT أو MD أو DOC أو DOCX أو XLS أو XLSX، حتى 8 ميجابايت للملف.",
       "documentType": "استخدم ملف PDF أو TXT أو MD أو DOC أو DOCX أو XLS أو XLSX.",
+      "anyType": "استخدم صورة (JPG أو PNG أو WebP) أو ملف PDF أو TXT أو MD أو DOC أو DOCX أو XLS أو XLSX.",
       "documentTooBig": "الحد الأقصى لحجم الملف 8 ميجابايت.",
       "tooMany": "تتسع القائمة لـ {{max}} ملفات كحد أقصى.",
       "download": "تنزيل {{name}}",

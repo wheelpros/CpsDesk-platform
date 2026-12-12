@@ -38,6 +38,15 @@ import {
 import { COMING_SOON, page } from "./routes/menu-routes";
 import { messagesRoute } from "./routes/messages-route";
 import { notificationsRoute } from "./routes/notification-routes";
+import {
+  reportsRoute,
+  createReportRoute,
+  requestReportRoute,
+  reportRoute,
+  editReportRoute,
+  newTemplateRoute,
+  editTemplateRoute,
+} from "./routes/report-routes";
 import { trackingRoute } from "./routes/tracking-route";
 
 const routeTree = rootRoute.addChildren([
@@ -62,6 +71,13 @@ const routeTree = rootRoute.addChildren([
     messagesRoute,
     notificationsRoute,
     trackingRoute,
+    reportsRoute,
+    createReportRoute,
+    requestReportRoute,
+    reportRoute,
+    editReportRoute,
+    newTemplateRoute,
+    editTemplateRoute,
     newFormRoute,
     editFormRoute,
     answerFormRoute,

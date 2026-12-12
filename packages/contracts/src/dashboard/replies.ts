@@ -1,6 +1,7 @@
 /* What the dashboard shows: the staff member's own work, the team's, and a client's calendar. */
 import { z } from "zod";
 import { assignmentStatusSchema } from "../phases/replies";
+import { reportStageSchema } from "../reports/replies";
 
 const statusCountsSchema = z.object({
   todo: z.number().int().nonnegative(),
@@ -31,7 +32,7 @@ const trendFields = {
   doneLastWeek: z.number().int().nonnegative(),
 };
 
-export const MY_TASK_TYPES = ["phase", "content", "inquiry"] as const;
+export const MY_TASK_TYPES = ["phase", "content", "inquiry", "report"] as const;
 export type MyTaskType = (typeof MY_TASK_TYPES)[number];
 
 const taskFields = {
@@ -73,10 +74,22 @@ const myLeadTaskSchema = z.object({
   ...taskFields,
 });
 
+const reportTaskFields = {
+  type: z.literal("report"),
+  reportId: z.uuid(),
+  /** Null once the author's account is deleted. */
+  authorName: z.string().nullable(),
+  stage: reportStageSchema,
+};
+
+/** An activity report that needs the person: theirs to fill in or fix, or one to review. */
+const myReportTaskSchema = z.object({ ...reportTaskFields, ...taskFields });
+
 export const myWorkItemSchema = z.discriminatedUnion("type", [
   myPhaseTaskSchema,
   myContentTaskSchema,
   myLeadTaskSchema,
+  myReportTaskSchema,
 ]);
 export type MyWorkItem = z.infer<typeof myWorkItemSchema>;
 
@@ -134,10 +147,14 @@ const teamLeadTaskSchema = z.object({
   ...teamTaskFields,
 });
 
+/** A report that is late or waiting for review; its people are whoever it waits for. */
+const teamReportTaskSchema = z.object({ ...reportTaskFields, ...teamTaskFields });
+
 export const teamWorkItemSchema = z.discriminatedUnion("type", [
   teamPhaseTaskSchema,
   teamContentTaskSchema,
   teamLeadTaskSchema,
+  teamReportTaskSchema,
 ]);
 export type TeamWorkItem = z.infer<typeof teamWorkItemSchema>;
 

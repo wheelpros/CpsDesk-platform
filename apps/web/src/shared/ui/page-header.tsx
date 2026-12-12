@@ -7,7 +7,7 @@ interface PageHeaderProps {
   title: string;
   description?: ReactNode;
   /** A back button to the page this one sits under, with its label for screen readers. */
-  back?: Pick<LinkProps, "to" | "params"> & { label: string };
+  back?: Pick<LinkProps, "to" | "params" | "search"> & { label: string };
   actions?: ReactNode;
   /** Such as taking the whole row on a phone. */
   actionsClassName?: string;
@@ -30,6 +30,7 @@ export function PageHeader({
           <Link
             to={back.to}
             params={back.params}
+            search={back.search}
             aria-label={back.label}
             title={back.label}
             className="grid size-9.5 shrink-0 place-items-center rounded-[0.625rem] border border-line bg-surface text-ink hover:bg-nav-hover"

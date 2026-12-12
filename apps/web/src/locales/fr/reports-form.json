@@ -1,0 +1,128 @@
+{
+  "reports": {
+    "form": {
+      "createSubtitle": "Décrivez votre travail et envoyez-le en relecture.",
+      "requestSubtitle": "Planifiez les activités. Chacun remplit sa propre copie.",
+      "editTitle": "Modifier le rapport",
+      "editPlanSubtitle": "Modifiez le plan. La personne en sera informée.",
+      "steps": {
+        "label": "Étapes du rapport",
+        "needsFix": "À corriger",
+        "details": {
+          "title": "Détails",
+          "own": "Le nom du rapport et qui le relit.",
+          "request": "Ce que vous demandez, à qui et pour quand."
+        },
+        "activities": {
+          "title": "Activités",
+          "own": "Votre travail, son avancement et son résultat.",
+          "request": "Ce qu'il faut faire. Chacun ajoute le statut et le résultat."
+        },
+        "endOfDay": {
+          "title": "Fin de journée",
+          "own": "Ce qui reste, la suite et où vous avez besoin d'aide."
+        },
+        "preview": {
+          "title": "Aperçu",
+          "request": "Vérifiez, puis envoyez."
+        }
+      },
+      "fixSteps": "Corrigez d'abord ces étapes : {{steps}}.",
+      "back": "Retour",
+      "next": "Suivant",
+      "saveDraft": "Enregistrer le brouillon",
+      "sendForReview": "Envoyer en relecture",
+      "sendRequest": "Envoyer la demande",
+      "saveChanges": "Enregistrer les modifications",
+      "title": "Titre",
+      "titlePlaceholder": "Suivi des clients de la semaine",
+      "titleRequired": "Donnez un titre au rapport.",
+      "optional": "Facultatif",
+      "reviewers": "Relecteurs",
+      "reviewersHint": "N'importe lequel d'entre eux peut terminer la relecture.",
+      "noReviewers": "Aucun relecteur choisi pour l'instant.",
+      "addReviewer": "Ajouter un relecteur",
+      "reviewersRequired": "Choisissez au moins un relecteur.",
+      "people": "Personnes",
+      "addPerson": "Ajouter une personne",
+      "everyoneAdded": "Tout le monde est ajouté",
+      "peopleRequired": "Choisissez au moins une personne.",
+      "removePerson": "Retirer {{name}}",
+      "dueDate": "Échéance",
+      "dueRequired": "Choisissez aujourd'hui ou plus tard.",
+      "notSet": "Pas encore défini",
+      "saved": "{{name}} a été enregistré comme brouillon",
+      "planSaved": "Le plan de {{name}} a été enregistré",
+      "filesFailed": "Le rapport est enregistré comme brouillon, mais ces fichiers n'ont pas été mis à jour : {{names}}",
+      "sendFailed": "Le rapport est enregistré comme brouillon, mais n'a pas été envoyé. Ouvrez-le et réessayez.",
+      "stale": "Ce rapport a changé pendant que vous l'éditiez. Rechargez-le pour voir les nouveautés.",
+      "activityStarted": "Le travail a commencé sur une activité que vous avez modifiée ou retirée. Rechargez le rapport et laissez-la telle quelle.",
+      "leave": {
+        "title": "Quitter sans enregistrer ?",
+        "body": "Ce que vous avez écrit n'est pas encore enregistré."
+      },
+      "requested_one": "Demande envoyée à {{count}} personne",
+      "requested_other": "Demande envoyée à {{count}} personnes",
+      "requested_many": "Demande envoyée à {{count}} personnes",
+      "backToReport": "Retour au rapport"
+    },
+    "activity": {
+      "heading": "Activité {{number}}",
+      "untitled": "Nouvelle activité",
+      "missing": "Il manque quelque chose ici.",
+      "title": "À faire",
+      "titleRequired": "Écrivez ce qu'il faut faire, ou retirez cette activité.",
+      "required": "Ajoutez au moins une activité.",
+      "details": "Détails",
+      "status": "Statut",
+      "outcome": "Résultat",
+      "outcomePlaceholder": "Ce qui en est ressorti",
+      "add": "Ajouter une activité",
+      "full": "Un rapport contient au plus {{max}} activités.",
+      "moveUp": "Monter l'activité {{number}}",
+      "moveDown": "Descendre l'activité {{number}}",
+      "remove": "Retirer l'activité {{number}}",
+      "removed": "Activité retirée",
+      "loadTemplate": "Charger un modèle",
+      "noTemplates": "Aucun modèle pour l'instant",
+      "bringUnfinished": "Reprendre le travail inachevé",
+      "nothingUnfinished": "Rien d'inachevé dans votre dernier rapport.",
+      "brought_one": "{{count}} activité inachevée reprise de votre dernier rapport",
+      "brought_other": "{{count}} activités inachevées reprises de votre dernier rapport",
+      "brought_many": "{{count}} activités inachevées reprises de votre dernier rapport"
+    },
+    "work": {
+      "todo": "À faire",
+      "in_progress": "En cours",
+      "follow_up": "À suivre",
+      "done": "Fait"
+    },
+    "day": {
+      "outstanding": "Travail restant",
+      "outstandingPlaceholder": "Ce qui reste et ce qui le bloque",
+      "priorities": "Priorités de demain",
+      "prioritiesPlaceholder": "Par quoi vous commencez demain",
+      "challenges": "Difficultés ou aide nécessaire",
+      "challengesPlaceholder": "Un problème, un retard ou un besoin d'aide",
+      "priority": "Priorité",
+      "priorityRequired": "Indiquez l'urgence.",
+      "level": {
+        "low": "Basse",
+        "medium": "Moyenne",
+        "high": "Haute"
+      },
+      "files": "Fichiers",
+      "addFiles": "Ajouter des fichiers au rapport",
+      "filesHint": "Jusqu'à {{max}} fichiers, 8 Mo chacun"
+    },
+    "send": {
+      "title": "Envoyer ce rapport ?",
+      "notDone": "Ces activités ne sont pas terminées. Elles seront envoyées telles quelles.",
+      "allDone": "Toutes les activités sont terminées.",
+      "action": "Envoyer le rapport",
+      "again": "Renvoyer",
+      "keepWorking": "Continuer",
+      "done": "Rapport envoyé. Vos relecteurs sont prévenus."
+    }
+  }
+}

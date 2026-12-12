@@ -6,7 +6,7 @@ import { cn } from "@/shared/lib/cn";
 import { Card } from "@/shared/ui/card";
 import { FileList } from "@/shared/ui/file-list";
 import { Lightbox, PictureButton, PictureGrid } from "@/shared/ui/lightbox";
-import { DetailPanel } from "./detail-panel";
+import { DetailPanel } from "@/shared/ui/detail-panel";
 
 /** What the client sees of the phase: the cover, pictures and words, then their files at the side. */
 export function PhaseTab({ phase }: { phase: StaffPhase }) {

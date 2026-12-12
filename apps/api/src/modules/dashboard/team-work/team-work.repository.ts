@@ -18,6 +18,8 @@ import {
 import { DB } from "../../../core/database/database.module";
 import { phaseScope, projectScope } from "../../projects/project-scope";
 import type { StaffViewer } from "../../projects/project-viewer";
+import type { ReportViewer } from "../../reports/access/report-viewer";
+import { teamReports, type TeamReportRow } from "../reports/team-reports.repository";
 import { assignmentHistory, type AssignmentEventRow } from "../trend/assignment-history.repository";
 import {
   teamNewLeads,
@@ -51,6 +53,8 @@ export interface TeamAssignmentRow {
 export interface TeamReach {
   content: boolean;
   leads: "all" | "own" | "none";
+  /** Null for someone who can't open the team's reports. */
+  reportsAs: ReportViewer | null;
 }
 
 export interface TeamSnapshot {
@@ -59,13 +63,14 @@ export interface TeamSnapshot {
   posts: TeamPostRow[];
   postParts: TeamPostPartRow[];
   leads: TeamLeadRow[];
+  reports: TeamReportRow[];
   projects: number;
   history: AssignmentEventRow[];
 }
 
 /**
  * Every phase the viewer may see, its active people and their own statuses,
- * with the posts and new leads within reach, read in one transaction so they agree.
+ * with the posts, new leads and reports within reach, read in one transaction so they agree.
  */
 @Injectable()
 export class TeamWorkRepository {
@@ -126,6 +131,7 @@ export class TeamWorkRepository {
         posts,
         postParts: parts,
         leads,
+        reports: reach.reportsAs ? await teamReports(tx, reach.reportsAs) : [],
         projects: projectCount!.n,
         history,
       };

@@ -1,16 +1,17 @@
 import type { MyWork, MyWorkItem } from "@cpsdesk/contracts";
+import { myReportItems } from "../reports/my-reports";
 import { buildTrend } from "../trend/build-trend";
 import { timelinesBy } from "../trend/timeline";
 import { byStatusThenDue, countByStatus, isOverdue } from "../work-order";
 import type { MyTaskRows } from "./my-work.repository";
 
 /**
- * My tasks: phases, posts and new leads together, ordered by my own status,
+ * My tasks: phases, posts, new leads and reports together, ordered by my own status,
  * then by when they are due, with the figures above them. The eight-week
  * trend follows phases, the only work with a recorded history.
  */
 export function presentMyWork(
-  { phases, posts, leads, history }: MyTaskRows,
+  { phases, posts, leads, reports, history }: MyTaskRows,
   now: Date,
   today: string,
 ): MyWork {
@@ -27,6 +28,7 @@ export function presentMyWork(
       myStatus: "todo" as const,
       overdue: false,
     })),
+    ...myReportItems(reports),
   ].sort((a, b) => byStatusThenDue({ ...a, status: a.myStatus }, { ...b, status: b.myStatus }));
   const timelines = timelinesBy(history, (event) => event.phaseId);
   const tracked = phases.map((row) => ({

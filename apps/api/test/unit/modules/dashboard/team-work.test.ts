@@ -58,6 +58,7 @@ describe("team work", () => {
     posts: [],
     postParts: [],
     leads: [],
+    reports: [],
     projects: 2,
     history: [],
   };
@@ -107,6 +108,7 @@ describe("team work across kinds", () => {
         owner: person("u4"),
       },
     ],
+    reports: [],
     projects: 1,
     history: [],
   };

@@ -22,6 +22,7 @@ export * from "./meetings";
 export * from "./library";
 export * from "./forms";
 export * from "./content";
+export * from "./reports";
 export * from "./messages";
 export * from "./push";
 export * from "./notifications";

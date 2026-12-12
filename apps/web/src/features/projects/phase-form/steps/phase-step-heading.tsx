@@ -14,8 +14,7 @@ export function PhaseStepHeading({ step }: { step: PhaseStep }) {
   return (
     <StepHeading
       title={t(`projects.phaseForm.steps.${step}.title`)}
-      audience={AUDIENCE[step]}
-      audienceLabel={t(`projects.phaseForm.steps.${step}.audience`)}
+      audience={{ kind: AUDIENCE[step], label: t(`projects.phaseForm.steps.${step}.audience`) }}
       description={t(`projects.phaseForm.steps.${step}.hint`)}
     />
   );

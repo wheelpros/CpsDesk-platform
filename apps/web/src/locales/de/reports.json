@@ -1,0 +1,132 @@
+{
+  "reports": {
+    "subtitle": {
+      "mine": "Woran Sie gearbeitet haben und was noch auf Sie wartet.",
+      "team": "Die Arbeit Ihres Teams und was auf Ihre Prüfung wartet.",
+      "templates": "Aktivitäten, die Sie immer wieder verwenden."
+    },
+    "tabs": {
+      "label": "Anzeigen",
+      "mine": "Meine Berichte",
+      "team": "Team",
+      "templates": "Vorlagen",
+      "waiting": "Warten auf Ihre Prüfung: {{total}}"
+    },
+    "back": {
+      "mine": "Zurück zu Meine Berichte",
+      "team": "Zurück zu Team",
+      "templates": "Zurück zu Vorlagen"
+    },
+    "create": "Bericht erstellen",
+    "request": "Bericht anfordern",
+    "groups": {
+      "needsYou": "Wartet auf Sie ({{total}})",
+      "sent": "Gesendet"
+    },
+    "columns": {
+      "report": "Bericht",
+      "person": "Person",
+      "due": "Fällig",
+      "done": "Erledigt",
+      "status": "Status",
+      "actions": "Aktionen"
+    },
+    "stage": {
+      "todo": "Auszufüllen",
+      "progress": "In Arbeit",
+      "review": "Zu prüfen",
+      "changes": "Änderungen nötig",
+      "reviewed": "Geprüft"
+    },
+    "statusFilter": {
+      "unsent": "Nicht gesendet",
+      "overdue": "Überfällig"
+    },
+    "overdue": "Überfällig",
+    "needsHelp": "Braucht Hilfe",
+    "noDue": "Kein Termin",
+    "progress": "{{done}} von {{total}}",
+    "progressDone": "{{done}} von {{total}} erledigt",
+    "dueOn": "Fällig am {{date}}",
+    "source": {
+      "mine": "Von Ihnen erstellt",
+      "own": "Eigener Bericht",
+      "requested": "Angefordert von <b>{{name}}</b>"
+    },
+    "formerMember": "Ehemaliges Teammitglied",
+    "actionsFor": "Aktionen für {{name}}",
+    "open": "Öffnen",
+    "edit": "Bearbeiten",
+    "tiles": {
+      "label": "Berichte auf einen Blick"
+    },
+    "filters": {
+      "search": "Nach Titel oder Person suchen",
+      "person": "Person",
+      "everyone": "Alle",
+      "searchPeople": "Personen suchen",
+      "noPeople": "Niemand gefunden",
+      "status": "Status",
+      "anyStatus": "Jeder Status",
+      "clear": "Filter löschen",
+      "show": "Berichte anzeigen"
+    },
+    "empty": {
+      "mine": {
+        "title": "Noch keine Berichte",
+        "canCreate": "Erstellen Sie einen für Ihre Arbeit oder warten Sie auf eine Anfrage.",
+        "wait": "Ein Bericht erscheint hier, sobald jemand einen von Ihnen anfordert."
+      },
+      "team": {
+        "title": "Noch keine Teamberichte",
+        "body": "Hier erscheinen Berichte, die Sie anfordern oder zugeschickt bekommen."
+      },
+      "noMatch": {
+        "title": "Keine passenden Berichte",
+        "body": "Ändern Sie die Suche oder löschen Sie die Filter."
+      }
+    },
+    "pager": {
+      "mine": "Seiten meiner Berichte",
+      "team": "Seiten der Teamberichte"
+    },
+    "withdraw": {
+      "action": "Zurückziehen",
+      "title": "Diesen Bericht zurückziehen?",
+      "body": "Niemand hat {{name}} begonnen. Der Bericht wird entfernt, und die Person erfährt, dass sie ihn nicht mehr ausfüllen muss.",
+      "done": "{{name}} wurde zurückgezogen",
+      "failed": "Dieser Bericht kann jetzt nicht entfernt werden. Laden Sie neu, um die Änderungen zu sehen.",
+      "keep": "Behalten"
+    },
+    "delete": {
+      "action": "Entwurf löschen",
+      "title": "Diesen Entwurf löschen?",
+      "body": "{{name}} und die Dateien werden endgültig entfernt.",
+      "done": "{{name}} wurde gelöscht"
+    },
+    "templates": {
+      "new": "Neue Vorlage",
+      "editTitle": "Vorlage bearbeiten",
+      "formSubtitle": "Laden Sie sie in einen Bericht und passen Sie sie an.",
+      "by": "Von <b>{{name}}</b>",
+      "name": "Name",
+      "nameRequired": "Geben Sie der Vorlage einen Namen.",
+      "save": "Vorlage speichern",
+      "saved": "{{name}} wurde gespeichert",
+      "stale": "Jemand hat diese Vorlage geändert, während Sie sie bearbeitet haben. Laden Sie sie neu, um die Änderungen zu sehen.",
+      "pager": "Vorlagenseiten",
+      "empty": {
+        "title": "Noch keine Vorlagen",
+        "body": "Speichern Sie eine Aktivitätenliste einmal und laden Sie sie in jeden Bericht."
+      },
+      "delete": {
+        "action": "Löschen",
+        "title": "Diese Vorlage löschen?",
+        "body": "{{name}} wird entfernt. Damit erstellte Berichte bleiben unverändert.",
+        "done": "{{name}} wurde gelöscht"
+      },
+      "count_one": "{{count}} Aktivität",
+      "count_other": "{{count}} Aktivitäten"
+    }
+  }
+}

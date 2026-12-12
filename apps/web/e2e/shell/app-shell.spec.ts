@@ -146,14 +146,6 @@ for (const lang of ["en", "ar"] as const) {
       await expect(page.getByRole("menuitem", { name: L.signOut })).toBeVisible();
     });
 
-    test("a page not rebuilt yet says it is coming", async ({ page }) => {
-      await page.goto(agencyUrl(L.subdomain, "/activity-reports"));
-      await expect(page.getByRole("heading", { level: 2 })).toHaveText(
-        lang === "en" ? "Coming soon" : "قريبًا",
-      );
-      await expectNoViolations(page);
-    });
-
     test("meets WCAG 2.1 AA with the account menu open", async ({ page }) => {
       await page.goto(agencyUrl(L.subdomain));
       await openAccountMenu(page, L.director);
@@ -221,7 +213,8 @@ for (const lang of ["en", "ar"] as const) {
         await menuButton.click();
         await expect(page.getByRole("dialog")).toBeVisible();
         // The open dialog hides the rest of the page from the accessibility tree.
-        await expect(page.locator(`button[aria-label="${L.openMenu}"]`)).toHaveAttribute(
+        // With unread notices, the label goes on to count them.
+        await expect(page.locator(`button[aria-label^="${L.openMenu}"]`)).toHaveAttribute(
           "aria-expanded",
           "true",
         );
@@ -258,6 +251,14 @@ for (const lang of ["en", "ar"] as const) {
       await page.getByRole("menuitem", { name: L.profile }).click();
       await expect(page).toHaveURL(agencyUrl(L.subdomain, "/profile"));
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(L.profileTitle);
+    });
+
+    test("a page not rebuilt yet says it is coming", async ({ page }) => {
+      await page.goto(agencyUrl(L.subdomain, "/help"));
+      await expect(page.getByRole("heading", { level: 2 })).toHaveText(
+        lang === "en" ? "Coming soon" : "قريبًا",
+      );
+      await expectNoViolations(page);
     });
 
     test("a staff page's URL sends the client to their dashboard", async ({ page }) => {

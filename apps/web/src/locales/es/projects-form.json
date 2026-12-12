@@ -55,6 +55,7 @@
       "removeNamed": "Quitar {{name}}",
       "documentHint": "PDF, TXT, MD, DOC, DOCX, XLS o XLSX, hasta 8 MB cada uno.",
       "documentType": "Usa un archivo PDF, TXT, MD, DOC, DOCX, XLS o XLSX.",
+      "anyType": "Usa una imagen (JPG, PNG o WebP) o un archivo PDF, TXT, MD, DOC, DOCX, XLS o XLSX.",
       "documentTooBig": "Los archivos pueden ocupar hasta 8 MB.",
       "tooMany": "Una lista admite hasta {{max}} archivos.",
       "download": "Descargar {{name}}",

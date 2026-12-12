@@ -96,6 +96,15 @@
       },
       "announcements": {
         "sent": "Ankündigung: <b>{{title}}</b>"
+      },
+      "reports": {
+        "requested": "<b>{{actor}}</b> hat einen Bericht von Ihnen angefordert: <b>{{title}}</b>",
+        "plan_changed": "<b>{{actor}}</b> hat den Plan Ihres Berichts <b>{{title}}</b> geändert",
+        "withdrawn": "<b>{{actor}}</b> hat den Bericht <b>{{title}}</b> zurückgezogen",
+        "due_today": "<b>{{title}}</b> ist heute fällig und noch nicht gesendet",
+        "sent": "<b>{{actor}}</b> hat Ihnen <b>{{title}}</b> zur Prüfung gesendet",
+        "returned": "<b>{{actor}}</b> hat Ihren Bericht <b>{{title}}</b> mit Änderungen zurückgeschickt",
+        "reviewed": "<b>{{actor}}</b> hat Ihren Bericht <b>{{title}}</b> geprüft"
       }
     },
     "preferences": {

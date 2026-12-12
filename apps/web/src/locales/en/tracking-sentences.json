@@ -120,6 +120,19 @@
         "folder_renamed": "<who>{{who}}</who> renamed the folder <what>{{what}}</what>",
         "folder_deleted": "<who>{{who}}</who> deleted the folder <what>{{what}}</what>"
       },
+      "report": {
+        "requested": "<who>{{who}}</who> requested the report <what>{{what}}</what>",
+        "plan_changed": "<who>{{who}}</who> changed the plan of the report <what>{{what}}</what>",
+        "withdrawn": "<who>{{who}}</who> withdrew the report <what>{{what}}</what>",
+        "sent": "<who>{{who}}</who> sent the report <what>{{what}}</what>",
+        "returned": "<who>{{who}}</who> sent the report <what>{{what}}</what> back for changes",
+        "reviewed": "<who>{{who}}</who> reviewed the report <what>{{what}}</what>",
+        "reopened": "<who>{{who}}</who> reopened the report <what>{{what}}</what>",
+        "reviewers_changed": "<who>{{who}}</who> changed the reviewers of the report <what>{{what}}</what>",
+        "template_created": "<who>{{who}}</who> created the report template <what>{{what}}</what>",
+        "template_changed": "<who>{{who}}</who> edited the report template <what>{{what}}</what>",
+        "template_deleted": "<who>{{who}}</who> deleted the report template <what>{{what}}</what>"
+      },
       "announcement": {
         "sent": "<who>{{who}}</who> sent the announcement <what>{{what}}</what>"
       },

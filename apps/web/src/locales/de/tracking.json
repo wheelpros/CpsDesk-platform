@@ -37,6 +37,7 @@
       "inquiries": "Anfragen",
       "meetings": "Termine",
       "files": "Dateien",
+      "reports": "Aktivitätsberichte",
       "announcements": "Mitteilungen",
       "account": "Anmeldung und Konto",
       "settings": "Einstellungen"
@@ -62,6 +63,7 @@
       "title": "Titel",
       "startDate": "Startdatum",
       "endDate": "Fälligkeitsdatum",
+      "dueDate": "Fälligkeitsdatum",
       "status": "Status",
       "progress": "Fortschritt",
       "managerUserId": "Projektleitung",
@@ -141,17 +143,6 @@
       "noClients": "Kein Kunde gefunden",
       "via": "Vorgenommen über",
       "anyWay": "Beliebig",
-      "time": "Zeitraum",
-      "anyTime": "Jederzeit",
-      "from": "Von",
-      "to": "Bis",
-      "clearDate": "Datum löschen",
-      "ranges": {
-        "today": "Heute",
-        "week": "Letzte 7 Tage",
-        "month": "Letzte 30 Tage",
-        "custom": "Eigener Zeitraum"
-      },
       "label": "Filter",
       "labelActive_one": "Filter, {{count}} aktiv",
       "labelActive_other": "Filter, {{count}} aktiv",

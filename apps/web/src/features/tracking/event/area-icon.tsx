@@ -1,6 +1,7 @@
 import type { AuditArea } from "@cpsdesk/contracts";
 import {
   CalendarDays,
+  ClipboardCheck,
   ClipboardList,
   FileText,
   FolderKanban,
@@ -25,6 +26,7 @@ const ICONS: Record<AuditArea, LucideIcon> = {
   meetings: CalendarDays,
   files: FolderOpen,
   announcements: Megaphone,
+  reports: ClipboardCheck,
   account: UserRound,
   settings: Settings,
 };

@@ -104,6 +104,15 @@
       },
       "announcements": {
         "sent": "إعلان: <b>{{title}}</b>"
+      },
+      "reports": {
+        "requested": "طلب <b>{{actor}}</b> منك تقريرًا: <b>{{title}}</b>",
+        "plan_changed": "غيّر <b>{{actor}}</b> خطة تقريرك <b>{{title}}</b>",
+        "withdrawn": "سحب <b>{{actor}}</b> التقرير <b>{{title}}</b>",
+        "due_today": "موعد <b>{{title}}</b> اليوم ولم يُرسل بعد",
+        "sent": "أرسل <b>{{actor}}</b> التقرير <b>{{title}}</b> لمراجعتك",
+        "returned": "أعاد <b>{{actor}}</b> تقريرك <b>{{title}}</b> للتعديل",
+        "reviewed": "راجع <b>{{actor}}</b> تقريرك <b>{{title}}</b>"
       }
     },
     "preferences": {

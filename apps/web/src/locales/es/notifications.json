@@ -98,6 +98,15 @@
       },
       "announcements": {
         "sent": "Anuncio: <b>{{title}}</b>"
+      },
+      "reports": {
+        "requested": "<b>{{actor}}</b> te ha pedido un informe: <b>{{title}}</b>",
+        "plan_changed": "<b>{{actor}}</b> ha cambiado el plan de tu informe <b>{{title}}</b>",
+        "withdrawn": "<b>{{actor}}</b> ha retirado el informe <b>{{title}}</b>",
+        "due_today": "<b>{{title}}</b> vence hoy y aún no se ha enviado",
+        "sent": "<b>{{actor}}</b> te ha enviado <b>{{title}}</b> para revisar",
+        "returned": "<b>{{actor}}</b> ha devuelto tu informe <b>{{title}}</b> con cambios",
+        "reviewed": "<b>{{actor}}</b> ha revisado tu informe <b>{{title}}</b>"
       }
     },
     "preferences": {

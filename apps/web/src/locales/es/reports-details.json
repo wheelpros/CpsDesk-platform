@@ -1,0 +1,87 @@
+{
+  "reports": {
+    "details": {
+      "tabs": {
+        "label": "Informe",
+        "activities": "Actividades",
+        "endOfDay": "Fin del día",
+        "history": "Historial"
+      },
+      "facts": {
+        "status": "Estado",
+        "due": "Vence",
+        "done": "Hecho",
+        "reviewers": "Revisores"
+      },
+      "noReviewer": "Ninguno elegido",
+      "next": "Siguiente actividad",
+      "noActivities": "Aún no hay actividades.",
+      "noOutcome": "Sin resultado.",
+      "noAnswer": "Sin respuesta.",
+      "noFiles": "Sin archivos.",
+      "filesStay": "Los archivos ya enviados se quedan con el informe. Puedes añadir más.",
+      "fileFailed": "No se ha podido añadir {{name}}. Inténtalo de nuevo.",
+      "priority": {
+        "low": "Prioridad baja",
+        "medium": "Prioridad media",
+        "high": "Prioridad alta"
+      }
+    },
+    "fill": {
+      "note": "Nadie lo revisa hasta que lo envíes.",
+      "fixNote": "Solo se pueden cambiar las actividades devueltas.",
+      "saving": "Guardando…",
+      "saved": "Guardado",
+      "notSaved": "Sin guardar",
+      "retry": "Reintentar",
+      "leave": {
+        "title": "¿Salir sin guardar?",
+        "body": "Tu último cambio no ha llegado al servidor."
+      },
+      "addOwn": "Añadir una actividad tuya",
+      "addTitle": "Añadir una actividad",
+      "added": "Actividad añadida",
+      "toFix": "Por corregir",
+      "approved": "Aprobada",
+      "feedback": "Comentarios"
+    },
+    "review": {
+      "verdictFor": "Tu revisión de la actividad {{number}}",
+      "approve": "Aprobar",
+      "needsChanges": "Necesita cambios",
+      "feedback": "¿Qué debe cambiar?",
+      "feedbackRequired": "Indica qué debe cambiar.",
+      "note": "Nota para el autor",
+      "allApproved": "Todo queda aprobado salvo que pidas cambios.",
+      "tally": "{{changes}} por corregir, {{approved}} aprobadas",
+      "finish": "Marcar como revisado",
+      "sendBack": "Devolver",
+      "finished": "Revisado. Se ha avisado a {{name}}.",
+      "sentBack": "Devuelto a {{name}} con tus comentarios.",
+      "changed": "Este informe ha cambiado o lo ha revisado otra persona. Recárgalo para verlo.",
+      "leave": {
+        "title": "¿Salir sin terminar la revisión?",
+        "body": "Tus decisiones y comentarios aún no se han enviado."
+      }
+    },
+    "reopen": {
+      "action": "Reabrir",
+      "title": "¿Reabrir este informe?",
+      "body": "Vuelve a «Por revisar». La revisión anterior queda en el historial.",
+      "done": "Reabierto para revisión"
+    },
+    "changeReviewers": {
+      "action": "Cambiar revisores",
+      "done": "Revisores guardados"
+    },
+    "history": {
+      "created": "Creado",
+      "requested": "Pedido por <b>{{name}}</b>",
+      "started": "Trabajo iniciado",
+      "sent": "Enviado",
+      "reviewed": "Revisado por <b>{{name}}</b>",
+      "reopened": "Reabierto por <b>{{name}}</b>",
+      "returned": "Devuelto por <b>{{name}}</b>, actividades por corregir: {{changes}}"
+    }
+  }
+}

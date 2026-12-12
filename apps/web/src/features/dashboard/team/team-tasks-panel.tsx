@@ -2,16 +2,12 @@ import { PAGE_SIZE, type MyTaskType, type TeamMember, type TeamWorkItem } from "
 import { useTranslation } from "react-i18next";
 import { Card, CardTitle } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
+import { TaskCell } from "../tasks/kinds/task-cell";
+import { taskKey, taskSearchText, taskTypeOf } from "../tasks/kinds/task-details";
+import { TaskTypeBadge } from "../tasks/kinds/task-type-badge";
+import { TaskTypeFilter } from "../tasks/kinds/task-type-filter";
 import { DueCell, EmptyTasks } from "../tasks/task-cells";
 import { TaskGroups } from "../tasks/task-groups";
-import {
-  TaskCell,
-  TaskTypeBadge,
-  TaskTypeFilter,
-  taskKey,
-  taskSearchText,
-  taskTypeOf,
-} from "../tasks/task-kinds";
 import { TaskToolbar } from "../tasks/task-toolbar";
 import { useTaskList } from "../tasks/use-task-list";
 import { PeopleStack } from "./people-stack";

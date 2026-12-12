@@ -120,6 +120,19 @@
         "folder_renamed": "<who>{{who}}</who> ha rinominato la cartella <what>{{what}}</what>",
         "folder_deleted": "<who>{{who}}</who> ha eliminato la cartella <what>{{what}}</what>"
       },
+      "report": {
+        "requested": "<who>{{who}}</who> ha richiesto il report <what>{{what}}</what>",
+        "plan_changed": "<who>{{who}}</who> ha modificato il piano del report <what>{{what}}</what>",
+        "withdrawn": "<who>{{who}}</who> ha ritirato il report <what>{{what}}</what>",
+        "sent": "<who>{{who}}</who> ha inviato il report <what>{{what}}</what>",
+        "returned": "<who>{{who}}</who> ha rimandato il report <what>{{what}}</what> per modifiche",
+        "reviewed": "<who>{{who}}</who> ha revisionato il report <what>{{what}}</what>",
+        "reopened": "<who>{{who}}</who> ha riaperto il report <what>{{what}}</what>",
+        "reviewers_changed": "<who>{{who}}</who> ha cambiato i revisori del report <what>{{what}}</what>",
+        "template_created": "<who>{{who}}</who> ha creato il modello di report <what>{{what}}</what>",
+        "template_changed": "<who>{{who}}</who> ha modificato il modello di report <what>{{what}}</what>",
+        "template_deleted": "<who>{{who}}</who> ha eliminato il modello di report <what>{{what}}</what>"
+      },
       "announcement": {
         "sent": "<who>{{who}}</who> ha inviato l’annuncio <what>{{what}}</what>"
       },

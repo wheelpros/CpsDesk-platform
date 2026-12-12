@@ -84,6 +84,19 @@
         "no-speech": "No se ha oído nada. Inténtalo de nuevo un poco más cerca del micrófono.",
         "failed": "El dictado por voz se ha detenido. Inténtalo de nuevo."
       }
+    },
+    "time": {
+      "label": "Periodo",
+      "anyTime": "Cualquier fecha",
+      "from": "Desde",
+      "to": "Hasta",
+      "clearDate": "Borrar fecha",
+      "ranges": {
+        "today": "Hoy",
+        "week": "Últimos 7 días",
+        "month": "Últimos 30 días",
+        "custom": "Fechas personalizadas"
+      }
     }
   },
   "demo": {

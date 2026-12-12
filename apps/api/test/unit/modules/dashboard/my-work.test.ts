@@ -26,6 +26,7 @@ const phasesOnly = (phases: MyPhaseRow[]): MyTaskRows => ({
   phases,
   posts: [],
   leads: [],
+  reports: [],
   history: [],
 });
 

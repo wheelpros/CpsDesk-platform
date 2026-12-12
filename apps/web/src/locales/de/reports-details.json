@@ -1,0 +1,87 @@
+{
+  "reports": {
+    "details": {
+      "tabs": {
+        "label": "Bericht",
+        "activities": "Aktivitäten",
+        "endOfDay": "Tagesende",
+        "history": "Verlauf"
+      },
+      "facts": {
+        "status": "Status",
+        "due": "Fällig",
+        "done": "Erledigt",
+        "reviewers": "Prüfer"
+      },
+      "noReviewer": "Niemand ausgewählt",
+      "next": "Nächste Aktivität",
+      "noActivities": "Noch keine Aktivitäten.",
+      "noOutcome": "Kein Ergebnis eingetragen.",
+      "noAnswer": "Nichts eingetragen.",
+      "noFiles": "Keine Dateien.",
+      "filesStay": "Bereits gesendete Dateien bleiben beim Bericht. Sie können weitere hinzufügen.",
+      "fileFailed": "{{name}} konnte nicht hinzugefügt werden. Versuchen Sie es erneut.",
+      "priority": {
+        "low": "Niedrige Priorität",
+        "medium": "Mittlere Priorität",
+        "high": "Hohe Priorität"
+      }
+    },
+    "fill": {
+      "note": "Niemand prüft ihn, bevor Sie ihn senden.",
+      "fixNote": "Nur die zurückgeschickten Aktivitäten lassen sich ändern.",
+      "saving": "Wird gespeichert…",
+      "saved": "Gespeichert",
+      "notSaved": "Nicht gespeichert",
+      "retry": "Erneut versuchen",
+      "leave": {
+        "title": "Ohne Speichern verlassen?",
+        "body": "Ihre letzte Änderung hat den Server nicht erreicht."
+      },
+      "addOwn": "Eigene Aktivität hinzufügen",
+      "addTitle": "Aktivität hinzufügen",
+      "added": "Aktivität hinzugefügt",
+      "toFix": "Zu korrigieren",
+      "approved": "Genehmigt",
+      "feedback": "Feedback"
+    },
+    "review": {
+      "verdictFor": "Ihre Prüfung von Aktivität {{number}}",
+      "approve": "Genehmigen",
+      "needsChanges": "Änderungen nötig",
+      "feedback": "Was soll geändert werden?",
+      "feedbackRequired": "Schreiben Sie, was geändert werden soll.",
+      "note": "Notiz an den Autor",
+      "allApproved": "Alles ist genehmigt, außer Sie bitten um Änderungen.",
+      "tally": "{{changes}} zu korrigieren, {{approved}} genehmigt",
+      "finish": "Als geprüft markieren",
+      "sendBack": "Zurückschicken",
+      "finished": "Geprüft. {{name}} wurde informiert.",
+      "sentBack": "Mit Ihrem Feedback an {{name}} zurückgeschickt.",
+      "changed": "Dieser Bericht wurde geändert oder bereits geprüft. Laden Sie ihn neu.",
+      "leave": {
+        "title": "Ohne Abschluss der Prüfung verlassen?",
+        "body": "Ihre Bewertungen und Ihr Feedback sind noch nicht gesendet."
+      }
+    },
+    "reopen": {
+      "action": "Erneut öffnen",
+      "title": "Diesen Bericht erneut öffnen?",
+      "body": "Er geht zurück auf „Zu prüfen“. Die frühere Prüfung bleibt im Verlauf.",
+      "done": "Zur Prüfung erneut geöffnet"
+    },
+    "changeReviewers": {
+      "action": "Prüfer ändern",
+      "done": "Prüfer gespeichert"
+    },
+    "history": {
+      "created": "Erstellt",
+      "requested": "Angefordert von <b>{{name}}</b>",
+      "started": "Arbeit begonnen",
+      "sent": "Gesendet",
+      "reviewed": "Geprüft von <b>{{name}}</b>",
+      "reopened": "Erneut geöffnet von <b>{{name}}</b>",
+      "returned": "Zurückgeschickt von <b>{{name}}</b>, zu korrigierende Aktivitäten: {{changes}}"
+    }
+  }
+}

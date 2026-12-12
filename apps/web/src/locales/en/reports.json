@@ -1,0 +1,132 @@
+{
+  "reports": {
+    "subtitle": {
+      "mine": "What you worked on, and what still needs you.",
+      "team": "Your team's work, and what waits for your review.",
+      "templates": "Activities you use again and again."
+    },
+    "tabs": {
+      "label": "Show",
+      "mine": "My reports",
+      "team": "Team",
+      "templates": "Templates",
+      "waiting": "Waiting for your review: {{total}}"
+    },
+    "back": {
+      "mine": "Back to My reports",
+      "team": "Back to Team",
+      "templates": "Back to Templates"
+    },
+    "create": "Create report",
+    "request": "Request report",
+    "groups": {
+      "needsYou": "Needs you ({{total}})",
+      "sent": "Sent"
+    },
+    "columns": {
+      "report": "Report",
+      "person": "Person",
+      "due": "Due",
+      "done": "Done",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "stage": {
+      "todo": "To fill in",
+      "progress": "In progress",
+      "review": "To review",
+      "changes": "Needs changes",
+      "reviewed": "Reviewed"
+    },
+    "statusFilter": {
+      "unsent": "Not sent",
+      "overdue": "Overdue"
+    },
+    "overdue": "Overdue",
+    "needsHelp": "Needs help",
+    "noDue": "No due date",
+    "progress": "{{done}} of {{total}}",
+    "progressDone": "{{done}} of {{total}} done",
+    "dueOn": "Due {{date}}",
+    "source": {
+      "mine": "Created by you",
+      "own": "Their own report",
+      "requested": "Requested by <b>{{name}}</b>"
+    },
+    "formerMember": "Former team member",
+    "actionsFor": "Actions for {{name}}",
+    "open": "Open",
+    "edit": "Edit",
+    "tiles": {
+      "label": "Reports at a glance"
+    },
+    "filters": {
+      "search": "Search by title or person",
+      "person": "Person",
+      "everyone": "Everyone",
+      "searchPeople": "Search people",
+      "noPeople": "No one matches",
+      "status": "Status",
+      "anyStatus": "Any status",
+      "clear": "Clear filters",
+      "show": "Show reports"
+    },
+    "empty": {
+      "mine": {
+        "title": "No reports yet",
+        "canCreate": "Create one for your own work, or wait for a request.",
+        "wait": "A report shows here when someone requests one from you."
+      },
+      "team": {
+        "title": "No team reports yet",
+        "body": "Reports you request, and ones people send you, show here."
+      },
+      "noMatch": {
+        "title": "No reports match",
+        "body": "Change the search or clear the filters."
+      }
+    },
+    "pager": {
+      "mine": "My reports pages",
+      "team": "Team reports pages"
+    },
+    "withdraw": {
+      "action": "Withdraw",
+      "title": "Withdraw this report?",
+      "body": "Nobody has started {{name}}. It is removed, and the person is told they no longer need to fill it in.",
+      "done": "{{name}} was withdrawn",
+      "failed": "This report can't be removed now. Reload to see what changed.",
+      "keep": "Keep it"
+    },
+    "delete": {
+      "action": "Delete draft",
+      "title": "Delete this draft?",
+      "body": "{{name}} and its files are removed for good.",
+      "done": "{{name}} was deleted"
+    },
+    "templates": {
+      "new": "New template",
+      "editTitle": "Edit template",
+      "formSubtitle": "Load it into any report, then change what you need.",
+      "by": "By <b>{{name}}</b>",
+      "name": "Name",
+      "nameRequired": "Give the template a name.",
+      "save": "Save template",
+      "saved": "{{name}} was saved",
+      "stale": "Someone else changed this template while you were editing. Reload it to see their changes.",
+      "pager": "Template pages",
+      "empty": {
+        "title": "No templates yet",
+        "body": "Save a list of activities once and load it into any report."
+      },
+      "delete": {
+        "action": "Delete",
+        "title": "Delete this template?",
+        "body": "{{name}} is removed. Reports made from it stay as they are.",
+        "done": "{{name}} was deleted"
+      },
+      "count_one": "{{count}} activity",
+      "count_other": "{{count}} activities"
+    }
+  }
+}
