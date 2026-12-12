@@ -1,3 +1,4 @@
+import { PERMISSION_AREAS } from "@cpsdesk/permissions";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -9,8 +10,12 @@ import { staffErrorMessage } from "../../staff/staff-errors";
 import { PERMISSIONS_KEY, permissionsApi, rolePermissionsQuery } from "../permissions-api";
 import { RiskyConfirm } from "../risky-confirm";
 import { draftSwitches, riskyGrants, roleChanges, type RoleDraft } from "./role-draft";
+import { PermissionSearch } from "./matrix/permission-search";
 import { RoleMatrix } from "./matrix/role-matrix";
+import { useAreaFolding } from "./matrix/use-area-folding";
 import { SaveBar } from "../save-bar";
+
+const ROLE_AREAS = PERMISSION_AREAS.filter((area) => area !== "director");
 
 export function RolePermissionsCard() {
   const { t } = useTranslation();
@@ -18,6 +23,8 @@ export function RolePermissionsCard() {
   const roles = useQuery(rolePermissionsQuery);
   const [draft, setDraft] = useState<RoleDraft>({});
   const [confirming, setConfirming] = useState(false);
+  const [query, setQuery] = useState("");
+  const folding = useAreaFolding(ROLE_AREAS, query.trim() !== "");
   const save = useMutation({
     mutationFn: () => permissionsApi.saveRoles(roleChanges(draft)),
     onSuccess: (next) => {
@@ -46,10 +53,24 @@ export function RolePermissionsCard() {
           </CardTitle>
           <CardDescription>{t("settings.permissions.rolesDescription")}</CardDescription>
         </div>
+        <PermissionSearch
+          query={query}
+          onQuery={setQuery}
+          allOpen={folding.allOpen}
+          onToggleAll={folding.toggleAll}
+        />
       </CardHeader>
       {roles.isPending && <LoadingRows rows={6} />}
       {roles.isError && <LoadFailure error={roles.error} />}
-      {roles.data && <RoleMatrix saved={roles.data} draft={draft} onDraft={setDraft} />}
+      {roles.data && (
+        <RoleMatrix
+          saved={roles.data}
+          draft={draft}
+          onDraft={setDraft}
+          query={query}
+          folding={folding}
+        />
+      )}
       <SaveBar
         count={count}
         pending={save.isPending}

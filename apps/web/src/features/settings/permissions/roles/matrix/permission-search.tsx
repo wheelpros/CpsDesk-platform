@@ -10,14 +10,14 @@ interface PermissionSearchProps {
   onToggleAll: () => void;
 }
 
-/** Filters permissions as they type. While searching every match is open, so Open all rests. */
+/** The card header's search and Open all. While searching every match is open, so Open all rests. */
 export function PermissionSearch({ query, onQuery, allOpen, onToggleAll }: PermissionSearchProps) {
   const { t } = useTranslation();
   const label = t("settings.permissions.search");
   const searching = query.trim() !== "";
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-line px-4 py-3 tablet:px-6">
-      <div className="min-w-0 flex-1 tablet:max-w-sm">
+    <div className="flex w-full flex-wrap items-center gap-2.5 tablet:w-auto tablet:self-center">
+      <div className="min-w-0 flex-1 tablet:w-72 tablet:flex-none">
         <Input
           type="search"
           icon={Search}
