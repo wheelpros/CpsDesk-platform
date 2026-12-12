@@ -1,0 +1,77 @@
+import type { DemoText } from "../../demo-text-type";
+
+/** The Director's own monthly plan, and the daily template the team starts from. */
+export const reportPlanTexts = {
+  monthlyTitle: {
+    ar: "خطة الشهر القادم",
+    en: "Next month's plan",
+    fr: "Plan du mois prochain",
+    de: "Plan für den nächsten Monat",
+    es: "Plan del próximo mes",
+    it: "Piano del mese prossimo",
+  },
+  agreeBudgets: {
+    ar: "اعتماد ميزانية كل عميل للشهر القادم",
+    en: "Agree each client's budget for next month",
+    fr: "Valider le budget de chaque client pour le mois prochain",
+    de: "Das Budget jedes Kunden für den nächsten Monat abstimmen",
+    es: "Acordar el presupuesto de cada cliente para el próximo mes",
+    it: "Concordare il budget di ogni cliente per il mese prossimo",
+  },
+  agreeBudgetsOutcome: {
+    ar: "اعتُمدت أربع ميزانيات من خمس، وفالكون تردّ الأحد.",
+    en: "Four of five agreed; Falcon replies on Sunday.",
+    fr: "Quatre sur cinq validés ; Falcon répond dimanche.",
+    de: "Vier von fünf abgestimmt; Falcon antwortet am Sonntag.",
+    es: "Cuatro de cinco acordados; Falcon responde el domingo.",
+    it: "Quattro su cinque concordati; Falcon risponde domenica.",
+  },
+  planLeave: {
+    ar: "توزيع إجازات الفريق",
+    en: "Plan the team's leave",
+    fr: "Planifier les congés de l’équipe",
+    de: "Den Urlaub des Teams planen",
+    es: "Planificar las vacaciones del equipo",
+    it: "Pianificare le ferie del team",
+  },
+  hireDesigner: {
+    ar: "مقابلة مرشحين لوظيفة مصمم",
+    en: "Interview candidates for the designer role",
+    fr: "Recevoir les candidats au poste de designer",
+    de: "Bewerbungsgespräche für die Designerstelle führen",
+    es: "Entrevistar a los candidatos al puesto de diseñador",
+    it: "Fare i colloqui per il ruolo di designer",
+  },
+  hireDesignerOutcome: {
+    ar: "قابلنا ثلاثة، واثنان للمرحلة الثانية.",
+    en: "Met three; two go to a second round.",
+    fr: "Trois rencontrés ; deux passent au second tour.",
+    de: "Drei getroffen; zwei kommen in die zweite Runde.",
+    es: "Tres entrevistados; dos pasan a la segunda ronda.",
+    it: "Tre incontrati; due passano al secondo colloquio.",
+  },
+  dailyTemplate: {
+    ar: "التقرير اليومي",
+    en: "Daily report",
+    fr: "Rapport du jour",
+    de: "Tagesbericht",
+    es: "Informe diario",
+    it: "Report giornaliero",
+  },
+  replyMessages: {
+    ar: "الرد على رسائل العملاء",
+    en: "Reply to client messages",
+    fr: "Répondre aux messages des clients",
+    de: "Kundennachrichten beantworten",
+    es: "Responder a los mensajes de los clientes",
+    it: "Rispondere ai messaggi dei clienti",
+  },
+  updatePhases: {
+    ar: "تحديث مراحل المشاريع",
+    en: "Update the project phases",
+    fr: "Mettre à jour les phases des projets",
+    de: "Die Projektphasen aktualisieren",
+    es: "Actualizar las fases de los proyectos",
+    it: "Aggiornare le fasi dei progetti",
+  },
+} satisfies Record<string, DemoText>;

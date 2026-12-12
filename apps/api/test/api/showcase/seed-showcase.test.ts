@@ -61,6 +61,8 @@ const PAGES = [
   "/api/dashboard/my-work",
   "/api/activity-reports/team",
   "/api/activity-reports/options",
+  "/api/activity-reports/mine",
+  "/api/activity-reports/templates",
   "/api/demo/accounts",
 ];
 
@@ -79,6 +81,9 @@ describe("the demo site's showcase", () => {
       "reviewed",
       "todo",
     ]);
+    const mine = (await read("/api/activity-reports/mine", "ar")).items as { stage: string }[];
+    expect(mine.map((report) => report.stage)).toEqual(["review"]);
+    expect((await read("/api/activity-reports/templates", "ar")).items).toHaveLength(1);
   });
 
   it("shows no Arabic to an English, French, German, Spanish or Italian reader", async () => {
@@ -88,6 +93,15 @@ describe("the demo site's showcase", () => {
         expect(body.match(ARABIC), `${page} in ${language}`).toBeNull();
       }
     }
+  });
+
+  it("gives people a name of each language", async () => {
+    const names = async (language: string) =>
+      JSON.stringify(await read("/api/demo/accounts", language));
+    expect(await names("en")).toContain("James Carter");
+    expect(await names("fr")).toContain("Julien Moreau");
+    expect(await names("de")).toContain("Jonas Becker");
+    expect(await names("ar")).toContain("خالد العتيبي");
   });
 
   it("reads in each language on the client's side too", async () => {

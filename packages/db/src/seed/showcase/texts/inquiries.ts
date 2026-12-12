@@ -1,5 +1,4 @@
 import type { DemoText } from "../../demo-text-type";
-import { latinName } from "./latin-name";
 
 /** The showcase public inquiry, its questions and the visitors who answered. */
 export const inquiryTexts = {
@@ -67,7 +66,14 @@ export const inquiryTexts = {
     es: "Una identidad visual",
     it: "Un’identità visiva",
   },
-  leadOne: latinName("عبد الرحمن الفهد", "Abdulrahman Al-Fahad"),
+  leadOne: {
+    ar: "عبد الرحمن الفهد",
+    en: "Adam Foster",
+    fr: "Antoine Rousseau",
+    de: "Andreas Lang",
+    es: "Alberto Medina",
+    it: "Andrea Fontana",
+  },
   leadOneCompany: {
     ar: "مخبز السنابل",
     en: "Sanabel Bakery",
@@ -76,7 +82,14 @@ export const inquiryTexts = {
     es: "Panadería Sanabel",
     it: "Panetteria Sanabel",
   },
-  leadTwo: latinName("جود المالكي", "Joud Al-Malki"),
+  leadTwo: {
+    ar: "جود المالكي",
+    en: "Jade Morgan",
+    fr: "Juliette Fabre",
+    de: "Julia Neumann",
+    es: "Julia Serrano",
+    it: "Giulia Rinaldi",
+  },
   leadTwoCompany: {
     ar: "مركز جود للياقة",
     en: "Joud Fitness Centre",
@@ -85,7 +98,14 @@ export const inquiryTexts = {
     es: "Centro de fitness Joud",
     it: "Centro fitness Joud",
   },
-  leadThree: latinName("سلمان العنزي", "Salman Al-Anazi"),
+  leadThree: {
+    ar: "سلمان العنزي",
+    en: "Samuel Hart",
+    fr: "Simon Perrin",
+    de: "Sebastian Roth",
+    es: "Sergio Cano",
+    it: "Stefano Gatti",
+  },
   leadThreeCompany: {
     ar: "العنزي للسيارات",
     en: "Al-Anazi Motors",

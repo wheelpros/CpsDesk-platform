@@ -9,6 +9,7 @@ import { seedMessages } from "./steps/messages";
 import { seedNotesAndAnnouncements } from "./steps/notes";
 import { seedPhotos } from "./steps/photos";
 import { seedProjectImages } from "./steps/project-images";
+import { seedReportPlans } from "./steps/report-plans";
 import { seedReports } from "./steps/reports";
 
 const STEPS = [
@@ -21,6 +22,7 @@ const STEPS = [
   ["inquiries", seedInquiries],
   ["files library", seedLibrary],
   ["activity reports", seedReports],
+  ["report plans and templates", seedReportPlans],
 ] as const;
 
 /**

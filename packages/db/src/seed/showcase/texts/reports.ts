@@ -20,11 +20,11 @@ export const reportTexts = {
   },
   sendDraftsOutcome: {
     ar: "أُرسلت، ووافقت ريم على اثنتين من ثلاث.",
-    en: "Sent; Reem approved two of the three.",
-    fr: "Envoyés ; Reem en a validé deux sur trois.",
-    de: "Verschickt; Reem hat zwei von drei freigegeben.",
-    es: "Enviados; Reem aprobó dos de los tres.",
-    it: "Inviate; Reem ne ha approvate due su tre.",
+    en: "Sent; Rachel approved two of the three.",
+    fr: "Envoyés ; Romane en a validé deux sur trois.",
+    de: "Verschickt; Rebecca hat zwei von drei freigegeben.",
+    es: "Enviados; Rocío aprobó dos de los tres.",
+    it: "Inviate; Rita ne ha approvate due su tre.",
   },
   lumenReport: {
     ar: "تجهيز التقرير الشهري لعيادات لومن",
@@ -60,10 +60,10 @@ export const reportTexts = {
   },
   saraReviewNote: {
     ar: "عمل ممتاز، شكراً سارة.",
-    en: "Great work, thank you Sara.",
-    fr: "Excellent travail, merci Sara.",
-    de: "Sehr gute Arbeit, danke Sara.",
-    es: "Excelente trabajo, gracias Sara.",
+    en: "Great work, thank you Sarah.",
+    fr: "Excellent travail, merci Sophie.",
+    de: "Sehr gute Arbeit, danke Sabine.",
+    es: "Excelente trabajo, gracias Sofía.",
     it: "Ottimo lavoro, grazie Sara.",
   },
   omarTitle: {
