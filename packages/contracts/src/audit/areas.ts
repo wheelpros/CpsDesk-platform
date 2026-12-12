@@ -8,6 +8,7 @@ export const AUDIT_AREAS = [
   "inquiries",
   "meetings",
   "files",
+  "reports",
   "announcements",
   "account",
   "settings",

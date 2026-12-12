@@ -120,6 +120,19 @@
         "folder_renamed": "أعاد <who>{{who}}</who> تسمية المجلد <what>{{what}}</what>",
         "folder_deleted": "حذف <who>{{who}}</who> المجلد <what>{{what}}</what>"
       },
+      "report": {
+        "requested": "طلب <who>{{who}}</who> التقرير <what>{{what}}</what>",
+        "plan_changed": "غيّر <who>{{who}}</who> خطة التقرير <what>{{what}}</what>",
+        "withdrawn": "سحب <who>{{who}}</who> التقرير <what>{{what}}</what>",
+        "sent": "أرسل <who>{{who}}</who> التقرير <what>{{what}}</what>",
+        "returned": "أعاد <who>{{who}}</who> التقرير <what>{{what}}</what> للتعديل",
+        "reviewed": "راجع <who>{{who}}</who> التقرير <what>{{what}}</what>",
+        "reopened": "أعاد <who>{{who}}</who> فتح التقرير <what>{{what}}</what>",
+        "reviewers_changed": "غيّر <who>{{who}}</who> مراجعي التقرير <what>{{what}}</what>",
+        "template_created": "أنشأ <who>{{who}}</who> قالب التقرير <what>{{what}}</what>",
+        "template_changed": "عدّل <who>{{who}}</who> قالب التقرير <what>{{what}}</what>",
+        "template_deleted": "حذف <who>{{who}}</who> قالب التقرير <what>{{what}}</what>"
+      },
       "announcement": {
         "sent": "أرسل <who>{{who}}</who> الإعلان <what>{{what}}</what>"
       },

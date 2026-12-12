@@ -2,23 +2,19 @@ import { PAGE_SIZE, type MyTaskType, type MyWorkItem } from "@cpsdesk/contracts"
 import { useTranslation } from "react-i18next";
 import { Card, CardTitle } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
+import { TaskCell } from "../tasks/kinds/task-cell";
+import { taskKey, taskSearchText, taskTypeOf } from "../tasks/kinds/task-details";
+import { TaskTypeBadge } from "../tasks/kinds/task-type-badge";
+import { TaskTypeFilter } from "../tasks/kinds/task-type-filter";
 import { DueCell, EmptyTasks } from "../tasks/task-cells";
 import { TaskGroups } from "../tasks/task-groups";
 import { TaskToolbar } from "../tasks/task-toolbar";
 import { useTaskList } from "../tasks/use-task-list";
-import {
-  TaskCell,
-  TaskTypeBadge,
-  TaskTypeFilter,
-  taskKey,
-  taskSearchText,
-  taskTypeOf,
-} from "../tasks/task-kinds";
 import { MyStatusCell } from "./my-status-cell";
 
 const statusOf = (item: MyWorkItem) => item.myStatus;
 
-/** My tasks: my phases, posts and new leads, grouped by my own status, which I change right here. */
+/** My tasks: what needs me, grouped by my own status. All but a report's changes right here. */
 export function MyTasksPanel({ items }: { items: readonly MyWorkItem[] }) {
   const { t } = useTranslation();
   const list = useTaskList<MyWorkItem, MyTaskType>(items, {

@@ -84,6 +84,19 @@
         "no-speech": "Rien n'a été entendu. Réessayez un peu plus près du micro.",
         "failed": "La saisie vocale s'est arrêtée. Réessayez."
       }
+    },
+    "time": {
+      "label": "Période",
+      "anyTime": "Toute période",
+      "from": "Du",
+      "to": "Au",
+      "clearDate": "Effacer la date",
+      "ranges": {
+        "today": "Aujourd’hui",
+        "week": "7 derniers jours",
+        "month": "30 derniers jours",
+        "custom": "Dates personnalisées"
+      }
     }
   },
   "demo": {

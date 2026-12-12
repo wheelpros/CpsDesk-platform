@@ -120,6 +120,19 @@
         "folder_renamed": "<who>{{who}}</who> a renommé le dossier <what>{{what}}</what>",
         "folder_deleted": "<who>{{who}}</who> a supprimé le dossier <what>{{what}}</what>"
       },
+      "report": {
+        "requested": "<who>{{who}}</who> a demandé le rapport <what>{{what}}</what>",
+        "plan_changed": "<who>{{who}}</who> a modifié le plan du rapport <what>{{what}}</what>",
+        "withdrawn": "<who>{{who}}</who> a retiré le rapport <what>{{what}}</what>",
+        "sent": "<who>{{who}}</who> a envoyé le rapport <what>{{what}}</what>",
+        "returned": "<who>{{who}}</who> a renvoyé le rapport <what>{{what}}</what> pour modifications",
+        "reviewed": "<who>{{who}}</who> a relu le rapport <what>{{what}}</what>",
+        "reopened": "<who>{{who}}</who> a rouvert le rapport <what>{{what}}</what>",
+        "reviewers_changed": "<who>{{who}}</who> a changé les relecteurs du rapport <what>{{what}}</what>",
+        "template_created": "<who>{{who}}</who> a créé le modèle de rapport <what>{{what}}</what>",
+        "template_changed": "<who>{{who}}</who> a modifié le modèle de rapport <what>{{what}}</what>",
+        "template_deleted": "<who>{{who}}</who> a supprimé le modèle de rapport <what>{{what}}</what>"
+      },
       "announcement": {
         "sent": "<who>{{who}}</who> a envoyé l’annonce <what>{{what}}</what>"
       },

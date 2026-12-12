@@ -1,0 +1,126 @@
+{
+  "reports": {
+    "form": {
+      "createSubtitle": "Beschreiben Sie Ihre Arbeit und senden Sie sie zur Prüfung.",
+      "requestSubtitle": "Planen Sie die Aktivitäten. Jede Person füllt ihre eigene Kopie aus.",
+      "editTitle": "Bericht bearbeiten",
+      "editPlanSubtitle": "Ändern Sie den Plan. Die Person wird informiert.",
+      "steps": {
+        "label": "Schritte des Berichts",
+        "needsFix": "Muss korrigiert werden",
+        "details": {
+          "title": "Details",
+          "own": "Wie der Bericht heißt und wer ihn prüft.",
+          "request": "Was Sie anfordern, von wem und bis wann."
+        },
+        "activities": {
+          "title": "Aktivitäten",
+          "own": "Woran Sie gearbeitet haben, wie weit es ist und was daraus wurde.",
+          "request": "Was zu tun ist. Status und Ergebnis tragen sie selbst ein."
+        },
+        "endOfDay": {
+          "title": "Tagesende",
+          "own": "Was übrig ist, was folgt und wo Sie Hilfe brauchen."
+        },
+        "preview": {
+          "title": "Vorschau",
+          "request": "Sehen Sie es durch und senden Sie es."
+        }
+      },
+      "fixSteps": "Korrigieren Sie zuerst diese Schritte: {{steps}}.",
+      "back": "Zurück",
+      "next": "Weiter",
+      "saveDraft": "Entwurf speichern",
+      "sendForReview": "Zur Prüfung senden",
+      "sendRequest": "Anfrage senden",
+      "saveChanges": "Änderungen speichern",
+      "title": "Titel",
+      "titlePlaceholder": "Kundenkontakte dieser Woche",
+      "titleRequired": "Geben Sie dem Bericht einen Titel.",
+      "optional": "Optional",
+      "reviewers": "Prüfer",
+      "reviewersHint": "Jede dieser Personen kann die Prüfung abschließen.",
+      "noReviewers": "Noch kein Prüfer ausgewählt.",
+      "addReviewer": "Prüfer hinzufügen",
+      "reviewersRequired": "Wählen Sie mindestens einen Prüfer.",
+      "people": "Personen",
+      "addPerson": "Person hinzufügen",
+      "everyoneAdded": "Alle sind hinzugefügt",
+      "peopleRequired": "Wählen Sie mindestens eine Person.",
+      "removePerson": "{{name}} entfernen",
+      "dueDate": "Fälligkeitsdatum",
+      "dueRequired": "Wählen Sie heute oder einen späteren Tag.",
+      "notSet": "Noch nicht festgelegt",
+      "saved": "{{name}} wurde als Entwurf gespeichert",
+      "planSaved": "Der Plan von {{name}} wurde gespeichert",
+      "filesFailed": "Der Bericht wurde als Entwurf gespeichert, aber diese Dateien wurden nicht aktualisiert: {{names}}",
+      "sendFailed": "Der Bericht wurde als Entwurf gespeichert, aber nicht gesendet. Öffnen Sie ihn und versuchen Sie es erneut.",
+      "stale": "Dieser Bericht wurde geändert, während Sie ihn bearbeitet haben. Laden Sie ihn neu.",
+      "activityStarted": "An einer Aktivität, die Sie geändert oder entfernt haben, wird bereits gearbeitet. Laden Sie den Bericht neu und lassen Sie sie unverändert.",
+      "leave": {
+        "title": "Ohne Speichern verlassen?",
+        "body": "Ihre Eingaben sind noch nicht gespeichert."
+      },
+      "requested_one": "Anfrage an {{count}} Person gesendet",
+      "requested_other": "Anfrage an {{count}} Personen gesendet",
+      "backToReport": "Zurück zum Bericht"
+    },
+    "activity": {
+      "heading": "Aktivität {{number}}",
+      "untitled": "Neue Aktivität",
+      "missing": "Hier fehlt etwas.",
+      "title": "Was zu tun ist",
+      "titleRequired": "Schreiben Sie, was zu tun ist, oder entfernen Sie diese Aktivität.",
+      "required": "Fügen Sie mindestens eine Aktivität hinzu.",
+      "details": "Details",
+      "status": "Status",
+      "outcome": "Ergebnis",
+      "outcomePlaceholder": "Was daraus wurde",
+      "add": "Aktivität hinzufügen",
+      "full": "Ein Bericht enthält höchstens {{max}} Aktivitäten.",
+      "moveUp": "Aktivität {{number}} nach oben",
+      "moveDown": "Aktivität {{number}} nach unten",
+      "remove": "Aktivität {{number}} entfernen",
+      "removed": "Aktivität entfernt",
+      "loadTemplate": "Vorlage laden",
+      "noTemplates": "Noch keine Vorlagen",
+      "bringUnfinished": "Unerledigtes übernehmen",
+      "nothingUnfinished": "In Ihrem letzten Bericht ist nichts offen.",
+      "brought_one": "{{count}} offene Aktivität aus Ihrem letzten Bericht übernommen",
+      "brought_other": "{{count}} offene Aktivitäten aus Ihrem letzten Bericht übernommen"
+    },
+    "work": {
+      "todo": "Zu erledigen",
+      "in_progress": "In Arbeit",
+      "follow_up": "Nachfassen",
+      "done": "Erledigt"
+    },
+    "day": {
+      "outstanding": "Offene Arbeit",
+      "outstandingPlaceholder": "Was übrig ist und worauf es wartet",
+      "priorities": "Prioritäten für morgen",
+      "prioritiesPlaceholder": "Womit Sie morgen beginnen",
+      "challenges": "Probleme oder benötigte Hilfe",
+      "challengesPlaceholder": "Probleme, Verzögerungen oder Hilfe, die Sie brauchen",
+      "priority": "Priorität",
+      "priorityRequired": "Wählen Sie, wie dringend es ist.",
+      "level": {
+        "low": "Niedrig",
+        "medium": "Mittel",
+        "high": "Hoch"
+      },
+      "files": "Dateien",
+      "addFiles": "Dateien zum Bericht hinzufügen",
+      "filesHint": "Bis zu {{max}} Dateien, je 8 MB"
+    },
+    "send": {
+      "title": "Diesen Bericht senden?",
+      "notDone": "Diese sind nicht erledigt. Sie werden so gesendet, wie sie sind.",
+      "allDone": "Alle Aktivitäten sind erledigt.",
+      "action": "Bericht senden",
+      "again": "Erneut senden",
+      "keepWorking": "Weiterarbeiten",
+      "done": "Bericht gesendet. Ihre Prüfer wurden informiert."
+    }
+  }
+}

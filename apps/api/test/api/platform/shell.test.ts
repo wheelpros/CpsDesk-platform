@@ -22,8 +22,8 @@ const counts = (cookie?: string, subdomain = "acme") =>
 
 describe("GET /shell/counts", () => {
   it.each([
-    ["director", { messages: 0, notifications: 0, inquiries: 0 }],
-    ["admin", { messages: 0, notifications: 0 }],
+    ["director", { messages: 0, notifications: 0, inquiries: 0, activityReports: 0 }],
+    ["admin", { messages: 0, notifications: 0, activityReports: 0 }],
     ["client", { messages: 0, notifications: 0 }],
   ] as const)("answers the %s with the shared contract", async (role, expected) => {
     const cookie = await signIn(testApp.app, "acme", DEMO_PASSWORD, demoEmail(role, "acme"));

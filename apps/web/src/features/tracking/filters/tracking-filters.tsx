@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { FilterSelect } from "@/shared/ui/filter-select";
+import { RecordFilter } from "@/shared/ui/filters/record-filter";
+import { TimeFilter } from "@/shared/ui/filters/time-filter";
 import { trackingFiltersQuery } from "../tracking-queries";
 import { areaOptions, personOptions, viaOptions } from "./filter-options";
-import { RecordFilter } from "./record-filter";
-import { TimeFilter } from "./time-filter";
 import type { TrackingSearch } from "./tracking-search";
 
 interface TrackingFiltersProps {

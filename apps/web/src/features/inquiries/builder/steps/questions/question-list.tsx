@@ -6,9 +6,9 @@ import { Button } from "@/shared/ui/button";
 import { FormCard } from "@/shared/ui/form-steps/form-card";
 import type { InquiryFormValues } from "../../model/inquiry-form-schema";
 import { blankQuestion } from "../../model/inquiry-values";
-import { useErrorOf } from "../../../common/use-error-of";
+import { useErrorOf } from "@/shared/hooks/use-error-of";
 import { QuestionEditor } from "./question-editor";
-import { useOpenQuestion } from "./use-open-question";
+import { useOpenItem } from "@/shared/hooks/use-open-item";
 
 interface QuestionListProps {
   form: UseFormReturn<InquiryFormValues>;
@@ -20,7 +20,7 @@ export function QuestionList({ form, leadCount }: QuestionListProps) {
   const { t } = useTranslation();
   const errorOf = useErrorOf(form);
   const questions = useFieldArray({ control: form.control, name: "questions", keyName: "key" });
-  const opened = useOpenQuestion(form.formState.errors.questions);
+  const opened = useOpenItem(form.formState.errors.questions);
   const full = questions.fields.length >= INQUIRY_QUESTION_LIMIT;
   const listError = errorOf("questions");
 
@@ -69,7 +69,7 @@ export function QuestionList({ form, leadCount }: QuestionListProps) {
             disabled={full}
             onClick={() => {
               questions.append(blankQuestion(type));
-              opened.added(questions.fields.length);
+              opened.show(questions.fields.length);
               form.clearErrors("questions");
             }}
           >

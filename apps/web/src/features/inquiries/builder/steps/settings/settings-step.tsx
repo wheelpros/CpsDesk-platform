@@ -6,7 +6,7 @@ import { FormCard } from "@/shared/ui/form-steps/form-card";
 import { Input } from "@/shared/ui/input";
 import { SwitchRow } from "@/shared/ui/switch-row";
 import type { InquiryFormValues } from "../../model/inquiry-form-schema";
-import { useErrorOf } from "../../../common/use-error-of";
+import { useErrorOf } from "@/shared/hooks/use-error-of";
 import { InquiryStepHeading } from "../inquiry-step-heading";
 import { ClosingDayField } from "./closing-day-field";
 import { OwnerField } from "./owner-field";

@@ -106,6 +106,16 @@ Everything that needs a person, at `/notifications`, reached from its menu item 
 - **Delivery**: the menu badge updates live on the shared stream, with a short sound in the visible tab (on by default). Browser push goes to people who are away and want that category by push (on by default for forms, calendar and leads); it opens `/notifications?open=<id>`, which reads the notice and goes on to its page. Emails stay where the portal already sent them (forms, calendar, files, leads and announcements), and each can be turned off per category under Preferences.
 - **Announcements**: people with `announcements.send` (the Director, unless granted) write one to the team or to client companies, everyone or picked by name, with an optional date, picture (sent straight after, up to 3 MB) and email. Each recipient gets a notice that opens it in full.
 
+## Activity reports
+
+Staff report on their own work at `/activity-reports`: a report of their own (`reports.self`), or one someone requested from them (`reports.create`, one copy per person with a due day). It is filled in, sent, reviewed activity by activity, and sent back or marked as reviewed. Routes are under `/api/activity-reports`.
+
+- **Who sees what**: the Director and holders of `reports.view_all` see everyone's; others see their own and those they requested or review. Someone's own report stays private until it is sent. The rules are in `modules/reports/access`: `report-rules.ts` for what a person may do, `report-scope.ts` for what they may see. Managers and departments join in `reaches` there.
+- **Filling in** saves each answer as it is left. A report sent back opens only the activities that need changes. Reviews and plan edits name the version they started from; a clash answers 409 `report_changed`.
+- **Reviewing** is for the chosen reviewers who hold `reports.review` or `reports.create`, and for the Director; nobody reviews their own. Only the Director reopens a reviewed report.
+- **Reminders**: a request still unsent at 4 pm agency time on its due day gets one notice. The menu badge counts the reports waiting for the person, and the dashboard lists them, with late ones and those waiting for review under Team tasks.
+- **Files** go through the API; pictures are re-encoded to WebP. **Templates** hold a list of activities to load into a report or a request.
+
 ## Tracking
 
 Who changed what in the agency, and when, at `/tracking` for people with `events.view` (the Director, unless granted). Routes are under `/api/audit-events`.

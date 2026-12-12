@@ -7,7 +7,7 @@ import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
 import type { InquiryFormValues } from "../../model/inquiry-form-schema";
 import { slugFrom } from "../../model/slug";
-import { useErrorOf } from "../../../common/use-error-of";
+import { useErrorOf } from "@/shared/hooks/use-error-of";
 import { InquiryStepHeading } from "../inquiry-step-heading";
 import { SlugField } from "./slug-field";
 

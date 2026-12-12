@@ -41,4 +41,11 @@ export const ar: Sentences = {
   "clients.manager_assigned": (p) => `أصبحت مدير الحساب للعميل ${iso(p.client)}`,
   "clients.sign_up_waiting": (p) => `طلب ${iso(p.name)} من ${iso(p.company)} الانضمام`,
   "announcements.sent": (p) => `إعلان: ${iso(p.title)}`,
+  "reports.requested": (p) => `طلب ${iso(p.actor)} منك تقريرًا: ${iso(p.title)}`,
+  "reports.plan_changed": (p) => `غيّر ${iso(p.actor)} خطة تقريرك ${iso(p.title)}`,
+  "reports.withdrawn": (p) => `سحب ${iso(p.actor)} التقرير ${iso(p.title)}`,
+  "reports.due_today": (p) => `موعد ${iso(p.title)} اليوم ولم يُرسل بعد`,
+  "reports.sent": (p) => `أرسل ${iso(p.actor)} التقرير ${iso(p.title)} لمراجعتك`,
+  "reports.returned": (p) => `أعاد ${iso(p.actor)} تقريرك ${iso(p.title)} للتعديل`,
+  "reports.reviewed": (p) => `راجع ${iso(p.actor)} تقريرك ${iso(p.title)}`,
 };

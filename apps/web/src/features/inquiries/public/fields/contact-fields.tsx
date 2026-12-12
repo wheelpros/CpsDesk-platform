@@ -3,7 +3,7 @@ import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
-import { useErrorOf } from "../../common/use-error-of";
+import { useErrorOf } from "@/shared/hooks/use-error-of";
 import type { AskedForm, LeadFormValues } from "../model/lead-form-schema";
 
 interface ContactFieldsProps {

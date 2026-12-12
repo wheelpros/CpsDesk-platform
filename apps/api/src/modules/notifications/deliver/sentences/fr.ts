@@ -34,4 +34,13 @@ export const fr: Sentences = {
   "clients.sign_up_waiting": (p) =>
     `${iso(p.name)} de ${iso(p.company)} a demandé à rejoindre le portail`,
   "announcements.sent": (p) => `Annonce : ${iso(p.title)}`,
+  "reports.requested": (p) => `${iso(p.actor)} vous a demandé un rapport : ${iso(p.title)}`,
+  "reports.plan_changed": (p) =>
+    `${iso(p.actor)} a modifié le plan de votre rapport ${iso(p.title)}`,
+  "reports.withdrawn": (p) => `${iso(p.actor)} a retiré le rapport ${iso(p.title)}`,
+  "reports.due_today": (p) => `${iso(p.title)} est attendu aujourd’hui et n’est pas encore envoyé`,
+  "reports.sent": (p) => `${iso(p.actor)} vous a envoyé ${iso(p.title)} à relire`,
+  "reports.returned": (p) =>
+    `${iso(p.actor)} a renvoyé votre rapport ${iso(p.title)} avec des modifications`,
+  "reports.reviewed": (p) => `${iso(p.actor)} a relu votre rapport ${iso(p.title)}`,
 };

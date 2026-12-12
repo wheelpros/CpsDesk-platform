@@ -14,8 +14,7 @@ export function StepHeading({ step }: { step: PostStep }) {
   return (
     <Heading
       title={t(`content.steps.${step}.title`)}
-      audience={AUDIENCE[step]}
-      audienceLabel={t(`content.steps.${step}.audience`)}
+      audience={{ kind: AUDIENCE[step], label: t(`content.steps.${step}.audience`) }}
       description={t(`content.steps.${step}.hint`)}
     />
   );

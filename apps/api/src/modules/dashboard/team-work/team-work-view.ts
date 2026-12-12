@@ -1,5 +1,6 @@
 import type { TeamMember, TeamPerson, TeamWork, TeamWorkItem } from "@cpsdesk/contracts";
 import { photoUrlOf } from "../../photos/photo-url";
+import { teamReportItems } from "../reports/team-reports";
 import { buildTrend } from "../trend/build-trend";
 import { byStatusThenDue, countByStatus, isOverdue } from "../work-order";
 import type { TeamAssignmentRow, TeamPhaseRow, TeamSnapshot } from "./team-work.repository";
@@ -60,8 +61,8 @@ function everyoneOn(
 }
 
 /**
- * Team tasks: every phase in scope with its people, and the posts and new
- * leads within reach. The person filter keeps the tasks that person is on; the people to pick
+ * Team tasks: every phase in scope with its people, and the posts, new
+ * leads and reports within reach. The person filter keeps the tasks that person is on; the people to pick
  * from stay the whole team's.
  */
 export function presentTeamWork(
@@ -79,6 +80,7 @@ export function presentTeamWork(
     ...phaseItems,
     ...postItems(snapshot.posts, snapshot.postParts, person, today),
     ...leadItems(snapshot.leads, person),
+    ...teamReportItems(snapshot.reports, person),
   ].sort(byStatusThenDue);
   return {
     items,
@@ -90,6 +92,7 @@ export function presentTeamWork(
     people: everyoneOn([
       ...snapshot.assignments,
       ...otherPeople(snapshot.postParts, snapshot.leads),
+      ...snapshot.reports.flatMap((report) => report.waitingFor),
     ]),
     ...trendOf(snapshot, phaseItems, person, now, today),
   };

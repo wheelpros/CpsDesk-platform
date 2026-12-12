@@ -62,6 +62,22 @@ describe("the dashboard across agencies", () => {
     expect((await team("acme", `?person=${betaDirector}`)).items).toEqual([]);
   });
 
+  it("lists only the host's reports", async () => {
+    const report = await call("POST", "/api/activity-reports", host("beta"), {
+      title: "Beta-only report",
+      reviewerIds: [],
+      activities: [],
+      endOfDay: { outstanding: null, priorities: null, challenges: null, challengePriority: null },
+    });
+    const { id } = report.json();
+    const reportsOn = async (subdomain: string) =>
+      (await call("GET", "/api/dashboard/my-work", host(subdomain)))
+        .json()
+        .items.map((i: { reportId?: string }) => i.reportId);
+    expect(await reportsOn("beta")).toContain(id);
+    expect(await reportsOn("acme")).not.toContain(id);
+  });
+
   it("shows a client only their own agency's updates on the calendar", async () => {
     await betaWork();
     const range = "/api/dashboard/calendar?from=2020-01-01&to=2020-01-31";

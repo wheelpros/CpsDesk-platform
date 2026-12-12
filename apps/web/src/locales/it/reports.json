@@ -1,0 +1,133 @@
+{
+  "reports": {
+    "subtitle": {
+      "mine": "A cosa hai lavorato e cosa ti aspetta ancora.",
+      "team": "Il lavoro del tuo team e cosa attende la tua revisione.",
+      "templates": "Attività che usi spesso."
+    },
+    "tabs": {
+      "label": "Mostra",
+      "mine": "I miei report",
+      "team": "Team",
+      "templates": "Modelli",
+      "waiting": "In attesa della tua revisione: {{total}}"
+    },
+    "back": {
+      "mine": "Torna a I miei report",
+      "team": "Torna a Team",
+      "templates": "Torna a Modelli"
+    },
+    "create": "Crea report",
+    "request": "Richiedi report",
+    "groups": {
+      "needsYou": "Ti aspettano ({{total}})",
+      "sent": "Inviati"
+    },
+    "columns": {
+      "report": "Report",
+      "person": "Persona",
+      "due": "Scadenza",
+      "done": "Fatto",
+      "status": "Stato",
+      "actions": "Azioni"
+    },
+    "stage": {
+      "todo": "Da compilare",
+      "progress": "In corso",
+      "review": "Da revisionare",
+      "changes": "Da modificare",
+      "reviewed": "Revisionato"
+    },
+    "statusFilter": {
+      "unsent": "Non inviati",
+      "overdue": "In ritardo"
+    },
+    "overdue": "In ritardo",
+    "needsHelp": "Serve aiuto",
+    "noDue": "Senza scadenza",
+    "progress": "{{done}} di {{total}}",
+    "progressDone": "{{done}} di {{total}} fatte",
+    "dueOn": "Scadenza: {{date}}",
+    "source": {
+      "mine": "Creato da te",
+      "own": "Report personale",
+      "requested": "Richiesto da <b>{{name}}</b>"
+    },
+    "formerMember": "Ex membro del team",
+    "actionsFor": "Azioni per {{name}}",
+    "open": "Apri",
+    "edit": "Modifica",
+    "tiles": {
+      "label": "I report in sintesi"
+    },
+    "filters": {
+      "search": "Cerca per titolo o persona",
+      "person": "Persona",
+      "everyone": "Tutti",
+      "searchPeople": "Cerca persone",
+      "noPeople": "Nessuna corrispondenza",
+      "status": "Stato",
+      "anyStatus": "Qualsiasi stato",
+      "clear": "Cancella filtri",
+      "show": "Mostra report"
+    },
+    "empty": {
+      "mine": {
+        "title": "Ancora nessun report",
+        "canCreate": "Creane uno per il tuo lavoro o attendi una richiesta.",
+        "wait": "Un report appare qui quando qualcuno te lo chiede."
+      },
+      "team": {
+        "title": "Ancora nessun report del team",
+        "body": "Qui appaiono i report che chiedi e quelli che ti inviano."
+      },
+      "noMatch": {
+        "title": "Nessun report corrisponde",
+        "body": "Modifica la ricerca o cancella i filtri."
+      }
+    },
+    "pager": {
+      "mine": "Pagine dei miei report",
+      "team": "Pagine dei report del team"
+    },
+    "withdraw": {
+      "action": "Ritira",
+      "title": "Ritirare questo report?",
+      "body": "Nessuno ha iniziato {{name}}. Verrà rimosso e la persona saprà che non deve più compilarlo.",
+      "done": "{{name}} è stato ritirato",
+      "failed": "Questo report non può essere rimosso ora. Ricarica per vedere cosa è cambiato.",
+      "keep": "Mantienilo"
+    },
+    "delete": {
+      "action": "Elimina bozza",
+      "title": "Eliminare questa bozza?",
+      "body": "{{name}} e i suoi file verranno rimossi per sempre.",
+      "done": "{{name}} è stato eliminato"
+    },
+    "templates": {
+      "new": "Nuovo modello",
+      "editTitle": "Modifica modello",
+      "formSubtitle": "Caricalo in un report e cambia ciò che serve.",
+      "by": "Di <b>{{name}}</b>",
+      "name": "Nome",
+      "nameRequired": "Dai un nome al modello.",
+      "save": "Salva modello",
+      "saved": "{{name}} è stato salvato",
+      "stale": "Qualcuno ha modificato questo modello mentre lo stavi modificando. Ricaricalo per vedere le modifiche.",
+      "pager": "Pagine dei modelli",
+      "empty": {
+        "title": "Ancora nessun modello",
+        "body": "Salva un elenco di attività e caricalo in qualsiasi report."
+      },
+      "delete": {
+        "action": "Elimina",
+        "title": "Eliminare questo modello?",
+        "body": "{{name}} verrà rimosso. I report già creati restano invariati.",
+        "done": "{{name}} è stato eliminato"
+      },
+      "count_one": "{{count}} attività",
+      "count_other": "{{count}} attività",
+      "count_many": "{{count}} attività"
+    }
+  }
+}

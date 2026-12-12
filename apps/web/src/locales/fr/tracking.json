@@ -38,6 +38,7 @@
       "inquiries": "Demandes",
       "meetings": "Réunions",
       "files": "Fichiers",
+      "reports": "Rapports d’activité",
       "announcements": "Annonces",
       "account": "Connexion et compte",
       "settings": "Paramètres"
@@ -63,6 +64,7 @@
       "title": "Titre",
       "startDate": "Date de début",
       "endDate": "Échéance",
+      "dueDate": "Échéance",
       "status": "Statut",
       "progress": "Avancement",
       "managerUserId": "Chef de projet",
@@ -142,17 +144,6 @@
       "noClients": "Aucun client ne correspond",
       "via": "Effectuée via",
       "anyWay": "Tous les moyens",
-      "time": "Période",
-      "anyTime": "Toute période",
-      "from": "Du",
-      "to": "Au",
-      "clearDate": "Effacer la date",
-      "ranges": {
-        "today": "Aujourd’hui",
-        "week": "7 derniers jours",
-        "month": "30 derniers jours",
-        "custom": "Dates personnalisées"
-      },
       "label": "Filtres",
       "labelActive_one": "Filtres, {{count}} actif",
       "labelActive_many": "Filtres, {{count}} actifs",

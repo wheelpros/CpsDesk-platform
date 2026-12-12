@@ -5,7 +5,7 @@ export interface StepBarItem<S extends string> {
   id: S;
   title: string;
   /** Who the step is for, shown under its title from a tablet up. */
-  caption: string;
+  caption?: string;
 }
 
 interface StepBarProps<S extends string> {
@@ -57,9 +57,11 @@ export function StepBar<S extends string>(props: StepBarProps<S>) {
                 </span>
                 <span className="grid min-w-0">
                   <span className="truncate text-[13px] font-bold">{step.title}</span>
-                  <span className="truncate text-xs text-ink-muted max-tablet:hidden">
-                    {isFailed ? needsFixLabel : step.caption}
-                  </span>
+                  {(isFailed || step.caption) && (
+                    <span className="truncate text-xs text-ink-muted max-tablet:hidden">
+                      {isFailed ? needsFixLabel : step.caption}
+                    </span>
+                  )}
                 </span>
               </button>
             </li>

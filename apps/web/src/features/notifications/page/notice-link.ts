@@ -42,6 +42,8 @@ export function noticeLink(item: NotificationItem, side: Side) {
       return linkOptions({ to: "/clients/$id", params: { id } });
     case "sign_up":
       return linkOptions({ to: "/clients/sign-ups/$id", params: { id } });
+    case "report":
+      return linkOptions({ to: "/activity-reports/$id", params: { id } });
     case "announcement":
       return linkOptions({ to: "/notifications", search: { announcement: id } });
   }

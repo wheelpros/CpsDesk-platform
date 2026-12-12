@@ -1,0 +1,87 @@
+{
+  "reports": {
+    "details": {
+      "tabs": {
+        "label": "Report",
+        "activities": "Attività",
+        "endOfDay": "Fine giornata",
+        "history": "Cronologia"
+      },
+      "facts": {
+        "status": "Stato",
+        "due": "Scadenza",
+        "done": "Fatto",
+        "reviewers": "Revisori"
+      },
+      "noReviewer": "Nessuno scelto",
+      "next": "Attività successiva",
+      "noActivities": "Ancora nessuna attività.",
+      "noOutcome": "Nessun risultato scritto.",
+      "noAnswer": "Nessuna risposta.",
+      "noFiles": "Nessun file.",
+      "filesStay": "I file già inviati restano con il report. Puoi aggiungerne altri.",
+      "fileFailed": "Impossibile aggiungere {{name}}. Riprova.",
+      "priority": {
+        "low": "Priorità bassa",
+        "medium": "Priorità media",
+        "high": "Priorità alta"
+      }
+    },
+    "fill": {
+      "note": "Nessuno lo revisiona finché non lo invii.",
+      "fixNote": "Solo le attività rimandate possono cambiare.",
+      "saving": "Salvataggio…",
+      "saved": "Salvato",
+      "notSaved": "Non salvato",
+      "retry": "Riprova",
+      "leave": {
+        "title": "Uscire senza salvare?",
+        "body": "La tua ultima modifica non ha raggiunto il server."
+      },
+      "addOwn": "Aggiungi una tua attività",
+      "addTitle": "Aggiungi un'attività",
+      "added": "Attività aggiunta",
+      "toFix": "Da correggere",
+      "approved": "Approvata",
+      "feedback": "Commento"
+    },
+    "review": {
+      "verdictFor": "La tua revisione dell'attività {{number}}",
+      "approve": "Approva",
+      "needsChanges": "Da modificare",
+      "feedback": "Cosa va cambiato?",
+      "feedbackRequired": "Scrivi cosa va cambiato.",
+      "note": "Nota per l'autore",
+      "allApproved": "Tutto è approvato, a meno che tu non chieda modifiche.",
+      "tally": "{{changes}} da correggere, {{approved}} approvate",
+      "finish": "Segna come revisionato",
+      "sendBack": "Rimanda",
+      "finished": "Revisionato. {{name}} è stato avvisato.",
+      "sentBack": "Rimandato a {{name}} con i tuoi commenti.",
+      "changed": "Questo report è cambiato o è stato revisionato da altri. Ricaricalo.",
+      "leave": {
+        "title": "Uscire senza finire la revisione?",
+        "body": "Le tue decisioni e i tuoi commenti non sono ancora inviati."
+      }
+    },
+    "reopen": {
+      "action": "Riapri",
+      "title": "Riaprire questo report?",
+      "body": "Torna a «Da revisionare». La revisione precedente resta nella cronologia.",
+      "done": "Riaperto per la revisione"
+    },
+    "changeReviewers": {
+      "action": "Cambia revisori",
+      "done": "Revisori salvati"
+    },
+    "history": {
+      "created": "Creato",
+      "requested": "Richiesto da <b>{{name}}</b>",
+      "started": "Lavoro iniziato",
+      "sent": "Inviato",
+      "reviewed": "Revisionato da <b>{{name}}</b>",
+      "reopened": "Riaperto da <b>{{name}}</b>",
+      "returned": "Rimandato da <b>{{name}}</b>, attività da correggere: {{changes}}"
+    }
+  }
+}

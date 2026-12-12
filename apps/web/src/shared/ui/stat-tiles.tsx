@@ -10,6 +10,8 @@ export interface StatTile {
   tone?: "warn";
   /** Makes the tile a shortcut to the list behind its figure. */
   onClick?: () => void;
+  /** For a tile that filters the list: whether its filter is on. */
+  pressed?: boolean;
 }
 
 const TILE =
@@ -31,9 +33,11 @@ export function StatTiles({ tiles, label }: { tiles: readonly StatTile[]; label:
             <button
               type="button"
               onClick={tile.onClick}
+              aria-pressed={tile.pressed}
               className={cn(
                 TILE,
                 "outline-none transition-colors hover:bg-nav-hover focus-visible:ring-3 focus-visible:ring-focus/30",
+                tile.pressed && "ring-2 ring-brand",
               )}
             >
               <TileBody tile={tile} />

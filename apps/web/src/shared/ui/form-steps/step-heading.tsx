@@ -12,27 +12,33 @@ export type StepAudience = keyof typeof AUDIENCES;
 
 interface StepHeadingProps {
   title: string;
-  audience: StepAudience;
-  audienceLabel: string;
+  /** None for a form whose steps all have the same readers. */
+  audience?: { kind: StepAudience; label: string };
   description: string;
 }
 
-/** A step's title, with a badge naming who sees what it holds. */
-export function StepHeading({ title, audience, audienceLabel, description }: StepHeadingProps) {
-  const { icon: Icon, className } = AUDIENCES[audience];
+function AudienceTag({ kind, label }: { kind: StepAudience; label: string }) {
+  const { icon: Icon, className } = AUDIENCES[kind];
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-extrabold",
+        className,
+      )}
+    >
+      <Icon className="size-3.5" aria-hidden />
+      {label}
+    </span>
+  );
+}
+
+/** A step's title and one line of help, with a badge where steps differ in who sees them. */
+export function StepHeading({ title, audience, description }: StepHeadingProps) {
   return (
     <div className="grid gap-1">
       <h2 className="flex flex-wrap items-center gap-2.5 text-[17px] font-bold">
         {title}
-        <span
-          className={cn(
-            "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-extrabold",
-            className,
-          )}
-        >
-          <Icon className="size-3.5" aria-hidden />
-          {audienceLabel}
-        </span>
+        {audience && <AudienceTag {...audience} />}
       </h2>
       <p className="text-[13px] text-ink-muted">{description}</p>
     </div>

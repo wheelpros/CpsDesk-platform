@@ -1,0 +1,133 @@
+{
+  "reports": {
+    "subtitle": {
+      "mine": "En qué has trabajado y qué te queda pendiente.",
+      "team": "El trabajo de tu equipo y lo que espera tu revisión.",
+      "templates": "Actividades que usas una y otra vez."
+    },
+    "tabs": {
+      "label": "Mostrar",
+      "mine": "Mis informes",
+      "team": "Equipo",
+      "templates": "Plantillas",
+      "waiting": "Esperan tu revisión: {{total}}"
+    },
+    "back": {
+      "mine": "Volver a Mis informes",
+      "team": "Volver a Equipo",
+      "templates": "Volver a Plantillas"
+    },
+    "create": "Crear informe",
+    "request": "Pedir informe",
+    "groups": {
+      "needsYou": "Pendiente de ti ({{total}})",
+      "sent": "Enviados"
+    },
+    "columns": {
+      "report": "Informe",
+      "person": "Persona",
+      "due": "Vence",
+      "done": "Hecho",
+      "status": "Estado",
+      "actions": "Acciones"
+    },
+    "stage": {
+      "todo": "Por rellenar",
+      "progress": "En curso",
+      "review": "Por revisar",
+      "changes": "Necesita cambios",
+      "reviewed": "Revisado"
+    },
+    "statusFilter": {
+      "unsent": "Sin enviar",
+      "overdue": "Atrasados"
+    },
+    "overdue": "Atrasado",
+    "needsHelp": "Necesita ayuda",
+    "noDue": "Sin fecha límite",
+    "progress": "{{done}} de {{total}}",
+    "progressDone": "{{done}} de {{total}} hechas",
+    "dueOn": "Vence: {{date}}",
+    "source": {
+      "mine": "Creado por ti",
+      "own": "Informe propio",
+      "requested": "Pedido por <b>{{name}}</b>"
+    },
+    "formerMember": "Antiguo miembro del equipo",
+    "actionsFor": "Acciones para {{name}}",
+    "open": "Abrir",
+    "edit": "Editar",
+    "tiles": {
+      "label": "Informes de un vistazo"
+    },
+    "filters": {
+      "search": "Buscar por título o persona",
+      "person": "Persona",
+      "everyone": "Todos",
+      "searchPeople": "Buscar personas",
+      "noPeople": "No hay coincidencias",
+      "status": "Estado",
+      "anyStatus": "Cualquier estado",
+      "clear": "Quitar filtros",
+      "show": "Mostrar informes"
+    },
+    "empty": {
+      "mine": {
+        "title": "Aún no hay informes",
+        "canCreate": "Crea uno para tu trabajo o espera una petición.",
+        "wait": "Aquí aparece un informe cuando alguien te lo pide."
+      },
+      "team": {
+        "title": "Aún no hay informes del equipo",
+        "body": "Aquí aparecen los informes que pides y los que te envían."
+      },
+      "noMatch": {
+        "title": "Ningún informe coincide",
+        "body": "Cambia la búsqueda o quita los filtros."
+      }
+    },
+    "pager": {
+      "mine": "Páginas de mis informes",
+      "team": "Páginas de los informes del equipo"
+    },
+    "withdraw": {
+      "action": "Retirar",
+      "title": "¿Retirar este informe?",
+      "body": "Nadie ha empezado {{name}}. Se elimina y se avisa a la persona de que ya no tiene que rellenarlo.",
+      "done": "Se ha retirado {{name}}",
+      "failed": "Este informe no se puede eliminar ahora. Recarga para ver qué ha cambiado.",
+      "keep": "Conservarlo"
+    },
+    "delete": {
+      "action": "Eliminar borrador",
+      "title": "¿Eliminar este borrador?",
+      "body": "{{name}} y sus archivos se eliminan para siempre.",
+      "done": "Se ha eliminado {{name}}"
+    },
+    "templates": {
+      "new": "Nueva plantilla",
+      "editTitle": "Editar plantilla",
+      "formSubtitle": "Cárgala en cualquier informe y cambia lo que necesites.",
+      "by": "Por <b>{{name}}</b>",
+      "name": "Nombre",
+      "nameRequired": "Ponle un nombre a la plantilla.",
+      "save": "Guardar plantilla",
+      "saved": "Se ha guardado {{name}}",
+      "stale": "Alguien ha cambiado esta plantilla mientras la editabas. Recárgala para ver sus cambios.",
+      "pager": "Páginas de plantillas",
+      "empty": {
+        "title": "Aún no hay plantillas",
+        "body": "Guarda una lista de actividades una vez y cárgala en cualquier informe."
+      },
+      "delete": {
+        "action": "Eliminar",
+        "title": "¿Eliminar esta plantilla?",
+        "body": "Se elimina {{name}}. Los informes hechos con ella no cambian.",
+        "done": "Se ha eliminado {{name}}"
+      },
+      "count_one": "{{count}} actividad",
+      "count_other": "{{count}} actividades",
+      "count_many": "{{count}} actividades"
+    }
+  }
+}
