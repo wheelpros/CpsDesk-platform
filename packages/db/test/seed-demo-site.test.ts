@@ -3,6 +3,8 @@ import { eq } from "drizzle-orm";
 import { createDb, withTenant, type Db } from "../src/client";
 import { agencies, clientAccounts, projects, users } from "../src/schema";
 import { seedDemoSite } from "../src/seed/seed-demo-site";
+import { resetDemoSite } from "../src/seed/reset-demo-site";
+import { seedDemo } from "../src/seed/seed";
 import { startTestDatabase, type TestDatabase } from "../src/testing";
 
 let database: TestDatabase;
@@ -42,5 +44,18 @@ describe("seedDemoSite", () => {
     await expect(seedDemoSite(owner.db, site)).rejects.toThrow(/already exists/);
     const sources = await owner.db.select().from(agencies).where(eq(agencies.subdomain, "demo"));
     expect(sources).toEqual([]);
+  });
+
+  it("starts over after a reset", async () => {
+    await resetDemoSite(owner.db, site.subdomain);
+    expect(await owner.db.select().from(agencies)).toEqual([]);
+    await seedDemoSite(owner.db, site);
+    expect(await owner.db.select().from(agencies)).toHaveLength(1);
+  });
+
+  it("won't reset a database that holds another agency", async () => {
+    await seedDemo(owner.db);
+    await expect(resetDemoSite(owner.db, site.subdomain)).rejects.toThrow(/other agencies/);
+    expect((await owner.db.select().from(agencies)).length).toBeGreaterThan(1);
   });
 });

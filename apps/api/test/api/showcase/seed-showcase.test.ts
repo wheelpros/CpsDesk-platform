@@ -89,8 +89,11 @@ describe("the demo site's showcase", () => {
     expect(forms).toContain("Questionnaire de brief du site");
   });
 
-  it("gives everyone a photo", async () => {
-    const people = await read("/api/demo/accounts", "en");
-    expect(people.length).toBeGreaterThanOrEqual(10);
+  it("gives every client person a photo", async () => {
+    const clients = (await read("/api/clients", "en")).items as { id: string }[];
+    for (const client of clients) {
+      const { people } = await read(`/api/clients/${client.id}`, "en");
+      expect(people.every((person: { photoUrl: string | null }) => person.photoUrl)).toBe(true);
+    }
   });
 });
