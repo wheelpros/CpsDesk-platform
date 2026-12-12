@@ -15,8 +15,6 @@
       "switchLabel": "{{role}}: {{permission}}",
       "changedFromDefault": "مختلفة عن الإعداد الافتراضي",
       "risky": "وصول أوسع",
-      "allowed": "مسموح",
-      "notAllowed": "غير مسموح",
       "choice": {
         "roleAllows": "حسب دوره (مسموح)",
         "roleDenies": "حسب دوره (غير مسموح)",

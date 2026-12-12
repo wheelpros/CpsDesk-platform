@@ -15,8 +15,6 @@
       "switchLabel": "{{role}} : {{permission}}",
       "changedFromDefault": "Modifié par rapport à la valeur par défaut",
       "risky": "Accès élargi",
-      "allowed": "Autorisé",
-      "notAllowed": "Non autorisé",
       "choice": {
         "roleAllows": "Selon son rôle (autorisé)",
         "roleDenies": "Selon son rôle (non autorisé)",
