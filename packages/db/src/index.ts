@@ -4,6 +4,7 @@ export * from "./audit-log";
 export { rolesSql } from "./roles";
 export { seedDemo, DEMO_PASSWORD } from "./seed/seed";
 export { demoAgencies, demoEmail, inviteeEmail } from "./seed/data/demo-agencies";
+export { demoTextIn, type DemoLanguage } from "./seed/demo-text";
 // Query helpers come from here, so the app and the schema share one drizzle-orm.
 export {
   and,

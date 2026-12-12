@@ -1,0 +1,62 @@
+import { describe, expect, it } from "vitest";
+import { demoAgencies } from "../src/seed/data/demo-agencies";
+import { directorPhases } from "../src/seed/data/demo-dashboard";
+import { demoMeetings } from "../src/seed/data/demo-meetings";
+import { demoProjects } from "../src/seed/data/demo-projects";
+import { demoTranslations } from "../src/seed/data/demo-translations";
+import { demoTextIn } from "../src/seed/demo-text";
+
+/** Every sample value a visitor reads: names, companies, titles, notes. */
+function seededValues(): string[] {
+  const agencies = demoAgencies.flatMap((agency) => [
+    ...agency.people.map((person) => person.name),
+    ...agency.clients.flatMap((client) => [
+      client.name,
+      ...("description" in client && client.description ? [client.description] : []),
+      client.owner.name,
+      ...client.teammates.map((teammate) => teammate.name),
+    ]),
+    agency.signUp.name,
+    agency.signUp.company,
+    agency.invitee.name,
+  ]);
+  const projects = Object.values(demoProjects).flatMap((list) =>
+    list.flatMap((project) => [
+      project.title,
+      project.description,
+      ...project.phases.flatMap((phase) => [
+        phase.title,
+        phase.description,
+        ...phase.team.map((member) => member.note),
+      ]),
+    ]),
+  );
+  const meetings = Object.values(demoMeetings).flatMap((m) => [...m.topics, m.requestNote]);
+  const dashboard = Object.values(directorPhases).flatMap((phase) => [phase.title, phase.note]);
+  return [...agencies, ...projects, ...meetings, ...dashboard];
+}
+
+describe("demo translations", () => {
+  it("cover every seeded value in both languages", () => {
+    const missing = seededValues().filter(
+      (value) => demoTextIn(value, "ar") === demoTextIn(value, "en"),
+    );
+    expect(missing).toEqual([]);
+  });
+
+  it("give each value one meaning", () => {
+    const forms = demoTranslations.flatMap((entry) => [entry.ar, entry.en]);
+    const repeated = forms.filter((form, index) => forms.indexOf(form) !== index);
+    expect(repeated).toEqual([]);
+  });
+
+  it("read the stored value in the visitor's language, either way round", () => {
+    expect(demoTextIn("مطاعم الواحة", "en")).toBe("Oasis Restaurants");
+    expect(demoTextIn("مطاعم الواحة", "ar")).toBe("مطاعم الواحة");
+    expect(demoTextIn("Falcon Logistics", "ar")).toBe("فالكون للخدمات اللوجستية");
+  });
+
+  it("leave anything a visitor typed alone", () => {
+    expect(demoTextIn("My own project", "ar")).toBe("My own project");
+  });
+});
