@@ -4,11 +4,11 @@ import type { DemoText } from "../../demo-text-type";
 export const noteTexts = {
   oasisNote: {
     ar: "يفضّل فيصل الاجتماعات صباح الأحد، والقرار النهائي عنده.",
-    en: "Faisal prefers Sunday morning meetings and has the final say.",
-    fr: "Faisal préfère les réunions le dimanche matin et a le dernier mot.",
-    de: "Faisal bevorzugt Termine am Sonntagvormittag und entscheidet letztlich.",
-    es: "Faisal prefiere las reuniones los domingos por la mañana y tiene la última palabra.",
-    it: "Faisal preferisce le riunioni la domenica mattina e ha l’ultima parola.",
+    en: "Frank prefers Sunday morning meetings and has the final say.",
+    fr: "François préfère les réunions le dimanche matin et a le dernier mot.",
+    de: "Felix bevorzugt Termine am Sonntagvormittag und entscheidet letztlich.",
+    es: "Fernando prefiere las reuniones los domingos por la mañana y tiene la última palabra.",
+    it: "Fabio preferisce le riunioni la domenica mattina e ha l’ultima parola.",
   },
   cedarNote: {
     ar: "الميزانية الإعلانية تُعتمد شهرياً، أرسلوا التقرير قبل يوم ٢٥.",

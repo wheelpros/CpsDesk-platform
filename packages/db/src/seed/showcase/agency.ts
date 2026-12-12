@@ -35,7 +35,7 @@ export const showcaseAgency: DemoAgency = {
         phone: phone("210 4471"),
         whatsapp: phone("210 4471"),
       },
-      teammates: [{ name: people.oasisTeammate.ar, email: "reem@demo.test" }],
+      teammates: [{ name: people.oasisTeammate.ar, email: "oasis-team@demo.test" }],
       team: ["account_manager", "super_admin"],
     },
     {
@@ -51,7 +51,7 @@ export const showcaseAgency: DemoAgency = {
       website: "https://cedar-realestate.example",
       description: companies.cedarAbout.ar,
       owner: { name: people.cedarOwner.ar, email: "cedar@demo.test", phone: phone("402 7718") },
-      teammates: [{ name: people.cedarTeammate.ar, email: "haya@demo.test" }],
+      teammates: [{ name: people.cedarTeammate.ar, email: "cedar-team@demo.test" }],
       team: ["super_admin"],
     },
     {
@@ -69,6 +69,10 @@ export const showcaseAgency: DemoAgency = {
       team: [],
     },
   ],
-  signUp: { name: people.signUp.ar, email: "huda@oasis-sweets.test", company: companies.signUp.ar },
+  signUp: {
+    name: people.signUp.ar,
+    email: "sweets@oasis-sweets.test",
+    company: companies.signUp.ar,
+  },
   invitee: { role: "admin", name: people.invitee.ar },
 };
