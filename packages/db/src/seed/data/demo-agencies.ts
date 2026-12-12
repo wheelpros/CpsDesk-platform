@@ -1,9 +1,9 @@
-import { USER_ROLES } from "../../schema";
+import type { DbLocale, USER_ROLES } from "../../schema";
 
 type StaffRoleName = (typeof USER_ROLES)[number];
 
 type DemoPerson = {
-  role: StaffRoleName | "client";
+  role: StaffRoleName;
   name: string;
 };
 
@@ -19,17 +19,33 @@ export type DemoClient = {
   team: StaffRoleName[];
 };
 
+export interface DemoAgency {
+  subdomain: string;
+  name: string;
+  nameAr: string;
+  defaultLocale: DbLocale;
+  timeZone: string;
+  brandColor: string | null;
+  /** Logo files in packages/db/assets, per theme. */
+  logos: Partial<Record<"light" | "dark", string>>;
+  people: DemoPerson[];
+  clients: DemoClient[];
+  signUp: { name: string; email: string; company: string };
+  /** Invited but not yet signed up: no password until they accept. */
+  invitee: { role: StaffRoleName; name: string };
+}
+
 /**
  * Two demo agencies, so the isolation boundary is visible from day one. Each
  * has one staff member per role (their email comes from demoEmail()) and two
  * client companies; client@<agency>.test owns the first.
  */
-export const demoAgencies = [
+export const demoAgencies: DemoAgency[] = [
   {
     subdomain: "acme",
     name: "Acme Agency",
     nameAr: "وكالة أكمي",
-    defaultLocale: "en" as const,
+    defaultLocale: "en",
     timeZone: "Europe/London",
     // The original portal's navy, with a logo for each theme.
     brandColor: null,
@@ -39,7 +55,7 @@ export const demoAgencies = [
       { role: "account_manager", name: "Sara Account Manager" },
       { role: "super_admin", name: "Omar Super Admin" },
       { role: "admin", name: "Lina Admin" },
-    ] satisfies DemoPerson[],
+    ],
     clients: [
       {
         name: "Northwind Trading",
@@ -60,16 +76,16 @@ export const demoAgencies = [
         teammates: [],
         team: [],
       },
-    ] satisfies DemoClient[],
+    ],
     signUp: { name: "Grace Owen", email: "grace@brightpath.test", company: "Brightpath Studio" },
     // Invited but not yet signed up: no password until they accept.
-    invitee: { role: "admin" as const, name: "Nadia New Hire" },
+    invitee: { role: "admin", name: "Nadia New Hire" },
   },
   {
     subdomain: "beta",
     name: "Beta Studio",
     nameAr: "استوديو بيتا",
-    defaultLocale: "ar" as const,
+    defaultLocale: "ar",
     timeZone: "Asia/Riyadh",
     // Its own colour and no logo, so the name stands in for one.
     brandColor: "#0f766e",
@@ -79,7 +95,7 @@ export const demoAgencies = [
       { role: "account_manager", name: "مديرة الحسابات" },
       { role: "super_admin", name: "المشرف العام" },
       { role: "admin", name: "المسؤول" },
-    ] satisfies DemoPerson[],
+    ],
     clients: [
       {
         name: "مطاعم الواحة",
@@ -93,9 +109,9 @@ export const demoAgencies = [
         teammates: [],
         team: [],
       },
-    ] satisfies DemoClient[],
+    ],
     signUp: { name: "هدى علي", email: "huda@oasis-sweets.test", company: "حلويات الواحة" },
-    invitee: { role: "admin" as const, name: "نادية الموظفة الجديدة" },
+    invitee: { role: "admin", name: "نادية الموظفة الجديدة" },
   },
 ];
 
@@ -103,7 +119,5 @@ export const demoAgencies = [
 export const inviteeEmail = (subdomain: string) => `new-hire@${subdomain}.test`;
 
 /** director@acme.test, account-manager@acme.test, client@acme.test (Northwind's owner), ... */
-export const demoEmail = (role: DemoPerson["role"], subdomain: string) =>
+export const demoEmail = (role: StaffRoleName | "client", subdomain: string) =>
   `${role.replaceAll("_", "-")}@${subdomain}.test`;
-
-export type DemoAgency = (typeof demoAgencies)[number];

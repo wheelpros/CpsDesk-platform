@@ -1,3 +1,5 @@
+import { showcaseProjects } from "../showcase/projects";
+
 export type DemoRole = "director" | "account_manager" | "super_admin" | "admin";
 
 export interface DemoPhase {
@@ -132,4 +134,8 @@ const ARABIC: DemoProject[] = [
 ];
 
 /** Each demo agency's projects, by subdomain. */
-export const demoProjects: Record<string, DemoProject[]> = { acme: ENGLISH, beta: ARABIC };
+export const demoProjects: Record<string, DemoProject[]> = {
+  acme: ENGLISH,
+  beta: ARABIC,
+  demo: showcaseProjects,
+};

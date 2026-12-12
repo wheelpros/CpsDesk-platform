@@ -5,11 +5,13 @@ import { demoMeetings } from "../src/seed/data/demo-meetings";
 import { demoProjects } from "../src/seed/data/demo-projects";
 import { demoTranslations } from "../src/seed/data/translations";
 import { demoTextIn } from "../src/seed/demo-text";
+import { showcaseAgency } from "../src/seed/showcase/agency";
+import { showcaseTexts } from "../src/seed/showcase/texts";
 import { LOCALES } from "../src/schema";
 
 /** Every sample value a visitor reads: names, companies, titles, notes. */
 function seededValues(): string[] {
-  const agencies = demoAgencies.flatMap((agency) => [
+  const agencies = [...demoAgencies, showcaseAgency].flatMap((agency) => [
     ...agency.people.map((person) => person.name),
     ...agency.clients.flatMap((client) => [
       client.name,
@@ -37,28 +39,29 @@ function seededValues(): string[] {
   return [...agencies, ...projects, ...meetings, ...dashboard];
 }
 
+const allTexts = [...demoTranslations, ...showcaseTexts];
+const sameText = (a: object, b: object) => JSON.stringify(a) === JSON.stringify(b);
+
 describe("demo translations", () => {
   it("cover every seeded value", () => {
-    const known = new Set(demoTranslations.flatMap((entry) => Object.values(entry)));
+    const known = new Set(allTexts.flatMap((entry) => Object.values(entry)));
     expect(seededValues().filter((value) => !known.has(value))).toEqual([]);
   });
 
   it("give each value one meaning", () => {
-    const owners = new Map<string, number>();
-    const shared = demoTranslations.flatMap((entry, index) =>
+    const owners = new Map<string, object>();
+    const shared = allTexts.flatMap((entry) =>
       [...new Set(Object.values(entry))].filter((form) => {
         const owner = owners.get(form);
-        owners.set(form, index);
-        return owner !== undefined && owner !== index;
+        owners.set(form, entry);
+        return owner !== undefined && !sameText(owner, entry);
       }),
     );
     expect(shared).toEqual([]);
   });
 
   it("have every language filled in", () => {
-    const blank = demoTranslations.filter((entry) =>
-      LOCALES.some((locale) => !entry[locale]?.trim()),
-    );
+    const blank = allTexts.filter((entry) => LOCALES.some((locale) => !entry[locale]?.trim()));
     expect(blank).toEqual([]);
   });
 

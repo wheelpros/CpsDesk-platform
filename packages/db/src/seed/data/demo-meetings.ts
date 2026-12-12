@@ -1,4 +1,5 @@
 import type { WeeklyHours } from "../../schema";
+import { showcaseMeetings } from "../showcase/meetings";
 
 export interface DemoMeetings {
   zone: string;
@@ -53,4 +54,5 @@ export const demoMeetings: Record<string, DemoMeetings> = {
     ],
     requestNote: "الصفحة الرئيسية وصفحة من نحن.",
   },
+  demo: showcaseMeetings,
 };
