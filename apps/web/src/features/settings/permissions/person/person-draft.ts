@@ -1,5 +1,5 @@
 import type { PersonPermissions } from "@cpsdesk/contracts";
-import { withoutKey } from "./without-key";
+import { withoutKey } from "../without-key";
 
 /** For one permission: follow the role, or allow or deny for this person alone. */
 export type PersonChoice = "role" | "allow" | "deny";

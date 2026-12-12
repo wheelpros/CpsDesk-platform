@@ -13,11 +13,11 @@ import {
   DialogTitle,
 } from "@/shared/ui/dialog";
 import { toast } from "@/shared/ui/sonner";
-import { staffApi } from "./staff-api";
-import { staffErrorMessage } from "./staff-errors";
+import { staffApi } from "../staff-api";
+import { staffErrorMessage } from "../staff-errors";
 import { StaffFields } from "./staff-fields";
 import { inviteForm, staffForm, staffFormValues, type StaffForm } from "./staff-form-schema";
-import { useStaffChange } from "./use-staff-change";
+import { useStaffChange } from "../use-staff-change";
 
 interface StaffDialogProps {
   /** null invites someone new. */

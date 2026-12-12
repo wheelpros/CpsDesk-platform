@@ -5,10 +5,10 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
-import { InviteStaffButton } from "./invite-staff-button";
+import { InviteStaffButton } from "./form/invite-staff-button";
 import { staffPageQuery, type StaffFilters } from "./staff-api";
-import { StaffFilterBar } from "./staff-filter-bar";
-import { StaffList } from "./staff-list";
+import { StaffFilterBar } from "./list/staff-filter-bar";
+import { StaffList } from "./list/staff-list";
 
 /** Everyone who works here: invite, change role, department and manager, deactivate. */
 export function StaffSection() {

@@ -2,7 +2,7 @@ import type { AssignableStaffRole, RolePermissions } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
 import { Switch } from "@/shared/ui/switch";
-import { permissionLabel } from "./permission-groups";
+import { permissionLabel } from "../permission-groups";
 import { cellValue, savedCell, withSwitch, type RoleDraft } from "./role-draft";
 
 interface RoleSwitchProps {

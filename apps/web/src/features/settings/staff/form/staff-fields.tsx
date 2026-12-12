@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
-import { staffOptionsQuery } from "./staff-api";
+import { staffOptionsQuery } from "../staff-api";
 import type { StaffForm } from "./staff-form-schema";
 import { StaffPicker } from "./staff-picker";
 

@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { toast } from "@/shared/ui/sonner";
-import { staffApi } from "./staff-api";
-import { staffErrorMessage } from "./staff-errors";
-import { useStaffChange } from "./use-staff-change";
+import { staffApi } from "../staff-api";
+import { staffErrorMessage } from "../staff-errors";
+import { useStaffChange } from "../use-staff-change";
 
 interface SetActiveDialogProps {
   person: StaffMember;

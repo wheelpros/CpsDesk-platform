@@ -4,7 +4,7 @@ import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { FilterSelect } from "@/shared/ui/filter-select";
 import { SettledSearch } from "@/shared/ui/filters/settled-search";
-import { staffOptionsQuery, type StaffFilters } from "./staff-api";
+import { staffOptionsQuery, type StaffFilters } from "../staff-api";
 
 const ROLES: readonly StaffRoleName[] = ["director", "admin", "super_admin", "account_manager"];
 const SELECT = "h-11 w-full";

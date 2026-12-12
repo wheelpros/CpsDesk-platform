@@ -13,7 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
 import { SetActiveDialog } from "./set-active-dialog";
-import { StaffDialog } from "./staff-dialog";
+import { StaffDialog } from "../form/staff-dialog";
 import { useResendInvitation } from "./use-resend-invitation";
 
 /** Only what this viewer may do to this person; nothing at all for the Director's own row. */

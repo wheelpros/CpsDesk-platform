@@ -1,8 +1,8 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
-import { PersonPermissions } from "./person-permissions";
-import { RolePermissionsCard } from "./role-permissions-card";
+import { PersonPermissions } from "./person/person-permissions";
+import { RolePermissionsCard } from "./roles/role-permissions-card";
 
 /** Who may do what: a column per role, or one person's own exceptions. */
 export function PermissionsSection() {

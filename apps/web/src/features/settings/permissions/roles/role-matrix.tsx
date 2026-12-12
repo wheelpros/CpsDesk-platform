@@ -9,8 +9,8 @@ import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { Segmented } from "@/shared/ui/segmented";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
-import { groupByArea } from "./permission-groups";
-import { PermissionName } from "./permission-name";
+import { groupByArea } from "../permission-groups";
+import { PermissionName } from "../permission-name";
 import { RoleSwitch } from "./role-switch";
 import type { RoleDraft } from "./role-draft";
 

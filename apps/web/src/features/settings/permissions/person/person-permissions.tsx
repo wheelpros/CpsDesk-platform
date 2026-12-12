@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { Combobox } from "@/shared/ui/combobox";
 import { EmptyState } from "@/shared/ui/empty-state";
-import { staffOptionsQuery } from "../staff/staff-api";
+import { staffOptionsQuery } from "../../staff/staff-api";
 import { PersonPermissionsForm } from "./person-permissions-form";
 
 interface PersonPermissionsProps {

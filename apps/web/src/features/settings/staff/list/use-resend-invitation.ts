@@ -3,8 +3,8 @@ import { useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
 import { toast } from "@/shared/ui/sonner";
-import { staffApi } from "./staff-api";
-import { staffErrorMessage } from "./staff-errors";
+import { staffApi } from "../staff-api";
+import { staffErrorMessage } from "../staff-errors";
 
 export function useResendInvitation(person: StaffMember) {
   const { t } = useTranslation();

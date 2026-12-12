@@ -5,12 +5,12 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { toast } from "@/shared/ui/sonner";
-import { staffErrorMessage } from "../staff/staff-errors";
-import { PERMISSIONS_KEY, permissionsApi, rolePermissionsQuery } from "./permissions-api";
-import { RiskyConfirm } from "./risky-confirm";
+import { staffErrorMessage } from "../../staff/staff-errors";
+import { PERMISSIONS_KEY, permissionsApi, rolePermissionsQuery } from "../permissions-api";
+import { RiskyConfirm } from "../risky-confirm";
 import { draftSwitches, riskyGrants, roleChanges, type RoleDraft } from "./role-draft";
 import { RoleMatrix } from "./role-matrix";
-import { SaveBar } from "./save-bar";
+import { SaveBar } from "../save-bar";
 
 export function RolePermissionsCard() {
   const { t } = useTranslation();

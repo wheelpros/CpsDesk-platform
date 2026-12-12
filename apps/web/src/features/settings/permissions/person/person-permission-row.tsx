@@ -3,8 +3,8 @@ import { isRisky, type Permission } from "@cpsdesk/permissions";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
-import { permissionLabel } from "./permission-groups";
-import { PermissionName } from "./permission-name";
+import { permissionLabel } from "../permission-groups";
+import { PermissionName } from "../permission-name";
 import {
   allowedWith,
   choiceOf,

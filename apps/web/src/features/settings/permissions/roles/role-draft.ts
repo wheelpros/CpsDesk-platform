@@ -1,7 +1,7 @@
 import type { AssignableStaffRole, RolePermissions } from "@cpsdesk/contracts";
 import { isPermission, isRisky } from "@cpsdesk/permissions";
-import { roleDefault } from "./permission-groups";
-import { withoutKey } from "./without-key";
+import { roleDefault } from "../permission-groups";
+import { withoutKey } from "../without-key";
 
 /** Unsaved switches, keyed "role|permission". */
 export type RoleDraft = Readonly<Record<string, boolean>>;

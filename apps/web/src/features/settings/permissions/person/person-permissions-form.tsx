@@ -5,14 +5,14 @@ import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { toast } from "@/shared/ui/sonner";
 import { isolate } from "@/shared/lib/bidi";
-import { staffErrorMessage } from "../staff/staff-errors";
-import { groupByArea } from "./permission-groups";
-import { personPermissionsQuery, permissionsApi } from "./permissions-api";
+import { staffErrorMessage } from "../../staff/staff-errors";
+import { groupByArea } from "../permission-groups";
+import { personPermissionsQuery, permissionsApi } from "../permissions-api";
 import { allowedWith, personChanges, type PersonDraft } from "./person-draft";
 import { PersonPermissionRow } from "./person-permission-row";
-import { RiskyConfirm } from "./risky-confirm";
-import { riskyGrants } from "./role-draft";
-import { SaveBar } from "./save-bar";
+import { RiskyConfirm } from "../risky-confirm";
+import { riskyGrants } from "../roles/role-draft";
+import { SaveBar } from "../save-bar";
 
 export function PersonPermissionsForm({ personId }: { personId: string }) {
   const { t } = useTranslation();
