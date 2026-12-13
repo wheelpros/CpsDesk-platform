@@ -8,6 +8,7 @@ import { GrantBindings } from "../oauth/provider/grant-bindings";
 import { registered } from "../oauth/clients";
 import { pilotScope } from "../oauth/policy";
 import { ConsentRepository } from "./consent.repository";
+import { PolicyRepository } from "./policy/policy.repository";
 
 type Flow = { agency: AgencyRow; req: ApiRequest; reply: FastifyReply; id: string };
 @Injectable()
@@ -16,12 +17,14 @@ export class ConsentService {
     private oauth: OAuthService,
     private tickets: ConsentRepository,
     private bindings: GrantBindings,
+    private policy: PolicyRepository,
   ) {}
   async page(flow: Flow) {
     this.oauth.checkHost(flow.agency, flow.req);
     if (!flow.req.auth) return;
-    const { app, request } = await this.interaction(flow);
+    const { app, request, allowed } = await this.interaction(flow);
     return {
+      allowed,
       ticket: await this.tickets.issue(request),
       name: flow.req.auth.user.name,
       agency: flow.agency.name,
@@ -29,16 +32,19 @@ export class ConsentService {
     };
   }
   async decide(flow: Flow, body: PilotDecision) {
-    const { provider, app, accountId, request } = await this.interaction(flow);
+    const { provider, app, accountId, request, allowed } = await this.interaction(flow);
     if (!(await this.tickets.consume(request, body.ticket))) throw new ForbiddenException();
     if (body.decision === "deny") return { provider, result: { error: "access_denied" as const } };
+    if (!allowed) throw new ForbiddenException();
     const grant = new provider.Grant({ accountId, clientId: app.client_id });
     grant.addResourceScope(this.oauth.resource, pilotScope);
     const grantId = await grant.save();
-    await this.bindings.bind(request.agencyId, grantId, {
-      sessionId: request.sessionId,
-      applicationId: app.client_id,
-    });
+    await this.bindings.bind(
+      request.agencyId,
+      grantId,
+      { sessionId: request.sessionId, applicationId: app.client_id },
+      request.revision,
+    );
     return { provider, result: { login: { accountId }, consent: { grantId } } };
   }
   private async interaction({ agency, req, reply, id }: Flow) {
@@ -59,7 +65,14 @@ export class ConsentService {
       params.redirect_uri !== app.redirect_uris[0]
     )
       throw new ForbiddenException();
-    const request = { agencyId: agency.id, interactionId: id, sessionId: req.auth.session.id };
-    return { app, provider, accountId: req.auth.user.id, request };
+    const policy = await this.policy.current(agency.id);
+    const request = {
+      agencyId: agency.id,
+      interactionId: id,
+      sessionId: req.auth.session.id,
+      revision: policy.revision,
+    };
+    const allowed = policy.allowed.includes(app.client_id);
+    return { app, provider, accountId: req.auth.user.id, request, allowed };
   }
 }

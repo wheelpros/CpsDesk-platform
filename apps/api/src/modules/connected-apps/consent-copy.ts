@@ -7,6 +7,7 @@ type Copy = [
   deny: string,
   signIn: string,
   returnHere: string,
+  blocked: string,
 ];
 export const consentCopy: Record<Locale, Copy> = {
   en: [
@@ -16,6 +17,7 @@ export const consentCopy: Record<Locale, Copy> = {
     "Deny",
     "Sign in to CpsDesk",
     "Sign in as a staff member in the new tab, then return here and refresh.",
+    "Your Director has not allowed this app. Ask them to turn it on in Settings.",
   ],
   ar: [
     "ربط تطبيق",
@@ -24,6 +26,7 @@ export const consentCopy: Record<Locale, Copy> = {
     "رفض",
     "تسجيل الدخول إلى CpsDesk",
     "سجّل الدخول بحساب موظف في علامة التبويب الجديدة، ثم عُد إلى هنا وحدّث الصفحة.",
+    "لم يسمح المدير بهذا التطبيق. اطلب منه تفعيله من الإعدادات.",
   ],
   fr: [
     "Connecter une application",
@@ -32,6 +35,7 @@ export const consentCopy: Record<Locale, Copy> = {
     "Refuser",
     "Se connecter à CpsDesk",
     "Connectez-vous avec un compte du personnel dans le nouvel onglet, puis revenez ici et actualisez la page.",
+    "Votre directeur n’a pas autorisé cette application. Demandez-lui de l’activer dans les paramètres.",
   ],
   de: [
     "App verbinden",
@@ -40,6 +44,7 @@ export const consentCopy: Record<Locale, Copy> = {
     "Ablehnen",
     "Bei CpsDesk anmelden",
     "Melden Sie sich im neuen Tab mit einem Mitarbeiterkonto an. Kehren Sie dann hierher zurück und laden Sie die Seite neu.",
+    "Die Geschäftsführung hat diese App nicht freigegeben. Bitten Sie dort um die Freigabe in den Einstellungen.",
   ],
   es: [
     "Conectar una aplicación",
@@ -48,6 +53,7 @@ export const consentCopy: Record<Locale, Copy> = {
     "Denegar",
     "Iniciar sesión en CpsDesk",
     "Entra con una cuenta del equipo en la nueva pestaña. Vuelve aquí y actualiza la página.",
+    "Tu director no ha autorizado esta aplicación. Pídele que la active en Ajustes.",
   ],
   it: [
     "Collega un’app",
@@ -56,5 +62,6 @@ export const consentCopy: Record<Locale, Copy> = {
     "Rifiuta",
     "Accedi a CpsDesk",
     "Accedi con un account dello staff nella nuova scheda, poi torna qui e aggiorna la pagina.",
+    "Il tuo direttore non ha autorizzato questa app. Chiedigli di attivarla nelle Impostazioni.",
   ],
 };

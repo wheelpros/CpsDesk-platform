@@ -32,6 +32,7 @@ export async function authorize(
   send: ReturnType<typeof localFetch>,
   cookie: string,
   decision = "allow",
+  beforeDecision?: () => Promise<void>,
 ) {
   const { verifier, state, url } = authorizationRequest("ChatGPT");
   const jar = new Map<string, string>();
@@ -46,6 +47,7 @@ export async function authorize(
       if (page.status !== 200) throw new Error("No redirect at interaction (" + page.status + ")");
       ticket = html.match(/name="ticket" value="([^"]+)"/)?.[1] ?? "";
       if (!ticket) throw new Error("No redirect at interaction (401)");
+      await beforeDecision?.();
     }
     const result = await send(
       next,

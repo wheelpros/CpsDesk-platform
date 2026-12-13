@@ -5,18 +5,18 @@ import { consentCopy } from "./consent-copy";
 
 const escapeText = (value: string) =>
   value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-type Choice = { ticket: string; name: string; agency: string; app: string };
+type Choice = { ticket: string; name: string; agency: string; app: string; allowed: boolean };
 
 export function consentPage(reply: FastifyReply, locale: Locale, choice?: Choice) {
   const nonce = newToken();
-  const [title, explanation, allow, deny, signIn, returnHere] = consentCopy[locale];
+  const [title, explanation, allow, deny, signIn, returnHere, blocked] = consentCopy[locale];
   const body = choice
     ? `<h1>${title}</h1><h2><bdi>${escapeText(choice.app)}</bdi></h2>
  <p><bdi>${escapeText(choice.name)}</bdi> · <bdi>${escapeText(choice.agency)}</bdi></p>
- <p>${explanation}</p><form method="post">
+ <p>${choice.allowed ? explanation : blocked}</p><form method="post">
  <input type="hidden" name="ticket" value="${choice.ticket}">
  <button name="decision" value="deny">${deny}</button>
- <button name="decision" value="allow">${allow}</button></form>`
+ ${choice.allowed ? `<button name="decision" value="allow">${allow}</button>` : ""}</form>`
     : `<h1>${signIn}</h1><p>${returnHere}</p><a href="/" target="_blank" rel="noopener noreferrer">${signIn}</a>`;
   return reply
     .header("cache-control", "no-store")
@@ -34,6 +34,6 @@ export function consentPage(reply: FastifyReply, locale: Locale, choice?: Choice
  main{max-width:26rem;background:var(--surface);padding:clamp(1.25rem,5vw,2.5rem);margin:1rem;border-radius:1rem;overflow-wrap:anywhere}
  strong,a{color:var(--brand)}h1{line-height:1.3;font-size:1.6rem}h2{margin-block-end:0;font-size:1.1rem}h2+p{margin-block-start:0}
  form{display:flex;flex-wrap:wrap;gap:.75rem;margin-block-start:2rem}button{cursor:pointer;flex:auto;font:inherit;padding:.7rem 1rem;border-radius:.6rem;color:inherit;background:transparent;border:1px solid currentColor}
- button:last-child{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+ button[value=allow]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
  </style></head><body><main><strong>CpsDesk</strong>${body}</main></body></html>`);
 }

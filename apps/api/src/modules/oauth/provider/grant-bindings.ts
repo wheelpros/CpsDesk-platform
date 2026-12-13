@@ -1,4 +1,4 @@
-import { Injectable } from "@nestjs/common";
+import { ForbiddenException, Injectable } from "@nestjs/common";
 import { hashToken } from "../../../core/auth/tokens";
 import { GrantsRepository } from "../../connected-apps/grants/grants.repository";
 import { pilotConsent } from "../../connected-apps/grants/pilot-consent";
@@ -16,13 +16,15 @@ export class GrantBindings {
     agencyId: string,
     grantId: string,
     binding: { sessionId: string; applicationId: string },
+    revision: number,
   ) {
-    await this.grants.create(agencyId, {
+    const approval = {
       ...binding,
       providerHash: hashToken(grantId),
       expiresAt: new Date(Date.now() + lifetimeSeconds.RefreshToken * 1000),
-      consent: { version: 1, approved: { [pilotScope]: [] } },
-    });
+      consent: { version: 1 as const, approved: { [pilotScope]: [] as [] } },
+    };
+    if (!(await this.grants.create(agencyId, approval, revision))) throw new ForbiddenException();
   }
 
   async eligible(

@@ -2,6 +2,7 @@ import { beforeAll, afterAll, expect } from "vitest";
 import { approvedCode } from "./oauth/authorization";
 import { hostOf, signIn, startTestApp, type TestApp } from "../test-app";
 import { replica } from "./replica";
+import { allowApps } from "./policy";
 import { exchange } from "./requests";
 
 export type Pair = { access_token: string; refresh_token: string; error_description?: string };
@@ -19,6 +20,7 @@ export function mcpFixture() {
 
   beforeAll(async () => {
     portal = await startTestApp({ redis: true, pilot: true });
+    await allowApps(portal);
     first = await replica(portal);
     second = await replica(portal);
     cookie = await signIn(portal.app, "demo");

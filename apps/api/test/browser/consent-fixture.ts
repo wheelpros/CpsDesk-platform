@@ -1,6 +1,7 @@
 import { chromium, type Browser } from "@playwright/test";
 import { beforeAll, afterAll } from "vitest";
 import { replica } from "../api/support/mcp/replica";
+import { allowApps } from "../api/support/mcp/policy";
 import { signIn, startTestApp, type TestApp } from "../api/support/test-app";
 export function consentFixture() {
   let portal: TestApp;
@@ -9,6 +10,7 @@ export function consentFixture() {
   let cookie: string;
   beforeAll(async () => {
     portal = await startTestApp({ pilot: true, redis: true });
+    await allowApps(portal);
     server = await replica(portal);
     cookie = await signIn(portal.app, "demo");
     browser = await chromium.launch({

@@ -5,7 +5,6 @@ import {
   count,
   desc,
   eq,
-  gt,
   isNull,
   oauthGrants as grants,
   sessions,
@@ -15,6 +14,8 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
+import { policyIn } from "../policy/policy.repository";
+import { activeGrant, originSession } from "./active-grants";
 import type { PilotConsent } from "./pilot-consent";
 
 interface Approval {
@@ -33,36 +34,35 @@ const connectionFields = {
   consent: grants.consent,
 };
 
-const origin = eq(sessions.id, grants.sessionId);
-
-function activeFor(userId: string) {
-  return and(
-    eq(sessions.userId, userId),
-    isNull(sessions.revokedAt),
-    isNull(grants.revokedAt),
-    gt(grants.expiresAt, sql`now()`),
-  );
+function activeFor(userId: string, allowed: string[]) {
+  return and(eq(sessions.userId, userId), activeGrant(allowed));
 }
 
 @Injectable()
 export class GrantsRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
-  async create(agencyId: string, approval: Approval) {
-    await withTenant(this.db, agencyId, (tx) =>
-      tx.insert(grants).values({ agencyId, ...approval }),
-    );
+  /** False when the policy moved since the person saw it, or no longer allows the app. */
+  create(agencyId: string, approval: Approval, revision: number) {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const policy = await policyIn(tx, "share");
+      if (policy.revision !== revision || !policy.allowed.includes(approval.applicationId))
+        return false;
+      await tx.insert(grants).values({ agencyId, ...approval });
+      return true;
+    });
   }
 
-  async active(agencyId: string, userId: string, providerHash: string) {
-    const [grant] = await withTenant(this.db, agencyId, (tx) =>
-      tx
+  active(agencyId: string, userId: string, providerHash: string) {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const { allowed } = await policyIn(tx);
+      const [grant] = await tx
         .select({ applicationId: grants.applicationId, consent: grants.consent })
         .from(grants)
-        .innerJoin(sessions, origin)
-        .where(and(activeFor(userId), eq(grants.providerHash, providerHash))),
-    );
-    return grant;
+        .innerJoin(sessions, originSession)
+        .where(and(activeFor(userId, allowed), eq(grants.providerHash, providerHash)));
+      return grant;
+    });
   }
 
   async revoke(agencyId: string, providerHash: string) {
@@ -75,12 +75,12 @@ export class GrantsRepository {
   }
 
   page(agencyId: string, userId: string, page: number) {
-    const where = activeFor(userId);
     return withTenant(this.db, agencyId, async (tx) => {
+      const where = activeFor(userId, (await policyIn(tx)).allowed);
       const rows = await tx
         .select(connectionFields)
         .from(grants)
-        .innerJoin(sessions, origin)
+        .innerJoin(sessions, originSession)
         .where(where)
         .orderBy(desc(grants.createdAt), desc(grants.id))
         .limit(PAGE_SIZE)
@@ -88,21 +88,22 @@ export class GrantsRepository {
       const [total] = await tx
         .select({ n: count() })
         .from(grants)
-        .innerJoin(sessions, origin)
+        .innerJoin(sessions, originSession)
         .where(where);
       return { rows, total: total!.n };
     });
   }
 
   async disconnect(agencyId: string, userId: string, id: string) {
-    const [changed] = await withTenant(this.db, agencyId, (tx) =>
-      tx
+    return withTenant(this.db, agencyId, async (tx) => {
+      const { allowed } = await policyIn(tx);
+      const [changed] = await tx
         .update(grants)
         .set({ revokedAt: sql`now()` })
         .from(sessions)
-        .where(and(eq(grants.id, id), origin, activeFor(userId)))
-        .returning({ id: grants.id }),
-    );
-    return !!changed;
+        .where(and(eq(grants.id, id), originSession, activeFor(userId, allowed)))
+        .returning({ id: grants.id });
+      return !!changed;
+    });
   }
 }
