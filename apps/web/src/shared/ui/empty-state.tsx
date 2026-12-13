@@ -16,7 +16,7 @@ export function EmptyState({ icon: Icon, title, body, action }: EmptyStateProps)
         <Icon className="size-5.5" aria-hidden />
       </span>
       <h2 className="text-base font-bold">{title}</h2>
-      <p className="max-w-sm text-ink-muted">{body}</p>
+      <p className="max-w-sm text-sm text-ink-muted">{body}</p>
       {action && <div className="mt-2">{action}</div>}
     </div>
   );

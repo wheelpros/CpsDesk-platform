@@ -1,7 +1,7 @@
 import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
 import type { AnswerApproval, AskApproval, Post } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { notFound } from "../../../core/http/not-found";
 import { canAskApproval } from "../content-rules";
 import { ContentViewerService } from "../content-viewer";

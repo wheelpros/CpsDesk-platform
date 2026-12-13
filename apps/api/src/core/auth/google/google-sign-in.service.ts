@@ -2,7 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { Inject, Injectable, Logger } from "@nestjs/common";
 import { agencyBySubdomain, type Actor, type AgencyRow, type Db } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
-import { SessionService } from "../session.service";
+import { SessionService } from "../sessions/session.service";
 import { GoogleLoginsRepository } from "./google-logins.repository";
 import { IDENTITY_PROVIDER, type IdentityProvider } from "./google-identity";
 

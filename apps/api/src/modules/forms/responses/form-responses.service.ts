@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { FormResponse } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { StorageService } from "../../../core/storage/storage.service";
 import { FormsViewerService } from "../forms-viewer";

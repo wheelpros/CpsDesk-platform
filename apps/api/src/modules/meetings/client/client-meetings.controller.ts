@@ -30,7 +30,7 @@ import {
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { CurrentActor } from "../../../core/audit/current-actor";
 import { CurrentSession } from "../../../core/auth/auth.guard";
-import type { ActiveSession } from "../../../core/auth/session.service";
+import type { ActiveSession } from "../../../core/auth/sessions/session.service";
 import { ZodPipe } from "../../../core/http/zod.pipe";
 import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
 import { ClientMeetingsService } from "./client-meetings.service";

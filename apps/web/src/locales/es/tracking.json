@@ -83,7 +83,19 @@
       "hostUserId": "Anfitrión",
       "windowFrom": "Desde",
       "windowTo": "Hasta",
-      "timeZone": "Zona horaria"
+      "timeZone": "Zona horaria",
+      "nameAr": "Nombre en las páginas en árabe",
+      "legalName": "Razón social",
+      "websiteUrl": "Sitio web",
+      "supportEmail": "Correo de soporte",
+      "supportWhatsapp": "WhatsApp de soporte",
+      "defaultLocale": "Idioma inicial",
+      "color": "Color",
+      "subtitle": "Segunda línea",
+      "role": "Rol",
+      "department": "Departamento",
+      "reportsTo": "Responsable",
+      "changes": "Cambios"
     },
     "status": {
       "project": {
@@ -127,6 +139,12 @@
       "approval": {
         "approved": "Aprobado",
         "changes_requested": "Cambios solicitados"
+      },
+      "role": {
+        "director": "Director",
+        "super_admin": "Superadministrador",
+        "account_manager": "Gestor de cuenta",
+        "admin": "Administrador"
       }
     },
     "filters": {

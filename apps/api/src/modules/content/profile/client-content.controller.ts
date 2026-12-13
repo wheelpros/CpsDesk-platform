@@ -2,7 +2,7 @@ import { Controller, Get, Param, Query } from "@nestjs/common";
 import { pageQuerySchema, type ClientContent, type PageQuery } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
 import { CurrentSession } from "../../../core/auth/auth.guard";
-import type { ActiveSession } from "../../../core/auth/session.service";
+import type { ActiveSession } from "../../../core/auth/sessions/session.service";
 import { ZodPipe } from "../../../core/http/zod.pipe";
 import { RequirePermission } from "../../../core/permissions/permission.guard";
 import { CurrentAgency } from "../../../core/tenancy/tenant.guard";

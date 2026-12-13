@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import type { Readable } from "node:stream";
 import { Inject, Injectable, Logger } from "@nestjs/common";
-import type { SpooledUpload } from "./spool-upload";
+import type { SpooledUpload } from "./upload/spool-upload";
 import { OBJECT_STORE, type ObjectStore } from "./object-store";
 
 const DOWNLOAD_LINK_SECONDS = 60;

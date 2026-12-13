@@ -1,0 +1,131 @@
+import { Inject, Injectable } from "@nestjs/common";
+import { PAGE_SIZE, type StaffQuery, type StaffStatus } from "@cpsdesk/contracts";
+import {
+  alias,
+  and,
+  asc,
+  count,
+  departments,
+  eq,
+  ilike,
+  isNull,
+  or,
+  sql,
+  userPhotos,
+  users,
+  withTenant,
+  type Db,
+  type SQL,
+  type TenantTx,
+} from "@cpsdesk/db";
+import { DB } from "../../../core/database/database.module";
+import { containsPattern, offsetOf, pageFrom, type Page } from "../../../core/http/paging";
+import { staffStatusIs, staffStatusSql } from "./staff-status";
+
+const manager = alias(users, "manager");
+
+const listed = {
+  id: users.id,
+  name: users.name,
+  email: users.email,
+  role: users.role,
+  status: staffStatusSql,
+  departmentId: departments.id,
+  departmentName: departments.name,
+  managerId: manager.id,
+  managerName: manager.name,
+  photoSha256: userPhotos.sha256,
+  lastSignInAt: users.lastSignInAt,
+};
+
+export interface StaffRow {
+  id: string;
+  name: string;
+  email: string;
+  role: string | null;
+  status: StaffStatus;
+  departmentId: string | null;
+  departmentName: string | null;
+  managerId: string | null;
+  managerName: string | null;
+  photoSha256: string | null;
+  lastSignInAt: Date | null;
+}
+
+/** The agency's staff as Settings lists them: the Director first, then by name. */
+@Injectable()
+export class StaffListRepository {
+  constructor(@Inject(DB) private readonly db: Db) {}
+
+  async page(agencyId: string, query: StaffQuery): Promise<Page<StaffRow>> {
+    const where = and(eq(users.kind, "staff"), ...filtersOf(query));
+    return withTenant(this.db, agencyId, async (tx) => {
+      const rows = await selectStaff(tx)
+        .where(where)
+        .orderBy(sql`${users.role} = 'director' desc`, asc(users.name))
+        .limit(PAGE_SIZE)
+        .offset(offsetOf(query.page));
+      const [{ total }] = (await tx.select({ total: count() }).from(users).where(where)) as [
+        { total: number },
+      ];
+      return pageFrom(rows as StaffRow[], total, query.page);
+    });
+  }
+
+  async find(agencyId: string, id: string): Promise<StaffRow | null> {
+    const [row] = await withTenant(this.db, agencyId, (tx) =>
+      selectStaff(tx).where(and(eq(users.id, id), eq(users.kind, "staff"))),
+    );
+    return (row as StaffRow | undefined) ?? null;
+  }
+
+  /** Active staff and open departments, for the pickers. */
+  async options(agencyId: string) {
+    return withTenant(this.db, agencyId, async (tx) => ({
+      people: await tx
+        .select({ id: users.id, name: users.name, role: users.role })
+        .from(users)
+        .where(and(eq(users.kind, "staff"), eq(users.status, "active")))
+        .orderBy(asc(users.name)),
+      departments: await tx
+        .select({ id: departments.id, name: departments.name })
+        .from(departments)
+        .where(isNull(departments.archivedAt))
+        .orderBy(asc(departments.name)),
+    }));
+  }
+
+  /** Who a person works under, then who that one does, up to the top. */
+  async managersAbove(agencyId: string, id: string): Promise<string[]> {
+    const { rows } = await withTenant(this.db, agencyId, (tx) =>
+      tx.execute<{ id: string }>(sql`
+        with recursive chain(id, depth) as (
+          select reports_to, 1 from users where id = ${id}
+          union all
+          select u.reports_to, c.depth + 1 from users u join chain c on u.id = c.id
+          where c.id is not null and c.depth < 100
+        )
+        select id from chain where id is not null`),
+    );
+    return rows.map((row) => row.id);
+  }
+}
+
+function selectStaff(tx: TenantTx) {
+  return tx
+    .select(listed)
+    .from(users)
+    .leftJoin(departments, eq(departments.id, users.departmentId))
+    .leftJoin(manager, eq(manager.id, users.reportsTo))
+    .leftJoin(userPhotos, eq(userPhotos.userId, users.id));
+}
+
+function filtersOf(query: StaffQuery): (SQL | undefined)[] {
+  const pattern = query.search ? containsPattern(query.search) : null;
+  return [
+    pattern ? or(ilike(users.name, pattern), ilike(users.email, pattern)) : undefined,
+    query.role ? eq(users.role, query.role) : undefined,
+    query.departmentId ? eq(users.departmentId, query.departmentId) : undefined,
+    query.status ? staffStatusIs(query.status) : undefined,
+  ];
+}

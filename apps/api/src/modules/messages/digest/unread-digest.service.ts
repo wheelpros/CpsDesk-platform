@@ -2,7 +2,7 @@ import { ForbiddenException, Inject, Injectable, type OnModuleInit } from "@nest
 import type { ChatSummary } from "@cpsdesk/contracts";
 import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
 import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { DelayedJobs } from "../../../core/jobs/delayed-jobs";
 import { MailService } from "../../../core/mail/mail.service";
 import { ChatPartiesRepository } from "../access/chat-parties.repository";

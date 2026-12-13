@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { ActivityReport, ChangeReviewers, ReviewReport } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { canChangeReviewers, canReopen, canReview } from "../access/report-rules";
 import { ReportViewerService } from "../access/report-viewer";
 import { ReportWritesRepository } from "../access/report-writes.repository";

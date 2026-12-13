@@ -1,19 +1,167 @@
 {
   "settings": {
-    "subtitle": "How your agency works.",
+    "subtitle": "How your company works, looks and who does what.",
+    "backToSettings": "Back to Settings",
+    "tooLong": "This is too long.",
+    "sections": {
+      "general": {
+        "title": "General",
+        "description": "Company name, contact details, starting language and time zone."
+      },
+      "branding": {
+        "title": "Branding",
+        "description": "Your logos and brand colour, across the portal and its emails."
+      },
+      "signIn": { "title": "Sign-in page", "description": "The slides beside the sign-in form." },
+      "staff": {
+        "title": "Staff",
+        "description": "Invite people, set roles, departments and managers."
+      },
+      "permissions": {
+        "title": "Roles & permissions",
+        "description": "What each role can do, and exceptions for one person."
+      },
+      "departments": { "title": "Departments", "description": "The teams your staff belong to." }
+    },
+    "company": {
+      "title": "Company details",
+      "description": "Shown to clients on the portal, the sign-in page and in emails.",
+      "fields": {
+        "name": "Portal name",
+        "nameAr": "Name on Arabic pages",
+        "legalName": "Legal name",
+        "websiteUrl": "Website",
+        "supportEmail": "Support email",
+        "supportWhatsapp": "Support WhatsApp",
+        "defaultLocale": "Starting language"
+      },
+      "hints": {
+        "nameAr": "Leave empty to use the portal name.",
+        "legalName": "For the copyright line, if it differs from the portal name.",
+        "supportEmail": "Where clients can write for help.",
+        "supportWhatsapp": "Start with the country code, like +44.",
+        "defaultLocale": "New people start in it until they choose their own."
+      },
+      "nameRequired": "Give the portal a name.",
+      "emailInvalid": "Enter an email address, like help@example.com.",
+      "websiteInvalid": "Enter a web address, like example.com.",
+      "whatsappInvalid": "Start with the country code, like +44.",
+      "save": "Save details",
+      "saved": "Company details saved."
+    },
     "timeZone": {
       "title": "Time zone",
       "description": "Decides when scheduled phases go live and when work is overdue. Meetings always show in each person's own time.",
-      "current": "Your agency's time now",
+      "current": "Your company's time now",
       "change": "Change time zone",
       "search": "Search time zones",
       "none": "No time zones found.",
       "useHere": "Use {{zone}}",
       "save": "Save time zone",
-      "confirmTitle": "Use {{zone}} for your agency?",
+      "confirmTitle": "Use {{zone}} for your company?",
       "confirmBody": "Phases dated around today may appear or hide for clients, and some work may become overdue or stop being overdue. Booked meetings don't move.",
-      "saved": "Your agency now follows {{zone}}.",
+      "saved": "Your company now follows {{zone}}.",
       "unknown": "Choose a time zone from the list."
+    },
+    "branding": {
+      "logos": {
+        "title": "Logos",
+        "description": "One for light backgrounds and, if it needs one, a version for dark ones.",
+        "light": "On light backgrounds",
+        "dark": "On dark backgrounds",
+        "empty": {
+          "light": "No logo yet: your company name shows instead.",
+          "dark": "None: the light logo is used here too."
+        },
+        "alt": "{{name}} logo",
+        "upload": "Upload logo",
+        "replace": "Replace",
+        "remove": "Remove",
+        "hint": "PNG, JPG or WebP up to 5 MB. A wide logo on a transparent background works best.",
+        "saved": "Logo updated.",
+        "removed": "Logo removed.",
+        "tooBig": "Logos can be up to 5 MB.",
+        "wrongType": "Use a PNG, JPG or WebP image."
+      },
+      "color": {
+        "title": "Brand colour",
+        "description": "Buttons, links and highlights take this colour for everyone.",
+        "label": "Colour",
+        "picker": "Pick a colour",
+        "hint": "A hex code, like #1b1e3a.",
+        "invalid": "Use a hex code: # and six digits or letters a–f.",
+        "preview": "Preview",
+        "on": { "light": "Light theme", "dark": "Dark theme" },
+        "sampleButton": "Button",
+        "sampleLink": "A link",
+        "adjusted": "We adjust the shade slightly where needed so text on it stays easy to read.",
+        "save": "Save colour",
+        "useDefault": "Use the default colour",
+        "saved": "Brand colour set to {{color}}.",
+        "reset": "Back to the default colour."
+      }
+    },
+    "slides": {
+      "title": "Sign-in slides",
+      "description": "Up to {{count}} pictures with a caption play beside the sign-in form, in this order.",
+      "add": "Add slide",
+      "emptyTitle": "Built-in slides are showing",
+      "emptyBody": "Add your own pictures and they replace the built-in ones.",
+      "full": "You have the most slides there can be ({{count}}). Remove one to add another.",
+      "hidden": "Hidden",
+      "moveUp": "Move {{title}} up",
+      "moveDown": "Move {{title}} down",
+      "edit": "Edit",
+      "remove": "Remove {{title}}",
+      "removeTitle": "Remove this slide?",
+      "removeBody": "{{title}} stops showing on the sign-in page. This can't be undone.",
+      "removeConfirm": "Remove slide",
+      "removed": "Slide {{title}} removed.",
+      "addTitle": "Add a slide",
+      "editTitle": "Edit slide",
+      "dialogDescription": "Captions show over the bottom of the picture, so keep the subject near the middle.",
+      "image": "Picture",
+      "imageHint": "JPG, PNG or WebP, up to 10 MB. Tall or square pictures fill the column best.",
+      "imageTooBig": "Pictures can be up to 10 MB.",
+      "imageRequired": "Choose a picture.",
+      "titleField": "Caption",
+      "titleRequired": "Write a caption.",
+      "subtitleField": "Second line",
+      "subtitleHint": "Optional.",
+      "show": "Show on the sign-in page",
+      "showHint": "A hidden slide keeps its place for later.",
+      "addConfirm": "Add slide",
+      "save": "Save slide",
+      "added": "Slide added.",
+      "saved": "Slide saved."
+    },
+    "departments": {
+      "title": "Departments",
+      "description": "Group your staff into teams. An archived department keeps its people but takes no new ones.",
+      "newLabel": "New department",
+      "newPlaceholder": "Like Design or Development",
+      "add": "Add",
+      "added": "Department {{name}} added.",
+      "taken": "There's already a department with this name.",
+      "emptyTitle": "No departments yet",
+      "emptyBody": "Add the teams your staff work in, then choose one for each person in Staff.",
+      "people_zero": "No one yet",
+      "people_one": "{{count}} person",
+      "people_other": "{{count}} people",
+      "archivedBadge": "Archived",
+      "showArchived_one": "Show {{count}} archived department",
+      "showArchived_other": "Show {{count}} archived departments",
+      "rename": "Rename {{name}}",
+      "renameTitle": "Rename department",
+      "nameLabel": "Name",
+      "saveName": "Save name",
+      "renamed": "Department renamed to {{name}}.",
+      "archive": "Archive",
+      "archiveNamed": "Archive {{name}}",
+      "archived": "{{name}} archived.",
+      "restore": "Restore",
+      "restoreNamed": "Restore {{name}}",
+      "restored": "{{name}} restored."
     }
   }
 }

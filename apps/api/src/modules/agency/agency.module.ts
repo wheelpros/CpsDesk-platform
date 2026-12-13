@@ -6,5 +6,6 @@ import { AgencyService } from "./agency.service";
 @Module({
   controllers: [AgencyController],
   providers: [AgencyService, AgencyRepository],
+  exports: [AgencyService],
 })
 export class AgencyModule {}

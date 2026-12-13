@@ -7,13 +7,13 @@ import type {
   UploadOptions,
 } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
-import { cleanFileName } from "../../../core/storage/document-kind";
-import { fileKindOf, nameWithExtension } from "../../../core/storage/file-kind";
-import { previewImage } from "../../../core/storage/preview-image";
-import type { SpooledUpload } from "../../../core/storage/spool-upload";
+import { cleanFileName } from "../../../core/storage/upload/document-kind";
+import { fileKindOf, nameWithExtension } from "../../../core/storage/upload/file-kind";
+import { previewImage } from "../../../core/storage/image/preview-image";
+import type { SpooledUpload } from "../../../core/storage/upload/spool-upload";
 import { StorageService } from "../../../core/storage/storage.service";
 import { LibraryPeopleService } from "../audience/library-people.service";
 import { LibraryViewerService, type StaffLibraryViewer } from "../library-viewer";

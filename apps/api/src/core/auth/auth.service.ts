@@ -3,8 +3,8 @@ import type { ChangePassword, CurrentUser, SignIn } from "@cpsdesk/contracts";
 import { PermissionService } from "../permissions/permission.service";
 import { hashPassword, verifyPassword } from "./password";
 import type { Actor } from "@cpsdesk/db";
-import { SessionService, type ActiveSession } from "./session.service";
-import { SessionsRepository, type UserRow } from "./sessions.repository";
+import { SessionService, type ActiveSession } from "./sessions/session.service";
+import { SessionsRepository, type UserRow } from "./sessions/sessions.repository";
 
 // One message for every failure, so sign-in never reveals which emails exist.
 const WRONG_CREDENTIALS = "That email and password don't match an account here";

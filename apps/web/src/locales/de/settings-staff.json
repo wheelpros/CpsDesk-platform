@@ -1,0 +1,83 @@
+{
+  "settings": {
+    "staff": {
+      "title": "Mitarbeitende",
+      "description": "Alle, die im Portal arbeiten. Neue Personen erhalten eine E-Mail, um ein Passwort zu wählen.",
+      "invite": "Mitarbeitende einladen",
+      "search": "Namen oder E-Mails durchsuchen",
+      "filters": {
+        "role": "Rolle",
+        "allRoles": "Alle Rollen",
+        "department": "Abteilung",
+        "allDepartments": "Alle Abteilungen",
+        "status": "Status",
+        "allStatuses": "Alle Status"
+      },
+      "status": { "active": "Aktiv", "invited": "Eingeladen", "deactivated": "Deaktiviert" },
+      "columns": {
+        "person": "Person",
+        "role": "Rolle",
+        "department": "Abteilung",
+        "reportsTo": "Vorgesetzt",
+        "status": "Status",
+        "actions": "Aktionen"
+      },
+      "empty": "Noch keine Mitarbeitenden. Laden Sie Ihr Team ein, um loszulegen.",
+      "noMatch": "Niemand passt zu diesen Filtern.",
+      "actionsFor": "Aktionen für {{name}}",
+      "edit": "Daten bearbeiten",
+      "permissions": "Berechtigungen",
+      "resend": "Einladung erneut senden",
+      "resent": "Einladung erneut an {{email}} gesendet.",
+      "deactivate": "Deaktivieren",
+      "reactivate": "Reaktivieren",
+      "deactivateTitle": "{{name}} deaktivieren?",
+      "deactivateBody": "Die Person wird überall abgemeldet und kann sich nicht mehr anmelden. Ihre Arbeit bleibt erhalten, und Sie können sie jederzeit reaktivieren.",
+      "reactivateTitle": "{{name}} reaktivieren?",
+      "reactivateBody": "Die Person kann sich wieder anmelden, mit ihrer bisherigen Rolle und ihren Berechtigungen.",
+      "deactivated": "{{name}} deaktiviert.",
+      "reactivated": "{{name}} kann sich wieder anmelden.",
+      "inviteTitle": "Mitarbeitende einladen",
+      "inviteDescription": "Die Person erhält eine E-Mail mit einem Link, um ihr Passwort zu wählen. Der Link gilt 7 Tage.",
+      "editTitle": "Mitarbeiterdaten bearbeiten",
+      "editDescription": "Die E-Mail-Adresse ändert die Person selbst in ihrem Profil.",
+      "send": "Einladung senden",
+      "save": "Daten speichern",
+      "invited": "Einladung an {{email}} gesendet.",
+      "saved": "Daten von {{name}} gespeichert.",
+      "form": {
+        "name": "Vollständiger Name",
+        "nameRequired": "Geben Sie den Namen ein.",
+        "email": "Geschäftliche E-Mail",
+        "emailHint": "Die Einladung geht an diese Adresse.",
+        "role": "Rolle",
+        "ownRole": "Niemand kann die eigene Rolle ändern.",
+        "department": "Abteilung",
+        "noDepartment": "Keine Abteilung",
+        "searchDepartments": "Abteilungen durchsuchen",
+        "noDepartments": "Keine passenden Abteilungen",
+        "reportsTo": "Vorgesetzt",
+        "noManager": "Niemand",
+        "searchPeople": "Personen durchsuchen",
+        "noPeople": "Niemand passt"
+      }
+    },
+    "refusals": {
+      "director_edit": "Die Daten der Geschäftsführung kann nur die Geschäftsführung selbst im Profil ändern.",
+      "director_role": "Die Rolle der Geschäftsführung lässt sich nicht ändern.",
+      "director_manager": "Die Geschäftsführung hat keine Vorgesetzten.",
+      "director_active": "Die Geschäftsführung kann nicht deaktiviert werden.",
+      "director_permissions": "Die Geschäftsführung hat alle Berechtigungen; das lässt sich nicht ändern.",
+      "self_role": "Niemand kann die eigene Rolle ändern.",
+      "self_manager": "Niemand kann die eigenen Vorgesetzten ändern.",
+      "self_active": "Sie können sich nicht selbst deaktivieren.",
+      "self_permissions": "Niemand kann die eigenen Berechtigungen ändern.",
+      "holds_director_permission": "Diese Person hat eine Befugnis der Geschäftsführung, daher kann nur die Geschäftsführung sie ändern.",
+      "director_only_permission": "Nur die Geschäftsführung kann Befugnisse der Geschäftsführung vergeben.",
+      "own_role": "Sie können die Berechtigungen Ihrer eigenen Rolle nicht ändern.",
+      "reports_to_loop": "Dann wäre die Person jemandem unterstellt, der ihr selbst unterstellt ist.",
+      "email_taken": "Für diese E-Mail-Adresse gibt es hier bereits ein Konto.",
+      "already_joined": "Die Person hat ihr Passwort bereits gewählt, es gibt keine Einladung zu senden."
+    }
+  }
+}

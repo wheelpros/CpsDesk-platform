@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { ThreadContextService } from "../thread/thread-context.service";
 import { MessageEventsService } from "./message-events.service";
 

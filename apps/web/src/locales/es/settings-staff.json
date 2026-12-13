@@ -1,0 +1,83 @@
+{
+  "settings": {
+    "staff": {
+      "title": "Equipo",
+      "description": "Todas las personas que trabajan en el portal. Las nuevas reciben un correo para elegir su contraseña.",
+      "invite": "Invitar personal",
+      "search": "Buscar nombres o correos",
+      "filters": {
+        "role": "Rol",
+        "allRoles": "Todos los roles",
+        "department": "Departamento",
+        "allDepartments": "Todos los departamentos",
+        "status": "Estado",
+        "allStatuses": "Todos los estados"
+      },
+      "status": { "active": "Activo", "invited": "Invitado", "deactivated": "Desactivado" },
+      "columns": {
+        "person": "Persona",
+        "role": "Rol",
+        "department": "Departamento",
+        "reportsTo": "Responsable",
+        "status": "Estado",
+        "actions": "Acciones"
+      },
+      "empty": "Aún no hay personal. Invita a tu equipo para empezar.",
+      "noMatch": "Nadie coincide con estos filtros.",
+      "actionsFor": "Acciones para {{name}}",
+      "edit": "Editar datos",
+      "permissions": "Permisos",
+      "resend": "Reenviar invitación",
+      "resent": "Invitación reenviada a {{email}}.",
+      "deactivate": "Desactivar",
+      "reactivate": "Reactivar",
+      "deactivateTitle": "¿Desactivar a {{name}}?",
+      "deactivateBody": "Se cerrará su sesión en todas partes y no podrá entrar. Su trabajo se conserva y puedes reactivarlo cuando quieras.",
+      "reactivateTitle": "¿Reactivar a {{name}}?",
+      "reactivateBody": "Podrá entrar de nuevo, con el rol y los permisos que tenía.",
+      "deactivated": "{{name}} desactivado.",
+      "reactivated": "{{name}} puede volver a entrar.",
+      "inviteTitle": "Invitar personal",
+      "inviteDescription": "Recibe un correo con un enlace para elegir su contraseña. El enlace dura 7 días.",
+      "editTitle": "Editar datos del personal",
+      "editDescription": "Su correo lo cambia cada persona desde su perfil.",
+      "send": "Enviar invitación",
+      "save": "Guardar datos",
+      "invited": "Invitación enviada a {{email}}.",
+      "saved": "Datos de {{name}} guardados.",
+      "form": {
+        "name": "Nombre completo",
+        "nameRequired": "Escribe su nombre.",
+        "email": "Correo de trabajo",
+        "emailHint": "La invitación llega a esta dirección.",
+        "role": "Rol",
+        "ownRole": "Nadie puede cambiar su propio rol.",
+        "department": "Departamento",
+        "noDepartment": "Sin departamento",
+        "searchDepartments": "Buscar departamentos",
+        "noDepartments": "Ningún departamento coincide",
+        "reportsTo": "Responsable",
+        "noManager": "Nadie",
+        "searchPeople": "Buscar personas",
+        "noPeople": "Nadie coincide"
+      }
+    },
+    "refusals": {
+      "director_edit": "Solo el Director puede cambiar sus propios datos, desde su perfil.",
+      "director_role": "El rol del Director no se puede cambiar.",
+      "director_manager": "El Director no depende de nadie.",
+      "director_active": "El Director no se puede desactivar.",
+      "director_permissions": "El Director tiene todos los permisos; no se pueden cambiar.",
+      "self_role": "Nadie puede cambiar su propio rol.",
+      "self_manager": "Nadie puede cambiar de quién depende.",
+      "self_active": "No puedes desactivarte a ti mismo.",
+      "self_permissions": "Nadie puede cambiar sus propios permisos.",
+      "holds_director_permission": "Esta persona tiene uno de los poderes del Director, así que solo el Director puede cambiarla.",
+      "director_only_permission": "Solo el Director puede conceder los poderes del Director.",
+      "own_role": "No puedes cambiar los permisos de tu propio rol.",
+      "reports_to_loop": "Así dependería de alguien que depende de esa persona.",
+      "email_taken": "Este correo ya tiene una cuenta aquí.",
+      "already_joined": "Ya eligió su contraseña, así que no hay invitación que enviar."
+    }
+  }
+}

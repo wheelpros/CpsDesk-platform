@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { and, asc, clientAccounts, eq, sql, users, withTenant, type Db } from "@cpsdesk/db";
-import type { UserRow } from "../../core/auth/sessions.repository";
+import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { DB } from "../../core/database/database.module";
 import type { StaffViewer } from "./content-viewer";
 

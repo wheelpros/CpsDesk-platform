@@ -1,5 +1,5 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
-import type { UserRow } from "../../core/auth/sessions.repository";
+import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { PermissionService } from "../../core/permissions/permission.service";
 import { LiveListenerPolicy } from "../../core/realtime/live-listener";
 

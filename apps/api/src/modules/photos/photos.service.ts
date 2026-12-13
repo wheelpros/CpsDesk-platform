@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { Injectable } from "@nestjs/common";
 import type { MyPhoto } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
-import type { UserRow } from "../../core/auth/sessions.repository";
+import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../core/http/not-found";
 import { toProfilePhoto } from "./photo-image";
 import { photoUrlOf } from "./photo-url";

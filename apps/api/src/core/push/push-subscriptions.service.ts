@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { PushKey, PushSubscriptionInput } from "@cpsdesk/contracts";
-import type { UserRow } from "../auth/sessions.repository";
+import type { UserRow } from "../auth/sessions/sessions.repository";
 import { LiveListenerPolicy } from "../realtime/live-listener";
 import { PushSender } from "./push-sender";
 import { PushSubscriptionsRepository } from "./push-subscriptions.repository";

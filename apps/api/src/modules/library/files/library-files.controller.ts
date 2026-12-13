@@ -31,10 +31,10 @@ import {
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { CurrentActor } from "../../../core/audit/current-actor";
 import { CurrentSession } from "../../../core/auth/auth.guard";
-import type { ActiveSession } from "../../../core/auth/session.service";
+import type { ActiveSession } from "../../../core/auth/sessions/session.service";
 import type { ApiRequest } from "../../../core/http/api-request";
 import { ZodPipe } from "../../../core/http/zod.pipe";
-import { withSpooledUpload } from "../../../core/storage/spool-upload";
+import { withSpooledUpload } from "../../../core/storage/upload/spool-upload";
 import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
 import { LibraryAudienceService } from "../audience/library-audience.service";
 import { LibraryFilesService } from "./library-files.service";

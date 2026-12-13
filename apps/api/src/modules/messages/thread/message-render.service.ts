@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { Message, MessageLink } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { linkKey, MessageLinksService } from "../links/message-links.service";
 import { linkOf, messageOf, type ThreadContext } from "./message-view";
 import type { ThreadMessage } from "./thread.repository";

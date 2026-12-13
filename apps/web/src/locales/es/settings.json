@@ -1,19 +1,175 @@
 {
   "settings": {
-    "subtitle": "Cómo funciona tu agencia.",
+    "subtitle": "Cómo funciona tu empresa, cómo se ve y quién hace qué.",
+    "backToSettings": "Volver a Ajustes",
+    "tooLong": "Este texto es demasiado largo.",
+    "sections": {
+      "general": {
+        "title": "General",
+        "description": "Nombre de la empresa, datos de contacto, idioma inicial y zona horaria."
+      },
+      "branding": {
+        "title": "Marca",
+        "description": "Tus logotipos y color de marca, en el portal y sus correos."
+      },
+      "signIn": {
+        "title": "Página de acceso",
+        "description": "Las diapositivas junto al formulario de acceso."
+      },
+      "staff": {
+        "title": "Equipo",
+        "description": "Invita a personas y define roles, departamentos y responsables."
+      },
+      "permissions": {
+        "title": "Roles y permisos",
+        "description": "Lo que puede hacer cada rol, y excepciones para una persona."
+      },
+      "departments": {
+        "title": "Departamentos",
+        "description": "Los equipos a los que pertenece tu personal."
+      }
+    },
+    "company": {
+      "title": "Datos de la empresa",
+      "description": "Se muestran a los clientes en el portal, la página de acceso y los correos.",
+      "fields": {
+        "name": "Nombre del portal",
+        "nameAr": "Nombre en las páginas en árabe",
+        "legalName": "Razón social",
+        "websiteUrl": "Sitio web",
+        "supportEmail": "Correo de soporte",
+        "supportWhatsapp": "WhatsApp de soporte",
+        "defaultLocale": "Idioma inicial"
+      },
+      "hints": {
+        "nameAr": "Déjalo vacío para usar el nombre del portal.",
+        "legalName": "Para la línea de copyright, si es distinta del nombre del portal.",
+        "supportEmail": "Donde los clientes pueden escribir para pedir ayuda.",
+        "supportWhatsapp": "Empieza por el prefijo del país, como +34.",
+        "defaultLocale": "Las personas nuevas empiezan en este idioma hasta elegir el suyo."
+      },
+      "nameRequired": "Ponle un nombre al portal.",
+      "emailInvalid": "Escribe un correo, como help@example.com.",
+      "websiteInvalid": "Escribe una dirección web, como example.com.",
+      "whatsappInvalid": "Empieza por el prefijo del país, como +34.",
+      "save": "Guardar datos",
+      "saved": "Datos de la empresa guardados."
+    },
     "timeZone": {
       "title": "Zona horaria",
-      "description": "Decide cuándo se publican las fases programadas y cuándo el trabajo está atrasado. Las reuniones siempre se muestran en la hora local de cada persona.",
-      "current": "La hora actual de tu agencia",
+      "description": "Decide cuándo se publican las fases programadas y cuándo el trabajo está atrasado. Las reuniones siempre se muestran en la hora de cada persona.",
+      "current": "La hora actual de tu empresa",
       "change": "Cambiar zona horaria",
       "search": "Buscar zonas horarias",
-      "none": "No se han encontrado zonas horarias.",
+      "none": "No se encontraron zonas horarias.",
       "useHere": "Usar {{zone}}",
       "save": "Guardar zona horaria",
-      "confirmTitle": "¿Usar {{zone}} para tu agencia?",
-      "confirmBody": "Las fases con fechas cercanas a hoy pueden aparecer u ocultarse para los clientes, y algunos trabajos pueden pasar a estar atrasados o dejar de estarlo. Las reuniones reservadas no se mueven.",
-      "saved": "Tu agencia usa ahora {{zone}}.",
+      "confirmTitle": "¿Usar {{zone}} para tu empresa?",
+      "confirmBody": "Las fases con fecha cercana a hoy pueden aparecer u ocultarse para los clientes, y algunos trabajos pueden pasar a estar atrasados o dejar de estarlo. Las reuniones reservadas no se mueven.",
+      "saved": "Tu empresa sigue ahora {{zone}}.",
       "unknown": "Elige una zona horaria de la lista."
+    },
+    "branding": {
+      "logos": {
+        "title": "Logotipos",
+        "description": "Uno para fondos claros y, si lo necesita, una versión para fondos oscuros.",
+        "light": "Sobre fondos claros",
+        "dark": "Sobre fondos oscuros",
+        "empty": {
+          "light": "Aún no hay logotipo: se muestra el nombre de tu empresa.",
+          "dark": "Ninguno: aquí también se usa el logotipo claro."
+        },
+        "alt": "Logotipo de {{name}}",
+        "upload": "Subir logotipo",
+        "replace": "Reemplazar",
+        "remove": "Quitar",
+        "hint": "PNG, JPG o WebP de hasta 5 MB. Funciona mejor un logotipo ancho con fondo transparente.",
+        "saved": "Logotipo actualizado.",
+        "removed": "Logotipo quitado.",
+        "tooBig": "Los logotipos pueden ocupar hasta 5 MB.",
+        "wrongType": "Usa una imagen PNG, JPG o WebP."
+      },
+      "color": {
+        "title": "Color de marca",
+        "description": "Botones, enlaces y elementos destacados usan este color para todos.",
+        "label": "Color",
+        "picker": "Elegir un color",
+        "hint": "Un código hexadecimal, como #1b1e3a.",
+        "invalid": "Usa un código hexadecimal: # y seis dígitos o letras de la a a la f.",
+        "preview": "Vista previa",
+        "on": { "light": "Tema claro", "dark": "Tema oscuro" },
+        "sampleButton": "Botón",
+        "sampleLink": "Un enlace",
+        "adjusted": "Ajustamos un poco el tono cuando hace falta para que el texto siga siendo fácil de leer.",
+        "save": "Guardar color",
+        "useDefault": "Usar el color predeterminado",
+        "saved": "Color de marca: {{color}}.",
+        "reset": "Se recuperó el color predeterminado."
+      }
+    },
+    "slides": {
+      "title": "Diapositivas de acceso",
+      "description": "Hasta {{count}} imágenes con texto pasan junto al formulario de acceso, en este orden.",
+      "add": "Añadir diapositiva",
+      "emptyTitle": "Se muestran las diapositivas incluidas",
+      "emptyBody": "Añade tus propias imágenes y sustituirán a las incluidas.",
+      "full": "Ya tienes el máximo de diapositivas ({{count}}). Quita una para añadir otra.",
+      "hidden": "Oculta",
+      "moveUp": "Subir {{title}}",
+      "moveDown": "Bajar {{title}}",
+      "edit": "Editar",
+      "remove": "Quitar {{title}}",
+      "removeTitle": "¿Quitar esta diapositiva?",
+      "removeBody": "{{title}} dejará de mostrarse en la página de acceso. No se puede deshacer.",
+      "removeConfirm": "Quitar diapositiva",
+      "removed": "Diapositiva {{title}} quitada.",
+      "addTitle": "Añadir una diapositiva",
+      "editTitle": "Editar diapositiva",
+      "dialogDescription": "El texto aparece sobre la parte inferior de la imagen, así que deja el motivo cerca del centro.",
+      "image": "Imagen",
+      "imageHint": "JPG, PNG o WebP de hasta 10 MB. Las imágenes verticales o cuadradas llenan mejor la columna.",
+      "imageTooBig": "Las imágenes pueden ocupar hasta 10 MB.",
+      "imageRequired": "Elige una imagen.",
+      "titleField": "Texto",
+      "titleRequired": "Escribe un texto.",
+      "subtitleField": "Segunda línea",
+      "subtitleHint": "Opcional.",
+      "show": "Mostrar en la página de acceso",
+      "showHint": "Una diapositiva oculta conserva su lugar para más adelante.",
+      "addConfirm": "Añadir diapositiva",
+      "save": "Guardar diapositiva",
+      "added": "Diapositiva añadida.",
+      "saved": "Diapositiva guardada."
+    },
+    "departments": {
+      "title": "Departamentos",
+      "description": "Agrupa a tu personal en equipos. Un departamento archivado conserva a sus miembros pero no admite nuevos.",
+      "newLabel": "Nuevo departamento",
+      "newPlaceholder": "Como Diseño o Desarrollo",
+      "add": "Añadir",
+      "added": "Departamento {{name}} añadido.",
+      "taken": "Ya hay un departamento con este nombre.",
+      "emptyTitle": "Aún no hay departamentos",
+      "emptyBody": "Añade los equipos de tu personal y luego elige uno para cada persona en Equipo.",
+      "people_zero": "Nadie todavía",
+      "people_one": "{{count}} persona",
+      "people_many": "{{count}} personas",
+      "people_other": "{{count}} personas",
+      "archivedBadge": "Archivado",
+      "showArchived_one": "Mostrar {{count}} departamento archivado",
+      "showArchived_many": "Mostrar {{count}} departamentos archivados",
+      "showArchived_other": "Mostrar {{count}} departamentos archivados",
+      "rename": "Cambiar nombre de {{name}}",
+      "renameTitle": "Cambiar nombre del departamento",
+      "nameLabel": "Nombre",
+      "saveName": "Guardar nombre",
+      "renamed": "El departamento ahora se llama {{name}}.",
+      "archive": "Archivar",
+      "archiveNamed": "Archivar {{name}}",
+      "archived": "{{name}} archivado.",
+      "restore": "Restaurar",
+      "restoreNamed": "Restaurar {{name}}",
+      "restored": "{{name}} restaurado."
     }
   }
 }

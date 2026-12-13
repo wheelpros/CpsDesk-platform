@@ -1,0 +1,136 @@
+{
+  "settings": {
+    "permissions": {
+      "byRole": "By role",
+      "byPerson": "One person",
+      "rolesTitle": "Role permissions",
+      "rolesDescription": "Each switch is what everyone in that role can do. The Director can do everything.",
+      "personTitle": "One person's permissions",
+      "personDescription": "Allow or deny a single permission for one person, whatever their role says.",
+      "choosePerson": "Choose a person",
+      "noPersonTitle": "Choose someone to see their permissions",
+      "noPersonBody": "Exceptions set here apply to them alone and win over their role.",
+      "permission": "Permission",
+      "showRole": "Role",
+      "switchLabel": "{{role}}: {{permission}}",
+      "changedFromDefault": "Changed from the default",
+      "risky": "Wider access",
+      "choice": {
+        "roleAllows": "As their role (allowed)",
+        "roleDenies": "As their role (not allowed)",
+        "allow": "Allow",
+        "deny": "Deny"
+      },
+      "unsaved_zero": "No unsaved changes",
+      "unsaved_one": "{{count}} unsaved change",
+      "unsaved_other": "{{count}} unsaved changes",
+      "discard": "Discard",
+      "save": "Save changes",
+      "rolesSaved": "Role permissions saved.",
+      "personSaved": "{{name}}'s permissions saved.",
+      "riskyTitle": "Give wider access?",
+      "riskyBody": "These let people see records beyond their own, or erase or move them:",
+      "riskyConfirm": "Save anyway",
+      "areas": {
+        "dashboard": "Dashboard",
+        "forms": "Forms",
+        "content": "Content",
+        "projects": "Projects",
+        "inquiries": "Inquiries",
+        "clients": "Clients",
+        "files": "Files",
+        "calendar": "Appointments",
+        "messages": "Messages",
+        "notifications": "Notifications",
+        "tracking": "Tracking",
+        "reports": "Activity reports",
+        "everywhere": "Across the portal",
+        "director": "The Director's powers"
+      },
+      "keys": {
+        "pages": {
+          "dashboard": "Open the dashboard",
+          "forms": "Open Forms",
+          "content": "Open Content",
+          "projects": "Open Projects",
+          "files": "Open Files",
+          "messages": "Open Messages",
+          "notifications": "Open Notifications",
+          "daily_reports": "Open Activity reports"
+        },
+        "team": {
+          "overview": "See the team overview"
+        },
+        "forms": {
+          "review": "Review client answers",
+          "responses": "See every client's answers"
+        },
+        "team_forms": {
+          "send": "Send forms to the team",
+          "responses": "See the team's answers"
+        },
+        "content": {
+          "view_all": "See every client's content",
+          "create": "Create content",
+          "publish": "Publish content"
+        },
+        "projects": {
+          "view_all": "See every project",
+          "create": "Create projects",
+          "manage_any": "Manage any project",
+          "delete_any": "Delete any project",
+          "be_manager": "Be a project manager"
+        },
+        "tasks": {
+          "write": "Add and edit tasks",
+          "edit_any": "Edit anyone's tasks",
+          "see_drafts": "See draft tasks"
+        },
+        "inquiries": {
+          "read": "Open Inquiries",
+          "write": "Create and manage inquiry forms"
+        },
+        "clients": {
+          "details": "Open Clients Management",
+          "edit": "Edit client details",
+          "approve": "Approve sign-ups",
+          "delete": "Delete clients",
+          "manage_accounts": "Manage client accounts and owners",
+          "view_all": "See every client, not only their own"
+        },
+        "calendar": {
+          "use": "Use appointments"
+        },
+        "announcements": {
+          "send": "Send announcements"
+        },
+        "events": {
+          "view": "Open Tracking"
+        },
+        "reports": {
+          "create": "Request activity reports",
+          "self": "Write their own reports",
+          "review": "Review reports",
+          "view_all": "See everyone's reports"
+        },
+        "settings": {
+          "manage": "Change company settings"
+        },
+        "staff": {
+          "manage": "Manage staff"
+        },
+        "permissions": {
+          "manage": "Change permissions"
+        }
+      },
+      "search": "Search permissions",
+      "openAll": "Open all",
+      "closeAll": "Close all",
+      "noMatch": "No permission matches {{query}}.",
+      "noMatchBody": "Try another word, or clear the search.",
+      "held": "{{role}}: {{held}} of {{total}} allowed",
+      "areaUnsaved": "Has unsaved changes",
+      "personHeld": "{{held}} of {{total}} allowed"
+    }
+  }
+}

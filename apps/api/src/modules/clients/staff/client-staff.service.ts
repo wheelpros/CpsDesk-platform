@@ -8,7 +8,7 @@ import {
   TEAM_ROLES,
   type Role,
 } from "@cpsdesk/permissions";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { ClientStaffRepository } from "./client-staff.repository";
 import { NotificationRecorder } from "../../notifications/record/notification-recorder";

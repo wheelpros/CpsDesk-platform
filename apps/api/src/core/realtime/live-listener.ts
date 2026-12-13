@@ -1,6 +1,6 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
-import type { UserRow } from "../auth/sessions.repository";
-import { SessionsRepository } from "../auth/sessions.repository";
+import type { UserRow } from "../auth/sessions/sessions.repository";
+import { SessionsRepository } from "../auth/sessions/sessions.repository";
 
 /**
  * Who hears live events and browser push: staff, and a client company's

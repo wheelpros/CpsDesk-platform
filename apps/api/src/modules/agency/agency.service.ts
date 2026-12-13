@@ -1,10 +1,9 @@
 import { Inject, Injectable } from "@nestjs/common";
-import type { Agency } from "@cpsdesk/contracts";
+import type { Agency, AgencyBrand } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, googleConfig, type AppConfig } from "../../config";
 import { AgencyRepository, type LogoRow, type LogoVariant } from "./agency.repository";
-
-const LOGO_PATH = "/api/agency/logo";
+import { logoUrl } from "./logo-url";
 
 @Injectable()
 export class AgencyService {
@@ -15,7 +14,7 @@ export class AgencyService {
 
   /** What the signed-out pages and the shell brand themselves with. */
   async publicProfile(agency: AgencyRow): Promise<Agency> {
-    const hashes = await this.agencies.logoHashes(agency.id);
+    const contact = await this.agencies.contact(agency.id);
     return {
       id: agency.id,
       subdomain: agency.subdomain,
@@ -24,12 +23,20 @@ export class AgencyService {
       defaultLocale: agency.defaultLocale,
       timeZone: agency.timeZone,
       signInMethods: googleConfig(this.config) ? ["password", "google"] : ["password"],
-      brand: {
-        color: agency.brandColor,
-        logoUrl: logoUrl("light", hashes.light),
-        logoDarkUrl: logoUrl("dark", hashes.dark),
-      },
+      brand: await this.brand(agency),
+      legalName: contact.legalName,
+      websiteUrl: contact.websiteUrl,
+      support: { email: contact.supportEmail, whatsapp: contact.supportWhatsapp },
       demo: this.config.DEMO_MODE,
+    };
+  }
+
+  async brand(agency: Pick<AgencyRow, "id" | "brandColor">): Promise<AgencyBrand> {
+    const hashes = await this.agencies.logoHashes(agency.id);
+    return {
+      color: agency.brandColor,
+      logoUrl: logoUrl("light", hashes.light),
+      logoDarkUrl: logoUrl("dark", hashes.dark),
     };
   }
 
@@ -39,12 +46,4 @@ export class AgencyService {
     if (logo || variant === "light") return logo;
     return this.agencies.findLogo(agencyId, "light");
   }
-}
-
-function logoUrl(variant: LogoVariant, sha256: string | undefined): string | null {
-  if (!sha256) return null;
-  const version = sha256.slice(0, 16);
-  return variant === "light"
-    ? `${LOGO_PATH}?v=${version}`
-    : `${LOGO_PATH}?variant=dark&v=${version}`;
 }

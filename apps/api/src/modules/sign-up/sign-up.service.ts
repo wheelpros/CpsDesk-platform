@@ -2,7 +2,7 @@ import { Injectable, Logger } from "@nestjs/common";
 import type { SignUp } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
 import { hashPassword } from "../../core/auth/password";
-import { SessionsRepository } from "../../core/auth/sessions.repository";
+import { SessionsRepository } from "../../core/auth/sessions/sessions.repository";
 import { AudienceService } from "../notifications/audience/audience.service";
 import { NotificationRecorder } from "../notifications/record/notification-recorder";
 import { SignUpRepository } from "./sign-up.repository";

@@ -7,7 +7,7 @@ import { CurrentActor } from "../../audit/current-actor";
 import type { ApiRequest } from "../../http/api-request";
 import { CurrentAgency, NoTenant } from "../../tenancy/tenant.guard";
 import { Public } from "../auth.guard";
-import { sessionCookieName, sessionCookieOptions } from "../session-cookie";
+import { sessionCookieName, sessionCookieOptions } from "../sessions/session-cookie";
 import { GoogleSignInService } from "./google-sign-in.service";
 
 const BROWSER_COOKIE = "cps_google";

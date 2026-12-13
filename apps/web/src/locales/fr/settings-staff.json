@@ -1,0 +1,83 @@
+{
+  "settings": {
+    "staff": {
+      "title": "Équipe",
+      "description": "Toutes les personnes qui travaillent dans le portail. Les nouveaux venus reçoivent un e-mail pour choisir leur mot de passe.",
+      "invite": "Inviter un collaborateur",
+      "search": "Rechercher un nom ou un e-mail",
+      "filters": {
+        "role": "Rôle",
+        "allRoles": "Tous les rôles",
+        "department": "Service",
+        "allDepartments": "Tous les services",
+        "status": "Statut",
+        "allStatuses": "Tous les statuts"
+      },
+      "status": { "active": "Actif", "invited": "Invité", "deactivated": "Désactivé" },
+      "columns": {
+        "person": "Personne",
+        "role": "Rôle",
+        "department": "Service",
+        "reportsTo": "Responsable",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "empty": "Aucun collaborateur pour l'instant. Invitez votre équipe pour commencer.",
+      "noMatch": "Personne ne correspond à ces filtres.",
+      "actionsFor": "Actions pour {{name}}",
+      "edit": "Modifier les informations",
+      "permissions": "Autorisations",
+      "resend": "Renvoyer l'invitation",
+      "resent": "Invitation renvoyée à {{email}}.",
+      "deactivate": "Désactiver",
+      "reactivate": "Réactiver",
+      "deactivateTitle": "Désactiver {{name}} ?",
+      "deactivateBody": "Cette personne est déconnectée partout et ne peut plus se connecter. Son travail est conservé et vous pouvez la réactiver à tout moment.",
+      "reactivateTitle": "Réactiver {{name}} ?",
+      "reactivateBody": "Cette personne pourra se reconnecter, avec le rôle et les autorisations qu'elle avait.",
+      "deactivated": "{{name}} désactivé.",
+      "reactivated": "{{name}} peut de nouveau se connecter.",
+      "inviteTitle": "Inviter un collaborateur",
+      "inviteDescription": "La personne reçoit un e-mail avec un lien pour choisir son mot de passe. Le lien reste valable 7 jours.",
+      "editTitle": "Modifier un collaborateur",
+      "editDescription": "Son adresse e-mail se modifie depuis son propre profil.",
+      "send": "Envoyer l'invitation",
+      "save": "Enregistrer les informations",
+      "invited": "Invitation envoyée à {{email}}.",
+      "saved": "Informations de {{name}} enregistrées.",
+      "form": {
+        "name": "Nom complet",
+        "nameRequired": "Saisissez son nom.",
+        "email": "E-mail professionnel",
+        "emailHint": "L'invitation est envoyée à cette adresse.",
+        "role": "Rôle",
+        "ownRole": "Personne ne peut changer son propre rôle.",
+        "department": "Service",
+        "noDepartment": "Aucun service",
+        "searchDepartments": "Rechercher un service",
+        "noDepartments": "Aucun service ne correspond",
+        "reportsTo": "Responsable",
+        "noManager": "Personne",
+        "searchPeople": "Rechercher une personne",
+        "noPeople": "Personne ne correspond"
+      }
+    },
+    "refusals": {
+      "director_edit": "Seul le directeur peut modifier ses informations, depuis son profil.",
+      "director_role": "Le rôle du directeur ne peut pas être modifié.",
+      "director_manager": "Le directeur ne dépend de personne.",
+      "director_active": "Le directeur ne peut pas être désactivé.",
+      "director_permissions": "Le directeur détient toutes les autorisations ; elles ne peuvent pas être modifiées.",
+      "self_role": "Personne ne peut changer son propre rôle.",
+      "self_manager": "Personne ne peut changer son propre responsable.",
+      "self_active": "Vous ne pouvez pas vous désactiver vous-même.",
+      "self_permissions": "Personne ne peut changer ses propres autorisations.",
+      "holds_director_permission": "Cette personne détient un des pouvoirs du directeur : seul le directeur peut la modifier.",
+      "director_only_permission": "Seul le directeur peut accorder les pouvoirs du directeur.",
+      "own_role": "Vous ne pouvez pas modifier les autorisations de votre propre rôle.",
+      "reports_to_loop": "Cette personne dépendrait alors de quelqu'un qui dépend d'elle.",
+      "email_taken": "Cette adresse e-mail a déjà un compte ici.",
+      "already_joined": "Cette personne a déjà choisi son mot de passe : il n'y a pas d'invitation à envoyer."
+    }
+  }
+}

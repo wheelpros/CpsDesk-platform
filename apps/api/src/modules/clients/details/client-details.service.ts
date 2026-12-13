@@ -1,7 +1,7 @@
 import { ConflictException, Injectable } from "@nestjs/common";
 import type { ClientProfile, DeleteClient, UpdateClientDetails } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { notFound } from "../../../core/http/not-found";
 import { StorageService } from "../../../core/storage/storage.service";
 import { ClientDetailsRepository } from "./client-details.repository";

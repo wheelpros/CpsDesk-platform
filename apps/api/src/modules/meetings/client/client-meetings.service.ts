@@ -12,7 +12,7 @@ import type {
   RequestMeeting,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { ClientOpenTimesService } from "./client-open-times.service";
 import { futureInstant } from "../rules/future-instant";
 import { applyChange } from "../rules/meeting-changes";

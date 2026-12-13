@@ -5,6 +5,6 @@ import { PermissionsRepository } from "./permissions.repository";
 @Global()
 @Module({
   providers: [PermissionService, PermissionsRepository],
-  exports: [PermissionService],
+  exports: [PermissionService, PermissionsRepository],
 })
 export class PermissionsModule {}

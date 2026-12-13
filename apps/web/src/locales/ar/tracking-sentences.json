@@ -138,7 +138,34 @@
       },
       "agency": {
         "time_zone_changed": "غيّر <who>{{who}}</who> المنطقة الزمنية للشركة",
-        "time_zone_detected": "حدّد <who>{{who}}</who> المنطقة الزمنية للشركة"
+        "time_zone_detected": "حدّد <who>{{who}}</who> المنطقة الزمنية للشركة",
+        "details_changed": "عدّل <who>{{who}}</who> بيانات الشركة",
+        "logo_changed": "غيّر <who>{{who}}</who> الشعار",
+        "logo_removed": "أزال <who>{{who}}</who> شعارًا",
+        "brand_color_changed": "غيّر <who>{{who}}</who> لون الهوية"
+      },
+      "login_slide": {
+        "added": "أضاف <who>{{who}}</who> شريحة الدخول <what>{{what}}</what>",
+        "changed": "عدّل <who>{{who}}</who> شريحة الدخول <what>{{what}}</what>",
+        "removed": "حذف <who>{{who}}</who> شريحة الدخول <what>{{what}}</what>",
+        "reordered": "أعاد <who>{{who}}</who> ترتيب شرائح الدخول"
+      },
+      "staff": {
+        "invited": "دعا <who>{{who}}</who> <what>{{what}}</what> إلى فريق الموظفين",
+        "invite_resent": "أعاد <who>{{who}}</who> إرسال الدعوة إلى <what>{{what}}</what>",
+        "updated": "عدّل <who>{{who}}</who> بيانات الموظف <what>{{what}}</what>",
+        "deactivated": "عطّل <who>{{who}}</who> حساب <what>{{what}}</what>",
+        "reactivated": "أعاد <who>{{who}}</who> تفعيل حساب <what>{{what}}</what>"
+      },
+      "permissions": {
+        "role_changed": "غيّر <who>{{who}}</who> صلاحيات الأدوار",
+        "person_changed": "غيّر <who>{{who}}</who> صلاحيات <what>{{what}}</what>"
+      },
+      "department": {
+        "created": "أضاف <who>{{who}}</who> قسم <what>{{what}}</what>",
+        "renamed": "أعاد <who>{{who}}</who> تسمية قسم <what>{{what}}</what>",
+        "archived": "أرشف <who>{{who}}</who> قسم <what>{{what}}</what>",
+        "restored": "استعاد <who>{{who}}</who> قسم <what>{{what}}</what>"
       }
     }
   }

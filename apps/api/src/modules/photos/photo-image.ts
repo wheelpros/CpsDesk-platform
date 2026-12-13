@@ -1,4 +1,4 @@
-import { reencodeImage, type WebpImage } from "../../core/storage/reencode-image";
+import { reencodeImage, type WebpImage } from "../../core/storage/image/reencode-image";
 
 const SIZE = 512;
 

@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { LINK_OPTIONS_PER_TYPE, type LinkOption, type MessageLinkCard } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../../core/auth/sessions/sessions.repository";
 import { FormsService } from "../../../forms/build/forms.service";
 import { MyFormsService } from "../../../forms/answer/my-forms.service";
 import { unlessHidden, type LinkTarget } from "../link-target";

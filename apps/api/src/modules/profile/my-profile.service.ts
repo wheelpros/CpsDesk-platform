@@ -1,7 +1,7 @@
 import { ForbiddenException, Injectable, UnauthorizedException } from "@nestjs/common";
 import type { MyProfile, UpdateMyProfile } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
-import type { UserRow } from "../../core/auth/sessions.repository";
+import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { photoUrlOf } from "../photos/photo-url";
 import { MyProfileRepository, type MyProfileRecord } from "./my-profile.repository";
 

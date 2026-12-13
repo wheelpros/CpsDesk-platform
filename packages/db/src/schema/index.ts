@@ -10,6 +10,7 @@
 export { agencyToday, currentAgency } from "./core/tenancy";
 export * from "./core/agencies";
 export { LOCALES, type DbLocale } from "./core/locales";
+export * from "./core/departments";
 export * from "./core/people";
 export * from "./core/sessions";
 export * from "./clients/clients";
@@ -17,6 +18,7 @@ export * from "./core/permissions";
 export * from "./core/audit";
 export * from "./core/sign-in";
 export * from "./core/media";
+export * from "./core/login-slides";
 export * from "./core/push";
 export * from "./projects/projects";
 export * from "./projects/phases";

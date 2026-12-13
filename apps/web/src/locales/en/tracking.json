@@ -82,7 +82,19 @@
       "hostUserId": "Host",
       "windowFrom": "From",
       "windowTo": "To",
-      "timeZone": "Time zone"
+      "timeZone": "Time zone",
+      "nameAr": "Name on Arabic pages",
+      "legalName": "Legal name",
+      "websiteUrl": "Website",
+      "supportEmail": "Support email",
+      "supportWhatsapp": "Support WhatsApp",
+      "defaultLocale": "Starting language",
+      "color": "Colour",
+      "subtitle": "Second line",
+      "role": "Role",
+      "department": "Department",
+      "reportsTo": "Reports to",
+      "changes": "Changes"
     },
     "status": {
       "project": {
@@ -126,6 +138,12 @@
       "approval": {
         "approved": "Approved",
         "changes_requested": "Changes asked for"
+      },
+      "role": {
+        "director": "Director",
+        "super_admin": "Super Admin",
+        "account_manager": "Account Manager",
+        "admin": "Admin"
       }
     },
     "filters": {

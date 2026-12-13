@@ -86,7 +86,19 @@
       "hostUserId": "المضيف",
       "windowFrom": "من",
       "windowTo": "إلى",
-      "timeZone": "المنطقة الزمنية"
+      "timeZone": "المنطقة الزمنية",
+      "nameAr": "الاسم في الصفحات العربية",
+      "legalName": "الاسم القانوني",
+      "websiteUrl": "الموقع الإلكتروني",
+      "supportEmail": "بريد الدعم",
+      "supportWhatsapp": "واتساب الدعم",
+      "defaultLocale": "اللغة الافتراضية",
+      "color": "اللون",
+      "subtitle": "السطر الثاني",
+      "role": "الدور",
+      "department": "القسم",
+      "reportsTo": "يتبع",
+      "changes": "التغييرات"
     },
     "status": {
       "project": {
@@ -130,6 +142,12 @@
       "approval": {
         "approved": "موافَق عليه",
         "changes_requested": "طُلبت تعديلات"
+      },
+      "role": {
+        "director": "المدير",
+        "super_admin": "مشرف عام",
+        "account_manager": "مدير حساب",
+        "admin": "مسؤول"
       }
     },
     "filters": {

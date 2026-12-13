@@ -17,7 +17,7 @@ import {
   type Actor,
   type Db,
 } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { DB } from "../../../core/database/database.module";
 import type { NamedRow } from "../file-view";
 import { clientInReach, ownFile } from "../library-scope";

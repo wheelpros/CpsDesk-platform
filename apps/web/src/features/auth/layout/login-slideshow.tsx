@@ -2,7 +2,7 @@ import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
-import { loginSlides } from "./login-slides";
+import { useLoginSlides, type ShownSlide } from "./login-slides";
 
 const SLIDE_INTERVAL_MS = 6000;
 
@@ -24,7 +24,8 @@ export function LoginSlideshow({ className }: { className?: string }) {
   // Bumped by a dot so a manual jump earns a full interval before the next move.
   const [jumps, setJumps] = useState(0);
 
-  const count = loginSlides.length;
+  const slides = useLoginSlides();
+  const count = slides.length;
   const moving = count > 1 && !paused && !held;
 
   useEffect(() => {
@@ -32,8 +33,6 @@ export function LoginSlideshow({ className }: { className?: string }) {
     const timer = window.setInterval(() => setCurrent((i) => (i + 1) % count), SLIDE_INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, [moving, count, jumps]);
-
-  if (count === 0) return null;
 
   const show = (index: number) => {
     setCurrent(index);
@@ -52,9 +51,9 @@ export function LoginSlideshow({ className }: { className?: string }) {
         if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false);
       }}
     >
-      {loginSlides.map((slide, index) => (
+      {slides.map((slide, index) => (
         <figure
-          key={slide.image}
+          key={slide.key}
           aria-roledescription="slide"
           aria-label={t("loginSlides.position", { index: index + 1, count })}
           aria-hidden={index !== current}
@@ -77,19 +76,21 @@ export function LoginSlideshow({ className }: { className?: string }) {
           />
           <figcaption className="absolute inset-x-12 bottom-15 z-10 max-[900px]:inset-x-6 max-[900px]:bottom-39.5">
             <p className="m-0 max-w-[32ch] text-[28px] leading-tight max-[900px]:max-w-[15ch] max-[900px]:text-[26px] max-[900px]:leading-[1.2] max-[900px]:font-bold">
-              {t(slide.title)}
+              <Caption slide={slide} text={slide.title} />
             </p>
-            <p className="mt-3 mb-0 max-w-[32ch] text-[15px] leading-[1.55] opacity-85 max-[900px]:mt-2.5 max-[900px]:text-sm">
-              {t(slide.subtitle)}
-            </p>
+            {slide.subtitle && (
+              <p className="mt-3 mb-0 max-w-[32ch] text-[15px] leading-[1.55] opacity-85 max-[900px]:mt-2.5 max-[900px]:text-sm">
+                <Caption slide={slide} text={slide.subtitle} />
+              </p>
+            )}
           </figcaption>
         </figure>
       ))}
       {count > 1 && (
         <div className="absolute start-12 bottom-5.5 z-20 flex items-center gap-2 max-[900px]:start-6 max-[900px]:bottom-29">
-          {loginSlides.map((slide, index) => (
+          {slides.map((slide, index) => (
             <button
-              key={slide.image}
+              key={slide.key}
               type="button"
               aria-label={t("loginSlides.show", { index: index + 1 })}
               aria-current={index === current || undefined}
@@ -120,4 +121,9 @@ export function LoginSlideshow({ className }: { className?: string }) {
       )}
     </section>
   );
+}
+
+/** The agency's own captions may be in any language, so they read in their own direction. */
+function Caption({ slide, text }: { slide: ShownSlide; text: string }) {
+  return slide.typed ? <bdi>{text}</bdi> : text;
 }

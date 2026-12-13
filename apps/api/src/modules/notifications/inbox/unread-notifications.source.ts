@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import type { ShellCountSource } from "../../shell/shell-counts";
 import { NotificationsService } from "./notifications.service";
 

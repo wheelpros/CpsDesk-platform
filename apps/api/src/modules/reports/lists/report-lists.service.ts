@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { MyReportsPage, TeamReportsPage, TeamReportsQuery } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { pageFrom } from "../../../core/http/paging";
 import { canSeeTeam } from "../access/report-rules";
 import { ReportViewerService } from "../access/report-viewer";

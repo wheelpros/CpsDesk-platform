@@ -114,14 +114,14 @@ describe("row-level security as the API's role", () => {
     expect(rows.map((r) => r.id)).toEqual([db.acme]);
   });
 
-  it("changes its own agency's time zone, and nothing else about any agency", async () => {
+  it("changes its own agency's settings, never its subdomain or status, nor another agency", async () => {
     const changed = await withTenant(db.app.db, db.acme, (tx) =>
       tx.update(agencies).set({ timeZone: "Africa/Cairo" }).returning({ id: agencies.id }),
     );
     expect(changed.map((row) => row.id)).toEqual([db.acme]);
     const [other] = await db.owner.db.select().from(agencies).where(eq(agencies.id, db.beta));
     expect(other!.timeZone).not.toBe("Africa/Cairo");
-    for (const change of [{ name: "Taken" }, { subdomain: "taken" }, { status: "suspended" }]) {
+    for (const change of [{ subdomain: "taken" }, { status: "suspended" }]) {
       const attempt = withTenant(db.app.db, db.acme, (tx) =>
         tx.update(agencies).set(change as Partial<typeof agencies.$inferInsert>),
       );

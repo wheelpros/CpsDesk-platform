@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { CalendarQuery, ClientCalendar } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { shortTime } from "../../projects/phases/phase-view";
 import { DashboardViewerService } from "../dashboard-viewer";
 import { ClientCalendarRepository } from "./client-calendar.repository";

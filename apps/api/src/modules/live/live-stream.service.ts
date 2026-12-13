@@ -1,6 +1,6 @@
 import { Inject, Injectable, Logger, type MessageEvent } from "@nestjs/common";
 import { Observable } from "rxjs";
-import type { UserRow } from "../../core/auth/sessions.repository";
+import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { LiveBus } from "../../core/realtime/live-bus";
 import { LiveListenerPolicy } from "../../core/realtime/live-listener";
 import { PresenceTracker } from "../../core/realtime/presence";

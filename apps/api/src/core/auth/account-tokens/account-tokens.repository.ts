@@ -15,7 +15,7 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
-import type { UserRow } from "../sessions.repository";
+import type { UserRow } from "../sessions/sessions.repository";
 
 export type AccountTokenRow = typeof accountTokens.$inferSelect;
 export type TokenPurpose = AccountTokenRow["purpose"];

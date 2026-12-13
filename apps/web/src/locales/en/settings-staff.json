@@ -1,0 +1,83 @@
+{
+  "settings": {
+    "staff": {
+      "title": "Staff",
+      "description": "Everyone who works in the portal. New people get an email to choose a password.",
+      "invite": "Invite staff",
+      "search": "Search names or emails",
+      "filters": {
+        "role": "Role",
+        "allRoles": "All roles",
+        "department": "Department",
+        "allDepartments": "All departments",
+        "status": "Status",
+        "allStatuses": "All statuses"
+      },
+      "status": { "active": "Active", "invited": "Invited", "deactivated": "Deactivated" },
+      "columns": {
+        "person": "Person",
+        "role": "Role",
+        "department": "Department",
+        "reportsTo": "Reports to",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "empty": "No staff yet. Invite your team to get started.",
+      "noMatch": "No one matches these filters.",
+      "actionsFor": "Actions for {{name}}",
+      "edit": "Edit details",
+      "permissions": "Permissions",
+      "resend": "Send invitation again",
+      "resent": "Invitation sent again to {{email}}.",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "deactivateTitle": "Deactivate {{name}}?",
+      "deactivateBody": "They're signed out everywhere and can't sign in. Their work stays, and you can reactivate them at any time.",
+      "reactivateTitle": "Reactivate {{name}}?",
+      "reactivateBody": "They can sign in again, with the role and permissions they had.",
+      "deactivated": "{{name}} deactivated.",
+      "reactivated": "{{name}} can sign in again.",
+      "inviteTitle": "Invite staff",
+      "inviteDescription": "They get an email with a link to choose their password. The link lasts 7 days.",
+      "editTitle": "Edit staff details",
+      "editDescription": "Their email is theirs to change, from their profile.",
+      "send": "Send invitation",
+      "save": "Save details",
+      "invited": "Invitation sent to {{email}}.",
+      "saved": "{{name}}'s details saved.",
+      "form": {
+        "name": "Full name",
+        "nameRequired": "Enter their name.",
+        "email": "Work email",
+        "emailHint": "The invitation goes here.",
+        "role": "Role",
+        "ownRole": "Nobody can change their own role.",
+        "department": "Department",
+        "noDepartment": "No department",
+        "searchDepartments": "Search departments",
+        "noDepartments": "No departments match",
+        "reportsTo": "Reports to",
+        "noManager": "No one",
+        "searchPeople": "Search people",
+        "noPeople": "No one matches"
+      }
+    },
+    "refusals": {
+      "director_edit": "The Director's details can only be changed by the Director, from their profile.",
+      "director_role": "The Director's role can't be changed.",
+      "director_manager": "The Director doesn't report to anyone.",
+      "director_active": "The Director can't be deactivated.",
+      "director_permissions": "The Director holds every permission; it can't be changed.",
+      "self_role": "Nobody can change their own role.",
+      "self_manager": "Nobody can change who they report to.",
+      "self_active": "You can't deactivate yourself.",
+      "self_permissions": "Nobody can change their own permissions.",
+      "holds_director_permission": "This person holds one of the Director's powers, so only the Director can change them.",
+      "director_only_permission": "Only the Director can hand out the Director's powers.",
+      "own_role": "You can't change the permissions of your own role.",
+      "reports_to_loop": "That would make them report to someone who reports to them.",
+      "email_taken": "This email already has an account here.",
+      "already_joined": "They've already set their password, so there's no invitation to send."
+    }
+  }
+}

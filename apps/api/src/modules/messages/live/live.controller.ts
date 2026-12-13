@@ -2,7 +2,7 @@ import { Controller, HttpCode, HttpStatus, Param, Post } from "@nestjs/common";
 import { RouteConfig } from "@nestjs/platform-fastify";
 import type { AgencyRow } from "@cpsdesk/db";
 import { CurrentSession } from "../../../core/auth/auth.guard";
-import type { ActiveSession } from "../../../core/auth/session.service";
+import type { ActiveSession } from "../../../core/auth/sessions/session.service";
 import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
 import { TypingService } from "./typing.service";
 

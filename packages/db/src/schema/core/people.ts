@@ -14,6 +14,7 @@ import {
 import { createdAt, tenantPolicy } from "./tenancy";
 import { agencies } from "./agencies";
 import { LOCALES } from "./locales";
+import { departments } from "./departments";
 
 export const USER_ROLES = ["director", "admin", "super_admin", "account_manager"] as const;
 
@@ -48,11 +49,13 @@ export const users = pgTable(
     // Starts with the country code, as wa.me needs.
     whatsapp: text("whatsapp"),
     /*
-     * Staff only: who this person works under, for the Settings hierarchy that
-     * will narrow the team pickers. Not read yet. Its foreign key (ON DELETE
-     * SET NULL of this column alone) is in the client_people_rls migration.
+     * Staff only: who this person works under, set in Settings. Its foreign
+     * key (ON DELETE SET NULL of this column alone) is in the
+     * client_people_rls migration.
      */
     reportsTo: uuid("reports_to"),
+    // Staff only: the department their reports and changes are grouped under.
+    departmentId: uuid("department_id"),
     createdAt: createdAt(),
   },
   // Typed, because users and client_accounts refer to each other and TypeScript needs a place to stop.
@@ -73,6 +76,13 @@ export const users = pgTable(
       sql`(${t.kind} = 'client') = (${t.clientAccountId} is not null)`,
     ),
     check("users_reports_to_check", sql`${t.reportsTo} is null or ${t.kind} = 'staff'`),
+    check("users_department_check", sql`${t.departmentId} is null or ${t.kind} = 'staff'`),
+    check("users_reports_to_self_check", sql`${t.reportsTo} is distinct from ${t.id}`),
+    foreignKey({
+      name: "users_department_fk",
+      columns: [t.agencyId, t.departmentId],
+      foreignColumns: [departments.agencyId, departments.id],
+    }),
     check("users_phone_length", sql`char_length(${t.phone}) <= 40`),
     check("users_whatsapp_length", sql`char_length(${t.whatsapp}) <= 40`),
     foreignKey({

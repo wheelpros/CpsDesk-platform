@@ -1,0 +1,136 @@
+{
+  "settings": {
+    "permissions": {
+      "byRole": "Nach Rolle",
+      "byPerson": "Eine Person",
+      "rolesTitle": "Rollenberechtigungen",
+      "rolesDescription": "Jeder Schalter zeigt, was alle in dieser Rolle dürfen. Die Geschäftsführung darf alles.",
+      "personTitle": "Berechtigungen einer Person",
+      "personDescription": "Eine einzelne Berechtigung für eine Person erlauben oder verweigern, unabhängig von ihrer Rolle.",
+      "choosePerson": "Person wählen",
+      "noPersonTitle": "Wählen Sie jemanden, um die Berechtigungen zu sehen",
+      "noPersonBody": "Ausnahmen hier gelten nur für diese Person und gehen ihrer Rolle vor.",
+      "permission": "Berechtigung",
+      "showRole": "Rolle",
+      "switchLabel": "{{role}}: {{permission}}",
+      "changedFromDefault": "Vom Standard abweichend",
+      "risky": "Erweiterter Zugriff",
+      "choice": {
+        "roleAllows": "Wie die Rolle (erlaubt)",
+        "roleDenies": "Wie die Rolle (nicht erlaubt)",
+        "allow": "Erlauben",
+        "deny": "Verweigern"
+      },
+      "unsaved_zero": "Keine ungespeicherten Änderungen",
+      "unsaved_one": "{{count}} ungespeicherte Änderung",
+      "unsaved_other": "{{count}} ungespeicherte Änderungen",
+      "discard": "Verwerfen",
+      "save": "Änderungen speichern",
+      "rolesSaved": "Rollenberechtigungen gespeichert.",
+      "personSaved": "Berechtigungen von {{name}} gespeichert.",
+      "riskyTitle": "Erweiterten Zugriff gewähren?",
+      "riskyBody": "Damit sehen Personen auch fremde Datensätze oder können sie löschen oder verschieben:",
+      "riskyConfirm": "Trotzdem speichern",
+      "areas": {
+        "dashboard": "Dashboard",
+        "forms": "Formulare",
+        "content": "Inhalte",
+        "projects": "Projekte",
+        "inquiries": "Anfragen",
+        "clients": "Kunden",
+        "files": "Dateien",
+        "calendar": "Termine",
+        "messages": "Nachrichten",
+        "notifications": "Benachrichtigungen",
+        "tracking": "Tracking",
+        "reports": "Aktivitätsberichte",
+        "everywhere": "Im ganzen Portal",
+        "director": "Befugnisse der Geschäftsführung"
+      },
+      "keys": {
+        "pages": {
+          "dashboard": "Dashboard öffnen",
+          "forms": "Formulare öffnen",
+          "content": "Inhalte öffnen",
+          "projects": "Projekte öffnen",
+          "files": "Dateien öffnen",
+          "messages": "Nachrichten öffnen",
+          "notifications": "Benachrichtigungen öffnen",
+          "daily_reports": "Aktivitätsberichte öffnen"
+        },
+        "team": {
+          "overview": "Teamübersicht sehen"
+        },
+        "forms": {
+          "review": "Kundenantworten prüfen",
+          "responses": "Antworten aller Kunden sehen"
+        },
+        "team_forms": {
+          "send": "Formulare an das Team senden",
+          "responses": "Antworten des Teams sehen"
+        },
+        "content": {
+          "view_all": "Inhalte aller Kunden sehen",
+          "create": "Inhalte erstellen",
+          "publish": "Inhalte veröffentlichen"
+        },
+        "projects": {
+          "view_all": "Alle Projekte sehen",
+          "create": "Projekte erstellen",
+          "manage_any": "Jedes Projekt verwalten",
+          "delete_any": "Jedes Projekt löschen",
+          "be_manager": "Projektleitung übernehmen"
+        },
+        "tasks": {
+          "write": "Aufgaben hinzufügen und bearbeiten",
+          "edit_any": "Aufgaben aller bearbeiten",
+          "see_drafts": "Aufgabenentwürfe sehen"
+        },
+        "inquiries": {
+          "read": "Anfragen öffnen",
+          "write": "Anfrageformulare erstellen und verwalten"
+        },
+        "clients": {
+          "details": "Kundenverwaltung öffnen",
+          "edit": "Kundendaten bearbeiten",
+          "approve": "Registrierungen genehmigen",
+          "delete": "Kunden löschen",
+          "manage_accounts": "Kundenkonten und Inhaber verwalten",
+          "view_all": "Alle Kunden sehen, nicht nur die eigenen"
+        },
+        "calendar": {
+          "use": "Termine nutzen"
+        },
+        "announcements": {
+          "send": "Mitteilungen senden"
+        },
+        "events": {
+          "view": "Tracking öffnen"
+        },
+        "reports": {
+          "create": "Aktivitätsberichte anfordern",
+          "self": "Eigene Berichte schreiben",
+          "review": "Berichte prüfen",
+          "view_all": "Berichte aller sehen"
+        },
+        "settings": {
+          "manage": "Firmeneinstellungen ändern"
+        },
+        "staff": {
+          "manage": "Mitarbeitende verwalten"
+        },
+        "permissions": {
+          "manage": "Berechtigungen ändern"
+        }
+      },
+      "search": "Berechtigungen suchen",
+      "openAll": "Alle öffnen",
+      "closeAll": "Alle schließen",
+      "noMatch": "Keine Berechtigung passt zu {{query}}.",
+      "noMatchBody": "Versuchen Sie ein anderes Wort oder leeren Sie die Suche.",
+      "held": "{{role}}: {{held}} von {{total}} erlaubt",
+      "areaUnsaved": "Ungespeicherte Änderungen",
+      "personHeld": "{{held}} von {{total}} erlaubt"
+    }
+  }
+}

@@ -42,7 +42,7 @@ Three layers, so one mistake can't leak data:
 
 ## Branding
 
-Each agency has an optional brand colour (`agencies.brand_color`) and a logo per theme (`agency_logos`, PNG, JPEG or WebP up to 512 KB; SVG is refused because it can carry script). `GET /api/agency` returns both; the web app derives the shades with `@cpsdesk/theme` and sets them as CSS variables through the style API, so the Content-Security-Policy stays free of inline styles. Logos are served from `GET /api/agency/logo` under a content-hashed URL. Design tokens are in `apps/web/src/styles/tokens.css`.
+Each agency has an optional brand colour (`agencies.brand_color`) and a logo per theme (`agency_logos`, a PNG, JPEG or WebP upload up to 5 MB, re-encoded to WebP; SVG is refused because it can carry script). Both are set under Settings, Branding. `GET /api/agency` returns both; the web app derives the shades with `@cpsdesk/theme` and sets them as CSS variables through the style API, so the Content-Security-Policy stays free of inline styles. Logos are served from `GET /api/agency/logo` under a content-hashed URL. Design tokens are in `apps/web/src/styles/tokens.css`.
 
 ## Languages
 
@@ -63,7 +63,7 @@ The portal speaks English (`en`), Arabic (`ar`), French (`fr`), German (`de`), S
 - **Password**: argon2id; sessions are random tokens in an HttpOnly cookie (only their hash is stored), ending after 12 hours idle or 7 days. Writes must carry an Origin matching the host.
 - **Google** (optional): set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_REDIRECT_URI`. Only people who already have an account with the same verified email can sign in; Google never creates accounts. Because Google can't register a wildcard redirect, every agency shares one callback (`https://auth.<domain>/api/auth/google/callback`, locally `http://localhost:5173/api/auth/google/callback`), which hands the browser back to the agency's subdomain with a one-time code bound to that browser.
 - **Forgot password**: `POST /api/auth/password-reset` answers 202 whether or not the address has an account and sends at most one email a minute. The link carries a one-time token in its fragment (never sent to a server or a Referer), works for 30 minutes, and only the newest one works. Setting the new password ends every session the person had.
-- **Invitations**: someone added without a password gets a 7-day, one-time link (`POST /api/invitations`, Director only until the people screens arrive). Accepting it sets their name and password and signs them in. `pnpm db:seed` (and every Playwright run) puts the demo invitee, `new-hire@<agency>.test`, back to "invited". Clients use the same links: staff with `clients.approve` invite a new client's owner (`POST /api/clients`, 7 days), and a client's owner invites up to four teammates (`POST /api/me/team/invites`, 3 days; a live invitation holds a place).
+- **Invitations**: someone added without a password gets a 7-day, one-time link (`POST /api/settings/staff`, from Settings, Staff). Accepting it sets their name and password and signs them in. `pnpm db:seed` (and every Playwright run) puts the demo invitee, `new-hire@<agency>.test`, back to "invited". Clients use the same links: staff with `clients.approve` invite a new client's owner (`POST /api/clients`, 7 days), and a client's owner invites up to four teammates (`POST /api/me/team/invites`, 3 days; a live invitation holds a place).
 - **Profile photos**: `PUT /api/me/photo` takes a JPG, PNG or WebP up to 5 MB. The API reads the format from the bytes with `sharp` and re-encodes a 512px WebP, so only pixels are kept, and stores it in `user_photos` until file storage arrives. Photos are served from `GET /api/people/:id/photo` under a content-hashed URL, to staff and to the person's own company only.
 - **Register**: `POST /api/sign-up` records a client's request for an account (`sign_up_requests`), as the original portal's Register tab did. Nothing can sign in until someone with `clients.approve` approves it on the Clients page (`POST /api/clients/sign-ups/:id/approve`), which creates the client account and its owner with the password they chose. The answer is the same for a new address, one with an account and one with an open request.
 - **Permissions**: the original portal's catalog (`packages/permissions`), decided on every request; routes are closed unless `@Public()`, and `@RequirePermission()` adds a key.
@@ -73,7 +73,7 @@ The portal speaks English (`en`), Arabic (`ar`), French (`fr`), German (`de`), S
 
 Staff keep files at `/files`, private to whoever uploaded them, the Director included. The owner shares a file with the team (everyone who holds `pages.files`, or chosen people) and, separately, with client accounts; others may look and download, never change it. Clients see what was shared with their company on the same address, and staff with `clients.details` see it on the client's profile. Routes are under `/api/library` (project and phase files keep `/api/files`).
 
-- **Uploads** (up to 50 MB) are spooled to a temporary file, their type is read from the bytes (`core/storage/file-kind.ts`), and only then do they reach storage under `agencies/<id>/library/`. Programs, HTML and SVG are refused.
+- **Uploads** (up to 50 MB) are spooled to a temporary file, their type is read from the bytes (`core/storage/upload/file-kind.ts`), and only then do they reach storage under `agencies/<id>/library/`. Programs, HTML and SVG are refused.
 - **Downloads** are checked and audited, then redirected to a signed storage link that works for 60 seconds. Previews (a re-encoded picture, a PDF, the start of a text file) go through the API.
 - **Sharing with a client** emails its people once per batch, with a count and no file names.
 - **A deleted staff account** hands its files to the Director (a trigger in the `library_rls` migration); merging clients moves their shares.
@@ -115,6 +115,16 @@ Staff report on their own work at `/activity-reports`: a report of their own (`r
 - **Reviewing** is for the chosen reviewers who hold `reports.review` or `reports.create`, and for the Director; nobody reviews their own. Only the Director reopens a reviewed report.
 - **Reminders**: a request still unsent at 4 pm agency time on its due day gets one notice. The menu badge counts the reports waiting for the person, and the dashboard lists them, with late ones and those waiting for review under Team tasks.
 - **Files** go through the API; pictures are re-encoded to WebP. **Templates** hold a list of activities to load into a report or a request.
+
+## Settings
+
+A hub at `/settings` with one page per section (`/settings/<section>`). Each tile shows only to people who hold its key: `settings.manage` for General, Branding, Sign-in page and Departments, `staff.manage` for Staff, `permissions.manage` for Roles & permissions (the Director holds all three unless they are granted). Routes are under `/api/settings`, and every change is recorded for Tracking.
+
+- **General**: the portal name (and its Arabic name), legal name, website, support email and WhatsApp, the starting language for new people, and the agency's time zone.
+- **Sign-in page**: up to eight slides (an image up to 10 MB, re-encoded to WebP, with a caption and an optional second line), shown, hidden and reordered. With none, the sign-in page keeps its built-in slides. `GET /api/agency/slides` serves the shown ones to visitors; a ninth answers 409 `slides_full`.
+- **Staff**: invite (a 7-day link by email), edit role, department and manager, resend an invitation, deactivate (which ends the person's sessions) and reactivate. Ten a page, filtered by role, department and status. The rules that keep the Director and each person's own account safe live in `modules/settings/access` and answer with a code the page names (`director.role`, `self.active`, `reports_to_loop` and so on).
+- **Roles & permissions**: a switch per role and permission, saved together, with a confirmation before granting wider access (`isRisky`). One person can be allowed or denied a single permission whatever their role. Only the Director grants the Director's own powers.
+- **Departments**: add, rename, archive and restore. An archived department keeps its people but takes no new ones.
 
 ## Tracking
 

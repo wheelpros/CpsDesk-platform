@@ -2,7 +2,7 @@ import { Inject, Injectable } from "@nestjs/common";
 import type { AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
 import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { MailService } from "../../../core/mail/mail.service";
 import { PermissionService } from "../../../core/permissions/permission.service";
 import { PreferencesService } from "../../notifications/preferences/preferences.service";

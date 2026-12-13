@@ -1,4 +1,4 @@
-import type { UserRow } from "../../core/auth/sessions.repository";
+import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 
 /**
  * A module that cares when a person comes online or goes offline, such as

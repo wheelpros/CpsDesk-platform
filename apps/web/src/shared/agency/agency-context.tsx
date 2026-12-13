@@ -3,6 +3,11 @@ import { useTranslation } from "react-i18next";
 import type { Agency } from "@cpsdesk/contracts";
 import { todayIn } from "@/shared/lib/time/today-in";
 
+/** The host's agency, cached for the whole visit; Settings refreshes it after a change. */
+export const AGENCY_KEY = ["agency"] as const;
+/** The sign-in page's slides; kept, like the agency, when someone signs out. */
+export const AGENCY_SLIDES_KEY = [...AGENCY_KEY, "slides"] as const;
+
 export const AgencyContext = createContext<Agency | null>(null);
 
 /** The agency this host belongs to. Only rendered under a resolved agency. */

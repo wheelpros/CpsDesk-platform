@@ -1,10 +1,10 @@
 import { ConflictException, Injectable } from "@nestjs/common";
 import type { CreatedClient, InviteClient } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { ClientInvitesRepository } from "./client-invites.repository";
-import { ClientInvitationMailer } from "./client-invitation.mailer";
-import { CLIENT_INVITATION_DAYS } from "./invitation-tokens.repository";
+import { InvitationMailer } from "../../../core/auth/account-tokens/invitation/invitation.mailer";
+import { CLIENT_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/issue-invitation";
 
 /**
  * Staff adding a client without a sign-up. Gated like approving one
@@ -14,7 +14,7 @@ import { CLIENT_INVITATION_DAYS } from "./invitation-tokens.repository";
 export class ClientInvitesService {
   constructor(
     private readonly invites: ClientInvitesRepository,
-    private readonly mailer: ClientInvitationMailer,
+    private readonly mailer: InvitationMailer,
   ) {}
 
   async invite(

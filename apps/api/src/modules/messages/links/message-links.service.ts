@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import type { LinkOption, MessageLink, MessageLinkCard, MessageLinkType } from "@cpsdesk/contracts";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { notFound } from "../../../core/http/not-found";
 import { MessagingViewerService } from "../access/messaging-viewer";
 import { LINK_TARGETS, type LinkTarget } from "./link-target";

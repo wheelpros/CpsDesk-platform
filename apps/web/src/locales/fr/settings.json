@@ -1,19 +1,175 @@
 {
   "settings": {
-    "subtitle": "Le fonctionnement de votre agence.",
+    "subtitle": "Le fonctionnement de votre entreprise, son apparence et qui fait quoi.",
+    "backToSettings": "Retour aux paramètres",
+    "tooLong": "Ce texte est trop long.",
+    "sections": {
+      "general": {
+        "title": "Général",
+        "description": "Nom de l'entreprise, coordonnées, langue de départ et fuseau horaire."
+      },
+      "branding": {
+        "title": "Identité visuelle",
+        "description": "Vos logos et votre couleur, sur le portail et dans ses e-mails."
+      },
+      "signIn": {
+        "title": "Page de connexion",
+        "description": "Les diapositives à côté du formulaire de connexion."
+      },
+      "staff": {
+        "title": "Équipe",
+        "description": "Invitez des personnes, définissez rôles, services et responsables."
+      },
+      "permissions": {
+        "title": "Rôles et autorisations",
+        "description": "Ce que chaque rôle peut faire, et des exceptions pour une personne."
+      },
+      "departments": {
+        "title": "Services",
+        "description": "Les équipes auxquelles appartiennent vos collaborateurs."
+      }
+    },
+    "company": {
+      "title": "Informations de l'entreprise",
+      "description": "Affichées aux clients sur le portail, la page de connexion et dans les e-mails.",
+      "fields": {
+        "name": "Nom du portail",
+        "nameAr": "Nom sur les pages en arabe",
+        "legalName": "Raison sociale",
+        "websiteUrl": "Site web",
+        "supportEmail": "E-mail d'assistance",
+        "supportWhatsapp": "WhatsApp d'assistance",
+        "defaultLocale": "Langue de départ"
+      },
+      "hints": {
+        "nameAr": "Laissez vide pour utiliser le nom du portail.",
+        "legalName": "Pour la mention de copyright, si elle diffère du nom du portail.",
+        "supportEmail": "L'adresse où les clients peuvent demander de l'aide.",
+        "supportWhatsapp": "Commencez par l'indicatif du pays, comme +33.",
+        "defaultLocale": "Les nouveaux venus commencent dans cette langue jusqu'à choisir la leur."
+      },
+      "nameRequired": "Donnez un nom au portail.",
+      "emailInvalid": "Saisissez une adresse e-mail, comme help@example.com.",
+      "websiteInvalid": "Saisissez une adresse web, comme example.com.",
+      "whatsappInvalid": "Commencez par l'indicatif du pays, comme +33.",
+      "save": "Enregistrer les informations",
+      "saved": "Informations de l'entreprise enregistrées."
+    },
     "timeZone": {
       "title": "Fuseau horaire",
       "description": "Détermine quand les phases programmées sont publiées et quand le travail est en retard. Les réunions s'affichent toujours à l'heure locale de chacun.",
-      "current": "L'heure actuelle de votre agence",
+      "current": "L'heure actuelle de votre entreprise",
       "change": "Changer de fuseau horaire",
       "search": "Rechercher un fuseau horaire",
       "none": "Aucun fuseau horaire trouvé.",
       "useHere": "Utiliser {{zone}}",
       "save": "Enregistrer le fuseau horaire",
-      "confirmTitle": "Utiliser {{zone}} pour votre agence ?",
-      "confirmBody": "Les phases datées autour d'aujourd'hui peuvent apparaître ou disparaître pour les clients, et certains travaux peuvent passer en retard ou ne plus l'être. Les réunions réservées ne bougent pas.",
-      "saved": "Votre agence suit désormais {{zone}}.",
+      "confirmTitle": "Utiliser {{zone}} pour votre entreprise ?",
+      "confirmBody": "Des phases datées autour d'aujourd'hui peuvent apparaître ou disparaître pour les clients, et certains travaux peuvent passer en retard ou ne plus l'être. Les réunions réservées ne bougent pas.",
+      "saved": "Votre entreprise suit désormais {{zone}}.",
       "unknown": "Choisissez un fuseau horaire dans la liste."
+    },
+    "branding": {
+      "logos": {
+        "title": "Logos",
+        "description": "Un pour les fonds clairs et, si besoin, une version pour les fonds sombres.",
+        "light": "Sur fond clair",
+        "dark": "Sur fond sombre",
+        "empty": {
+          "light": "Pas encore de logo : le nom de votre entreprise s'affiche à la place.",
+          "dark": "Aucun : le logo clair est utilisé ici aussi."
+        },
+        "alt": "Logo de {{name}}",
+        "upload": "Importer un logo",
+        "replace": "Remplacer",
+        "remove": "Retirer",
+        "hint": "PNG, JPG ou WebP jusqu'à 5 Mo. Un logo large sur fond transparent rend le mieux.",
+        "saved": "Logo mis à jour.",
+        "removed": "Logo retiré.",
+        "tooBig": "Les logos peuvent peser jusqu'à 5 Mo.",
+        "wrongType": "Utilisez une image PNG, JPG ou WebP."
+      },
+      "color": {
+        "title": "Couleur de marque",
+        "description": "Les boutons, liens et éléments mis en avant prennent cette couleur pour tout le monde.",
+        "label": "Couleur",
+        "picker": "Choisir une couleur",
+        "hint": "Un code hexadécimal, comme #1b1e3a.",
+        "invalid": "Utilisez un code hexadécimal : # et six chiffres ou lettres de a à f.",
+        "preview": "Aperçu",
+        "on": { "light": "Thème clair", "dark": "Thème sombre" },
+        "sampleButton": "Bouton",
+        "sampleLink": "Un lien",
+        "adjusted": "Nous ajustons légèrement la teinte si nécessaire pour que le texte reste lisible.",
+        "save": "Enregistrer la couleur",
+        "useDefault": "Utiliser la couleur par défaut",
+        "saved": "Couleur de marque : {{color}}.",
+        "reset": "Retour à la couleur par défaut."
+      }
+    },
+    "slides": {
+      "title": "Diapositives de connexion",
+      "description": "Jusqu'à {{count}} images légendées défilent à côté du formulaire de connexion, dans cet ordre.",
+      "add": "Ajouter une diapositive",
+      "emptyTitle": "Les diapositives intégrées s'affichent",
+      "emptyBody": "Ajoutez vos propres images : elles remplacent les diapositives intégrées.",
+      "full": "Vous avez atteint le nombre maximal de diapositives ({{count}}). Retirez-en une pour en ajouter une autre.",
+      "hidden": "Masquée",
+      "moveUp": "Monter {{title}}",
+      "moveDown": "Descendre {{title}}",
+      "edit": "Modifier",
+      "remove": "Retirer {{title}}",
+      "removeTitle": "Retirer cette diapositive ?",
+      "removeBody": "{{title}} ne s'affichera plus sur la page de connexion. Cette action est définitive.",
+      "removeConfirm": "Retirer la diapositive",
+      "removed": "Diapositive {{title}} retirée.",
+      "addTitle": "Ajouter une diapositive",
+      "editTitle": "Modifier la diapositive",
+      "dialogDescription": "La légende s'affiche en bas de l'image : gardez le sujet vers le centre.",
+      "image": "Image",
+      "imageHint": "JPG, PNG ou WebP, jusqu'à 10 Mo. Les images verticales ou carrées remplissent mieux la colonne.",
+      "imageTooBig": "Les images peuvent peser jusqu'à 10 Mo.",
+      "imageRequired": "Choisissez une image.",
+      "titleField": "Légende",
+      "titleRequired": "Rédigez une légende.",
+      "subtitleField": "Deuxième ligne",
+      "subtitleHint": "Facultatif.",
+      "show": "Afficher sur la page de connexion",
+      "showHint": "Une diapositive masquée garde sa place pour plus tard.",
+      "addConfirm": "Ajouter la diapositive",
+      "save": "Enregistrer la diapositive",
+      "added": "Diapositive ajoutée.",
+      "saved": "Diapositive enregistrée."
+    },
+    "departments": {
+      "title": "Services",
+      "description": "Regroupez vos collaborateurs en équipes. Un service archivé garde ses membres mais n'en accueille plus de nouveaux.",
+      "newLabel": "Nouveau service",
+      "newPlaceholder": "Par exemple Design ou Développement",
+      "add": "Ajouter",
+      "added": "Service {{name}} ajouté.",
+      "taken": "Un service porte déjà ce nom.",
+      "emptyTitle": "Aucun service pour l'instant",
+      "emptyBody": "Ajoutez les équipes de vos collaborateurs, puis choisissez-en une pour chaque personne dans Équipe.",
+      "people_zero": "Personne pour l'instant",
+      "people_one": "{{count}} personne",
+      "people_many": "{{count}} personnes",
+      "people_other": "{{count}} personnes",
+      "archivedBadge": "Archivé",
+      "showArchived_one": "Afficher {{count}} service archivé",
+      "showArchived_many": "Afficher {{count}} services archivés",
+      "showArchived_other": "Afficher {{count}} services archivés",
+      "rename": "Renommer {{name}}",
+      "renameTitle": "Renommer le service",
+      "nameLabel": "Nom",
+      "saveName": "Enregistrer le nom",
+      "renamed": "Service renommé en {{name}}.",
+      "archive": "Archiver",
+      "archiveNamed": "Archiver {{name}}",
+      "archived": "{{name}} archivé.",
+      "restore": "Restaurer",
+      "restoreNamed": "Restaurer {{name}}",
+      "restored": "{{name}} restauré."
     }
   }
 }

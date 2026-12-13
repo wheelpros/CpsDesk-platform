@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { UserRow } from "../../../../src/core/auth/sessions.repository";
+import type { UserRow } from "../../../../src/core/auth/sessions/sessions.repository";
 import type { ShellCountSource } from "../../../../src/modules/shell/shell-counts";
 import { ShellService } from "../../../../src/modules/shell/shell.service";
 

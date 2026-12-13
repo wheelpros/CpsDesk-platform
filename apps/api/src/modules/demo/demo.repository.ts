@@ -1,7 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { and, eq, users, withTenant, type Db } from "@cpsdesk/db";
 import { DB } from "../../core/database/database.module";
-import type { UserRow } from "../../core/auth/sessions.repository";
+import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 
 /** The agency's active accounts, for the demo switcher. Scoped to one agency. */
 @Injectable()

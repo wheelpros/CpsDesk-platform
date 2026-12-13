@@ -1,6 +1,6 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
 import type { Permission } from "@cpsdesk/permissions";
-import type { UserRow } from "../../core/auth/sessions.repository";
+import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { PermissionService } from "../../core/permissions/permission.service";
 
 /** A staff member on the Content page, with the permissions they hold right now. */

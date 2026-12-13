@@ -4,9 +4,9 @@ import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { FastifyReply } from "fastify";
 import { CurrentActor } from "../../core/audit/current-actor";
 import { CurrentSession } from "../../core/auth/auth.guard";
-import type { ActiveSession } from "../../core/auth/session.service";
+import type { ActiveSession } from "../../core/auth/sessions/session.service";
 import type { ApiRequest } from "../../core/http/api-request";
-import { readUpload } from "../../core/storage/read-upload";
+import { readUpload } from "../../core/storage/upload/read-upload";
 import { CurrentAgency } from "../../core/tenancy/tenant.guard";
 import { PhotosService } from "./photos.service";
 

@@ -7,7 +7,7 @@ import {
   type Principal,
   type Role,
 } from "@cpsdesk/permissions";
-import type { UserRow } from "../auth/sessions.repository";
+import type { UserRow } from "../auth/sessions/sessions.repository";
 import { PermissionsRepository } from "./permissions.repository";
 
 /**

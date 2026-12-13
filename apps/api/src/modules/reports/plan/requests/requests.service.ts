@@ -6,7 +6,7 @@ import type {
   UpdatePlan,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
-import type { UserRow } from "../../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../../core/auth/sessions/sessions.repository";
 import { canEdit, canRequest, isOwnReport, type ReportFacts } from "../../access/report-rules";
 import { ReportViewerService, type ReportViewer } from "../../access/report-viewer";
 import { ReportWritesRepository } from "../../access/report-writes.repository";

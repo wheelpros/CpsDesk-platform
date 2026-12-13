@@ -4,7 +4,7 @@ import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
 import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
 import { todayIn } from "../../../core/time/today-in";
-import type { UserRow } from "../../../core/auth/sessions.repository";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { hashToken, newToken } from "../../../core/auth/tokens";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { MailService } from "../../../core/mail/mail.service";

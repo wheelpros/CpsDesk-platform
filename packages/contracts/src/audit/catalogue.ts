@@ -143,6 +143,39 @@ export const AUDIT_ACTIONS = {
 
   "agency.time_zone_changed": action("settings", { timeZone: text }),
   "agency.time_zone_detected": action("settings", { timeZone: text }),
+  "agency.details_changed": action("settings", {
+    name: text,
+    nameAr: text,
+    legalName: text,
+    websiteUrl: text,
+    supportEmail: text,
+    supportWhatsapp: text,
+    defaultLocale: text,
+  }),
+  "agency.logo_changed": action("settings"),
+  "agency.logo_removed": action("settings"),
+  "agency.brand_color_changed": action("settings", { color: text }),
+  "login_slide.added": action("settings", { title: text }),
+  "login_slide.changed": action("settings", { title: text, subtitle: text }),
+  "login_slide.removed": action("settings", { title: text }),
+  "login_slide.reordered": action("settings"),
+
+  "staff.invited": action("settings", { name: text, email: text, role: status("role") }),
+  "staff.invite_resent": action("settings"),
+  "staff.updated": action("settings", {
+    name: text,
+    role: status("role"),
+    department: text,
+    reportsTo: person,
+  }),
+  "staff.deactivated": action("settings"),
+  "staff.reactivated": action("settings"),
+  "permissions.role_changed": action("settings", { changes: count }),
+  "permissions.person_changed": action("settings", { changes: count }),
+  "department.created": action("settings", { name: text }),
+  "department.renamed": action("settings", { name: text }),
+  "department.archived": action("settings"),
+  "department.restored": action("settings"),
 } as const satisfies Record<string, AuditActionKind>;
 
 export type AuditAction = keyof typeof AUDIT_ACTIONS;
