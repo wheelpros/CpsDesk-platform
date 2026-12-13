@@ -30,3 +30,6 @@ export * from "./announcements";
 export * from "./inquiries";
 export * from "./settings";
 export * from "./demo";
+export * from "./mcp/whoami";
+
+export * from "./connected-apps/consent";

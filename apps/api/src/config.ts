@@ -11,6 +11,11 @@ const envSchema = z
     DATABASE_URL: z.url(),
     // Shared rate-limit counters across API instances. Required in production.
     REDIS_URL: z.url().optional(),
+    MCP_PILOT: z
+      .enum(["true", "false"])
+      .transform((value) => value === "true")
+      .optional(),
+    MCP_COOKIE_SECRET: optional(z.string()),
     BASE_DOMAIN: z.string().min(1).toLowerCase(),
     API_PORT: z.coerce.number().int().positive().default(3100),
     RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(300),
@@ -61,6 +66,13 @@ const envSchema = z
       .default("false")
       .transform((v) => v === "true"),
   })
+  .refine(
+    (env) => !env.MCP_PILOT || (env.REDIS_URL && (env.MCP_COOKIE_SECRET?.trim().length ?? 0) >= 32),
+    {
+      message: "MCP_PILOT requires REDIS_URL and MCP_COOKIE_SECRET (at least 32 characters)",
+      path: ["MCP_PILOT"],
+    },
+  )
   .refine((env) => env.NODE_ENV !== "production" || env.REDIS_URL, {
     message: "REDIS_URL is required in production",
     path: ["REDIS_URL"],

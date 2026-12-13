@@ -1,3 +1,4 @@
+import { isProtocolRoute } from "./protocol-route";
 import {
   ForbiddenException,
   Injectable,
@@ -21,6 +22,7 @@ export class OriginGuard implements CanActivate {
     if (SAFE_METHODS.has(request.method)) return true;
 
     const origin = request.headers.origin;
+    if (isProtocolRoute(context) && origin === undefined) return true;
     if (!origin || hostOf(origin) !== request.host.toLowerCase()) {
       throw new ForbiddenException("This request must come from the portal itself");
     }

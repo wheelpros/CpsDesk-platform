@@ -1,3 +1,4 @@
+import { isProtocolRoute } from "../http/protocol-route";
 import {
   createParamDecorator,
   Inject,
@@ -32,6 +33,7 @@ export class AuthGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = apiRequestOf(context);
+    if (isProtocolRoute(context)) return true;
     const token = request.cookies?.[sessionCookieName(this.config)];
     const auth =
       request.agency && token ? await this.sessions.resolve(request.agency.id, token) : null;

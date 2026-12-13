@@ -4,7 +4,8 @@
  */
 import type { NestFastifyApplication } from "@nestjs/platform-fastify";
 import { RedisContainer, type StartedRedisContainer } from "@testcontainers/redis";
-import { createDb, DEMO_PASSWORD, demoEmail, seedDemo } from "@cpsdesk/db";
+import { newToken } from "../../../src/core/auth/tokens";
+import { demoAgencies, createDb, DEMO_PASSWORD, demoEmail, seedDemo } from "@cpsdesk/db";
 import { startTestDatabase, type TestDatabase } from "@cpsdesk/db/testing";
 import { createApp } from "../../../src/app";
 import type { AppConfig } from "../../../src/config";
@@ -47,6 +48,7 @@ export interface TestApp {
 
 export async function startTestApp(
   options: {
+    pilot?: boolean;
     redis?: boolean;
     rateLimitPerMinute?: number;
     google?: IdentityProvider;
@@ -56,7 +58,11 @@ export async function startTestApp(
 ): Promise<TestApp> {
   const database = await startTestDatabase();
   const owner = createDb(database.ownerUrl, 1);
-  await seedDemo(owner.db);
+  await seedDemo(
+    owner.db,
+    undefined,
+    options.pilot ? [{ ...demoAgencies[0]!, subdomain: "demo" }, demoAgencies[1]!] : undefined,
+  );
   await owner.pool.end();
 
   const redis: StartedRedisContainer | undefined = options.redis
@@ -70,6 +76,7 @@ export async function startTestApp(
     DATABASE_URL: database.appUrl,
     REDIS_URL: redis?.getConnectionUrl(),
     BASE_DOMAIN,
+    ...(options.pilot && { MCP_PILOT: true, MCP_COOKIE_SECRET: newToken() }),
     API_PORT: 0,
     RATE_LIMIT_PER_MINUTE: options.rateLimitPerMinute ?? 10_000,
     SIGN_IN_ATTEMPTS_PER_15_MIN: 10,

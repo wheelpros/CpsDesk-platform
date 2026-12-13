@@ -1,0 +1,45 @@
+import { beforeAll, afterAll, expect } from "vitest";
+import { approvedCode } from "./oauth/authorization";
+import { hostOf, signIn, startTestApp, type TestApp } from "../test-app";
+import { replica } from "./replica";
+import { exchange } from "./requests";
+
+export type Pair = { access_token: string; refresh_token: string; error_description?: string };
+export type Rpc = {
+  result?: { isError?: boolean; tools: unknown; structuredContent: unknown };
+  error?: { code: number; message: string };
+};
+export function mcpFixture() {
+  let portal: TestApp;
+  let first: Awaited<ReturnType<typeof replica>>;
+  let second: typeof first;
+
+  let cookie: string;
+  let user: { id: string; name: string };
+
+  beforeAll(async () => {
+    portal = await startTestApp({ redis: true, pilot: true });
+    first = await replica(portal);
+    second = await replica(portal);
+    cookie = await signIn(portal.app, "demo");
+    user = (
+      await portal.app.inject({ url: "/api/auth/me", headers: { host: hostOf("demo"), cookie } })
+    ).json();
+  });
+  afterAll(async () => {
+    await Promise.all([first?.close(), second?.close()]);
+
+    await portal?.close();
+  });
+
+  async function tokens(session = cookie) {
+    const reply = await exchange(second.fetch, await approvedCode(first.fetch, session));
+    const body = (await reply.json()) as Pair;
+    expect(reply.status, body.error_description).toBe(200);
+    expect(body.refresh_token).toBeTruthy();
+    return body;
+  }
+
+  return () => ({ portal, first, second, cookie, user, tokens });
+}
+export type McpFixture = ReturnType<typeof mcpFixture>;

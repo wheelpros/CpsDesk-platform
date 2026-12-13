@@ -1,3 +1,4 @@
+import { discoveryPaths } from "./modules/oauth/discovery/discovery";
 import "reflect-metadata";
 import multipart from "@fastify/multipart";
 import { NestFactory } from "@nestjs/core";
@@ -31,7 +32,8 @@ export async function createApp(
   registerDemoLanguage(app, config);
   // Uploads (profile photos) only; each route sets its own size limit.
   await app.register(multipart);
-  app.setGlobalPrefix("api");
+
+  app.setGlobalPrefix("api", { exclude: config.MCP_PILOT ? discoveryPaths : [] });
   app.enableShutdownHooks();
   await app.init();
   await app.getHttpAdapter().getInstance().ready();

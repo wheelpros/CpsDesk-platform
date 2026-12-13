@@ -1,0 +1,24 @@
+import { expect, it } from "vitest";
+import { loadConfig } from "../../src/config";
+import { newToken } from "../../src/core/auth/tokens";
+
+const env = {
+  DATABASE_URL: "postgresql://localhost/demo",
+  BASE_DOMAIN: "cpsdesk.test",
+  REDIS_URL: "redis://localhost",
+};
+
+it("keeps the pilot off without explicit opt-in", () => {
+  expect(loadConfig(env).MCP_PILOT).toBeFalsy();
+  expect(loadConfig({ ...env, MCP_PILOT: "false" }).MCP_PILOT).toBe(false);
+  expect(() => loadConfig({ ...env, MCP_PILOT: "yes" })).toThrow();
+});
+
+it("requires shared storage and a runtime cookie secret when enabled", () => {
+  const pilot = { ...env, MCP_PILOT: "true" };
+  expect(() => loadConfig(pilot)).toThrow("MCP_COOKIE_SECRET");
+  expect(() => loadConfig({ ...pilot, MCP_COOKIE_SECRET: "short" })).toThrow("MCP_COOKIE_SECRET");
+  const enabled = { ...pilot, MCP_COOKIE_SECRET: newToken() };
+  expect(() => loadConfig({ ...enabled, REDIS_URL: undefined })).toThrow("REDIS_URL");
+  expect(loadConfig(enabled).MCP_PILOT).toBe(true);
+});
