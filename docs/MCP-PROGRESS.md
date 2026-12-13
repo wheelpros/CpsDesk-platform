@@ -5,7 +5,7 @@
 ## Release checklist
 
 - [x] 1a. Verify local HTTPS whoami and evaluate provider integration. See 731d079 and 389e63e.
-- [ ] 1b. Verify a disposable publicly reachable synthetic tenant with ChatGPT and Claude independently. This blocks expansion under MCP-PLAN.md.
+- [ ] 1b. Verify a disposable publicly reachable synthetic tenant with ChatGPT and Claude independently. This blocks expansion under [the MCP plan](./MCP-PLAN.md).
 - [ ] 2. Staff pilot after client verification. Require live consent ceilings, durable audit, quotas, six-language management, eight reads, parity tests and rollback drill.
 - [ ] 3. Select additional reads from pilot evidence.
 - [ ] 4. Gate writes on trusted approvals, atomicity and retry tests.
