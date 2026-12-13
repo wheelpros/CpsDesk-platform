@@ -13,6 +13,8 @@ import { ClientScopeService } from "./client-scope";
 import { ClientStaffController } from "./staff/client-staff.controller";
 import { ClientStaffRepository } from "./staff/client-staff.repository";
 import { ClientStaffService } from "./staff/client-staff.service";
+import { CompanyDirectoryRepository } from "./directory/company-directory.repository";
+import { CompanyDirectoryService } from "./directory/company-directory.service";
 import { ClientsController } from "./clients.controller";
 import { ClientsRepository } from "./clients.repository";
 import { ClientsService } from "./clients.service";
@@ -34,6 +36,8 @@ import { ClientTeamService } from "./team/client-team.service";
   ],
   providers: [
     ClientScopeService,
+    CompanyDirectoryRepository,
+    CompanyDirectoryService,
     ClientsService,
     ClientsRepository,
     ClientDetailsService,
@@ -52,6 +56,6 @@ import { ClientTeamService } from "./team/client-team.service";
     ClientTeamRepository,
     ClientTeamInvitesRepository,
   ],
-  exports: [ClientsService, ClientTeamService, ClientInvitesService],
+  exports: [CompanyDirectoryService, ClientsService, ClientTeamService, ClientInvitesService],
 })
 export class ClientsModule {}

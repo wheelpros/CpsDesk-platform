@@ -1,3 +1,4 @@
+import { sql } from "@cpsdesk/db";
 import { Injectable } from "@nestjs/common";
 import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { PermissionService } from "../../core/permissions/permission.service";
@@ -9,6 +10,13 @@ import { PermissionService } from "../../core/permissions/permission.service";
 export interface ClientScope {
   viewerId: string;
   seesAll: boolean;
+}
+
+// Qualify the outer id so it cannot bind to the staff row in the subquery.
+export function visibleTo(scope: ClientScope) {
+  if (scope.seesAll) return undefined;
+  return sql`exists (select 1 from client_staff cs
+    where cs.client_account_id = "client_accounts"."id" and cs.user_id = ${scope.viewerId})`;
 }
 
 @Injectable()

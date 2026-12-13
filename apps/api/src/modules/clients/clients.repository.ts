@@ -17,7 +17,7 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../core/database/database.module";
 import { containsPattern, offsetOf, type PageRequest } from "../../core/http/paging";
-import type { ClientScope } from "./client-scope";
+import { visibleTo, type ClientScope } from "./client-scope";
 
 type ClientAccountRow = typeof clientAccounts.$inferSelect;
 type ClientUserRow = typeof users.$inferSelect;
@@ -48,13 +48,6 @@ export interface ClientRecord {
  * a single-table query unqualified, and inside a subquery an unqualified "id"
  * would bind to the subquery's own table.
  */
-
-/** Only clients the scope lets the viewer see. */
-function visibleTo(scope: ClientScope) {
-  if (scope.seesAll) return undefined;
-  return sql`exists (select 1 from client_staff cs
-    where cs.client_account_id = "client_accounts"."id" and cs.user_id = ${scope.viewerId})`;
-}
 
 /** Has a password: joined. Otherwise invited while a link still works, then expired. */
 const personStatus = sql<PersonStatus>`case
