@@ -1,4 +1,4 @@
-import { discoveryPaths } from "./modules/mcp/pilot-http";
+import { discoveryPaths } from "./modules/oauth/discovery/discovery";
 import "reflect-metadata";
 import multipart from "@fastify/multipart";
 import { NestFactory } from "@nestjs/core";

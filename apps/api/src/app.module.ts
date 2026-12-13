@@ -1,4 +1,4 @@
-import { PilotModule } from "./modules/mcp/pilot.module";
+import { McpModule } from "./modules/mcp/mcp.module";
 import { Module, type DynamicModule } from "@nestjs/common";
 import { APP_FILTER, APP_GUARD } from "@nestjs/core";
 import { APP_CONFIG, type AppConfig } from "./config";
@@ -89,7 +89,7 @@ export class AppModule {
         SettingsModule,
         HealthModule,
         DemoModule,
-        ...(config.MCP_PILOT ? [PilotModule] : []),
+        ...(config.MCP_PILOT ? [McpModule] : []),
       ],
       providers: [
         { provide: APP_CONFIG, useValue: config },

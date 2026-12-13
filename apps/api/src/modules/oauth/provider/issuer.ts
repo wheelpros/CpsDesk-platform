@@ -1,0 +1,35 @@
+import { promisify } from "node:util";
+import { generateKeyPair } from "node:crypto";
+import type { Redis } from "ioredis";
+import { sharedStorage } from "./redis-adapter";
+import { providerConfig, providerFeatures } from "./provider-config";
+import type { GrantBindings } from "./grant-bindings";
+import type { StaffRepository } from "../staff.repository";
+
+type IssuerOptions = {
+  agencyId: string;
+  issuer: string;
+  resource: string;
+  secret: string;
+  staff: StaffRepository;
+  bindings: GrantBindings;
+};
+
+export async function createIssuer(redis: Redis, options: IssuerOptions) {
+  const { default: Provider } = await import("oidc-provider");
+  const { agencyId, issuer, resource, secret, staff, bindings } = options;
+  // Only opaque OAuth credentials cross instances. The pilot never issues ID tokens.
+  const { privateKey } = await promisify(generateKeyPair)("rsa", { modulusLength: 2048 });
+  const provider = new Provider(issuer, {
+    ...providerConfig(secret),
+    adapter: await sharedStorage(redis, agencyId, bindings),
+    jwks: { keys: [{ ...privateKey.export({ format: "jwk" }), kty: "RSA", use: "sig" }] },
+    features: await providerFeatures(resource),
+    findAccount: async (_, accountId) =>
+      (await staff.active(agencyId, accountId))
+        ? { accountId, claims: () => ({ sub: accountId }) }
+        : undefined,
+  });
+  provider.proxy = true;
+  return provider;
+}

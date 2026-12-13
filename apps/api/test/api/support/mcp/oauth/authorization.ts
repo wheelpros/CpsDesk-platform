@@ -3,26 +3,39 @@ import { newToken } from "../../../../../src/core/auth/tokens";
 import { clientId, issuer, redirect, resource } from "./issuer";
 import type { localFetch } from "../https";
 
+export function authorizationRequest(client: "Claude" | "ChatGPT") {
+  const client_id = client === "Claude" ? "cpsdesk-claude" : clientId;
+  const redirect_uri = client === "Claude" ? "https://claude.ai/api/mcp/auth_callback" : redirect;
+  const verifier = newToken();
+  const state = newToken();
+  const params = new URLSearchParams({
+    client_id,
+    resource,
+    scope: "whoami",
+    response_type: "code",
+    redirect_uri,
+    state,
+    code_challenge_method: "S256",
+    code_challenge: createHash("sha256").update(verifier).digest("base64url"),
+  });
+
+  return {
+    client_id,
+    redirect_uri,
+    verifier,
+    state,
+    url: new URL("/api/oauth/authorize?" + params, issuer),
+  };
+}
 // Simulate redirects only between the disposable issuer and its interaction page.
 export async function authorize(
   send: ReturnType<typeof localFetch>,
   cookie: string,
   decision = "allow",
 ) {
-  const verifier = newToken();
-  const state = newToken();
-  const params = new URLSearchParams({
-    client_id: clientId,
-    resource,
-    scope: "whoami",
-    response_type: "code",
-    redirect_uri: redirect,
-    state,
-    code_challenge_method: "S256",
-    code_challenge: createHash("sha256").update(verifier).digest("base64url"),
-  });
+  const { verifier, state, url } = authorizationRequest("ChatGPT");
   const jar = new Map<string, string>();
-  let next = new URL("/api/oauth/authorize?" + params, issuer);
+  let next = url;
   for (let hop = 0; hop < 8 && next.origin === issuer; hop++) {
     const interaction = next.pathname.startsWith("/api/oauth/connect/");
     const headers = { cookie: [cookie, ...jar.values()].join("; "), origin: issuer };

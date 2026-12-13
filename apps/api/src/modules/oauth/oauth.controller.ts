@@ -4,39 +4,12 @@ import type { FastifyRequest, FastifyReply } from "fastify";
 import type { AgencyRow } from "@cpsdesk/db";
 import { CurrentAgency } from "../../core/tenancy/tenant.guard";
 import { ProtocolRoute } from "../../core/http/protocol-route";
-import { PilotService } from "./pilot.service";
-import { discoveryPaths } from "../mcp/pilot-http";
+import { OAuthService } from "./oauth.service";
+import { resumeCookie } from "./policy";
 
 @Controller()
 export class OAuthController {
-  constructor(private pilot: PilotService) {}
-
-  @ProtocolRoute()
-  @Get(discoveryPaths)
-  async discover(@CurrentAgency() agency: AgencyRow, @Req() req: FastifyRequest) {
-    await this.pilot.provider(agency, req);
-    const { issuer, resource } = this.pilot;
-    if (req.url.split("?")[0] !== "/" + discoveryPaths[1])
-      return {
-        resource,
-        authorization_servers: [issuer],
-        scopes_supported: ["whoami"],
-        bearer_methods_supported: ["header"],
-      };
-    return {
-      issuer,
-      authorization_endpoint: issuer + "/api/oauth/authorize",
-      token_endpoint: issuer + "/api/oauth/token",
-      revocation_endpoint: issuer + "/api/oauth/revoke",
-      token_endpoint_auth_methods_supported: ["none"],
-      revocation_endpoint_auth_methods_supported: ["none"],
-      grant_types_supported: ["authorization_code", "refresh_token"],
-      response_types_supported: ["code"],
-      scopes_supported: ["whoami"],
-      code_challenge_methods_supported: ["S256"],
-      authorization_response_iss_parameter_supported: true,
-    };
-  }
+  constructor(private oauth: OAuthService) {}
 
   @ProtocolRoute()
   @RouteConfig({ rateLimit: { max: 40, timeWindow: "1 minute" } })
@@ -63,13 +36,10 @@ export class OAuthController {
   }
 
   private async dispatch(agency: AgencyRow, req: FastifyRequest, reply: FastifyReply) {
-    const provider = await this.pilot.provider(agency, req);
-    // The issuer is canonical even behind TLS termination. Never forward browser sessions to the provider.
-    req.raw.headers["x-forwarded-host"] = new URL(this.pilot.issuer).host;
-    req.raw.headers["x-forwarded-proto"] = "https";
+    const provider = await this.oauth.browserProvider(agency, req);
     req.raw.headers.cookie = (req.headers.cookie ?? "")
       .split(/; */)
-      .filter((c) => /^__Secure-cps_resume(?:\.sig)?=/.test(c))
+      .filter((c) => c.startsWith(resumeCookie + "=") || c.startsWith(resumeCookie + ".sig="))
       .join("; ");
     reply.raw.setHeader("Cache-Control", "no-store");
     reply.raw.setHeader("Referrer-Policy", "no-referrer");
