@@ -1,14 +1,20 @@
+import type { Db } from "@cpsdesk/db";
+import { sessionStillValid } from "./staff.repository";
 import type { Redis } from "ioredis";
 import type { AdapterFactory, AdapterPayload } from "oidc-provider" with {
   "resolution-mode": "import",
 };
-import { hashToken } from "../../../../../src/core/auth/tokens";
+import { hashToken } from "../../core/auth/tokens";
 
-// Disposable single-issuer storage for the provider probe. No production grant ledger.
-export async function sharedStorage(redis: Redis, agencyId: string): Promise<AdapterFactory> {
+export const bindingKey = (agency: string, id: string) =>
+  "mcp:" + agency + ":binding:" + hashToken(id);
+export async function sharedStorage(
+  redis: Redis,
+  agencyId: string,
+  db: Db,
+): Promise<AdapterFactory> {
   const { errors } = await import("oidc-provider");
-  const key = (model: string, id: string) =>
-    "probe:" + agencyId + ":" + model + ":" + hashToken(id);
+  const key = (model: string, id: string) => "mcp:" + agencyId + ":" + model + ":" + hashToken(id);
   return (model) => {
     const record = (id: string) => key(model, id);
     async function find(id: string): Promise<AdapterPayload | undefined> {
@@ -16,6 +22,15 @@ export async function sharedStorage(redis: Redis, agencyId: string): Promise<Ada
       if (!json) return;
       const payload = JSON.parse(json) as AdapterPayload;
       if (payload.grantId && (await redis.exists(key("revoked", payload.grantId)))) return;
+      if (model === "Grant") {
+        const session = await redis.get(bindingKey(agencyId, id));
+        if (
+          !session ||
+          !payload.accountId ||
+          !(await sessionStillValid(db, agencyId, session, payload.accountId))
+        )
+          return;
+      }
       if (consumed) payload.consumed = Number(consumed);
       return { ...payload, jti: id };
     }
@@ -59,11 +74,12 @@ export async function sharedStorage(redis: Redis, agencyId: string): Promise<Ada
         await redis.del(record(id));
       },
       async revokeByGrantId(id) {
-        await redis
+        const results = await redis
           .multi()
           .set(key("revoked", id), "1", "EX", 2592000)
-          .del(key("Grant", id))
+          .del(key("Grant", id), bindingKey(agencyId, id))
           .exec();
+        if (!results || results.some(([error]) => error)) throw new Error("Could not revoke grant");
       },
     };
   };

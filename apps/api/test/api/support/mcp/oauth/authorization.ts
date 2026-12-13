@@ -22,17 +22,25 @@ export async function authorize(
     code_challenge: createHash("sha256").update(verifier).digest("base64url"),
   });
   const jar = new Map<string, string>();
-  let next = new URL("/auth?" + params, issuer);
+  let next = new URL("/api/oauth/authorize?" + params, issuer);
   for (let hop = 0; hop < 8 && next.origin === issuer; hop++) {
-    const interaction = next.pathname.startsWith("/interaction/");
+    const interaction = next.pathname.startsWith("/api/oauth/connect/");
     const headers = { cookie: [cookie, ...jar.values()].join("; "), origin: issuer };
+    let ticket = "";
+    if (interaction) {
+      const page = await send(next, { headers });
+      const html = await page.text();
+      if (page.status !== 200) throw new Error("No redirect at interaction (" + page.status + ")");
+      ticket = html.match(/name="ticket" value="([^"]+)"/)?.[1] ?? "";
+      if (!ticket) throw new Error("No redirect at interaction (401)");
+    }
     const result = await send(
       next,
       interaction
         ? {
             method: "POST",
-            headers: { ...headers, "content-type": "application/json" },
-            body: JSON.stringify({ decision }),
+            headers: { ...headers, "content-type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({ decision, ticket }),
           }
         : { headers },
     );

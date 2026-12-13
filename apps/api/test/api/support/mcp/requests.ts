@@ -3,7 +3,7 @@ import type { localFetch } from "./https";
 
 type Send = ReturnType<typeof localFetch>;
 export function exchange(send: Send, fields: Record<string, string>) {
-  return send("/token", {
+  return send("/api/oauth/token", {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ client_id: clientId, resource, ...fields }),
@@ -24,7 +24,7 @@ export function invoke(
   const method = options.method ?? "tools/call";
   const version = "2026-07-28";
   const call = method === "tools/call";
-  return send(new URL("/api/mcp", "https://" + (options.host ?? "acme") + ".cpsdesk.test"), {
+  return send(new URL("/api/mcp", "https://" + (options.host ?? "demo") + ".cpsdesk.test"), {
     method: "POST",
     signal: options.signal,
     headers: {

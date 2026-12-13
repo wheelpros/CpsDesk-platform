@@ -235,3 +235,23 @@ describe("cross-site request forgery", () => {
     }
   });
 });
+
+it("leaves pilot and OAuth routes unregistered by default", async () => {
+  for (const url of [
+    "/api/mcp",
+    "/api/oauth/authorize",
+    "/api/oauth/connect/example",
+    "/.well-known/oauth-protected-resource/api/mcp",
+    "/.well-known/oauth-authorization-server",
+  ]) {
+    expect((await testApp.app.inject({ url, headers: { host: hostOf("acme") } })).statusCode).toBe(
+      404,
+    );
+  }
+  for (const url of ["/api/mcp", "/api/oauth/token", "/api/oauth/revoke"]) {
+    expect(
+      (await testApp.app.inject({ method: "POST", url, headers: { host: hostOf("acme") } }))
+        .statusCode,
+    ).toBe(404);
+  }
+});

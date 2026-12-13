@@ -17,6 +17,7 @@ export function registerDemoLanguage(app: NestFastifyApplication, config: AppCon
 }
 
 async function localiseReply(request: FastifyRequest, reply: FastifyReply, payload: unknown) {
+  if (request.url.startsWith("/api/mcp") || request.url.startsWith("/.well-known/")) return payload;
   if (typeof payload !== "string" || !isJson(reply)) return payload;
   varyOnLanguage(reply);
   const language = demoLanguageOf(request.headers["accept-language"]);

@@ -1,15 +1,12 @@
-import { Redis } from "ioredis";
-import { DB } from "../../../src/core/database/database.module";
-import { caller, agencyIdOf, signInAs } from "../support/people";
+import { caller, signInAs } from "../support/people";
 import { beforeAll, afterAll, it, expect } from "vitest";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { approvedCode, authorize } from "../support/mcp/oauth/authorization";
 import { hostOf, signIn, startTestApp, type TestApp } from "../support/test-app";
-import { issuer, clientId, resource, testIssuer } from "../support/mcp/oauth/issuer";
+import { issuer, clientId, resource } from "../support/mcp/oauth/issuer";
 import { replica } from "../support/mcp/replica";
 import { exchange, invoke } from "../support/mcp/requests";
 
-let redis: Redis;
 let portal: TestApp;
 let first: Awaited<ReturnType<typeof replica>>;
 let second: typeof first;
@@ -20,20 +17,17 @@ let cookie: string;
 let user: { id: string; name: string };
 
 beforeAll(async () => {
-  portal = await startTestApp({ redis: true });
-  redis = new Redis(portal.config.REDIS_URL!);
-  const agencyId = await agencyIdOf(portal.app, "acme");
-  const start = async () => replica(portal, await testIssuer(portal.app.get(DB), agencyId, redis));
-  first = await start();
-  second = await start();
-  cookie = await signIn(portal.app, "acme");
+  portal = await startTestApp({ redis: true, pilot: true });
+  first = await replica(portal);
+  second = await replica(portal);
+  cookie = await signIn(portal.app, "demo");
   user = (
-    await portal.app.inject({ url: "/api/auth/me", headers: { host: hostOf("acme"), cookie } })
+    await portal.app.inject({ url: "/api/auth/me", headers: { host: hostOf("demo"), cookie } })
   ).json();
 });
 afterAll(async () => {
   await Promise.all([first?.close(), second?.close()]);
-  redis?.disconnect();
+
   await portal?.close();
 });
 
@@ -51,7 +45,9 @@ it("isolates discovery and rejects cookies as bearer credentials", async () => {
   );
   const path = "/.well-known/oauth-protected-resource/api/mcp";
   expect(await (await first.fetch(path)).json()).toMatchObject({ resource });
+  expect((await first.fetch("/api/mcp")).status).toBe(405);
   for (const host of ["beta", "unknown"]) {
+    expect((await first.fetch("https://" + hostOf(host) + "/api/mcp")).status).toBe(404);
     expect((await first.fetch("https://" + hostOf(host) + path)).status).toBe(404);
     expect((await invoke(second.fetch, "", { host })).status).toBe(404);
   }
@@ -118,14 +114,17 @@ it("rotates refresh tokens and denies access after replay", async () => {
 });
 
 it("revokes a bearer on the next call", async () => {
-  const { access_token: token } = await tokens();
-  const reply = await first.fetch("/token/revocation", {
+  const { access_token: token, refresh_token } = await tokens();
+  const reply = await first.fetch("/api/oauth/revoke", {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ token, client_id: clientId }),
   });
   expect(reply.status).toBe(200);
   expect((await invoke(second.fetch, token)).status).toBe(401);
+  expect(
+    (await exchange(second.fetch, { grant_type: "refresh_token", refresh_token })).status,
+  ).toBe(400);
 });
 
 it("returns state and issuer but no code on denial", async () => {
@@ -142,14 +141,17 @@ it("allows a code exchange only once across replicas", async () => {
 });
 
 it("rejects a client or a session from another agency at the interaction", async () => {
-  for (const session of [await signInAs(portal.app, "client"), await signIn(portal.app, "beta")]) {
+  for (const session of [
+    await signIn(portal.app, "demo", undefined, "client@acme.test"),
+    await signIn(portal.app, "beta"),
+  ]) {
     await expect(authorize(first.fetch, session)).rejects.toThrow(/interaction \(40[13]\)/);
   }
 });
 
 it("uses the bearer identity even with a Director cookie and blocks deactivated staff", async () => {
-  const admin = await signInAs(portal.app, "admin");
-  const call = caller(portal.app);
+  const admin = await signInAs(portal.app, "admin", "demo");
+  const call = caller(portal.app, "demo");
   const { id, name } = (await call(admin, "GET", "/api/auth/me")).json();
   const { access_token, refresh_token } = await tokens(admin);
   const reply = await (await invoke(first.fetch, access_token, { headers: { cookie } })).json();
@@ -157,6 +159,8 @@ it("uses the bearer identity even with a Director cookie and blocks deactivated 
   const off = await call(cookie, "PUT", "/api/settings/staff/" + id + "/active", { active: false });
   expect(off.json().status).toBe("deactivated");
   expect((await invoke(second.fetch, access_token)).status).toBe(401);
+  await call(cookie, "PUT", "/api/settings/staff/" + id + "/active", { active: true });
+  expect((await invoke(first.fetch, access_token)).status).toBe(401);
   expect((await exchange(first.fetch, { grant_type: "refresh_token", refresh_token })).status).toBe(
     400,
   );
@@ -165,10 +169,8 @@ it("uses the bearer identity even with a Director cookie and blocks deactivated 
 it("propagates a dropped HTTPS call to the SDK tool and cleans up", async () => {
   const { access_token } = await tokens();
   const controller = new AbortController();
-  const agencyId = await agencyIdOf(portal.app, "acme");
-  const provider = await testIssuer(portal.app.get(DB), agencyId, redis);
   let cancelled = false;
-  const slow = await replica(portal, provider, async (signal) => {
+  const slow = await replica(portal, async (signal) => {
     controller.abort();
     await new Promise<void>((resolve) => {
       const timer = setTimeout(resolve, 2000);
@@ -201,4 +203,74 @@ it("rejects unrecognized arguments without disclosing the identity", async () =>
   expect(result.result?.structuredContent).toBeUndefined();
   expect(result.error ?? result.result).toBeDefined();
   expect(JSON.stringify(result)).not.toContain(user.name);
+});
+
+it("serves both metadata documents through the full app only on demo", async () => {
+  for (const path of [
+    "/.well-known/oauth-authorization-server",
+    "/.well-known/oauth-protected-resource/api/mcp",
+    "/.well-known/oauth-protected-resource",
+  ]) {
+    const response = await portal.app.inject({ url: path, headers: { host: hostOf("demo") } });
+    expect(response.statusCode).toBe(200);
+    expect(
+      (await portal.app.inject({ url: path, headers: { host: hostOf("beta") } })).statusCode,
+    ).toBe(404);
+  }
+});
+
+it("keeps all OAuth endpoints on the resolved demo tenant", async () => {
+  for (const path of [
+    "/api/oauth/authorize",
+    "/api/oauth/authorize/invalid",
+    "/api/oauth/connect/invalid",
+  ]) {
+    expect((await first.fetch("https://beta.cpsdesk.test" + path)).status).toBe(404);
+  }
+  for (const path of ["/api/oauth/token", "/api/oauth/revoke"]) {
+    expect(
+      (
+        await first.fetch("https://beta.cpsdesk.test" + path, {
+          method: "POST",
+          headers: { "content-type": "application/x-www-form-urlencoded" },
+          body: "client_id=cpsdesk-chatgpt",
+        })
+      ).status,
+    ).toBe(404);
+  }
+  const beta = await signIn(portal.app, "beta");
+  const res = await caller(portal.app, "beta")(beta, "POST", "/api/oauth/connect/invalid", {
+    ticket: "t".repeat(43),
+    decision: "allow",
+  });
+  expect(res.statusCode).toBe(404);
+});
+
+it("will not direct a user to an unregistered callback", async () => {
+  const query = new URLSearchParams({
+    client_id: clientId,
+    redirect_uri: "https://unknown.test/callback",
+    resource,
+    scope: "whoami",
+    response_type: "code",
+  });
+  const response = await first.fetch("/api/oauth/authorize?" + query);
+  expect(response.status).toBe(400);
+  expect(response.headers.has("location")).toBe(false);
+});
+
+it("requires the same browser session and a same-origin consent decision", async () => {
+  const replacement = await signIn(portal.app, "demo");
+  for (const mode of ["session", "origin"]) {
+    await expect(
+      authorize(async (url, init) => {
+        if (init?.method !== "POST") return first.fetch(url, init);
+        const headers = new Headers(init.headers);
+        if (mode === "session")
+          headers.set("cookie", headers.get("cookie")!.replace(cookie, replacement));
+        else headers.delete("origin");
+        return first.fetch(url, { ...init, headers });
+      }, cookie),
+    ).rejects.toThrow(/\(403\)/);
+  }
 });

@@ -254,6 +254,9 @@ importers:
       '@fastify/rate-limit':
         specifier: ^11.3.0
         version: 11.3.0
+      '@modelcontextprotocol/server':
+        specifier: 2.5.0
+        version: 2.5.0
       '@nestjs/common':
         specifier: ^11.1.6
         version: 11.2.11(reflect-metadata@0.2.2)(rxjs@7.8.2)(supports-color@8.1.1)
@@ -287,6 +290,9 @@ importers:
       nodemailer:
         specifier: ^10.6.1
         version: 10.6.1
+      oidc-provider:
+        specifier: 9.16.1
+        version: 9.16.1(supports-color@8.1.1)
       pino:
         specifier: ^10.4.0
         version: 10.4.0
@@ -315,18 +321,21 @@ importers:
         specifier: ^4.1.5
         version: 4.6.7
     devDependencies:
+      '@axe-core/playwright':
+        specifier: 4.14.0
+        version: 4.14.0(playwright-core@1.65.1)
       '@cpsdesk/config':
         specifier: workspace:*
         version: link:../../packages/config
       '@modelcontextprotocol/client':
         specifier: 2.5.0
         version: 2.5.0
-      '@modelcontextprotocol/server':
-        specifier: 2.5.0
-        version: 2.5.0
       '@nestjs/cli':
         specifier: ^11.0.10
         version: 11.0.24(@swc/core@1.16.22)(@types/node@22.20.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.33)(prettier@3.10.1)
+      '@playwright/test':
+        specifier: 1.65.1
+        version: 1.65.1
       '@testcontainers/postgresql':
         specifier: ^12.2.2
         version: 12.2.2(bare-buffer@3.7.3)(supports-color@8.1.1)
@@ -348,9 +357,6 @@ importers:
       '@types/web-push':
         specifier: ^3.6.4
         version: 3.6.4
-      oidc-provider:
-        specifier: 9.16.1
-        version: 9.16.1(supports-color@8.1.1)
       pino-pretty:
         specifier: ^13.2.0
         version: 13.2.0

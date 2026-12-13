@@ -8,7 +8,7 @@ export function identityHandler(
 ) {
   return createMcpHandler(
     () => {
-      const server = new McpServer({ name: "cpsdesk-test", version: "1.0.0" });
+      const server = new McpServer({ name: "cpsdesk", version: "1.0.0" });
       server.registerTool(
         "whoami",
         {

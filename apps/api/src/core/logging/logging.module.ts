@@ -11,6 +11,16 @@ export function loggingModule(config: AppConfig) {
       genReqId: (request) => String(request.headers["x-request-id"]),
       redact: {
         paths: [
+          ...(config.MCP_PILOT
+            ? [
+                "req.url",
+                "req.query",
+                "req.params",
+                "req.headers.referer",
+                "res.headers.location",
+                "req.body",
+              ]
+            : []),
           "req.headers.authorization",
           "req.headers.cookie",
           'res.headers["set-cookie"]',
