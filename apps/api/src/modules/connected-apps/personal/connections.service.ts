@@ -13,8 +13,8 @@ export class ConnectionsService {
 
   async page(agencyId: string, user: UserRow, page: number): Promise<ConnectionPage> {
     if (user.kind !== "staff") throw new ForbiddenException();
-    const { rows, total } = await this.grants.page(agencyId, user.id, page);
-    return pageFrom(rows.map(toConnection), total, page);
+    const { rows, total, enabled } = await this.grants.page(agencyId, user.id, page);
+    return { ...pageFrom(rows.map(toConnection), total, page), enabled };
   }
 
   async disconnect(agencyId: string, user: UserRow, id: string, actor: Actor) {

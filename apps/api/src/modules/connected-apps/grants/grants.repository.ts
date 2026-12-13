@@ -90,7 +90,8 @@ export class GrantsRepository {
 
   page(agencyId: string, userId: string, page: number) {
     return withTenant(this.db, agencyId, async (tx) => {
-      const where = activeFor(userId, (await policyIn(tx)).allowed);
+      const { allowed } = await policyIn(tx);
+      const where = activeFor(userId, allowed);
       const rows = await tx
         .select(connectionFields)
         .from(grants)
@@ -104,7 +105,7 @@ export class GrantsRepository {
         .from(grants)
         .innerJoin(sessions, originSession)
         .where(where);
-      return { rows, total: total!.n };
+      return { rows, total: total!.n, enabled: allowed.length > 0 };
     });
   }
 

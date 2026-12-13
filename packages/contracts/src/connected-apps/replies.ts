@@ -14,7 +14,8 @@ const connection = z.strictObject({
   expiresAt: z.iso.datetime(),
 });
 
-export const connectionPage = pageOf(connection);
+/** `enabled` is false while the Director lets staff connect nothing. */
+export const connectionPage = pageOf(connection).extend({ enabled: z.boolean() });
 export type ConnectionPage = z.infer<typeof connectionPage>;
 
 export const staffConnectionPage = pageOf(

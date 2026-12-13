@@ -1,0 +1,139 @@
+import { expectNoViolations } from "../support/accessibility";
+import { agencyUrl, sessionFile } from "../support/environment";
+import { expect, test, type Page } from "../support/fixtures";
+import { mockConnectedApps } from "./connected-apps-mock";
+
+const copy = {
+  en: {
+    subdomain: "acme",
+    director: "Acme Director",
+    openMenu: "Open menu",
+    title: "Connected apps",
+    disconnectClaude: "Disconnect Claude",
+    disconnect: "Disconnect",
+    disconnected: /Claude.* disconnected/,
+    staffAccess: "Staff can connect apps",
+    save: "Save",
+    saved: "Settings saved",
+    everyone: "Disconnect everyone",
+    ended: "2 connections ended",
+    empty: "No active connections.",
+    stale: /Someone changed these settings/,
+  },
+  ar: {
+    subdomain: "beta",
+    director: "مدير بيتا",
+    openMenu: "فتح القائمة",
+    title: "التطبيقات المرتبطة",
+    disconnectClaude: /^قطع اتصال .?Claude/,
+    disconnect: "قطع الاتصال",
+    disconnected: /تم قطع اتصال .?Claude/,
+    staffAccess: "يمكن للموظفين ربط التطبيقات",
+    save: "حفظ",
+    saved: "تم حفظ الإعدادات",
+    everyone: "قطع اتصال الجميع",
+    ended: "تم إنهاء اتصالين",
+    empty: "لا توجد اتصالات نشطة.",
+    stale: /غيّر شخص آخر هذه الإعدادات/,
+  },
+} as const;
+
+async function openAccountMenu(page: Page, name: string) {
+  await page.getByRole("button", { name }).click();
+  await expect(page.getByRole("menu")).toBeVisible();
+}
+
+for (const lang of ["en", "ar"] as const) {
+  const m = copy[lang];
+  const settings = agencyUrl(m.subdomain, "/settings/connected-apps");
+
+  test.describe(`Connected apps, ${lang}`, () => {
+    test.use({ locale: lang, storageState: sessionFile(m.subdomain) });
+
+    test("a person disconnects their own app from the account menu", async ({ page }) => {
+      const sent = await mockConnectedApps(page);
+      await page.goto(agencyUrl(m.subdomain));
+      await openAccountMenu(page, m.director);
+      await page.getByRole("menuitem", { name: m.title }).click();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(m.title);
+      await expectNoViolations(page);
+
+      await page.getByRole("button", { name: m.disconnectClaude }).click();
+      const dialog = page.getByRole("alertdialog");
+      await expectNoViolations(page);
+      await dialog.getByRole("button", { name: m.disconnect, exact: true }).click();
+      await expect(page.getByText(m.disconnected)).toBeVisible();
+      await expect(page.getByRole("listitem").filter({ hasText: "Claude" })).toHaveCount(0);
+      expect(sent.map((call) => call.method)).toEqual(["DELETE"]);
+    });
+
+    test("the Director turns staff access off and is warned first", async ({ page }) => {
+      const sent = await mockConnectedApps(page);
+      await page.goto(settings);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(m.title);
+      await expectNoViolations(page);
+
+      const staffAccess = page.getByRole("switch", { name: m.staffAccess });
+      await staffAccess.focus();
+      await page.keyboard.press("Space");
+      await page.getByRole("button", { name: m.save, exact: true }).click();
+      await page.getByRole("alertdialog").getByRole("button", { name: m.save }).click();
+      await expect(page.getByText(m.saved)).toBeVisible();
+      await expect(page.getByText(m.empty)).toBeVisible();
+      expect(sent[0]?.body).toMatchObject({ revision: 1, staffEnabled: false });
+    });
+
+    test("disconnecting everyone needs the word typed", async ({ page }) => {
+      const sent = await mockConnectedApps(page);
+      await page.goto(settings);
+      await page.getByRole("button", { name: m.everyone }).click();
+      const dialog = page.getByRole("alertdialog");
+      const confirm = dialog.getByRole("button", { name: m.disconnect, exact: true });
+      await expect(confirm).toBeDisabled();
+      await expectNoViolations(page);
+      await dialog.getByRole("textbox").fill("DISCONNECT");
+      await confirm.click();
+      await expect(page.getByText(m.ended)).toBeVisible();
+      expect(sent[0]?.body).toEqual({ target: "everyone", revision: 1 });
+    });
+
+    test("says so when someone else changed the settings first", async ({ page }) => {
+      await mockConnectedApps(page, { stale: true });
+      await page.goto(settings);
+      await page.getByRole("switch", { name: "Claude" }).click();
+      await page.getByRole("button", { name: m.save, exact: true }).click();
+      await page.getByRole("alertdialog").getByRole("button", { name: m.save }).click();
+      await expect(page.getByText(m.stale)).toBeVisible();
+      await expect(page.getByRole("switch", { name: "Claude" })).toBeChecked();
+    });
+
+    test("stays out of sight where the pilot isn't running", async ({ page }) => {
+      await page.goto(agencyUrl(m.subdomain));
+      await openAccountMenu(page, m.director);
+      await expect(page.getByRole("menuitem", { name: m.title })).toHaveCount(0);
+      await page.goto(settings);
+      await expect(page.getByRole("alert")).toBeVisible();
+      await expect(page.getByRole("switch")).toHaveCount(0);
+    });
+  });
+}
+
+// The other four languages: the screen reads in them, and holds up in dark.
+for (const [lang, title] of [
+  ["fr", "Applications connectées"],
+  ["de", "Verbundene Apps"],
+  ["es", "Aplicaciones conectadas"],
+  ["it", "App collegate"],
+] as const) {
+  test.describe(`Connected apps, ${lang}`, () => {
+    test.use({ locale: lang, colorScheme: "dark", storageState: sessionFile("acme") });
+
+    test("shows the Director's screen in the dark theme", async ({ page }) => {
+      await mockConnectedApps(page);
+      await page.goto(agencyUrl("acme", "/settings/connected-apps"));
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+      await expect(page.getByRole("listitem").filter({ hasText: "Claude" })).toBeVisible();
+      await expectNoViolations(page);
+    });
+  });
+}

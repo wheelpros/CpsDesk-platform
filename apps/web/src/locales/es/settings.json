@@ -27,6 +27,10 @@
       "departments": {
         "title": "Departamentos",
         "description": "Los equipos a los que pertenece tu personal."
+      },
+      "connectedApps": {
+        "title": "Aplicaciones conectadas",
+        "description": "Qué aplicaciones puede conectar el equipo y quién las usa."
       }
     },
     "company": {
@@ -97,7 +101,10 @@
         "hint": "Un código hexadecimal, como #1b1e3a.",
         "invalid": "Usa un código hexadecimal: # y seis dígitos o letras de la a a la f.",
         "preview": "Vista previa",
-        "on": { "light": "Tema claro", "dark": "Tema oscuro" },
+        "on": {
+          "light": "Tema claro",
+          "dark": "Tema oscuro"
+        },
         "sampleButton": "Botón",
         "sampleLink": "Un enlace",
         "adjusted": "Ajustamos un poco el tono cuando hace falta para que el texto siga siendo fácil de leer.",

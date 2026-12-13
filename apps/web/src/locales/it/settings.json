@@ -24,7 +24,14 @@
         "title": "Ruoli e permessi",
         "description": "Cosa può fare ogni ruolo, ed eccezioni per una singola persona."
       },
-      "departments": { "title": "Reparti", "description": "I team a cui appartiene il tuo staff." }
+      "departments": {
+        "title": "Reparti",
+        "description": "I team a cui appartiene il tuo staff."
+      },
+      "connectedApps": {
+        "title": "App collegate",
+        "description": "Quali app può collegare lo staff e chi le usa."
+      }
     },
     "company": {
       "title": "Dati aziendali",
@@ -94,7 +101,10 @@
         "hint": "Un codice esadecimale, come #1b1e3a.",
         "invalid": "Usa un codice esadecimale: # e sei cifre o lettere da a a f.",
         "preview": "Anteprima",
-        "on": { "light": "Tema chiaro", "dark": "Tema scuro" },
+        "on": {
+          "light": "Tema chiaro",
+          "dark": "Tema scuro"
+        },
         "sampleButton": "Pulsante",
         "sampleLink": "Un link",
         "adjusted": "Dove serve, regoliamo leggermente la tonalità perché il testo resti facile da leggere.",

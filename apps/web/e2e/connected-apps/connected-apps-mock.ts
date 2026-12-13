@@ -1,0 +1,82 @@
+import type { Page } from "../support/fixtures";
+
+/*
+ * The connector pilot only answers on its own HTTPS site, which the local app
+ * isn't, so these journeys stand in for its routes. The API's tests cover them.
+ */
+
+const connection = (n: number, applicationName: string) => ({
+  id: `00000000-0000-4000-8000-00000000000${n}`,
+  applicationId: `cpsdesk-${applicationName.toLowerCase()}`,
+  applicationName,
+  capabilities: ["whoami"],
+  connectedAt: "2026-12-01T09:00:00.000Z",
+  expiresAt: "2026-12-31T09:00:00.000Z",
+});
+
+const person = { id: "00000000-0000-4000-8000-0000000000aa", name: "Sara Manager" };
+
+export async function mockConnectedApps(page: Page, options: { stale?: boolean } = {}) {
+  const sent: { method: string; path: string; body: unknown }[] = [];
+  let rows = [connection(1, "Claude"), connection(2, "ChatGPT")];
+  let revision = 1;
+  let staffEnabled = true;
+  let allowed = ["cpsdesk-claude", "cpsdesk-chatgpt"];
+
+  const list = () => ({ total: rows.length, page: 1, pageSize: 10 });
+  const policy = () => ({
+    revision,
+    staffEnabled,
+    applications: ["ChatGPT", "Claude"].map((name) => ({
+      id: `cpsdesk-${name.toLowerCase()}`,
+      name,
+      capabilities: ["whoami"],
+      allowed: allowed.includes(`cpsdesk-${name.toLowerCase()}`),
+      connections: rows.filter((row) => row.applicationName === name).length,
+    })),
+    people: rows.length ? [{ ...person, connections: rows.length }] : [],
+    connections: rows.length,
+  });
+
+  await page.route(/\/api\/(me|settings)\/connected-apps/, async (route) => {
+    const request = route.request();
+    const { pathname } = new URL(request.url());
+    const method = request.method();
+    const body = request.postDataJSON() as unknown;
+    if (method !== "GET") sent.push({ method, path: pathname, body });
+    const conflict = {
+      status: 409,
+      json: { error: { code: "conflict", message: "These settings changed" } },
+    };
+
+    if (method === "DELETE") {
+      rows = rows.filter((row) => !pathname.endsWith(row.id));
+      return route.fulfill({ status: 204 });
+    }
+    if (method !== "GET" && options.stale) {
+      revision += 1;
+      return route.fulfill(conflict);
+    }
+    if (method === "POST") {
+      const disconnected = rows.length;
+      rows = [];
+      return route.fulfill({ json: { disconnected, revision: ++revision } });
+    }
+    if (method === "PUT") {
+      const update = body as { staffEnabled: boolean; applications: string[] };
+      ({ staffEnabled, applications: allowed } = update);
+      const kept = rows.filter((row) => staffEnabled && allowed.includes(row.applicationId));
+      const disconnected = rows.length - kept.length;
+      rows = kept;
+      revision += 1;
+      return route.fulfill({ json: { policy: policy(), disconnected } });
+    }
+    if (pathname.startsWith("/api/me/"))
+      return route.fulfill({ json: { items: rows, ...list(), enabled: staffEnabled } });
+    if (pathname.endsWith("/connections"))
+      return route.fulfill({ json: { items: rows.map((row) => ({ ...row, person })), ...list() } });
+    return route.fulfill({ json: policy() });
+  });
+
+  return sent;
+}

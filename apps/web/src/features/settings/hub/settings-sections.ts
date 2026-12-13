@@ -1,6 +1,7 @@
 import type { Permission } from "@cpsdesk/permissions";
 import {
   Building2,
+  Cable,
   KeyRound,
   Network,
   Palette,
@@ -16,6 +17,7 @@ export const SETTINGS_SECTIONS = [
   "staff",
   "permissions",
   "departments",
+  "connected-apps",
 ] as const;
 export type SettingsSection = (typeof SETTINGS_SECTIONS)[number];
 
@@ -34,13 +36,29 @@ export const SECTIONS: Record<SettingsSection, SectionDefinition> = {
   staff: { icon: Users, permission: "staff.manage", key: "staff" },
   permissions: { icon: KeyRound, permission: "permissions.manage", key: "permissions" },
   departments: { icon: Network, permission: "settings.manage", key: "departments" },
+  "connected-apps": { icon: Cable, permission: "settings.manage", key: "connectedApps" },
 };
 
 export function isSettingsSection(value: string): value is SettingsSection {
   return (SETTINGS_SECTIONS as readonly string[]).includes(value);
 }
 
+/**
+ * Whether this person may open a section. Connected apps is the Director's
+ * alone and exists only on the pilot site, so no permission opens it.
+ */
+export function isSectionOpen(
+  section: SettingsSection,
+  can: (permission: Permission) => boolean,
+  managesApps: boolean,
+) {
+  return section === "connected-apps" ? managesApps : can(SECTIONS[section].permission);
+}
+
 /** The sections this person may open, in hub order. */
-export function sectionsFor(can: (permission: Permission) => boolean): SettingsSection[] {
-  return SETTINGS_SECTIONS.filter((section) => can(SECTIONS[section].permission));
+export function sectionsFor(
+  can: (permission: Permission) => boolean,
+  managesApps = false,
+): SettingsSection[] {
+  return SETTINGS_SECTIONS.filter((section) => isSectionOpen(section, can, managesApps));
 }

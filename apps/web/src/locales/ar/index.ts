@@ -8,6 +8,7 @@ import profile from "./profile.json" with { type: "json" };
 import settings from "./settings.json" with { type: "json" };
 import settingsStaff from "./settings-staff.json" with { type: "json" };
 import settingsPermissions from "./settings-permissions.json" with { type: "json" };
+import connectedApps from "./connected-apps.json" with { type: "json" };
 import dashboard from "./dashboard.json" with { type: "json" };
 import projects from "./projects.json" with { type: "json" };
 import projectsForm from "./projects-form.json" with { type: "json" };
@@ -47,6 +48,7 @@ export default mergeAreas(
   settings,
   settingsStaff,
   settingsPermissions,
+  connectedApps,
   dashboard,
   projects,
   projectsForm,
