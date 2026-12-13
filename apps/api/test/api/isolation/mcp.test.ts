@@ -1,6 +1,7 @@
 import { authorizationCases } from "./mcp/authorization";
 import { transportCases } from "./mcp/transport";
 import { connectionCases } from "./mcp/connections";
+import { directorCases } from "./mcp/director";
 import { grantsCases } from "./mcp/grants";
 import { policyCases } from "./mcp/policy";
 import { caller } from "../support/people";
@@ -17,6 +18,7 @@ transportCases(fixture);
 grantsCases(fixture);
 connectionCases(fixture);
 policyCases(fixture);
+directorCases(fixture);
 it("isolates discovery and rejects cookies as bearer credentials", async () => {
   const { first, second, cookie } = fixture();
   expect(await (await first.fetch("/.well-known/oauth-authorization-server")).json()).toMatchObject(

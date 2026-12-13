@@ -18,8 +18,13 @@ export interface CurrentPolicy {
   allowed: string[];
 }
 
-export function currentPolicy(row: PolicyRow | undefined): CurrentPolicy {
+/** The Director's saved choice, whether or not staff access is on. */
+export function selectedApplications(row: PolicyRow | undefined) {
   const stored = storedApplications.safeParse(row?.applications);
-  const allowed = row?.staffEnabled && stored.success ? stored.data.applications : [];
+  return stored.success ? stored.data.applications : [];
+}
+
+export function currentPolicy(row: PolicyRow | undefined): CurrentPolicy {
+  const allowed = row?.staffEnabled ? selectedApplications(row) : [];
   return { revision: row?.revision ?? 0, allowed };
 }

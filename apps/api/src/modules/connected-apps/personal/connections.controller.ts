@@ -11,7 +11,8 @@ import {
 } from "@nestjs/common";
 import type { FastifyRequest } from "fastify";
 import { connectionQuery, type ConnectionQuery } from "@cpsdesk/contracts";
-import type { AgencyRow } from "@cpsdesk/db";
+import type { Actor, AgencyRow } from "@cpsdesk/db";
+import { CurrentActor } from "../../../core/audit/current-actor";
 import { CurrentSession } from "../../../core/auth/auth.guard";
 import type { ActiveSession } from "../../../core/auth/sessions/session.service";
 import { ZodPipe } from "../../../core/http/zod.pipe";
@@ -45,8 +46,9 @@ export class ConnectionsController {
     @CurrentSession() session: ActiveSession,
     @Req() req: FastifyRequest,
     @Param("id") id: string,
+    @CurrentActor() actor: Actor,
   ) {
     this.oauth.checkHost(agency, req);
-    return this.connections.disconnect(agency.id, session.user, id);
+    return this.connections.disconnect(agency.id, session.user, id, actor);
   }
 }

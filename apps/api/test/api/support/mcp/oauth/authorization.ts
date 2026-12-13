@@ -32,9 +32,10 @@ export async function authorize(
   send: ReturnType<typeof localFetch>,
   cookie: string,
   decision = "allow",
-  beforeDecision?: () => Promise<void>,
+  options: { client?: "Claude" | "ChatGPT"; beforeDecision?: () => Promise<void> } = {},
 ) {
-  const { verifier, state, url } = authorizationRequest("ChatGPT");
+  const request = authorizationRequest(options.client ?? "ChatGPT");
+  const { verifier, state, url, redirect_uri } = request;
   const jar = new Map<string, string>();
   let next = url;
   for (let hop = 0; hop < 8 && next.origin === issuer; hop++) {
@@ -47,7 +48,7 @@ export async function authorize(
       if (page.status !== 200) throw new Error("No redirect at interaction (" + page.status + ")");
       ticket = html.match(/name="ticket" value="([^"]+)"/)?.[1] ?? "";
       if (!ticket) throw new Error("No redirect at interaction (401)");
-      await beforeDecision?.();
+      await options.beforeDecision?.();
     }
     const result = await send(
       next,
@@ -68,7 +69,7 @@ export async function authorize(
     next = new URL(location, issuer);
   }
   if (
-    next.origin + next.pathname !== redirect ||
+    next.origin + next.pathname !== redirect_uri ||
     next.searchParams.get("state") !== state ||
     next.searchParams.get("iss") !== issuer
   )
@@ -77,11 +78,17 @@ export async function authorize(
     code: next.searchParams.get("code") ?? "",
     error: next.searchParams.get("error"),
     code_verifier: verifier,
+    client_id: request.client_id,
+    redirect_uri,
   };
 }
 
-export async function approvedCode(send: ReturnType<typeof localFetch>, cookie: string) {
-  const { code, code_verifier, error } = await authorize(send, cookie);
+export async function approvedCode(
+  send: ReturnType<typeof localFetch>,
+  cookie: string,
+  client?: "Claude" | "ChatGPT",
+) {
+  const { code, error, ...proof } = await authorize(send, cookie, "allow", { client });
   if (!code || error) throw new Error(error ?? "Missing code");
-  return { code, code_verifier, redirect_uri: redirect, grant_type: "authorization_code" };
+  return { code, ...proof, grant_type: "authorization_code" };
 }

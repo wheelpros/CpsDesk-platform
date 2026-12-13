@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Post, Req, Res, Param } from "@nestjs/common";
 import type { FastifyReply } from "fastify";
-import type { AgencyRow } from "@cpsdesk/db";
+import type { Actor, AgencyRow } from "@cpsdesk/db";
+import { CurrentActor } from "../../core/audit/current-actor";
 import { pilotDecision, type PilotDecision } from "@cpsdesk/contracts";
 import { Public } from "../../core/auth/auth.guard";
 import { CurrentAgency } from "../../core/tenancy/tenant.guard";
@@ -36,8 +37,9 @@ export class ConsentController {
     @Res() reply: FastifyReply,
     @Param("id") id: string,
     @Body(new ZodPipe(pilotDecision)) body: PilotDecision,
+    @CurrentActor() actor: Actor,
   ) {
-    const { provider, result } = await this.consent.decide({ agency, req, reply, id }, body);
+    const { provider, result } = await this.consent.decide({ agency, req, reply, id }, body, actor);
     reply.raw.setHeader("Cache-Control", "no-store");
     reply.raw.setHeader("Referrer-Policy", "no-referrer");
     reply.hijack();

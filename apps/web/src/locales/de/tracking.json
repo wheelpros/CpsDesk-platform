@@ -94,7 +94,11 @@
       "role": "Rolle",
       "department": "Abteilung",
       "reportsTo": "Vorgesetzt",
-      "changes": "Änderungen"
+      "changes": "Änderungen",
+      "staffAccess": "Zugriff für das Team",
+      "applications": "Apps",
+      "application": "App",
+      "disconnected": "Getrennte Verbindungen"
     },
     "status": {
       "project": {
@@ -144,6 +148,10 @@
         "super_admin": "Super-Admin",
         "account_manager": "Kundenbetreuung",
         "admin": "Admin"
+      },
+      "access": {
+        "on": "Ein",
+        "off": "Aus"
       }
     },
     "filters": {

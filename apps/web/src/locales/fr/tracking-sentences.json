@@ -166,6 +166,12 @@
         "renamed": "<who>{{who}}</who> a renommé le service <what>{{what}}</what>",
         "archived": "<who>{{who}}</who> a archivé le service <what>{{what}}</what>",
         "restored": "<who>{{who}}</who> a restauré le service <what>{{what}}</what>"
+      },
+      "connected_app": {
+        "policy_changed": "<who>{{who}}</who> a modifié les applications que le personnel peut connecter",
+        "approved": "<who>{{who}}</who> a connecté <what>{{what}}</what>",
+        "disconnected": "<who>{{who}}</who> a déconnecté <what>{{what}}</what>",
+        "bulk_disconnected": "<who>{{who}}</who> a déconnecté plusieurs applications en une fois"
       }
     }
   }

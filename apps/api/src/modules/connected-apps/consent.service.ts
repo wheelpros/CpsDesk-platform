@@ -1,6 +1,6 @@
 import { Injectable, ForbiddenException, NotFoundException } from "@nestjs/common";
 import type { FastifyReply } from "fastify";
-import type { AgencyRow } from "@cpsdesk/db";
+import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { PilotDecision } from "@cpsdesk/contracts";
 import type { ApiRequest } from "../../core/http/api-request";
 import { OAuthService } from "../oauth/oauth.service";
@@ -31,7 +31,7 @@ export class ConsentService {
       app: app.client_name,
     };
   }
-  async decide(flow: Flow, body: PilotDecision) {
+  async decide(flow: Flow, body: PilotDecision, actor: Actor) {
     const { provider, app, accountId, request, allowed } = await this.interaction(flow);
     if (!(await this.tickets.consume(request, body.ticket))) throw new ForbiddenException();
     if (body.decision === "deny") return { provider, result: { error: "access_denied" as const } };
@@ -44,6 +44,7 @@ export class ConsentService {
       grantId,
       { sessionId: request.sessionId, applicationId: app.client_id },
       request.revision,
+      actor,
     );
     return { provider, result: { login: { accountId }, consent: { grantId } } };
   }

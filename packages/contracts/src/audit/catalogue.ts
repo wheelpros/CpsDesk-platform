@@ -127,6 +127,19 @@ export const AUDIT_ACTIONS = {
   "library.folder_renamed": action("files", fileName),
   "library.folder_deleted": action("files", fileName),
 
+  "connected_app.policy_changed": action("settings", {
+    staffAccess: status("access"),
+    applications: text,
+    disconnected: count,
+  }),
+  "connected_app.approved": action("account"),
+  "connected_app.disconnected": action("settings", { userId: person }),
+  "connected_app.bulk_disconnected": action("settings", {
+    userId: person,
+    application: text,
+    disconnected: count,
+  }),
+
   "report.requested": action("reports", report),
   "report.plan_changed": action("reports", report),
   "report.withdrawn": action("reports", { title: text, userId: person }),

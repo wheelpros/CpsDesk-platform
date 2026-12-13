@@ -34,8 +34,9 @@ export function mcpFixture() {
     await portal?.close();
   });
 
-  async function tokens(session = cookie) {
-    const reply = await exchange(second.fetch, await approvedCode(first.fetch, session));
+  async function tokens(session = cookie, client?: "Claude" | "ChatGPT") {
+    const code = await approvedCode(first.fetch, session, client);
+    const reply = await exchange(second.fetch, code);
     const body = (await reply.json()) as Pair;
     expect(reply.status, body.error_description).toBe(200);
     expect(body.refresh_token).toBeTruthy();

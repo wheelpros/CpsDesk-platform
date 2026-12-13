@@ -11,3 +11,4 @@ export const clients = [
   },
 ];
 export const registered = (id: unknown) => clients.find((client) => client.client_id === id);
+export const appName = (id: string) => registered(id)?.client_name ?? id;

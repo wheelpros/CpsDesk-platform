@@ -19,7 +19,9 @@ export function policyCases(fixture: McpFixture) {
   it("refuses a consent screen opened before the policy changed", async () => {
     const { first, portal, cookie } = fixture();
     const change = () => allowApps(portal);
-    await expect(authorize(first.fetch, cookie, "allow", change)).rejects.toThrow("(403)");
+    await expect(
+      authorize(first.fetch, cookie, "allow", { beforeDecision: change }),
+    ).rejects.toThrow("(403)");
   });
 
   it("closes tokens, refresh and unused codes on both replicas once an app is removed", async () => {

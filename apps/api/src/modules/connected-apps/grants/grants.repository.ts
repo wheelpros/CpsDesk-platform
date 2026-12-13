@@ -7,15 +7,19 @@ import {
   eq,
   isNull,
   oauthGrants as grants,
+  recordAudit,
   sessions,
   sql,
   withTenant,
+  type Actor,
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
+import { appName } from "../../oauth/clients";
 import { policyIn } from "../policy/policy.repository";
 import { activeGrant, originSession } from "./active-grants";
+import { recordDisconnect } from "./revoke-grants";
 import type { PilotConsent } from "./pilot-consent";
 
 interface Approval {
@@ -43,12 +47,22 @@ export class GrantsRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
   /** False when the policy moved since the person saw it, or no longer allows the app. */
-  create(agencyId: string, approval: Approval, revision: number) {
+  create(agencyId: string, approval: Approval, revision: number, actor: Actor) {
     return withTenant(this.db, agencyId, async (tx) => {
       const policy = await policyIn(tx, "share");
       if (policy.revision !== revision || !policy.allowed.includes(approval.applicationId))
         return false;
-      await tx.insert(grants).values({ agencyId, ...approval });
+      const [grant] = await tx
+        .insert(grants)
+        .values({ agencyId, ...approval })
+        .returning({ id: grants.id });
+      await recordAudit(tx, agencyId, actor, {
+        action: "connected_app.approved",
+        targetType: "connected_app",
+        targetId: grant!.id,
+        label: appName(approval.applicationId),
+        clientAccountId: null,
+      });
       return true;
     });
   }
@@ -94,7 +108,7 @@ export class GrantsRepository {
     });
   }
 
-  async disconnect(agencyId: string, userId: string, id: string) {
+  disconnect(agencyId: string, userId: string, id: string, actor: Actor) {
     return withTenant(this.db, agencyId, async (tx) => {
       const { allowed } = await policyIn(tx);
       const [changed] = await tx
@@ -102,7 +116,8 @@ export class GrantsRepository {
         .set({ revokedAt: sql`now()` })
         .from(sessions)
         .where(and(eq(grants.id, id), originSession, activeFor(userId, allowed)))
-        .returning({ id: grants.id });
+        .returning({ applicationId: grants.applicationId });
+      if (changed) await recordDisconnect(tx, agencyId, actor, { id, userId, ...changed });
       return !!changed;
     });
   }
