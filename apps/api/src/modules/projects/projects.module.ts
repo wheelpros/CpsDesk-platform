@@ -1,4 +1,6 @@
 import { Module } from "@nestjs/common";
+import { ProjectBriefRepository } from "./briefs/project-brief.repository";
+import { ProjectBriefService } from "./briefs/project-brief.service";
 import { FilesController, ProjectFilesController } from "./files/project-files.controller";
 import { ProjectFilesRepository } from "./files/project-files.repository";
 import { ProjectFilesService } from "./files/project-files.service";
@@ -31,7 +33,7 @@ import { ProjectNotifier } from "./notify/project-notifier";
     FilesController,
     ClientScheduleController,
   ],
-  exports: [ProjectsService, PhasesService],
+  exports: [ProjectsService, PhasesService, ProjectBriefService],
   providers: [
     ProjectNotifier,
     PhaseNoticeRepository,
@@ -39,6 +41,8 @@ import { ProjectNotifier } from "./notify/project-notifier";
     ProjectsService,
     ProjectChoicesService,
     ProjectsRepository,
+    ProjectBriefService,
+    ProjectBriefRepository,
     ProjectWritesRepository,
     ProjectPeopleRepository,
     PhasesService,

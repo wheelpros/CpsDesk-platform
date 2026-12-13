@@ -32,5 +32,6 @@ export * from "./settings";
 export * from "./demo";
 export * from "./mcp/whoami";
 export * from "./mcp/clients";
+export * from "./mcp/projects";
 
 export * from "./connected-apps/consent";
