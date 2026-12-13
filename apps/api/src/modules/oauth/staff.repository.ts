@@ -8,7 +8,7 @@ export class StaffRepository {
   async active(agencyId: string, id: string) {
     const [person] = await withTenant(this.db, agencyId, (tx) =>
       tx
-        .select({ name: users.name })
+        .select({ id: users.id, name: users.name, kind: users.kind, role: users.role })
         .from(users)
         .where(and(eq(users.id, id), eq(users.kind, "staff"), eq(users.status, "active"))),
     );

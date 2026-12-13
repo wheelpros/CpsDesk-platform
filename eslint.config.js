@@ -71,6 +71,30 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    files: ["apps/api/src/**/*.mcp.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "@cpsdesk/db",
+                "@cpsdesk/db/*",
+                "drizzle-orm",
+                "drizzle-orm/*",
+                "**/*.repository",
+                "**/*.repository.*",
+                "**/core/database/**",
+              ],
+              message: "Tool adapters call domain services.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   // The browser bundle never reaches the database package.
   {
     files: ["apps/web/src/**/*.{ts,tsx}"],

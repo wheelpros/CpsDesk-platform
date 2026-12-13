@@ -1,6 +1,7 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
 import type { Permission } from "@cpsdesk/permissions";
 import type { UserRow } from "../../core/auth/sessions/sessions.repository";
+import { staffReads } from "../../core/permissions/staff-reads";
 import { PermissionService } from "../../core/permissions/permission.service";
 
 /** A staff member looking at projects, with the permissions they hold right now. */
@@ -34,7 +35,7 @@ export class ProjectViewerService {
       return { kind: "client", id: user.id, clientAccountId: user.clientAccountId };
     }
     const holds = new Set(await this.permissions.held(agencyId, user));
-    if (!holds.has("pages.projects")) {
+    if (!holds.has(staffReads.projects)) {
       throw new ForbiddenException("You don't have permission to do that");
     }
     return { kind: "staff", id: user.id, holds };

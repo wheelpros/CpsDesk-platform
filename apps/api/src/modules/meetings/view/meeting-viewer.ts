@@ -1,5 +1,6 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
+import { staffReads } from "../../../core/permissions/staff-reads";
 import { PermissionService } from "../../../core/permissions/permission.service";
 
 /**
@@ -34,7 +35,7 @@ export class MeetingViewerService {
     return {
       kind: "staff",
       id: user.id,
-      canUse: holds.has("calendar.use"),
+      canUse: holds.has(staffReads.meetings),
       seesUnassigned: holds.has("clients.view_all"),
     };
   }
