@@ -1,0 +1,64 @@
+import { createHash } from "node:crypto";
+import { newToken } from "../../../../../src/core/auth/tokens";
+import { clientId, issuer, redirect, resource } from "./issuer";
+import type { localFetch } from "../https";
+
+// Simulate redirects only between the disposable issuer and its interaction page.
+export async function authorize(
+  send: ReturnType<typeof localFetch>,
+  cookie: string,
+  decision = "allow",
+) {
+  const verifier = newToken();
+  const state = newToken();
+  const params = new URLSearchParams({
+    client_id: clientId,
+    resource,
+    scope: "whoami",
+    response_type: "code",
+    redirect_uri: redirect,
+    state,
+    code_challenge_method: "S256",
+    code_challenge: createHash("sha256").update(verifier).digest("base64url"),
+  });
+  const jar = new Map<string, string>();
+  let next = new URL("/auth?" + params, issuer);
+  for (let hop = 0; hop < 8 && next.origin === issuer; hop++) {
+    const interaction = next.pathname.startsWith("/interaction/");
+    const headers = { cookie: [cookie, ...jar.values()].join("; "), origin: issuer };
+    const result = await send(
+      next,
+      interaction
+        ? {
+            method: "POST",
+            headers: { ...headers, "content-type": "application/json" },
+            body: JSON.stringify({ decision }),
+          }
+        : { headers },
+    );
+    for (const entry of result.headers.getSetCookie()) {
+      jar.set(entry.split("=")[0]!, entry.split(";")[0]!);
+    }
+    const location = result.headers.get("location");
+    if (!location)
+      throw new Error("No redirect at " + next.pathname.split("/")[1] + " (" + result.status + ")");
+    next = new URL(location, issuer);
+  }
+  if (
+    next.origin + next.pathname !== redirect ||
+    next.searchParams.get("state") !== state ||
+    next.searchParams.get("iss") !== issuer
+  )
+    throw new Error("Invalid authorization response");
+  return {
+    code: next.searchParams.get("code") ?? "",
+    error: next.searchParams.get("error"),
+    code_verifier: verifier,
+  };
+}
+
+export async function approvedCode(send: ReturnType<typeof localFetch>, cookie: string) {
+  const { code, code_verifier, error } = await authorize(send, cookie);
+  if (!code || error) throw new Error(error ?? "Missing code");
+  return { code, code_verifier, redirect_uri: redirect, grant_type: "authorization_code" };
+}
