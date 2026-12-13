@@ -13,6 +13,7 @@ export { LOCALES, type DbLocale } from "./core/locales";
 export * from "./core/departments";
 export * from "./core/people";
 export * from "./core/sessions";
+export * from "./connected-apps/grants";
 export * from "./clients/clients";
 export * from "./core/permissions";
 export * from "./core/audit";
