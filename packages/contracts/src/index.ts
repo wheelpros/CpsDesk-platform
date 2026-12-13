@@ -34,5 +34,4 @@ export * from "./mcp/whoami";
 export * from "./mcp/clients";
 export * from "./mcp/projects";
 
-export * from "./connected-apps/consent";
-export * from "./connected-apps/connections";
+export * from "./connected-apps";

@@ -62,3 +62,8 @@ export function decide(
 export function effectivePermissions(principal: Principal, rows: PermissionRows): Permission[] {
   return PERMISSION_KEYS.filter((permission) => decide(principal, permission, rows).allowed);
 }
+
+/** For the few choices nobody can be handed: the Director's role itself, not a permission. */
+export function isDirector(principal: Principal) {
+  return principal.kind === "staff" && principal.role === DIRECTOR_ROLE;
+}
