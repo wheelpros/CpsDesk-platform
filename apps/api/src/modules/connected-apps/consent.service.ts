@@ -35,7 +35,10 @@ export class ConsentService {
     const grant = new provider.Grant({ accountId, clientId: app.client_id });
     grant.addResourceScope(this.oauth.resource, pilotScope);
     const grantId = await grant.save();
-    await this.bindings.bind(request.agencyId, grantId, request.sessionId);
+    await this.bindings.bind(request.agencyId, grantId, {
+      sessionId: request.sessionId,
+      applicationId: app.client_id,
+    });
     return { provider, result: { login: { accountId }, consent: { grantId } } };
   }
   private async interaction({ agency, req, reply, id }: Flow) {

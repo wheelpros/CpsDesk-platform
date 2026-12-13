@@ -1,4 +1,5 @@
 import { Module } from "@nestjs/common";
+import { GrantsModule } from "../connected-apps/grants/grants.module";
 import { OAuthController } from "./oauth.controller";
 import { DiscoveryController } from "./discovery/discovery.controller";
 import { OAuthService } from "./oauth.service";
@@ -6,6 +7,7 @@ import { GrantBindings } from "./provider/grant-bindings";
 import { OAuthRedis } from "./provider/oauth-redis";
 import { StaffRepository } from "./staff.repository";
 @Module({
+  imports: [GrantsModule],
   controllers: [OAuthController, DiscoveryController],
   providers: [OAuthService, OAuthRedis, GrantBindings, StaffRepository],
   exports: [OAuthService, OAuthRedis, GrantBindings, StaffRepository],

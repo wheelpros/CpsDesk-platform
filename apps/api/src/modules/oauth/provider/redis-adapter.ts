@@ -36,11 +36,7 @@ class ProviderRecords {
     if (!json) return;
     const payload = JSON.parse(json) as AdapterPayload;
     if (payload.grantId && (await this.redis.exists(this.key(payload.grantId, "revoked")))) return;
-    if (
-      this.model === "Grant" &&
-      (!payload.accountId || !(await this.bindings.eligible(this.agency, id, payload.accountId)))
-    )
-      return;
+    if (this.model === "Grant" && !(await this.bindings.eligible(this.agency, id, payload))) return;
     if (consumed) payload.consumed = Number(consumed);
     return { ...payload, jti: id };
   }

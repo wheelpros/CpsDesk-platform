@@ -35,3 +35,4 @@ export * from "./mcp/clients";
 export * from "./mcp/projects";
 
 export * from "./connected-apps/consent";
+export * from "./connected-apps/connections";
