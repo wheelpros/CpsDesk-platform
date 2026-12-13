@@ -372,6 +372,20 @@
       "when": 1797173082515,
       "tag": "0052_oauth_grants_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1797175536528,
+      "tag": "0053_connected_app_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1797175539935,
+      "tag": "0054_connected_app_policies_rls",
+      "breakpoints": true
     }
   ]
 }
