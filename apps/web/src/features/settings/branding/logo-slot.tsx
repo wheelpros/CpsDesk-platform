@@ -31,7 +31,7 @@ export function LogoSlot({ variant, url }: LogoSlotProps) {
       <p className="text-sm font-semibold">{t(`settings.branding.logos.${variant}`)}</p>
       <div
         className={cn(
-          "grid h-32 place-items-center rounded-control border border-line p-4",
+          "flex h-32 items-center justify-center overflow-hidden rounded-control border border-line p-4",
           FRAMES[variant],
         )}
       >
