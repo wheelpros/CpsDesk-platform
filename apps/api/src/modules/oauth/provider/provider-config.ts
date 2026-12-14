@@ -1,5 +1,5 @@
 import type { Configuration } from "oidc-provider" with { "resolution-mode": "import" };
-import { clients } from "../clients";
+import { registry } from "../clients";
 import {
   clientAuth,
   grantTypes,
@@ -12,8 +12,10 @@ import {
 export function providerConfig(secret: string): Configuration {
   const cookie = { secure: true, httpOnly: true, signed: true, sameSite: "lax" as const };
   return {
-    clients: clients.map((client) => ({
-      ...client,
+    clients: registry.clients.map((client) => ({
+      client_id: client.clientId,
+      client_name: client.name,
+      redirect_uris: [...client.redirectUris],
       token_endpoint_auth_method: clientAuth,
       grant_types: [...grantTypes],
       response_types: ["code"],
