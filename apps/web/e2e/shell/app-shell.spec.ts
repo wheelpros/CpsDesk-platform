@@ -136,14 +136,17 @@ for (const lang of ["en", "ar"] as const) {
       await expect(page.getByRole("button", { name: new RegExp(`^${L.language}`) })).toHaveCount(0);
     });
 
-    test("the account menu offers only the language and Sign out to staff", async ({ page }) => {
+    test("staff can open their profile from the account menu", async ({ page }) => {
       await page.goto(agencyUrl(L.subdomain));
       await openAccountMenu(page, L.director);
-      await expect(page.getByRole("menuitem")).toHaveCount(2);
+      await expect(page.getByRole("menuitem", { name: L.profile })).toBeVisible();
       await expect(
         page.getByRole("menuitem", { name: new RegExp(`^${L.language}`) }),
       ).toBeVisible();
       await expect(page.getByRole("menuitem", { name: L.signOut })).toBeVisible();
+      await page.getByRole("menuitem", { name: L.profile }).click();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(L.profileTitle);
+      await expect(page.locator('input[type="file"]')).toHaveCount(1);
     });
 
     test("meets WCAG 2.1 AA with the account menu open", async ({ page }) => {

@@ -17,7 +17,7 @@ export class NewLeadsSource implements ShellCountSource {
   async count(agencyId: string, user: UserRow): Promise<number | undefined> {
     try {
       const viewer = await this.viewers.of(agencyId, user);
-      return this.leads.countNew(agencyId, viewer.manages ? null : viewer.id);
+      return this.leads.countNew(agencyId, viewer.id, viewer.manages ? null : viewer.id);
     } catch (error) {
       if (error instanceof ForbiddenException) return undefined;
       throw error;

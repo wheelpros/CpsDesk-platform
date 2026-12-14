@@ -1,7 +1,7 @@
 {
   "content": {
     "form": {
-      "newTitle": "منشور جديد",
+      "newTitle": "مهمة جديدة",
       "newSubtitle": "ثلاث خطوات قصيرة: المنشور، ثم الفريق، ثم النشر.",
       "editTitle": "تعديل المنشور",
       "editSubtitle": "عدّل المنشور أو فريقه أو موعد نشره.",
@@ -23,6 +23,11 @@
       "clientFiles": "الملفات",
       "clientFilesHint": "يستطيع العميل فتحها وتنزيلها.",
       "files": "الملفات",
+      "assignmentNote": "تعليمات المهمة",
+      "requireEstimate": "طلب تقدير الوقت عند بدء العمل",
+      "minutes": "الوقت المتوقع بالدقائق",
+      "start": "بدء العمل",
+      "cancelStart": "إلغاء",
       "people": "الأشخاص على هذا المنشور",
       "addPeople": "أضف شخصًا",
       "searchPeople": "ابحث عن شخص",

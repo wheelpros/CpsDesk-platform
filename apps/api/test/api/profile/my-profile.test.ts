@@ -77,6 +77,13 @@ describe("a client's own profile", () => {
   it("has no company for staff", async () => {
     const director = await signIn(testApp.app, "acme");
     expect((await mine(director)).company).toBeNull();
+    const updated = await call(director, "PATCH", "/api/me/profile", {
+      name: "Updated Director",
+      phone: "",
+      whatsapp: "",
+    });
+    expect(updated.statusCode).toBe(200);
+    expect((await mine(director)).name).toBe("Updated Director");
     const manager = await signInAs(testApp.app, "account_manager");
     const res = await call(manager, "PATCH", "/api/me/profile", {
       name: "Sara",

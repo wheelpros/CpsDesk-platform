@@ -1,11 +1,16 @@
-import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { shellCountsQuery } from "@/app/shell/shell-queries";
+import { inquiriesApi } from "../inquiries-api";
+import { toast } from "@/shared/ui/sonner";
+import { errorMessage } from "@/shared/lib/error-message";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { InquiryStatusBadge } from "../common/inquiry-labels";
-import { inquiryQuery } from "../inquiries-queries";
+import { INQUIRIES, inquiryQuery } from "../inquiries-queries";
 import { LeadSheet } from "../leads/sheet/lead-sheet";
 import { InquiryActions } from "./inquiry-actions";
 import { InquiryFacts } from "./inquiry-facts";
@@ -18,6 +23,20 @@ export function InquiryPage() {
   const { lead } = useSearch({ from: "/app/inquiries/$id" });
   const navigate = useNavigate({ from: "/inquiries/$id" });
   const inquiry = useQuery(inquiryQuery(id));
+  const client = useQueryClient();
+  const { mutate: markRead } = useMutation({
+    mutationFn: inquiriesApi.markRead,
+    onError: (error) => toast.error(errorMessage(error, t)),
+    onSuccess: () =>
+      Promise.all([
+        client.invalidateQueries({ queryKey: shellCountsQuery.queryKey }),
+        client.invalidateQueries({ queryKey: [...INQUIRIES, "page"] }),
+      ]),
+  });
+  const loaded = inquiry.isSuccess;
+  useEffect(() => {
+    if (loaded) markRead(id);
+  }, [loaded, id, markRead]);
   const setLead = (next: string | undefined) => void navigate({ search: { lead: next } });
 
   return (

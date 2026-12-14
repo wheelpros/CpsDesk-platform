@@ -140,23 +140,33 @@ describe("posts", () => {
     expect(options.people.map((p: { id: string }) => p.id)).not.toContain(outsider.id);
   });
 
-  it("lets the author set each person's progress, and keeps it when left out", async () => {
+  it("keeps progress with the assignee and requires requested estimates", async () => {
     const id = await create(bed.as.manager, {
-      teammates: [{ userId: bed.ids.admin, status: "in_progress" }],
+      publishNow: true,
+      teammates: [{ userId: bed.ids.admin, assignmentNote: "Design", requireEstimate: true }],
     });
     const made = (await get(bed.as.manager, id)).json();
-    expect(made.teammates[0].status).toBe("in_progress");
-    const marked = await bed.f.call(bed.as.manager, "PATCH", `/api/content/${id}`, {
-      ...body({ teammates: [{ userId: bed.ids.admin, status: "done" }] }),
+    expect(made.teammates[0]).toMatchObject({ assignmentNote: "Design", status: "todo" });
+    const url = `/api/content/${id}`;
+    const start = { status: "in_progress" };
+    expect((await bed.f.call(bed.as.admin, "PUT", url + "/my-status", start)).statusCode).toBe(422);
+    const started = await bed.f.call(bed.as.admin, "PUT", url + "/my-status", {
+      ...start,
+      estimateMinutes: 45,
+    });
+    expect(started.statusCode).toBe(200);
+    const kept = await bed.f.call(bed.as.manager, "PATCH", url, {
+      ...body({
+        publishNow: true,
+        teammates: [{ userId: bed.ids.admin, status: "todo", assignmentNote: "Review" }],
+      }),
       version: made.version,
     });
-    expect(marked.statusCode, marked.body).toBe(200);
-    expect(marked.json().teammates[0].status).toBe("done");
-    const kept = await bed.f.call(bed.as.manager, "PATCH", `/api/content/${id}`, {
-      ...body({ teammates: [{ userId: bed.ids.admin }] }),
-      version: marked.json().version,
+    expect(kept.json().teammates[0]).toMatchObject({
+      ...start,
+      estimateMinutes: 45,
+      assignmentNote: "Review",
     });
-    expect(kept.json().teammates[0].status).toBe("done");
   });
 
   it("lets each teammate set only their own part", async () => {

@@ -9,7 +9,7 @@ import {
   CONTENT_TEAMMATE_LIMIT,
   CONTENT_TITLE_MAX_LENGTH,
   CONTENT_TYPES,
-  CONTENT_WORK_STATUSES,
+  CONTENT_WORK_NOTE_MAX_LENGTH,
   type ContentStage,
   type StaffPost,
 } from "@cpsdesk/contracts";
@@ -42,7 +42,13 @@ export const postForm = z.object({
     .max(CONTENT_LINK_MAX_LENGTH, "content.form.tooLong")
     .refine(webLink, "content.form.linkInvalid"),
   teammates: z
-    .array(z.object({ userId: z.string(), status: z.enum(CONTENT_WORK_STATUSES) }))
+    .array(
+      z.object({
+        userId: z.string(),
+        assignmentNote: z.string().max(CONTENT_WORK_NOTE_MAX_LENGTH),
+        requireEstimate: z.boolean(),
+      }),
+    )
     .max(CONTENT_TEAMMATE_LIMIT, "content.form.tooManyPeople"),
   priority: z.enum(CONTENT_PRIORITIES),
   dueDate: z.string(),
@@ -102,7 +108,11 @@ export const postValuesOf = (post: StaffPost): PostFormValues => ({
   shape: post.shape,
   caption: post.caption,
   link: post.link ?? "",
-  teammates: post.teammates.map((person) => ({ userId: person.id, status: person.status })),
+  teammates: post.teammates.map((person) => ({
+    userId: person.id,
+    assignmentNote: person.assignmentNote ?? "",
+    requireEstimate: person.requireEstimate,
+  })),
   priority: post.priority,
   dueDate: post.dueDate ?? "",
   notes: post.notes ?? "",
@@ -142,6 +152,6 @@ export const postBodyOf = (values: PostFormValues, intent: SaveIntent) => {
     date: date || null,
     time: date && values.time ? values.time : null,
     publishNow: publishing && !date,
-    teammates: values.teammates.map(({ userId, status }) => ({ userId, status })),
+    teammates: values.teammates,
   };
 };

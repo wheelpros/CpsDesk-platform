@@ -106,6 +106,15 @@ export class InquiriesController {
     return this.inquiries.duplicate(agency.id, session.user, id, actor);
   }
 
+  @Post(":id/read")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  markRead(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Param("id") id: string,
+  ) {
+    return this.inquiries.markRead(agency.id, session.user, id);
+  }
   @Delete(":id")
   @HttpCode(HttpStatus.NO_CONTENT)
   delete(

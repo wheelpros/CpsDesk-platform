@@ -50,8 +50,8 @@ export const contentApi = {
     request(postSchema, post(id), send("PATCH", input)),
   delete: (id: string) => request(nothing, post(id), send("DELETE", { confirm: "DELETE" })),
 
-  setMyStatus: (id: string, status: ContentWorkStatus): Promise<Post> =>
-    request(postSchema, `${post(id)}/my-status`, send("PUT", { status })),
+  setMyStatus: (id: string, status: ContentWorkStatus, estimateMinutes?: number): Promise<Post> =>
+    request(postSchema, `${post(id)}/my-status`, send("PUT", { status, estimateMinutes })),
   setMyNote: (id: string, workNote: string): Promise<Post> =>
     request(postSchema, `${post(id)}/my-note`, send("PUT", { workNote })),
 

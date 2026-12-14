@@ -1,7 +1,7 @@
 {
   "content": {
     "form": {
-      "newTitle": "Nuovo post",
+      "newTitle": "Nuova attività",
       "newSubtitle": "Tre brevi passaggi: il post, il team, poi la pubblicazione.",
       "editTitle": "Modifica post",
       "editSubtitle": "Cambia il post, il suo team o quando esce.",
@@ -23,6 +23,11 @@
       "clientFiles": "File",
       "clientFilesHint": "Il cliente può aprirli e scaricarli.",
       "files": "File",
+      "assignmentNote": "Nota per la persona assegnata",
+      "requireEstimate": "Richiedi una stima all’avvio",
+      "minutes": "Minuti stimati",
+      "start": "Inizia",
+      "cancelStart": "Annulla",
       "people": "Persone su questo post",
       "addPeople": "Aggiungi una persona",
       "searchPeople": "Cerca persone",

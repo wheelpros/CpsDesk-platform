@@ -22,7 +22,7 @@
       "subtitle": "Plan, write and schedule posts for your clients.",
       "awaiting_one": "{{count}} post is waiting for a client's answer.",
       "awaiting_other": "{{count}} posts are waiting for a client's answer.",
-      "new": "New post"
+      "new": "New task"
     },
     "client": {
       "subtitle": "Posts your agency prepared for you, and what's coming up.",

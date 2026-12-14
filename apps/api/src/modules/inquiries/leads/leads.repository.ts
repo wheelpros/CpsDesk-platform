@@ -15,6 +15,7 @@ import {
   type SQL,
   type TenantTx,
 } from "@cpsdesk/db";
+import { unread } from "../manage/inquiry-summary";
 import { DB } from "../../../core/database/database.module";
 import { containsPattern, offsetOf } from "../../../core/http/paging";
 
@@ -51,13 +52,10 @@ export class LeadsRepository {
   }
 
   /** New leads, on every inquiry or only on those one person owns. */
-  async countNew(agencyId: string, ownerUserId: string | null): Promise<number> {
+  async countNew(agencyId: string, userId: string, ownerUserId: string | null): Promise<number> {
     return withTenant(this.db, agencyId, async (tx) => {
       const [row] = await counted(tx).where(
-        and(
-          eq(inquiryLeads.status, "new"),
-          ownerUserId ? eq(inquiries.ownerUserId, ownerUserId) : undefined,
-        ),
+        and(unread(userId), ownerUserId ? eq(inquiries.ownerUserId, ownerUserId) : undefined),
       );
       return row!.n;
     });

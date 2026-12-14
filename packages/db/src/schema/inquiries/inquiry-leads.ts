@@ -33,6 +33,7 @@ export const inquiryLeads = pgTable(
     email: text("email"),
     phone: text("phone"),
     status: text("status", { enum: LEAD_STATUSES }).notNull().default("new"),
+    readBy: uuid("read_by").array().notNull().default([]),
     statusSince: timestamp("status_since", { withTimezone: true }).notNull().defaultNow(),
     clientAccountId: uuid("client_account_id"),
     source: text("source", { enum: LEAD_SOURCES }).notNull().default("web"),

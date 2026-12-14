@@ -46,6 +46,21 @@ async function managersLead() {
 }
 
 describe("reading leads", () => {
+  it("acknowledges only the viewer's current leads without changing status", async () => {
+    const { inquiry } = await managersLead();
+    const url = `/api/inquiries/${inquiry.id}`;
+    const count = async (cookie: string) =>
+      (await use.call(cookie, "GET", "/api/shell/counts")).json().inquiries;
+    const before = await count(manager);
+    const other = await count(director);
+    for (let n = 0; n < 2; n++)
+      expect((await use.call(manager, "POST", url + "/read")).statusCode).toBe(204);
+    expect(await count(manager)).toBe(before - 1);
+    expect(await count(director)).toBe(other);
+    expect((await leads(manager, "?inquiry=" + inquiry.id)).counts.new).toBe(1);
+    await use.submit(inquiry, { email: "again@example.com" });
+    expect(await count(manager)).toBe(before);
+  });
   it("lists them newest first, by inquiry, status and search, with status counts", async () => {
     const inquiry = await use.create(director);
     await use.submit(inquiry, { name: "Ada Stone", email: "ada@example.com" });
