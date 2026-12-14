@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 import { Inject, Injectable, NotFoundException, ForbiddenException } from "@nestjs/common";
 import type { AgencyRow } from "@cpsdesk/db";
 import type { FastifyRequest } from "fastify";
@@ -9,49 +10,56 @@ import { OAuthRedis } from "./provider/oauth-redis";
 
 @Injectable()
 export class OAuthService {
-  readonly issuer: string;
-  readonly resource: string;
-  private current?: { id: string; provider: ReturnType<typeof createIssuer> };
+  private readonly providers = new Map<string, ReturnType<typeof createIssuer>>();
   constructor(
     @Inject(APP_CONFIG) private config: AppConfig,
     private store: OAuthRedis,
     private staff: StaffRepository,
     private bindings: GrantBindings,
-  ) {
-    this.issuer = "https://demo." + config.BASE_DOMAIN;
-    this.resource = this.issuer + "/api/mcp";
+  ) {}
+  issuer(agency: AgencyRow) {
+    return "https://" + agency.subdomain + "." + this.config.BASE_DOMAIN;
+  }
+  resource(agency: AgencyRow) {
+    return this.issuer(agency) + "/api/mcp";
   }
   checkHost(agency: AgencyRow, req: FastifyRequest) {
-    if (agency.subdomain !== "demo" || "https://" + req.host.toLowerCase() !== this.issuer)
+    const enabled = this.config.MCP_AGENCIES ?? ["demo"];
+    if (
+      !enabled.includes(agency.subdomain) ||
+      "https://" + req.host.toLowerCase() !== this.issuer(agency)
+    )
       throw new NotFoundException("Not found");
     if (
       req.headers.origin !== undefined &&
-      req.headers.origin !== this.issuer &&
+      req.headers.origin !== this.issuer(agency) &&
       req.method !== "GET"
     )
       throw new ForbiddenException();
   }
   provider(agency: AgencyRow, req: FastifyRequest) {
     this.checkHost(agency, req);
-    if (this.current?.id === agency.id) return this.current.provider;
+    const key = agency.id + ":" + agency.subdomain;
+    const cached = this.providers.get(key);
+    if (cached) return cached;
     const provider = createIssuer(this.store.client, {
       agencyId: agency.id,
-      issuer: this.issuer,
-      resource: this.resource,
-      secret: this.config.MCP_COOKIE_SECRET!,
+      issuer: this.issuer(agency),
+      resource: this.resource(agency),
+      secret: createHmac("sha256", this.config.MCP_COOKIE_SECRET!).update(key).digest("base64url"),
       staff: this.staff,
       bindings: this.bindings,
     });
-    this.current = { id: agency.id, provider };
+    this.providers.set(key, provider);
     provider.catch(() => {
-      if (this.current?.provider === provider) this.current = undefined;
+      this.providers.delete(key);
     });
     return provider;
   }
   // oidc-provider sees the configured HTTPS origin even behind TLS termination.
   browserProvider(agency: AgencyRow, req: FastifyRequest) {
     const provider = this.provider(agency, req);
-    req.raw.headers["x-forwarded-host"] = new URL(this.issuer).host;
+    req.raw.headers["x-forwarded-host"] = new URL(this.issuer(agency)).host;
     req.raw.headers["x-forwarded-proto"] = "https";
     return provider;
   }

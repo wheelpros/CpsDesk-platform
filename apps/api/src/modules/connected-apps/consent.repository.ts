@@ -3,8 +3,15 @@ import { newToken } from "../../core/auth/tokens";
 import { lifetimeSeconds } from "../oauth/policy";
 import { OAuthRedis, oauthKey } from "../oauth/provider/oauth-redis";
 
-export type ConsentRequest = { agencyId: string; interactionId: string; sessionId: string };
-const binding = (request: ConsentRequest) => request.interactionId + ":" + request.sessionId;
+export type ConsentRequest = {
+  agencyId: string;
+  interactionId: string;
+  sessionId: string;
+  /** The policy the person was shown; a later change spends the ticket. */
+  revision: number;
+};
+const binding = ({ interactionId, sessionId, revision }: ConsentRequest) =>
+  [interactionId, sessionId, revision].join(":");
 
 @Injectable()
 export class ConsentRepository {

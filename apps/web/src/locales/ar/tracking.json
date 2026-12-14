@@ -98,7 +98,11 @@
       "role": "الدور",
       "department": "القسم",
       "reportsTo": "يتبع",
-      "changes": "التغييرات"
+      "changes": "التغييرات",
+      "staffAccess": "وصول الموظفين",
+      "applications": "التطبيقات",
+      "application": "التطبيق",
+      "disconnected": "الاتصالات المنتهية"
     },
     "status": {
       "project": {
@@ -148,6 +152,10 @@
         "super_admin": "مشرف عام",
         "account_manager": "مدير حساب",
         "admin": "مسؤول"
+      },
+      "access": {
+        "on": "مفعّل",
+        "off": "متوقف"
       }
     },
     "filters": {

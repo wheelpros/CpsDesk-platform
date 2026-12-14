@@ -166,6 +166,12 @@
         "renamed": "أعاد <who>{{who}}</who> تسمية قسم <what>{{what}}</what>",
         "archived": "أرشف <who>{{who}}</who> قسم <what>{{what}}</what>",
         "restored": "استعاد <who>{{who}}</who> قسم <what>{{what}}</what>"
+      },
+      "connected_app": {
+        "policy_changed": "<who>{{who}}</who> غيّر التطبيقات التي يمكن للموظفين ربطها",
+        "approved": "<who>{{who}}</who> ربط <what>{{what}}</what>",
+        "disconnected": "<who>{{who}}</who> قطع اتصال <what>{{what}}</what>",
+        "bulk_disconnected": "<who>{{who}}</who> قطع اتصال عدة تطبيقات دفعة واحدة"
       }
     }
   }

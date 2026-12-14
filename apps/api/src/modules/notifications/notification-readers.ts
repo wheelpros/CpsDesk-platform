@@ -1,5 +1,6 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
 import type { UserRow } from "../../core/auth/sessions/sessions.repository";
+import { staffReads } from "../../core/permissions/staff-reads";
 import { PermissionService } from "../../core/permissions/permission.service";
 import { LiveListenerPolicy } from "../../core/realtime/live-listener";
 
@@ -15,7 +16,8 @@ export class NotificationReaders {
   ) {}
 
   async allows(agencyId: string, user: UserRow): Promise<boolean> {
-    if (user.kind === "staff") return this.permissions.can(agencyId, user, "pages.notifications");
+    if (user.kind === "staff")
+      return this.permissions.can(agencyId, user, staffReads.notifications);
     return this.listeners.allows(agencyId, user);
   }
 

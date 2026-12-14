@@ -1,5 +1,7 @@
+import type { Permission } from "@cpsdesk/permissions";
 import { ForbiddenException, Injectable } from "@nestjs/common";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
+import { staffReads } from "../../../core/permissions/staff-reads";
 import { PermissionService } from "../../../core/permissions/permission.service";
 
 /**
@@ -24,6 +26,14 @@ export interface ClientMeetingViewer {
 
 export type MeetingViewer = StaffMeetingViewer | ClientMeetingViewer;
 
+export function staffMeetingViewer(id: string, holds: ReadonlySet<Permission>): StaffMeetingViewer {
+  return {
+    kind: "staff",
+    id,
+    canUse: holds.has(staffReads.meetings),
+    seesUnassigned: holds.has("clients.view_all"),
+  };
+}
 @Injectable()
 export class MeetingViewerService {
   constructor(private readonly permissions: PermissionService) {}
@@ -31,12 +41,7 @@ export class MeetingViewerService {
   async staff(agencyId: string, user: UserRow): Promise<StaffMeetingViewer> {
     if (user.kind !== "staff") throw new ForbiddenException("You can't do that");
     const holds = new Set(await this.permissions.held(agencyId, user));
-    return {
-      kind: "staff",
-      id: user.id,
-      canUse: holds.has("calendar.use"),
-      seesUnassigned: holds.has("clients.view_all"),
-    };
+    return staffMeetingViewer(user.id, holds);
   }
 
   /** Staff who will book or answer: the Appointments page needs calendar.use. */

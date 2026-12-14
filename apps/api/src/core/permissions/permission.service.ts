@@ -10,6 +10,8 @@ import {
 import type { UserRow } from "../auth/sessions/sessions.repository";
 import { PermissionsRepository } from "./permissions.repository";
 
+type PermissionSubject = Pick<UserRow, "kind" | "role" | "id">;
+
 /**
  * Permissions are read from the database on every check, so a change the
  * Director makes applies on the person's very next request.
@@ -37,7 +39,7 @@ export class PermissionService {
     });
   }
 
-  async held(agencyId: string, user: UserRow): Promise<Permission[]> {
+  async held(agencyId: string, user: PermissionSubject): Promise<Permission[]> {
     if (user.kind !== "staff") return [];
     return effectivePermissions(
       principalOf(user),
@@ -50,6 +52,6 @@ function rowOf(permission: Permission, allowed: boolean | undefined): Permission
   return allowed === undefined ? {} : { [permission]: allowed };
 }
 
-function principalOf(user: UserRow): Principal {
+function principalOf(user: PermissionSubject): Principal {
   return { kind: user.kind, role: user.role as Role | null };
 }

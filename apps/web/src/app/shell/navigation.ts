@@ -3,6 +3,7 @@ import type { Permission } from "@cpsdesk/permissions";
 import {
   Bell,
   Briefcase,
+  Cable,
   Calendar,
   CircleHelp,
   ClipboardCheck,
@@ -41,6 +42,7 @@ export type MenuPath =
   | "/tracking"
   | "/activity-reports"
   | "/settings"
+  | "/connected-apps"
   | "/help"
   | "/profile";
 
@@ -137,6 +139,11 @@ const CLIENT_MENU: readonly MenuItem[] = [
 
 /** Pages reached from the account menu rather than the sidebar. */
 export const CLIENT_PROFILE: MenuItem = { to: "/profile", label: "nav.profile", icon: User };
+export const STAFF_APPS: MenuItem = {
+  to: "/connected-apps",
+  label: "nav.connectedApps",
+  icon: Cable,
+};
 
 function isOpen(person: MenuPerson, item: MenuItem, counts: ShellCounts): boolean {
   if (item.ownerOnly && !person.ownsCompany) return false;
@@ -163,7 +170,7 @@ export function activeItem(items: readonly MenuItem[], pathname: string): MenuIt
 
 /** Every page a person of this kind could have, opened or not. */
 function pagesOf(kind: MenuPerson["kind"]): readonly MenuItem[] {
-  return kind === "client" ? [...CLIENT_MENU, CLIENT_PROFILE] : STAFF_MENU;
+  return kind === "client" ? [...CLIENT_MENU, CLIENT_PROFILE] : [...STAFF_MENU, STAFF_APPS];
 }
 
 /** The page a path belongs to for this person, whether or not they may open it. */

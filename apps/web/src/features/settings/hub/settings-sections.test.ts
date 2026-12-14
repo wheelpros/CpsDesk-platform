@@ -19,6 +19,14 @@ describe("sectionsFor", () => {
   });
 });
 
+describe("connected apps", () => {
+  it("appears only for the Director on the pilot site, whatever the permissions", () => {
+    expect(sectionsFor(() => true)).not.toContain("connected-apps");
+    expect(sectionsFor(() => true, true).at(-1)).toBe("connected-apps");
+    expect(sectionsFor(() => false, true)).toEqual(["connected-apps"]);
+  });
+});
+
 describe("isSettingsSection", () => {
   it("knows its sections and nothing else", () => {
     expect(isSettingsSection("sign-in")).toBe(true);

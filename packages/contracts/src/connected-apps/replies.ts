@@ -1,0 +1,52 @@
+import { z } from "zod";
+import { pageOf } from "../shared/paging";
+
+/** What an app can read today. Widening this is a release decision. */
+const capabilities = z.tuple([z.literal("whoami")]);
+const count = z.number().int().nonnegative();
+
+const connection = z.strictObject({
+  id: z.uuid(),
+  applicationId: z.string(),
+  applicationName: z.string(),
+  capabilities,
+  lastUsedAt: z.iso.datetime().nullable().optional(),
+  connectedAt: z.iso.datetime(),
+  expiresAt: z.iso.datetime(),
+});
+
+/** `enabled` is false while the Director lets staff connect nothing. */
+export const connectionPage = pageOf(connection).extend({ enabled: z.boolean() });
+export type ConnectionPage = z.infer<typeof connectionPage>;
+
+export const staffConnectionPage = pageOf(
+  connection.extend({ person: z.strictObject({ id: z.uuid(), name: z.string() }) }),
+);
+export type StaffConnectionPage = z.infer<typeof staffConnectionPage>;
+
+export const connectionPolicy = z.strictObject({
+  revision: count,
+  staffEnabled: z.boolean(),
+  applications: z.array(
+    z.strictObject({
+      id: z.string(),
+      name: z.string(),
+      capabilities,
+      allowed: z.boolean(),
+      connections: count,
+    }),
+  ),
+  /** People with a live connection, for the filter and the per-person disconnect. */
+  people: z.array(z.strictObject({ id: z.uuid(), name: z.string(), connections: count })),
+  connections: count,
+});
+export type ConnectionPolicy = z.infer<typeof connectionPolicy>;
+
+export const disconnected = z.strictObject({ disconnected: count, revision: count });
+export type Disconnected = z.infer<typeof disconnected>;
+
+export const savedConnectionPolicy = z.strictObject({
+  policy: connectionPolicy,
+  disconnected: count,
+});
+export type SavedConnectionPolicy = z.infer<typeof savedConnectionPolicy>;

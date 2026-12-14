@@ -1,0 +1,35 @@
+import { ForbiddenException, Injectable } from "@nestjs/common";
+import type { Permission } from "@cpsdesk/permissions";
+import { isUuid, notFound } from "../../../core/http/not-found";
+import { pageFrom, type PageRequest } from "../../../core/http/paging";
+import { staffReads } from "../../../core/permissions/staff-reads";
+import { CompanyDirectoryRepository } from "./company-directory.repository";
+
+interface DirectoryViewer {
+  kind: "staff";
+  id: string;
+  holds: ReadonlySet<Permission>;
+}
+
+function scopeOf(viewer: DirectoryViewer) {
+  if (!viewer.holds.has(staffReads.clients)) throw new ForbiddenException();
+  return { viewerId: viewer.id, seesAll: viewer.holds.has("clients.view_all") };
+}
+
+@Injectable()
+export class CompanyDirectoryService {
+  constructor(private readonly companies: CompanyDirectoryRepository) {}
+
+  async page(agencyId: string, viewer: DirectoryViewer, query: PageRequest) {
+    const { rows, total } = await this.companies.page(agencyId, scopeOf(viewer), query);
+    return pageFrom(rows, total, query.page);
+  }
+
+  async overview(agencyId: string, viewer: DirectoryViewer, id: string) {
+    const scope = scopeOf(viewer);
+    if (!isUuid(id)) throw notFound();
+    const company = await this.companies.find(agencyId, scope, id);
+    if (!company) throw notFound();
+    return { ...company, createdAt: company.createdAt.toISOString() };
+  }
+}

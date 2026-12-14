@@ -166,6 +166,12 @@
         "renamed": "<who>{{who}}</who> ha rinominato il reparto <what>{{what}}</what>",
         "archived": "<who>{{who}}</who> ha archiviato il reparto <what>{{what}}</what>",
         "restored": "<who>{{who}}</who> ha ripristinato il reparto <what>{{what}}</what>"
+      },
+      "connected_app": {
+        "policy_changed": "<who>{{who}}</who> ha modificato le app che lo staff può collegare",
+        "approved": "<who>{{who}}</who> ha collegato <what>{{what}}</what>",
+        "disconnected": "<who>{{who}}</who> ha scollegato <what>{{what}}</what>",
+        "bulk_disconnected": "<who>{{who}}</who> ha scollegato più app insieme"
       }
     }
   }

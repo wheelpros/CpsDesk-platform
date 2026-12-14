@@ -17,6 +17,7 @@ export function invoke(
     host?: string;
     headers?: Record<string, string>;
     method?: string;
+    name?: string;
     args?: object;
     signal?: AbortSignal;
   } = {},
@@ -32,7 +33,7 @@ export function invoke(
       "content-type": "application/json",
       "mcp-method": method,
       "mcp-protocol-version": version,
-      ...(call && { "mcp-name": "whoami" }),
+      ...(call && { "mcp-name": options.name ?? "whoami" }),
       ...(token && { authorization: "Bearer " + token }),
       ...options.headers,
     },
@@ -41,7 +42,7 @@ export function invoke(
       id: 1,
       method,
       params: {
-        ...(call && { name: "whoami", arguments: options.args ?? {} }),
+        ...(call && { name: options.name ?? "whoami", arguments: options.args ?? {} }),
         _meta: {
           "io.modelcontextprotocol/protocolVersion": version,
           "io.modelcontextprotocol/clientInfo": { name: "probe", version: "1" },

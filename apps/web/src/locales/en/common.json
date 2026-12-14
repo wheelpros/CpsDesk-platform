@@ -17,7 +17,8 @@
     "settings": "Settings",
     "projects": "Projects",
     "help": "Help Center",
-    "profile": "Profile"
+    "profile": "Profile",
+    "connectedApps": "Connected apps"
   },
   "shell": {
     "openMenu": "Open menu",

@@ -1,5 +1,6 @@
 import { createRouter } from "@tanstack/react-router";
 import { ClientsPage } from "@/features/clients/list/clients-page";
+import { ConnectedAppsPage } from "@/features/connected-apps/connected-apps-page";
 import { DashboardPage } from "@/features/dashboard/dashboard-page";
 import { FilesPage } from "@/features/files/files-page";
 import { AppointmentsPage } from "@/features/meetings/staff/appointments-page";
@@ -63,6 +64,7 @@ const routeTree = rootRoute.addChildren([
     signUpRequestRoute,
     clientProfileRoute,
     page("/profile", ProfilePage),
+    page("/connected-apps", ConnectedAppsPage),
     page("/projects", ProjectsPage),
     page("/appointments", AppointmentsPage),
     page("/files", FilesPage),

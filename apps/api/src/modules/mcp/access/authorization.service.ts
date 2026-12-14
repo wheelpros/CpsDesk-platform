@@ -14,14 +14,32 @@ export class AuthorizationService {
     private staff: StaffRepository,
   ) {}
   async resolve(agency: AgencyRow, req: FastifyRequest): Promise<StaffPrincipal | undefined> {
+    const token = await this.verifiedToken(agency, req);
+    if (!token) return;
+    const person = await this.staff.active(agency.id, token.accountId);
+    if (!person) return;
+    return {
+      source: "mcp",
+      agencyId: agency.id,
+      userId: token.accountId,
+      grantId: token.grantId,
+      applicationId: token.clientId,
+      requestId: req.id,
+      agency: agency.name,
+      displayName: person.name,
+      capabilities: [pilotScope],
+    };
+  }
+
+  private async verifiedToken(agency: AgencyRow, req: FastifyRequest) {
     const provider = await this.oauth.provider(agency, req);
     const bearer = /^Bearer ([\w.-]+)$/i.exec(req.headers.authorization ?? "")?.[1];
     if (!bearer) return;
     const token = await provider.AccessToken.find(bearer);
     if (
-      !token ||
+      !token?.clientId ||
       !registered(token.clientId) ||
-      token.aud !== this.oauth.resource ||
+      token.aud !== this.oauth.resource(agency) ||
       token.scope !== pilotScope
     )
       return;
@@ -30,11 +48,9 @@ export class AuthorizationService {
       !grant ||
       grant.clientId !== token.clientId ||
       grant.accountId !== token.accountId ||
-      grant.getResourceScope(this.oauth.resource) !== pilotScope
+      grant.getResourceScope(this.oauth.resource(agency)) !== pilotScope
     )
       return;
-    const person = await this.staff.active(agency.id, token.accountId);
-    if (person)
-      return { agency: agency.name, displayName: person.name, capabilities: [pilotScope] };
+    return { clientId: token.clientId, accountId: token.accountId, grantId: token.grantId };
   }
 }

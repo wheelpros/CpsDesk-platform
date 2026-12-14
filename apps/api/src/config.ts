@@ -15,6 +15,13 @@ const envSchema = z
       .enum(["true", "false"])
       .transform((value) => value === "true")
       .optional(),
+    MCP_AGENCIES: optional(
+      z
+        .string()
+        .regex(/^[a-z0-9-]+(,[a-z0-9-]+)*$/)
+        .transform((value) => value.split(","))
+        .refine((ids) => ids.length <= 100 && !ids.includes("demo")),
+    ),
     MCP_COOKIE_SECRET: optional(z.string()),
     BASE_DOMAIN: z.string().min(1).toLowerCase(),
     API_PORT: z.coerce.number().int().positive().default(3100),
@@ -73,6 +80,9 @@ const envSchema = z
       path: ["MCP_PILOT"],
     },
   )
+  .refine((env) => !env.MCP_AGENCIES || !env.DEMO_MODE, {
+    message: "MCP_AGENCIES cannot use demo account switching",
+  })
   .refine((env) => env.NODE_ENV !== "production" || env.REDIS_URL, {
     message: "REDIS_URL is required in production",
     path: ["REDIS_URL"],

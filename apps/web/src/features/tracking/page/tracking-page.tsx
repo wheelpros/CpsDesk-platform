@@ -1,3 +1,4 @@
+import { ActivityPanel } from "@/features/connected-apps/activity/activity-panel";
 import { useQuery } from "@tanstack/react-query";
 import type { AuditEvent } from "@cpsdesk/contracts";
 import { useState } from "react";
@@ -62,6 +63,7 @@ export function TrackingPage() {
           </>
         )}
       </Card>
+      <ActivityPanel />
       {opened && <EventSheet event={opened} onClose={() => setOpened(null)} />}
     </>
   );

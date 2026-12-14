@@ -1,0 +1,53 @@
+import { expect, it } from "vitest";
+import { withoutAuditInsert } from "../../support/mcp/audit-failure.repository";
+import type { McpFixture } from "../../support/mcp/fixture";
+import { replica } from "../../support/mcp/replica";
+import { invoke } from "../../support/mcp/requests";
+
+export function resilienceCases(fixture: McpFixture) {
+  it("withholds identity on audit failure and recovers when storage returns", async () => {
+    const { portal, tokens, first, user } = fixture();
+    const { access_token } = await tokens();
+    const call = () => invoke(first.fetch, access_token);
+    const failed = await withoutAuditInsert(portal, call);
+    expect(failed.status).toBe(500);
+    expect(await failed.text()).not.toContain(user.name);
+    expect((await call()).status).toBe(200);
+  });
+  it("refuses an otherwise valid token without Redis", async () => {
+    const { portal, tokens, user } = fixture();
+    const { access_token } = await tokens();
+    const offline = await replica(portal);
+    try {
+      offline.disconnectOAuth();
+      const response = await invoke(offline.fetch, access_token);
+      expect(response.status).toBeGreaterThanOrEqual(500);
+      expect(await response.text()).not.toContain(user.name);
+    } finally {
+      await offline.close();
+    }
+  });
+  it("holds only three simultaneous leases per grant across replicas", async () => {
+    const { portal, tokens, first } = fixture();
+    const { access_token } = await tokens();
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let running = 0;
+    const held = await replica(portal, async () => {
+      running++;
+      await gate;
+    });
+    const calls = Array.from({ length: 3 }, () => invoke(held.fetch, access_token));
+    try {
+      await expect.poll(() => running, { timeout: 5000 }).toBe(3);
+      expect((await invoke(first.fetch, access_token)).status).toBe(429);
+    } finally {
+      release();
+      await Promise.allSettled(calls);
+      await held.close();
+    }
+    expect((await invoke(first.fetch, access_token)).status).toBe(200);
+  });
+}

@@ -166,6 +166,12 @@
         "renamed": "<who>{{who}}</who> cambió el nombre del departamento <what>{{what}}</what>",
         "archived": "<who>{{who}}</who> archivó el departamento <what>{{what}}</what>",
         "restored": "<who>{{who}}</who> restauró el departamento <what>{{what}}</what>"
+      },
+      "connected_app": {
+        "policy_changed": "<who>{{who}}</who> cambió las aplicaciones que el equipo puede conectar",
+        "approved": "<who>{{who}}</who> conectó <what>{{what}}</what>",
+        "disconnected": "<who>{{who}}</who> desconectó <what>{{what}}</what>",
+        "bulk_disconnected": "<who>{{who}}</who> desconectó varias aplicaciones a la vez"
       }
     }
   }

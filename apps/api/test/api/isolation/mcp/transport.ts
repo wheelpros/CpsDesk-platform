@@ -55,6 +55,34 @@ export function transportCases(fixture: McpFixture) {
     }
   });
 
+  it("aborts slow tools at the transport deadline", async () => {
+    const { portal, tokens } = fixture();
+    const { access_token } = await tokens();
+    const slow = await replica(
+      portal,
+      (signal) =>
+        new Promise<void>((resolve) => {
+          signal.addEventListener("abort", () => resolve(), { once: true });
+        }),
+    );
+    try {
+      const response = await invoke(slow.fetch, access_token);
+      expect(response.status).toBe(504);
+      expect(await response.json()).toEqual({});
+    } finally {
+      await slow.close();
+    }
+  }, 30000);
+
+  it("refuses a staff read even when called directly by name", async () => {
+    const { first, tokens } = fixture();
+    const { access_token } = await tokens();
+    const reply = await invoke(first.fetch, access_token, { name: "search_clients" });
+    const rpc = (await reply.json()) as Rpc;
+    expect(rpc.result?.structuredContent).toBeUndefined();
+    expect(rpc.error ?? rpc.result?.isError).toBeTruthy();
+  });
+
   it("rejects unrecognized arguments without disclosing the identity", async () => {
     const { first, user, tokens } = fixture();
     const { access_token } = await tokens();

@@ -31,6 +31,7 @@ import { CurrentActor } from "../../core/audit/current-actor";
 import { CurrentSession } from "../../core/auth/auth.guard";
 import type { ActiveSession } from "../../core/auth/sessions/session.service";
 import { ZodPipe } from "../../core/http/zod.pipe";
+import { staffReads } from "../../core/permissions/staff-reads";
 import { RequirePermission } from "../../core/permissions/permission.guard";
 import { CurrentAgency } from "../../core/tenancy/tenant.guard";
 import { ClientDetailsService } from "./details/client-details.service";
@@ -46,7 +47,7 @@ export class ClientsController {
   ) {}
 
   @Get()
-  @RequirePermission("clients.details")
+  @RequirePermission(staffReads.clients)
   page(
     @CurrentAgency() agency: AgencyRow,
     @CurrentSession() session: ActiveSession,
@@ -68,7 +69,7 @@ export class ClientsController {
   }
 
   @Get(":id")
-  @RequirePermission("clients.details")
+  @RequirePermission(staffReads.clients)
   profile(
     @CurrentAgency() agency: AgencyRow,
     @CurrentSession() session: ActiveSession,

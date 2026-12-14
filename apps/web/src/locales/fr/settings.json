@@ -27,6 +27,10 @@
       "departments": {
         "title": "Services",
         "description": "Les équipes auxquelles appartiennent vos collaborateurs."
+      },
+      "connectedApps": {
+        "title": "Applications connectées",
+        "description": "Les applications que le personnel peut connecter, et qui les utilise."
       }
     },
     "company": {
@@ -97,7 +101,10 @@
         "hint": "Un code hexadécimal, comme #1b1e3a.",
         "invalid": "Utilisez un code hexadécimal : # et six chiffres ou lettres de a à f.",
         "preview": "Aperçu",
-        "on": { "light": "Thème clair", "dark": "Thème sombre" },
+        "on": {
+          "light": "Thème clair",
+          "dark": "Thème sombre"
+        },
         "sampleButton": "Bouton",
         "sampleLink": "Un lien",
         "adjusted": "Nous ajustons légèrement la teinte si nécessaire pour que le texte reste lisible.",

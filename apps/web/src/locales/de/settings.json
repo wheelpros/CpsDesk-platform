@@ -12,7 +12,10 @@
         "title": "Branding",
         "description": "Ihre Logos und Markenfarbe im Portal und in seinen E-Mails."
       },
-      "signIn": { "title": "Anmeldeseite", "description": "Die Folien neben dem Anmeldeformular." },
+      "signIn": {
+        "title": "Anmeldeseite",
+        "description": "Die Folien neben dem Anmeldeformular."
+      },
       "staff": {
         "title": "Mitarbeitende",
         "description": "Personen einladen, Rollen, Abteilungen und Vorgesetzte festlegen."
@@ -24,6 +27,10 @@
       "departments": {
         "title": "Abteilungen",
         "description": "Die Teams, zu denen Ihre Mitarbeitenden gehören."
+      },
+      "connectedApps": {
+        "title": "Verbundene Apps",
+        "description": "Welche Apps das Team verbinden darf und wer sie nutzt."
       }
     },
     "company": {
@@ -94,7 +101,10 @@
         "hint": "Ein Hex-Code, etwa #1b1e3a.",
         "invalid": "Verwenden Sie einen Hex-Code: # und sechs Ziffern oder Buchstaben a–f.",
         "preview": "Vorschau",
-        "on": { "light": "Helles Design", "dark": "Dunkles Design" },
+        "on": {
+          "light": "Helles Design",
+          "dark": "Dunkles Design"
+        },
         "sampleButton": "Schaltfläche",
         "sampleLink": "Ein Link",
         "adjusted": "Wo nötig, passen wir den Farbton leicht an, damit Text darauf gut lesbar bleibt.",

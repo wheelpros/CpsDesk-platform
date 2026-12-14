@@ -12,7 +12,10 @@
         "title": "Branding",
         "description": "Your logos and brand colour, across the portal and its emails."
       },
-      "signIn": { "title": "Sign-in page", "description": "The slides beside the sign-in form." },
+      "signIn": {
+        "title": "Sign-in page",
+        "description": "The slides beside the sign-in form."
+      },
       "staff": {
         "title": "Staff",
         "description": "Invite people, set roles, departments and managers."
@@ -21,7 +24,14 @@
         "title": "Roles & permissions",
         "description": "What each role can do, and exceptions for one person."
       },
-      "departments": { "title": "Departments", "description": "The teams your staff belong to." }
+      "departments": {
+        "title": "Departments",
+        "description": "The teams your staff belong to."
+      },
+      "connectedApps": {
+        "title": "Connected apps",
+        "description": "Which apps staff can connect, and who has connected them."
+      }
     },
     "company": {
       "title": "Company details",
@@ -91,7 +101,10 @@
         "hint": "A hex code, like #1b1e3a.",
         "invalid": "Use a hex code: # and six digits or letters a–f.",
         "preview": "Preview",
-        "on": { "light": "Light theme", "dark": "Dark theme" },
+        "on": {
+          "light": "Light theme",
+          "dark": "Dark theme"
+        },
         "sampleButton": "Button",
         "sampleLink": "A link",
         "adjusted": "We adjust the shade slightly where needed so text on it stays easy to read.",
