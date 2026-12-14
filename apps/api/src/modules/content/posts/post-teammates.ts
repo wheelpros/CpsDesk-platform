@@ -16,10 +16,10 @@ import {
 
 export type WorkStatus = "todo" | "in_progress" | "done";
 
-/** Someone the post should have, and the progress the author set for them, if any. */
 export interface WantedTeammate {
   userId: string;
-  status?: WorkStatus;
+  assignmentNote?: string;
+  requireEstimate?: boolean;
 }
 
 export interface PostTeammateRow {
@@ -28,6 +28,9 @@ export interface PostTeammateRow {
   role: string | null;
   active: boolean;
   photoSha256: string | null;
+  assignmentNote: string | null;
+  requireEstimate: boolean;
+  estimateMinutes: number | null;
   workNote: string | null;
   status: WorkStatus;
 }
@@ -40,6 +43,9 @@ export async function teammatesOf(tx: TenantTx, postId: string): Promise<PostTea
       role: users.role,
       active: sql<boolean>`${users.status} = 'active'`,
       photoSha256: userPhotos.sha256,
+      assignmentNote: contentTeammates.assignmentNote,
+      requireEstimate: contentTeammates.requireEstimate,
+      estimateMinutes: contentTeammates.estimateMinutes,
       workNote: contentTeammates.workNote,
       status: contentTeammates.status,
     })
@@ -50,10 +56,7 @@ export async function teammatesOf(tx: TenantTx, postId: string): Promise<PostTea
     .orderBy(asc(contentTeammates.addedAt), asc(users.name));
 }
 
-/**
- * Makes the post's people exactly these. Those who stay keep their note, and
- * their progress unless the author set a new one.
- */
+/** Preserve personal notes, estimates and progress when editing assignments. */
 export async function syncTeammates(
   tx: TenantTx,
   agencyId: string,
@@ -62,16 +65,26 @@ export async function syncTeammates(
   actor: Actor,
 ) {
   const rows = await tx
-    .select({ id: contentTeammates.userId, status: contentTeammates.status })
+    .select({
+      id: contentTeammates.userId,
+      assignmentNote: contentTeammates.assignmentNote,
+      requireEstimate: contentTeammates.requireEstimate,
+    })
     .from(contentTeammates)
     .where(eq(contentTeammates.postId, postId));
-  const current = new Map(rows.map((row) => [row.id, row.status]));
+  const current = new Map(rows.map((row) => [row.id, row]));
   const wantedIds = wanted.map((mate) => mate.userId);
   const leaving = [...current.keys()].filter((id) => !wantedIds.includes(id));
   const joining = wanted.filter((mate) => !current.has(mate.userId));
-  const moved = wanted.filter(
-    (mate) => current.has(mate.userId) && mate.status && mate.status !== current.get(mate.userId),
-  );
+  const changed = wanted.filter((mate) => {
+    const old = current.get(mate.userId);
+    return (
+      old &&
+      ((mate.assignmentNote !== undefined &&
+        (mate.assignmentNote || null) !== old.assignmentNote) ||
+        (mate.requireEstimate !== undefined && mate.requireEstimate !== old.requireEstimate))
+    );
+  });
   if (leaving.length) {
     await tx
       .delete(contentTeammates)
@@ -85,18 +98,23 @@ export async function syncTeammates(
           agencyId,
           postId,
           userId: mate.userId,
-          status: mate.status ?? "todo",
+          assignmentNote: mate.assignmentNote || null,
+          requireEstimate: mate.requireEstimate ?? false,
         })),
       )
       .onConflictDoNothing();
   }
-  for (const mate of moved) {
+  for (const mate of changed) {
     await tx
       .update(contentTeammates)
-      .set({ status: mate.status })
+      .set({
+        assignmentNote: mate.assignmentNote === undefined ? undefined : mate.assignmentNote || null,
+        requireEstimate: mate.requireEstimate,
+        updatedAt: new Date(),
+      })
       .where(and(eq(contentTeammates.postId, postId), eq(contentTeammates.userId, mate.userId)));
   }
-  if (leaving.length || joining.length || moved.length) {
+  if (leaving.length || joining.length || changed.length) {
     await recordAudit(tx, agencyId, actor, {
       action: "content.team_changed",
       targetType: "content_post",
@@ -104,7 +122,6 @@ export async function syncTeammates(
       after: {
         added: joining.map((mate) => mate.userId),
         removed: leaving,
-        progress: moved.map((mate) => ({ userId: mate.userId, status: mate.status })),
       },
     });
   }

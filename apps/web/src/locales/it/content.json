@@ -23,7 +23,7 @@
       "awaiting_one": "{{count}} post attende la risposta di un cliente.",
       "awaiting_many": "{{count}} post attendono la risposta di un cliente.",
       "awaiting_other": "{{count}} post attendono la risposta di un cliente.",
-      "new": "Nuovo post"
+      "new": "Nuova attività"
     },
     "client": {
       "subtitle": "I post che la tua agenzia ha preparato per te, e cosa arriverà.",

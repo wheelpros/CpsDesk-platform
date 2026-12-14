@@ -103,7 +103,11 @@ for (const { name, subdomain, m } of LANGUAGES) {
       await visit.close();
 
       // The lead is on the inquiry: open it, mark it contacted and leave a note.
+      const read = page.waitForResponse(
+        (response) => response.url().endsWith("/read") && response.request().method() === "POST",
+      );
       await page.reload();
+      expect((await read).status()).toBe(204);
       await page
         .getByRole("button", { name: fill(m.lead.openNamed, { name: "Mona Adel" }) })
         .click();

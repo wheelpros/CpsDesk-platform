@@ -1,6 +1,7 @@
 {
   "profile": {
     "title": "Profil und Einstellungen",
+    "personalSubtitle": "Deine persönlichen Daten und dein Foto.",
     "subtitle": "Ihre Angaben, Ihr Unternehmen und Ihr Team.",
     "photo": {
       "title": "Profilfoto",

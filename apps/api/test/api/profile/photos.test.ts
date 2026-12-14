@@ -42,6 +42,12 @@ const get = (cookie: string, url: string, subdomain = "acme") =>
   testApp.app.inject({ method: "GET", url, headers: { host: hostOf(subdomain), cookie } });
 
 describe("a profile photo", () => {
+  it("lets a director upload their own photo", async () => {
+    const director = await signIn(testApp.app, "acme");
+    const res = await upload(director, await png());
+    expect(res.statusCode).toBe(200);
+    expect((await get(director, res.json().photoUrl)).statusCode).toBe(200);
+  });
   it("is re-encoded, stored and served from a URL that carries its hash", async () => {
     const res = await upload(owner, await png());
     expect(res.statusCode).toBe(200);

@@ -4,7 +4,7 @@ import { useSignedInUser } from "@/features/auth/use-session";
 import { Button } from "@/shared/ui/button";
 import { DropdownMenu, DropdownMenuTrigger } from "@/shared/ui/dropdown-menu";
 import { useSidebar } from "@/shared/ui/sidebar";
-import { initialOf } from "./account-menu";
+import { AccountAvatar } from "./account-menu";
 import { useShellCounts } from "./shell-queries";
 import { AccountMenuContent } from "./account-menu-content";
 
@@ -46,12 +46,7 @@ export function PhoneTopBar() {
           aria-label={user.name}
           className="grid size-10 place-items-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-focus/30"
         >
-          <span
-            aria-hidden
-            className="grid size-9 place-items-center rounded-full bg-brand-soft text-[13px] font-extrabold text-ink"
-          >
-            {initialOf(user.name)}
-          </span>
+          <AccountAvatar name={user.name} />
         </DropdownMenuTrigger>
         <AccountMenuContent side="bottom" align="end" className="min-w-62" />
       </DropdownMenu>

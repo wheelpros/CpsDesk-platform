@@ -138,7 +138,7 @@ const CLIENT_MENU: readonly MenuItem[] = [
 ];
 
 /** Pages reached from the account menu rather than the sidebar. */
-export const CLIENT_PROFILE: MenuItem = { to: "/profile", label: "nav.profile", icon: User };
+export const ACCOUNT_PROFILE: MenuItem = { to: "/profile", label: "nav.profile", icon: User };
 export const STAFF_APPS: MenuItem = {
   to: "/connected-apps",
   label: "nav.connectedApps",
@@ -170,7 +170,9 @@ export function activeItem(items: readonly MenuItem[], pathname: string): MenuIt
 
 /** Every page a person of this kind could have, opened or not. */
 function pagesOf(kind: MenuPerson["kind"]): readonly MenuItem[] {
-  return kind === "client" ? [...CLIENT_MENU, CLIENT_PROFILE] : [...STAFF_MENU, STAFF_APPS];
+  return kind === "client"
+    ? [...CLIENT_MENU, ACCOUNT_PROFILE]
+    : [...STAFF_MENU, STAFF_APPS, ACCOUNT_PROFILE];
 }
 
 /** The page a path belongs to for this person, whether or not they may open it. */

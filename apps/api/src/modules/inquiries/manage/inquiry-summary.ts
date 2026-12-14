@@ -14,14 +14,17 @@ import { takingAnswers } from "../taking-answers";
 
 /* The counts around the inquiries list, inside the caller's transaction. */
 
-export async function leadCounts(tx: TenantTx, ids: readonly string[]) {
+export const unread = (userId: string) =>
+  sql`${inquiryLeads.status} = 'new' and not (${userId}::uuid = any(${inquiryLeads.readBy}))`;
+
+export async function leadCounts(tx: TenantTx, ids: readonly string[], userId: string) {
   const counts = new Map<string, { all: number; fresh: number }>();
   if (!ids.length) return counts;
   const rows = await tx
     .select({
       id: inquiryLeads.inquiryId,
       all: count(),
-      fresh: sql<number>`count(*) filter (where ${inquiryLeads.status} = 'new')::int`,
+      fresh: sql<number>`count(*) filter (where ${unread(userId)})::int`,
     })
     .from(inquiryLeads)
     .where(inArray(inquiryLeads.inquiryId, [...ids]))
@@ -36,11 +39,11 @@ const localMonth = sql`date_trunc('month', now() at time zone ${agencyZone})`;
 const thisMonth = sql`(${localMonth} at time zone ${agencyZone})`;
 const lastMonth = sql`((${localMonth} - interval '1 month') at time zone ${agencyZone})`;
 
-export async function statsOf(tx: TenantTx): Promise<InquiryStats> {
+export async function statsOf(tx: TenantTx, userId: string): Promise<InquiryStats> {
   const [open] = await tx.select({ n: count() }).from(inquiries).where(takingAnswers);
   const [leads] = await tx
     .select({
-      newLeads: sql<number>`count(*) filter (where ${inquiryLeads.status} = 'new')::int`,
+      newLeads: sql<number>`count(*) filter (where ${unread(userId)})::int`,
       leadsThisMonth: sql<number>`count(*) filter (where ${inquiryLeads.submittedAt} >= ${thisMonth})::int`,
       leadsLastMonth: sql<number>`count(*) filter (where ${inquiryLeads.submittedAt} >= ${lastMonth}
         and ${inquiryLeads.submittedAt} < ${thisMonth})::int`,

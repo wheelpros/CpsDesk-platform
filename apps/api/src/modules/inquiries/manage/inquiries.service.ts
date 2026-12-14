@@ -31,13 +31,18 @@ export class InquiriesService {
 
   async page(agencyId: string, user: UserRow, query: InquiriesQuery): Promise<InquiryPage> {
     const viewer = await this.viewers.of(agencyId, user);
-    const { items, total, ...summary } = await this.inquiries.page(agencyId, query);
+    const { items, total, ...summary } = await this.inquiries.page(agencyId, query, viewer.id);
     return { ...pageFrom(items, total, query.page), ...summary, canManage: viewer.manages };
   }
 
   async owners(agencyId: string, user: UserRow): Promise<InquiryOwners> {
     requireManager(await this.viewers.of(agencyId, user));
     return { items: await this.inquiries.possibleOwners(agencyId) };
+  }
+
+  async markRead(agencyId: string, user: UserRow, id: string) {
+    await this.open(agencyId, user, id);
+    await this.inquiries.markRead(agencyId, id, user.id);
   }
 
   async open(agencyId: string, user: UserRow, id: string): Promise<InquiryDetail> {
@@ -126,7 +131,7 @@ export class InquiriesService {
     viewer: InquiryViewer,
     id: string,
   ): Promise<InquiryDetail> {
-    const inquiry = isUuid(id) ? await this.inquiries.find(agencyId, id) : null;
+    const inquiry = isUuid(id) ? await this.inquiries.find(agencyId, id, viewer.id) : null;
     if (!inquiry) throw notFound();
     return { ...inquiry, canManage: viewer.manages };
   }

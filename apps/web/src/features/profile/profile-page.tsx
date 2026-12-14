@@ -7,14 +7,16 @@ import { myProfileQuery } from "./profile-api";
 import { ProfileForm } from "./account/profile-form";
 import { TeamCard } from "./team/team-card";
 
-/** A client's Profile & Settings, as the original profile.html: photo, details, company, team. */
 export function ProfilePage() {
   const { t } = useTranslation();
   const profile = useQuery(myProfileQuery);
 
   return (
     <section className="max-w-215">
-      <PageHeader title={t("profile.title")} description={t("profile.subtitle")} />
+      <PageHeader
+        title={t("profile.title")}
+        description={t(profile.data?.company ? "profile.subtitle" : "profile.personalSubtitle")}
+      />
       {profile.isPending && <Skeleton className="h-40 rounded-panel" />}
       {profile.isError && (
         <p role="alert" className="text-danger">

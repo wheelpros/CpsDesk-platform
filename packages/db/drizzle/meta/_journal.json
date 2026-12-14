@@ -400,6 +400,13 @@
       "when": 1797232560024,
       "tag": "0056_mcp_activity_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1797237976176,
+      "tag": "0057_task_estimates_inquiry_reads",
+      "breakpoints": true
     }
   ]
 }

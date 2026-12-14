@@ -75,11 +75,27 @@ function TeamPeople({ post }: { post: StaffPost }) {
                 )}
               </div>
               {mine ? (
-                <OwnStatusSelect postId={post.id} status={person.status} />
+                <OwnStatusSelect
+                  postId={post.id}
+                  status={person.status}
+                  requireEstimate={person.requireEstimate}
+                  minutes={person.estimateMinutes}
+                />
               ) : (
                 <WorkStatusPill status={person.status} />
               )}
             </div>
+            {person.assignmentNote && (
+              <p className="whitespace-pre-wrap text-sm">
+                <strong>{t("content.form.assignmentNote")} </strong>
+                <bdi>{person.assignmentNote}</bdi>
+              </p>
+            )}
+            {person.estimateMinutes && (
+              <p className="text-sm">
+                {t("content.form.minutes")} <bdi>{person.estimateMinutes}</bdi>
+              </p>
+            )}
             {mine ? (
               <OwnNote postId={post.id} note={person.workNote} />
             ) : (

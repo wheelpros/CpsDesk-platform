@@ -44,9 +44,16 @@ const postFields = z.object({
   date: isoDateSchema.nullable(),
   time: timeSchema.nullable(),
   publishNow: z.boolean(),
-  /** Who works on it. The author may set each one's progress; left out, it stays as it is. */
+  /** Who works on it. Only assignees change progress. */
   teammates: z
-    .array(z.object({ userId: z.uuid(), status: z.enum(CONTENT_WORK_STATUSES).optional() }))
+    .array(
+      z.object({
+        userId: z.uuid(),
+        status: z.literal("todo").optional(),
+        assignmentNote: z.string().trim().max(CONTENT_WORK_NOTE_MAX_LENGTH).optional(),
+        requireEstimate: z.boolean().optional(),
+      }),
+    )
     .max(CONTENT_TEAMMATE_LIMIT),
 });
 
@@ -77,7 +84,10 @@ export type ContentListQuery = z.infer<typeof contentListQuerySchema>;
 export const contentTeamQuerySchema = z.object({ client: z.uuid().optional().catch(undefined) });
 export type ContentTeamQuery = z.infer<typeof contentTeamQuerySchema>;
 
-export const myPostStatusSchema = z.object({ status: z.enum(CONTENT_WORK_STATUSES) });
+export const myPostStatusSchema = z.object({
+  status: z.enum(CONTENT_WORK_STATUSES),
+  estimateMinutes: z.int().positive().max(2147483647).optional(),
+});
 export type MyPostStatus = z.infer<typeof myPostStatusSchema>;
 
 export const myPostNoteSchema = z.object({ workNote: optionalText(CONTENT_WORK_NOTE_MAX_LENGTH) });
