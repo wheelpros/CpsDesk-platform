@@ -21,6 +21,8 @@ export function MyStatusCell({ item, wide }: { item: MyWorkItem; wide?: boolean 
   if (item.type === "content") {
     return (
       <OwnPostStatus
+        requireEstimate={item.requireEstimate}
+        minutes={item.estimateMinutes}
         postId={item.postId}
         status={item.myStatus}
         alsoRefresh={DASHBOARD}

@@ -22,11 +22,11 @@ import { clientScheduleQuery } from "../projects-queries";
 export function ClientSchedulePanel({ clientId }: { clientId: string }) {
   const { t } = useTranslation();
   const formatDate = useFormatDate();
-  const [day, setDay] = useState<string | null>(() => today());
+  const [day, setDay] = useState<string | null>(null);
   const [month, setMonth] = useState(() => monthOfDate(today()));
   const schedule = useQuery(clientScheduleQuery(clientId, month));
   const items = schedule.data?.items ?? [];
-  const ofDay = day ? items.filter((item) => item.date === day) : items;
+  const visibleItems = day ? items.filter((item) => item.date === day) : items;
 
   return (
     <>
@@ -44,7 +44,10 @@ export function ClientSchedulePanel({ clientId }: { clientId: string }) {
             <MonthCalendar
               label={t("projects.schedule.appointments")}
               month={month}
-              onMonth={setMonth}
+              onMonth={(next) => {
+                setMonth(next);
+                setDay(null);
+              }}
               entries={items.map((item) => ({
                 id: item.id,
                 title: item.title,
@@ -58,10 +61,12 @@ export function ClientSchedulePanel({ clientId }: { clientId: string }) {
           )}
         </div>
       </Card>
-      <Card aria-labelledby="client-daily" className="mb-5.5">
+      <Card aria-labelledby="client-schedule" className="mb-5.5">
         <CardHeader>
           <div>
-            <CardTitle id="client-daily">{t("projects.schedule.daily")}</CardTitle>
+            <CardTitle id="client-schedule">
+              {t(day ? "projects.schedule.daily" : "projects.schedule.monthly")}
+            </CardTitle>
             <CardDescription>
               {day ? formatDate(day) : t("projects.schedule.wholeMonth")}
             </CardDescription>
@@ -69,12 +74,14 @@ export function ClientSchedulePanel({ clientId }: { clientId: string }) {
         </CardHeader>
         <div aria-busy={schedule.isFetching} aria-live="polite">
           {schedule.isPending && <LoadingRows rows={2} />}
-          {schedule.data && ofDay.length === 0 && (
-            <p className="px-6 py-6 text-[13px] text-ink-muted">{t("projects.schedule.nothing")}</p>
+          {schedule.data && visibleItems.length === 0 && (
+            <p className="px-6 py-6 text-[13px] text-ink-muted">
+              {t(day ? "projects.schedule.nothing" : "projects.schedule.nothingThisMonth")}
+            </p>
           )}
-          {ofDay.length > 0 && (
+          {visibleItems.length > 0 && (
             <ul className="grid gap-2 px-4 py-4 tablet:px-6">
-              {ofDay.map((item) => (
+              {visibleItems.map((item) => (
                 <ScheduleRow key={item.id} item={item} />
               ))}
             </ul>

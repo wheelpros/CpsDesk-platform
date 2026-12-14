@@ -30,6 +30,7 @@ export const CONTENT_TYPES = [
 ] as const;
 export const CONTENT_SHAPES = ["square", "portrait", "story", "landscape"] as const;
 export const CONTENT_PRIORITIES = ["low", "medium", "high"] as const;
+export const CONTENT_ESTIMATE_MAX_MINUTES = 2147483647;
 export const CONTENT_WORK_STATUSES = ["todo", "in_progress", "done"] as const;
 /** Where a post stands: being written, waiting for its client, set for later, or out. */
 export const CONTENT_STAGES = ["draft", "awaiting", "scheduled", "live"] as const;

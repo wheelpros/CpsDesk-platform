@@ -1,6 +1,7 @@
 import type { ClientFile } from "@cpsdesk/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Upload } from "lucide-react";
+import { UploadTileFace, uploadTileClassName } from "@/shared/ui/files/tiles/upload-tile-face";
+import { cn } from "@/shared/lib/cn";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCan } from "@/features/auth/use-session";
@@ -10,7 +11,7 @@ import { isolate } from "@/shared/lib/bidi";
 import { useFormatDate } from "@/shared/lib/time/dates";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Button } from "@/shared/ui/button";
-import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { ListPager } from "@/shared/ui/list-pager";
 import { Skeleton } from "@/shared/ui/skeleton";
@@ -43,16 +44,21 @@ export function ClientFilesPanel({ clientId }: { clientId: string }) {
           <CardTitle id="client-files-title">{t("files.profile.title")}</CardTitle>
           <CardDescription>{t("files.profile.hint")}</CardDescription>
         </div>
-        {can("pages.files") && (
-          <CardAction>
-            <Button variant="secondary" onClick={drop.open}>
-              <Upload aria-hidden />
-              {t("files.profile.share")}
-            </Button>
-          </CardAction>
-        )}
       </CardHeader>
       <div className="px-4 py-4 tablet:px-6">
+        {can("pages.files") && (
+          <button
+            type="button"
+            className={cn(uploadTileClassName, "mb-4 w-44 max-w-full")}
+            onClick={drop.open}
+          >
+            <UploadTileFace
+              kind="documents"
+              label={t("files.profile.share")}
+              hint={t("files.errors.tooBig")}
+            />
+          </button>
+        )}
         {files.isPending && <Skeleton className="h-24" />}
         {files.isError && !files.data && <LoadFailure error={files.error} />}
         {files.data && items.length === 0 && (

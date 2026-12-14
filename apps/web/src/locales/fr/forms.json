@@ -113,7 +113,7 @@
       "filesBody": "Vos réponses écrites sont enregistrées. Les fichiers ne partent qu'avec le formulaire, vous devrez donc les choisir à nouveau."
     },
     "profile": {
-      "assigned": "Questionnaires attribués",
+      "assigned": "Formulaires attribués",
       "assignedHint": "Tous les formulaires créés pour ce client.",
       "assignedNone": "Aucun formulaire n'a encore été créé pour ce client.",
       "responses": "Réponses",

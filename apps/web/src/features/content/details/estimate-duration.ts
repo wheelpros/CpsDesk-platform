@@ -1,0 +1,44 @@
+import { CONTENT_ESTIMATE_MAX_MINUTES } from "@cpsdesk/contracts";
+
+function parseWholeNumber(input: string) {
+  const digits = input
+    .trim()
+    .replace(/[\u0660-\u0669\u06f0-\u06f9]/g, (digit) => String(digit.charCodeAt(0) & 15));
+  return /^\d*$/.test(digits) ? Number(digits) : NaN;
+}
+
+export function estimateFromFields(hoursInput: string, minutesInput: string) {
+  const hours = parseWholeNumber(hoursInput);
+  const minutes = parseWholeNumber(minutesInput);
+  const total = hours * 60 + minutes;
+  if (
+    minutes > 59 ||
+    !Number.isInteger(total) ||
+    total <= 0 ||
+    total > CONTENT_ESTIMATE_MAX_MINUTES
+  ) {
+    return null;
+  }
+  return total;
+}
+
+export function formatEstimate(total: number, language: string) {
+  const hours = Math.floor(total / 60);
+  const minutes = total % 60;
+  const format = (value: number, unit: "hour" | "minute") =>
+    new Intl.NumberFormat(language, { style: "unit", unit, unitDisplay: "short" }).format(value);
+  return [hours && format(hours, "hour"), minutes && format(minutes, "minute")]
+    .filter(Boolean)
+    .join(" ");
+}
+
+export function summarizeEstimates(
+  members: readonly { requireEstimate: boolean; estimateMinutes: number | null }[],
+) {
+  return {
+    total: members.reduce((sum, member) => sum + (member.estimateMinutes ?? 0), 0),
+    hasEstimates: members.some(
+      (member) => member.requireEstimate || member.estimateMinutes !== null,
+    ),
+  };
+}

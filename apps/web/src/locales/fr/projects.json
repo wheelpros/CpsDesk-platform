@@ -96,7 +96,9 @@
     "schedule": {
       "appointments": "Rendez-vous",
       "appointmentsHint": "Les phases de ce client par date. Celles en pointillés ne sont pas encore visibles par le client.",
+      "monthly": "Programme du mois",
       "daily": "Programme du jour",
+      "nothingThisMonth": "Rien de prévu pour ce mois.",
       "wholeMonth": "Tout le mois",
       "nothing": "Rien de prévu ce jour-là.",
       "allDay": "Toute la journée"

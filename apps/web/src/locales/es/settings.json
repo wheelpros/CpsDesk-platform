@@ -115,6 +115,10 @@
       }
     },
     "slides": {
+      "previewTitle": "¿Ver la página de inicio de sesión?",
+      "previewDescription": "Cierra sesión para ver la nueva diapositiva en la página de inicio de sesión.",
+      "previewStay": "Quedarme aquí",
+      "previewSignOut": "Cerrar sesión y ver",
       "title": "Diapositivas de acceso",
       "description": "Hasta {{count}} imágenes con texto pasan junto al formulario de acceso, en este orden.",
       "add": "Añadir diapositiva",

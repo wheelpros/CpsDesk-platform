@@ -1,4 +1,10 @@
-import { UnprocessableEntityException, Inject, Injectable } from "@nestjs/common";
+import { canSetContentStatus, needsContentEstimate } from "@cpsdesk/contracts";
+import {
+  ConflictException,
+  UnprocessableEntityException,
+  Inject,
+  Injectable,
+} from "@nestjs/common";
 import {
   and,
   contentTeammates,
@@ -32,12 +38,19 @@ export class OwnPartRepository {
       let update = change;
       if ("status" in change) {
         const [part] = await tx
-          .select({ required: contentTeammates.requireEstimate })
+          .select({
+            requireEstimate: contentTeammates.requireEstimate,
+            status: contentTeammates.status,
+            estimateMinutes: contentTeammates.estimateMinutes,
+          })
           .from(contentTeammates)
           .where(where)
           .for("update");
         if (!part) return false;
-        const needsTime = part.required && change.status === "in_progress";
+        if (part.status === change.status) return true;
+        if (!canSetContentStatus(part, change.status))
+          throw new ConflictException("This status change is unavailable");
+        const needsTime = change.status === "in_progress" && needsContentEstimate(part);
         if (needsTime && !change.estimateMinutes)
           throw new UnprocessableEntityException("Enter estimated minutes");
         if (!needsTime) update = { status: change.status };

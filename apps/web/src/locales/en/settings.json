@@ -13,8 +13,8 @@
         "description": "Your logos and brand colour, across the portal and its emails."
       },
       "signIn": {
-        "title": "Sign-in page",
-        "description": "The slides beside the sign-in form."
+        "title": "Login page",
+        "description": "The slides beside the login form."
       },
       "staff": {
         "title": "Staff",
@@ -115,6 +115,10 @@
       }
     },
     "slides": {
+      "previewTitle": "Preview the login page?",
+      "previewDescription": "Log out to see your new slide on the login page.",
+      "previewStay": "Stay here",
+      "previewSignOut": "Log out to preview",
       "title": "Sign-in slides",
       "description": "Up to {{count}} pictures with a caption play beside the sign-in form, in this order.",
       "add": "Add slide",

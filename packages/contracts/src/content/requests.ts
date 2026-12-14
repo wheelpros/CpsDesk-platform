@@ -17,6 +17,7 @@ import {
   CONTENT_TITLE_MAX_LENGTH,
   CONTENT_TYPES,
   CONTENT_WORK_NOTE_MAX_LENGTH,
+  CONTENT_ESTIMATE_MAX_MINUTES,
   CONTENT_WORK_STATUSES,
 } from "./limits";
 
@@ -86,7 +87,7 @@ export type ContentTeamQuery = z.infer<typeof contentTeamQuerySchema>;
 
 export const myPostStatusSchema = z.object({
   status: z.enum(CONTENT_WORK_STATUSES),
-  estimateMinutes: z.int().positive().max(2147483647).optional(),
+  estimateMinutes: z.int().positive().max(CONTENT_ESTIMATE_MAX_MINUTES).optional(),
 });
 export type MyPostStatus = z.infer<typeof myPostStatusSchema>;
 

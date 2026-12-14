@@ -1,8 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
+import { FileUploadTile } from "@/shared/ui/files/tiles/file-upload-tile";
 import { Button } from "@/shared/ui/button";
 import { toast } from "@/shared/ui/sonner";
 import { PHOTO_INPUT_ACCEPT, photoProblem } from "./photo-file";
@@ -17,8 +18,6 @@ interface PhotoCardProps {
 /** Pick a photo, see it, then save it or undo. Nothing is sent until Save. */
 export function PhotoCard({ name, photoUrl }: PhotoCardProps) {
   const { t } = useTranslation();
-  const inputId = useId();
-  const input = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
   const [picked, setPicked] = useState<File | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
@@ -56,7 +55,6 @@ export function PhotoCard({ name, photoUrl }: PhotoCardProps) {
   function undo() {
     setPicked(null);
     setProblem(null);
-    if (input.current) input.current.value = "";
   }
 
   const failure = problem
@@ -76,15 +74,18 @@ export function PhotoCard({ name, photoUrl }: PhotoCardProps) {
           <AvatarFallback>{initialOf(name)}</AvatarFallback>
         </Avatar>
         <div className="grid gap-1.5">
-          <input
-            ref={input}
-            id={inputId}
-            type="file"
-            accept={PHOTO_INPUT_ACCEPT}
-            // Opened by the Change photo button, which is what keyboards and screen readers reach.
-            hidden
-            onChange={(event) => pick(event.target.files?.[0])}
-          />
+          {!picked && (
+            <div className="w-44 max-w-full">
+              <FileUploadTile
+                kind="images"
+                label={t("profile.photo.change")}
+                hint={t("profile.photo.rule")}
+                accept={PHOTO_INPUT_ACCEPT}
+                disabled={remove.isPending}
+                onPick={(files) => pick(files?.[0])}
+              />
+            </div>
+          )}{" "}
           <div className="flex flex-wrap gap-2">
             {picked ? (
               <>
@@ -102,14 +103,6 @@ export function PhotoCard({ name, photoUrl }: PhotoCardProps) {
               </>
             ) : (
               <>
-                <Button
-                  size="sm"
-                  variant="soft"
-                  aria-describedby={`${inputId}-rule`}
-                  onClick={() => input.current?.click()}
-                >
-                  {t("profile.photo.change")}
-                </Button>
                 {photoUrl && (
                   <Button
                     size="sm"
@@ -123,9 +116,6 @@ export function PhotoCard({ name, photoUrl }: PhotoCardProps) {
               </>
             )}
           </div>
-          <p id={`${inputId}-rule`} className="text-xs text-ink-muted">
-            {t("profile.photo.rule")}
-          </p>
           {failure && (
             <p role="alert" className="text-[13px] text-danger">
               {failure}

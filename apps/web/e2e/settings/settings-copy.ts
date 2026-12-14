@@ -3,7 +3,7 @@ export const copy = {
   en: {
     subdomain: "acme",
     settings: "Settings",
-    tiles: ["General", "Branding", "Sign-in page", "Staff", "Roles & permissions", "Departments"],
+    tiles: ["General", "Branding", "Login page", "Staff", "Roles & permissions", "Departments"],
     general: "General",
     company: "Company details",
     legalName: "Legal name",
@@ -21,7 +21,7 @@ export const copy = {
     preview: "Preview",
     saveColour: "Save colour",
     colourSaved: /Brand colour set to/,
-    signIn: "Sign-in page",
+    signIn: "Login page",
     addSlide: "Add slide",
     caption: "Caption",
     addConfirm: "Add slide",

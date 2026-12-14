@@ -1,8 +1,9 @@
 import { FORM_FILE_MAX_BYTES, LIBRARY_ACCEPT } from "@cpsdesk/contracts";
-import { FileText, Upload, X } from "lucide-react";
+import { FileText, X } from "lucide-react";
 import { useDropzone } from "react-dropzone";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
+import { UploadTileFace, uploadTileClassName } from "@/shared/ui/files/tiles/upload-tile-face";
 import { Button } from "@/shared/ui/button";
 import { sizeOf } from "@/shared/ui/file-list";
 import { answerId } from "../use-answer-flow";
@@ -15,14 +16,7 @@ const REASONS: Record<string, string> = {
 };
 
 /** One file, chosen or dropped. It is uploaded when the answers are sent. */
-export function FileDrop({
-  question,
-  value,
-  onChange,
-  onProblem,
-  labelledBy,
-  size,
-}: AnswerControlProps) {
+export function FileDrop({ question, value, onChange, onProblem, labelledBy }: AnswerControlProps) {
   const { t } = useTranslation();
   const file = value instanceof File ? value : null;
   const id = answerId(question.id);
@@ -75,18 +69,17 @@ export function FileDrop({
         aria-labelledby={`${labelledBy} ${id}-action`}
         aria-describedby={noteIdOf(question.id)}
         className={cn(
-          "grid w-full justify-items-center gap-2 rounded-card border-2 border-dashed border-[color-mix(in_srgb,var(--tint)_45%,var(--surface))] px-4 hover:border-(--tint)",
-          size === "large" ? "bg-surface py-7 tablet:py-9.5" : "bg-field py-5",
-          isDragActive && "border-(--tint) border-solid",
+          uploadTileClassName,
+          "w-full max-w-52",
+          isDragActive && "border-brand border-solid",
         )}
       >
-        <Upload className="size-7 text-(--tint)" aria-hidden />
-        <span id={`${id}-action`} className="text-[17px] font-bold">
-          {t("forms.answer.chooseFile")}
-        </span>
-        <span className="text-[13px] text-ink/80">
-          {t("forms.answer.dropHint", { size: sizeOf(FORM_FILE_MAX_BYTES, t) })}
-        </span>
+        <UploadTileFace
+          kind="documents"
+          label={t("forms.answer.chooseFile")}
+          titleId={`${id}-action`}
+          hint={t("forms.answer.dropHint", { size: sizeOf(FORM_FILE_MAX_BYTES, t) })}
+        />
       </button>
     </div>
   );

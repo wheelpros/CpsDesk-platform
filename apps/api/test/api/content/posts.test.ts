@@ -149,12 +149,26 @@ describe("posts", () => {
     expect(made.teammates[0]).toMatchObject({ assignmentNote: "Design", status: "todo" });
     const url = `/api/content/${id}`;
     const start = { status: "in_progress" };
+    expect(
+      (await bed.f.call(bed.as.admin, "PUT", url + "/my-status", { status: "done" })).statusCode,
+    ).toBe(409);
     expect((await bed.f.call(bed.as.admin, "PUT", url + "/my-status", start)).statusCode).toBe(422);
     const started = await bed.f.call(bed.as.admin, "PUT", url + "/my-status", {
       ...start,
       estimateMinutes: 45,
     });
     expect(started.statusCode).toBe(200);
+    expect(
+      (await bed.f.call(bed.as.admin, "PUT", url + "/my-status", { status: "todo" })).statusCode,
+    ).toBe(409);
+    expect(
+      (await bed.f.call(bed.as.admin, "PUT", url + "/my-status", { status: "done" })).statusCode,
+    ).toBe(200);
+    expect(
+      (await bed.f.call(bed.as.admin, "PUT", url + "/my-status", { status: "todo" })).statusCode,
+    ).toBe(409);
+    const reopened = await bed.f.call(bed.as.admin, "PUT", url + "/my-status", start);
+    expect(reopened.json().teammates[0]).toMatchObject({ ...start, estimateMinutes: 45 });
     const kept = await bed.f.call(bed.as.manager, "PATCH", url, {
       ...body({
         publishNow: true,

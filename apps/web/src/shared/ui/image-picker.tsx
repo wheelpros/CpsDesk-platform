@@ -1,8 +1,9 @@
 import { IMAGE_ACCEPT, IMAGE_MAX_BYTES } from "@cpsdesk/contracts";
-import { ImagePlus, Trash2, Upload } from "lucide-react";
+import { Trash2, Upload } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
+import { FileUploadTile } from "./files/tiles/file-upload-tile";
 import { Button } from "@/shared/ui/button";
 
 /** A picked image the page hasn't sent yet, or null for "remove the one there is". */
@@ -75,63 +76,72 @@ export function ImagePicker({
       <span className="text-[13px]" id={`${inputId}-label`}>
         {label}
       </span>
-      <div
-        className={cn(
-          "relative grid aspect-video w-full place-items-center overflow-hidden rounded-control border border-dashed border-field-line bg-field",
-          frameClassName,
-        )}
-      >
-        {shown && <img src={shown} alt="" className="absolute inset-0 size-full object-cover" />}
+      {shown ? (
         <div
-          className={
-            shown
-              ? "absolute end-3 bottom-3 flex flex-wrap gap-2"
-              : "relative grid justify-items-center gap-2.5"
-          }
+          className={cn(
+            "relative grid aspect-video w-full place-items-center overflow-hidden rounded-control border border-dashed border-field-line bg-field",
+            frameClassName,
+          )}
         >
-          {!shown && <ImagePlus className="size-8 text-ink-faint" aria-hidden />}
-          <div className="flex flex-wrap justify-center gap-2">
-            <input
-              ref={input}
-              id={inputId}
-              type="file"
-              accept={IMAGE_ACCEPT.join(",")}
-              className="sr-only"
-              aria-labelledby={`${inputId}-label`}
-              disabled={disabled}
-              onChange={(event) => pick(event.target.files?.[0])}
-            />
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              disabled={disabled}
-              onClick={() => input.current?.click()}
-            >
-              <Upload aria-hidden />
-              {t(shown ? "projects.files.replaceImage" : "projects.files.chooseImage")}
-            </Button>
-            {shown && (
+          <img src={shown} alt="" className="absolute inset-0 size-full object-cover" />
+          <div className="absolute end-3 bottom-3 flex flex-wrap gap-2">
+            <div className="flex flex-wrap justify-center gap-2">
+              <input
+                ref={input}
+                id={inputId}
+                type="file"
+                accept={IMAGE_ACCEPT.join(",")}
+                className="sr-only"
+                aria-labelledby={`${inputId}-label`}
+                disabled={disabled}
+                onChange={(event) => pick(event.target.files?.[0])}
+              />
               <Button
                 type="button"
                 variant="secondary"
                 size="sm"
                 disabled={disabled}
-                onClick={() => onChange(currentUrl && !picked ? { remove: true } : null)}
+                onClick={() => input.current?.click()}
               >
-                <Trash2 aria-hidden />
-                {t("projects.files.removeImage")}
+                <Upload aria-hidden />
+                {t("projects.files.replaceImage")}
               </Button>
-            )}
+              {shown && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  disabled={disabled}
+                  onClick={() => onChange(currentUrl && !picked ? { remove: true } : null)}
+                >
+                  <Trash2 aria-hidden />
+                  {t("projects.files.removeImage")}
+                </Button>
+              )}
+            </div>
           </div>
         </div>
-      </div>
-      <p
-        role={problem ? "alert" : undefined}
-        className={problem ? "text-[13px] text-danger" : "text-xs text-ink-muted"}
-      >
-        {t(problem ?? limit.hint)}
-      </p>
+      ) : (
+        <div className="max-w-52">
+          <FileUploadTile
+            kind="images"
+            label={t("projects.files.addImages")}
+            inputLabel={label}
+            hint={t(limit.hint)}
+            accept={IMAGE_ACCEPT.join(",")}
+            disabled={disabled}
+            onPick={(files) => pick(files?.[0])}
+          />
+        </div>
+      )}
+      {(shown || problem) && (
+        <p
+          role={problem ? "alert" : undefined}
+          className={problem ? "text-[13px] text-danger" : "text-xs text-ink-muted"}
+        >
+          {t(problem ?? limit.hint)}
+        </p>
+      )}
     </div>
   );
 }

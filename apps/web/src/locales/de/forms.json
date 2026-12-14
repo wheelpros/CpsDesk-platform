@@ -108,7 +108,7 @@
       "filesBody": "Ihre geschriebenen Antworten sind gespeichert. Dateien werden nur mit dem Formular gesendet, daher müssen Sie sie erneut auswählen."
     },
     "profile": {
-      "assigned": "Zugewiesene Umfragen",
+      "assigned": "Zugewiesene Formulare",
       "assignedHint": "Alle Formulare, die für diesen Kunden erstellt wurden.",
       "assignedNone": "Für diesen Kunden wurde noch kein Formular erstellt.",
       "responses": "Antworten",

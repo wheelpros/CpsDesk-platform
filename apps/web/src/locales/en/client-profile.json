@@ -36,7 +36,7 @@
       "count": "{{length}} / {{max}}"
     },
     "people": {
-      "title": "Client's people",
+      "title": "Client’s stakeholders",
       "subtitle": "People on this client's account.",
       "owner": "Owner",
       "invited": "Invited",
