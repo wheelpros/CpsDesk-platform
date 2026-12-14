@@ -1,0 +1,14 @@
+# Architecture
+
+One deployment serves isolated agencies. A request enters the NestJS API through Fastify. TenantGuard resolves the agency from the host. The appropriate credential determines the actor. A domain service applies permissions, then a repository uses withTenant to perform the agency operation. Browser permissions guide display. The server makes the final decision.
+
+## Dependency direction
+
+- Web features import presentation primitives, shared contracts, theme and permission packages. Never import database or API implementation code into the browser.
+- API controllers and MCP adapters call domain services. Avoid direct repository access in protocol adapters. Keep protocol-specific status codes at the edge.
+- Repositories use query helpers from @cpsdesk/db. Put shared pure permission decisions in packages/permissions. Keep transport types and schemas in packages/contracts.
+- Workers in the API resolve the agency explicitly. A queued action can outlive a role, record or session. Recheck eligibility before the effect.
+
+## Make a durable decision
+
+For changes crossing module, security or persistence boundaries record context, options, chosen owner, trade-offs, rollback and observable acceptance criteria in decisions/. Start with an existing module unless a separate lifecycle justifies another boundary. Cite real dependencies and measured load when proposing new services.

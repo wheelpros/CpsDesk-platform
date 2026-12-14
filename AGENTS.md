@@ -9,14 +9,22 @@ Multi-agency rebuild of the CpsDesk client portal. See README.md for setup and l
 - Every new endpoint that reads or writes agency data gets a cross-agency case in `apps/api/test/api/isolation/<module>.test.ts`.
 - Unknown agency, another agency's id and a malformed id all return the same 404.
 
+## Engineering workflow
+
+Read [the handbook](docs/engineering/README.md) and select relevant project skills under `.agents/skills/<name>/SKILL.md`. Start with `cpsdesk-engineering-standards` for changes. Use the local guides directly when skill discovery is unavailable. Keep the two instruction files aligned.
+
+- Split by responsibility within the owning feature. Keep source within the ESLint 300-line limit. Smaller review thresholds are guidance. Preserve contracts and regression coverage when extracting code.
+- Keep changes focused. Use [the review checklist](docs/engineering/code-review-checklist.md) and report checks and remaining gaps. A plan or local implementation never authorizes remote changes.
+- For MCP work consult [the registration plan](docs/engineering/mcp-registration.md). Keep the live tool and scope limited to `whoami`.
+
 ## Code conventions
 
-- API modules: `controller` parses and calls the service; `service` holds business rules; `repository` touches the database. Browser and (later) AI routes call the same service.
+- API modules: `controller` parses and calls the service; `service` holds business rules; `repository` touches the database. Browser and AI routes call the same service.
 - Request and reply shapes come from `@cpsdesk/contracts`. Validate bodies with `new ZodPipe(schema)`.
 - Errors leave the API as `{ error: { code, message } }` (`ApiErrorFilter`); 5xx never includes details.
 - Query helpers (`eq`, `sql`, ...) are imported from `@cpsdesk/db`, not `drizzle-orm`, so there is one copy.
 - Web: semantic colour tokens only (`bg-surface`, `text-ink-muted`, `bg-brand`), defined in `apps/web/src/styles/tokens.css`. Logical properties (`ms-`, `pe-`, `start-`), never `left`/`right`. Never put `dir="ltr"` or `dir="auto"` on a block or table cell: the cell keeps the page direction with `text-start`, and the value goes in an inline isolate, `<bdi>` for names, companies and free text, `<span dir="ltr">` for emails, URLs, phone numbers and IDs. In plain strings (toasts, dialog text) wrap interpolated values with `isolate()` from `shared/lib/bidi`. Inputs: free-text fields take `dir="auto"` (while empty they follow the page, via `styles/base.css`); always-Latin fields (email, password, phone, URL, typed confirm words) take `dir="ltr"` and line up with the reading side in Arabic. Icons and toggles stay on logical sides.
-- Every visible string goes in both `apps/web/src/locales/ar/` and `en/`, in the same area file (`<area>.json`, or `<area>-<part>.json` for a big area; each `index.ts` lists them); a test fails if the files or keys differ. Arabic plurals need `_zero/_one/_two/_few/_many/_other`.
+- Every visible string goes in all six locale folders under `apps/web/src/locales/` (ar, de, en, es, fr and it), in the same area file (`<area>.json`, or `<area>-<part>.json` for a big area; each `index.ts` lists them); a test fails if the files or keys differ. Arabic plurals need `_zero/_one/_two/_few/_many/_other`.
 - Small functions, guard clauses, names over comments. Comments explain why, not what.
 
 ### UI patterns
