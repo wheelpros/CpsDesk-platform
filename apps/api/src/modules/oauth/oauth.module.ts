@@ -11,6 +11,6 @@ import { StaffRepository } from "./staff.repository";
   imports: [GrantsModule],
   controllers: [OAuthController, DiscoveryController],
   providers: [ClientsRepository, OAuthService, OAuthRedis, GrantBindings, StaffRepository],
-  exports: [OAuthService, OAuthRedis, GrantBindings, StaffRepository],
+  exports: [ClientsRepository, OAuthService, OAuthRedis, GrantBindings, StaffRepository],
 })
 export class OAuthModule {}

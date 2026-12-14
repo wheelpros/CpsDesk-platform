@@ -45,6 +45,10 @@ export async function resolveClientIn(
 export class ClientsRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
+  async resolveClient(agencyId: string, id: unknown) {
+    return registry.resolveClient(id) ?? this.find(agencyId, id);
+  }
+
   find(agencyId: string, id: unknown) {
     if (!isStoredClientId(id)) return;
     return withTenant(this.db, agencyId, (tx) => registrationIn(tx, agencyId, id));

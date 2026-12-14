@@ -5,6 +5,7 @@ import type { PilotDecision } from "@cpsdesk/contracts";
 import type { ApiRequest } from "../../core/http/api-request";
 import { OAuthService } from "../oauth/oauth.service";
 import { GrantBindings } from "../oauth/provider/grant-bindings";
+import { ClientsRepository } from "../oauth/registrations/clients.repository";
 import { pilotScope } from "../oauth/policy";
 import { ConsentRepository } from "./consent.repository";
 import { PolicyRepository } from "./policy/policy.repository";
@@ -14,6 +15,7 @@ type Flow = { agency: AgencyRow; req: ApiRequest; reply: FastifyReply; id: strin
 export class ConsentService {
   constructor(
     private oauth: OAuthService,
+    private readonly clients: ClientsRepository,
     private tickets: ConsentRepository,
     private bindings: GrantBindings,
     private policy: PolicyRepository,
@@ -54,7 +56,7 @@ export class ConsentService {
       throw new NotFoundException("Not found");
     });
     const { params } = details;
-    const client = await this.oauth.resolveClient(agency.id, params.client_id);
+    const client = await this.clients.resolveClient(agency.id, params.client_id);
     if (
       !client ||
       details.uid !== id ||

@@ -4,7 +4,6 @@ import type { AgencyRow } from "@cpsdesk/db";
 import type { FastifyRequest } from "fastify";
 import { APP_CONFIG, type AppConfig } from "../../config";
 import { StaffRepository } from "./staff.repository";
-import { registry } from "./clients";
 import { ClientsRepository } from "./registrations/clients.repository";
 import { createIssuer } from "./provider/issuer";
 import { GrantBindings } from "./provider/grant-bindings";
@@ -20,9 +19,6 @@ export class OAuthService {
     private bindings: GrantBindings,
     private clients: ClientsRepository,
   ) {}
-  async resolveClient(agencyId: string, id: unknown) {
-    return registry.resolveClient(id) ?? this.clients.find(agencyId, id);
-  }
   issuer(agency: AgencyRow) {
     return "https://" + agency.subdomain + "." + this.config.BASE_DOMAIN;
   }
