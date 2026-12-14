@@ -45,6 +45,25 @@
       "disconnectEveryone": "Desconectar a todos",
       "bulkBody": "El acceso termina al momento. Se puede volver a conectar con una nueva aprobación. Lo ya leído no se puede recuperar.",
       "confirmTitle": "¿Desconectar {{app}} de {{name}}?"
+    },
+    "activity": {
+      "title": "Actividad de IA",
+      "last": "Último uso {{date}}",
+      "never": "Sin uso registrado",
+      "empty": "No hay actividad coincidente",
+      "all": "Todo",
+      "unknown": "Desconocido",
+      "module": "Módulo",
+      "identity": "Identidad",
+      "operation": "Operación",
+      "outcome": "Resultado",
+      "day": "Fecha",
+      "success": "Correcto",
+      "denied": "Denegado",
+      "failed": "Error",
+      "limited": "Límite alcanzado",
+      "timeout": "Tiempo agotado",
+      "cancelled": "Cancelado"
     }
   }
 }

@@ -56,6 +56,7 @@ for (const lang of ["en", "ar"] as const) {
       await openAccountMenu(page, m.director);
       await page.getByRole("menuitem", { name: m.title }).click();
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(m.title);
+      await expect(page.getByText("whoami", { exact: true })).toBeVisible();
       await expectNoViolations(page);
 
       await page.getByRole("button", { name: m.disconnectClaude }).click();

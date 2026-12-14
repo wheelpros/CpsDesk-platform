@@ -45,6 +45,25 @@
       "disconnectEveryone": "Déconnecter tout le monde",
       "bulkBody": "L’accès s’arrête immédiatement. Une nouvelle approbation permet de reconnecter. Ce qui a déjà été lu ne peut pas être repris.",
       "confirmTitle": "Déconnecter {{app}} pour {{name}} ?"
+    },
+    "activity": {
+      "title": "Activité de l’IA",
+      "last": "Dernière utilisation le {{date}}",
+      "never": "Aucune utilisation enregistrée",
+      "empty": "Aucune activité correspondante",
+      "all": "Tout",
+      "unknown": "Inconnu",
+      "module": "Module",
+      "identity": "Identité",
+      "operation": "Opération",
+      "outcome": "Résultat",
+      "day": "Date",
+      "success": "Réussite",
+      "denied": "Refus",
+      "failed": "Échec",
+      "limited": "Limite atteinte",
+      "timeout": "Délai dépassé",
+      "cancelled": "Annulation"
     }
   }
 }

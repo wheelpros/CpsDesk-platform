@@ -1,3 +1,4 @@
+import { ActivityPanel } from "@/features/connected-apps/activity/activity-panel";
 import type { ConnectionPage } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { Cable } from "lucide-react";
@@ -65,6 +66,7 @@ export function ConnectedAppsPage() {
           />
         )}
       </Card>
+      <ActivityPanel personal />
       {leaving && <DisconnectDialog connection={leaving} onClose={() => setLeaving(undefined)} />}
     </section>
   );

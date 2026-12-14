@@ -45,6 +45,25 @@
       "disconnectEveryone": "Scollega tutti",
       "bulkBody": "L’accesso termina subito. Si può ricollegare con una nuova approvazione. Quello già letto non si può recuperare.",
       "confirmTitle": "Scollegare {{app}} di {{name}}?"
+    },
+    "activity": {
+      "title": "Attività IA",
+      "last": "Ultimo utilizzo {{date}}",
+      "never": "Nessun utilizzo registrato",
+      "empty": "Nessuna attività corrispondente",
+      "all": "Tutto",
+      "unknown": "Sconosciuto",
+      "module": "Modulo",
+      "identity": "Identità",
+      "operation": "Operazione",
+      "outcome": "Esito",
+      "day": "Data",
+      "success": "Riuscita",
+      "denied": "Negata",
+      "failed": "Fallita",
+      "limited": "Limite raggiunto",
+      "timeout": "Tempo scaduto",
+      "cancelled": "Annullata"
     }
   }
 }

@@ -34,6 +34,11 @@ export function ConnectionRow({ connection, person, onDisconnect }: ConnectionRo
             expires: date(connection.expiresAt),
           })}
         </span>
+        <span className="text-[13px] text-ink-muted">
+          {connection.lastUsedAt
+            ? t("connectedApps.activity.last", { date: date(connection.lastUsedAt) })
+            : t("connectedApps.activity.never")}
+        </span>
       </div>
       <Button
         variant="secondary"

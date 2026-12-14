@@ -43,6 +43,25 @@
       "disconnectEveryone": "Disconnect everyone",
       "bulkBody": "Access ends at once. It can be connected again with a new approval. What was already read can't be taken back.",
       "confirmTitle": "Disconnect {{app}} for {{name}}?"
+    },
+    "activity": {
+      "title": "AI activity",
+      "last": "Last used {{date}}",
+      "never": "No recorded use",
+      "empty": "No matching activity",
+      "all": "All",
+      "unknown": "Unknown",
+      "module": "Module",
+      "identity": "Identity",
+      "operation": "Operation",
+      "outcome": "Outcome",
+      "day": "Date",
+      "success": "Successful",
+      "denied": "Denied",
+      "failed": "Failed",
+      "limited": "Rate limited",
+      "timeout": "Timed out",
+      "cancelled": "Cancelled"
     }
   }
 }

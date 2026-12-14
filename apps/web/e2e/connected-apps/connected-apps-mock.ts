@@ -10,6 +10,7 @@ const connection = (n: number, applicationName: string) => ({
   applicationId: `cpsdesk-${applicationName.toLowerCase()}`,
   applicationName,
   capabilities: ["whoami"],
+  lastUsedAt: "2026-12-03T09:00:00.000Z",
   connectedAt: "2026-12-01T09:00:00.000Z",
   expiresAt: "2026-12-31T09:00:00.000Z",
 });
@@ -44,6 +45,25 @@ export async function mockConnectedApps(
   await page.route(/\/api\/(me|settings)\/connected-apps/, async (route) => {
     const request = route.request();
     const { pathname } = new URL(request.url());
+    if (pathname.endsWith("/activity"))
+      return route.fulfill({
+        json: {
+          items: [
+            {
+              id: person.id,
+              actorName: person.name,
+              application: "ChatGPT",
+              operation: "whoami",
+              outcome: "success",
+              durationMs: 3,
+              createdAt: "2026-12-03T09:00:00.000Z",
+            },
+          ],
+          total: 1,
+          pageSize: 10,
+          page: 1,
+        },
+      });
     const method = request.method();
     const body = request.postDataJSON() as unknown;
     if (method !== "GET") sent.push({ method, path: pathname, body });

@@ -43,6 +43,25 @@
       "disconnectEveryone": "Alle trennen",
       "bulkBody": "Der Zugriff endet sofort. Mit neuer Zustimmung kann wieder verbunden werden. Bereits Gelesenes lässt sich nicht zurückholen.",
       "confirmTitle": "{{app}} für {{name}} trennen?"
+    },
+    "activity": {
+      "title": "KI-Aktivität",
+      "last": "Zuletzt verwendet am {{date}}",
+      "never": "Keine Nutzung erfasst",
+      "empty": "Keine passende Aktivität",
+      "all": "Alle",
+      "unknown": "Unbekannt",
+      "module": "Modul",
+      "identity": "Identität",
+      "operation": "Vorgang",
+      "outcome": "Ergebnis",
+      "day": "Datum",
+      "success": "Erfolgreich",
+      "denied": "Abgelehnt",
+      "failed": "Fehlgeschlagen",
+      "limited": "Limit erreicht",
+      "timeout": "Zeitüberschreitung",
+      "cancelled": "Abgebrochen"
     }
   }
 }
