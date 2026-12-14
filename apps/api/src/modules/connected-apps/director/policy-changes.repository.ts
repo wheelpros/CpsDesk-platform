@@ -8,6 +8,7 @@ import {
   oauthGrants as grants,
   recordAudit,
   sessions,
+  users,
   sql,
   withTenant,
   type Actor,
@@ -17,7 +18,7 @@ import {
 import { DB } from "../../../core/database/database.module";
 import { appName } from "../../oauth/clients";
 import { activeGrant, originSession } from "../grants/active-grants";
-import { recordDisconnect, revokeGrants } from "../grants/revoke-grants";
+import { recordDisconnect, revokeGrants } from "../grants/revoke-grants.repository";
 import { lockedPolicyIn, policyIn } from "../policy/policy.repository";
 import { currentPolicy, selectedApplications } from "../policy/stored-policy";
 
@@ -75,6 +76,15 @@ export class PolicyChangesRepository {
 
   disconnectMany(agencyId: string, target: BulkDisconnect, actor: Actor) {
     return withTenant(this.db, agencyId, async (tx) => {
+      if (target.target === "person") {
+        const [staff] = await tx
+          .select({ id: users.id })
+          .from(users)
+          .where(
+            and(eq(users.id, target.userId), eq(users.kind, "staff"), eq(users.status, "active")),
+          );
+        if (!staff) return "missing" as const;
+      }
       const row = await lockedPolicyIn(tx, agencyId);
       if (row.revision !== target.revision) return "stale" as const;
       const disconnected = await revokeGrants(tx, targetOf(target));

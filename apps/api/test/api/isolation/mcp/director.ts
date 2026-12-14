@@ -89,6 +89,25 @@ export function directorCases(fixture: McpFixture) {
     expect((await pilot(portal)(cookie, "POST", url, {})).statusCode).toBe(400);
   });
 
+  it("rejects invalid bulk targets without changing the revision", async () => {
+    const { portal, cookie } = fixture();
+    const { revision } = await current();
+    const beta = await signIn(portal.app, "beta");
+    const foreign = (await caller(portal.app, "beta")(beta, "GET", "/api/auth/me")).json().id;
+    for (const target of [
+      { target: "person", userId: foreign },
+      { target: "person", userId: randomUUID() },
+      { target: "application", applicationId: "unknown" },
+    ]) {
+      const response = await pilot(portal)(cookie, "POST", path + "/disconnect", {
+        ...target,
+        revision,
+      });
+      expect(response.statusCode).toBe(404);
+    }
+    expect((await current()).revision).toBe(revision);
+  });
+
   it("ends only the removed app's connections and never revives them", async () => {
     const { first, second, cookie, tokens } = fixture();
     const chatgpt = await tokens(cookie, "ChatGPT");

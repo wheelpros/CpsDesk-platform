@@ -19,7 +19,7 @@ import { offsetOf } from "../../../core/http/paging";
 import { appName } from "../../oauth/clients";
 import { policyIn } from "../policy/policy.repository";
 import { activeGrant, originSession } from "./active-grants";
-import { recordDisconnect } from "./revoke-grants";
+import { recordDisconnect } from "./revoke-grants.repository";
 import type { PilotConsent } from "./pilot-consent";
 
 interface Approval {

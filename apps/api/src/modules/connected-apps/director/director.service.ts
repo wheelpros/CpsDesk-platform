@@ -62,7 +62,9 @@ export class DirectorService {
   }
 
   async disconnectMany(agencyId: string, target: BulkDisconnect, actor: Actor) {
+    if (target.target === "application" && !registered(target.applicationId)) throw notFound();
     const result = await this.changes.disconnectMany(agencyId, target, actor);
+    if (result === "missing") throw notFound();
     if (result === "stale") throw stale();
     return result;
   }
