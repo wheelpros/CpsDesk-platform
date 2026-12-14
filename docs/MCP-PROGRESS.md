@@ -45,7 +45,7 @@ Use the existing **demo-api** Coolify resource and its normal API Dockerfile. Po
 
 ## Verification
 
-Use Docker, OpenSSL, pnpm and Playwright Chromium. Tests use disposable PostgreSQL and Redis containers, two Nest/Fastify instances within one process and locally generated TLS certificates.
+Use Docker, OpenSSL, pnpm and Playwright Chromium. Tests use disposable PostgreSQL and Redis containers, two full Nest/Fastify replicas within one process behind local HTTPS proxies, and locally generated TLS certificates. The proxies forward both /api and /.well-known to the API and handle browser callbacks locally.
 
 ```sh
 pnpm --filter @cpsdesk/api exec vitest run --maxWorkers=1 test/api/isolation/mcp.test.ts test/api/auth/auth.test.ts test/unit/mcp-config.test.ts test/unit/whoami.test.ts
@@ -54,4 +54,54 @@ pnpm --filter @cpsdesk/api typecheck
 pnpm --filter @cpsdesk/api build
 ```
 
-Release 1 local checks passed on 13 December 2026. The targeted API and unit suites passed 36 tests. All eight Chromium journeys passed with axe WCAG 2.1 AA checks after a setup timeout and an isolated retry using the same limits. API typecheck, API build, Knip and the changed-file commit checks passed. The earlier database RLS run passed 14 checks. Full regression, deployment, real-client testing, separate-process recovery and load testing remain outstanding. Earlier root lint and formatting runs also scanned unrelated worktrees and local caches. Keep those files unchanged.
+Release 1 local checks passed on 13 December 2026. The targeted API and unit suites passed 36 tests. All eight Chromium journeys passed with axe WCAG 2.1 AA checks on the refactored implementation. API typecheck, API build, Knip, and changed-file lint and formatting passed. The earlier database RLS run passed 14 checks. Full regression, deployment, real-client testing, separate-process recovery and load testing remain outstanding. Earlier root lint and formatting runs also scanned unrelated worktrees and local caches. Keep those files unchanged.
+
+## Release 2 local work · 13 December 2026
+
+PR #33 merged at `4272410`. Local branch `feat/mcp-staff-pilot` started at `93fee54` and was rebased onto that merge. All three patches matched in git range-diff. No deployment or external smoke tests. The live OAuth scope and registry remain limited to `whoami`. Keep both external client rows pending for the owner's results from https://demo.cpsdesk.co.uk.
+
+- [x] `c580490` shares page permission keys with the browser, carries internal MCP identity separately from the public output, and computes per-operation consent ceilings. Approval captures only currently available scopes. Discovery and execution re-read the active staff member and live permissions. ESLint restricts database and repository imports in tool adapters.
+- [x] `fa3f50c` adds unregistered company search and overview handlers. Search matches company names only because matching contacts would disclose information through results and counts. Overview adds the creation date. The browser keeps its broader search.
+- [x] `d131e0b` adds unregistered project list and detail handlers. Project reach and manager access are separately capped. Only live published phase titles and due dates are included, even for the Director. Shared strict contracts bound pages to ten rows.
+- [x] Persist versioned identity-only approvals and enforce personal disconnect on call and refresh. See the grant notes below.
+- [ ] Persist Director policy and connect expanded consent ceilings to the grant lifecycle. The four handlers currently take internal policy and consent snapshots in tests. Never accept these from tool arguments. They have no live transport registration.
+- [ ] Add meetings, notification metadata and separately authorized dashboard contributions. Complete audit capture, budgets, error mapping, response byte limits, management UI, rollback and load verification. Finish Release 1 compatibility checks before expanding live discovery or calls.
+
+Local verification passed 69 tests across ten targeted unit and API files, including Testcontainers, two-replica OAuth, direct calls to an unlisted tool, cross-agency data, promotions, stale discovery and strict output schemas. All eight local Chromium consent journeys passed with axe. After extracting milestone paging and sharing query types, the affected 11 tests passed again. Contracts and API typechecks and builds, Knip, changed-file lint, formatting and staged secret scans passed. Knip reported an existing web CSS configuration hint. The rebase changed only the unrelated web logo preview compared with the tested tree. The first three commits introduced no migrations, dependencies or new environment variables. Full regression and deployment remain outstanding.
+
+### Durable pilot grants and personal connections
+
+- `e30735c` adds migrations 0051 and 0052. PostgreSQL stores the hashed provider identifier, versioned approval, originating tenant session, application, fixed 30-day expiry and revocation. Forced RLS and restricted update privileges protect the ledger. Session revocation blocks grants. Physical session deletion cascades, so this ledger cannot replace independent audit history.
+- `37091c1` adds browser-only GET /api/me/connected-apps and DELETE /api/me/connected-apps/:id on the pilot host. Only the signed-in staff member can list or disconnect their own grants. Redis still holds expiring provider records. Grant lookup requires the matching active PostgreSQL approval. Disconnect works without clearing Redis or affecting sibling connections.
+- Apply both migrations before running this branch. Existing Redis-only approvals need fresh consent. Avoid mixed Release 1 and Release 2 replicas as the original replicas accept legacy bindings. Disable the pilot during cutover or rollback and invalidate old pilot bindings before restoring the older code. No new runtime settings. No deployment performed.
+- Verification passed 16 database checks, 53 targeted API and unit tests, one additional stored-consent schema test and eight Chromium journeys with axe. API, database and contracts builds and typechecks passed, along with staged lint, formatting, secret scans and Knip (existing CSS hint). The first disconnect test sent HTTP Origin, so the HTTPS guard correctly refused it. The corrected test uses the issuer origin.
+- See the [staff controls implementation plan](MCP-STAFF-CONTROLS.md) for Director policy, bulk revocation, last-use tracking, independent audit retention and six-language management screens. Keep the live registry limited to whoami until the owner supplies both real client results.
+
+### Director controls and Connected apps screens
+
+- `3ed60da`, `ff824ee`, `203be5b`, `ba7e2f4` and `3c7c0e2` cover the [staff controls plan](MCP-STAFF-CONTROLS.md): an agency policy with forced RLS, enforcement at consent, refresh and call, Director routes with audited revocation, and both screens in six languages.
+- Changed from the plan: earlier approvals are revoked by the Director's first save, not by a migration. A database trigger closes connections when an agency is suspended. No disconnect preview, no last-use date and no per-capability choices. The demo account switcher can still act as the Director.
+- Apply migrations 0053 and 0054 before running. Deployments migrate after the new container starts and a failure does not fail the deploy, so check the log for "Migrations applied."
+- Verification: full API suite 1101 of 1101 with three workers (the default worker count timed out on this machine), database 71, web unit 400, browser 104 passed with 8 skipped, eight consent journeys, typecheck, build, lint, formatting and Knip. The new screens' browser journeys use stand-in responses because the pilot only answers on its HTTPS host. No test races a consent against a shutdown.
+
+### 14 December 2026 · Staff controls review fixes
+
+- `cd4f4f3` rejects invalid stored selections and unknown bulk targets before revision changes. The revocation query lives in a repository.
+- `4a2147c` confirms policy reductions even at zero displayed connections, requires DISCONNECT for agency shutdown and separates the personal disconnect dialog.
+- 49 targeted API and unit tests passed. Both typechecks, API build, changed-file lint, formatting and staged secret checks passed. After two local sign-in setup failures, a freshly built API on a separate port passed 30 Playwright checks including setup. Management responses were mocked in Playwright. No live compatibility results.
+- Demo is temporary for testing. Before production, replace demo-only routing with tenant-specific issuer and resource selection, retain default-off agency controls, isolate credentials and retire demo access. Keep live tools at whoami pending compatibility and release checks.
+
+### 14 December 2026 · Local Release 2 continuation
+
+- Demo is temporary for owner compatibility testing only. The deployment section above describes the historical Release 1 build. This branch requires migrations 0051 through 0056. No deployment, push, merge, CI monitoring or remote DB work. ChatGPT and Claude remain pending. Keep only whoami registered until both real clients complete the Release 1 matrix.
+- The pilot switch remains MCP_PILOT. MCP_COOKIE_SECRET is shared by replicas and derived separately per agency and host. Unset MCP_AGENCIES selects only demo. For eventual production use a comma-separated allowlist of non-demo subdomains and disable DEMO_MODE. Start with one agency and keep staff access off until the Director explicitly enables it. Changing cookie derivation invalidates in-flight interactions. Restart those from the client.
+- Apply 0055 and 0056 together with pilot routes off. The append-only mcp_tool_calls ledger has forced tenant RLS. Retain 12 months independently of grants, prune in batches of 5,000. Last use includes successful calls only. Unknown operation names collapse to unknown. Never persist arguments, raw tokens, RPC bodies or outputs. Personal history is actor-bound. Agency history requires events.view.
+- Redis budgets per 60 seconds for agency, app and grant are 300, 150 and 30. Concurrent caps are 24, 12 and 3 with 15-second leases. SDK requests have a 10-second deadline and 64 KiB output limit. Authentication requires Redis. Reject requests when authorization or audit is unavailable. No cached authorization fallback. Reassess costly operation budgets before registering additional reads.
+- Schedule reads share meeting visibility, limit notification metadata to calendar and projects, and require dashboard access plus separate consent and live permissions for each count. All seven non-identity adapters remain unregistered and use internal approval snapshots only. No expanded grants or additional scopes are issued.
+- Rollback drill uses a disabled replica, verifies discovery and MCP return 404 and checks browser session access. During a real rollback disable on every replica before switching images, revoke affected grants, preserve history and prevent older Redis-only code from accepting previous bindings. Do not flush shared Redis.
+
+Local commits: 6a8d91a (ledger), a4ff71f (contracts), 0632139 (adapters), 45bd647 (OAuth, calls and audit) and ad5c3f9 (screens). Only the local branch changed. Verified the final tree matches the tested content after grouping the issuer and caller changes.
+
+Verification on 14 December: 71 DB tests followed by 15 RLS and retention checks after adding explicit tenant scoping. The full API run passed 1,104 tests across 137 files. It started before the last test additions. A separate 43-test focused run passed all five files including the extra isolation, unavailable Redis, failed audit insert, cancellation, timeout, size, quota and rollback cases. Browser session median across 15 local samples per condition was 19.6 ms alone and 20.8 ms alongside two concurrent MCP calls, using two in-process replicas. This is a small synthetic probe. Web unit tests 400, consent journeys 8, Connected Apps Playwright 30 including setup and Tracking Playwright 6 including setup passed. Management and activity browser responses were simulated. Workspace typecheck and build passed. ESLint and formatting passed for apps and packages. Commit hooks including Gitleaks passed. Knip reported a CSS configuration hint and Vite warned about large chunks.
+
+Outstanding: owner compatibility on temporary demo, production provisioning and separate-process recovery and capacity tests. Complete wider policy selections and durable operation consent before activating further tools. Keep writes and clients deferred. No remote actions.

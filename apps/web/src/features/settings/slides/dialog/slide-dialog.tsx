@@ -30,12 +30,13 @@ interface SlideDialogProps {
   /** null adds a slide. */
   slide: LoginSlide | null;
   onClose: () => void;
+  onSaved: () => void;
 }
 
 /** A new slide (picture, title, subtitle), or an existing one's words and visibility. */
-export function SlideDialog({ slide, onClose }: SlideDialogProps) {
+export function SlideDialog({ slide, onClose, onSaved }: SlideDialogProps) {
   const { t } = useTranslation();
-  const form = useSlideForm(slide, onClose);
+  const form = useSlideForm(slide, onSaved);
   const { values, set, missing } = form;
 
   return (

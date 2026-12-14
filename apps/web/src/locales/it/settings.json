@@ -115,6 +115,10 @@
       }
     },
     "slides": {
+      "previewTitle": "Vuoi vedere la pagina di accesso?",
+      "previewDescription": "Esci per vedere la nuova diapositiva nella pagina di accesso.",
+      "previewStay": "Resta qui",
+      "previewSignOut": "Esci e visualizza",
       "title": "Slide di accesso",
       "description": "Fino a {{count}} immagini con didascalia scorrono accanto al modulo di accesso, in quest'ordine.",
       "add": "Aggiungi slide",

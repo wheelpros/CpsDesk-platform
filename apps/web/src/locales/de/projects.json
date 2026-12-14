@@ -94,7 +94,9 @@
     "schedule": {
       "appointments": "Termine",
       "appointmentsHint": "Die Phasen dieses Kunden nach Datum. Gestrichelte sind für den Kunden noch nicht sichtbar.",
+      "monthly": "Monatsplan",
       "daily": "Tagesplan",
+      "nothingThisMonth": "Für diesen Monat ist nichts geplant.",
       "wholeMonth": "Der ganze Monat",
       "nothing": "Für diesen Tag ist nichts geplant.",
       "allDay": "Ganztägig"

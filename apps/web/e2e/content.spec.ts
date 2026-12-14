@@ -1,3 +1,4 @@
+import { formatEstimate } from "../src/features/content/details/estimate-duration";
 import ar from "../src/locales/ar/index";
 import en from "../src/locales/en/index";
 import { expectNoViolations } from "./support/accessibility";
@@ -67,15 +68,25 @@ for (const { name, subdomain, client, m, files, shared } of LANGUAGES) {
       await page.getByRole("combobox", { name: m.work.mine }).click();
       await page.getByRole("option", { name: m.work.in_progress }).click();
       const dialog = page.getByRole("dialog");
-      await dialog.getByRole("spinbutton").fill("45");
+      await dialog.getByRole("button", { name: m.form.cancelStart, exact: true }).click();
+      const status = page.getByRole("combobox", { name: m.work.mine });
+      await expect(status).toHaveText(m.work.todo);
+      await expect(status).toBeFocused();
+      await status.click();
+      await page.getByRole("option", { name: m.work.in_progress }).click();
+      await dialog.getByLabel(m.form.hours, { exact: true }).fill("2");
+      await dialog.getByLabel(m.form.minuteField, { exact: true }).fill("30");
       await expectNoViolations(page);
       await dialog.getByRole("button", { name: m.form.start }).click();
-      await expect(page.getByText("45", { exact: true })).toBeVisible();
+      const duration = formatEstimate(150, subdomain === "acme" ? "en" : "ar");
+      await expect(page.getByText(duration, { exact: true })).toHaveCount(2);
+      await expect(page.getByText(m.form.estimateTotal, { exact: true })).toBeVisible();
       await page.reload();
+      await expect(page.getByText(duration, { exact: true })).toHaveCount(2);
       await expect(page.getByRole("combobox", { name: m.work.mine })).toHaveText(
         m.work.in_progress,
       );
-      await expect(page.getByText("45", { exact: true })).toBeVisible();
+      await expect(page.getByText(m.form.estimateTotal, { exact: true })).toBeVisible();
       await page.getByRole("button", { name: m.actionsFor.replace("{{name}}", title) }).click();
       await page.getByRole("menuitem", { name: m.delete.action }).click();
       const confirm = page.getByRole("alertdialog");

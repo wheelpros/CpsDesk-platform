@@ -94,6 +94,8 @@ describe("my work across kinds", () => {
           {
             postId: "post",
             title: "Late post",
+            requireEstimate: true,
+            estimateMinutes: null,
             clientName: null,
             dueDate: "2026-11-01",
             myStatus: "todo",
@@ -104,6 +106,7 @@ describe("my work across kinds", () => {
       NOW,
       TODAY,
     );
+    expect(work.items[0]).toMatchObject({ requireEstimate: true, estimateMinutes: null });
     expect(work.items.map((item) => [item.type, item.title, item.myStatus])).toEqual([
       ["content", "Late post", "todo"],
       ["inquiry", "Sam Lee", "todo"],

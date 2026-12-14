@@ -1,6 +1,6 @@
 import type { LogoVariant } from "@cpsdesk/contracts";
-import { ImageUp, Trash2 } from "lucide-react";
-import { useRef } from "react";
+import { Trash2 } from "lucide-react";
+import { FileUploadTile } from "@/shared/ui/files/tiles/file-upload-tile";
 import { useTranslation } from "react-i18next";
 import { useAgencyName } from "@/shared/agency/agency-context";
 import { cn } from "@/shared/lib/cn";
@@ -23,51 +23,37 @@ interface LogoSlotProps {
 export function LogoSlot({ variant, url }: LogoSlotProps) {
   const { t } = useTranslation();
   const name = useAgencyName();
-  const input = useRef<HTMLInputElement>(null);
   const logo = useLogoActions(variant);
 
   return (
     <div className="grid gap-3">
       <p className="text-sm font-semibold">{t(`settings.branding.logos.${variant}`)}</p>
-      <div
-        className={cn(
-          "flex h-32 items-center justify-center overflow-hidden rounded-control border border-line p-4",
-          FRAMES[variant],
-        )}
-      >
-        {url ? (
+      {url && (
+        <div
+          className={cn(
+            "flex h-32 items-center justify-center overflow-hidden rounded-control border border-line p-4",
+            FRAMES[variant],
+          )}
+        >
           <img
             src={url}
             alt={t("settings.branding.logos.alt", { name })}
             className="max-h-full max-w-full object-contain"
           />
-        ) : (
-          <span className="text-[13px]">{t(`settings.branding.logos.empty.${variant}`)}</span>
-        )}
-      </div>
-      <input
-        ref={input}
-        type="file"
-        accept={ACCEPT}
-        className="sr-only"
-        tabIndex={-1}
-        aria-hidden
-        onChange={(event) => {
-          logo.pick(event.target.files?.[0]);
-          event.target.value = "";
-        }}
-      />
-      <div className="flex flex-wrap gap-2">
-        <Button
-          variant="secondary"
-          size="sm"
-          disabled={logo.isUploading}
-          aria-busy={logo.isUploading}
-          onClick={() => input.current?.click()}
-        >
-          <ImageUp aria-hidden />
-          {t(url ? "settings.branding.logos.replace" : "settings.branding.logos.upload")}
-        </Button>
+        </div>
+      )}
+      <div className="grid gap-2 justify-items-start">
+        <div className="w-44 max-w-full">
+          <FileUploadTile
+            kind="images"
+            label={t(url ? "settings.branding.logos.replace" : "settings.branding.logos.upload")}
+            inputLabel={t(`settings.branding.logos.${variant}`)}
+            hint={t("settings.branding.logos.hint")}
+            accept={ACCEPT}
+            disabled={logo.isUploading || logo.isRemoving}
+            onPick={(files) => logo.pick(files?.[0])}
+          />
+        </div>
         {url && (
           <Button variant="soft" size="sm" disabled={logo.isRemoving} onClick={logo.remove}>
             <Trash2 aria-hidden />
@@ -80,7 +66,6 @@ export function LogoSlot({ variant, url }: LogoSlotProps) {
           {logo.failure}
         </p>
       )}
-      <p className="text-xs text-ink-muted">{t("settings.branding.logos.hint")}</p>
     </div>
   );
 }

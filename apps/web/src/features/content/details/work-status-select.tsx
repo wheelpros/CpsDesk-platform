@@ -1,4 +1,5 @@
 import { CONTENT_WORK_STATUSES, type ContentWorkStatus } from "@cpsdesk/contracts";
+import type { Ref } from "react";
 import { useTranslation } from "react-i18next";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 
@@ -10,6 +11,8 @@ interface WorkStatusSelectProps {
   /** Full width on a phone card; a fixed width in a row. */
   wide?: boolean;
   disabled?: boolean;
+  triggerRef?: Ref<HTMLButtonElement>;
+  options?: readonly ContentWorkStatus[];
 }
 
 /** To do, in progress or done: someone's progress on a post. */
@@ -19,6 +22,8 @@ export function WorkStatusSelect({
   label,
   wide,
   disabled,
+  triggerRef,
+  options = CONTENT_WORK_STATUSES,
 }: WorkStatusSelectProps) {
   const { t } = useTranslation();
   return (
@@ -28,13 +33,14 @@ export function WorkStatusSelect({
       disabled={disabled}
     >
       <SelectTrigger
+        ref={triggerRef}
         className={wide ? "h-11 w-full text-[13px]" : "h-8 w-36 text-[13px]"}
         aria-label={label}
       >
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
-        {CONTENT_WORK_STATUSES.map((status) => (
+        {options.map((status) => (
           <SelectItem key={status} value={status}>
             {t(`content.work.${status}`)}
           </SelectItem>

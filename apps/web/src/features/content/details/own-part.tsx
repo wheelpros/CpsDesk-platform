@@ -1,12 +1,16 @@
-import { CONTENT_WORK_NOTE_MAX_LENGTH, type ContentWorkStatus } from "@cpsdesk/contracts";
+import {
+  canSetContentStatus,
+  needsContentEstimate,
+  CONTENT_WORK_STATUSES,
+  CONTENT_WORK_NOTE_MAX_LENGTH,
+  type ContentWorkStatus,
+} from "@cpsdesk/contracts";
 import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/shared/lib/error-message";
 import { ApiRequestError } from "@/shared/lib/api";
-import { Button } from "@/shared/ui/button";
-import { Input } from "@/shared/ui/input";
-import { Dialog, DialogContent, DialogTitle } from "@/shared/ui/dialog";
+import { EstimateDialog } from "./estimate-dialog";
 import { Badge } from "@/shared/ui/badge";
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
@@ -56,6 +60,12 @@ export function OwnStatusSelect({
 }: OwnStatusSelectProps) {
   const { t } = useTranslation();
   const refresh = useRefresh(alsoRefresh);
+  const part = {
+    status,
+    requireEstimate: requireEstimate ?? false,
+    estimateMinutes: minutes ?? null,
+  };
+  const statusTrigger = useRef<HTMLButtonElement>(null);
   const [prompt, setPrompt] = useState(false);
   const save = useMutation({
     mutationFn: ({ next, estimate }: { next: ContentWorkStatus; estimate?: number }) =>
@@ -66,7 +76,12 @@ export function OwnStatusSelect({
       await refresh();
     },
     onError: (error) => {
-      if (error instanceof ApiRequestError && error.status === 422) {
+      if (
+        error instanceof ApiRequestError &&
+        error.status === 422 &&
+        save.variables?.next === "in_progress" &&
+        save.variables.estimate === undefined
+      ) {
         setPrompt(true);
         return;
       }
@@ -78,46 +93,24 @@ export function OwnStatusSelect({
       <WorkStatusSelect
         value={save.isPending && save.variables ? save.variables.next : status}
         onChange={(next) =>
-          next === "in_progress" && requireEstimate ? setPrompt(true) : save.mutate({ next })
+          next === "in_progress" && needsContentEstimate(part)
+            ? setPrompt(true)
+            : save.mutate({ next })
         }
+        options={CONTENT_WORK_STATUSES.filter((next) => canSetContentStatus(part, next))}
+        triggerRef={statusTrigger}
         label={t("content.work.mine")}
         wide={wide}
         disabled={save.isPending}
       />
-      <Dialog open={prompt} onOpenChange={setPrompt}>
-        <DialogContent aria-describedby={undefined}>
-          <DialogTitle>{t("content.form.minutes")}</DialogTitle>
-          <form
-            className="grid gap-4"
-            onSubmit={(event) => {
-              event.preventDefault();
-              save.mutate({
-                next: "in_progress",
-                estimate: Number(new FormData(event.currentTarget).get("minutes")),
-              });
-            }}
-          >
-            <Input
-              name="minutes"
-              aria-label={t("content.form.minutes")}
-              defaultValue={minutes ?? ""}
-              type="number"
-              required
-              min={1}
-              max={2147483647}
-              step={1}
-            />
-            <div className="flex justify-end gap-2">
-              <Button type="button" variant="ghost" onClick={() => setPrompt(false)}>
-                {t("content.form.cancelStart")}
-              </Button>
-              <Button type="submit" disabled={save.isPending}>
-                {t("content.form.start")}
-              </Button>
-            </div>
-          </form>
-        </DialogContent>
-      </Dialog>
+      {prompt && (
+        <EstimateDialog
+          restoreFocus={() => statusTrigger.current?.focus({ preventScroll: true })}
+          pending={save.isPending}
+          close={() => setPrompt(false)}
+          submit={(estimate) => save.mutate({ next: "in_progress", estimate })}
+        />
+      )}
     </>
   );
 }

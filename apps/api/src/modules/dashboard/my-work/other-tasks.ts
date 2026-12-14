@@ -24,6 +24,8 @@ export interface MyPostRow {
   clientName: string | null;
   dueDate: string | null;
   myStatus: AssignmentStatus;
+  requireEstimate: boolean;
+  estimateMinutes: number | null;
 }
 
 export interface MyLeadRow {
@@ -42,6 +44,8 @@ export function myPosts(tx: TenantTx, userId: string): Promise<MyPostRow[]> {
       clientName: clientAccounts.name,
       dueDate: sql<string | null>`coalesce(${contentPosts.dueDate}, ${contentPosts.date})::text`,
       myStatus: contentTeammates.status,
+      requireEstimate: contentTeammates.requireEstimate,
+      estimateMinutes: contentTeammates.estimateMinutes,
     })
     .from(contentTeammates)
     .innerJoin(contentPosts, eq(contentPosts.id, contentTeammates.postId))

@@ -34,6 +34,9 @@ for (const lang of LANGUAGES) {
       await expectNoViolations(page);
       await dialog.getByRole("button", { name: m.addConfirm }).click();
       await expect(page.getByText(m.slideAdded)).toBeVisible();
+      const preview = page.getByRole("alertdialog");
+      await expect(preview.getByRole("button", { name: "تسجيل الخروج للمعاينة" })).toBeVisible();
+      await preview.getByRole("button", { name: "البقاء هنا" }).click();
       await page.getByRole("button", { name: m.removeSlide(title) }).click();
       await page.getByRole("alertdialog").getByRole("button", { name: m.removeConfirm }).click();
       await expect(page.getByRole("button", { name: m.removeSlide(title) })).toHaveCount(0);

@@ -96,7 +96,9 @@
     "schedule": {
       "appointments": "Citas",
       "appointmentsHint": "Las fases de este cliente por fecha. Las discontinuas aún no son visibles para el cliente.",
+      "monthly": "Agenda mensual",
       "daily": "Agenda del día",
+      "nothingThisMonth": "No hay nada programado para este mes.",
       "wholeMonth": "Todo el mes",
       "nothing": "No hay nada programado para este día.",
       "allDay": "Todo el día"

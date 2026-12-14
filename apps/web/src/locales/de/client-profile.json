@@ -36,7 +36,7 @@
       "count": "{{length}} / {{max}}"
     },
     "people": {
-      "title": "Personen des Kunden",
+      "title": "Ansprechpartner des Kunden",
       "subtitle": "Personen im Konto dieses Kunden.",
       "owner": "Inhaber",
       "invited": "Eingeladen",

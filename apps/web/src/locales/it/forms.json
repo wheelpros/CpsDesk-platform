@@ -113,7 +113,7 @@
       "filesBody": "Le tue risposte scritte sono salvate. I file vengono inviati solo con il modulo, quindi dovrai sceglierli di nuovo."
     },
     "profile": {
-      "assigned": "Questionari assegnati",
+      "assigned": "Moduli assegnati",
       "assignedHint": "Tutti i moduli creati per questo cliente.",
       "assignedNone": "Non è ancora stato creato nessun modulo per questo cliente.",
       "responses": "Risposte",

@@ -113,7 +113,7 @@
       "filesBody": "Tus respuestas escritas están guardadas. Los archivos solo se envían con el formulario, así que tendrás que elegirlos de nuevo."
     },
     "profile": {
-      "assigned": "Encuestas asignadas",
+      "assigned": "Formularios asignados",
       "assignedHint": "Todos los formularios creados para este cliente.",
       "assignedNone": "Aún no se ha creado ningún formulario para este cliente.",
       "responses": "Respuestas",

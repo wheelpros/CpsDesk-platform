@@ -55,6 +55,8 @@ const myPhaseTaskSchema = z.object({
 
 /** A post the person is a teammate on, with their own progress. */
 const myContentTaskSchema = z.object({
+  requireEstimate: z.boolean(),
+  estimateMinutes: z.int().positive().nullable(),
   type: z.literal("content"),
   postId: z.uuid(),
   /** Null for a public post. */

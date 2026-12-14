@@ -108,7 +108,7 @@
       "filesBody": "Your written answers are saved. Files are only sent with the form, so you will choose them again."
     },
     "profile": {
-      "assigned": "Surveys assigned",
+      "assigned": "Forms assigned",
       "assignedHint": "Every form made for this client.",
       "assignedNone": "No form was made for this client yet.",
       "responses": "Responses",

@@ -131,8 +131,12 @@ test.describe("Clients Management in English", () => {
     const tag = tagOf(info.project.name);
     const company = `Riverside Dental ${tag}`;
     await inviteClient(page, company, `emma-${tag}@riverside.test`);
-    const people = page.getByRole("region", { name: "Client's people" });
+    const people = page.getByRole("region", { name: "Client’s stakeholders" });
     await expect(people.getByText("Invited")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Monthly Schedule", exact: true }),
+    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Forms assigned/ })).toBeVisible();
 
     await page.getByRole("button", { name: "Edit details" }).click();
     await page.getByLabel("WhatsApp").fill("07700 900111");

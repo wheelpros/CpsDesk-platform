@@ -115,6 +115,10 @@
       }
     },
     "slides": {
+      "previewTitle": "Voir la page de connexion ?",
+      "previewDescription": "Déconnectez-vous pour voir la nouvelle diapositive sur la page de connexion.",
+      "previewStay": "Rester ici",
+      "previewSignOut": "Se déconnecter et voir",
       "title": "Diapositives de connexion",
       "description": "Jusqu'à {{count}} images légendées défilent à côté du formulaire de connexion, dans cet ordre.",
       "add": "Ajouter une diapositive",

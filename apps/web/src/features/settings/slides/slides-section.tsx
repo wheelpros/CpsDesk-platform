@@ -11,6 +11,7 @@ import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { toast } from "@/shared/ui/sonner";
 import { moved } from "./moved";
+import { SlidePreviewDialog } from "./dialog/slide-preview-dialog";
 import { SlideDialog } from "./dialog/slide-dialog";
 import { SlideRow } from "./slide-row";
 import { slidesApi, slidesQuery } from "./slides-api";
@@ -23,6 +24,7 @@ export function SlidesSection() {
   const slides = useQuery(slidesQuery);
   const refresh = useSlidesRefresh();
   const [editing, setEditing] = useState<LoginSlide | "new" | null>(null);
+  const [preview, setPreview] = useState(false);
   const reorder = useMutation({
     mutationFn: slidesApi.reorder,
     onSuccess: (next) => {
@@ -80,8 +82,16 @@ export function SlidesSection() {
         </p>
       )}
       {editing && (
-        <SlideDialog slide={editing === "new" ? null : editing} onClose={() => setEditing(null)} />
+        <SlideDialog
+          slide={editing === "new" ? null : editing}
+          onClose={() => setEditing(null)}
+          onSaved={() => {
+            setPreview(editing === "new");
+            setEditing(null);
+          }}
+        />
       )}
+      {preview && <SlidePreviewDialog close={() => setPreview(false)} />}
     </Card>
   );
 }

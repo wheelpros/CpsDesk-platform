@@ -65,7 +65,7 @@ test.describe("a client's owner, in English", () => {
     const file = await pngFile(page);
     await page.locator("input[type=file]").setInputFiles(file);
     await page.getByRole("button", { name: "Undo" }).click();
-    await expect(page.getByRole("button", { name: "Change photo" })).toBeVisible();
+    await expect(page.getByLabel("Change photo", { exact: true })).toBeVisible();
     await page.locator("input[type=file]").setInputFiles(file);
     await page.getByRole("button", { name: "Save photo" }).click();
     await expect(page.getByText("Photo saved.")).toBeVisible();
