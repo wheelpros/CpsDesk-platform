@@ -386,6 +386,20 @@
       "when": 1797175539935,
       "tag": "0054_connected_app_policies_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1797232557659,
+      "tag": "0055_mcp_activity",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1797232560024,
+      "tag": "0056_mcp_activity_rls",
+      "breakpoints": true
     }
   ]
 }

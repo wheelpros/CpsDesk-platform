@@ -14,6 +14,7 @@ export * from "./core/departments";
 export * from "./core/people";
 export * from "./core/sessions";
 export * from "./connected-apps/grants";
+export * from "./connected-apps/activity";
 export * from "./connected-apps/policies";
 export * from "./clients/clients";
 export * from "./core/permissions";
