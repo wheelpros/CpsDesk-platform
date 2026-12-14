@@ -3,6 +3,7 @@ import type { FastifyReply } from "fastify";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { PilotDecision } from "@cpsdesk/contracts";
 import type { ApiRequest } from "../../core/http/api-request";
+import { documentProfile } from "../oauth/cimd/document";
 import { OAuthService } from "../oauth/oauth.service";
 import { GrantBindings } from "../oauth/provider/grant-bindings";
 import { ClientsRepository } from "../oauth/registrations/clients.repository";
@@ -56,6 +57,10 @@ export class ConsentService {
       throw new NotFoundException("Not found");
     });
     const { params } = details;
+    if (typeof params.client_id === "string" && documentProfile(params.client_id)) {
+      const current = await provider.Client.find(params.client_id).catch(() => undefined);
+      if (!current) throw new ForbiddenException();
+    }
     const client = await this.clients.resolveClient(agency.id, params.client_id);
     if (
       !client ||

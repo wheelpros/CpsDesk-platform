@@ -13,6 +13,8 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
+import { APP_CONFIG, type AppConfig } from "../../../config";
+import { documentProfile, snapshot, type ApprovedDocument } from "../cimd/document";
 import { registry } from "../clients";
 import { approvedRegistration, isStoredClientId, storedClient } from "./registration";
 
@@ -34,19 +36,45 @@ export async function resolveClientIn(
   tx: TenantTx,
   agencyId: string,
   clientId: string,
+  cimd: boolean,
   lock = false,
 ) {
   const fixed = registry.resolveClient(clientId);
   if (fixed) return fixed;
+  if (cimd && documentProfile(clientId)) {
+    const query = tx
+      .select()
+      .from(clients)
+      .where(and(identity(agencyId, clientId), eq(clients.method, "cimd")));
+    const [row] = await (lock ? query.for("share") : query);
+    return row && snapshot(row);
+  }
   if (isStoredClientId(clientId)) return registrationIn(tx, agencyId, clientId, lock);
 }
 
 @Injectable()
 export class ClientsRepository {
-  constructor(@Inject(DB) private readonly db: Db) {}
+  constructor(
+    @Inject(DB) private readonly db: Db,
+    @Inject(APP_CONFIG) private config: AppConfig,
+  ) {}
 
   async resolveClient(agencyId: string, id: unknown) {
+    if (this.config.MCP_OAUTH_CIMD && typeof id === "string" && documentProfile(id)) {
+      return withTenant(this.db, agencyId, (tx) => resolveClientIn(tx, agencyId, id, true));
+    }
     return registry.resolveClient(id) ?? this.find(agencyId, id);
+  }
+
+  async documentState(agencyId: string, id: string) {
+    if (!this.config.MCP_OAUTH_CIMD || !documentProfile(id)) throw new Error("CIMD disabled");
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [row] = await tx.select().from(clients).where(identity(agencyId, id));
+      if (!row) return;
+      const active = snapshot(row);
+      if (!active) throw new Error("Inactive registration");
+      return active;
+    });
   }
 
   find(agencyId: string, id: unknown) {
@@ -57,6 +85,14 @@ export class ClientsRepository {
   async upsert(agencyId: string, id: string, payload: unknown) {
     const approved = approvedRegistration(id, payload);
     if (!approved) throw new Error("Invalid OAuth client");
+    return this.persist(agencyId, approved);
+  }
+
+  async persist(
+    agencyId: string,
+    approved: ApprovedDocument | NonNullable<ReturnType<typeof approvedRegistration>>,
+  ) {
+    const id = approved.clientId;
     await withTenant(this.db, agencyId, async (tx) => {
       const [created] = await tx
         .insert(clients)
@@ -92,7 +128,8 @@ export class ClientsRepository {
   }
 
   async deactivate(agencyId: string, id: string, status: "suspended" | "revoked", actor = system) {
-    if (!isStoredClientId(id)) return;
+    const method = documentProfile(id) ? "cimd" : "dcr";
+    if (method === "dcr" && !isStoredClientId(id)) return;
     await withTenant(this.db, agencyId, async (tx) => {
       const revoke = status === "revoked";
       const [client] = await tx
@@ -101,7 +138,7 @@ export class ClientsRepository {
         .where(
           and(
             identity(agencyId, id),
-            eq(clients.method, "dcr"),
+            eq(clients.method, method),
             revoke ? isNull(clients.revokedAt) : eq(clients.status, "active"),
           ),
         )

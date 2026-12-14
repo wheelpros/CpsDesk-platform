@@ -1,3 +1,4 @@
+import type { CimdService } from "../cimd/cimd.service";
 import { promisify } from "node:util";
 import { generateKeyPair } from "node:crypto";
 import type { Redis } from "ioredis";
@@ -8,6 +9,7 @@ import type { StaffRepository } from "../staff.repository";
 import type { ClientsRepository } from "../registrations/clients.repository";
 
 type IssuerOptions = {
+  cimd?: CimdService | undefined;
   clients: ClientsRepository;
   agencyId: string;
   issuer: string;
@@ -22,11 +24,16 @@ export async function createIssuer(redis: Redis, options: IssuerOptions) {
   const { agencyId, issuer, resource, secret, staff, bindings } = options;
   // Only opaque OAuth credentials cross instances. The pilot never issues ID tokens.
   const { privateKey } = await promisify(generateKeyPair)("rsa", { modulusLength: 2048 });
+  const document = options.cimd?.configuration(agencyId);
   const provider = new Provider(issuer, {
     ...providerConfig(secret),
     adapter: await sharedStorage(redis, agencyId, bindings, options.clients),
     jwks: { keys: [{ ...privateKey.export({ format: "jwk" }), kty: "RSA", use: "sig" }] },
-    features: await providerFeatures(resource),
+    ...(document && { clientAuthMethods: ["none"] as const, fetch: document.fetch }),
+    features: {
+      ...(await providerFeatures(resource)),
+      clientIdMetadataDocument: document?.feature ?? { enabled: false },
+    },
     findAccount: async (_, accountId) =>
       (await staff.active(agencyId, accountId))
         ? { accountId, claims: () => ({ sub: accountId }) }

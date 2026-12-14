@@ -19,6 +19,6 @@ export class DiscoveryController {
   @Get(serverMetadata)
   server(@CurrentAgency() agency: AgencyRow, @Req() req: FastifyRequest) {
     this.oauth.checkHost(agency, req);
-    return serverDocument(this.oauth.issuer(agency));
+    return serverDocument(this.oauth.issuer(agency), this.oauth.cimdEnabled);
   }
 }

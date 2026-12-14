@@ -5,6 +5,7 @@ import type { FastifyRequest } from "fastify";
 import { APP_CONFIG, type AppConfig } from "../../config";
 import { StaffRepository } from "./staff.repository";
 import { ClientsRepository } from "./registrations/clients.repository";
+import { CimdService } from "./cimd/cimd.service";
 import { createIssuer } from "./provider/issuer";
 import { GrantBindings } from "./provider/grant-bindings";
 import { OAuthRedis } from "./provider/oauth-redis";
@@ -18,7 +19,11 @@ export class OAuthService {
     private staff: StaffRepository,
     private bindings: GrantBindings,
     private clients: ClientsRepository,
+    private cimd: CimdService,
   ) {}
+  get cimdEnabled() {
+    return !!(this.config.MCP_PILOT && this.config.MCP_OAUTH_CIMD);
+  }
   issuer(agency: AgencyRow) {
     return "https://" + agency.subdomain + "." + this.config.BASE_DOMAIN;
   }
@@ -52,6 +57,7 @@ export class OAuthService {
       staff: this.staff,
       bindings: this.bindings,
       clients: this.clients,
+      cimd: this.cimdEnabled ? this.cimd : undefined,
     });
     this.providers.set(key, provider);
     provider.catch(() => {

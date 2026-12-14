@@ -10,7 +10,7 @@ export type Rpc = {
   result?: { isError?: boolean; tools: unknown; structuredContent: unknown };
   error?: { code: number; message: string };
 };
-export function mcpFixture() {
+export function mcpFixture(cimd = false) {
   let portal: TestApp;
   let first: Awaited<ReturnType<typeof replica>>;
   let second: typeof first;
@@ -20,6 +20,7 @@ export function mcpFixture() {
 
   beforeAll(async () => {
     portal = await startTestApp({ redis: true, pilot: true });
+    if (cimd) portal.config.MCP_OAUTH_CIMD = true;
     await allowApps(portal);
     first = await replica(portal);
     second = await replica(portal);

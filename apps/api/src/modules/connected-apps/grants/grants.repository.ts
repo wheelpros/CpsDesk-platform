@@ -19,6 +19,7 @@ import {
   type Db,
   type TenantTx,
 } from "@cpsdesk/db";
+import { APP_CONFIG, type AppConfig } from "../../../config";
 import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
 import { appName } from "../../oauth/clients";
@@ -78,7 +79,10 @@ async function activeStaffSession(tx: TenantTx, agencyId: string, approval: Appr
 
 @Injectable()
 export class GrantsRepository {
-  constructor(@Inject(DB) private readonly db: Db) {}
+  constructor(
+    @Inject(DB) private readonly db: Db,
+    @Inject(APP_CONFIG) private config: AppConfig,
+  ) {}
 
   /** False when the policy moved since the person saw it, or no longer allows the app. */
   create(agencyId: string, approval: Approval, revision: number, actor: Actor) {
@@ -92,7 +96,13 @@ export class GrantsRepository {
         !(await activeStaffSession(tx, agencyId, approval))
       )
         return false;
-      const current = await resolveClientIn(tx, agencyId, client.clientId, true);
+      const current = await resolveClientIn(
+        tx,
+        agencyId,
+        client.clientId,
+        !!this.config.MCP_OAUTH_CIMD,
+        true,
+      );
       if (
         !current ||
         current.applicationId !== client.applicationId ||
@@ -125,7 +135,12 @@ export class GrantsRepository {
   ) {
     return withTenant(this.db, agencyId, async (tx) => {
       const { allowed } = await policyIn(tx);
-      const client = await resolveClientIn(tx, agencyId, identity.clientId);
+      const client = await resolveClientIn(
+        tx,
+        agencyId,
+        identity.clientId,
+        !!this.config.MCP_OAUTH_CIMD,
+      );
       if (!client || !allowed.includes(client.applicationId)) return false;
       const [grant] = await tx
         .select({ consent: grants.consent })

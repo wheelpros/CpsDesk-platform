@@ -12,9 +12,10 @@ export function resourceDocument(issuer: string, resource: string) {
     bearer_methods_supported: ["header"],
   };
 }
-export function serverDocument(issuer: string) {
+export function serverDocument(issuer: string, cimd = false) {
   return {
     issuer,
+    ...(cimd && { client_id_metadata_document_supported: true }),
     authorization_endpoint: issuer + providerRoutes.authorization,
     token_endpoint: issuer + providerRoutes.token,
     revocation_endpoint: issuer + providerRoutes.revocation,
