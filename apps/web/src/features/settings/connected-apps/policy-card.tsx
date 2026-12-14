@@ -9,6 +9,7 @@ import { FormAlert } from "@/shared/ui/form-alert";
 import { toast } from "@/shared/ui/sonner";
 import { SwitchRow } from "@/shared/ui/switch-row";
 import { directorApi, useDirectorChange } from "./director-api";
+import { DISCONNECT_WORD, policyConfirmation } from "./policy-confirmation";
 
 /** The Director's choice: staff access on or off, and which apps. Saved as one. */
 export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
@@ -28,9 +29,7 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
     chosen.length === saved.length &&
     chosen.every((id) => saved.includes(id));
   const needsApp = enabled && chosen.length === 0;
-  const endsConnections = policy.applications.some(
-    (app) => app.connections > 0 && !(enabled && chosen.includes(app.id)),
-  );
+  const confirmation = policyConfirmation(policy, enabled, chosen);
   const submit = () =>
     save.mutate({ revision: policy.revision, staffEnabled: enabled, applications: chosen });
   const toggle = (id: string, on: boolean) =>
@@ -76,7 +75,7 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
           className="justify-self-start"
           disabled={unchanged || needsApp || save.isPending}
           aria-busy={save.isPending}
-          onClick={() => (endsConnections ? setConfirming(true) : submit())}
+          onClick={() => (confirmation !== "none" ? setConfirming(true) : submit())}
         >
           {t("connectedApps.director.save")}
         </Button>
@@ -88,6 +87,8 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
         description={t("connectedApps.director.saveBody")}
         confirmLabel={t("connectedApps.director.save")}
         cancelLabel={t("shared.cancel")}
+        word={confirmation === "shutdown" ? DISCONNECT_WORD : undefined}
+        wordLabel={t("shared.typeToConfirm", { word: DISCONNECT_WORD })}
         pending={save.isPending}
         onConfirm={submit}
       >

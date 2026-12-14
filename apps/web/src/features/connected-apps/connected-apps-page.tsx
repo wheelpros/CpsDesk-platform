@@ -1,22 +1,19 @@
 import type { ConnectionPage } from "@cpsdesk/contracts";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { Cable } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
-import { isolate } from "@/shared/lib/bidi";
-import { errorMessage } from "@/shared/lib/error-message";
 import { Card } from "@/shared/ui/card";
-import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { EmptyState } from "@/shared/ui/empty-state";
-import { FormAlert } from "@/shared/ui/form-alert";
 import { ListPager } from "@/shared/ui/list-pager";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { PageHeader } from "@/shared/ui/page-header";
-import { toast } from "@/shared/ui/sonner";
 import { ConnectionRow } from "./connection-row";
-import { connectionsApi, connectionsKey, myConnectionsQuery } from "./connections-api";
+import { myConnectionsQuery } from "./connections-api";
+
+import { DisconnectDialog } from "./disconnect-dialog";
 
 type Connection = ConnectionPage["items"][number];
 
@@ -70,34 +67,5 @@ export function ConnectedAppsPage() {
       </Card>
       {leaving && <DisconnectDialog connection={leaving} onClose={() => setLeaving(undefined)} />}
     </section>
-  );
-}
-
-function DisconnectDialog(props: { connection: Connection; onClose: () => void }) {
-  const { t } = useTranslation();
-  const user = useSignedInUser();
-  const queryClient = useQueryClient();
-  const app = { app: isolate(props.connection.applicationName) };
-  const disconnect = useMutation({
-    mutationFn: () => connectionsApi.disconnect(props.connection.id),
-    onSuccess: () => {
-      toast.warning(t("connectedApps.disconnected", app));
-      props.onClose();
-    },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: connectionsKey(user.id) }),
-  });
-  return (
-    <ConfirmDialog
-      open
-      onOpenChange={(open) => !open && props.onClose()}
-      title={t("connectedApps.confirmTitle", app)}
-      description={t("connectedApps.confirmBody")}
-      confirmLabel={t("connectedApps.disconnect")}
-      cancelLabel={t("shared.cancel")}
-      pending={disconnect.isPending}
-      onConfirm={() => disconnect.mutate()}
-    >
-      {disconnect.isError && <FormAlert>{errorMessage(disconnect.error, t)}</FormAlert>}
-    </ConfirmDialog>
   );
 }

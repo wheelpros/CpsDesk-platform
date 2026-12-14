@@ -77,7 +77,11 @@ for (const lang of ["en", "ar"] as const) {
       await staffAccess.focus();
       await page.keyboard.press("Space");
       await page.getByRole("button", { name: m.save, exact: true }).click();
-      await page.getByRole("alertdialog").getByRole("button", { name: m.save }).click();
+      const dialog = page.getByRole("alertdialog");
+      const confirm = dialog.getByRole("button", { name: m.save });
+      await expect(confirm).toBeDisabled();
+      await dialog.getByRole("textbox").fill("DISCONNECT");
+      await confirm.click();
       await expect(page.getByText(m.saved)).toBeVisible();
       await expect(page.getByText(m.empty)).toBeVisible();
       expect(sent[0]?.body).toMatchObject({ revision: 1, staffEnabled: false });
@@ -98,7 +102,7 @@ for (const lang of ["en", "ar"] as const) {
     });
 
     test("says so when someone else changed the settings first", async ({ page }) => {
-      await mockConnectedApps(page, { stale: true });
+      await mockConnectedApps(page, { stale: true, empty: true });
       await page.goto(settings);
       await page.getByRole("switch", { name: "Claude" }).click();
       await page.getByRole("button", { name: m.save, exact: true }).click();

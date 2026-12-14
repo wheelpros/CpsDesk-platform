@@ -16,9 +16,12 @@ const connection = (n: number, applicationName: string) => ({
 
 const person = { id: "00000000-0000-4000-8000-0000000000aa", name: "Sara Manager" };
 
-export async function mockConnectedApps(page: Page, options: { stale?: boolean } = {}) {
+export async function mockConnectedApps(
+  page: Page,
+  options: { stale?: boolean; empty?: boolean } = {},
+) {
   const sent: { method: string; path: string; body: unknown }[] = [];
-  let rows = [connection(1, "Claude"), connection(2, "ChatGPT")];
+  let rows = options.empty ? [] : [connection(1, "Claude"), connection(2, "ChatGPT")];
   let revision = 1;
   let staffEnabled = true;
   let allowed = ["cpsdesk-claude", "cpsdesk-chatgpt"];

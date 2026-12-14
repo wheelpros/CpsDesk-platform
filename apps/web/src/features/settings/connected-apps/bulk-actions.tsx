@@ -9,8 +9,7 @@ import { FormAlert } from "@/shared/ui/form-alert";
 import { toast } from "@/shared/ui/sonner";
 import type { Filters } from "./connection-filters";
 import { directorApi, useDirectorChange } from "./director-api";
-
-const WORD = "DISCONNECT";
+import { DISCONNECT_WORD } from "./policy-confirmation";
 
 interface Action {
   label: string;
@@ -45,7 +44,7 @@ export function BulkActions({ policy, filters }: { policy: ConnectionPolicy; fil
   actions.push({
     label: t("connectedApps.director.disconnectEveryone"),
     target: { target: "everyone", revision },
-    word: WORD,
+    word: DISCONNECT_WORD,
   });
 
   const open = (next: Action) => {
@@ -69,7 +68,7 @@ export function BulkActions({ policy, filters }: { policy: ConnectionPolicy; fil
           confirmLabel={t("connectedApps.disconnect")}
           cancelLabel={t("shared.cancel")}
           word={action.word}
-          wordLabel={t("shared.typeToConfirm", { word: WORD })}
+          wordLabel={t("shared.typeToConfirm", { word: DISCONNECT_WORD })}
           pending={disconnect.isPending}
           onConfirm={() => disconnect.mutate(action.target)}
         >
