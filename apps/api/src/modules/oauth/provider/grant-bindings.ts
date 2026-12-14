@@ -3,7 +3,7 @@ import type { Actor } from "@cpsdesk/db";
 import { hashToken } from "../../../core/auth/tokens";
 import { GrantsRepository } from "../../connected-apps/grants/grants.repository";
 import { pilotConsent } from "../../connected-apps/grants/pilot-consent";
-import { registered } from "../clients";
+import { registry } from "../clients";
 import { lifetimeSeconds, pilotScope } from "../policy";
 import { OAuthRedis, oauthKey } from "./oauth-redis";
 
@@ -35,11 +35,12 @@ export class GrantBindings {
     grantId: string,
     identity: { accountId?: string; clientId?: string },
   ) {
-    if (!identity.accountId || !registered(identity.clientId)) return false;
+    const client = registry.resolveClient(identity.clientId);
+    if (!identity.accountId || !client) return false;
     const grant = await this.grants.active(agencyId, identity.accountId, hashToken(grantId));
     return (
       !!grant &&
-      grant.applicationId === identity.clientId &&
+      grant.applicationId === client.applicationId &&
       pilotConsent.safeParse(grant.consent).success
     );
   }

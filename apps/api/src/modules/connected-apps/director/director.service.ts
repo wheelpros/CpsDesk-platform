@@ -9,7 +9,7 @@ import type {
 import type { Actor } from "@cpsdesk/db";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
-import { clients, registered } from "../../oauth/clients";
+import { registry } from "../../oauth/clients";
 import { pilotScope } from "../../oauth/policy";
 import { toConnection } from "../grants/connection-view";
 import { OverviewRepository } from "./overview.repository";
@@ -31,7 +31,7 @@ export class DirectorService {
     return {
       revision,
       staffEnabled,
-      applications: clients.map(({ client_id: id, client_name: name }) => ({
+      applications: registry.applications.map(({ id, name }) => ({
         id,
         name,
         capabilities: [pilotScope],
@@ -44,7 +44,7 @@ export class DirectorService {
   }
 
   async save(agencyId: string, update: ConnectionPolicyUpdate, actor: Actor) {
-    if (!update.applications.every(registered))
+    if (!update.applications.every(registry.hasApplication))
       throw new BadRequestException("applications: Unknown application");
     const saved = await this.changes.save(agencyId, update, actor);
     if (saved === "stale") throw stale();
@@ -62,7 +62,8 @@ export class DirectorService {
   }
 
   async disconnectMany(agencyId: string, target: BulkDisconnect, actor: Actor) {
-    if (target.target === "application" && !registered(target.applicationId)) throw notFound();
+    if (target.target === "application" && !registry.hasApplication(target.applicationId))
+      throw notFound();
     const result = await this.changes.disconnectMany(agencyId, target, actor);
     if (result === "missing") throw notFound();
     if (result === "stale") throw stale();

@@ -1,11 +1,13 @@
 import { connectionPolicyUpdate } from "@cpsdesk/contracts";
-import { registered } from "../../oauth/clients";
+import { registry } from "../../oauth/clients";
 import { z } from "zod";
 
 // Later per-operation limits are a new version; this one only names applications.
 export const storedApplications = z.strictObject({
   version: z.literal(1),
-  applications: connectionPolicyUpdate.shape.applications.refine((ids) => ids.every(registered)),
+  applications: connectionPolicyUpdate.shape.applications.refine((ids) =>
+    ids.every(registry.hasApplication),
+  ),
 });
 
 export interface PolicyRow {

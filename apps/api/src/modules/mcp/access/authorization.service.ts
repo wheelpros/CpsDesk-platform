@@ -2,7 +2,7 @@ import { Injectable } from "@nestjs/common";
 import type { AgencyRow } from "@cpsdesk/db";
 import type { FastifyRequest } from "fastify";
 import { OAuthService } from "../../oauth/oauth.service";
-import { registered } from "../../oauth/clients";
+import { registry } from "../../oauth/clients";
 import { pilotScope } from "../../oauth/policy";
 import { StaffRepository } from "../../oauth/staff.repository";
 import type { StaffPrincipal } from "./principal";
@@ -23,7 +23,7 @@ export class AuthorizationService {
       agencyId: agency.id,
       userId: token.accountId,
       grantId: token.grantId,
-      applicationId: token.clientId,
+      applicationId: token.applicationId,
       requestId: req.id,
       agency: agency.name,
       displayName: person.name,
@@ -36,9 +36,10 @@ export class AuthorizationService {
     const bearer = /^Bearer ([\w.-]+)$/i.exec(req.headers.authorization ?? "")?.[1];
     if (!bearer) return;
     const token = await provider.AccessToken.find(bearer);
+    const client = registry.resolveClient(token?.clientId);
     if (
-      !token?.clientId ||
-      !registered(token.clientId) ||
+      !token ||
+      !client ||
       token.aud !== this.oauth.resource(agency) ||
       token.scope !== pilotScope
     )
@@ -46,11 +47,15 @@ export class AuthorizationService {
     const grant = await provider.Grant.find(token.grantId);
     if (
       !grant ||
-      grant.clientId !== token.clientId ||
+      grant.clientId !== client.clientId ||
       grant.accountId !== token.accountId ||
       grant.getResourceScope(this.oauth.resource(agency)) !== pilotScope
     )
       return;
-    return { clientId: token.clientId, accountId: token.accountId, grantId: token.grantId };
+    return {
+      applicationId: client.applicationId,
+      accountId: token.accountId,
+      grantId: token.grantId,
+    };
   }
 }
