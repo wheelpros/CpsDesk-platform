@@ -6,7 +6,7 @@ import {
 import { useQuery } from "@tanstack/react-query";
 import { UploadTileFace, uploadTileClassName } from "@/shared/ui/files/tiles/upload-tile-face";
 import { cn } from "@/shared/lib/cn";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { ListPager } from "@/shared/ui/list-pager";
@@ -38,6 +38,8 @@ type Status = (typeof LIBRARY_STATUSES)[number];
 /** A staff member's library: their own files, and what colleagues shared with them. */
 export function StaffFilesPage() {
   const { t } = useTranslation();
+  const uploadLabelId = useId();
+  const uploadHintId = `${uploadLabelId}-hint`;
   const filters = useFileFilters<Status>();
   const [view, setView] = useCollectionView("cpsdesk.files-view");
   const [opened, setOpened] = useState<string | null>(null);
@@ -67,17 +69,22 @@ export function StaffFilesPage() {
     <section {...drop.getRootProps({ className: "relative min-h-[70dvh]" })}>
       <input {...drop.getInputProps({ "aria-label": t("files.upload.choose") })} />
       <PageHeader title={t("nav.files")} description={t("files.staff.subtitle")} />
-      <button
-        type="button"
-        className={cn(uploadTileClassName, "mb-5 w-44 max-w-full")}
-        onClick={drop.open}
-      >
+      <div className={cn(uploadTileClassName, "mb-5 w-44 max-w-full")}>
+        <button
+          type="button"
+          aria-labelledby={uploadLabelId}
+          aria-describedby={uploadHintId}
+          className="absolute inset-0 z-10 rounded-xl"
+          onClick={drop.open}
+        />
         <UploadTileFace
           kind="documents"
           label={t("files.upload.action")}
           hint={t("files.staff.dropHint")}
+          titleId={uploadLabelId}
+          hintId={uploadHintId}
         />
-      </button>
+      </div>
       <FileToolbar
         filters={filters}
         statuses={LIBRARY_STATUSES}
