@@ -132,6 +132,9 @@ export const AUDIT_ACTIONS = {
     applications: text,
     disconnected: count,
   }),
+  "connected_app.client_registered": action("settings"),
+  "connected_app.client_suspended": action("settings", { disconnected: count }),
+  "connected_app.client_revoked": action("settings", { disconnected: count }),
   "connected_app.approved": action("account"),
   "connected_app.disconnected": action("settings", { userId: person }),
   "connected_app.bulk_disconnected": action("settings", {

@@ -168,6 +168,9 @@
         "restored": "استعاد <who>{{who}}</who> قسم <what>{{what}}</what>"
       },
       "connected_app": {
+        "client_registered": "<who>{{who}}</who> سجّل عميل OAuth",
+        "client_suspended": "<who>{{who}}</who> علّق عميل OAuth",
+        "client_revoked": "<who>{{who}}</who> ألغى تسجيل عميل OAuth",
         "policy_changed": "<who>{{who}}</who> غيّر التطبيقات التي يمكن للموظفين ربطها",
         "approved": "<who>{{who}}</who> ربط <what>{{what}}</what>",
         "disconnected": "<who>{{who}}</who> قطع اتصال <what>{{what}}</what>",

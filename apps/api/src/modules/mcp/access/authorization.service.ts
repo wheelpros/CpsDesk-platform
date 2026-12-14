@@ -2,7 +2,6 @@ import { Injectable } from "@nestjs/common";
 import type { AgencyRow } from "@cpsdesk/db";
 import type { FastifyRequest } from "fastify";
 import { OAuthService } from "../../oauth/oauth.service";
-import { registry } from "../../oauth/clients";
 import { pilotScope } from "../../oauth/policy";
 import { StaffRepository } from "../../oauth/staff.repository";
 import type { StaffPrincipal } from "./principal";
@@ -36,7 +35,7 @@ export class AuthorizationService {
     const bearer = /^Bearer ([\w.-]+)$/i.exec(req.headers.authorization ?? "")?.[1];
     if (!bearer) return;
     const token = await provider.AccessToken.find(bearer);
-    const client = registry.resolveClient(token?.clientId);
+    const client = await this.oauth.resolveClient(agency.id, token?.clientId);
     if (
       !token ||
       !client ||

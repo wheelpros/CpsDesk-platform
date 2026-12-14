@@ -168,6 +168,9 @@
         "restored": "<who>{{who}}</who> ha ripristinato il reparto <what>{{what}}</what>"
       },
       "connected_app": {
+        "client_registered": "<who>{{who}}</who> ha registrato un client OAuth",
+        "client_suspended": "<who>{{who}}</who> ha sospeso un client OAuth",
+        "client_revoked": "<who>{{who}}</who> ha revocato un client OAuth",
         "policy_changed": "<who>{{who}}</who> ha modificato le app che lo staff può collegare",
         "approved": "<who>{{who}}</who> ha collegato <what>{{what}}</what>",
         "disconnected": "<who>{{who}}</who> ha scollegato <what>{{what}}</what>",

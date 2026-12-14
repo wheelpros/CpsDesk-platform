@@ -5,8 +5,8 @@ type Registration = {
   redirectUris: readonly string[];
 };
 
-// Existing approvals store only the application ID. A second client on a profile
-// needs a durable, exact registration binding before it can be accepted.
+// A null registration identifies only the original one-to-one static mapping.
+// Other clients on that profile must carry a concrete registration UUID.
 export function createStaticRegistry(
   profiles: readonly Application[],
   registrations: readonly Registration[],
@@ -28,6 +28,8 @@ export function createStaticRegistry(
       return Object.freeze({
         clientId,
         applicationId,
+        registrationId: null,
+        refresh: true,
         name: application.name,
         redirectUris: Object.freeze([...redirectUris]),
       });

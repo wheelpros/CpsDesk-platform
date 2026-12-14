@@ -5,7 +5,6 @@ import type { PilotDecision } from "@cpsdesk/contracts";
 import type { ApiRequest } from "../../core/http/api-request";
 import { OAuthService } from "../oauth/oauth.service";
 import { GrantBindings } from "../oauth/provider/grant-bindings";
-import { registry } from "../oauth/clients";
 import { pilotScope } from "../oauth/policy";
 import { ConsentRepository } from "./consent.repository";
 import { PolicyRepository } from "./policy/policy.repository";
@@ -42,7 +41,7 @@ export class ConsentService {
     await this.bindings.bind(
       request.agencyId,
       grantId,
-      { sessionId: request.sessionId, applicationId: client.applicationId },
+      { sessionId: request.sessionId, accountId, client },
       request.revision,
       actor,
     );
@@ -55,7 +54,7 @@ export class ConsentService {
       throw new NotFoundException("Not found");
     });
     const { params } = details;
-    const client = registry.resolveClient(params.client_id);
+    const client = await this.oauth.resolveClient(agency.id, params.client_id);
     if (
       !client ||
       details.uid !== id ||

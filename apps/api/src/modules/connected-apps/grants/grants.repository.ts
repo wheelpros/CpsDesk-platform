@@ -5,7 +5,10 @@ import {
   count,
   desc,
   eq,
+  gt,
   isNull,
+  oauthClients,
+  users,
   mcpCalls,
   oauthGrants as grants,
   recordAudit,
@@ -14,6 +17,7 @@ import {
   withTenant,
   type Actor,
   type Db,
+  type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
@@ -21,11 +25,14 @@ import { appName } from "../../oauth/clients";
 import { policyIn } from "../policy/policy.repository";
 import { activeGrant, originSession } from "./active-grants";
 import { recordDisconnect } from "./revoke-grants.repository";
-import type { PilotConsent } from "./pilot-consent";
+import { resolveClientIn } from "../../oauth/registrations/clients.repository";
+import type { ClientIdentity } from "../../oauth/registrations/registration";
+import { pilotConsent, type PilotConsent } from "./pilot-consent";
 
 interface Approval {
   sessionId: string;
-  applicationId: string;
+  accountId: string;
+  client: ClientIdentity;
   providerHash: string;
   expiresAt: Date;
   consent: PilotConsent;
@@ -49,6 +56,26 @@ function activeFor(userId: string, allowed: string[]) {
   return and(eq(sessions.userId, userId), activeGrant(allowed));
 }
 
+async function activeStaffSession(tx: TenantTx, agencyId: string, approval: Approval) {
+  const [session] = await tx
+    .select({ id: sessions.id })
+    .from(sessions)
+    .innerJoin(users, and(eq(users.agencyId, sessions.agencyId), eq(users.id, sessions.userId)))
+    .where(
+      and(
+        eq(sessions.agencyId, agencyId),
+        eq(sessions.id, approval.sessionId),
+        eq(sessions.userId, approval.accountId),
+        isNull(sessions.revokedAt),
+        gt(sessions.expiresAt, sql`now()`),
+        eq(users.kind, "staff"),
+        eq(users.status, "active"),
+      ),
+    )
+    .for("share");
+  return !!session;
+}
+
 @Injectable()
 export class GrantsRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
@@ -57,42 +84,107 @@ export class GrantsRepository {
   create(agencyId: string, approval: Approval, revision: number, actor: Actor) {
     return withTenant(this.db, agencyId, async (tx) => {
       const policy = await policyIn(tx, "share");
-      if (policy.revision !== revision || !policy.allowed.includes(approval.applicationId))
+      const { accountId, client, ...values } = approval;
+      if (
+        policy.revision !== revision ||
+        !policy.allowed.includes(client.applicationId) ||
+        actor.userId !== accountId ||
+        !(await activeStaffSession(tx, agencyId, approval))
+      )
+        return false;
+      const current = await resolveClientIn(tx, agencyId, client.clientId, true);
+      if (
+        !current ||
+        current.applicationId !== client.applicationId ||
+        current.registrationId !== client.registrationId
+      )
         return false;
       const [grant] = await tx
         .insert(grants)
-        .values({ agencyId, ...approval })
+        .values({
+          agencyId,
+          ...values,
+          applicationId: current.applicationId,
+          registrationId: current.registrationId,
+        })
         .returning({ id: grants.id });
       await recordAudit(tx, agencyId, actor, {
         action: "connected_app.approved",
         targetType: "connected_app",
         targetId: grant!.id,
-        label: appName(approval.applicationId),
+        label: appName(current.applicationId),
         clientAccountId: null,
       });
       return true;
     });
   }
 
-  active(agencyId: string, userId: string, providerHash: string) {
+  eligible(
+    agencyId: string,
+    identity: { accountId: string; clientId: string; providerHash: string },
+  ) {
     return withTenant(this.db, agencyId, async (tx) => {
       const { allowed } = await policyIn(tx);
+      const client = await resolveClientIn(tx, agencyId, identity.clientId);
+      if (!client || !allowed.includes(client.applicationId)) return false;
       const [grant] = await tx
-        .select({ applicationId: grants.applicationId, consent: grants.consent })
+        .select({ consent: grants.consent })
         .from(grants)
         .innerJoin(sessions, originSession)
-        .where(and(activeFor(userId, allowed), eq(grants.providerHash, providerHash)));
-      return grant;
+        .where(
+          and(
+            activeFor(identity.accountId, allowed),
+            eq(grants.agencyId, agencyId),
+            eq(grants.providerHash, identity.providerHash),
+            eq(grants.applicationId, client.applicationId),
+            client.registrationId === null
+              ? isNull(grants.registrationId)
+              : eq(grants.registrationId, client.registrationId),
+          ),
+        );
+      if (!grant || !pilotConsent.safeParse(grant.consent).success) return false;
+      if (!client.registrationId) return true;
+      const used = await tx
+        .update(oauthClients)
+        .set({ lastUsedAt: sql`clock_timestamp()` })
+        .where(
+          and(
+            eq(oauthClients.agencyId, agencyId),
+            eq(oauthClients.id, client.registrationId),
+            eq(oauthClients.status, "active"),
+          ),
+        );
+      return used.rowCount === 1;
     });
   }
 
   async revoke(agencyId: string, providerHash: string) {
-    await withTenant(this.db, agencyId, (tx) =>
-      tx
+    await withTenant(this.db, agencyId, async (tx) => {
+      const [revoked] = await tx
         .update(grants)
         .set({ revokedAt: sql`now()` })
-        .where(and(eq(grants.providerHash, providerHash), isNull(grants.revokedAt))),
-    );
+        .where(
+          and(
+            eq(grants.agencyId, agencyId),
+            eq(grants.providerHash, providerHash),
+            isNull(grants.revokedAt),
+          ),
+        )
+        .returning({ id: grants.id, applicationId: grants.applicationId });
+      if (revoked)
+        await recordAudit(
+          tx,
+          agencyId,
+          { via: "system", userId: null, ipAddress: null, requestId: null },
+          {
+            action: "connected_app.disconnected",
+            targetType: "connected_app",
+            targetId: revoked.id,
+            label: appName(revoked.applicationId),
+            clientAccountId: null,
+          },
+        );
+    });
   }
 
   page(agencyId: string, userId: string, page: number) {
