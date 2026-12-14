@@ -22,7 +22,7 @@
       "subtitle": "Planen, schreiben und terminieren Sie Beiträge für Ihre Kunden.",
       "awaiting_one": "{{count}} Beitrag wartet auf die Antwort eines Kunden.",
       "awaiting_other": "{{count}} Beiträge warten auf die Antwort eines Kunden.",
-      "new": "Neuer Beitrag"
+      "new": "Neue Aufgabe"
     },
     "client": {
       "subtitle": "Beiträge, die Ihre Agentur für Sie vorbereitet hat, und was als Nächstes kommt.",

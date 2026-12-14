@@ -3,6 +3,10 @@ import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-quer
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/shared/lib/error-message";
+import { ApiRequestError } from "@/shared/lib/api";
+import { Button } from "@/shared/ui/button";
+import { Input } from "@/shared/ui/input";
+import { Dialog, DialogContent, DialogTitle } from "@/shared/ui/dialog";
 import { Badge } from "@/shared/ui/badge";
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
@@ -12,7 +16,7 @@ import { WorkStatusSelect } from "./work-status-select";
 
 const VARIANT = { todo: "neutral", in_progress: "warn", done: "success" } as const;
 
-/** Someone's progress on a post, set by them or by the post's author. */
+/** Someone's progress on a post, set by the assignee. */
 export function WorkStatusPill({ status }: { status: ContentWorkStatus }) {
   const { t } = useTranslation();
   return (
@@ -34,31 +38,87 @@ function useRefresh(alsoRefresh?: QueryKey) {
 interface OwnStatusSelectProps {
   postId: string;
   status: ContentWorkStatus;
+  requireEstimate?: boolean;
+  minutes?: number | null;
   wide?: boolean;
   /** Other lists showing this status, such as the dashboard's, to refresh after a save. */
   alsoRefresh?: QueryKey;
 }
 
 /** The viewer's own progress. Saves the moment it changes. */
-export function OwnStatusSelect({ postId, status, wide, alsoRefresh }: OwnStatusSelectProps) {
+export function OwnStatusSelect({
+  postId,
+  status,
+  wide,
+  alsoRefresh,
+  requireEstimate,
+  minutes,
+}: OwnStatusSelectProps) {
   const { t } = useTranslation();
   const refresh = useRefresh(alsoRefresh);
+  const [prompt, setPrompt] = useState(false);
   const save = useMutation({
-    mutationFn: (next: ContentWorkStatus) => contentApi.setMyStatus(postId, next),
+    mutationFn: ({ next, estimate }: { next: ContentWorkStatus; estimate?: number }) =>
+      contentApi.setMyStatus(postId, next, estimate),
     onSuccess: async () => {
+      setPrompt(false);
       toast.success(t("content.work.saved"));
       await refresh();
     },
-    onError: (error) => toast.error(errorMessage(error, t)),
+    onError: (error) => {
+      if (error instanceof ApiRequestError && error.status === 422) {
+        setPrompt(true);
+        return;
+      }
+      toast.error(errorMessage(error, t));
+    },
   });
   return (
-    <WorkStatusSelect
-      value={save.isPending && save.variables ? save.variables : status}
-      onChange={(next) => save.mutate(next)}
-      label={t("content.work.mine")}
-      wide={wide}
-      disabled={save.isPending}
-    />
+    <>
+      <WorkStatusSelect
+        value={save.isPending && save.variables ? save.variables.next : status}
+        onChange={(next) =>
+          next === "in_progress" && requireEstimate ? setPrompt(true) : save.mutate({ next })
+        }
+        label={t("content.work.mine")}
+        wide={wide}
+        disabled={save.isPending}
+      />
+      <Dialog open={prompt} onOpenChange={setPrompt}>
+        <DialogContent aria-describedby={undefined}>
+          <DialogTitle>{t("content.form.minutes")}</DialogTitle>
+          <form
+            className="grid gap-4"
+            onSubmit={(event) => {
+              event.preventDefault();
+              save.mutate({
+                next: "in_progress",
+                estimate: Number(new FormData(event.currentTarget).get("minutes")),
+              });
+            }}
+          >
+            <Input
+              name="minutes"
+              aria-label={t("content.form.minutes")}
+              defaultValue={minutes ?? ""}
+              type="number"
+              required
+              min={1}
+              max={2147483647}
+              step={1}
+            />
+            <div className="flex justify-end gap-2">
+              <Button type="button" variant="ghost" onClick={() => setPrompt(false)}>
+                {t("content.form.cancelStart")}
+              </Button>
+              <Button type="submit" disabled={save.isPending}>
+                {t("content.form.start")}
+              </Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
 

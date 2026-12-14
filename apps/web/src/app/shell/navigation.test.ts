@@ -5,7 +5,7 @@ import en from "@/locales/en";
 import {
   activeItem,
   canOpen,
-  CLIENT_PROFILE,
+  ACCOUNT_PROFILE,
   firstPage,
   menuFor,
   pageAt,
@@ -161,7 +161,7 @@ describe("who may open a URL", () => {
     expect(canOpen(client, "/clients")).toBe(false);
     expect(canOpen(client, "/profile")).toBe(true);
     expect(canOpen(staff("director"), "/help")).toBe(false);
-    expect(canOpen(staff("director"), "/profile")).toBe(false);
+    expect(canOpen(staff("director"), "/profile")).toBe(true);
   });
 
   it("sends someone to the first page they can open", () => {
@@ -170,12 +170,12 @@ describe("who may open a URL", () => {
   });
 
   it("finds the account menu's Profile page for a client", () => {
-    expect(pageAt(client, "/profile")).toBe(CLIENT_PROFILE);
+    expect(pageAt(client, "/profile")).toBe(ACCOUNT_PROFILE);
   });
 });
 
 describe("labels", () => {
-  const every = [...menuFor(staff("director")), ...menuFor(client), CLIENT_PROFILE];
+  const every = [...menuFor(staff("director")), ...menuFor(client), ACCOUNT_PROFILE];
   const lookup = (tree: unknown, key: string) =>
     key.split(".").reduce<unknown>((node, part) => (node as Record<string, unknown>)?.[part], tree);
 

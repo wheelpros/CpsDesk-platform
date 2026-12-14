@@ -23,7 +23,7 @@
       "awaiting_one": "{{count}} publication attend la réponse d'un client.",
       "awaiting_many": "{{count}} publications attendent la réponse d'un client.",
       "awaiting_other": "{{count}} publications attendent la réponse d'un client.",
-      "new": "Nouvelle publication"
+      "new": "Nouvelle tâche"
     },
     "client": {
       "subtitle": "Les publications préparées pour vous par votre agence, et ce qui arrive.",

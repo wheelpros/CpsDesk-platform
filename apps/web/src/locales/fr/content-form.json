@@ -1,7 +1,7 @@
 {
   "content": {
     "form": {
-      "newTitle": "Nouvelle publication",
+      "newTitle": "Nouvelle tâche",
       "newSubtitle": "Trois courtes étapes : la publication, l'équipe, puis la publication en ligne.",
       "editTitle": "Modifier la publication",
       "editSubtitle": "Modifiez la publication, son équipe ou sa date de sortie.",
@@ -23,6 +23,11 @@
       "clientFiles": "Fichiers",
       "clientFilesHint": "Le client peut les ouvrir et les télécharger.",
       "files": "Fichiers",
+      "assignmentNote": "Consigne individuelle",
+      "requireEstimate": "Demander une estimation au démarrage",
+      "minutes": "Durée estimée en minutes",
+      "start": "Commencer",
+      "cancelStart": "Annuler",
       "people": "Personnes sur cette publication",
       "addPeople": "Ajouter une personne",
       "searchPeople": "Rechercher des personnes",

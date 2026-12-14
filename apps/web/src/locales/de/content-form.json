@@ -1,7 +1,7 @@
 {
   "content": {
     "form": {
-      "newTitle": "Neuer Beitrag",
+      "newTitle": "Neue Aufgabe",
       "newSubtitle": "Drei kurze Schritte: der Beitrag, das Team, dann die Veröffentlichung.",
       "editTitle": "Beitrag bearbeiten",
       "editSubtitle": "Ändern Sie den Beitrag, sein Team oder wann er erscheint.",
@@ -23,6 +23,11 @@
       "clientFiles": "Dateien",
       "clientFilesHint": "Der Kunde kann diese öffnen und herunterladen.",
       "files": "Dateien",
+      "assignmentNote": "Aufgabenhinweis",
+      "requireEstimate": "Beim Start eine Schätzung anfordern",
+      "minutes": "Geschätzte Minuten",
+      "start": "Arbeit beginnen",
+      "cancelStart": "Abbrechen",
       "people": "Personen an diesem Beitrag",
       "addPeople": "Person hinzufügen",
       "searchPeople": "Personen suchen",

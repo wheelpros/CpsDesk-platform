@@ -20,6 +20,7 @@ describe("inquiries across agencies", () => {
     const theirs = await inquiryOf("beta");
     const url = `/api/inquiries/${theirs.id}`;
     const attempts = await Promise.all([
+      call("POST", `${url}/read`, host("acme")),
       call("GET", url, host("acme")),
       call("PUT", url, host("acme"), {
         ...inquiryInput(),

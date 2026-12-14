@@ -8,9 +8,17 @@ import { cn } from "@/shared/lib/cn";
 import { useSidebar } from "@/shared/ui/sidebar";
 import { AccountMenuContent } from "./account-menu-content";
 
-/** The first letter of a name, as the original portal's avatar showed it. */
-export function initialOf(name: string): string {
-  return Array.from(name.trim())[0]?.toLocaleUpperCase() ?? "?";
+import { useQuery } from "@tanstack/react-query";
+import { myProfileQuery } from "@/features/profile/profile-api";
+import { Avatar, AvatarImage, AvatarFallback, initialOf } from "@/shared/ui/avatar";
+export function AccountAvatar({ name }: { name: string }) {
+  const { data } = useQuery(myProfileQuery);
+  return (
+    <Avatar aria-hidden>
+      {data?.photoUrl && <AvatarImage src={data.photoUrl} alt="" />}
+      <AvatarFallback className="bg-brand-soft text-ink">{initialOf(name)}</AvatarFallback>
+    </Avatar>
+  );
 }
 
 /** Under the name: the staff member's role, or for a client, that they are one. */
@@ -21,7 +29,7 @@ function useSubtitle(user: CurrentUser): string {
 }
 
 /**
- * The account card at the foot of the sidebar, opening Profile (clients) and
+ * The account card at the foot of the sidebar, opening Profile and
  * Sign out. On phones the top bar carries the account instead.
  */
 export function AccountMenu() {
@@ -39,12 +47,7 @@ export function AccountMenu() {
         title={isRail ? user.name : undefined}
         className="flex w-full items-center gap-2.5 rounded-control border border-line bg-surface p-2.25 text-start text-ink hover:bg-nav-hover group-data-[mode=rail]/sidebar:justify-center group-data-[mode=rail]/sidebar:p-1.75"
       >
-        <span
-          aria-hidden
-          className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-soft text-[13px] font-extrabold text-ink"
-        >
-          {initialOf(user.name)}
-        </span>
+        <AccountAvatar name={user.name} />
         <span className="min-w-0 flex-1 group-data-[mode=rail]/sidebar:sr-only">
           <span className="block truncate text-[13px] font-bold">
             <bdi>{user.name}</bdi>

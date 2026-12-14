@@ -54,6 +54,7 @@ export const inquiriesApi = {
     request(inquiryDetailSchema, `${inquiry(id)}/status`, send("POST", { status })),
   duplicate: (id: string): Promise<InquiryDetail> =>
     request(inquiryDetailSchema, `${inquiry(id)}/duplicate`, send("POST")),
+  markRead: (id: string) => request(nothing, `${inquiry(id)}/read`, send("POST")),
   delete: (id: string) => request(nothing, inquiry(id), send("DELETE")),
   exportUrl: (id: string) => `/api${inquiry(id)}/leads/export`,
 

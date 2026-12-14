@@ -1,7 +1,7 @@
 {
   "content": {
     "form": {
-      "newTitle": "Nueva publicación",
+      "newTitle": "Nueva tarea",
       "newSubtitle": "Tres pasos cortos: la publicación, el equipo y la publicación final.",
       "editTitle": "Editar publicación",
       "editSubtitle": "Cambia la publicación, su equipo o cuándo sale.",
@@ -23,6 +23,11 @@
       "clientFiles": "Archivos",
       "clientFilesHint": "El cliente puede abrirlos y descargarlos.",
       "files": "Archivos",
+      "assignmentNote": "Nota de la tarea",
+      "requireEstimate": "Pedir una estimación al empezar",
+      "minutes": "Minutos estimados",
+      "start": "Empezar",
+      "cancelStart": "Cancelar",
       "people": "Personas en esta publicación",
       "addPeople": "Añadir una persona",
       "searchPeople": "Buscar personas",

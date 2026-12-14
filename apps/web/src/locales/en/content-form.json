@@ -1,7 +1,7 @@
 {
   "content": {
     "form": {
-      "newTitle": "New post",
+      "newTitle": "New task",
       "newSubtitle": "Three short steps: the post, the team, then publishing.",
       "editTitle": "Edit post",
       "editSubtitle": "Change the post, its team or when it goes out.",
@@ -23,6 +23,11 @@
       "clientFiles": "Files",
       "clientFilesHint": "The client can open and download these.",
       "files": "Files",
+      "assignmentNote": "Assignment note",
+      "requireEstimate": "Require an estimate when starting",
+      "minutes": "Estimated minutes",
+      "start": "Start work",
+      "cancelStart": "Cancel",
       "people": "People on this post",
       "addPeople": "Add a person",
       "searchPeople": "Search people",

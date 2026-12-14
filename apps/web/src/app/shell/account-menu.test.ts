@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { initialOf } from "./account-menu";
+import { initialOf } from "@/shared/ui/avatar";
 
 describe("initialOf", () => {
   it("takes the first letter, capitalised", () => {

@@ -15,6 +15,7 @@ import {
   ilike,
   inArray,
   inquiries,
+  inquiryLeads,
   or,
   sql,
   users,
@@ -25,7 +26,7 @@ import {
 import { DB } from "../../../core/database/database.module";
 import { containsPattern, offsetOf } from "../../../core/http/paging";
 import { questionsOf } from "../inquiry-questions";
-import { leadCounts, ownersListed, statsOf } from "./inquiry-summary";
+import { unread, leadCounts, ownersListed, statsOf } from "./inquiry-summary";
 import { takingAnswers } from "../taking-answers";
 
 interface NamedRow {
@@ -45,7 +46,7 @@ export interface InquiriesPageData {
 export class InquiriesRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
-  async page(agencyId: string, query: InquiriesQuery): Promise<InquiriesPageData> {
+  async page(agencyId: string, query: InquiriesQuery, userId: string): Promise<InquiriesPageData> {
     const where = and(
       query.q
         ? or(
@@ -65,19 +66,32 @@ export class InquiriesRepository {
         .offset(offsetOf(query.page));
       const [total] = await tx.select({ n: count() }).from(inquiries).where(where);
       return {
-        items: await withCounts(tx, items),
+        items: await withCounts(tx, items, userId),
         total: total!.n,
-        stats: await statsOf(tx),
+        stats: await statsOf(tx, userId),
         owners: await ownersListed(tx),
       };
     });
   }
 
-  async find(agencyId: string, id: string): Promise<Omit<InquiryDetail, "canManage"> | null> {
+  async markRead(agencyId: string, id: string, userId: string) {
+    await withTenant(this.db, agencyId, async (tx) => {
+      await tx
+        .update(inquiryLeads)
+        .set({ readBy: sql`array_append(${inquiryLeads.readBy}, ${userId}::uuid)` })
+        .where(and(eq(inquiryLeads.inquiryId, id), unread(userId)));
+    });
+  }
+
+  async find(
+    agencyId: string,
+    id: string,
+    userId: string,
+  ): Promise<Omit<InquiryDetail, "canManage"> | null> {
     return withTenant(this.db, agencyId, async (tx) => {
       const [row] = await summaries(tx).where(eq(inquiries.id, id));
       if (!row) return null;
-      const [summary] = await withCounts(tx, [row]);
+      const [summary] = await withCounts(tx, [row], userId);
       return {
         ...summary!,
         intro: row.inquiry.intro,
@@ -116,10 +130,15 @@ const summaries = (tx: TenantTx) =>
 
 type SummaryRow = Awaited<ReturnType<typeof summaries>>[number];
 
-async function withCounts(tx: TenantTx, rows: readonly SummaryRow[]): Promise<InquirySummary[]> {
+async function withCounts(
+  tx: TenantTx,
+  rows: readonly SummaryRow[],
+  userId: string,
+): Promise<InquirySummary[]> {
   const counts = await leadCounts(
     tx,
     rows.map((row) => row.inquiry.id),
+    userId,
   );
   return rows.map(({ inquiry, owner, takingAnswers: isTaking }) => ({
     id: inquiry.id,
