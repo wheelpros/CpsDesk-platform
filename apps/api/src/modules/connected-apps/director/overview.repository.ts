@@ -1,3 +1,4 @@
+import { connectionFields } from "../grants/grants.repository";
 import { Inject, Injectable } from "@nestjs/common";
 import { PAGE_SIZE, type StaffConnectionQuery } from "@cpsdesk/contracts";
 import {
@@ -65,11 +66,7 @@ export class OverviewRepository {
       );
       const rows = await tx
         .select({
-          id: grants.id,
-          applicationId: grants.applicationId,
-          createdAt: grants.createdAt,
-          expiresAt: grants.expiresAt,
-          consent: grants.consent,
+          ...connectionFields,
           person: { id: users.id, name: users.name },
         })
         .from(grants)

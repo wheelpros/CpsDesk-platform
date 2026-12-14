@@ -55,6 +55,25 @@ export function transportCases(fixture: McpFixture) {
     }
   });
 
+  it("aborts slow tools at the transport deadline", async () => {
+    const { portal, tokens } = fixture();
+    const { access_token } = await tokens();
+    const slow = await replica(
+      portal,
+      (signal) =>
+        new Promise<void>((resolve) => {
+          signal.addEventListener("abort", () => resolve(), { once: true });
+        }),
+    );
+    try {
+      const response = await invoke(slow.fetch, access_token);
+      expect(response.status).toBe(504);
+      expect(await response.json()).toEqual({});
+    } finally {
+      await slow.close();
+    }
+  }, 30000);
+
   it("refuses a staff read even when called directly by name", async () => {
     const { first, tokens } = fixture();
     const { access_token } = await tokens();

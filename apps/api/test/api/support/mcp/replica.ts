@@ -1,3 +1,4 @@
+import { OAuthRedis } from "../../../../src/modules/oauth/provider/oauth-redis";
 import type { AddressInfo } from "node:net";
 import { createApp } from "../../../../src/app";
 import { McpService } from "../../../../src/modules/mcp/mcp.service";
@@ -27,6 +28,7 @@ export async function replica(portal: TestApp, onCall?: (signal: AbortSignal) =>
     const gateway = await proxy(port);
     return {
       ...gateway,
+      disconnectOAuth: () => app.get(OAuthRedis).client.disconnect(),
       close: async () => {
         await gateway.close();
         await app.close();

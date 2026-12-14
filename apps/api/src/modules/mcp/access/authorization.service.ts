@@ -39,7 +39,7 @@ export class AuthorizationService {
     if (
       !token?.clientId ||
       !registered(token.clientId) ||
-      token.aud !== this.oauth.resource ||
+      token.aud !== this.oauth.resource(agency) ||
       token.scope !== pilotScope
     )
       return;
@@ -48,7 +48,7 @@ export class AuthorizationService {
       !grant ||
       grant.clientId !== token.clientId ||
       grant.accountId !== token.accountId ||
-      grant.getResourceScope(this.oauth.resource) !== pilotScope
+      grant.getResourceScope(this.oauth.resource(agency)) !== pilotScope
     )
       return;
     return { clientId: token.clientId, accountId: token.accountId, grantId: token.grantId };

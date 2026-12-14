@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Req, Res } from "@nestjs/common";
+import {
+  Controller,
+  ForbiddenException,
+  NotFoundException,
+  Get,
+  Post,
+  Req,
+  Res,
+} from "@nestjs/common";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import type { AgencyRow } from "@cpsdesk/db";
 import { CurrentAgency } from "../../core/tenancy/tenant.guard";
@@ -6,15 +14,14 @@ import { ProtocolRoute } from "../../core/http/protocol-route";
 import { OAuthService } from "../oauth/oauth.service";
 import { protectedMetadata } from "../oauth/discovery/discovery";
 import { AuthorizationService } from "./access/authorization.service";
-import { McpService } from "./mcp.service";
-import { serveMcp } from "./transport/streamable-http";
+import { CallService } from "./transport/call.service";
 
 @Controller("mcp")
 export class McpController {
   constructor(
     private oauth: OAuthService,
     private access: AuthorizationService,
-    private mcp: McpService,
+    private calls: CallService,
   ) {}
   @ProtocolRoute()
   @Get()
@@ -35,17 +42,26 @@ export class McpController {
     @Res() reply: FastifyReply,
   ) {
     reply.header("cache-control", "no-store");
-    const principal = await this.access.resolve(agency, req);
+    const principal = await this.access.resolve(agency, req).catch(async (error: unknown) => {
+      if (error instanceof NotFoundException) throw error;
+      await this.calls.rejected(
+        agency.id,
+        req,
+        error instanceof ForbiddenException ? "denied" : "failed",
+      );
+      throw error;
+    });
     if (!principal) {
-      const metadata = this.oauth.issuer + "/" + protectedMetadata;
+      await this.calls.rejected(agency.id, req, "denied");
+      const metadata = this.oauth.issuer(agency) + "/" + protectedMetadata;
       return reply
         .code(401)
         .header("www-authenticate", `Bearer resource_metadata="${metadata}"`)
         .send();
     }
-    return serveMcp(req, reply, {
-      resource: this.oauth.resource,
-      handler: this.mcp.handler(principal),
+    return this.calls.serve(req, reply, {
+      resource: this.oauth.resource(agency),
+      principal,
     });
   }
 }

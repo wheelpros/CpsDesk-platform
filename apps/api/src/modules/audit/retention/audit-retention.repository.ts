@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { activeAgencyIds, pruneAuditEvents, withTenant, type Db } from "@cpsdesk/db";
+import { activeAgencyIds, pruneAuditEvents, sql, withTenant, type Db } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 
 /** prune_audit_events() removes at most this many rows a call. */
@@ -17,7 +17,11 @@ export class AuditRetentionRepository {
   async removeOld(agencyId: string): Promise<void> {
     let removed = BATCH;
     while (removed === BATCH) {
-      removed = await withTenant(this.db, agencyId, (tx) => pruneAuditEvents(tx));
+      removed = await withTenant(this.db, agencyId, async (tx) => {
+        const audit = await pruneAuditEvents(tx);
+        const calls = await tx.execute<{ n: number }>(sql`select prune_mcp_calls() as n`);
+        return Math.max(audit, calls.rows[0]!.n);
+      });
     }
   }
 }

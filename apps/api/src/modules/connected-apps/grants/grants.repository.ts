@@ -6,6 +6,7 @@ import {
   desc,
   eq,
   isNull,
+  mcpCalls,
   oauthGrants as grants,
   recordAudit,
   sessions,
@@ -30,8 +31,14 @@ interface Approval {
   consent: PilotConsent;
 }
 
-const connectionFields = {
+export const connectionFields = {
   id: grants.id,
+  lastUsedAt: sql<Date | null>`(
+  select max(${mcpCalls.createdAt}) from ${mcpCalls}
+  where ${mcpCalls.agencyId} = ${grants.agencyId}
+    and ${mcpCalls.grantHash} = ${grants.providerHash}
+    and ${mcpCalls.outcome} = 'success'
+  )`.mapWith(grants.createdAt),
   applicationId: grants.applicationId,
   createdAt: grants.createdAt,
   expiresAt: grants.expiresAt,

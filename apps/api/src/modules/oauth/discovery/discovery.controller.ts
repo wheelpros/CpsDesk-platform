@@ -13,12 +13,12 @@ export class DiscoveryController {
   @Get(resourcePaths)
   resource(@CurrentAgency() agency: AgencyRow, @Req() req: FastifyRequest) {
     this.oauth.checkHost(agency, req);
-    return resourceDocument(this.oauth.issuer, this.oauth.resource);
+    return resourceDocument(this.oauth.issuer(agency), this.oauth.resource(agency));
   }
   @ProtocolRoute()
   @Get(serverMetadata)
   server(@CurrentAgency() agency: AgencyRow, @Req() req: FastifyRequest) {
     this.oauth.checkHost(agency, req);
-    return serverDocument(this.oauth.issuer);
+    return serverDocument(this.oauth.issuer(agency));
   }
 }

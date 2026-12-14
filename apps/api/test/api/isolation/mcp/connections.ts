@@ -38,6 +38,9 @@ export function connectionCases(fixture: McpFixture) {
       expect((await remove(cookie, path + "/" + id)).statusCode).toBe(404);
     }
     expect((await invoke(first.fetch, issued.access_token)).status).toBe(200);
+    const used = connectionPage.parse((await call(owner, "GET", path)).json());
+    expect(used.items.find((x) => x.id === grant.id)?.lastUsedAt).toEqual(expect.any(String));
+    expect(used.items.find((x) => x.id !== grant.id)?.lastUsedAt).toBeNull();
     const replies = await Promise.all([remove(owner, url), remove(owner, url)]);
     expect(replies.map((r) => r.statusCode).sort()).toEqual([204, 404]);
     for (const server of [first, second]) {

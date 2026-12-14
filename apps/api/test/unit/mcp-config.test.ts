@@ -22,3 +22,11 @@ it("requires shared storage and a runtime cookie secret when enabled", () => {
   expect(() => loadConfig({ ...enabled, REDIS_URL: undefined })).toThrow("REDIS_URL");
   expect(loadConfig(enabled).MCP_PILOT).toBe(true);
 });
+
+it("keeps production allowlists separate from demo switching", () => {
+  const config = { ...env, MCP_AGENCIES: "acme,beta" };
+  expect(loadConfig(config).MCP_AGENCIES).toEqual(["acme", "beta"]);
+  for (const MCP_AGENCIES of ["demo", "beta,demo", "*", "acme.test"])
+    expect(() => loadConfig({ ...env, MCP_AGENCIES })).toThrow();
+  expect(() => loadConfig({ ...config, DEMO_MODE: "true" })).toThrow();
+});

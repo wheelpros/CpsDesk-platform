@@ -37,7 +37,7 @@ export class ConsentService {
     if (body.decision === "deny") return { provider, result: { error: "access_denied" as const } };
     if (!allowed) throw new ForbiddenException();
     const grant = new provider.Grant({ accountId, clientId: app.client_id });
-    grant.addResourceScope(this.oauth.resource, pilotScope);
+    grant.addResourceScope(this.oauth.resource(flow.agency), pilotScope);
     const grantId = await grant.save();
     await this.bindings.bind(
       request.agencyId,
@@ -60,7 +60,7 @@ export class ConsentService {
       !app ||
       details.uid !== id ||
       details.session ||
-      params.resource !== this.oauth.resource ||
+      params.resource !== this.oauth.resource(agency) ||
       params.scope !== pilotScope ||
       params.code_challenge_method !== "S256" ||
       params.redirect_uri !== app.redirect_uris[0]
