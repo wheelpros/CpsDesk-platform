@@ -407,6 +407,20 @@
       "when": 1797237976176,
       "tag": "0057_task_estimates_inquiry_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1797287989020,
+      "tag": "0058_oauth_clients",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1797288001501,
+      "tag": "0059_oauth_clients_rls",
+      "breakpoints": true
     }
   ]
 }

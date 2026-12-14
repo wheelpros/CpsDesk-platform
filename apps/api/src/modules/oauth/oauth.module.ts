@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common";
 import { GrantsModule } from "../connected-apps/grants/grants.module";
+import { ClientsRepository } from "./registrations/clients.repository";
 import { OAuthController } from "./oauth.controller";
 import { DiscoveryController } from "./discovery/discovery.controller";
 import { OAuthService } from "./oauth.service";
@@ -9,7 +10,7 @@ import { StaffRepository } from "./staff.repository";
 @Module({
   imports: [GrantsModule],
   controllers: [OAuthController, DiscoveryController],
-  providers: [OAuthService, OAuthRedis, GrantBindings, StaffRepository],
-  exports: [OAuthService, OAuthRedis, GrantBindings, StaffRepository],
+  providers: [ClientsRepository, OAuthService, OAuthRedis, GrantBindings, StaffRepository],
+  exports: [ClientsRepository, OAuthService, OAuthRedis, GrantBindings, StaffRepository],
 })
 export class OAuthModule {}

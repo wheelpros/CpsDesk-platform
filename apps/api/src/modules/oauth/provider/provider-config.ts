@@ -1,4 +1,6 @@
-import type { Configuration } from "oidc-provider" with { "resolution-mode": "import" };
+import type { ClientMetadata, Configuration } from "oidc-provider" with {
+  "resolution-mode": "import",
+};
 import { registry } from "../clients";
 import {
   clientAuth,
@@ -9,17 +11,27 @@ import {
   resumeCookie,
 } from "../policy";
 
+// whoami is a resource scope. The provider rejects it as an issuer scope.
+export function providerMetadata(client: {
+  clientId: string;
+  name: string;
+  redirectUris: readonly string[];
+  refresh: boolean;
+}): ClientMetadata {
+  return {
+    client_id: client.clientId,
+    client_name: client.name,
+    redirect_uris: [...client.redirectUris],
+    token_endpoint_auth_method: clientAuth,
+    grant_types: client.refresh ? [...grantTypes] : ["authorization_code"],
+    response_types: ["code"],
+  };
+}
+
 export function providerConfig(secret: string): Configuration {
   const cookie = { secure: true, httpOnly: true, signed: true, sameSite: "lax" as const };
   return {
-    clients: registry.clients.map((client) => ({
-      client_id: client.clientId,
-      client_name: client.name,
-      redirect_uris: [...client.redirectUris],
-      token_endpoint_auth_method: clientAuth,
-      grant_types: [...grantTypes],
-      response_types: ["code"],
-    })),
+    clients: registry.clients.map(providerMetadata),
     responseTypes: ["code"],
     cookies: {
       keys: [secret],
@@ -34,7 +46,7 @@ export function providerConfig(secret: string): Configuration {
     routes: providerRoutes,
     interactions: { url: (_, interaction) => "/api/oauth/connect/" + interaction.uid },
     ttl: lifetimeSeconds,
-    issueRefreshToken: () => true,
+    issueRefreshToken: (_, client) => client.grantTypeAllowed("refresh_token"),
     rotateRefreshToken: true,
     expiresWithSession: () => false,
     renderError: (ctx) => {

@@ -27,7 +27,7 @@ export interface TestDatabase {
   stop: () => Promise<void>;
 }
 
-export async function startTestDatabase(): Promise<TestDatabase> {
+export async function startTestDatabase(folder = migrationsFolder): Promise<TestDatabase> {
   const container = await new PostgreSqlContainer("postgres:17-alpine")
     .withDatabase(DATABASE)
     .start();
@@ -40,7 +40,7 @@ export async function startTestDatabase(): Promise<TestDatabase> {
     return url.toString();
   };
   const ownerUrl = urlFor("cps_owner", OWNER_PASSWORD);
-  await runMigrations(ownerUrl, migrationsFolder);
+  await runMigrations(ownerUrl, folder);
 
   return {
     container,

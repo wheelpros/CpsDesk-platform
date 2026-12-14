@@ -32,10 +32,15 @@ export async function authorize(
   send: ReturnType<typeof localFetch>,
   cookie: string,
   decision = "allow",
-  options: { client?: "Claude" | "ChatGPT"; beforeDecision?: () => Promise<void> } = {},
+  options: {
+    clientId?: string;
+    client?: "Claude" | "ChatGPT";
+    beforeDecision?: () => Promise<void>;
+  } = {},
 ) {
   const request = authorizationRequest(options.client ?? "ChatGPT");
   const { verifier, state, url, redirect_uri } = request;
+  if (options.clientId) url.searchParams.set("client_id", options.clientId);
   const jar = new Map<string, string>();
   let next = url;
   for (let hop = 0; hop < 8 && next.origin === issuer; hop++) {
@@ -78,7 +83,7 @@ export async function authorize(
     code: next.searchParams.get("code") ?? "",
     error: next.searchParams.get("error"),
     code_verifier: verifier,
-    client_id: request.client_id,
+    client_id: options.clientId ?? request.client_id,
     redirect_uri,
   };
 }

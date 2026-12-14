@@ -1,6 +1,6 @@
 # MCP automatic OAuth registration
 
-**Current authorization** Local Phase 1 only. Later work, real host tests, deployments, pushes, merges and infrastructure changes require owner approval. Finish the MCP workstream before independent platform refactors.
+**Current authorization** Local Phase 2 storage only. Later work, real host tests, deployments, pushes, merges and infrastructure changes require owner approval. Finish the MCP workstream before independent platform refactors.
 
 ## Outcome and evidence
 
@@ -36,17 +36,19 @@ pnpm lint
 pnpm format:check
 ```
 
-The initial build and typecheck passed. On the unmodified application the focused suite passed 67 tests in 12 files with disposable PostgreSQL and Redis. This includes the existing static behavior, not future registration flows. Repeat after the change. Stop after local Phase 1 verification.
+The initial build and typecheck passed. On the unmodified application the focused suite passed 67 tests in 12 files with disposable PostgreSQL and Redis. This includes the existing static behavior, not future registration flows. The Phase 1 merge (PR #38, `e740e2b`) passed the same baseline with 72 tests in 14 files before Phase 2 work began.
 
-## Later phases awaiting approval
+## Phase 2 — storage
 
-### Phase 2 — storage
+See [decision 0002](decisions/0002-oauth-client-storage.md) for the local implementation and migration precautions.
 
 The Redis adapter requires a positive TTL. Provider DCR Client.upsert has no TTL. Route Client operations to a dedicated tenant repository. Leave expiring artifacts and replay controls in Redis. For CIMD keep validation state separate from provider Client.find so persisted snapshots never bypass revalidation.
 
 Add oauth_clients with agency_id, internal UUID, exact client_id, application_id, method, safe label, bounded approved metadata, digest, status, created, validated, last-used and revoked timestamps. No secrets. Unique tenant and client, tenant and UUID, and a composite reference including profile for grants. Index tenant with application and status, plus cleanup age. Use forced RLS, tenantPolicy, restricted cps_app privileges, immutable identity and revocation history. Add a nullable agency-bound client reference to oauth_grants. Null is allowed only for the original static mappings. Resolve both identities and lock current eligibility on approval. Validate grant account, client and registration on refresh and every bearer use. Preserve immutable consent and audit.
 
 Test two agencies, missing tenant, duplicate races, upgrade from old data, restarts and two replicas. Keep the pilot off through incompatible cutovers. Recheck the migration journal when implementing.
+
+## Later phases awaiting approval
 
 ### Phase 3 — CIMD
 

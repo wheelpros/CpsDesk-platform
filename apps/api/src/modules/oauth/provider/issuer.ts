@@ -5,8 +5,10 @@ import { sharedStorage } from "./redis-adapter";
 import { providerConfig, providerFeatures } from "./provider-config";
 import type { GrantBindings } from "./grant-bindings";
 import type { StaffRepository } from "../staff.repository";
+import type { ClientsRepository } from "../registrations/clients.repository";
 
 type IssuerOptions = {
+  clients: ClientsRepository;
   agencyId: string;
   issuer: string;
   resource: string;
@@ -22,7 +24,7 @@ export async function createIssuer(redis: Redis, options: IssuerOptions) {
   const { privateKey } = await promisify(generateKeyPair)("rsa", { modulusLength: 2048 });
   const provider = new Provider(issuer, {
     ...providerConfig(secret),
-    adapter: await sharedStorage(redis, agencyId, bindings),
+    adapter: await sharedStorage(redis, agencyId, bindings, options.clients),
     jwks: { keys: [{ ...privateKey.export({ format: "jwk" }), kty: "RSA", use: "sig" }] },
     features: await providerFeatures(resource),
     findAccount: async (_, accountId) =>

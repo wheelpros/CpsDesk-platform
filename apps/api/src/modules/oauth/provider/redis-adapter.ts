@@ -1,3 +1,5 @@
+import type { ClientsRepository } from "../registrations/clients.repository";
+import { clientAdapter } from "./client-adapter";
 import type { GrantBindings } from "./grant-bindings";
 import { oauthKey } from "./oauth-redis";
 import type { Redis } from "ioredis";
@@ -14,10 +16,13 @@ export async function sharedStorage(
   redis: Redis,
   agencyId: string,
   bindings: GrantBindings,
+  clients: ClientsRepository,
 ): Promise<AdapterFactory> {
   const { errors } = await import("oidc-provider");
   return (model) =>
-    new ProviderRecords(redis, agencyId, model, bindings, () => new errors.InvalidGrant());
+    model === "Client"
+      ? clientAdapter(agencyId, clients)
+      : new ProviderRecords(redis, agencyId, model, bindings, () => new errors.InvalidGrant());
 }
 
 class ProviderRecords {

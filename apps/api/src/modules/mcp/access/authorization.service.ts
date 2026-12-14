@@ -2,7 +2,7 @@ import { Injectable } from "@nestjs/common";
 import type { AgencyRow } from "@cpsdesk/db";
 import type { FastifyRequest } from "fastify";
 import { OAuthService } from "../../oauth/oauth.service";
-import { registry } from "../../oauth/clients";
+import { ClientsRepository } from "../../oauth/registrations/clients.repository";
 import { pilotScope } from "../../oauth/policy";
 import { StaffRepository } from "../../oauth/staff.repository";
 import type { StaffPrincipal } from "./principal";
@@ -11,6 +11,7 @@ import type { StaffPrincipal } from "./principal";
 export class AuthorizationService {
   constructor(
     private oauth: OAuthService,
+    private readonly clients: ClientsRepository,
     private staff: StaffRepository,
   ) {}
   async resolve(agency: AgencyRow, req: FastifyRequest): Promise<StaffPrincipal | undefined> {
@@ -36,7 +37,7 @@ export class AuthorizationService {
     const bearer = /^Bearer ([\w.-]+)$/i.exec(req.headers.authorization ?? "")?.[1];
     if (!bearer) return;
     const token = await provider.AccessToken.find(bearer);
-    const client = registry.resolveClient(token?.clientId);
+    const client = await this.clients.resolveClient(agency.id, token?.clientId);
     if (
       !token ||
       !client ||
