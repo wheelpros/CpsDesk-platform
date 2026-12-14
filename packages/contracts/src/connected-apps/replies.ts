@@ -10,6 +10,7 @@ const connection = z.strictObject({
   applicationId: z.string(),
   applicationName: z.string(),
   capabilities,
+  lastUsedAt: z.iso.datetime().nullable().optional(),
   connectedAt: z.iso.datetime(),
   expiresAt: z.iso.datetime(),
 });
