@@ -1,9 +1,40 @@
 import { describe, expect, it } from "vitest";
+import { myWorkSchema, teamWorkSchema } from "@cpsdesk/contracts";
+import { inquiryFixtures } from "../support/inquiry-fixtures";
 import { hostOf as host, originOf, signIn } from "../support/test-app";
 import { twoAgencies } from "../support/two-agencies";
 
 const agencies = twoAgencies();
 const { cookies, call, clientsOf } = agencies;
+
+async function directorTasks(subdomain: string) {
+  const use = inquiryFixtures(agencies.testApp, subdomain);
+  const director = cookies[subdomain]!;
+  const directorId = await use.idOf(director);
+  const post = {
+    title: "Launch post",
+    clientId: null,
+    platform: "Instagram",
+    type: "social",
+    shape: "square",
+    caption: "<p>Launch</p>",
+    link: null,
+    priority: "medium",
+    dueDate: null,
+    notes: null,
+    date: null,
+    time: null,
+    publishNow: true,
+    teammates: [{ userId: directorId }],
+  };
+  const created = await call("POST", "/api/content", host(subdomain), post);
+  expect(created.statusCode, created.body).toBe(201);
+  const { id: postId } = created.json<{ id: string }>();
+  const inquiry = await use.create(director, { ownerUserId: directorId });
+  await use.submit(inquiry, { name: "Launch lead" });
+  const lead = await use.latestLead(director, inquiry);
+  return { post, postId, leadId: lead.id };
+}
 
 describe("the dashboard across agencies", () => {
   /** A beta phase the beta director is on, in a project of beta's first client. */
@@ -60,6 +91,61 @@ describe("the dashboard across agencies", () => {
     expect(acme.people.map((p: { name: string }) => p.name)).not.toContain("مدير بيتا");
     const betaDirector = (await call("GET", "/api/auth/me", host("beta"))).json().id;
     expect((await team("acme", `?person=${betaDirector}`)).items).toEqual([]);
+  });
+
+  it("keeps posts and new leads separate in both personal and team tasks", async () => {
+    const acme = await directorTasks("acme");
+    const beta = await directorTasks("beta");
+    const fixturePosts = [acme.postId, beta.postId];
+    const fixtureLeads = [acme.leadId, beta.leadId];
+
+    async function checkTasks(subdomain: string, postIds: string[], leadIds: string[]) {
+      const mine = await call("GET", "/api/dashboard/my-work", host(subdomain));
+      const team = await call("GET", "/api/dashboard/team-work", host(subdomain));
+      expect(mine.statusCode).toBe(200);
+      expect(team.statusCode).toBe(200);
+      const views = {
+        mine: myWorkSchema.parse(mine.json()),
+        team: teamWorkSchema.parse(team.json()),
+      };
+      for (const [view, work] of Object.entries(views)) {
+        const posts = work.items.flatMap((item) => (item.type === "content" ? [item.postId] : []));
+        const leads = work.items.flatMap((item) => (item.type === "inquiry" ? [item.leadId] : []));
+        expect(
+          posts.filter((id) => fixturePosts.includes(id)),
+          `${subdomain} ${view} posts`,
+        ).toEqual(postIds);
+        expect(
+          leads.filter((id) => fixtureLeads.includes(id)),
+          `${subdomain} ${view} leads`,
+        ).toEqual(leadIds);
+      }
+    }
+
+    await checkTasks("acme", [acme.postId], [acme.leadId]);
+    await checkTasks("beta", [beta.postId], [beta.leadId]);
+
+    const path = `/api/content/${acme.postId}`;
+    const current = await call("GET", path, host("acme"));
+    expect(current.statusCode).toBe(200);
+    const unassigned = await call("PATCH", path, host("acme"), {
+      ...acme.post,
+      version: current.json().version,
+      teammates: [],
+    });
+    expect(unassigned.statusCode, unassigned.body).toBe(200);
+    const contacted = await call(
+      "POST",
+      `/api/inquiries/leads/${beta.leadId}/status`,
+      host("beta"),
+      {
+        status: "contacted",
+      },
+    );
+    expect(contacted.statusCode, contacted.body).toBe(200);
+
+    await checkTasks("acme", [], [acme.leadId]);
+    await checkTasks("beta", [beta.postId], []);
   });
 
   it("lists only the host's reports", async () => {
