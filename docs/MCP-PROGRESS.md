@@ -2,6 +2,17 @@
 
 13 December 2026 · Release 1 · `feat/mcp-connected-apps` based on Settings at `103ce46`.
 
+## Local Phase 4D–4G update · 15 December 2026
+
+The reconstructed scope continues from `afc3863` on `feat/mcp-oauth-compatibility`. [The runbook](engineering/mcp-registration.md) covers onboarding, containment, retirement, replacement and rollback. [The acceptance matrix](engineering/mcp-client-compatibility.md) distinguishes local evidence from hosted checks.
+
+- **4D** Only ChatGPT and hosted Claude have reviewed endpoint pairs. Their registration and callback identities remain pinned. Gemini, Grok and Meta Muse are outside the active catalog.
+- **4E** The Director sees automatic registration status separately from staff policy. The read-only endpoint uses the existing host and role guards. A trust change can suspend a registration. Re-enabling the application never revives suspended or revoked IDs. Recovery uses a separately approved static connection and fresh consent.
+- **4F** DCR remains deferred. Registration and management are explicitly disabled in the provider.
+- **4G** Local verification passed 549 API tests, 23 database and RLS tests, 32 web unit tests, eight Chromium consent journeys and 40 Connected Apps Playwright checks including two synthetic sign-in setups. The 652 checks use disposable test stores where required. Metadata retrieval and the browser’s connector responses were simulated. No live host or operational capacity claim follows from these checks.
+
+Only `whoami` is exposed. No new migration, runtime switch, registration write route or vendor credential was introduced. Phase 5 operations and any live acceptance remain separate work.
+
 ## Local Phase 4A–4C update · 15 December 2026
 
 [Decision 0003](engineering/decisions/0003-mcp-client-trust-and-registration.md) retains the two static clients and optional exact-document CIMD. Only `whoami` is active. [Compatibility evidence](engineering/mcp-client-compatibility.md) covers ChatGPT, hosted Claude, Gemini, Grok and Meta Muse. Live vendor acceptance remains pending. No public registration or additional application is enabled. See the [current runbook](engineering/mcp-registration.md) for local verification and recovery. The release notes below describe the earlier pilot.

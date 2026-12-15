@@ -37,7 +37,7 @@ function staticClient(clientId: string, profile: ReturnType<typeof trustedProfil
 }
 
 export function createRegistry(inputs: readonly unknown[], bindings: readonly Binding[]) {
-  const profiles = inputs.map(trustedProfile);
+  const profiles = Object.freeze(inputs.map(trustedProfile));
   const byId = new Map(profiles.map((profile) => [profile.applicationId, profile]));
   if (byId.size !== profiles.length) throw new Error("Duplicate application ID");
   const documents = new Map(profiles.map((profile) => [profile.documentId, profile]));
@@ -72,6 +72,7 @@ export function createRegistry(inputs: readonly unknown[], bindings: readonly Bi
     applications: Object.freeze(
       profiles.map(({ applicationId: id, name }) => Object.freeze({ id, name })),
     ),
+    profiles,
     clients,
     hasApplication: (id: unknown) => typeof id === "string" && byId.has(id),
     applicationName: (id: string) => byId.get(id)?.name ?? id,

@@ -1,6 +1,7 @@
 import {
   connectionPolicy,
   disconnected,
+  registrationStatus,
   savedConnectionPolicy,
   staffConnectionPage,
   type BulkDisconnect,
@@ -32,6 +33,12 @@ const DIRECTOR_KEY = ["settings", "connected-apps"] as const;
 export const policyQuery = queryOptions({
   queryKey: [...DIRECTOR_KEY, "policy"],
   queryFn: directorApi.policy,
+});
+
+export const registrationQuery = queryOptions({
+  queryKey: [...DIRECTOR_KEY, "registration-status"],
+  queryFn: () => request(registrationStatus, DIRECTOR + "/registration-status"),
+  retry: false,
 });
 
 export const teamConnectionsQuery = (query: StaffConnectionQuery) =>

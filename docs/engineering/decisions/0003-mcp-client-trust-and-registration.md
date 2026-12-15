@@ -1,6 +1,6 @@
 # Keep MCP client trust separate from OAuth registration
 
-**Status** Accepted for local Phase 4A–4C on 15 December 2026, based on `6daf30a`. This extends [application identities](0001-oauth-identities.md) and [tenant persistence](0002-oauth-client-storage.md). [Compatibility evidence](../mcp-client-compatibility.md) and [operations](../mcp-registration.md) are separate.
+**Status** Accepted for local Phase 4A–4C on 15 December 2026, based on `6daf30a`. The approved reconstruction for 4D–4G extends this decision from `afc3863`. This extends [application identities](0001-oauth-identities.md) and [tenant persistence](0002-oauth-client-storage.md). [Compatibility evidence](../mcp-client-compatibility.md) and [operations](../mcp-registration.md) are separate.
 
 ## Decision
 
@@ -17,3 +17,9 @@ Preserve preconfigured clients and support the two reviewed, exact Client ID Met
 Existing clients retain the same identities, quotas, audit and revocation semantics. Open consent pages spanning a version change can fail closed. Restart authorization in that case. Avoid mixing versions during a future cutover. No schema change, runtime flag, provider upgrade or new scope is required.
 
 Before adding a client, verify the product and edition, URL-only flow, exact metadata and callback ownership, refresh and resource behavior. Review egress, SQL allowlists, Director visibility, cross-agency isolation and rollback. Require explicit owner approval and isolated regression coverage. A client that needs a secret, signed assertions, native callbacks or DCR stays pending until separately designed and approved.
+
+## Phase 4D–4G decision
+
+Keep the two reviewed document and callback pairs explicit. A Director may inspect tenant-local hosted registration status alongside the policy controls. Use a separate read-only resource so existing strict policy responses and writes remain compatible. Never expose stored metadata, credential material, registration UUIDs or untrusted display text through this resource. Its state cannot authorize an action.
+
+For a legitimate upstream change, preserve the current UUID only if the projected security digest still matches. Otherwise follow the [recovery procedure](../mcp-registration.md). Retain terminal suspension and revocation history, require fresh consent and keep registration and management disabled. Defer a signed-client bridge, native callbacks, DCR and further vendor enrollment pending separate evidence and approval.

@@ -15,6 +15,16 @@
     "offTitle": "App connections are off",
     "offBody": "Your Director hasn't allowed any app yet.",
     "director": {
+      "registration": {
+        "unregistered": "Automatic setup hasn’t been used yet.",
+        "active": "Automatic registration is active.",
+        "suspended": "Automatic registration is suspended. Ask support to review the change before reconnecting.",
+        "revoked": "Automatic registration was revoked. Ask support about a new connection.",
+        "invalid": "Registration could not be verified. Contact support.",
+        "disabled": "Automatic setup is off.",
+        "error": "Couldn’t load registration status. You can still manage access.",
+        "retry": "Retry status check"
+      },
       "policyTitle": "What staff can connect",
       "capability": "A connected app can read the person's name, company and access. It can't change anything.",
       "staffAccess": "Staff can connect apps",

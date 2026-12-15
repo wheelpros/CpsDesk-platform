@@ -1,6 +1,6 @@
 # MCP automatic OAuth registration
 
-**Current authorization** Local Phase 4A–4C only. See [decision 0003](decisions/0003-mcp-client-trust-and-registration.md) and the [five-client evidence](mcp-client-compatibility.md). Later work, real host tests, deployments, pushes, merges and infrastructure changes require owner approval. Finish the MCP workstream before independent platform refactors.
+**Current authorization** Local Phase 4A–4G only. The owner approved the reconstructed 4D–4G scope. See [decision 0003](decisions/0003-mcp-client-trust-and-registration.md) and the [five-client evidence](mcp-client-compatibility.md). Later work, real host tests, deployments, pushes, merges and infrastructure changes require owner approval. Finish the MCP workstream before independent platform refactors.
 
 ## Outcome and evidence
 
@@ -77,6 +77,44 @@ Logs contain a bounded reason, trusted application ID and duration. Keep payload
 
 For a future rollback, follow the Phase 3 switch and containment procedure above. Restart in-flight consent after a version change. Leave grants, audit and replay markers intact. An approved static fallback requires a fresh authorization and consent. Stop the pilot on all replicas if containment is uncertain.
 
+## Phase 4D — client onboarding
+
+Use the [client evidence and acceptance matrix](mcp-client-compatibility.md). A profile is an application trust decision. Adding a name to the Director screen cannot make a vendor eligible.
+
+1. Record product, edition, version, evidence date, publisher, official client guide and the intended flow. Distinguish a consumer client from its CLI, API and hosted agent. Require a custom remote HTTPS MCP URL and proof of the OAuth identity the client actually uses. An account test needs separate approval.
+2. Review the exact document and callback together. Require public authentication, code, S256, exact resource and issuer, stable HTTPS callback and only `whoami`. The server grants refresh only when offered. Verify document identity, transport and the supported intersection using sanitized fixtures. Never follow branding or key links. Stop on dynamic callbacks, loopback, secrets, signed assertions or an unverified owner.
+3. Check the existing constraints in [the client schema](../../packages/db/src/schema/connected-apps/clients.ts) and [0058](../../packages/db/drizzle/0058_oauth_clients.sql). Both the client identity and approved redirect are pinned per application. The grant constraint reserves null references for the original static pair. Verify forced RLS and terminal transitions in 0059. A third application or a changed URL pair needs separately approved schema work before activation. This phase changes none of those constraints.
+4. After review, maintain the exact pair and stable label in [hosted profiles](../../apps/api/src/modules/oauth/profiles/hosted.ts). Only explicitly activated entries reach the catalog. Keep the legacy static bindings fixed. Do not place vendor checks in controllers, policy logic or tool handlers. Review outbound HTTPS rules separately. Preserve the off-by-default flag and agency selection.
+5. Before considering release, test hostile document variants, both grant sets, real SQL constraints, tenant-specific state, agency policy, separate registration UUIDs, replay, rotation, disconnect and rollback. Require the Director to select the application and staff to approve a new connection. Record results without credential material.
+
+## Phase 4E — lifecycle and recovery
+
+Directors can read `GET /api/settings/connected-apps/registration-status` on an eligible pilot host. The browser uses the existing Director guard. The response is non-cacheable and contains the local CIMD switch plus one application ID and status per reviewed profile. It never contacts a vendor or writes a client. The policy switch controls staff eligibility independently. Reload the page after an incident. Retry a failed status check without saving or losing edits.
+
+| Stored state | Meaning and safe action |
+|---|---|
+| `unregistered` | No matching tenant row. Only a fresh approved flow can create one. |
+| `active` | The stored snapshot matches the reviewed projection. It does not attest to current vendor availability, consent or staff eligibility. When CIMD is off, its tokens cannot be used. |
+| `invalid` | A stored identity or digest is inconsistent. Block use, investigate with security and preserve the record. A read never repairs it. |
+| `suspended` | A trust failure closed the grants. Check the suspension audit record and investigate the change. A policy toggle, restored document or cache hit cannot resume this ID. |
+| `revoked` | Final retirement. Verify the audited closure and retain history. There is no reactivation action. |
+
+**Containment.** A Director can remove an application and save to block new approvals and close existing grants for both methods. Disconnecting a person or everyone closes the targeted grants while leaving future authorization subject to policy. If registration status cannot load, these controls remain available. Disable the pilot across replicas if necessary under a separate operational approval.
+
+**Recovery.** On a transport failure retry normally after the dependency recovers. A display-only change with an identical approved digest preserves the registration. For a changed callback, identity or refresh grant, check suspension and affected grants atomically with audit. If the transaction failed, do not assume containment. Use Director policy to contain the incident. For approved recovery use the existing static ID with a fresh staff consent if the host supports it. Never silently redirect a failed document flow into the static flow.
+
+**Retirement and replacement.** After a separate retirement decision the existing internal deactivation operation can move a suspended row to revoked once. It closes only that registration’s grants and writes its audit event transactionally. No new administrative write or public registration route is available. Retire the existing row before any future removal of its mapping. A replacement needs an independently reviewed, distinct client ID, updated allowlists, a fresh tenant UUID and new consent. Never delete or recycle the original row. Today a new CIMD URL for the same app also requires schema review.
+
+**Profile versions.** Version 1 remains the only accepted version. Reject unknown versions at startup. A future reviewed version must define whether existing grants remain safe. Changing a version invalidates in-flight tickets and stale approvals under lock. Existing grants do not automatically expire on a version change. For a trust reduction, revoke affected grants and block older readers before cutover. Preserve Redis replay markers.
+
+## Phase 4F — registration decision
+
+DCR stays deferred under [decision 0003](decisions/0003-mcp-client-trust-and-registration.md). Both provider registration features are explicitly disabled regardless of CIMD. No registration discovery field, management token, write endpoint or new flag is introduced. Reopen only with an approved product and version, demonstrated need, verified redirect and identity protection, explicit Director eligibility, abuse limits, audit and a separate approval. A CLI requirement alone cannot qualify a consumer product.
+
+## Phase 4G — local acceptance
+
+Use the [local checks and remaining vendor gates](mcp-client-compatibility.md). Local completion permits review of Phase 5. Live acceptance, rollout and infrastructure changes remain separate decisions.
+
 ### Local verification
 
 Run the baseline commands above and the following tests with disposable PostgreSQL and Redis. Only test containers may apply the existing schema. Chromium maps HTTPS callbacks to a local listener. Document fetches use fixtures.
@@ -85,13 +123,12 @@ Run the baseline commands above and the following tests with disposable PostgreS
 pnpm --filter @cpsdesk/api exec vitest run test/unit test/api/isolation/mcp test/api/auth/auth.test.ts --maxWorkers=2
 pnpm --filter @cpsdesk/db exec vitest run test/rls.test.ts test/oauth-clients.test.ts test/oauth-grants.test.ts test/oauth-upgrade.test.ts test/connected-app-policies.test.ts test/mcp-activity.test.ts --maxWorkers=2
 pnpm --filter @cpsdesk/api test:consent
+pnpm --filter @cpsdesk/web exec vitest run src/locales/locales.test.ts src/features/settings/hub/settings-sections.test.ts
+# Only with DATABASE_URL and DATABASE_OWNER_URL bound to a disposable seeded test stack
+pnpm --filter @cpsdesk/web exec playwright test e2e/connected-apps --workers=1
 ```
 
 ## Later work awaiting approval
-
-### Registration exception
-
-DCR is deferred. Reconsider it only for an approved product and edition with verified need, compatible redirects and an acceptable identity and abuse-control design. No registration endpoint, management API, registration token or DCR flag is part of this release.
 
 ### Phase 5 — operations
 
@@ -103,4 +140,4 @@ Run Vitest, disposable DB RLS and replica tests, browser consent with contained 
 
 ### Phase 7 — rollout and rollback
 
-Only with separate approval, verify replica compatibility and use one agency for static acceptance before CIMD. No new migration is needed for Phase 4A–4C. A mechanism switch stops new resolution and advertisement. For containment revoke affected grants and registrations, then set MCP_PILOT=false across replicas. Verify discovery and MCP return 404 and ordinary sign-in still works. Preserve history, avoid older images accepting revoked bindings and never flush shared Redis.
+Only with separate approval, verify replica compatibility and use one agency for static acceptance before CIMD. No new migration is needed for Phase 4A–4G. A mechanism switch stops new resolution and advertisement. For containment revoke affected grants and registrations, then set MCP_PILOT=false across replicas. Verify discovery and MCP return 404 and ordinary sign-in still works. Preserve history, avoid older images accepting revoked bindings and never flush shared Redis.

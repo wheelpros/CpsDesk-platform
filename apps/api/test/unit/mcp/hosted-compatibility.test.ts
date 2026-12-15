@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import { approveDocument } from "../../../src/modules/oauth/cimd/document";
 import { registry } from "../../../src/modules/oauth/clients";
+import { providerFeatures } from "../../../src/modules/oauth/provider/provider-config";
 import { serverDocument } from "../../../src/modules/oauth/discovery/discovery";
 import { hostedDocuments } from "../../api/support/mcp/oauth/hosted-documents";
 
@@ -51,4 +52,56 @@ it.each([true, false])("advertises only the pilot capability with CIMD set to %s
   });
   expect(metadata.client_id_metadata_document_supported).toBe(enabled ? true : undefined);
   expect(metadata).not.toHaveProperty("registration_endpoint");
+});
+
+it.each(["ChatGPT", "Claude"] as const)(
+  "keeps %s branding changes separate from identity",
+  (name) => {
+    const doc = hostedDocuments[name];
+    const current = approveDocument(doc.client_id, doc);
+    expect(current).toBeDefined();
+    expect(
+      approveDocument(doc.client_id, {
+        ...doc,
+        client_name: "Replacement label",
+        logo_uri: "https://example.test/updated.png",
+        client_uri: "https://example.test",
+        grant_types: ["refresh_token", "authorization_code"],
+      }),
+    ).toEqual(current);
+    const other = hostedDocuments[name === "ChatGPT" ? "Claude" : "ChatGPT"];
+    for (const change of [
+      { client_id: other.client_id },
+      { redirect_uris: other.redirect_uris },
+      { redirect_uris: ["http://127.0.0.1:12345/callback"] },
+      { redirect_uris: [doc.redirect_uris[0] + "?tenant=other"] },
+      {
+        token_endpoint_auth_method: "private_key_jwt",
+        token_endpoint_auth_methods_supported: ["private_key_jwt"],
+      },
+      { token_endpoint_auth_method: "client_secret_basic" },
+      { registration_access_token: "unexpected" },
+      { scope: "whoami other" },
+    ])
+      expect(approveDocument(doc.client_id, { ...doc, ...change })).toBeUndefined();
+  },
+);
+
+it("keeps enrollment confined to the immutable reviewed catalog", () => {
+  expect(Object.isFrozen(registry.profiles)).toBe(true);
+  expect(registry.profiles.map((profile) => profile.documentId).sort()).toEqual(
+    Object.values(hostedDocuments)
+      .map((doc) => doc.client_id)
+      .sort(),
+  );
+  for (const id of ["cpsdesk-gemini", "cpsdesk-grok", "cpsdesk-muse"]) {
+    expect(registry.hasApplication(id)).toBe(false);
+    expect(registry.resolveClient(id)).toBeUndefined();
+  }
+});
+
+it("explicitly disables registration and registration management at the provider", async () => {
+  const features = await providerFeatures("https://demo.cpsdesk.test/api/mcp");
+  expect(features?.registration?.enabled).toBe(false);
+  expect(features?.registrationManagement?.enabled).toBe(false);
 });

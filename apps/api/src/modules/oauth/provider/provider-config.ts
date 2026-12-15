@@ -60,6 +60,9 @@ export async function providerFeatures(resource: string): Promise<Configuration[
   const { errors } = await import("oidc-provider");
   return {
     devInteractions: { enabled: false },
+    // The internal client adapter must never become a public registration service.
+    registration: { enabled: false },
+    registrationManagement: { enabled: false },
     revocation: {
       enabled: true,
       allowedPolicy: (_, client, token) => client.clientId === token.clientId,

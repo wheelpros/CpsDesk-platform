@@ -1,4 +1,5 @@
 import type { ConnectionPolicy } from "@cpsdesk/contracts";
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/shared/lib/error-message";
@@ -8,12 +9,23 @@ import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { FormAlert } from "@/shared/ui/form-alert";
 import { toast } from "@/shared/ui/sonner";
 import { SwitchRow } from "@/shared/ui/switch-row";
-import { directorApi, useDirectorChange } from "./director-api";
+import { directorApi, registrationQuery, useDirectorChange } from "./director-api";
 import { DISCONNECT_WORD, policyConfirmation } from "./policy-confirmation";
 
 /** The Director's choice: staff access on or off, and which apps. Saved as one. */
 export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
   const { t } = useTranslation();
+  const registrations = useQuery(registrationQuery);
+  const hint = (id: string, count: number) => {
+    const connections = t("connectedApps.director.connections", { count });
+    const data = registrations.data;
+    if (!data || registrations.isError) return connections;
+    const status = data.applications.find((app) => app.applicationId === id)?.status;
+    if (!status) return connections;
+    const state =
+      !data.enabled && (status === "active" || status === "unregistered") ? "disabled" : status;
+    return connections + " · " + t(`connectedApps.director.registration.${state}`);
+  };
   const saved = policy.applications.filter((app) => app.allowed).map((app) => app.id);
   const [enabled, setEnabled] = useState(policy.staffEnabled);
   const [chosen, setChosen] = useState(saved);
@@ -58,13 +70,26 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
             <SwitchRow
               key={app.id}
               label={app.name}
-              hint={t("connectedApps.director.connections", { count: app.connections })}
+              hint={hint(app.id, app.connections)}
               checked={chosen.includes(app.id)}
               onChange={(on) => toggle(app.id, on)}
               disabled={!enabled}
             />
           ))}
         </fieldset>
+        {registrations.isError && (
+          <div className="grid justify-items-start gap-2">
+            <FormAlert>{t("connectedApps.director.registration.error")}</FormAlert>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => void registrations.refetch()}
+              disabled={registrations.isFetching}
+            >
+              {t("connectedApps.director.registration.retry")}
+            </Button>
+          </div>
+        )}
         {needsApp && <FormAlert>{t("connectedApps.director.needApp")}</FormAlert>}
         {save.isError && !confirming && (
           <FormAlert>

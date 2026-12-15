@@ -3,12 +3,15 @@ import type {
   BulkDisconnect,
   ConnectionPolicy,
   ConnectionPolicyUpdate,
+  RegistrationStatus,
   StaffConnectionPage,
   StaffConnectionQuery,
 } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
+import { snapshot } from "../../oauth/cimd/document";
+import { OAuthService } from "../../oauth/oauth.service";
 import { registry } from "../../oauth/clients";
 import { pilotScope } from "../../oauth/policy";
 import { toConnection } from "../grants/connection-view";
@@ -22,6 +25,7 @@ export class DirectorService {
   constructor(
     private readonly views: OverviewRepository,
     private readonly changes: PolicyChangesRepository,
+    private readonly oauth: OAuthService,
   ) {}
 
   async policy(agencyId: string): Promise<ConnectionPolicy> {
@@ -40,6 +44,27 @@ export class DirectorService {
       })),
       people,
       connections: applications.reduce((sum, app) => sum + app.connections, 0),
+    };
+  }
+
+  // No network lookup, cache refresh, registration writes or exposure of provider metadata.
+  async registrationStatus(agencyId: string): Promise<RegistrationStatus> {
+    const { profiles } = registry;
+    const rows = await this.views.hostedRegistrations(
+      agencyId,
+      profiles.map((p) => p.documentId),
+    );
+    const byDocument = new Map(rows.map((row) => [row.clientId, row]));
+    return {
+      enabled: this.oauth.cimdEnabled,
+      applications: profiles.map(({ applicationId, documentId }) => {
+        const row = byDocument.get(documentId);
+        if (!row) return { applicationId, status: "unregistered" };
+        if (row.applicationId !== applicationId) return { applicationId, status: "invalid" };
+        if (row.status === "revoked" || row.status === "suspended")
+          return { applicationId, status: row.status };
+        return { applicationId, status: snapshot(row) ? "active" : "invalid" };
+      }),
     };
   }
 

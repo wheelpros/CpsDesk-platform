@@ -54,6 +54,7 @@ export function directorCases(fixture: McpFixture) {
     const id = randomUUID();
     const routes: [Method, string, object?][] = [
       ["GET", path],
+      ["GET", path + "/registration-status"],
       ["PUT", path, { revision: 0, staffEnabled: false, applications: [] }],
       ["GET", path + "/connections"],
       ["DELETE", path + "/connections/" + id],

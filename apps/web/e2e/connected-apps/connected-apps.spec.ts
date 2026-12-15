@@ -12,6 +12,7 @@ const copy = {
     disconnectClaude: "Disconnect Claude",
     disconnect: "Disconnect",
     disconnected: /Claude.* disconnected/,
+    suspended: "Automatic registration is suspended.",
     staffAccess: "Staff can connect apps",
     save: "Save",
     saved: "Settings saved",
@@ -28,6 +29,7 @@ const copy = {
     disconnectClaude: /^قطع اتصال .?Claude/,
     disconnect: "قطع الاتصال",
     disconnected: /تم قطع اتصال .?Claude/,
+    suspended: "التسجيل التلقائي معلّق.",
     staffAccess: "يمكن للموظفين ربط التطبيقات",
     save: "حفظ",
     saved: "تم حفظ الإعدادات",
@@ -66,6 +68,17 @@ for (const lang of ["en", "ar"] as const) {
       await expect(page.getByText(m.disconnected)).toBeVisible();
       await expect(page.getByRole("listitem").filter({ hasText: "Claude" })).toHaveCount(0);
       expect(sent.map((call) => call.method)).toEqual(["DELETE"]);
+    });
+
+    test("the Director sees suspension separately from the policy switch", async ({ page }) => {
+      const sent = await mockConnectedApps(page);
+      await page.goto(settings);
+      const claude = page.getByRole("switch", { name: "Claude" });
+      await expect(claude).toBeChecked();
+      await expect(claude).toHaveAccessibleDescription(new RegExp(m.suspended));
+      await expect(page.getByText(m.suspended, { exact: false })).toBeVisible();
+      await expectNoViolations(page);
+      expect(sent).toEqual([]);
     });
 
     test("the Director turns staff access off and is warned first", async ({ page }) => {
@@ -142,3 +155,42 @@ for (const [lang, title] of [
     });
   });
 }
+
+test.describe("Registration status recovery", () => {
+  test.use({ locale: "en", storageState: sessionFile("acme") });
+  test("retries a failed read without changing policy or losing unsaved choices", async ({
+    page,
+  }) => {
+    const sent = await mockConnectedApps(page);
+    let reads = 0;
+    await page.route("**/api/settings/connected-apps/registration-status", (route) => {
+      if (++reads === 1)
+        return route.fulfill({
+          status: 503,
+          json: { error: { code: "unavailable", message: "Unavailable" } },
+        });
+      return route.fulfill({
+        json: {
+          enabled: false,
+          applications: [
+            { applicationId: "cpsdesk-chatgpt", status: "active" },
+            { applicationId: "cpsdesk-claude", status: "revoked" },
+          ],
+        },
+      });
+    });
+    await page.goto(agencyUrl("acme", "/settings/connected-apps"));
+    await expect(page.getByText(/Couldn’t load registration status/)).toBeVisible();
+    const chat = page.getByRole("switch", { name: "ChatGPT" });
+    await chat.click();
+    const retry = page.getByRole("button", { name: "Retry status check" });
+    await retry.focus();
+    await retry.press("Enter");
+    await expect(chat).toHaveAccessibleDescription(/Automatic setup is off/);
+    await expect(page.getByRole("switch", { name: "Claude" })).toHaveAccessibleDescription(
+      /registration was revoked/,
+    );
+    await expect(chat).not.toBeChecked();
+    expect(sent).toEqual([]);
+  });
+});

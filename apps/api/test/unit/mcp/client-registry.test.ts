@@ -65,6 +65,9 @@ it("keeps document-only applications out of the legacy null-grant bindings", () 
 });
 
 it.each([
+  { documentPath: "/alternate.json" },
+  { callbackPath: "/alternate_callback" },
+  { name: "Claimed app" },
   { documentPath: "/oauth/client.json?x" },
   { documentPath: "//example.test/client.json" },
   { documentPath: "/oauth/../client.json" },

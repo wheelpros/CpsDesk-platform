@@ -15,6 +15,16 @@
     "offTitle": "Las conexiones de aplicaciones están desactivadas",
     "offBody": "Tu director aún no ha permitido ninguna aplicación.",
     "director": {
+      "registration": {
+        "unregistered": "La configuración automática aún no se ha utilizado.",
+        "active": "El registro automático está activo.",
+        "suspended": "El registro automático está suspendido. Pide a soporte que revise el cambio antes de volver a conectar.",
+        "revoked": "Se ha revocado el registro automático. Consulta con soporte cómo crear una nueva conexión.",
+        "invalid": "No se pudo verificar el registro. Contacta con soporte.",
+        "disabled": "La configuración automática está desactivada.",
+        "error": "No se pudo cargar el estado del registro. Puedes seguir gestionando el acceso.",
+        "retry": "Volver a comprobar el estado"
+      },
       "policyTitle": "Lo que el equipo puede conectar",
       "capability": "Una aplicación conectada puede leer el nombre de la persona, la empresa y sus accesos. No puede cambiar nada.",
       "staffAccess": "El equipo puede conectar aplicaciones",
