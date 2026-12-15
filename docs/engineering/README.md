@@ -9,6 +9,7 @@ Use the repository instructions for every task. Choose the smallest set of skill
 - **Protect behavior** with [security](security-standards.md), [testing](testing-standards.md) and [refactoring](refactoring-guide.md).
 - **Review a patch** with the [checklist](code-review-checklist.md). Record durable choices under [decisions](decisions/0001-oauth-identities.md).
 - **Current work** follows the [Phase 7 readiness review](mcp-phase-7.md), [Phase 6 acceptance report](mcp-phase-6.md), [Phase 5 engineering review](mcp-phase-5.md) and [MCP registration plan](mcp-registration.md). General cleanup remains separate.
+- **Agency subdomains** follow the [assessment](multi-tenancy/assessment.md) and [roadmap](multi-tenancy/roadmap.md).
 
 ## Skill catalog
 
