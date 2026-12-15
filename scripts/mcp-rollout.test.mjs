@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { snapshot, verify, week } from "./mcp-test-support.mjs";
+import { snapshot, verify, week, group } from "./mcp-test-support.mjs";
 
 const revision = "a".repeat(40);
 const fallback = { api: "sha256:" + "d".repeat(64), web: "sha256:" + "e".repeat(64) };
@@ -231,4 +231,45 @@ test("7F detects substituted releases and preserves individual day failures", ()
   data.rows[4].days[3].baselineUs = 115540;
   data.rows[4].days[5].auditGaps = 1;
   assert.match(review(data, 1), /frozen pilot.*day 4 baseline p95.*day 6 security or audit/);
+});
+
+function expanded() {
+  const { manifest, rows } = group("static");
+  const observations = manifest.cohort.map((agency) => ({ agency, days: days(manifest, 240) }));
+  const rollback = manifest.targets.flatMap((target) => [
+    { agency: "acme", target, session: 200, call: 200, refresh: 200 },
+    { agency: "west", target, session: 200, oldBearer: 401, oldRefresh: 400 },
+  ]);
+  return append(
+    stable(false),
+    "7G",
+    manifest,
+    240,
+    408,
+    "expansion staff director capacity clients isolation support incidents drills",
+    { fleet: rows, observations, rollback },
+  );
+}
+test("7G requires separate observations and rollback proof for retained and added agencies", () => {
+  const data = expanded();
+  review(data);
+  data.rows[5].rollback[1].oldRefresh = 200;
+  data.rows[5].observations[1].days[2].auditGaps = 1;
+  assert.match(review(data, 1), /agency 2 day 3 security or audit.*group rollback/);
+  const retained = expanded();
+  retained.rows[5].rollback[0].call = 401;
+  assert.match(review(retained, 1), /group rollback/);
+});
+test("7G rejects recycling the previous group, targets or window", () => {
+  const data = expanded();
+  const stage = structuredClone(data.manifest.stages[5]);
+  const entry = structuredClone(data.rows[5]);
+  data.manifest.stages.push(stage);
+  data.rows.push(entry);
+  review(data, 2);
+  stage.decision = entry.decision = "another-group";
+  assert.match(review(data, 1), /window.*additive roster/);
+  const partial = expanded();
+  partial.rows[5].fleet.pop();
+  review(partial, 2);
 });

@@ -1,7 +1,16 @@
 // Offline comparison of an independent review plan and completed stage records.
 // A decision reference is a lookup key. This command cannot authenticate its signer.
 import { isDeepStrictEqual as equal } from "node:util";
-import { digest, fields, profile, requireEvidence, fleet, observation } from "./mcp-evidence.mjs";
+import {
+  digest,
+  fields,
+  profile,
+  requireEvidence,
+  fleet,
+  observation,
+  cohort,
+  observeCohort,
+} from "./mcp-evidence.mjs";
 
 function instant(value) {
   const ms = Date.parse(value);
@@ -155,12 +164,56 @@ function stabilize(ctx) {
   fullDays(ctx, row.days);
 }
 
+function expand(ctx) {
+  const { manifest, row, previous, check } = ctx;
+  record(
+    row,
+    "fleet observations rollback",
+    "expansion staff director capacity clients isolation support incidents drills",
+    check,
+  );
+  const prior = previous.manifest.release.agencies;
+  const roster = manifest.cohort;
+  check(cohort(manifest, row.fleet).length === 0, "expanded fleet");
+  check(
+    equal(frozen(manifest), frozen(previous.manifest)) &&
+      manifest.release.cimd === previous.manifest.release.cimd,
+    "frozen boundaries",
+  );
+  check(
+    prior.every((a) => roster.includes(a)) &&
+      roster.length > prior.length &&
+      (prior.length > 1 || roster.length === 2),
+    "additive roster",
+  );
+  for (const failure of observeCohort(manifest, row.observations)) check(false, failure);
+  for (const row of ctx.row.observations) fullDays(ctx, row.days);
+  // Rehearsal evidence covers one record per agency on every replacement target.
+  const samples = roster.flatMap((agency) =>
+    manifest.targets.map((target) => ({
+      agency,
+      target,
+      session: 200,
+      ...(prior.includes(agency)
+        ? { call: 200, refresh: 200 }
+        : { oldBearer: 401, oldRefresh: 400 }),
+    })),
+  );
+  requireEvidence(Array.isArray(row.rollback));
+  check(
+    row.rollback.length === samples.length &&
+      samples.every((sample) => row.rollback.some((r) => equal(r, sample))),
+    "group rollback",
+  );
+}
+
 const stages = new Map([
   ["7B", prepare],
   ["7C", disabled],
   ["7D", pilot],
   ["7E", metadata],
   ["7F", stabilize],
+  ["7G", expand],
 ]);
 
 export function rollout(plan, rows) {
@@ -184,7 +237,10 @@ export function rollout(plan, rows) {
       item.stage === "7D" ? "stage manifest decision application" : "stage manifest decision",
     );
     const { stage, decision, manifest } = item;
-    requireEvidence(stages.has(stage) && stage === Array.from(stages.keys())[i]);
+    requireEvidence(
+      stages.has(stage) &&
+        (stage === Array.from(stages.keys())[i] || (stage === "7G" && previous?.stage === "7G")),
+    );
     requireEvidence(
       typeof decision === "string" &&
         /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/.test(decision) &&

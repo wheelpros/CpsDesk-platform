@@ -43,3 +43,11 @@ Checks are `activation vendor bothOrigins egress pins cold warm expiry busy deni
 Freeze the exact manifest from 7E, including a static deferral. Supply the [7A observation array](mcp-phase-7.md#observation-evidence-for-7f) as `days`. Start at midnight UTC on the first full observation day after the pilot window. End at midnight following the last day. Include every full day, at least seven contiguous days and a representative peak. Extend the period for sparse traffic. Never manufacture samples.
 
 Checks are `continuation monitoring support headroom incidents drills`. Reconcile alerts, audit coverage, portal latency and support incidents with source data, including shorter intervals and the time between stage windows. Hold expansion if any day, alert, capacity reserve or drill fails.
+
+## 7G · Expansion
+
+Use a [cohort manifest](mcp-phase-7.md#cohort-evidence-for-7g). Preserve the prior roster, approved mode, targets, control, stores and artifacts. Add one agency in the first group. Every further group needs another 7G decision. Supply the complete `fleet` and per-agency `observations` under the new manifest covering the same fresh 7F window. No pooled totals or reused weeks.
+
+Record the separate group withdrawal rehearsal in `rollback`. Include each agency and target once. Require session success (200) everywhere, continued call and refresh success (200) for retained agencies and rejected bearer (401) and refresh (400) for withdrawn agencies before route removal. Verify route denial after removal separately.
+
+Checks are `expansion staff director capacity clients isolation support incidents drills`. Hold on a missing group decision, inadequate reserve or any cross-agency impact. Remove the newest group first when safe.
