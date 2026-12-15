@@ -55,3 +55,4 @@ export * from "./reports/report-activities";
 export * from "./reports/report-reviews";
 export * from "./reports/report-files";
 export * from "./reports/report-templates";
+export * from "./platform/agency-names";
