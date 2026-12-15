@@ -3,6 +3,9 @@ import { mkdtempSync, readFileSync, rmdirSync, unlinkSync, writeFileSync } from 
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, beforeAll, expect, it } from "vitest";
+import { clientId } from "../support/mcp/oauth/issuer";
+import { allowApps } from "../support/mcp/policy";
+import { staticGrant } from "../support/mcp/static-grant";
 import { replica } from "../support/mcp/replica";
 import { invoke } from "../support/mcp/requests";
 import { hostOf, signIn, startTestApp, type TestApp } from "../support/test-app";
@@ -17,9 +20,17 @@ type Send = Awaited<ReturnType<typeof replica>>["fetch"];
 
 let portal: TestApp;
 let cookie: string;
+let prior: Awaited<ReturnType<typeof staticGrant>>;
 beforeAll(async () => {
   portal = await startTestApp({ pilot: "multi", redis: true });
   cookie = await signIn(portal.app, "acme");
+  await allowApps(portal, [clientId], "acme");
+  const original = await replica(portal);
+  try {
+    prior = await staticGrant(original, "acme", cookie);
+  } finally {
+    await original.close();
+  }
 });
 afterAll(async () => {
   await portal?.close();
@@ -29,6 +40,10 @@ async function json(reply: Promise<Response>) {
   const response = await reply;
   expect(response.headers.get("content-type")).toContain("application/json");
   return { status: response.status, body: await response.json() };
+}
+
+function hasHtml(response: Response) {
+  return response.headers.get("content-type")?.toLowerCase().includes("html") ?? false;
 }
 
 async function closed(send: Send, host: string) {
@@ -44,32 +59,38 @@ async function closed(send: Send, host: string) {
     send(host + "/api/oauth/authorize"),
   ]);
   const [server, root, scoped, post, authorize] = responses.map((response) => response.status);
-  const html = responses.some((response) => response.headers.get("content-type")?.includes("html"));
+  const html = responses.some(hasHtml);
   return { server, root, scoped, post, authorize, html };
 }
 
-async function disabled(send: Send) {
+async function disabled(server: Awaited<ReturnType<typeof replica>>) {
+  const send = server.fetch;
+  const routes = await closed(send, issuer);
   const headers = { cookie };
-  const form = async (path: string, body: string) =>
-    (
-      await send(issuer + path, {
-        method: "POST",
-        headers: {
-          ...headers,
-          origin: issuer,
-          "content-type": "application/x-www-form-urlencoded",
-        },
-        body,
-      })
-    ).status;
+  const form = (path: string, body: string) =>
+    send(issuer + path, {
+      method: "POST",
+      headers: { ...headers, origin: issuer, "content-type": "application/x-www-form-urlencoded" },
+      body,
+    });
+  const replies = await Promise.all([
+    form("/api/oauth/token", "grant_type=authorization_code"),
+    form("/api/oauth/revoke", "token=fixture"),
+    send(issuer + "/api/oauth/connect/fixture", { headers }),
+    send(issuer + "/api/settings/connected-apps", { headers }),
+    prior.call(server),
+    prior.refresh(server),
+  ]);
+  const [token, revoke, consent, management, oldBearer, refresh] = replies.map((r) => r.status);
   return {
-    ...(await closed(send, issuer)),
-    token: await form("/api/oauth/token", "grant_type=authorization_code"),
-    revoke: await form("/api/oauth/revoke", "token=fixture"),
-    consent: (await send(issuer + "/api/oauth/connect/fixture", { headers })).status,
-    management: (await send(issuer + "/api/settings/connected-apps", { headers })).status,
-    oldBearer: (await invoke(send, "fixture", { host: "acme" })).status,
-    refresh: await form("/api/oauth/token", "grant_type=refresh_token"),
+    ...routes,
+    html: routes.html || replies.some(hasHtml),
+    token,
+    revoke,
+    consent,
+    management,
+    oldBearer,
+    refresh,
   };
 }
 
@@ -112,7 +133,7 @@ it.each(["off", "static", "cimd"])(
           issuer,
           release: manifest.release,
           health: await json(send(issuer + "/api/health")),
-          routes: pilot ? await enabled(send) : await disabled(send),
+          routes: pilot ? await enabled(send) : await disabled(server),
           control: { issuer: control, ...(await closed(send, control)) },
         });
       } finally {
