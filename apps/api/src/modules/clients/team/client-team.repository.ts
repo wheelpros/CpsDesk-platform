@@ -15,7 +15,7 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { peopleOf, seatsTaken, type ClientPersonRow } from "../clients.repository";
-import { lockAccount } from "./lock-account";
+import { lockAccount } from "./lock-account.repository";
 
 export interface TeamSnapshot {
   ownerUserId: string | null;

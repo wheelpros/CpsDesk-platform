@@ -7,7 +7,7 @@ import {
   issueInvitation,
   TEAMMATE_INVITATION_DAYS,
 } from "../../../core/auth/account-tokens/invitation/issue-invitation";
-import { lockAccount } from "./lock-account";
+import { lockAccount } from "./lock-account.repository";
 
 export type InviteOutcome =
   { kind: "invited"; token: string } | { kind: "full" } | { kind: "email_taken" };
