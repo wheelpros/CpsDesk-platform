@@ -21,7 +21,7 @@ import { isOnClientTeam, isOnPost, postScope, postStage } from "../content-scope
 import type { ContentViewer } from "../content-viewer";
 import { CARD_ORDER, cardsWhere, filtersOf, toCard } from "./post-cards.repository";
 import { roundsOf, type RoundRow } from "./post-rounds.repository";
-import { teammatesOf, type PostTeammateRow } from "./post-teammates";
+import { teammatesOf, type PostTeammateRow } from "./post-teammates.repository";
 
 export type PostRow = typeof contentPosts.$inferSelect;
 export type ContentFileRow = typeof contentFiles.$inferSelect;

@@ -10,7 +10,7 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import { syncTeammates, type WantedTeammate } from "./post-teammates";
+import { syncTeammates, type WantedTeammate } from "./post-teammates.repository";
 import type { PostRow } from "./posts.repository";
 
 export type PostValues = Pick<

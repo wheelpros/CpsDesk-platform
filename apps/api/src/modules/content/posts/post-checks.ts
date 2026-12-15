@@ -1,5 +1,5 @@
 import { BadRequestException, ForbiddenException, Injectable } from "@nestjs/common";
-import type { WantedTeammate } from "./post-teammates";
+import type { WantedTeammate } from "./post-teammates.repository";
 import {
   CONTENT_CAPTION_TEXT_MAX_LENGTH,
   type CreatePost,
