@@ -2,7 +2,7 @@ import type { ApprovalRound, ContentCard, Post, StoredFile } from "@cpsdesk/cont
 import { photoUrlOf } from "../../photos/photo-url";
 import { canAskApproval, canEditPost, canManagePost, canPublish } from "../content-rules";
 import type { ContentViewer } from "../content-viewer";
-import type { CardRow } from "./post-cards";
+import type { CardRow } from "./post-cards.repository";
 import type { RoundRow } from "./post-rounds";
 import type { ContentFileRow, PostRecord } from "./posts.repository";
 
