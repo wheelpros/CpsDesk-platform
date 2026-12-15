@@ -1,6 +1,6 @@
 # MCP Phase 7A readiness review
 
-**Hold production, pilot activation and hosted tests.** On 15 December 2026 UTC, [PR 43](https://github.com/wheelpros/CpsDesk-platform/pull/43) merged into `main`. The [Phase 6 acceptance report](mcp-phase-6.md) recommends a hold. The local 7A work adds offline comparisons and corrects operator guidance. It changes no running application, client, scope, pin, lifetime, policy, schema, flag or workflow.
+**Hold production, pilot activation and hosted tests.** On 15 December 2026 UTC, [PR 43](https://github.com/wheelpros/CpsDesk-platform/pull/43) merged into `main`. The [Phase 6 acceptance report](mcp-phase-6.md) recommends a hold. The local changes display the reviewed client hostname, exercise shutdown and recovery, add offline comparisons and correct operator guidance. Existing clients, scopes, pins, lifetimes, policies, schema, flags and workflows are unchanged.
 
 ## Evidence at review
 
@@ -9,6 +9,18 @@
 - Merge CI reported 1,259 API passes, 77 database, 412 web, 16 theme and 20 permissions. The opt-in capacity probe was skipped. Chromium shards reported 467 passes and 18 skips. Review each skip against the candidate. Source conditions include viewport, tenant and single-run controls. The separate API consent suite requires its own evidence.
 - CodeQL reported zero findings. The high-severity dependency gate leaves six moderate and two low advisories to review. Image scans ignore unfixed issues and two Caddy exceptions in [the scan policy](../../.trivyignore.yaml) expire on 31 December 2026. Require dated disposition, rescans and immutable API and web digests for both candidate and fallback.
 - Phase 6 separately records 597 focused API, 24 database and 412 web passes. Standard consent passed 8/8 and the final local browser suite 18/18. Connected Apps passed 39/40 initially, then four disconnect cases and two setups passed after the locator correction. Do not count this as a second full run. The two active tenants and excluded control shared disposable infrastructure. No hosted client was accepted.
+
+## Local candidate verification
+
+On 15 December 2026 UTC, the isolated checkout used Node 24.22.3 and pnpm 12.23.0 with the frozen lockfile. CI targets Node 22. No dependency version changed. Only disposable Testcontainers ran existing migrations. Both local browser fixtures and replicas used synthetic identities. Public callbacks terminated on loopback.
+
+- The workspace build, type checks, formatting, ESLint and Knip passed. Vite reported bundle size and upstream annotation warnings. Knip retained its CSS configuration hint. The root commands `pnpm run test:mcp-readiness` and `pnpm run mcp:readiness` expose the standalone checks.
+- Unit tests passed 479 API, 412 web, 16 theme and 20 permissions cases. The new hostname assertions failed before the display change and passed afterwards. All 19 offline tests passed. The separate recorded latency replay still returns HOLD on pair 2.
+- Focused integration passed 24 database tests and 68 MCP API tests. The latter include 50 lifecycle, agency, recovery and core cases plus 18 release, protocol, CIMD and drift cases. The release test checks real HTTP responses on two sequential instances for each mode. Image digests and store aliases are fixtures. The checker cannot certify an actual deployed fleet.
+- Chromium 156 passed 18/18 consent and portal journeys in six languages with local callbacks and simulated vendor metadata. A separate rendering check exercised 12 desktop and phone layouts, keyboard order, bidirectional isolation and axe. No hosted product was used.
+- The restart regression covers a committed revocation across replacement and fresh consent. The original unrevoked control still works after re-enabling. These cases share stores. They cannot establish failover safety or restored replay history.
+
+The full repository integration matrix, independent security review, fresh GitHub checks, published digests, sustained capacity and restore drills remain outstanding. Production configuration and public endpoints were untouched.
 
 ## Offline checks
 
@@ -57,7 +69,7 @@ Repeat the separate observation review for each new group and check rollback of 
 
 ## Decisions before advancing
 
-- **W01 · Security and UX.** Consent shows the approved name without the client host. Decide whether and how to display the reviewed host, including bidirectional text and all six locales, before hosted use.
+- **W01 · Security and UX.** Implemented locally with owner approval. The page uses the hostname from the callback origin already validated against the registry. It isolates the hostname left-to-right beside localized text in all six languages, including the denial-only view. No identity appears before sign-in. Review on the release candidate before hosted acceptance.
 - **W02 · Security and Privacy.** Denials emit a bounded event. Decide durable history, retention and behavior during storage failure before changing policy.
 - **W03 · Security and owner.** Explicit logout revokes access. The 12-hour idle or seven-day absolute deadline alone does not invalidate a bearer until session resolution records revocation. Decide whether independent lifetime is acceptable. Require access and refresh regression coverage for any change.
 - **W04 · Support and Operations.** Provider grants last 14 days, access lasts 15 minutes and SQL listings and refresh can last up to 30 days. If a listed connection stops working, verify the approved client and policy, then reconnect with fresh consent. Escalate unexpected failures without requesting credentials. Operations owns the latency miss, P2 and R3.
@@ -70,3 +82,9 @@ Repeat the separate observation review for each new group and check rollback of 
 3. Under separate incident authority, isolate public MCP, OAuth and discovery ingress, drain divergent replicas and protect portal access. Preserve restricted Director access for audited grant withdrawal before module shutdown when safe. If unavailable, contain immediately and keep reopening blocked. Never clear the allowlist as a stop mechanism.
 4. Verify both flags off on every replacement. Check route denial, sign-in, existing sessions, ordinary reads, database body, Redis and workers. Disabling flags leaves durable grants intact. Phase 6 demonstrated reuse after restart. Reconcile every later revocation and consumed refresh before reopening. Never flush shared Redis, downgrade SQL or remove history. Require denial of old authority everywhere, then approved fresh consent, call, disconnect and denial.
 5. Keep 7B preparation, 7C disabled deployment, 7D static pilot, 7E optional CIMD, 7F observation, 7G expansion and 7H acceptance behind separate decisions. Record the authorized action, named people, evidence, stop conditions and expiry at each transition. No merge or local test grants these approvals.
+
+## Handover for 7H
+
+The release owner must reconcile the candidate revision, immutable image pair and fallback, named cohort, accepted client modes, completed observation periods, unresolved incidents, security decisions and responder acknowledgment. Require an evidence reference for every approval and an expiry or next review. Preserve all failures and any omissions alongside passes. No production acceptance has been recorded.
+
+The historical demo URL is not verified as live. An authorized ChatGPT test requires the reviewed agency’s HTTPS origin followed by `/api/mcp`, OAuth with the approved client identity, S256, and only `whoami`. Stop on an unrecognized callback, a request for credentials outside the reviewed flow, DCR or extra scopes.

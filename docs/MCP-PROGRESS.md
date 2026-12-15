@@ -4,7 +4,7 @@
 
 ## Phase 7A review · 15 December 2026
 
-[PR 43](https://github.com/wheelpros/CpsDesk-platform/pull/43) merged. The [readiness review](engineering/mcp-phase-7.md) records passing checks on the head and merge, a failed paired latency guard and open release decisions. Production and hosted tests remain on hold. The original pilot instructions below are historical and must not be used for a release.
+[PR 43](https://github.com/wheelpros/CpsDesk-platform/pull/43) merged. The [readiness review](engineering/mcp-phase-7.md) records passing checks on the head and merge, a failed paired latency guard and open release decisions. The local follow-up shows the reviewed hostname on consent in six languages, tests revocation across restart and checks supplied observation and cohort evidence. Production and hosted tests remain on hold. The original pilot instructions below are historical and must not be used for a release.
 
 ## Local Phase 6 update · 15 December 2026
 
