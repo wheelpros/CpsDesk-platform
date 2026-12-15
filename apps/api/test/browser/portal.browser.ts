@@ -31,6 +31,10 @@ async function login(page: Page, locale: string) {
   expect(redirect).toMatch(/^\/api\/oauth\/connect\/[A-Za-z0-9_-]+$/);
   const email = page.locator('input[type="email"]');
   await email.waitFor();
+  expect(await page.locator("body").innerText()).not.toMatch(
+    /ChatGPT|Claude|chatgpt\.com|claude\.ai/,
+  );
+  expect(await page.locator('button[name="decision"]').count()).toBe(0);
   await checkPage(page, locale);
   await email.fill(staffEmailOf("demo"));
   const password = page.locator('input[type="password"]');
@@ -78,6 +82,9 @@ describe.runIf(process.env.MCP_LOCAL_PORTAL === "1")("built staff portal", () =>
         await page.goto(url.href);
         await login(page, locale);
         expect(await page.locator("h2").innerText()).toBe(client);
+        const domain = page.locator('h2 + p bdi[dir="ltr"]');
+        expect(await domain.innerText()).toBe(new URL(redirect_uri).hostname);
+        expect(await domain.isVisible()).toBe(true);
         await checkPage(page, locale);
         await page.keyboard.press("Tab");
         expect(await page.locator(":focus").getAttribute("value")).toBe("deny");
