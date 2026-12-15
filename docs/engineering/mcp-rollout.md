@@ -23,3 +23,9 @@ Checks are `scope edge schema redis clocks alerts peak jobs recovery replay onCa
 Use the exact 7B manifest. Record the last API and worker readiness times (`apiReady`, `workersReady`) before the web readiness time (`webReady`). Include the full 7A `fleet` array for both flags off. The proposed attended hour starts when web is ready. Require a busy interval, valid database health body and route denial even with previously issued credentials.
 
 Checks are `engineering acceptance infrastructure rollback deployment schema drain attended busy login sessions queues deduplication`. The first four refer to signed gates 1–4. Deployment has its own decision. On regression, contain ingress and verify shutdown before any separately approved version rollback. Preserve the expanded schema.
+
+## 7D · Static pilot
+
+The plan item adds `application`, either `cpsdesk-chatgpt` or `cpsdesk-claude`. Only one reviewed synthetic agency and one static client are eligible. Keep CIMD off. The proposed minimum is 24 hours. Record `fleet` and one entry per target in `journeys`. Each entry contains the target, observed client ID, scope, exact tool list and HTTP statuses for exchange, call, refresh, disconnect and subsequent use of the old credentials. See `journeys()` in the tests. Never include the credentials themselves.
+
+Checks are `activation vendor syntheticRoster closedPolicy director isolation denial audit peak jobs reconsent`. Verify the complete staff roster and controlled enrollment. Confirm actual identity and tool response against the approved synthetic account separately. A Director policy alone cannot limit access to named staff. On failure, withdraw the affected grant while the management path is available, then contain the agency or stop the pilot.

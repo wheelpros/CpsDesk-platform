@@ -99,3 +99,56 @@ test("7C rejects a missing gate, fleet leakage, and skipping preparation", () =>
   data.manifest.stages.shift();
   review(data, 2);
 });
+
+function journeys(manifest, clientId = "cpsdesk-chatgpt") {
+  return manifest.targets.map((target) => ({
+    target,
+    clientId,
+    scope: "whoami",
+    tools: ["whoami"],
+    exchange: 200,
+    call: 200,
+    refresh: 200,
+    disconnect: 204,
+    oldBearer: 401,
+    oldRefresh: 400,
+  }));
+}
+function pilot() {
+  const { manifest, rows } = snapshot();
+  const data = append(
+    disabled(),
+    "7D",
+    manifest,
+    7,
+    31,
+    "activation vendor syntheticRoster closedPolicy director isolation denial audit peak jobs reconsent",
+    { fleet: rows, journeys: journeys(manifest) },
+  );
+  data.manifest.stages[2].application = "cpsdesk-chatgpt";
+  return data;
+}
+test("7D requires the approved static identity and whoami only on every target", () => {
+  review(pilot());
+  for (const change of [
+    { scope: "other" },
+    { tools: ["whoami", "other"] },
+    { target: "api-b" },
+    { clientId: "cpsdesk-claude" },
+    { oldRefresh: 200 },
+    { oldBearer: 200 },
+  ]) {
+    const data = pilot();
+    Object.assign(data.rows[2].journeys[0], change);
+    assert.match(review(data, 1), /7D client lifecycle/);
+  }
+});
+test("7D holds short pilots, changed images and early metadata negotiation", () => {
+  const data = pilot();
+  data.rows[2].end = time(30);
+  data.manifest.stages[2].manifest.release.api = fallback.api;
+  data.manifest.stages[2].manifest.release.cimd = true;
+  assert.match(review(data, 1), /pilot boundary.*24 hours.*pilot fleet/);
+  data.manifest.stages[2].application = "unknown";
+  review(data, 2);
+});

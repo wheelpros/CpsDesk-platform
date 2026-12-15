@@ -58,9 +58,75 @@ function disabled({ manifest, row, previous, start, end, check }) {
   );
 }
 
+const clients = new Map([
+  ["cpsdesk-chatgpt", "https://chatgpt.com/oauth/client.json"],
+  ["cpsdesk-claude", "https://claude.ai/api/mcp/oauth-client-metadata"],
+]);
+
+// Only the reviewed flag/configuration and roster changes may differ between stages.
+function frozen(manifest) {
+  const { domain, control, targets, release } = manifest;
+  const { api, web, postgres, redis, cookieVersion } = release;
+  return {
+    domain,
+    control,
+    targets: [...targets].sort(),
+    api,
+    web,
+    postgres,
+    redis,
+    cookieVersion,
+  };
+}
+
+function journey({ row, previous, manifest, start, end, check }, clientId, cimd) {
+  check(
+    equal(frozen(manifest), frozen(previous.manifest)) &&
+      manifest.agency === previous.manifest.agency,
+    "pilot boundary",
+  );
+  check(end - start >= 24 * hour, "24 hours");
+  check(
+    manifest.release.pilot &&
+      manifest.release.cimd === cimd &&
+      fleet(manifest, row.fleet).length === 0,
+    "pilot fleet",
+  );
+  const expected = manifest.targets.map((target) => ({
+    target,
+    clientId,
+    scope: "whoami",
+    tools: ["whoami"],
+    exchange: 200,
+    call: 200,
+    refresh: 200,
+    disconnect: 204,
+    oldBearer: 401,
+    oldRefresh: 400,
+  }));
+  requireEvidence(Array.isArray(row.journeys));
+  check(
+    row.journeys.length === expected.length &&
+      expected.every((sample) => row.journeys.some((j) => equal(j, sample))),
+    "client lifecycle",
+  );
+}
+function pilot(ctx) {
+  const { row, item, check } = ctx;
+  record(
+    row,
+    "fleet journeys",
+    "activation vendor syntheticRoster closedPolicy director isolation denial audit peak jobs reconsent",
+    check,
+  );
+  requireEvidence(clients.has(item.application));
+  journey(ctx, item.application, false);
+}
+
 const stages = new Map([
   ["7B", prepare],
   ["7C", disabled],
+  ["7D", pilot],
 ]);
 
 export function rollout(plan, rows) {
@@ -79,7 +145,10 @@ export function rollout(plan, rows) {
   const decisions = new Set();
   let previous;
   for (const [i, item] of plan.stages.entries()) {
-    fields(item, "stage manifest decision");
+    fields(
+      item,
+      item.stage === "7D" ? "stage manifest decision application" : "stage manifest decision",
+    );
     const { stage, decision, manifest } = item;
     requireEvidence(stages.has(stage) && stage === Array.from(stages.keys())[i]);
     requireEvidence(
@@ -99,8 +168,8 @@ export function rollout(plan, rows) {
       "review binding",
     );
     check(start < end && end <= Date.now() && (!previous || previous.end <= start), "window");
-    stages.get(stage)({ plan, manifest, row, start, end, previous, check });
-    previous = { stage, manifest, end };
+    stages.get(stage)({ plan, item, manifest, row, start, end, previous, check });
+    previous = { stage, manifest, end, application: item.application ?? previous?.application };
   }
   return failures;
 }
