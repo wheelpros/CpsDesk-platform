@@ -13,7 +13,7 @@
     "lint": "eslint .",
     "test": "turbo run test",
     "mcp:readiness": "node scripts/mcp-readiness.mjs",
-    "test:mcp-readiness": "node --test scripts/mcp-readiness.test.mjs",
+    "test:mcp-readiness": "node --test scripts/mcp-readiness.test.mjs scripts/mcp-rollout.test.mjs",
     "format": "prettier --write .",
     "services:up": "docker compose up -d",
     "services:down": "docker compose down",

@@ -143,3 +143,7 @@ For an approved, eligible connection, have the staff member disconnect the stale
 The release owner must reconcile the candidate revision, immutable image pair and fallback, named cohort, accepted client modes, completed observation periods, unresolved incidents, security decisions and responder acknowledgment. Require an evidence reference for every approval and an expiry or next review. Preserve all failures and any omissions alongside passes. No production acceptance has been recorded.
 
 The historical demo URL is not verified as live. An authorized ChatGPT test requires the reviewed agency’s HTTPS origin followed by `/api/mcp`, OAuth with the approved client identity, S256, and only `whoami`. Stop on an unrecognized callback, a request for credentials outside the reviewed flow, DCR or extra scopes.
+
+## Offline stage review
+
+The [rollout comparison](mcp-rollout.md) checks sanitized evidence against an independent plan. All operational stages remain pending. A passing example or a matching decision reference cannot establish approval.
