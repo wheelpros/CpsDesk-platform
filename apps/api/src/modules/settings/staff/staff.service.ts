@@ -11,7 +11,7 @@ import type {
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { staffActionRefusal, type StaffAction } from "@cpsdesk/permissions";
 import { InvitationMailer } from "../../../core/auth/account-tokens/invitation/invitation.mailer";
-import { STAFF_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/issue-invitation";
+import { STAFF_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/invitation-lifetimes";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { staffRefusal } from "../access/staff-refusal";
