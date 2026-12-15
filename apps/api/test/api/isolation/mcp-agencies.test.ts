@@ -3,7 +3,7 @@ import { activityPage, connectionPage, connectionPolicy } from "@cpsdesk/contrac
 import { DocumentTransport } from "../../../src/modules/oauth/cimd/transport";
 import { ClientsRepository } from "../../../src/modules/oauth/registrations/clients.repository";
 import { OAuthRedis, oauthKey } from "../../../src/modules/oauth/provider/oauth-redis";
-import { authorize } from "../support/mcp/oauth/authorization";
+import { authorizationRequest, authorize } from "../support/mcp/oauth/authorization";
 import { hostedDocuments } from "../support/mcp/oauth/hosted-documents";
 import { allowApps, everyApp } from "../support/mcp/policy";
 import { replica } from "../support/mcp/replica";
@@ -72,6 +72,42 @@ it.each(["acme", "beta"])("binds the complete discovery chain to %s", async (hos
     authorization_response_iss_parameter_supported: true,
     client_id_metadata_document_supported: true,
   });
+});
+
+it("resumes only the pending agency interaction and uses its own brand", async () => {
+  const issuer = originOf("beta");
+  const { url } = authorizationRequest("ChatGPT", issuer);
+  const start = await first.fetch(url);
+  const interaction = new URL(start.headers.get("location")!, issuer);
+  expect(interaction.pathname).toMatch(/^\/api\/oauth\/connect\//);
+  const jar = start.headers
+    .getSetCookie()
+    .map((value) => value.split(";")[0])
+    .join("; ");
+  const signedOut = await second.fetch(interaction.href + "?redirect=https://example.org", {
+    headers: { cookie: jar },
+  });
+  expect(signedOut.status).toBe(302);
+  expect(signedOut.headers.get("cache-control")).toBe("no-store");
+  expect(signedOut.headers.get("location")).toBe(
+    "/sign-in?" + new URLSearchParams({ redirect: interaction.pathname }),
+  );
+  expect((await first.fetch(interaction)).status).toBe(404);
+  const foreign = await first.fetch(originOf("acme") + interaction.pathname, {
+    headers: { cookie: jar },
+  });
+  expect(foreign.status).toBe(404);
+
+  const cookie = await signIn(portal.app, "beta");
+  const consent = await first.fetch(interaction, {
+    headers: { cookie: cookie + "; " + jar, "accept-language": "ar" },
+  });
+  expect(consent.status).toBe(200);
+  const html = await consent.text();
+  expect(html).toContain("<bdi>استوديو بيتا</bdi>");
+  expect(html).toContain("#0f766e");
+  expect(html).not.toContain("/api/agency/logo");
+  expect(html).not.toContain("Acme Agency");
 });
 
 it("keeps a real excluded portal available without pilot routes", async () => {

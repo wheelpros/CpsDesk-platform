@@ -57,14 +57,12 @@ it("checks the live identity on both replicas and denies cross-agency calls", as
   });
 });
 
-it("rejects a client or a session from another agency at the interaction", async () => {
+it("rejects client accounts and requires a local sign-in for a foreign session", async () => {
   const { first, portal } = fixture();
-  for (const session of [
-    await signIn(portal.app, "demo", undefined, "client@acme.test"),
-    await signIn(portal.app, "beta"),
-  ]) {
-    await expect(authorize(first.fetch, session)).rejects.toThrow(/interaction \(40[13]\)/);
-  }
+  const client = await signIn(portal.app, "demo", undefined, "client@acme.test");
+  await expect(authorize(first.fetch, client)).rejects.toThrow(/interaction \(403\)/);
+  const foreign = await signIn(portal.app, "beta");
+  await expect(authorize(first.fetch, foreign)).rejects.toThrow(/interaction \(302\)/);
 });
 
 it("serves both metadata documents through the full app only on demo", async () => {

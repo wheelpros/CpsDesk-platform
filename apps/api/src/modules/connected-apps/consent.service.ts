@@ -23,14 +23,15 @@ export class ConsentService {
     private policy: PolicyRepository,
   ) {}
   async page(flow: Flow) {
-    this.oauth.checkHost(flow.agency, flow.req);
-    if (!flow.req.auth) return;
+    if (!flow.req.auth) {
+      await this.pendingInteraction(flow);
+      return;
+    }
     const { request, allowed } = await this.interaction(flow);
     return {
       allowed,
       ticket: await this.tickets.issue(request),
       name: flow.req.auth.user.name,
-      agency: flow.agency.name,
       app: request.client.name,
       callbackOrigin: new URL(request.redirectUri).origin,
     };
@@ -65,12 +66,18 @@ export class ConsentService {
     });
     return { provider, result: { login: { accountId }, consent: { grantId } } };
   }
-  private async interaction({ agency, req, reply, id }: Flow) {
+  private async pendingInteraction({ agency, req, reply, id }: Flow) {
     const provider = await this.oauth.browserProvider(agency, req);
-    if (req.auth?.user.kind !== "staff") throw new ForbiddenException();
     const details = await provider.interactionDetails(req.raw, reply.raw).catch(() => {
       throw new NotFoundException("Not found");
     });
+    if (details.uid !== id) throw new ForbiddenException();
+    return { provider, details };
+  }
+  private async interaction(flow: Flow) {
+    const { agency, req, id } = flow;
+    const { provider, details } = await this.pendingInteraction(flow);
+    if (req.auth?.user.kind !== "staff") throw new ForbiddenException();
     const { params } = details;
     if (typeof params.client_id === "string" && documentProfile(params.client_id)) {
       const current = await provider.Client.find(params.client_id).catch(() => undefined);
@@ -79,7 +86,6 @@ export class ConsentService {
     const client = await this.clients.resolveClient(agency.id, params.client_id);
     if (
       !client ||
-      details.uid !== id ||
       details.session ||
       params.resource !== this.oauth.resource(agency) ||
       params.scope !== pilotScope ||

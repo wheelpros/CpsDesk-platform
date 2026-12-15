@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createServer } from "node:https";
 import { request, type IncomingMessage, type ServerResponse } from "node:http";
 import { once } from "node:events";
@@ -29,9 +30,13 @@ function forward(port: number, req: IncomingMessage, res: ServerResponse) {
 
 export async function proxy(apiPort: number) {
   const tls = certificate();
+  // Playwright only intercepts the first URL in a redirect chain.
+  const signIn = process.env.MCP_LOCAL_PORTAL === "1" && readFileSync("../web/dist/index.html");
   const server = createServer(tls, (req, res) => {
     if (req.headers.host === "chatgpt.com" || req.headers.host === "claude.ai")
       return res.end("Local OAuth callback");
+    if (signIn && req.url?.startsWith("/sign-in?"))
+      return res.writeHead(200, { "content-type": "text/html" }).end(signIn);
     if (!req.url?.startsWith("/api/") && !req.url?.startsWith("/.well-known/"))
       return res.writeHead(404).end();
     forward(apiPort, req, res);
