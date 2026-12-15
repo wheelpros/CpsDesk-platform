@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link, Navigate, useNavigate, useSearch } from "@tanstack/react-router";
+import { Link, Navigate, useSearch } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { ArrowRight, Lock, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -14,7 +14,7 @@ import { FormStatus, PlainAuthLayout, switchLinkClass } from "../layout/auth-lay
 import { plainField, plainForm, plainSubmit } from "../plain-form";
 import { emailField } from "../fields";
 import { GoogleSignIn } from "./google-button";
-import { safeRedirect } from "./safe-redirect";
+import { isConsentRedirect, safeRedirect } from "./safe-redirect";
 import { useCurrentUser, useSignIn } from "../use-session";
 
 const signInForm = z.object({
@@ -26,7 +26,6 @@ type SignInForm = z.infer<typeof signInForm>;
 export function SignInPage() {
   const { t } = useTranslation();
   const { user } = useCurrentUser();
-  const navigate = useNavigate();
   const { redirect, error, notice } = useSearch({ from: "/sign-in" });
   const signIn = useSignIn();
   const form = useForm<SignInForm>({
@@ -38,13 +37,11 @@ export function SignInPage() {
   });
   const { errors } = form.formState;
 
-  if (user) return <Navigate to={safeRedirect(redirect)} replace />;
+  const target = safeRedirect(redirect);
+  const resumeConsent = isConsentRedirect(target);
+  if (user) return <Navigate to={target} reloadDocument={resumeConsent} replace />;
 
-  const submit = form.handleSubmit((values) =>
-    signIn.mutate(values, {
-      onSuccess: () => void navigate({ to: safeRedirect(redirect), replace: true }),
-    }),
-  );
+  const submit = form.handleSubmit((values) => signIn.mutate(values));
   const failure = signIn.error
     ? signInFailureKey(signIn.error)
     : error === "google" && "auth.googleFailed";
@@ -53,7 +50,7 @@ export function SignInPage() {
     <PlainAuthLayout
       title={t("auth.logIn")}
       introAction={t("auth.logIn")}
-      formFirst={Boolean(failure || notice)}
+      formFirst={resumeConsent || Boolean(failure || notice)}
       switchPrompt={
         <>
           {t("auth.newToPlatform")}{" "}

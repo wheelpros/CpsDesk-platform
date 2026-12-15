@@ -25,22 +25,19 @@ async function webAssets(context: BrowserContext) {
 }
 
 async function login(page: Page, locale: string) {
-  const [tab] = await Promise.all([
-    page.context().waitForEvent("page"),
-    page.getByRole("link").click(),
-  ]);
-  if ((tab.viewportSize()?.width ?? 0) <= 900)
-    await tab.locator('button[aria-controls="auth-form"]').click();
-  const email = tab.locator('input[type="email"]');
+  const signIn = new URL(page.url());
+  expect(signIn.origin + signIn.pathname).toBe(issuer + "/sign-in");
+  const redirect = signIn.searchParams.get("redirect");
+  expect(redirect).toMatch(/^\/api\/oauth\/connect\/[A-Za-z0-9_-]+$/);
+  const email = page.locator('input[type="email"]');
   await email.waitFor();
-  await checkPage(tab, locale);
+  await checkPage(page, locale);
   await email.fill(staffEmailOf("demo"));
-  const password = tab.locator('input[type="password"]');
+  const password = page.locator('input[type="password"]');
   await password.fill(DEMO_PASSWORD);
   await password.press("Enter");
-  await tab.waitForURL(issuer + "/");
-  await page.reload();
-  return tab;
+  await page.waitForURL(issuer + redirect);
+  expect(page.context().pages()).toHaveLength(1);
 }
 
 const languages = [
@@ -79,7 +76,7 @@ describe.runIf(process.env.MCP_LOCAL_PORTAL === "1")("built staff portal", () =>
         const client_id = hostedDocuments[client].client_id;
         url.searchParams.set("client_id", client_id);
         await page.goto(url.href);
-        const tab = await login(page, locale);
+        await login(page, locale);
         expect(await page.locator("h2").innerText()).toBe(client);
         await checkPage(page, locale);
         await page.keyboard.press("Tab");
@@ -103,28 +100,26 @@ describe.runIf(process.env.MCP_LOCAL_PORTAL === "1")("built staff portal", () =>
         cleanup = new URLSearchParams({ client_id, token: pair.access_token });
         const call = () => invoke(server.fetch, pair.access_token);
         expect((await call()).status).toBe(200);
-        await tab.goto(issuer + "/settings/connected-apps");
-        const toggle = tab.getByRole("switch", { name: client, exact: true });
+        await page.goto(issuer + "/settings/connected-apps");
+        const toggle = page.getByRole("switch", { name: client, exact: true });
         expect(await toggle.isChecked()).toBe(true);
         const hint = await toggle.getAttribute("aria-describedby");
         expect(hint).toBeTruthy();
-        await tab
-          .locator('[id="' + hint + '"]')
-          .filter({ hasText: active })
-          .waitFor();
-        await checkPage(tab, locale);
-        await tab.goto(issuer + "/connected-apps");
-        const remove = tab.getByRole("button", { name: new RegExp(client) });
+        const description = page.locator('[id="' + hint + '"]');
+        expect(await description.innerText()).not.toContain(active);
+        await checkPage(page, locale);
+        await page.goto(issuer + "/connected-apps");
+        const remove = page.getByRole("button", { name: new RegExp(client) });
         await remove.waitFor();
-        await tab.getByText("whoami", { exact: true }).first().waitFor();
-        await checkPage(tab, locale);
+        await page.getByText("whoami", { exact: true }).first().waitFor();
+        await checkPage(page, locale);
         await remove.click();
-        const dialog = tab.getByRole("alertdialog");
+        const dialog = page.getByRole("alertdialog");
         await dialog.waitFor();
-        await checkPage(tab, locale);
+        await checkPage(page, locale);
         // The modal hides the background from accessibility queries before the DELETE commits.
         const [deleted] = await Promise.all([
-          tab.waitForResponse(
+          page.waitForResponse(
             (r) =>
               r.request().method() === "DELETE" &&
               r.url().startsWith(issuer + "/api/me/connected-apps/"),

@@ -7,8 +7,7 @@ import { checkPage, consentFixture } from "./consent-fixture";
 
 const openBrowser = consentFixture();
 
-async function signInAtConsent(page: Page, cookie: string) {
-  expect(await page.getByRole("link").count()).toBe(1);
+async function signIn(page: Page, cookie: string) {
   await page.context().addCookies([
     {
       url: issuer,
@@ -19,7 +18,6 @@ async function signInAtConsent(page: Page, cookie: string) {
       sameSite: "Lax",
     },
   ]);
-  return page.reload();
 }
 
 for (const locale of ["en", "ar", "fr", "de", "es", "it"]) {
@@ -36,12 +34,17 @@ for (const locale of ["en", "ar", "fr", "de", "es", "it"]) {
           state,
           verifier: code_verifier,
         } = authorizationRequest(client);
-        const signedOut = await page.goto(url.href);
-        expect(signedOut?.headers()["content-security-policy"]?.split("form-action ")[1]).toBe(
-          "'self'",
+        await signIn(page, cookie);
+        const consent = await page.goto(url.href);
+        const agency = locale === "ar" ? "وكالة أكمي" : "Acme Agency";
+        expect(await page.title()).toContain(agency);
+        const logo = page.getByRole("img", { name: agency });
+        const src = await logo.evaluate((image: { naturalWidth: number; currentSrc: string }) =>
+          image.naturalWidth > 0 ? image.currentSrc : "",
         );
-        await checkPage(page, locale);
-        const consent = await signInAtConsent(page, cookie);
+        expect(src).toContain(issuer + "/api/agency/logo?");
+        expect(src.includes("variant=dark")).toBe(phone);
+        expect(consent?.headers()["cache-control"]).toBe("no-store");
         expect(consent?.headers()["content-security-policy"]?.split("form-action ")[1]).toBe(
           "'self' " + new URL(redirect_uri).origin,
         );
