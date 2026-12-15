@@ -8,7 +8,7 @@ node scripts/mcp-readiness.mjs rollout reviewed-plan.json < completed-stages.jso
 
 Use an independent plan with the exact 40-character lowercase Git `revision`, a `fallback` object with previous API and web image digests (`api` and `web`), and an ordered `stages` array. Each item has `stage`, a unique opaque `decision` reference and a reviewed fleet `manifest` in the [7A format](../../scripts/fixtures/mcp-manifest.json). Supply exactly the completed prefix under review, starting at 7B.
 
-Input is an ordered JSON array with a record per planned item. Each has `stage`, `revision`, `decision`, `start`, `end`, `checks` and the listed stage fields. Use UTC timestamps including milliseconds and Z. Completed windows must be chronological and disjoint. Each named check must be explicitly true and traceable to a reviewed source. Keep source material, people, tokens and sensitive identifiers outside the input. See [synthetic cases](../../scripts/mcp-rollout.test.mjs) for the exact shapes.
+Input is an ordered JSON array with a record per planned item. Each has `stage`, `revision`, `decision`, `start`, `end`, `checks` and the listed stage fields. Use UTC timestamps including milliseconds and Z. Completed windows must be chronological and disjoint. Each named check must be explicitly true and traceable to a reviewed source. Keep source material, people, tokens and sensitive identifiers outside the input. See the [fixture builders](../../scripts/mcp-rollout-fixtures.mjs) and [synthetic cases](../../scripts/mcp-rollout.test.mjs) for the exact shapes. The fixtures return `manifest` for the reviewed plan file and `rows` for standard input. They cannot be submitted as measured evidence.
 
 Exit 0 compares only the submitted stages. Exit 1 identifies discrepancies. Exit 2 rejects incomplete or malformed evidence. Neither the tool nor an example signs a record, verifies its origin or authorizes the next stage. Reviewers must check the referenced decisions, scope, validity, actual samples and exceptions independently.
 
@@ -26,7 +26,7 @@ Checks are `engineering acceptance infrastructure rollback deployment schema dra
 
 ## 7D · Static pilot
 
-The plan item adds `application`, either `cpsdesk-chatgpt` or `cpsdesk-claude`. Only one reviewed synthetic agency and one static client are eligible. Keep CIMD off. The proposed minimum is 24 hours. Record `fleet` and one entry per target in `journeys`. Each entry contains the target, observed client ID, scope, exact tool list and HTTP statuses for exchange, call, refresh, disconnect and subsequent use of the old credentials. See `journeys()` in the tests. Never include the credentials themselves.
+The plan item adds `application`, either `cpsdesk-chatgpt` or `cpsdesk-claude`. Only one reviewed synthetic agency and one static client are eligible. Keep CIMD off. The proposed minimum is 24 hours. Record `fleet` and one entry per target in `journeys`. Each entry contains the target, observed client ID, scope, exact tool list and HTTP statuses for exchange, call, refresh, disconnect and subsequent use of the old credentials. See `journeys()` in the fixture builders. Never include the credentials themselves.
 
 Checks are `activation vendor syntheticRoster closedPolicy director isolation denial audit peak jobs reconsent`. Verify the complete staff roster and controlled enrollment. Confirm actual identity and tool response against the approved synthetic account separately. A Director policy alone cannot limit access to named staff. On failure, withdraw the affected grant while the management path is available, then contain the agency or stop the pilot.
 
@@ -51,3 +51,11 @@ Use a [cohort manifest](mcp-phase-7.md#cohort-evidence-for-7g). Preserve the pri
 Record the separate group withdrawal rehearsal in `rollback`. Include each agency and target once. Require session success (200) everywhere, continued call and refresh success (200) for retained agencies and rejected bearer (401) and refresh (400) for withdrawn agencies before route removal. Verify route denial after removal separately.
 
 Checks are `expansion staff director capacity clients isolation support incidents drills`. Hold on a missing group decision, inadequate reserve or any cross-agency impact. Remove the newest group first when safe.
+
+## 7H · Acceptance and handover
+
+Use the [unsigned decision and observation template](mcp-decision-template.md) outside the repository. The final manifest must match the last observed scope exactly. Accept only a specifically reviewed scope after 7F or the latest 7G. A 7H record directly after 7F covers one agency and grants no expansion.
+
+Supply the observed `release`, original static `application` ID, tested `fallback` pair and ordered `priorDecisions` references from all previous entries. Record the actual `nextShift` acknowledgment within the handover window and a future `nextReview`. An expired review holds the comparison.
+
+Checks are `security privacy operations support alerts emergency archive limitations production`. Validate each signature, evidence reference, exception, observation source and operational owner externally. Keep production closed when the approval chain is incomplete. The command has no network, deployment, signature or flag operation.

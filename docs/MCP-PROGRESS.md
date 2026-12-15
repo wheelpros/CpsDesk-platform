@@ -2,6 +2,10 @@
 
 13 December 2026 · Release 1 · `feat/mcp-connected-apps` based on Settings at `103ce46`.
 
+## Phase 7B–7H engineering
+
+The [offline stage comparison](engineering/mcp-rollout.md) checks the evidence sequence from preparation through handover. Use the [unsigned review template](engineering/mcp-decision-template.md) for authorized decisions and independently collected observations. Operational work and production acceptance remain on hold.
+
 ## Phase 7A review · 15 December 2026
 
 [PR 43](https://github.com/wheelpros/CpsDesk-platform/pull/43) merged. The [readiness review](engineering/mcp-phase-7.md) records passing checks on the head and merge, a failed paired latency guard and open release decisions. The local follow-up shows the reviewed hostname on consent in six languages, tests revocation across restart and checks supplied observation and cohort evidence. Production and hosted tests remain on hold. The original pilot instructions below are historical and must not be used for a release.

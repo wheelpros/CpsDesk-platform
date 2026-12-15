@@ -1,42 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { snapshot, verify, week, group } from "./mcp-test-support.mjs";
-
-const revision = "a".repeat(40);
-const fallback = { api: "sha256:" + "d".repeat(64), web: "sha256:" + "e".repeat(64) };
-const time = (hour) => new Date(Date.UTC(2025, 0, 1, hour)).toISOString();
+import { verify } from "./mcp-test-support.mjs";
+import {
+  prepare,
+  disabled,
+  pilot,
+  metadata,
+  stable,
+  expanded,
+  handover,
+  days,
+  time,
+} from "./mcp-rollout-fixtures.mjs";
 const review = (data, code = 0) => verify(data, code, "rollout");
-function append(data, stage, manifest, from, to, checks, values) {
-  const decision = "review-" + data.rows.length;
-  data.manifest.stages.push({ stage, manifest, decision });
-  data.rows.push({
-    stage,
-    decision,
-    revision,
-    start: time(from),
-    end: time(to),
-    checks: Object.fromEntries(checks.split(" ").map((k) => [k, true])),
-    ...values,
-  });
-  return data;
-}
-function prepare() {
-  const { manifest } = snapshot("off");
-  return append(
-    { manifest: { revision, fallback, stages: [] }, rows: [] },
-    "7B",
-    manifest,
-    0,
-    4,
-    "scope edge schema redis clocks alerts peak jobs recovery replay onCall",
-    {
-      release: structuredClone(manifest.release),
-      fallback: structuredClone(fallback),
-      backupAt: time(1),
-      restoredAt: time(3),
-    },
-  );
-}
 test("7B checks the disabled release, fallback pair and backup chronology", () => {
   review(prepare());
   const data = prepare();
@@ -65,18 +41,6 @@ test("7B holds unbound, incomplete or unsafe preparation records", () => {
   review(d, 2);
 });
 
-function disabled() {
-  const { manifest, rows } = snapshot("off");
-  return append(
-    prepare(),
-    "7C",
-    manifest,
-    4,
-    7,
-    "engineering acceptance infrastructure rollback deployment schema drain attended busy login sessions queues deduplication",
-    { apiReady: time(5), workersReady: time(5), webReady: time(6), fleet: rows },
-  );
-}
 test("7C checks workers and API before web, then a full attended hour", () => {
   review(disabled());
   for (const change of [
@@ -100,34 +64,6 @@ test("7C rejects a missing gate, fleet leakage, and skipping preparation", () =>
   review(data, 2);
 });
 
-function journeys(manifest, clientId = "cpsdesk-chatgpt") {
-  return manifest.targets.map((target) => ({
-    target,
-    clientId,
-    scope: "whoami",
-    tools: ["whoami"],
-    exchange: 200,
-    call: 200,
-    refresh: 200,
-    disconnect: 204,
-    oldBearer: 401,
-    oldRefresh: 400,
-  }));
-}
-function pilot() {
-  const { manifest, rows } = snapshot();
-  const data = append(
-    disabled(),
-    "7D",
-    manifest,
-    7,
-    31,
-    "activation vendor syntheticRoster closedPolicy director isolation denial audit peak jobs reconsent",
-    { fleet: rows, journeys: journeys(manifest) },
-  );
-  data.manifest.stages[2].application = "cpsdesk-chatgpt";
-  return data;
-}
 test("7D requires the approved static identity and whoami only on every target", () => {
   review(pilot());
   for (const change of [
@@ -146,36 +82,13 @@ test("7D requires the approved static identity and whoami only on every target",
 test("7D holds short pilots, changed images and early metadata negotiation", () => {
   const data = pilot();
   data.rows[2].end = time(30);
-  data.manifest.stages[2].manifest.release.api = fallback.api;
+  data.manifest.stages[2].manifest.release.api = data.manifest.fallback.api;
   data.manifest.stages[2].manifest.release.cimd = true;
   assert.match(review(data, 1), /pilot boundary.*24 hours.*pilot fleet/);
   data.manifest.stages[2].application = "unknown";
   review(data, 2);
 });
 
-function metadata(enabled = true, client = "cpsdesk-chatgpt") {
-  const data = pilot();
-  data.manifest.stages[2].application = client;
-  data.rows[2].journeys = journeys(data.manifest.stages[2].manifest, client);
-  const { manifest, rows } = snapshot(enabled ? "cimd" : "static");
-  if (!enabled)
-    return append(data, "7E", manifest, 31, 32, "deferCimd", {
-      release: structuredClone(manifest.release),
-    });
-  const id =
-    client === "cpsdesk-claude"
-      ? "https://claude.ai/oauth/mcp-oauth-client-metadata"
-      : "https://chatgpt.com/oauth/client.json";
-  return append(
-    data,
-    "7E",
-    manifest,
-    31,
-    55,
-    "activation vendor bothOrigins egress pins cold warm expiry busy denial status recovery staticFallback",
-    { fleet: rows, journeys: journeys(manifest, id) },
-  );
-}
 test("7E accepts only the original application's exact document ID", () => {
   for (const app of ["cpsdesk-chatgpt", "cpsdesk-claude"]) {
     const d = metadata(true, app);
@@ -195,26 +108,6 @@ test("7E can defer explicitly without changing the static release", () => {
   review(d, 2);
 });
 
-function days(manifest, from) {
-  return week().rows.map((day, i) => ({
-    ...day,
-    date: time(from + 24 * i).slice(0, 10),
-    release: structuredClone(manifest.release),
-  }));
-}
-function stable(enabled = true) {
-  const data = metadata(enabled);
-  const manifest = structuredClone(data.manifest.stages[3].manifest);
-  return append(
-    data,
-    "7F",
-    manifest,
-    72,
-    240,
-    "continuation monitoring support headroom incidents drills",
-    { days: days(manifest, 72) },
-  );
-}
 test("7F anchors all seven days to the frozen pilot after the selected 7E path", () => {
   review(stable());
   review(stable(false));
@@ -227,29 +120,12 @@ test("7F anchors all seven days to the frozen pilot after the selected 7E path",
 });
 test("7F detects substituted releases and preserves individual day failures", () => {
   const data = stable();
-  data.manifest.stages[4].manifest.release.config = fallback.api;
+  data.manifest.stages[4].manifest.release.config = data.manifest.fallback.api;
   data.rows[4].days[3].baselineUs = 115540;
   data.rows[4].days[5].auditGaps = 1;
   assert.match(review(data, 1), /frozen pilot.*day 4 baseline p95.*day 6 security or audit/);
 });
 
-function expanded() {
-  const { manifest, rows } = group("static");
-  const observations = manifest.cohort.map((agency) => ({ agency, days: days(manifest, 240) }));
-  const rollback = manifest.targets.flatMap((target) => [
-    { agency: "acme", target, session: 200, call: 200, refresh: 200 },
-    { agency: "west", target, session: 200, oldBearer: 401, oldRefresh: 400 },
-  ]);
-  return append(
-    stable(false),
-    "7G",
-    manifest,
-    240,
-    408,
-    "expansion staff director capacity clients isolation support incidents drills",
-    { fleet: rows, observations, rollback },
-  );
-}
 test("7G requires separate observations and rollback proof for retained and added agencies", () => {
   const data = expanded();
   review(data);
@@ -272,4 +148,67 @@ test("7G rejects recycling the previous group, targets or window", () => {
   const partial = expanded();
   partial.rows[5].fleet.pop();
   review(partial, 2);
+});
+
+test("7H binds the handover to the observed scope with or without expansion", () => {
+  review(handover(expanded()));
+  review(handover(stable()));
+  const d = handover(expanded());
+  const last = d.rows.at(-1);
+  last.priorDecisions.pop();
+  last.release.agencies.pop();
+  last.fallback.api = "private-marker";
+  last.nextShift = last.nextReview = time(407);
+  last.checks.security = false;
+  assert.match(
+    review(d, 1),
+    /security.*accepted scope.*fallback pair.*decision history.*shift acknowledgment.*review expired/,
+  );
+});
+test("7H cannot bypass the observation period or erase earlier failures", () => {
+  const d = handover(stable(false));
+  d.rows[1].checks.acceptance = false;
+  assert.match(review(d, 1), /7C acceptance/);
+  d.rows.splice(4, 1);
+  d.manifest.stages.splice(4, 1);
+  review(d, 2);
+});
+
+test("7H rejects a stale decision, mismatched review ID and unsigned handover", () => {
+  const data = handover(stable(false));
+  const final = data.rows.at(-1);
+  final.decision = "private-marker";
+  final.checks.production = false;
+  final.end = new Date(Date.now() + 86400000).toISOString();
+  assert.match(review(data, 1), /7H review binding.*window.*production/);
+  delete final.checks.production;
+  review(data, 2);
+});
+
+test("7H accepts a second distinct group only after another observed week", () => {
+  const data = expanded();
+  const plan = structuredClone(data.manifest.stages.at(-1));
+  const row = structuredClone(data.rows.at(-1));
+  row.decision = plan.decision = "second-expansion";
+  const { manifest } = plan;
+  manifest.cohort.push("east");
+  manifest.release.agencies.push("east");
+  row.start = time(408);
+  row.end = time(576);
+  const west = row.fleet.filter((r) => r.issuer === "https://west.cpsdesk.test");
+  row.fleet.push(
+    ...JSON.parse(JSON.stringify(west).replaceAll("west.cpsdesk.test", "east.cpsdesk.test")),
+  );
+  for (const replica of row.fleet) replica.release = structuredClone(manifest.release);
+  row.observations = manifest.cohort.map((agency) => ({ agency, days: days(manifest, 408) }));
+  row.rollback = manifest.targets.flatMap((target) => [
+    { agency: "acme", target, session: 200, call: 200, refresh: 200 },
+    { agency: "west", target, session: 200, call: 200, refresh: 200 },
+    { agency: "east", target, session: 200, oldBearer: 401, oldRefresh: 400 },
+  ]);
+  data.manifest.stages.push(plan);
+  data.rows.push(row);
+  review(handover(data));
+  row.rollback.pop();
+  assert.match(review(data, 1), /group rollback/);
 });
