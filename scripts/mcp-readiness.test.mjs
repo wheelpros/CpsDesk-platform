@@ -1,0 +1,216 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, unlinkSync, writeFileSync, rmdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+
+const dir = import.meta.dirname;
+const read = (name) => readFileSync(join(dir, "fixtures", name), "utf8");
+
+function run(args, input, status) {
+  const result = spawnSync(process.execPath, [join(dir, "mcp-readiness.mjs"), ...args], {
+    input: typeof input === "string" ? input : JSON.stringify(input),
+    encoding: "utf8",
+  });
+  assert.equal(result.status, status, result.stderr);
+  assert.match(result.stdout, status ? /^$/ : /approval remains separate/);
+  assert.doesNotMatch(result.stderr, /private-marker/);
+  return result.stderr;
+}
+
+const issuer = "https://acme.cpsdesk.test";
+const resource = {
+  status: 200,
+  body: {
+    resource: issuer + "/api/mcp",
+    authorization_servers: [issuer],
+    scopes_supported: ["whoami"],
+    bearer_methods_supported: ["header"],
+  },
+};
+const excluded = { server: 404, root: 404, scoped: 404, post: 404, authorize: 404, html: false };
+
+function snapshot(mode = "static") {
+  const manifest = JSON.parse(read("mcp-manifest.json"));
+  const { release, targets } = manifest;
+  release.pilot = mode !== "off";
+  release.cimd = mode === "cimd";
+  const body = {
+    issuer,
+    authorization_endpoint: issuer + "/api/oauth/authorize",
+    token_endpoint: issuer + "/api/oauth/token",
+    revocation_endpoint: issuer + "/api/oauth/revoke",
+    token_endpoint_auth_methods_supported: ["none"],
+    revocation_endpoint_auth_methods_supported: ["none"],
+    grant_types_supported: ["authorization_code", "refresh_token"],
+    response_types_supported: ["code"],
+    scopes_supported: ["whoami"],
+    code_challenge_methods_supported: ["S256"],
+    authorization_response_iss_parameter_supported: true,
+  };
+  if (release.cimd) body.client_id_metadata_document_supported = true;
+  const enabled = {
+    server: { status: 200, body },
+    root: resource,
+    scoped: structuredClone(resource),
+    post: 401,
+    challenge:
+      'Bearer resource_metadata="https://acme.cpsdesk.test/.well-known/oauth-protected-resource/api/mcp", scope="whoami"',
+    get: 405,
+    badOrigin: 403,
+  };
+  const disabled = {
+    ...excluded,
+    token: 404,
+    revoke: 404,
+    consent: 404,
+    management: 404,
+    oldBearer: 404,
+    refresh: 404,
+  };
+  const rows = targets.map((target) => ({
+    target,
+    issuer,
+    release: structuredClone(release),
+    routes: structuredClone(release.pilot ? enabled : disabled),
+    health: { status: 200, body: { status: "ok", database: "up" } },
+    control: { issuer: "https://beta.cpsdesk.test", ...excluded },
+  }));
+  return { manifest, rows };
+}
+
+function verify({ manifest, rows }, status) {
+  const folder = mkdtempSync(join(tmpdir(), "mcp-check-"));
+  const path = join(folder, "manifest.json");
+  writeFileSync(path, JSON.stringify(manifest));
+  try {
+    return run(["fleet", path], rows, status);
+  } finally {
+    unlinkSync(path);
+    rmdirSync(folder);
+  }
+}
+
+for (const mode of ["off", "static", "cimd"]) {
+  test(`matches both targets in ${mode} mode regardless of order`, () => {
+    const evidence = snapshot(mode);
+    evidence.rows.reverse();
+    verify(evidence, 0);
+  });
+}
+
+test("requires complete coverage of distinct named targets", () => {
+  const data = snapshot();
+  data.rows.pop();
+  verify(data, 2);
+  data.rows.push(data.rows[0]);
+  verify(data, 2);
+  data.manifest.targets = ["api-a", "api-a"];
+  verify(data, 2);
+});
+
+test("rejects unsafe profiles even if all replicas agree", () => {
+  for (const change of [
+    { pilot: false, cimd: true },
+    { pilot: "false" },
+    { demoMode: true },
+    { agencies: [] },
+    { agencies: ["demo"] },
+    { agencies: ["acme", "beta"] },
+    { api: "latest" },
+    { cookieVersion: "" },
+  ]) {
+    const data = snapshot();
+    Object.assign(data.manifest.release, change);
+    for (const row of data.rows) Object.assign(row.release, change);
+    verify(data, 2);
+  }
+});
+
+test("rejects a control identical to the pilot and malformed hostnames", () => {
+  for (const change of [{ control: "acme" }, { domain: "test.invalid/path" }, { agency: "demo" }]) {
+    const data = snapshot();
+    Object.assign(data.manifest, change);
+    verify(data, 2);
+  }
+});
+
+test("reports each divergent section without printing observed values", () => {
+  const data = snapshot();
+  const row = data.rows[1];
+  row.health.body.database = "down";
+  row.release.redis = "private-marker";
+  row.routes.server.body.registration_endpoint = "private-marker";
+  row.control.post = 401;
+  assert.match(verify(data, 1), /row 2 release row 2 health row 2 routes row 2 control/);
+});
+
+test("catches an individual mismatch in each release field", () => {
+  for (const key of Object.keys(snapshot().manifest.release)) {
+    const data = snapshot();
+    delete data.rows[0].release[key];
+    verify(data, 1);
+  }
+});
+
+test("rejects changes in either metadata alias, trust, scope, S256 or anonymous behavior", () => {
+  for (const change of [
+    { root: {} },
+    { scoped: {} },
+    { challenge: "private-marker" },
+    { post: 200 },
+    { get: 200 },
+    { badOrigin: 401 },
+  ]) {
+    const data = snapshot();
+    Object.assign(data.rows[0].routes, change);
+    verify(data, 1);
+  }
+  for (const change of [
+    { issuer: "https://beta.cpsdesk.test" },
+    { scopes_supported: ["whoami", "other"] },
+    { code_challenge_methods_supported: ["plain"] },
+    { client_id_metadata_document_supported: true },
+    { registration_endpoint: "private-marker" },
+  ]) {
+    const data = snapshot();
+    Object.assign(data.rows[0].routes.server.body, change);
+    verify(data, 1);
+  }
+});
+
+test("requires shutdown evidence including existing credentials and no HTML fallback", () => {
+  for (const key of Object.keys(snapshot("off").rows[0].routes)) {
+    const data = snapshot("off");
+    delete data.rows[0].routes[key];
+    verify(data, 1);
+  }
+});
+
+test("rejects incomplete, unexpected and malformed input without echoing it", () => {
+  const data = snapshot();
+  data.rows[0].cookie = "private-marker";
+  verify(data, 2);
+  const invalid = ["private-marker", null, [], [{}], [{ baselineUs: 0, mixedUs: 1 }]];
+  for (const input of invalid) {
+    run(["portal"], input, 2);
+  }
+  run(["fleet"], [], 2);
+});
+
+test("accepts equality and holds one microsecond above either paired limit", () => {
+  const cases = [
+    [15000, 25000],
+    [60000, 72000],
+  ];
+  for (const [baselineUs, mixedUs] of cases) {
+    run(["portal"], [{ baselineUs, mixedUs }], 0);
+    run(["portal"], [{ baselineUs, mixedUs: mixedUs + 1 }], 1);
+  }
+});
+
+test("Phase 6 pair two still fails after two later improvements", () => {
+  const result = run(["portal"], read("mcp-portal.json"), 1);
+  assert.equal(result.trim(), "HOLD pair 2 portal p95");
+});

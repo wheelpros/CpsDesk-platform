@@ -1,0 +1,18 @@
+{
+  "targets": ["api-a", "api-b"],
+  "domain": "cpsdesk.test",
+  "agency": "acme",
+  "control": "beta",
+  "release": {
+    "api": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "web": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "config": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "cookieVersion": "fixture-v1",
+    "postgres": "pg-test",
+    "redis": "redis-test",
+    "pilot": true,
+    "cimd": false,
+    "agencies": ["acme"],
+    "demoMode": false
+  }
+}

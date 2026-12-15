@@ -1,0 +1,52 @@
+# MCP Phase 7A readiness review
+
+**Hold production, pilot activation and hosted tests.** On 15 December 2026 UTC, [PR 43](https://github.com/wheelpros/CpsDesk-platform/pull/43) merged into `main`. The [Phase 6 acceptance report](mcp-phase-6.md) recommends a hold. The local 7A work adds offline comparisons and corrects operator guidance. It changes no running application, client, scope, pin, lifetime, policy, schema, flag or workflow.
+
+## Evidence at review
+
+- PR head `3a12b9542f92a5cede50e49c4d9ad05190aa14fe` passed [CI](https://github.com/wheelpros/CpsDesk-platform/actions/runs/49546392126) and [CodeQL](https://github.com/wheelpros/CpsDesk-platform/actions/runs/49546392465).
+- Merge and current main `f33485021b4a8505c4cb261ad855b8875b9e835e` passed [CI](https://github.com/wheelpros/CpsDesk-platform/actions/runs/49548569055) and [CodeQL](https://github.com/wheelpros/CpsDesk-platform/actions/runs/49548568902). These checks predate the local patch. The owner creates the PR and needs fresh results for its head and merge.
+- Merge CI reported 1,259 API passes, 77 database, 412 web, 16 theme and 20 permissions. The opt-in capacity probe was skipped. Chromium shards reported 467 passes and 18 skips. Review each skip against the candidate. Source conditions include viewport, tenant and single-run controls. The separate API consent suite requires its own evidence.
+- CodeQL reported zero findings. The high-severity dependency gate leaves six moderate and two low advisories to review. Image scans ignore unfixed issues and two Caddy exceptions in [the scan policy](../../.trivyignore.yaml) expire on 31 December 2026. Require dated disposition, rescans and immutable API and web digests for both candidate and fallback.
+- Phase 6 separately records 597 focused API, 24 database and 412 web passes. Standard consent passed 8/8 and the final local browser suite 18/18. Connected Apps passed 39/40 initially, then four disconnect cases and two setups passed after the locator correction. Do not count this as a second full run. The two active tenants and excluded control shared disposable infrastructure. No hosted client was accepted.
+
+## Offline checks
+
+Use Node 22+ from the repository root. These commands require no services or project packages. The first command runs the synthetic regressions. The second must return exit 1 and identify pair 2 from Phase 6 section 6D.
+
+```sh
+node --test scripts/mcp-readiness.test.mjs
+node scripts/mcp-readiness.mjs portal < scripts/fixtures/mcp-portal.json
+```
+
+Each entry contains matched portal p95 measurements in positive integer microseconds. Hold on **any** mixed increase above the greater of 10,000 microseconds or 20% of baseline. Run 2 rose from 14.45 to 24.99 ms, exceeding the margin by 0.54 ms. Later windows cannot erase the miss. The four short bursts shared one process. Preserve all samples and get separate approval for P2 sustained testing and R3 recovery.
+
+For already authorized, sanitized synthetic evidence, compare observations against an independently reviewed manifest. Never derive the expected roster from the responding replicas. See the [example manifest](../../scripts/fixtures/mcp-manifest.json) and the [snapshot factory](../../scripts/mcp-readiness.test.mjs) for complete input shapes.
+
+```sh
+node scripts/mcp-readiness.mjs fleet reviewed-manifest.json < observations.json
+```
+
+1. List every expected target exactly once. Use lowercase DNS labels for aliases, one agency, a distinct excluded control and a test domain. Record the API, web and nonsecret configuration SHA-256 digests. Compare opaque version and store aliases only. Never supply environment files, connection strings, secret values or hashes of secrets.
+2. Use effective boolean flags. Require demo mode off. The first static pilot needs an explicit single agency, with CIMD off. An empty or unset enabled allowlist falls back to demo. CIMD mode is a separate comparison for an independently approved rehearsal. No expansion is modeled.
+3. Supply a JSON array containing one row per target. Each row carries `target`, observed `release`, `health` with HTTP status and parsed body, expected-site `issuer` as observed, `routes` and `control`. Compare the actual host independently. Include only public metadata and approved synthetic measurements. Never capture raw headers, identities, cookies, grants or tokens.
+4. For enabled routes, `server`, `root` and `scoped` map to the [three discovery paths](../../README.md#deployment) in order. Include status and full parsed public JSON. Include anonymous POST status, the isolated public Bearer discovery challenge, GET status and invalid-Origin status. Reject unexpected metadata, additional scopes and registration endpoints.
+5. For the excluded control, include the tested issuer, three discovery statuses, POST, authorization and an HTML fallback indicator. For disabled routes also record token, revocation, consent, management, prior bearer and refresh denials. Record statuses only. Missing observations must hold the review.
+
+Exit 0 means the supplied comparisons match. Exit 1 identifies mismatched rows or pairs. Exit 2 rejects missing or invalid input. Both failure codes stop progression. A match cannot prove provenance, coverage outside the manifest, freshness, tenant isolation, Redis readiness, portal continuity or release acceptance. Record reviewer, UTC, SHA, evidence source and exceptions separately. This CLI has no network or deployment action.
+
+## Decisions before advancing
+
+- **W01 · Security and UX.** Consent shows the approved name without the client host. Decide whether and how to display the reviewed host, including bidirectional text and all six locales, before hosted use.
+- **W02 · Security and Privacy.** Denials emit a bounded event. Decide durable history, retention and behavior during storage failure before changing policy.
+- **W03 · Security and owner.** Explicit logout revokes access. The 12-hour idle or seven-day absolute deadline alone does not invalidate a bearer until session resolution records revocation. Decide whether independent lifetime is acceptable. Require access and refresh regression coverage for any change.
+- **W04 · Support and Operations.** Provider grants last 14 days, access lasts 15 minutes and SQL listings and refresh can last up to 30 days. If a listed connection stops working, verify the approved client and policy, then reconnect with fresh consent. Escalate unexpected failures without requesting credentials. Operations owns the latency miss, P2 and R3.
+- **Eligibility.** Keep staff `whoami` as the only tool and scope, DCR off and existing static identities and pins unchanged. ChatGPT and hosted Claude need independent authorization and evidence per mode. A URL flow cannot qualify a static client. If neither static identity works, stop and return the choice to the owner. Gemini, Grok and Meta Muse remain deferred.
+
+## Release and rollback gates
+
+1. Close engineering and acceptance gaps on the exact candidate. Phase 6 Gate 4 covers hosted acceptance. Phase 7 Gate 4 covers rollback. Both remain open.
+2. Require operations evidence for trusted proxy boundaries, host preservation, discovery without SPA fallback, isolated stores, forced RLS, schema compatibility, secret versions, egress, worker progress, alert delivery and sanitized logs. Rehearse restore and replay reconciliation against approved recovery objectives. Verify backup integrity and the prior compatible image pair.
+3. Under separate incident authority, isolate public MCP, OAuth and discovery ingress, drain divergent replicas and protect portal access. Preserve restricted Director access for audited grant withdrawal before module shutdown when safe. If unavailable, contain immediately and keep reopening blocked. Never clear the allowlist as a stop mechanism.
+4. Verify both flags off on every replacement. Check route denial, sign-in, existing sessions, ordinary reads, database body, Redis and workers. Disabling flags leaves durable grants intact. Phase 6 demonstrated reuse after restart. Reconcile every later revocation and consumed refresh before reopening. Never flush shared Redis, downgrade SQL or remove history. Require denial of old authority everywhere, then approved fresh consent, call, disconnect and denial.
+5. Keep 7B preparation, 7C disabled deployment, 7D static pilot, 7E optional CIMD, 7F observation, 7G expansion and 7H acceptance behind separate decisions. Record the authorized action, named people, evidence, stop conditions and expiry at each transition. No merge or local test grants these approvals.
