@@ -13,7 +13,7 @@ function fields(value, names) {
   requireEvidence(equal(Object.keys(value).sort(), names.split(" ").sort()));
 }
 
-function profile(manifest) {
+function profile(manifest, roster = [manifest.agency]) {
   fields(manifest, "targets domain agency control release");
   const { targets, domain, agency, control, release } = manifest;
   requireEvidence(Array.isArray(targets) && targets.length > 0);
@@ -33,7 +33,9 @@ function profile(manifest) {
   requireEvidence([pilot, cimd].every((flag) => typeof flag === "boolean"));
   requireEvidence(release.demoMode === false && (!cimd || pilot));
   // An empty enabled allowlist falls back to demo. Emergency shutdown retains the reviewed list.
-  requireEvidence(equal(agencies, [agency]) || (!pilot && equal(agencies, [])));
+  requireEvidence(
+    equal(agencies, roster) || (!pilot && roster.length === 1 && equal(agencies, [])),
+  );
   return `https://${agency}.${domain}`;
 }
 
@@ -80,8 +82,8 @@ const disabled = {
   refresh: 404,
 };
 
-function fleet(manifest, rows) {
-  const issuer = profile(manifest);
+function fleet(manifest, rows, roster) {
+  const issuer = profile(manifest, roster);
   const { release, targets, control, domain } = manifest;
   requireEvidence(Array.isArray(rows));
   requireEvidence(equal(rows.map((row) => row.target).sort(), [...targets].sort()));
@@ -97,6 +99,23 @@ function fleet(manifest, rows) {
     check(equal(row.health, health), "health");
     check(row.issuer === issuer && equal(row.routes, routes), "routes");
     check(equal(row.control, { issuer: `https://${control}.${domain}`, ...excluded }), "control");
+  }
+  return failures;
+}
+
+// Expansion is an explicit, separate comparison. Keep the first pilot single-agency.
+function cohort(manifest, rows) {
+  fields(manifest, "targets domain cohort control release");
+  const { cohort: roster, ...base } = manifest;
+  requireEvidence(Array.isArray(roster) && roster.length >= 2 && roster.length <= 100);
+  requireEvidence(new Set(roster).size === roster.length);
+  requireEvidence(Array.isArray(rows) && rows.length === base.targets.length * roster.length);
+  const failures = [];
+  for (const [index, agency] of roster.entries()) {
+    const selected = rows.filter((row) => row.issuer === `https://${agency}.${base.domain}`);
+    for (const reason of fleet({ ...base, agency }, selected, roster)) {
+      failures.push(`agency ${index + 1} ${reason}`);
+    }
   }
   return failures;
 }
@@ -184,8 +203,9 @@ function compare(mode, path, rows) {
     requireEvidence(!path);
     return portal(rows);
   }
-  requireEvidence(path && ["fleet", "observe"].includes(mode));
+  requireEvidence(path && ["fleet", "observe", "cohort"].includes(mode));
   const manifest = JSON.parse(readFileSync(path, "utf8"));
+  if (mode === "cohort") return cohort(manifest, rows);
   if (mode === "observe") return observation(manifest, rows);
   return fleet(manifest, rows);
 }

@@ -28,7 +28,7 @@ node scripts/mcp-readiness.mjs fleet reviewed-manifest.json < observations.json
 ```
 
 1. List every expected target exactly once. Use lowercase DNS labels for aliases, one agency, a distinct excluded control and a test domain. Record the API, web and nonsecret configuration SHA-256 digests. Compare opaque version and store aliases only. Never supply environment files, connection strings, secret values or hashes of secrets.
-2. Use effective boolean flags. Require demo mode off. The first static pilot needs an explicit single agency, with CIMD off. An empty or unset enabled allowlist falls back to demo. CIMD mode is a separate comparison for an independently approved rehearsal. No expansion is modeled.
+2. Use effective boolean flags. Require demo mode off. The first static pilot needs an explicit single agency, with CIMD off. An empty or unset enabled allowlist falls back to demo. CIMD mode is a separate comparison for an independently approved rehearsal. Use the separate cohort comparison only for a reviewed group.
 3. Supply a JSON array containing one row per target. Each row carries `target`, observed `release`, `health` with HTTP status and parsed body, expected-site `issuer` as observed, `routes` and `control`. Compare the actual host independently. Include only public metadata and approved synthetic measurements. Never capture raw headers, identities, cookies, grants or tokens.
 4. For enabled routes, `server`, `root` and `scoped` map to the [three discovery paths](../../README.md#deployment) in order. Include status and full parsed public JSON. Include anonymous POST status, the isolated public Bearer discovery challenge, GET status and invalid-Origin status. Reject unexpected metadata, additional scopes and registration endpoints.
 5. For the excluded control, include the tested issuer, three discovery statuses, POST, authorization and an HTML fallback indicator. For disabled routes also record token, revocation, consent, management, prior bearer and refresh denials. Record statuses only. Missing observations must hold the review.
@@ -44,6 +44,16 @@ node scripts/mcp-readiness.mjs observe reviewed-manifest.json < days.json
 The input is an ordered JSON array of completed UTC days for a single pilot under one frozen release. See `week()` in the regression suite. Include `date` (YYYY-MM-DD), observed `release`, `peak` (whether the day includes a representative peak), paired `baselineUs` and `mixedUs`, `portalReads`, `successfulReads`, `mcpRequests`, disjoint counts of `unexpectedErrors` and `unexpectedThrottles`, `securityViolations` and `auditGaps`. Use aggregate counts only.
 
 The comparison uses the proposed seven-day minimum, uninterrupted coverage, at least one peak, 99% or better portal success, unexpected errors below 0.5%, unexpected throttles below 1%, no security or audit violations and the paired latency limit. One failed day holds the review. Below 100 attempts in either daily denominator, the tool flags insufficient ratio evidence for manual review. Never generate traffic to fill sparse days. Review shorter alert windows, gaps, incidents, evidence age and sign-off independently. Synthetic fixtures exercise arithmetic only.
+
+### Cohort evidence for 7G
+
+```sh
+node scripts/mcp-readiness.mjs cohort reviewed-cohort.json < observations.json
+```
+
+In a copy of the manifest, replace `agency` with `cohort`, an independently approved list of 2–100 distinct synthetic labels. The upper bound comes from the existing API configuration parser. It confers no capacity or rollout approval. Retain the ordered list in `release.agencies` even in the off-state comparison. Keep the control agency outside the cohort. Include one observation per issuer per expected target. The checker validates every combination, including each issuer’s discovery documents and each replica’s control denial. Failures use one-based roster and within-agency row numbers.
+
+Repeat the separate observation review for each new group and check rollback of the newest group with the prior group preserved. No command changes membership, policy or flags.
 
 ## Decisions before advancing
 

@@ -282,3 +282,49 @@ test("rejects malformed or incomplete observation records and impossible totals"
     verify(data, 2, "observe");
   }
 });
+
+function group(mode) {
+  const { manifest, rows } = snapshot(mode);
+  manifest.cohort = [manifest.agency, "west"];
+  delete manifest.agency;
+  manifest.release.agencies = [...manifest.cohort];
+  for (const row of rows) row.release = structuredClone(manifest.release);
+  const west = JSON.parse(
+    JSON.stringify(rows).replaceAll("acme.cpsdesk.test", "west.cpsdesk.test"),
+  );
+  return { manifest, rows: [...rows, ...west] };
+}
+
+test("compares every cohort member in each mode without widening the first pilot", () => {
+  for (const mode of ["off", "static", "cimd"]) {
+    const data = group(mode);
+    verify(data, 0, "cohort");
+    verify(data, 2, "fleet");
+  }
+});
+
+test("rejects missing, duplicate and foreign rows even with the correct total", () => {
+  const data = group("static");
+  data.rows[3].target = data.rows[2].target;
+  verify(data, 2, "cohort");
+  data.rows[3].issuer = data.rows[1].issuer;
+  verify(data, 2, "cohort");
+  data.rows[3].issuer = "https://unknown.cpsdesk.test";
+  verify(data, 2, "cohort");
+  data.rows.pop();
+  verify(data, 2, "cohort");
+});
+
+test("requires an exact roster and issuer-specific metadata after expansion", () => {
+  for (const agency of ["demo", "acme", "beta", "*"]) {
+    const data = group("static");
+    data.manifest.cohort[1] = agency;
+    data.manifest.release.agencies[1] = agency;
+    verify(data, 2, "cohort");
+  }
+  const data = group("cimd");
+  data.rows[2].routes.scoped = data.rows[0].routes.scoped;
+  assert.match(verify(data, 1, "cohort"), /agency 2 row 1 routes/);
+  data.manifest.release.agencies.pop();
+  verify(data, 2, "cohort");
+});
