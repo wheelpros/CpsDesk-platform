@@ -41,9 +41,9 @@ export function inquiryInput(input: Partial<Input> = {}): Input {
   };
 }
 
-/** Building inquiries as a signed-in staff member of acme. */
-export function inquiryFixtures(testApp: TestApp) {
-  const call = caller(testApp.app);
+/** Build and answer inquiries on the same agency host. */
+export function inquiryFixtures(testApp: TestApp, subdomain = "acme") {
+  const call = caller(testApp.app, subdomain);
   const ownerOf = async (cookie: string) =>
     (await call(cookie, "GET", "/api/inquiries/owners")).json().items[0].id as string;
 
@@ -71,7 +71,7 @@ export function inquiryFixtures(testApp: TestApp) {
         ...input,
       },
       remoteAddress: freshAddress(),
-      headers: { host: hostOf("acme"), origin: originOf("acme") },
+      headers: { host: hostOf(subdomain), origin: originOf(subdomain) },
     });
     if (res.statusCode !== 201) throw new Error(res.body);
   }
