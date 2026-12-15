@@ -3,7 +3,10 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { loadConfig } from "../config";
 import type { Command } from "./agencies/command";
+import { statusCommands } from "./agencies/change-status";
 import { create } from "./agencies/create";
+import { list } from "./agencies/list";
+import { rename } from "./agencies/rename";
 
 /*
  * Opens and manages agencies from inside the API container:
@@ -12,7 +15,7 @@ import { create } from "./agencies/create";
  */
 const LOCAL_ENV_FILE = resolve(__dirname, "../../../../.env");
 
-const COMMANDS: Record<string, Command> = { create };
+const COMMANDS: Record<string, Command> = { create, list, rename, ...statusCommands };
 
 const USAGE = [
   "node dist/cli/agencies.js <command>",

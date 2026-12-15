@@ -37,3 +37,7 @@ export const agencySchema = z.object({
   demo: z.boolean(),
 });
 export type Agency = z.infer<typeof agencySchema>;
+
+/** Where the agency that used to have this host name is now. */
+export const movedAgencySchema = z.object({ origin: z.url({ protocol: /^https?$/ }) });
+export type MovedAgency = z.infer<typeof movedAgencySchema>;

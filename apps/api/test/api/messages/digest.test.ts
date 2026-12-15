@@ -3,6 +3,7 @@ import { DEMO_PASSWORD } from "@cpsdesk/db";
 import { UnreadDigestService } from "../../../src/modules/messages/digest/unread-digest.service";
 import { LastSeenRepository } from "../../../src/modules/messages/live/last-seen.repository";
 import { agencyIdOf, caller, signInAs } from "../support/people";
+import { changeStatus } from "../support/platform-access";
 import { signIn, startTestApp, type TestApp } from "../support/test-app";
 
 let testApp: TestApp;
@@ -87,6 +88,18 @@ describe("the unread messages email", () => {
     await runDigest();
     await call(client, "PUT", `/api/messages/chats/${chatId}/mute`, { duration: "off" });
     expect(emailsToOwner()).toHaveLength(before);
+  });
+
+  it("waits while the agency is suspended", async () => {
+    await testApp.app.get(LastSeenRepository).touch(acmeId, owner.id);
+    const before = emailsToOwner().length;
+    await sendAs(manager, "Are you there?");
+    await changeStatus(testApp, "suspend", "acme");
+    await runDigest();
+    expect(emailsToOwner()).toHaveLength(before);
+    await changeStatus(testApp, "reactivate", "acme");
+    await runDigest();
+    expect(emailsToOwner()).toHaveLength(before + 1);
   });
 
   it("can be turned off, by each person for themselves", async () => {

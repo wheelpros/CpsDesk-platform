@@ -3,7 +3,7 @@ import {
   eq,
   messageSettings,
   and,
-  agencyById,
+  activeAgencyById,
   withTenant,
   type AgencyRow,
   type Db,
@@ -55,6 +55,6 @@ export class MessageSettingsRepository {
 
   /** The agency an email goes out in the name of. */
   agency(agencyId: string): Promise<AgencyRow | null> {
-    return agencyById(this.db, agencyId);
+    return activeAgencyById(this.db, agencyId);
   }
 }

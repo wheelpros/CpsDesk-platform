@@ -5,6 +5,7 @@ import {
   departments,
   eq,
   isNull,
+  isUniqueViolation,
   recordAudit,
   sessions,
   users,
@@ -18,7 +19,6 @@ import {
   STAFF_INVITATION_DAYS,
 } from "../../../core/auth/account-tokens/invitation/issue-invitation";
 import { DB } from "../../../core/database/database.module";
-import { isUniqueViolation } from "../../../core/database/unique-violation";
 
 export type InviteOutcome =
   { kind: "invited"; id: string; token: string } | { kind: "email_taken" };

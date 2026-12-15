@@ -1,9 +1,10 @@
 import { DEDICATED_SUBDOMAIN, type OpenAgency } from "@cpsdesk/contracts";
-import { createDb, hasOtherAgencies, prepareAgency } from "@cpsdesk/db";
+import { hasOtherAgencies, prepareAgency } from "@cpsdesk/db";
 import { webUrlOf, type AppConfig } from "../../config";
 import type { Mailer } from "../../core/mail/mailer";
 import { checkAddress, type AddressCheck } from "./check-address";
 import { inviteDirector } from "./invite-director";
+import { withOwnerDb } from "./owner-db";
 
 export interface PlatformAccess {
   config: AppConfig;
@@ -48,13 +49,9 @@ export async function openAgency(
   };
 }
 
-async function prepare(input: OpenAgency, ownerUrl: string) {
-  const { db, pool } = createDb(ownerUrl, 1);
-  try {
+const prepare = (input: OpenAgency, ownerUrl: string) =>
+  withOwnerDb(ownerUrl, async (db) => {
     if (input.subdomain === DEDICATED_SUBDOMAIN && (await hasOtherAgencies(db, input.subdomain)))
       throw new Error(`"${DEDICATED_SUBDOMAIN}" is only for a server that holds one company.`);
-    return await prepareAgency(db, input);
-  } finally {
-    await pool.end();
-  }
-}
+    return prepareAgency(db, input);
+  });

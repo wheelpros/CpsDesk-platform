@@ -38,7 +38,8 @@ export function subdomainProblem(label: string): SubdomainProblem | null {
   return null;
 }
 
-const MESSAGES: Record<SubdomainProblem, string> = {
+/** Each rule as the end of a sentence about the name. */
+export const SUBDOMAIN_RULES: Record<SubdomainProblem, string> = {
   length: `must be ${MIN_LENGTH} to ${MAX_LENGTH} characters`,
   characters: "may only use a to z, 0 to 9 and inner hyphens",
   double_hyphen: "can't have two hyphens in a row",
@@ -53,7 +54,7 @@ export const subdomainSchema = z
   .toLowerCase()
   .superRefine((label, context) => {
     const problem = subdomainProblem(label);
-    if (problem) context.addIssue({ code: "custom", message: MESSAGES[problem] });
+    if (problem) context.addIssue({ code: "custom", message: SUBDOMAIN_RULES[problem] });
   });
 
 /** A company with a server of its own may call its address "portal", as in portal.acme.com. */

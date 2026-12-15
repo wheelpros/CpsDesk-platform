@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DueReminderService } from "../../../src/modules/reports/notify/due-reminder.service";
+import { changeStatus } from "../support/platform-access";
 import {
   call,
   createOwn,
@@ -94,6 +95,10 @@ describe("report notices", () => {
     });
     const waiting = await requestOne(bed, { dueDate });
     await reminders.remind(job(waiting, inDays(5)));
+    expect(await typesOn(bed.as.admin, waiting)).toEqual(["reports.requested"]);
+    await changeStatus(bed.testApp, "suspend", "acme");
+    await reminders.remind(job(waiting));
+    await changeStatus(bed.testApp, "reactivate", "acme");
     expect(await typesOn(bed.as.admin, waiting)).toEqual(["reports.requested"]);
     await reminders.remind(job(waiting));
     expect(await typesOn(bed.as.admin, waiting)).toEqual([

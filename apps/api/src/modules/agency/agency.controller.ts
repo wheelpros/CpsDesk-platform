@@ -1,9 +1,10 @@
-import { Controller, Get, NotFoundException, Query, Res } from "@nestjs/common";
-import type { Agency } from "@cpsdesk/contracts";
+import { Controller, Get, NotFoundException, Query, Req, Res } from "@nestjs/common";
+import type { Agency, MovedAgency } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
 import type { FastifyReply } from "fastify";
 import { Public } from "../../core/auth/auth.guard";
-import { CurrentAgency } from "../../core/tenancy/tenant.guard";
+import type { ApiRequest } from "../../core/http/api-request";
+import { CurrentAgency, NoTenant } from "../../core/tenancy/tenant.guard";
 import { AgencyService } from "./agency.service";
 
 /** The public face of the agency this host belongs to: what the shell brands itself with. */
@@ -15,6 +16,15 @@ export class AgencyController {
   @Get()
   current(@CurrentAgency() agency: AgencyRow): Promise<Agency> {
     return this.agencies.publicProfile(agency);
+  }
+
+  /** For a page opened on an agency's old address, whose host no longer names an agency. */
+  @Get("moved")
+  @NoTenant()
+  async moved(@Req() request: ApiRequest): Promise<MovedAgency> {
+    const moved = await this.agencies.movedFrom(request.host);
+    if (!moved) throw new NotFoundException("Not found");
+    return moved;
   }
 
   /**

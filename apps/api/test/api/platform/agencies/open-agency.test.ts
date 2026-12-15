@@ -4,6 +4,7 @@ import { create } from "../../../../src/cli/agencies/create";
 import type { Mailer, OutgoingMail } from "../../../../src/core/mail/mailer";
 import { openAgency, type PlatformAccess } from "../../../../src/platform/agencies/open-agency";
 import { freshAddress, hostOf, originOf, startTestApp, type TestApp } from "../../support/test-app";
+import { platformAccess } from "../../support/platform-access";
 
 let testApp: TestApp;
 const sent: OutgoingMail[] = [];
@@ -16,20 +17,8 @@ beforeAll(async () => {
 afterAll(() => testApp?.close());
 beforeEach(() => void sent.splice(0));
 
-/** The public address, answered by the API under test. */
-const request = (async (url: string) => {
-  const { host, pathname } = new URL(url);
-  const reply = await testApp.app.inject({ method: "GET", url: pathname, headers: { host } });
-  return new Response(reply.body, { status: reply.statusCode });
-}) as unknown as typeof fetch;
-
-const access = (overrides: Partial<PlatformAccess> = {}): PlatformAccess => ({
-  config: testApp.config,
-  ownerUrl: testApp.database.ownerUrl,
-  mailer,
-  request,
-  ...overrides,
-});
+const access = (overrides: Partial<PlatformAccess> = {}) =>
+  platformAccess(testApp, { mailer, ...overrides });
 
 const agency = (subdomain: string, email = `director@${subdomain}.example`) =>
   openAgencySchema.parse({
@@ -101,7 +90,8 @@ describe("opening an agency", () => {
     const opened = await openAgency(agency("agency4"), access({ request: down }));
     expect(opened.address).toBe("unreachable");
 
-    const elsewhere = (() => request("https://acme.cpsdesk.test/api/agency")) as typeof fetch;
+    const elsewhere = (() =>
+      access().request!("https://acme.cpsdesk.test/api/agency")) as typeof fetch;
     const misrouted = await openAgency(agency("agency4"), access({ request: elsewhere }));
     expect(misrouted.address).toBe("wrong_agency");
   });

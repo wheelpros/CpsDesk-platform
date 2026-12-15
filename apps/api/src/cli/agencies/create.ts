@@ -1,5 +1,6 @@
 import { openAgencySchema, openDedicatedAgencySchema, type OpenAgency } from "@cpsdesk/contracts";
 import { openAgency, type OpenedAgency } from "../../platform/agencies/open-agency";
+import { ADDRESS_REPORT } from "./address-report";
 import { commandOf } from "./command";
 
 export const create = commandOf({
@@ -42,15 +43,9 @@ const INVITATION: Record<OpenedAgency["invitation"], string> = {
   not_needed: "Invitation: not needed, the Director has already joined",
 };
 
-const ADDRESS: Record<OpenedAgency["address"], string> = {
-  ok: "Address: answers as this agency",
-  unreachable: "Address: NOT reachable yet. Check DNS, the certificate and the proxy route",
-  wrong_agency: "Address: answers as ANOTHER agency. Check the proxy route before sharing it",
-};
-
 const reportOf = (input: OpenAgency, opened: OpenedAgency) => [
   `${opened.isNew ? "Created" : "Found"} ${input.name} (${opened.agencyId})`,
   `Sign-in: ${opened.signInUrl}`,
   INVITATION[opened.invitation],
-  ADDRESS[opened.address],
+  ADDRESS_REPORT[opened.address],
 ];

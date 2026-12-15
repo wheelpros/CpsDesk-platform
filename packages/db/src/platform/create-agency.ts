@@ -3,6 +3,7 @@ import { recordAudit } from "../audit-log";
 import type { Db, TenantTx } from "../client";
 import { agencies, users } from "../schema";
 import type { DbLocale } from "../schema/core/locales";
+import { AgencyExistsError, takingName } from "./errors";
 import { enterAgency, PLATFORM } from "./platform-actor";
 
 export interface NewAgency {
@@ -23,12 +24,6 @@ export interface PreparedAgency {
   directorHasPassword: boolean;
 }
 
-export class AgencyExistsError extends Error {
-  constructor(subdomain: string) {
-    super(`Another agency already has the subdomain "${subdomain}".`);
-  }
-}
-
 /**
  * Creates an agency and its Director, who has no password until they accept
  * the invitation. Both rows commit together. Asking again for the same
@@ -38,37 +33,39 @@ export class AgencyExistsError extends Error {
  * agency without any follows the defaults.
  */
 export async function prepareAgency(db: Db, input: NewAgency): Promise<PreparedAgency> {
-  return db.transaction(async (tx) => {
-    const [created] = await tx
-      .insert(agencies)
-      .values({
-        subdomain: input.subdomain,
-        name: input.name,
-        nameAr: input.nameAr,
-        defaultLocale: input.defaultLocale,
-        brandColor: input.brandColor,
-        ...(input.timeZone && { timeZone: input.timeZone, timeZoneSetAt: new Date() }),
-      })
-      .onConflictDoNothing({ target: agencies.subdomain })
-      .returning({ id: agencies.id });
-    if (!created) return findPrepared(tx, input);
+  return takingName(input.subdomain, () => db.transaction((tx) => createOrFind(tx, input)));
+}
 
-    await enterAgency(tx, created.id);
-    await tx.insert(users).values({
-      agencyId: created.id,
-      kind: "staff",
-      role: "director",
-      name: input.director.name,
-      email: input.director.email,
-    });
-    await recordAudit(tx, created.id, PLATFORM, {
-      action: "agency.created",
-      targetType: "agency",
-      targetId: created.id,
-      after: { name: input.name, subdomain: input.subdomain },
-    });
-    return { agencyId: created.id, isNew: true, directorHasPassword: false };
+async function createOrFind(tx: TenantTx, input: NewAgency): Promise<PreparedAgency> {
+  const [created] = await tx
+    .insert(agencies)
+    .values({
+      subdomain: input.subdomain,
+      name: input.name,
+      nameAr: input.nameAr,
+      defaultLocale: input.defaultLocale,
+      brandColor: input.brandColor,
+      ...(input.timeZone && { timeZone: input.timeZone, timeZoneSetAt: new Date() }),
+    })
+    .onConflictDoNothing({ target: agencies.subdomain })
+    .returning({ id: agencies.id });
+  if (!created) return findPrepared(tx, input);
+
+  await enterAgency(tx, created.id);
+  await tx.insert(users).values({
+    agencyId: created.id,
+    kind: "staff",
+    role: "director",
+    name: input.director.name,
+    email: input.director.email,
   });
+  await recordAudit(tx, created.id, PLATFORM, {
+    action: "agency.created",
+    targetType: "agency",
+    targetId: created.id,
+    after: { name: input.name, subdomain: input.subdomain },
+  });
+  return { agencyId: created.id, isNew: true, directorHasPassword: false };
 }
 
 async function findPrepared(tx: TenantTx, input: NewAgency): Promise<PreparedAgency> {

@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import {
-  agencyById,
+  activeAgencyById,
   and,
   count,
   inArray,
@@ -20,7 +20,7 @@ export class DeliveryRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
   agency(agencyId: string): Promise<AgencyRow | null> {
-    return agencyById(this.db, agencyId);
+    return activeAgencyById(this.db, agencyId);
   }
 
   async locales(agencyId: string, userIds: readonly string[]): Promise<Map<string, Locale | null>> {

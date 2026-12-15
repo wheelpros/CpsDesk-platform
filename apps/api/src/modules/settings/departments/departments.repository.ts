@@ -4,6 +4,7 @@ import {
   asc,
   departments,
   eq,
+  isUniqueViolation,
   recordAudit,
   sql,
   users,
@@ -13,7 +14,6 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import { isUniqueViolation } from "../../../core/database/unique-violation";
 
 /** "taken" when another department already has the name, ignoring case. */
 export type DepartmentWrite = Department | "taken" | null;

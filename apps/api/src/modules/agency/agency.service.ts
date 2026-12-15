@@ -1,7 +1,8 @@
 import { Inject, Injectable } from "@nestjs/common";
-import type { Agency, AgencyBrand } from "@cpsdesk/contracts";
+import type { Agency, AgencyBrand, MovedAgency } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
-import { APP_CONFIG, googleConfig, type AppConfig } from "../../config";
+import { APP_CONFIG, googleConfig, webUrlOf, type AppConfig } from "../../config";
+import { agencySubdomainFromHost } from "../../core/tenancy/host";
 import { AgencyRepository, type LogoRow, type LogoVariant } from "./agency.repository";
 import { logoUrl } from "./logo-url";
 
@@ -29,6 +30,13 @@ export class AgencyService {
       support: { email: contact.supportEmail, whatsapp: contact.supportWhatsapp },
       demo: this.config.DEMO_MODE,
     };
+  }
+
+  /** The present address for a host whose agency was renamed, or null for any other host. */
+  async movedFrom(host: string | undefined): Promise<MovedAgency | null> {
+    const former = agencySubdomainFromHost(host, this.config.BASE_DOMAIN);
+    const current = former ? await this.agencies.movedTo(former) : null;
+    return current ? { origin: webUrlOf(this.config, current, "") } : null;
   }
 
   async brand(agency: Pick<AgencyRow, "id" | "brandColor">): Promise<AgencyBrand> {
