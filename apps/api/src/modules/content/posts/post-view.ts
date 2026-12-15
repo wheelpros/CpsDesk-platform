@@ -3,7 +3,7 @@ import { photoUrlOf } from "../../photos/photo-url";
 import { canAskApproval, canEditPost, canManagePost, canPublish } from "../content-rules";
 import type { ContentViewer } from "../content-viewer";
 import type { CardRow } from "./post-cards.repository";
-import type { RoundRow } from "./post-rounds";
+import type { RoundRow } from "./post-rounds.repository";
 import type { ContentFileRow, PostRecord } from "./posts.repository";
 
 /** Postgres answers 14:30:00; pages show 14:30. */
