@@ -10,7 +10,7 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import { questionsOf, saveQuestions } from "../inquiry-questions";
+import { questionsOf, saveQuestions } from "../inquiry-questions.repository";
 
 type InquiryRow = typeof inquiries.$inferSelect;
 
