@@ -80,12 +80,12 @@ function snapshot(mode = "static") {
   return { manifest, rows };
 }
 
-function verify({ manifest, rows }, status) {
+function verify({ manifest, rows }, status, mode = "fleet") {
   const folder = mkdtempSync(join(tmpdir(), "mcp-check-"));
   const path = join(folder, "manifest.json");
   writeFileSync(path, JSON.stringify(manifest));
   try {
-    return run(["fleet", path], rows, status);
+    return run([mode, path], rows, status);
   } finally {
     unlinkSync(path);
     rmdirSync(folder);
@@ -213,4 +213,72 @@ test("accepts equality and holds one microsecond above either paired limit", () 
 test("Phase 6 pair two still fails after two later improvements", () => {
   const result = run(["portal"], read("mcp-portal.json"), 1);
   assert.equal(result.trim(), "HOLD pair 2 portal p95");
+});
+
+function week() {
+  const { manifest } = snapshot();
+  const rows = Array.from({ length: 7 }, (_, i) => ({
+    date: `2025-01-0${i + 1}`,
+    release: structuredClone(manifest.release),
+    peak: i === 2,
+    portalReads: 100,
+    successfulReads: 99,
+    mcpRequests: 1000,
+    unexpectedErrors: 4,
+    unexpectedThrottles: 9,
+    securityViolations: 0,
+    auditGaps: 0,
+    baselineUs: 15000,
+    mixedUs: 25000,
+  }));
+  return { manifest, rows };
+}
+
+test("requires a full contiguous week and a peak for the observation comparison", () => {
+  verify(week(), 0, "observe");
+  for (const index of [0, 2, 6]) {
+    const data = week();
+    data.rows.splice(index, 1);
+    verify(data, 1, "observe");
+  }
+  const data = week();
+  data.rows[2].peak = false;
+  assert.match(verify(data, 1, "observe"), /peak coverage/);
+  data.rows[2].date = data.rows[1].date;
+  assert.match(verify(data, 1, "observe"), /continuity/);
+});
+
+test("a single bad day holds the entire review, including exact error and throttle limits", () => {
+  for (const change of [
+    { successfulReads: 98 },
+    { unexpectedErrors: 5 },
+    { unexpectedThrottles: 10 },
+    { securityViolations: 1 },
+    { auditGaps: 1 },
+    { mixedUs: 25001 },
+    { portalReads: 99 },
+    { release: { cookieVersion: "private-marker" } },
+  ]) {
+    const data = week();
+    Object.assign(data.rows[1], change);
+    assert.match(verify(data, 1, "observe"), /day 2/);
+  }
+});
+
+test("rejects malformed or incomplete observation records and impossible totals", () => {
+  for (const change of [
+    { date: "2025-02-30" },
+    { date: "2999-01-01" },
+    { successfulReads: 101 },
+    { unexpectedErrors: -1 },
+    { unexpectedThrottles: 997 },
+    { portalReads: 1.5 },
+    { peak: "false" },
+    { auditGaps: undefined },
+    { extra: "private-marker" },
+  ]) {
+    const data = week();
+    Object.assign(data.rows[3], change);
+    verify(data, 2, "observe");
+  }
 });

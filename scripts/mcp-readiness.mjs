@@ -102,31 +102,98 @@ function fleet(manifest, rows) {
 }
 
 // Compare each matched pair in integer microseconds. No averaging or rounding at the boundary.
+function withinMargin(baselineUs, mixedUs) {
+  for (const value of [baselineUs, mixedUs]) {
+    requireEvidence(Number.isSafeInteger(value) && value > 0);
+  }
+  const delta = mixedUs - baselineUs;
+  return delta <= 10000 || 5n * BigInt(delta) <= BigInt(baselineUs);
+}
+
 function portal(pairs) {
   requireEvidence(Array.isArray(pairs) && pairs.length > 0);
   const failures = [];
   for (const [index, pair] of pairs.entries()) {
     fields(pair, "baselineUs mixedUs");
-    const { baselineUs, mixedUs } = pair;
-    for (const value of [baselineUs, mixedUs]) {
-      requireEvidence(Number.isSafeInteger(value) && value > 0);
-    }
-    const delta = mixedUs - baselineUs;
-    if (delta > 10000 && 5n * BigInt(delta) > BigInt(baselineUs)) {
+    if (!withinMargin(pair.baselineUs, pair.mixedUs)) {
       failures.push(`pair ${index + 1} portal p95`);
     }
   }
   return failures;
 }
 
+function observation(manifest, days) {
+  profile(manifest);
+  requireEvidence(manifest.release.pilot && Array.isArray(days) && days.length > 0);
+  const failures = [];
+  const dayMs = 86400000;
+  let last;
+  for (const [index, day] of days.entries()) {
+    fields(
+      day,
+      "date release peak portalReads successfulReads mcpRequests unexpectedErrors unexpectedThrottles securityViolations auditGaps baselineUs mixedUs",
+    );
+    const start = Date.parse(day.date);
+    requireEvidence(
+      typeof day.date === "string" && day.date === new Date(start).toISOString().slice(0, 10),
+    );
+    requireEvidence(typeof day.peak === "boolean" && start + dayMs <= Date.now());
+    if (index > 0 && start !== last + dayMs) failures.push(`day ${index + 1} continuity`);
+    last = start;
+    const {
+      portalReads,
+      successfulReads,
+      mcpRequests,
+      unexpectedErrors,
+      unexpectedThrottles,
+      securityViolations,
+      auditGaps,
+    } = day;
+    for (const value of [
+      portalReads,
+      successfulReads,
+      mcpRequests,
+      unexpectedErrors,
+      unexpectedThrottles,
+      securityViolations,
+      auditGaps,
+    ]) {
+      requireEvidence(Number.isSafeInteger(value) && value >= 0);
+    }
+    requireEvidence(
+      successfulReads <= portalReads && unexpectedErrors + unexpectedThrottles <= mcpRequests,
+    );
+    const check = (ok, name) => {
+      if (!ok) failures.push(`day ${index + 1} ${name}`);
+    };
+    check(equal(day.release, manifest.release), "release");
+    check(portalReads >= 100 && mcpRequests >= 100, "sparse evidence");
+    check(100n * BigInt(successfulReads) >= 99n * BigInt(portalReads), "portal success");
+    check(200n * BigInt(unexpectedErrors) < BigInt(mcpRequests), "errors");
+    check(100n * BigInt(unexpectedThrottles) < BigInt(mcpRequests), "throttles");
+    check(securityViolations === 0 && auditGaps === 0, "security or audit");
+    check(withinMargin(day.baselineUs, day.mixedUs), "portal p95");
+  }
+  if (days.length < 7) failures.push("observation period");
+  if (!days.some((day) => day.peak)) failures.push("peak coverage");
+  return failures;
+}
+
+function compare(mode, path, rows) {
+  if (mode === "portal") {
+    requireEvidence(!path);
+    return portal(rows);
+  }
+  requireEvidence(path && ["fleet", "observe"].includes(mode));
+  const manifest = JSON.parse(readFileSync(path, "utf8"));
+  if (mode === "observe") return observation(manifest, rows);
+  return fleet(manifest, rows);
+}
+
 try {
   const [, , mode, path, ...extra] = process.argv;
-  requireEvidence(!extra.length && ((mode === "fleet" && path) || (mode === "portal" && !path)));
-  const observations = JSON.parse(readFileSync(0, "utf8"));
-  const failures =
-    mode === "portal"
-      ? portal(observations)
-      : fleet(JSON.parse(readFileSync(path, "utf8")), observations);
+  requireEvidence(!extra.length);
+  const failures = compare(mode, path, JSON.parse(readFileSync(0, "utf8")));
   if (failures.length) {
     console.error("HOLD", ...failures);
     process.exitCode = 1;

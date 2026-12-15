@@ -35,6 +35,16 @@ node scripts/mcp-readiness.mjs fleet reviewed-manifest.json < observations.json
 
 Exit 0 means the supplied comparisons match. Exit 1 identifies mismatched rows or pairs. Exit 2 rejects missing or invalid input. Both failure codes stop progression. A match cannot prove provenance, coverage outside the manifest, freshness, tenant isolation, Redis readiness, portal continuity or release acceptance. Record reviewer, UTC, SHA, evidence source and exceptions separately. This CLI has no network or deployment action.
 
+### Observation evidence for 7F
+
+```sh
+node scripts/mcp-readiness.mjs observe reviewed-manifest.json < days.json
+```
+
+The input is an ordered JSON array of completed UTC days for a single pilot under one frozen release. See `week()` in the regression suite. Include `date` (YYYY-MM-DD), observed `release`, `peak` (whether the day includes a representative peak), paired `baselineUs` and `mixedUs`, `portalReads`, `successfulReads`, `mcpRequests`, disjoint counts of `unexpectedErrors` and `unexpectedThrottles`, `securityViolations` and `auditGaps`. Use aggregate counts only.
+
+The comparison uses the proposed seven-day minimum, uninterrupted coverage, at least one peak, 99% or better portal success, unexpected errors below 0.5%, unexpected throttles below 1%, no security or audit violations and the paired latency limit. One failed day holds the review. Below 100 attempts in either daily denominator, the tool flags insufficient ratio evidence for manual review. Never generate traffic to fill sparse days. Review shorter alert windows, gaps, incidents, evidence age and sign-off independently. Synthetic fixtures exercise arithmetic only.
+
 ## Decisions before advancing
 
 - **W01 · Security and UX.** Consent shows the approved name without the client host. Decide whether and how to display the reviewed host, including bidirectional text and all six locales, before hosted use.
