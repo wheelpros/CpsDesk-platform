@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Production CSP blocks the inline stylesheet Sonner injects at runtime. */
+@import "sonner/dist/styles.css";
 /* Arabic pages only; each weight file is split by unicode-range, so a page fetches just the Arabic and Latin files it draws. */
 @import "@fontsource/ibm-plex-sans-arabic/400.css";
 @import "@fontsource/ibm-plex-sans-arabic/500.css";

@@ -11,28 +11,25 @@ import { toast } from "@/shared/ui/sonner";
 import { SwitchRow } from "@/shared/ui/switch-row";
 import { directorApi, registrationQuery, useDirectorChange } from "./director-api";
 import { DISCONNECT_WORD, policyConfirmation } from "./policy-confirmation";
+import { RegistrationHint } from "./registration-hint";
 
 /** The Director's choice: staff access on or off, and which apps. Saved as one. */
 export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
   const { t } = useTranslation();
   const registrations = useQuery(registrationQuery);
-  const hint = (id: string, count: number) => {
-    const connections = t("connectedApps.director.connections", { count });
-    const data = registrations.data;
-    if (!data || registrations.isError) return connections;
-    const status = data.applications.find((app) => app.applicationId === id)?.status;
-    if (!status) return connections;
-    const state =
-      !data.enabled && (status === "active" || status === "unregistered") ? "disabled" : status;
-    return connections + " · " + t(`connectedApps.director.registration.${state}`);
-  };
   const saved = policy.applications.filter((app) => app.allowed).map((app) => app.id);
   const [enabled, setEnabled] = useState(policy.staffEnabled);
   const [chosen, setChosen] = useState(saved);
   const [confirming, setConfirming] = useState(false);
   const save = useDirectorChange(directorApi.save, ({ disconnected }) => {
-    toast.success(t("connectedApps.director.saved"));
-    if (disconnected) toast.warning(t("connectedApps.director.ended", { count: disconnected }));
+    const message = t("connectedApps.director.saved");
+    if (disconnected) {
+      toast.warning(message, {
+        description: t("connectedApps.director.ended", { count: disconnected }),
+      });
+    } else {
+      toast.success(message);
+    }
     setConfirming(false);
   });
 
@@ -57,25 +54,37 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
           <CardDescription>{t("connectedApps.director.capability")}</CardDescription>
         </div>
       </CardHeader>
-      <div className="grid gap-5 px-4 pb-5 tablet:px-6">
+      <div className="grid gap-5 px-4 py-5 tablet:px-6">
         <SwitchRow
           label={t("connectedApps.director.staffAccess")}
           hint={t("connectedApps.director.staffAccessHint")}
           checked={enabled}
+          disabled={save.isPending}
           onChange={setEnabled}
         />
-        <fieldset className="grid gap-3 border-t border-line pt-4" disabled={!enabled}>
-          <legend className="sr-only">{t("connectedApps.director.apps")}</legend>
-          {policy.applications.map((app) => (
-            <SwitchRow
-              key={app.id}
-              label={app.name}
-              hint={hint(app.id, app.connections)}
-              checked={chosen.includes(app.id)}
-              onChange={(on) => toggle(app.id, on)}
-              disabled={!enabled}
-            />
-          ))}
+        <fieldset disabled={!enabled || save.isPending}>
+          <legend className="mb-3 text-sm font-bold">{t("connectedApps.director.apps")}</legend>
+          <div className="grid gap-3 tablet:grid-cols-2">
+            {policy.applications.map((app) => (
+              <div key={app.id} className="rounded-control border border-line p-4">
+                <SwitchRow
+                  label={<bdi>{app.name}</bdi>}
+                  hint={
+                    <>
+                      {t("connectedApps.director.connections", { count: app.connections })}
+                      <RegistrationHint
+                        applicationId={app.id}
+                        registrations={registrations.isError ? undefined : registrations.data}
+                      />
+                    </>
+                  }
+                  checked={chosen.includes(app.id)}
+                  onChange={(on) => toggle(app.id, on)}
+                  disabled={!enabled || save.isPending}
+                />
+              </div>
+            ))}
+          </div>
         </fieldset>
         {registrations.isError && (
           <div className="grid justify-items-start gap-2">
@@ -96,8 +105,10 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
             {errorMessage(save.error, t, { 409: "connectedApps.director.stale" })}
           </FormAlert>
         )}
+      </div>
+      <div className="border-t border-line px-4 py-4 tablet:px-6">
         <Button
-          className="justify-self-start"
+          className="w-full tablet:w-auto"
           disabled={unchanged || needsApp || save.isPending}
           aria-busy={save.isPending}
           onClick={() => (confirmation !== "none" ? setConfirming(true) : submit())}

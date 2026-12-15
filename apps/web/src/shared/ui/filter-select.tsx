@@ -17,6 +17,7 @@ interface FilterSelectProps<V extends string> {
   onChange: (value: V | null) => void;
   /** The first choice, which turns the filter off. Sorting has none. */
   allLabel?: string;
+  placeholder?: string;
   className?: string;
 }
 
@@ -27,6 +28,7 @@ export function FilterSelect<V extends string>({
   value,
   onChange,
   allLabel,
+  placeholder = label,
   className,
 }: FilterSelectProps<V>) {
   const chosen = options.find((option) => option.value === value);
@@ -43,7 +45,7 @@ export function FilterSelect<V extends string>({
           className,
         )}
       >
-        <SelectValue>{chosen?.label ?? label}</SelectValue>
+        <SelectValue>{chosen?.label ?? placeholder}</SelectValue>
       </SelectTrigger>
       <SelectContent>
         {allLabel && <SelectItem value={ALL}>{allLabel}</SelectItem>}

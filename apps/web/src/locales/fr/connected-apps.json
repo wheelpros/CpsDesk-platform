@@ -16,9 +16,6 @@
     "offBody": "Votre directeur n’a encore autorisé aucune application.",
     "director": {
       "registration": {
-        "unregistered": "La configuration automatique n’a pas encore été utilisée.",
-        "active": "L’enregistrement automatique est actif.",
-        "suspended": "L’enregistrement automatique est suspendu. Demandez à l’assistance de vérifier le changement avant de vous reconnecter.",
         "revoked": "L’enregistrement automatique a été révoqué. Contactez l’assistance pour établir une nouvelle connexion.",
         "invalid": "Impossible de vérifier l’enregistrement. Contactez l’assistance.",
         "disabled": "La configuration automatique est désactivée.",
@@ -44,7 +41,10 @@
       "stale": "Quelqu’un a modifié ces paramètres. Vérifiez ce qui est enregistré et réessayez.",
       "listTitle": "Connexions actives",
       "noConnections": "Aucune connexion active.",
+      "noMatch": "Aucune connexion ne correspond à ces filtres.",
+      "clearFilters": "Effacer les filtres",
       "person": "Personne",
+      "actions": "Actions sur les connexions",
       "anyone": "Tout le monde",
       "searchPeople": "Rechercher une personne",
       "noPeople": "Aucun résultat",

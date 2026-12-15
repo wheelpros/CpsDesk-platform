@@ -1,11 +1,11 @@
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import { FIELD_LABEL } from "@/shared/ui/form-field";
 import { Switch } from "@/shared/ui/switch";
 
 interface SwitchRowProps {
-  label: string;
+  label: ReactNode;
   /** A line explaining the setting, when its label doesn't say enough. */
-  hint?: string;
+  hint?: ReactNode;
   checked: boolean;
   onChange: (checked: boolean) => void;
   disabled?: boolean;
