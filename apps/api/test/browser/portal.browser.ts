@@ -1,4 +1,5 @@
 import { resolve } from "node:path";
+import { registrationStatus } from "@cpsdesk/contracts";
 import { DEMO_PASSWORD } from "@cpsdesk/db";
 import type { BrowserContext, Page } from "@playwright/test";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -45,13 +46,33 @@ async function login(page: Page, locale: string) {
 }
 
 const languages = [
-  ["en", "Disconnect", "Automatic registration is active."],
-  ["ar", "قطع الاتصال", "التسجيل التلقائي نشط."],
-  ["fr", "Déconnecter", "L’enregistrement automatique est actif."],
-  ["de", "Trennen", "Die automatische Registrierung ist aktiv."],
-  ["es", "Desconectar", "El registro automático está activo."],
-  ["it", "Scollega", "La registrazione automatica è attiva."],
+  ["en", "Disconnect", "1 connection"],
+  ["ar", "قطع الاتصال", "اتصال واحد"],
+  ["fr", "Déconnecter", "1 connexion"],
+  ["de", "Trennen", "1 Verbindung"],
+  ["es", "Desconectar", "1 conexión"],
+  ["it", "Scollega", "1 collegamento"],
 ] as const;
+
+async function checkRegistration(page: Page, client: string, applicationId: string, count: string) {
+  const [reply] = await Promise.all([
+    page.waitForResponse(issuer + "/api/settings/connected-apps/registration-status"),
+    page.goto(issuer + "/settings/connected-apps"),
+  ]);
+  expect(reply.status()).toBe(200);
+  expect(reply.headers()["cache-control"]).toContain("no-store");
+  const registration = registrationStatus.parse(await reply.json());
+  expect(registration.enabled).toBe(true);
+  expect(registration.applications).toContainEqual({ applicationId, status: "active" });
+
+  // The Director sees a connection count. Routine registration status stays out of the label.
+  const toggle = page.getByRole("switch", { name: client, exact: true });
+  expect(await toggle.isChecked()).toBe(true);
+  const hint = await toggle.getAttribute("aria-describedby");
+  expect(hint).toBeTruthy();
+  const description = page.locator('[id="' + hint + '"]');
+  expect(await description.innerText()).toBe(count);
+}
 
 describe.runIf(process.env.MCP_LOCAL_PORTAL === "1")("built staff portal", () => {
   const openBrowser = consentFixture(true);
@@ -67,7 +88,7 @@ describe.runIf(process.env.MCP_LOCAL_PORTAL === "1")("built staff portal", () =>
 
   it.each(languages)(
     "signs in, approves and disconnects in %s",
-    async (locale, disconnect, active) => {
+    async (locale, disconnect, count) => {
       const phone = ["ar", "de", "it"].includes(locale);
       const { context, server } = await openBrowser(locale, phone);
       context.setDefaultTimeout(15000);
@@ -76,6 +97,7 @@ describe.runIf(process.env.MCP_LOCAL_PORTAL === "1")("built staff portal", () =>
         await webAssets(context);
         const page = await context.newPage();
         const client = phone ? "Claude" : "ChatGPT";
+        const applicationId = client === "Claude" ? "cpsdesk-claude" : "cpsdesk-chatgpt";
         const { url, redirect_uri, state, verifier } = authorizationRequest(client);
         const client_id = hostedDocuments[client].client_id;
         url.searchParams.set("client_id", client_id);
@@ -107,13 +129,7 @@ describe.runIf(process.env.MCP_LOCAL_PORTAL === "1")("built staff portal", () =>
         cleanup = new URLSearchParams({ client_id, token: pair.access_token });
         const call = () => invoke(server.fetch, pair.access_token);
         expect((await call()).status).toBe(200);
-        await page.goto(issuer + "/settings/connected-apps");
-        const toggle = page.getByRole("switch", { name: client, exact: true });
-        expect(await toggle.isChecked()).toBe(true);
-        const hint = await toggle.getAttribute("aria-describedby");
-        expect(hint).toBeTruthy();
-        const description = page.locator('[id="' + hint + '"]');
-        expect(await description.innerText()).not.toContain(active);
+        await checkRegistration(page, client, applicationId, count);
         await checkPage(page, locale);
         await page.goto(issuer + "/connected-apps");
         const remove = page.getByRole("button", { name: new RegExp(client) });
