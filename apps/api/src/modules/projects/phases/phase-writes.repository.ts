@@ -11,7 +11,7 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { claimClientNotice } from "./client-notice.repository";
-import { recomputeCompletion } from "./phase-completion";
+import { recomputeCompletion } from "./phase-completion.repository";
 import { addTeammates, syncTeammates, type TeammateValues } from "./phase-teammates.repository";
 import type { PhaseRow } from "./phases.repository";
 
