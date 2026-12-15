@@ -2,7 +2,7 @@
 
 Read-only audit, 16 December 2026, of `main` at `05426e1`, public DNS and TLS, and the Coolify screens for the proxy, resources, deployments and backups. Nothing was changed. No automated tests were run for this audit. Where it says a test covers something, the test was read. The plan is in [roadmap.md](roadmap.md).
 
-**Since the audit:** gaps 5 to 9, 13 and 14 are fixed in code on `feat/agency-subdomains`, and gap 10 has the setting it needs. None of it is deployed, so the live findings below still stand.
+**Since the audit:** gaps 5 to 9, 13 and 14 are fixed in code on `feat/agency-subdomains`, and gap 10 has the setting it needs. None of it is deployed, so the live findings below still stand, except DNS: the name servers were changed to Cloudflare the same day ([details](infrastructure.md#1-move-dns-to-cloudflare)).
 
 ## Summary
 
@@ -39,19 +39,19 @@ Four facts change the plan:
 
 ## Live infrastructure
 
-| Item           | Observed                                                                                                                                             |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Server         | `179.67.214.38`, one Coolify server for production and demo                                                                                          |
-| Proxy          | Traefik v3.8, one certificate resolver using the HTTP challenge, which can't issue wildcards                                                         |
-| DNS            | Explicit records for `portal`, `demo`, `coolify`, `files` and `demo-files`. No wildcard. `auth`, `status`, `admin` and `api` don't resolve           |
-| Apex and `www` | Served by Hostinger's own hosting (`2.57.91.91`), not this server                                                                                    |
-| Certificates   | One Let's Encrypt certificate per host, expiring 28 February to 2 March 2027                                                                         |
-| Open ports     | None of the ten checked service ports (database, Redis, storage, dashboards) answered from the internet                                              |
-| Deployments    | Production is manual. Demo deploys from `main` automatically                                                                                         |
-| Backups        | Daily at 02:00 UTC, 14 kept, local only. The last ten are all 177.33 KB, which suggests little or no activity. The file store isn't in that schedule |
-| Mail DNS       | No MX or TXT record at the apex, and no DMARC record                                                                                                 |
-| Alerts         | Coolify reports that no notification channel is enabled                                                                                              |
-| Grafana        | No configuration in the repository. The Grafana Cloud setup in the brief is unverified                                                               |
+| Item           | Observed                                                                                                                                                             |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Server         | `179.67.214.38`, one Coolify server for production and demo                                                                                                          |
+| Proxy          | Traefik v3.8, one certificate resolver using the HTTP challenge, which can't issue wildcards                                                                         |
+| DNS            | Explicit records for `portal`, `demo`, `coolify`, `files` and `demo-files`. No wildcard. `auth`, `status`, `admin` and `api` don't resolve                           |
+| Apex and `www` | Served by Hostinger's own hosting (`2.57.91.91`), not this server                                                                                                    |
+| Certificates   | One Let's Encrypt certificate per host, expiring 28 February to 2 March 2027                                                                                         |
+| Open ports     | None of the ten checked service ports (database, Redis, storage, dashboards) answered from the internet                                                              |
+| Deployments    | Production is manual. Demo deploys from `main` automatically                                                                                                         |
+| Backups        | Daily at 02:00 UTC, 14 kept, local only. The last ten are all 177.33 KB, which suggests little or no activity. The file store isn't in that schedule                 |
+| Mail DNS       | No MX or TXT record at the apex, and no DMARC record                                                                                                                 |
+| Alerts         | Coolify reports that no notification channel is enabled                                                                                                              |
+| Grafana        | No configuration in the repository. Grafana Cloud has two demo checks, host figures and two dashboards. All eleven alert rules are paused ([details](monitoring.md)) |
 
 ## Gaps and risks
 
@@ -83,6 +83,6 @@ Production's only known agency is `portal`, and demo's is `demo`. Both are on th
 ## Not verified
 
 - Production's `TRUST_PROXY` and `WEB_URL_TEMPLATE` values. The settings page was opened but no values were read. `BASE_DOMAIN` must be `cpsdesk.co.uk`, because the live host resolves.
-- Everything in Grafana Cloud, and the server's firewall, disk and memory.
+- The server's firewall, disk and memory.
 - Hostinger account settings, including who can edit DNS.
 - Whether the demo and production file stores are backed up anywhere.

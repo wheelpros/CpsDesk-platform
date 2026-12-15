@@ -2,6 +2,8 @@
 
 Based on the [assessment](assessment.md) of 16 December 2026. Stages 1 to 4 are built on `feat/agency-subdomains` and not deployed. Each infrastructure stage needs the owner's written approval.
 
+Current state: [readiness](readiness.md). Guides: [DNS, certificates and routing](infrastructure.md), [portal move](portal-move.md), [monitoring](monitoring.md), [security and isolation](security.md).
+
 ## Decisions by the owner, 16 December 2026
 
 - **Both models.** One shared platform for many agencies, and the same code on a server of its own for a company that needs one. Only `BASE_DOMAIN` and the environment differ.
@@ -38,7 +40,7 @@ flowchart TD
 | DNS                  | Move the zone to Cloudflare Free, records **DNS only** at first                                                    | Coolify documents a Cloudflare token limited to one zone's DNS. Hostinger is a documented alternative that avoids the move, but its token scope must be checked first  |
 | Cloudflare proxy     | Turn on later as its own step, with Full (Strict)                                                                  | It changes client addresses (gap 10). Free allows 100 MB uploads, above our 50 MB limit. Live streams send a ping every 25 seconds, under the documented proxy timeout |
 | Certificate          | Add a second resolver with the DNS challenge for `*.cpsdesk.co.uk`. Keep the HTTP resolver                         | Existing sites keep renewing as they do now, and rollback is removing one route                                                                                        |
-| Routing              | Manual labels on the two production apps: API 20, web 10. Explicit hosts 1000                                      | Removes the demo capture risk. Coolify stops repairing manual labels, so they are kept in the repository                                                               |
+| Routing              | Manual labels on the two production apps: API 20, web 10. Existing hosts keep their default, which is higher       | Removes the demo capture risk, [rehearsed locally](infrastructure.md#3-wildcard-routes). Coolify stops repairing manual labels, so they are kept in the repository     |
 | Reserved names       | One policy in the code, called by create and rename                                                                | `portal` and `demo` already exist and must keep working                                                                                                                |
 | Platform data        | Name history in a separate `platform` schema that the API's role can't read                                        | Keeps platform power out of the agency API, and prepares for the dashboard                                                                                             |
 | Repeating a creation | The subdomain and the Director's email identify the request. No table of runs                                      | Every step can be repeated, and Tracking already records what happened                                                                                                 |
@@ -97,14 +99,14 @@ No Google or MCP connection was found on production that would need moving.
 - [x] Reserved, malformed, lookalike and retired names refused in tests
 - [x] Provisioning idempotent and resumable in tests
 - [ ] Suspended agency gets no access, mail, push or live events
-- [ ] Cross-agency suites pass for sessions, files, jobs and links
+- [x] Cross-agency suites pass for sessions, files, jobs and links
 - [ ] Wildcard certificate issued and a renewal rehearsed against the staging authority
 - [ ] Demo, Coolify and file hosts unaffected by the wildcard
 - [ ] Off-server backup restored successfully
 - [ ] Journeys pass in all six languages on two synthetic agencies
 - [ ] Portal move rehearsed, with rollback
 - [ ] Guides for DNS, proxy, certificates, monitoring and migration reviewed
-- [ ] Final PDF and readiness review delivered
+- [x] Final PDF and [readiness review](readiness.md) delivered
 
 ## Sources
 
