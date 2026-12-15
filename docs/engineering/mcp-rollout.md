@@ -29,3 +29,11 @@ Checks are `engineering acceptance infrastructure rollback deployment schema dra
 The plan item adds `application`, either `cpsdesk-chatgpt` or `cpsdesk-claude`. Only one reviewed synthetic agency and one static client are eligible. Keep CIMD off. The proposed minimum is 24 hours. Record `fleet` and one entry per target in `journeys`. Each entry contains the target, observed client ID, scope, exact tool list and HTTP statuses for exchange, call, refresh, disconnect and subsequent use of the old credentials. See `journeys()` in the tests. Never include the credentials themselves.
 
 Checks are `activation vendor syntheticRoster closedPolicy director isolation denial audit peak jobs reconsent`. Verify the complete staff roster and controlled enrollment. Confirm actual identity and tool response against the approved synthetic account separately. A Director policy alone cannot limit access to named staff. On failure, withdraw the affected grant while the management path is available, then contain the agency or stop the pilot.
+
+## 7E · Optional client metadata
+
+Record a decision even when staying static. For deferral, repeat the static plan manifest, include the observed `release` and only the `deferCimd` check. A deferral supplies no CIMD acceptance.
+
+For an approved CIMD review, require the same agency and application, both flags enabled, and another 24 hours. Supply `fleet` and `journeys` with the [pinned document URL](mcp-registration.md) as client ID. The comparison makes no network request. Recheck both document origins because resolution is fleet-wide.
+
+Checks are `activation vendor bothOrigins egress pins cold warm expiry busy denial status recovery staticFallback`. Require fresh static consent for fallback. Retain grant history and stop the pilot if trust is uncertain.

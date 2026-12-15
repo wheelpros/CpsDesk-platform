@@ -152,3 +152,45 @@ test("7D holds short pilots, changed images and early metadata negotiation", () 
   data.manifest.stages[2].application = "unknown";
   review(data, 2);
 });
+
+function metadata(enabled = true, client = "cpsdesk-chatgpt") {
+  const data = pilot();
+  data.manifest.stages[2].application = client;
+  data.rows[2].journeys = journeys(data.manifest.stages[2].manifest, client);
+  const { manifest, rows } = snapshot(enabled ? "cimd" : "static");
+  if (!enabled)
+    return append(data, "7E", manifest, 31, 32, "deferCimd", {
+      release: structuredClone(manifest.release),
+    });
+  const id =
+    client === "cpsdesk-claude"
+      ? "https://claude.ai/oauth/mcp-oauth-client-metadata"
+      : "https://chatgpt.com/oauth/client.json";
+  return append(
+    data,
+    "7E",
+    manifest,
+    31,
+    55,
+    "activation vendor bothOrigins egress pins cold warm expiry busy denial status recovery staticFallback",
+    { fleet: rows, journeys: journeys(manifest, id) },
+  );
+}
+test("7E accepts only the original application's exact document ID", () => {
+  for (const app of ["cpsdesk-chatgpt", "cpsdesk-claude"]) {
+    const d = metadata(true, app);
+    review(d);
+    d.rows[3].journeys[1].clientId += "?alias";
+    d.rows[3].checks.bothOrigins = false;
+    assert.match(review(d, 1), /bothOrigins.*client lifecycle/);
+  }
+});
+test("7E can defer explicitly without changing the static release", () => {
+  const d = metadata(false);
+  review(d);
+  d.rows[3].checks.deferCimd = false;
+  d.rows[3].release.cimd = true;
+  assert.match(review(d, 1), /deferCimd.*static deferral/);
+  d.rows[3].journeys = [];
+  review(d, 2);
+});

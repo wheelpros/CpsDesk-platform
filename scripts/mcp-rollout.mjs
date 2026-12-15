@@ -60,7 +60,7 @@ function disabled({ manifest, row, previous, start, end, check }) {
 
 const clients = new Map([
   ["cpsdesk-chatgpt", "https://chatgpt.com/oauth/client.json"],
-  ["cpsdesk-claude", "https://claude.ai/api/mcp/oauth-client-metadata"],
+  ["cpsdesk-claude", "https://claude.ai/oauth/mcp-oauth-client-metadata"],
 ]);
 
 // Only the reviewed flag/configuration and roster changes may differ between stages.
@@ -123,10 +123,30 @@ function pilot(ctx) {
   journey(ctx, item.application, false);
 }
 
+function metadata(ctx) {
+  const { manifest, previous, row, check } = ctx;
+  if (!manifest.release.cimd) {
+    record(row, "release", "deferCimd", check);
+    check(
+      equal(manifest, previous.manifest) && equal(row.release, manifest.release),
+      "static deferral",
+    );
+    return;
+  }
+  record(
+    row,
+    "fleet journeys",
+    "activation vendor bothOrigins egress pins cold warm expiry busy denial status recovery staticFallback",
+    check,
+  );
+  journey(ctx, clients.get(previous.application), true);
+}
+
 const stages = new Map([
   ["7B", prepare],
   ["7C", disabled],
   ["7D", pilot],
+  ["7E", metadata],
 ]);
 
 export function rollout(plan, rows) {
