@@ -7,11 +7,13 @@ import { CurrentActor } from "../../audit/current-actor";
 import type { ApiRequest } from "../../http/api-request";
 import { CurrentAgency, NoTenant } from "../../tenancy/tenant.guard";
 import { Public } from "../auth.guard";
-import { sessionCookieName, sessionCookieOptions } from "../sessions/session-cookie";
+import {
+  hostCookieName,
+  sessionCookieName,
+  sessionCookieOptions,
+} from "../sessions/session-cookie";
 import { GoogleSignInService } from "./google-sign-in.service";
 
-const BROWSER_COOKIE = "cps_google";
-const BROWSER_COOKIE_PATH = "/api/auth/google";
 const ATTEMPT_SECONDS = 10 * 60;
 
 const SIGN_IN_RATE_LIMIT = {
@@ -48,8 +50,8 @@ export class GoogleController {
       returnOrigin,
       safeRedirectPath(redirect),
     );
-    reply.setCookie(BROWSER_COOKIE, browserToken, {
-      ...this.cookieOptions(),
+    reply.setCookie(this.browserCookie(), browserToken, {
+      ...sessionCookieOptions(this.config),
       maxAge: ATTEMPT_SECONDS,
     });
     return reply.redirect(url.toString(), 302);
@@ -83,13 +85,13 @@ export class GoogleController {
   ) {
     this.requireEnabled();
     const userAgent = request.headers["user-agent"]?.slice(0, 500) ?? null;
-    const browserToken = request.cookies?.[BROWSER_COOKIE];
+    const browserToken = request.cookies?.[this.browserCookie()];
     const signedIn =
       typeof code === "string"
         ? await this.google.finish(agency, code, browserToken, userAgent, actor)
         : null;
 
-    reply.clearCookie(BROWSER_COOKIE, this.cookieOptions());
+    reply.clearCookie(this.browserCookie(), sessionCookieOptions(this.config));
     if (!signedIn) return reply.redirect("/sign-in?error=google", 302);
 
     reply.setCookie(
@@ -104,12 +106,8 @@ export class GoogleController {
     if (!googleConfig(this.config)) throw new NotFoundException("Not found");
   }
 
-  private cookieOptions() {
-    return {
-      httpOnly: true,
-      secure: this.config.NODE_ENV === "production",
-      sameSite: "lax" as const,
-      path: BROWSER_COOKIE_PATH,
-    };
+  /** Ties the round trip through Google to the browser that started it. */
+  private browserCookie() {
+    return hostCookieName(this.config, "cps_google");
   }
 }
