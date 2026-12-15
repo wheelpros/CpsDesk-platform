@@ -178,6 +178,44 @@ it("preserves activity and refresh replay protection across a pilot shutdown and
   }
 });
 
+it("keeps revoked access and refresh closed after shutdown, restart and fresh consent", async () => {
+  const { portal, first, second, tokens } = fixture();
+  const old = await tokens();
+  const revoked = await first.fetch("/api/oauth/revoke", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ client_id: clientId, token: old.access_token }),
+  });
+  expect(revoked.status).toBe(200);
+
+  async function denied(server: typeof first) {
+    expect((await invoke(server.fetch, old.access_token)).status).toBe(401);
+    expect((await exchange(server.fetch, refresh(old.refresh_token))).status).toBe(400);
+  }
+  await denied(second);
+  const off = await replica({
+    ...portal,
+    config: { ...portal.config, MCP_PILOT: false, MCP_OAUTH_CIMD: false },
+  });
+  try {
+    expect((await invoke(off.fetch, old.access_token)).status).toBe(404);
+    expect((await exchange(off.fetch, refresh(old.refresh_token))).status).toBe(404);
+  } finally {
+    await off.close();
+  }
+  const restored = await replica(portal);
+  try {
+    await denied(restored);
+    const fresh = await tokens();
+    expect((await invoke(restored.fetch, fresh.access_token)).status).toBe(200);
+    await denied(first);
+    await denied(restored);
+    expect((await invoke(second.fetch, fresh.access_token)).status).toBe(200);
+  } finally {
+    await restored.close();
+  }
+});
+
 it("emits a bounded consent denial diagnostic without the request or user", async () => {
   const { first, cookie } = fixture();
   const logs = vi.spyOn(Logger.prototype, "log");
