@@ -31,7 +31,7 @@ node --test scripts/mcp-readiness.test.mjs
 node scripts/mcp-readiness.mjs portal < scripts/fixtures/mcp-portal.json
 ```
 
-Each entry contains matched portal p95 measurements in positive integer microseconds. Hold on **any** mixed increase above the greater of 10,000 microseconds or 20% of baseline. Run 2 rose from 14.45 to 24.99 ms, exceeding the margin by 0.54 ms. Later windows cannot erase the miss. The four short bursts shared one process. Preserve all samples and get separate approval for P2 sustained testing and R3 recovery.
+Each entry contains matched portal p95 measurements in positive integer microseconds. Apply the [proposed portal target](mcp-phase-5.md) to both windows independently. Hold if either p95 exceeds 75,000 microseconds. Also hold on **any** mixed increase above the greater of 10,000 microseconds or 20% of baseline. Run 2 rose from 14.45 to 24.99 ms, exceeding the margin by 0.54 ms. Later windows cannot erase the miss. The four short bursts shared one process. Preserve all samples and get separate approval for P2 sustained testing and R3 recovery.
 
 For already authorized, sanitized synthetic evidence, compare observations against an independently reviewed manifest. Never derive the expected roster from the responding replicas. See the [example manifest](../../scripts/fixtures/mcp-manifest.json) and the [snapshot factory](../../scripts/mcp-readiness.test.mjs) for complete input shapes.
 
@@ -55,7 +55,7 @@ node scripts/mcp-readiness.mjs observe reviewed-manifest.json < days.json
 
 The input is an ordered JSON array of completed UTC days for a single pilot under one frozen release. See `week()` in the regression suite. Include `date` (YYYY-MM-DD), observed `release`, `peak` (whether the day includes a representative peak), paired `baselineUs` and `mixedUs`, `portalReads`, `successfulReads`, `mcpRequests`, disjoint counts of `unexpectedErrors` and `unexpectedThrottles`, `securityViolations` and `auditGaps`. Use aggregate counts only.
 
-The comparison uses the proposed seven-day minimum, uninterrupted coverage, at least one peak, 99% or better portal success, unexpected errors below 0.5%, unexpected throttles below 1%, no security or audit violations and the paired latency limit. One failed day holds the review. Below 100 attempts in either daily denominator, the tool flags insufficient ratio evidence for manual review. Never generate traffic to fill sparse days. Review shorter alert windows, gaps, incidents, evidence age and sign-off independently. Synthetic fixtures exercise arithmetic only.
+The comparison uses the proposed seven-day minimum, uninterrupted coverage, at least one peak, 99% or better portal success, unexpected errors below 0.5%, unexpected throttles below 1%, no security or audit violations and both the absolute and paired latency limits. One failed day holds the review. Below 100 attempts in either daily denominator, the tool flags insufficient ratio evidence for manual review. Never generate traffic to fill sparse days. Review shorter alert windows, gaps, incidents, evidence age and sign-off independently. Synthetic fixtures exercise arithmetic only.
 
 ### Cohort evidence for 7G
 

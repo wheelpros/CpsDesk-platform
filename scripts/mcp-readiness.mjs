@@ -126,12 +126,14 @@ function cohort(manifest, rows) {
 }
 
 // Compare each matched pair in integer microseconds. No averaging or rounding at the boundary.
-function withinMargin(baselineUs, mixedUs) {
+function checkPortal({ baselineUs, mixedUs }, check) {
   for (const value of [baselineUs, mixedUs]) {
     requireEvidence(Number.isSafeInteger(value) && value > 0);
   }
   const delta = mixedUs - baselineUs;
-  return delta <= 10000 || 5n * BigInt(delta) <= BigInt(baselineUs);
+  check(baselineUs <= 75000, "baseline p95");
+  check(mixedUs <= 75000, "mixed p95");
+  check(delta <= 10000 || 5n * BigInt(delta) <= BigInt(baselineUs), "portal p95");
 }
 
 function portal(pairs) {
@@ -139,9 +141,9 @@ function portal(pairs) {
   const failures = [];
   for (const [index, pair] of pairs.entries()) {
     fields(pair, "baselineUs mixedUs");
-    if (!withinMargin(pair.baselineUs, pair.mixedUs)) {
-      failures.push(`pair ${index + 1} portal p95`);
-    }
+    checkPortal(pair, (ok, name) => {
+      if (!ok) failures.push(`pair ${index + 1} ${name}`);
+    });
   }
   return failures;
 }
@@ -218,7 +220,7 @@ function observation(manifest, days, roster) {
     check(200n * BigInt(unexpectedErrors) < BigInt(mcpRequests), "errors");
     check(100n * BigInt(unexpectedThrottles) < BigInt(mcpRequests), "throttles");
     check(securityViolations === 0 && auditGaps === 0, "security or audit");
-    check(withinMargin(day.baselineUs, day.mixedUs), "portal p95");
+    checkPortal(day, check);
   }
   if (days.length < 7) failures.push("observation period");
   if (!days.some((day) => day.peak)) failures.push("peak coverage");

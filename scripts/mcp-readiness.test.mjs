@@ -375,3 +375,20 @@ test("holds mismatched dates, sparse days and per-agency release drift", () => {
   assert.match(result, /agency 2 day 1 sparse evidence/);
   assert.match(result, /agency 2 day 2 release/);
 });
+
+test("enforces the 75 ms absolute portal p95 even when the paired change passes", () => {
+  run(["portal"], [{ baselineUs: 75000, mixedUs: 75000 }], 0);
+  for (const baselineUs of [75001, 115540]) {
+    assert.match(run(["portal"], [{ baselineUs, mixedUs: 40010 }], 1), /pair 1 baseline p95/);
+  }
+  assert.match(run(["portal"], [{ baselineUs: 75000, mixedUs: 75001 }], 1), /pair 1 mixed p95/);
+});
+
+test("holds an observation when either portal window exceeds the absolute limit", () => {
+  const data = week();
+  Object.assign(data.rows[0], { baselineUs: 115540, mixedUs: 40010 });
+  assert.match(verify(data, 1, "observe"), /day 1 baseline p95/);
+  const group = cohortWeek();
+  Object.assign(group.rows[1].days[2], { baselineUs: 75000, mixedUs: 75001 });
+  assert.match(verify(group, 1, "observe"), /agency 2 day 3 mixed p95/);
+});
