@@ -1,6 +1,6 @@
 # MCP automatic OAuth registration
 
-**Current authorization** Local Phase 4A–4G only. The owner approved the reconstructed 4D–4G scope. See [decision 0003](decisions/0003-mcp-client-trust-and-registration.md) and the [five-client evidence](mcp-client-compatibility.md). Later work, real host tests, deployments, pushes, merges and infrastructure changes require owner approval. Finish the MCP workstream before independent platform refactors.
+**Current authorization** Local work through [Phase 5](mcp-phase-5.md). The owner approved the reconstructed 4D–4G scope. See [decision 0003](decisions/0003-mcp-client-trust-and-registration.md) and the [five-client evidence](mcp-client-compatibility.md). Later work, real host tests, deployments, pushes, merges and infrastructure changes require owner approval. Finish the MCP workstream before independent platform refactors.
 
 ## Outcome and evidence
 

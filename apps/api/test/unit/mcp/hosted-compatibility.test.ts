@@ -101,7 +101,7 @@ it("keeps enrollment confined to the immutable reviewed catalog", () => {
 });
 
 it("explicitly disables registration and registration management at the provider", async () => {
-  const features = await providerFeatures("https://demo.cpsdesk.test/api/mcp");
+  const features = await providerFeatures("https://demo.cpsdesk.test/api/mcp", async () => {});
   expect(features?.registration?.enabled).toBe(false);
   expect(features?.registrationManagement?.enabled).toBe(false);
 });

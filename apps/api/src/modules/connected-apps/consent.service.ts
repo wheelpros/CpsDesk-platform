@@ -1,4 +1,4 @@
-import { Injectable, ForbiddenException, NotFoundException } from "@nestjs/common";
+import { Injectable, Logger, ForbiddenException, NotFoundException } from "@nestjs/common";
 import type { FastifyReply } from "fastify";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { PilotDecision } from "@cpsdesk/contracts";
@@ -14,6 +14,7 @@ import { PolicyRepository } from "./policy/policy.repository";
 type Flow = { agency: AgencyRow; req: ApiRequest; reply: FastifyReply; id: string };
 @Injectable()
 export class ConsentService {
+  private readonly logger = new Logger(ConsentService.name);
   constructor(
     private oauth: OAuthService,
     private readonly clients: ClientsRepository,
@@ -37,7 +38,14 @@ export class ConsentService {
   async decide(flow: Flow, body: PilotDecision, actor: Actor) {
     const { provider, request, allowed } = await this.interaction(flow);
     if (!(await this.tickets.consume(request, body.ticket))) throw new ForbiddenException();
-    if (body.decision === "deny") return { provider, result: { error: "access_denied" as const } };
+    if (body.decision === "deny") {
+      this.logger.log({
+        event: "oauth_consent",
+        decision: "deny",
+        applicationId: request.client.applicationId,
+      });
+      return { provider, result: { error: "access_denied" as const } };
+    }
     if (!allowed) throw new ForbiddenException();
     const { client, accountId } = request;
     const grant = new provider.Grant({ accountId, clientId: client.clientId });
@@ -50,6 +58,11 @@ export class ConsentService {
       request.revision,
       actor,
     );
+    this.logger.log({
+      event: "oauth_consent",
+      decision: "allow",
+      applicationId: client.applicationId,
+    });
     return { provider, result: { login: { accountId }, consent: { grantId } } };
   }
   private async interaction({ agency, req, reply, id }: Flow) {

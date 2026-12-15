@@ -144,3 +144,24 @@ it("rechecks SQL when another replica fills the cold cache between lookup and le
   await revalidate(redis, agency, chat, AbortSignal.timeout(2000), async () => undefined, refresh);
   expect(refresh).toHaveBeenCalledTimes(1);
 });
+
+it("cannot publish a stale result or release a successor's lease", async () => {
+  const redis = fixture().portal.app.get(OAuthRedis).client;
+  const agency = "lease-change";
+  const key = oauthKey(agency, "cimd", chat);
+  await expect(
+    revalidate(
+      redis,
+      agency,
+      chat,
+      AbortSignal.timeout(2000),
+      async () => "current",
+      async () => {
+        await redis.set(key + ":lock", "successor", "EX", 5);
+        return { digest: "late", ttl: 60 };
+      },
+    ),
+  ).rejects.toThrow("Lost metadata lease");
+  expect(await redis.get(key)).toBeNull();
+  expect(await redis.get(key + ":lock")).toBe("successor");
+});

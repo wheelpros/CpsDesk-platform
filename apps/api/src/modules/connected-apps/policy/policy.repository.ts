@@ -1,5 +1,6 @@
+import { withPilotTenant } from "../../oauth/pilot-tenant.repository";
 import { Inject, Injectable } from "@nestjs/common";
-import { connectedAppPolicies as policies, withTenant, type Db, type TenantTx } from "@cpsdesk/db";
+import { connectedAppPolicies as policies, type Db, type TenantTx } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { currentPolicy } from "./stored-policy";
 
@@ -37,6 +38,6 @@ export class PolicyRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
   current(agencyId: string) {
-    return withTenant(this.db, agencyId, (tx) => policyIn(tx));
+    return withPilotTenant(this.db, agencyId, (tx) => policyIn(tx));
   }
 }

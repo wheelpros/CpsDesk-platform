@@ -1,3 +1,4 @@
+import { once } from "node:events";
 import { randomUUID } from "node:crypto";
 import { expect, it } from "vitest";
 import { newToken } from "../../../../src/core/auth/tokens";
@@ -64,6 +65,7 @@ export function consentCases(fixture: McpFixture) {
     expect(await redis.ttl(key)).toBeLessThanOrEqual(lifetimeSeconds.Interaction);
     const other = new OAuthRedis(portal.config);
     try {
+      if (other.client.status !== "ready") await once(other.client, "ready");
       const second = new ConsentRepository(other);
       const another = await second.issue(request);
       const results = await Promise.all([

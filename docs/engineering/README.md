@@ -8,7 +8,7 @@ Use the repository instructions for every task. Choose the smallest set of skill
 - **Write code** using [clean code](clean-code.md), [naming](naming-conventions.md), [backend](backend-standards.md), [frontend](frontend-standards.md) and [database](database-standards.md).
 - **Protect behavior** with [security](security-standards.md), [testing](testing-standards.md) and [refactoring](refactoring-guide.md).
 - **Review a patch** with the [checklist](code-review-checklist.md). Record durable choices under [decisions](decisions/0001-oauth-identities.md).
-- **Current work** follows the [MCP registration plan](mcp-registration.md). General cleanup remains separate.
+- **Current work** follows the [Phase 5 engineering review](mcp-phase-5.md) and [MCP registration plan](mcp-registration.md). General cleanup remains separate.
 
 ## Skill catalog
 

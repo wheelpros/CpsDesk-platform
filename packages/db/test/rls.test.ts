@@ -154,3 +154,33 @@ describe("withTenant", () => {
     await expect(withTenant(db.app.db, "1' or '1'='1", async () => 0)).rejects.toThrow(/invalid/);
   });
 });
+
+it("restores tenant and timeout settings on a reused connection after commit and rollback", async () => {
+  const { db: single, pool } = createDb(db.database.appUrl, 1);
+  const settings = sql`select nullif(current_setting('app.agency_id',true),'') as agency,
+    current_setting('statement_timeout') as statement, current_setting('lock_timeout') as lock`;
+  try {
+    const original = (await single.execute(settings)).rows;
+    for (const rollback of [false, true]) {
+      const work = withTenant(
+        single,
+        db.acme,
+        async (tx) => {
+          expect((await tx.execute(settings)).rows).toEqual([
+            { agency: db.acme, statement: "1500ms", lock: "500ms" },
+          ]);
+          if (rollback) throw new Error("rollback");
+        },
+        { statementMs: 1500, lockMs: 500 },
+      );
+      if (rollback) await expect(work).rejects.toThrow("rollback");
+      else await work;
+      expect((await single.execute(settings)).rows).toEqual(original);
+    }
+    await expect(
+      withTenant(single, db.acme, async () => undefined, { statementMs: 0, lockMs: 10 }),
+    ).rejects.toThrow("timeout");
+  } finally {
+    await pool.end();
+  }
+});

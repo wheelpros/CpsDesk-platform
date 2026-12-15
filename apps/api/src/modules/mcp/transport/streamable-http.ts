@@ -24,9 +24,18 @@ export async function dispatchMcp(
   reply: FastifyReply,
   endpoint: { resource: string; handler: ReturnType<McpService["handler"]> },
 ) {
+  const interruptedResponse = () => ({
+    status: 504,
+    type: "application/json",
+    body: "{}",
+    outcome: reply.raw.destroyed ? ("cancelled" as const) : ("timeout" as const),
+  });
   const controller = new AbortController();
   const abort = () => controller.abort();
-  const timer = setTimeout(() => controller.abort(new Error("timeout")), 10000);
+  // Leave time for lease release and the mandatory activity write.
+  const remaining = Math.max(0, 6000 - reply.elapsedTime);
+  const expire = () => controller.abort(new Error("timeout"));
+  const timer = setTimeout(expire, remaining);
   const interrupted = new Promise<never>((_, reject) =>
     controller.signal.addEventListener("abort", () => reject(controller.signal.reason), {
       once: true,
@@ -34,9 +43,10 @@ export async function dispatchMcp(
   );
   reply.raw.once("close", abort);
   try {
+    if (reply.raw.destroyed || remaining === 0) return interruptedResponse();
     const request = toRequest(req, endpoint.resource, controller.signal);
     const response = await Promise.race([endpoint.handler.fetch(request), interrupted]);
-    const body = await Promise.race([responseBody(response), interrupted]);
+    const body = await Promise.race([responseBody(response, controller.signal), interrupted]);
     return {
       status: response.status,
       type: response.headers.get("content-type") ?? "text/plain",
@@ -45,12 +55,7 @@ export async function dispatchMcp(
     };
   } catch (error) {
     if (!controller.signal.aborted) throw error;
-    return {
-      status: 504,
-      type: "application/json",
-      body: "{}",
-      outcome: reply.raw.destroyed ? ("cancelled" as const) : ("timeout" as const),
-    };
+    return interruptedResponse();
   } finally {
     clearTimeout(timer);
     reply.raw.off("close", abort);

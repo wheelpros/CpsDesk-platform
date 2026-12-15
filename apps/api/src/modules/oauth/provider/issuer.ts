@@ -1,3 +1,4 @@
+import { Logger } from "@nestjs/common";
 import type { CimdService } from "../cimd/cimd.service";
 import { promisify } from "node:util";
 import { generateKeyPair } from "node:crypto";
@@ -31,7 +32,7 @@ export async function createIssuer(redis: Redis, options: IssuerOptions) {
     jwks: { keys: [{ ...privateKey.export({ format: "jwk" }), kty: "RSA", use: "sig" }] },
     ...(document && { clientAuthMethods: ["none"] as const, fetch: document.fetch }),
     features: {
-      ...(await providerFeatures(resource)),
+      ...(await providerFeatures(resource, (id) => bindings.revoke(agencyId, id))),
       clientIdMetadataDocument: document?.feature ?? { enabled: false },
     },
     findAccount: async (_, accountId) =>
@@ -39,6 +40,10 @@ export async function createIssuer(redis: Redis, options: IssuerOptions) {
         ? { accountId, claims: () => ({ sub: accountId }) }
         : undefined,
   });
+  const logger = new Logger("OAuthIssuer");
+  provider.on("server_error", () => logger.error({ event: "oauth_server_error" }));
+  provider.on("grant.error", () => logger.warn({ event: "oauth_grant_denied" }));
+  provider.on("authorization.error", () => logger.warn({ event: "oauth_authorization_denied" }));
   provider.proxy = true;
   return provider;
 }

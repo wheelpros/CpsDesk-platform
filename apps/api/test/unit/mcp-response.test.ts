@@ -13,3 +13,18 @@ it("limits the encoded response across chunks without splitting multibyte charac
   });
   await expect(responseBody(new Response(body))).rejects.toThrow("Response limit");
 });
+
+it("cancels a stalled response reader and releases its lock on abort", async () => {
+  const controller = new AbortController();
+  let stopped = false;
+  const stream = new ReadableStream<Uint8Array>({
+    cancel() {
+      stopped = true;
+    },
+  });
+  const result = responseBody(new Response(stream), controller.signal);
+  controller.abort();
+  await expect(result).rejects.toThrow();
+  expect(stopped).toBe(true);
+  expect(stream.locked).toBe(false);
+}, 1500);

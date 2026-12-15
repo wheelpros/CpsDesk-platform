@@ -30,7 +30,7 @@ export class OAuthService {
   resource(agency: AgencyRow) {
     return this.issuer(agency) + "/api/mcp";
   }
-  checkHost(agency: AgencyRow, req: FastifyRequest) {
+  checkHost(agency: AgencyRow, req: FastifyRequest, enforceOrigin = req.method !== "GET") {
     const enabled = this.config.MCP_AGENCIES ?? ["demo"];
     if (
       !enabled.includes(agency.subdomain) ||
@@ -40,7 +40,7 @@ export class OAuthService {
     if (
       req.headers.origin !== undefined &&
       req.headers.origin !== this.issuer(agency) &&
-      req.method !== "GET"
+      enforceOrigin
     )
       throw new ForbiddenException();
   }

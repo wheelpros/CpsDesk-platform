@@ -1,16 +1,7 @@
-import { Inject, Injectable } from "@nestjs/common";
+import { withPilotTenant } from "../../oauth/pilot-tenant.repository";
+import { Inject, Injectable, Logger } from "@nestjs/common";
 import { PAGE_SIZE, type ActivityQuery, type CallOutcome } from "@cpsdesk/contracts";
-import {
-  and,
-  count,
-  desc,
-  eq,
-  ilike,
-  mcpCalls as calls,
-  sql,
-  withTenant,
-  type Db,
-} from "@cpsdesk/db";
+import { and, count, desc, eq, ilike, mcpCalls as calls, sql, type Db } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { containsPattern, offsetOf } from "../../../core/http/paging";
 import { hashToken } from "../../../core/auth/tokens";
@@ -48,9 +39,10 @@ function filters(q: ActivityQuery, owner?: string) {
 
 @Injectable()
 export class ActivityRepository {
+  private readonly logger = new Logger(ActivityRepository.name);
   constructor(@Inject(DB) private readonly db: Db) {}
   async record(agencyId: string, { principal: p, ...attempt }: Attempt) {
-    await withTenant(this.db, agencyId, (tx) =>
+    await withPilotTenant(this.db, agencyId, (tx) =>
       tx.insert(calls).values({
         agencyId,
         ...attempt,
@@ -59,11 +51,14 @@ export class ActivityRepository {
         applicationId: p?.applicationId,
         grantHash: p ? hashToken(p.grantId) : null,
       }),
-    );
+    ).catch((error: unknown) => {
+      this.logger.error({ event: "mcp_activity_failed", operation: attempt.operation });
+      throw error;
+    });
   }
   page(agencyId: string, query: ActivityQuery, owner?: string) {
     const where = filters(query, owner);
-    return withTenant(this.db, agencyId, async (tx) => {
+    return withPilotTenant(this.db, agencyId, async (tx) => {
       const rows = await tx
         .select(fields)
         .from(calls)

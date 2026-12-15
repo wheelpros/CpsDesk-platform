@@ -1,3 +1,4 @@
+import { withPilotTenant } from "../../oauth/pilot-tenant.repository";
 import { connectionFields } from "../grants/grants.repository";
 import { Inject, Injectable } from "@nestjs/common";
 import { PAGE_SIZE, type StaffConnectionQuery } from "@cpsdesk/contracts";
@@ -12,7 +13,6 @@ import {
   oauthGrants as grants,
   sessions,
   users,
-  withTenant,
   type Db,
   type TenantTx,
 } from "@cpsdesk/db";
@@ -56,11 +56,11 @@ export class OverviewRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
   overview(agencyId: string) {
-    return withTenant(this.db, agencyId, overviewIn);
+    return withPilotTenant(this.db, agencyId, overviewIn);
   }
 
   hostedRegistrations(agencyId: string, documentIds: string[]) {
-    return withTenant(this.db, agencyId, (tx) =>
+    return withPilotTenant(this.db, agencyId, (tx) =>
       tx
         .select()
         .from(oauthClients)
@@ -75,7 +75,7 @@ export class OverviewRepository {
   }
 
   page(agencyId: string, { page, userId, applicationId }: StaffConnectionQuery) {
-    return withTenant(this.db, agencyId, async (tx) => {
+    return withPilotTenant(this.db, agencyId, async (tx) => {
       const where = and(
         activeGrant((await policyIn(tx)).allowed),
         userId ? eq(sessions.userId, userId) : undefined,
