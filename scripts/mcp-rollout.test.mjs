@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { snapshot, verify } from "./mcp-test-support.mjs";
+import { snapshot, verify, week } from "./mcp-test-support.mjs";
 
 const revision = "a".repeat(40);
 const fallback = { api: "sha256:" + "d".repeat(64), web: "sha256:" + "e".repeat(64) };
@@ -193,4 +193,42 @@ test("7E can defer explicitly without changing the static release", () => {
   assert.match(review(d, 1), /deferCimd.*static deferral/);
   d.rows[3].journeys = [];
   review(d, 2);
+});
+
+function days(manifest, from) {
+  return week().rows.map((day, i) => ({
+    ...day,
+    date: time(from + 24 * i).slice(0, 10),
+    release: structuredClone(manifest.release),
+  }));
+}
+function stable(enabled = true) {
+  const data = metadata(enabled);
+  const manifest = structuredClone(data.manifest.stages[3].manifest);
+  return append(
+    data,
+    "7F",
+    manifest,
+    72,
+    240,
+    "continuation monitoring support headroom incidents drills",
+    { days: days(manifest, 72) },
+  );
+}
+test("7F anchors all seven days to the frozen pilot after the selected 7E path", () => {
+  review(stable());
+  review(stable(false));
+  const data = stable();
+  data.rows[4].days = days(data.manifest.stages[4].manifest, 48);
+  assert.match(review(data, 1), /UTC coverage/);
+  data.rows.splice(3, 1);
+  data.manifest.stages.splice(3, 1);
+  review(data, 2);
+});
+test("7F detects substituted releases and preserves individual day failures", () => {
+  const data = stable();
+  data.manifest.stages[4].manifest.release.config = fallback.api;
+  data.rows[4].days[3].baselineUs = 115540;
+  data.rows[4].days[5].auditGaps = 1;
+  assert.match(review(data, 1), /frozen pilot.*day 4 baseline p95.*day 6 security or audit/);
 });

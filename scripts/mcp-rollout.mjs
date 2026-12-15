@@ -1,7 +1,7 @@
 // Offline comparison of an independent review plan and completed stage records.
 // A decision reference is a lookup key. This command cannot authenticate its signer.
 import { isDeepStrictEqual as equal } from "node:util";
-import { digest, fields, profile, requireEvidence, fleet } from "./mcp-evidence.mjs";
+import { digest, fields, profile, requireEvidence, fleet, observation } from "./mcp-evidence.mjs";
 
 function instant(value) {
   const ms = Date.parse(value);
@@ -142,11 +142,25 @@ function metadata(ctx) {
   journey(ctx, clients.get(previous.application), true);
 }
 
+function fullDays(ctx, days) {
+  const first = Date.parse(days[0].date);
+  const afterLast = Date.parse(days.at(-1).date) + 24 * hour;
+  ctx.check(first === ctx.start && afterLast === ctx.end, "UTC coverage");
+}
+function stabilize(ctx) {
+  const { row, manifest, previous, check } = ctx;
+  record(row, "days", "continuation monitoring support headroom incidents drills", check);
+  check(equal(manifest, previous.manifest), "frozen pilot");
+  for (const failure of observation(manifest, row.days)) check(false, failure);
+  fullDays(ctx, row.days);
+}
+
 const stages = new Map([
   ["7B", prepare],
   ["7C", disabled],
   ["7D", pilot],
   ["7E", metadata],
+  ["7F", stabilize],
 ]);
 
 export function rollout(plan, rows) {

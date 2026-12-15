@@ -37,3 +37,9 @@ Record a decision even when staying static. For deferral, repeat the static plan
 For an approved CIMD review, require the same agency and application, both flags enabled, and another 24 hours. Supply `fleet` and `journeys` with the [pinned document URL](mcp-registration.md) as client ID. The comparison makes no network request. Recheck both document origins because resolution is fleet-wide.
 
 Checks are `activation vendor bothOrigins egress pins cold warm expiry busy denial status recovery staticFallback`. Require fresh static consent for fallback. Retain grant history and stop the pilot if trust is uncertain.
+
+## 7F · Stabilization
+
+Freeze the exact manifest from 7E, including a static deferral. Supply the [7A observation array](mcp-phase-7.md#observation-evidence-for-7f) as `days`. Start at midnight UTC on the first full observation day after the pilot window. End at midnight following the last day. Include every full day, at least seven contiguous days and a representative peak. Extend the period for sparse traffic. Never manufacture samples.
+
+Checks are `continuation monitoring support headroom incidents drills`. Reconcile alerts, audit coverage, portal latency and support incidents with source data, including shorter intervals and the time between stage windows. Hold expansion if any day, alert, capacity reserve or drill fails.
