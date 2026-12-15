@@ -2,6 +2,10 @@
 
 13 December 2026 · Release 1 · `feat/mcp-connected-apps` based on Settings at `103ce46`.
 
+## Local Phase 6 update · 15 December 2026
+
+The [acceptance report](engineering/mcp-phase-6.md) covers the merged Phase 5 baseline, two active agencies and one excluded agency, both protocol generations, session and token lifetimes, real portal sign-in and disconnect, and the standard Chromium consent rerun. Static and hosted metadata fixtures exercise only whoami. The report records a provisional latency miss and the remaining security, operational and owner gates. No live product acceptance or production approval.
+
 ## Local Phase 5 update · 15 December 2026
 
 The [Phase 5 engineering review](engineering/mcp-phase-5.md) covers admission limits, revocation retries, bounded dependency waits, safe logging, local measurements and rollback. The pilot still exposes only whoami. The standard consent browser command needs a direct local rerun. Hosted acceptance and production rollout remain separate owner decisions.

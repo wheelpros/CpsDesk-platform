@@ -1,0 +1,160 @@
+import { resolve } from "node:path";
+import { DEMO_PASSWORD } from "@cpsdesk/db";
+import type { BrowserContext, Page } from "@playwright/test";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { DocumentTransport } from "../../src/modules/oauth/cimd/transport";
+import { checkPage, consentFixture } from "./consent-fixture";
+import { staffEmailOf } from "../api/support/test-app";
+import { authorizationRequest } from "../api/support/mcp/oauth/authorization";
+import { hostedDocuments } from "../api/support/mcp/oauth/hosted-documents";
+import { issuer } from "../api/support/mcp/oauth/issuer";
+import { exchange, invoke } from "../api/support/mcp/requests";
+import type { Pair } from "../api/support/mcp/fixture";
+
+// Serve only built static files. All API calls and callbacks use the existing loopback TLS gateway.
+async function webAssets(context: BrowserContext) {
+  await context.route(issuer + "/**", (route) => {
+    const path = new URL(route.request().url()).pathname;
+    if (path.startsWith("/api/") || path.startsWith("/.well-known/")) return route.continue();
+    if (["/", "/sign-in", "/connected-apps", "/settings/connected-apps"].includes(path))
+      return route.fulfill({ path: resolve("../web/dist/index.html") });
+    if (/^\/(?:theme-init\.js|(?:assets|login-slides)\/[\w.-]+\.(?:js|css|woff2?|svg))$/.test(path))
+      return route.fulfill({ path: resolve("../web/dist", path.slice(1)) });
+    return route.abort();
+  });
+}
+
+async function login(page: Page, locale: string) {
+  const [tab] = await Promise.all([
+    page.context().waitForEvent("page"),
+    page.getByRole("link").click(),
+  ]);
+  if ((tab.viewportSize()?.width ?? 0) <= 900)
+    await tab.locator('button[aria-controls="auth-form"]').click();
+  const email = tab.locator('input[type="email"]');
+  await email.waitFor();
+  await checkPage(tab, locale);
+  await email.fill(staffEmailOf("demo"));
+  const password = tab.locator('input[type="password"]');
+  await password.fill(DEMO_PASSWORD);
+  await password.press("Enter");
+  await tab.waitForURL(issuer + "/");
+  await page.reload();
+  return tab;
+}
+
+const languages = [
+  ["en", "Disconnect", "Automatic registration is active."],
+  ["ar", "قطع الاتصال", "التسجيل التلقائي نشط."],
+  ["fr", "Déconnecter", "L’enregistrement automatique est actif."],
+  ["de", "Trennen", "Die automatische Registrierung ist aktiv."],
+  ["es", "Desconectar", "El registro automático está activo."],
+  ["it", "Scollega", "La registrazione automatica è attiva."],
+] as const;
+
+describe.runIf(process.env.MCP_LOCAL_PORTAL === "1")("built staff portal", () => {
+  const openBrowser = consentFixture(true);
+  beforeAll(() => {
+    vi.spyOn(DocumentTransport.prototype, "retrieve").mockImplementation(async (id) => ({
+      body: Object.values(hostedDocuments).find((doc) => doc.client_id === id),
+      ttl: 300,
+    }));
+  });
+  afterAll(() => {
+    vi.restoreAllMocks();
+  });
+
+  it.each(languages)(
+    "signs in, approves and disconnects in %s",
+    async (locale, disconnect, active) => {
+      const phone = ["ar", "de", "it"].includes(locale);
+      const { context, server } = await openBrowser(locale, phone);
+      context.setDefaultTimeout(15000);
+      let cleanup: URLSearchParams | undefined;
+      try {
+        await webAssets(context);
+        const page = await context.newPage();
+        const client = phone ? "Claude" : "ChatGPT";
+        const { url, redirect_uri, state, verifier } = authorizationRequest(client);
+        const client_id = hostedDocuments[client].client_id;
+        url.searchParams.set("client_id", client_id);
+        await page.goto(url.href);
+        const tab = await login(page, locale);
+        expect(await page.locator("h2").innerText()).toBe(client);
+        await checkPage(page, locale);
+        await page.keyboard.press("Tab");
+        expect(await page.locator(":focus").getAttribute("value")).toBe("deny");
+        await page.keyboard.press("Tab");
+        expect(await page.locator(":focus").getAttribute("value")).toBe("allow");
+        await page.keyboard.press("Enter");
+        await page.waitForURL((u) => u.origin + u.pathname === redirect_uri);
+        const params = new URL(page.url()).searchParams;
+        expect(params.get("state") === state && params.get("iss") === issuer).toBe(true);
+        expect(await page.locator("body").innerText()).toBe("Local OAuth callback");
+        const response = await exchange(server.fetch, {
+          grant_type: "authorization_code",
+          client_id,
+          redirect_uri,
+          code_verifier: verifier,
+          code: params.get("code") ?? "",
+        });
+        expect(response.status).toBe(200);
+        const pair = (await response.json()) as Pair;
+        cleanup = new URLSearchParams({ client_id, token: pair.access_token });
+        const call = () => invoke(server.fetch, pair.access_token);
+        expect((await call()).status).toBe(200);
+        await tab.goto(issuer + "/settings/connected-apps");
+        const toggle = tab.getByRole("switch", { name: client, exact: true });
+        expect(await toggle.isChecked()).toBe(true);
+        const hint = await toggle.getAttribute("aria-describedby");
+        expect(hint).toBeTruthy();
+        await tab
+          .locator('[id="' + hint + '"]')
+          .filter({ hasText: active })
+          .waitFor();
+        await checkPage(tab, locale);
+        await tab.goto(issuer + "/connected-apps");
+        const remove = tab.getByRole("button", { name: new RegExp(client) });
+        await remove.waitFor();
+        await tab.getByText("whoami", { exact: true }).first().waitFor();
+        await checkPage(tab, locale);
+        await remove.click();
+        const dialog = tab.getByRole("alertdialog");
+        await dialog.waitFor();
+        await checkPage(tab, locale);
+        // The modal hides the background from accessibility queries before the DELETE commits.
+        const [deleted] = await Promise.all([
+          tab.waitForResponse(
+            (r) =>
+              r.request().method() === "DELETE" &&
+              r.url().startsWith(issuer + "/api/me/connected-apps/"),
+          ),
+          dialog.getByRole("button", { name: disconnect, exact: true }).click(),
+        ]);
+        expect(deleted.status()).toBe(204);
+        await dialog.waitFor({ state: "detached" });
+        await remove.waitFor({ state: "detached" });
+        expect((await call()).status).toBe(401);
+        expect(
+          (
+            await exchange(server.fetch, {
+              client_id,
+              grant_type: "refresh_token",
+              refresh_token: pair.refresh_token,
+            })
+          ).status,
+        ).toBe(400);
+        cleanup = undefined;
+      } finally {
+        await context.close();
+        if (cleanup)
+          await server.fetch("/api/oauth/revoke", {
+            method: "POST",
+            headers: { "content-type": "application/x-www-form-urlencoded" },
+            body: cleanup,
+          });
+      }
+    },
+    60000,
+  );
+});

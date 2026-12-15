@@ -1,15 +1,17 @@
-import { chromium, type Browser } from "@playwright/test";
-import { beforeAll, afterAll } from "vitest";
+import { chromium, type Browser, type Page } from "@playwright/test";
+import { AxeBuilder } from "@axe-core/playwright";
+import { beforeAll, afterAll, expect } from "vitest";
 import { replica } from "../api/support/mcp/replica";
 import { allowApps } from "../api/support/mcp/policy";
 import { signIn, startTestApp, type TestApp } from "../api/support/test-app";
-export function consentFixture() {
+export function consentFixture(cimd = false) {
   let portal: TestApp;
   let server: Awaited<ReturnType<typeof replica>>;
   let browser: Browser;
   let cookie: string;
   beforeAll(async () => {
     portal = await startTestApp({ pilot: true, redis: true });
+    if (cimd) portal.config.MCP_OAUTH_CIMD = true;
     await allowApps(portal);
     server = await replica(portal);
     cookie = await signIn(portal.app, "demo");
@@ -37,4 +39,18 @@ export function consentFixture() {
 
     return { context, cookie, server };
   };
+}
+
+export async function checkPage(page: Page, locale: string) {
+  expect(await page.locator("html").getAttribute("lang")).toBe(locale);
+  expect(await page.locator("html").getAttribute("dir")).toBe(locale === "ar" ? "rtl" : "ltr");
+  expect(await page.evaluate("document.documentElement.scrollWidth <= innerWidth")).toBe(true);
+  // Match the web suite. Measure the final colours after dialog fades, ignoring endless spinners.
+  await page.evaluate(`Promise.all(document.getAnimations()
+    .filter(animation => animation.effect?.getComputedTiming().endTime !== Infinity)
+    .map(animation => animation.finished.catch(() => undefined)))`);
+  const scan = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(scan.violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([]);
 }
