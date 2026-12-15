@@ -27,7 +27,7 @@ import {
   type TeamLeadRow,
   type TeamPostPartRow,
   type TeamPostRow,
-} from "./team-other-tasks";
+} from "./team-other-tasks.repository";
 
 export interface TeamPhaseRow {
   phaseId: string;
