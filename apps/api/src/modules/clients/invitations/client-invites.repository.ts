@@ -12,7 +12,7 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { CLIENT_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/invitation-lifetimes";
-import { issueInvitation } from "../../../core/auth/account-tokens/invitation/issue-invitation";
+import { issueInvitation } from "../../../core/auth/account-tokens/invitation/issue-invitation.repository";
 
 export type InviteClientOutcome =
   { kind: "invited"; clientId: string; token: string } | { kind: "email_taken" };
