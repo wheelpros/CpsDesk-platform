@@ -4,7 +4,7 @@ import { recordAudit, sql, users, withTenant, type Actor, type Db } from "@cpsde
 import { DB } from "../../../core/database/database.module";
 import { peopleOf, seatsTaken } from "../clients.repository";
 import { TEAMMATE_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/invitation-lifetimes";
-import { issueInvitation } from "../../../core/auth/account-tokens/invitation/issue-invitation";
+import { issueInvitation } from "../../../core/auth/account-tokens/invitation/issue-invitation.repository";
 import { lockAccount } from "./lock-account.repository";
 
 export type InviteOutcome =

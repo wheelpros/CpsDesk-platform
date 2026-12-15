@@ -15,7 +15,7 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { STAFF_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/invitation-lifetimes";
-import { issueInvitation } from "../../../core/auth/account-tokens/invitation/issue-invitation";
+import { issueInvitation } from "../../../core/auth/account-tokens/invitation/issue-invitation.repository";
 import { DB } from "../../../core/database/database.module";
 
 export type InviteOutcome =
