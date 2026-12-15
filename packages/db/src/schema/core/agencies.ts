@@ -3,6 +3,10 @@ import { check, pgPolicy, pgTable, text, timestamp, uniqueIndex, uuid } from "dr
 import { isKnownLocale, LOCALES } from "./locales";
 import { createdAt, currentAgency } from "./tenancy";
 
+/** Only an active agency's address answers. An archived one is kept, and can only come back as suspended. */
+export const AGENCY_STATUSES = ["active", "suspended", "archived"] as const;
+export type AgencyStatus = (typeof AGENCY_STATUSES)[number];
+
 export const agencies = pgTable(
   "agencies",
   {
@@ -15,9 +19,7 @@ export const agencies = pgTable(
     timeZone: text("time_zone").notNull().default("Asia/Riyadh"),
     // Null while the zone is still the starting guess.
     timeZoneSetAt: timestamp("time_zone_set_at", { withTimezone: true }),
-    status: text("status", { enum: ["active", "suspended"] })
-      .notNull()
-      .default("active"),
+    status: text("status", { enum: AGENCY_STATUSES }).notNull().default("active"),
     // #rrggbb, or null for the default theme. The app derives every other shade from it.
     brandColor: text("brand_color"),
     // Shown in the footer, on reports and on the sign-in page; the Director's to set.
@@ -43,7 +45,7 @@ export const agencies = pgTable(
     ),
     check("agencies_default_locale_check", isKnownLocale(t.defaultLocale)),
     check("agencies_time_zone_length", sql`char_length(${t.timeZone}) between 1 and 64`),
-    check("agencies_status_check", sql`${t.status} in ('active', 'suspended')`),
+    check("agencies_status_check", sql`${t.status} in ('active', 'suspended', 'archived')`),
     // An agency sees only its own row. Host lookup goes through agency_by_subdomain().
     pgPolicy("tenant_isolation", {
       as: "permissive",

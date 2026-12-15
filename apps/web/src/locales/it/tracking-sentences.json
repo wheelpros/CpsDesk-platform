@@ -137,6 +137,12 @@
         "sent": "<who>{{who}}</who> ha inviato l’annuncio <what>{{what}}</what>"
       },
       "agency": {
+        "created": "<who>{{who}}</who> ha aperto il portale",
+        "suspended": "<who>{{who}}</who> ha sospeso il portale",
+        "reactivated": "<who>{{who}}</who> ha riattivato il portale",
+        "archived": "<who>{{who}}</who> ha archiviato il portale",
+        "restored": "<who>{{who}}</who> ha ripristinato il portale",
+        "renamed": "<who>{{who}}</who> ha cambiato l’indirizzo del portale",
         "time_zone_changed": "<who>{{who}}</who> ha cambiato il fuso orario dell’agenzia",
         "time_zone_detected": "<who>{{who}}</who> ha impostato il fuso orario dell’agenzia",
         "details_changed": "<who>{{who}}</who> ha modificato i dati aziendali",

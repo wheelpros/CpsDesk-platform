@@ -33,8 +33,11 @@ export class InvitationService {
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
-  /** Sends a fresh link; any earlier one stops working. */
-  async send(agency: AgencyRow, input: SendInvitation, inviter: UserRow, actor: Actor) {
+  /**
+   * Sends a fresh link; any earlier one stops working. No inviter means the
+   * platform itself, inviting the first Director of a new agency.
+   */
+  async send(agency: AgencyRow, input: SendInvitation, inviter: UserRow | null, actor: Actor) {
     const user = await this.accounts.findUserByEmail(agency.id, input.email);
     if (!user || user.status !== "active") throw new NotFoundException("Not found");
     if (user.passwordHash)
@@ -48,7 +51,7 @@ export class InvitationService {
         purpose: "invite",
         tokenHash: hashToken(token),
         expiresAt: new Date(Date.now() + INVITATION_DAYS * 24 * 60 * 60 * 1000),
-        createdBy: inviter.id,
+        createdBy: inviter?.id ?? null,
       },
       actor,
       "auth.invitation_sent",
@@ -58,7 +61,7 @@ export class InvitationService {
         locale: user.locale ?? agency.defaultLocale,
         brand: { name: agencyNameIn(agency, user.locale), color: agency.brandColor },
         to: { email: user.email, name: user.name },
-        inviter: inviter.name,
+        inviter: inviter?.name ?? null,
         url: webUrlOf(this.config, agency.subdomain, `/accept-invitation#token=${token}`),
         days: INVITATION_DAYS,
       }),

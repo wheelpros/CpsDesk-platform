@@ -1,4 +1,4 @@
-import { eq, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import pg from "pg";
@@ -48,9 +48,8 @@ export interface AgencyRow {
   brandColor: string | null;
 }
 
-/** Host-to-agency lookup. The one read that runs before an agency is known. */
-/** One agency by id, as the API works with it, for work that starts without a request. */
-export async function agencyById(db: Db, agencyId: string): Promise<AgencyRow | null> {
+/** One active agency by id, for work that starts without a request. A suspended one gets none. */
+export async function activeAgencyById(db: Db, agencyId: string): Promise<AgencyRow | null> {
   const { agencies } = schema;
   const [row] = await withTenant(db, agencyId, (tx) =>
     tx
@@ -64,7 +63,7 @@ export async function agencyById(db: Db, agencyId: string): Promise<AgencyRow | 
         brandColor: agencies.brandColor,
       })
       .from(agencies)
-      .where(eq(agencies.id, agencyId)),
+      .where(and(eq(agencies.id, agencyId), eq(agencies.status, "active"))),
   );
   return row ?? null;
 }
@@ -75,6 +74,15 @@ export async function activeAgencyIds(db: Db): Promise<string[]> {
   return result.rows.map((row) => row.id);
 }
 
+/** The present name of the active agency that used to be called this, if there is one. */
+export async function agencyMovedTo(db: Db, subdomain: string): Promise<string | null> {
+  const result = await db.execute<{ moved_to: string | null }>(
+    sql`select agency_moved_to(${subdomain}) as moved_to`,
+  );
+  return result.rows[0]?.moved_to ?? null;
+}
+
+/** Host-to-agency lookup. Runs before an agency is known. */
 export async function agencyBySubdomain(db: Db, subdomain: string): Promise<AgencyRow | null> {
   const result = await db.execute<{
     id: string;

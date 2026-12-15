@@ -157,6 +157,12 @@ export const AUDIT_ACTIONS = {
 
   "announcement.sent": action("announcements", { title: text }),
 
+  "agency.created": action("settings", { name: text, subdomain: text }),
+  "agency.suspended": action("settings"),
+  "agency.reactivated": action("settings"),
+  "agency.archived": action("settings"),
+  "agency.restored": action("settings"),
+  "agency.renamed": action("settings", { subdomain: text }),
   "agency.time_zone_changed": action("settings", { timeZone: text }),
   "agency.time_zone_detected": action("settings", { timeZone: text }),
   "agency.details_changed": action("settings", {

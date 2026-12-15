@@ -4,6 +4,7 @@ import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { LiveBus } from "../../core/realtime/live-bus";
 import { LiveListenerPolicy } from "../../core/realtime/live-listener";
 import { PresenceTracker } from "../../core/realtime/presence";
+import { ActiveStreams } from "./active-streams";
 import { LIVE_STREAM_HOOKS, type LiveStreamHook } from "./live-stream-hooks";
 
 /** Often enough that proxies keep the connection, and presence keeps counting it. */
@@ -22,6 +23,7 @@ export class LiveStreamService {
     private readonly listeners: LiveListenerPolicy,
     private readonly bus: LiveBus,
     private readonly presence: PresenceTracker,
+    private readonly streams: ActiveStreams,
     @Inject(LIVE_STREAM_HOOKS) private readonly hooks: LiveStreamHook[],
   ) {}
 
@@ -29,6 +31,7 @@ export class LiveStreamService {
     await this.listeners.assert(agencyId, user);
     return new Observable<MessageEvent>((subscriber) => {
       const stop = this.bus.subscribe(agencyId, user.id, (data) => subscriber.next({ data }));
+      const forget = this.streams.add(agencyId, () => subscriber.complete());
       const heartbeat = setInterval(() => {
         subscriber.next({ type: "ping", data: "" });
         this.inBackground(this.presence.refresh(agencyId, user.id));
@@ -36,6 +39,7 @@ export class LiveStreamService {
       this.inBackground(this.connected(agencyId, user));
       return () => {
         stop();
+        forget();
         clearInterval(heartbeat);
         this.inBackground(this.disconnected(agencyId, user));
       };

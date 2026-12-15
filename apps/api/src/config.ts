@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { trustedProxiesSchema } from "./core/http/trusted-proxies";
 import type { VapidKeys } from "./core/push/push-sender";
 
 /** Unset and empty both mean "not configured". */
@@ -67,10 +68,7 @@ const envSchema = z
     PUSH_SUBJECT: optional(
       z.string().regex(/^(mailto:|https:\/\/)/, "must be a mailto: or https: address"),
     ),
-    TRUST_PROXY: z
-      .enum(["true", "false"])
-      .default("false")
-      .transform((v) => v === "true"),
+    TRUST_PROXY: trustedProxiesSchema,
     // Demo sites only: anyone signed in may switch to any account in the agency, to show each role's view.
     DEMO_MODE: z
       .enum(["true", "false"])

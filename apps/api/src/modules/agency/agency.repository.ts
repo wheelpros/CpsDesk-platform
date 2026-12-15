@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { agencies, agencyLogos, and, eq, withTenant, type Db } from "@cpsdesk/db";
+import { agencies, agencyLogos, agencyMovedTo, and, eq, withTenant, type Db } from "@cpsdesk/db";
 import { DB } from "../../core/database/database.module";
 
 export type LogoVariant = (typeof agencyLogos.$inferSelect)["variant"];
@@ -26,6 +26,11 @@ export class AgencyRepository {
         .where(and(eq(agencyLogos.agencyId, agencyId), eq(agencyLogos.variant, variant))),
     );
     return rows[0] ?? null;
+  }
+
+  /** Read before an agency is known: an old name belongs to no active host. */
+  movedTo(subdomain: string): Promise<string | null> {
+    return agencyMovedTo(this.db, subdomain);
   }
 
   async contact(agencyId: string) {

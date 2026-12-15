@@ -40,6 +40,23 @@ Three layers, so one mistake can't leak data:
 
 `packages/db/test/rls.test.ts` fails if a new table skips any of this, and `apps/api/test/api/isolation/` checks every endpoint across two agencies.
 
+## Opening and managing agencies
+
+An operator runs these in the API container. They need `DATABASE_OWNER_URL`, because the API's own role can't create, rename or close an agency. Pass it to the one command instead of keeping it in the container's environment.
+
+```sh
+node dist/cli/agencies.js create --subdomain acme --name "Acme" --locale en \
+  --director-name "Sara Ahmed" --director-email sara@example.com
+node dist/cli/agencies.js list
+node dist/cli/agencies.js rename --subdomain acme --to acme-studio
+node dist/cli/agencies.js suspend --subdomain acme      # and reactivate, archive, restore
+```
+
+- **Create** adds the agency and its Director, emails the invitation, then checks that the public address answers as this agency. It exits with 1 when a step is unfinished. Running the same command again carries on from there and never makes a second agency; until the Director joins, it sends a fresh invitation.
+- **Names** are 3 to 63 characters and can't be reserved (`packages/contracts/src/agency/subdomain/reserved.ts`) or look like a reserved name. A name stays with its agency for good: after a rename nobody else can take the old one, and pages opened there move to the new address with their path and link token.
+- **Suspend** closes the address with the usual 404, stops unread-message emails and report reminders, and ends open live streams within 30 seconds. Connected apps are disconnected and stay off after reactivating. **Archive** needs suspension first and also ends every session. Nothing is deleted; there is no delete command.
+- **A server for one company** runs the same code with its own `BASE_DOMAIN`. There, `create --dedicated` also allows the name `portal`.
+
 ## Branding
 
 Each agency has an optional brand colour (`agencies.brand_color`) and a logo per theme (`agency_logos`, a PNG, JPEG or WebP upload up to 5 MB, re-encoded to WebP; SVG is refused because it can carry script). Both are set under Settings, Branding. `GET /api/agency` returns both; the web app derives the shades with `@cpsdesk/theme` and sets them as CSS variables through the style API, so the Content-Security-Policy stays free of inline styles. Logos are served from `GET /api/agency/logo` under a content-hashed URL. Design tokens are in `apps/web/src/styles/tokens.css`.
@@ -163,7 +180,7 @@ CI builds one image per app (`apps/api/Dockerfile`, `apps/web/Dockerfile`). The 
 - `/.well-known/oauth-protected-resource`
 - `/.well-known/oauth-protected-resource/api/mcp`
 
-With MCP disabled, all three must return 404 without the portal HTML. For `/api/health`, require HTTP 200 and a JSON body with `status` equal to `ok` and `database` equal to `up`. Check Redis and workers separately. See [MCP release gates](docs/engineering/mcp-phase-7.md) before any rollout.
+With MCP disabled, all three must return 404 without the portal HTML. For `/api/health`, require HTTP 200 and a JSON body with `status` equal to `ok` and `database` equal to `up`. An uptime check that reads only the status should use `/api/health/ready`, which answers 503 when the database is down. Check Redis and workers separately. See [MCP release gates](docs/engineering/mcp-phase-7.md) before any rollout.
 
 For an approved schema upgrade, run the reviewed migration sequence once as `cps_owner`.
 

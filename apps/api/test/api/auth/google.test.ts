@@ -90,7 +90,7 @@ describe("signing in with Google", () => {
     expect(google.searchParams.get("state")).toMatch(/^acme\.[\w-]{43}$/);
     expect(google.searchParams.get("nonce")).toMatch(/^[\w-]{43}$/);
     const browser = res.cookies.find((c) => c.name === "cps_google");
-    expect(browser).toMatchObject({ httpOnly: true, sameSite: "Lax", path: "/api/auth/google" });
+    expect(browser).toMatchObject({ httpOnly: true, sameSite: "Lax", path: "/" });
   });
 
   it("signs in an existing person and returns them to the page they wanted", async () => {

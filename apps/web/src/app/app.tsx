@@ -11,7 +11,7 @@ import { applyLocale, savedLocale } from "../shared/i18n/i18n";
 import { initialLocale, navigatorLanguages } from "../shared/i18n/initial-locale";
 import { router } from "./router";
 import { useIsDark } from "../shared/theme/theme";
-import { shellApi } from "@/app/shell/shell-api";
+import { loadAgency } from "./load-agency";
 
 // A 401 anywhere means the session ended (expired, signed out elsewhere, password changed):
 // forgetting the user sends the shell back to the sign-in page.
@@ -38,7 +38,7 @@ export function App() {
 /** Nothing renders until the host's agency is known; then the starting language is settled. */
 function AgencyGate() {
   const { t, i18n } = useTranslation();
-  const agency = useQuery({ queryKey: AGENCY_KEY, queryFn: shellApi.agency, staleTime: Infinity });
+  const agency = useQuery({ queryKey: AGENCY_KEY, queryFn: loadAgency, staleTime: Infinity });
 
   useEffect(() => {
     if (!agency.data) return;

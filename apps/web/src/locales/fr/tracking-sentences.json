@@ -137,6 +137,12 @@
         "sent": "<who>{{who}}</who> a envoyé l’annonce <what>{{what}}</what>"
       },
       "agency": {
+        "created": "<who>{{who}}</who> a ouvert le portail",
+        "suspended": "<who>{{who}}</who> a suspendu le portail",
+        "reactivated": "<who>{{who}}</who> a réactivé le portail",
+        "archived": "<who>{{who}}</who> a archivé le portail",
+        "restored": "<who>{{who}}</who> a restauré le portail",
+        "renamed": "<who>{{who}}</who> a changé l’adresse du portail",
         "time_zone_changed": "<who>{{who}}</who> a changé le fuseau horaire de l’agence",
         "time_zone_detected": "<who>{{who}}</who> a défini le fuseau horaire de l’agence",
         "details_changed": "<who>{{who}}</who> a modifié les informations de l'entreprise",

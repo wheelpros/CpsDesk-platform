@@ -137,6 +137,12 @@
         "sent": "<who>{{who}}</who> sent the announcement <what>{{what}}</what>"
       },
       "agency": {
+        "created": "<who>{{who}}</who> opened the portal",
+        "suspended": "<who>{{who}}</who> suspended the portal",
+        "reactivated": "<who>{{who}}</who> reactivated the portal",
+        "archived": "<who>{{who}}</who> archived the portal",
+        "restored": "<who>{{who}}</who> restored the portal",
+        "renamed": "<who>{{who}}</who> changed the portal's address",
         "time_zone_changed": "<who>{{who}}</who> changed the agency's time zone",
         "time_zone_detected": "<who>{{who}}</who> set the agency's time zone",
         "details_changed": "<who>{{who}}</who> edited the company details",

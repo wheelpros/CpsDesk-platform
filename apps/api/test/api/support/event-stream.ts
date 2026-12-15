@@ -5,6 +5,8 @@ export interface EventStream {
   status: number;
   /** The next event the predicate accepts, or a timeout. */
   next<T = Record<string, unknown>>(accept: (event: T) => boolean, timeoutMs?: number): Promise<T>;
+  /** Resolves when the server ends the stream. */
+  ended: Promise<void>;
   close(): void;
 }
 
@@ -46,6 +48,7 @@ function streamOf(res: IncomingMessage, destroy: () => void): EventStream {
     for (const wake of waiters) wake();
   });
   res.on("error", () => undefined);
+  const ended = new Promise<void>((resolve) => res.once("end", resolve));
 
   return {
     status: res.statusCode ?? 0,
@@ -70,6 +73,7 @@ function streamOf(res: IncomingMessage, destroy: () => void): EventStream {
         check();
       });
     },
+    ended,
     close: destroy,
   };
 }

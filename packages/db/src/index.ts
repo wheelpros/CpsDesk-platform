@@ -2,6 +2,7 @@ export * from "./schema";
 export * from "./client";
 export * from "./audit-log";
 export { rolesSql } from "./roles";
+export { isUniqueViolation } from "./unique-violation";
 export { seedDemo, DEMO_PASSWORD } from "./seed/seed";
 export { seedDemoSite, type DemoSite } from "./seed/seed-demo-site";
 export { resetDemoSite } from "./seed/reset-demo-site";
@@ -34,3 +35,4 @@ export {
 export { alias } from "drizzle-orm/pg-core";
 export type { Pool } from "pg";
 export type { Column, SQL, Table } from "drizzle-orm";
+export * from "./platform";

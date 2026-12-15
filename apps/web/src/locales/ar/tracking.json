@@ -86,6 +86,7 @@
       "hostUserId": "المضيف",
       "windowFrom": "من",
       "windowTo": "إلى",
+      "subdomain": "العنوان",
       "timeZone": "المنطقة الزمنية",
       "nameAr": "الاسم في الصفحات العربية",
       "legalName": "الاسم القانوني",

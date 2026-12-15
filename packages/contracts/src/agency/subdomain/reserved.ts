@@ -1,0 +1,56 @@
+/** Names that belong to the platform, its infrastructure or its mail, so no agency may take them. */
+export const RESERVED_SUBDOMAINS = [
+  // The platform's own pages and services
+  "www",
+  "admin",
+  "api",
+  "app",
+  "auth",
+  "login",
+  "account",
+  "accounts",
+  "portal",
+  "billing",
+  "support",
+  "help",
+  "docs",
+  "security",
+  "status",
+  "system",
+  "internal",
+  "platform",
+  // Environments
+  "demo",
+  "demo-files",
+  "test",
+  "staging",
+  "dev",
+  // Infrastructure
+  "coolify",
+  "traefik",
+  "monitor",
+  "monitoring",
+  "grafana",
+  "assets",
+  "static",
+  "files",
+  "cdn",
+  // Mail and protocol names that clients look up by themselves
+  "mail",
+  "smtp",
+  "imap",
+  "pop",
+  "webmail",
+  "autodiscover",
+  "autoconfig",
+  "mta-sts",
+  "postmaster",
+  "abuse",
+  "ftp",
+  "ns1",
+  "ns2",
+  "wpad",
+] as const;
+
+/** Anything carrying the product's name would look like the platform itself. */
+export const PRODUCT_NAME = "cpsdesk";

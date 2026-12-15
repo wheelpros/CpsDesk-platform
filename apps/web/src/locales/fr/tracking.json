@@ -83,6 +83,7 @@
       "hostUserId": "Organisateur",
       "windowFrom": "De",
       "windowTo": "À",
+      "subdomain": "Adresse",
       "timeZone": "Fuseau horaire",
       "nameAr": "Nom sur les pages en arabe",
       "legalName": "Raison sociale",
