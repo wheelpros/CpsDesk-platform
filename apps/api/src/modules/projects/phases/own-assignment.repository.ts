@@ -10,7 +10,7 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import { recomputeCompletion } from "./phase-completion";
+import { recomputeCompletion } from "./phase-completion.repository";
 import type { PhaseTeammateRow } from "./phase-teammates.repository";
 
 /** What a teammate changes about their own part of a phase. Every query runs inside the agency's transaction. */
