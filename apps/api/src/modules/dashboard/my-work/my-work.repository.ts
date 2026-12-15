@@ -17,7 +17,7 @@ import type { StaffViewer } from "../../projects/project-viewer";
 import type { ReportViewer } from "../../reports/access/report-viewer";
 import { myReports, type MyReportRow } from "../reports/my-reports.repository";
 import { assignmentHistory, type AssignmentEventRow } from "../trend/assignment-history.repository";
-import { myNewLeads, myPosts, type MyLeadRow, type MyPostRow } from "./other-tasks";
+import { myNewLeads, myPosts, type MyLeadRow, type MyPostRow } from "./other-tasks.repository";
 
 export interface MyPhaseRow {
   phaseId: string;
