@@ -82,6 +82,7 @@
       "hostUserId": "Gastgeber",
       "windowFrom": "Von",
       "windowTo": "Bis",
+      "subdomain": "Adresse",
       "timeZone": "Zeitzone",
       "nameAr": "Name auf arabischen Seiten",
       "legalName": "Firmierung",

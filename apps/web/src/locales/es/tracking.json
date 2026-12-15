@@ -83,6 +83,7 @@
       "hostUserId": "Anfitrión",
       "windowFrom": "Desde",
       "windowTo": "Hasta",
+      "subdomain": "Dirección",
       "timeZone": "Zona horaria",
       "nameAr": "Nombre en las páginas en árabe",
       "legalName": "Razón social",

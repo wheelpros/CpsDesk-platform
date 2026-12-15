@@ -137,6 +137,12 @@
         "sent": "<who>{{who}}</who> hat die Mitteilung <what>{{what}}</what> gesendet"
       },
       "agency": {
+        "created": "<who>{{who}}</who> hat das Portal eröffnet",
+        "suspended": "<who>{{who}}</who> hat das Portal gesperrt",
+        "reactivated": "<who>{{who}}</who> hat das Portal wieder freigeschaltet",
+        "archived": "<who>{{who}}</who> hat das Portal archiviert",
+        "restored": "<who>{{who}}</who> hat das Portal wiederhergestellt",
+        "renamed": "<who>{{who}}</who> hat die Adresse des Portals geändert",
         "time_zone_changed": "<who>{{who}}</who> hat die Zeitzone der Agentur geändert",
         "time_zone_detected": "<who>{{who}}</who> hat die Zeitzone der Agentur festgelegt",
         "details_changed": "<who>{{who}}</who> hat die Firmendaten bearbeitet",

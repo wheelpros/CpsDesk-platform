@@ -55,3 +55,11 @@ export const subdomainSchema = z
     const problem = subdomainProblem(label);
     if (problem) context.addIssue({ code: "custom", message: MESSAGES[problem] });
   });
+
+/** A company with a server of its own may call its address "portal", as in portal.acme.com. */
+export const DEDICATED_SUBDOMAIN = "portal";
+export const dedicatedSubdomainSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .pipe(z.literal(DEDICATED_SUBDOMAIN).or(subdomainSchema));

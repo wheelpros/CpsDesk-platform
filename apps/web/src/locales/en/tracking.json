@@ -82,6 +82,7 @@
       "hostUserId": "Host",
       "windowFrom": "From",
       "windowTo": "To",
+      "subdomain": "Address",
       "timeZone": "Time zone",
       "nameAr": "Name on Arabic pages",
       "legalName": "Legal name",

@@ -137,6 +137,12 @@
         "sent": "أرسل <who>{{who}}</who> الإعلان <what>{{what}}</what>"
       },
       "agency": {
+        "created": "فتح <who>{{who}}</who> البوابة",
+        "suspended": "علّق <who>{{who}}</who> البوابة",
+        "reactivated": "أعاد <who>{{who}}</who> تفعيل البوابة",
+        "archived": "أرشف <who>{{who}}</who> البوابة",
+        "restored": "استعاد <who>{{who}}</who> البوابة",
+        "renamed": "غيّر <who>{{who}}</who> عنوان البوابة",
         "time_zone_changed": "غيّر <who>{{who}}</who> المنطقة الزمنية للشركة",
         "time_zone_detected": "حدّد <who>{{who}}</who> المنطقة الزمنية للشركة",
         "details_changed": "عدّل <who>{{who}}</who> بيانات الشركة",
