@@ -15,6 +15,16 @@
     "offTitle": "Les connexions d’applications sont désactivées",
     "offBody": "Votre directeur n’a encore autorisé aucune application.",
     "director": {
+      "registration": {
+        "unregistered": "La configuration automatique n’a pas encore été utilisée.",
+        "active": "L’enregistrement automatique est actif.",
+        "suspended": "L’enregistrement automatique est suspendu. Demandez à l’assistance de vérifier le changement avant de vous reconnecter.",
+        "revoked": "L’enregistrement automatique a été révoqué. Contactez l’assistance pour établir une nouvelle connexion.",
+        "invalid": "Impossible de vérifier l’enregistrement. Contactez l’assistance.",
+        "disabled": "La configuration automatique est désactivée.",
+        "error": "Impossible de charger l’état de l’enregistrement. Vous pouvez toujours gérer les accès.",
+        "retry": "Vérifier à nouveau"
+      },
       "policyTitle": "Ce que le personnel peut connecter",
       "capability": "Une application connectée peut lire le nom de la personne, l’entreprise et ses accès. Elle ne peut rien modifier.",
       "staffAccess": "Le personnel peut connecter des applications",

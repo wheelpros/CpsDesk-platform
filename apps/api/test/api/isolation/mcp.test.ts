@@ -1,3 +1,4 @@
+import { consentCases } from "./mcp/consent";
 import { authorizationCases } from "./mcp/authorization";
 import { transportCases } from "./mcp/transport";
 import { connectionCases } from "./mcp/connections";
@@ -14,6 +15,7 @@ import { mcpFixture, type Rpc } from "../support/mcp/fixture";
 
 const fixture = mcpFixture();
 authorizationCases(fixture);
+consentCases(fixture);
 transportCases(fixture);
 grantsCases(fixture);
 connectionCases(fixture);

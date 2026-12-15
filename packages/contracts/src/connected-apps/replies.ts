@@ -50,3 +50,15 @@ export const savedConnectionPolicy = z.strictObject({
   disconnected: count,
 });
 export type SavedConnectionPolicy = z.infer<typeof savedConnectionPolicy>;
+
+/** Stored hosted-client state only. Policy and live authorization remain separate. */
+export const registrationStatus = z.strictObject({
+  enabled: z.boolean(),
+  applications: z.array(
+    z.strictObject({
+      applicationId: z.string(),
+      status: z.enum(["unregistered", "active", "suspended", "revoked", "invalid"]),
+    }),
+  ),
+});
+export type RegistrationStatus = z.infer<typeof registrationStatus>;

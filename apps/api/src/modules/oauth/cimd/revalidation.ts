@@ -6,7 +6,10 @@ import { oauthKey } from "../provider/oauth-redis";
 // Cache the approval digest only. An active matching tenant record is always required.
 const acquire = `
 local ttl=redis.call('pttl',KEYS[1])
-if ttl>0 and ttl<=3600000 and redis.call('get',KEYS[1])==ARGV[1] then return 1 end
+if ttl>0 and ttl<=3600000 then
+  if ARGV[3]=='recheck' then return 3 end
+  if ARGV[1]~='' and redis.call('get',KEYS[1])==ARGV[1] then return 1 end
+end
 if redis.call('exists',KEYS[2])==1 then return 0 end
 local count=redis.call('incr',KEYS[3])
 if count==1 then redis.call('expire',KEYS[3],60) end
@@ -32,9 +35,26 @@ export async function revalidate(
   const lock = key + ":lock";
   const budget = oauthKey(agency, "cimd-budget", agency);
   let digest = await current();
+  let rechecked = false;
   for (;;) {
     signal.throwIfAborted();
-    const result = await redis.eval(acquire, 3, key, lock, budget, digest ?? "missing", owner);
+    const result = await redis.eval(
+      acquire,
+      3,
+      key,
+      lock,
+      budget,
+      digest ?? "",
+      owner,
+      !digest && !rechecked ? "recheck" : "",
+    );
+    // Another replica can commit and release its lease after our first SQL miss.
+    // Retry the digest comparison once before spending the retrieval budget.
+    if (result === 3) {
+      digest = await current();
+      rechecked = true;
+      continue;
+    }
     if (result === 1 && digest) return;
     if (result === 2) break;
     if (result !== 0) throw new Error("Metadata limit");

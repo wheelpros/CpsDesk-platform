@@ -7,6 +7,8 @@ import {
   count,
   desc,
   eq,
+  inArray,
+  oauthClients,
   oauthGrants as grants,
   sessions,
   users,
@@ -55,6 +57,21 @@ export class OverviewRepository {
 
   overview(agencyId: string) {
     return withTenant(this.db, agencyId, overviewIn);
+  }
+
+  hostedRegistrations(agencyId: string, documentIds: string[]) {
+    return withTenant(this.db, agencyId, (tx) =>
+      tx
+        .select()
+        .from(oauthClients)
+        .where(
+          and(
+            eq(oauthClients.agencyId, agencyId),
+            eq(oauthClients.method, "cimd"),
+            inArray(oauthClients.clientId, documentIds),
+          ),
+        ),
+    );
   }
 
   page(agencyId: string, { page, userId, applicationId }: StaffConnectionQuery) {

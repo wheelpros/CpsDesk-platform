@@ -1,5 +1,6 @@
 import { activityPage, connectionPage, connectionPolicy } from "@cpsdesk/contracts";
 import { expect, it, vi } from "vitest";
+import { hostedProfiles } from "../../../src/modules/oauth/profiles/hosted";
 import { mcpFixture } from "../support/mcp/fixture";
 import { approvedCode, authorizationRequest } from "../support/mcp/oauth/authorization";
 import { clientId, issuer } from "../support/mcp/oauth/issuer";
@@ -13,13 +14,13 @@ vi.mock("../support/mcp/oauth/issuer", async (original) => ({
 }));
 vi.mock("../../../src/modules/oauth/clients", async (original) => {
   const source = await original<typeof import("../../../src/modules/oauth/clients")>();
-  const { applications, clients } = source.registry;
+  const { clients } = source.registry;
   const registrations = clients.map((client) =>
     client.applicationId === "cpsdesk-chatgpt"
       ? { ...client, clientId: "test-oauth-identity" }
       : client,
   );
-  return { ...source, registry: source.createStaticRegistry(applications, registrations) };
+  return { ...source, registry: source.createRegistry(hostedProfiles, registrations) };
 });
 
 const fixture = mcpFixture();

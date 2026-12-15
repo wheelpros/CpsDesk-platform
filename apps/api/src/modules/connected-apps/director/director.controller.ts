@@ -38,6 +38,12 @@ export class DirectorController {
     return this.director.policy(agency.id);
   }
 
+  @Get("registration-status")
+  @Header("Cache-Control", "no-store")
+  registrationStatus(@CurrentAgency() agency: AgencyRow) {
+    return this.director.registrationStatus(agency.id);
+  }
+
   @Put()
   save(
     @CurrentAgency() agency: AgencyRow,

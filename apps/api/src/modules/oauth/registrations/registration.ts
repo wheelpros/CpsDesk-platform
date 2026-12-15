@@ -9,6 +9,8 @@ export type ClientIdentity = {
   clientId: string;
   applicationId: string;
   registrationId: string | null;
+  digest: string;
+  profileVersion: number;
 };
 
 const publicId = z.string().regex(/^[A-Za-z0-9_-]{1,128}$/);
@@ -73,7 +75,9 @@ export function storedClient(row: Row) {
   const parsed = metadata.safeParse(row.metadata);
   if (!parsed.success) return;
   const expected = registration(row.clientId, parsed.data);
+  const profile = registry.profile(row.applicationId);
   if (
+    !profile ||
     !expected ||
     expected.applicationId !== row.applicationId ||
     expected.digest !== row.digest ||
@@ -82,6 +86,8 @@ export function storedClient(row: Row) {
     return;
   return {
     registrationId: row.id,
+    digest: expected.digest,
+    profileVersion: profile.profileVersion,
     applicationId: expected.applicationId,
     clientId: row.clientId,
     redirectUris: [parsed.data.redirectUri],

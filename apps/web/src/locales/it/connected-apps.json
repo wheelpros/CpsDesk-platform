@@ -15,6 +15,16 @@
     "offTitle": "I collegamenti delle app sono disattivati",
     "offBody": "Il tuo direttore non ha ancora autorizzato nessuna app.",
     "director": {
+      "registration": {
+        "unregistered": "La configurazione automatica non è stata ancora utilizzata.",
+        "active": "La registrazione automatica è attiva.",
+        "suspended": "La registrazione automatica è sospesa. Chiedi all’assistenza di verificare la modifica prima di riconnetterti.",
+        "revoked": "La registrazione automatica è stata revocata. Contatta l’assistenza per una nuova connessione.",
+        "invalid": "Impossibile verificare la registrazione. Contatta l’assistenza.",
+        "disabled": "La configurazione automatica è disattivata.",
+        "error": "Impossibile caricare lo stato della registrazione. Puoi comunque gestire gli accessi.",
+        "retry": "Verifica di nuovo lo stato"
+      },
       "policyTitle": "Cosa può collegare lo staff",
       "capability": "Un’app collegata può leggere il nome della persona, l’azienda e le sue autorizzazioni. Non può modificare nulla.",
       "staffAccess": "Lo staff può collegare app",

@@ -20,7 +20,7 @@ async function signInAtConsent(page: Page, cookie: string) {
       sameSite: "Lax",
     },
   ]);
-  await page.reload();
+  return page.reload();
 }
 async function checkConsentPage(page: Page, locale: string, client: string) {
   expect(await page.locator("html").getAttribute("lang")).toBe(locale);
@@ -46,8 +46,14 @@ for (const locale of ["en", "ar", "fr", "de", "es", "it"]) {
           state,
           verifier: code_verifier,
         } = authorizationRequest(client);
-        await page.goto(url.href);
-        await signInAtConsent(page, cookie);
+        const signedOut = await page.goto(url.href);
+        expect(signedOut?.headers()["content-security-policy"]?.split("form-action ")[1]).toBe(
+          "'self'",
+        );
+        const consent = await signInAtConsent(page, cookie);
+        expect(consent?.headers()["content-security-policy"]?.split("form-action ")[1]).toBe(
+          "'self' " + new URL(redirect_uri).origin,
+        );
         await checkConsentPage(page, locale, client);
         await page.locator(phone ? 'button[value="deny"]' : 'button[value="allow"]').click();
         await page.waitForURL((url) => url.origin + url.pathname === redirect_uri, {

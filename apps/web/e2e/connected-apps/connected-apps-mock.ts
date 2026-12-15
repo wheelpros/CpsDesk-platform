@@ -45,6 +45,16 @@ export async function mockConnectedApps(
   await page.route(/\/api\/(me|settings)\/connected-apps/, async (route) => {
     const request = route.request();
     const { pathname } = new URL(request.url());
+    if (pathname.endsWith("/registration-status"))
+      return route.fulfill({
+        json: {
+          enabled: true,
+          applications: [
+            { applicationId: "cpsdesk-chatgpt", status: "active" },
+            { applicationId: "cpsdesk-claude", status: "suspended" },
+          ],
+        },
+      });
     if (pathname.endsWith("/activity"))
       return route.fulfill({
         json: {
