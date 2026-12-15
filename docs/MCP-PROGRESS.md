@@ -2,6 +2,14 @@
 
 13 December 2026 · Release 1 · `feat/mcp-connected-apps` based on Settings at `103ce46`.
 
+## Phase 7B–7H engineering
+
+The [offline stage comparison](engineering/mcp-rollout.md) checks the evidence sequence from preparation through handover. Use the [unsigned review template](engineering/mcp-decision-template.md) for authorized decisions and independently collected observations. Operational work and production acceptance remain on hold.
+
+## Phase 7A review · 15 December 2026
+
+[PR 43](https://github.com/wheelpros/CpsDesk-platform/pull/43) merged. The [readiness review](engineering/mcp-phase-7.md) records passing checks on the head and merge, a failed paired latency guard and open release decisions. The local follow-up shows the reviewed hostname on consent in six languages, tests revocation across restart and checks supplied observation and cohort evidence. Production and hosted tests remain on hold. The original pilot instructions below are historical and must not be used for a release.
+
 ## Local Phase 6 update · 15 December 2026
 
 The [acceptance report](engineering/mcp-phase-6.md) covers the merged Phase 5 baseline, two active agencies and one excluded agency, both protocol generations, session and token lifetimes, real portal sign-in and disconnect, and the standard Chromium consent rerun. Static and hosted metadata fixtures exercise only whoami. The report records a provisional latency miss and the remaining security, operational and owner gates. No live product acceptance or production approval.
@@ -52,7 +60,7 @@ A cold-start race caused two replicas to retrieve the same document. The regress
 
 Local Chromium uses a resolver rule mapping all HTTPS hosts to a loopback listener and asserts the local callback response. An earlier run used route interception alone, which did not reliably contain redirects. Synthetic short-lived codes may have reached the callback hosts. The PKCE verifiers remained local.
 
-## Deployment and client checks
+## Historical deployment and client checks
 
 Use the existing **demo-api** Coolify resource and its normal API Dockerfile. Point it at `feat/mcp-connected-apps` for a test deploy. Leave main, the web deployment and the legacy portal alone. The owner prepared the runtime settings and routing. No database migration, frontend deployment or imported credentials are needed.
 

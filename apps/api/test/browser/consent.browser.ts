@@ -49,6 +49,9 @@ for (const locale of ["en", "ar", "fr", "de", "es", "it"]) {
           "'self' " + new URL(redirect_uri).origin,
         );
         expect(await page.locator("h2").innerText()).toBe(client);
+        const domain = page.locator('h2 + p bdi[dir="ltr"]');
+        expect(await domain.innerText()).toBe(new URL(redirect_uri).hostname);
+        expect(await domain.isVisible()).toBe(true);
         await checkPage(page, locale);
         await page.locator(phone ? 'button[value="deny"]' : 'button[value="allow"]').click();
         await page.waitForURL((url) => url.origin + url.pathname === redirect_uri, {

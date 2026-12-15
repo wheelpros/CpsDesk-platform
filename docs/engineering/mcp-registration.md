@@ -1,6 +1,6 @@
 # MCP automatic OAuth registration
 
-**Current authorization** Local acceptance through [Phase 6](mcp-phase-6.md) on the merged [Phase 5](mcp-phase-5.md) baseline. See [decision 0003](decisions/0003-mcp-client-trust-and-registration.md) and the [five-client evidence](mcp-client-compatibility.md). Later work, real host tests, deployments, pushes, merges and infrastructure changes require owner approval. Finish the MCP workstream before independent platform refactors.
+**Current authorization** Local [Phase 7A readiness work](mcp-phase-7.md) follows the merged [Phase 6 evidence](mcp-phase-6.md) and [Phase 5 review](mcp-phase-5.md). See [decision 0003](decisions/0003-mcp-client-trust-and-registration.md) and the [five-client evidence](mcp-client-compatibility.md). Later work, real host tests, deployments, pushes, merges and infrastructure changes require owner approval. Finish the MCP workstream before independent platform refactors.
 
 ## Outcome and evidence
 
@@ -113,7 +113,7 @@ DCR stays deferred under [decision 0003](decisions/0003-mcp-client-trust-and-reg
 
 ## Phase 4G — local acceptance
 
-Use the [local checks and remaining vendor gates](mcp-client-compatibility.md). Local completion permits review of Phase 5. Live acceptance, rollout and infrastructure changes remain separate decisions.
+Use the [local checks and remaining vendor gates](mcp-client-compatibility.md). The [Phase 6 report](mcp-phase-6.md) records local outcomes and open decisions. Live acceptance, rollout and infrastructure changes remain separate decisions.
 
 ### Local verification
 
@@ -140,4 +140,4 @@ Run Vitest, disposable DB RLS and replica tests, browser consent with contained 
 
 ### Phase 7 — rollout and rollback
 
-Only with separate approval, verify replica compatibility and use one agency for static acceptance before CIMD. No new migration is needed for Phase 4A–4G. A mechanism switch stops new resolution and advertisement. For containment revoke affected grants and registrations, then set MCP_PILOT=false across replicas. Verify discovery and MCP return 404 and ordinary sign-in still works. Preserve history, avoid older images accepting revoked bindings and never flush shared Redis.
+Follow the [Phase 7 gates and containment sequence](mcp-phase-7.md). An approved pilot starts with one agency and an accepted static client. Neither disabling CIMD nor shutting down the pilot revokes existing grants. Preserve a restricted management path for authorized revocation before disabling the module. Verify denial across the fleet and portal continuity. Keep all later stages on hold pending separate approvals.

@@ -17,7 +17,7 @@ This is the rebuild of the original single-agency PHP portal, which remains the 
 
 ## Getting started
 
-Needs Node 22+, pnpm 10 and Docker.
+Needs Node 22+, pnpm 12.23.0 and Docker.
 
 ```sh
 pnpm install
@@ -157,7 +157,15 @@ Hand-written SQL (functions, grants, `FORCE ROW LEVEL SECURITY`) goes in a custo
 
 ## Deployment
 
-CI builds one image per app (`apps/api/Dockerfile`, `apps/web/Dockerfile`), run by Coolify behind its proxy, which routes `/api` to the API and everything else to the web container. Migrations run once per release as `cps_owner`:
+CI builds one image per app (`apps/api/Dockerfile`, `apps/web/Dockerfile`). The Coolify proxy routes `/api` to the API. Reserve these exact paths for the API as well, ahead of the web fallback, preserving the validated agency host.
+
+- `/.well-known/oauth-authorization-server`
+- `/.well-known/oauth-protected-resource`
+- `/.well-known/oauth-protected-resource/api/mcp`
+
+With MCP disabled, all three must return 404 without the portal HTML. For `/api/health`, require HTTP 200 and a JSON body with `status` equal to `ok` and `database` equal to `up`. Check Redis and workers separately. See [MCP release gates](docs/engineering/mcp-phase-7.md) before any rollout.
+
+For an approved schema upgrade, run the reviewed migration sequence once as `cps_owner`.
 
 ```sh
 node node_modules/@cpsdesk/db/dist/cli/migrate.js

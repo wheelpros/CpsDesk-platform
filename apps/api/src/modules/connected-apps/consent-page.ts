@@ -29,12 +29,13 @@ function agencyLogo({ name, logoUrl, logoDarkUrl }: AgencyIdentity) {
 }
 
 function decision(locale: Locale, choice: Choice, agency: AgencyIdentity) {
-  const { explanation, disclosure, allow, deny, blocked } = consentCopy[locale];
+  const { appDomain, explanation, disclosure, allow, deny, blocked } = consentCopy[locale];
   const account = `<bdi>${escapeText(choice.name)}</bdi>`;
   const company = agency.logoUrl ? ` · <bdi>${escapeText(agency.name)}</bdi>` : "";
   return `<p class="account">${account}${company}</p>
     <section>
       <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><bdi>${escapeText(choice.app)}</bdi></h2>
+      <p>${appDomain} <bdi dir="ltr">${escapeText(new URL(choice.callbackOrigin).hostname)}</bdi></p>
       <p>${choice.allowed ? explanation : blocked}</p>
     </section>
     ${choice.allowed ? `<p class="notice">${disclosure}</p>` : ""}
