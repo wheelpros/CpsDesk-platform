@@ -17,3 +17,9 @@ Exit 0 compares only the submitted stages. Exit 1 identifies discrepancies. Exit
 DevOps and the DBA reconcile the observed `release` with both flags disabled and the tested `fallback` pair with the reviewed prior images. Record `backupAt` and `restoredAt` for a backup and isolated recovery exercise within the window. Include a representative peak and a full job cycle.
 
 Checks are `scope edge schema redis clocks alerts peak jobs recovery replay onCall`. Verify recovery objectives and reconciliation of later revocations and consumed refresh tokens. Hold on missing proof, drift or failed alerts. Undo only separately approved preparation changes.
+
+## 7C · Disabled release
+
+Use the exact 7B manifest. Record the last API and worker readiness times (`apiReady`, `workersReady`) before the web readiness time (`webReady`). Include the full 7A `fleet` array for both flags off. The proposed attended hour starts when web is ready. Require a busy interval, valid database health body and route denial even with previously issued credentials.
+
+Checks are `engineering acceptance infrastructure rollback deployment schema drain attended busy login sessions queues deduplication`. The first four refer to signed gates 1–4. Deployment has its own decision. On regression, contain ingress and verify shutdown before any separately approved version rollback. Preserve the expanded schema.

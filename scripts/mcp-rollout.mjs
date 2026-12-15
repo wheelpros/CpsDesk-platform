@@ -1,7 +1,7 @@
 // Offline comparison of an independent review plan and completed stage records.
 // A decision reference is a lookup key. This command cannot authenticate its signer.
 import { isDeepStrictEqual as equal } from "node:util";
-import { digest, fields, profile, requireEvidence } from "./mcp-evidence.mjs";
+import { digest, fields, profile, requireEvidence, fleet } from "./mcp-evidence.mjs";
 
 function instant(value) {
   const ms = Date.parse(value);
@@ -35,7 +35,33 @@ function prepare({ manifest, row, plan, start, end, check }) {
   check(start <= backup && backup < restored && restored <= end, "restore order");
 }
 
-const stages = new Map([["7B", prepare]]);
+const hour = 3600000;
+function disabled({ manifest, row, previous, start, end, check }) {
+  record(
+    row,
+    "apiReady workersReady webReady fleet",
+    "engineering acceptance infrastructure rollback deployment schema drain attended busy login sessions queues deduplication",
+    check,
+  );
+  check(equal(manifest, previous.manifest), "prepared manifest");
+  const api = instant(row.apiReady),
+    workers = instant(row.workersReady),
+    web = instant(row.webReady);
+  check(
+    Math.min(api, workers) >= start && Math.max(api, workers) <= web && web <= end,
+    "replacement order",
+  );
+  check(end - web >= hour, "attended hour");
+  check(
+    !manifest.release.pilot && !manifest.release.cimd && fleet(manifest, row.fleet).length === 0,
+    "disabled fleet",
+  );
+}
+
+const stages = new Map([
+  ["7B", prepare],
+  ["7C", disabled],
+]);
 
 export function rollout(plan, rows) {
   fields(plan, "revision fallback stages");
@@ -55,7 +81,7 @@ export function rollout(plan, rows) {
   for (const [i, item] of plan.stages.entries()) {
     fields(item, "stage manifest decision");
     const { stage, decision, manifest } = item;
-    requireEvidence(stages.has(stage) && stage === "7B" && !previous);
+    requireEvidence(stages.has(stage) && stage === Array.from(stages.keys())[i]);
     requireEvidence(
       typeof decision === "string" &&
         /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$/.test(decision) &&

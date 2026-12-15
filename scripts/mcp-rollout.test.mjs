@@ -64,3 +64,38 @@ test("7B holds unbound, incomplete or unsafe preparation records", () => {
   d.rows = [];
   review(d, 2);
 });
+
+function disabled() {
+  const { manifest, rows } = snapshot("off");
+  return append(
+    prepare(),
+    "7C",
+    manifest,
+    4,
+    7,
+    "engineering acceptance infrastructure rollback deployment schema drain attended busy login sessions queues deduplication",
+    { apiReady: time(5), workersReady: time(5), webReady: time(6), fleet: rows },
+  );
+}
+test("7C checks workers and API before web, then a full attended hour", () => {
+  review(disabled());
+  for (const change of [
+    { workersReady: time(7) },
+    { webReady: time(4) },
+    { end: time(6) },
+    { start: time(3) },
+  ]) {
+    const data = disabled();
+    Object.assign(data.rows[1], change);
+    review(data, 1);
+  }
+});
+test("7C rejects a missing gate, fleet leakage, and skipping preparation", () => {
+  const data = disabled();
+  data.rows[1].checks.rollback = false;
+  data.rows[1].fleet[1].routes.oldBearer = 200;
+  assert.match(review(data, 1), /7C rollback.*7C disabled fleet/);
+  data.rows.shift();
+  data.manifest.stages.shift();
+  review(data, 2);
+});
