@@ -66,7 +66,10 @@ for (const lang of ["en", "ar"] as const) {
       await expectNoViolations(page);
       await dialog.getByRole("button", { name: m.disconnect, exact: true }).click();
       await expect(page.getByText(m.disconnected)).toBeVisible();
-      await expect(page.getByRole("listitem").filter({ hasText: "Claude" })).toHaveCount(0);
+      const connections = page.getByRole("region", { name: m.title, exact: true });
+      await expect(connections.getByRole("listitem")).toHaveCount(1);
+      await expect(connections.getByRole("listitem")).toContainText("ChatGPT");
+      await expect(connections.getByRole("listitem")).not.toContainText("Claude");
       expect(sent.map((call) => call.method)).toEqual(["DELETE"]);
     });
 

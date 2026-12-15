@@ -1,16 +1,16 @@
 import { createHash } from "node:crypto";
 import { newToken } from "../../../../../src/core/auth/tokens";
-import { clientId, issuer, redirect, resource } from "./issuer";
+import { clientId, issuer as defaultIssuer, redirect } from "./issuer";
 import type { localFetch } from "../https";
 
-export function authorizationRequest(client: "Claude" | "ChatGPT") {
+export function authorizationRequest(client: "Claude" | "ChatGPT", issuer = defaultIssuer) {
   const client_id = client === "Claude" ? "cpsdesk-claude" : clientId;
   const redirect_uri = client === "Claude" ? "https://claude.ai/api/mcp/auth_callback" : redirect;
   const verifier = newToken();
   const state = newToken();
   const params = new URLSearchParams({
     client_id,
-    resource,
+    resource: issuer + "/api/mcp",
     scope: "whoami",
     response_type: "code",
     redirect_uri,
@@ -33,12 +33,14 @@ export async function authorize(
   cookie: string,
   decision = "allow",
   options: {
+    issuer?: string;
     clientId?: string;
     client?: "Claude" | "ChatGPT";
     beforeDecision?: () => Promise<void>;
   } = {},
 ) {
-  const request = authorizationRequest(options.client ?? "ChatGPT");
+  const issuer = options.issuer ?? defaultIssuer;
+  const request = authorizationRequest(options.client ?? "ChatGPT", issuer);
   const { verifier, state, url, redirect_uri } = request;
   if (options.clientId) url.searchParams.set("client_id", options.clientId);
   const jar = new Map<string, string>();

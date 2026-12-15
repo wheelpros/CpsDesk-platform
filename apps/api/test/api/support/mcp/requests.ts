@@ -17,13 +17,14 @@ export function invoke(
     host?: string;
     headers?: Record<string, string>;
     method?: string;
+    version?: string;
     name?: string;
     args?: object;
     signal?: AbortSignal;
   } = {},
 ) {
   const method = options.method ?? "tools/call";
-  const version = "2026-07-28";
+  const version = options.version ?? "2026-07-28";
   const call = method === "tools/call";
   return send(new URL("/api/mcp", "https://" + (options.host ?? "demo") + ".cpsdesk.test"), {
     method: "POST",

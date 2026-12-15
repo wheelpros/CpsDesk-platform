@@ -1,10 +1,9 @@
 import type { Page } from "@playwright/test";
-import { AxeBuilder } from "@axe-core/playwright";
 import { expect, it } from "vitest";
 import { authorizationRequest } from "../api/support/mcp/oauth/authorization";
 import { issuer } from "../api/support/mcp/oauth/issuer";
 import { exchange, invoke } from "../api/support/mcp/requests";
-import { consentFixture } from "./consent-fixture";
+import { checkPage, consentFixture } from "./consent-fixture";
 
 const openBrowser = consentFixture();
 
@@ -22,18 +21,9 @@ async function signInAtConsent(page: Page, cookie: string) {
   ]);
   return page.reload();
 }
-async function checkConsentPage(page: Page, locale: string, client: string) {
-  expect(await page.locator("html").getAttribute("lang")).toBe(locale);
-  expect(await page.locator("html").getAttribute("dir")).toBe(locale === "ar" ? "rtl" : "ltr");
-  expect(await page.locator("h2").innerText()).toBe(client);
-  expect(await page.evaluate("document.documentElement.scrollWidth<=innerWidth")).toBe(true);
-  const scan = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .analyze();
-  expect(scan.violations.map((v) => v.id)).toEqual([]);
-}
+
 for (const locale of ["en", "ar", "fr", "de", "es", "it"]) {
-  for (const phone of ["en", "ar"].includes(locale) ? [false, true] : [false]) {
+  for (const phone of [false, true]) {
     it("renders and submits " + locale + (phone ? " on phone" : " on desktop"), async () => {
       const { context, cookie, server } = await openBrowser(locale, phone);
       try {
@@ -50,18 +40,20 @@ for (const locale of ["en", "ar", "fr", "de", "es", "it"]) {
         expect(signedOut?.headers()["content-security-policy"]?.split("form-action ")[1]).toBe(
           "'self'",
         );
+        await checkPage(page, locale);
         const consent = await signInAtConsent(page, cookie);
         expect(consent?.headers()["content-security-policy"]?.split("form-action ")[1]).toBe(
           "'self' " + new URL(redirect_uri).origin,
         );
-        await checkConsentPage(page, locale, client);
+        expect(await page.locator("h2").innerText()).toBe(client);
+        await checkPage(page, locale);
         await page.locator(phone ? 'button[value="deny"]' : 'button[value="allow"]').click();
         await page.waitForURL((url) => url.origin + url.pathname === redirect_uri, {
           timeout: 5000,
         });
         const response = new URL(page.url()).searchParams;
         expect(await page.locator("body").innerText()).toBe("Local OAuth callback");
-        expect(response.get("state")).toBe(state);
+        expect(response.get("state") === state).toBe(true);
         expect(response.get("iss")).toBe(issuer);
         if (phone) {
           expect(response.get("error")).toBe("access_denied");
