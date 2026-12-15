@@ -65,7 +65,15 @@ node scripts/mcp-readiness.mjs cohort reviewed-cohort.json < observations.json
 
 In a copy of the manifest, replace `agency` with `cohort`, an independently approved list of 2–100 distinct synthetic labels. The upper bound comes from the existing API configuration parser. It confers no capacity or rollout approval. Retain the ordered list in `release.agencies` even in the off-state comparison. Keep the control agency outside the cohort. Include one observation per issuer per expected target. The checker validates every combination, including each issuer’s discovery documents and each replica’s control denial. Failures use one-based roster and within-agency row numbers.
 
-Repeat the separate observation review for each new group and check rollback of the newest group with the prior group preserved. No command changes membership, policy or flags.
+Repeat the observation review after each expansion. Use the same reviewed cohort manifest and a separate file of daily aggregates.
+
+```sh
+node scripts/mcp-readiness.mjs observe reviewed-cohort.json < cohort-days.json
+```
+
+Supply one `{ "agency": "acme", "days": [...] }` record per listed agency, in any order. Each `days` array follows the 7F format, carries the complete frozen release and covers the same completed UTC dates. See `cohortWeek()` in the regression suite. The checker evaluates each agency independently. Pooled counts cannot establish a pass. Missing, duplicate or foreign agencies invalidate the comparison. A failed day, sparse data or mismatched window holds the entire group. Review evidence of the expansion time separately to exclude prior observations.
+
+Check rollback of the newest group with the prior group preserved. No command changes membership, policy or flags.
 
 ## Decisions before advancing
 

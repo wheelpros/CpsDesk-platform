@@ -104,11 +104,16 @@ function fleet(manifest, rows, roster) {
 }
 
 // Expansion is an explicit, separate comparison. Keep the first pilot single-agency.
-function cohort(manifest, rows) {
+function reviewedCohort(manifest) {
   fields(manifest, "targets domain cohort control release");
   const { cohort: roster, ...base } = manifest;
   requireEvidence(Array.isArray(roster) && roster.length >= 2 && roster.length <= 100);
   requireEvidence(new Set(roster).size === roster.length);
+  return { roster, base };
+}
+
+function cohort(manifest, rows) {
+  const { roster, base } = reviewedCohort(manifest);
   requireEvidence(Array.isArray(rows) && rows.length === base.targets.length * roster.length);
   const failures = [];
   for (const [index, agency] of roster.entries()) {
@@ -141,8 +146,30 @@ function portal(pairs) {
   return failures;
 }
 
-function observation(manifest, days) {
-  profile(manifest);
+function observeCohort(manifest, rows) {
+  const { roster, base } = reviewedCohort(manifest);
+  requireEvidence(Array.isArray(rows) && rows.length === roster.length);
+  const byAgency = new Map();
+  for (const row of rows) {
+    fields(row, "agency days");
+    requireEvidence(roster.includes(row.agency) && !byAgency.has(row.agency));
+    byAgency.set(row.agency, row.days);
+  }
+  const failures = [];
+  let window;
+  for (const [index, agency] of roster.entries()) {
+    const days = byAgency.get(agency);
+    const reasons = observation({ ...base, agency }, days, roster);
+    const dates = days.map((day) => day.date);
+    window ??= dates;
+    if (!equal(dates, window)) reasons.push("window");
+    for (const reason of reasons) failures.push(`agency ${index + 1} ${reason}`);
+  }
+  return failures;
+}
+
+function observation(manifest, days, roster) {
+  profile(manifest, roster);
   requireEvidence(manifest.release.pilot && Array.isArray(days) && days.length > 0);
   const failures = [];
   const dayMs = 86400000;
@@ -206,7 +233,11 @@ function compare(mode, path, rows) {
   requireEvidence(path && ["fleet", "observe", "cohort"].includes(mode));
   const manifest = JSON.parse(readFileSync(path, "utf8"));
   if (mode === "cohort") return cohort(manifest, rows);
-  if (mode === "observe") return observation(manifest, rows);
+  if (mode === "observe") {
+    return Object.hasOwn(manifest, "cohort")
+      ? observeCohort(manifest, rows)
+      : observation(manifest, rows);
+  }
   return fleet(manifest, rows);
 }
 

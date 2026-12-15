@@ -328,3 +328,50 @@ test("requires an exact roster and issuer-specific metadata after expansion", ()
   data.manifest.release.agencies.pop();
   verify(data, 2, "cohort");
 });
+
+function cohortWeek(mode = "static") {
+  const { manifest } = group(mode);
+  const rows = manifest.cohort.map((agency) => {
+    const days = week().rows;
+    for (const day of days) day.release = structuredClone(manifest.release);
+    return { agency, days };
+  });
+  return { manifest, rows };
+}
+
+test("checks a shared observation window for every expanded agency in either enabled mode", () => {
+  for (const mode of ["static", "cimd"]) {
+    const data = cohortWeek(mode);
+    data.rows.reverse();
+    verify(data, 0, "observe");
+    data.rows[0].days[2].unexpectedErrors = 5;
+    assert.match(verify(data, 1, "observe"), /agency 2 day 3 errors/);
+  }
+  verify(cohortWeek("off"), 2, "observe");
+});
+
+test("rejects pooled, missing, duplicate and unapproved agencies during observation", () => {
+  const { manifest, rows } = cohortWeek();
+  for (const observations of [
+    rows[0].days,
+    rows.slice(1),
+    [rows[0], rows[0]],
+    [rows[0], { ...rows[1], agency: "private-marker" }],
+    [...rows, rows[1]],
+  ])
+    verify({ manifest, rows: observations }, 2, "observe");
+});
+
+test("holds mismatched dates, sparse days and per-agency release drift", () => {
+  const data = cohortWeek();
+  const days = data.rows[1].days;
+  days.forEach((day) => {
+    day.date = day.date.replace("2025", "2024");
+  });
+  assert.match(verify(data, 1, "observe"), /agency 2 window/);
+  days[0].mcpRequests = 99;
+  days[1].release.agencies.pop();
+  const result = verify(data, 1, "observe");
+  assert.match(result, /agency 2 day 1 sparse evidence/);
+  assert.match(result, /agency 2 day 2 release/);
+});
