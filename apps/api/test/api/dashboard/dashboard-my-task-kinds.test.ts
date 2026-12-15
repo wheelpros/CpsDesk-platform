@@ -45,6 +45,11 @@ describe("my tasks beyond phases", () => {
   });
 
   it("shows posts and new leads on the team's tasks, with who is on them", async () => {
+    const postId = await createPost(bed, bed.as.director, {
+      title: "Team launch post",
+      publishNow: true,
+      teammates: [{ userId: bed.ids.manager }],
+    });
     const use = inquiryFixtures(bed.testApp);
     const inquiry = await use.create(bed.as.director, { ownerUserId: bed.ids.manager });
     await use.submit(inquiry, { name: "Team Lead Lina" });
@@ -52,7 +57,11 @@ describe("my tasks beyond phases", () => {
       await bed.f.call(bed.as.director, "GET", "/api/dashboard/team-work")
     ).json();
     const named = (title: string) => team.items.find((item) => item.title === title);
-    expect(named("Teammate post")).toMatchObject({ type: "content" });
+    expect(named("Team launch post")).toMatchObject({
+      type: "content",
+      postId,
+      people: [{ userId: bed.ids.manager }],
+    });
     expect(named("Team Lead Lina")).toMatchObject({
       type: "inquiry",
       status: "todo",
