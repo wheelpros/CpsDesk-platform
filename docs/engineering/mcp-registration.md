@@ -1,6 +1,6 @@
 # MCP automatic OAuth registration
 
-**Current authorization** Local Phase 2 storage only. Later work, real host tests, deployments, pushes, merges and infrastructure changes require owner approval. Finish the MCP workstream before independent platform refactors.
+**Current authorization** Local Phase 3 CIMD only. Later work, real host tests, deployments, pushes, merges and infrastructure changes require owner approval. Finish the MCP workstream before independent platform refactors.
 
 ## Outcome and evidence
 
@@ -48,13 +48,17 @@ Add oauth_clients with agency_id, internal UUID, exact client_id, application_id
 
 Test two agencies, missing tenant, duplicate races, upgrade from old data, restarts and two replicas. Keep the pilot off through incompatible cutovers. Recheck the migration journal when implementing.
 
+## Phase 3 — CIMD
+
+`MCP_OAUTH_CIMD=true` opts eligible pilot issuers into the two exact hosted documents above. It defaults off. The same switch controls native provider resolution and the RFC 8414 advertisement. Keep `MCP_PILOT` and `MCP_AGENCIES` authoritative. No additional registration endpoint, migration, client secret, scope or tool is required.
+
+- The pinned provider implements draft-03. Its Client adapter checks persisted clients before native CIMD. Keep URL IDs out of that adapter. Use allowFetch before network and allowClient on every resolution. Pass the provider only the approved public code flow. Ignore external branding and never dereference key URLs.
+- Resolve all addresses and reject mixed or special-use answers. Pin a public address with TLS verification for the original hostname. Require 200 JSON, at most 32 KiB, no redirects, and a three-second ceiling including DNS. The provider can supply a shorter deadline. Require outbound network rules limiting HTTPS to approved origins and denying internal destinations before any rollout.
+- Provider-local cache lifetime is zero. Redis coalesces fetches per agency and document under a five-second lease. The shared budget is 12 retrieval attempts per agency per minute, including failures. Only the digest of an active SQL registration can satisfy a fresh cache entry. Honor cache restrictions, age and expiry with a one-hour cap and 30-second fallback. Re-fetch on expiry. No stale fallback for new flows.
+- Consent rechecks the provider. Refresh and authorization require current resolution. Existing bearer calls check live SQL eligibility without outbound network I/O. A temporary transport failure blocks resolution while preserving existing grants. A rejected trust profile or changed approved digest suspends the registration and closes its grants transactionally. Watch `cimd_resolution_failed` and Connected Apps audit events. Confirm independent vendor behavior before claiming compatibility.
+- For static-only rollback disable `MCP_OAUTH_CIMD` on all replicas. Check discovery and static exchange. Disabled CIMD tokens cannot be used but disabling alone does not revoke grants. For containment revoke affected registrations and disable the pilot if needed. Preserve audit history and Redis replay markers. Phase 2 forbids reusing suspended or revoked IDs. Use the static client with fresh consent while reviewing recovery separately.
+
 ## Later phases awaiting approval
-
-### Phase 3 — CIMD
-
-Keep MCP_PILOT and agency allowlisting authoritative. Add default-off MCP_OAUTH_CIMD. Advertise client_id_metadata_document_supported only on enabled issuers in the custom RFC 8414 server document. Keep both protected resource URLs, the 401 challenge, exact agency resource, S256 and none. Test the pinned provider 9.16.1 feature draft and both vendor fixtures. Restrict allowFetch before network and allowClient on every resolution including cache hits.
-
-Allow only the two exact HTTPS documents. Enforce approved TLS destination at connect time, public addresses, no redirects, no forwarded credentials, JSON only, 32 KiB and three seconds. Block nested metadata fetches including sector URLs. Validate document ID exactly, name, profile callback and allowed authentication. Respect cache directives with a one-hour cap, coalesce fetches and bound entries. Reject stale or invalid metadata for new flows. Suspend on material trust changes and require fresh consent. Test denied destinations with local fixtures and verify zero network calls for unapproved identifiers.
 
 ### Phase 4 — DCR
 

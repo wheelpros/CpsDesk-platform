@@ -30,3 +30,10 @@ it("keeps production allowlists separate from demo switching", () => {
     expect(() => loadConfig({ ...env, MCP_AGENCIES })).toThrow();
   expect(() => loadConfig({ ...config, DEMO_MODE: "true" })).toThrow();
 });
+
+it("requires explicit CIMD opt-in", () => {
+  expect(loadConfig(env).MCP_OAUTH_CIMD).toBeFalsy();
+  expect(loadConfig({ ...env, MCP_OAUTH_CIMD: "true" }).MCP_OAUTH_CIMD).toBe(true);
+  expect(loadConfig({ ...env, MCP_OAUTH_CIMD: "false" }).MCP_OAUTH_CIMD).toBe(false);
+  expect(() => loadConfig({ ...env, MCP_OAUTH_CIMD: "yes" })).toThrow();
+});
