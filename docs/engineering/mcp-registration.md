@@ -1,6 +1,6 @@
 # MCP automatic OAuth registration
 
-**Current authorization** Local Phase 3 CIMD only. Later work, real host tests, deployments, pushes, merges and infrastructure changes require owner approval. Finish the MCP workstream before independent platform refactors.
+**Current authorization** Local Phase 4A–4C only. See [decision 0003](decisions/0003-mcp-client-trust-and-registration.md) and the [five-client evidence](mcp-client-compatibility.md). Later work, real host tests, deployments, pushes, merges and infrastructure changes require owner approval. Finish the MCP workstream before independent platform refactors.
 
 ## Outcome and evidence
 
@@ -58,24 +58,49 @@ Test two agencies, missing tenant, duplicate races, upgrade from old data, resta
 - Consent rechecks the provider. Refresh and authorization require current resolution. Existing bearer calls check live SQL eligibility without outbound network I/O. A temporary transport failure blocks resolution while preserving existing grants. A rejected trust profile or changed approved digest suspends the registration and closes its grants transactionally. Watch `cimd_resolution_failed` and Connected Apps audit events. Confirm independent vendor behavior before claiming compatibility.
 - For static-only rollback disable `MCP_OAUTH_CIMD` on all replicas. Check discovery and static exchange. Disabled CIMD tokens cannot be used but disabling alone does not revoke grants. For containment revoke affected registrations and disable the pilot if needed. Preserve audit history and Redis replay markers. Phase 2 forbids reusing suspended or revoked IDs. Use the static client with fresh consent while reviewing recovery separately.
 
-## Later phases awaiting approval
+## Phase 4A–4C — local compatibility and consent
 
-### Phase 4 — DCR
+- **4A** Capture sanitized public document shapes and assert the stable, security-relevant digests for both grant sets, exact client identities and discovery with CIMD on and off. [Hosted acceptance](mcp-client-compatibility.md) is pending.
+- **4B** Resolve the application, display name, callback and exact document from a reviewed catalog. Validate its paths and legacy bindings on startup. Only the two explicit preconfigured IDs use null registration references. Retain the existing SQL callback constraints, stable application IDs, Director policy and tool budgets.
+- **4C** Bind the one-time consent choice to the precise authorization and current security state. Recheck the registration and policy during approval. Restrict the browser form to its own origin and the verified callback origin. If a replica finishes registration after an initial SQL miss, check the active SQL digest again before accepting a fresh cache hit.
 
-Add default-off MCP_OAUTH_DCR and advertise registration_endpoint only when active. Route POST /api/oauth/register through tenant, origin, quota and strict prevalidation before native provider registration. Accept bounded JSON, explicit none, approved exact web callback, authorization_code with optional refresh_token, code and absent or whoami scope. Ignore unknown RFC metadata. Reject secrets, unsafe recognized fields and unapproved callbacks. Disable management and registration access tokens. Return 201 with random ID and accepted metadata only. Use 400 invalid_client_metadata or invalid_redirect_uri, 404 disabled, 413 size, 415 media type, 429 with Retry-After and 503 for dependencies.
+### Failure handling and recovery
 
-Self-asserted names and callbacks do not prove vendor identity. Use server-controlled classification, visibly distinguish unverified registrations and require explicit Director eligibility before authorization. Never inherit a prior grant. If classification cannot meet policy, leave DCR off.
+| `cimd_resolution_failed` reason | Action |
+|---|---|
+| `transport` | DNS, TLS, HTTP, response size, decoding or JSON parsing failed. Block the attempted authorization or refresh. Check connectivity and upstream response limits. Retry through normal revalidation. |
+| `invalid_document` | Parsed metadata failed trust checks. Reject the identity. If an active registration existed, check for the suspension audit event and closed grants. |
+| `digest_changed` | Approved security metadata changed. Verify suspension and grant closure, then review the vendor change and any required trust decision. |
+| `unavailable` | Check registration status, timeouts, SQL, audit, Redis, retrieval budget and lease health. Fail closed. Check the durable ledger before concluding a suspension committed. |
 
-Start with 16 KiB requests, 10 per source per minute, 60 per agency per minute, 500 daily, five concurrent and 2,000 active per agency. Validate trusted proxies. Count failures. Use shared atomic Redis limits and transactionally enforce durable caps. Fail closed independently of the general limiter. Test simultaneous registrations and shared egress. Review never-used registrations after 24 hours and inactive ones after 90 days. Preserve reusable clients and grant history.
+Logs contain a bounded reason, trusted application ID and duration. Keep payloads, identifiers from users, URLs and credentials out of diagnostics. An existing bearer still requires live eligibility on every call. A transport outage alone preserves this eligibility. Suspended registrations can only progress to revoked. Neither state permits automatic reactivation, replacement or ID reuse.
 
-### Phase 5 — authorization and operations
+For a future rollback, follow the Phase 3 switch and containment procedure above. Restart in-flight consent after a version change. Leave grants, audit and replay markers intact. An approved static fallback requires a fresh authorization and consent. Stop the pilot on all replicas if containment is uncertain.
 
-Bind the ticket to exact registration and security digest. Reject changed client, inactive grant or changed policy. Deny refresh and next call after revocation. Keep app budgets shared across registrations. Audit registration, policy changes, suspension and revocation atomically. Bound rejection telemetry. Emit method, outcome, correlation and duration without payloads, raw credentials, user URLs or tokens. Test database, audit and Redis outages, consent races, stale caches and metadata changes. Assign backend and security reviewers to identity and SSRF controls, database reviewers to isolation and operations to overload and recovery.
+### Local verification
+
+Run the baseline commands above and the following tests with disposable PostgreSQL and Redis. Only test containers may apply the existing schema. Chromium maps HTTPS callbacks to a local listener. Document fetches use fixtures.
+
+```sh
+pnpm --filter @cpsdesk/api exec vitest run test/unit test/api/isolation/mcp test/api/auth/auth.test.ts --maxWorkers=2
+pnpm --filter @cpsdesk/db exec vitest run test/rls.test.ts test/oauth-clients.test.ts test/oauth-grants.test.ts test/oauth-upgrade.test.ts test/connected-app-policies.test.ts test/mcp-activity.test.ts --maxWorkers=2
+pnpm --filter @cpsdesk/api test:consent
+```
+
+## Later work awaiting approval
+
+### Registration exception
+
+DCR is deferred. Reconsider it only for an approved product and edition with verified need, compatible redirects and an acceptable identity and abuse-control design. No registration endpoint, management API, registration token or DCR flag is part of this release.
+
+### Phase 5 — operations
+
+Review shared-egress limits, latency, audit and dependency failure drills. Assign backend and security reviewers to identity and SSRF controls, database reviewers to isolation and operations to overload and recovery.
 
 ### Phase 6 — acceptance
 
-Run Vitest, disposable DB RLS and replica tests, browser consent with contained local callbacks, six languages and accessibility. Independently verify each hosted client can connect by URL without credentials, approve and deny, list only whoami, execute it, rotate refresh, disconnect and reconnect. Check static-only, each mechanism independently, both enabled and master disabled. Measure shared-egress abuse limits and latency against Claude's ten-second initial endpoint deadline. Record unknowns as pending.
+Run Vitest, disposable DB RLS and replica tests, browser consent with contained local callbacks, six languages and accessibility. Independently verify each hosted client can connect by URL without credentials, approve and deny, list only whoami, execute it, rotate refresh, disconnect and reconnect. Check static-only, static with CIMD enabled and master disabled. Measure shared-egress abuse limits and latency against Claude's ten-second initial endpoint deadline. Record unknowns as pending.
 
 ### Phase 7 — rollout and rollback
 
-Only with separate approval, migrate with routes disabled, verify migrations and replicas, then enable one agency, static first, CIMD next and DCR only when needed. A mechanism switch stops new resolution and advertisement. For containment revoke affected grants and registrations, then set MCP_PILOT=false across replicas. Verify discovery and MCP return 404 and ordinary sign-in still works. Preserve history, avoid older images accepting revoked bindings and never flush shared Redis.
+Only with separate approval, verify replica compatibility and use one agency for static acceptance before CIMD. No new migration is needed for Phase 4A–4C. A mechanism switch stops new resolution and advertisement. For containment revoke affected grants and registrations, then set MCP_PILOT=false across replicas. Verify discovery and MCP return 404 and ordinary sign-in still works. Preserve history, avoid older images accepting revoked bindings and never flush shared Redis.

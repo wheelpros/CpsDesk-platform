@@ -5,35 +5,18 @@ import { OAuthRedis, oauthKey } from "../../../src/modules/oauth/provider/oauth-
 import { ClientsRepository } from "../../../src/modules/oauth/registrations/clients.repository";
 import { mcpFixture, type Pair } from "../support/mcp/fixture";
 import { authorize } from "../support/mcp/oauth/authorization";
-import { redirect } from "../support/mcp/oauth/issuer";
+import { hostedDocuments } from "../support/mcp/oauth/hosted-documents";
 import { exchange, invoke } from "../support/mcp/requests";
 import { replica } from "../support/mcp/replica";
 import { agencyIdOf } from "../support/people";
 
-const chat = "https://chatgpt.com/oauth/client.json";
-const claude = "https://claude.ai/oauth/mcp-oauth-client-metadata";
+const chat = hostedDocuments.ChatGPT.client_id;
+const claude = hostedDocuments.Claude.client_id;
 const fixture = mcpFixture(true);
 const transport = vi
   .spyOn(DocumentTransport.prototype, "retrieve")
   .mockImplementation(async (id) => ({
-    body: {
-      client_id: id,
-      client_name: "untrusted",
-      redirect_uris: [id === chat ? redirect : "https://claude.ai/api/mcp/auth_callback"],
-      grant_types: [
-        "authorization_code",
-        "refresh_token",
-        "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      ],
-      response_types: ["code"],
-      ...(id === chat
-        ? {
-            token_endpoint_auth_method: "private_key_jwt",
-            token_endpoint_auth_methods_supported: ["none", "private_key_jwt"],
-            jwks_uri: "https://chatgpt.com/oauth/jwks.json",
-          }
-        : { token_endpoint_auth_method: "none" }),
-    },
+    body: Object.values(hostedDocuments).find((doc) => doc.client_id === id),
     ttl: 300,
   }));
 afterAll(() => {
@@ -140,4 +123,24 @@ it("rejects poisoned cache entries, honors no-store and bounds repeated misses",
   expect(refresh).toHaveBeenCalledTimes(12);
   await expect(resolve()).rejects.toThrow("Metadata limit");
   expect(refresh).toHaveBeenCalledTimes(12);
+});
+
+it("rechecks SQL when another replica fills the cold cache between lookup and lease", async () => {
+  const redis = fixture().portal.app.get(OAuthRedis).client;
+  const agency = "concurrent-cold-start";
+  const key = oauthKey(agency, "cimd", chat);
+  const current = vi.fn(async (): Promise<string | undefined> => "approved");
+  current.mockImplementationOnce(async () => {
+    await redis.set(key, "approved", "EX", 60);
+    return undefined;
+  });
+  const refresh = vi.fn(async () => ({ digest: "approved", ttl: 60 }));
+  await revalidate(redis, agency, chat, AbortSignal.timeout(2000), current, refresh);
+  expect(refresh).not.toHaveBeenCalled();
+  expect(current).toHaveBeenCalledTimes(2);
+  expect(await redis.get(oauthKey(agency, "cimd-budget", agency))).toBeNull();
+
+  // Even a plausible cache entry cannot substitute for a missing SQL identity.
+  await revalidate(redis, agency, chat, AbortSignal.timeout(2000), async () => undefined, refresh);
+  expect(refresh).toHaveBeenCalledTimes(1);
 });

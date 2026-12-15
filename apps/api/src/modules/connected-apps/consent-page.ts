@@ -5,7 +5,14 @@ import { consentCopy } from "./consent-copy";
 
 const escapeText = (value: string) =>
   value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-type Choice = { ticket: string; name: string; agency: string; app: string; allowed: boolean };
+type Choice = {
+  ticket: string;
+  name: string;
+  agency: string;
+  app: string;
+  callbackOrigin: string;
+  allowed: boolean;
+};
 
 export function consentPage(reply: FastifyReply, locale: Locale, choice?: Choice) {
   const nonce = newToken();
@@ -23,7 +30,7 @@ export function consentPage(reply: FastifyReply, locale: Locale, choice?: Choice
     .header("referrer-policy", "same-origin")
     .header(
       "content-security-policy",
-      `default-src 'none'; base-uri 'none'; frame-ancestors 'none'; style-src 'nonce-${nonce}'; form-action 'self' https://claude.ai https://chatgpt.com`,
+      `default-src 'none'; base-uri 'none'; frame-ancestors 'none'; style-src 'nonce-${nonce}'; form-action 'self'${choice ? " " + choice.callbackOrigin : ""}`,
     )
     .type("text/html; charset=utf-8")
     .send(`<!doctype html><html lang="${locale}" dir="${textDirectionOf(locale)}"><head>

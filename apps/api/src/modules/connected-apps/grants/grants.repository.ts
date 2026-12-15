@@ -106,7 +106,9 @@ export class GrantsRepository {
       if (
         !current ||
         current.applicationId !== client.applicationId ||
-        current.registrationId !== client.registrationId
+        current.registrationId !== client.registrationId ||
+        current.digest !== client.digest ||
+        current.profileVersion !== client.profileVersion
       )
         return false;
       const [grant] = await tx

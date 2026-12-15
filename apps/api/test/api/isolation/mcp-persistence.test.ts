@@ -218,19 +218,27 @@ it("serializes approval against revocation and refuses mismatched or stale ident
       .limit(1),
   );
   const { revision } = await app.get(PolicyRepository).current(agencyId);
-  const approve = (registrationId: string | null) =>
-    app
-      .get(GrantBindings)
-      .bind(
-        agencyId,
-        randomUUID(),
-        { accountId: user.id, sessionId: session!.id, client: { ...client, registrationId } },
-        revision,
-        { userId: user.id, via: "browser", ipAddress: null, requestId: null },
-      );
+  const approve = (
+    registrationId: string | null,
+    digest = client.digest,
+    profileVersion: number = client.profileVersion,
+  ) =>
+    app.get(GrantBindings).bind(
+      agencyId,
+      randomUUID(),
+      {
+        accountId: user.id,
+        sessionId: session!.id,
+        client: { ...client, registrationId, digest, profileVersion },
+      },
+      revision,
+      { userId: user.id, via: "browser", ipAddress: null, requestId: null },
+    );
   for (const mismatch of [null, randomUUID()]) {
     await expect(approve(mismatch)).rejects.toThrow(/Forbidden/);
   }
+  await expect(approve(client.registrationId, "0".repeat(64))).rejects.toThrow(/Forbidden/);
+  await expect(approve(client.registrationId, client.digest, 2)).rejects.toThrow(/Forbidden/);
   // Either approval loses the lock race or revocation sees and closes the committed grant.
   await Promise.all([
     approve(client.registrationId).catch((error: unknown) =>

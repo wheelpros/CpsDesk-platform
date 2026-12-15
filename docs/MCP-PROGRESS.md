@@ -2,7 +2,15 @@
 
 13 December 2026 · Release 1 · `feat/mcp-connected-apps` based on Settings at `103ce46`.
 
-## Status
+## Local Phase 4A–4C update · 15 December 2026
+
+[Decision 0003](engineering/decisions/0003-mcp-client-trust-and-registration.md) retains the two static clients and optional exact-document CIMD. Only `whoami` is active. [Compatibility evidence](engineering/mcp-client-compatibility.md) covers ChatGPT, hosted Claude, Gemini, Grok and Meta Muse. Live vendor acceptance remains pending. No public registration or additional application is enabled. See the [current runbook](engineering/mcp-registration.md) for local verification and recovery. The release notes below describe the earlier pilot.
+
+Local verification on `6daf30a` plus the Phase 4 changes passed with pnpm 12.23.0. The final runs included 538 API tests, 23 database and RLS tests, eight Chromium consent journeys, four settings tests and 34 Connected Apps Playwright checks including two local sign-in setups. PostgreSQL and Redis were disposable. Hosted documents and connector UI responses were simulated. The workspace build, typecheck, lint, formatting and Knip also passed.
+
+A cold-start race caused two replicas to retrieve the same document. The regression reproduced a cache fill between SQL lookup and lease acquisition. The fix rechecks the SQL digest once before consuming another retrieval attempt. A cache entry alone cannot authorize a client.
+
+## Original pilot status
 
 - [x] Verify HTTPS, OAuth, two API instances and the single staff tool locally.
 - [x] Move pilot routes into the production API behind `MCP_PILOT`.
@@ -75,11 +83,11 @@ Local verification passed 69 tests across ten targeted unit and API files, inclu
 - `37091c1` adds browser-only GET /api/me/connected-apps and DELETE /api/me/connected-apps/:id on the pilot host. Only the signed-in staff member can list or disconnect their own grants. Redis still holds expiring provider records. Grant lookup requires the matching active PostgreSQL approval. Disconnect works without clearing Redis or affecting sibling connections.
 - Apply both migrations before running this branch. Existing Redis-only approvals need fresh consent. Avoid mixed Release 1 and Release 2 replicas as the original replicas accept legacy bindings. Disable the pilot during cutover or rollback and invalidate old pilot bindings before restoring the older code. No new runtime settings. No deployment performed.
 - Verification passed 16 database checks, 53 targeted API and unit tests, one additional stored-consent schema test and eight Chromium journeys with axe. API, database and contracts builds and typechecks passed, along with staged lint, formatting, secret scans and Knip (existing CSS hint). The first disconnect test sent HTTP Origin, so the HTTPS guard correctly refused it. The corrected test uses the issuer origin.
-- See the [staff controls implementation plan](MCP-STAFF-CONTROLS.md) for Director policy, bulk revocation, last-use tracking, independent audit retention and six-language management screens. Keep the live registry limited to whoami until the owner supplies both real client results.
+- The original staff controls plan covered Director policy, bulk revocation, last-use tracking, independent audit retention and six-language management screens. Keep the live registry limited to whoami until the owner supplies both real client results.
 
 ### Director controls and Connected apps screens
 
-- `3ed60da`, `ff824ee`, `203be5b`, `ba7e2f4` and `3c7c0e2` cover the [staff controls plan](MCP-STAFF-CONTROLS.md): an agency policy with forced RLS, enforcement at consent, refresh and call, Director routes with audited revocation, and both screens in six languages.
+- `3ed60da`, `ff824ee`, `203be5b`, `ba7e2f4` and `3c7c0e2` implement the agency policy with forced RLS, enforcement at consent, refresh and call, Director routes with audited revocation, and both screens in six languages.
 - Changed from the plan: earlier approvals are revoked by the Director's first save, not by a migration. A database trigger closes connections when an agency is suspended. No disconnect preview, no last-use date and no per-capability choices. The demo account switcher can still act as the Director.
 - Apply migrations 0053 and 0054 before running. Deployments migrate after the new container starts and a failure does not fail the deploy, so check the log for "Migrations applied."
 - Verification: full API suite 1101 of 1101 with three workers (the default worker count timed out on this machine), database 71, web unit 400, browser 104 passed with 8 skipped, eight consent journeys, typecheck, build, lint, formatting and Knip. The new screens' browser journeys use stand-in responses because the pilot only answers on its HTTPS host. No test races a consent against a shutdown.

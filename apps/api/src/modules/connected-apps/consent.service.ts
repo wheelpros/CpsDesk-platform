@@ -24,22 +24,24 @@ export class ConsentService {
   async page(flow: Flow) {
     this.oauth.checkHost(flow.agency, flow.req);
     if (!flow.req.auth) return;
-    const { client, request, allowed } = await this.interaction(flow);
+    const { request, allowed } = await this.interaction(flow);
     return {
       allowed,
       ticket: await this.tickets.issue(request),
       name: flow.req.auth.user.name,
       agency: flow.agency.name,
-      app: client.name,
+      app: request.client.name,
+      callbackOrigin: new URL(request.redirectUri).origin,
     };
   }
   async decide(flow: Flow, body: PilotDecision, actor: Actor) {
-    const { provider, client, accountId, request, allowed } = await this.interaction(flow);
+    const { provider, request, allowed } = await this.interaction(flow);
     if (!(await this.tickets.consume(request, body.ticket))) throw new ForbiddenException();
     if (body.decision === "deny") return { provider, result: { error: "access_denied" as const } };
     if (!allowed) throw new ForbiddenException();
+    const { client, accountId } = request;
     const grant = new provider.Grant({ accountId, clientId: client.clientId });
-    grant.addResourceScope(this.oauth.resource(flow.agency), pilotScope);
+    grant.addResourceScope(request.resource, pilotScope);
     const grantId = await grant.save();
     await this.bindings.bind(
       request.agencyId,
@@ -69,8 +71,9 @@ export class ConsentService {
       params.resource !== this.oauth.resource(agency) ||
       params.scope !== pilotScope ||
       params.code_challenge_method !== "S256" ||
+      typeof params.code_challenge !== "string" ||
       typeof params.redirect_uri !== "string" ||
-      !client.redirectUris.includes(params.redirect_uri)
+      client.redirectUris[0] !== params.redirect_uri
     )
       throw new ForbiddenException();
     const policy = await this.policy.current(agency.id);
@@ -78,9 +81,14 @@ export class ConsentService {
       agencyId: agency.id,
       interactionId: id,
       sessionId: req.auth.session.id,
+      accountId: req.auth.user.id,
+      client,
+      redirectUri: client.redirectUris[0],
+      resource: params.resource,
+      challenge: params.code_challenge,
       revision: policy.revision,
     };
     const allowed = policy.allowed.includes(client.applicationId);
-    return { client, provider, accountId: req.auth.user.id, request, allowed };
+    return { provider, request, allowed };
   }
 }

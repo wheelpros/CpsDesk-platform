@@ -1,17 +1,45 @@
 import { Injectable } from "@nestjs/common";
-import { newToken } from "../../core/auth/tokens";
-import { lifetimeSeconds } from "../oauth/policy";
+import { hashToken, newToken } from "../../core/auth/tokens";
+import type { ClientIdentity } from "../oauth/registrations/registration";
+import { lifetimeSeconds, pilotScope } from "../oauth/policy";
 import { OAuthRedis, oauthKey } from "../oauth/provider/oauth-redis";
 
 export type ConsentRequest = {
   agencyId: string;
   interactionId: string;
   sessionId: string;
-  /** The policy the person was shown; a later change spends the ticket. */
+  accountId: string;
+  client: ClientIdentity;
+  redirectUri: string;
+  resource: string;
+  challenge: string;
+  /** The policy the person was shown. */
   revision: number;
 };
-const binding = ({ interactionId, sessionId, revision }: ConsentRequest) =>
-  [interactionId, sessionId, revision].join(":");
+// The stored value contains no raw identities, PKCE challenge or URLs. A legacy
+// ticket cannot match this format and requires a fresh consent page.
+function binding(request: ConsentRequest) {
+  const { client } = request;
+  return hashToken(
+    JSON.stringify([
+      "consent-v2",
+      request.agencyId,
+      request.interactionId,
+      request.sessionId,
+      request.accountId,
+      client.applicationId,
+      client.clientId,
+      client.registrationId,
+      client.digest,
+      client.profileVersion,
+      request.redirectUri,
+      request.resource,
+      pilotScope,
+      request.challenge,
+      request.revision,
+    ]),
+  );
+}
 
 @Injectable()
 export class ConsentRepository {

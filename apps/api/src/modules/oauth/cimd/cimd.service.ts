@@ -9,6 +9,12 @@ import { revalidate } from "./revalidation";
 
 type Feature = NonNullable<NonNullable<Configuration["features"]>["clientIdMetadataDocument"]>;
 
+class VerificationFailure extends Error {
+  constructor(readonly reason: "transport" | "invalid_document" | "digest_changed") {
+    super("Client verification failed");
+  }
+}
+
 @Injectable()
 export class CimdService {
   private readonly logger = new Logger(CimdService.name);
@@ -66,13 +72,15 @@ export class CimdService {
         signal,
         async () => (await current())?.digest,
         async () => {
-          const { body, ttl } = await this.transport.retrieve(id, signal);
+          const { body, ttl } = await this.transport.retrieve(id, signal).catch(() => {
+            throw new VerificationFailure("transport");
+          });
           signal.throwIfAborted();
           const approved = approveDocument(id, body);
           const prior = await current();
           if (!approved || (prior && prior.digest !== approved.digest)) {
             if (prior) await this.clients.deactivate(agency, id, "suspended");
-            throw new Error("Rejected client metadata");
+            throw new VerificationFailure(approved ? "digest_changed" : "invalid_document");
           }
           await this.clients.persist(agency, approved);
           return { digest: approved.digest, ttl };
@@ -82,8 +90,9 @@ export class CimdService {
       signal.throwIfAborted();
       if (!client) throw new Error("Missing registration");
       return Response.json(providerMetadata(client), { headers: { "cache-control": "no-store" } });
-    } catch {
+    } catch (error) {
       this.logger.warn({
+        reason: error instanceof VerificationFailure ? error.reason : "unavailable",
         event: "cimd_resolution_failed",
         applicationId: documentProfile(id)?.applicationId,
         durationMs: Date.now() - start,
