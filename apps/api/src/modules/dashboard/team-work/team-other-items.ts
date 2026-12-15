@@ -1,7 +1,7 @@
 import type { TeamPerson, TeamWorkItem } from "@cpsdesk/contracts";
 import { photoUrlOf } from "../../photos/photo-url";
 import { isOverdue } from "../work-order";
-import type { TeamLeadRow, TeamPostPartRow, TeamPostRow } from "./team-other-tasks";
+import type { TeamLeadRow, TeamPostPartRow, TeamPostRow } from "./team-other-tasks.repository";
 import { teamStatus } from "./team-status";
 
 /*
