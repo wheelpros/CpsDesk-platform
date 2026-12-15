@@ -35,6 +35,18 @@ export default tseslint.config(
     files: ["apps/api/src/**/*.ts"],
     ignores: ["**/*.repository.ts"],
     rules: {
+      // A helper can receive a transaction without importing withTenant.
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "CallExpression[callee.type='MemberExpression']" +
+            ":matches([callee.object.name=/^(tx|db)$/], [callee.object.object.type='ThisExpression'][callee.object.property.name='db'])" +
+            "[callee.property.name=/^(select|selectDistinct|selectDistinctOn|insert|update|delete|execute)$/]",
+          message:
+            "Move database queries to a *.repository.ts file and keep the caller's transaction.",
+        },
+      ],
       "no-restricted-imports": [
         "error",
         {
