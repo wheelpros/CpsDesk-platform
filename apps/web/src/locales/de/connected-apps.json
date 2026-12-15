@@ -16,9 +16,6 @@
     "offBody": "Die Geschäftsführung hat noch keine App freigegeben.",
     "director": {
       "registration": {
-        "unregistered": "Die automatische Einrichtung wurde noch nicht verwendet.",
-        "active": "Die automatische Registrierung ist aktiv.",
-        "suspended": "Die automatische Registrierung ist ausgesetzt. Lass die Änderung vor dem erneuten Verbinden vom Support prüfen.",
         "revoked": "Die automatische Registrierung wurde widerrufen. Frag den Support nach einer neuen Verbindung.",
         "invalid": "Die Registrierung konnte nicht überprüft werden. Wende dich an den Support.",
         "disabled": "Die automatische Einrichtung ist deaktiviert.",
@@ -42,7 +39,10 @@
       "stale": "Jemand hat diese Einstellungen geändert. Prüfen Sie den gespeicherten Stand und versuchen Sie es erneut.",
       "listTitle": "Aktive Verbindungen",
       "noConnections": "Keine aktiven Verbindungen.",
+      "noMatch": "Keine Verbindungen entsprechen diesen Filtern.",
+      "clearFilters": "Filter zurücksetzen",
       "person": "Person",
+      "actions": "Verbindungsaktionen",
       "anyone": "Alle Personen",
       "searchPeople": "Personen suchen",
       "noPeople": "Keine Treffer",

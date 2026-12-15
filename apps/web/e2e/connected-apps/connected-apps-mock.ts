@@ -15,12 +15,14 @@ const connection = (n: number, applicationName: string) => ({
   expiresAt: "2026-12-31T09:00:00.000Z",
 });
 
-const person = { id: "00000000-0000-4000-8000-0000000000aa", name: "Sara Manager" };
-
 export async function mockConnectedApps(
   page: Page,
-  options: { stale?: boolean; empty?: boolean } = {},
+  options: { stale?: boolean; empty?: boolean; personName?: string } = {},
 ) {
+  const person = {
+    id: "00000000-0000-4000-8000-0000000000aa",
+    name: options.personName ?? "Sara Manager",
+  };
   const sent: { method: string; path: string; body: unknown }[] = [];
   let rows = options.empty ? [] : [connection(1, "Claude"), connection(2, "ChatGPT")];
   let revision = 1;
@@ -44,7 +46,7 @@ export async function mockConnectedApps(
 
   await page.route(/\/api\/(me|settings)\/connected-apps/, async (route) => {
     const request = route.request();
-    const { pathname } = new URL(request.url());
+    const { pathname, searchParams } = new URL(request.url());
     if (pathname.endsWith("/registration-status"))
       return route.fulfill({
         json: {
@@ -106,8 +108,14 @@ export async function mockConnectedApps(
     }
     if (pathname.startsWith("/api/me/"))
       return route.fulfill({ json: { items: rows, ...list(), enabled: staffEnabled } });
-    if (pathname.endsWith("/connections"))
-      return route.fulfill({ json: { items: rows.map((row) => ({ ...row, person })), ...list() } });
+    if (pathname.endsWith("/connections")) {
+      const app = searchParams.get("applicationId");
+      const user = searchParams.get("userId");
+      const items = rows
+        .filter((row) => (!app || row.applicationId === app) && (!user || user === person.id))
+        .map((row) => ({ ...row, person }));
+      return route.fulfill({ json: { ...list(), items, total: items.length } });
+    }
     return route.fulfill({ json: policy() });
   });
 

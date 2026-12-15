@@ -12,13 +12,18 @@ const copy = {
     disconnectClaude: "Disconnect Claude",
     disconnect: "Disconnect",
     disconnected: /Claude.* disconnected/,
-    suspended: "Automatic registration is suspended.",
+    oneConnection: "1 connection",
     staffAccess: "Staff can connect apps",
     save: "Save",
     saved: "Settings saved",
     everyone: "Disconnect everyone",
     ended: "2 connections ended",
     empty: "No active connections.",
+    actions: "Connection actions",
+    person: "Person",
+    app: "App",
+    noMatch: "No connections match these filters.",
+    clear: "Clear filters",
     stale: /Someone changed these settings/,
   },
   ar: {
@@ -29,13 +34,18 @@ const copy = {
     disconnectClaude: /^قطع اتصال .?Claude/,
     disconnect: "قطع الاتصال",
     disconnected: /تم قطع اتصال .?Claude/,
-    suspended: "التسجيل التلقائي معلّق.",
+    oneConnection: "اتصال واحد",
     staffAccess: "يمكن للموظفين ربط التطبيقات",
     save: "حفظ",
     saved: "تم حفظ الإعدادات",
     everyone: "قطع اتصال الجميع",
     ended: "تم إنهاء اتصالين",
     empty: "لا توجد اتصالات نشطة.",
+    actions: "إجراءات الاتصالات",
+    person: "الشخص",
+    app: "التطبيق",
+    noMatch: "لا توجد اتصالات تطابق عوامل التصفية هذه.",
+    clear: "مسح عوامل التصفية",
     stale: /غيّر شخص آخر هذه الإعدادات/,
   },
 } as const;
@@ -73,14 +83,15 @@ for (const lang of ["en", "ar"] as const) {
       expect(sent.map((call) => call.method)).toEqual(["DELETE"]);
     });
 
-    test("the Director sees suspension separately from the policy switch", async ({ page }) => {
+    test("suspension leaves the policy switch and connection count unchanged", async ({ page }) => {
       const sent = await mockConnectedApps(page);
+      const status = page.waitForResponse("**/api/settings/connected-apps/registration-status");
       await page.goto(settings);
+      await status;
       const claude = page.getByRole("switch", { name: "Claude" });
       await expect(claude).toBeChecked();
-      await expect(claude).toHaveAccessibleDescription(new RegExp(m.suspended));
-      await expect(page.getByText(m.suspended, { exact: false })).toBeVisible();
       await expectNoViolations(page);
+      await expect(claude).toHaveAccessibleDescription(m.oneConnection);
       expect(sent).toEqual([]);
     });
 
@@ -90,6 +101,13 @@ for (const lang of ["en", "ar"] as const) {
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(m.title);
       await expectNoViolations(page);
 
+      // Production only allows stylesheets from the site's own origin. Keep Vite's
+      // app stylesheet, but drop the inline style injected by Sonner at runtime.
+      await page.evaluate(() => {
+        for (const style of document.querySelectorAll("style:not([data-vite-dev-id])")) {
+          if (style.textContent?.includes("[data-sonner-toaster]")) style.remove();
+        }
+      });
       const staffAccess = page.getByRole("switch", { name: m.staffAccess });
       await staffAccess.focus();
       await page.keyboard.press("Space");
@@ -99,15 +117,72 @@ for (const lang of ["en", "ar"] as const) {
       await expect(confirm).toBeDisabled();
       await dialog.getByRole("textbox").fill("DISCONNECT");
       await confirm.click();
-      await expect(page.getByText(m.saved)).toBeVisible();
+      const toast = page.locator("[data-sonner-toast]");
+      const toaster = page.locator("[data-sonner-toaster]");
+      await expect(toaster).toHaveCSS("position", "fixed");
+      await expect(toaster).toHaveAttribute("data-y-position", "top");
+      await expect(toaster).toHaveAttribute("data-x-position", lang === "ar" ? "left" : "right");
+      await expect(toast).toBeInViewport({ ratio: 1 });
+      await expect(toast).toHaveAttribute("data-type", "warning");
+      await expect(toast).toContainText(m.saved);
+      await expect(toast).toContainText(m.ended);
       await expect(page.getByText(m.empty)).toBeVisible();
       expect(sent[0]?.body).toMatchObject({ revision: 1, staffEnabled: false });
+    });
+
+    test("filters fit long names and can be cleared after the last match is removed", async ({
+      page,
+    }) => {
+      const personName = "Sara أحمد " + "W".repeat(45);
+      const sent = await mockConnectedApps(page, { personName });
+      await page.goto(settings);
+      const team = page.locator('[aria-labelledby="connected-apps-team"]');
+      const header = team.locator('[data-slot="card-header"]');
+      const person = header.getByRole("combobox", { name: m.person });
+      const app = header.getByRole("combobox", { name: m.app });
+      await expect(person).toBeVisible();
+      await expect(app).toBeVisible();
+      if ((page.viewportSize()?.width ?? 0) > 768) {
+        const center = (el: Element) => {
+          const { top, height } = el.getBoundingClientRect();
+          return Math.round(top + height / 2);
+        };
+        const title = await header.getByRole("heading").evaluate(center);
+        expect(await person.evaluate(center)).toBe(title);
+        expect(await app.evaluate(center)).toBe(title);
+      }
+      await person.click();
+      await page.getByRole("option", { name: /Sara/ }).click();
+      await app.click();
+      await page.getByRole("option", { name: /Claude/ }).click();
+      const row = team.getByRole("listitem");
+      await expect(row).toHaveCount(1);
+      await expect(row).toContainText("Claude");
+      const actions = header.getByRole("button", { name: m.actions });
+      await actions.press("Enter");
+      const menu = page.getByRole("menu");
+      await expect(menu.getByRole("menuitem", { name: /Sara/ })).toBeVisible();
+      await expect(menu.getByRole("menuitem", { name: /Claude/ })).toBeVisible();
+      expect(await menu.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+      await page.keyboard.press("Escape");
+      await expect(actions).toBeFocused();
+      expect(await team.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+      await row.getByRole("button").click();
+      const dialog = page.getByRole("alertdialog");
+      await expect(dialog).toBeVisible();
+      expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+      await dialog.getByRole("button", { name: m.disconnect, exact: true }).click();
+      await expect(team.getByText(m.noMatch)).toBeVisible();
+      await team.getByRole("button", { name: m.clear }).press("Enter");
+      await expect(row).toContainText("ChatGPT");
+      expect(sent.map((call) => call.method)).toEqual(["DELETE"]);
     });
 
     test("disconnecting everyone needs the word typed", async ({ page }) => {
       const sent = await mockConnectedApps(page);
       await page.goto(settings);
-      await page.getByRole("button", { name: m.everyone }).click();
+      await page.getByRole("button", { name: m.actions }).click();
+      await page.getByRole("menuitem", { name: m.everyone }).click();
       const dialog = page.getByRole("alertdialog");
       const confirm = dialog.getByRole("button", { name: m.disconnect, exact: true });
       await expect(confirm).toBeDisabled();
@@ -161,6 +236,27 @@ for (const [lang, title] of [
 
 test.describe("Registration status recovery", () => {
   test.use({ locale: "en", storageState: sessionFile("acme") });
+  test("shows only connection counts for active and unused registrations", async ({ page }) => {
+    await mockConnectedApps(page);
+    await page.route("**/api/settings/connected-apps/registration-status", (route) =>
+      route.fulfill({
+        json: {
+          enabled: true,
+          applications: [
+            { applicationId: "cpsdesk-chatgpt", status: "active" },
+            { applicationId: "cpsdesk-claude", status: "unregistered" },
+          ],
+        },
+      }),
+    );
+    const status = page.waitForResponse("**/api/settings/connected-apps/registration-status");
+    await page.goto(agencyUrl("acme", "/settings/connected-apps"));
+    await status;
+    for (const name of ["ChatGPT", "Claude"]) {
+      await expect(page.getByRole("switch", { name })).toHaveAccessibleDescription("1 connection");
+    }
+  });
+
   test("retries a failed read without changing policy or losing unsaved choices", async ({
     page,
   }) => {

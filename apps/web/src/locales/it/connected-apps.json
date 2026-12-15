@@ -16,9 +16,6 @@
     "offBody": "Il tuo direttore non ha ancora autorizzato nessuna app.",
     "director": {
       "registration": {
-        "unregistered": "La configurazione automatica non è stata ancora utilizzata.",
-        "active": "La registrazione automatica è attiva.",
-        "suspended": "La registrazione automatica è sospesa. Chiedi all’assistenza di verificare la modifica prima di riconnetterti.",
         "revoked": "La registrazione automatica è stata revocata. Contatta l’assistenza per una nuova connessione.",
         "invalid": "Impossibile verificare la registrazione. Contatta l’assistenza.",
         "disabled": "La configurazione automatica è disattivata.",
@@ -44,8 +41,11 @@
       "stale": "Qualcuno ha cambiato queste impostazioni. Controlla cosa è salvato e riprova.",
       "listTitle": "Collegamenti attivi",
       "noConnections": "Nessun collegamento attivo.",
+      "noMatch": "Nessun collegamento corrisponde a questi filtri.",
+      "clearFilters": "Cancella filtri",
       "person": "Persona",
-      "anyone": "Chiunque",
+      "actions": "Azioni sui collegamenti",
+      "anyone": "Tutte le persone",
       "searchPeople": "Cerca persone",
       "noPeople": "Nessun risultato",
       "app": "App",

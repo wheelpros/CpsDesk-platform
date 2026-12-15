@@ -29,6 +29,7 @@ export const directorApi = {
 };
 
 const DIRECTOR_KEY = ["settings", "connected-apps"] as const;
+const CONNECTIONS_KEY = [...DIRECTOR_KEY, "connections"] as const;
 
 export const policyQuery = queryOptions({
   queryKey: [...DIRECTOR_KEY, "policy"],
@@ -43,7 +44,7 @@ export const registrationQuery = queryOptions({
 
 export const teamConnectionsQuery = (query: StaffConnectionQuery) =>
   queryOptions({
-    queryKey: [...DIRECTOR_KEY, "connections", query],
+    queryKey: [...CONNECTIONS_KEY, query],
     queryFn: () => directorApi.connections(query),
     placeholderData: keepPreviousData,
   });
@@ -63,6 +64,10 @@ export function useDirectorChange<I, O>(
       if (error instanceof ApiRequestError && error.status === 409)
         toast.error(t("connectedApps.director.stale"));
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: DIRECTOR_KEY }),
+    onSettled: () => {
+      // Clearing a filter must not bring back a disconnected row while the list refreshes.
+      queryClient.removeQueries({ queryKey: CONNECTIONS_KEY, type: "inactive" });
+      return queryClient.invalidateQueries({ queryKey: DIRECTOR_KEY });
+    },
   });
 }

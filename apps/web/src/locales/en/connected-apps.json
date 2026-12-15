@@ -16,9 +16,6 @@
     "offBody": "Your Director hasn't allowed any app yet.",
     "director": {
       "registration": {
-        "unregistered": "Automatic setup hasn’t been used yet.",
-        "active": "Automatic registration is active.",
-        "suspended": "Automatic registration is suspended. Ask support to review the change before reconnecting.",
         "revoked": "Automatic registration was revoked. Ask support about a new connection.",
         "invalid": "Registration could not be verified. Contact support.",
         "disabled": "Automatic setup is off.",
@@ -42,8 +39,11 @@
       "stale": "Someone changed these settings. Check what's saved now and try again.",
       "listTitle": "Active connections",
       "noConnections": "No active connections.",
+      "noMatch": "No connections match these filters.",
+      "clearFilters": "Clear filters",
       "person": "Person",
-      "anyone": "Anyone",
+      "actions": "Connection actions",
+      "anyone": "All people",
       "searchPeople": "Search people",
       "noPeople": "No one matches",
       "app": "App",
