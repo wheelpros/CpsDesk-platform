@@ -1,3 +1,4 @@
+import { PilotTraffic } from "../oauth/traffic";
 import {
   Controller,
   ForbiddenException,
@@ -12,6 +13,7 @@ import type { AgencyRow } from "@cpsdesk/db";
 import { CurrentAgency } from "../../core/tenancy/tenant.guard";
 import { ProtocolRoute } from "../../core/http/protocol-route";
 import { OAuthService } from "../oauth/oauth.service";
+import { pilotScope } from "../oauth/policy";
 import { protectedMetadata } from "../oauth/discovery/discovery";
 import { AuthorizationService } from "./access/authorization.service";
 import { CallService } from "./transport/call.service";
@@ -23,6 +25,7 @@ export class McpController {
     private access: AuthorizationService,
     private calls: CallService,
   ) {}
+  @PilotTraffic("mcp")
   @ProtocolRoute()
   @Get()
   async stream(
@@ -30,10 +33,11 @@ export class McpController {
     @Req() req: FastifyRequest,
     @Res() reply: FastifyReply,
   ) {
-    this.oauth.checkHost(agency, req);
+    this.oauth.checkHost(agency, req, true);
     return reply.code(405).header("Allow", "POST").send();
   }
 
+  @PilotTraffic("mcp")
   @ProtocolRoute()
   @Post()
   async call(
@@ -56,7 +60,7 @@ export class McpController {
       const metadata = this.oauth.issuer(agency) + "/" + protectedMetadata;
       return reply
         .code(401)
-        .header("www-authenticate", `Bearer resource_metadata="${metadata}"`)
+        .header("www-authenticate", `Bearer resource_metadata="${metadata}", scope="${pilotScope}"`)
         .send();
     }
     return this.calls.serve(req, reply, {

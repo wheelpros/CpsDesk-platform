@@ -42,7 +42,10 @@ export function resilienceCases(fixture: McpFixture) {
     const calls = Array.from({ length: 3 }, () => invoke(held.fetch, access_token));
     try {
       await expect.poll(() => running, { timeout: 5000 }).toBe(3);
-      expect((await invoke(first.fetch, access_token)).status).toBe(429);
+      const limited = await invoke(first.fetch, access_token);
+      expect(limited.status).toBe(429);
+      expect(Number(limited.headers.get("retry-after"))).toBeGreaterThan(0);
+      expect(Number(limited.headers.get("retry-after"))).toBeLessThanOrEqual(15);
     } finally {
       release();
       await Promise.allSettled(calls);

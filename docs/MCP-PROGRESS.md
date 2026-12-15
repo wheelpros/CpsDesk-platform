@@ -2,6 +2,10 @@
 
 13 December 2026 · Release 1 · `feat/mcp-connected-apps` based on Settings at `103ce46`.
 
+## Local Phase 5 update · 15 December 2026
+
+The [Phase 5 engineering review](engineering/mcp-phase-5.md) covers admission limits, revocation retries, bounded dependency waits, safe logging, local measurements and rollback. The pilot still exposes only whoami. The standard consent browser command needs a direct local rerun. Hosted acceptance and production rollout remain separate owner decisions.
+
 ## Local Phase 4D–4G update · 15 December 2026
 
 The reconstructed scope continues from `afc3863` on `feat/mcp-oauth-compatibility`. [The runbook](engineering/mcp-registration.md) covers onboarding, containment, retirement, replacement and rollback. [The acceptance matrix](engineering/mcp-client-compatibility.md) distinguishes local evidence from hosted checks.

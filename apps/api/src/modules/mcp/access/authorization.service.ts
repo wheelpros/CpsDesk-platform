@@ -33,9 +33,12 @@ export class AuthorizationService {
   }
 
   private async verifiedToken(agency: AgencyRow, req: FastifyRequest) {
-    const provider = await this.oauth.provider(agency, req);
     const bearer = /^Bearer ([\w.-]+)$/i.exec(req.headers.authorization ?? "")?.[1];
-    if (!bearer) return;
+    if (!bearer) {
+      this.oauth.checkHost(agency, req);
+      return;
+    }
+    const provider = await this.oauth.provider(agency, req);
     const token = await provider.AccessToken.find(bearer);
     const client = await this.clients.resolveClient(agency.id, token?.clientId);
     if (

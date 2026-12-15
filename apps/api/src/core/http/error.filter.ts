@@ -31,7 +31,21 @@ export class ApiErrorFilter implements ExceptionFilter {
     const status =
       exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
 
-    if (status >= 500) this.logger.error(exception);
+    if (status >= 500) {
+      const route = reply.request.routeOptions;
+      if (
+        route.config.pilotOperation ||
+        route.url?.includes("/connected-apps") ||
+        route.url === "/api/audit-events/ai/activity"
+      )
+        this.logger.error({
+          event: "mcp_request_failed",
+          operation: route.config.pilotOperation ?? "management",
+          status,
+        });
+      else this.logger.error(exception);
+    }
+    if (reply.sent || reply.raw.destroyed) return;
 
     const body: ApiError = {
       error: {

@@ -23,10 +23,17 @@ export async function withTenant<T>(
   db: Db,
   agencyId: string,
   fn: (tx: TenantTx) => Promise<T>,
+  limits?: { statementMs: number; lockMs: number },
 ): Promise<T> {
   if (!/^[0-9a-f-]{36}$/i.test(agencyId)) throw new Error("withTenant: invalid agency id");
+  if (limits && Object.values(limits).some((ms) => !Number.isSafeInteger(ms) || ms <= 0))
+    throw new Error("withTenant: invalid timeout");
   return db.transaction(async (tx) => {
-    await tx.execute(sql`select set_config('app.agency_id', ${agencyId}, true)`);
+    const settings = limits
+      ? sql`, set_config('statement_timeout', ${String(limits.statementMs)}, true),
+              set_config('lock_timeout', ${String(limits.lockMs)}, true)`
+      : sql``;
+    await tx.execute(sql`select set_config('app.agency_id', ${agencyId}, true)${settings}`);
     return fn(tx);
   });
 }

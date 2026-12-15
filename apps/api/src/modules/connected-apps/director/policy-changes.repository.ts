@@ -1,3 +1,4 @@
+import { withPilotTenant } from "../../oauth/pilot-tenant.repository";
 import { Inject, Injectable } from "@nestjs/common";
 import type { BulkDisconnect, ConnectionPolicyUpdate } from "@cpsdesk/contracts";
 import {
@@ -10,7 +11,6 @@ import {
   sessions,
   users,
   sql,
-  withTenant,
   type Actor,
   type Db,
   type TenantTx,
@@ -48,7 +48,7 @@ export class PolicyChangesRepository {
    * "stale" when the policy moved since the Director read it.
    */
   save(agencyId: string, next: ConnectionPolicyUpdate, actor: Actor) {
-    return withTenant(this.db, agencyId, async (tx) => {
+    return withPilotTenant(this.db, agencyId, async (tx) => {
       const row = await lockedPolicyIn(tx, agencyId);
       if (row.revision !== next.revision) return "stale" as const;
       const before = currentPolicy(row).allowed;
@@ -75,7 +75,7 @@ export class PolicyChangesRepository {
   }
 
   disconnectMany(agencyId: string, target: BulkDisconnect, actor: Actor) {
-    return withTenant(this.db, agencyId, async (tx) => {
+    return withPilotTenant(this.db, agencyId, async (tx) => {
       if (target.target === "person") {
         const [staff] = await tx
           .select({ id: users.id })
@@ -102,7 +102,7 @@ export class PolicyChangesRepository {
   }
 
   disconnectOne(agencyId: string, id: string, actor: Actor) {
-    return withTenant(this.db, agencyId, async (tx) => {
+    return withPilotTenant(this.db, agencyId, async (tx) => {
       const { allowed } = await policyIn(tx);
       const [grant] = await tx
         .update(grants)

@@ -1,26 +1,11 @@
 import { LoggerModule } from "nestjs-pino";
 import type { AppConfig } from "../../config";
 
-/** JSON logs with a request id, and never a session cookie or token in them. */
-export function loggingModule(config: AppConfig) {
-  return LoggerModule.forRoot({
-    pinoHttp: {
-      level: config.NODE_ENV === "test" ? "silent" : config.LOG_LEVEL,
-      transport: config.NODE_ENV === "development" ? { target: "pino-pretty" } : undefined,
-      // Fastify assigned it already (assignRequestId in app.ts); this reads it back.
-      genReqId: (request) => String(request.headers["x-request-id"]),
-      redact: {
-        paths: [
-          ...(config.MCP_PILOT
-            ? [
-                "req.url",
-                "req.query",
-                "req.params",
-                "req.headers.referer",
-                "res.headers.location",
-                "req.body",
-              ]
-            : []),
+export function httpRedaction(pilot: boolean) {
+  return {
+    paths: pilot
+      ? ["req.url", "req.query", "req.params", "req.headers", "req.body", "res.headers"]
+      : [
           "req.headers.authorization",
           "req.headers.cookie",
           'res.headers["set-cookie"]',
@@ -28,8 +13,18 @@ export function loggingModule(config: AppConfig) {
           "req.body.currentPassword",
           "req.body.newPassword",
         ],
-        censor: "[redacted]",
-      },
+    censor: "[redacted]",
+  };
+}
+
+/** JSON logs with a request id, and never a session cookie or token in them. */
+export function loggingModule(config: AppConfig) {
+  return LoggerModule.forRoot({
+    pinoHttp: {
+      level: config.NODE_ENV === "test" ? "silent" : config.LOG_LEVEL,
+      transport: config.NODE_ENV === "development" ? { target: "pino-pretty" } : undefined,
+      genReqId: (request) => String(request.headers["x-request-id"]),
+      redact: httpRedaction(!!config.MCP_PILOT),
       customProps: (request) => ({ host: request.headers.host }),
     },
   });

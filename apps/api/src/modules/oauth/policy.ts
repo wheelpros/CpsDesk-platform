@@ -1,5 +1,8 @@
 export const pilotScope = "whoami";
 export const lifetimeSeconds = {
+  // Preserve the pinned provider's original defaults across version upgrades.
+  Grant: 14 * 24 * 60 * 60,
+  Session: 14 * 24 * 60 * 60,
   AuthorizationCode: 90,
   AccessToken: 15 * 60,
   RefreshToken: 30 * 24 * 60 * 60,

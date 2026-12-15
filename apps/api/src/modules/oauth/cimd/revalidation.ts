@@ -55,7 +55,7 @@ export async function revalidate(
       rechecked = true;
       continue;
     }
-    if (result === 1 && digest) return;
+    if (result === 1 && digest) return "hit";
     if (result === 2) break;
     if (result !== 0) throw new Error("Metadata limit");
     await delay(100, undefined, { signal });
@@ -63,10 +63,12 @@ export async function revalidate(
     if (!(await redis.exists(lock))) digest = await current();
   }
   try {
+    signal.throwIfAborted();
     const approved = await refresh();
     signal.throwIfAborted();
     if ((await redis.eval(finish, 2, key, lock, owner, approved.digest, approved.ttl)) !== 1)
       throw new Error("Lost metadata lease");
+    return "fetched";
   } catch (error) {
     await redis.eval(finish, 2, key, lock, owner, "", 0);
     throw error;

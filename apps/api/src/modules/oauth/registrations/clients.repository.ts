@@ -1,3 +1,4 @@
+import { withPilotTenant } from "../pilot-tenant.repository";
 import { Inject, Injectable } from "@nestjs/common";
 import {
   and,
@@ -7,7 +8,6 @@ import {
   oauthGrants,
   recordAudit,
   sql,
-  withTenant,
   type Actor,
   type Db,
   type TenantTx,
@@ -61,14 +61,14 @@ export class ClientsRepository {
 
   async resolveClient(agencyId: string, id: unknown) {
     if (this.config.MCP_OAUTH_CIMD && typeof id === "string" && documentProfile(id)) {
-      return withTenant(this.db, agencyId, (tx) => resolveClientIn(tx, agencyId, id, true));
+      return withPilotTenant(this.db, agencyId, (tx) => resolveClientIn(tx, agencyId, id, true));
     }
     return registry.resolveClient(id) ?? this.find(agencyId, id);
   }
 
   async documentState(agencyId: string, id: string) {
     if (!this.config.MCP_OAUTH_CIMD || !documentProfile(id)) throw new Error("CIMD disabled");
-    return withTenant(this.db, agencyId, async (tx) => {
+    return withPilotTenant(this.db, agencyId, async (tx) => {
       const [row] = await tx.select().from(clients).where(identity(agencyId, id));
       if (!row) return;
       const active = snapshot(row);
@@ -79,7 +79,7 @@ export class ClientsRepository {
 
   find(agencyId: string, id: unknown) {
     if (!isStoredClientId(id)) return;
-    return withTenant(this.db, agencyId, (tx) => registrationIn(tx, agencyId, id));
+    return withPilotTenant(this.db, agencyId, (tx) => registrationIn(tx, agencyId, id));
   }
 
   async upsert(agencyId: string, id: string, payload: unknown) {
@@ -93,7 +93,7 @@ export class ClientsRepository {
     approved: ApprovedDocument | NonNullable<ReturnType<typeof approvedRegistration>>,
   ) {
     const id = approved.clientId;
-    await withTenant(this.db, agencyId, async (tx) => {
+    await withPilotTenant(this.db, agencyId, async (tx) => {
       const [created] = await tx
         .insert(clients)
         .values({ agencyId, ...approved })
@@ -130,7 +130,7 @@ export class ClientsRepository {
   async deactivate(agencyId: string, id: string, status: "suspended" | "revoked", actor = system) {
     const method = documentProfile(id) ? "cimd" : "dcr";
     if (method === "dcr" && !isStoredClientId(id)) return;
-    await withTenant(this.db, agencyId, async (tx) => {
+    await withPilotTenant(this.db, agencyId, async (tx) => {
       const revoke = status === "revoked";
       const [client] = await tx
         .update(clients)

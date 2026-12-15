@@ -1,3 +1,4 @@
+import { z } from "zod";
 import type { ClientsRepository } from "../registrations/clients.repository";
 import { clientAdapter } from "./client-adapter";
 import type { GrantBindings } from "./grant-bindings";
@@ -6,6 +7,14 @@ import type { Redis } from "ioredis";
 import type { AdapterFactory, AdapterPayload } from "oidc-provider" with {
   "resolution-mode": "import",
 };
+
+// Validate the fields used by this adapter. The provider owns the rest of its record.
+const recordSchema = z.looseObject({
+  grantId: z.string().min(1).optional(),
+  clientId: z.string().min(1).optional(),
+  accountId: z.string().min(1).optional(),
+  exp: z.number().int().positive().optional(),
+});
 
 const consumeOnce = `
  if redis.call('exists',KEYS[1]) == 0 then return 0 end
@@ -39,14 +48,19 @@ class ProviderRecords {
   async find(id: string): Promise<AdapterPayload | undefined> {
     const [json, consumed] = await this.redis.hmget(this.key(id), "payload", "consumed");
     if (!json) return;
-    const payload = JSON.parse(json) as AdapterPayload;
+    const payload: AdapterPayload = recordSchema.parse(JSON.parse(json));
     if (payload.grantId && (await this.redis.exists(this.key(payload.grantId, "revoked")))) return;
     if (this.model === "Grant" && !(await this.bindings.eligible(this.agency, id, payload))) return;
-    if (consumed) payload.consumed = Number(consumed);
+    if (consumed != null) {
+      const timestamp = Number(consumed);
+      if (!Number.isSafeInteger(timestamp) || timestamp < 1) throw this.invalidGrant();
+      payload.consumed = timestamp;
+    }
     return { ...payload, jti: id };
   }
   async upsert(id: string, payload: AdapterPayload, ttl?: number) {
-    if (!ttl || ttl < 1) throw new Error("Expected an expiring provider record");
+    if (!ttl || !Number.isSafeInteger(ttl) || ttl < 1)
+      throw new Error("Expected an expiring provider record");
     const record = this.key(id);
     const batch = this.redis
       .multi()

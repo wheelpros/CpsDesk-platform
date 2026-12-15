@@ -56,7 +56,10 @@ export function providerConfig(secret: string): Configuration {
   };
 }
 
-export async function providerFeatures(resource: string): Promise<Configuration["features"]> {
+export async function providerFeatures(
+  resource: string,
+  revokeFamily: (grantId: string) => Promise<void>,
+): Promise<Configuration["features"]> {
   const { errors } = await import("oidc-provider");
   return {
     devInteractions: { enabled: false },
@@ -65,7 +68,14 @@ export async function providerFeatures(resource: string): Promise<Configuration[
     registrationManagement: { enabled: false },
     revocation: {
       enabled: true,
-      allowedPolicy: (_, client, token) => client.clientId === token.clientId,
+      // The provider destroys the presented token before invoking its family callbacks.
+      // Complete the audited transition first so a failed attempt remains retryable.
+      allowedPolicy: async (_, client, token) => {
+        if (client.clientId !== token.clientId || !("grantId" in token) || !token.grantId)
+          return false;
+        await revokeFamily(token.grantId);
+        return true;
+      },
     },
     pushedAuthorizationRequests: { enabled: false },
     userinfo: { enabled: false },

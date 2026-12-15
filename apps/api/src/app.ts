@@ -1,3 +1,5 @@
+import { registerIngress } from "./modules/mcp/limits/ingress";
+import { OAuthRedis } from "./modules/oauth/provider/oauth-redis";
 import { discoveryPaths } from "./modules/oauth/discovery/discovery";
 import "reflect-metadata";
 import multipart from "@fastify/multipart";
@@ -28,6 +30,7 @@ export async function createApp(
     { bufferLogs: true },
   );
   app.useLogger(app.get(Logger));
+  if (config.MCP_PILOT) registerIngress(adapter.getInstance(), config, app.get(OAuthRedis).client);
   await registerSecurity(app, config);
   registerDemoLanguage(app, config);
   // Uploads (profile photos) only; each route sets its own size limit.

@@ -1,3 +1,4 @@
+import { withPilotTenant } from "../../oauth/pilot-tenant.repository";
 import { Inject, Injectable } from "@nestjs/common";
 import { PAGE_SIZE } from "@cpsdesk/contracts";
 import {
@@ -14,7 +15,6 @@ import {
   recordAudit,
   sessions,
   sql,
-  withTenant,
   type Actor,
   type Db,
   type TenantTx,
@@ -86,7 +86,7 @@ export class GrantsRepository {
 
   /** False when the policy moved since the person saw it, or no longer allows the app. */
   create(agencyId: string, approval: Approval, revision: number, actor: Actor) {
-    return withTenant(this.db, agencyId, async (tx) => {
+    return withPilotTenant(this.db, agencyId, async (tx) => {
       const policy = await policyIn(tx, "share");
       const { accountId, client, ...values } = approval;
       if (
@@ -135,7 +135,7 @@ export class GrantsRepository {
     agencyId: string,
     identity: { accountId: string; clientId: string; providerHash: string },
   ) {
-    return withTenant(this.db, agencyId, async (tx) => {
+    return withPilotTenant(this.db, agencyId, async (tx) => {
       const { allowed } = await policyIn(tx);
       const client = await resolveClientIn(
         tx,
@@ -176,7 +176,7 @@ export class GrantsRepository {
   }
 
   async revoke(agencyId: string, providerHash: string) {
-    await withTenant(this.db, agencyId, async (tx) => {
+    await withPilotTenant(this.db, agencyId, async (tx) => {
       const [revoked] = await tx
         .update(grants)
         .set({ revokedAt: sql`now()` })
@@ -205,7 +205,7 @@ export class GrantsRepository {
   }
 
   page(agencyId: string, userId: string, page: number) {
-    return withTenant(this.db, agencyId, async (tx) => {
+    return withPilotTenant(this.db, agencyId, async (tx) => {
       const { allowed } = await policyIn(tx);
       const where = activeFor(userId, allowed);
       const rows = await tx
@@ -226,7 +226,7 @@ export class GrantsRepository {
   }
 
   disconnect(agencyId: string, userId: string, id: string, actor: Actor) {
-    return withTenant(this.db, agencyId, async (tx) => {
+    return withPilotTenant(this.db, agencyId, async (tx) => {
       const { allowed } = await policyIn(tx);
       const [changed] = await tx
         .update(grants)

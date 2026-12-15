@@ -65,7 +65,7 @@ export class CimdService {
     const start = Date.now();
     const current = () => this.clients.documentState(agency, id);
     try {
-      await revalidate(
+      const cache = await revalidate(
         this.store.client,
         agency,
         id,
@@ -82,6 +82,7 @@ export class CimdService {
             if (prior) await this.clients.deactivate(agency, id, "suspended");
             throw new VerificationFailure(approved ? "digest_changed" : "invalid_document");
           }
+          signal.throwIfAborted();
           await this.clients.persist(agency, approved);
           return { digest: approved.digest, ttl };
         },
@@ -89,6 +90,12 @@ export class CimdService {
       const client = await current();
       signal.throwIfAborted();
       if (!client) throw new Error("Missing registration");
+      this.logger.log({
+        event: "cimd_resolved",
+        applicationId: client.applicationId,
+        cache,
+        durationMs: Date.now() - start,
+      });
       return Response.json(providerMetadata(client), { headers: { "cache-control": "no-store" } });
     } catch (error) {
       this.logger.warn({

@@ -1,12 +1,13 @@
+import { withPilotTenant } from "./pilot-tenant.repository";
 import { Inject, Injectable } from "@nestjs/common";
 import { DB } from "../../core/database/database.module";
-import { and, eq, users, withTenant, type Db } from "@cpsdesk/db";
+import { and, eq, users, type Db } from "@cpsdesk/db";
 
 @Injectable()
 export class StaffRepository {
   constructor(@Inject(DB) private db: Db) {}
   async active(agencyId: string, id: string) {
-    const [person] = await withTenant(this.db, agencyId, (tx) =>
+    const [person] = await withPilotTenant(this.db, agencyId, (tx) =>
       tx
         .select({ id: users.id, name: users.name, kind: users.kind, role: users.role })
         .from(users)

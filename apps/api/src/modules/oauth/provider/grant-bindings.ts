@@ -8,6 +8,8 @@ import { OAuthRedis, oauthKey } from "./oauth-redis";
 
 @Injectable()
 export class GrantBindings {
+  private readonly revocations = new Map<string, Promise<void>>();
+
   constructor(
     private store: OAuthRedis,
     private grants: GrantsRepository,
@@ -43,12 +45,31 @@ export class GrantBindings {
     });
   }
 
-  async revoke(agencyId: string, id: string) {
-    await this.grants.revoke(agencyId, hashToken(id));
+  // The provider calls each token model in parallel. Share only outstanding work.
+  revoke(agencyId: string, id: string) {
+    const grantKey = oauthKey(agencyId, "Grant", id);
+    const existing = this.revocations.get(grantKey);
+    if (existing) return existing;
+    const pending = this.revokeFamily(agencyId, id, grantKey).finally(() => {
+      this.revocations.delete(grantKey);
+    });
+    this.revocations.set(grantKey, pending);
+    return pending;
+  }
+
+  private async revokeFamily(agencyId: string, id: string, grantKey: string) {
+    try {
+      await this.grants.revoke(agencyId, hashToken(id));
+    } catch (error) {
+      // Deny bearer use and refresh even when the audit transaction rolled back.
+      // Keep the token-to-family lookup for another authenticated revocation attempt.
+      await this.store.client.del(grantKey);
+      throw error;
+    }
     const results = await this.store.client
       .multi()
       .set(oauthKey(agencyId, "revoked", id), "1", "EX", lifetimeSeconds.RefreshToken)
-      .del(oauthKey(agencyId, "Grant", id))
+      .del(grantKey)
       .exec();
     if (!results || results.some(([error]) => error)) throw new Error("Could not revoke grant");
   }

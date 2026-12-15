@@ -1,4 +1,4 @@
-import { RouteConfig } from "@nestjs/platform-fastify";
+import { PilotTraffic } from "./traffic";
 import { Controller, Get, Post, Req, Res, BadRequestException } from "@nestjs/common";
 import type { FastifyRequest, FastifyReply } from "fastify";
 import type { AgencyRow } from "@cpsdesk/db";
@@ -12,7 +12,7 @@ export class OAuthController {
   constructor(private oauth: OAuthService) {}
 
   @ProtocolRoute()
-  @RouteConfig({ rateLimit: { max: 40, timeWindow: "1 minute" } })
+  @PilotTraffic("authorize")
   @Get(["oauth/authorize", "oauth/authorize/:uid"])
   authorize(
     @CurrentAgency() agency: AgencyRow,
@@ -23,7 +23,7 @@ export class OAuthController {
   }
 
   @ProtocolRoute()
-  @RouteConfig({ rateLimit: { max: 60, timeWindow: "1 minute" } })
+  @PilotTraffic("token")
   @Post(["oauth/token", "oauth/revoke"])
   exchange(
     @CurrentAgency() agency: AgencyRow,
@@ -41,6 +41,7 @@ export class OAuthController {
       .split(/; */)
       .filter((c) => c.startsWith(resumeCookie + "=") || c.startsWith(resumeCookie + ".sig="))
       .join("; ");
+    if (reply.raw.destroyed || reply.sent) return;
     reply.raw.setHeader("Cache-Control", "no-store");
     reply.raw.setHeader("Referrer-Policy", "no-referrer");
     if (req.method === "POST") Object.assign(req.raw, { body: req.body });
