@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { planAnswer } from "../../../../src/modules/meetings/rules/meeting-responses";
+import {
+  planAnswer,
+  planCancellation,
+} from "../../../../src/modules/meetings/rules/meeting-responses";
 
 const now = new Date("2026-12-01T10:00:00Z");
 const staff = { kind: "staff", id: "staff", canUse: true, seesUnassigned: true } as const;
@@ -75,5 +78,33 @@ describe("planning a meeting answer", () => {
   it("denies the wrong side and closes answers at the start time even with force", () => {
     expect(planAnswer(owner, request, confirm, now)).toBeNull();
     expect(planAnswer(staff, request, { ...confirm, force: true }, request.startsAt)).toBeNull();
+  });
+});
+
+describe("planning a cancellation", () => {
+  it("records withdrawal separately when the requester takes back a pending request", () => {
+    expect(planCancellation(owner, request, "cancel", null, now)).toBeNull();
+    expect(planCancellation(owner, request, "withdraw", "Away", now)).toEqual({
+      event: "withdrawn",
+      write: {
+        action: "meeting.withdrawn",
+        change: { status: "cancelled", cancelReason: "Away" },
+      },
+    });
+  });
+
+  it("allows either side to cancel a confirmed meeting until its start", () => {
+    const booked = { ...proposal, status: "confirmed" } as const;
+    for (const viewer of [owner, staff]) {
+      expect(planCancellation(viewer, booked, "withdraw", null, now)).toBeNull();
+      expect(planCancellation(viewer, booked, "cancel", null, now)).toEqual({
+        event: "cancelled",
+        write: {
+          action: "meeting.cancelled",
+          change: { status: "cancelled", cancelReason: null },
+        },
+      });
+      expect(planCancellation(viewer, booked, "cancel", null, booked.startsAt)).toBeNull();
+    }
   });
 });

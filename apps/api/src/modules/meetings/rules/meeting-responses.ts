@@ -1,7 +1,7 @@
-import type { AnswerMeeting } from "@cpsdesk/contracts";
+import type { AnswerMeeting, CancelMeeting } from "@cpsdesk/contracts";
 import type { MeetingWrite } from "../meeting-record";
 import type { MeetingViewer } from "../view/meeting-viewer";
-import { canAnswer, type MeetingFacts } from "./meeting-rules";
+import { canAnswer, canCancel, canWithdraw, type MeetingFacts } from "./meeting-rules";
 
 type AnswerableMeeting = MeetingFacts & { id: string; durationMinutes: number };
 
@@ -38,4 +38,25 @@ export function planAnswer(
         : null;
   }
   return { event, write } as const;
+}
+
+/** Both actions close a meeting, with distinct eligibility, audit and notification events. */
+export function planCancellation(
+  viewer: MeetingViewer,
+  meeting: MeetingFacts,
+  how: "withdraw" | "cancel",
+  reason: CancelMeeting["reason"],
+  now: Date,
+) {
+  const allowed = how === "withdraw" ? canWithdraw : canCancel;
+  if (!allowed(viewer, meeting, now)) return null;
+
+  const event = how === "withdraw" ? "withdrawn" : "cancelled";
+  return {
+    event,
+    write: {
+      action: `meeting.${event}`,
+      change: { status: "cancelled", cancelReason: reason },
+    },
+  } as const;
 }
