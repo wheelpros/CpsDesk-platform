@@ -166,7 +166,14 @@ for (const { name, subdomain, m, nav, cal, shared } of LANGUAGES) {
       const hours = page.getByRole("dialog", { name: m.availabilityForm.title });
       await expect(hours.getByRole("group", { name: m.availabilityForm.hours })).toBeVisible();
       await expectNoViolations(page);
-      await hours.getByRole("button", { name: m.availabilityForm.save }).click();
+      const save = hours.getByRole("button", { name: m.availabilityForm.save });
+      const firstStart = hours.locator('input[type="time"]').first();
+      const initial = await firstStart.inputValue();
+      await firstStart.fill("23:59");
+      await save.click();
+      await expect(hours.getByRole("alert")).toHaveText(m.availabilityForm.badRange);
+      await firstStart.fill(initial);
+      await save.click();
       await expect(page.getByText(m.toast.availability)).toBeVisible();
     });
 
