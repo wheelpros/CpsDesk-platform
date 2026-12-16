@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
+import { FormAlert } from "@/shared/ui/form-alert";
 import { toast } from "@/shared/ui/sonner";
 import { filesApi } from "../files-api";
 import { refreshFiles } from "../files-queries";
@@ -43,11 +44,7 @@ export function DeleteFileDialog({ file, open, onClose }: DeleteFileDialogProps)
       pending={remove.isPending}
       onConfirm={() => remove.mutate()}
     >
-      {remove.isError && (
-        <p role="alert" className="text-[13px] text-danger">
-          {errorMessage(remove.error, t)}
-        </p>
-      )}
+      {remove.isError && <FormAlert variant="inline">{errorMessage(remove.error, t)}</FormAlert>}
     </ConfirmDialog>
   );
 }

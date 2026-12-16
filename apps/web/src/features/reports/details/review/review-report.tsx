@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { FormAlert } from "@/shared/ui/form-alert";
 import { LeaveDialog } from "@/shared/ui/leave-dialog";
-import { FormBar } from "../../common/form-bar";
+import { FormBar } from "@/shared/ui/form-bar";
 import { ReportLayout } from "../page/report-layout";
 import { ReadDay } from "../read/read-day";
 import { ReviewActivities } from "./review-activities";

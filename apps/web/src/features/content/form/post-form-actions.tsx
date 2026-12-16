@@ -2,6 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
+import { FormBar } from "@/shared/ui/form-bar";
 import type { SaveIntent } from "./model/post-form-schema";
 import { nextStep, previousStep } from "@/shared/ui/form-steps/steps";
 import { POST_STEPS, type PostStep } from "./model/post-steps";
@@ -44,56 +45,57 @@ export function PostFormActions(props: PostFormActionsProps) {
   );
 
   return (
-    <div className="flex items-center gap-2 border-t border-line bg-canvas py-3 max-tablet:fixed max-tablet:inset-x-0 max-tablet:bottom-0 max-tablet:z-20 max-tablet:px-4">
-      {previous ? (
-        <Button type="button" variant="ghost" onClick={() => onStep(previous)}>
-          <ArrowLeft aria-hidden className="rtl:-scale-x-100" />
-          {t("content.form.back")}
-        </Button>
-      ) : (
-        <Button
-          type="button"
-          variant="ghost"
-          onClick={() =>
-            void navigate(
-              postId ? { to: "/content/$id", params: { id: postId } } : { to: "/content" },
-            )
-          }
-        >
-          {t("shared.cancel")}
-        </Button>
-      )}
-      <div className="ms-auto flex items-center gap-2">
-        {next ? (
-          <>
-            {published ? (
-              <Button
-                type="button"
-                variant="secondary"
-                disabled={disabled}
-                onClick={() => onSave("publish")}
-              >
-                {t("content.form.saveChanges")}
-              </Button>
-            ) : (
-              draftButton("secondary")
-            )}
-            <Button type="button" onClick={() => onStep(next)}>
-              {t("content.form.next")}
-              <ArrowRight aria-hidden className="rtl:-scale-x-100" />
-            </Button>
-          </>
-        ) : canPublish ? (
-          <>
-            {draftButton("secondary")}
-            <Button type="button" disabled={disabled} onClick={() => onSave("publish")}>
-              {publishLabel}
-            </Button>
-          </>
+    <FormBar
+      start={
+        previous ? (
+          <Button type="button" variant="ghost" onClick={() => onStep(previous)}>
+            <ArrowLeft aria-hidden className="rtl:-scale-x-100" />
+            {t("content.form.back")}
+          </Button>
         ) : (
-          draftButton("primary")
-        )}
-      </div>
-    </div>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() =>
+              void navigate(
+                postId ? { to: "/content/$id", params: { id: postId } } : { to: "/content" },
+              )
+            }
+          >
+            {t("shared.cancel")}
+          </Button>
+        )
+      }
+    >
+      {next ? (
+        <>
+          {published ? (
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={disabled}
+              onClick={() => onSave("publish")}
+            >
+              {t("content.form.saveChanges")}
+            </Button>
+          ) : (
+            draftButton("secondary")
+          )}
+          <Button type="button" onClick={() => onStep(next)}>
+            {t("content.form.next")}
+            <ArrowRight aria-hidden className="rtl:-scale-x-100" />
+          </Button>
+        </>
+      ) : canPublish ? (
+        <>
+          {draftButton("secondary")}
+          <Button type="button" disabled={disabled} onClick={() => onSave("publish")}>
+            {publishLabel}
+          </Button>
+        </>
+      ) : (
+        draftButton("primary")
+      )}
+    </FormBar>
   );
 }

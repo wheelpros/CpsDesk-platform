@@ -6,3 +6,5 @@ A page coordinates a workflow. Extract a component when it owns a coherent inter
 - Provide keyboard navigation, accessible names, focus restoration, reduced motion and legible contrast in agency themes. Test desktop and phone.
 - Maintain matching area files, keys and interpolation tokens in ar, de, en, es, fr and it. Check server copy too. Preserve Arabic plural forms and logical spacing. Isolate mixed text inline using the AGENTS.md rules.
 - Verify locales.test.ts, changed components, affected Playwright journeys and axe. Document whether browser responses were simulated.
+
+See the [design system inventory](design-system-inventory.md) for shared UI families, ownership and reuse decisions.

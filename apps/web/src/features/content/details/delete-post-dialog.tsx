@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
+import { FormAlert } from "@/shared/ui/form-alert";
 import { toast } from "@/shared/ui/sonner";
 import { contentApi } from "../content-api";
 import { CONTENT } from "../content-queries";
@@ -44,9 +45,9 @@ export function DeletePostDialog({ post, open, onOpenChange, onDeleted }: Delete
       onConfirm={() => removal.mutate()}
     >
       {removal.isError && (
-        <p role="alert" className="text-[13px] text-danger">
+        <FormAlert variant="inline">
           {errorMessage(removal.error, t, {}, "content.delete.failed")}
-        </p>
+        </FormAlert>
       )}
     </ConfirmDialog>
   );

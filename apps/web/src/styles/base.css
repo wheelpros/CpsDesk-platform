@@ -61,3 +61,10 @@ body {
     outline-offset: 2px;
   }
 }
+
+/* A pinned action row must fit even when a translation needs two lines. */
+@variant max-sm {
+  [data-slot="form-bar"] :is(button, a) {
+    @apply h-auto min-h-10 px-2 py-1 text-center whitespace-normal;
+  }
+}
