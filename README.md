@@ -176,6 +176,8 @@ Hand-written SQL (functions, grants, `FORCE ROW LEVEL SECURITY`) goes in a custo
 
 ## Deployment
 
+See the [delivery and recovery checklist](docs/engineering/delivery-and-recovery.md) for image verification, rollback and restore rehearsals.
+
 CI builds one image per app (`apps/api/Dockerfile`, `apps/web/Dockerfile`). The Coolify proxy routes `/api` to the API. Reserve these exact paths for the API as well, ahead of the web fallback, preserving the validated agency host.
 
 - `/.well-known/oauth-authorization-server`
