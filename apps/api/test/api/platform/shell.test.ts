@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { demoEmail, DEMO_PASSWORD } from "@cpsdesk/db";
 import { shellCountsSchema } from "@cpsdesk/contracts";
+import { caller, signInAs } from "../support/people";
 import { hostOf, originOf, signIn, startTestApp, type TestApp } from "../support/test-app";
 
 let testApp: TestApp;
@@ -35,6 +36,30 @@ describe("GET /shell/counts", () => {
   it("leaves Messages and Notifications out for a client's teammate", async () => {
     const cookie = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
     expect((await counts(cookie)).json()).toEqual({});
+  });
+
+  it("rechecks revoked badge permissions on the next refresh for that agency only", async () => {
+    const { app } = testApp;
+    const director = await signInAs(app, "director");
+    const acme = await signInAs(app, "admin");
+    const beta = await signInAs(app, "admin", "beta");
+    const change = async (allowed: false | null) => {
+      const result = await caller(app)(director, "PUT", "/api/settings/permissions/roles", {
+        changes: [{ role: "admin", permission: "pages.messages", allowed }],
+      });
+      expect(result.statusCode).toBe(200);
+    };
+    expect((await counts(acme)).json()).toHaveProperty("messages", 0);
+    await change(false);
+    try {
+      const [revoked, other] = await Promise.all([counts(acme), counts(beta, "beta")]);
+      expect(revoked.statusCode).toBe(200);
+      expect(revoked.json()).not.toHaveProperty("messages");
+      expect(other.json()).toHaveProperty("messages", 0);
+    } finally {
+      await change(null);
+    }
+    expect((await counts(acme)).json()).toHaveProperty("messages", 0);
   });
 
   it("needs a session", async () => {

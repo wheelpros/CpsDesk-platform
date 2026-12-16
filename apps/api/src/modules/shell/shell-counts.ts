@@ -1,5 +1,13 @@
 import type { ShellCounts } from "@cpsdesk/contracts";
+import type { Permission } from "@cpsdesk/permissions";
 import type { UserRow } from "../../core/auth/sessions/sessions.repository";
+
+/** One authenticated request. Never retain this snapshot across menu refreshes. */
+export interface ShellViewer {
+  readonly agencyId: string;
+  readonly user: UserRow;
+  readonly holds: ReadonlySet<Permission>;
+}
 
 /**
  * One module's menu badge. Each module that has one (team forms, messages,
@@ -9,7 +17,7 @@ import type { UserRow } from "../../core/auth/sessions/sessions.repository";
  */
 export interface ShellCountSource {
   key: keyof ShellCounts;
-  count(agencyId: string, user: UserRow): Promise<number | undefined>;
+  count(viewer: ShellViewer): Promise<number | undefined>;
 }
 
 export const SHELL_COUNT_SOURCES = Symbol("SHELL_COUNT_SOURCES");

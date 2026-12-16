@@ -2,6 +2,7 @@ import { ForbiddenException, Injectable } from "@nestjs/common";
 import { DIRECTOR_ROLE } from "@cpsdesk/permissions";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { PermissionService } from "../../../core/permissions/permission.service";
+import type { ShellViewer } from "../../shell/shell-counts";
 import { ChatPartiesRepository } from "./chat-parties.repository";
 
 /** Staff with pages.messages: chats with colleagues, and the clients they answer. */
@@ -31,11 +32,19 @@ export class MessagingViewerService {
   ) {}
 
   async of(agencyId: string, user: UserRow): Promise<MessagingViewer> {
-    return user.kind === "staff" ? this.staff(agencyId, user) : this.client(agencyId, user);
+    return user.kind === "staff"
+      ? this.staff(user, await this.permissions.can(agencyId, user, "pages.messages"))
+      : this.client(agencyId, user);
   }
 
-  private async staff(agencyId: string, user: UserRow): Promise<StaffMessagingViewer> {
-    if (!(await this.permissions.can(agencyId, user, "pages.messages"))) {
+  async forShell({ agencyId, user, holds }: ShellViewer): Promise<MessagingViewer> {
+    return user.kind === "staff"
+      ? this.staff(user, holds.has("pages.messages"))
+      : this.client(agencyId, user);
+  }
+
+  private staff(user: UserRow, allowed: boolean): StaffMessagingViewer {
+    if (!allowed) {
       throw new ForbiddenException("You don't have permission to do that");
     }
     return { kind: "staff", id: user.id, name: user.name, isDirector: user.role === DIRECTOR_ROLE };

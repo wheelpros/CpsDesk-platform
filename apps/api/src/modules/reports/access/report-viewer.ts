@@ -30,15 +30,10 @@ export class ReportViewerService {
 
   async of(agencyId: string, user: UserRow): Promise<ReportViewer> {
     if (user.kind !== "staff") throw new ForbiddenException("You can't do that");
-    const viewer = await this.describe(agencyId, user);
+    const viewer = reportViewerOf(user, new Set(await this.permissions.held(agencyId, user)));
     if (viewer.holds.has("pages.daily_reports")) return viewer;
     const waiting = await this.waiting.countFor(agencyId, viewer);
     if (waiting.mine + waiting.toReview > 0) return viewer;
     throw new ForbiddenException("You don't have permission to do that");
-  }
-
-  /** The viewer without the page check, for the menu count that opens the page. */
-  async describe(agencyId: string, user: UserRow): Promise<ReportViewer> {
-    return reportViewerOf(user, new Set(await this.permissions.held(agencyId, user)));
   }
 }
