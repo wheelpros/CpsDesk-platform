@@ -32,6 +32,7 @@
     "client": "Client"
   },
   "errors": {
+    "notFound": "Ce contenu est indisponible. Vérifiez le lien ou revenez à la page précédente.",
     "unknownAgency": "Il n'y a pas d'agence à cette adresse. Vérifiez le lien que vous avez reçu.",
     "loadFailed": "Le chargement a échoué. Vérifiez votre connexion et rechargez la page.",
     "saveFailed": "L'enregistrement a échoué. Réessayez.",
