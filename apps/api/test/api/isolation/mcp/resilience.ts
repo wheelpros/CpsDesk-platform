@@ -11,7 +11,14 @@ export function resilienceCases(fixture: McpFixture) {
     const call = () => invoke(first.fetch, access_token);
     const failed = await withoutAuditInsert(portal, call);
     expect(failed.status).toBe(500);
-    expect(await failed.text()).not.toContain(user.name);
+    expect(failed.headers.get("cache-control")).toBe("no-store");
+    expect(failed.headers.get("content-type")).toContain("application/json");
+    const text = await failed.text();
+    expect(text.includes(access_token)).toBe(false);
+    expect(text).not.toContain(user.name);
+    expect(JSON.parse(text)).toStrictEqual({
+      error: { code: "internal_error", message: "Something went wrong" },
+    });
     expect((await call()).status).toBe(200);
   });
   it("refuses an otherwise valid token without Redis", async () => {
