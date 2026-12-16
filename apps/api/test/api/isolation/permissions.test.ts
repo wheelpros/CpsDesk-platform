@@ -1,14 +1,47 @@
 import {
+  auditPageSchema,
+  type AuditPage,
   currentUserSchema,
   personPermissionsSchema,
   rolePermissionsSchema,
 } from "@cpsdesk/contracts";
 import { describe, expect, it } from "vitest";
-import { caller, signInAs } from "../support/people";
+import { agencyIdOf, caller, signInAs } from "../support/people";
 import { hostOf } from "../support/test-app";
 import { twoAgencies } from "../support/two-agencies";
 
 const agencies = twoAgencies();
+
+async function settingsHistory(subdomain: string) {
+  const response = await agencies.call("GET", "/api/audit-events?area=settings", hostOf(subdomain));
+  expect(response.statusCode).toBe(200);
+  return auditPageSchema.parse(response.json());
+}
+
+async function expectChangeAndReset(
+  subdomain: string,
+  before: AuditPage,
+  target: { type: "agency" | "user"; id: string },
+) {
+  const me = await agencies.call("GET", "/api/auth/me", hostOf(subdomain));
+  const director = currentUserSchema.parse(me.json());
+  const after = await settingsHistory(subdomain);
+  expect(after.total).toBe(before.total + 2);
+  const previous = new Set(before.items.map((event) => event.id));
+  const added = after.items.filter((event) => !previous.has(event.id));
+  expect(added).toHaveLength(2);
+  for (const event of added) {
+    expect(event).toMatchObject({
+      action: target.type === "agency" ? "permissions.role_changed" : "permissions.person_changed",
+      actor: { id: director.id, role: "director" },
+      via: "browser",
+      target,
+    });
+    expect(event.changes).toEqual([
+      { field: "changes", kind: { kind: "count" }, before: null, after: 1 },
+    ]);
+  }
+}
 
 async function adminOf(subdomain: string) {
   const { app } = agencies.testApp;
@@ -49,6 +82,8 @@ describe("Directors' permission choices across agencies", () => {
       expect((await beta()).permissions.includes(permission), "Beta admin").toBe(betaAllowed);
     }
 
+    const acmeHistory = await settingsHistory("acme");
+    const betaHistory = await settingsHistory("beta");
     await expectAdmins(false, false);
     await setRole("acme", true);
     await expectAdmins(true, false);
@@ -58,6 +93,14 @@ describe("Directors' permission choices across agencies", () => {
     await expectAdmins(false, true);
     await setRole("beta", null);
     await expectAdmins(false, false);
+    await expectChangeAndReset("acme", acmeHistory, {
+      type: "agency",
+      id: await agencyIdOf(agencies.testApp.app, "acme"),
+    });
+    await expectChangeAndReset("beta", betaHistory, {
+      type: "agency",
+      id: await agencyIdOf(agencies.testApp.app, "beta"),
+    });
   });
 
   it("keeps an individual override and reset with the selected staff member", async () => {
@@ -85,11 +128,15 @@ describe("Directors' permission choices across agencies", () => {
     }
 
     expect((await beta()).permissions).not.toContain(permission);
+    const acmeHistory = await settingsHistory("acme");
+    const betaHistory = await settingsHistory("beta");
     await setOverride(true);
     expect((await beta()).permissions).toContain(permission);
     expect((await acme()).permissions).not.toContain(permission);
     await setOverride(null);
     expect((await beta()).permissions).not.toContain(permission);
     expect((await acme()).permissions).not.toContain(permission);
+    await expectChangeAndReset("beta", betaHistory, { type: "user", id: personId });
+    expect(await settingsHistory("acme")).toEqual(acmeHistory);
   });
 });
