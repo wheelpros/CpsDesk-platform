@@ -83,15 +83,22 @@ export function transportCases(fixture: McpFixture) {
     expect(rpc.error ?? rpc.result?.isError).toBeTruthy();
   });
 
-  it("rejects unrecognized arguments without disclosing the identity", async () => {
+  it("keeps extra whoami arguments out of errors and leaves the grant usable", async () => {
     const { first, user, tokens } = fixture();
     const { access_token } = await tokens();
-    const result = (await (
-      await invoke(first.fetch, access_token, { args: { agency: "beta" } })
-    ).json()) as Rpc;
-    expect(result.result?.structuredContent).toBeUndefined();
-    if (result.error) expect(result.error.code).toBe(-32602);
-    else expect(result.result?.isError).toBe(true);
-    expect(JSON.stringify(result)).not.toContain(user.name);
+    const marker = "private-test-field";
+    const reply = await invoke(first.fetch, access_token, { args: { agency: marker } });
+    expect(reply.headers.get("cache-control")).toBe("no-store");
+    const text = await reply.text();
+    expect(text.includes(access_token)).toBe(false);
+    expect(text).not.toContain(marker);
+    expect(text).not.toContain(user.name);
+    const rpc = JSON.parse(text) as Rpc;
+    expect(rpc.result?.structuredContent).toBeUndefined();
+    if (rpc.error) expect(rpc.error.code).toBe(-32602);
+    else expect(rpc.result?.isError).toBe(true);
+    const retried = await invoke(first.fetch, access_token);
+    expect(retried.status).toBe(200);
+    expect(await retried.json()).toHaveProperty("result.structuredContent.displayName", user.name);
   });
 }

@@ -1,4 +1,10 @@
 import { describe, expect, it } from "vitest";
+import {
+  clientProjectPageSchema,
+  clientProjectSchema,
+  staffProjectPageSchema,
+  staffProjectSchema,
+} from "@cpsdesk/contracts";
 import { projectSuite } from "./project-suite";
 
 const fixture = projectSuite();
@@ -70,6 +76,7 @@ describe("who sees a project", () => {
     });
     const hidden = await create(director, { clientId: f.blueDune, title: "Not Northwind's" });
     const page = (await f.call(client, "GET", "/api/projects")).json();
+    expect(page).toStrictEqual(clientProjectPageSchema.parse(page));
     expect(page.items.map((p: { id: string }) => p.id)).toContain(id);
     expect(page.items.map((p: { id: string }) => p.id)).not.toContain(hidden);
     expect(page.items[0]).not.toHaveProperty("client");
@@ -77,6 +84,9 @@ describe("who sees a project", () => {
 
     const project = (await get(client, id)).json();
     expect(project.view).toBe("client");
+    expect(project).toStrictEqual(clientProjectSchema.parse(project));
+    const staffView = (await get(director, id)).json();
+    expect(staffView).toStrictEqual(staffProjectSchema.parse(staffView));
     expect(Object.keys(project).sort()).toEqual(
       [
         "bucket",
@@ -121,6 +131,7 @@ describe("the projects list", () => {
     await create(director, { title: "Paged done", memberIds: [viewer.id], status: "completed" });
 
     const first = (await f.call(viewer.cookie, "GET", "/api/projects")).json();
+    expect(first).toStrictEqual(staffProjectPageSchema.parse(first));
     expect(first).toMatchObject({ total: 13, page: 1, pageSize: 10, canCreate: false });
     expect(first.items).toHaveLength(10);
     expect(first.stats).toEqual({ total: 13, active: 11, completed: 1, upcoming: 1 });
