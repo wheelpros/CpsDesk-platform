@@ -9,7 +9,7 @@ export const emailField = z
   .min(1, "auth.emailRequired")
   .pipe(z.email("auth.emailInvalid"));
 
-const newPasswordField = z
+export const newPasswordField = z
   .string()
   .min(1, "auth.newPasswordRequired")
   .min(PASSWORD_MIN_LENGTH, "auth.passwordTooShort")
