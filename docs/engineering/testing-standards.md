@@ -13,3 +13,5 @@ Choose tests by the risk they can detect. Keep a failing example for a bug and p
 Use the package manager pinned by package.json and the CI node version. Run `pnpm install --frozen-lockfile` for a fresh checkout. Build affected dependencies first. For API work use `pnpm --filter @cpsdesk/api... run build` and `pnpm --filter @cpsdesk/api exec vitest run <paths>`. Run web journeys with `pnpm --filter @cpsdesk/web e2e` against a disposable seeded stack. Keep secrets and browser sessions out of reports.
 
 For release evidence compare with .github/workflows/ci.yml. Distinguish local samples, measured production outcomes and targets. Report any unrun jobs.
+
+Use the [critical workflow test matrix](test-coverage-matrix.md) to select regression cases, shared fixtures and completion checks.
