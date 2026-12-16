@@ -11,6 +11,7 @@ import { Card } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
 import { PageHeader } from "@/shared/ui/page-header";
 import { staffProjectPageQuery } from "../projects-queries";
+import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { ProjectTiles } from "../project-tiles";
 import { ProjectFilters } from "./project-filters";
@@ -49,9 +50,7 @@ export function StaffProjectsPage() {
         actions={newProject}
       />
       {projects.isError && !projects.data ? (
-        <p role="alert" className="rounded-panel bg-surface px-6 py-10 text-center text-danger">
-          {t("errors.loadFailed")}
-        </p>
+        <LoadFailure error={projects.error} />
       ) : (
         <>
           <ProjectTiles stats={projects.data?.stats} />

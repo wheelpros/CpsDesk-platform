@@ -1,7 +1,7 @@
 import ar from "../../src/locales/ar/index";
 import en from "../../src/locales/en/index";
 import { expectNoViolations } from "../support/accessibility";
-import { agencyUrl, DEMO_PASSWORD } from "../support/environment";
+import { agencyUrl, DEMO_PASSWORD, sessionFile } from "../support/environment";
 import { expect, test } from "../support/fixtures";
 
 type Copy = typeof en.projects;
@@ -31,5 +31,28 @@ for (const { name, subdomain, m } of LANGUAGES) {
     await expect(rows.getByText(m.bucket.active, { exact: true })).toHaveCount(0);
     await expect(rows.getByText(m.bucket.upcoming, { exact: true })).toHaveCount(0);
     await expectNoViolations(page);
+  });
+}
+
+for (const { agency, copy } of [
+  { agency: "acme", copy: en },
+  { agency: "beta", copy: ar },
+]) {
+  test.describe(`${agency} project list errors`, () => {
+    test.use({ storageState: sessionFile(agency) });
+
+    test("explains denied access instead of asking for a reload", async ({ page }) => {
+      await page.route(
+        (url) => url.pathname === "/api/projects",
+        (route) =>
+          route.fulfill({
+            status: 403,
+            json: { error: { code: "forbidden", message: "Denied" } },
+          }),
+      );
+      await page.goto(agencyUrl(agency, "/projects"));
+      await expect(page.getByRole("alert").filter({ hasText: copy.errors.noAccess })).toBeVisible();
+      await expect(page.getByText(copy.errors.loadFailed, { exact: true })).toHaveCount(0);
+    });
   });
 }
