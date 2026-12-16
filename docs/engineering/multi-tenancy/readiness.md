@@ -1,45 +1,49 @@
 # Readiness
 
-State on 16 December 2026. Merged in [PR 47](https://github.com/wheelpros/CpsDesk-platform/pull/47).
+State on 16 December 2026, evening. The code was merged in [PR 47](https://github.com/wheelpros/CpsDesk-platform/pull/47).
 
-**The code is merged. The live platform is not ready for agency subdomains.** Production runs an older release, has no wildcard route or certificate, and has no backup outside its own server.
+**The first agency is live** at `wzone.cpsdesk.com`. New agencies get their own server and domain, so wildcard routing is no longer needed. The main gap is an automatic backup outside the server.
 
 ## Where each part stands
 
-| Part                                            | State                                                    |
-| ----------------------------------------------- | -------------------------------------------------------- |
-| Agency names, creation, lifecycle and hardening | Built and tested locally                                 |
-| Wildcard routing                                | Rehearsed locally with the proxy version the server uses |
-| DNS on Cloudflare                               | Done, every site checked                                 |
-| Wildcard certificate and live routes            | Written up, not applied                                  |
-| Production release, off-server backup           | Not started                                              |
-| Portal move                                     | Runbook written, not rehearsed                           |
-| Monitoring                                      | Planned, nothing changed in Grafana                      |
-| Management dashboard                            | Boundaries written up, not built                         |
+| Part                                            | State                                                                                                   |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Agency names, creation, lifecycle and hardening | Live                                                                                                    |
+| Production release                              | Done, rehearsed first on a restored copy of the database. Migrations run to 0062. `TRUST_PROXY` is set  |
+| First agency                                    | Opened with `create`. The Director accepted the invitation and signed in                                |
+| Addresses and certificates                      | Live on `cpsdesk.com`, listed in [infrastructure](infrastructure.md#1-live-addresses)                   |
+| Portal move                                     | [Closed](portal-move.md). The old agency is archived, with its data kept                                |
+| Wildcard routing                                | Rehearsed locally, then dropped                                                                         |
+| Backups                                         | Nightly database copies on the same server, and Hostinger's weekly server copies. Nothing else off-site |
+| Monitoring                                      | [Planned](monitoring.md). Coolify alerts are off and the Grafana rules are paused                       |
+| Management dashboard                            | Boundaries written up, not built                                                                        |
 
-## Checks run
+## Checked on the live agency
 
-| Check                                          | Result                                                 |
-| ---------------------------------------------- | ------------------------------------------------------ |
-| Database suite                                 | 81 of 81 passed                                        |
-| Web suite                                      | 423 of 423 passed                                      |
-| API suite                                      | 1,376 passed, 1 skipped (the opt-in MCP capacity test) |
-| Type check, lint of the source, build          | Passed                                                 |
-| Wildcard routing rehearsal                     | Every host reached the right service                   |
-| Browser journeys (Playwright)                  | Not run                                                |
-| Two agencies on real subdomains with TLS       | Not run, needs the isolated stack                      |
-| Six languages on two agencies                  | Not run. The language files are checked for parity     |
-| Certificate renewal, restore, portal rehearsal | Not run, each needs approval                           |
+- The home page, `/api/agency` and `/api/health/ready` answer with a valid certificate.
+- An uploaded file was saved, listed after a reload and opened again.
+- The invitation email arrived with the right address and sender.
 
-An earlier run of all suites in parallel failed because the database containers started too slowly. The suites were then run one at a time. The repository-wide lint and format checks also report files under `.worktrees` and `.impeccable`, which this work doesn't touch.
+Not checked there: every module, all six languages, a full restore that includes the file store, and certificate renewal.
 
-## Before the first agency goes live
+## Checks run before the merge
 
-1. Review and merge the branch. Done in PR 47.
-2. Set up an off-server backup and prove a restore.
-3. Prove the wildcard on an isolated stack with `agency1` and `agency2`.
-4. Release production and set `TRUST_PROXY` to the proxy's real network.
-5. Add the production wildcard, then open the first agency with the command.
+| Check                                 | Result                                                 |
+| ------------------------------------- | ------------------------------------------------------ |
+| Database suite                        | 81 of 81 passed                                        |
+| Web suite                             | 423 of 423 passed                                      |
+| API suite                             | 1,376 passed, 1 skipped (the opt-in MCP capacity test) |
+| Type check, lint of the source, build | Passed                                                 |
+| Wildcard routing rehearsal            | Every host reached the right service                   |
+
+An earlier run of all suites in parallel failed because the database containers started too slowly. The suites were then run one at a time. Later changes are covered by the checks on each pull request.
+
+## Next
+
+1. Set up automatic backups outside the server for the database and the file store, and prove a restore.
+2. Turn on alerts for failed deployments, failed backups and outages.
+3. Install the server's updates and review what it exposes to the internet.
+4. Write the checklist for opening an agency on its own server.
 
 ## Decisions still needed
 
