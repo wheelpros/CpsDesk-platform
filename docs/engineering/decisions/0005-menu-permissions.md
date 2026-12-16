@@ -1,6 +1,6 @@
 # Resolve menu permissions once per request
 
-**Status** Implemented locally for P10. Review pending.
+**Status** Merged in [PR #61](https://github.com/wheelpros/CpsDesk-platform/pull/61) at `e57c9a8`. The timings below cover an intermediate implementation. See [workflow ownership](../workflow-ownership.md) for exceptions.
 
 ## Context
 
