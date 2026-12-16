@@ -1,6 +1,7 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { demoEmail, DEMO_PASSWORD } from "@cpsdesk/db";
 import { shellCountsSchema } from "@cpsdesk/contracts";
+import { PermissionsRepository } from "../../../src/core/permissions/permissions.repository";
 import { caller, signInAs } from "../support/people";
 import { hostOf, originOf, signIn, startTestApp, type TestApp } from "../support/test-app";
 
@@ -28,9 +29,15 @@ describe("GET /shell/counts", () => {
     ["client", { messages: 0, notifications: 0 }],
   ] as const)("answers the %s with the shared contract", async (role, expected) => {
     const cookie = await signIn(testApp.app, "acme", DEMO_PASSWORD, demoEmail(role, "acme"));
-    const res = await counts(cookie);
-    expect(res.statusCode).toBe(200);
-    expect(shellCountsSchema.parse(res.json())).toEqual(expected);
+    const lookups = vi.spyOn(testApp.app.get(PermissionsRepository), "rowsFor");
+    try {
+      const res = await counts(cookie);
+      expect(res.statusCode).toBe(200);
+      expect(shellCountsSchema.parse(res.json())).toEqual(expected);
+      expect(lookups).toHaveBeenCalledTimes(role === "client" ? 0 : 1);
+    } finally {
+      lookups.mockRestore();
+    }
   });
 
   it("leaves Messages and Notifications out for a client's teammate", async () => {

@@ -9,7 +9,7 @@ export class UnreadNotificationsSource implements ShellCountSource {
 
   constructor(private readonly notifications: NotificationsService) {}
 
-  count({ agencyId, user }: ShellViewer): Promise<number | undefined> {
-    return this.notifications.unreadFor(agencyId, user);
+  count(viewer: ShellViewer): Promise<number | undefined> {
+    return this.notifications.unreadFor(viewer);
   }
 }

@@ -2,6 +2,7 @@ import { ForbiddenException, Injectable } from "@nestjs/common";
 import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { staffReads } from "../../core/permissions/staff-reads";
 import { PermissionService } from "../../core/permissions/permission.service";
+import type { ShellViewer } from "../shell/shell-counts";
 import { LiveListenerPolicy } from "../../core/realtime/live-listener";
 
 /**
@@ -19,6 +20,12 @@ export class NotificationReaders {
     if (user.kind === "staff")
       return this.permissions.can(agencyId, user, staffReads.notifications);
     return this.listeners.allows(agencyId, user);
+  }
+
+  async forShell({ agencyId, user, holds }: ShellViewer): Promise<boolean> {
+    return user.kind === "staff"
+      ? holds.has(staffReads.notifications)
+      : this.listeners.allows(agencyId, user);
   }
 
   async assert(agencyId: string, user: UserRow): Promise<void> {
