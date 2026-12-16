@@ -1,41 +1,19 @@
 import { ConflictException, Injectable } from "@nestjs/common";
-import { PHASE_FILE_LIMIT, type Phase, type PhaseFileKind, type Project } from "@cpsdesk/contracts";
+import { PHASE_FILE_LIMIT, type Phase, type Project } from "@cpsdesk/contracts";
 import type { Actor, FilePurpose } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
-import { cleanFileName, sniffDocument } from "../../../core/storage/upload/document-kind";
 import type { Upload } from "../../../core/storage/upload/read-upload";
-import { toStoredImage } from "../../../core/storage/image/stored-image";
 import { StorageService } from "../../../core/storage/storage.service";
 import { PhasesService } from "../phases/phases.service";
 import { ProjectViewerService } from "../project-viewer";
 import { ProjectsService } from "../projects.service";
+import { prepareProjectFile, type PreparedProjectFile } from "./prepare-project-file";
 import {
   ProjectFilesRepository,
   type NewFile,
   type StoredFileRow,
 } from "./project-files.repository";
-
-/** The lists a phase keeps, as the API names them. */
-export const PHASE_FILE_KINDS = {
-  team: "phase_team",
-  client: "phase_client",
-  gallery: "phase_gallery",
-  client_images: "phase_client_image",
-} as const satisfies Record<PhaseFileKind, FilePurpose>;
-
-const IMAGE_PURPOSES: readonly FilePurpose[] = [
-  "phase_gallery",
-  "phase_client_image",
-  "phase_cover",
-  "project_image",
-];
-
-interface Prepared {
-  bytes: Buffer;
-  name: string;
-  contentType: string;
-}
 
 /**
  * Files on projects and phases: uploads, removals and checked downloads. The
@@ -61,7 +39,7 @@ export class ProjectFilesService {
     actor: Actor,
   ): Promise<Phase> {
     await this.phases.editable(agencyId, user, ids.projectId, ids.phaseId);
-    const prepared = await prepare(purpose, upload);
+    const prepared = await prepareProjectFile(purpose, upload);
     await this.store(agencyId, { ...ids, purpose }, prepared, actor);
     return this.phases.get(agencyId, user, ids.projectId, ids.phaseId);
   }
@@ -89,7 +67,7 @@ export class ProjectFilesService {
     actor: Actor,
   ): Promise<Project> {
     await this.projects.editable(agencyId, user, projectId);
-    const prepared = await prepare("project_image", upload);
+    const prepared = await prepareProjectFile("project_image", upload);
     await this.store(
       agencyId,
       { projectId, phaseId: null, purpose: "project_image" },
@@ -128,7 +106,7 @@ export class ProjectFilesService {
   private async store(
     agencyId: string,
     owner: { projectId: string; phaseId: string | null; purpose: FilePurpose },
-    prepared: Prepared,
+    prepared: PreparedProjectFile,
     actor: Actor,
   ) {
     const folder = owner.phaseId
@@ -153,24 +131,3 @@ export class ProjectFilesService {
     if (outcome.replacedKey) await this.storage.removeQuietly([outcome.replacedKey]);
   }
 }
-
-/** Images are re-encoded; documents keep their bytes once their type is known from them. */
-async function prepare(purpose: FilePurpose, upload: Upload): Promise<Prepared> {
-  if (IMAGE_PURPOSES.includes(purpose)) {
-    const image = await toStoredImage(upload.bytes);
-    const base = cleanFileName(upload.name, "image").replace(/\.[^.]*$/, "");
-    return {
-      bytes: image.content,
-      name: `${base || "image"}.webp`,
-      contentType: image.contentType,
-    };
-  }
-  const kind = sniffDocument(upload.bytes, upload.name);
-  return {
-    bytes: upload.bytes,
-    name: cleanFileName(upload.name, `file.${kind.extension}`),
-    contentType: kind.contentType,
-  };
-}
-
-export const isImagePurpose = (purpose: FilePurpose) => IMAGE_PURPOSES.includes(purpose);
