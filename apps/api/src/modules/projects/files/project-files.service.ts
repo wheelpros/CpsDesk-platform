@@ -8,7 +8,7 @@ import type { Upload } from "../../../core/storage/upload/read-upload";
 import { toStoredImage } from "../../../core/storage/image/stored-image";
 import { StorageService } from "../../../core/storage/storage.service";
 import { PhasesService } from "../phases/phases.service";
-import { canEditPhase, canEditProject } from "../project-rules";
+import { canEditPhase } from "../project-rules";
 import { ProjectViewerService } from "../project-viewer";
 import { ProjectsService } from "../projects.service";
 import {
@@ -89,7 +89,7 @@ export class ProjectFilesService {
     upload: Upload,
     actor: Actor,
   ): Promise<Project> {
-    await this.editableProject(agencyId, user, projectId);
+    await this.projects.editable(agencyId, user, projectId);
     const prepared = await prepare("project_image", upload);
     await this.store(
       agencyId,
@@ -106,7 +106,7 @@ export class ProjectFilesService {
     projectId: string,
     actor: Actor,
   ): Promise<Project> {
-    await this.editableProject(agencyId, user, projectId);
+    await this.projects.editable(agencyId, user, projectId);
     const owner = { projectId, phaseId: null };
     const key = await this.files.remove(agencyId, owner, { purpose: "project_image" }, actor);
     if (key) await this.storage.removeQuietly([key]);
@@ -163,14 +163,6 @@ export class ProjectFilesService {
     const { record } = await this.phases.visible(agencyId, viewer, ids.projectId, ids.phaseId);
     if (!canEditPhase(viewer, record.phase))
       throw new ForbiddenException("You can't edit this phase");
-  }
-
-  private async editableProject(agencyId: string, user: UserRow, projectId: string) {
-    const viewer = await this.viewers.staff(agencyId, user);
-    const record = await this.projects.visible(agencyId, viewer, projectId);
-    if (!canEditProject(viewer, record.project)) {
-      throw new ForbiddenException("You can't edit this project");
-    }
   }
 }
 
