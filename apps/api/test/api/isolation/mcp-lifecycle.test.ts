@@ -2,6 +2,7 @@ import { expect, it, vi } from "vitest";
 import { Logger } from "@nestjs/common";
 import { ageSession } from "../support/mcp/session-age.repository";
 import { OAuthRedis, oauthKey } from "../../../src/modules/oauth/provider/oauth-redis";
+import { RefusalsRepository } from "../../../src/modules/connected-apps/grants/refusals.repository";
 import { lifetimeSeconds } from "../../../src/modules/oauth/policy";
 import { replica } from "../support/mcp/replica";
 import { activityPage } from "@cpsdesk/contracts";
@@ -62,26 +63,41 @@ it("expires single-use codes and keeps access and refresh deadlines independent"
   expect((await exchange(first.fetch, refresh(rotated.refresh_token))).status).toBe(400);
 });
 
-it.each(["idle", "absolute", "logout"] as const)(
-  "closes just the originating grant on observed session end (%s)",
+it("closes just the originating grant on sign-out", async () => {
+  const { portal, first, second, tokens } = fixture();
+  const session = await signIn(portal.app, "demo");
+  const pair = await tokens(session);
+  const independent = await tokens();
+  const result = await caller(portal.app, "demo")(session, "POST", "/api/auth/sign-out");
+  expect(result.statusCode).toBe(204);
+  expect((await invoke(first.fetch, pair.access_token)).status).toBe(401);
+  expect((await exchange(second.fetch, refresh(pair.refresh_token))).status).toBe(400);
+  expect((await invoke(second.fetch, independent.access_token)).status).toBe(200);
+});
+
+it.each(["idle", "absolute"] as const)(
+  "keeps the app connected after its portal session times out, until the person is deactivated (%s)",
   async (mode) => {
-    const { portal, first, second, tokens } = fixture();
-    const session = await signIn(portal.app, "demo");
+    const { portal, first, second, cookie, tokens } = fixture();
+    const call = caller(portal.app, "demo");
+    const session = await signInAs(portal.app, "admin", "demo");
+    const { id } = (await call(session, "GET", "/api/auth/me")).json() as { id: string };
     const pair = await tokens(session);
-    const independent = await tokens();
-    if (mode !== "logout") {
-      await ageSession(portal, session, mode);
-      // Characterize the distinction between elapsed browser time and observed revocation.
-      expect((await invoke(first.fetch, pair.access_token)).status).toBe(200);
-      const me = await caller(portal.app, "demo")(session, "GET", "/api/auth/me");
-      expect(me.statusCode).toBe(401);
-    } else {
-      const result = await caller(portal.app, "demo")(session, "POST", "/api/auth/sign-out");
-      expect(result.statusCode).toBe(204);
-    }
-    expect((await invoke(first.fetch, pair.access_token)).status).toBe(401);
-    expect((await exchange(second.fetch, refresh(pair.refresh_token))).status).toBe(400);
-    expect((await invoke(second.fetch, independent.access_token)).status).toBe(200);
+    await ageSession(portal, session, mode);
+
+    expect((await call(session, "GET", "/api/auth/me")).statusCode).toBe(401);
+    expect((await invoke(first.fetch, pair.access_token)).status).toBe(200);
+    const response = await exchange(second.fetch, refresh(pair.refresh_token));
+    expect(response.status).toBe(200);
+    const next = (await response.json()) as Pair;
+    expect((await call(session, "GET", "/api/auth/me")).statusCode).toBe(401);
+
+    const active = (on: boolean) =>
+      call(cookie, "PUT", "/api/settings/staff/" + id + "/active", { active: on });
+    expect((await active(false)).statusCode).toBe(200);
+    expect((await active(true)).statusCode).toBe(200);
+    expect((await invoke(first.fetch, next.access_token)).status).toBe(401);
+    expect((await exchange(second.fetch, refresh(next.refresh_token))).status).toBe(400);
   },
 );
 
@@ -230,5 +246,40 @@ it("emits a bounded consent denial diagnostic without the request or user", asyn
     expect(decisions[0]?.[0]).toEqual(expected);
   } finally {
     logs.mockRestore();
+  }
+});
+
+it("records a refused app in that agency's Tracking only", async () => {
+  const { portal, first, cookie } = fixture();
+  const refusals = async (agency: "demo" | "beta", session: string) => {
+    const reply = await caller(portal.app, agency)(session, "GET", "/api/audit-events");
+    expect(reply.statusCode).toBe(200);
+    const { items } = reply.json() as { items: { action: string }[] };
+    return items.filter((event) => event.action === "connected_app.refused");
+  };
+  const before = (await refusals("demo", cookie)).length;
+  await authorize(first.fetch, cookie, "deny");
+  const after = await refusals("demo", cookie);
+  expect(after).toHaveLength(before + 1);
+  expect(JSON.stringify(after[0])).toContain("ChatGPT");
+  expect(await refusals("beta", await signIn(portal.app, "beta"))).toEqual([]);
+});
+
+it("still refuses the app when the refusal can't be recorded", async () => {
+  const { first, cookie } = fixture();
+  const record = vi
+    .spyOn(RefusalsRepository.prototype, "record")
+    .mockRejectedValue(new Error("database unavailable"));
+  const errors = vi.spyOn(Logger.prototype, "error");
+  try {
+    const response = await authorize(first.fetch, cookie, "deny");
+    expect(response.error).toBe("access_denied");
+    expect(errors).toHaveBeenCalledWith({
+      event: "oauth_refusal_not_recorded",
+      applicationId: "cpsdesk-chatgpt",
+    });
+  } finally {
+    record.mockRestore();
+    errors.mockRestore();
   }
 });
