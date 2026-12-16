@@ -11,6 +11,7 @@ import { LoginSlideshow } from "./login-slideshow";
 
 interface AuthLayoutProps {
   title: string;
+  titleIncludesAgency?: boolean;
   lede?: ReactNode;
   children?: ReactNode;
   /** Links under a divider at the bottom of the card, such as "Back to sign in". */
@@ -21,10 +22,16 @@ interface AuthLayoutProps {
  * The card every signed-out page shares, as on the original portal: the
  * agency's logo, a heading and its lede, the form, and the copyright line.
  */
-export function AuthLayout({ title, lede, children, footer }: AuthLayoutProps) {
+export function AuthLayout({
+  title,
+  titleIncludesAgency,
+  lede,
+  children,
+  footer,
+}: AuthLayoutProps) {
   const { t } = useTranslation();
   const agencyName = useAgencyName();
-  usePageTitle(title);
+  usePageTitle(title, titleIncludesAgency);
   return (
     <div className="grid min-h-dvh grid-rows-[auto_1fr] bg-canvas">
       <header className="flex justify-end p-4">

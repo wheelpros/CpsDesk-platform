@@ -4,14 +4,18 @@ import type { Permission } from "@cpsdesk/permissions";
 import { isUnauthorized } from "@/shared/lib/api";
 import { authApi } from "@/features/auth/auth-api";
 import { stopPushInThisBrowser } from "@/shared/push/browser-push";
-
-const ME = ["me"] as const;
+import { ME, refreshSessionCache, replaceSession } from "./session-cache";
 
 /** The signed-in person, or null when signed out. Route guards read the same cache entry. */
 export const meQuery = queryOptions({
   queryKey: ME,
-  queryFn: (): Promise<CurrentUser | null> =>
-    authApi.me().catch((error) => (isUnauthorized(error) ? null : Promise.reject(error))),
+  queryFn: async ({ client, signal }): Promise<CurrentUser | null> => {
+    const user = await authApi
+      .me()
+      .catch((error) => (isUnauthorized(error) ? null : Promise.reject(error)));
+    if (!signal.aborted) refreshSessionCache(client, user);
+    return user;
+  },
   staleTime: 60_000,
 });
 
@@ -33,7 +37,7 @@ export function useAcceptInvitation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: AcceptInvitation) => authApi.acceptInvitation(input),
-    onSuccess: (user) => queryClient.setQueryData(ME, user),
+    onSuccess: (user) => replaceSession(queryClient, user),
   });
 }
 
@@ -41,7 +45,7 @@ export function useSignIn() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: SignIn) => authApi.signIn(input),
-    onSuccess: (user) => queryClient.setQueryData(ME, user),
+    onSuccess: (user) => replaceSession(queryClient, user),
   });
 }
 
@@ -53,10 +57,7 @@ export function useSignOut() {
       await stopPushInThisBrowser();
       return authApi.signOut();
     },
-    onSettled: () => {
-      queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== "agency" });
-      queryClient.setQueryData(ME, null);
-    },
+    onSettled: () => replaceSession(queryClient, null),
   });
 }
 

@@ -78,5 +78,6 @@ test("an invitation that no longer works says who can send a new one", async ({ 
 
 test("a link without its token says so instead of showing a form", async ({ page }) => {
   await page.goto(agencyUrl("acme", "/accept-invitation"));
+  await expect(page).toHaveTitle(/^\u2068Join Acme Agency\u2069$/);
   await expect(page.getByText("This link is missing part of its address.")).toBeVisible();
 });

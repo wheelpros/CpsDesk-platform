@@ -19,6 +19,10 @@ export class ChatsService {
   /** The viewer's chats that have messages, newest first. */
   async list(agencyId: string, user: UserRow): Promise<ChatList> {
     const viewer = await this.viewers.of(agencyId, user);
+    return this.listForViewer(agencyId, viewer);
+  }
+
+  async listForViewer(agencyId: string, viewer: MessagingViewer): Promise<ChatList> {
     const listed = await this.listed(agencyId, viewer);
     return { items: listed.map((record) => summaryOf(record, viewer)) };
   }

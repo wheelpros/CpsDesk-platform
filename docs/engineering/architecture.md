@@ -11,6 +11,8 @@ One deployment serves isolated agencies. A request enters the NestJS API through
 
 See the [module ownership and dependency review](module-boundaries.md) for the diagrams and migration sequence. Follow the [tenant query decision](decisions/0004-tenant-query-ownership.md) when sharing a transaction.
 
+See [menu permission lifetime](decisions/0005-menu-permissions.md) for request-scoped badge reads, browser cache isolation and the local P10 measurements.
+
 ## Make a durable decision
 
 For changes crossing module, security or persistence boundaries record context, options, chosen owner, trade-offs, rollback and observable acceptance criteria in decisions/. Start with an existing module unless a separate lifecycle justifies another boundary. Cite real dependencies and measured load when proposing new services.

@@ -1,6 +1,6 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
-import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
-import type { ShellCountSource } from "../../shell/shell-counts";
+import type { ShellCountSource, ShellViewer } from "../../shell/shell-counts";
+import { MessagingViewerService } from "../access/messaging-viewer";
 import { ChatsService } from "./chats.service";
 
 /** The Messages badge: unread messages across the viewer's chats, muted ones left out. */
@@ -8,11 +8,15 @@ import { ChatsService } from "./chats.service";
 export class UnreadMessagesSource implements ShellCountSource {
   readonly key = "messages";
 
-  constructor(private readonly chats: ChatsService) {}
+  constructor(
+    private readonly chats: ChatsService,
+    private readonly viewers: MessagingViewerService,
+  ) {}
 
-  async count(agencyId: string, user: UserRow): Promise<number | undefined> {
+  async count(shell: ShellViewer): Promise<number | undefined> {
     try {
-      const { items } = await this.chats.list(agencyId, user);
+      const viewer = await this.viewers.forShell(shell);
+      const { items } = await this.chats.listForViewer(shell.agencyId, viewer);
       return items
         .filter((chat) => chat.mutedUntil === null)
         .reduce((total, chat) => total + chat.unread, 0);

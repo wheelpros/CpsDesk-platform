@@ -8,6 +8,7 @@ import type {
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { notFound, isUuid } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
+import type { ShellViewer } from "../../shell/shell-counts";
 import { NotificationDelivery } from "../deliver/notification-delivery";
 import { NotificationReaders } from "../notification-readers";
 import { toNotificationItem } from "./notification-item";
@@ -60,8 +61,8 @@ export class NotificationsService {
   }
 
   /** The badge: undefined for someone without notifications. */
-  async unreadFor(agencyId: string, user: UserRow): Promise<number | undefined> {
-    if (!(await this.readers.allows(agencyId, user))) return undefined;
-    return this.notices.countUnread(agencyId, user.id);
+  async unreadFor(viewer: ShellViewer): Promise<number | undefined> {
+    if (!(await this.readers.forShell(viewer))) return undefined;
+    return this.notices.countUnread(viewer.agencyId, viewer.user.id);
   }
 }
