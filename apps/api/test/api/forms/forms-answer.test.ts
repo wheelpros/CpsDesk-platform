@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { ClientFormPage, FormDetail, FormResponse, MyFormPage } from "@cpsdesk/contracts";
+import type { ClientFormPage, FormDetail, FormResponse } from "@cpsdesk/contracts";
 import { auditEvents, clientStaff, DEMO_PASSWORD, demoEmail, eq, withTenant } from "@cpsdesk/db";
 import { asInput, checklist, formFixtures, question, simple } from "../support/form-fixtures";
 import { PDF } from "../support/library-fixtures";
@@ -32,8 +32,6 @@ afterAll(async () => {
   await testApp?.close();
 });
 
-const myList = async (cookie: string, query = ""): Promise<MyFormPage> =>
-  (await f.call(cookie, "GET", `/api/me/forms${query}`)).json();
 const idsOf = (form: FormDetail) =>
   form.sections.flatMap((section) => section.questions.map((q) => q.id));
 const textAnswer = (questionId: string, text: string) => ({ questionId, value: { text } });
@@ -54,13 +52,17 @@ describe("a client's forms", () => {
   it("lists released ones, waiting first, with no author, note or reviewer", async () => {
     const waiting = await use.create(director, { title: "Waiting here" });
     const done = await answered({ title: "Answered here" });
-    const page = await myList(client);
+    const page = await use.myList(client);
     const item = page.items.find((i) => i.id === waiting.id)!;
     expect(Object.keys(item).sort()).toEqual(
       ["firstQuestions", "id", "questionCount", "since", "started", "status", "title"].sort(),
     );
-    expect((await myList(client, "?status=answered")).items.map((i) => i.id)).toContain(done.id);
-    expect((await myList(client, "?status=waiting")).items.map((i) => i.id)).not.toContain(done.id);
+    expect((await use.myList(client, "?status=answered")).items.map((i) => i.id)).toContain(
+      done.id,
+    );
+    expect((await use.myList(client, "?status=waiting")).items.map((i) => i.id)).not.toContain(
+      done.id,
+    );
     expect(page.counts.waiting + page.counts.answered).toBe(page.total);
   });
 
@@ -150,7 +152,7 @@ describe("sending answers", () => {
 
   it("freezes the form", async () => {
     const form = await answered();
-    const after: FormDetail = (await f.call(director, "GET", `/api/forms/${form.id}`)).json();
+    const after = await use.detail(director, form.id);
     expect(after).toMatchObject({ status: "completed", can: { edit: false, withdraw: false } });
     const edit = await f.call(director, "PUT", `/api/forms/${form.id}`, asInput(after));
     expect(edit.json().error.code).toBe("form_changed");

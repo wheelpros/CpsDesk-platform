@@ -42,7 +42,7 @@ const save = (cookie: string, form: FormDetail, overrides = {}) =>
   f.call(cookie, "PUT", `/api/forms/${form.id}`, asInput(form, overrides));
 const act = (cookie: string, form: FormDetail, action: string, extra = {}) =>
   f.call(cookie, "POST", `/api/forms/${form.id}/${action}`, { version: form.version, ...extra });
-const latest = async (id: string): Promise<FormDetail> => (await open(director, id)).json();
+const latest = (id: string) => use.detail(director, id);
 
 describe("building a form", () => {
   it("waits for review, unless a reviewer built it", async () => {
@@ -180,7 +180,7 @@ describe("reviewing", () => {
     expect(
       (await act(reviewer.cookie, form, "return", { note: "Ask for Friday" })).statusCode,
     ).toBe(204);
-    const returned: FormDetail = (await open(author.cookie, form.id)).json();
+    const returned = await use.detail(author.cookie, form.id);
     expect(returned).toMatchObject({ status: "returned", reviewNote: "Ask for Friday" });
     const again = (await save(author.cookie, returned)).json();
     expect(again).toMatchObject({ status: "review", reviewNote: null });
@@ -190,7 +190,7 @@ describe("reviewing", () => {
     const other = await f.staff("account_manager", "Omar Other");
     const form = await use.create(author.cookie);
     expect(form.can).toMatchObject({ edit: true, review: false });
-    const seen: FormDetail = (await open(other.cookie, form.id)).json();
+    const seen = await use.detail(other.cookie, form.id);
     expect(seen.can).toMatchObject({ edit: false, review: true, withdraw: true });
     expect((await save(other.cookie, seen)).statusCode).toBe(403);
     expect((await act(other.cookie, seen, "approve")).statusCode).toBe(204);
