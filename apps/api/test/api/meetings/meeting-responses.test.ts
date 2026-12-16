@@ -1,10 +1,45 @@
 import { describe, expect, it } from "vitest";
+import { apiErrorSchema, meetingSchema } from "@cpsdesk/contracts";
 import { signInAs } from "../support/people";
 import { meetingFixture } from "./meeting-fixture";
 
 const fixture = meetingFixture();
 
 describe("answering and cancelling", () => {
+  it("validates the request before any write and exposes only the public error contract", async () => {
+    const { f, manager, director, admin, booking } = fixture();
+    const created = await f.call(manager, "POST", "/api/meetings", booking({ mode: "proposal" }));
+    expect(created.statusCode).toBe(201);
+    const path = `/api/meetings/${created.json().id}`;
+    const original = (await f.call(manager, "GET", path)).json();
+    expect(original).toStrictEqual(meetingSchema.parse(original));
+    const marker = "private-test-note";
+    const invalid = await f.call(manager, "POST", `${path}/answer`, {
+      answer: marker,
+      message: marker,
+      version: 1,
+    });
+    const denied = await f.call(admin, "POST", `${path}/cancel`, { version: 1, reason: marker });
+    const hidden = await f.call(director, "GET", path);
+    const missing = await f.call(manager, "GET", `/api/meetings/${crypto.randomUUID()}`);
+    for (const [response, status, code] of [
+      [invalid, 400, "bad_request"],
+      [denied, 403, "forbidden"],
+      [hidden, 404, "not_found"],
+      [missing, 404, "not_found"],
+    ] as const) {
+      expect(response.statusCode).toBe(status);
+      expect(response.headers["content-type"]).toContain("application/json");
+      const body = response.json();
+      expect(body).toStrictEqual(apiErrorSchema.parse(body));
+      expect(body.error.code).toBe(code);
+      expect(response.body).not.toContain(marker);
+      expect(response.body).not.toContain(original.topic);
+    }
+    expect(hidden.json()).toEqual(missing.json());
+    expect((await f.call(manager, "GET", path)).json()).toEqual(original);
+  });
+
   it("keeps a proposal pending and silent until the other side answers the current version", async () => {
     const { testApp, f, manager, booking } = fixture();
     const client = await signInAs(testApp.app, "client");
@@ -24,6 +59,8 @@ describe("answering and cancelling", () => {
     expect(cancel.statusCode).toBe(403);
     const stale = await f.call(client, "POST", `${url}/answer`, { ...decline, version: 2 });
     expect(stale.statusCode).toBe(409);
+    expect(stale.json()).toStrictEqual(apiErrorSchema.parse(stale.json()));
+    expect(stale.json().error.code).toBe("conflict");
     await testApp.mailSettled();
     expect(testApp.mail.sent).toHaveLength(before);
     expect((await f.call(client, "GET", url)).json()).toMatchObject({
@@ -34,6 +71,7 @@ describe("answering and cancelling", () => {
 
     const answered = await f.call(client, "POST", `${url}/answer`, decline);
     expect(answered.statusCode).toBe(200);
+    expect(answered.json()).toStrictEqual(meetingSchema.parse(answered.json()));
     expect(answered.json()).toMatchObject({
       status: "declined",
       attendeeMessage: decline.message,
