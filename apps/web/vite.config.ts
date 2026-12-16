@@ -12,6 +12,8 @@ export default defineConfig({
   },
   // Loaded on demand, so the dev server would otherwise find it late and reload the page under the reader.
   optimizeDeps: { include: ["pdfjs-dist", "react-dropzone"] },
+  // The production CSP refuses data: fonts, so even the tiny subset files stay files.
+  build: { assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined) },
   server: {
     port: 5173,
     // Each agency is its own subdomain: acme.cpsdesk.localhost:5173
