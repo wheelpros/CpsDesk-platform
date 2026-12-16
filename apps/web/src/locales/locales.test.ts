@@ -24,6 +24,12 @@ function entriesOf(tree: Tree, prefix = ""): [string, string][] {
 
 /** Keys with plural suffixes folded, since languages have different plural forms. */
 const keysOf = (tree: Tree) => entriesOf(tree).map(([key]) => key.replace(PLURAL, ""));
+function pluralStems(tree: Tree) {
+  const keys = entriesOf(tree).map(([key]) => key);
+  const stems = keys.filter((key) => PLURAL.test(key)).map((key) => key.replace(PLURAL, ""));
+  return [...new Set(stems)].sort();
+}
+
 const sortedKeys = (tree: Tree) => [...new Set(keysOf(tree))].sort();
 const filesIn = (lang: string) =>
   readdirSync(join(__dirname, lang)).filter((file) => file.endsWith(".json"));
@@ -70,9 +76,10 @@ describe("locale files", () => {
   it.each(LOCALES)("give every counted string all the plural forms %s needs", (lang) => {
     const needed = new Intl.PluralRules(lang).resolvedOptions().pluralCategories;
     const keys = new Set(entriesOf(MERGED[lang]!).map(([key]) => key));
-    const counted = [...keys].filter((key) => key.endsWith("_other"));
-    for (const key of counted) {
-      const stem = key.replace(PLURAL, "");
+    // Folding keys alone would allow a single translation to replace a whole plural family.
+    const counted = pluralStems(MERGED[lang]!);
+    expect(counted).toEqual(pluralStems(en));
+    for (const stem of counted) {
       expect(
         needed.filter((form) => !keys.has(`${stem}_${form}`)),
         stem,
