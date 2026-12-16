@@ -2,7 +2,7 @@ import { Send } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { FormAlert } from "@/shared/ui/form-alert";
-import { FormBar } from "../../common/form-bar";
+import { FormBar } from "@/shared/ui/form-bar";
 import { SaveStatus } from "./saves/save-status";
 import type { ReportSaves } from "./saves/use-report-saves";
 
