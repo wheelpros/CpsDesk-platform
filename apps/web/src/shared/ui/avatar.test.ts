@@ -2,16 +2,17 @@ import { describe, expect, it } from "vitest";
 import { initialOf } from "./avatar";
 
 describe("initialOf", () => {
-  it("takes the first letter, in capitals where the script has them", () => {
-    expect(initialOf("  amy clarke")).toBe("A");
-    expect(initialOf("نورة القحطاني")).toBe("ن");
-  });
-
-  it("keeps a letter outside the basic plane whole", () => {
-    expect(initialOf("𝒜lice")).toBe("𝒜");
-  });
-
-  it("falls back to a question mark for an empty name", () => {
-    expect(initialOf("   ")).toBe("?");
+  it.each([
+    ["sara account manager", "S"],
+    ["  amy clarke", "A"],
+    ["نورة القحطاني", "ن"],
+    ["  مدير بيتا", "م"],
+    ["𝒜lex", "𝒜"],
+    ["𝒜lice", "𝒜"],
+    ["", "?"],
+    [" ", "?"],
+    ["   ", "?"],
+  ])("shows the avatar initial for %j", (name, expected) => {
+    expect(initialOf(name)).toBe(expected);
   });
 });
