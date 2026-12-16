@@ -126,6 +126,34 @@ for (const { name, subdomain, m, nav, cal, shared } of LANGUAGES) {
       await expect(opener).toBeFocused();
     });
 
+    test("a client edits a pending request without losing the chosen time", async ({ page }) => {
+      await signIn(page, subdomain, client);
+      const topic = unique("Draft");
+      await page.getByRole("button", { name: m.request }).click();
+      const create = page.getByRole("dialog", { name: m.requestForm.title });
+      await create.getByLabel(m.topic).fill(topic);
+      const slot = create.getByRole("radio").last();
+      await slot.click();
+      const time = await slot.innerText();
+      await create.getByRole("button", { name: m.requestForm.send }).click();
+      await expect(page.getByText(toastText(m.toast.requested, { topic }))).toBeVisible();
+
+      const mine = page.getByRole("region", { name: m.yourMeetings });
+      await mine.getByRole("tab", { name: new RegExp(m.tabs.pending) }).click();
+      await mine.getByRole("button", { name: fill(m.actions.more, { topic }) }).click();
+      await page.getByRole("menuitem", { name: m.actions.edit }).click();
+      const edit = page.getByRole("dialog", { name: m.requestForm.editTitle });
+      await expect(edit.getByLabel(m.topic)).toHaveValue(topic);
+      await expect(edit.getByRole("radio", { checked: true })).toHaveText(time);
+      const updated = unique("Revised");
+      await edit.getByLabel(m.topic).fill(updated);
+      await edit.getByRole("button", { name: m.form.save, exact: true }).click();
+      await expect(page.getByText(toastText(m.toast.saved, { topic: updated }))).toBeVisible();
+      await expect(
+        mine.getByRole("button", { name: fill(m.actions.more, { topic: updated }) }),
+      ).toBeVisible();
+    });
+
     test("a client asks for an open time, and staff confirm it", async ({ page }) => {
       const topic = unique("Review");
       await signIn(page, subdomain, client);
