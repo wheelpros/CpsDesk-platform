@@ -1,5 +1,6 @@
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { isolate } from "@/shared/lib/bidi";
 import { today } from "@/shared/calendar/calendar-grid";
 import { DatePicker } from "@/shared/ui/date-picker";
 import { FormField } from "@/shared/ui/form-field";
@@ -60,7 +61,7 @@ export function MeetingTimingFields({ values }: { values: UseFormReturn<MeetingF
         />
       </div>
       <p className="-mt-2 text-xs text-ink-muted">
-        {t("meetings.timesIn", { zone: browserZone() })}
+        {t("meetings.timesIn", { zone: isolate(browserZone()) })}
       </p>
     </>
   );

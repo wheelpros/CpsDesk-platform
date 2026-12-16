@@ -21,6 +21,7 @@
     "connectedApps": "Verbundene Apps"
   },
   "shell": {
+    "skipToContent": "Zum Hauptinhalt springen",
     "openMenu": "Menü öffnen",
     "openMenuUnread_one": "Menü öffnen, {{count}} ungelesene Benachrichtigung",
     "openMenuUnread_other": "Menü öffnen, {{count}} ungelesene Benachrichtigungen",
@@ -30,6 +31,7 @@
     "client": "Kunde"
   },
   "errors": {
+    "notFound": "Dieser Inhalt ist nicht verfügbar. Prüfen Sie den Link oder gehen Sie zur vorherigen Seite zurück.",
     "unknownAgency": "Unter dieser Adresse gibt es keine Agentur. Prüfen Sie den Link, den Sie erhalten haben.",
     "loadFailed": "Das konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und laden Sie die Seite neu.",
     "saveFailed": "Das konnte nicht gespeichert werden. Versuchen Sie es erneut.",

@@ -73,10 +73,12 @@ export function KpiRow({ counts, overdue, trend, doneThisWeek, doneLastWeek }: K
       {kpis.map((kpi) => (
         <li
           key={kpi.key}
-          className="grid content-start gap-1.5 rounded-panel bg-surface p-4 shadow-card dark:border dark:border-line dark:shadow-none"
+          className="row-span-3 grid grid-cols-1 grid-rows-subgrid gap-1.5 rounded-panel bg-surface p-4 shadow-card dark:border dark:border-line dark:shadow-none"
         >
-          <span className="flex items-center gap-2">
-            <span className="truncate text-xs font-bold text-ink-muted">{kpi.label}</span>
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="text-xs hyphens-auto wrap-anywhere font-bold text-ink-muted">
+              {kpi.label}
+            </span>
             {kpi.rise !== undefined && (
               <span className="rounded-full bg-success-soft px-1.5 py-0.5 text-[11px] font-extrabold text-success tabular-nums">
                 {t("dashboard.kpi.rise", { count: kpi.rise })}
@@ -98,7 +100,7 @@ export function KpiRow({ counts, overdue, trend, doneThisWeek, doneLastWeek }: K
               className="w-full tablet:w-24 tablet:shrink-0"
             />
           </span>
-          <span className="truncate text-xs text-ink-muted">{kpi.caption}</span>
+          <span className="text-xs hyphens-auto wrap-anywhere text-ink-muted">{kpi.caption}</span>
         </li>
       ))}
     </ul>

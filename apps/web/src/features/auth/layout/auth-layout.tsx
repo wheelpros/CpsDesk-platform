@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useAgencyName } from "@/shared/agency/agency-context";
 import { AgencyLogo } from "@/shared/agency/agency-logo";
 import { CornerPreferences } from "@/shared/preferences/preferences";
+import { usePageTitle } from "@/shared/hooks/use-page-title";
 import { cn } from "@/shared/lib/cn";
 import { AuthTabs } from "./auth-tabs";
 import { LoginSlideshow } from "./login-slideshow";
@@ -23,6 +24,7 @@ interface AuthLayoutProps {
 export function AuthLayout({ title, lede, children, footer }: AuthLayoutProps) {
   const { t } = useTranslation();
   const agencyName = useAgencyName();
+  usePageTitle(title);
   return (
     <div className="grid min-h-dvh grid-rows-[auto_1fr] bg-canvas">
       <header className="flex justify-end p-4">
@@ -85,6 +87,7 @@ export function PlainAuthLayout({
 }: PlainAuthLayoutProps) {
   const { t } = useTranslation();
   const agencyName = useAgencyName();
+  usePageTitle(title ?? introAction);
   const [formOpen, setFormOpen] = useState(formFirst || formOpenedThisVisit);
   const openForm = useMoveFocus<HTMLElement>(formOpen);
   const intro = useMoveFocus<HTMLButtonElement>(!formOpen);

@@ -16,10 +16,10 @@
     "offBody": "Die Geschäftsführung hat noch keine App freigegeben.",
     "director": {
       "registration": {
-        "revoked": "Die automatische Registrierung wurde widerrufen. Frag den Support nach einer neuen Verbindung.",
-        "invalid": "Die Registrierung konnte nicht überprüft werden. Wende dich an den Support.",
+        "revoked": "Die automatische Registrierung wurde widerrufen. Bitten Sie den Support um eine neue Verbindung.",
+        "invalid": "Die Registrierung konnte nicht überprüft werden. Wenden Sie sich an den Support.",
         "disabled": "Die automatische Einrichtung ist deaktiviert.",
-        "error": "Der Registrierungsstatus konnte nicht geladen werden. Du kannst den Zugriff weiterhin verwalten.",
+        "error": "Der Registrierungsstatus konnte nicht geladen werden. Sie können den Zugriff weiterhin verwalten.",
         "retry": "Status erneut prüfen"
       },
       "policyTitle": "Was das Team verbinden darf",

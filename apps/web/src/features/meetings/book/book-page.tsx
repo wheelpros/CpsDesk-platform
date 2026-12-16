@@ -2,6 +2,7 @@ import type { PublicBooking } from "@cpsdesk/contracts";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { isolate } from "@/shared/lib/bidi";
 import { AuthLayout } from "@/features/auth/layout/auth-layout";
 import { useLinkToken } from "@/features/auth/use-link-token";
 import { today } from "@/shared/calendar/calendar-grid";
@@ -44,7 +45,7 @@ function Booking({ token, booking }: { token: string; booking: PublicBooking }) 
       <AuthLayout
         title={t("meetings.book.picked")}
         lede={t("meetings.book.pickedBody", {
-          when: whenOf(booking.meetingStartsAt, ends, locale),
+          when: isolate(whenOf(booking.meetingStartsAt, ends, locale)),
         })}
       />
     );
@@ -53,7 +54,7 @@ function Booking({ token, booking }: { token: string; booking: PublicBooking }) 
     return (
       <AuthLayout
         title={t("meetings.book.closed")}
-        lede={t("meetings.book.closedBody", { agency: booking.agencyName })}
+        lede={t("meetings.book.closedBody", { agency: isolate(booking.agencyName) })}
       />
     );
   }
@@ -62,16 +63,22 @@ function Booking({ token, booking }: { token: string; booking: PublicBooking }) 
       title={t("meetings.book.title")}
       lede={
         <>
-          <p>{t("meetings.book.hello", { name: booking.attendeeName })}</p>
-          <p className="mt-2">
-            {t("meetings.book.intro", { host: booking.hostName, agency: booking.agencyName })}
+          <p className="wrap-anywhere">
+            {t("meetings.book.hello", { name: isolate(booking.attendeeName) })}
+          </p>
+          <p className="mt-2 wrap-anywhere">
+            {t("meetings.book.intro", {
+              host: isolate(booking.hostName),
+              agency: isolate(booking.agencyName),
+            })}
           </p>
           <p className="mt-2 font-bold text-ink">
-            <bdi>{booking.topic}</bdi> · {t("meetings.minutes", { count: booking.durationMinutes })}
+            <bdi className="wrap-anywhere">{booking.topic}</bdi> ·{" "}
+            {t("meetings.minutes", { count: booking.durationMinutes })}
           </p>
           {booking.notes && (
             <p className="mt-1 whitespace-pre-line">
-              <bdi>{booking.notes}</bdi>
+              <bdi className="wrap-anywhere">{booking.notes}</bdi>
             </p>
           )}
         </>
