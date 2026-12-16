@@ -1,4 +1,5 @@
 import ar from "../src/locales/ar/index";
+import de from "../src/locales/de/index";
 import en from "../src/locales/en/index";
 import { agencyUrl, sessionFile } from "./support/environment";
 import { expect, test } from "./support/fixtures";
@@ -34,3 +35,17 @@ for (const { agency, copy } of [
     }
   });
 }
+
+test.describe("long action labels", () => {
+  test.use({ storageState: sessionFile("acme"), locale: "de-DE" });
+
+  test("a German draft and its next step fit a narrow phone", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "Phone layout");
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto(agencyUrl("acme", "/content/new"));
+    for (const name of [de.shared.cancel, de.content.form.saveDraft, de.content.form.next]) {
+      const action = page.getByRole("button", { name, exact: true });
+      await expect(action).toBeInViewport({ ratio: 1, timeout: 15_000 });
+    }
+  });
+});
