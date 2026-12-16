@@ -110,10 +110,7 @@ export class PhasesService {
     input: UpdatePhase,
     actor: Actor,
   ): Promise<Phase> {
-    const viewer = await this.viewers.staff(agencyId, user);
-    const { project, record } = await this.visible(agencyId, viewer, projectId, phaseId);
-    if (!canEditPhase(viewer, record.phase))
-      throw new ForbiddenException("You can't edit this phase");
+    const { viewer, project, record } = await this.editable(agencyId, user, projectId, phaseId);
     if (input.notes !== record.phase.notes && !canEditNotes(viewer, record.phase)) {
       throw new ForbiddenException("You can't change this phase's notes");
     }
@@ -174,6 +171,15 @@ export class PhasesService {
           );
     if (!saved) throw new ForbiddenException("You aren't assigned to this phase");
     return this.get(agencyId, user, projectId, phaseId);
+  }
+
+  /** Shared edit access for phase details, covers and attachments. Notes have a separate rule. */
+  async editable(agencyId: string, user: UserRow, projectId: string, phaseId: string) {
+    const viewer = await this.viewers.staff(agencyId, user);
+    const { project, record } = await this.visible(agencyId, viewer, projectId, phaseId);
+    if (!canEditPhase(viewer, record.phase))
+      throw new ForbiddenException("You can't edit this phase");
+    return { viewer, project, record };
   }
 
   /** The project and the phase, if the viewer may see both. Otherwise the same 404. */

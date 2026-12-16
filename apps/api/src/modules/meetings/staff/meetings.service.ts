@@ -16,7 +16,8 @@ import { futureInstant } from "../rules/future-instant";
 import { applyChange } from "../rules/meeting-changes";
 import { cantDoThat, clashError } from "../rules/meeting-errors";
 import { listOf, upcomingOf, visibleMeeting } from "../view/meeting-queries";
-import { canAnswer, canCancel, canEdit } from "../rules/meeting-rules";
+import { planAnswer, planCancellation } from "../rules/meeting-responses";
+import { canEdit } from "../rules/meeting-rules";
 import { countsOf, toMeeting } from "../view/meeting-view";
 import { MeetingViewerService } from "../view/meeting-viewer";
 import { MeetingsRepository } from "../meetings.repository";
@@ -129,43 +130,20 @@ export class MeetingsService {
   async answer(agency: AgencyRow, user: UserRow, id: string, input: AnswerMeeting, actor: Actor) {
     const viewer = await this.viewers.booker(agency.id, user);
     const meeting = await visibleMeeting(this.meetings, agency.id, viewer, id);
-    if (!canAnswer(viewer, meeting, new Date())) throw cantDoThat();
-    const confirmed = input.answer === "confirm";
-    const hostUserId = meeting.hostUserId ?? viewer.id;
-    const { startsAt, durationMinutes } = meeting;
-    await applyChange(this.meetings, agency.id, id, input.version, {
-      change: {
-        status: confirmed ? "confirmed" : "declined",
-        hostUserId: confirmed ? hostUserId : meeting.hostUserId,
-        answeredByUserId: viewer.id,
-        answeredAt: new Date(),
-        attendeeMessage: input.message,
-      },
-      action: confirmed ? "meeting.confirmed" : "meeting.declined",
-      actor,
-      needs:
-        confirmed && !input.force ? { hostUserId, startsAt, durationMinutes, exceptId: id } : null,
-    });
-    await this.notifier.toClient(
-      agency,
-      id,
-      confirmed ? "confirmed" : "declined",
-      viewer.id,
-      input.message,
-    );
+    const plan = planAnswer(viewer, meeting, input, new Date());
+    if (!plan) throw cantDoThat();
+    await applyChange(this.meetings, agency.id, id, input.version, { ...plan.write, actor });
+    await this.notifier.toClient(agency, id, plan.event, viewer.id, input.message);
     return this.read(agency.id, user, id);
   }
 
   async cancel(agency: AgencyRow, user: UserRow, id: string, input: CancelMeeting, actor: Actor) {
     const viewer = await this.viewers.booker(agency.id, user);
     const meeting = await visibleMeeting(this.meetings, agency.id, viewer, id);
-    if (!canCancel(viewer, meeting, new Date())) throw cantDoThat();
-    await applyChange(this.meetings, agency.id, id, input.version, {
-      change: { status: "cancelled", cancelReason: input.reason },
-      action: "meeting.cancelled",
-      actor,
-    });
-    await this.notifier.toClient(agency, id, "cancelled", viewer.id, input.reason);
+    const plan = planCancellation(viewer, meeting, "cancel", input.reason, new Date());
+    if (!plan) throw cantDoThat();
+    await applyChange(this.meetings, agency.id, id, input.version, { ...plan.write, actor });
+    await this.notifier.toClient(agency, id, plan.event, viewer.id, input.reason);
     return this.read(agency.id, user, id);
   }
 

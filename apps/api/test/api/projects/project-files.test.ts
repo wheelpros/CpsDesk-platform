@@ -159,6 +159,25 @@ describe("phase documents", () => {
     expect((await upload(client, "POST", phaseFiles(phaseId, "team"), pdf())).statusCode).toBe(403);
   });
 
+  it("preserve a file when removal is forbidden or the phase belongs to a different project", async () => {
+    const phaseId = await newPhase(manager);
+    const [file] = (await upload(manager, "POST", phaseFiles(phaseId, "team"), pdf())).json()
+      .teamFiles;
+    const removal = (project: string) =>
+      `/api/projects/${project}/phases/${phaseId}/files/${file.id}`;
+    expect((await f.call(admin, "DELETE", removal(projectId))).statusCode).toBe(403);
+    const otherProject = await newProject();
+    expect((await f.call(manager, "DELETE", removal(otherProject))).statusCode).toBe(404);
+    const wrongPhase = await upload(
+      manager,
+      "POST",
+      phaseFiles(phaseId, "team", otherProject),
+      pdf(),
+    );
+    expect(wrongPhase.statusCode).toBe(404);
+    expect((await download(manager, file.url)).rawPayload).toEqual(PDF);
+  });
+
   it("leave S3 when removed", async () => {
     const phaseId = await newPhase(manager);
     const [file] = (await upload(manager, "POST", phaseFiles(phaseId, "team"), pdf())).json()
@@ -175,6 +194,23 @@ describe("phase documents", () => {
 });
 
 describe("pictures", () => {
+  it("keeps a project image until an editor removes it from the right project", async () => {
+    const id = await newProject();
+    const path = `/api/projects/${id}/image`;
+    const image = { name: "cover.png", type: "image/png", content: await png() };
+    const uploaded = await upload(director, "PUT", path, image);
+    expect(uploaded.statusCode).toBe(200);
+    const url = uploaded.json().imageUrl;
+    expect((await f.call(admin, "DELETE", path)).statusCode).toBe(403);
+    const missing = "/api/projects/00000000-0000-4000-8000-000000000000/image";
+    expect((await f.call(director, "DELETE", missing)).statusCode).toBe(404);
+    expect((await download(director, url)).statusCode).toBe(200);
+    const removed = await f.call(director, "DELETE", path);
+    expect(removed.statusCode).toBe(200);
+    expect(removed.json().imageUrl).toBeNull();
+    expect((await download(director, url)).statusCode).toBe(404);
+  });
+
   it("are re-encoded and show inline", async () => {
     const phaseId = await newPhase(manager);
     const res = await upload(manager, "POST", phaseFiles(phaseId, "gallery"), {
