@@ -69,7 +69,7 @@ The portal speaks English (`en`), Arabic (`ar`), French (`fr`), German (`de`), S
 - **Web strings** live in `apps/web/src/locales/<language>/`, one JSON file per area, the same files and keys in every language (a test fails otherwise). A key missing in a language shows its English text.
 - **Server copy** (emails, push lines, spreadsheet headings) is typed `Record<Locale, ...>`, so a language can't be left out.
 - **Translation status**: French, German, Spanish and Italian were drafted by machine and are waiting for a native speaker's review. English and Arabic are the reviewed languages. Register: French and German use the formal "vous" and "Sie"; Spanish and Italian use "tú" and "tu".
-- **Adding a language**: add it to `LOCALES` and `INTL_LOCALES` in contracts and to the database copy (then `pnpm db:generate` for the new check constraint), add a folder under `apps/web/src/locales/`, a date-picker locale and a menu option on the web, and its copy to each server `Record<Locale, ...>`. The compiler and the locale tests point at anything missed.
+- **Adding a language**: add it to `LOCALES` and `INTL_LOCALES` in contracts and to the database copy (then generate a migration for the new check constraint, see [Database changes](#database-changes)), add a folder under `apps/web/src/locales/`, a date-picker locale and a menu option on the web, and its copy to each server `Record<Locale, ...>`. The compiler and the locale tests point at anything missed.
 
 ## Email
 
