@@ -1,6 +1,8 @@
 # Agency subdomains: target and roadmap
 
-Based on the [assessment](assessment.md) of 16 December 2026. Stages 1 to 4 are built on `feat/agency-subdomains` and not deployed. Each infrastructure stage needs the owner's written approval.
+Based on the [assessment](assessment.md) of 16 December 2026. Stages 1 to 4 are merged and deployed. Each infrastructure stage needs the owner's written approval.
+
+**Changed by the owner on 16 December 2026:** each new agency gets its own server and domain, so the wildcard in stages 5 and 7 isn't planned, and `cpsdesk.com` replaces the earlier domain. The shared-platform design below is kept in case it is needed again, with `example.com` as the domain. What is live is in [infrastructure](infrastructure.md#1-live-addresses).
 
 Current state: [readiness](readiness.md). Guides: [DNS, certificates and routing](infrastructure.md), [portal move](portal-move.md), [monitoring](monitoring.md), [security and isolation](security.md).
 
@@ -15,7 +17,7 @@ Current state: [readiness](readiness.md). Guides: [DNS, certificates and routing
 
 ```mermaid
 flowchart TD
-  V[Visitor] --> D[DNS: explicit records and *.cpsdesk.co.uk]
+  V[Visitor] --> D[DNS: explicit records and *.example.com]
   D --> T[Traefik, wildcard certificate]
   T -->|explicit hosts, highest priority| I[demo, coolify, files, demo-files]
   T -->|any other label, /api| A[Shared production API]
@@ -29,8 +31,8 @@ flowchart TD
 ```
 
 - New agencies need a database row and nothing else. No DNS record, deployment or certificate.
-- `auth.cpsdesk.co.uk` reaches the shared API through the wildcard route, for the Google callback only. It is never an agency.
-- The apex isn't covered by a wildcard record or by `*.cpsdesk.co.uk` in a certificate. It stays on Hostinger until the dashboard exists.
+- `auth.example.com` reaches the shared API through the wildcard route, for the Google callback only. It is never an agency.
+- The apex isn't covered by a wildcard record or by `*.example.com` in a certificate.
 - The wildcard also covers unused names, so `status` or `admin` would show the same "unknown agency" page until they get their own service.
 
 ## Design choices
@@ -39,7 +41,7 @@ flowchart TD
 | -------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | DNS                  | Move the zone to Cloudflare Free, records **DNS only** at first                                                    | Coolify documents a Cloudflare token limited to one zone's DNS. Hostinger is a documented alternative that avoids the move, but its token scope must be checked first  |
 | Cloudflare proxy     | Turn on later as its own step, with Full (Strict)                                                                  | It changes client addresses (gap 10). Free allows 100 MB uploads, above our 50 MB limit. Live streams send a ping every 25 seconds, under the documented proxy timeout |
-| Certificate          | Add a second resolver with the DNS challenge for `*.cpsdesk.co.uk`. Keep the HTTP resolver                         | Existing sites keep renewing as they do now, and rollback is removing one route                                                                                        |
+| Certificate          | Add a second resolver with the DNS challenge for `*.example.com`. Keep the HTTP resolver                           | Existing sites keep renewing as they do now, and rollback is removing one route                                                                                        |
 | Routing              | Manual labels on the two production apps: API 20, web 10. Existing hosts keep their default, which is higher       | Removes the demo capture risk, [rehearsed locally](infrastructure.md#3-wildcard-routes). Coolify stops repairing manual labels, so they are kept in the repository     |
 | Reserved names       | One policy in the code, called by create and rename                                                                | `portal` and `demo` already exist and must keep working                                                                                                                |
 | Platform data        | Name history in a separate `platform` schema that the API's role can't read                                        | Keeps platform power out of the agency API, and prepares for the dashboard                                                                                             |
@@ -70,7 +72,7 @@ Security checks, tests and guides ship within the stage that needs them. The das
 
 ## Management dashboard boundaries
 
-Prepared for `cpsdesk.co.uk`, not built.
+Prepared, not built. It has no address yet.
 
 - **Own application, own sign-in.** Platform administrators are not rows in `users`, and no agency role, the Director included, grants platform access. Multi-factor sign-in is required.
 - **Own database role** with access to the `platform` schema, agency status and names. It doesn't read agency content.
@@ -78,9 +80,9 @@ Prepared for `cpsdesk.co.uk`, not built.
 - **Support access** to an agency is time-limited, approved by its Director and recorded in that agency's Tracking.
 - **Billing, limits and MCP eligibility** are platform data, kept out of agency tables.
 
-## Moving off portal.cpsdesk.co.uk
+## Moving off the old portal address
 
-What changes for users when the host changes:
+[Closed](portal-move.md) on 16 December 2026. What changes for users when a host changes:
 
 - Everyone signs in again, because the session cookie belongs to one host.
 - Browser notifications must be turned on again on the new address.
