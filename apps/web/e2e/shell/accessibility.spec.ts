@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "../support/fixtures";
+import { expect, test } from "../support/fixtures";
+import { expectNoViolations } from "../support/accessibility";
 import { agencyUrl, sessionFile } from "../support/environment";
 
 const SIGNED_IN = [
@@ -32,13 +32,6 @@ const SIGN_IN = [
   { subdomain: "beta", heading: "تسجيل الدخول" },
   { subdomain: "acme", heading: "Log In" },
 ];
-
-async function expectNoViolations(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .analyze();
-  expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
-}
 
 for (const { subdomain, path, heading } of SIGNED_IN) {
   test.describe(() => {

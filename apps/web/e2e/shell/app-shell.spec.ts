@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "../support/fixtures";
+import { expectNoViolations } from "../support/accessibility";
 import { agencyUrl, DEMO_PASSWORD, sessionFile } from "../support/environment";
 import { pickLanguage } from "../support/language-menu";
 
@@ -69,13 +69,6 @@ async function signInAs(page: Page, subdomain: string, role: string, landing: st
   await page.locator("input[type=password]").fill(DEMO_PASSWORD);
   await page.locator("button[type=submit]").click();
   await expect(page.getByRole("heading", { level: 1, name: landing })).toBeVisible();
-}
-
-async function expectNoViolations(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .analyze();
-  expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
 }
 
 for (const lang of ["en", "ar"] as const) {

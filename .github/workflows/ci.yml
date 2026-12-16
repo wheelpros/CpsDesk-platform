@@ -42,6 +42,8 @@ jobs:
       - run: pnpm audit --audit-level=high
       # Unit tests, plus database and API tests on Testcontainers (Docker is on the runner).
       - run: pnpm test
+      # Release records, the Docker build context and the MCP evidence checks.
+      - run: pnpm test:scripts
 
   e2e:
     name: End-to-end (Arabic and English, part ${{ matrix.shard }} of 4)

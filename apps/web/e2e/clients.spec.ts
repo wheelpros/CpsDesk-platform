@@ -1,14 +1,7 @@
-import AxeBuilder from "@axe-core/playwright";
 import type { Locator } from "@playwright/test";
 import { expect, test, type Page } from "./support/fixtures";
+import { expectNoViolations } from "./support/accessibility";
 import { agencyUrl, sessionFile } from "./support/environment";
-
-async function expectNoViolations(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .analyze();
-  expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
-}
 
 /**
  * An English value in an Arabic page starts where the column does, on the

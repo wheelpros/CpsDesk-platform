@@ -1,22 +1,7 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./support/fixtures";
+import { expectNoViolations } from "./support/accessibility";
 import { agencyUrl, DEMO_PASSWORD, sessionFile } from "./support/environment";
 import { expectNoSideScroll } from "./support/forms";
-
-async function expectNoViolations(page: Page) {
-  // axe would otherwise measure a toast's colours halfway through its fade-in.
-  await page
-    .locator("[data-sonner-toaster]")
-    .evaluateAll((toasters) =>
-      Promise.all(
-        toasters.flatMap((el) => el.getAnimations({ subtree: true }).map((a) => a.finished)),
-      ),
-    );
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .analyze();
-  expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
-}
 
 async function signInAs(page: Page, subdomain: string, email: string, heading: string) {
   await page.goto(agencyUrl(subdomain, "/sign-in"));
