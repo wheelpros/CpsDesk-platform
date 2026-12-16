@@ -29,6 +29,7 @@ import { SlotPicker } from "../pickers/slot-picker";
 
 interface RequestMeetingDialogProps {
   open: boolean;
+  restoreFocus: () => void;
   onOpenChange: (open: boolean) => void;
   /** The client's own pending request, when editing it. */
   meeting?: Meeting | null;
@@ -38,6 +39,7 @@ interface RequestMeetingDialogProps {
 export function RequestMeetingDialog({
   open,
   onOpenChange,
+  restoreFocus,
   meeting = null,
 }: RequestMeetingDialogProps) {
   const { t } = useTranslation();
@@ -92,15 +94,21 @@ export function RequestMeetingDialog({
     if (!found.topic && !found.startsAt) save.mutate();
   }
 
+  function changeOpen(next: boolean) {
+    if (!next) save.reset();
+    onOpenChange(next);
+  }
+
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        onOpenChange(next);
-        if (!next) save.reset();
-      }}
-    >
-      <DialogContent closeLabel={t("shared.close")} className="max-h-[90dvh] overflow-y-auto">
+    <Dialog open={open} onOpenChange={changeOpen}>
+      <DialogContent
+        closeLabel={t("shared.close")}
+        className="max-h-[90dvh] overflow-y-auto"
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          restoreFocus();
+        }}
+      >
         <DialogHeader>
           <DialogTitle>
             {t(meeting ? "meetings.requestForm.editTitle" : "meetings.requestForm.title")}
@@ -165,7 +173,7 @@ export function RequestMeetingDialog({
             </p>
           )}
           <DialogFooter>
-            <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="secondary" onClick={() => changeOpen(false)}>
               {t("shared.cancel")}
             </Button>
             <Button type="submit" disabled={save.isPending} aria-busy={save.isPending}>
