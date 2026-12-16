@@ -1,8 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
-import type { Locale } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
-import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
 import { MailService } from "../../../core/mail/mail.service";
 import { PreferencesService } from "../../notifications/preferences/preferences.service";
@@ -10,6 +8,7 @@ import { NotificationRecorder } from "../../notifications/record/notification-re
 import { ClientHostsService } from "../client/client-hosts.service";
 import { meetingInvite } from "./meeting-invite";
 import { meetingEmail, type MeetingEvent } from "./meeting.email";
+import { clientRecipients, teamRecipients, type Recipient } from "./meeting-recipients";
 import { MeetingRecipientsRepository, type MeetingPeople } from "./meeting-recipients.repository";
 
 /** Events that settle a meeting in someone's calendar, so they carry an invite. */
@@ -20,16 +19,6 @@ const INVITES: Partial<Record<MeetingEvent, "request" | "cancel">> = {
   picked: "request",
   cancelled: "cancel",
 };
-
-interface Recipient {
-  /** Null for a guest, who has no account and so only gets the email. */
-  userId: string | null;
-  email: string;
-  name: string;
-  locale: Locale | null;
-  /** Where the button goes; null for a guest, who has no account. */
-  path: string | null;
-}
 
 /**
  * Tells the other side of a meeting what happened. Only people who can open
@@ -61,7 +50,7 @@ export class MeetingNotifier {
   ) {
     const found = await this.people.peopleOf(agency.id, meetingId, actorUserId);
     if (!found) return;
-    await this.send(agency, found, event, this.clientSide(found, actorUserId), note);
+    await this.send(agency, found, event, clientRecipients(found, actorUserId), note);
   }
 
   /** Something the client side did, told to the team. */
@@ -74,48 +63,10 @@ export class MeetingNotifier {
   ) {
     const found = await this.people.peopleOf(agency.id, meetingId, actorUserId);
     if (!found) return;
-    await this.send(agency, found, event, await this.teamSide(agency.id, found, actorUserId), note);
-  }
-
-  private clientSide(
-    { meeting, owner, requester }: MeetingPeople,
-    actorUserId: string,
-  ): Recipient[] {
-    if (!meeting.clientAccountId) {
-      return meeting.guestEmail
-        ? [
-            {
-              userId: null,
-              email: meeting.guestEmail,
-              name: meeting.guestName ?? "",
-              locale: null,
-              path: null,
-            },
-          ]
-        : [];
-    }
-    const people = [owner, requester?.kind === "client" ? requester : null];
-    return unique(people)
-      .filter((p) => p.id !== actorUserId)
-      .map((p) => this.person(p, `/?meeting=${meeting.id}`));
-  }
-
-  private async teamSide(
-    agencyId: string,
-    found: MeetingPeople,
-    actorUserId: string | null,
-  ): Promise<Recipient[]> {
-    const { meeting, host, requester, team } = found;
-    const path = `/appointments?meeting=${meeting.id}`;
-    const named = unique([host, requester?.kind === "staff" ? requester : null]);
-    const answerers = named.length ? named : await this.hosts.answerers(agencyId, team);
-    return answerers
-      .filter((p) => p.id !== actorUserId && p.status === "active")
-      .map((p) => this.person(p, path));
-  }
-
-  private person(user: UserRow, path: string): Recipient {
-    return { userId: user.id, email: user.email, name: user.name, locale: user.locale, path };
+    const recipients = await teamRecipients(found, actorUserId, () =>
+      this.hosts.answerers(agency.id, found.team),
+    );
+    await this.send(agency, found, event, recipients, note);
   }
 
   private async send(
@@ -193,10 +144,4 @@ export class MeetingNotifier {
       );
     }
   }
-}
-
-function unique(people: (UserRow | null)[]): UserRow[] {
-  const seen = new Map<string, UserRow>();
-  for (const person of people) if (person && !seen.has(person.id)) seen.set(person.id, person);
-  return [...seen.values()];
 }
