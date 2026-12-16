@@ -179,6 +179,7 @@
         "client_revoked": "<who>{{who}}</who> revoked an OAuth client",
         "policy_changed": "<who>{{who}}</who> changed which apps staff can connect",
         "approved": "<who>{{who}}</who> connected <what>{{what}}</what>",
+        "refused": "<who>{{who}}</who> refused to connect <what>{{what}}</what>",
         "disconnected": "<who>{{who}}</who> disconnected <what>{{what}}</what>",
         "bulk_disconnected": "<who>{{who}}</who> disconnected several apps at once"
       }

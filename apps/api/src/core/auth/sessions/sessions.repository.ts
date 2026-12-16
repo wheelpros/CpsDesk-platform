@@ -93,7 +93,7 @@ export class SessionsRepository {
     );
   }
 
-  /** Ends one session. With an actor it was a sign-out and is audited; without, it expired. */
+  /** Ends one session. With an actor it was a sign-out and is audited; without, the person is no longer active. */
   async revoke(agencyId: string, sessionId: string, actor?: Actor): Promise<void> {
     await withTenant(this.db, agencyId, async (tx) => {
       await tx

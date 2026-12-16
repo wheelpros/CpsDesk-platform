@@ -12,6 +12,7 @@ const connection = z.strictObject({
   capabilities,
   lastUsedAt: z.iso.datetime().nullable().optional(),
   connectedAt: z.iso.datetime(),
+  /** When it stops working. A past date means the person has to connect the app again. */
   expiresAt: z.iso.datetime(),
 });
 

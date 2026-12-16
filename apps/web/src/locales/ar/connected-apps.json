@@ -4,6 +4,8 @@
     "subtitle": "تطبيقات يمكنها القراءة من CpsDesk باسمك.",
     "access": "يمكنه قراءة اسمك واسم الشركة والصلاحيات التي وافقت عليها",
     "dates": "تم الربط {{connected}}، ينتهي {{expires}}",
+    "stopped": "تم الربط {{connected}}، توقف عن العمل {{expires}}. أعد الربط من داخل التطبيق.",
+    "needsReconnecting": "يلزم إعادة الربط",
     "disconnect": "قطع الاتصال",
     "disconnectNamed": "قطع اتصال {{app}}",
     "disconnectOf": "قطع اتصال {{app}} لدى {{name}}",

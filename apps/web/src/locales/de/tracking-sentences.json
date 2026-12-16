@@ -179,6 +179,7 @@
         "client_revoked": "<who>{{who}}</who> hat einem OAuth-Client den Zugriff entzogen",
         "policy_changed": "<who>{{who}}</who> hat geändert, welche Apps das Team verbinden kann",
         "approved": "<who>{{who}}</who> hat <what>{{what}}</what> verbunden",
+        "refused": "<who>{{who}}</who> hat die Verbindung mit <what>{{what}}</what> abgelehnt",
         "disconnected": "<who>{{who}}</who> hat <what>{{what}}</what> getrennt",
         "bulk_disconnected": "<who>{{who}}</who> hat mehrere App-Verbindungen auf einmal getrennt"
       }

@@ -12,7 +12,7 @@ const connection = (n: number, applicationName: string) => ({
   capabilities: ["whoami"],
   lastUsedAt: "2026-12-03T09:00:00.000Z",
   connectedAt: "2026-12-01T09:00:00.000Z",
-  expiresAt: "2026-12-31T09:00:00.000Z",
+  expiresAt: "2099-12-31T09:00:00.000Z",
 });
 
 export async function mockConnectedApps(
