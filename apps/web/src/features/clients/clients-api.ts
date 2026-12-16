@@ -4,7 +4,6 @@ import {
   clientProfileSchema,
   clientStaffTeamSchema,
   createdClientSchema,
-  mergePreviewSchema,
   signUpRequestDetailSchema,
   signUpRequestPageSchema,
   type ApprovedSignUp,
@@ -13,7 +12,6 @@ import {
   type ClientStaffTeam,
   type CreatedClient,
   type InviteClient,
-  type MergePreview,
   type SignUpRequestDetail,
   type SignUpRequestPage,
   type UpdateClientDetailsInput,
@@ -61,10 +59,6 @@ export const clientsApi = {
     request(nothing, `/clients/${id}/people/${personId}`, send("DELETE")),
   changeOwner: (id: string, personId: string) =>
     request(nothing, `/clients/${id}/owner`, send("POST", { personId, confirm: "OWNER" })),
-  mergePreview: (id: string, from: string): Promise<MergePreview> =>
-    request(mergePreviewSchema, `/clients/${id}/merge-preview?from=${encodeURIComponent(from)}`),
-  merge: (id: string, from: string) =>
-    request(nothing, `/clients/${id}/merge`, send("POST", { from, confirm: "MERGE" })),
 
   staff: (id: string): Promise<ClientStaffTeam> =>
     request(clientStaffTeamSchema, `/clients/${id}/staff`),

@@ -82,6 +82,16 @@ test.describe("Clients Management in English", () => {
     await expect(clients.getByText("No clients match “nothing-like-this”.")).toBeVisible();
   });
 
+  test("directors can manage stakeholders without an account merge option", async ({ page }) => {
+    await page.goto(agencyUrl("acme", "/clients"));
+    await page.getByRole("searchbox").fill("teammate@acme");
+    await page.getByRole("link", { name: "View Northwind Trading" }).click();
+    const people = page.getByRole("region", { name: "Client’s stakeholders" });
+    await expect(people.getByRole("button", { name: "Make owner" })).toBeVisible();
+    await expect(people.getByRole("button", { name: /Remove .*Nora Teammate/ })).toBeVisible();
+    await expect(people.getByRole("combobox", { name: /merge/i })).toHaveCount(0);
+  });
+
   test("approving a sign-up makes it a client and opens its page", async ({ page }, info) => {
     const tag = tagOf(info.project.name);
     const company = `Nakheel Dental ${tag}`;
@@ -213,6 +223,9 @@ test.describe("Clients Management in Arabic", () => {
     );
     await page.getByRole("link", { name: "عرض مطاعم الواحة" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "ملف العميل" })).toBeVisible();
+    const people = page.getByRole("region", { name: "أصحاب القرار" });
+    await expect(people).toBeVisible();
+    await expect(people.getByRole("combobox", { name: /دمج/ })).toHaveCount(0);
     const team = page.getByRole("region", { name: "الفريق" });
     await expect(
       team.getByRole("region", { name: "مدير الحساب" }).getByText("مديرة الحسابات"),

@@ -202,20 +202,21 @@ describe("a client's profile", () => {
   });
 });
 
-describe("merging clients", () => {
-  it("moves the forms and their answers", async () => {
+describe("client form privacy", () => {
+  it("keeps answers with the original client after a retired merge request", async () => {
     const { f, use, director, client, testApp } = fixture();
     const owner = await signIn(testApp.app, "acme", undefined, "blue-dune@acme.test");
-    const form = await use.create(director, { clientId: f.blueDune, title: "Moved" });
+    const form = await use.create(director, { clientId: f.blueDune, title: "Private feedback" });
     const questionId = form.sections[0]!.questions[0]!.id;
     const answer = { questionId, value: { text: "Coffee" } };
     expect((await use.submit(owner, form, [answer])).statusCode).toBe(204);
     expect((await f.call(client, "GET", `/api/me/forms/${form.id}`)).statusCode).toBe(404);
     const url = `/api/clients/${f.northwind}/merge`;
     const res = await f.call(director, "POST", url, { from: f.blueDune, confirm: "MERGE" });
-    expect(res.statusCode).toBe(204);
-    expect(await use.mine(client, form.id)).toMatchObject({
-      title: "Moved",
+    expect(res.statusCode).toBe(404);
+    expect((await f.call(client, "GET", `/api/me/forms/${form.id}`)).statusCode).toBe(404);
+    expect(await use.mine(owner, form.id)).toMatchObject({
+      title: "Private feedback",
       status: "answered",
       response: { submittedBy: "Blue Dune Owner", answers: [{ questionId, text: "Coffee" }] },
     });

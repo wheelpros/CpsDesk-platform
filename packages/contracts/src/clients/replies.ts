@@ -60,28 +60,6 @@ export const clientProfileSchema = z.object({
 });
 export type ClientProfile = z.infer<typeof clientProfileSchema>;
 
-const mergeSideSchema = z.object({
-  id: z.uuid(),
-  name: z.string(),
-  ownerEmail: z.string().nullable(),
-});
-
-/** What merging `source` into `target` would move, before anyone types MERGE. */
-export const mergePreviewSchema = z.object({
-  source: mergeSideSchema,
-  target: mergeSideSchema,
-  moves: z.object({
-    /** Everyone on the source account, its owner included. */
-    people: z.number().int().nonnegative(),
-    staff: z.number().int().nonnegative(),
-    notes: z.number().int().nonnegative(),
-  }),
-  namesDiffer: z.boolean(),
-  /** Whether the merged team stays within the teammate limit. */
-  fits: z.boolean(),
-});
-export type MergePreview = z.infer<typeof mergePreviewSchema>;
-
 export const teamRoleSchema = z.enum(["account_manager", "super_admin", "admin"]);
 export type TeamRoleName = z.infer<typeof teamRoleSchema>;
 

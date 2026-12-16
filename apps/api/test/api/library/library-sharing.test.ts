@@ -221,29 +221,28 @@ describe("a client profile's files", () => {
 });
 
 describe("when people and clients change", () => {
-  it("moves shares to the account that stays after a merge, without duplicates", async () => {
-    const both = await sharedFile("both.pdf");
-    await f.call(director, "POST", "/api/clients", {
+  it("keeps file access separate for clients with the same company name", async () => {
+    const invite = await f.call(director, "POST", "/api/clients", {
       ownerName: "Dupe Owner",
-      ownerEmail: `dupe-${Date.now()}@example.test`,
+      ownerEmail: "dupe@example.test",
       company: "Northwind Trading",
     });
-    const page = (await f.call(director, "GET", "/api/clients?search=Northwind")).json().items;
-    const duplicate = page.find((item: { id: string }) => item.id !== f.northwind);
-    await f.grant(owner.id, "clients.view_all");
-    const only = await sharedFile("only-duplicate.pdf", [duplicate.id]);
-    await setAudience(owner.cookie, both.id, [f.northwind, duplicate.id]);
-    const merged = await f.call(director, "POST", `/api/clients/${f.northwind}/merge`, {
-      from: duplicate.id,
+    expect(invite.statusCode).toBe(201);
+    const duplicateId = invite.json().id;
+    await assign(owner.id, duplicateId);
+    const only = await sharedFile("only-duplicate.pdf", [duplicateId]);
+    const both = await sharedFile("both.pdf", [f.northwind, duplicateId]);
+
+    const res = await f.call(director, "POST", `/api/clients/${f.northwind}/merge`, {
+      from: duplicateId,
       confirm: "MERGE",
     });
-    expect(merged.statusCode).toBe(204);
-    const names = (await clientList("?q=")).items.map((item) => item.name);
-    expect(names).toContain("only-duplicate.pdf");
-    const after = (await f.call(owner.cookie, "GET", "/api/library/files?q=both.pdf")).json();
-    expect(after.items[0].clients).toHaveLength(1);
-    expect(only.id).toBeTruthy();
-    await f.grant(owner.id, "clients.view_all", false);
+    expect(res.statusCode).toBe(404);
+    expect((await clientList("?q=only-duplicate")).total).toBe(0);
+    expect((await f.call(client, "GET", only.downloadUrl)).statusCode).toBe(404);
+    expect((await clientList("?q=both.pdf")).items.map((item) => item.id)).toEqual([both.id]);
+    const shares = (await profileList(director, duplicateId)).items.map((item) => item.id);
+    expect(shares.sort()).toEqual([only.id, both.id].sort());
   });
 
   it("hands a removed colleague's files to the Director and leaves clients theirs", async () => {

@@ -55,19 +55,6 @@
       "removed": "{{name}} was removed.",
       "cantChange": "That can't be done now: the owner can't be removed, and only someone who has set up their account can become the owner."
     },
-    "merge": {
-      "open": "Merge another account into this one",
-      "choose": "Choose an account…",
-      "none": "No other clients match.",
-      "title": "Merge accounts",
-      "body": "{{source}} moves into {{target}}: {{people}}, its staff team and its notes. {{target}} keeps one account manager: its own, or {{source}}'s if it has none. {{source}} is then deleted. This can't be undone.",
-      "people_one": "{{count}} person",
-      "people_other": "{{count}} people",
-      "namesDiffer": "The company names are different, so check these really are the same company.",
-      "tooMany": "Together they'd have more than 4 teammates, counting pending invitations. Remove someone first.",
-      "confirm": "Merge accounts",
-      "done": "Accounts merged."
-    },
     "team": {
       "title": "Team",
       "subtitle": "Who works on this client. Being on the team is what shows the client to them everywhere.",

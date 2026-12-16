@@ -2,17 +2,14 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   accountTokens,
   clientAccounts,
-  clientLogos,
-  clientNotes,
-  clientStaff,
   createDb,
   eq,
-  sql,
   users,
   withTenant,
   type Db,
 } from "@cpsdesk/db";
 import { hash } from "@node-rs/argon2";
+import { uploadLogo } from "../support/company-logo";
 import { agencyIdOf, caller, signInAs } from "../support/people";
 import {
   freshAddress,
@@ -200,172 +197,27 @@ describe("changing a client's owner", () => {
   });
 });
 
-describe("merging two client accounts", () => {
-  it("previews what moves and whether the names differ", async () => {
-    const target = await account("Preview Target");
-    const source = await account("Preview Source", { teammates: 1 });
-    const res = await call(
-      director,
-      "GET",
-      `/api/clients/${target.id}/merge-preview?from=${source.id}`,
-    );
-    expect(res.statusCode).toBe(200);
-    expect(res.json()).toMatchObject({
-      source: { id: source.id, ownerEmail: source.ownerEmail },
-      target: { id: target.id },
-      moves: { people: 2, staff: 0, notes: 0 },
-      namesDiffer: true,
-      fits: true,
-    });
-  });
+it("returns 404 for both retired merge routes and leaves both accounts intact", async () => {
+  const target = await account("Same Company");
+  const source = await account("Same Company", { teammates: 1 });
+  const sourceOwner = await signIn(testApp.app, "acme", PASSWORD, source.ownerEmail);
+  const logo = await uploadLogo(testApp.app, sourceOwner);
+  expect(logo.statusCode).toBe(200);
 
-  it("moves people, staff and notes over, typed MERGE, and deletes the other account", async () => {
-    const target = await account("Merge Me");
-    const source = await account("merge me ", { teammates: 1 });
-    const [directorRow] = await withTenant(owner.db, acmeId, (tx) =>
-      tx
-        .select()
-        .from(users)
-        .where(sql`${users.email} = 'director@acme.test'`),
-    );
-    await withTenant(owner.db, acmeId, async (tx) => {
-      await tx
-        .insert(clientStaff)
-        .values({ agencyId: acmeId, clientAccountId: source.id, userId: directorRow!.id });
-      for (const [accountId, body] of [
-        [target.id, "Target note"],
-        [source.id, "Source note"],
-      ] as const) {
-        await tx.insert(clientNotes).values({
-          agencyId: acmeId,
-          clientAccountId: accountId,
-          authorUserId: directorRow!.id,
-          body,
-        });
-      }
-      await tx.insert(clientLogos).values({
-        agencyId: acmeId,
-        clientAccountId: source.id,
-        contentType: "image/webp",
-        content: Buffer.from("logo"),
-        sha256: "a".repeat(64),
-      });
-    });
-    const preview = await call(
-      director,
-      "GET",
-      `/api/clients/${target.id}/merge-preview?from=${source.id}`,
-    );
-    expect(preview.json().namesDiffer).toBe(false);
+  const beforeTarget = await profile(target.id);
+  const beforeSource = await profile(source.id);
+  expect(beforeTarget).toMatchObject({ id: target.id, logoUrl: null });
+  expect(beforeSource).toMatchObject({ id: source.id, logoUrl: logo.json().logoUrl });
+  expect(beforeSource.logoUrl).toContain(`/api/companies/${source.id}/logo`);
 
-    const res = await call(director, "POST", `/api/clients/${target.id}/merge`, {
-      from: source.id,
-      confirm: "MERGE",
-    });
-    expect(res.statusCode).toBe(204);
-    const merged = await profile(target.id);
-    expect(merged.owner.email).toBe(target.ownerEmail);
-    expect(merged.people.map((p: { email: string }) => p.email).sort()).toEqual(
-      [target.ownerEmail, source.ownerEmail, source.teammates[0]!.email].sort(),
-    );
-    expect(merged.note).toBe("Target note\n\nSource note");
-    expect(merged.logoUrl).toBe(`/api/companies/${target.id}/logo?v=${"a".repeat(16)}`);
-    expect((await call(director, "GET", `/api/clients/${source.id}`)).statusCode).toBe(404);
-    const team = (await call(director, "GET", `/api/clients/${target.id}/staff`)).json();
-    expect(team.columns.flatMap((c: { members: unknown[] }) => c.members)).toEqual([]);
-    const staffRows = await withTenant(owner.db, acmeId, (tx) =>
-      tx.select().from(clientStaff).where(eq(clientStaff.clientAccountId, target.id)),
-    );
-    expect(staffRows.map((r) => r.userId)).toEqual([directorRow!.id]);
-    expect(await signInStatus(source.teammates[0]!.email)).toBe(200);
-  });
+  const url = `/api/clients/${target.id}`;
+  const preview = await call(director, "GET", `${url}/merge-preview?from=${source.id}`);
+  const merge = await call(director, "POST", `${url}/merge`, { from: source.id, confirm: "MERGE" });
 
-  it("keeps one account manager: the target's own, or the other account's when it has none", async () => {
-    const staff = await withTenant(owner.db, acmeId, (tx) =>
-      tx
-        .select()
-        .from(users)
-        .where(
-          sql`${users.email} in ('account-manager@acme.test', 'super-admin@acme.test', 'admin@acme.test')`,
-        ),
-    );
-    const byRole = (role: string) => staff.find((s) => s.role === role)!.id;
-    const [otherManager] = await withTenant(owner.db, acmeId, (tx) =>
-      tx
-        .insert(users)
-        .values({
-          agencyId: acmeId,
-          kind: "staff",
-          role: "account_manager",
-          name: "Hana Manager",
-          email: `hana-${++counter}@accounts.test`,
-          passwordHash,
-        })
-        .returning(),
-    );
-    const onTeam = (accountId: string, userIds: string[]) =>
-      withTenant(owner.db, acmeId, (tx) =>
-        tx
-          .insert(clientStaff)
-          .values(
-            userIds.map((userId) => ({ agencyId: acmeId, clientAccountId: accountId, userId })),
-          ),
-      );
-    const teamOf = async (accountId: string) =>
-      (
-        await withTenant(owner.db, acmeId, (tx) =>
-          tx.select().from(clientStaff).where(eq(clientStaff.clientAccountId, accountId)),
-        )
-      )
-        .map((r) => r.userId)
-        .sort();
-    const merge = (target: string, from: string) =>
-      call(director, "POST", `/api/clients/${target}/merge`, { from, confirm: "MERGE" });
-
-    const kept = await account("Keeps Its Manager");
-    const folded = await account("Keeps Its Manager");
-    await onTeam(kept.id, [byRole("account_manager")]);
-    await onTeam(folded.id, [otherManager!.id, byRole("admin")]);
-    expect((await merge(kept.id, folded.id)).statusCode).toBe(204);
-    expect(await teamOf(kept.id)).toEqual([byRole("account_manager"), byRole("admin")].sort());
-
-    const bare = await account("Has No Manager");
-    const managed = await account("Has No Manager");
-    await onTeam(bare.id, [byRole("super_admin")]);
-    await onTeam(managed.id, [otherManager!.id]);
-    expect((await merge(bare.id, managed.id)).statusCode).toBe(204);
-    expect(await teamOf(bare.id)).toEqual([otherManager!.id, byRole("super_admin")].sort());
-  });
-
-  it("refuses when the merged team would be too big", async () => {
-    const target = await account("Full Target", { teammates: 2 });
-    const source = await account("Full Source", { teammates: 1, invited: 1 });
-    const preview = await call(
-      director,
-      "GET",
-      `/api/clients/${target.id}/merge-preview?from=${source.id}`,
-    );
-    expect(preview.json().fits).toBe(false);
-    const res = await call(director, "POST", `/api/clients/${target.id}/merge`, {
-      from: source.id,
-      confirm: "MERGE",
-    });
-    expect(res.statusCode).toBe(409);
-    expect((await profile(source.id)).name).toBe("Full Source");
-  });
-
-  it("won't merge an account into itself, or one that isn't there", async () => {
-    const target = await account("Lonely Co");
-    const self = await call(director, "POST", `/api/clients/${target.id}/merge`, {
-      from: target.id,
-      confirm: "MERGE",
-    });
-    expect(self.statusCode).toBe(400);
-    const preview = await call(
-      director,
-      "GET",
-      `/api/clients/${target.id}/merge-preview?from=nope`,
-    );
-    expect(preview.statusCode).toBe(404);
-  });
+  for (const response of [preview, merge]) {
+    expect(response.statusCode).toBe(404);
+    expect(response.json()).toMatchObject({ error: { code: "not_found" } });
+  }
+  expect(await profile(target.id)).toEqual(beforeTarget);
+  expect(await profile(source.id)).toEqual(beforeSource);
 });

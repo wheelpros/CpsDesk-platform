@@ -43,6 +43,7 @@ export const AUDIT_ACTIONS = {
   "client.logo_removed": action("clients"),
   "client.note_saved": action("clients"),
   "client.deleted": action("clients", { company: text, people: count }),
+  // Tracking still displays events recorded before account merging was retired.
   "client.merged": action("clients"),
   "client.owner_changed": action("clients", { ownerUserId: person }),
   "client.person_removed": action("clients", { name: text, email: text }),

@@ -55,20 +55,6 @@
       "removed": "Se ha quitado a {{name}}.",
       "cantChange": "No se puede hacer ahora: no se puede quitar al titular, y solo quien ha configurado su cuenta puede pasar a ser titular."
     },
-    "merge": {
-      "open": "Fusionar otra cuenta con esta",
-      "choose": "Elige una cuenta…",
-      "none": "No coincide ningún otro cliente.",
-      "title": "Fusionar cuentas",
-      "body": "{{source}} pasa a {{target}}: {{people}}, su equipo interno y sus notas. {{target}} conserva un gestor de cuenta: el suyo, o el de {{source}} si no tiene. Después se elimina {{source}}. No se puede deshacer.",
-      "people_one": "{{count}} persona",
-      "people_many": "{{count}} personas",
-      "people_other": "{{count}} personas",
-      "namesDiffer": "Los nombres de empresa son distintos, así que comprueba que de verdad es la misma empresa.",
-      "tooMany": "Juntas tendrían más de 4 compañeros, contando las invitaciones pendientes. Quita a alguien primero.",
-      "confirm": "Fusionar cuentas",
-      "done": "Cuentas fusionadas."
-    },
     "team": {
       "title": "Equipo",
       "subtitle": "Quién trabaja con este cliente. Estar en el equipo hace que vean al cliente en todas partes.",
