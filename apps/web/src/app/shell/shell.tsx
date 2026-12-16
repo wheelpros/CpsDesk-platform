@@ -7,10 +7,11 @@ import { useMessagesStream } from "@/features/messages/live/use-messages-stream"
 import { useNotificationsStream } from "@/features/notifications/live/use-notifications-stream";
 import { useDetectTimeZone } from "@/features/settings/general/time-zone/use-detect-time-zone";
 import { useAgency } from "@/shared/agency/agency-context";
+import { usePageTitle } from "@/shared/hooks/use-page-title";
 import { SidebarProvider } from "@/shared/ui/sidebar";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 import { AppSidebar } from "./app-sidebar";
-import { canOpen, firstPage } from "./navigation";
+import { canOpen, firstPage, pageAt } from "./navigation";
 import { useSessionRefresh, useShellCounts } from "./shell-queries";
 import { PhoneTopBar } from "./phone-top-bar";
 
@@ -25,6 +26,7 @@ export function Shell() {
   const { demo } = useAgency();
   const { pathname } = useLocation();
   const counts = useShellCounts();
+  usePageTitle(t(pageAt(user, pathname)?.label ?? "nav.main"));
   useSessionRefresh();
   useDetectTimeZone();
   useMessagesStream(canOpen(user, "/messages", counts));

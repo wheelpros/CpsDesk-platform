@@ -15,6 +15,7 @@ for (const { agency, copy } of [
       await page.goto(agencyUrl(agency, "/clients"));
       const main = page.getByRole("main");
       await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(page).toHaveTitle(new RegExp(copy.nav.clientsManagement));
       const url = page.url();
       await page.keyboard.press("Tab");
       const skip = page.getByRole("link", { name: copy.shell.skipToContent });
