@@ -15,7 +15,7 @@ import {
   type SQL,
   type TenantTx,
 } from "@cpsdesk/db";
-import { unread } from "../manage/inquiry-summary";
+import { unread } from "../manage/inquiry-summary.repository";
 import { DB } from "../../../core/database/database.module";
 import { containsPattern, offsetOf } from "../../../core/http/paging";
 

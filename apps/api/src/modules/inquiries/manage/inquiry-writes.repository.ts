@@ -13,7 +13,7 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { inquiryChanged, slugTaken } from "../inquiry-errors";
-import { saveQuestions } from "../inquiry-questions";
+import { saveQuestions } from "../inquiry-questions.repository";
 
 type InquiryRow = typeof inquiries.$inferSelect;
 

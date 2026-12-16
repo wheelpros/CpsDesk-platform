@@ -3,11 +3,9 @@ import { CLIENT_TEAMMATE_LIMIT } from "@cpsdesk/contracts";
 import { recordAudit, sql, users, withTenant, type Actor, type Db } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { peopleOf, seatsTaken } from "../clients.repository";
-import {
-  issueInvitation,
-  TEAMMATE_INVITATION_DAYS,
-} from "../../../core/auth/account-tokens/invitation/issue-invitation";
-import { lockAccount } from "./lock-account";
+import { TEAMMATE_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/invitation-lifetimes";
+import { issueInvitation } from "../../../core/auth/account-tokens/invitation/issue-invitation.repository";
+import { lockAccount } from "./lock-account.repository";
 
 export type InviteOutcome =
   { kind: "invited"; token: string } | { kind: "full" } | { kind: "email_taken" };

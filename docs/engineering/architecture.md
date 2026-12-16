@@ -9,6 +9,8 @@ One deployment serves isolated agencies. A request enters the NestJS API through
 - Repositories use query helpers from @cpsdesk/db. Put shared pure permission decisions in packages/permissions. Keep transport types and schemas in packages/contracts.
 - Workers in the API resolve the agency explicitly. A queued action can outlive a role, record or session. Recheck eligibility before the effect.
 
+See the [module ownership and dependency review](module-boundaries.md) for the diagrams and migration sequence. Follow the [tenant query decision](decisions/0004-tenant-query-ownership.md) when sharing a transaction.
+
 ## Make a durable decision
 
 For changes crossing module, security or persistence boundaries record context, options, chosen owner, trade-offs, rollback and observable acceptance criteria in decisions/. Start with an existing module unless a separate lifecycle justifies another boundary. Cite real dependencies and measured load when proposing new services.
