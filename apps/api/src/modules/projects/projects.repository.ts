@@ -59,8 +59,7 @@ export class ProjectsRepository {
 
   async page(agencyId: string, viewer: ProjectViewer, query: ProjectListQuery) {
     const scope = projectScope(viewer);
-    const where = and(
-      scope,
+    const filters = and(
       query.client ? eq(projects.clientAccountId, query.client) : undefined,
       query.status ? sql`${projectBucket} = ${query.status}` : undefined,
       query.q ? matches(query.q) : undefined,
@@ -82,25 +81,28 @@ export class ProjectsRepository {
         })
         .from(projects)
         .innerJoin(clientAccounts, eq(clientAccounts.id, projects.clientAccountId))
-        .where(where)
+        .where(and(scope, filters))
         .orderBy(desc(projects.createdAt), desc(projects.id))
         .limit(PAGE_SIZE)
         .offset(offsetOf(query.page));
-      const [total] = await tx
-        .select({ n: count() })
-        .from(projects)
-        .innerJoin(clientAccounts, eq(clientAccounts.id, projects.clientAccountId))
-        .where(where);
-      const [stats] = await tx
+      // Tiles count the whole visible scope, even on an empty page of filtered results.
+      const counts = tx
         .select({
+          filtered: filters ? sql<number>`count(*) filter (where ${filters})::int` : count(),
           total: count(),
           active: sql<number>`count(*) filter (where ${projectBucket} = 'active')::int`,
           completed: sql<number>`count(*) filter (where ${projectBucket} = 'completed')::int`,
           upcoming: sql<number>`count(*) filter (where ${projectBucket} = 'upcoming')::int`,
         })
-        .from(projects)
-        .where(scope);
-      return { rows, total: total!.n, stats: stats! };
+        .from(projects);
+      // Only a text search needs client names in the aggregate.
+      const [summary] = await (
+        query.q
+          ? counts.innerJoin(clientAccounts, eq(clientAccounts.id, projects.clientAccountId))
+          : counts
+      ).where(scope);
+      const { filtered, ...stats } = summary!;
+      return { rows, total: filtered, stats };
     });
   }
 
