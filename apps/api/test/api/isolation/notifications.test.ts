@@ -1,6 +1,7 @@
+import { notificationPreferencesSchema } from "@cpsdesk/contracts";
 import { describe, expect, it } from "vitest";
 import { recorderOf } from "../support/notifications";
-import { agencyIdOf } from "../support/people";
+import { agencyIdOf, caller, signInAs } from "../support/people";
 import { hostOf as host } from "../support/test-app";
 import { twoAgencies } from "../support/two-agencies";
 
@@ -45,5 +46,40 @@ describe("notifications across agencies", () => {
       recipientIds: [outsider.id],
     });
     expect(got).toEqual([]);
+  });
+
+  it("keeps each client owner's delivery choices separate from staff and other owners", async () => {
+    const { app } = agencies.testApp;
+    const path = "/api/notifications/preferences";
+    const acme = caller(app, "acme");
+    const beta = caller(app, "beta");
+    const acmeOwner = await signInAs(app, "client", "acme");
+    const betaOwner = await signInAs(app, "client", "beta");
+
+    async function read(request: ReturnType<typeof caller>, user: string) {
+      const response = await request(user, "GET", path);
+      expect(response.statusCode).toBe(200);
+      return notificationPreferencesSchema.parse(response.json());
+    }
+
+    const staff = await read(acme, agencies.cookies.acme!);
+    const original = await read(beta, betaOwner);
+    const quiet = { category: "forms", email: false, push: false };
+    const saved = await acme(acmeOwner, "PUT", path, { categories: [quiet], sound: false });
+    expect(saved.statusCode).toBe(200);
+    const preferences = notificationPreferencesSchema.parse(saved.json());
+    expect(preferences.categories).toContainEqual(quiet);
+    expect(preferences.sound).toBe(false);
+    expect(await read(acme, acmeOwner)).toEqual(preferences);
+    expect(await read(acme, agencies.cookies.acme!)).toEqual(staff);
+    expect(await read(beta, betaOwner)).toEqual(original);
+
+    const emailOnly = { category: "forms", email: true, push: false };
+    const changed = await beta(betaOwner, "PUT", path, { categories: [emailOnly], sound: true });
+    expect(changed.statusCode).toBe(200);
+    const updated = await read(beta, betaOwner);
+    expect(updated.categories).toContainEqual(emailOnly);
+    expect(updated.sound).toBe(true);
+    expect(await read(acme, acmeOwner)).toEqual(preferences);
   });
 });
