@@ -1,4 +1,6 @@
 import { expect, it } from "vitest";
+import { z } from "zod";
+import { whoamiOutput } from "@cpsdesk/contracts";
 import { mcpFixture } from "../support/mcp/fixture";
 import { authorizationRequest } from "../support/mcp/oauth/authorization";
 import { issuer } from "../support/mcp/oauth/issuer";
@@ -26,7 +28,34 @@ it("discovers the modern protocol and advertises only the read-only identity too
   });
   const identity = { agency: "Acme Agency", displayName: user.name, capabilities: ["whoami"] };
   const call = await invoke(first.fetch, access_token);
-  expect(await call.json()).toHaveProperty("result.structuredContent", identity);
+  expect(call.status).toBe(200);
+  expect(call.headers.get("cache-control")).toBe("no-store");
+  expect(call.headers.get("content-type")).toContain("application/json");
+  const body = await call.json();
+  expect(body).not.toHaveProperty("error");
+  const { result } = z
+    .object({
+      result: z.object({
+        structuredContent: whoamiOutput,
+        content: z.tuple([z.object({ type: z.literal("text"), text: z.string() })]),
+      }),
+    })
+    .parse(body);
+  expect(result.structuredContent).toEqual(identity);
+  expect(JSON.parse(result.content[0].text)).toStrictEqual(identity);
+});
+
+it("challenges missing and invalid bearer credentials without accepting a portal cookie", async () => {
+  const { first, cookie } = fixture();
+  for (const token of ["", "invalid-test-credential"]) {
+    const reply = await invoke(first.fetch, token, { headers: { cookie } });
+    expect(reply.status).toBe(401);
+    expect(reply.headers.get("cache-control")).toBe("no-store");
+    expect(reply.headers.get("www-authenticate")).toBe(
+      `Bearer resource_metadata="${issuer}/.well-known/oauth-protected-resource/api/mcp", scope="whoami"`,
+    );
+    expect(await reply.text()).toBe("");
+  }
 });
 
 async function legacyResult(reply: Response): Promise<unknown> {
