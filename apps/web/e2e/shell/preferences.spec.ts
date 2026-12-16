@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "../support/fixtures";
+import { expectNoViolations } from "../support/accessibility";
 import { agencyUrl } from "../support/environment";
 
 /* Pages with no account menu carry the theme and language switches in their top end corner. */
@@ -30,9 +30,6 @@ for (const path of ["/sign-in", "/forgot-password"]) {
       page.getByRole("group", { name: "المظهر" }).getByRole("button", { name: "داكن" }),
     ).toHaveAttribute("aria-pressed", "true");
 
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-      .analyze();
-    expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    await expectNoViolations(page);
   });
 }

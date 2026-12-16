@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "../support/fixtures";
+import { expectNoViolations } from "../support/accessibility";
 import { agencyUrl, sessionFile } from "../support/environment";
 import ar from "../../src/locales/ar/index";
 import en from "../../src/locales/en/index";
@@ -11,21 +11,6 @@ const PIXEL_PNG =
 type Strings = Record<string, Record<string, Record<string, string>>>;
 type StepCopy = Record<"details" | "team" | "publish", { title: string; audience: string }>;
 const strings = (lang: string): Strings => (lang === "ar" ? ar : en) as unknown as Strings;
-
-async function expectNoViolations(page: Page) {
-  // axe would otherwise measure a toast's colours halfway through its fade-in.
-  await page
-    .locator("[data-sonner-toaster]")
-    .evaluateAll((toasters) =>
-      Promise.all(
-        toasters.flatMap((el) => el.getAnimations({ subtree: true }).map((a) => a.finished)),
-      ),
-    );
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .analyze();
-  expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
-}
 
 /** A project the Director is a member of, made the way the project form makes one. */
 async function directorsProject(page: Page, title: string) {

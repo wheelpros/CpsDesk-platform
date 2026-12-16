@@ -1,19 +1,12 @@
-import AxeBuilder from "@axe-core/playwright";
 // The plain `test`: these check the slideshow step that the shared fixture skips.
 import { expect, test, type Page } from "@playwright/test";
 import { slideshowIntro } from "../support/fixtures";
+import { expectNoViolations } from "../support/accessibility";
 import { agencyUrl, browseLikeAgencyVisitors } from "../support/environment";
 
 test.beforeEach(async ({ context }) => {
   await browseLikeAgencyVisitors(context);
 });
-
-async function expectNoViolations(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .analyze();
-  expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
-}
 
 const slideshow = (page: Page) => page.getByRole("region", { name: /Highlights|لمحات/ });
 
