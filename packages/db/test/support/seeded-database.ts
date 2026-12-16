@@ -20,11 +20,11 @@ interface SeededDatabase {
 }
 
 /** A seeded database for one test file. Read its fields inside tests: they are set before the first. */
-export function seededDatabase(folder?: string): SeededDatabase {
+export function seededDatabase(): SeededDatabase {
   const seeded = {} as SeededDatabase;
 
   beforeAll(async () => {
-    seeded.database = await startTestDatabase(folder);
+    seeded.database = await startTestDatabase();
     seeded.owner = createDb(seeded.database.ownerUrl, 2);
     seeded.app = createDb(seeded.database.appUrl, 4);
     const ids = await seedDemo(seeded.owner.db);
