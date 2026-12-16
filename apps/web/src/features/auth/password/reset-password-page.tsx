@@ -81,8 +81,7 @@ function ResetForm({ token, footer }: { token: string; footer: React.ReactNode }
   );
 }
 
-/** Shared by the reset and invitation pages. */
-export function linkFailureKey(error: Error): string {
+function linkFailureKey(error: Error): string {
   if (!(error instanceof ApiRequestError)) return "errors.network";
   if (error.status === 410 || error.status === 400) return "auth.linkGone";
   if (error.status === 429) return "auth.tooManyAttempts";

@@ -6,7 +6,7 @@ export const FIELD_LABEL = "text-sm font-semibold text-ink";
 interface FormFieldProps {
   label: string;
   error?: string;
-  hint?: string;
+  hint?: ReactNode;
   /** Sits on the label's row, at its end: the "Forgot password?" link. */
   aside?: ReactNode;
   children: (field: { id: string; describedBy?: string; isInvalid: boolean }) => ReactNode;

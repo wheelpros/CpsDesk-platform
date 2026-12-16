@@ -87,3 +87,15 @@ test("a link with no token says so before anything is typed", async ({ page }) =
   await page.goto(agencyUrl("beta", "/reset-password"));
   await expect(page.getByText("هذا الرابط ناقص")).toBeVisible();
 });
+
+test("correcting the first password clears the mismatch under the second", async ({ page }) => {
+  await page.route("**/api/auth/password-reset/check", (route) => route.fulfill({ status: 204 }));
+  await page.goto(agencyUrl("acme", `/reset-password#token=${"A".repeat(43)}`));
+  const first = page.getByLabel("New password", { exact: true });
+  await first.fill("a-first-passphrase");
+  await page.getByLabel("Confirm password", { exact: true }).fill(NEW_PASSWORD);
+  await page.getByRole("button", { name: "Reset password" }).click();
+  await expect(page.getByRole("alert")).toHaveText("The two passwords don’t match.");
+  await first.fill(NEW_PASSWORD);
+  await expect(page.getByRole("alert")).toBeHidden();
+});

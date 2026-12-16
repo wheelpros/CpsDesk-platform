@@ -1,12 +1,12 @@
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useAgencyName } from "@/shared/agency/agency-context";
 import { AgencyLogo } from "@/shared/agency/agency-logo";
 import { CornerPreferences } from "@/shared/preferences/preferences";
 import { usePageTitle } from "@/shared/hooks/use-page-title";
 import { cn } from "@/shared/lib/cn";
 import { AuthTabs } from "./auth-tabs";
+import { CopyrightLine } from "./copyright-line";
 import { LoginSlideshow } from "./login-slideshow";
 
 interface AuthLayoutProps {
@@ -30,7 +30,6 @@ export function AuthLayout({
   footer,
 }: AuthLayoutProps) {
   const { t } = useTranslation();
-  const agencyName = useAgencyName();
   usePageTitle(title, titleIncludesAgency);
   return (
     <div className="grid min-h-dvh grid-rows-[auto_1fr] bg-canvas">
@@ -53,9 +52,7 @@ export function AuthLayout({
               {footer}
             </nav>
           )}
-          <p className="mt-6.5 text-center text-[11px] font-bold tracking-[0.4px] text-ink-muted uppercase">
-            {t("auth.copyright", { year: new Date().getFullYear(), name: agencyName })}
-          </p>
+          <CopyrightLine />
         </div>
       </main>
     </div>
@@ -93,7 +90,6 @@ export function PlainAuthLayout({
   status,
 }: PlainAuthLayoutProps) {
   const { t } = useTranslation();
-  const agencyName = useAgencyName();
   usePageTitle(title ?? introAction);
   const [formOpen, setFormOpen] = useState(formFirst || formOpenedThisVisit);
   const openForm = useMoveFocus<HTMLElement>(formOpen);
@@ -139,9 +135,7 @@ export function PlainAuthLayout({
             <p className="mt-6.5 text-center text-sm text-ink-muted">{switchPrompt}</p>
           )}
           <div className="mt-3.5 min-h-5.5 [&>p]:mt-0">{status}</div>
-          <p className="mt-6.5 text-center text-[11px] font-bold tracking-[0.4px] text-ink-muted uppercase">
-            {t("auth.copyright", { year: new Date().getFullYear(), name: agencyName })}
-          </p>
+          <CopyrightLine />
         </div>
       </main>
       <LoginSlideshow
