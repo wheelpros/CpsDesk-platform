@@ -134,6 +134,12 @@ function PersonRow({ person, onMakeOwner, onRemove }: PersonRowProps) {
           {person.isOwner && <Badge size="sm">{t("clientProfile.people.owner")}</Badge>}
         </p>
         <p className="text-start text-xs break-all text-ink-muted">
+          {person.jobTitle && (
+            <>
+              <bdi className="text-ink">{person.jobTitle}</bdi>
+              {" · "}
+            </>
+          )}
           <span dir="ltr">{person.email}</span>
         </p>
       </div>

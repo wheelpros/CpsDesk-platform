@@ -21,6 +21,8 @@
         "sign_up_approved": "وافق <who>{{who}}</who> على تسجيل <what>{{what}}</what>",
         "sign_up_rejected": "رفض <who>{{who}}</who> تسجيل <what>{{what}}</what>",
         "details_updated": "عدّل <who>{{who}}</who> بيانات <what>{{what}}</what>",
+        "logo_changed": "غيّر <who>{{who}}</who> شعار <what>{{what}}</what>",
+        "logo_removed": "أزال <who>{{who}}</who> شعار <what>{{what}}</what>",
         "note_saved": "حفظ <who>{{who}}</who> ملاحظة على <what>{{what}}</what>",
         "deleted": "حذف <who>{{who}}</who> العميل <what>{{what}}</what>",
         "merged": "دمج <who>{{who}}</who> عميلًا آخر في <what>{{what}}</what>",

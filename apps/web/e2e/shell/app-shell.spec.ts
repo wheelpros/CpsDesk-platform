@@ -18,7 +18,7 @@ const LANGS = {
     expand: "Expand sidebar",
     signOut: "Sign out",
     profile: "Profile",
-    profileTitle: "Profile & Settings",
+    profileTitle: "Profile",
     director: "Acme Director",
     client: "Northwind Owner",
     light: "Light",
@@ -35,7 +35,7 @@ const LANGS = {
     expand: "توسيع القائمة",
     signOut: "تسجيل الخروج",
     profile: "الملف الشخصي",
-    profileTitle: "الملف الشخصي والإعدادات",
+    profileTitle: "الملف الشخصي",
     director: "مدير بيتا",
     client: "صاحب مطاعم الواحة",
     light: "فاتح",
@@ -237,9 +237,9 @@ for (const lang of ["en", "ar"] as const) {
       await signInAs(page, L.subdomain, "client", L.dashboard);
     });
 
-    test("shows the 8 client pages and Profile in the account menu", async ({ page }) => {
+    test("shows the owner's 9 pages and Profile in the account menu", async ({ page }) => {
       await openMenuOnPhone(page, lang);
-      await expect(mainMenu(page).getByRole("link")).toHaveCount(8);
+      await expect(mainMenu(page).getByRole("link")).toHaveCount(9);
       if (isPhone(page)) await page.keyboard.press("Escape");
       await openAccountMenu(page, L.client);
       // Profile, the language row and Sign out.
@@ -258,7 +258,7 @@ for (const lang of ["en", "ar"] as const) {
     });
 
     test("a staff page's URL sends the client to their dashboard", async ({ page }) => {
-      await page.goto(agencyUrl(L.subdomain, "/settings"));
+      await page.goto(agencyUrl(L.subdomain, "/tracking"));
       await expect(page).toHaveURL(agencyUrl(L.subdomain, "/"));
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(L.dashboard);
     });

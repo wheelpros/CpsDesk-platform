@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { CLIENT_TEAMMATE_LIMIT } from "@cpsdesk/contracts";
+import { CLIENT_TEAMMATE_LIMIT, type InviteTeammate } from "@cpsdesk/contracts";
 import { recordAudit, sql, users, withTenant, type Actor, type Db } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { peopleOf, seatsTaken } from "../clients.repository";
@@ -21,7 +21,7 @@ export class ClientTeamInvitesRepository {
   async invite(
     agencyId: string,
     accountId: string,
-    email: string,
+    { email, jobTitle = null }: InviteTeammate,
     actor: Actor,
   ): Promise<InviteOutcome> {
     return withTenant(this.db, agencyId, async (tx) => {
@@ -39,6 +39,7 @@ export class ClientTeamInvitesRepository {
           kind: "client",
           clientAccountId: accountId,
           email,
+          jobTitle,
           // Until they accept and give their own.
           name: email.split("@")[0]!,
         })
@@ -52,7 +53,7 @@ export class ClientTeamInvitesRepository {
         action: "client.teammate_invited",
         targetType: "client_account",
         targetId: accountId,
-        after: { personId: person!.id, email },
+        after: { personId: person!.id, email, jobTitle },
       });
       return { kind: "invited", token };
     });

@@ -100,6 +100,18 @@
         "month": "Ultimi 30 giorni",
         "custom": "Date personalizzate"
       }
+    },
+    "tooLong": "È troppo lungo. Accorcialo un po'.",
+    "image": {
+      "rule": "JPG, PNG o WEBP, fino a 5 MB.",
+      "wrongType": "Usa un'immagine JPG, PNG o WEBP.",
+      "tooBig": "L'immagine supera 5 MB. Scegline una più piccola."
+    },
+    "unsaved": {
+      "title": "Hai modifiche non salvate",
+      "undo": "Annulla",
+      "save": "Salva modifiche",
+      "saved": "Modifiche salvate."
     }
   },
   "demo": {

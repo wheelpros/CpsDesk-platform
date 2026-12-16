@@ -39,6 +39,8 @@
       "title": "Personas de contacto del cliente",
       "subtitle": "Personas en la cuenta de este cliente.",
       "owner": "Titular",
+      "jobTitle": "Puesto",
+      "jobTitleHint": "Por ejemplo, responsable de marketing. Opcional.",
       "invited": "Invitado",
       "expired": "Invitación caducada",
       "joined": "Se unió el {{date}}",

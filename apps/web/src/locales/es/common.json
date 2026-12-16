@@ -100,6 +100,18 @@
         "month": "Últimos 30 días",
         "custom": "Fechas personalizadas"
       }
+    },
+    "tooLong": "Es demasiado largo. Acórtalo un poco.",
+    "image": {
+      "rule": "JPG, PNG o WEBP, hasta 5 MB.",
+      "wrongType": "Usa una imagen JPG, PNG o WEBP.",
+      "tooBig": "Esa imagen supera los 5 MB. Elige una más pequeña."
+    },
+    "unsaved": {
+      "title": "Tienes cambios sin guardar",
+      "undo": "Deshacer",
+      "save": "Guardar cambios",
+      "saved": "Cambios guardados."
     }
   },
   "demo": {

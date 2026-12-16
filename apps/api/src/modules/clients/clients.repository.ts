@@ -4,6 +4,7 @@ import {
   and,
   asc,
   clientAccounts,
+  clientLogos,
   count,
   eq,
   ilike,
@@ -39,6 +40,7 @@ export interface ClientPersonRow {
 
 export interface ClientRecord {
   account: ClientAccountRow;
+  logoSha256: string | null;
   owner: ClientPersonRow | null;
   people: ClientPersonRow[];
 }
@@ -97,14 +99,16 @@ export class ClientsRepository {
     scope: ClientScope,
   ): Promise<ClientRecord | null> {
     return withTenant(this.db, agencyId, async (tx) => {
-      const [account] = await tx
-        .select()
+      const [found] = await tx
+        .select({ account: clientAccounts, logoSha256: clientLogos.sha256 })
         .from(clientAccounts)
+        .leftJoin(clientLogos, eq(clientLogos.clientAccountId, clientAccounts.id))
         .where(and(eq(clientAccounts.id, id), visibleTo(scope)));
-      if (!account) return null;
+      if (!found) return null;
+      const { account, logoSha256 } = found;
       const people = await peopleOf(tx, account.id);
       const owner = people.find((p) => p.user.id === account.ownerUserId) ?? null;
-      return { account, owner, people };
+      return { account, logoSha256, owner, people };
     });
   }
 }

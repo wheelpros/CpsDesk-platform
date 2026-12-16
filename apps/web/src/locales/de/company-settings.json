@@ -1,0 +1,46 @@
+{
+  "companySettings": {
+    "subtitle": "Ihr Unternehmen und die Personen, die mit uns arbeiten.",
+    "sections": "Einstellungsbereiche",
+    "people_one": "{{count}} Person",
+    "people_other": "{{count}} Personen",
+    "logo": {
+      "add": "Logo hinzufügen",
+      "change": "Logo ändern",
+      "remove": "Logo entfernen"
+    },
+    "company": {
+      "tab": "Unternehmen",
+      "title": "Unternehmensangaben",
+      "hint": "Wird in Berichten und Prüfungen angezeigt.",
+      "name": "Name des Unternehmens",
+      "nameRequired": "Geben Sie den Namen des Unternehmens ein.",
+      "description": "Beschreibung"
+    },
+    "team": {
+      "tab": "Team",
+      "title": "Personen",
+      "hint": "Personen in Ihrem Unternehmen mit einem Zugang.",
+      "seats_one": "{{count}} von {{limit}} Plätzen belegt",
+      "seats_other": "{{count}} von {{limit}} Plätzen belegt",
+      "invite": "Teammitglied einladen",
+      "inviteTitle": "Ein Teammitglied einladen",
+      "inviteHint": "Die Person erhält einen Link, um ein Passwort festzulegen. Er gilt 3 Tage.",
+      "inviteEmail": "Geschäftliche E-Mail",
+      "send": "Einladung senden",
+      "invited": "Einladung an {{email}} gesendet.",
+      "cantInvite": "Das kann nicht gesendet werden: Das Team ist vielleicht voll, oder für die E-Mail gibt es hier bereits ein Konto oder eine Einladung.",
+      "full": "Ihr Team ist voll. Entfernen Sie jemanden oder widerrufen Sie eine Einladung, um eine weitere Person hinzuzufügen.",
+      "you": "Sie",
+      "pendingTitle": "Offene Einladungen",
+      "pendingHint": "Einladungen belegen einen Platz, bis sie genutzt werden.",
+      "sentOn": "Gesendet am {{date}}",
+      "resend": "Erneut senden",
+      "resendTo": "Einladung erneut an {{email}} senden",
+      "resent": "Einladung erneut gesendet.",
+      "revoke": "Widerrufen",
+      "revokeFor": "Einladung an {{email}} widerrufen",
+      "revoked": "Einladung widerrufen."
+    }
+  }
+}

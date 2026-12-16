@@ -64,7 +64,7 @@ describe("default menu per role", () => {
     );
   });
 
-  it("gives a company's owner their own 8 pages, whatever permissions say", () => {
+  it("gives a company's owner their own 9 pages, whatever permissions say", () => {
     expect(paths(client)).toEqual([
       "/",
       "/forms",
@@ -73,13 +73,16 @@ describe("default menu per role", () => {
       "/files",
       "/messages",
       "/notifications",
+      "/settings",
       "/help",
     ]);
   });
 
-  it("keeps Messages and Notifications from the owner's teammates", () => {
+  it("keeps Messages, Notifications and Settings from the owner's teammates", () => {
     expect(paths(teammate)).not.toContain("/messages");
     expect(paths(teammate)).not.toContain("/notifications");
+    expect(paths(teammate)).not.toContain("/settings");
+    expect(canOpen(teammate, "/settings")).toBe(false);
     expect(canOpen(teammate, "/messages", { messages: 3 })).toBe(false);
     expect(canOpen(teammate, "/notifications", { notifications: 3 })).toBe(false);
   });
@@ -157,7 +160,8 @@ describe("who may open a URL", () => {
   });
 
   it("closes staff-only pages to clients and client-only pages to staff", () => {
-    expect(canOpen(client, "/settings")).toBe(false);
+    expect(canOpen(client, "/settings")).toBe(true);
+    expect(canOpen(client, "/tracking")).toBe(false);
     expect(canOpen(client, "/clients")).toBe(false);
     expect(canOpen(client, "/profile")).toBe(true);
     expect(canOpen(staff("director"), "/help")).toBe(false);

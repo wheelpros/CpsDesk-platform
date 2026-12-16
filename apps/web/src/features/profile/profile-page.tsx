@@ -3,36 +3,19 @@ import { useTranslation } from "react-i18next";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
-import { ProfileHeader } from "./account/profile-header";
-import { ClientProfileTabs } from "./client-profile-tabs";
-import { PersonalSection } from "./personal-section";
 import { myProfileQuery } from "./profile-api";
+import { ProfileEditor } from "./profile-editor";
 
-/** Your own page. Staff see their details; a client also has their company and team, in tabs. */
+/** Your own page, the same for staff and clients: photo, contact details and password. */
 export function ProfilePage() {
   const { t } = useTranslation();
   const profile = useQuery(myProfileQuery);
-  const company = profile.data?.company;
-
   return (
     <section className="grid gap-4 wide:gap-5.5">
-      <PageHeader
-        title={t("profile.title")}
-        description={t(company ? "profile.subtitle" : "profile.personalSubtitle")}
-        className="mb-0"
-      />
-      {profile.isPending && <Skeleton className="h-40 rounded-panel" />}
+      <PageHeader title={t("nav.profile")} description={t("profile.subtitle")} className="mb-0" />
+      {profile.isPending && <Skeleton className="h-44 rounded-panel" />}
       {profile.isError && <LoadFailure error={profile.error} />}
-      {profile.data && (
-        <>
-          <ProfileHeader profile={profile.data} />
-          {company ? (
-            <ClientProfileTabs profile={profile.data} company={company} />
-          ) : (
-            <PersonalSection profile={profile.data} />
-          )}
-        </>
-      )}
+      {profile.data && <ProfileEditor profile={profile.data} />}
     </section>
   );
 }

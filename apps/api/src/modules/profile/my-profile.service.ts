@@ -1,15 +1,11 @@
-import { ForbiddenException, Injectable, UnauthorizedException } from "@nestjs/common";
+import { Injectable, UnauthorizedException } from "@nestjs/common";
 import type { MyProfile, UpdateMyProfile } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
 import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { photoUrlOf } from "../photos/photo-url";
 import { MyProfileRepository, type MyProfileRecord } from "./my-profile.repository";
 
-/**
- * Your own details. A client's teammate changes only their own; the owner
- * also changes the company's website and description. The company name and
- * everyone's email stay with the agency.
- */
+/** Your own details, staff and clients alike. Everyone's email stays with the agency. */
 @Injectable()
 export class MyProfileService {
   constructor(private readonly profiles: MyProfileRepository) {}
@@ -24,12 +20,10 @@ export class MyProfileService {
     input: UpdateMyProfile,
     actor: Actor,
   ): Promise<MyProfile> {
-    const record = await this.record(agencyId, user);
-    const owns = Boolean(record.account && record.account.ownerUserId === user.id);
-    if (input.company && !owns) {
-      throw new ForbiddenException("Only the account owner can change the company details");
-    }
-    await this.profiles.update(agencyId, user.id, input, owns ? record.account!.id : null, actor);
+    const { jobTitle, ...details } = input;
+    // Staff have a role from the agency instead.
+    const changes = user.kind === "client" ? { ...details, jobTitle } : details;
+    await this.profiles.update(agencyId, user.id, changes, actor);
     return this.get(agencyId, user);
   }
 
@@ -49,8 +43,7 @@ function toContract({ user, account, photoSha256 }: MyProfileRecord): MyProfile 
     photoUrl: photoUrlOf(user.id, photoSha256),
     company: account && {
       name: account.name,
-      website: account.website,
-      description: account.description,
+      jobTitle: user.jobTitle,
       isOwner: account.ownerUserId === user.id,
     },
   };

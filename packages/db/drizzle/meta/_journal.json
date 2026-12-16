@@ -442,6 +442,27 @@
       "when": 1797374626439,
       "tag": "0062_agency_lifecycle",
       "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1797446398873,
+      "tag": "0063_client_logos",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1797446405087,
+      "tag": "0064_client_logos_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1797447700786,
+      "tag": "0065_client_job_titles",
+      "breakpoints": true
     }
   ]
 }

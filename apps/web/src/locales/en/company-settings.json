@@ -1,0 +1,46 @@
+{
+  "companySettings": {
+    "subtitle": "Your company and the people who work with us.",
+    "sections": "Settings sections",
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} people",
+    "logo": {
+      "add": "Add logo",
+      "change": "Change logo",
+      "remove": "Remove logo"
+    },
+    "company": {
+      "tab": "Company",
+      "title": "Company details",
+      "hint": "Shown on reports and reviews.",
+      "name": "Company name",
+      "nameRequired": "Enter the company name.",
+      "description": "Description"
+    },
+    "team": {
+      "tab": "Team",
+      "title": "People",
+      "hint": "People at your company with a login.",
+      "seats_one": "{{count}} of {{limit}} places used",
+      "seats_other": "{{count}} of {{limit}} places used",
+      "invite": "Invite teammate",
+      "inviteTitle": "Invite a teammate",
+      "inviteHint": "They'll get a link to set a password. It works for 3 days.",
+      "inviteEmail": "Their work email",
+      "send": "Send invite",
+      "invited": "Invite sent to {{email}}.",
+      "cantInvite": "That can't be sent: the team may be full, or the email already has an account or an invitation here.",
+      "full": "Your team is full. Remove someone or revoke an invite to add another.",
+      "you": "You",
+      "pendingTitle": "Pending invites",
+      "pendingHint": "Invites hold a place until used.",
+      "sentOn": "Sent {{date}}",
+      "resend": "Resend",
+      "resendTo": "Resend the invite to {{email}}",
+      "resent": "Invite sent again.",
+      "revoke": "Revoke",
+      "revokeFor": "Revoke the invite to {{email}}",
+      "revoked": "Invite revoked."
+    }
+  }
+}

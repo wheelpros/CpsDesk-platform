@@ -8,7 +8,7 @@ import { ZodPipe } from "../../../core/http/zod.pipe";
 import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
 import { ClientTeamService } from "../../clients/team/client-team.service";
 
-/** A client's own team: everyone reads it, the owner changes it. */
+/** A client's own team, for the company's owner alone. */
 @Controller("me/team")
 export class MyTeamController {
   constructor(private readonly teams: ClientTeamService) {}
@@ -29,7 +29,7 @@ export class MyTeamController {
     @Body(new ZodPipe(inviteTeammateSchema)) input: InviteTeammate,
     @CurrentActor() actor: Actor,
   ): Promise<MyTeam> {
-    return this.teams.invite(agency, session.user, input.email, actor);
+    return this.teams.invite(agency, session.user, input, actor);
   }
 
   @Post("invites/:id/resend")

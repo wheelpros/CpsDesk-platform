@@ -25,17 +25,22 @@ afterAll(async () => {
 });
 
 type Team = {
-  people: { id: string; email: string; isOwner: boolean; isYou: boolean }[];
+  people: {
+    id: string;
+    email: string;
+    jobTitle: string | null;
+    isOwner: boolean;
+    isYou: boolean;
+  }[];
   invites: { id: string; email: string; expired: boolean }[];
   seatsUsed: number;
   seatLimit: number;
-  canManage: boolean;
 };
 
 const team = async (cookie = owner): Promise<Team> =>
   (await call(cookie, "GET", "/api/me/team")).json();
-const invite = (email: string, cookie = owner) =>
-  call(cookie, "POST", "/api/me/team/invites", { email });
+const invite = (email: string, cookie = owner, jobTitle?: string) =>
+  call(cookie, "POST", "/api/me/team/invites", { email, jobTitle });
 
 async function linkSentTo(email: string): Promise<string> {
   await testApp.mailSettled();
@@ -49,27 +54,31 @@ async function inviteIdOf(email: string): Promise<string> {
 describe("a client's team", () => {
   it("shows everyone at the company, and how many places are used", async () => {
     const mine = await team();
-    expect(mine).toMatchObject({ seatsUsed: 1, seatLimit: 4, canManage: true, invites: [] });
+    expect(mine).toMatchObject({ seatsUsed: 1, seatLimit: 4, invites: [] });
     expect(mine.people.map((p) => [p.email, p.isOwner, p.isYou])).toEqual([
       ["client@acme.test", true, true],
       ["teammate@acme.test", false, false],
     ]);
-    const theirs = await team(teammate);
-    expect(theirs).toMatchObject({ canManage: false, invites: [] });
   });
 
-  it("is only a client's", async () => {
+  it("is the owner's alone", async () => {
     const director = await signIn(testApp.app, "acme");
-    expect((await call(director, "GET", "/api/me/team")).statusCode).toBe(403);
+    for (const cookie of [teammate, director]) {
+      expect((await call(cookie, "GET", "/api/me/team")).statusCode).toBe(403);
+    }
   });
 });
 
 describe("inviting a teammate", () => {
   it("emails a three-day link that sets them up on the company's account", async () => {
-    const res = await invite("leo@northwind.test");
+    const res = await invite("leo@northwind.test", owner, "Head of design");
     expect(res.statusCode).toBe(200);
     expect(res.json().invites).toEqual([
-      expect.objectContaining({ email: "leo@northwind.test", expired: false }),
+      expect.objectContaining({
+        email: "leo@northwind.test",
+        jobTitle: "Head of design",
+        expired: false,
+      }),
     ]);
     expect(res.json().seatsUsed).toBe(2);
 
@@ -92,7 +101,8 @@ describe("inviting a teammate", () => {
     expect(accepted.statusCode).toBe(200);
     expect(accepted.json()).toMatchObject({ kind: "client", name: "Leo Grant" });
     const after = await team();
-    expect(after.people.map((p) => p.email)).toContain("leo@northwind.test");
+    const leo = after.people.find((p) => p.email === "leo@northwind.test");
+    expect(leo?.jobTitle).toBe("Head of design");
     expect(after.invites).toEqual([]);
   });
 

@@ -4,6 +4,7 @@ import { SOLE_TEAM_ROLES } from "@cpsdesk/permissions";
 import {
   asc,
   clientAccounts,
+  clientLogos,
   clientNotes,
   clientStaff,
   count,
@@ -43,7 +44,7 @@ export class ClientMergeRepository {
 
   /**
    * Moves the source's people, staff team, notes, forms and shared files onto the target and
-   * deletes the source. Its owner joins the target as a teammate. A note
+   * deletes the source. The target keeps its logo, or takes the source's when it has none. Its owner joins the target as a teammate. A note
    * both accounts have from the same author is joined into one.
    */
   async merge(
@@ -97,6 +98,11 @@ async function moveRecords(tx: TenantTx, sourceId: string, targetId: string) {
   await tx.execute(sql`
     insert into ${libraryShares} (agency_id, file_id, client_account_id, shared_at)
     select agency_id, file_id, ${targetId}::uuid, shared_at from ${libraryShares}
+    where client_account_id = ${sourceId}
+    on conflict do nothing`);
+  await tx.execute(sql`
+    insert into ${clientLogos} (agency_id, client_account_id, content_type, content, sha256, updated_at)
+    select agency_id, ${targetId}::uuid, content_type, content, sha256, updated_at from ${clientLogos}
     where client_account_id = ${sourceId}
     on conflict do nothing`);
   await tx

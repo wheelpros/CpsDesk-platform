@@ -1,73 +1,31 @@
 {
   "profile": {
-    "title": "Profil und Einstellungen",
-    "personalSubtitle": "Ihre persönlichen Daten und Ihr Foto.",
-    "subtitle": "Ihre Angaben, Ihr Unternehmen und Ihr Team.",
-    "tabs": "Profilbereiche",
-    "undo": "Rückgängig",
+    "subtitle": "Ihre persönlichen Daten, Ihr Foto und Ihr Passwort.",
     "photo": {
+      "add": "Foto hinzufügen",
       "change": "Foto ändern",
-      "save": "Foto speichern",
-      "remove": "Foto entfernen",
-      "rule": "JPG, PNG oder WEBP, bis 5 MB.",
-      "saved": "Foto gespeichert.",
-      "removed": "Foto entfernt.",
-      "wrongType": "Verwenden Sie ein JPG-, PNG- oder WEBP-Bild.",
-      "tooBig": "Das Bild ist größer als 5 MB. Wählen Sie ein kleineres."
+      "remove": "Foto entfernen"
     },
     "details": {
-      "title": "Ihre Angaben",
+      "title": "Kontaktdaten",
       "hint": "Wie wir Sie ansprechen und erreichen.",
       "name": "Vollständiger Name",
       "email": "E-Mail",
       "emailFixed": "Wenden Sie sich an einen Administrator, um Ihre E-Mail zu ändern.",
       "whatsappHint": "Beginnen Sie mit der Ländervorwahl, z. B. +49. Leerzeichen und Bindestriche sind erlaubt.",
-      "nameRequired": "Geben Sie Ihren Namen ein.",
-      "tooLong": "Das ist zu lang. Kürzen Sie es etwas.",
-      "save": "Änderungen speichern",
-      "saved": "Änderungen gespeichert."
+      "nameRequired": "Geben Sie Ihren Namen ein."
+    },
+    "security": {
+      "title": "Anmeldung und Sicherheit",
+      "hint": "Wenn Sie Ihr Passwort ändern, werden Sie auf Ihren anderen Geräten abgemeldet."
     },
     "password": {
-      "title": "Passwort",
-      "hint": "Wenn Sie es ändern, werden Sie auf Ihren anderen Geräten abgemeldet.",
       "change": "Passwort ändern",
       "current": "Aktuelles Passwort",
       "currentRequired": "Geben Sie Ihr aktuelles Passwort ein.",
       "wrongCurrent": "Das ist nicht Ihr aktuelles Passwort. Prüfen Sie es und versuchen Sie es erneut.",
       "saved": "Passwort geändert.",
       "demo": "Auf der Demo-Seite deaktiviert, da die Konten gemeinsam genutzt werden."
-    },
-    "company": {
-      "title": "Unternehmen",
-      "hint": "Wird in Berichten und Prüfungen angezeigt.",
-      "ownerOnly": "Nur der Kontoinhaber kann diese Angaben ändern.",
-      "name": "Name des Unternehmens",
-      "nameFixed": "Bitten Sie Ihr Betreuungsteam, dies zu ändern.",
-      "description": "Beschreibung"
-    },
-    "team": {
-      "title": "Team",
-      "hint": "Personen in Ihrem Unternehmen mit einem Zugang.",
-      "seats_one": "{{count}} von {{limit}} Plätzen belegt",
-      "seats_other": "{{count}} von {{limit}} Plätzen belegt",
-      "invite": "Teammitglied einladen",
-      "inviteTitle": "Ein Teammitglied einladen",
-      "inviteHint": "Die Person erhält einen Link, um ein Passwort festzulegen. Er gilt 3 Tage.",
-      "inviteEmail": "Geschäftliche E-Mail",
-      "send": "Einladung senden",
-      "invited": "Einladung an {{email}} gesendet.",
-      "cantInvite": "Das kann nicht gesendet werden: Das Team ist vielleicht voll, oder für die E-Mail gibt es hier bereits ein Konto oder eine Einladung.",
-      "full": "Ihr Team ist voll. Entfernen Sie jemanden oder widerrufen Sie eine Einladung, um eine weitere Person hinzuzufügen.",
-      "you": "Sie",
-      "pendingTitle": "Offene Einladungen",
-      "pendingHint": "Einladungen belegen einen Platz, bis sie genutzt werden.",
-      "sentOn": "Gesendet am {{date}}",
-      "resend": "Erneut senden",
-      "resendTo": "Einladung erneut an {{email}} senden",
-      "resent": "Einladung erneut gesendet.",
-      "revoke": "Widerrufen",
-      "revokeFor": "Einladung an {{email}} widerrufen",
-      "revoked": "Einladung widerrufen."
     }
   }
 }
