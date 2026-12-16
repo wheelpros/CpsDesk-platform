@@ -1,137 +1,24 @@
-import AxeBuilder from "@axe-core/playwright";
-import type { TestInfo } from "@playwright/test";
-import ar from "../src/locales/ar/index";
-import en from "../src/locales/en/index";
-import { expect, test, type Page } from "./support/fixtures";
-import { agencyUrl, DEMO_PASSWORD, latestEmailTo } from "./support/environment";
+import { expect, test } from "./support/fixtures";
+import { agencyUrl, latestEmailTo } from "./support/environment";
+import { expectNoViolations } from "./support/accessibility";
+import { expectNoSideScroll, fill, isPhone, signIn, unique } from "./support/portal";
+import { fileJourneys, LANGUAGES } from "./support/files";
 
-type Copy = typeof en.files;
-
-const PDF = Buffer.from(
-  "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n" +
-    "2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n" +
-    "3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF",
-);
-
-async function expectNoViolations(page: Page) {
-  // Colours are only right once fades are over. Endless ones (skeletons) are left out, and
-  // a toast that leaves meanwhile cancels its own animation.
-  await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
-        .map((a) => a.finished.catch(() => undefined)),
-    ),
-  );
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .analyze();
-  expect(
-    results.violations.map(
-      (v) => `${v.id}: ${v.nodes.map((n) => `${n.target} ${n.failureSummary}`).join(" | ")}`,
-    ),
-  ).toEqual([]);
-}
-
-async function expectNoSideScroll(page: Page) {
-  const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-  expect(wide).toBeLessThanOrEqual(0);
-}
-
-async function signIn(page: Page, subdomain: string, email: string) {
-  await page.context().clearCookies();
-  await page.goto(agencyUrl(subdomain, "/sign-in"));
-  await page.locator("input[type=email]").fill(email);
-  await page.locator("input[type=password]").fill(DEMO_PASSWORD);
-  await page.locator("button[type=submit]").click();
-  await expect(page).not.toHaveURL(/sign-in/);
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-}
-
-const isPhone = (info: TestInfo) => info.project.name === "phone";
-/** A unique name per run, so the desktop and phone runs never meet. */
-const unique = (label: string) =>
-  `${label} ${Date.now().toString(36)}${Math.floor(Math.random() * 1e4)}`;
-const fill = (text: string, values: Record<string, string>) =>
-  text.replace(/\{\{(\w+)\}\}/g, (_, key: string) => values[key] ?? "");
-
-const LANGUAGES = [
-  {
-    name: "English",
-    subdomain: "acme",
-    m: en.files,
-    nav: en.nav,
-    shared: en.shared,
-    confirm: "DELETE",
-  },
-  {
-    name: "Arabic",
-    subdomain: "beta",
-    m: ar.files as unknown as Copy,
-    nav: ar.nav,
-    shared: ar.shared,
-    confirm: "DELETE",
-  },
-] as const;
-
-for (const { name, subdomain, m, nav, shared, confirm } of LANGUAGES) {
-  const director = `director@${subdomain}.test`;
-  const manager = `account-manager@${subdomain}.test`;
-  const client = `client@${subdomain}.test`;
-
-  const openFiles = async (page: Page, heading: string) => {
-    await page.goto(agencyUrl(subdomain, "/files"));
-    await expect(page.getByRole("heading", { level: 1, name: heading, exact: true })).toBeVisible();
-  };
-  /** Chooses files and leaves the upload pop-up open. */
-  const choose = async (page: Page, files: { name: string; buffer?: Buffer }[]) => {
-    const [chooser] = await Promise.all([
-      page.waitForEvent("filechooser"),
-      page.getByRole("button", { name: m.upload.action, exact: true }).click(),
-    ]);
-    await chooser.setFiles(
-      files.map((file) => ({
-        name: file.name,
-        mimeType: "application/pdf",
-        buffer: file.buffer ?? PDF,
-      })),
-    );
-  };
-  const uploadDialog = (page: Page) => page.getByRole("dialog", { name: m.upload.title });
-  const upload = async (page: Page) => {
-    const dialog = uploadDialog(page);
-    await dialog
-      .getByRole("button", { name: new RegExp(`^${m.upload.action}`) })
-      .last()
-      .click();
-    await expect(dialog).toBeHidden();
-  };
-  const search = async (page: Page, text: string) => page.getByRole("searchbox").first().fill(text);
-  const card = (page: Page, file: string) =>
-    page
-      .getByRole("listitem")
-      .filter({ has: page.getByRole("button", { name: fill(m.open, { name: file }) }) });
-  /** The client account of the demo client, as the Director's browser knows it. */
-  const demoClient = (page: Page) =>
-    page.evaluate(
-      async (email) =>
-        (await (await fetch(`/api/clients?search=${encodeURIComponent(email)}`)).json())
-          .items[0] as {
-          id: string;
-          name: string;
-        },
-      client,
-    );
-  const pickClient = async (page: Page, clientName: string) => {
-    const dialog = page.getByRole("dialog");
-    await dialog.getByRole("combobox", { name: m.audience.clients }).click();
-    await page.getByRole("option", { name: clientName }).first().click();
-    await page.keyboard.press("Escape");
-    await expect(
-      dialog.getByRole("button", { name: fill(m.audience.remove, { name: clientName }) }),
-    ).toBeVisible();
-  };
+for (const language of LANGUAGES) {
+  const { name, subdomain, m, nav, shared, confirm } = language;
+  const {
+    director,
+    manager,
+    client,
+    openFiles,
+    choose,
+    uploadDialog,
+    upload,
+    search,
+    card,
+    demoClient,
+    pickClient,
+  } = fileJourneys(language);
 
   test.describe(`Files in ${name}`, () => {
     test("staff upload a private file, rename it, file it away and delete it", async ({
@@ -324,11 +211,17 @@ for (const { name, subdomain, m, nav, shared, confirm } of LANGUAGES) {
       test("the page and its upload pop-up meet WCAG 2.1 AA", async ({ page }) => {
         await signIn(page, subdomain, manager);
         await openFiles(page, nav.files);
-        await choose(page, [{ name: `${unique("Dark")}.pdf` }]);
+        const file = `${unique("Dark")}.pdf`;
+        await choose(page, [{ name: file }]);
         await uploadDialog(page).getByRole("radio", { name: m.audience.everyone }).check();
         await expectNoViolations(page);
         await upload(page);
+        // A previous upload may already have populated the list. Wait for this upload
+        // and the end of its toast transition before measuring contrast.
         await expect(page.getByRole("list", { name: nav.files })).toBeVisible();
+        await expect(card(page, file)).toContainText(m.badge.everyone);
+        const toast = page.locator("[data-sonner-toast]").filter({ hasText: m.toast.uploaded_one });
+        await expect(toast).toHaveCSS("opacity", "1");
         await expectNoViolations(page);
       });
     });
