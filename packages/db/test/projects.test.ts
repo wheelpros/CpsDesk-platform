@@ -65,6 +65,45 @@ describe("projects", () => {
     );
   });
 
+  it.each([
+    ["acme", "beta"],
+    ["beta", "acme"],
+  ] as const)(
+    "isolates %s projects from %s and rolls back a failed reassignment",
+    async (own, other) => {
+      const local = await project(db[own]);
+      const foreign = await project(db[other]);
+      const byId = (id: string) => eq(projects.id, id);
+      expect(await db.app.db.select().from(projects).where(byId(local.id))).toEqual([]);
+      await withTenant(db.app.db, db[own], async (tx) => {
+        expect(await tx.select().from(projects).where(byId(foreign.id))).toEqual([]);
+        expect(
+          await tx.update(projects).set({ title: "Hidden" }).where(byId(foreign.id)).returning(),
+        ).toEqual([]);
+      });
+
+      const reassign = withTenant(db.app.db, db[own], async (tx) => {
+        const changed = await tx
+          .update(projects)
+          .set({ title: "Edited" })
+          .where(byId(local.id))
+          .returning();
+        expect(changed).toHaveLength(1);
+        await tx
+          .update(projects)
+          .set({ clientAccountId: foreign.clientAccountId })
+          .where(byId(local.id));
+      });
+      expect(await postgresError(reassign)).toMatch(/projects_client_fk/);
+      for (const original of [local, foreign]) {
+        const rows = await withTenant(db.app.db, original.agencyId, (tx) =>
+          tx.select().from(projects).where(byId(original.id)),
+        );
+        expect(rows).toEqual([original]);
+      }
+    },
+  );
+
   it("keep phase links to web addresses", async () => {
     const { id } = await project(db.acme);
     const write = withTenant(db.owner.db, db.acme, (tx) =>

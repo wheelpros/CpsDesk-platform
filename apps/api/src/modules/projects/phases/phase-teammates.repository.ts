@@ -116,8 +116,8 @@ export async function syncTeammates(
     .from(phaseAssignments)
     .where(eq(phaseAssignments.phaseId, phaseId));
   const current = new Map(rows.map((row) => [row.id, row.status]));
-  const wanted = teammates.map((t) => t.userId);
-  const leaving = [...current.keys()].filter((id) => !wanted.includes(id));
+  const wanted = new Set(teammates.map((t) => t.userId));
+  const leaving = [...current.keys()].filter((id) => !wanted.has(id));
   if (leaving.length) {
     await tx
       .delete(phaseTeammates)
@@ -145,11 +145,14 @@ async function setStatuses(
   actor: Actor,
 ) {
   if (!moved.length) return;
-  for (const { userId, status } of moved) {
+  // At most one update per status. History below still records every person.
+  const updatedAt = new Date();
+  for (const status of new Set(moved.map((move) => move.status))) {
+    const ids = moved.filter((move) => move.status === status).map((move) => move.userId);
     await tx
       .update(phaseAssignments)
-      .set({ status, updatedAt: new Date() })
-      .where(and(eq(phaseAssignments.phaseId, phaseId), eq(phaseAssignments.userId, userId)));
+      .set({ status, updatedAt })
+      .where(and(eq(phaseAssignments.phaseId, phaseId), inArray(phaseAssignments.userId, ids)));
   }
   await tx
     .insert(phaseAssignmentEvents)
