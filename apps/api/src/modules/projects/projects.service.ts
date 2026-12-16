@@ -123,11 +123,7 @@ export class ProjectsService {
     input: UpdateProject,
     actor: Actor,
   ): Promise<Project> {
-    const viewer = await this.viewers.staff(agencyId, user);
-    const record = await this.visible(agencyId, viewer, id);
-    if (!canEditProject(viewer, record.project)) {
-      throw new ForbiddenException("You can't edit this project");
-    }
+    const { viewer, record } = await this.editable(agencyId, user, id);
     const memberIds = uniqueIds(input.memberIds);
     await this.choices.check(agencyId, viewer, input, memberIds, record);
     const outcome = await this.writes.update(
@@ -161,6 +157,16 @@ export class ProjectsService {
     if (!keys) throw notFound();
     await this.notifier.projectGone(agencyId, id);
     await this.storage.removeQuietly(keys);
+  }
+
+  /** Project updates and image changes require the same edit access. */
+  async editable(agencyId: string, user: UserRow, id: string) {
+    const viewer = await this.viewers.staff(agencyId, user);
+    const record = await this.visible(agencyId, viewer, id);
+    if (!canEditProject(viewer, record.project)) {
+      throw new ForbiddenException("You can't edit this project");
+    }
+    return { viewer, record };
   }
 
   /** The project, if the viewer may see it. Otherwise the same 404 as a missing one. */

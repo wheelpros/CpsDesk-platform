@@ -58,13 +58,24 @@ describe("client meetings across agencies", () => {
   it("never shows a client another agency's meeting, and keeps sessions on their host", async () => {
     const betaItems = (await call("GET", "/api/meetings/upcoming", host("beta"))).json().items;
     const acmeClient = await signIn(agencies.testApp.app, "acme", undefined, "client@acme.test");
-    const asClient = (subdomain: string, url: string) =>
+    const asClient = (subdomain: string, url: string, payload?: Record<string, unknown>) =>
       agencies.testApp.app.inject({
-        method: "GET",
+        method: payload ? "POST" : "GET",
+        ...(payload && { payload }),
         url,
         headers: { host: host(subdomain), origin: originOf(subdomain), cookie: acmeClient },
       });
-    expect((await asClient("acme", `/api/my-meetings/${betaItems[0].id}`)).statusCode).toBe(404);
+    const { id, version } = betaItems[0];
+    const url = `/api/my-meetings/${id}`;
+    for (const res of await Promise.all([
+      asClient("acme", url),
+      asClient("acme", `${url}/answer`, { answer: "decline", message: "", version }),
+      asClient("acme", `${url}/cancel`, { reason: "", version }),
+      asClient("acme", `${url}/withdraw`, { reason: "", version }),
+    ])) {
+      expect(res.statusCode).toBe(404);
+      expect(res.json()).toEqual({ error: { code: "not_found", message: "Not found" } });
+    }
     expect((await asClient("beta", "/api/my-meetings/upcoming")).statusCode).toBe(401);
   });
 
