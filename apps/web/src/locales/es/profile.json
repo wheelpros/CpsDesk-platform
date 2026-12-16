@@ -3,12 +3,11 @@
     "title": "Perfil y ajustes",
     "personalSubtitle": "Tus datos personales y tu foto.",
     "subtitle": "Tus datos, tu empresa y tu equipo.",
+    "tabs": "Secciones del perfil",
+    "undo": "Deshacer",
     "photo": {
-      "title": "Foto de perfil",
-      "hint": "Se muestra en tu cuenta y en tus respuestas.",
       "change": "Cambiar foto",
       "save": "Guardar foto",
-      "undo": "Deshacer",
       "remove": "Quitar foto",
       "rule": "JPG, PNG o WEBP, hasta 5 MB.",
       "saved": "Foto guardada.",
@@ -27,6 +26,16 @@
       "tooLong": "Es demasiado largo. Acórtalo un poco.",
       "save": "Guardar cambios",
       "saved": "Cambios guardados."
+    },
+    "password": {
+      "title": "Contraseña",
+      "hint": "Al cambiarla se cierra tu sesión en tus otros dispositivos.",
+      "change": "Cambiar contraseña",
+      "current": "Contraseña actual",
+      "currentRequired": "Introduce tu contraseña actual.",
+      "wrongCurrent": "Esa no es tu contraseña actual. Compruébala e inténtalo de nuevo.",
+      "saved": "Contraseña cambiada.",
+      "demo": "Desactivado en el sitio de demostración, porque sus cuentas son compartidas."
     },
     "company": {
       "title": "Empresa",

@@ -3,12 +3,11 @@
     "title": "Profil et paramètres",
     "personalSubtitle": "Vos informations personnelles et votre photo.",
     "subtitle": "Vos informations, votre entreprise et votre équipe.",
+    "tabs": "Sections du profil",
+    "undo": "Annuler",
     "photo": {
-      "title": "Photo de profil",
-      "hint": "Affichée sur votre compte et vos réponses.",
       "change": "Changer la photo",
       "save": "Enregistrer la photo",
-      "undo": "Annuler",
       "remove": "Supprimer la photo",
       "rule": "JPG, PNG ou WEBP, jusqu'à 5 Mo.",
       "saved": "Photo enregistrée.",
@@ -27,6 +26,16 @@
       "tooLong": "C'est trop long. Raccourcissez un peu.",
       "save": "Enregistrer les modifications",
       "saved": "Modifications enregistrées."
+    },
+    "password": {
+      "title": "Mot de passe",
+      "hint": "Le changer vous déconnecte de vos autres appareils.",
+      "change": "Changer le mot de passe",
+      "current": "Mot de passe actuel",
+      "currentRequired": "Saisissez votre mot de passe actuel.",
+      "wrongCurrent": "Ce n'est pas votre mot de passe actuel. Vérifiez-le et réessayez.",
+      "saved": "Mot de passe modifié.",
+      "demo": "Désactivé sur le site de démonstration, car ses comptes sont partagés."
     },
     "company": {
       "title": "Entreprise",

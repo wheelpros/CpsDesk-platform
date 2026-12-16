@@ -3,12 +3,11 @@
     "title": "Profilo e impostazioni",
     "personalSubtitle": "I tuoi dati personali e la tua foto.",
     "subtitle": "I tuoi dati, la tua azienda e il tuo team.",
+    "tabs": "Sezioni del profilo",
+    "undo": "Annulla",
     "photo": {
-      "title": "Foto del profilo",
-      "hint": "Mostrata sul tuo account e sulle tue risposte.",
       "change": "Cambia foto",
       "save": "Salva foto",
-      "undo": "Annulla",
       "remove": "Rimuovi foto",
       "rule": "JPG, PNG o WEBP, fino a 5 MB.",
       "saved": "Foto salvata.",
@@ -27,6 +26,16 @@
       "tooLong": "È troppo lungo. Accorcialo un po'.",
       "save": "Salva modifiche",
       "saved": "Modifiche salvate."
+    },
+    "password": {
+      "title": "Password",
+      "hint": "Se la cambi, verrai disconnesso dagli altri dispositivi.",
+      "change": "Cambia password",
+      "current": "Password attuale",
+      "currentRequired": "Inserisci la password attuale.",
+      "wrongCurrent": "Questa non è la tua password attuale. Controllala e riprova.",
+      "saved": "Password modificata.",
+      "demo": "Disattivato sul sito demo, perché gli account sono condivisi."
     },
     "company": {
       "title": "Azienda",

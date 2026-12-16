@@ -3,12 +3,11 @@
     "title": "Profile & Settings",
     "personalSubtitle": "Your personal details and photo.",
     "subtitle": "Your details, company and team.",
+    "tabs": "Profile sections",
+    "undo": "Undo",
     "photo": {
-      "title": "Profile photo",
-      "hint": "Shown on your account and your answers.",
       "change": "Change photo",
       "save": "Save photo",
-      "undo": "Undo",
       "remove": "Remove photo",
       "rule": "JPG, PNG or WEBP, up to 5 MB.",
       "saved": "Photo saved.",
@@ -27,6 +26,16 @@
       "tooLong": "That's too long. Shorten it a little.",
       "save": "Save changes",
       "saved": "Changes saved."
+    },
+    "password": {
+      "title": "Password",
+      "hint": "Changing it signs you out on your other devices.",
+      "change": "Change password",
+      "current": "Current password",
+      "currentRequired": "Enter your current password.",
+      "wrongCurrent": "That isn't your current password. Check it and try again.",
+      "saved": "Password changed.",
+      "demo": "Turned off on the demo site, because its accounts are shared."
     },
     "company": {
       "title": "Company",

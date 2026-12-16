@@ -8,12 +8,12 @@ import { errorMessage } from "@/shared/lib/error-message";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { toast } from "@/shared/ui/sonner";
 import { InviteTeammateDialog } from "./invite-teammate-dialog";
 import { myTeamQuery, profileApi, TEAM } from "../profile-api";
-import { ProfileCard } from "../profile-card";
 
 type Person = MyTeam["people"][number];
 
@@ -22,15 +22,23 @@ export function TeamCard() {
   const { t } = useTranslation();
   const team = useQuery(myTeamQuery);
   return (
-    <ProfileCard id="team" title={t("profile.team.title")} hint={t("profile.team.hint")}>
-      {team.isPending && <Skeleton className="h-16" />}
-      {team.isError && (
-        <p role="alert" className="text-danger">
-          {t("errors.loadFailed")}
-        </p>
-      )}
-      {team.data && <Team team={team.data} />}
-    </ProfileCard>
+    <Card aria-labelledby="profile-team">
+      <CardHeader>
+        <div>
+          <CardTitle id="profile-team">{t("profile.team.title")}</CardTitle>
+          <CardDescription>{t("profile.team.hint")}</CardDescription>
+        </div>
+      </CardHeader>
+      <div className="px-4 py-5 tablet:px-6">
+        {team.isPending && <Skeleton className="h-16" />}
+        {team.isError && (
+          <p role="alert" className="text-danger">
+            {t("errors.loadFailed")}
+          </p>
+        )}
+        {team.data && <Team team={team.data} />}
+      </div>
+    </Card>
   );
 }
 

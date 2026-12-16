@@ -4,7 +4,6 @@ import { ConnectedAppsPage } from "@/features/connected-apps/connected-apps-page
 import { DashboardPage } from "@/features/dashboard/dashboard-page";
 import { FilesPage } from "@/features/files/files-page";
 import { AppointmentsPage } from "@/features/meetings/staff/appointments-page";
-import { ProfilePage } from "@/features/profile/profile-page";
 import { ProjectsPage } from "@/features/projects/list/projects-page";
 import { ComingSoonPage } from "./coming-soon-page";
 import { rootRoute } from "./routes/root-route";
@@ -38,6 +37,7 @@ import {
 import { COMING_SOON, page } from "./routes/menu-routes";
 import { messagesRoute } from "./routes/messages-route";
 import { notificationsRoute } from "./routes/notification-routes";
+import { profileRoute } from "./routes/profile-route";
 import {
   reportsRoute,
   createReportRoute,
@@ -63,7 +63,7 @@ const routeTree = rootRoute.addChildren([
     page("/clients", ClientsPage),
     signUpRequestRoute,
     clientProfileRoute,
-    page("/profile", ProfilePage),
+    profileRoute,
     page("/connected-apps", ConnectedAppsPage),
     page("/projects", ProjectsPage),
     page("/appointments", AppointmentsPage),
