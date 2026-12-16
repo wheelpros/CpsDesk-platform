@@ -1,7 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { eq, inquiries, inquiryLeadAnswers, inquiryLeads, withTenant, type Db } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import { questionsOf } from "../inquiry-questions";
+import { questionsOf } from "../inquiry-questions.repository";
 import { takingAnswers } from "../taking-answers";
 import type { AskedInquiry, CheckedLead } from "./lead-answers";
 

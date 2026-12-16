@@ -13,7 +13,7 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import { questionsOf } from "../inquiry-questions";
+import { questionsOf } from "../inquiry-questions.repository";
 
 export interface ExportedAnswer {
   questionId: string | null;

@@ -4,7 +4,7 @@ import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { InvitationMailer } from "../../../core/auth/account-tokens/invitation/invitation.mailer";
-import { TEAMMATE_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/issue-invitation";
+import { TEAMMATE_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/invitation-lifetimes";
 import { photoUrlOf } from "../../photos/photo-url";
 import { ClientTeamInvitesRepository } from "./client-team-invites.repository";
 import { ClientTeamRepository, type TeamSnapshot } from "./client-team.repository";

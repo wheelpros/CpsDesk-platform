@@ -25,8 +25,8 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { containsPattern, offsetOf } from "../../../core/http/paging";
-import { questionsOf } from "../inquiry-questions";
-import { unread, leadCounts, ownersListed, statsOf } from "./inquiry-summary";
+import { questionsOf } from "../inquiry-questions.repository";
+import { unread, leadCounts, ownersListed, statsOf } from "./inquiry-summary.repository";
 import { takingAnswers } from "../taking-answers";
 
 interface NamedRow {
