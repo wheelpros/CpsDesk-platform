@@ -159,11 +159,13 @@ describe("sending answers", () => {
   });
 
   it("tells the author and the Director once each, with no answers inside", async () => {
+    await testApp.mailSettled();
     const before = testApp.mail.sent.length;
     await answered({ title: "Once only" });
     await testApp.mailSettled();
     const sent = testApp.mail.sent.slice(before).filter((m) => m.subject.includes("answered"));
     expect(sent.map((mail) => mail.to)).toEqual([demoEmail("director", "acme")]);
+    expect(sent[0]!.subject).toBe("Form answered: Once only");
     expect(sent[0]!.text).not.toContain("Sofas");
   });
 });
@@ -219,12 +221,17 @@ describe("files", () => {
     const form = await withFile();
     const [logo] = idsOf(form);
     const big = { name: "a.pdf", content: Buffer.alloc(5 * 1024 * 1024 + 1, 32) };
+    const before = new Set(store.objects.keys());
     expect((await use.uploadFile(client, form.id, logo!, big)).statusCode).toBe(413);
-    const before = store.objects.size;
-    await use.uploadFile(client, form.id, logo!, { name: "a.pdf", content: PDF });
-    expect(store.objects.size).toBe(before + 1);
-    await f.call(director, "POST", `/api/forms/${form.id}/withdraw`, { version: form.version });
-    expect(store.objects.size).toBe(before);
+    expect(new Set(store.objects.keys())).toEqual(before);
+    const uploaded = await use.uploadFile(client, form.id, logo!, { name: "a.pdf", content: PDF });
+    expect(uploaded.statusCode).toBe(201);
+    expect(store.objects.size).toBe(before.size + 1);
+    const withdrawn = await f.call(director, "POST", `/api/forms/${form.id}/withdraw`, {
+      version: form.version,
+    });
+    expect(withdrawn.statusCode).toBe(204);
+    expect(new Set(store.objects.keys())).toEqual(before);
   });
 });
 
