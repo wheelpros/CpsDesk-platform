@@ -145,6 +145,28 @@ describe("the projects list", () => {
     expect(searched.stats.total).toBe(13);
   });
 
+  it("keeps filtered totals and visible stats on empty pages", async () => {
+    const { f, director, create } = fixture();
+    const viewer = await f.staff("admin", "Limited");
+    const memberIds = [viewer.id];
+    await create(director, { memberIds, title: "Visible" });
+    await create(director, { memberIds, status: "completed" });
+    await create(director, { memberIds, clientId: f.blueDune });
+    await create(director, { title: "Hidden" });
+    const stats = { total: 3, active: 2, completed: 1, upcoming: 0 };
+    const list = async (q: string) =>
+      (
+        await f.call(viewer.cookie, "GET", `/api/projects?client=${f.northwind}&status=active&${q}`)
+      ).json();
+    expect(await list("q=Northwind")).toMatchObject({
+      items: [{ title: "Visible" }],
+      total: 1,
+      stats,
+    });
+    expect(await list("q=Northwind&page=2")).toMatchObject({ items: [], total: 1, stats });
+    expect(await list("q=Hidden")).toMatchObject({ items: [], total: 0, stats });
+  });
+
   it("filters by client, and ignores a malformed client filter", async () => {
     const { f, director } = fixture();
     const onlyBlue = (await f.call(director, "GET", `/api/projects?client=${f.blueDune}`)).json();
