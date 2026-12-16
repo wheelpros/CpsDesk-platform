@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
+import { FormAlert } from "@/shared/ui/form-alert";
 import { toast } from "@/shared/ui/sonner";
 import { inquiriesApi } from "../inquiries-api";
 import { INQUIRIES } from "../inquiries-queries";
@@ -52,9 +53,9 @@ export function DeleteInquiryDialog({
       onConfirm={() => removal.mutate()}
     >
       {removal.isError && (
-        <p role="alert" className="text-[13px] text-danger">
+        <FormAlert variant="inline">
           {errorMessage(removal.error, t, {}, "inquiries.delete.failed")}
-        </p>
+        </FormAlert>
       )}
     </ConfirmDialog>
   );
