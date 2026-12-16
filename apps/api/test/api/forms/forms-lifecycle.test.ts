@@ -1,9 +1,48 @@
 import { describe, expect, it } from "vitest";
 import { clientFormPageSchema } from "@cpsdesk/contracts";
 import { auditEvents, clientStaff, eq, forms, users, withTenant } from "@cpsdesk/db";
+import { signIn } from "../support/test-app";
 import { reviewFixture } from "./review-fixture";
 
 const fixture = reviewFixture();
+
+describe("review permission changes", () => {
+  it.each(["approve", "return"] as const)(
+    "refuses %s after review access is removed",
+    async (action) => {
+      const { f, use, act, latest, client, testApp } = fixture();
+      const writer = await f.staff("admin", "Pat Writer");
+      await use.assign(writer.id, f.northwind);
+      const form = await use.create(writer.cookie);
+      await f.grant(writer.id, "forms.review");
+      expect((await use.detail(writer.cookie, form.id)).can.review).toBe(true);
+      await f.grant(writer.id, "forms.review", false);
+      await testApp.mailSettled();
+      const before = testApp.mail.sent.length;
+
+      const decision = await act(
+        writer.cookie,
+        form,
+        action,
+        action === "return" ? { note: "More" } : {},
+      );
+      expect(decision.statusCode).toBe(403);
+      expect(await latest(form.id)).toMatchObject({
+        version: form.version,
+        status: "review",
+        released: false,
+        reviewNote: null,
+      });
+      expect((await f.call(client, "GET", `/api/me/forms/${form.id}`)).statusCode).toBe(404);
+      await testApp.mailSettled();
+      expect(testApp.mail.sent).toHaveLength(before);
+      const rows = await withTenant(f.owner.db, f.acmeId, (tx) =>
+        tx.select().from(auditEvents).where(eq(auditEvents.targetId, form.id)),
+      );
+      expect(rows.map((row) => row.action)).toEqual(["form.created"]);
+    },
+  );
+});
 
 describe("withdrawing", () => {
   it("keeps the form, off the list unless asked for, and out of the client's reach", async () => {
@@ -143,7 +182,10 @@ describe("a client's profile", () => {
     expect(ids).toEqual(expect.arrayContaining([waiting.id, done.id]));
     const responses = await profile(director, "?status=answered");
     expect(responses.items.map((i) => i.id)).not.toContain(waiting.id);
-    expect(responses.items[0]).toMatchObject({ submittedBy: "Northwind Owner", canOpen: true });
+    expect(responses.items.find((item) => item.id === done.id)).toMatchObject({
+      submittedBy: "Northwind Owner",
+      canOpen: true,
+    });
   });
 
   it("follows the profile's own scope, and opening needs Forms", async () => {
@@ -162,11 +204,20 @@ describe("a client's profile", () => {
 
 describe("merging clients", () => {
   it("moves the forms and their answers", async () => {
-    const { f, use, director, client } = fixture();
+    const { f, use, director, client, testApp } = fixture();
+    const owner = await signIn(testApp.app, "acme", undefined, "blue-dune@acme.test");
     const form = await use.create(director, { clientId: f.blueDune, title: "Moved" });
+    const questionId = form.sections[0]!.questions[0]!.id;
+    const answer = { questionId, value: { text: "Coffee" } };
+    expect((await use.submit(owner, form, [answer])).statusCode).toBe(204);
+    expect((await f.call(client, "GET", `/api/me/forms/${form.id}`)).statusCode).toBe(404);
     const url = `/api/clients/${f.northwind}/merge`;
     const res = await f.call(director, "POST", url, { from: f.blueDune, confirm: "MERGE" });
     expect(res.statusCode).toBe(204);
-    expect((await use.mine(client, form.id)).title).toBe("Moved");
+    expect(await use.mine(client, form.id)).toMatchObject({
+      title: "Moved",
+      status: "answered",
+      response: { submittedBy: "Blue Dune Owner", answers: [{ questionId, text: "Coffee" }] },
+    });
   });
 });
