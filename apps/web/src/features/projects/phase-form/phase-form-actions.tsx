@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
+import { FormBar } from "@/shared/ui/form-bar";
 import { nextStep, previousStep } from "@/shared/ui/form-steps/steps";
 import { PHASE_STEPS, type PhaseStep } from "./model/phase-steps";
 import type { SaveIntent } from "./model/phase-schedule";
@@ -39,35 +40,36 @@ export function PhaseFormActions(props: PhaseFormActionsProps) {
   );
 
   return (
-    <div className="flex items-center gap-2 border-t border-line bg-canvas py-3 max-tablet:fixed max-tablet:inset-x-0 max-tablet:bottom-0 max-tablet:z-20 max-tablet:px-4">
-      {previous ? (
-        <Button type="button" variant="ghost" onClick={() => onStep(previous)}>
-          <ArrowLeft aria-hidden className="rtl:-scale-x-100" />
-          {t("projects.phaseForm.back")}
-        </Button>
-      ) : (
-        <Button type="button" variant="ghost" onClick={onCancel}>
-          {t("shared.cancel")}
-        </Button>
-      )}
-      <div className="ms-auto flex items-center gap-2">
-        {next ? (
-          <>
-            {published
-              ? saveButton("publish", t("projects.phaseForm.saveChanges"), "secondary")
-              : saveButton("draft", t("projects.phaseForm.saveDraft"), "secondary")}
-            <Button type="button" onClick={() => onStep(next)}>
-              {t("projects.phaseForm.next")}
-              <ArrowRight aria-hidden className="rtl:-scale-x-100" />
-            </Button>
-          </>
+    <FormBar
+      start={
+        previous ? (
+          <Button type="button" variant="ghost" onClick={() => onStep(previous)}>
+            <ArrowLeft aria-hidden className="rtl:-scale-x-100" />
+            {t("projects.phaseForm.back")}
+          </Button>
         ) : (
-          <>
-            {saveButton("draft", t("projects.phaseForm.saveDraft"), "secondary")}
-            {saveButton("publish", publishLabel)}
-          </>
-        )}
-      </div>
-    </div>
+          <Button type="button" variant="ghost" onClick={onCancel}>
+            {t("shared.cancel")}
+          </Button>
+        )
+      }
+    >
+      {next ? (
+        <>
+          {published
+            ? saveButton("publish", t("projects.phaseForm.saveChanges"), "secondary")
+            : saveButton("draft", t("projects.phaseForm.saveDraft"), "secondary")}
+          <Button type="button" onClick={() => onStep(next)}>
+            {t("projects.phaseForm.next")}
+            <ArrowRight aria-hidden className="rtl:-scale-x-100" />
+          </Button>
+        </>
+      ) : (
+        <>
+          {saveButton("draft", t("projects.phaseForm.saveDraft"), "secondary")}
+          {saveButton("publish", publishLabel)}
+        </>
+      )}
+    </FormBar>
   );
 }
