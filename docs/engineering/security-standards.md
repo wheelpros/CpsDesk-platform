@@ -12,3 +12,5 @@ Start with the actor, tenant, operation and permitted resource. Evaluate confide
 | Job to delivery | Tenant, deduplication and current recipient eligibility | Removed recipient receives nothing |
 
 Record safe event categories, correlation IDs and bounded duration metrics. Redact credentials, raw URLs containing sensitive data, cookies, authorization codes, payloads and outputs. Require security-sensitive decisions to fail closed when authoritative state is unavailable. Test against synthetic fixtures.
+
+See the [P6 tenant isolation review](tenant-isolation-review.md) for two-agency permission, audit, notification and delayed delivery checks.
