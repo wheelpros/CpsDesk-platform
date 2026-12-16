@@ -17,7 +17,8 @@ import { ZodPipe } from "../../../core/http/zod.pipe";
 import { contentDisposition } from "../../../core/storage/content-disposition";
 import { readUpload } from "../../../core/storage/upload/read-upload";
 import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
-import { isImagePurpose, PHASE_FILE_KINDS, ProjectFilesService } from "./project-files.service";
+import { isImagePurpose, PHASE_FILE_KINDS } from "./project-file-purposes";
+import { ProjectFilesService } from "./project-files.service";
 
 /** Uploads are multipart/form-data with one file field, "file". */
 @Controller("projects/:projectId")
