@@ -37,13 +37,21 @@ export class ApiErrorFilter implements ExceptionFilter {
         route.config.pilotOperation ||
         route.url?.includes("/connected-apps") ||
         route.url === "/api/audit-events/ai/activity"
-      )
+      ) {
         this.logger.error({
           event: "mcp_request_failed",
           operation: route.config.pilotOperation ?? "management",
           status,
         });
-      else this.logger.error(exception);
+      } else {
+        // Only the registered route template is safe here. Exceptions can contain request data.
+        this.logger.error({
+          event: "api_request_failed",
+          method: route.method,
+          route: route.url,
+          status,
+        });
+      }
     }
     if (reply.sent || reply.raw.destroyed) return;
 
