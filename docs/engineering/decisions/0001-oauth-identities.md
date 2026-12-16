@@ -1,6 +1,6 @@
 # Separate OAuth clients from policy applications
 
-**Status** Approved for local static-client separation. Persistence and registration remain proposals.
+**Status** Approved for static-client separation. See [decision 0002](0002-oauth-client-storage.md) for persistence and [decision 0003](0003-mcp-client-trust-and-registration.md) for later trust and registration decisions. These records do not authorize activation.
 
 ## Context
 

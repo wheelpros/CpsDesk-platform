@@ -4,6 +4,8 @@ Client portal software for agencies, in English, Arabic, French, German, Spanish
 
 This is the rebuild of the original single-agency PHP portal, which remains the reference for features and permissions.
 
+See the [portal workflow guide](docs/engineering/portal-workflows.md) for troubleshooting and the [maintainer register](docs/engineering/workflow-ownership.md) for exceptions.
+
 ## Layout
 
 | Path                 | What it is                                                                             |

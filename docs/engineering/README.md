@@ -4,6 +4,9 @@ Use the repository instructions for every task. Choose the smallest set of skill
 
 ## Start here
 
+- **Find the maintainer** using the [workflow ownership and escalation register](workflow-ownership.md).
+- **Rehearse a handoff** using the [operator exercise](operator-handoff.md) and [portal guide](portal-workflows.md).
+
 - **Plan a change** using [architecture](architecture.md), [folder structure](folder-structure.md) and [SOLID](solid-principles.md).
 - **Write code** using [clean code](clean-code.md), [naming](naming-conventions.md), [backend](backend-standards.md), [frontend](frontend-standards.md) and [database](database-standards.md).
 - **Protect behavior** with [security](security-standards.md), [testing](testing-standards.md) and [refactoring](refactoring-guide.md).

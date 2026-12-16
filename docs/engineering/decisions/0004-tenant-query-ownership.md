@@ -1,6 +1,6 @@
 # Keep tenant queries with their owning repositories
 
-**Status** Implemented on the P1 branch. Independent review is pending.
+**Status** Merged in [PR #48](https://github.com/wheelpros/CpsDesk-platform/pull/48) at `1f7e765`. See [workflow ownership](../workflow-ownership.md) for exceptions.
 
 ## Context
 
