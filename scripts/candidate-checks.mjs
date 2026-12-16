@@ -23,16 +23,29 @@ function review(run, workflow, expected, revision) {
     run.event !== "push" ||
     run.headSha !== revision ||
     !Number.isSafeInteger(run.databaseId) ||
-    run.databaseId <= 0
+    run.databaseId <= 0 ||
+    run.url !== `https://github.com/wheelpros/CpsDesk-platform/actions/runs/${run.databaseId}`
   ) {
     return [workflow + " source mismatch"];
   }
   if (!passed(run)) gaps.push(workflow + " run incomplete or unsuccessful");
-  if (!Array.isArray(run.jobs) || run.jobs.length !== expected.length)
+  if (!Array.isArray(run.jobs)) throw new Error();
+  if (
+    run.jobs.length !== expected.length ||
+    new Set(run.jobs.map((job) => job.databaseId)).size !== expected.length
+  )
     gaps.push(workflow + " job inventory changed");
   for (const name of expected) {
     const matches = run.jobs.filter((job) => job.name === name);
-    if (matches.length !== 1 || !passed(matches[0])) gaps.push(name);
+    const [job] = matches;
+    if (
+      matches.length !== 1 ||
+      !passed(job) ||
+      !Number.isSafeInteger(job.databaseId) ||
+      job.databaseId <= 0 ||
+      job.url !== `${run.url}/job/${job.databaseId}`
+    )
+      gaps.push(name);
   }
   return gaps;
 }

@@ -9,14 +9,21 @@ import { fileURLToPath } from "node:url";
 const revision = "a".repeat(40);
 const success = { status: "completed", conclusion: "success" };
 function run(workflowName, databaseId, names) {
+  const url = `https://github.com/wheelpros/CpsDesk-platform/actions/runs/${databaseId}`;
   return {
+    url,
     ...success,
     workflowName,
     databaseId,
     headBranch: "main",
     event: "push",
     headSha: revision,
-    jobs: names.map((name) => ({ name, ...success })),
+    jobs: names.map((name, i) => ({
+      name,
+      ...success,
+      databaseId: i + 10,
+      url: `${url}/job/${i + 10}`,
+    })),
   };
 }
 function check(t, edit, expected = 1) {
@@ -60,4 +67,9 @@ test("holds on incomplete, failed, skipped or changed checks", (t) => {
   check(t, (ci) => (ci.jobs[6] = ci.jobs[7]));
   check(t, (ci) => ci.jobs.push({ name: "new", ...success }));
   check(t, (ci) => (ci.jobs = null), 2);
+});
+test("rejects another repository and jobs from unrelated runs", (t) => {
+  check(t, (ci) => (ci.url = ci.url.replace("wheelpros", "fork")));
+  check(t, (ci, q) => (ci.jobs[0].url = q.jobs[0].url));
+  check(t, (ci) => (ci.jobs[1] = { ...ci.jobs[0], name: ci.jobs[1].name }));
 });
