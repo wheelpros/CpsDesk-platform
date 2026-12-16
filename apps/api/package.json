@@ -8,6 +8,7 @@
     "start": "node dist/main.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:latency": "vitest run --config vitest.latency.config.mts --disableConsoleIntercept",
     "test:consent": "vitest run --config vitest.consent.config.mts",
     "test:unit": "vitest run test/unit"
   },
