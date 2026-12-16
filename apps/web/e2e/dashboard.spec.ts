@@ -207,6 +207,16 @@ test.describe("German task counts", () => {
     const mine = page.getByRole("tab", { name: /Meine Aufgaben/ });
     const team = page.getByRole("tab", { name: /Teamaufgaben/ });
     await expect(team).toHaveAccessibleName(/Teamaufgaben\s*\d+/);
+    const cards = page.getByRole("list", { name: "Aufgabenzahlen" }).getByRole("listitem");
+    await expect(cards).toHaveCount(4);
+    await page.evaluate(() => document.fonts.ready);
+    for (const card of await cards.all()) {
+      const plot = await card.getByRole("img").boundingBox();
+      const bounds = await card.boundingBox();
+      expect(plot!.x).toBeGreaterThan(bounds!.x);
+      expect(plot!.x + plot!.width).toBeLessThan(bounds!.x + bounds!.width);
+      expect(await card.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    }
     await mine.click();
     await expect(mine).toHaveAccessibleName(/Meine Aufgaben\s*\d+/);
     for (const tab of [mine, team]) {
