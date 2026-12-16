@@ -18,7 +18,8 @@ import { futureInstant } from "../rules/future-instant";
 import { applyChange } from "../rules/meeting-changes";
 import { cantDoThat, notAnOpenTime } from "../rules/meeting-errors";
 import { listOf, upcomingOf, visibleMeeting } from "../view/meeting-queries";
-import { canAnswer, canCancel, canEdit, canWithdraw } from "../rules/meeting-rules";
+import { planAnswer } from "../rules/meeting-responses";
+import { canCancel, canEdit, canWithdraw } from "../rules/meeting-rules";
 import { toMeeting } from "../view/meeting-view";
 import { MeetingViewerService, type ClientMeetingViewer } from "../view/meeting-viewer";
 import { MeetingsRepository } from "../meetings.repository";
@@ -130,25 +131,10 @@ export class ClientMeetingsService {
   async answer(agency: AgencyRow, user: UserRow, id: string, input: AnswerMeeting, actor: Actor) {
     const viewer = await this.viewer(agency.id, user);
     const meeting = await visibleMeeting(this.meetings, agency.id, viewer, id);
-    if (!canAnswer(viewer, meeting, new Date())) throw cantDoThat();
-    const confirmed = input.answer === "confirm";
-    await applyChange(this.meetings, agency.id, id, input.version, {
-      change: {
-        status: confirmed ? "confirmed" : "declined",
-        answeredByUserId: viewer.id,
-        answeredAt: new Date(),
-        attendeeMessage: input.message,
-      },
-      action: confirmed ? "meeting.confirmed" : "meeting.declined",
-      actor,
-    });
-    await this.notifier.toTeam(
-      agency,
-      id,
-      confirmed ? "confirmed" : "declined",
-      viewer.id,
-      input.message,
-    );
+    const plan = planAnswer(viewer, meeting, input, new Date());
+    if (!plan) throw cantDoThat();
+    await applyChange(this.meetings, agency.id, id, input.version, { ...plan.write, actor });
+    await this.notifier.toTeam(agency, id, plan.event, viewer.id, input.message);
     return this.read(agency.id, user, id);
   }
 
