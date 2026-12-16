@@ -15,7 +15,7 @@ import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { ClientOpenTimesService } from "./client-open-times.service";
 import { futureInstant } from "../rules/future-instant";
-import { applyChange } from "../rules/meeting-changes";
+import { applyChange } from "../meeting-changes";
 import { cantDoThat, notAnOpenTime } from "../rules/meeting-errors";
 import { listOf, upcomingOf, visibleMeeting } from "../view/meeting-queries";
 import { planAnswer, planCancellation } from "../rules/meeting-responses";
@@ -23,6 +23,7 @@ import { canEdit } from "../rules/meeting-rules";
 import { toMeeting } from "../view/meeting-view";
 import { MeetingViewerService, type ClientMeetingViewer } from "../view/meeting-viewer";
 import { MeetingsRepository } from "../meetings.repository";
+import { MeetingWritesRepository } from "../meeting-writes.repository";
 import { MeetingNotifier } from "../notify/meeting-notifier";
 import { MeetingRecipientsRepository } from "../notify/meeting-recipients.repository";
 
@@ -36,6 +37,7 @@ export class ClientMeetingsService {
   constructor(
     private readonly viewers: MeetingViewerService,
     private readonly meetings: MeetingsRepository,
+    private readonly writes: MeetingWritesRepository,
     private readonly people: MeetingRecipientsRepository,
     private readonly openTimes: ClientOpenTimesService,
     private readonly notifier: MeetingNotifier,
@@ -75,7 +77,7 @@ export class ClientMeetingsService {
       input.startsAt,
       input.durationMinutes,
     );
-    const outcome = await this.meetings.insert(
+    const outcome = await this.writes.insert(
       agency.id,
       {
         agencyId: agency.id,
@@ -119,7 +121,7 @@ export class ClientMeetingsService {
           input.durationMinutes,
         );
     const { topic, notes, durationMinutes, timeZone } = input;
-    await applyChange(this.meetings, agency.id, id, input.version, {
+    await applyChange(this.writes, agency.id, id, input.version, {
       change: { topic, notes, startsAt, durationMinutes, timeZone },
       action: "meeting.updated",
       actor,
@@ -133,7 +135,7 @@ export class ClientMeetingsService {
     const meeting = await visibleMeeting(this.meetings, agency.id, viewer, id);
     const plan = planAnswer(viewer, meeting, input, new Date());
     if (!plan) throw cantDoThat();
-    await applyChange(this.meetings, agency.id, id, input.version, { ...plan.write, actor });
+    await applyChange(this.writes, agency.id, id, input.version, { ...plan.write, actor });
     await this.notifier.toTeam(agency, id, plan.event, viewer.id, input.message);
     return this.read(agency.id, user, id);
   }
@@ -158,7 +160,7 @@ export class ClientMeetingsService {
     const meeting = await visibleMeeting(this.meetings, agency.id, viewer, id);
     const plan = planCancellation(viewer, meeting, how, input.reason, new Date());
     if (!plan) throw cantDoThat();
-    await applyChange(this.meetings, agency.id, id, input.version, { ...plan.write, actor });
+    await applyChange(this.writes, agency.id, id, input.version, { ...plan.write, actor });
     await this.notifier.toTeam(agency, id, plan.event, viewer.id, input.reason);
     return this.read(agency.id, user, id);
   }
