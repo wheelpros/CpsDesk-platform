@@ -25,8 +25,10 @@ export function StepBar<S extends string>(props: StepBarProps<S>) {
   return (
     <nav aria-label={label}>
       <ol
-        className="grid gap-2"
-        style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}
+        className={cn(
+          "grid auto-cols-fr grid-flow-col gap-2",
+          steps.length > 3 && "max-sm:grid-flow-row max-sm:grid-cols-2",
+        )}
       >
         {steps.map((step, index) => {
           const isCurrent = step.id === current;
@@ -39,7 +41,9 @@ export function StepBar<S extends string>(props: StepBarProps<S>) {
                 onClick={() => onStep(step.id)}
                 aria-current={isCurrent ? "step" : undefined}
                 className={cn(
-                  "flex w-full min-w-0 items-center gap-2.5 rounded-control border border-line bg-surface px-3 py-2.5 text-start outline-none focus-visible:ring-3 focus-visible:ring-focus/30",
+                  "flex h-full w-full min-w-0 items-center gap-2.5 rounded-control border border-line bg-surface px-3 py-2.5 text-start outline-none focus-visible:ring-3 focus-visible:ring-focus",
+                  steps.length <= 3 &&
+                    "max-sm:flex-col max-sm:gap-1 max-sm:px-1 max-sm:text-center",
                   isCurrent && "border-brand",
                   isFailed && "border-danger",
                 )}
@@ -55,10 +59,15 @@ export function StepBar<S extends string>(props: StepBarProps<S>) {
                 >
                   {isPast && !isFailed ? <Check className="size-4" /> : index + 1}
                 </span>
-                <span className="grid min-w-0">
-                  <span className="truncate text-[13px] font-bold">{step.title}</span>
+                <span className="grid min-w-0 hyphens-auto wrap-anywhere">
+                  <span className="text-[13px] font-bold">{step.title}</span>
                   {(isFailed || step.caption) && (
-                    <span className="truncate text-xs text-ink-muted max-tablet:hidden">
+                    <span
+                      className={cn(
+                        "text-xs",
+                        isFailed ? "text-danger" : "text-ink-muted max-tablet:hidden",
+                      )}
+                    >
                       {isFailed ? needsFixLabel : step.caption}
                     </span>
                   )}
