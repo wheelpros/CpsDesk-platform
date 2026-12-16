@@ -5,7 +5,7 @@ import { seedDemo } from "./seed";
 import { showcaseAgency } from "./showcase/agency";
 
 export interface DemoSite {
-  /** The first label of the site's address: "demo" for demo.cpsdesk.co.uk. */
+  /** The first label of the site's address: "demo" for demo.cpsdesk.com. */
   subdomain: string;
   name: string;
   password: string;

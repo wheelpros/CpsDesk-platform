@@ -1,6 +1,8 @@
 # Retiring portal.cpsdesk.co.uk
 
-The owner confirmed on 16 December 2026 that nobody uses this address and that no real agency exists yet. Production holds one agency, named `portal`. Not started. Every step needs written approval.
+**Closed on 16 December 2026.** The owner confirmed that nobody used this address. The first real agency was opened with `create` on `wzone.cpsdesk.com`, and the `portal` agency was suspended and then archived, with its data kept. The old domain is [no longer in use](infrastructure.md#the-earlier-domain).
+
+The order below stays as the pattern for moving an agency to another name. Every live step needs written approval.
 
 ## Order
 

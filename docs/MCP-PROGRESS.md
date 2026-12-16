@@ -62,11 +62,13 @@ Local Chromium uses a resolver rule mapping all HTTPS hosts to a loopback listen
 
 ## Historical deployment and client checks
 
+The demo moved to `demo.cpsdesk.com` on 16 December 2026, and the steps below use that address. Connectors made for the earlier one must be created again.
+
 Use the existing **demo-api** Coolify resource and its normal API Dockerfile. Point it at `feat/mcp-connected-apps` for a test deploy. Leave main, the web deployment and the legacy portal alone. The owner prepared the runtime settings and routing. No database migration, frontend deployment or imported credentials are needed.
 
-1. Keep `MCP_PILOT=true` on demo-api only. Use the same runtime-only `MCP_COOKIE_SECRET` on every replica (at least 32 characters). The existing `REDIS_URL` and `BASE_DOMAIN=cpsdesk.co.uk` must be set. Keep TLS termination, Host preservation and routing of /api and /.well-known to demo-api. Never print the secret.
-2. Verify the [authorization server](https://demo.cpsdesk.co.uk/.well-known/oauth-authorization-server) reports the exact demo issuer and the [protected resource](https://demo.cpsdesk.co.uk/.well-known/oauth-protected-resource/api/mcp) reports the URL below. An unauthenticated JSON POST should return 401 with a Bearer metadata challenge.
-3. Sign in as demo staff in the same browser used for authorization. Create a custom connector using **https://demo.cpsdesk.co.uk/api/mcp** with OAuth, public client authentication (none), PKCE S256, scope `whoami` and the MCP URL as resource. Use a separate static client ID for each app. Leave the OAuth client secret empty. The cookie secret belongs only on the API.
+1. Keep `MCP_PILOT=true` on demo-api only. Use the same runtime-only `MCP_COOKIE_SECRET` on every replica (at least 32 characters). The existing `REDIS_URL` and `BASE_DOMAIN=cpsdesk.com` must be set. Keep TLS termination, Host preservation and routing of /api and /.well-known to demo-api. Never print the secret.
+2. Verify the [authorization server](https://demo.cpsdesk.com/.well-known/oauth-authorization-server) reports the exact demo issuer and the [protected resource](https://demo.cpsdesk.com/.well-known/oauth-protected-resource/api/mcp) reports the URL below. An unauthenticated JSON POST should return 401 with a Bearer metadata challenge.
+3. Sign in as demo staff in the same browser used for authorization. Create a custom connector using **https://demo.cpsdesk.com/api/mcp** with OAuth, public client authentication (none), PKCE S256, scope `whoami` and the MCP URL as resource. Use a separate static client ID for each app. Leave the OAuth client secret empty. The cookie secret belongs only on the API.
 4. For [ChatGPT](https://developers.openai.com/plugins/build/auth) use `cpsdesk-chatgpt` with callback `https://chatgpt.com/connector_platform_oauth_redirect`. For [Claude](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) choose the custom OAuth client option with `cpsdesk-claude` and callback `https://claude.ai/api/mcp/auth_callback`. If a client requires a different redirect, a secret or automatic registration, report the requirement. Do not substitute a wildcard.
 5. Check denial first, then approve after checking the displayed app, account and agency. List tools and call `whoami`. Expect only the agency name, display name and capability. If practical repeat after 15 minutes to exercise refresh. Disconnect and verify a new call cannot retrieve data without authorization. Report each step and any visible error without query strings, cookies, codes or tokens. Record unobserved steps as unverified.
 
@@ -93,7 +95,7 @@ Release 1 local checks passed on 13 December 2026. The targeted API and unit sui
 
 ## Release 2 local work · 13 December 2026
 
-PR #33 merged at `4272410`. Local branch `feat/mcp-staff-pilot` started at `93fee54` and was rebased onto that merge. All three patches matched in git range-diff. No deployment or external smoke tests. The live OAuth scope and registry remain limited to `whoami`. Keep both external client rows pending for the owner's results from https://demo.cpsdesk.co.uk.
+PR #33 merged at `4272410`. Local branch `feat/mcp-staff-pilot` started at `93fee54` and was rebased onto that merge. All three patches matched in git range-diff. No deployment or external smoke tests. The live OAuth scope and registry remain limited to `whoami`. Keep both external client rows pending for the owner's results from https://demo.cpsdesk.com.
 
 - [x] `c580490` shares page permission keys with the browser, carries internal MCP identity separately from the public output, and computes per-operation consent ceilings. Approval captures only currently available scopes. Discovery and execution re-read the active staff member and live permissions. ESLint restricts database and repository imports in tool adapters.
 - [x] `fa3f50c` adds unregistered company search and overview handlers. Search matches company names only because matching contacts would disclose information through results and counts. Overview adds the creation date. The browser keeps its broader search.
