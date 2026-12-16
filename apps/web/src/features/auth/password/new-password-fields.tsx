@@ -4,7 +4,7 @@ import { FormField } from "@/shared/ui/form-field";
 import { PasswordInput } from "@/shared/ui/password-input";
 import { PASSWORD_MIN_LENGTH, type NewPasswordForm } from "../fields";
 
-/** New password and its confirmation, for reset and for accepting an invitation. */
+/** New password and its confirmation, for the reset page. */
 export function NewPasswordFields<T extends NewPasswordForm>({ form }: { form: UseFormReturn<T> }) {
   const { t } = useTranslation();
   // The two fields exist on every form this is given.
@@ -25,7 +25,7 @@ export function NewPasswordFields<T extends NewPasswordForm>({ form }: { form: U
             required
             aria-describedby={describedBy}
             aria-invalid={isInvalid || undefined}
-            {...typed.register("password", { onChange: () => typed.clearErrors("password") })}
+            {...typed.register("password", { onChange: () => typed.clearErrors() })}
           />
         )}
       </FormField>
