@@ -39,13 +39,22 @@ for (const { agency, copy } of [
 test.describe("long action labels", () => {
   test.use({ storageState: sessionFile("acme"), locale: "de-DE" });
 
-  test("a German draft and its next step fit a narrow phone", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "Phone layout");
-    await page.setViewportSize({ width: 320, height: 700 });
-    await page.goto(agencyUrl("acme", "/content/new"));
-    for (const name of [de.shared.cancel, de.content.form.saveDraft, de.content.form.next]) {
-      const action = page.getByRole("button", { name, exact: true });
-      await expect(action).toBeInViewport({ ratio: 1, timeout: 15_000 });
+  test("German draft and publication actions fit narrow screens", async ({ page, isMobile }) => {
+    const width = isMobile ? 320 : 375;
+    const { form } = de.content;
+    await page.setViewportSize({ width, height: 700 });
+    for (const { path, labels } of [
+      { path: "/content/new", labels: [de.shared.cancel, form.saveDraft, form.next] },
+      { path: "/content/new?step=publish", labels: [form.back, form.saveDraft, form.publish] },
+    ]) {
+      await page.goto(agencyUrl("acme", path));
+      for (const name of labels) {
+        const action = page.getByRole("button", { name, exact: true });
+        await expect(action).toBeInViewport({ ratio: 1, timeout: 15_000 });
+        const bounds = await action.boundingBox();
+        expect(bounds!.x).toBeGreaterThanOrEqual(8);
+        expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width - 8);
+      }
     }
   });
 });
