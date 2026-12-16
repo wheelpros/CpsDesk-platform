@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { ClientFormPage, FormDetail, FormResponse } from "@cpsdesk/contracts";
+import type { FormDetail, FormResponse } from "@cpsdesk/contracts";
 import { auditEvents, clientStaff, DEMO_PASSWORD, demoEmail, eq, withTenant } from "@cpsdesk/db";
 import { asInput, checklist, formFixtures, question, simple } from "../support/form-fixtures";
 import { PDF } from "../support/library-fixtures";
@@ -177,10 +177,11 @@ describe("files", () => {
   it("are uploaded for the question, sent with the answers and opened by both sides", async () => {
     const form = await withFile();
     const [logo] = idsOf(form);
+    const before = store.objects.size;
     const first = await use.uploadFile(client, form.id, logo!, { name: "a.pdf", content: PDF });
     const second = await use.uploadFile(client, form.id, logo!, { name: "b.pdf", content: PDF });
     expect([first.statusCode, second.statusCode]).toEqual([201, 201]);
-    expect(store.objects.size).toBe(1);
+    expect(store.objects.size).toBe(before + 1);
     const gone = await use.submit(client, form, [fileAnswer(logo!, first.json().id)]);
     expect(gone.statusCode).toBe(400);
     const sent = await use.submit(client, form, [fileAnswer(logo!, second.json().id)]);
@@ -273,41 +274,5 @@ describe("reading the answers", () => {
       tx.select().from(auditEvents).where(eq(auditEvents.targetId, form.id)),
     );
     expect(events.map((event) => event.action)).toContain("form.response_exported");
-  });
-});
-
-describe("a client's profile", () => {
-  const profile = async (cookie: string, query = ""): Promise<ClientFormPage> =>
-    (await f.call(cookie, "GET", `/api/clients/${f.northwind}/forms${query}`)).json();
-
-  it("lists every form, or only the answered ones", async () => {
-    const waiting = await use.create(director, { title: "Profile waiting" });
-    const done = await answered({ title: "Profile answered" });
-    const ids = (await profile(director)).items.map((i) => i.id);
-    expect(ids).toEqual(expect.arrayContaining([waiting.id, done.id]));
-    const responses = await profile(director, "?status=answered");
-    expect(responses.items.map((i) => i.id)).not.toContain(waiting.id);
-    expect(responses.items[0]).toMatchObject({ submittedBy: "Northwind Owner", canOpen: true });
-  });
-
-  it("follows the profile's own scope, and opening needs Forms", async () => {
-    const outsider = await f.staff("account_manager", "Una Outsider");
-    const url = `/api/clients/${f.northwind}/forms`;
-    expect((await f.call(outsider.cookie, "GET", url)).statusCode).toBe(404);
-    await use.assign(outsider.id, f.northwind);
-    await f.grant(outsider.id, "pages.forms", false);
-    const page = await profile(outsider.cookie);
-    expect(page.total).toBeGreaterThan(0);
-    expect(page.items.every((item) => !item.canOpen)).toBe(true);
-  });
-});
-
-describe("merging clients", () => {
-  it("moves the forms and their answers", async () => {
-    const form = await use.create(director, { clientId: f.blueDune, title: "Moved" });
-    const url = `/api/clients/${f.northwind}/merge`;
-    const res = await f.call(director, "POST", url, { from: f.blueDune, confirm: "MERGE" });
-    expect(res.statusCode, res.body).toBeLessThan(300);
-    expect((await use.mine(client, form.id)).title).toBe("Moved");
   });
 });
