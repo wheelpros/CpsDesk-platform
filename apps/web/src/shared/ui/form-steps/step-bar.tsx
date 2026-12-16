@@ -27,7 +27,7 @@ export function StepBar<S extends string>(props: StepBarProps<S>) {
       <ol
         className={cn(
           "grid auto-cols-fr grid-flow-col gap-2",
-          steps.length > 3 && "max-sm:grid-flow-row max-sm:grid-cols-2",
+          steps.length > 3 ? "max-sm:grid-flow-row max-sm:grid-cols-2" : "max-sm:auto-cols-auto",
         )}
       >
         {steps.map((step, index) => {
@@ -42,8 +42,9 @@ export function StepBar<S extends string>(props: StepBarProps<S>) {
                 aria-current={isCurrent ? "step" : undefined}
                 className={cn(
                   "flex h-full w-full min-w-0 items-center gap-2.5 rounded-control border border-line bg-surface px-3 py-2.5 text-start outline-none focus-visible:ring-3 focus-visible:ring-focus",
-                  steps.length <= 3 &&
-                    "max-sm:flex-col max-sm:gap-1 max-sm:px-1 max-sm:text-center",
+                  steps.length <= 3
+                    ? "max-sm:flex-col max-sm:gap-1 max-sm:px-1 max-sm:text-center"
+                    : "max-sm:gap-1.5 max-sm:px-1.5",
                   isCurrent && "border-brand",
                   isFailed && "border-danger",
                 )}

@@ -40,3 +40,28 @@ for (const { agency, locale, copy } of [
     });
   });
 }
+
+test.describe("three steps with long labels", () => {
+  test.use({ storageState: sessionFile("acme"), locale: "de-DE" });
+
+  test("German post steps fit without clipping or losing their order", async ({
+    page,
+    isMobile,
+  }) => {
+    await page.setViewportSize({ width: isMobile ? 320 : 820, height: 760 });
+    await page.goto(agencyUrl("acme", "/content/new"));
+    const { steps } = de.content;
+    const nav = page.getByRole("navigation", { name: steps.label });
+    await expect(nav).toBeVisible({ timeout: 15_000 });
+    const first = nav.getByRole("button", { name: steps.post.title });
+    await first.focus();
+    for (const step of [steps.post, steps.team, steps.publish]) {
+      const button = nav.getByRole("button", { name: step.title });
+      await expect(button).toBeFocused();
+      const label = button.getByText(step.title, { exact: true });
+      expect(await label.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+      await expect(button).toBeInViewport({ ratio: 1 });
+      await page.keyboard.press("Tab");
+    }
+  });
+});
