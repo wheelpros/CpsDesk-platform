@@ -18,8 +18,8 @@ import { futureInstant } from "../rules/future-instant";
 import { applyChange } from "../rules/meeting-changes";
 import { cantDoThat, notAnOpenTime } from "../rules/meeting-errors";
 import { listOf, upcomingOf, visibleMeeting } from "../view/meeting-queries";
-import { planAnswer } from "../rules/meeting-responses";
-import { canCancel, canEdit, canWithdraw } from "../rules/meeting-rules";
+import { planAnswer, planCancellation } from "../rules/meeting-responses";
+import { canEdit } from "../rules/meeting-rules";
 import { toMeeting } from "../view/meeting-view";
 import { MeetingViewerService, type ClientMeetingViewer } from "../view/meeting-viewer";
 import { MeetingsRepository } from "../meetings.repository";
@@ -156,20 +156,10 @@ export class ClientMeetingsService {
   ) {
     const viewer = await this.viewer(agency.id, user);
     const meeting = await visibleMeeting(this.meetings, agency.id, viewer, id);
-    const allowed = how === "withdraw" ? canWithdraw : canCancel;
-    if (!allowed(viewer, meeting, new Date())) throw cantDoThat();
-    await applyChange(this.meetings, agency.id, id, input.version, {
-      change: { status: "cancelled", cancelReason: input.reason },
-      action: how === "withdraw" ? "meeting.withdrawn" : "meeting.cancelled",
-      actor,
-    });
-    await this.notifier.toTeam(
-      agency,
-      id,
-      how === "withdraw" ? "withdrawn" : "cancelled",
-      viewer.id,
-      input.reason,
-    );
+    const plan = planCancellation(viewer, meeting, how, input.reason, new Date());
+    if (!plan) throw cantDoThat();
+    await applyChange(this.meetings, agency.id, id, input.version, { ...plan.write, actor });
+    await this.notifier.toTeam(agency, id, plan.event, viewer.id, input.reason);
     return this.read(agency.id, user, id);
   }
 
