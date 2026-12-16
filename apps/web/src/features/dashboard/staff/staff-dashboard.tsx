@@ -68,7 +68,10 @@ function ViewTab({ value }: { value: View }) {
   const team = useQuery(teamWorkQuery(null, value === "team"));
   const total = (value === "mine" ? mine.data : team.data)?.items.length;
   return (
-    <TabsTrigger value={value}>
+    <TabsTrigger
+      value={value}
+      className="max-tablet:h-auto max-tablet:min-h-10 max-tablet:min-w-0 max-tablet:px-2 max-tablet:py-1 max-tablet:whitespace-normal max-tablet:wrap-anywhere"
+    >
       {t(value === "mine" ? "dashboard.tabs.mine" : "dashboard.tabs.team")}
       {total !== undefined && (
         <Badge variant="count" size="sm" className="tabular-nums">

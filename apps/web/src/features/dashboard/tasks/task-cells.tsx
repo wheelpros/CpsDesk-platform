@@ -20,7 +20,7 @@ export function PhaseCell({ projectId, phaseId, title, projectTitle, clientName 
       <Link
         to="/projects/$id/phases/$phaseId"
         params={{ id: projectId, phaseId }}
-        className="truncate font-bold hover:underline"
+        className="min-h-6 truncate font-bold leading-6 hover:underline"
       >
         <bdi>{title}</bdi>
       </Link>

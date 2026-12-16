@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./support/fixtures";
 import { agencyUrl, DEMO_PASSWORD, sessionFile } from "./support/environment";
+import { expectNoSideScroll } from "./support/forms";
 
 async function expectNoViolations(page: Page) {
   // axe would otherwise measure a toast's colours halfway through its fade-in.
@@ -196,3 +197,22 @@ for (const { name, subdomain, t, seed } of LANGUAGES) {
     });
   });
 }
+
+test.describe("German task counts", () => {
+  test.use({ storageState: sessionFile("acme"), locale: "de-DE" });
+
+  test("both task tabs fit after loading counts", async ({ page, isMobile }) => {
+    await page.setViewportSize({ width: isMobile ? 320 : 820, height: 760 });
+    await page.goto(agencyUrl("acme", "/"));
+    const mine = page.getByRole("tab", { name: /Meine Aufgaben/ });
+    const team = page.getByRole("tab", { name: /Teamaufgaben/ });
+    await expect(team).toHaveAccessibleName(/Teamaufgaben\s*\d+/);
+    await mine.click();
+    await expect(mine).toHaveAccessibleName(/Meine Aufgaben\s*\d+/);
+    for (const tab of [mine, team]) {
+      await expect(tab).toBeInViewport({ ratio: 1 });
+      expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(24);
+    }
+    await expectNoSideScroll(page);
+  });
+});
