@@ -21,16 +21,11 @@ export class ClientHostsService {
 
   /** Given a client's team (maybe empty), the people who may answer for it. */
   async answerers(agencyId: string, team: UserRow[]): Promise<UserRow[]> {
-    const unassigned = team.length === 0;
-    const candidates = unassigned ? await this.people.activeStaff(agencyId) : team;
-    const checked = await Promise.all(
-      candidates.map(async (user) => {
-        const held = new Set(await this.permissions.held(agencyId, user));
-        return held.has("calendar.use") && (!unassigned || held.has("clients.view_all"))
-          ? user
-          : null;
-      }),
-    );
-    return checked.filter((user): user is UserRow => user !== null);
+    if (team.length) return this.permissions.holders(agencyId, team, "calendar.use");
+
+    const staff = await this.people.activeStaff(agencyId);
+    if (!staff.length) return [];
+    const hosts = await this.permissions.holders(agencyId, staff, "calendar.use");
+    return hosts.length ? this.permissions.holders(agencyId, hosts, "clients.view_all") : [];
   }
 }
