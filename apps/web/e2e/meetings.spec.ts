@@ -54,7 +54,7 @@ const LANGUAGES = [
   },
 ] as const;
 
-for (const { name, subdomain, m, nav, cal } of LANGUAGES) {
+for (const { name, subdomain, m, nav, cal, shared } of LANGUAGES) {
   const manager = `account-manager@${subdomain}.test`;
   const client = `client@${subdomain}.test`;
 
@@ -84,6 +84,74 @@ for (const { name, subdomain, m, nav, cal } of LANGUAGES) {
       const mine = page.getByRole("region", { name: m.yourMeetings });
       await expect(mine.getByRole("button", { name: loosely(topic) }).first()).toBeVisible();
       await expectNoViolations(page);
+    });
+
+    test("a client can correct a request and discard a failed draft", async ({ page }) => {
+      await signIn(page, subdomain, client);
+      const opener = page.getByRole("button", { name: m.request });
+      await opener.click();
+      const dialog = page.getByRole("dialog", { name: m.requestForm.title });
+      const topic = dialog.getByLabel(m.topic);
+      const send = dialog.getByRole("button", { name: m.requestForm.send });
+      await expect(topic).toBeFocused();
+      await send.click();
+      await expect(dialog.getByText(m.form.topicRequired)).toBeVisible();
+      await expect(dialog.getByText(m.form.timeRequired)).toBeVisible();
+
+      await topic.fill("Review");
+      const slot = dialog.getByRole("radio").first();
+      await slot.click();
+      await expect(dialog.getByText(m.form.topicRequired)).toHaveCount(0);
+      await expect(dialog.getByText(m.form.timeRequired)).toHaveCount(0);
+      await page.route(
+        "**/api/my-meetings",
+        (route) =>
+          route.fulfill({ status: 409, json: { error: { code: "slot_taken", message: "Taken" } } }),
+        { times: 1 },
+      );
+      await send.click();
+      await expect(dialog.getByRole("alert")).toHaveText(m.errors.slotTaken);
+      await expect(topic).toHaveValue("Review");
+      await expect(slot).toHaveAttribute("aria-checked", "true");
+      await expect(send).toBeEnabled();
+
+      await dialog.getByRole("button", { name: shared.cancel }).click();
+      await expect(dialog).toBeHidden();
+      await expect(opener).toBeFocused();
+      await opener.click();
+      await expect(topic).toBeFocused();
+      await expect(topic).toHaveValue("");
+      await expect(dialog.getByRole("alert")).toHaveCount(0);
+      await page.keyboard.press("Escape");
+      await expect(opener).toBeFocused();
+    });
+
+    test("a client edits a pending request without losing the chosen time", async ({ page }) => {
+      await signIn(page, subdomain, client);
+      const topic = unique("Draft");
+      await page.getByRole("button", { name: m.request }).click();
+      const create = page.getByRole("dialog", { name: m.requestForm.title });
+      await create.getByLabel(m.topic).fill(topic);
+      const slot = create.getByRole("radio").last();
+      await slot.click();
+      const time = await slot.innerText();
+      await create.getByRole("button", { name: m.requestForm.send }).click();
+      await expect(page.getByText(toastText(m.toast.requested, { topic }))).toBeVisible();
+
+      const mine = page.getByRole("region", { name: m.yourMeetings });
+      await mine.getByRole("tab", { name: new RegExp(m.tabs.pending) }).click();
+      await mine.getByRole("button", { name: fill(m.actions.more, { topic }) }).click();
+      await page.getByRole("menuitem", { name: m.actions.edit }).click();
+      const edit = page.getByRole("dialog", { name: m.requestForm.editTitle });
+      await expect(edit.getByLabel(m.topic)).toHaveValue(topic);
+      await expect(edit.getByRole("radio", { checked: true })).toHaveText(time);
+      const updated = unique("Revised");
+      await edit.getByLabel(m.topic).fill(updated);
+      await edit.getByRole("button", { name: m.form.save, exact: true }).click();
+      await expect(page.getByText(toastText(m.toast.saved, { topic: updated }))).toBeVisible();
+      await expect(
+        mine.getByRole("button", { name: fill(m.actions.more, { topic: updated }) }),
+      ).toBeVisible();
     });
 
     test("a client asks for an open time, and staff confirm it", async ({ page }) => {
@@ -126,7 +194,14 @@ for (const { name, subdomain, m, nav, cal } of LANGUAGES) {
       const hours = page.getByRole("dialog", { name: m.availabilityForm.title });
       await expect(hours.getByRole("group", { name: m.availabilityForm.hours })).toBeVisible();
       await expectNoViolations(page);
-      await hours.getByRole("button", { name: m.availabilityForm.save }).click();
+      const save = hours.getByRole("button", { name: m.availabilityForm.save });
+      const firstStart = hours.locator('input[type="time"]').first();
+      const initial = await firstStart.inputValue();
+      await firstStart.fill("23:59");
+      await save.click();
+      await expect(hours.getByRole("alert")).toHaveText(m.availabilityForm.badRange);
+      await firstStart.fill(initial);
+      await save.click();
       await expect(page.getByText(m.toast.availability)).toBeVisible();
     });
 

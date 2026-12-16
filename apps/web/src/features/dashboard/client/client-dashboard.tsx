@@ -1,7 +1,7 @@
 import type { Meeting } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarPlus } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RequestMeetingDialog } from "@/features/meetings/client/request-meeting-dialog";
 import { WaitingOnYou } from "@/features/meetings/client/waiting-on-you";
@@ -32,6 +32,7 @@ export function ClientDashboard() {
   const { t, i18n } = useTranslation();
   const [view, setView] = useState<CalendarView>("month");
   const [day, setDay] = useState(() => today());
+  const requestButton = useRef<HTMLButtonElement>(null);
   const [request, setRequest] = useState<{ open: boolean; meeting: Meeting | null }>({
     open: false,
     meeting: null,
@@ -81,6 +82,7 @@ export function ClientDashboard() {
               </TabsList>
               <Button
                 className="w-full tablet:w-auto"
+                ref={requestButton}
                 onClick={() => setRequest({ open: true, meeting: null })}
               >
                 <CalendarPlus aria-hidden />
@@ -131,6 +133,7 @@ export function ClientDashboard() {
       {dialogs}
       <RequestMeetingDialog
         open={request.open}
+        restoreFocus={() => requestButton.current?.focus({ preventScroll: true })}
         meeting={request.meeting}
         onOpenChange={(open) => setRequest((r) => ({ ...r, open }))}
       />

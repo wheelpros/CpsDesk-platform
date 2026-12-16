@@ -109,6 +109,8 @@ for (const { lang, subdomain } of [
         await page.getByRole("button", { name: form.next, exact: true }).click();
         await expect(page.getByText(form.titleRequired!)).toBeVisible();
         await expect(stepHeading("team")).toBeHidden();
+        const title = page.getByLabel(form.title!, { exact: true });
+        await expect(title).toBeFocused();
 
         // Files and pictures show as preview cards, the upload tile last on the same grid.
         await page.getByLabel(files.addClientFiles!).setInputFiles({
@@ -146,7 +148,11 @@ for (const { lang, subdomain } of [
         await removeMockup.click();
         await expect(removeMockup).toHaveCount(0);
 
-        await page.getByLabel(form.title!, { exact: true }).fill(`Wireframes ${tag}`);
+        await title.fill(`Wireframes ${tag}`);
+        await page.getByRole("button", { name: form.next, exact: true }).click();
+        await expect(stepHeading("team")).toBeVisible();
+        await page.getByRole("button", { name: form.back, exact: true }).click();
+        await expect(title).toHaveValue(`Wireframes ${tag}`);
         await page.getByRole("button", { name: form.next, exact: true }).click();
         await expect(stepHeading("team")).toBeVisible();
 
