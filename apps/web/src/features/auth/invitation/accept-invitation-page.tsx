@@ -33,12 +33,32 @@ export function AcceptInvitationPage() {
   const title = t("auth.joinTitle", { agency: agencyName });
   const footer = <BackToSignIn />;
 
-  if (!token) return <AuthLayout title={title} lede={t("auth.linkIncomplete")} footer={footer} />;
+  if (!token)
+    return (
+      <AuthLayout
+        title={title}
+        titleIncludesAgency
+        lede={t("auth.linkIncomplete")}
+        footer={footer}
+      />
+    );
   if (invitation.isPending)
-    return <AuthLayout title={title} lede={t("auth.checkingInvitation")} footer={footer} />;
+    return (
+      <AuthLayout
+        title={title}
+        titleIncludesAgency
+        lede={t("auth.checkingInvitation")}
+        footer={footer}
+      />
+    );
   if (invitation.isError)
     return (
-      <AuthLayout title={title} lede={t(invitationFailureKey(invitation.error))} footer={footer} />
+      <AuthLayout
+        title={title}
+        titleIncludesAgency
+        lede={t(invitationFailureKey(invitation.error))}
+        footer={footer}
+      />
     );
   return <AcceptForm token={token} invitation={invitation.data} title={title} footer={footer} />;
 }
@@ -81,7 +101,7 @@ function AcceptForm({
     : t("auth.invited", { agency: agencyName });
 
   return (
-    <AuthLayout title={title} lede={lede} footer={footer}>
+    <AuthLayout title={title} titleIncludesAgency lede={lede} footer={footer}>
       <form onSubmit={submit} noValidate className="space-y-4.5">
         <FormField label={t("auth.email")}>
           {({ id }) => (
