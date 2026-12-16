@@ -21,6 +21,7 @@
     "connectedApps": "Verbundene Apps"
   },
   "shell": {
+    "skipToContent": "Zum Hauptinhalt springen",
     "openMenu": "Menü öffnen",
     "openMenuUnread_one": "Menü öffnen, {{count}} ungelesene Benachrichtigung",
     "openMenuUnread_other": "Menü öffnen, {{count}} ungelesene Benachrichtigungen",

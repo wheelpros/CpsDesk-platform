@@ -1,4 +1,6 @@
 import { Navigate, Outlet, useLocation } from "@tanstack/react-router";
+import { useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { DemoSwitcher } from "@/features/demo/demo-switcher";
 import { useMessagesStream } from "@/features/messages/live/use-messages-stream";
@@ -17,6 +19,8 @@ import { PhoneTopBar } from "./phone-top-bar";
  * page beside it. There is no desktop top bar; each page carries its own title.
  */
 export function Shell() {
+  const { t } = useTranslation();
+  const main = useRef<HTMLElement>(null);
   const user = useSignedInUser();
   const { demo } = useAgency();
   const { pathname } = useLocation();
@@ -30,11 +34,27 @@ export function Shell() {
   return (
     <SidebarProvider storageKey={`cpsdesk.sidebar-collapsed.${user.id}`}>
       <TooltipProvider>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-control focus:bg-brand focus:px-4 focus:py-3 focus:font-bold focus:text-brand-ink"
+          onClick={(event) => {
+            event.preventDefault();
+            main.current?.focus();
+            main.current?.scrollIntoView({ block: "start" });
+          }}
+        >
+          {t("shell.skipToContent")}
+        </a>
         <div className="flex min-h-dvh">
           <AppSidebar />
           <div className="min-w-0 flex-1">
             <PhoneTopBar />
-            <main className="px-4 py-5 tablet:px-4.5 tablet:py-6 wide:p-8.75">
+            <main
+              ref={main}
+              id="main-content"
+              tabIndex={-1}
+              className="scroll-mt-14.5 px-4 py-5 focus-visible:-outline-offset-2 tablet:px-4.5 tablet:py-6 wide:p-8.75"
+            >
               {demo && <DemoSwitcher />}
               <Outlet />
             </main>

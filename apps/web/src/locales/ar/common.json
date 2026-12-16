@@ -21,6 +21,7 @@
     "connectedApps": "التطبيقات المرتبطة"
   },
   "shell": {
+    "skipToContent": "انتقل إلى المحتوى الرئيسي",
     "openMenu": "فتح القائمة",
     "openMenuUnread_zero": "فتح القائمة",
     "openMenuUnread_one": "فتح القائمة، إشعار واحد غير مقروء",
