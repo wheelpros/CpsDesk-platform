@@ -55,19 +55,6 @@
       "removed": "{{name}} wurde entfernt.",
       "cantChange": "Das geht gerade nicht: Der Inhaber kann nicht entfernt werden, und nur wer sein Konto eingerichtet hat, kann Inhaber werden."
     },
-    "merge": {
-      "open": "Ein anderes Konto in dieses zusammenführen",
-      "choose": "Konto auswählen…",
-      "none": "Keine anderen Kunden passen.",
-      "title": "Konten zusammenführen",
-      "body": "{{source}} geht in {{target}} auf: {{people}}, sein Betreuungsteam und seine Notizen. {{target}} behält eine Kundenbetreuung: die eigene oder, falls keine vorhanden ist, die von {{source}}. {{source}} wird danach gelöscht. Das lässt sich nicht rückgängig machen.",
-      "people_one": "{{count}} Person",
-      "people_other": "{{count}} Personen",
-      "namesDiffer": "Die Unternehmensnamen unterscheiden sich. Prüfen Sie, ob es wirklich dasselbe Unternehmen ist.",
-      "tooMany": "Zusammen hätten sie mehr als 4 Teammitglieder, offene Einladungen mitgezählt. Entfernen Sie zuerst jemanden.",
-      "confirm": "Konten zusammenführen",
-      "done": "Konten zusammengeführt."
-    },
     "team": {
       "title": "Team",
       "subtitle": "Wer für diesen Kunden arbeitet. Wer im Team ist, sieht den Kunden überall.",

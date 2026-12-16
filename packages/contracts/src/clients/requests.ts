@@ -55,11 +55,5 @@ export const changeOwnerSchema = z.object({
 });
 export type ChangeOwner = z.infer<typeof changeOwnerSchema>;
 
-export const mergeClientsSchema = z.object({
-  from: z.uuid(),
-  confirm: z.literal("MERGE"),
-});
-export type MergeClients = z.infer<typeof mergeClientsSchema>;
-
 export const addClientStaffSchema = z.object({ userId: z.uuid() });
 export type AddClientStaff = z.infer<typeof addClientStaffSchema>;

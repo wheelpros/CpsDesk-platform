@@ -40,8 +40,10 @@ jobs:
           fi
       # High and critical advisories fail the build, in shipped and dev dependencies alike.
       - run: pnpm audit --audit-level=high
-      # Unit tests, plus database and API tests on Testcontainers (Docker is on the runner).
+      # Use a fresh Docker config for public pulls so stale runner credentials cannot break CI.
       - run: pnpm test
+        env:
+          DOCKER_CONFIG: ${{ runner.temp }}/docker-public
       # Release records, the Docker build context and the MCP evidence checks.
       - run: pnpm test:scripts
 
@@ -64,6 +66,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: cp .env.example .env
       - run: docker compose up -d --wait postgres redis s3 mailpit
+        env:
+          DOCKER_CONFIG: ${{ runner.temp }}/docker-public
       - run: pnpm turbo run build --filter=@cpsdesk/api...
       - run: pnpm db:migrate
       - run: pnpm db:seed
@@ -94,6 +98,7 @@ jobs:
       # Without MCP_LOCAL_PORTAL the portal journeys are skipped and the job still passes.
       - run: pnpm --filter @cpsdesk/api test:consent --maxWorkers=1
         env:
+          DOCKER_CONFIG: ${{ runner.temp }}/docker-public
           MCP_LOCAL_PORTAL: "1"
 
   secrets:
@@ -120,6 +125,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: docker build -f apps/${{ matrix.app }}/Dockerfile -t cpsdesk-${{ matrix.app }}:${{ github.sha }} .
+        env:
+          DOCKER_CONFIG: ${{ runner.temp }}/docker-public
       - name: Scan the image for known vulnerabilities
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:

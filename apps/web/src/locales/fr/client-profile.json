@@ -55,20 +55,6 @@
       "removed": "{{name}} a été retiré.",
       "cantChange": "Impossible pour le moment : le titulaire ne peut pas être retiré, et seule une personne ayant configuré son compte peut devenir titulaire."
     },
-    "merge": {
-      "open": "Fusionner un autre compte dans celui-ci",
-      "choose": "Choisir un compte…",
-      "none": "Aucun autre client ne correspond.",
-      "title": "Fusionner des comptes",
-      "body": "{{source}} est intégré à {{target}} : {{people}}, son équipe interne et ses notes. {{target}} garde un seul chargé de compte : le sien, ou celui de {{source}} s'il n'en a pas. {{source}} est ensuite supprimé. Cette action est irréversible.",
-      "people_one": "{{count}} personne",
-      "people_many": "{{count}} personnes",
-      "people_other": "{{count}} personnes",
-      "namesDiffer": "Les noms d'entreprise sont différents : vérifiez qu'il s'agit bien de la même entreprise.",
-      "tooMany": "Ensemble, ils auraient plus de 4 coéquipiers, invitations en attente comprises. Retirez d'abord quelqu'un.",
-      "confirm": "Fusionner les comptes",
-      "done": "Comptes fusionnés."
-    },
     "team": {
       "title": "Équipe",
       "subtitle": "Qui travaille pour ce client. Faire partie de l'équipe fait apparaître le client partout pour eux.",

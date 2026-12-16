@@ -55,20 +55,6 @@
       "removed": "{{name}} è stato rimosso.",
       "cantChange": "Non è possibile ora: il titolare non può essere rimosso, e solo chi ha configurato il proprio account può diventare titolare."
     },
-    "merge": {
-      "open": "Unisci un altro account a questo",
-      "choose": "Scegli un account…",
-      "none": "Nessun altro cliente corrisponde.",
-      "title": "Unisci account",
-      "body": "{{source}} confluisce in {{target}}: {{people}}, il suo team interno e le sue note. {{target}} mantiene un solo account manager: il suo, oppure quello di {{source}} se non ne ha. {{source}} viene poi eliminato. L'operazione non si può annullare.",
-      "people_one": "{{count}} persona",
-      "people_many": "{{count}} persone",
-      "people_other": "{{count}} persone",
-      "namesDiffer": "I nomi delle aziende sono diversi: verifica che si tratti davvero della stessa azienda.",
-      "tooMany": "Insieme avrebbero più di 4 membri, inviti in sospeso compresi. Rimuovi prima qualcuno.",
-      "confirm": "Unisci account",
-      "done": "Account uniti."
-    },
     "team": {
       "title": "Team",
       "subtitle": "Chi lavora per questo cliente. Far parte del team gli fa vedere il cliente ovunque.",

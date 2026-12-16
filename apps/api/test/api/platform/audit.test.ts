@@ -61,6 +61,29 @@ describe("the change history", () => {
     expect(latest).not.toHaveProperty("requestId");
   });
 
+  it("keeps historical client merges readable without exposing the former owner's email", async () => {
+    const db = testApp.app.get<Db>(DB);
+    const agencyId = await agencyIdOf(testApp.app, "acme");
+    const { id } = (await call(director, "POST", "/api/clients", invitation("History Co"))).json();
+    await withTenant(db, agencyId, (tx) =>
+      tx.insert(auditEvents).values({
+        agencyId,
+        action: "client.merged",
+        via: "browser",
+        targetType: "client_account",
+        targetId: id,
+        clientAccountId: id,
+        before: { source: { ownerEmail: "former@example.test" } },
+        after: { moved: { people: 1 } },
+      }),
+    );
+    const history = await events(`?client=${id}`);
+    expect(history.items).toContainEqual(
+      expect.objectContaining({ action: "client.merged", area: "clients", changes: [] }),
+    );
+    expect(JSON.stringify(history)).not.toContain("former@example.test");
+  });
+
   it("shows only the values an edit changed", async () => {
     const { id } = (await call(director, "POST", "/api/clients", invitation("Edited Co"))).json();
     const edit = await call(director, "PATCH", `/api/clients/${id}`, {
