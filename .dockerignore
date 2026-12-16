@@ -3,5 +3,22 @@
 **/.turbo
 **/playwright-report
 **/test-results
-.env
 .git
+
+# Both build stages copy the repository. Keep local configuration and test sessions out.
+**/.env
+**/.env.*
+!.env.example
+**/.npmrc
+**/.auth
+**/.playwright-mcp
+**/blob-report
+**/*.log
+
+# Private keys and database archives. Keep versioned SQL migrations.
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.dump
+**/*.sql.gz
