@@ -179,6 +179,7 @@
         "client_revoked": "<who>{{who}}</who> ألغى تسجيل عميل OAuth",
         "policy_changed": "<who>{{who}}</who> غيّر التطبيقات التي يمكن للموظفين ربطها",
         "approved": "<who>{{who}}</who> ربط <what>{{what}}</what>",
+        "refused": "<who>{{who}}</who> رفض ربط <what>{{what}}</what>",
         "disconnected": "<who>{{who}}</who> قطع اتصال <what>{{what}}</what>",
         "bulk_disconnected": "<who>{{who}}</who> قطع اتصال عدة تطبيقات دفعة واحدة"
       }

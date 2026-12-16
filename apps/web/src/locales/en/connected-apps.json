@@ -4,6 +4,8 @@
     "subtitle": "Apps that can read from CpsDesk as you.",
     "access": "Can read your name, company and approved access",
     "dates": "Connected {{connected}}, expires {{expires}}",
+    "stopped": "Connected {{connected}}, stopped working {{expires}}. Connect it again from the app.",
+    "needsReconnecting": "Needs reconnecting",
     "disconnect": "Disconnect",
     "disconnectNamed": "Disconnect {{app}}",
     "disconnectOf": "Disconnect {{app}} for {{name}}",

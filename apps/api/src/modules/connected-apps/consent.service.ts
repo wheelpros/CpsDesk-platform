@@ -9,6 +9,7 @@ import { GrantBindings } from "../oauth/provider/grant-bindings";
 import { ClientsRepository } from "../oauth/registrations/clients.repository";
 import { pilotScope } from "../oauth/policy";
 import { ConsentRepository } from "./consent.repository";
+import { RefusalsRepository } from "./grants/refusals.repository";
 import { PolicyRepository } from "./policy/policy.repository";
 
 type Flow = { agency: AgencyRow; req: ApiRequest; reply: FastifyReply; id: string };
@@ -21,6 +22,7 @@ export class ConsentService {
     private tickets: ConsentRepository,
     private bindings: GrantBindings,
     private policy: PolicyRepository,
+    private refusals: RefusalsRepository,
   ) {}
   async page(flow: Flow) {
     if (!flow.req.auth) {
@@ -45,6 +47,7 @@ export class ConsentService {
         decision: "deny",
         applicationId: request.client.applicationId,
       });
+      await this.recordRefusal(request.agencyId, request.client.applicationId, actor);
       return { provider, result: { error: "access_denied" as const } };
     }
     if (!allowed) throw new ForbiddenException();
@@ -65,6 +68,14 @@ export class ConsentService {
       applicationId: client.applicationId,
     });
     return { provider, result: { login: { accountId }, consent: { grantId } } };
+  }
+  /** The person's "no" stands even when its record can't be saved. */
+  private async recordRefusal(agencyId: string, applicationId: string, actor: Actor) {
+    try {
+      await this.refusals.record(agencyId, applicationId, actor);
+    } catch {
+      this.logger.error({ event: "oauth_refusal_not_recorded", applicationId });
+    }
   }
   private async pendingInteraction({ agency, req, reply, id }: Flow) {
     const provider = await this.oauth.browserProvider(agency, req);

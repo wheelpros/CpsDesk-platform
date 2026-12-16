@@ -1,8 +1,8 @@
 # Readiness
 
-State on 16 December 2026. Branch `feat/agency-subdomains`, local and not pushed.
+State on 16 December 2026. Merged in [PR 47](https://github.com/wheelpros/CpsDesk-platform/pull/47).
 
-**The code is ready for review. The live platform is not ready for agency subdomains.** Production runs an older release, has no wildcard route or certificate, and has no backup outside its own server.
+**The code is merged. The live platform is not ready for agency subdomains.** Production runs an older release, has no wildcard route or certificate, and has no backup outside its own server.
 
 ## Where each part stands
 
@@ -35,7 +35,7 @@ An earlier run of all suites in parallel failed because the database containers 
 
 ## Before the first agency goes live
 
-1. Review and merge the branch.
+1. Review and merge the branch. Done in PR 47.
 2. Set up an off-server backup and prove a restore.
 3. Prove the wildcard on an isolated stack with `agency1` and `agency2`.
 4. Release production and set `TRUST_PROXY` to the proxy's real network.

@@ -4,6 +4,8 @@
     "subtitle": "Les applications qui peuvent lire CpsDesk en votre nom.",
     "access": "Peut lire votre nom, l’entreprise et les accès approuvés",
     "dates": "Connectée le {{connected}}, expire le {{expires}}",
+    "stopped": "Connectée le {{connected}}, ne fonctionne plus depuis le {{expires}}. Reconnectez-la depuis l’application.",
+    "needsReconnecting": "À reconnecter",
     "disconnect": "Déconnecter",
     "disconnectNamed": "Déconnecter {{app}}",
     "disconnectOf": "Déconnecter {{app}} pour {{name}}",

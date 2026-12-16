@@ -37,16 +37,20 @@ export class SessionService {
     return { token, expiresAt };
   }
 
-  /** The live session behind a cookie in this agency, or null. Expired ones are revoked on sight. */
+  /**
+   * The live session behind a cookie in this agency, or null. A timed-out one is refused but
+   * not revoked: revoking it would also cut off the apps the person connected from it.
+   */
   async resolve(agencyId: string, token: string, now = new Date()): Promise<ActiveSession | null> {
     const found = await this.sessions.findLiveByTokenHash(agencyId, hashToken(token));
     if (!found) return null;
 
     const { session, user } = found;
-    if (user.status !== "active" || isExpired(session, now)) {
+    if (user.status !== "active") {
       await this.sessions.revoke(agencyId, session.id);
       return null;
     }
+    if (isExpired(session, now)) return null;
     if (now.getTime() - session.lastSeenAt.getTime() > TOUCH_INTERVAL_MS) {
       await this.sessions.touch(agencyId, session.id);
     }
