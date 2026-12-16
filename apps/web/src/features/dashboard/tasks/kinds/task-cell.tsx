@@ -16,7 +16,7 @@ export function TaskCell({ item }: { item: Task }) {
   if (item.type === "phase") return <PhaseCell {...item} />;
   return (
     <span className="grid min-w-0 gap-0.5">
-      <Link {...taskLink(item)} className="truncate font-bold hover:underline">
+      <Link {...taskLink(item)} className="min-h-6 truncate font-bold leading-6 hover:underline">
         <bdi>{item.title}</bdi>
       </Link>
       <span className="truncate text-xs text-ink-muted">

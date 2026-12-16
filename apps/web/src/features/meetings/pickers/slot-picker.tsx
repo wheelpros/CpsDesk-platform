@@ -1,6 +1,7 @@
 import type { OpenTimes } from "@cpsdesk/contracts";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
+import { isolate } from "@/shared/lib/bidi";
 import { cn } from "@/shared/lib/cn";
 import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { DatePicker } from "@/shared/ui/date-picker";
@@ -89,7 +90,9 @@ export function SlotPicker({
             })}
           </div>
         )}
-        <p className="text-xs text-ink-muted">{t("meetings.timesIn", { zone: browserZone() })}</p>
+        <p className="text-xs text-ink-muted">
+          {t("meetings.timesIn", { zone: isolate(browserZone()) })}
+        </p>
       </div>
     </div>
   );

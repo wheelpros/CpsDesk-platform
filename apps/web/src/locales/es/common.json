@@ -21,6 +21,7 @@
     "connectedApps": "Aplicaciones conectadas"
   },
   "shell": {
+    "skipToContent": "Saltar al contenido principal",
     "openMenu": "Abrir menú",
     "openMenuUnread_one": "Abrir menú, {{count}} notificación sin leer",
     "openMenuUnread_many": "Abrir menú, {{count}} notificaciones sin leer",
@@ -31,6 +32,7 @@
     "client": "Cliente"
   },
   "errors": {
+    "notFound": "Este contenido no está disponible. Comprueba el enlace o vuelve a la página anterior.",
     "unknownAgency": "No hay ninguna agencia en esta dirección. Revisa el enlace que te dieron.",
     "loadFailed": "No se ha podido cargar. Comprueba tu conexión y recarga la página.",
     "saveFailed": "No se ha podido guardar. Inténtalo de nuevo.",

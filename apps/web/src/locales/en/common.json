@@ -21,6 +21,7 @@
     "connectedApps": "Connected apps"
   },
   "shell": {
+    "skipToContent": "Skip to main content",
     "openMenu": "Open menu",
     "openMenuUnread_one": "Open menu, {{count}} unread notification",
     "openMenuUnread_other": "Open menu, {{count}} unread notifications",
@@ -30,6 +31,7 @@
     "client": "Client"
   },
   "errors": {
+    "notFound": "This content is unavailable. Check the link or go back to the previous page.",
     "unknownAgency": "There is no agency at this address. Check the link you were given.",
     "loadFailed": "This couldn't be loaded. Check your connection and reload the page.",
     "saveFailed": "This couldn't be saved. Try again.",

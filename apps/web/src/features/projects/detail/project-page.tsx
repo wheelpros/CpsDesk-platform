@@ -25,7 +25,7 @@ export function ProjectPage() {
       {project.isPending ? (
         <Skeleton className="h-64 rounded-panel" />
       ) : (
-        <LoadFailure error={project.error} />
+        <LoadFailure error={project.error} notFoundMessage={t("projects.notFound")} />
       )}
     </section>
   );

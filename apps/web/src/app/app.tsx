@@ -47,7 +47,6 @@ function AgencyGate() {
 
   useEffect(() => {
     if (!agency.data) return;
-    document.title = agency.data.name;
     applyBrand(agency.data.brand);
   }, [agency.data]);
 

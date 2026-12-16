@@ -1,5 +1,6 @@
 import type { Meeting, MeetingAction } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
+import { isolate } from "@/shared/lib/bidi";
 import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { Button } from "@/shared/ui/button";
 import {
@@ -73,7 +74,7 @@ export function MeetingDetailsDialog({
               <span className="flex flex-wrap items-center gap-2">
                 <MeetingBadge meeting={meeting} side={side} />
                 <span className="text-ink-muted">
-                  {t("meetings.timesIn", { zone: browserZone() })}
+                  {t("meetings.timesIn", { zone: isolate(browserZone()) })}
                 </span>
               </span>
             </Fact>
@@ -87,7 +88,7 @@ export function MeetingDetailsDialog({
                 <bdi className="whitespace-pre-line">{meeting.attendeeMessage}</bdi>
                 {meeting.answeredBy && (
                   <span className="block text-ink-muted">
-                    {t("meetings.answeredBy", { name: meeting.answeredBy.name })}
+                    {t("meetings.answeredBy", { name: isolate(meeting.answeredBy.name) })}
                   </span>
                 )}
               </Fact>

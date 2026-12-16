@@ -245,7 +245,8 @@ for (const { name, subdomain, m, nav, cal, shared } of LANGUAGES) {
       await page.getByRole("button", { name: m.bookingLink }).click();
       const dialog = page.getByRole("dialog", { name: m.link.title });
       await dialog.getByRole("radio", { name: m.form.guest }).check();
-      await dialog.getByLabel(m.form.guestName).fill("Sam Guest");
+      const guest = "Sam نادر (QA)";
+      await dialog.getByLabel(m.form.guestName).fill(guest);
       await dialog.getByLabel(m.form.guestEmail).fill(email);
       await dialog.getByLabel(m.topic).fill(topic);
       const sent = new Date();
@@ -257,6 +258,8 @@ for (const { name, subdomain, m, nav, cal, shared } of LANGUAGES) {
       await page.context().clearCookies();
       await page.goto(link.replace(/^https?:\/\/[^/]+/, agencyUrl(subdomain, "")));
       await expect(page.getByRole("heading", { level: 1, name: m.book.title })).toBeVisible();
+      const greeting = fill(m.book.hello, { name: `\u2068${guest}\u2069` });
+      await expect(page.getByText(greeting, { exact: true })).toBeVisible();
       await page.getByRole("radio").first().click();
       await expectNoViolations(page);
       await page.getByRole("button", { name: m.book.pick }).click();
