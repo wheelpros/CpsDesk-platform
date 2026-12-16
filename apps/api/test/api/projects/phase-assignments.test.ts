@@ -30,6 +30,38 @@ describe("teammates (W-02)", () => {
     expect(ok.statusCode).toBe(201);
   });
 
+  it("keeps mixed status edits and individual histories scoped to the edited phase", async () => {
+    const { f, manager, ids, addPhase, getPhase, editPhase } = fixture();
+    const teammates = [ids.superAdmin, ids.admin, ids.manager].map((userId) => ({ userId }));
+    const id = await addPhase(manager, { teammates });
+    const other = await addPhase(manager, { teammates });
+    const changes = teammates.map(({ userId }) => ({
+      userId,
+      status: userId === ids.manager ? "in_progress" : "done",
+    }));
+    const edited = await editPhase(manager, id, { teammates: changes });
+    expect(edited.statusCode, edited.body).toBe(200);
+    for (const { userId, status } of changes) {
+      expect(edited.json().teammates).toContainEqual(
+        expect.objectContaining({ id: userId, status }),
+      );
+    }
+    const untouched = (await getPhase(manager, other)).json();
+    expect(untouched.teammates.map((t: { status: string }) => t.status)).toEqual([
+      "todo",
+      "todo",
+      "todo",
+    ]);
+    const history = await withTenant(f.owner.db, f.acmeId, (tx) =>
+      tx
+        .select({ userId: phaseAssignmentEvents.userId, status: phaseAssignmentEvents.status })
+        .from(phaseAssignmentEvents)
+        .where(eq(phaseAssignmentEvents.phaseId, id)),
+    );
+    expect(history).toHaveLength(6);
+    expect(history).toEqual(expect.arrayContaining(changes));
+  });
+
   it("are recorded as new only once (W-16)", async () => {
     const { f, manager, superAdmin, ids, base, addPhase, getPhase, editPhase } = fixture();
     const id = await addPhase(manager, { teammates: [{ userId: ids.superAdmin }] });
