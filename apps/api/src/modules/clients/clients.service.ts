@@ -4,6 +4,7 @@ import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../core/http/not-found";
 import { pageFrom } from "../../core/http/paging";
 import { PermissionService } from "../../core/permissions/permission.service";
+import { companyLogoUrlOf } from "../photos/company-logo-url";
 import { photoUrlOf } from "../photos/photo-url";
 import { ClientDetailsRepository } from "./details/client-details.repository";
 import { ClientScopeService } from "./client-scope";
@@ -45,7 +46,10 @@ export class ClientsService {
   }
 }
 
-function toProfile({ account, owner, people }: ClientRecord, note: string | null): ClientProfile {
+function toProfile(
+  { account, logoSha256, owner, people }: ClientRecord,
+  note: string | null,
+): ClientProfile {
   const isOwner = (id: string) => id === owner?.user.id;
   const ordered = [...people].sort(
     (a, b) => Number(isOwner(b.user.id)) - Number(isOwner(a.user.id)),
@@ -56,6 +60,7 @@ function toProfile({ account, owner, people }: ClientRecord, note: string | null
     createdAt: account.createdAt.toISOString(),
     website: account.website,
     description: account.description,
+    logoUrl: companyLogoUrlOf(account.id, logoSha256),
     owner: owner && {
       id: owner.user.id,
       name: owner.user.name,
@@ -68,6 +73,7 @@ function toProfile({ account, owner, people }: ClientRecord, note: string | null
       id: user.id,
       name: user.name,
       email: user.email,
+      jobTitle: user.jobTitle,
       isOwner: isOwner(user.id),
       photoUrl: photoUrlOf(user.id, photoSha256),
       status,

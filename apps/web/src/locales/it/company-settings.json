@@ -1,0 +1,48 @@
+{
+  "companySettings": {
+    "subtitle": "La tua azienda e le persone che lavorano con noi.",
+    "sections": "Sezioni delle impostazioni",
+    "people_one": "{{count}} persona",
+    "people_many": "{{count}} persone",
+    "people_other": "{{count}} persone",
+    "logo": {
+      "add": "Aggiungi logo",
+      "change": "Cambia logo",
+      "remove": "Rimuovi logo"
+    },
+    "company": {
+      "tab": "Azienda",
+      "title": "Dati dell'azienda",
+      "hint": "Mostrata su report e revisioni.",
+      "name": "Nome dell'azienda",
+      "nameRequired": "Inserisci il nome dell'azienda.",
+      "description": "Descrizione"
+    },
+    "team": {
+      "tab": "Team",
+      "title": "Persone",
+      "hint": "Le persone della tua azienda con un accesso.",
+      "seats_one": "{{count}} posto su {{limit}} usato",
+      "seats_many": "{{count}} posti su {{limit}} usati",
+      "seats_other": "{{count}} posti su {{limit}} usati",
+      "invite": "Invita un collega",
+      "inviteTitle": "Invita un collega",
+      "inviteHint": "Riceverà un link per impostare una password. Vale 3 giorni.",
+      "inviteEmail": "La sua email di lavoro",
+      "send": "Invia invito",
+      "invited": "Invito inviato a {{email}}.",
+      "cantInvite": "Impossibile inviarlo: il team potrebbe essere al completo, oppure l'email ha già un account o un invito qui.",
+      "full": "Il tuo team è al completo. Rimuovi qualcuno o revoca un invito per aggiungere un'altra persona.",
+      "you": "Tu",
+      "pendingTitle": "Inviti in sospeso",
+      "pendingHint": "Gli inviti occupano un posto finché non vengono usati.",
+      "sentOn": "Inviato il {{date}}",
+      "resend": "Invia di nuovo",
+      "resendTo": "Invia di nuovo l'invito a {{email}}",
+      "resent": "Invito inviato di nuovo.",
+      "revoke": "Revoca",
+      "revokeFor": "Revoca l'invito a {{email}}",
+      "revoked": "Invito revocato."
+    }
+  }
+}

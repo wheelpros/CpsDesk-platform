@@ -1,0 +1,1 @@
+ALTER TABLE "client_logos" FORCE ROW LEVEL SECURITY;

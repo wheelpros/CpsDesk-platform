@@ -28,6 +28,7 @@ export const clientPersonSchema = z.object({
   id: z.uuid(),
   name: z.string(),
   email: z.string(),
+  jobTitle: z.string().nullable(),
   isOwner: z.boolean(),
   photoUrl: z.string().nullable(),
   status: z.enum(["active", "invited", "expired"]),
@@ -41,6 +42,7 @@ export const clientProfileSchema = z.object({
   createdAt: z.iso.datetime(),
   website: z.string().nullable(),
   description: z.string().nullable(),
+  logoUrl: z.string().nullable(),
   owner: z
     .object({
       id: z.uuid(),

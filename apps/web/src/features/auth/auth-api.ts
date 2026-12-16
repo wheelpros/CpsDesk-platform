@@ -2,6 +2,7 @@ import {
   currentUserSchema,
   invitationSchema,
   type AcceptInvitation,
+  type ChangePassword,
   type CompletePasswordReset,
   type CurrentUser,
   type Invitation,
@@ -20,6 +21,9 @@ export const authApi = {
   signIn: (input: SignIn): Promise<CurrentUser> =>
     request(currentUserSchema, "/auth/sign-in", send("POST", input)),
   signOut: (): Promise<null> => request(nothing, "/auth/sign-out", send("POST")),
+  /** Ends every other session; this one stays signed in. */
+  changePassword: (input: ChangePassword): Promise<null> =>
+    request(nothing, "/auth/password", send("POST", input)),
   requestPasswordReset: (input: RequestPasswordReset): Promise<null> =>
     request(nothing, "/auth/password-reset", send("POST", input)),
   checkPasswordReset: (token: string): Promise<null> =>

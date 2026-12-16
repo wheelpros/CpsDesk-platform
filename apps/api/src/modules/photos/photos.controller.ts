@@ -9,6 +9,7 @@ import type { ApiRequest } from "../../core/http/api-request";
 import { readUpload } from "../../core/storage/upload/read-upload";
 import { CurrentAgency } from "../../core/tenancy/tenant.guard";
 import { PhotosService } from "./photos.service";
+import { sendImage } from "./send-image";
 
 @Controller()
 export class PhotosController {
@@ -35,7 +36,6 @@ export class PhotosController {
     return this.photos.remove(agency.id, session.user, actor);
   }
 
-  /** Cached for good: the URL changes with the photo (?v= is its hash). */
   @Get("people/:id/photo")
   async serve(
     @CurrentAgency() agency: AgencyRow,
@@ -43,12 +43,6 @@ export class PhotosController {
     @Param("id") id: string,
     @Res({ passthrough: true }) reply: FastifyReply,
   ): Promise<Buffer> {
-    const photo = await this.photos.forViewer(agency.id, session.user, id);
-    void reply
-      .header("content-type", photo.contentType)
-      .header("cache-control", "private, max-age=31536000, immutable")
-      .header("etag", `"${photo.sha256}"`)
-      .header("content-security-policy", "default-src 'none'; sandbox");
-    return photo.content;
+    return sendImage(reply, await this.photos.forViewer(agency.id, session.user, id));
   }
 }

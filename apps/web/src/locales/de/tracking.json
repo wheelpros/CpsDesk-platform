@@ -55,6 +55,7 @@
       "website": "Website",
       "description": "Beschreibung",
       "phone": "Telefon",
+      "jobTitle": "Rolle",
       "whatsapp": "WhatsApp",
       "people": "Personen",
       "ownerUserId": "Kontoinhaber",

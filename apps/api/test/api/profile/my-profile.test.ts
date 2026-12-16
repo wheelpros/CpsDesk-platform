@@ -31,40 +31,40 @@ describe("a client's own profile", () => {
     expect((await mine(teammate)).company).toMatchObject({ isOwner: false });
   });
 
-  it("lets the owner change their details and the company's website and description", async () => {
+  it("lets the owner change their own details, and never the email", async () => {
     const res = await call(owner, "PATCH", "/api/me/profile", {
       name: "Nadia Owner",
       phone: "",
       whatsapp: "+44 7700 900123",
-      company: { website: "northwind.example/about", description: "Paper and pens." },
+      email: "someone-else@acme.test",
     });
     expect(res.statusCode).toBe(200);
     expect(res.json()).toMatchObject({
       name: "Nadia Owner",
       email: "client@acme.test",
       phone: null,
-      company: {
-        name: "Northwind Trading",
-        website: "https://northwind.example/about",
-        description: "Paper and pens.",
-      },
+      company: { name: "Northwind Trading", isOwner: true },
     });
   });
 
-  it("lets a teammate change only their own details", async () => {
+  it("lets a teammate change their own details", async () => {
     const own = await call(teammate, "PATCH", "/api/me/profile", {
       name: "Nora T.",
       phone: "+44 20 1234 5678",
       whatsapp: "",
     });
     expect(own.statusCode).toBe(200);
-    const company = await call(teammate, "PATCH", "/api/me/profile", {
-      name: "Nora T.",
-      phone: "",
-      whatsapp: "",
-      company: { website: "", description: "Taken over" },
-    });
-    expect(company.statusCode).toBe(403);
+    expect(own.json()).toMatchObject({ name: "Nora T.", company: { isOwner: false } });
+  });
+
+  it("lets people say what they do at the company, and clear it again", async () => {
+    const details = { name: "Nora T.", phone: "", whatsapp: "" };
+    const save = (jobTitle?: string) =>
+      call(teammate, "PATCH", "/api/me/profile", { ...details, jobTitle });
+    expect((await save(" Marketing manager ")).json().company.jobTitle).toBe("Marketing manager");
+    expect((await save()).json().company.jobTitle).toBe("Marketing manager");
+    expect((await save("x".repeat(101))).statusCode).toBe(400);
+    expect((await save("")).json().company.jobTitle).toBeNull();
   });
 
   it("needs a name, and a WhatsApp number with its country code", async () => {
@@ -81,16 +81,9 @@ describe("a client's own profile", () => {
       name: "Updated Director",
       phone: "",
       whatsapp: "",
+      jobTitle: "Ignored for staff",
     });
     expect(updated.statusCode).toBe(200);
     expect((await mine(director)).name).toBe("Updated Director");
-    const manager = await signInAs(testApp.app, "account_manager");
-    const res = await call(manager, "PATCH", "/api/me/profile", {
-      name: "Sara",
-      phone: "",
-      whatsapp: "",
-      company: { website: "", description: "" },
-    });
-    expect(res.statusCode).toBe(403);
   });
 });

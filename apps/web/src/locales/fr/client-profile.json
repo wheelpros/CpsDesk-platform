@@ -39,6 +39,8 @@
       "title": "Interlocuteurs du client",
       "subtitle": "Les personnes sur le compte de ce client.",
       "owner": "Titulaire",
+      "jobTitle": "Rôle",
+      "jobTitleHint": "Par exemple responsable marketing. Facultatif.",
       "invited": "Invité",
       "expired": "Invitation expirée",
       "joined": "Inscrit le {{date}}",

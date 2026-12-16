@@ -21,6 +21,8 @@
         "sign_up_approved": "<who>{{who}}</who> approved the sign-up of <what>{{what}}</what>",
         "sign_up_rejected": "<who>{{who}}</who> declined the sign-up of <what>{{what}}</what>",
         "details_updated": "<who>{{who}}</who> edited the details of <what>{{what}}</what>",
+        "logo_changed": "<who>{{who}}</who> changed the logo of <what>{{what}}</what>",
+        "logo_removed": "<who>{{who}}</who> removed the logo of <what>{{what}}</what>",
         "note_saved": "<who>{{who}}</who> saved a note on <what>{{what}}</what>",
         "deleted": "<who>{{who}}</who> deleted the client <what>{{what}}</what>",
         "merged": "<who>{{who}}</who> merged another client into <what>{{what}}</what>",

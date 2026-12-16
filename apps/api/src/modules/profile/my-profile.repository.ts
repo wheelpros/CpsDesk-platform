@@ -21,7 +21,7 @@ export interface MyProfileRecord {
   photoSha256: string | null;
 }
 
-/** The signed-in person's own row, and their company's when they own it. */
+/** The signed-in person's own row, and the company they belong to. */
 @Injectable()
 export class MyProfileRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
@@ -38,25 +38,22 @@ export class MyProfileRepository {
     return rows[0] ?? null;
   }
 
-  /** `ownedAccountId` is set only when the person owns the account whose details they send. */
   async update(
     agencyId: string,
     userId: string,
     input: UpdateMyProfile,
-    ownedAccountId: string | null,
     actor: Actor,
   ): Promise<void> {
     await withTenant(this.db, agencyId, async (tx) => {
       await tx
         .update(users)
-        .set({ name: input.name, phone: input.phone, whatsapp: input.whatsapp })
+        .set({
+          name: input.name,
+          phone: input.phone,
+          whatsapp: input.whatsapp,
+          jobTitle: input.jobTitle,
+        })
         .where(eq(users.id, userId));
-      if (ownedAccountId && input.company) {
-        await tx
-          .update(clientAccounts)
-          .set({ website: input.company.website, description: input.company.description })
-          .where(eq(clientAccounts.id, ownedAccountId));
-      }
       await recordAudit(tx, agencyId, actor, {
         action: "profile.updated",
         targetType: "user",

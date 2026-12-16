@@ -39,6 +39,8 @@
       "title": "Referenti del cliente",
       "subtitle": "Le persone sull'account di questo cliente.",
       "owner": "Titolare",
+      "jobTitle": "Ruolo",
+      "jobTitleHint": "Ad esempio responsabile marketing. Facoltativo.",
       "invited": "Invitato",
       "expired": "Invito scaduto",
       "joined": "Iscritto il {{date}}",

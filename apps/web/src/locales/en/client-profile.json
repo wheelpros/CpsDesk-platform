@@ -39,6 +39,8 @@
       "title": "Client’s stakeholders",
       "subtitle": "People on this client's account.",
       "owner": "Owner",
+      "jobTitle": "Role",
+      "jobTitleHint": "Such as Marketing manager. Optional.",
       "invited": "Invited",
       "expired": "Invitation expired",
       "joined": "Joined {{date}}",

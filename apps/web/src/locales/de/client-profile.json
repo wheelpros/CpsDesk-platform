@@ -39,6 +39,8 @@
       "title": "Ansprechpartner des Kunden",
       "subtitle": "Personen im Konto dieses Kunden.",
       "owner": "Inhaber",
+      "jobTitle": "Rolle",
+      "jobTitleHint": "Zum Beispiel Marketingleitung. Optional.",
       "invited": "Eingeladen",
       "expired": "Einladung abgelaufen",
       "joined": "Dabei seit {{date}}",

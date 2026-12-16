@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import { check, foreignKey, pgTable, primaryKey, text, uuid } from "drizzle-orm/pg-core";
 import { bytea, tenantPolicy, updatedAt } from "./tenancy";
 import { agencies } from "./agencies";
-import { users } from "./people";
+import { clientAccounts, users } from "./people";
 
 export const LOGO_TYPES = ["image/png", "image/jpeg", "image/webp"] as const;
 
@@ -67,6 +67,36 @@ export const userPhotos = pgTable(
       name: "user_photos_user_fk",
       columns: [t.agencyId, t.userId],
       foreignColumns: [users.agencyId, users.id],
+    }).onDelete("cascade"),
+    tenantPolicy(() => t.agencyId),
+  ],
+);
+
+/** A client company's logo, chosen by its owner and re-encoded like a profile photo. */
+export const clientLogos = pgTable(
+  "client_logos",
+  {
+    agencyId: uuid("agency_id")
+      .notNull()
+      .references(() => agencies.id, { onDelete: "restrict" }),
+    clientAccountId: uuid("client_account_id").notNull(),
+    contentType: text("content_type", { enum: PHOTO_TYPES }).notNull(),
+    content: bytea("content").notNull(),
+    // SHA-256 of the content, hex: the ETag, and the cache-busting part of the URL.
+    sha256: text("sha256").notNull(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.agencyId, t.clientAccountId] }),
+    check(
+      "client_logos_content_type_check",
+      sql`${t.contentType} in ('image/png', 'image/jpeg', 'image/webp')`,
+    ),
+    check("client_logos_size_check", sql`octet_length(${t.content}) <= 1048576`),
+    foreignKey({
+      name: "client_logos_account_fk",
+      columns: [t.agencyId, t.clientAccountId],
+      foreignColumns: [clientAccounts.agencyId, clientAccounts.id],
     }).onDelete("cascade"),
     tenantPolicy(() => t.agencyId),
   ],

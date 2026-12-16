@@ -54,6 +54,8 @@ export const users = pgTable(
      * client_people_rls migration.
      */
     reportsTo: uuid("reports_to"),
+    // Client people only: what they do at their company, in their own words. Grants nothing.
+    jobTitle: text("job_title"),
     // Staff only: the department their reports and changes are grouped under.
     departmentId: uuid("department_id"),
     createdAt: createdAt(),
@@ -77,6 +79,8 @@ export const users = pgTable(
     ),
     check("users_reports_to_check", sql`${t.reportsTo} is null or ${t.kind} = 'staff'`),
     check("users_department_check", sql`${t.departmentId} is null or ${t.kind} = 'staff'`),
+    check("users_job_title_check", sql`${t.jobTitle} is null or ${t.kind} = 'client'`),
+    check("users_job_title_length", sql`char_length(${t.jobTitle}) between 1 and 100`),
     check("users_reports_to_self_check", sql`${t.reportsTo} is distinct from ${t.id}`),
     foreignKey({
       name: "users_department_fk",

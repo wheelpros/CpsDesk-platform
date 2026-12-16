@@ -54,7 +54,7 @@ function Profile({ client }: { client: ClientProfile }) {
     <>
       <ClientHeader
         name={client.name}
-        photoUrl={client.owner?.photoUrl}
+        photoUrl={client.logoUrl ?? client.owner?.photoUrl}
         subtitle={t("clientProfile.joined", { date: formatDate(client.createdAt) })}
         badge={<Badge variant="success">{t("clients.status.approved")}</Badge>}
         actions={can("clients.delete") && <DeleteClientButton client={client} />}

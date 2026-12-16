@@ -39,6 +39,8 @@ export const AUDIT_ACTIONS = {
     phone: text,
     whatsapp: text,
   }),
+  "client.logo_changed": action("clients"),
+  "client.logo_removed": action("clients"),
   "client.note_saved": action("clients"),
   "client.deleted": action("clients", { company: text, people: count }),
   "client.merged": action("clients"),

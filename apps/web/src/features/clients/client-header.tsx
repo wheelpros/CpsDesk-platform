@@ -11,7 +11,7 @@ interface ClientHeaderProps {
   children?: ReactNode;
 }
 
-/** The top panel of a client's page: photo or initial, company, when they joined, status and actions. */
+/** The top panel of a client's page: logo, photo or initial, company, when they joined, status and actions. */
 export function ClientHeader({
   name,
   photoUrl,

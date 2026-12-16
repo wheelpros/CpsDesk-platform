@@ -5,6 +5,7 @@ import auth from "./auth.json" with { type: "json" };
 import clients from "./clients.json" with { type: "json" };
 import clientProfile from "./client-profile.json" with { type: "json" };
 import profile from "./profile.json" with { type: "json" };
+import companySettings from "./company-settings.json" with { type: "json" };
 import settings from "./settings.json" with { type: "json" };
 import settingsStaff from "./settings-staff.json" with { type: "json" };
 import settingsPermissions from "./settings-permissions.json" with { type: "json" };
@@ -45,6 +46,7 @@ export default mergeAreas(
   clients,
   clientProfile,
   profile,
+  companySettings,
   settings,
   settingsStaff,
   settingsPermissions,

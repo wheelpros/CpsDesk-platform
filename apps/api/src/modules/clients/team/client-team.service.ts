@@ -1,5 +1,5 @@
 import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
-import { CLIENT_TEAMMATE_LIMIT, type MyTeam } from "@cpsdesk/contracts";
+import { CLIENT_TEAMMATE_LIMIT, type InviteTeammate, type MyTeam } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
@@ -11,7 +11,7 @@ import { ClientTeamRepository, type TeamSnapshot } from "./client-team.repositor
 
 const TEAM_FULL = `A team can have ${CLIENT_TEAMMATE_LIMIT} teammates. Remove someone or revoke an invitation to add another.`;
 
-/** A client's own team. Everyone sees who is on it; only the owner changes it. */
+/** A client's own team, which only the company's owner sees and changes. */
 @Injectable()
 export class ClientTeamService {
   constructor(
@@ -21,18 +21,22 @@ export class ClientTeamService {
   ) {}
 
   async team(agencyId: string, user: UserRow): Promise<MyTeam> {
-    const accountId = accountOf(user);
-    return toContract(await this.teams.snapshot(agencyId, accountId), user);
+    return toContract(await this.ownedTeam(agencyId, user), user);
   }
 
-  async invite(agency: AgencyRow, owner: UserRow, email: string, actor: Actor): Promise<MyTeam> {
+  async invite(
+    agency: AgencyRow,
+    owner: UserRow,
+    input: InviteTeammate,
+    actor: Actor,
+  ): Promise<MyTeam> {
     const accountId = await this.ownedAccount(agency.id, owner);
-    const outcome = await this.invites.invite(agency.id, accountId, email, actor);
+    const outcome = await this.invites.invite(agency.id, accountId, input, actor);
     if (outcome.kind === "full") throw new ConflictException(TEAM_FULL);
     if (outcome.kind === "email_taken") {
       throw new ConflictException("That email already has an account here, so it can't be invited");
     }
-    this.sendLink(agency, owner, email, outcome.token);
+    this.sendLink(agency, owner, input.email, outcome.token);
     return this.team(agency.id, owner);
   }
 
@@ -66,12 +70,16 @@ export class ClientTeamService {
   }
 
   private async ownedAccount(agencyId: string, user: UserRow): Promise<string> {
-    const accountId = accountOf(user);
-    const { ownerUserId } = await this.teams.snapshot(agencyId, accountId);
-    if (ownerUserId !== user.id) {
-      throw new ForbiddenException("Only the account owner can change the team");
+    await this.ownedTeam(agencyId, user);
+    return accountOf(user);
+  }
+
+  private async ownedTeam(agencyId: string, user: UserRow): Promise<TeamSnapshot> {
+    const team = await this.teams.snapshot(agencyId, accountOf(user));
+    if (team.ownerUserId !== user.id) {
+      throw new ForbiddenException("Only the account owner can open the team");
     }
-    return accountId;
+    return team;
   }
 
   private sendLink(agency: AgencyRow, owner: UserRow, email: string, token: string) {
@@ -93,7 +101,6 @@ function accountOf(user: UserRow): string {
 }
 
 function toContract(snapshot: TeamSnapshot, viewer: UserRow): MyTeam {
-  const canManage = snapshot.ownerUserId === viewer.id;
   const joined = snapshot.people.filter((p) => p.status === "active");
   const waiting = snapshot.people.filter((p) => p.status !== "active");
   const isOwner = (id: string) => id === snapshot.ownerUserId;
@@ -104,21 +111,20 @@ function toContract(snapshot: TeamSnapshot, viewer: UserRow): MyTeam {
         id: user.id,
         name: user.name,
         email: user.email,
+        jobTitle: user.jobTitle,
         isOwner: isOwner(user.id),
         isYou: user.id === viewer.id,
         photoUrl: photoUrlOf(user.id, photoSha256),
         joinedAt: user.createdAt.toISOString(),
       })),
-    invites: canManage
-      ? waiting.map(({ user, status, sentAt }) => ({
-          id: user.id,
-          email: user.email,
-          sentAt: (sentAt ?? user.createdAt).toISOString(),
-          expired: status === "expired",
-        }))
-      : [],
+    invites: waiting.map(({ user, status, sentAt }) => ({
+      id: user.id,
+      email: user.email,
+      jobTitle: user.jobTitle,
+      sentAt: (sentAt ?? user.createdAt).toISOString(),
+      expired: status === "expired",
+    })),
     seatsUsed: snapshot.seatsUsed,
     seatLimit: CLIENT_TEAMMATE_LIMIT,
-    canManage,
   };
 }

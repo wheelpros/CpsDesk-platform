@@ -1,7 +1,7 @@
 import { Navigate, useParams } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useCan } from "@/features/auth/use-session";
+import { useCan, useSignedInUser } from "@/features/auth/use-session";
 import { useConnectedApps } from "@/features/connected-apps/use-connected-apps";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
@@ -36,7 +36,9 @@ export function SettingsSectionPage() {
   const { section } = useParams({ from: "/app/settings/$section" });
   const can = useCan();
   const apps = useConnectedApps();
-  if (!isSettingsSection(section)) return <Navigate to="/settings" replace />;
+  const { kind } = useSignedInUser();
+  // These sections are the agency's: a client's Settings is one page.
+  if (kind === "client" || !isSettingsSection(section)) return <Navigate to="/settings" replace />;
   const { key } = SECTIONS[section];
   const Content = CONTENT[section];
   const waiting = section === "connected-apps" && apps.pending;

@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   accountTokens,
   clientAccounts,
+  clientLogos,
   clientNotes,
   clientStaff,
   createDb,
@@ -242,6 +243,13 @@ describe("merging two client accounts", () => {
           body,
         });
       }
+      await tx.insert(clientLogos).values({
+        agencyId: acmeId,
+        clientAccountId: source.id,
+        contentType: "image/webp",
+        content: Buffer.from("logo"),
+        sha256: "a".repeat(64),
+      });
     });
     const preview = await call(
       director,
@@ -261,6 +269,7 @@ describe("merging two client accounts", () => {
       [target.ownerEmail, source.ownerEmail, source.teammates[0]!.email].sort(),
     );
     expect(merged.note).toBe("Target note\n\nSource note");
+    expect(merged.logoUrl).toBe(`/api/companies/${target.id}/logo?v=${"a".repeat(16)}`);
     expect((await call(director, "GET", `/api/clients/${source.id}`)).statusCode).toBe(404);
     const team = (await call(director, "GET", `/api/clients/${target.id}/staff`)).json();
     expect(team.columns.flatMap((c: { members: unknown[] }) => c.members)).toEqual([]);

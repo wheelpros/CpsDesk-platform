@@ -4,7 +4,7 @@ import { FormField } from "@/shared/ui/form-field";
 import { PasswordInput } from "@/shared/ui/password-input";
 import { PASSWORD_MIN_LENGTH, type NewPasswordForm } from "../fields";
 
-/** New password and its confirmation, for the reset page. */
+/** New password and its confirmation, for the reset page and Profile. */
 export function NewPasswordFields<T extends NewPasswordForm>({ form }: { form: UseFormReturn<T> }) {
   const { t } = useTranslation();
   // The two fields exist on every form this is given.

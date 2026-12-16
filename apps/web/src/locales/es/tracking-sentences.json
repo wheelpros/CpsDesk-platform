@@ -21,6 +21,8 @@
         "sign_up_approved": "<who>{{who}}</who> aprobó el registro de <what>{{what}}</what>",
         "sign_up_rejected": "<who>{{who}}</who> rechazó el registro de <what>{{what}}</what>",
         "details_updated": "<who>{{who}}</who> editó los datos de <what>{{what}}</what>",
+        "logo_changed": "<who>{{who}}</who> cambió el logotipo de <what>{{what}}</what>",
+        "logo_removed": "<who>{{who}}</who> quitó el logotipo de <what>{{what}}</what>",
         "note_saved": "<who>{{who}}</who> guardó una nota sobre <what>{{what}}</what>",
         "deleted": "<who>{{who}}</who> eliminó el cliente <what>{{what}}</what>",
         "merged": "<who>{{who}}</who> fusionó otro cliente con <what>{{what}}</what>",

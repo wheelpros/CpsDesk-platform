@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { hostOf as host, originOf, signIn } from "../support/test-app";
+import { uploadLogo } from "../support/company-logo";
 import { twoAgencies } from "../support/two-agencies";
 
 const agencies = twoAgencies();
@@ -115,6 +116,10 @@ describe("a client's own profile and team across agencies", () => {
       ["GET", "/api/me/team"],
       ["POST", "/api/me/team/invites"],
       ["DELETE", "/api/me/photo"],
+      ["GET", "/api/me/company"],
+      ["PATCH", "/api/me/company"],
+      ["PUT", "/api/me/company/logo"],
+      ["DELETE", "/api/me/company/logo"],
     ] as const) {
       const res = await agencies.testApp.app.inject({
         method,
@@ -146,5 +151,22 @@ describe("a client's own profile and team across agencies", () => {
   it("never shows a photo on another agency's host", async () => {
     const res = await call("GET", `/api/people/${crypto.randomUUID()}/photo`, host("acme"));
     expect(res.statusCode).toBe(404);
+  });
+
+  it("answers another agency's company logo, an unknown one and a malformed id alike", async () => {
+    const acmeOwner = await signIn(agencies.testApp.app, "acme", undefined, "client@acme.test");
+    const uploaded = await uploadLogo(agencies.testApp.app, acmeOwner);
+    expect(uploaded.statusCode).toBe(200);
+    const path = uploaded.json().logoUrl;
+    expect((await call("GET", path, host("acme"))).statusCode).toBe(200);
+    const refused = await Promise.all(
+      [path, `/api/companies/${crypto.randomUUID()}/logo`, "/api/companies/nope/logo"].map((url) =>
+        call("GET", url, host("beta")),
+      ),
+    );
+    for (const res of refused) {
+      expect(res.statusCode).toBe(404);
+      expect(res.json()).toEqual(refused[0]!.json());
+    }
   });
 });

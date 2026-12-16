@@ -1,0 +1,48 @@
+{
+  "companySettings": {
+    "subtitle": "Votre entreprise et les personnes qui travaillent avec nous.",
+    "sections": "Sections des paramètres",
+    "people_one": "{{count}} personne",
+    "people_many": "{{count}} personnes",
+    "people_other": "{{count}} personnes",
+    "logo": {
+      "add": "Ajouter un logo",
+      "change": "Changer le logo",
+      "remove": "Supprimer le logo"
+    },
+    "company": {
+      "tab": "Entreprise",
+      "title": "Informations sur l'entreprise",
+      "hint": "Affichée sur les rapports et les avis.",
+      "name": "Nom de l'entreprise",
+      "nameRequired": "Saisissez le nom de l'entreprise.",
+      "description": "Description"
+    },
+    "team": {
+      "tab": "Équipe",
+      "title": "Personnes",
+      "hint": "Les personnes de votre entreprise qui ont un accès.",
+      "seats_one": "{{count}} place sur {{limit}} utilisée",
+      "seats_many": "{{count}} places sur {{limit}} utilisées",
+      "seats_other": "{{count}} places sur {{limit}} utilisées",
+      "invite": "Inviter un collègue",
+      "inviteTitle": "Inviter un collègue",
+      "inviteHint": "Il recevra un lien pour choisir un mot de passe, valable 3 jours.",
+      "inviteEmail": "Son e-mail professionnel",
+      "send": "Envoyer l'invitation",
+      "invited": "Invitation envoyée à {{email}}.",
+      "cantInvite": "Impossible d'envoyer l'invitation : l'équipe est peut-être complète, ou cet e-mail a déjà un compte ou une invitation ici.",
+      "full": "Votre équipe est complète. Retirez quelqu'un ou révoquez une invitation pour en ajouter un autre.",
+      "you": "Vous",
+      "pendingTitle": "Invitations en attente",
+      "pendingHint": "Une invitation réserve une place jusqu'à son utilisation.",
+      "sentOn": "Envoyée le {{date}}",
+      "resend": "Renvoyer",
+      "resendTo": "Renvoyer l'invitation à {{email}}",
+      "resent": "Invitation renvoyée.",
+      "revoke": "Révoquer",
+      "revokeFor": "Révoquer l'invitation à {{email}}",
+      "revoked": "Invitation révoquée."
+    }
+  }
+}

@@ -2,12 +2,10 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { sql } from "drizzle-orm";
-import { afterAll, expect, it } from "vitest";
-import { runMigrations, withTenant } from "../src/client";
+import { afterAll, beforeAll, expect, it } from "vitest";
+import { createDb, runMigrations, withTenant } from "../src/client";
 import { oauthGrants } from "../src/schema";
-import { migrationsFolder } from "../src/testing";
-import { sessionIn } from "./support/oauth-grants";
-import { seededDatabase } from "./support/seeded-database";
+import { migrationsFolder, startTestDatabase, type TestDatabase } from "../src/testing";
 
 const folder = mkdtempSync(join(tmpdir(), "cpsdesk-phase1-"));
 const journal = "meta/_journal.json";
@@ -20,34 +18,65 @@ for (const { tag } of entries) {
   copyFileSync(join(migrationsFolder, file), join(folder, file));
 }
 afterAll(() => rmSync(folder, { recursive: true, force: true }));
-const db = seededDatabase(folder);
+
+let database: TestDatabase;
+let app: ReturnType<typeof createDb>;
+const agencyId = crypto.randomUUID();
+const sessionId = crypto.randomUUID();
+
+beforeAll(async () => {
+  database = await startTestDatabase(folder);
+  const owner = createDb(database.ownerUrl, 1);
+  try {
+    await owner.db.execute(sql`
+      insert into agencies (id, subdomain, name) values (${agencyId}, 'acme', 'Acme')`);
+  } finally {
+    await owner.pool.end();
+  }
+
+  // The current demo seed and ORM models include columns that didn't exist at migration 0057.
+  app = createDb(database.appUrl, 1);
+  const staffId = crypto.randomUUID();
+  await withTenant(app.db, agencyId, async (tx) => {
+    await tx.execute(sql`
+      insert into users (id, agency_id, kind, role, email, name)
+      values (${staffId}, ${agencyId}, 'staff', 'director', 'director@acme.test', 'Acme Director')`);
+    await tx.execute(sql`
+      insert into sessions (id, agency_id, user_id, token_hash, expires_at)
+      values (${sessionId}, ${agencyId}, ${staffId}, ${crypto.randomUUID()}, now() + interval '1 day')`);
+  });
+});
+
+afterAll(async () => {
+  await app?.pool.end();
+  await database?.stop();
+});
 
 it("upgrades live and revoked Phase 1 grants in place and tolerates migration retry", async () => {
-  const session = await sessionIn(db, db.acme);
   const legacyInsert = (hash: string) =>
-    withTenant(db.app.db, db.acme, (tx) =>
+    withTenant(app.db, agencyId, (tx) =>
       tx.execute(sql`
     insert into oauth_grants (agency_id, session_id, provider_hash, application_id, consent, expires_at)
-    values (${db.acme}, ${session}, ${hash}, 'cpsdesk-claude',
+    values (${agencyId}, ${sessionId}, ${hash}, 'cpsdesk-claude',
       '{"version":1,"approved":{"whoami":[]}}', now() + interval '1 day')`),
     );
   await legacyInsert("a".repeat(64));
-  await withTenant(db.app.db, db.acme, (tx) =>
+  await withTenant(app.db, agencyId, (tx) =>
     tx.execute(sql`update oauth_grants set revoked_at = now()`),
   );
   await legacyInsert("b".repeat(64));
-  const before = await withTenant(db.app.db, db.acme, (tx) =>
+  const before = await withTenant(app.db, agencyId, (tx) =>
     tx.execute(sql`select to_jsonb(g) as grant from oauth_grants g order by provider_hash`),
   );
-  await runMigrations(db.database.ownerUrl, migrationsFolder);
-  await runMigrations(db.database.ownerUrl, migrationsFolder);
-  const after = await withTenant(db.app.db, db.acme, (tx) =>
+  await runMigrations(database.ownerUrl, migrationsFolder);
+  await runMigrations(database.ownerUrl, migrationsFolder);
+  const after = await withTenant(app.db, agencyId, (tx) =>
     tx.execute(
       sql`select to_jsonb(g) - 'registration_id' as grant from oauth_grants g order by provider_hash`,
     ),
   );
   expect(after.rows).toEqual(before.rows);
   await legacyInsert("c".repeat(64));
-  const grants = await withTenant(db.app.db, db.acme, (tx) => tx.select().from(oauthGrants));
+  const grants = await withTenant(app.db, agencyId, (tx) => tx.select().from(oauthGrants));
   expect(grants.map((g) => g.registrationId)).toEqual([null, null, null]);
 });
