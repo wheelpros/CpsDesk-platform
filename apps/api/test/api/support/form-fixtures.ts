@@ -1,5 +1,14 @@
 /* Shared helpers for the forms tests: building, answering and looking up. */
-import type { FormDetail, FormPage, FormQuestionInput, MyForm } from "@cpsdesk/contracts";
+import { expect } from "vitest";
+import type { ZodType } from "zod";
+import {
+  formDetailSchema,
+  formPageSchema,
+  myFormSchema,
+  myFormPageSchema,
+  type FormDetail,
+  type FormQuestionInput,
+} from "@cpsdesk/contracts";
 import { clientStaff, withTenant } from "@cpsdesk/db";
 import { multipartFile } from "./multipart";
 import type { ProjectFixtures } from "./project-fixtures";
@@ -36,6 +45,19 @@ export function asInput(form: FormDetail, overrides: Record<string, unknown> = {
   return { clientId: client.id, title, description, sections, version, ...overrides };
 }
 
+// Compare with the wire payload so schema parsing cannot silently discard extra fields.
+function reply<T>(
+  res: Awaited<ReturnType<ProjectFixtures["call"]>>,
+  schema: ZodType<T>,
+  status = 200,
+) {
+  expect(res.statusCode).toBe(status);
+  const body: unknown = res.json();
+  const parsed = schema.parse(body);
+  expect(body).toStrictEqual(parsed);
+  return parsed;
+}
+
 export function formFixtures(testApp: TestApp, f: ProjectFixtures) {
   const assign = (userId: string, clientAccountId: string) =>
     withTenant(f.owner.db, f.acmeId, (tx) =>
@@ -47,15 +69,20 @@ export function formFixtures(testApp: TestApp, f: ProjectFixtures) {
 
   const create = async (cookie: string, overrides: Record<string, unknown> = {}) => {
     const res = await f.call(cookie, "POST", "/api/forms", formBody(f.northwind, overrides));
-    if (res.statusCode !== 201) throw new Error(`create failed: ${res.statusCode} ${res.body}`);
-    return res.json() as FormDetail;
+    return reply(res, formDetailSchema, 201);
   };
 
-  const list = async (cookie: string, query = ""): Promise<FormPage> =>
-    (await f.call(cookie, "GET", `/api/forms${query}`)).json();
+  const detail = async (cookie: string, id: string) =>
+    reply(await f.call(cookie, "GET", `/api/forms/${id}`), formDetailSchema);
 
-  const mine = async (cookie: string, id: string): Promise<MyForm> =>
-    (await f.call(cookie, "GET", `/api/me/forms/${id}`)).json();
+  const list = async (cookie: string, query = "") =>
+    reply(await f.call(cookie, "GET", `/api/forms${query}`), formPageSchema);
+
+  const mine = async (cookie: string, id: string) =>
+    reply(await f.call(cookie, "GET", `/api/me/forms/${id}`), myFormSchema);
+
+  const myList = async (cookie: string, query = "") =>
+    reply(await f.call(cookie, "GET", `/api/me/forms${query}`), myFormPageSchema);
 
   const submit = (cookie: string, form: { id: string; version: number }, answers: unknown[]) =>
     f.call(cookie, "POST", `/api/me/forms/${form.id}/submit`, { version: form.version, answers });
@@ -80,5 +107,5 @@ export function formFixtures(testApp: TestApp, f: ProjectFixtures) {
     });
   };
 
-  return { assign, create, list, mine, submit, uploadFile };
+  return { assign, create, detail, list, mine, myList, submit, uploadFile };
 }

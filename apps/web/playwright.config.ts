@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 /*
  * End-to-end tests against the real API and a migrated, seeded database
- * (docker compose locally, a service container in CI). Playwright starts the
+ * (Docker Compose locally and in CI). Playwright starts the
  * API and the web dev server unless they are already running. The "setup"
  * project signs in once per agency and saves the session for the others.
  */
@@ -12,7 +12,9 @@ const WEB_PORT = Number(process.env.E2E_WEB_PORT ?? 5173);
 export default defineConfig({
   testDir: "e2e",
   globalSetup: "./e2e/global-setup.ts",
+  // Keep test-level sharding, but serialize writes to each CI shard's seeded database.
   fullyParallel: true,
+  ...(process.env.CI ? { workers: 1, forbidOnly: true, failOnFlakyTests: true } : {}),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
   use: {
