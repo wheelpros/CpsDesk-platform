@@ -6,6 +6,7 @@ import { ReportReader } from "./open/report-reader";
 import { PeopleChecks } from "./people/people-checks";
 import { OwnReportsService } from "./plan/own/own-reports.service";
 import { WorkService } from "./work/work.service";
+import { reportNames } from "./report-names";
 
 @Injectable()
 export class ReportChanges {
@@ -38,6 +39,7 @@ export class ReportChanges {
           requireChange(report.can.addActivity && report.activities.length < REPORT_ACTIVITY_LIMIT);
           return {
             state: report,
+            names: reportNames(report),
             apply: async () =>
               (await this.work.addActivity(ctx.agency.id, ctx.user, reportId, input)).id,
           };
@@ -52,6 +54,7 @@ export class ReportChanges {
           requireChange(report.activities.find((a) => a.id === activityId)?.canWork);
           return {
             state: report,
+            names: reportNames(report),
             apply: async () =>
               (await this.work.saveWork(ctx.agency.id, ctx.user, reportId, activityId, input)).id,
           };
@@ -65,6 +68,7 @@ export class ReportChanges {
           requireChange(report.activities.find((a) => a.id === activityId)?.canRemove);
           return {
             state: report,
+            names: reportNames(report),
             apply: async () =>
               (await this.work.removeActivity(ctx.agency.id, ctx.user, reportId, activityId)).id,
           };
@@ -78,6 +82,7 @@ export class ReportChanges {
           requireChange(report.can.writeEndOfDay);
           return {
             state: report,
+            names: reportNames(report),
             apply: async () =>
               (await this.work.saveEndOfDay(ctx.agency.id, ctx.user, reportId, endOfDay)).id,
           };

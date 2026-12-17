@@ -28,6 +28,7 @@ export class FormChanges {
           const client = await this.client(ctx, input.clientId);
           return {
             state: [form.version, client],
+            names: { [form.id]: form.title },
             apply: () =>
               this.forms.saveDraft(agency.id, user, input, actor, { id, version: form.version }),
           };
