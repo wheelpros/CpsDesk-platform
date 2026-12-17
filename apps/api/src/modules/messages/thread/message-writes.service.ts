@@ -1,3 +1,4 @@
+import { afterCommit } from "@cpsdesk/db";
 import {
   BadRequestException,
   ConflictException,
@@ -61,7 +62,7 @@ export class MessageWritesService {
     }
     const item = await this.withReply(agencyId, outcome.message);
     if (outcome.kind === "sent") {
-      await this.events.created(agencyId, opened.record, item);
+      await afterCommit(() => this.events.created(agencyId, opened.record, item));
     }
     return this.render.one(agencyId, user, item, opened.context);
   }

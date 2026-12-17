@@ -63,8 +63,9 @@ export class FormsRepository {
     agencyId: string,
     viewer: StaffFormsViewer,
     query: FormsQuery,
+    responsesOnly = false,
   ): Promise<FormsPageData> {
-    const listed = listedFor(viewer);
+    const listed = responsesOnly ? responseOpenTo(viewer) : listedFor(viewer);
     const found = and(
       listed,
       query.client ? eq(forms.clientAccountId, query.client) : undefined,

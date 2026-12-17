@@ -2,7 +2,7 @@ import { z } from "zod";
 import { accessScope } from "@cpsdesk/contracts";
 import { PERMISSION_KEYS } from "@cpsdesk/permissions";
 import { pilotScope } from "../../oauth/policy";
-import type { AccessCeiling } from "../access/staff-policy";
+import { roleMarkers, type AccessCeiling } from "../access/staff-policy";
 
 // A first-version approval covers identity only. Wider access is never inferred from it.
 const identityOnly = z.strictObject({
@@ -12,7 +12,7 @@ const identityOnly = z.strictObject({
 const byArea = z.strictObject({
   version: z.literal(2),
   approved: z
-    .partialRecord(accessScope, z.array(z.enum(PERMISSION_KEYS)))
+    .partialRecord(accessScope, z.array(z.enum([...PERMISSION_KEYS, ...roleMarkers])))
     .refine((approved) => Object.keys(approved).length > 0),
 });
 

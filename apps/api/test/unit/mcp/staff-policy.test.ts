@@ -15,6 +15,14 @@ it("offers only what was asked for, is allowed and the person can open", () => {
   expect(offeredAccess(ACCESS_SCOPES, ACCESS_SCOPES, held)).toEqual([
     "clients:read",
     "projects:read",
+    "summaries:read",
+    "projects:write",
+    "phases:write",
+    "profile:write",
+    "phase_deletion:write",
+    "profile_photo:write",
+    "team_forms:read",
+    "team_form_answers:write",
   ]);
   expect(offeredAccess(ACCESS_SCOPES, ["projects:read"], held)).toEqual(["projects:read"]);
   expect(offeredAccess(["clients:read"], ACCESS_SCOPES, held)).toEqual(["clients:read"]);
@@ -60,6 +68,80 @@ it("requires each area's permission independently from the dashboard", () => {
   const open = (key: Permission) => [
     ...liveAccess({ allowed: ACCESS_SCOPES, approved }, holding(key)).keys(),
   ];
-  expect(open("pages.dashboard")).toEqual(["work:read"]);
-  expect(open("pages.notifications")).toEqual(["notifications:read", "announcements:read"]);
+  expect(open("pages.dashboard")).toEqual([
+    "work:read",
+    "profile:write",
+    "profile_photo:write",
+    "team_forms:read",
+    "team_form_answers:write",
+  ]);
+  expect(open("pages.notifications")).toEqual([
+    "notifications:read",
+    "announcements:read",
+    "notifications:write",
+    "profile:write",
+    "profile_photo:write",
+    "team_forms:read",
+    "team_form_answers:write",
+  ]);
+});
+
+it("requires both page and note rights, with separate approval for private notes", () => {
+  const allowed = ACCESS_SCOPES;
+  for (const key of ["clients.edit", "clients.details"] as const) {
+    expect(offeredAccess(allowed, allowed, holding(key))).not.toContain("client_notes:read");
+    expect(
+      liveAccess({ allowed, approved: captureCeiling(allowed, all) }, holding(key)).has(
+        "client_notes:read",
+      ),
+    ).toBe(false);
+  }
+  const approved = captureCeiling(["clients:read", "projects:read"], all);
+  expect([...liveAccess({ allowed, approved }, all).keys()]).toEqual([
+    "clients:read",
+    "projects:read",
+  ]);
+});
+
+it("caps report and form permissions at approval and records Director status separately", () => {
+  const held = holding("pages.daily_reports", "pages.forms", "pages.messages", "pages.content");
+  const approved = captureCeiling(
+    ["reports:read", "messages:read", "forms:read", "content:read"],
+    held,
+  );
+  const access = liveAccess({ allowed: ACCESS_SCOPES, approved }, all);
+  expect(access.get("forms:read")).toEqual(holding("pages.forms"));
+  expect(access.get("reports:read")).toEqual(holding("pages.daily_reports"));
+  expect(access.get("content:read")).toEqual(holding("pages.content"));
+  expect(approved["messages:read"]).toEqual([]);
+  expect(captureCeiling(["messages:read"], all, "director")["messages:read"]).toEqual([
+    "role.director",
+  ]);
+});
+
+it("binds staff and permission approvals to the approving role and caps phase deletion", () => {
+  const allowed = ["staff:write", "permissions:write", "phase_deletion:write"] as const;
+  const held = holding("staff.manage", "permissions.manage", "pages.projects");
+  const approved = captureCeiling(allowed, held, "admin");
+  const access = liveAccess({ allowed, approved }, all, "admin");
+  expect([...access.keys()]).toEqual(allowed);
+  expect(access.get("phase_deletion:write")).toEqual(holding("pages.projects"));
+  for (const role of ["super_admin", "account_manager", "director"])
+    expect([...liveAccess({ allowed, approved }, all, role).keys()]).toEqual([
+      "phase_deletion:write",
+    ]);
+  expect(liveAccess({ allowed, approved }, holding(), "admin").size).toBe(0);
+});
+
+it("freezes who may read every team form answer and requires the right to send", () => {
+  const allowed = ["team_forms:read", "team_forms:write"] as const;
+  expect(offeredAccess(allowed, allowed, holding())).toEqual(["team_forms:read"]);
+  const approved = captureCeiling(allowed, holding("team_forms.send"), "admin");
+  const access = liveAccess({ allowed, approved }, all, "director");
+  expect(access.get("team_forms:read")).toEqual(holding());
+  expect(approved["team_forms:write"]).toEqual([]);
+  expect(captureCeiling(allowed, all, "director")).toEqual({
+    "team_forms:read": ["team_forms.responses", "role.director"],
+    "team_forms:write": ["role.director"],
+  });
 });

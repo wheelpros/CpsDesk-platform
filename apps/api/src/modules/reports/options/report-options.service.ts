@@ -3,7 +3,7 @@ import type { ReportOptions } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { todayIn } from "../../../core/time/today-in";
-import { canCreateOwn, canRequest, canSeeTeam } from "../access/report-rules";
+import { canPlanReports, canCreateOwn, canRequest, canSeeTeam } from "../access/report-rules";
 import { ReportViewerService } from "../access/report-viewer";
 import { WaitingReportsRepository } from "../access/waiting-reports.repository";
 import { ReportStaffService } from "../people/report-staff.service";
@@ -27,7 +27,7 @@ export class ReportOptionsService {
     };
     const [people, reviewers, waiting] = await Promise.all([
       can.seeTeam ? this.staff.peopleFor(agency.id, viewer.id) : [],
-      can.createOwn || can.request ? this.staff.reviewersFor(agency.id, viewer.id) : [],
+      canPlanReports(viewer) ? this.staff.reviewersFor(agency.id, viewer.id) : [],
       this.waiting.countFor(agency.id, viewer),
     ]);
     return {

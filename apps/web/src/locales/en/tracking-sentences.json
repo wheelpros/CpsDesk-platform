@@ -68,6 +68,14 @@
         "approval_withdrawn": "<who>{{who}}</who> withdrew the approval request for <what>{{what}}</what>",
         "approval_answered": "<who>{{who}}</who> answered the approval request for <what>{{what}}</what>"
       },
+      "team_form": {
+        "sent": "<who>{{who}}</who> sent a team form",
+        "closed": "<who>{{who}}</who> closed a team form",
+        "reopened": "<who>{{who}}</who> reopened a team form",
+        "answered": "<who>{{who}}</who> answered a team form",
+        "exported": "<who>{{who}}</who> exported team form responses",
+        "downloaded": "<who>{{who}}</who> downloaded a team form attachment"
+      },
       "form": {
         "created": "<who>{{who}}</who> created the form <what>{{what}}</what>",
         "updated": "<who>{{who}}</who> edited the form <what>{{what}}</what>",
@@ -123,6 +131,7 @@
         "folder_deleted": "<who>{{who}}</who> deleted the folder <what>{{what}}</what>"
       },
       "report": {
+        "work_saved": "<who>{{who}}</who> saved activity report work",
         "requested": "<who>{{who}}</who> requested the report <what>{{what}}</what>",
         "plan_changed": "<who>{{who}}</who> changed the plan of the report <what>{{what}}</what>",
         "withdrawn": "<who>{{who}}</who> withdrew the report <what>{{what}}</what>",
@@ -176,6 +185,8 @@
         "restored": "<who>{{who}}</who> restored the department <what>{{what}}</what>"
       },
       "connected_app": {
+        "message_sent": "<who>{{who}}</who> sent a chat message",
+        "marked_read": "<who>{{who}}</who> marked items as read",
         "client_registered": "<who>{{who}}</who> registered an OAuth client",
         "client_suspended": "<who>{{who}}</who> suspended an OAuth client",
         "client_revoked": "<who>{{who}}</who> revoked an OAuth client",

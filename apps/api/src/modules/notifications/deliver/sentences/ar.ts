@@ -16,6 +16,7 @@ function arabicFiles(count: number): string {
 
 export const ar: Sentences = {
   "forms.needs_review": (p) => `أرسل ${iso(p.actor)} النموذج ${iso(p.title)} للمراجعة`,
+  "forms.team": (p) => `نموذج جديد بانتظارك: ${iso(p.title)}`,
   "forms.released": (p) => `نموذج جديد بانتظارك: ${iso(p.title)}`,
   "forms.changed": (p) => `تم تحديث النموذج ${iso(p.title)}`,
   "forms.approved": (p) => `وافق ${iso(p.actor)} على النموذج ${iso(p.title)}`,

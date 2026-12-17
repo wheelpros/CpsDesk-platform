@@ -1,3 +1,12 @@
+import {
+  ADMIN_SCOPES,
+  CORE_SCOPES,
+  IMAGE_SCOPES,
+  READ_SCOPES,
+  SHARED_SCOPES,
+  TEAM_FORM_SCOPES,
+} from "@cpsdesk/contracts";
+import { AccessCatalog } from "../../src/modules/oauth/access-catalog";
 import { expect, it } from "vitest";
 import { loadConfig } from "../../src/config";
 import { newToken } from "../../src/core/auth/tokens";
@@ -43,4 +52,111 @@ it("requires explicit opt-in for core reads", () => {
   expect(loadConfig({ ...env, MCP_CORE_READS: "true" }).MCP_CORE_READS).toBe(true);
   expect(loadConfig({ ...env, MCP_CORE_READS: "false" }).MCP_CORE_READS).toBe(false);
   expect(() => loadConfig({ ...env, MCP_CORE_READS: "yes" })).toThrow();
+});
+
+it("requires both switches to offer staff reads", () => {
+  expect(loadConfig(env).MCP_STAFF_READS).toBeFalsy();
+  expect(() => loadConfig({ ...env, MCP_STAFF_READS: "yes" })).toThrow();
+  const catalog = (core: boolean, staff: boolean) =>
+    new AccessCatalog(
+      loadConfig({ ...env, MCP_CORE_READS: String(core), MCP_STAFF_READS: String(staff) }),
+    );
+  expect(catalog(false, true).released).toEqual([]);
+  expect(catalog(true, false).released).toEqual(CORE_SCOPES);
+  expect(catalog(true, true).released).toEqual(READ_SCOPES);
+  expect(catalog(true, false).carried("whoami projects:read messages:read")).toEqual([
+    "projects:read",
+  ]);
+});
+
+it("requires core reads and explicit opt-in to release changes independently of staff reads", () => {
+  expect(loadConfig(env).MCP_CONFIRMED_CHANGES).toBeFalsy();
+  expect(() => loadConfig({ ...env, MCP_CONFIRMED_CHANGES: "yes" })).toThrow();
+  const catalog = (core: boolean) =>
+    new AccessCatalog(
+      loadConfig({ ...env, MCP_CORE_READS: String(core), MCP_CONFIRMED_CHANGES: "true" }),
+    );
+  expect(catalog(false).released).toEqual([]);
+  expect(catalog(true).released).toContain("forms:write");
+  expect(catalog(true).released).not.toContain("forms:read");
+  expect(
+    new AccessCatalog(
+      loadConfig({ ...env, MCP_CORE_READS: "true", MCP_STAFF_READS: "true" }),
+    ).carried("whoami clients:read client_notes:write"),
+  ).toEqual(["clients:read"]);
+});
+
+it("withdraws image access without breaking existing draft grants when the switch is off", () => {
+  expect(loadConfig(env).MCP_IMAGE_LINKS).toBeFalsy();
+  expect(() => loadConfig({ ...env, MCP_IMAGE_LINKS: "yes" })).toThrow();
+  const flags = { ...env, MCP_CORE_READS: "true", MCP_CONFIRMED_CHANGES: "true" };
+  const enabled = { ...flags, MCP_IMAGE_LINKS: "true" };
+  const scope = ["whoami", "content:write", ...IMAGE_SCOPES].join(" ");
+  const catalog = new AccessCatalog(loadConfig(enabled));
+  expect(catalog.requested(scope)).toEqual(["content:write", ...IMAGE_SCOPES]);
+  const disabled = new AccessCatalog(loadConfig(flags));
+  expect(disabled.requested(scope)).toBeUndefined();
+  expect(disabled.carried(scope)).toEqual(["content:write"]);
+  for (const missing of ["MCP_CORE_READS", "MCP_CONFIRMED_CHANGES"]) {
+    expect(new AccessCatalog(loadConfig({ ...enabled, [missing]: "false" })).imagesEnabled).toBe(
+      false,
+    );
+  }
+});
+
+it("requires both confirmation and shared changes before offering any shared area", () => {
+  expect(loadConfig(env).MCP_SHARED_CHANGES).toBeFalsy();
+  expect(() => loadConfig({ ...env, MCP_SHARED_CHANGES: "yes" })).toThrow();
+  for (const confirmed of [true, false])
+    for (const shared of [true, false]) {
+      const catalog = new AccessCatalog(
+        loadConfig({
+          ...env,
+          MCP_CORE_READS: "true",
+          MCP_CONFIRMED_CHANGES: String(confirmed),
+          MCP_SHARED_CHANGES: String(shared),
+        }),
+      );
+      for (const scope of SHARED_SCOPES)
+        expect(catalog.released.includes(scope)).toBe(confirmed && shared);
+    }
+});
+
+it("requires every prerequisite before offering administrative writes and preserves older areas on withdrawal", () => {
+  expect(loadConfig(env).MCP_ADMIN_CHANGES).toBeFalsy();
+  expect(() => loadConfig({ ...env, MCP_ADMIN_CHANGES: "on" })).toThrow();
+  const flags = {
+    MCP_CORE_READS: "true",
+    MCP_CONFIRMED_CHANGES: "true",
+    MCP_SHARED_CHANGES: "true",
+    MCP_ADMIN_CHANGES: "true",
+  };
+  const scope = ["whoami", "phases:write", ...ADMIN_SCOPES].join(" ");
+  const all = new AccessCatalog(loadConfig({ ...env, ...flags }));
+  expect(all.requested(scope)).toEqual(["phases:write", ...ADMIN_SCOPES]);
+  for (const flag of Object.keys(flags)) {
+    const catalog = new AccessCatalog(loadConfig({ ...env, ...flags, [flag]: "false" }));
+    expect(catalog.requested(scope)).toBeUndefined();
+    expect(catalog.carried(scope)).toEqual(flag === "MCP_ADMIN_CHANGES" ? ["phases:write"] : []);
+  }
+});
+
+it("requires every prerequisite before offering team forms", () => {
+  expect(loadConfig(env).MCP_TEAM_FORMS).toBeFalsy();
+  expect(() => loadConfig({ ...env, MCP_TEAM_FORMS: "on" })).toThrow();
+  const flags = {
+    MCP_CORE_READS: "true",
+    MCP_STAFF_READS: "true",
+    MCP_CONFIRMED_CHANGES: "true",
+    MCP_SHARED_CHANGES: "true",
+    MCP_TEAM_FORMS: "true",
+  };
+  const scope = ["whoami", ...TEAM_FORM_SCOPES].join(" ");
+  const all = new AccessCatalog(loadConfig({ ...env, ...flags }));
+  expect(all.requested(scope)).toEqual([...TEAM_FORM_SCOPES]);
+  for (const flag of Object.keys(flags)) {
+    const catalog = new AccessCatalog(loadConfig({ ...env, ...flags, [flag]: "false" }));
+    expect(catalog.requested(scope)).toBeUndefined();
+    expect(catalog.carried(scope)).toEqual([]);
+  }
 });

@@ -68,6 +68,14 @@
         "approval_withdrawn": "<who>{{who}}</who> retiró la solicitud de aprobación de <what>{{what}}</what>",
         "approval_answered": "<who>{{who}}</who> respondió a la solicitud de aprobación de <what>{{what}}</what>"
       },
+      "team_form": {
+        "sent": "<who>{{who}}</who> envió un formulario interno",
+        "closed": "<who>{{who}}</who> cerró un formulario interno",
+        "reopened": "<who>{{who}}</who> reabrió un formulario interno",
+        "answered": "<who>{{who}}</who> respondió a un formulario interno",
+        "exported": "<who>{{who}}</who> exportó respuestas de un formulario interno",
+        "downloaded": "<who>{{who}}</who> descargó un archivo de un formulario interno"
+      },
       "form": {
         "created": "<who>{{who}}</who> creó el formulario <what>{{what}}</what>",
         "updated": "<who>{{who}}</who> editó el formulario <what>{{what}}</what>",
@@ -123,6 +131,7 @@
         "folder_deleted": "<who>{{who}}</who> eliminó la carpeta <what>{{what}}</what>"
       },
       "report": {
+        "work_saved": "<who>{{who}}</who> guardó trabajo en un informe de actividad",
         "requested": "<who>{{who}}</who> solicitó el informe <what>{{what}}</what>",
         "plan_changed": "<who>{{who}}</who> cambió el plan del informe <what>{{what}}</what>",
         "withdrawn": "<who>{{who}}</who> retiró el informe <what>{{what}}</what>",
@@ -176,6 +185,8 @@
         "restored": "<who>{{who}}</who> restauró el departamento <what>{{what}}</what>"
       },
       "connected_app": {
+        "message_sent": "<who>{{who}}</who> envió un mensaje de chat",
+        "marked_read": "<who>{{who}}</who> marcó elementos como leídos",
         "client_registered": "<who>{{who}}</who> registró un cliente OAuth",
         "client_suspended": "<who>{{who}}</who> suspendió un cliente OAuth",
         "client_revoked": "<who>{{who}}</who> revocó un cliente OAuth",

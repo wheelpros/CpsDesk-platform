@@ -18,9 +18,9 @@ for i,key in ipairs(KEYS) do
 end
 if wait>0 then return math.ceil(wait/1000) end
 for i,key in ipairs(KEYS) do
-  local ttl=i<=#KEYS/2 and 60000 or 15000
+  local ttl=i<=#KEYS/2 and 60000 or tonumber(ARGV[#ARGV])
   redis.call('ZADD',key,now+ttl,ARGV[1])
-  redis.call('PEXPIRE',key,ttl)
+  redis.call('PEXPIRE',key,math.max(ttl,redis.call('PTTL',key)))
 end
 return 0`;
 
@@ -29,7 +29,7 @@ export class CallBudget {
   private readonly logger = new Logger(CallBudget.name);
   constructor(private readonly redis: OAuthRedis) {}
 
-  async take(p: StaffPrincipal) {
+  async take(p: StaffPrincipal, timeoutMs = 6000) {
     const id = randomUUID();
     const keys = [
       oauthKey(p.agencyId, "agency", p.agencyId),
@@ -52,6 +52,7 @@ export class CallBudget {
       12,
       3,
       6,
+      Math.max(15_000, timeoutMs + 5000),
     );
     if (typeof seconds !== "number" || seconds < 0) throw new Error("Invalid budget result");
     if (seconds > 0) return { allowed: false as const, retryAfter: seconds };

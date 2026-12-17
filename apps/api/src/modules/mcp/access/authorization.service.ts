@@ -46,6 +46,8 @@ export class AuthorizationService {
       agency: agency.name,
       timeZone: agency.timeZone,
       displayName: person.name,
+      directorFor: (area) =>
+        person.role === "director" && !!limits.approved[area]?.includes("role.director"),
       access,
     };
   }
