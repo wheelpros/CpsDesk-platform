@@ -16,9 +16,10 @@ export interface PostFacts {
   isOnClientTeam: boolean;
 }
 
-export const canPublish = (viewer: StaffViewer) => viewer.holds.has("content.publish");
+export const canPublish = (viewer: Pick<StaffViewer, "holds">) =>
+  viewer.holds.has("content.publish");
 
-export const canCreate = (viewer: StaffViewer) =>
+export const canCreate = (viewer: Pick<StaffViewer, "holds">) =>
   viewer.holds.has("content.create") || canPublish(viewer);
 
 export function canEditPost(

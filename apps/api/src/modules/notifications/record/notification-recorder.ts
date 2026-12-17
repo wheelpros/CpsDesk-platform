@@ -1,3 +1,4 @@
+import { afterCommit } from "@cpsdesk/db";
 import { Injectable } from "@nestjs/common";
 import {
   CATEGORIES_FOR,
@@ -46,7 +47,9 @@ export class NotificationRecorder {
       params,
       groupKey: event.groupKey ?? null,
     });
-    this.delivery.deliverInBackground(agencyId, notices, event.type, params);
+    await afterCommit(async () =>
+      this.delivery.deliverInBackground(agencyId, notices, event.type, params),
+    );
     return notices.map((notice) => notice.userId);
   }
 

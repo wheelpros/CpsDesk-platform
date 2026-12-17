@@ -68,15 +68,19 @@ export class ClientDetailsRepository {
   }
 
   async noteOf(agencyId: string, accountId: string, authorId: string): Promise<string | null> {
+    return (await this.noteSnapshot(agencyId, accountId, authorId))?.body ?? null;
+  }
+
+  async noteSnapshot(agencyId: string, accountId: string, authorId: string) {
     const rows = await withTenant(this.db, agencyId, (tx) =>
       tx
-        .select({ body: clientNotes.body })
+        .select({ body: clientNotes.body, updatedAt: clientNotes.updatedAt })
         .from(clientNotes)
         .where(
           and(eq(clientNotes.clientAccountId, accountId), eq(clientNotes.authorUserId, authorId)),
         ),
     );
-    return rows[0]?.body ?? null;
+    return rows[0] ?? null;
   }
 
   /** An empty note removes the row. The audit records that a note changed, never what it says. */

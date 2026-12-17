@@ -12,7 +12,8 @@ Use the repository instructions for every task. Choose the smallest set of skill
 - **Protect behavior** with [security](security-standards.md), [testing](testing-standards.md) and [refactoring](refactoring-guide.md).
 - **Review a patch** with the [checklist](code-review-checklist.md). Record durable choices under [decisions](decisions/0001-oauth-identities.md).
 - **Review a release candidate** using the [build and decision procedure](candidate-review.md) and [regression baseline](regression-baseline.md). See the [P14 results and open decisions](p14-readiness.md).
-- **Connected app tools** follow the [core reads guide](mcp-core-reads.md) and [access decision](decisions/0006-mcp-access-by-area.md).
+- **Team forms** follow the [staff workflow and access rules](team-forms.md).
+- **Connected app tools** follow the [core reads guide](mcp-core-reads.md), [access decision](decisions/0006-mcp-access-by-area.md) and [image link guide](mcp-image-links.md).
 - **Current work** follows the [Phase 7 readiness review](mcp-phase-7.md), [Phase 6 acceptance report](mcp-phase-6.md), [Phase 5 engineering review](mcp-phase-5.md) and [MCP registration plan](mcp-registration.md). General cleanup remains separate.
 - **Agency subdomains** follow the [assessment](multi-tenancy/assessment.md) and [roadmap](multi-tenancy/roadmap.md).
 
