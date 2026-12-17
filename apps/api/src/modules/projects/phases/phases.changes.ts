@@ -15,6 +15,7 @@ export class PhaseChanges {
           requireChange(phase.view === "staff" && phase.can.setOwnStatus);
           return {
             state: [phase.version, phase.teammates],
+            names: { [phase.id]: phase.title },
             apply: async () => {
               await this.phases.setOwn(agency.id, user, projectId, id, { status }, actor);
               return id;

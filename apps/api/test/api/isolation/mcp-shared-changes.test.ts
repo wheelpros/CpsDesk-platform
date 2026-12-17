@@ -74,6 +74,17 @@ it("sends text only to the selected type of chat and a targeted staff announceme
   expect(
     await (await send({ name: "send_message", args: { id: own.clientChat, body } })).json(),
   ).toHaveProperty("result.isError", true);
+  const reviewer = (await get("activity-reports/" + own.report)).reviewers[0].name;
+  const client = (await get("clients/" + own.clientId)).name;
+  for (const [name, args, recipient] of [
+    ["send_message", { id: own.chat }, reviewer],
+    ["send_message", { recipientId: own.reviewer }, reviewer],
+    ["send_client_message", { id: own.clientChat }, client],
+    ["send_client_message", { recipientId: own.clientId }, client],
+  ] as const)
+    expect((await prepare(send, name, { ...args, body })).summary).toContain(
+      'id = "' + recipient + '" (',
+    );
   await apply(send, "send_message", { id: own.chat, body });
   await apply(send, "send_client_message", { id: own.clientChat, body });
   await apply(send, "send_announcement", {
@@ -119,6 +130,10 @@ it("creates and edits a phase with the normal project team rules", async () => {
 });
 it("releases an approved form and opens an inquiry for answers", async () => {
   const id = await apply(send, "create_form_draft", formBody(own.clientId));
+  const review = await prepare(send, "review_form", { id, decision: "approve" });
+  const form = await get("forms/" + id);
+  expect(review.summary).toContain('id = "' + form.title + '" (');
+  expect(review.summary).toContain('client = "' + form.client.name + '"');
   await apply(send, "review_form", { id, decision: "approve" });
   expect(await get("forms/" + id)).toMatchObject({ released: true });
   const ownerUserId = (await get("inquiries/owners")).items[0].id;
@@ -146,6 +161,10 @@ it("submits reports, prevents self-review and requires one explicit verdict per 
     "result.isError",
     true,
   );
+  const { summary } = await prepare(reviewer, "review_report_activity", args);
+  expect(summary).toContain('report id = "Report" (');
+  expect(summary).toContain('activity id = "Renewals" (');
+  expect(summary).toContain('author = "' + fixture().user.name + '"');
   await apply(reviewer, "review_report_activity", args);
   expect(await get("activity-reports/" + reportId)).toMatchObject({ stage: "reviewed" });
   const second = await apply(reports, "plan_my_activity_report", {

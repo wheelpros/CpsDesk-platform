@@ -59,6 +59,8 @@ it("saves the caller's private note and own phase status only after confirmation
   const args = { id: own.clientId, body: "Private update" };
   const proof = await prepare(send, "save_my_client_note", args);
   expect(proof.summary).toContain(args.body);
+  const client = await get("clients/" + own.clientId);
+  expect(proof.summary).toContain('id = "' + client.name + '" ("' + own.clientId + '")');
   const note = async () =>
     await (await send({ name: "get_my_client_note", args: { id: own.clientId } })).json();
   expect(await note()).toHaveProperty(
@@ -67,11 +69,11 @@ it("saves the caller's private note and own phase status only after confirmation
   );
   expect(await confirm(send, proof)).toHaveProperty("result.structuredContent.status", "applied");
   expect(await note()).toHaveProperty("result.structuredContent.untrusted_content.note", args.body);
-  await apply(send, "set_my_phase_status", {
-    projectId: own.project,
-    id: own.phase,
-    status: "in_progress",
-  });
+  const phase = { projectId: own.project, id: own.phase, status: "in_progress" };
+  const { summary } = await prepare(send, "set_my_phase_status", phase);
+  const { title } = await get("projects/" + own.project);
+  expect(summary).toContain('project id = "' + title + '"');
+  await apply(send, "set_my_phase_status", phase);
   expect(await get("projects/" + own.project + "/phases/" + own.phase)).toMatchObject({
     teammates: [{ status: "in_progress" }],
   });
@@ -90,6 +92,8 @@ it("creates and updates a draft and changes only the caller's work status", asyn
     notes: null,
     teammates: [{ userId: fixture().user.id }],
   };
+  const draft = await prepare(send, "create_content_draft", fields);
+  expect(draft.summary).toContain('user id = "' + fixture().user.name + '"');
   const id = await apply(send, "create_content_draft", fields);
   await apply(send, "update_content_draft", { ...fields, id, title: "New draft" });
   await apply(send, "set_my_post_status", { id, status: "in_progress" });
@@ -136,7 +140,11 @@ it("plans a personal draft, edits its activities and saves the end of day withou
     status: "done",
     outcome: "Complete",
   });
-  await apply(reports, "remove_report_activity", { reportId, activityId: extra.id });
+  const removal = { reportId, activityId: extra.id };
+  const { summary } = await prepare(reports, "remove_report_activity", removal);
+  expect(summary).toContain('report id = "My plan"');
+  expect(summary).toContain('activity id = "Extra"');
+  await apply(reports, "remove_report_activity", removal);
   await apply(reports, "save_end_of_day", {
     reportId,
     endOfDay: { ...NO_ANSWERS, priorities: "Launch" },

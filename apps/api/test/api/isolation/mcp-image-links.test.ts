@@ -100,11 +100,14 @@ it("adds, edits, orders and removes slides through Settings and rejects stale ed
   const id = await apply(send, "add_login_slide", { title: "Welcome", subtitle: null, imageUrl });
   const fields = { id, title: "Updated", subtitle: null, hidden: true };
   const pending = await prepare(send, "remove_login_slide", { id });
+  expect(pending.summary).toContain('id = "Welcome" (');
   await apply(send, "update_login_slide", fields);
   expect(await confirm(send, pending)).toHaveProperty("result.isError", true);
   const items = (await get(path)).items;
   expect(items).toContainEqual(expect.objectContaining(fields));
   const ids = items.map((s: { id: string }) => s.id).reverse();
+  const { summary } = await prepare(send, "reorder_login_slides", { ids });
+  expect(summary).toContain('1. "Updated" (');
   await apply(send, "reorder_login_slides", { ids });
   expect((await get(path)).items[0].id).toBe(id);
   await apply(send, "remove_login_slide", { id });

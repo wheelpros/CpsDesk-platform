@@ -3,12 +3,16 @@ import {
   LOGO_MAX_UPLOAD_BYTES,
   MAX_LOGIN_SLIDES,
   SLIDE_IMAGE_MAX_UPLOAD_BYTES,
+  type LoginSlide,
 } from "@cpsdesk/contracts";
 import { change, requireChange } from "../../mcp/changes/change";
 import { SlidesService } from "../slides/slides.service";
 import { toSlideImage } from "../slides/slide-image";
 import { BrandingService } from "./branding.service";
 import { toLogoImage } from "./logo-image";
+
+const slideNames = (slides: LoginSlide[]) =>
+  Object.fromEntries(slides.map((slide) => [slide.id, slide.title]));
 
 @Injectable()
 export class BrandingChanges {
@@ -54,6 +58,7 @@ export class BrandingChanges {
           const state = await this.slide(agency.id, id);
           return {
             state,
+            names: slideNames([state]),
             apply: async () => (await this.slides.update(agency.id, id, fields, actor)).id,
           };
         },
@@ -68,6 +73,7 @@ export class BrandingChanges {
           );
           return {
             state,
+            names: slideNames(state.items),
             apply: async () => {
               await this.slides.reorder(agency.id, ids, actor);
               return agency.id;
@@ -78,13 +84,17 @@ export class BrandingChanges {
       change(
         "remove_login_slide",
         "Permanently remove a sign-in slide.",
-        async ({ agency, actor }, { id }) => ({
-          state: await this.slide(agency.id, id),
-          apply: async () => {
-            await this.slides.remove(agency.id, id, actor);
-            return id;
-          },
-        }),
+        async ({ agency, actor }, { id }) => {
+          const state = await this.slide(agency.id, id);
+          return {
+            state,
+            names: slideNames([state]),
+            apply: async () => {
+              await this.slides.remove(agency.id, id, actor);
+              return id;
+            },
+          };
+        },
       ),
     ];
   }
