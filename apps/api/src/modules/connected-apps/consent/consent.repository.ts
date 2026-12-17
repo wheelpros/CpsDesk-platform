@@ -10,6 +10,7 @@ export type ConsentRequest = {
   interactionId: string;
   sessionId: string;
   accountId: string;
+  clientAccountId?: string;
   client: ClientIdentity;
   redirectUri: string;
   resource: string;
@@ -31,6 +32,7 @@ function binding(request: ConsentRequest) {
       request.interactionId,
       request.sessionId,
       request.accountId,
+      ...(request.clientAccountId ? [request.clientAccountId] : []),
       client.applicationId,
       client.clientId,
       client.registrationId,

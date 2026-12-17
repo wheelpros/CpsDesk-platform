@@ -19,7 +19,13 @@ type Choice = { id: string; access: string[] };
 
 export async function mockConnectedApps(
   page: Page,
-  options: { stale?: boolean; empty?: boolean; personName?: string; available?: string[] } = {},
+  options: {
+    stale?: boolean;
+    empty?: boolean;
+    personName?: string;
+    clientAccess?: boolean;
+    available?: string[];
+  } = {},
 ) {
   const person = {
     id: "00000000-0000-4000-8000-0000000000aa",
@@ -28,6 +34,7 @@ export async function mockConnectedApps(
   const sent: { method: string; path: string; body: unknown }[] = [];
   let rows = options.empty ? [] : [connection(1, "Claude"), connection(2, "ChatGPT")];
   let revision = 1;
+  let clientsEnabled = options.clientAccess;
   let staffEnabled = true;
   let allowed: Choice[] = ["cpsdesk-claude", "cpsdesk-chatgpt"].map((id) => ({ id, access: [] }));
   const chosen = (id: string) => allowed.find((app) => app.id === id);
@@ -36,6 +43,7 @@ export async function mockConnectedApps(
   const policy = () => ({
     revision,
     staffEnabled,
+    clientsEnabled,
     available: options.available ?? [],
     applications: ["ChatGPT", "Claude"].map((name) => ({
       id: `cpsdesk-${name.toLowerCase()}`,
@@ -102,8 +110,12 @@ export async function mockConnectedApps(
       return route.fulfill({ json: { disconnected, revision: ++revision } });
     }
     if (method === "PUT") {
-      const update = body as { staffEnabled: boolean; applications: Choice[] };
-      ({ staffEnabled, applications: allowed } = update);
+      const update = body as {
+        staffEnabled: boolean;
+        clientsEnabled?: boolean;
+        applications: Choice[];
+      };
+      ({ staffEnabled, clientsEnabled, applications: allowed } = update);
       const kept = rows.filter((row) => staffEnabled && chosen(row.applicationId));
       const disconnected = rows.length - kept.length;
       rows = kept;

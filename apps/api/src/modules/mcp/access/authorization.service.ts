@@ -23,16 +23,18 @@ export class AuthorizationService {
   async resolve(agency: AgencyRow, req: FastifyRequest): Promise<StaffPrincipal | undefined> {
     const token = await this.verifiedToken(agency, req);
     if (!token) return;
-    const person = await this.staff.active(agency.id, token.accountId);
+    const person = await this.staff.account(agency.id, token.accountId);
     if (!person) return;
     const limits = await this.grants.limits(agency.id, {
       accountId: token.accountId,
       providerHash: hashToken(token.grantId),
     });
-    if (!limits) return;
+    if (!limits || person.clientAccountId !== (limits.clientAccountId ?? null)) return;
+    const company = limits.clientAccountId ? { clientAccountId: limits.clientAccountId } : {};
     const access = await this.access.discover({
       agencyId: agency.id,
       userId: token.accountId,
+      ...company,
       allowed: token.carried.filter((scope) => limits.allowed.includes(scope)),
       approved: limits.approved,
     });
@@ -40,12 +42,15 @@ export class AuthorizationService {
       source: "mcp",
       agencyId: agency.id,
       userId: token.accountId,
+      ...company,
       grantId: token.grantId,
       applicationId: token.applicationId,
       requestId: req.id,
       agency: agency.name,
       timeZone: agency.timeZone,
       displayName: person.name,
+      directorFor: (area) =>
+        person.role === "director" && !!limits.approved[area]?.includes("role.director"),
       access,
     };
   }

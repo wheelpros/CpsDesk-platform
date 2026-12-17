@@ -10,7 +10,14 @@ export type Rpc = {
   result?: { isError?: boolean; tools: unknown; structuredContent: unknown };
   error?: { code: number; message: string };
 };
-export function mcpFixture(cimd = false, coreReads = false) {
+export function mcpFixture(
+  cimd = false,
+  coreReads = false,
+  staffReads = false,
+  changes = false,
+  shared = false,
+  clientAccounts = false,
+) {
   let portal: TestApp;
   let first: Awaited<ReturnType<typeof replica>>;
   let second: typeof first;
@@ -19,7 +26,15 @@ export function mcpFixture(cimd = false, coreReads = false) {
   let user: { id: string; name: string };
 
   beforeAll(async () => {
-    portal = await startTestApp({ redis: true, pilot: true, coreReads });
+    portal = await startTestApp({
+      redis: true,
+      pilot: true,
+      coreReads,
+      staffReads,
+      changes,
+      shared,
+      clientAccounts,
+    });
     if (cimd) portal.config.MCP_OAUTH_CIMD = true;
     await allowApps(portal);
     first = await replica(portal);

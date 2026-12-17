@@ -11,7 +11,7 @@ import type {
   OpenTimesQuery,
   RequestMeeting,
 } from "@cpsdesk/contracts";
-import type { Actor, AgencyRow } from "@cpsdesk/db";
+import { afterCommit, type Actor, type AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { ClientOpenTimesService } from "./client-open-times.service";
 import { futureInstant } from "../rules/future-instant";
@@ -95,7 +95,7 @@ export class ClientMeetingsService {
     );
     if (outcome.kind === "clash") throw notAnOpenTime();
     const { id } = outcome;
-    await this.notifier.toTeam(agency, id, "requested", viewer.id);
+    await afterCommit(() => this.notifier.toTeam(agency, id, "requested", viewer.id));
     return { id };
   }
 
@@ -136,7 +136,7 @@ export class ClientMeetingsService {
     const plan = planAnswer(viewer, meeting, input, new Date());
     if (!plan) throw cantDoThat();
     await applyChange(this.writes, agency.id, id, input.version, { ...plan.write, actor });
-    await this.notifier.toTeam(agency, id, plan.event, viewer.id, input.message);
+    await afterCommit(() => this.notifier.toTeam(agency, id, plan.event, viewer.id, input.message));
     return this.read(agency.id, user, id);
   }
 

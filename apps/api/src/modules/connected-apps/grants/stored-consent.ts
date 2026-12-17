@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { accessScope } from "@cpsdesk/contracts";
+import { STAFF_ACCESS, CLIENT_SCOPES } from "@cpsdesk/contracts";
 import { PERMISSION_KEYS } from "@cpsdesk/permissions";
 import { pilotScope } from "../../oauth/policy";
 import type { AccessCeiling } from "../access/staff-policy";
@@ -12,15 +12,21 @@ const identityOnly = z.strictObject({
 const byArea = z.strictObject({
   version: z.literal(2),
   approved: z
-    .partialRecord(accessScope, z.array(z.enum(PERMISSION_KEYS)))
+    .partialRecord(z.enum(STAFF_ACCESS), z.array(z.enum([...PERMISSION_KEYS, "role.director"])))
     .refine((approved) => Object.keys(approved).length > 0),
 });
 
-export const storedConsent = z.discriminatedUnion("version", [identityOnly, byArea]);
+const clientConsent = z.strictObject({
+  version: z.literal(3),
+  clientAccountId: z.uuid(),
+  approved: z.partialRecord(z.enum(CLIENT_SCOPES), z.tuple([])),
+});
+export const storedConsent = z.discriminatedUnion("version", [identityOnly, byArea, clientConsent]);
 export type StoredConsent = z.infer<typeof storedConsent>;
 
 /** Identity-only approvals keep the first format, which the previous release still reads. */
-export function consentRecord(approved: AccessCeiling): StoredConsent {
+export function consentRecord(approved: AccessCeiling, clientAccountId?: string): StoredConsent {
+  if (clientAccountId) return clientConsent.parse({ version: 3, clientAccountId, approved });
   if (!Object.keys(approved).length) return { version: 1, approved: { [pilotScope]: [] } };
   return byArea.parse({ version: 2, approved });
 }

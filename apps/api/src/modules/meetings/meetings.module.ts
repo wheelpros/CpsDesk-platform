@@ -28,7 +28,16 @@ import { MeetingRecipientsRepository } from "./notify/meeting-recipients.reposit
 /** Calendar and meetings: staff appointments, client requests and booking links. */
 @Module({
   imports: [ClientsModule, NotificationsModule],
-  exports: [ScheduleService, MeetingsService, AvailabilityService, BookingRequestsService],
+  exports: [
+    ClientMeetingsService,
+    PublicBookingService,
+    ClientOpenTimesService,
+    MeetingNotifier,
+    ScheduleService,
+    MeetingsService,
+    AvailabilityService,
+    BookingRequestsService,
+  ],
   // Fixed paths before /meetings/:id.
   controllers: [
     AvailabilityController,

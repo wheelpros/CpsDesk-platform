@@ -1,17 +1,17 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { accessScope, type AccessScope } from "@cpsdesk/contracts";
+import {
+  CORE_SCOPES,
+  READ_SCOPES,
+  WRITE_SCOPES,
+  SHARED_SCOPES,
+  CLIENT_SCOPES,
+  accessScope,
+  type AccessScope,
+} from "@cpsdesk/contracts";
 import { APP_CONFIG, type AppConfig } from "../../config";
 import { pilotScope } from "./policy";
 
 // Releasing an area is a deliberate step, taken together with the tools that use it.
-const coreReads: readonly AccessScope[] = [
-  "work:read",
-  "clients:read",
-  "projects:read",
-  "meetings:read",
-  "notifications:read",
-  "announcements:read",
-];
 const identityOnly: readonly AccessScope[] = [];
 
 const isKnown = (name: string) => name === pilotScope || accessScope.safeParse(name).success;
@@ -20,8 +20,27 @@ const isKnown = (name: string) => name === pilotScope || accessScope.safeParse(n
 @Injectable()
 export class AccessCatalog {
   constructor(@Inject(APP_CONFIG) private readonly config?: AppConfig) {}
+  get staffEnabled() {
+    return !!this.config?.MCP_CORE_READS && !!this.config.MCP_STAFF_READS;
+  }
+  get changesEnabled() {
+    return !!this.config?.MCP_CORE_READS && !!this.config.MCP_CONFIRMED_CHANGES;
+  }
+  get clientsEnabled() {
+    return (
+      this.changesEnabled && !!this.config?.MCP_SHARED_CHANGES && !!this.config.MCP_CLIENT_ACCOUNTS
+    );
+  }
   get released(): readonly AccessScope[] {
-    return this.config?.MCP_CORE_READS ? coreReads : identityOnly;
+    if (!this.config?.MCP_CORE_READS) return identityOnly;
+    const reads = this.staffEnabled ? READ_SCOPES : CORE_SCOPES;
+    if (!this.changesEnabled) return reads;
+    return [
+      ...reads,
+      ...WRITE_SCOPES,
+      ...(this.config.MCP_SHARED_CHANGES ? SHARED_SCOPES : []),
+      ...(this.clientsEnabled ? CLIENT_SCOPES : []),
+    ];
   }
 
   scope(access: readonly AccessScope[] = this.released) {

@@ -11,7 +11,7 @@ import {
   DropdownMenuSeparator,
 } from "@/shared/ui/dropdown-menu";
 import { useSidebar } from "@/shared/ui/sidebar";
-import { ACCOUNT_PROFILE, STAFF_APPS, type MenuItem } from "./navigation";
+import { ACCOUNT_PROFILE, CONNECTED_APPS, type MenuItem } from "./navigation";
 
 type AccountMenuContentProps = Pick<
   ComponentProps<typeof DropdownMenuContent>,
@@ -29,7 +29,7 @@ export function AccountMenuContent(props: AccountMenuContentProps) {
       <MenuPreferences />
       <DropdownMenuSeparator />
       <PageItem page={ACCOUNT_PROFILE} />
-      {apps.open && <PageItem page={STAFF_APPS} />}
+      {apps.open && <PageItem page={CONNECTED_APPS} />}
       <DropdownMenuItem
         variant="danger"
         onSelect={() =>

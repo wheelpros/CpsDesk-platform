@@ -1,5 +1,6 @@
 import {
   textDirectionOf,
+  isClientScope,
   type AccessScope,
   type AgencyBrand,
   type Locale,
@@ -35,17 +36,29 @@ function agencyLogo({ name, logoUrl, logoDarkUrl }: AgencyIdentity) {
   return `<picture>${dark}<img src="${escapeText(logoUrl)}" alt="${escapeText(name)}" referrerpolicy="no-referrer"></picture>`;
 }
 
+const writes = (areas: readonly AccessScope[]) => areas.some((area) => area.endsWith(":write"));
+const sensitive = new Set<AccessScope>([
+  "announcements:read",
+  "client_notes:read",
+  "messages:read",
+  "settings:read",
+  "permissions:read",
+  "tracking:read",
+  "inquiries:read",
+  "forms:read",
+  "reports:read",
+]);
 /** Sensitive areas require an explicit choice. Identity is stated above and isn't a choice. */
 function accessChoices(locale: Locale, offered: readonly AccessScope[]) {
   if (!offered.length) return "";
   const { choose, limit, areas } = accessCopy[locale];
   const rows = offered.map(
     (scope) =>
-      `<label><input type="checkbox" name="access" value="${scope}"${scope === "announcements:read" ? "" : " checked"}>${areas[scope]}</label>`,
+      `<label><input type="checkbox" name="access" value="${scope}"${isClientScope(scope) || scope.endsWith(":write") || sensitive.has(scope) ? "" : " checked"}>${areas[scope]}</label>`,
   );
   return `<fieldset aria-describedby="access-limit">
-        <legend>${choose}</legend>
-        <p id="access-limit" class="notice">${limit}</p>
+        <legend>${writes(offered) ? accessCopy[locale].actions : choose}</legend>
+        <p id="access-limit" class="notice">${writes(offered) ? accessCopy[locale].changes : limit}</p>
         ${rows.join("")}
       </fieldset>`;
 }
@@ -58,7 +71,7 @@ function decision(locale: Locale, choice: Choice, agency: AgencyIdentity) {
     <section>
       <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><bdi>${escapeText(choice.app)}</bdi></h2>
       <p>${appDomain} <bdi dir="ltr">${escapeText(new URL(choice.callbackOrigin).hostname)}</bdi></p>
-      <p>${choice.allowed ? explanation : blocked}</p>
+      <p>${choice.allowed ? (writes(choice.offered) ? accessCopy[locale].actions : explanation) : blocked}</p>
     </section>
     ${choice.allowed ? `<p class="notice">${disclosure}</p>` : ""}
     <form method="post">

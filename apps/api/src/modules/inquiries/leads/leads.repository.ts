@@ -10,6 +10,7 @@ import {
   inquiries,
   inquiryLeads,
   or,
+  sql,
   withTenant,
   type Db,
   type SQL,
@@ -19,6 +20,11 @@ import { unread } from "../manage/inquiry-summary.repository";
 import { DB } from "../../../core/database/database.module";
 import { containsPattern, offsetOf } from "../../../core/http/paging";
 
+export interface LeadDates {
+  from?: string;
+  to?: string;
+  timeZone: string;
+}
 export type LeadsPageData = Pick<LeadPage, "items" | "total" | "counts">;
 
 /** Leads across inquiries, newest first. Every query runs inside the agency's transaction. */
@@ -31,8 +37,15 @@ export class LeadsRepository {
     agencyId: string,
     query: LeadsQuery,
     ownerUserId: string | null,
+    dates?: LeadDates,
   ): Promise<LeadsPageData> {
     const scope = and(
+      dates?.from
+        ? sql`${inquiryLeads.submittedAt} >= (${dates.from}::date::timestamp at time zone ${dates.timeZone})`
+        : undefined,
+      dates?.to
+        ? sql`${inquiryLeads.submittedAt} < ((${dates.to}::date + 1)::timestamp at time zone ${dates.timeZone})`
+        : undefined,
       query.inquiry ? eq(inquiryLeads.inquiryId, query.inquiry) : undefined,
       query.client ? eq(inquiryLeads.clientAccountId, query.client) : undefined,
       query.owner ? eq(inquiries.ownerUserId, query.owner) : undefined,

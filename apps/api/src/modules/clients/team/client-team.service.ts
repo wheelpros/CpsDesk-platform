@@ -1,6 +1,6 @@
 import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
 import { CLIENT_TEAMMATE_LIMIT, type InviteTeammate, type MyTeam } from "@cpsdesk/contracts";
-import type { Actor, AgencyRow } from "@cpsdesk/db";
+import { afterCommit, type Actor, type AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { InvitationMailer } from "../../../core/auth/account-tokens/invitation/invitation.mailer";
@@ -36,7 +36,7 @@ export class ClientTeamService {
     if (outcome.kind === "email_taken") {
       throw new ConflictException("That email already has an account here, so it can't be invited");
     }
-    this.sendLink(agency, owner, input.email, outcome.token);
+    await afterCommit(async () => this.sendLink(agency, owner, input.email, outcome.token));
     return this.team(agency.id, owner);
   }
 
@@ -46,7 +46,7 @@ export class ClientTeamService {
     const outcome = await this.invites.resend(agency.id, accountId, inviteId, actor);
     if (outcome.kind === "gone") throw notFound();
     if (outcome.kind === "full") throw new ConflictException(TEAM_FULL);
-    this.sendLink(agency, owner, outcome.email, outcome.token);
+    await afterCommit(async () => this.sendLink(agency, owner, outcome.email, outcome.token));
     return this.team(agency.id, owner);
   }
 

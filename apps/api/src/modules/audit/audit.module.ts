@@ -9,6 +9,7 @@ import { AuditRetentionService } from "./retention/audit-retention.service";
 
 @Module({
   controllers: [AuditController],
+  exports: [AuditService],
   providers: [
     AuditService,
     AuditRepository,

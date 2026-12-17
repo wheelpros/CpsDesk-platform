@@ -17,7 +17,7 @@ export class AuditService {
   ) {}
 
   /** A page of the history, each event with only the values Tracking may show. */
-  async page(agency: AgencyRow, query: AuditQuery): Promise<AuditPage> {
+  async page(agency: Pick<AgencyRow, "id" | "timeZone">, query: AuditQuery): Promise<AuditPage> {
     const { page, tz, ...filter } = query;
     const timeZone = tz ?? agency.timeZone;
     const { items, total } = await this.events.page(agency.id, { ...filter, timeZone }, page);

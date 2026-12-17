@@ -1,5 +1,5 @@
 import { resolve } from "node:path";
-import { registrationStatus } from "@cpsdesk/contracts";
+import { CLIENT_SCOPES, registrationStatus } from "@cpsdesk/contracts";
 import { DEMO_PASSWORD } from "@cpsdesk/db";
 import type { BrowserContext, Page } from "@playwright/test";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -25,7 +25,7 @@ async function webAssets(context: BrowserContext) {
   });
 }
 
-async function login(page: Page, locale: string) {
+async function login(page: Page, locale: string, account = staffEmailOf("demo")) {
   const signIn = new URL(page.url());
   expect(signIn.origin + signIn.pathname).toBe(issuer + "/sign-in");
   const redirect = signIn.searchParams.get("redirect");
@@ -37,7 +37,7 @@ async function login(page: Page, locale: string) {
   );
   expect(await page.locator('button[name="decision"]').count()).toBe(0);
   await checkPage(page, locale);
-  await email.fill(staffEmailOf("demo"));
+  await email.fill(account);
   const password = page.locator('input[type="password"]');
   await password.fill(DEMO_PASSWORD);
   await password.press("Enter");
@@ -174,5 +174,59 @@ describe.runIf(process.env.MCP_LOCAL_PORTAL === "1")("built staff portal", () =>
       }
     },
     60000,
+  );
+});
+
+describe.runIf(process.env.MCP_LOCAL_PORTAL === "1")("built client portal", () => {
+  const openBrowser = consentFixture({ clientAccounts: true, access: [...CLIENT_SCOPES] });
+  it.each(languages)(
+    "client sign-in, keyboard approval and disconnect in %s",
+    async (locale, disconnect) => {
+      const { context, server } = await openBrowser(locale, locale !== "en");
+      context.setDefaultTimeout(15000);
+      try {
+        await webAssets(context);
+        const page = await context.newPage();
+        const request = authorizationRequest(
+          "ChatGPT",
+          issuer,
+          ["whoami", ...CLIENT_SCOPES].join(" "),
+        );
+        await page.goto(request.url.href);
+        await login(page, locale, "client@acme.test");
+        const boxes = page.getByRole("checkbox");
+        expect(await boxes.count()).toBe(CLIENT_SCOPES.length);
+        expect(await page.locator("input:checked").count()).toBe(0);
+        await checkPage(page, locale);
+        await page.keyboard.press("Tab");
+        await page.keyboard.press("Space");
+        expect(await boxes.first().isChecked()).toBe(true);
+        await page.locator('button[value="allow"]').click();
+        await page.waitForURL((u) => u.origin + u.pathname === request.redirect_uri);
+        const response = await exchange(server.fetch, {
+          grant_type: "authorization_code",
+          redirect_uri: request.redirect_uri,
+          code_verifier: request.verifier,
+          code: new URL(page.url()).searchParams.get("code") ?? "",
+        });
+        expect(response.status).toBe(200);
+        const pair = (await response.json()) as Pair & { scope: string };
+        expect(pair.scope).toBe("whoami my_overview:read");
+        await page.goto(issuer + "/connected-apps");
+        const remove = page.getByRole("button", { name: /ChatGPT/ });
+        await remove.waitFor();
+        await checkPage(page, locale);
+        await remove.click();
+        const dialog = page.getByRole("alertdialog");
+        const [result] = await Promise.all([
+          page.waitForResponse((r) => r.request().method() === "DELETE"),
+          dialog.getByRole("button", { name: disconnect, exact: true }).click(),
+        ]);
+        expect(result.status()).toBe(204);
+        expect((await invoke(server.fetch, pair.access_token)).status).toBe(401);
+      } finally {
+        await context.close();
+      }
+    },
   );
 });

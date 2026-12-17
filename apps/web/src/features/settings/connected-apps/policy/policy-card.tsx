@@ -21,6 +21,8 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
   const registrations = useQuery(registrationQuery);
   const saved = savedChoice(policy);
   const [enabled, setEnabled] = useState(policy.staffEnabled);
+  const [clients, setClients] = useState(policy.clientsEnabled ?? false);
+  const active = clients || enabled;
   const [chosen, setChosen] = useState(saved);
   const [confirming, setConfirming] = useState(false);
   const save = useDirectorChange(directorApi.save, ({ disconnected }) => {
@@ -35,11 +37,19 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
     setConfirming(false);
   });
 
-  const unchanged = enabled === policy.staffEnabled && sameChoice(chosen, saved);
-  const needsApp = enabled && chosen.length === 0;
-  const confirmation = policyConfirmation(policy, enabled, chosen);
+  const unchanged =
+    clients === (policy.clientsEnabled ?? false) &&
+    enabled === policy.staffEnabled &&
+    sameChoice(chosen, saved);
+  const needsApp = active && chosen.length === 0;
+  const confirmation = policyConfirmation(policy, enabled, chosen, clients);
   const submit = () =>
-    save.mutate({ revision: policy.revision, staffEnabled: enabled, applications: chosen });
+    save.mutate({
+      revision: policy.revision,
+      staffEnabled: enabled,
+      ...(policy.clientsEnabled !== undefined && { clientsEnabled: clients }),
+      applications: chosen,
+    });
   const choose = (id: string, choice: AllowedApplication | undefined) =>
     setChosen([...chosen.filter((other) => other.id !== id), ...(choice ? [choice] : [])]);
 
@@ -52,7 +62,7 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
           </CardTitle>
           <CardDescription>
             {t(
-              `connectedApps.director.${policy.available.length ? "capabilityAreas" : "capability"}`,
+              `connectedApps.director.${policy.available.some((area) => area.endsWith(":write")) ? "capabilityChanges" : policy.available.length ? "capabilityAreas" : "capability"}`,
             )}
           </CardDescription>
         </div>
@@ -65,7 +75,16 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
           disabled={save.isPending}
           onChange={setEnabled}
         />
-        <fieldset disabled={!enabled || save.isPending}>
+        {policy.clientsEnabled !== undefined && (
+          <SwitchRow
+            label={t("connectedApps.director.clientAccess")}
+            hint={t("connectedApps.director.clientAccessHint")}
+            checked={clients}
+            disabled={save.isPending}
+            onChange={setClients}
+          />
+        )}
+        <fieldset disabled={!active || save.isPending}>
           <legend className="mb-3 text-sm font-bold">{t("connectedApps.director.apps")}</legend>
           <div className="grid items-start gap-3 tablet:grid-cols-2">
             {policy.applications.map((app) => (
@@ -73,6 +92,8 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
                 key={app.id}
                 app={app}
                 available={policy.available}
+                staff={enabled}
+                clients={clients}
                 choice={chosen.find((choice) => choice.id === app.id)}
                 hint={
                   <>
@@ -83,7 +104,7 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
                     />
                   </>
                 }
-                disabled={!enabled || save.isPending}
+                disabled={!active || save.isPending}
                 onChange={(choice) => choose(app.id, choice)}
               />
             ))}

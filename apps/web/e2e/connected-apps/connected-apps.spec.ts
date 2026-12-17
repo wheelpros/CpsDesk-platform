@@ -1,4 +1,4 @@
-import { ACCESS_SCOPES } from "@cpsdesk/contracts";
+import { STAFF_ACCESS } from "@cpsdesk/contracts";
 import { expectNoViolations } from "../support/accessibility";
 import { agencyUrl, sessionFile } from "../support/environment";
 import { expect, test, type Page } from "../support/fixtures";
@@ -17,7 +17,7 @@ const copy = {
     staffAccess: "Staff can connect apps",
     save: "Save",
     saved: "Settings saved",
-    claudeAreas: /^What .?Claude.? can view$/,
+    claudeAreas: /^What .?Claude.? can do$/,
     projects: "Projects and phases",
     everyone: "Disconnect everyone",
     ended: "2 connections ended",
@@ -41,7 +41,7 @@ const copy = {
     staffAccess: "يمكن للموظفين ربط التطبيقات",
     save: "حفظ",
     saved: "تم حفظ الإعدادات",
-    claudeAreas: /Claude.? عرضه$/,
+    claudeAreas: /Claude.? فعله$/,
     projects: "المشاريع والمراحل",
     everyone: "قطع اتصال الجميع",
     ended: "تم إنهاء اتصالين",
@@ -136,7 +136,7 @@ for (const lang of ["en", "ar"] as const) {
     });
 
     test("the Director opens one area for one app", async ({ page }) => {
-      const available = [...ACCESS_SCOPES];
+      const available = [...STAFF_ACCESS];
       const sent = await mockConnectedApps(page, { available });
       await page.goto(settings);
       const areas = page.getByRole("group", { name: m.claudeAreas });

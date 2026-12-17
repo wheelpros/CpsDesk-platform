@@ -16,8 +16,13 @@ export class ConnectionsService {
   ) {}
 
   async page(agencyId: string, user: UserRow, page: number): Promise<ConnectionPage> {
-    if (user.kind !== "staff") throw new ForbiddenException();
-    const { rows, total, enabled, access } = await this.grants.page(agencyId, user.id, page);
+    if (user.kind === "client" && !this.catalog.clientsEnabled) throw new ForbiddenException();
+    const { rows, total, enabled, access } = await this.grants.page(
+      agencyId,
+      user.id,
+      page,
+      user.kind,
+    );
     const items = rows.map((row) =>
       toConnection(row, this.catalog.within(access.get(row.applicationId) ?? [])),
     );
@@ -25,8 +30,8 @@ export class ConnectionsService {
   }
 
   async disconnect(agencyId: string, user: UserRow, id: string, actor: Actor) {
-    if (user.kind !== "staff") throw new ForbiddenException();
-    if (!isUuid(id) || !(await this.grants.disconnect(agencyId, user.id, id, actor)))
+    if (user.kind === "client" && !this.catalog.clientsEnabled) throw new ForbiddenException();
+    if (!isUuid(id) || !(await this.grants.disconnect(agencyId, user.id, id, actor, user.kind)))
       throw notFound();
   }
 }

@@ -1,5 +1,16 @@
+import { AccountReads } from "../client/client-reads";
+import { ChangeTools } from "../changes/change-tools";
+import { ContentReads } from "../../content/content.mcp";
+import { FormReads } from "../../forms/forms.mcp";
+import { InquiryReads } from "../../inquiries/inquiries.mcp";
+import { ReportReads } from "../../reports/reports.mcp";
+import { MessageReads } from "../../messages/messages.mcp";
+import { TrackingReads } from "../../audit/audit.mcp";
+import { SettingsReads } from "../../settings/settings.mcp";
+import { NoteReads } from "../../clients/directory/notes.mcp";
+import { WeeklyReads } from "../../projects/briefs/weekly.mcp";
 import { Injectable } from "@nestjs/common";
-import type { AccessScope } from "@cpsdesk/contracts";
+import { isClientScope, type AccessScope } from "@cpsdesk/contracts";
 import { SummaryRead } from "../../dashboard/my-work/summary.mcp";
 import { ClientReads } from "../../clients/directory/clients.mcp";
 import { ProjectReads } from "../../projects/briefs/projects.mcp";
@@ -24,10 +35,22 @@ export function checkTools(tools: readonly StaffTool[], released: readonly Acces
 
 @Injectable()
 export class ToolRegistry {
+  readonly staffEnabled: boolean;
   private readonly tools: readonly StaffTool[];
 
   constructor(
+    accounts: AccountReads,
     catalog: AccessCatalog,
+    changes: ChangeTools,
+    contentReads: ContentReads,
+    formReads: FormReads,
+    inquiryReads: InquiryReads,
+    reportReads: ReportReads,
+    messageReads: MessageReads,
+    trackingReads: TrackingReads,
+    settingsReads: SettingsReads,
+    noteReads: NoteReads,
+    weeklyReads: WeeklyReads,
     summaryRead: SummaryRead,
     clientReads: ClientReads,
     projectReads: ProjectReads,
@@ -36,7 +59,21 @@ export class ToolRegistry {
     notificationReads: NotificationReads,
     announcementReads: AnnouncementReads,
   ) {
+    this.staffEnabled = catalog.staffEnabled;
+    const staff = [
+      contentReads,
+      formReads,
+      inquiryReads,
+      reportReads,
+      messageReads,
+      trackingReads,
+      settingsReads,
+      noteReads,
+      weeklyReads,
+    ];
     const modules = [
+      ...(catalog.clientsEnabled ? [accounts] : []),
+      ...(this.staffEnabled ? staff : []),
       summaryRead,
       clientReads,
       projectReads,
@@ -46,11 +83,20 @@ export class ToolRegistry {
       announcementReads,
     ];
     const reads = catalog.released.length ? modules.flatMap((module) => module.tools()) : [];
-    this.tools = checkTools([whoamiTool, ...reads], catalog.released);
+    const writes = catalog.changesEnabled
+      ? changes.tools().filter((t) => !t.access || catalog.released.includes(t.access))
+      : [];
+    this.tools = checkTools([whoamiTool, ...reads, ...writes], catalog.released);
   }
 
   for(principal: StaffPrincipal) {
-    return this.tools.filter(({ access }) => access === null || principal.access.has(access));
+    return this.tools.filter(
+      ({ access, available }) =>
+        (access === null ||
+          (isClientScope(access) === !!principal.clientAccountId &&
+            principal.access.has(access))) &&
+        (!available || available(principal)),
+    );
   }
 
   /** A name that is safe to record. Callers can send anything as a tool name. */

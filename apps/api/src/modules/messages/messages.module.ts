@@ -99,6 +99,14 @@ const LINK_TARGET_TYPES = [ProjectLinkTarget, PhaseLinkTarget, PostLinkTarget, F
     MessageRenderService,
     ClientChatService,
   ],
-  exports: [UnreadMessagesSource, ChatPresenceHook],
+  exports: [
+    MessagingViewerService,
+    MessageWritesService,
+    ChatsService,
+    ChatContactsService,
+    ThreadService,
+    UnreadMessagesSource,
+    ChatPresenceHook,
+  ],
 })
 export class MessagesModule {}

@@ -62,6 +62,64 @@ export class BookingRequestsRepository {
     });
   }
 
+  async forHost(agencyId: string, hostId: string, id: string) {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [row] = await tx
+        .select({ request: bookingRequests, link: bookingRequestLinks })
+        .from(bookingRequests)
+        .innerJoin(
+          bookingRequestLinks,
+          eq(bookingRequestLinks.bookingRequestId, bookingRequests.id),
+        )
+        .where(and(eq(bookingRequests.id, id), eq(bookingRequests.hostUserId, hostId)));
+      return row;
+    });
+  }
+
+  /** Replace the bearer secret without creating a second appointment request. */
+  async rotate(
+    agencyId: string,
+    hostId: string,
+    id: string,
+    previous: string,
+    tokenHash: string,
+    actor: Actor,
+  ) {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [request] = await tx
+        .select()
+        .from(bookingRequests)
+        .where(
+          and(
+            eq(bookingRequests.id, id),
+            eq(bookingRequests.hostUserId, hostId),
+            eq(bookingRequests.status, "open"),
+          ),
+        )
+        .for("update");
+      if (!request) return false;
+      const [link] = await tx
+        .update(bookingRequestLinks)
+        .set({ tokenHash, openedAt: null })
+        .where(
+          and(
+            eq(bookingRequestLinks.bookingRequestId, id),
+            eq(bookingRequestLinks.tokenHash, previous),
+            isNull(bookingRequestLinks.usedAt),
+          ),
+        )
+        .returning({ id: bookingRequestLinks.id });
+      if (!link) return false;
+      await recordAudit(tx, agencyId, actor, {
+        action: "booking_request.sent",
+        targetType: "booking_request",
+        targetId: id,
+        after: { topic: request.topic, windowFrom: request.windowFrom, windowTo: request.windowTo },
+      });
+      return true;
+    });
+  }
+
   /** A host's requests, newest first. */
   async ofHost(agencyId: string, hostUserId: string): Promise<BookingRequestRecord[]> {
     return withTenant(this.db, agencyId, async (tx) =>
@@ -101,6 +159,33 @@ export class BookingRequestsRepository {
     });
   }
 
+  /** Signed-in owners see only requests addressed to them at their current company.
+   * Reading a list never opens the emailed link. */
+  forRecipient(agencyId: string, accountId: string, userId: string, offset: number, id?: string) {
+    return withTenant(this.db, agencyId, (tx) =>
+      tx
+        .select({ request: bookingRequests, link: bookingRequestLinks, hostName: users.name })
+        .from(bookingRequests)
+        .innerJoin(
+          bookingRequestLinks,
+          eq(bookingRequestLinks.bookingRequestId, bookingRequests.id),
+        )
+        .innerJoin(clientAccounts, eq(clientAccounts.id, bookingRequests.clientAccountId))
+        .innerJoin(users, eq(users.id, bookingRequests.hostUserId))
+        .where(
+          and(
+            eq(clientAccounts.id, accountId),
+            eq(clientAccounts.ownerUserId, userId),
+            eq(bookingRequestLinks.userId, userId),
+            id ? eq(bookingRequests.id, id) : undefined,
+          ),
+        )
+        .orderBy(desc(bookingRequests.createdAt), desc(bookingRequests.id))
+        .offset(offset)
+        .limit(11),
+    );
+  }
+
   /** The request behind a link, with who it's for. Marks the link opened the first time. */
   async byToken(agencyId: string, tokenHash: string) {
     return withTenant(this.db, agencyId, async (tx) => {
@@ -138,12 +223,31 @@ export class BookingRequestsRepository {
     agencyId: string,
     requestId: string,
     linkId: string,
+    tokenHash: string,
     meeting: NewMeeting,
     needs: HostTime,
     actor: Actor,
   ): Promise<PickOutcome> {
     return withTenant(this.db, agencyId, async (tx) => {
       if ((await claimTime(tx, needs)).length) return { kind: "taken" };
+      // A resend may have replaced the link since the public page was opened.
+      const [locked] = await tx
+        .select({ id: bookingRequests.id })
+        .from(bookingRequests)
+        .where(eq(bookingRequests.id, requestId))
+        .for("update");
+      if (!locked) return { kind: "closed" };
+      const [current] = await tx
+        .select({ id: bookingRequestLinks.id })
+        .from(bookingRequestLinks)
+        .where(
+          and(
+            eq(bookingRequestLinks.id, linkId),
+            eq(bookingRequestLinks.bookingRequestId, requestId),
+            eq(bookingRequestLinks.tokenHash, tokenHash),
+          ),
+        );
+      if (!current) return { kind: "closed" };
       const [open] = await tx
         .update(bookingRequests)
         .set({ status: "picked" })

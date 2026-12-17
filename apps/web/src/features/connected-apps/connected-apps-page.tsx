@@ -18,7 +18,7 @@ import { DisconnectDialog } from "./disconnect-dialog";
 
 type Connection = ConnectionPage["items"][number];
 
-/** A staff member's own connected apps, reached from the account menu. */
+/** A person's own connected apps, reached from the account menu. */
 export function ConnectedAppsPage() {
   const { t } = useTranslation();
   const user = useSignedInUser();
