@@ -1,6 +1,6 @@
 import { expect, it, beforeAll } from "vitest";
 import { z } from "zod";
-import { ACCESS_SCOPES, changeNames, readNames } from "@cpsdesk/contracts";
+import { READ_SCOPES, WRITE_SCOPES, personalAreas, readNames } from "@cpsdesk/contracts";
 import { mcpFixture } from "../support/mcp/fixture";
 import { staffConnection } from "../support/mcp/staff-reads";
 import { staffRecords, type Records } from "../support/mcp/staff-records";
@@ -15,7 +15,7 @@ let own: Records;
 let send: Send;
 beforeAll(async () => {
   own = await staffRecords(fixture().portal, "demo");
-  send = await staffConnection(fixture, [...ACCESS_SCOPES]);
+  send = await staffConnection(fixture, [...READ_SCOPES, ...WRITE_SCOPES]);
 });
 async function get(path: string) {
   const { cookie, portal } = fixture();
@@ -36,7 +36,7 @@ it("discovers 61 tools including confirmation with change annotations", async ()
     })
     .parse(await response.json());
   expect(result.tools.map((t) => t.name).sort()).toEqual(
-    ["whoami", ...readNames, ...changeNames, "confirm_change"].sort(),
+    ["whoami", ...readNames, ...Object.keys(personalAreas), "confirm_change"].sort(),
   );
   expect(result.tools.filter((t) => !t.annotations.readOnlyHint)).toHaveLength(17);
 });

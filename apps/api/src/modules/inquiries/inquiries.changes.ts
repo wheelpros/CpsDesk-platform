@@ -8,6 +8,27 @@ export class InquiryChanges {
   tools() {
     return [
       change(
+        "update_inquiry",
+        "Replace an inquiry, including whether it accepts answers.",
+        async ({ agency, user, actor }, { id, ...input }) => {
+          const before = await this.inquiries.open(agency.id, user, id);
+          await this.inquiries.checkInput(agency, input, before.closesOn);
+          return {
+            state: before,
+            apply: async () =>
+              (
+                await this.inquiries.update(
+                  agency,
+                  user,
+                  id,
+                  { ...input, version: before.version },
+                  actor,
+                )
+              ).id,
+          };
+        },
+      ),
+      change(
         "create_inquiry_draft",
         "Create a closed inquiry. Set takingAnswers to false.",
         async ({ agency, user, actor }, input) => {

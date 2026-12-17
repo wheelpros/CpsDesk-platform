@@ -177,6 +177,7 @@
         "restored": "استعاد <who>{{who}}</who> قسم <what>{{what}}</what>"
       },
       "connected_app": {
+        "message_sent": "أرسل <who>{{who}}</who> رسالة في المحادثة",
         "marked_read": "<who>{{who}}</who> علّم عناصر كمقروءة",
         "client_registered": "<who>{{who}}</who> سجّل عميل OAuth",
         "client_suspended": "<who>{{who}}</who> علّق عميل OAuth",

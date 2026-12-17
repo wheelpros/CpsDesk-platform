@@ -150,6 +150,7 @@ export const AUDIT_ACTIONS = {
   "report.requested": action("reports", report),
   "report.plan_changed": action("reports", report),
   "report.withdrawn": action("reports", { title: text, userId: person }),
+  "connected_app.message_sent": action("account"),
   "connected_app.marked_read": action("account"),
   "report.work_saved": action("reports"),
   "report.sent": action("reports"),

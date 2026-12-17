@@ -80,7 +80,9 @@ export class ToolRegistry {
       announcementReads,
     ];
     const reads = catalog.released.length ? modules.flatMap((module) => module.tools()) : [];
-    const writes = catalog.changesEnabled ? changes.tools() : [];
+    const writes = catalog.changesEnabled
+      ? changes.tools().filter((t) => !t.access || catalog.released.includes(t.access))
+      : [];
     this.tools = checkTools([whoamiTool, ...reads, ...writes], catalog.released);
   }
 

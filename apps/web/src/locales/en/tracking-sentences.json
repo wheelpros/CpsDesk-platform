@@ -177,6 +177,7 @@
         "restored": "<who>{{who}}</who> restored the department <what>{{what}}</what>"
       },
       "connected_app": {
+        "message_sent": "<who>{{who}}</who> sent a chat message",
         "marked_read": "<who>{{who}}</who> marked items as read",
         "client_registered": "<who>{{who}}</who> registered an OAuth client",
         "client_suspended": "<who>{{who}}</who> suspended an OAuth client",

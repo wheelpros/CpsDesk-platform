@@ -1,4 +1,4 @@
-import { CORE_SCOPES, READ_SCOPES } from "@cpsdesk/contracts";
+import { CORE_SCOPES, READ_SCOPES, SHARED_SCOPES } from "@cpsdesk/contracts";
 import { AccessCatalog } from "../../src/modules/oauth/access-catalog";
 import { expect, it } from "vitest";
 import { loadConfig } from "../../src/config";
@@ -77,4 +77,22 @@ it("requires core reads and explicit opt-in to release changes independently of 
       loadConfig({ ...env, MCP_CORE_READS: "true", MCP_STAFF_READS: "true" }),
     ).carried("whoami clients:read client_notes:write"),
   ).toEqual(["clients:read"]);
+});
+
+it("requires both confirmation and shared changes before offering any shared area", () => {
+  expect(loadConfig(env).MCP_SHARED_CHANGES).toBeFalsy();
+  expect(() => loadConfig({ ...env, MCP_SHARED_CHANGES: "yes" })).toThrow();
+  for (const confirmed of [true, false])
+    for (const shared of [true, false]) {
+      const catalog = new AccessCatalog(
+        loadConfig({
+          ...env,
+          MCP_CORE_READS: "true",
+          MCP_CONFIRMED_CHANGES: String(confirmed),
+          MCP_SHARED_CHANGES: String(shared),
+        }),
+      );
+      for (const scope of SHARED_SCOPES)
+        expect(catalog.released.includes(scope)).toBe(confirmed && shared);
+    }
 });

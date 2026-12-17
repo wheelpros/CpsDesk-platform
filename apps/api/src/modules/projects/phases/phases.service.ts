@@ -77,6 +77,30 @@ export class PhasesService {
     return this.team.options(agencyId, project);
   }
 
+  async prepareCreate(agencyId: string, user: UserRow, projectId: string, input: CreatePhase) {
+    const viewer = await this.viewers.staff(agencyId, user);
+    const project = await this.projects.visible(agencyId, viewer, projectId);
+    if (!canAddPhase(viewer, project.isMember)) {
+      throw new ForbiddenException("You can't add phases to this project");
+    }
+    const teammates = await this.team.check(agencyId, project, input.teammates, []);
+    return { project: project.project, teammates };
+  }
+  async prepareUpdate(
+    agencyId: string,
+    user: UserRow,
+    projectId: string,
+    phaseId: string,
+    input: Omit<UpdatePhase, "version">,
+  ) {
+    const { viewer, project, record } = await this.editable(agencyId, user, projectId, phaseId);
+    if (input.notes !== record.phase.notes && !canEditNotes(viewer, record.phase)) {
+      throw new ForbiddenException("You can't change this phase's notes");
+    }
+    const already = record.teammates.map((teammate) => teammate.id);
+    const teammates = await this.team.check(agencyId, project, input.teammates, already);
+    return { project: project.project, record, teammates };
+  }
   async create(
     agencyId: string,
     user: UserRow,
@@ -84,12 +108,7 @@ export class PhasesService {
     input: CreatePhase,
     actor: Actor,
   ): Promise<CreatedPhase> {
-    const viewer = await this.viewers.staff(agencyId, user);
-    const project = await this.projects.visible(agencyId, viewer, projectId);
-    if (!canAddPhase(viewer, project.isMember)) {
-      throw new ForbiddenException("You can't add phases to this project");
-    }
-    const teammates = await this.team.check(agencyId, project, input.teammates, []);
+    const { teammates } = await this.prepareCreate(agencyId, user, projectId, input);
     const { id, announced } = await this.writes.create(
       agencyId,
       projectId,
@@ -110,12 +129,7 @@ export class PhasesService {
     input: UpdatePhase,
     actor: Actor,
   ): Promise<Phase> {
-    const { viewer, project, record } = await this.editable(agencyId, user, projectId, phaseId);
-    if (input.notes !== record.phase.notes && !canEditNotes(viewer, record.phase)) {
-      throw new ForbiddenException("You can't change this phase's notes");
-    }
-    const already = record.teammates.map((teammate) => teammate.id);
-    const teammates = await this.team.check(agencyId, project, input.teammates, already);
+    const { teammates } = await this.prepareUpdate(agencyId, user, projectId, phaseId, input);
     const outcome = await this.writes.update(
       agencyId,
       phaseId,
