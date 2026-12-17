@@ -1,11 +1,16 @@
 import { Injectable } from "@nestjs/common";
 import {
+  PAGE_SIZE,
   MESSAGE_PAGE_SIZE,
   type ChatPage,
   type MarkChat,
   type MessagesPageQuery,
 } from "@cpsdesk/contracts";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
+import { notFound } from "../../../core/http/not-found";
+import { ChatsService } from "../chats/chats.service";
+import type { StaffMessagingViewer } from "../access/messaging-viewer";
+import { messageOf, threadContextOf } from "./message-view";
 import { summaryOf } from "../chats/chat-summary";
 import { MessageEventsService } from "../live/message-events.service";
 import { PresenceService } from "../live/presence.service";
@@ -17,12 +22,32 @@ import { ThreadRepository } from "./thread.repository";
 @Injectable()
 export class ThreadService {
   constructor(
+    private readonly chats: ChatsService,
     private readonly contexts: ThreadContextService,
     private readonly thread: ThreadRepository,
     private readonly events: MessageEventsService,
     private readonly render: MessageRenderService,
     private readonly presence: PresenceService,
   ) {}
+
+  /** Reading for a connected app never creates chats, loads linked records or advances read marks. */
+  async history(
+    agencyId: string,
+    viewer: StaffMessagingViewer,
+    kind: "client" | "staff",
+    id: string,
+    before?: number,
+  ) {
+    const record = await this.chats.visible(agencyId, viewer, id);
+    if (record.chat.kind !== kind) throw notFound();
+    const context = threadContextOf(record, viewer);
+    const rows = await this.thread.page(agencyId, id, before, PAGE_SIZE);
+    const items = rows
+      .slice(0, PAGE_SIZE)
+      .reverse()
+      .map((row) => messageOf(row, context, null));
+    return { items, before: rows.length > PAGE_SIZE ? items[0]!.seq : null };
+  }
 
   async page(
     agencyId: string,

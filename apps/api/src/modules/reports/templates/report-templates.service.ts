@@ -8,7 +8,7 @@ import type {
 import type { Actor } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
-import { canRequest, canUseTemplates } from "../access/report-rules";
+import { canRequest, canPlanReports } from "../access/report-rules";
 import { ReportViewerService } from "../access/report-viewer";
 import { requireRight } from "../access/require-right";
 import { ReportTemplatesRepository } from "./report-templates.repository";
@@ -22,7 +22,7 @@ export class ReportTemplatesService {
   ) {}
 
   async list(agencyId: string, user: UserRow): Promise<ReportTemplates> {
-    requireRight(canUseTemplates(await this.viewers.of(agencyId, user)));
+    requireRight(canPlanReports(await this.viewers.of(agencyId, user)));
     return { items: await this.templates.list(agencyId) };
   }
 

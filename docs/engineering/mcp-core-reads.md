@@ -1,6 +1,7 @@
 # Connected apps · core reads
 
 Step 2 adds 15 staff tools behind `MCP_CORE_READS`. Unset or false keeps the existing identity-only pilot. No new migration is needed on top of Step 1 (0066). There is no new public or client access.
+See [staff reads](mcp-staff-reads.md) for Step 3. Its ten additional areas require separate approval.
 
 ## What staff can share
 

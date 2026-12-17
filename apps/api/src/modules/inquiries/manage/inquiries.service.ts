@@ -31,6 +31,13 @@ export class InquiriesService {
 
   async page(agencyId: string, user: UserRow, query: InquiriesQuery): Promise<InquiryPage> {
     const viewer = await this.viewers.of(agencyId, user);
+    return this.listFor(agencyId, viewer, query);
+  }
+  async listFor(
+    agencyId: string,
+    viewer: InquiryViewer,
+    query: InquiriesQuery,
+  ): Promise<InquiryPage> {
     const { items, total, ...summary } = await this.inquiries.page(agencyId, query, viewer.id);
     return { ...pageFrom(items, total, query.page), ...summary, canManage: viewer.manages };
   }
@@ -126,11 +133,7 @@ export class InquiriesService {
     }
   }
 
-  private async visible(
-    agencyId: string,
-    viewer: InquiryViewer,
-    id: string,
-  ): Promise<InquiryDetail> {
+  async visible(agencyId: string, viewer: InquiryViewer, id: string): Promise<InquiryDetail> {
     const inquiry = isUuid(id) ? await this.inquiries.find(agencyId, id, viewer.id) : null;
     if (!inquiry) throw notFound();
     return { ...inquiry, canManage: viewer.manages };

@@ -18,6 +18,24 @@ export class ProjectBriefService {
     private readonly briefs: ProjectBriefRepository,
   ) {}
 
+  async weekly(
+    agencyId: string,
+    viewer: StaffViewer,
+    zone: string,
+    from: string,
+    clientId?: string,
+  ) {
+    requireProjects(viewer);
+    const last = new Date(from);
+    last.setUTCDate(last.getUTCDate() + 6);
+    const to = last.toISOString().slice(0, 10);
+    const completedPhases =
+      clientId !== undefined && !isUuid(clientId)
+        ? 0
+        : await this.briefs.completed(agencyId, viewer, zone, from, clientId);
+    return { from, to, completedPhases };
+  }
+
   async list(agencyId: string, viewer: StaffViewer, query: ProjectBriefListQuery) {
     requireProjects(viewer);
     if (query.clientId !== undefined && !isUuid(query.clientId)) return pageFrom([], 0, query.page);
