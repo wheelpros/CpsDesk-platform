@@ -17,6 +17,9 @@ interface StaffIdentity {
 
 export interface StaffConnection extends StaffIdentity, AccessLimits {}
 
+// HTTP calls have already resolved the approval and the live permissions for this request.
+export type ReadContext = StaffConnection | (StaffIdentity & { source: "mcp"; access: LiveAccess });
+
 const closed: LiveAccess = new Map();
 
 @Injectable()
@@ -45,8 +48,12 @@ export class StaffAccessService {
     return liveAccess(connection, await this.held(connection));
   }
 
-  async viewer(connection: StaffConnection, scope: AccessScope) {
-    const holds = (await this.discover(connection)).get(scope);
+  async forRead(connection: ReadContext) {
+    return "source" in connection ? connection.access : this.discover(connection);
+  }
+
+  async viewer(connection: ReadContext, scope: AccessScope) {
+    const holds = (await this.forRead(connection)).get(scope);
     if (!holds) throw new ForbiddenException();
     return { kind: "staff" as const, id: connection.userId, holds };
   }

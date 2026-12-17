@@ -12,6 +12,7 @@ import { MeetingReads } from "../../../src/modules/meetings/schedule/meetings.mc
 import { MetadataService } from "../../../src/modules/notifications/inbox/metadata.service";
 import { MetadataRepository } from "../../../src/modules/notifications/inbox/metadata.repository";
 import { NotificationReads } from "../../../src/modules/notifications/inbox/notifications.mcp";
+import { MyWorkService } from "../../../src/modules/dashboard/my-work/my-work.service";
 import { SummaryRead } from "../../../src/modules/dashboard/my-work/summary.mcp";
 import { agencyIdOf, caller, signInAs } from "../support/people";
 import { startTestApp, signIn, type TestApp } from "../support/test-app";
@@ -34,7 +35,7 @@ beforeAll(async () => {
   const inbox = new MetadataService(new MetadataRepository(app.get(DB)));
   meetings = new MeetingReads(access, schedule);
   notifications = new NotificationReads(access, inbox);
-  summary = new SummaryRead(access, schedule, inbox);
+  summary = new SummaryRead(access, schedule, inbox, app.get(MyWorkService));
 }, 120000);
 afterAll(async () => portal?.close());
 it("checks each contributor independently", async () => {
@@ -44,7 +45,10 @@ it("checks each contributor independently", async () => {
     unreadNotifications: expect.any(Number),
   });
   const restricted: StaffConnection = { ...connection, approved: { "work:read": [] } };
-  expect(await summary.get(restricted, {}, agency)).toEqual({ day: expect.any(String) });
+  expect(await summary.get(restricted, {}, agency)).toEqual({
+    day: expect.any(String),
+    assignedPhases: 0,
+  });
   for (const reader of [meetings, notifications]) {
     expect(await reader.list(connection, {})).toMatchObject({ pageSize: 10 });
     await expect(reader.list(restricted, {})).rejects.toMatchObject({ status: 403 });
@@ -75,7 +79,11 @@ it("returns only schedule fields and respects a single contributor approval", as
   const restricted = { ...connection, approved };
   expect(
     await summary.get(restricted, {}, { id: connection.agencyId, timeZone: "Asia/Riyadh" }),
-  ).toEqual({ day: expect.any(String), unreadNotifications: expect.any(Number) });
+  ).toEqual({
+    day: expect.any(String),
+    assignedPhases: 0,
+    unreadNotifications: expect.any(Number),
+  });
 });
 
 it("reads only the recipient's approved metadata and leaves the notice unread", async () => {

@@ -10,13 +10,17 @@ interface AccessRule {
 }
 
 const rules: Record<AccessScope, AccessRule> = {
-  "work:read": { required: staffReads.myWork, optional: [] },
+  "work:read": {
+    required: staffReads.myWork,
+    optional: ["projects.view_all", "projects.be_manager", "tasks.see_drafts"],
+  },
   "clients:read": { required: staffReads.clients, optional: ["clients.view_all"] },
   "projects:read": {
     required: staffReads.projects,
     optional: ["projects.view_all", "projects.be_manager"],
   },
   "meetings:read": { required: staffReads.meetings, optional: ["clients.view_all"] },
+  "announcements:read": { required: staffReads.notifications, optional: [] },
   "notifications:read": { required: staffReads.notifications, optional: [] },
 };
 

@@ -1,28 +1,65 @@
+import { Injectable } from "@nestjs/common";
 import {
   clientOverviewInput,
   clientOverviewOutput,
   searchClientsInput,
   searchClientsOutput,
+  teamInput,
+  clientTeamOutput,
 } from "@cpsdesk/contracts";
-import type {
+import { readTool } from "../../mcp/registry/read-tool";
+import {
   StaffAccessService,
-  StaffConnection,
+  type ReadContext,
 } from "../../connected-apps/access/staff-access.service";
-import type { CompanyDirectoryService } from "./company-directory.service";
+import { CompanyDirectoryService } from "./company-directory.service";
 
+@Injectable()
 export class ClientReads {
   constructor(
     private readonly access: StaffAccessService,
     private readonly directory: CompanyDirectoryService,
   ) {}
 
-  async search(connection: StaffConnection, input: unknown) {
+  tools() {
+    return [
+      readTool(
+        "search_clients",
+        "Find visible companies by name. Search does not match contacts.",
+        searchClientsInput,
+        searchClientsOutput,
+        (p, q) => this.search(p, q),
+      ),
+      readTool(
+        "get_client_overview",
+        "Get a company name and creation date by client ID.",
+        clientOverviewInput,
+        clientOverviewOutput,
+        (p, q) => this.overview(p, q),
+      ),
+      readTool(
+        "get_client_team",
+        "List the staff assigned to a client by client ID.",
+        teamInput,
+        clientTeamOutput,
+        async (p, q) =>
+          this.directory.team(
+            p.agencyId,
+            await this.access.viewer(p, "clients:read"),
+            q.id,
+            q.page,
+          ),
+      ),
+    ];
+  }
+
+  async search(connection: ReadContext, input: unknown) {
     const viewer = await this.access.viewer(connection, "clients:read");
     const query = searchClientsInput.parse(input);
     return searchClientsOutput.parse(await this.directory.page(connection.agencyId, viewer, query));
   }
 
-  async overview(connection: StaffConnection, input: unknown) {
+  async overview(connection: ReadContext, input: unknown) {
     const viewer = await this.access.viewer(connection, "clients:read");
     const { id } = clientOverviewInput.parse(input);
     return clientOverviewOutput.parse(

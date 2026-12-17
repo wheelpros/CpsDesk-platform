@@ -6,5 +6,6 @@ export const AREA_LABEL = {
   "clients:read": "connectedApps.areas.clients",
   "projects:read": "connectedApps.areas.projects",
   "meetings:read": "connectedApps.areas.meetings",
+  "announcements:read": "connectedApps.areas.announcements",
   "notifications:read": "connectedApps.areas.notifications",
 } as const satisfies Record<AccessScope, string>;

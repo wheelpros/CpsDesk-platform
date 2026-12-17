@@ -37,3 +37,10 @@ it("requires explicit CIMD opt-in", () => {
   expect(loadConfig({ ...env, MCP_OAUTH_CIMD: "false" }).MCP_OAUTH_CIMD).toBe(false);
   expect(() => loadConfig({ ...env, MCP_OAUTH_CIMD: "yes" })).toThrow();
 });
+
+it("requires explicit opt-in for core reads", () => {
+  expect(loadConfig(env).MCP_CORE_READS).toBeFalsy();
+  expect(loadConfig({ ...env, MCP_CORE_READS: "true" }).MCP_CORE_READS).toBe(true);
+  expect(loadConfig({ ...env, MCP_CORE_READS: "false" }).MCP_CORE_READS).toBe(false);
+  expect(() => loadConfig({ ...env, MCP_CORE_READS: "yes" })).toThrow();
+});

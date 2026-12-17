@@ -22,7 +22,7 @@ const scope = ["whoami", ...areas].join(" ");
 const settings = "/api/settings/connected-apps";
 
 const fixture = mcpFixture();
-// No area is released yet, so this suite stands in for a release that offers two.
+// Simulate a partial release to check the per-area limits.
 beforeAll(() => {
   vi.spyOn(AccessCatalog.prototype, "released", "get").mockReturnValue(areas);
 });

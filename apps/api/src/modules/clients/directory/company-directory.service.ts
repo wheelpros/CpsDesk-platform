@@ -25,6 +25,14 @@ export class CompanyDirectoryService {
     return pageFrom(rows, total, query.page);
   }
 
+  async team(agencyId: string, viewer: DirectoryViewer, id: string, page: number) {
+    const scope = scopeOf(viewer);
+    if (!isUuid(id)) throw notFound();
+    const result = await this.companies.team(agencyId, scope, id, page);
+    if (!result) throw notFound();
+    return pageFrom(result.rows, result.total, page);
+  }
+
   async overview(agencyId: string, viewer: DirectoryViewer, id: string) {
     const scope = scopeOf(viewer);
     if (!isUuid(id)) throw notFound();

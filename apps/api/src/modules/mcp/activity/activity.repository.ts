@@ -1,7 +1,13 @@
-import { withPilotTenant } from "../../oauth/pilot-tenant.repository";
 import { Inject, Injectable, Logger } from "@nestjs/common";
-import { PAGE_SIZE, type ActivityQuery, type CallOutcome } from "@cpsdesk/contracts";
-import { and, count, desc, eq, ilike, mcpCalls as calls, sql, type Db } from "@cpsdesk/db";
+import {
+  readAreas,
+  readNames,
+  PAGE_SIZE,
+  type ActivityQuery,
+  type CallOutcome,
+} from "@cpsdesk/contracts";
+import { and, inArray, count, desc, eq, ilike, mcpCalls as calls, sql, type Db } from "@cpsdesk/db";
+import { withPilotTenant } from "../../oauth/pilot-tenant.repository";
 import { DB } from "../../../core/database/database.module";
 import { containsPattern, offsetOf } from "../../../core/http/paging";
 import { hashToken } from "../../../core/auth/tokens";
@@ -29,7 +35,14 @@ function filters(q: ActivityQuery, owner?: string) {
     owner ? eq(calls.actorId, owner) : undefined,
     q.actor ? ilike(calls.actorName, containsPattern(q.actor)) : undefined,
     q.applicationId ? eq(calls.applicationId, q.applicationId) : undefined,
-    q.module ? eq(calls.operation, q.module === "identity" ? "whoami" : "unknown") : undefined,
+    q.module === "identity" || q.module === "unknown"
+      ? eq(calls.operation, q.module === "identity" ? "whoami" : "unknown")
+      : q.module
+        ? inArray(
+            calls.operation,
+            readNames.filter((name) => readAreas[name] === q.module),
+          )
+        : undefined,
     q.operation ? eq(calls.operation, q.operation) : undefined,
     q.outcome ? eq(calls.outcome, q.outcome) : undefined,
     q.day

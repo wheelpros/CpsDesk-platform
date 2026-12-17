@@ -1,4 +1,6 @@
 import { Module } from "@nestjs/common";
+import { MetadataService } from "./inbox/metadata.service";
+import { MetadataRepository } from "./inbox/metadata.repository";
 import { AudienceRepository } from "./audience/audience.repository";
 import { AudienceService } from "./audience/audience.service";
 import { DeliveryRepository } from "./deliver/delivery.repository";
@@ -20,6 +22,8 @@ import { RetentionService } from "./retention/retention.service";
   // Preferences before the inbox, so /notifications/preferences isn't read as a notice id.
   controllers: [PreferencesController, NotificationsController],
   providers: [
+    MetadataService,
+    MetadataRepository,
     AudienceRepository,
     AudienceService,
     NotificationReaders,
@@ -36,6 +40,7 @@ import { RetentionService } from "./retention/retention.service";
     RetentionService,
   ],
   exports: [
+    MetadataService,
     NotificationRecorder,
     NotificationReaders,
     PreferencesService,

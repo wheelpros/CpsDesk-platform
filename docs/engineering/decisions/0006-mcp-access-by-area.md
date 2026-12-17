@@ -1,6 +1,6 @@
 # Grant connected apps access by area, and confirm changes in chat
 
-**Status** Accepted by the owner on 17 December 2026. The access model is built. No area is released and no tool changes data yet.
+**Status** Accepted by the owner on 17 December 2026. [Core reads](../mcp-core-reads.md) are available behind a switch that defaults off. No tool changes data yet.
 
 ## Context
 
@@ -28,7 +28,7 @@ One approval per tool would make the consent page unreadable at that size. One a
 ## Consequences
 
 - The app relays the person's agreement, so CpsDesk can't prove who agreed. A misled assistant could confirm a change nobody asked for. Permissions, separate areas for changes, short-lived single-use references, the audit trail and the Director's switches limit the damage. They don't remove the risk.
-- Areas that hold sensitive fields need their own wording and must start off. That arrives with the first such area.
+- Areas that hold sensitive fields need their own wording and must start off. Announcement text has its own unticked choice.
 - A connection approved for `whoami` alone never gains an area. People approve the app again to add one.
 - Consents and policies without areas keep the first stored format. Older releases can't read the second format and treat those rows as closed, so a rollback denies access instead of widening it.
 - Every call records its request ID in the activity ledger, next to the name of a registered tool. Unregistered names are stored as `unknown`.

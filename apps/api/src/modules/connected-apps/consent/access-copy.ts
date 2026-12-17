@@ -8,7 +8,8 @@ export const accessCopy: Record<Locale, Copy> = {
     choose: "Choose what it can view",
     limit: "It sees only what you can see. You can untick anything you don't want to share.",
     areas: {
-      "work:read": "A summary of your work today",
+      "work:read": "Dashboard and assigned phases",
+      "announcements:read": "Announcement titles and messages",
       "clients:read": "Clients",
       "projects:read": "Projects and phases",
       "meetings:read": "Meetings",
@@ -19,7 +20,8 @@ export const accessCopy: Record<Locale, Copy> = {
     choose: "اختر ما يمكنه عرضه",
     limit: "يرى فقط ما يمكنك رؤيته. ألغِ تحديد أي شيء لا تريد مشاركته.",
     areas: {
-      "work:read": "ملخص عملك اليوم",
+      "work:read": "لوحة المعلومات والمراحل المسندة إليك",
+      "announcements:read": "عناوين الإعلانات ونصوصها",
       "clients:read": "العملاء",
       "projects:read": "المشاريع والمراحل",
       "meetings:read": "الاجتماعات",
@@ -30,7 +32,8 @@ export const accessCopy: Record<Locale, Copy> = {
     choose: "Choisissez ce qu’elle peut consulter",
     limit: "Elle ne voit que ce que vous pouvez voir. Décochez ce que vous ne voulez pas partager.",
     areas: {
-      "work:read": "Un résumé de votre travail du jour",
+      "work:read": "Tableau de bord et phases attribuées",
+      "announcements:read": "Titres et textes des annonces",
       "clients:read": "Clients",
       "projects:read": "Projets et phases",
       "meetings:read": "Réunions",
@@ -42,7 +45,8 @@ export const accessCopy: Record<Locale, Copy> = {
     limit:
       "Sie sieht nur, was Sie sehen können. Entfernen Sie das Häkchen bei allem, was Sie nicht teilen möchten.",
     areas: {
-      "work:read": "Eine Übersicht Ihrer heutigen Arbeit",
+      "work:read": "Übersicht und zugewiesene Phasen",
+      "announcements:read": "Titel und Inhalte von Ankündigungen",
       "clients:read": "Kunden",
       "projects:read": "Projekte und Phasen",
       "meetings:read": "Termine",
@@ -53,7 +57,8 @@ export const accessCopy: Record<Locale, Copy> = {
     choose: "Elige qué puede consultar",
     limit: "Solo ve lo que tú puedes ver. Desmarca lo que no quieras compartir.",
     areas: {
-      "work:read": "Un resumen de tu trabajo de hoy",
+      "work:read": "Panel y fases asignadas",
+      "announcements:read": "Títulos y mensajes de los anuncios",
       "clients:read": "Clientes",
       "projects:read": "Proyectos y fases",
       "meetings:read": "Reuniones",
@@ -64,7 +69,8 @@ export const accessCopy: Record<Locale, Copy> = {
     choose: "Scegli cosa può consultare",
     limit: "Vede solo ciò che puoi vedere tu. Deseleziona ciò che non vuoi condividere.",
     areas: {
-      "work:read": "Un riepilogo del tuo lavoro di oggi",
+      "work:read": "Panoramica e fasi assegnate",
+      "announcements:read": "Titoli e testi degli annunci",
       "clients:read": "Clienti",
       "projects:read": "Progetti e fasi",
       "meetings:read": "Riunioni",

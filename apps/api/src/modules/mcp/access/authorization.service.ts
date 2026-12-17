@@ -44,6 +44,7 @@ export class AuthorizationService {
       applicationId: token.applicationId,
       requestId: req.id,
       agency: agency.name,
+      timeZone: agency.timeZone,
       displayName: person.name,
       access,
     };

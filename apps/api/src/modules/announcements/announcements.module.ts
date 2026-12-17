@@ -8,6 +8,7 @@ import { AnnouncementNotifier } from "./notify/announcement-notifier";
 /** Announcements written by hand, delivered as notifications. */
 @Module({
   imports: [NotificationsModule],
+  exports: [AnnouncementsService],
   controllers: [AnnouncementsController],
   providers: [AnnouncementsRepository, AnnouncementsService, AnnouncementNotifier],
 })

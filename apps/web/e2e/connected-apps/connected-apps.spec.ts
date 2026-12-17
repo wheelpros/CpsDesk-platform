@@ -1,3 +1,4 @@
+import { ACCESS_SCOPES } from "@cpsdesk/contracts";
 import { expectNoViolations } from "../support/accessibility";
 import { agencyUrl, sessionFile } from "../support/environment";
 import { expect, test, type Page } from "../support/fixtures";
@@ -135,10 +136,11 @@ for (const lang of ["en", "ar"] as const) {
     });
 
     test("the Director opens one area for one app", async ({ page }) => {
-      const available = ["clients:read", "projects:read"];
+      const available = [...ACCESS_SCOPES];
       const sent = await mockConnectedApps(page, { available });
       await page.goto(settings);
       const areas = page.getByRole("group", { name: m.claudeAreas });
+      await expect(areas.getByRole("switch")).toHaveCount(available.length);
       const projects = areas.getByRole("switch", { name: m.projects });
       await expect(projects).not.toBeChecked();
       await expectNoViolations(page);

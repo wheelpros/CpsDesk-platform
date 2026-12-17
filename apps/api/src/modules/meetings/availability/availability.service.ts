@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { Availability, OpenTimes, OpenTimesQuery, SaveAvailability } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow, WeeklyHours } from "@cpsdesk/db";
+import { isUuid } from "../../../core/http/not-found";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { MeetingViewerService } from "../view/meeting-viewer";
 import { AvailabilityRepository } from "./availability.repository";
@@ -64,15 +65,23 @@ export class AvailabilityService {
     return this.mine(agency, user);
   }
 
-  /** The viewer's own open times, or a teammate's when booking for them. */
   /** The zone a staff member works in: their saved one, or the agency's. */
-  async zoneOf(agency: AgencyRow, userId: string): Promise<string> {
+  async zoneOf(agency: Pick<AgencyRow, "id" | "timeZone">, userId: string): Promise<string> {
     return (await this.availability.of(agency.id, userId))?.hours.timeZone ?? agency.timeZone;
   }
 
   async openTimesOf(agency: AgencyRow, user: UserRow, query: OpenTimesQuery): Promise<OpenTimes> {
     const viewer = await this.viewers.booker(agency.id, user);
-    const zone = query.zone ?? (await this.zoneOf(agency, viewer.id));
-    return this.openTimes.of(agency.id, [query.host ?? viewer.id], query, zone);
+    return this.openTimesFor(agency, viewer.id, query);
+  }
+
+  async openTimesFor(
+    agency: Pick<AgencyRow, "id" | "timeZone">,
+    userId: string,
+    query: OpenTimesQuery,
+  ) {
+    const zone = query.zone ?? (await this.zoneOf(agency, userId));
+    if (query.host !== undefined && !isUuid(query.host)) return { timeZone: zone, slots: [] };
+    return this.openTimes.of(agency.id, [query.host ?? userId], query, zone);
   }
 }

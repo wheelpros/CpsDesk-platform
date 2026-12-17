@@ -1,5 +1,12 @@
 import { Injectable } from "@nestjs/common";
 import type { AccessScope } from "@cpsdesk/contracts";
+import { SummaryRead } from "../../dashboard/my-work/summary.mcp";
+import { ClientReads } from "../../clients/directory/clients.mcp";
+import { ProjectReads } from "../../projects/briefs/projects.mcp";
+import { MeetingReads } from "../../meetings/schedule/meetings.mcp";
+import { AppointmentReads } from "../../meetings/schedule/appointments.mcp";
+import { NotificationReads } from "../../notifications/inbox/notifications.mcp";
+import { AnnouncementReads } from "../../announcements/announcements.mcp";
 import { AccessCatalog } from "../../oauth/access-catalog";
 import { whoamiTool } from "../../profile/whoami.mcp";
 import type { StaffPrincipal } from "../access/principal";
@@ -19,8 +26,27 @@ export function checkTools(tools: readonly StaffTool[], released: readonly Acces
 export class ToolRegistry {
   private readonly tools: readonly StaffTool[];
 
-  constructor(catalog: AccessCatalog) {
-    this.tools = checkTools([whoamiTool], catalog.released);
+  constructor(
+    catalog: AccessCatalog,
+    summaryRead: SummaryRead,
+    clientReads: ClientReads,
+    projectReads: ProjectReads,
+    meetingReads: MeetingReads,
+    appointmentReads: AppointmentReads,
+    notificationReads: NotificationReads,
+    announcementReads: AnnouncementReads,
+  ) {
+    const modules = [
+      summaryRead,
+      clientReads,
+      projectReads,
+      meetingReads,
+      appointmentReads,
+      notificationReads,
+      announcementReads,
+    ];
+    const reads = catalog.released.length ? modules.flatMap((module) => module.tools()) : [];
+    this.tools = checkTools([whoamiTool, ...reads], catalog.released);
   }
 
   for(principal: StaffPrincipal) {

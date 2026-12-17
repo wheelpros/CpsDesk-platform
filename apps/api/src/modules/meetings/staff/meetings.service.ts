@@ -19,7 +19,7 @@ import { listOf, upcomingOf, visibleMeeting } from "../view/meeting-queries";
 import { planAnswer, planCancellation } from "../rules/meeting-responses";
 import { canEdit } from "../rules/meeting-rules";
 import { countsOf, toMeeting } from "../view/meeting-view";
-import { MeetingViewerService } from "../view/meeting-viewer";
+import { MeetingViewerService, type StaffMeetingViewer } from "../view/meeting-viewer";
 import { MeetingsRepository } from "../meetings.repository";
 import { MeetingWritesRepository } from "../meeting-writes.repository";
 import { MeetingNotifier } from "../notify/meeting-notifier";
@@ -69,6 +69,10 @@ export class MeetingsService {
 
   async read(agencyId: string, user: UserRow, id: string): Promise<Meeting> {
     const viewer = await this.viewers.booker(agencyId, user);
+    return this.readFor(agencyId, viewer, id);
+  }
+
+  async readFor(agencyId: string, viewer: StaffMeetingViewer, id: string) {
     return toMeeting(await visibleMeeting(this.meetings, agencyId, viewer, id), viewer, new Date());
   }
 

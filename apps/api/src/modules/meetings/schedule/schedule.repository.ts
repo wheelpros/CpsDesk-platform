@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { and, asc, count, inArray, meetings as m, sql, withTenant, type Db } from "@cpsdesk/db";
+import { and, eq, asc, count, inArray, meetings as m, sql, withTenant, type Db } from "@cpsdesk/db";
 import { PAGE_SIZE } from "@cpsdesk/contracts";
 import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
@@ -12,8 +12,13 @@ function active(viewer: StaffMeetingViewer) {
 @Injectable()
 export class ScheduleRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
-  page(agencyId: string, viewer: StaffMeetingViewer, page: number) {
-    const where = and(active(viewer), sql`${m.startsAt} > now()`);
+
+  page(agencyId: string, viewer: StaffMeetingViewer, page: number, pendingOnly: boolean) {
+    const where = and(
+      active(viewer),
+      sql`${m.startsAt} > now()`,
+      pendingOnly ? and(eq(m.requestedBy, "client"), eq(m.status, "pending")) : undefined,
+    );
     return withTenant(this.db, agencyId, async (tx) => {
       const items = await tx
         .select({
@@ -31,6 +36,7 @@ export class ScheduleRepository {
       return { items, total: row!.total };
     });
   }
+
   today(agencyId: string, viewer: StaffMeetingViewer, day: string, zone: string) {
     return withTenant(this.db, agencyId, async (tx) => {
       const [row] = await tx

@@ -8,6 +8,7 @@ export interface StaffPrincipal {
   grantId: string;
   requestId: string;
   agency: string;
+  timeZone: string;
   displayName: string;
   /** The areas open to this call, with the permissions each may use. Identity is always open. */
   access: LiveAccess;

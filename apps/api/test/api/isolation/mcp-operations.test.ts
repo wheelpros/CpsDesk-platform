@@ -1,3 +1,4 @@
+import { expect, it, vi } from "vitest";
 import { GrantBindings } from "../../../src/modules/oauth/provider/grant-bindings";
 import { GrantsRepository } from "../../../src/modules/connected-apps/grants/grants.repository";
 import { replica } from "../support/mcp/replica";
@@ -6,7 +7,6 @@ import { CallBudget } from "../../../src/modules/mcp/limits/call-budget";
 import type { StaffPrincipal } from "../../../src/modules/mcp/access/principal";
 import { OAuthRedis, oauthKey } from "../../../src/modules/oauth/provider/oauth-redis";
 import { caller, agencyIdOf } from "../support/people";
-import { expect, it, vi } from "vitest";
 import { mcpFixture } from "../support/mcp/fixture";
 import { invoke, exchange } from "../support/mcp/requests";
 import { clientId } from "../support/mcp/oauth/issuer";
@@ -102,6 +102,7 @@ it("shares a person's budget across grants without blocking another staff member
     requestId: "test",
     displayName: "Test",
     agency: "Test",
+    timeZone: "UTC",
     access: new Map(),
   };
   for (let n = 0; n < 60; n++) {
@@ -196,6 +197,7 @@ it("reclaims expired leases without letting their owners release a replacement",
     requestId: "test",
     agency: "demo",
     displayName: "Test",
+    timeZone: "UTC",
     access: new Map(),
   };
   const budget = portal.app.get(CallBudget);

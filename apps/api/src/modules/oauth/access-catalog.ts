@@ -1,17 +1,27 @@
-import { Injectable } from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
 import { accessScope, type AccessScope } from "@cpsdesk/contracts";
+import { APP_CONFIG, type AppConfig } from "../../config";
 import { pilotScope } from "./policy";
 
 // Releasing an area is a deliberate step, taken together with the tools that use it.
-const released: readonly AccessScope[] = [];
+const coreReads: readonly AccessScope[] = [
+  "work:read",
+  "clients:read",
+  "projects:read",
+  "meetings:read",
+  "notifications:read",
+  "announcements:read",
+];
+const identityOnly: readonly AccessScope[] = [];
 
 const isKnown = (name: string) => name === pilotScope || accessScope.safeParse(name).success;
 
 /** The access this release offers, on top of identity. */
 @Injectable()
 export class AccessCatalog {
-  get released() {
-    return released;
+  constructor(@Inject(APP_CONFIG) private readonly config?: AppConfig) {}
+  get released(): readonly AccessScope[] {
+    return this.config?.MCP_CORE_READS ? coreReads : identityOnly;
   }
 
   scope(access: readonly AccessScope[] = this.released) {

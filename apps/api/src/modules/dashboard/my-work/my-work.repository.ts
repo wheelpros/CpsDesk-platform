@@ -1,7 +1,10 @@
 import { Inject, Injectable } from "@nestjs/common";
-import type { AssignmentStatus } from "@cpsdesk/contracts";
+import { offsetOf } from "../../../core/http/paging";
+import { PAGE_SIZE, type AssignmentStatus } from "@cpsdesk/contracts";
 import {
   and,
+  asc,
+  count,
   clientAccounts,
   eq,
   phaseAssignments,
@@ -10,6 +13,7 @@ import {
   sql,
   withTenant,
   type Db,
+  type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { phaseScope, projectScope } from "../../projects/project-scope";
@@ -18,6 +22,33 @@ import type { ReportViewer } from "../../reports/access/report-viewer";
 import { myReports, type MyReportRow } from "../reports/my-reports.repository";
 import { assignmentHistory, type AssignmentEventRow } from "../trend/assignment-history.repository";
 import { myNewLeads, myPosts, type MyLeadRow, type MyPostRow } from "./other-tasks.repository";
+
+const phaseDue = sql<
+  string | null
+>`coalesce(${projectPhases.dueDate}, ${projectPhases.date})::text`;
+
+const assignmentFields = {
+  phaseId: projectPhases.id,
+  projectId: projects.id,
+  projectTitle: projects.title,
+  title: projectPhases.title,
+  dueDate: phaseDue,
+  myStatus: phaseAssignments.status,
+};
+
+async function countAssigned(tx: TenantTx, viewer: StaffViewer) {
+  const [row] = await tx
+    .select({ n: count() })
+    .from(phaseAssignments)
+    .innerJoin(projectPhases, eq(projectPhases.id, phaseAssignments.phaseId))
+    .innerJoin(projects, eq(projects.id, projectPhases.projectId))
+    .where(assignedTo(viewer));
+  return row!.n;
+}
+
+function assignedTo(viewer: StaffViewer) {
+  return and(eq(phaseAssignments.userId, viewer.id), projectScope(viewer), phaseScope(viewer));
+}
 
 export interface MyPhaseRow {
   phaseId: string;
@@ -54,25 +85,30 @@ export interface MyTaskRows {
 export class MyWorkRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
+  phaseCount(agencyId: string, viewer: StaffViewer) {
+    return withTenant(this.db, agencyId, (tx) => countAssigned(tx, viewer));
+  }
+
+  phases(agencyId: string, viewer: StaffViewer, page: number) {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const rows = await tx
+        .select(assignmentFields)
+        .from(phaseAssignments)
+        .innerJoin(projectPhases, eq(projectPhases.id, phaseAssignments.phaseId))
+        .innerJoin(projects, eq(projects.id, projectPhases.projectId))
+        .where(assignedTo(viewer))
+        .orderBy(asc(phaseDue), asc(projectPhases.id))
+        .limit(PAGE_SIZE)
+        .offset(offsetOf(page));
+      return { rows, total: await countAssigned(tx, viewer) };
+    });
+  }
+
   async mine(agencyId: string, viewer: StaffViewer, reach: TaskReach): Promise<MyTaskRows> {
-    const visible = and(
-      eq(phaseAssignments.userId, viewer.id),
-      projectScope(viewer),
-      phaseScope(viewer),
-    );
+    const visible = assignedTo(viewer);
     return withTenant(this.db, agencyId, async (tx) => {
       const phases = await tx
-        .select({
-          phaseId: projectPhases.id,
-          projectId: projects.id,
-          projectTitle: projects.title,
-          clientName: clientAccounts.name,
-          title: projectPhases.title,
-          dueDate: sql<
-            string | null
-          >`coalesce(${projectPhases.dueDate}, ${projectPhases.date})::text`,
-          myStatus: phaseAssignments.status,
-        })
+        .select({ ...assignmentFields, clientName: clientAccounts.name })
         .from(phaseAssignments)
         .innerJoin(projectPhases, eq(projectPhases.id, phaseAssignments.phaseId))
         .innerJoin(projects, eq(projects.id, projectPhases.projectId))
