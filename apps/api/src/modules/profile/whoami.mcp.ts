@@ -7,7 +7,7 @@ function register(server: McpServer, principal: StaffPrincipal) {
   server.registerTool(
     "whoami",
     {
-      description: "Return the signed-in staff member and approved capabilities.",
+      description: "Return the signed-in person and approved capabilities.",
       inputSchema: whoamiInput,
       outputSchema: whoamiOutput,
       annotations: { readOnlyHint: true, openWorldHint: false },

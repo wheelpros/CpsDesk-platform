@@ -1,3 +1,4 @@
+import { ClientChanges } from "../client/client-changes";
 import { CommunicationsChanges } from "../../messages/communications.changes";
 import { AppointmentsChanges } from "../../meetings/appointments.changes";
 import { PublicationChanges } from "../../content/publication.changes";
@@ -34,6 +35,7 @@ export class ChangeTools {
   private readonly changes: Change[];
   constructor(
     private readonly service: ConfirmationService,
+    clients: ClientChanges,
     notes: NoteChanges,
     phases: PhaseChanges,
     content: ContentChanges,
@@ -50,6 +52,7 @@ export class ChangeTools {
     account: AccountChanges,
   ) {
     this.changes = [
+      clients,
       notes,
       phases,
       content,
@@ -92,7 +95,9 @@ export class ChangeTools {
               readOnlyHint: false,
               destructiveHint: !tool,
               idempotentHint: !tool || tool.immediate,
-              openWorldHint: !tool && SHARED_SCOPES.some((scope) => p.access.has(scope)),
+              openWorldHint:
+                !tool &&
+                (!!p.clientAccountId || SHARED_SCOPES.some((scope) => p.access.has(scope))),
             },
           },
           async (args, ctx) => {

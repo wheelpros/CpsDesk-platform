@@ -1,5 +1,6 @@
 import {
   textDirectionOf,
+  isClientScope,
   type AccessScope,
   type AgencyBrand,
   type Locale,
@@ -53,7 +54,7 @@ function accessChoices(locale: Locale, offered: readonly AccessScope[]) {
   const { choose, limit, areas } = accessCopy[locale];
   const rows = offered.map(
     (scope) =>
-      `<label><input type="checkbox" name="access" value="${scope}"${scope.endsWith(":write") || sensitive.has(scope) ? "" : " checked"}>${areas[scope]}</label>`,
+      `<label><input type="checkbox" name="access" value="${scope}"${isClientScope(scope) || scope.endsWith(":write") || sensitive.has(scope) ? "" : " checked"}>${areas[scope]}</label>`,
   );
   return `<fieldset aria-describedby="access-limit">
         <legend>${writes(offered) ? accessCopy[locale].actions : choose}</legend>

@@ -4,6 +4,7 @@ export interface StaffPrincipal {
   source: "mcp";
   agencyId: string;
   userId: string;
+  clientAccountId?: string;
   applicationId: string;
   grantId: string;
   requestId: string;

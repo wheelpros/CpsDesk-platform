@@ -43,3 +43,27 @@ it("keeps the first format for a choice without areas", () => {
     applications: [app],
   });
 });
+
+it("keeps client access off for old or malformed policies and separates both groups on shared apps", () => {
+  const row = { revision: 1, staffEnabled: true };
+  const choices: AllowedApplication[] = [
+    { id: app, access: ["projects:read", "my_projects:read"] },
+  ];
+  const applications = applicationsRecord(choices, true);
+  for (const closed of [
+    { version: 1, applications: [app] },
+    { version: 2, applications: choices },
+    { ...applications, clientsEnabled: "true" },
+    applicationsRecord(choices, false),
+  ])
+    expect(currentPolicy({ ...row, applications: closed }, "client").allowed).toEqual([]);
+  expect(currentPolicy({ ...row, applications }, "client").access.get(app)).toEqual([
+    "my_projects:read",
+  ]);
+  expect(currentPolicy({ ...row, applications }, "staff").access.get(app)).toEqual([
+    "projects:read",
+  ]);
+  expect(currentPolicy({ ...row, staffEnabled: false, applications }, "client").allowed).toEqual([
+    app,
+  ]);
+});

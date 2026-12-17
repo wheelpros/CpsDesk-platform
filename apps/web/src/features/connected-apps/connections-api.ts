@@ -28,7 +28,8 @@ export const availabilityQuery = (userId: string) =>
       connectionsApi.mine(1).then(
         () => true,
         (error) => {
-          if (error instanceof ApiRequestError && error.status === 404) return false;
+          if (error instanceof ApiRequestError && (error.status === 404 || error.status === 403))
+            return false;
           throw error;
         },
       ),

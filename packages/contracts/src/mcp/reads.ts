@@ -51,7 +51,22 @@ export const staffReadAreas = {
   get_permissions: "permissions:read",
   get_weekly_summary: "summaries:read",
 } as const satisfies Record<string, AccessScope>;
-export const readAreas = { ...coreReadAreas, ...staffReadAreas };
+export const clientReadAreas = {
+  my_overview: "my_overview:read",
+  my_calendar: "my_calendar:read",
+  list_my_booking_requests: "my_bookings:read",
+  get_my_meeting: "my_meetings:read",
+  my_forms: "my_forms:read",
+  get_my_form: "my_forms:read",
+  my_content: "my_content:read",
+  my_projects: "my_projects:read",
+  get_my_project: "my_projects:read",
+  my_team: "my_team:read",
+  my_messages: "my_messages:read",
+  my_notifications: "my_notifications:read",
+  get_my_announcement: "my_announcements:read",
+} as const satisfies Record<string, AccessScope>;
+export const readAreas = { ...coreReadAreas, ...staffReadAreas, ...clientReadAreas };
 export type ReadName = keyof typeof readAreas;
 export const readNames = Object.keys(readAreas) as ReadName[];
 

@@ -1,3 +1,5 @@
+import { ClientChanges } from "./client/client-changes";
+import { AccountReads } from "./client/client-reads";
 import { CommunicationsChanges } from "../messages/communications.changes";
 import { AppointmentsChanges } from "../meetings/appointments.changes";
 import { PublicationChanges } from "../content/publication.changes";
@@ -83,6 +85,8 @@ import { CallService } from "./transport/call.service";
   ],
   controllers: [McpController, ActivityController],
   providers: [
+    ClientChanges,
+    AccountReads,
     AuthorizationService,
     McpService,
     ToolRegistry,

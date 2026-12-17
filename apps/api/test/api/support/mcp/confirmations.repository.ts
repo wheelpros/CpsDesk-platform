@@ -55,3 +55,15 @@ export async function renameClient(portal: TestApp, clientId: string, name: stri
     await pool.end();
   }
 }
+
+export async function setCompanyOwner(portal: TestApp, accountId: string, ownerUserId: string) {
+  const agencyId = await agencyIdOf(portal.app, "demo");
+  const { db, pool } = createDb(portal.database.appUrl, 1);
+  try {
+    await withTenant(db, agencyId, (tx) =>
+      tx.update(clientAccounts).set({ ownerUserId }).where(eq(clientAccounts.id, accountId)),
+    );
+  } finally {
+    await pool.end();
+  }
+}

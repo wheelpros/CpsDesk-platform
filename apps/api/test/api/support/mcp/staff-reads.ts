@@ -1,5 +1,5 @@
 import { expect } from "vitest";
-import { WRITE_SCOPES, ACCESS_SCOPES, READ_SCOPES, type AccessScope } from "@cpsdesk/contracts";
+import { WRITE_SCOPES, STAFF_ACCESS, READ_SCOPES, type AccessScope } from "@cpsdesk/contracts";
 import { type McpFixture, type Pair } from "./fixture";
 import { authorize } from "./oauth/authorization";
 import { exchange, invoke } from "./requests";
@@ -12,7 +12,7 @@ export async function staffConnection(
 ) {
   const { first, second, portal } = fixture();
   const available = portal.config.MCP_SHARED_CHANGES
-    ? ACCESS_SCOPES
+    ? STAFF_ACCESS
     : portal.config.MCP_CONFIRMED_CHANGES
       ? [...READ_SCOPES, ...WRITE_SCOPES]
       : READ_SCOPES;

@@ -1,3 +1,4 @@
+import { clientReadAreas } from "@cpsdesk/contracts";
 import { agencyIdOf } from "../support/people";
 import { beforeAll, expect, it } from "vitest";
 import { z } from "zod";
@@ -60,7 +61,9 @@ it("offers all 44 read-only tools on a fully approved connection", async () => {
       }),
     })
     .parse(await res.json());
-  expect(result.tools.map((t) => t.name).sort()).toEqual(["whoami", ...readNames].sort());
+  expect(result.tools.map((t) => t.name).sort()).toEqual(
+    ["whoami", ...readNames.filter((n) => !(n in clientReadAreas))].sort(),
+  );
 });
 
 it("executes all staff reads with safe replies and no read receipts", async () => {

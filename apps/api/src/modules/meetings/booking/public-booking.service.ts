@@ -1,13 +1,16 @@
 import { ConflictException, Injectable } from "@nestjs/common";
+import { pageOfItems } from "../../../core/http/paging";
 import type {
   BookingOpenTimes,
   OpenTimes,
   PickBookingLinkTime,
+  PickBookingTime,
   PublicBooking,
 } from "@cpsdesk/contracts";
-import type { Actor, AgencyRow } from "@cpsdesk/db";
+import { AvailabilityService } from "../availability/availability.service";
+import { afterCommit, type Actor, type AgencyRow } from "@cpsdesk/db";
 import { hashToken } from "../../../core/auth/tokens";
-import { notFound } from "../../../core/http/not-found";
+import { isUuid, notFound } from "../../../core/http/not-found";
 import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
 import { todayIn } from "../../../core/time/today-in";
 import { OpenTimesService } from "../availability/open-times.service";
@@ -16,6 +19,7 @@ import { futureInstant } from "../rules/future-instant";
 import { MeetingNotifier } from "../notify/meeting-notifier";
 import { BookingRequestsRepository } from "./booking-requests.repository";
 
+type Recipient = Awaited<ReturnType<BookingRequestsRepository["forRecipient"]>>[number];
 type Found = NonNullable<Awaited<ReturnType<BookingRequestsRepository["byToken"]>>>;
 
 /**
@@ -25,6 +29,7 @@ type Found = NonNullable<Awaited<ReturnType<BookingRequestsRepository["byToken"]
 @Injectable()
 export class PublicBookingService {
   constructor(
+    private readonly availability: AvailabilityService,
     private readonly requests: BookingRequestsRepository,
     private readonly openTimes: OpenTimesService,
     private readonly notifier: MeetingNotifier,
@@ -50,6 +55,97 @@ export class PublicBookingService {
 
   async pick(agency: AgencyRow, input: PickBookingLinkTime, actor: Actor): Promise<PublicBooking> {
     const found = await this.found(agency, input.token);
+    await this.book(agency, found, input, actor);
+    return this.view(agency, input.token);
+  }
+
+  async inbox(
+    agency: Pick<AgencyRow, "id" | "timeZone">,
+    accountId: string,
+    userId: string,
+    page: number,
+    slotPage: number,
+    id?: string,
+  ) {
+    if (id !== undefined && !isUuid(id)) throw notFound();
+    const rows = await this.requests.forRecipient(
+      agency.id,
+      accountId,
+      userId,
+      (page - 1) * 10,
+      id,
+    );
+    if (id && !rows.length) throw notFound();
+    const items = await Promise.all(
+      rows.slice(0, 10).map(async (row) => {
+        const { request, hostName } = row;
+        const zone = await this.availability.zoneOf(agency, request.hostUserId);
+        const state = stateOf(row);
+        const times =
+          id && state === "open"
+            ? await this.openTimes.of(
+                agency.id,
+                [request.hostUserId],
+                {
+                  from: request.windowFrom,
+                  to: request.windowTo,
+                  duration: request.durationMinutes,
+                },
+                zone,
+              )
+            : undefined;
+        return {
+          id: request.id,
+          topic: request.topic,
+          hostName,
+          state,
+          durationMinutes: request.durationMinutes,
+          windowFrom: request.windowFrom,
+          windowTo: request.windowTo,
+          timeZone: zone,
+          slots: times ? pageOfItems(times.slots, slotPage) : undefined,
+        };
+      }),
+    );
+    return { items, hasMore: rows.length > 10 };
+  }
+
+  async planPick(
+    agency: AgencyRow,
+    accountId: string,
+    userId: string,
+    id: string,
+    input: PickBookingTime,
+    actor: Actor,
+  ) {
+    const [found] = await this.requests.forRecipient(agency.id, accountId, userId, 0, id);
+    if (!found || stateOf(found) !== "open") throw notFound();
+    const { request, hostName, link } = found;
+    const zone = await this.availability.zoneOf(agency, request.hostUserId);
+    const startsAt = futureInstant(input.startsAt);
+    const day = todayIn(zone, startsAt);
+    if (
+      day < request.windowFrom ||
+      day > request.windowTo ||
+      !(
+        await this.openTimes.hostsFreeAt(
+          agency.id,
+          [request.hostUserId],
+          startsAt,
+          request.durationMinutes,
+        )
+      ).length
+    )
+      throw notAnOpenTime();
+    return {
+      state: [request, link.tokenHash, zone],
+      names: { [id]: request.topic },
+      about: { host: hostName, durationMinutes: String(request.durationMinutes) },
+      apply: () => this.book(agency, found, input, actor),
+    };
+  }
+
+  private async book(agency: AgencyRow, found: Recipient, input: PickBookingTime, actor: Actor) {
     if (stateOf(found) !== "open") throw new ConflictException("This booking link is closed");
     const { request, link } = found;
     const startsAt = futureInstant(input.startsAt);
@@ -89,9 +185,11 @@ export class PublicBookingService {
     if (outcome.kind === "taken") throw notAnOpenTime();
     if (outcome.kind === "closed") throw new ConflictException("This booking link is closed");
     const { meetingId } = outcome;
-    await this.notifier.toTeam(agency, meetingId, "picked", link.userId, input.message);
-    await this.notifier.toClient(agency, meetingId, "booked", request.hostUserId);
-    return this.view(agency, input.token);
+    await afterCommit(async () => {
+      await this.notifier.toTeam(agency, meetingId, "picked", link.userId, input.message);
+      await this.notifier.toClient(agency, meetingId, "booked", request.hostUserId);
+    });
+    return meetingId;
   }
 
   private async found(agency: AgencyRow, token: string): Promise<Found> {
@@ -118,7 +216,7 @@ export class PublicBookingService {
 }
 
 /** Open until its last day has passed even in UTC-12, the last zone to leave a day. */
-function stateOf({ request }: Found): PublicBooking["state"] {
+function stateOf({ request }: Recipient): PublicBooking["state"] {
   if (request.status === "picked") return "picked";
   if (request.status !== "open") return "closed";
   return request.windowTo < todayIn("Etc/GMT+12", new Date()) ? "closed" : "open";

@@ -1,4 +1,4 @@
-import type { AccessScope } from "@cpsdesk/contracts";
+import { isClientScope, type ClientScope, type AccessScope } from "@cpsdesk/contracts";
 import type { Permission } from "@cpsdesk/permissions";
 import { staffReads } from "../../../core/permissions/staff-reads";
 
@@ -9,7 +9,7 @@ interface AccessRule {
   optional: readonly Permission[];
 }
 
-const rules: Record<AccessScope, AccessRule> = {
+const rules: Record<Exclude<AccessScope, ClientScope>, AccessRule> = {
   "chat_sending:write": { required: "pages.messages", optional: [] },
   "announcements:write": { required: "announcements.send", optional: [] },
   "meetings:write": { required: "calendar.use", optional: ["clients.view_all"] },
@@ -100,9 +100,11 @@ export interface AccessLimits {
   /** What the Director allows the app. */
   allowed: readonly AccessScope[];
   approved: AccessCeiling;
+  clientAccountId?: string;
 }
 
 function eligible(scope: AccessScope, held: ReadonlySet<Permission>) {
+  if (isClientScope(scope)) return false;
   const { required } = rules[scope];
   if (required && !held.has(required)) return false;
   switch (scope) {
@@ -138,20 +140,22 @@ export function captureCeiling(
   director = false,
 ): AccessCeiling {
   return Object.fromEntries(
-    chosen.map((scope) => [
-      scope,
-      [
-        ...rules[scope].optional.filter((key) => held.has(key)),
-        ...(director &&
-        (scope === "messages:read" ||
-          scope === "messages:write" ||
-          scope === "reports:read" ||
-          scope === "chat_sending:write" ||
-          scope === "report_reviews:write")
-          ? ["role.director"]
-          : []),
-      ],
-    ]),
+    chosen
+      .filter((s) => !isClientScope(s))
+      .map((scope) => [
+        scope,
+        [
+          ...rules[scope].optional.filter((key) => held.has(key)),
+          ...(director &&
+          (scope === "messages:read" ||
+            scope === "messages:write" ||
+            scope === "reports:read" ||
+            scope === "chat_sending:write" ||
+            scope === "report_reviews:write")
+            ? ["role.director"]
+            : []),
+        ],
+      ]),
   );
 }
 
@@ -162,6 +166,7 @@ export function liveAccess(
 ): LiveAccess {
   const live = new Map<AccessScope, ReadonlySet<Permission>>();
   for (const scope of allowed) {
+    if (isClientScope(scope)) continue;
     const ceiling = approved[scope];
     const { required, optional } = rules[scope];
     if (!ceiling || (required && !held.has(required))) continue;

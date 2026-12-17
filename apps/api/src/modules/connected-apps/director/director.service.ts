@@ -30,13 +30,14 @@ export class DirectorService {
   ) {}
 
   async policy(agencyId: string): Promise<ConnectionPolicy> {
-    const { revision, staffEnabled, selected, applications, people } =
+    const { revision, staffEnabled, clientsEnabled, selected, applications, people } =
       await this.views.overview(agencyId);
     const connections = new Map(applications.map((app) => [app.id, app.connections]));
     const chosen = new Map(selected.map((app) => [app.id, app.access]));
     return {
       revision,
       staffEnabled,
+      ...(this.catalog.clientsEnabled && { clientsEnabled }),
       available: [...this.catalog.released],
       applications: registry.applications.map(({ id, name }) => ({
         id,
@@ -72,6 +73,8 @@ export class DirectorService {
   }
 
   async save(agencyId: string, update: ConnectionPolicyUpdate, actor: Actor) {
+    if (update.clientsEnabled && !this.catalog.clientsEnabled)
+      throw new BadRequestException("Client access unavailable");
     for (const { id, access } of update.applications) {
       if (!registry.hasApplication(id))
         throw new BadRequestException("applications: Unknown application");

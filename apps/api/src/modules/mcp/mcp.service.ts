@@ -23,6 +23,6 @@ export class McpService {
     const tools = this.registry.for(principal);
     for (const tool of tools) tool.register(server, principal, this.registry.staffEnabled);
     pageDiscovery(server);
-    if (this.registry.staffEnabled) registerPrompts(server, tools);
+    if (this.registry.staffEnabled || principal.clientAccountId) registerPrompts(server, tools);
   }
 }

@@ -25,6 +25,26 @@ export type NewAnswerFile = Pick<
 export class AnswerFilesRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
+  /** Only the person's own pending files can be named in a submission. */
+  waiting(agencyId: string, viewer: ClientFormsViewer, formId: string) {
+    return withTenant(this.db, agencyId, (tx) =>
+      tx
+        .select({
+          id: formAnswerFiles.id,
+          questionId: formAnswerFiles.questionId,
+          name: formAnswerFiles.name,
+        })
+        .from(formAnswerFiles)
+        .where(
+          and(
+            eq(formAnswerFiles.formId, formId),
+            eq(formAnswerFiles.uploadedByUserId, viewer.id),
+            isNull(formAnswerFiles.responseId),
+          ),
+        ),
+    );
+  }
+
   /** Whether that question of a waiting form takes a file from this viewer. */
   async takesFile(
     agencyId: string,
