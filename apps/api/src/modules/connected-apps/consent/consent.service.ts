@@ -2,15 +2,15 @@ import { Injectable, Logger, ForbiddenException, NotFoundException } from "@nest
 import type { FastifyReply } from "fastify";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { PilotDecision } from "@cpsdesk/contracts";
-import type { ApiRequest } from "../../core/http/api-request";
-import { documentProfile } from "../oauth/cimd/document";
-import { OAuthService } from "../oauth/oauth.service";
-import { GrantBindings } from "../oauth/provider/grant-bindings";
-import { ClientsRepository } from "../oauth/registrations/clients.repository";
-import { pilotScope } from "../oauth/policy";
+import type { ApiRequest } from "../../../core/http/api-request";
+import { documentProfile } from "../../oauth/cimd/document";
+import { OAuthService } from "../../oauth/oauth.service";
+import { GrantBindings } from "../../oauth/provider/grant-bindings";
+import { ClientsRepository } from "../../oauth/registrations/clients.repository";
+import { pilotScope } from "../../oauth/policy";
 import { ConsentRepository } from "./consent.repository";
-import { RefusalsRepository } from "./grants/refusals.repository";
-import { PolicyRepository } from "./policy/policy.repository";
+import { RefusalsRepository } from "../grants/refusals.repository";
+import { PolicyRepository } from "../policy/policy.repository";
 
 type Flow = { agency: AgencyRow; req: ApiRequest; reply: FastifyReply; id: string };
 @Injectable()

@@ -5,7 +5,7 @@ import { newToken } from "../../../../src/core/auth/tokens";
 import {
   ConsentRepository,
   type ConsentRequest,
-} from "../../../../src/modules/connected-apps/consent.repository";
+} from "../../../../src/modules/connected-apps/consent/consent.repository";
 import { registry } from "../../../../src/modules/oauth/clients";
 import { lifetimeSeconds } from "../../../../src/modules/oauth/policy";
 import { OAuthRedis, oauthKey } from "../../../../src/modules/oauth/provider/oauth-redis";

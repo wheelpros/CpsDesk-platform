@@ -1,6 +1,6 @@
 import { textDirectionOf, type AgencyBrand, type Locale } from "@cpsdesk/contracts";
 import type { FastifyReply } from "fastify";
-import { newToken } from "../../core/auth/tokens";
+import { newToken } from "../../../core/auth/tokens";
 import { consentCopy } from "./consent-copy";
 import { consentStyles } from "./consent-styles";
 

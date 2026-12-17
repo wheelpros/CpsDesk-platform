@@ -1,17 +1,17 @@
-import { PilotTraffic } from "../oauth/traffic";
+import { PilotTraffic } from "../../oauth/traffic";
 import { Body, Controller, Get, Post, Req, Res, Param } from "@nestjs/common";
 import type { FastifyReply } from "fastify";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
-import { CurrentActor } from "../../core/audit/current-actor";
+import { CurrentActor } from "../../../core/audit/current-actor";
 import { pilotDecision, type PilotDecision } from "@cpsdesk/contracts";
-import { agencyNameIn } from "../../core/auth/account-tokens/agency-name";
-import { AgencyService } from "../agency/agency.service";
-import { Public } from "../../core/auth/auth.guard";
-import { CurrentAgency } from "../../core/tenancy/tenant.guard";
-import type { ApiRequest } from "../../core/http/api-request";
-import { ZodPipe } from "../../core/http/zod.pipe";
+import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
+import { AgencyService } from "../../agency/agency.service";
+import { Public } from "../../../core/auth/auth.guard";
+import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
+import type { ApiRequest } from "../../../core/http/api-request";
+import { ZodPipe } from "../../../core/http/zod.pipe";
 import { ConsentService } from "./consent.service";
-import { demoLanguageOf } from "../demo/demo-language";
+import { demoLanguageOf } from "../../demo/demo-language";
 import { consentPage } from "./consent-page";
 
 @Controller("oauth/connect")

@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common";
-import { hashToken, newToken } from "../../core/auth/tokens";
-import type { ClientIdentity } from "../oauth/registrations/registration";
-import { lifetimeSeconds, pilotScope } from "../oauth/policy";
-import { OAuthRedis, oauthKey } from "../oauth/provider/oauth-redis";
+import { hashToken, newToken } from "../../../core/auth/tokens";
+import type { ClientIdentity } from "../../oauth/registrations/registration";
+import { lifetimeSeconds, pilotScope } from "../../oauth/policy";
+import { OAuthRedis, oauthKey } from "../../oauth/provider/oauth-redis";
 
 export type ConsentRequest = {
   agencyId: string;

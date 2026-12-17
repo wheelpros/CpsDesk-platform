@@ -1,7 +1,7 @@
 import { fastify } from "fastify";
 import { expect, it } from "vitest";
 import type { Locale } from "@cpsdesk/contracts";
-import { consentPage } from "../../../src/modules/connected-apps/consent-page";
+import { consentPage } from "../../../src/modules/connected-apps/consent/consent-page";
 import { hostedProfiles } from "../../../src/modules/oauth/profiles/hosted";
 
 async function render(locale: Locale, allowed: boolean, withLogo = false) {
