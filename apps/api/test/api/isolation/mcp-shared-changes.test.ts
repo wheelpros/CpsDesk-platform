@@ -1,6 +1,7 @@
 import { expect, it, beforeAll } from "vitest";
 import { z } from "zod";
 import {
+  IMAGE_SCOPES,
   READ_SCOPES,
   adminAreas,
   SHARED_SCOPES,
@@ -16,12 +17,17 @@ import { caller, signInAs } from "../support/people";
 import { formBody } from "../support/form-fixtures";
 import { inquiryInput } from "../support/inquiry-fixtures";
 import { NO_ANSWERS, activity } from "../reports/reports-testbed";
-const fixture = mcpFixture(false, true, true, true, true);
+const fixture = mcpFixture(false, true, true, true, true, true);
 let own: Records;
 let send: Send;
 beforeAll(async () => {
   own = await staffRecords(fixture().portal, "demo");
-  send = await staffConnection(fixture, [...READ_SCOPES, ...WRITE_SCOPES, ...SHARED_SCOPES]);
+  send = await staffConnection(fixture, [
+    ...READ_SCOPES,
+    ...WRITE_SCOPES,
+    ...SHARED_SCOPES,
+    ...IMAGE_SCOPES,
+  ]);
 });
 async function get(path: string) {
   const { portal, cookie } = fixture();
@@ -30,7 +36,7 @@ async function get(path: string) {
   return response.json();
 }
 
-it("discovers all 81 tools across bounded pages with no gaps or duplicates", async () => {
+it("discovers all 87 tools, image links included, across bounded pages with no gaps or duplicates", async () => {
   const names: string[] = [];
   let cursor: string | undefined;
   for (let i = 0; i < 5; i++) {
@@ -50,7 +56,7 @@ it("discovers all 81 tools across bounded pages with no gaps or duplicates", asy
     if (!cursor) break;
   }
   expect(cursor).toBeUndefined();
-  expect(names.length).toBe(81);
+  expect(names.length).toBe(87);
   expect(names.sort()).toEqual(
     [
       "whoami",
@@ -82,6 +88,17 @@ it("sends text only to the selected type of chat and a targeted staff announceme
   expect(
     await (await send({ name: "send_message", args: { id: own.clientChat, body } })).json(),
   ).toHaveProperty("result.isError", true);
+  const reviewer = (await get("activity-reports/" + own.report)).reviewers[0].name;
+  const client = (await get("clients/" + own.clientId)).name;
+  for (const [name, args, recipient] of [
+    ["send_message", { id: own.chat }, reviewer],
+    ["send_message", { recipientId: own.reviewer }, reviewer],
+    ["send_client_message", { id: own.clientChat }, client],
+    ["send_client_message", { recipientId: own.clientId }, client],
+  ] as const)
+    expect((await prepare(send, name, { ...args, body })).summary).toContain(
+      'id = "' + recipient + '" (',
+    );
   await apply(send, "send_message", { id: own.chat, body });
   await apply(send, "send_client_message", { id: own.clientChat, body });
   await apply(send, "send_announcement", {
@@ -127,6 +144,10 @@ it("creates and edits a phase with the normal project team rules", async () => {
 });
 it("releases an approved form and opens an inquiry for answers", async () => {
   const id = await apply(send, "create_form_draft", formBody(own.clientId));
+  const review = await prepare(send, "review_form", { id, decision: "approve" });
+  const form = await get("forms/" + id);
+  expect(review.summary).toContain('id = "' + form.title + '" (');
+  expect(review.summary).toContain('client = "' + form.client.name + '"');
   await apply(send, "review_form", { id, decision: "approve" });
   expect(await get("forms/" + id)).toMatchObject({ released: true });
   const ownerUserId = (await get("inquiries/owners")).items[0].id;
@@ -154,6 +175,10 @@ it("submits reports, prevents self-review and requires one explicit verdict per 
     "result.isError",
     true,
   );
+  const { summary } = await prepare(reviewer, "review_report_activity", args);
+  expect(summary).toContain('report id = "Report" (');
+  expect(summary).toContain('activity id = "Renewals" (');
+  expect(summary).toContain('author = "' + fixture().user.name + '"');
   await apply(reviewer, "review_report_activity", args);
   expect(await get("activity-reports/" + reportId)).toMatchObject({ stage: "reviewed" });
   const second = await apply(reports, "plan_my_activity_report", {

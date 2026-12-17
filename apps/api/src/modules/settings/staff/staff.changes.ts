@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { UpdateStaff } from "@cpsdesk/contracts";
 import { change, requireChange, type ChangeContext } from "../../mcp/changes/change";
+import type { RecordNames } from "../../mcp/changes/record-names";
 import { PermissionsSettingsService } from "../permissions/permissions-settings.service";
 import { StaffService } from "./staff.service";
 import type { StaffRow } from "./staff-list.repository";
@@ -12,6 +13,18 @@ function current(row: StaffRow) {
     department: row.departmentName,
     manager: row.managerName,
     status: row.status,
+  };
+}
+
+type Placement = Pick<UpdateStaff, "departmentId" | "reportsToId">;
+
+function placementNames(
+  { departmentId, reportsToId }: Placement,
+  { department, manager }: { department: string | null; manager: string | null },
+): RecordNames {
+  return {
+    ...(departmentId && department && { [departmentId]: department }),
+    ...(reportsToId && manager && { [reportsToId]: manager }),
   };
 }
 
@@ -38,7 +51,7 @@ export class StaffChanges {
           const placement = await this.staff.prepareInvite(agency.id, input);
           return {
             state: [placement, await this.defaults(agency.id, input.role)],
-            review: placement,
+            names: placementNames(input, placement),
             apply: async () => (await this.staff.invite(agency, user, input, actor)).id,
           };
         },
@@ -61,7 +74,8 @@ export class StaffChanges {
           requireChange(active === (row.status === "deactivated"));
           return {
             state: [row, target, await this.permissions.person(agency.id, id)],
-            review: { person: row.name, currentStatus: row.status },
+            names: { [id]: row.name },
+            about: { status: row.status },
             apply: async () =>
               (await this.staff.setActive(agency.id, user.id, id, active, actor)).id,
           };
@@ -89,7 +103,8 @@ export class StaffChanges {
         await this.permissions.person(agency.id, id),
         ...(row.role === input.role ? [] : [await this.defaults(agency.id, input.role)]),
       ],
-      review: { before: current(row), after: { name: input.name, role: input.role, ...placement } },
+      names: { ...placementNames(input, placement), [id]: row.name },
+      about: current(row),
       apply: async () => (await this.staff.update(agency.id, user.id, id, input, actor)).id,
     };
   }

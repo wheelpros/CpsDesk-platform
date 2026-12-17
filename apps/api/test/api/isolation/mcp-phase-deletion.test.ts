@@ -11,7 +11,7 @@ import { caller, signInAs } from "../support/people";
 import { multipartFile } from "../support/multipart";
 import { pdf } from "../projects/project-file-fixture";
 
-const fixture = mcpFixture(false, true, true, true, true, true);
+const fixture = mcpFixture(false, true, true, true, true, true, true);
 let send: Send;
 let args: { projectId: string; id: string };
 let path: string;

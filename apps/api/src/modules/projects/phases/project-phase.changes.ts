@@ -16,9 +16,8 @@ export class ProjectPhaseChanges {
           const { phase, files, teammates } = record;
           return {
             state: [project.project, phase, files, teammates],
-            review: {
-              project: project.project.title,
-              phase: phase.title,
+            names: { [projectId]: project.project.title, [id]: phase.title },
+            about: {
               files: files.map(({ id, name, purpose }) => ({ id, name, purpose })),
               assignments: teammates.map(({ id, name, status }) => ({ id, name, status })),
             },
@@ -50,8 +49,10 @@ export class ProjectPhaseChanges {
           const state = await this.phases.prepareUpdate(agency.id, user, projectId, id, fields);
           const input = { ...fields, version: state.record.phase.version };
           phaseValuesOf(input);
+          const { phase } = state.record;
           return {
             state,
+            names: { [phase.id]: phase.title },
             apply: async () => {
               await this.phases.update(agency.id, user, projectId, id, input, actor);
               return id;

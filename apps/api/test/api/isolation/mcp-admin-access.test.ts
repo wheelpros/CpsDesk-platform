@@ -7,7 +7,7 @@ import { mcpFixture } from "../support/mcp/fixture";
 import { caller, signInAs } from "../support/people";
 import { allowApps, everyApp } from "../support/mcp/policy";
 
-const fixture = mcpFixture(false, true, true, true, true, true);
+const fixture = mcpFixture(false, true, true, true, true, true, true);
 let send: Send;
 let admin: string;
 let delegate: string;

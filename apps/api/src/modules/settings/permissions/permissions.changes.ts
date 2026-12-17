@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { decide } from "@cpsdesk/permissions";
 import { change, requireChange } from "../../mcp/changes/change";
+import { permissionNames } from "./permission-names";
 import { PermissionsSettingsService } from "./permissions-settings.service";
 
 function choice(allowed: boolean, source: string) {
@@ -29,13 +30,14 @@ export class PermissionChanges {
             return {
               role,
               permission,
-              before: choice(before.allowed, before.changed ? "role" : "default"),
-              after: choice(allowed ?? fallback.allowed, allowed === null ? "default" : "role"),
+              was: choice(before.allowed, before.changed ? "role" : "default"),
+              willBe: choice(allowed ?? fallback.allowed, allowed === null ? "default" : "role"),
             };
           });
           return {
             state,
-            review: { permissions },
+            names: permissionNames,
+            about: { permissions },
             apply: async () => {
               await this.permissions.saveRoles(agency.id, user.id, input, actor);
               return agency.id;
@@ -60,8 +62,8 @@ export class PermissionChanges {
             requireChange(before);
             return {
               permission,
-              before: choice(before.allowed, before.source),
-              after: choice(
+              was: choice(before.allowed, before.source),
+              willBe: choice(
                 allowed ?? before.roleAllows,
                 allowed === null ? "inherited" : "override",
               ),
@@ -69,7 +71,8 @@ export class PermissionChanges {
           });
           return {
             state: [state, status],
-            review: { person: state.person.name, role: state.person.role, permissions },
+            names: { ...permissionNames, [id]: state.person.name },
+            about: { role: state.person.role, permissions },
             apply: async () => {
               await this.permissions.savePerson(agency.id, user.id, id, input, actor);
               return id;

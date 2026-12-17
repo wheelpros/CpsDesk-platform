@@ -31,6 +31,7 @@ export const bookingRequestsOutput = readPageOf(
       status: true,
       expired: true,
     })
+    .extend({ attendeeName: z.string() })
     .strict(),
 );
 

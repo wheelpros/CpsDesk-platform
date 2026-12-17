@@ -42,6 +42,9 @@
       "content_write": "Modificare il tuo stato e creare o modificare bozze di post",
       "forms_write": "Creare o modificare moduli non pubblicati per la revisione interna",
       "inquiries_write": "Creare richieste chiuse",
+      "branding_write": "Modifica il logo dell’agenzia e gestisci le diapositive di accesso",
+      "profile_photo_write": "Modifica la tua foto del profilo",
+      "content_images_write": "Aggiungi immagini da link alle bozze che puoi modificare",
       "reports_write": "Pianificare i tuoi rapporti e modificare le tue attività e risposte di fine giornata"
     },
     "dates": "Collegata il {{connected}}, scade il {{expires}}",

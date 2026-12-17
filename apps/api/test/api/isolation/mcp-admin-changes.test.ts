@@ -8,7 +8,7 @@ import { inspectProof } from "../support/mcp/confirmations.repository";
 import { withoutAuditInsert } from "../support/mcp/audit-failure.repository";
 import { caller } from "../support/people";
 
-const fixture = mcpFixture(false, true, true, true, true, true);
+const fixture = mcpFixture(false, true, true, true, true, true, true);
 const fields = { name: "Dina Zahra", role: "admin", departmentId: null, reportsToId: null };
 const invitation = { ...fields, email: "dina@example.test" };
 let send: Send;
@@ -33,7 +33,7 @@ async function lookup(search = "dina") {
   ).json().items;
 }
 
-it("paginates all 88 approved tools within the discovery budget", async () => {
+it("paginates all 94 approved tools within the discovery budget", async () => {
   const all = await staffConnection(fixture, [...ACCESS_SCOPES]);
   const names: string[] = [];
   let cursor: string | undefined;
@@ -53,7 +53,7 @@ it("paginates all 88 approved tools within the discovery budget", async () => {
     if (!cursor) break;
   }
   expect(cursor).toBeUndefined();
-  expect(names).toHaveLength(88);
+  expect(names).toHaveLength(94);
   expect(names.sort()).toEqual(["whoami", ...readNames, ...changeNames, "confirm_change"].sort());
 });
 
@@ -89,7 +89,8 @@ it("preserves unrelated staff fields and refuses stale status proposals", async 
   await apply(send, "update_staff", { ...fields, id, name: "Editor Updated", role: "super_admin" });
   expect(await confirm(send, pending)).toHaveProperty("result.isError", true);
   const proof = await prepare(send, "assign_staff_to_manager", { id, reportsToId: user.id });
-  expect(proof.summary).toContain(user.name);
+  expect(proof.summary).toContain(`reports to id = "${user.name}" ("${user.id}")`);
+  expect(proof.summary).toContain("current record");
   expect(await confirm(send, proof)).toHaveProperty("result.structuredContent.id", id);
   expect(await lookup("editor")).toMatchObject([
     {
@@ -113,7 +114,13 @@ it("shows all role and person permission differences, including resets and stale
     { role: "admin", permission: "pages.forms", allowed: false },
   ];
   const role = await prepare(send, "set_role_permissions", { changes });
-  for (const field of ["before", "after", permission, "pages.forms", "Allow (role)", "Deny (role)"])
+  for (const field of [
+    'was = "Deny (default)"',
+    'will be = "Allow (role)"',
+    '"Send announcements" ("announcements.send")',
+    '"pages.forms"',
+    "Deny (role)",
+  ])
     expect(role.summary).toContain(field);
   expect(await confirm(send, role)).toHaveProperty("result.structuredContent.status", "applied");
   const reset = await prepare(send, "set_role_permissions", {
@@ -123,7 +130,7 @@ it("shows all role and person permission differences, including resets and stale
   expect(await confirm(send, reset)).toHaveProperty("result.structuredContent.status", "applied");
   const person = { id, changes: [{ permission, allowed: false }] };
   const proof = await prepare(send, "set_staff_permissions", person);
-  expect(proof.summary).toContain("Reviewer");
+  expect(proof.summary).toContain(`id = "Reviewer" ("${id}")`);
   expect(proof.summary).toContain("Deny (override)");
   const stale = await prepare(send, "set_staff_permissions", person);
   expect(await confirm(send, proof)).toHaveProperty("result.structuredContent.id", id);

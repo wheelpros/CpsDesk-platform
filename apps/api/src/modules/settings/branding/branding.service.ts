@@ -1,3 +1,4 @@
+import type { WebpImage } from "../../../core/storage/image/reencode-image";
 import { Injectable } from "@nestjs/common";
 import type { Branding, LogoVariant } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
@@ -18,7 +19,11 @@ export class BrandingService {
   }
 
   async uploadLogo(agency: AgencyRow, variant: LogoVariant, upload: Buffer, actor: Actor) {
-    await this.branding.saveLogo(agency.id, variant, await toLogoImage(upload), actor);
+    return this.saveLogo(agency, variant, await toLogoImage(upload), actor);
+  }
+
+  async saveLogo(agency: AgencyRow, variant: LogoVariant, image: WebpImage, actor: Actor) {
+    await this.branding.saveLogo(agency.id, variant, image, actor);
     return this.agency.brand(agency);
   }
 

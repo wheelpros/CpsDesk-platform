@@ -15,6 +15,7 @@ export function mcpFixture(
   coreReads = false,
   staffReads = false,
   changes = false,
+  images = false,
   shared = false,
   adminChanges = false,
 ) {
@@ -32,6 +33,7 @@ export function mcpFixture(
       coreReads,
       staffReads,
       changes,
+      images,
       shared,
       adminChanges,
     });

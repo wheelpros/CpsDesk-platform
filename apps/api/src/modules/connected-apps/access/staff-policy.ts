@@ -16,6 +16,10 @@ const rules: Record<AccessScope, AccessRule> = {
     required: "pages.projects",
     optional: ["projects.view_all", "projects.be_manager", "tasks.see_drafts", "tasks.edit_any"],
   },
+  "branding:write": { required: "settings.manage", optional: [] },
+  // Changing one's own photo requires an active staff session, just like Profile.
+  "profile_photo:write": { required: null, optional: [] },
+  "content_images:write": { required: "pages.content", optional: [] },
   "chat_sending:write": { required: "pages.messages", optional: [] },
   "announcements:write": { required: "announcements.send", optional: [] },
   "meetings:write": { required: "calendar.use", optional: ["clients.view_all"] },

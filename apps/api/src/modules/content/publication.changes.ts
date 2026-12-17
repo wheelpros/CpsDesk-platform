@@ -22,6 +22,7 @@ export class PublicationChanges {
           const { type, shape, platform, caption, link, priority, dueDate, notes, version } = post;
           return {
             state: post,
+            names: { [post.id]: post.title },
             apply: async () =>
               (
                 await this.posts.update(

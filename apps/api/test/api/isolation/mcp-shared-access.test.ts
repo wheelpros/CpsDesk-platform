@@ -10,7 +10,7 @@ import { caller, signInAs } from "../support/people";
 import { inspectProof } from "../support/mcp/confirmations.repository";
 import { withoutAuditInsert } from "../support/mcp/audit-failure.repository";
 
-const fixture = mcpFixture(false, true, true, true, true);
+const fixture = mcpFixture(false, true, true, true, false, true);
 let foreign: Records;
 let send: Send;
 beforeAll(async () => {

@@ -82,6 +82,12 @@ export const AUDIT_ACTIONS = {
   "content.approval_withdrawn": action("content"),
   "content.approval_answered": action("content", { answer: status("approval") }),
 
+  "team_form.sent": action("forms"),
+  "team_form.closed": action("forms"),
+  "team_form.reopened": action("forms"),
+  "team_form.answered": action("forms"),
+  "team_form.exported": action("forms"),
+  "team_form.downloaded": action("forms"),
   "form.created": action("forms", form),
   "form.updated": action("forms", form),
   "form.approved": action("forms", { status: status("form") }),

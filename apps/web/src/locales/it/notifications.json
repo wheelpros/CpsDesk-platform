@@ -55,6 +55,7 @@
     "kinds": {
       "forms": {
         "needs_review": "<b>{{actor}}</b> ha inviato <b>{{title}}</b> in revisione",
+        "team": "Ti aspetta un nuovo modulo: <b>{{title}}</b>",
         "released": "Ti aspetta un nuovo modulo: <b>{{title}}</b>",
         "changed": "<b>{{title}}</b> è stato aggiornato",
         "approved": "<b>{{actor}}</b> ha approvato <b>{{title}}</b>",

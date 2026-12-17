@@ -2,6 +2,8 @@
 
 Step 4 adds 17 staff tools. All are off by default. It requires the staff pilot and core reads. Staff reads are optional. With all three features enabled, a fully approved Director can discover 61 tools including `whoami`.
 
+The optional [image links](mcp-image-links.md) switch adds six tools and an image field on each content draft tool. It requires separate approvals. The counts below describe the base feature.
+
 ## What a connection can do
 
 [Decision 0006](decisions/0006-mcp-access-by-area.md) applies independently to reading and changing data. An existing approval never gains any of these areas. Every write choice starts unticked. The Director must enable the area for the app and the person must approve it. The server checks current permissions and limits them to the ones captured at approval.
@@ -24,9 +26,11 @@ For the 13 tools that require confirmation, the first call checks the record and
 Only after explicit agreement, send `confirm_change` the returned `code` and the exact `summary`. The code expires after 15 minutes. Agreements are relayed by the app. The server can check which proposal was confirmed but cannot independently verify who said yes.
 
 - The code is random. Only its hash is stored. Each proposal belongs to one agency, staff member, connection and tool. The summary must match exactly. Summaries over 16,000 bytes after JSON encoding are refused in full.
+- The summary shows the name or title of each record beside its ID, so the person can recognise the client, colleague, project or post. Names come only from records the change has already checked that person may use. Each name is quoted as untrusted text. Renaming a record makes an outstanding proposal stale.
 - A locked claim erases the input and summary before applying the operation. The service checks the approved permissions, current access and relevant record state again. A stale proposal requires a fresh preview.
 - The portal service, Tracking event with AI origin, successful call history and minimal receipt commit in one serializable transaction. Existing creation retry keys use the confirmation ID. Chat and notification events are deferred until commit.
 - A retry with the same valid proof returns the saved receipt. An interrupted claim without a receipt never runs again. Check the record before making any new request. The activity ledger links preparation and confirmation by ID without storing codes, summaries or tool arguments.
+- A change that breaks is logged as `mcp_change_failed` with its operation, request ID and error type, never the error message.
 - Expiry is enforced by the database clock. Cleanup jobs share an agency and expiry minute across replicas. A periodic sweep also removes expired proposals for active agencies after downtime. A queue delay never extends validity.
 - To keep discovery within 64 KiB, connections with write access omit optional read output schemas from the listing. The API still validates the full replies.
 

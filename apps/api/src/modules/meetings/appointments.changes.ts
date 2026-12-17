@@ -1,11 +1,22 @@
 import { Injectable } from "@nestjs/common";
-import type { CreateMeeting } from "@cpsdesk/contracts";
+import type { CreateMeeting, Meeting } from "@cpsdesk/contracts";
 import { change, requireChange, type ChangeContext } from "../mcp/changes/change";
+import type { RecordFacts } from "../mcp/changes/record-names";
 import { ClientsService } from "../clients/clients.service";
 import { MeetingsService } from "./staff/meetings.service";
 import { BookingRequestsService } from "./booking/booking-requests.service";
+import type { BookingRequestRow } from "./booking/booking-requests.repository";
 import { MeetingNotifier } from "./notify/meeting-notifier";
 import { futureInstant } from "./rules/future-instant";
+
+const described = ({ id, topic, attendee, startsAt, timeZone }: Meeting) => ({
+  names: { [id]: topic },
+  about: { attendee: attendee.name, startsAt, timeZone },
+});
+const invited = ({ id, topic, guestName, guestEmail, clientAccountId }: BookingRequestRow) => {
+  const about: RecordFacts = clientAccountId ? { clientAccountId } : { guestName, guestEmail };
+  return { names: { [id]: topic }, about };
+};
 
 @Injectable()
 export class AppointmentsChanges {
@@ -33,6 +44,7 @@ export class AppointmentsChanges {
           requireChange(meeting.actions.includes(fields.answer));
           return {
             state: [meeting, await this.notifier.clientAudience(agency.id, id, user.id)],
+            ...described(meeting),
             apply: async () => {
               await this.meetings.respond(
                 agency,
@@ -54,6 +66,7 @@ export class AppointmentsChanges {
           requireChange(meeting.actions.includes("cancel"));
           return {
             state: [meeting, await this.notifier.clientAudience(agency.id, id, user.id)],
+            ...described(meeting),
             apply: async () =>
               (
                 await this.meetings.cancel(
@@ -78,21 +91,29 @@ export class AppointmentsChanges {
       change(
         "withdraw_booking_request",
         "Withdraw your open booking request and invalidate the link.",
-        async ({ agency, user, actor }, { id }) => ({
-          state: (await this.bookings.openRequest(agency, user, id)).request,
-          apply: async () => {
-            await this.bookings.cancel(agency, user, id, actor);
-            return id;
-          },
-        }),
+        async ({ agency, user, actor }, { id }) => {
+          const { request } = await this.bookings.openRequest(agency, user, id);
+          return {
+            state: request,
+            ...invited(request),
+            apply: async () => {
+              await this.bookings.cancel(agency, user, id, actor);
+              return id;
+            },
+          };
+        },
       ),
       change(
         "resend_booking_request",
         "Email a replacement link to the same recipient. The old link stops working.",
-        async ({ agency, user, actor }, { id }) => ({
-          state: await this.bookings.prepareResend(agency, user, id),
-          apply: () => this.bookings.resend(agency, user, id, actor),
-        }),
+        async ({ agency, user, actor }, { id }) => {
+          const state = await this.bookings.prepareResend(agency, user, id);
+          return {
+            state,
+            ...invited(state.request),
+            apply: () => this.bookings.resend(agency, user, id, actor),
+          };
+        },
       ),
     ];
   }
