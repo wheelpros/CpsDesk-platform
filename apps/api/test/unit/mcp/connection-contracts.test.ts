@@ -2,12 +2,19 @@ import { describe, expect, it } from "vitest";
 import { bulkDisconnect, connectionPolicyUpdate, staffConnectionQuery } from "@cpsdesk/contracts";
 import { isDirector } from "@cpsdesk/permissions";
 
-const policy = { revision: 0, staffEnabled: true, applications: ["cpsdesk-claude"] };
+const policy = {
+  revision: 0,
+  staffEnabled: true,
+  applications: [{ id: "cpsdesk-claude", access: ["clients:read"] }],
+};
 
 describe("connection management inputs", () => {
   it.each([
     { ...policy, applications: [] },
-    { ...policy, applications: ["cpsdesk-claude", "cpsdesk-claude"] },
+    { ...policy, applications: [policy.applications[0], { id: "cpsdesk-claude", access: [] }] },
+    { ...policy, applications: ["cpsdesk-claude"] },
+    { ...policy, applications: [{ id: "cpsdesk-claude", access: ["clients:delete"] }] },
+    { ...policy, applications: [{ id: "cpsdesk-claude", access: ["work:read", "work:read"] }] },
     { ...policy, agencyId: "3f0b8f5e-8b1a-4f57-9f1c-1f3f5f7f9f11" },
     { ...policy, capabilities: ["search_clients"] },
     { ...policy, revision: -1 },

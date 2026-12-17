@@ -1,6 +1,12 @@
-import { textDirectionOf, type AgencyBrand, type Locale } from "@cpsdesk/contracts";
+import {
+  textDirectionOf,
+  type AccessScope,
+  type AgencyBrand,
+  type Locale,
+} from "@cpsdesk/contracts";
 import type { FastifyReply } from "fastify";
 import { newToken } from "../../../core/auth/tokens";
+import { accessCopy } from "./access-copy";
 import { consentCopy } from "./consent-copy";
 import { consentStyles } from "./consent-styles";
 
@@ -18,6 +24,7 @@ type Choice = {
   app: string;
   callbackOrigin: string;
   allowed: boolean;
+  offered: readonly AccessScope[];
 };
 
 function agencyLogo({ name, logoUrl, logoDarkUrl }: AgencyIdentity) {
@@ -26,6 +33,21 @@ function agencyLogo({ name, logoUrl, logoDarkUrl }: AgencyIdentity) {
     ? `<source media="(prefers-color-scheme: dark)" srcset="${escapeText(logoDarkUrl)}">`
     : "";
   return `<picture>${dark}<img src="${escapeText(logoUrl)}" alt="${escapeText(name)}" referrerpolicy="no-referrer"></picture>`;
+}
+
+/** Every area the person may share, ticked. Identity is stated above and isn't a choice. */
+function accessChoices(locale: Locale, offered: readonly AccessScope[]) {
+  if (!offered.length) return "";
+  const { choose, limit, areas } = accessCopy[locale];
+  const rows = offered.map(
+    (scope) =>
+      `<label><input type="checkbox" name="access" value="${scope}" checked>${areas[scope]}</label>`,
+  );
+  return `<fieldset aria-describedby="access-limit">
+        <legend>${choose}</legend>
+        <p id="access-limit" class="notice">${limit}</p>
+        ${rows.join("")}
+      </fieldset>`;
 }
 
 function decision(locale: Locale, choice: Choice, agency: AgencyIdentity) {
@@ -41,6 +63,7 @@ function decision(locale: Locale, choice: Choice, agency: AgencyIdentity) {
     ${choice.allowed ? `<p class="notice">${disclosure}</p>` : ""}
     <form method="post">
       <input type="hidden" name="ticket" value="${escapeText(choice.ticket)}">
+      ${choice.allowed ? accessChoices(locale, choice.offered) : ""}
       <button name="decision" value="deny">${deny}</button>
       ${choice.allowed ? `<button name="decision" value="allow">${allow}</button>` : ""}
     </form>`;

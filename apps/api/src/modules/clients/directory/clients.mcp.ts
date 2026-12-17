@@ -17,13 +17,13 @@ export class ClientReads {
   ) {}
 
   async search(connection: StaffConnection, input: unknown) {
-    const viewer = await this.access.viewer(connection, "search_clients");
+    const viewer = await this.access.viewer(connection, "clients:read");
     const query = searchClientsInput.parse(input);
     return searchClientsOutput.parse(await this.directory.page(connection.agencyId, viewer, query));
   }
 
   async overview(connection: StaffConnection, input: unknown) {
-    const viewer = await this.access.viewer(connection, "get_client_overview");
+    const viewer = await this.access.viewer(connection, "clients:read");
     const { id } = clientOverviewInput.parse(input);
     return clientOverviewOutput.parse(
       await this.directory.overview(connection.agencyId, viewer, id),

@@ -36,25 +36,18 @@ beforeAll(async () => {
   const identity = { agencyId: await agencyIdOf(app, "demo"), userId };
   const access = app.get(StaffAccessService);
   reads = new ProjectReads(access, app.get(ProjectBriefService));
-  const applicationId = "cpsdesk-claude";
-  const allowed = {
-    list_projects: ["projects.view_all"],
-    get_project: ["projects.view_all"],
-  } as const;
-  const policy = { enabled: true, applicationId, allowed };
-  const consent = await access.approve(identity, policy, { applicationId, approved: allowed });
-  connection = { ...identity, policy, consent };
+  const allowed = ["projects:read"] as const;
+  connection = { ...identity, allowed, approved: await access.capture(identity, allowed) };
 }, 120_000);
 afterAll(async () => {
   await portal?.close();
 });
 
-it("applies each operation's scope before the list total and detail lookup", async () => {
+it("applies the approved scope before the list total and detail lookup", async () => {
   const page = await reads.list(connection, {});
   expect(page.items).toEqual([{ id, title: "Website relaunch", status: "active" }]);
   expect(page.total).toBe((await browser(director, "GET", "/api/projects")).json().total);
-  const policy = { ...connection.policy, allowed: { list_projects: [], get_project: [] } };
-  const limited = { ...connection, policy };
+  const limited: StaffConnection = { ...connection, approved: { "projects:read": [] } };
   expect(await reads.list(limited, {})).toMatchObject({ items: [], total: 0 });
   await expect(reads.get(limited, { id })).rejects.toMatchObject({ status: 404 });
   for (const other of [foreign, "bad-id"]) {

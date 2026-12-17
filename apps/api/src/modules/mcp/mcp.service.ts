@@ -1,10 +1,12 @@
 import { Injectable } from "@nestjs/common";
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import type { StaffPrincipal } from "./access/principal";
-import { registerWhoami } from "../profile/whoami.mcp";
+import { ToolRegistry } from "./registry/tool-registry";
 
 @Injectable()
 export class McpService {
+  constructor(private readonly registry: ToolRegistry) {}
+
   handler(principal: StaffPrincipal) {
     return createMcpHandler(
       () => {
@@ -16,6 +18,6 @@ export class McpService {
     );
   }
   registerTools(server: McpServer, principal: StaffPrincipal) {
-    if (principal.capabilities.includes("whoami")) registerWhoami(server, principal);
+    for (const tool of this.registry.for(principal)) tool.register(server, principal);
   }
 }

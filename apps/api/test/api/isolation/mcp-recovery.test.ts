@@ -48,7 +48,11 @@ async function selectApps(
   const reply = await server.fetch(url, {
     method: "PUT",
     headers: { cookie, origin: issuer, "content-type": "application/json" },
-    body: JSON.stringify({ revision, staffEnabled: true, applications }),
+    body: JSON.stringify({
+      revision,
+      staffEnabled: true,
+      applications: applications.map((id) => ({ id, access: [] })),
+    }),
   });
   expect(reply.status).toBe(200);
 }

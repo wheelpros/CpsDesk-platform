@@ -10,7 +10,7 @@ export class NotificationReads {
     private readonly notices: MetadataService,
   ) {}
   async list(connection: StaffConnection, input: unknown) {
-    const { id } = await this.access.viewer(connection, "list_my_notifications");
+    const { id } = await this.access.viewer(connection, "notifications:read");
     const { page } = scheduleInput.parse(input);
     return noticeMetadata.parse(await this.notices.page(connection.agencyId, id, page));
   }

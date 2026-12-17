@@ -76,8 +76,9 @@ export class OverviewRepository {
 
   page(agencyId: string, { page, userId, applicationId }: StaffConnectionQuery) {
     return withPilotTenant(this.db, agencyId, async (tx) => {
+      const { allowed, access } = await policyIn(tx);
       const where = and(
-        activeGrant((await policyIn(tx)).allowed),
+        activeGrant(allowed),
         userId ? eq(sessions.userId, userId) : undefined,
         applicationId ? eq(grants.applicationId, applicationId) : undefined,
       );
@@ -98,7 +99,7 @@ export class OverviewRepository {
         .from(grants)
         .innerJoin(sessions, originSession)
         .where(where);
-      return { rows, total: total!.n };
+      return { rows, total: total!.n, access };
     });
   }
 }

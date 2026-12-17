@@ -1,8 +1,7 @@
 import { z } from "zod";
 import { pageOf } from "../shared/paging";
+import { accessScopes, capabilities } from "./access";
 
-/** What an app can read today. Widening this is a release decision. */
-const capabilities = z.tuple([z.literal("whoami")]);
 const count = z.number().int().nonnegative();
 
 const connection = z.strictObject({
@@ -28,11 +27,13 @@ export type StaffConnectionPage = z.infer<typeof staffConnectionPage>;
 export const connectionPolicy = z.strictObject({
   revision: count,
   staffEnabled: z.boolean(),
+  /** Access this release can offer, for the Director to choose from. */
+  available: accessScopes,
   applications: z.array(
     z.strictObject({
       id: z.string(),
       name: z.string(),
-      capabilities,
+      access: accessScopes,
       allowed: z.boolean(),
       connections: count,
     }),

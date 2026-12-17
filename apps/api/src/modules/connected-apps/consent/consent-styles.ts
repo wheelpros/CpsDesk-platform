@@ -37,6 +37,11 @@ export function consentStyles(color: string | null) {
     svg { flex: none; width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
     h2 svg { color: var(--brand) }
     form { margin-block-start: 1.75rem; display: flex; flex-wrap: wrap; gap: .75rem }
+    fieldset { flex: 1 0 100%; min-width: 0; margin: 0 0 .5rem; padding: 0; border: 0 }
+    legend { padding: 0; font-weight: 600 }
+    fieldset .notice { margin: .25rem 0 .5rem }
+    label { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; font-size: .9375rem; cursor: pointer }
+    input[type=checkbox] { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--brand) }
     button {
       padding: .75rem 1rem; min-height: 3rem; flex: 1 0 auto; max-width: 100%;
       font: inherit; font-weight: 600; font-size: .9375rem; cursor: pointer;

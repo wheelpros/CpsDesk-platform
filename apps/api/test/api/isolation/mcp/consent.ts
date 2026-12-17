@@ -28,6 +28,8 @@ export function consentCases(fixture: McpFixture) {
       redirectUri: redirect,
       resource,
       challenge: newToken(),
+      requested: ["clients:read", "projects:read"],
+      offered: ["clients:read"],
       revision: 3,
     };
     const changes: Partial<ConsentRequest>[] = [
@@ -43,6 +45,9 @@ export function consentCases(fixture: McpFixture) {
       { redirectUri: redirect + "/" },
       { resource: resource + "/" },
       { challenge: newToken() },
+      { requested: ["clients:read"] },
+      { offered: ["clients:read", "projects:read"] },
+      { offered: [] },
       { revision: 4 },
     ];
     for (const change of changes) {

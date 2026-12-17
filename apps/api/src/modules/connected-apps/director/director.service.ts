@@ -13,7 +13,7 @@ import { pageFrom } from "../../../core/http/paging";
 import { snapshot } from "../../oauth/cimd/document";
 import { OAuthService } from "../../oauth/oauth.service";
 import { registry } from "../../oauth/clients";
-import { pilotScope } from "../../oauth/policy";
+import { AccessCatalog } from "../../oauth/access-catalog";
 import { toConnection } from "../grants/connection-view";
 import { OverviewRepository } from "./overview.repository";
 import { PolicyChangesRepository } from "./policy-changes.repository";
@@ -26,20 +26,23 @@ export class DirectorService {
     private readonly views: OverviewRepository,
     private readonly changes: PolicyChangesRepository,
     private readonly oauth: OAuthService,
+    private readonly catalog: AccessCatalog,
   ) {}
 
   async policy(agencyId: string): Promise<ConnectionPolicy> {
     const { revision, staffEnabled, selected, applications, people } =
       await this.views.overview(agencyId);
     const connections = new Map(applications.map((app) => [app.id, app.connections]));
+    const chosen = new Map(selected.map((app) => [app.id, app.access]));
     return {
       revision,
       staffEnabled,
+      available: [...this.catalog.released],
       applications: registry.applications.map(({ id, name }) => ({
         id,
         name,
-        capabilities: [pilotScope],
-        allowed: selected.includes(id),
+        access: this.catalog.within(chosen.get(id) ?? []),
+        allowed: chosen.has(id),
         connections: connections.get(id) ?? 0,
       })),
       people,
@@ -69,16 +72,23 @@ export class DirectorService {
   }
 
   async save(agencyId: string, update: ConnectionPolicyUpdate, actor: Actor) {
-    if (!update.applications.every(registry.hasApplication))
-      throw new BadRequestException("applications: Unknown application");
+    for (const { id, access } of update.applications) {
+      if (!registry.hasApplication(id))
+        throw new BadRequestException("applications: Unknown application");
+      if (this.catalog.within(access).length !== access.length)
+        throw new BadRequestException("applications: Unknown access");
+    }
     const saved = await this.changes.save(agencyId, update, actor);
     if (saved === "stale") throw stale();
     return { policy: await this.policy(agencyId), ...saved };
   }
 
   async connections(agencyId: string, query: StaffConnectionQuery): Promise<StaffConnectionPage> {
-    const { rows, total } = await this.views.page(agencyId, query);
-    const items = rows.map(({ person, ...row }) => ({ ...toConnection(row), person }));
+    const { rows, total, access } = await this.views.page(agencyId, query);
+    const items = rows.map(({ person, ...row }) => ({
+      ...toConnection(row, this.catalog.within(access.get(row.applicationId) ?? [])),
+      person,
+    }));
     return pageFrom(items, total, query.page);
   }
 

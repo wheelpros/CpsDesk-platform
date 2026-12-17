@@ -102,7 +102,7 @@ it("shares a person's budget across grants without blocking another staff member
     requestId: "test",
     displayName: "Test",
     agency: "Test",
-    capabilities: ["whoami"],
+    access: new Map(),
   };
   for (let n = 0; n < 60; n++) {
     const result = await budget.take({ ...principal, grantId: String(n % 2) });
@@ -196,7 +196,7 @@ it("reclaims expired leases without letting their owners release a replacement",
     requestId: "test",
     agency: "demo",
     displayName: "Test",
-    capabilities: ["whoami"],
+    access: new Map(),
   };
   const budget = portal.app.get(CallBudget);
   const key = oauthKey(principal.agencyId, "grant-budget", principal.grantId) + ":active";

@@ -34,12 +34,12 @@ export function directorCases(fixture: McpFixture) {
     const { portal, cookie } = fixture();
     return connectionPolicy.parse((await pilot(portal)(cookie, "GET", path)).json());
   };
-  const save = async (policy: Pick<ConnectionPolicy, "revision">, applications: string[]) => {
+  const save = async (policy: Pick<ConnectionPolicy, "revision">, apps: string[]) => {
     const { portal, cookie } = fixture();
     const update = {
       revision: policy.revision,
-      staffEnabled: applications.length > 0,
-      applications,
+      staffEnabled: apps.length > 0,
+      applications: apps.map((id) => ({ id, access: [] })),
     };
     return pilot(portal)(cookie, "PUT", path, update);
   };

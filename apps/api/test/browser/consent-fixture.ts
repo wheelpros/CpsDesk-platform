@@ -1,10 +1,11 @@
+import type { AccessScope } from "@cpsdesk/contracts";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import { beforeAll, afterAll, expect } from "vitest";
 import { replica } from "../api/support/mcp/replica";
 import { allowApps } from "../api/support/mcp/policy";
 import { signIn, startTestApp, type TestApp } from "../api/support/test-app";
-export function consentFixture(cimd = false) {
+export function consentFixture({ cimd = false, access = [] as AccessScope[] } = {}) {
   let portal: TestApp;
   let server: Awaited<ReturnType<typeof replica>>;
   let browser: Browser;
@@ -12,7 +13,7 @@ export function consentFixture(cimd = false) {
   beforeAll(async () => {
     portal = await startTestApp({ pilot: true, redis: true });
     if (cimd) portal.config.MCP_OAUTH_CIMD = true;
-    await allowApps(portal);
+    await allowApps(portal, undefined, undefined, access);
     server = await replica(portal);
     cookie = await signIn(portal.app, "demo");
     browser = await chromium.launch({

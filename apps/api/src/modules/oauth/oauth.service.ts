@@ -3,6 +3,7 @@ import { Inject, Injectable, NotFoundException, ForbiddenException } from "@nest
 import type { AgencyRow } from "@cpsdesk/db";
 import type { FastifyRequest } from "fastify";
 import { APP_CONFIG, type AppConfig } from "../../config";
+import { AccessCatalog } from "./access-catalog";
 import { StaffRepository } from "./staff.repository";
 import { ClientsRepository } from "./registrations/clients.repository";
 import { CimdService } from "./cimd/cimd.service";
@@ -20,6 +21,7 @@ export class OAuthService {
     private bindings: GrantBindings,
     private clients: ClientsRepository,
     private cimd: CimdService,
+    private readonly catalog: AccessCatalog,
   ) {}
   get cimdEnabled() {
     return !!(this.config.MCP_PILOT && this.config.MCP_OAUTH_CIMD);
@@ -53,6 +55,7 @@ export class OAuthService {
       agencyId: agency.id,
       issuer: this.issuer(agency),
       resource: this.resource(agency),
+      scope: this.catalog.scope(),
       secret: createHmac("sha256", this.config.MCP_COOKIE_SECRET!).update(key).digest("base64url"),
       staff: this.staff,
       bindings: this.bindings,

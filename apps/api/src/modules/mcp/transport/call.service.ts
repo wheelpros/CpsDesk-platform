@@ -5,19 +5,13 @@ import type { CallOutcome } from "@cpsdesk/contracts";
 import type { StaffPrincipal } from "../access/principal";
 import { ActivityRepository } from "../activity/activity.repository";
 import { CallBudget } from "../limits/call-budget";
+import { ToolRegistry } from "../registry/tool-registry";
 import { McpService } from "../mcp.service";
 import { dispatchMcp } from "./streamable-http";
 
 // Classification only. Protocol validation belongs to the SDK.
 const rpcShape = z.object({ method: z.unknown(), params: z.unknown().optional() });
 const toolShape = z.object({ name: z.unknown() });
-function operation(req: FastifyRequest) {
-  const rpc = rpcShape.safeParse(req.body).data;
-  if (rpc?.method !== "tools/call" && req.headers["mcp-method"] !== "tools/call") return;
-  return toolShape.safeParse(rpc?.params).data?.name === "whoami"
-    ? ("whoami" as const)
-    : ("unknown" as const);
-}
 
 function resultOf(body: string): CallOutcome {
   try {
@@ -36,10 +30,13 @@ export class CallService {
     private readonly history: ActivityRepository,
     private readonly budget: CallBudget,
     private readonly mcp: McpService,
+    private readonly registry: ToolRegistry,
   ) {}
   async rejected(agencyId: string, req: FastifyRequest, outcome: "denied" | "failed") {
-    const name = operation(req);
-    if (name) await this.history.record(agencyId, { operation: name, outcome, durationMs: 0 });
+    const name = this.operation(req);
+    if (!name) return;
+    const attempt = { requestId: req.id, operation: name, outcome, durationMs: 0 };
+    await this.history.record(agencyId, attempt);
   }
   async serve(
     req: FastifyRequest,
@@ -47,7 +44,7 @@ export class CallService {
     context: { principal: StaffPrincipal; resource: string },
   ) {
     const { principal, resource } = context;
-    const name = operation(req);
+    const name = this.operation(req);
     const start = performance.now();
     const run = () => dispatchMcp(req, reply, { resource, handler: this.mcp.handler(principal) });
     const response = name ? await this.measured(principal, run) : await run();
@@ -55,6 +52,7 @@ export class CallService {
       const outcome = response.outcome ?? resultOf(response.body);
       await this.history.record(principal.agencyId, {
         principal,
+        requestId: principal.requestId,
         operation: name,
         durationMs: Math.round(performance.now() - start),
         outcome,
@@ -69,6 +67,11 @@ export class CallService {
     if ("retryAfter" in response) reply.header("Retry-After", String(response.retryAfter));
     if (reply.raw.destroyed || reply.sent) return;
     return reply.code(response.status).type(response.type).send(response.body);
+  }
+  private operation(req: FastifyRequest) {
+    const rpc = rpcShape.safeParse(req.body).data;
+    if (rpc?.method !== "tools/call" && req.headers["mcp-method"] !== "tools/call") return;
+    return this.registry.recordedName(toolShape.safeParse(rpc?.params).data?.name);
   }
   private async measured(principal: StaffPrincipal, run: () => ReturnType<typeof dispatchMcp>) {
     try {

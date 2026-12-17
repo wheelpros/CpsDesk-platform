@@ -2,8 +2,9 @@ import { ForbiddenException, Injectable } from "@nestjs/common";
 import type { Actor } from "@cpsdesk/db";
 import { hashToken } from "../../../core/auth/tokens";
 import { GrantsRepository } from "../../connected-apps/grants/grants.repository";
+import type { StoredConsent } from "../../connected-apps/grants/stored-consent";
 import type { ClientIdentity } from "../registrations/registration";
-import { lifetimeSeconds, pilotScope } from "../policy";
+import { lifetimeSeconds } from "../policy";
 import { OAuthRedis, oauthKey } from "./oauth-redis";
 
 @Injectable()
@@ -17,7 +18,12 @@ export class GrantBindings {
   async bind(
     agencyId: string,
     grantId: string,
-    binding: { sessionId: string; accountId: string; client: ClientIdentity },
+    binding: {
+      sessionId: string;
+      accountId: string;
+      client: ClientIdentity;
+      consent: StoredConsent;
+    },
     revision: number,
     actor: Actor,
   ) {
@@ -25,7 +31,6 @@ export class GrantBindings {
       ...binding,
       providerHash: hashToken(grantId),
       expiresAt: new Date(Date.now() + lifetimeSeconds.RefreshToken * 1000),
-      consent: { version: 1 as const, approved: { [pilotScope]: [] as [] } },
     };
     if (!(await this.grants.create(agencyId, approval, revision, actor)))
       throw new ForbiddenException();
