@@ -10,6 +10,14 @@ const areas: AccessScope[] = [
   "projects:read",
   "notifications:read",
   "announcements:read",
+  "client_notes:read",
+  "forms:read",
+  "inquiries:read",
+  "reports:read",
+  "messages:read",
+  "tracking:read",
+  "settings:read",
+  "permissions:read",
 ];
 
 const openBrowser = consentFixture({ access: areas });
@@ -27,7 +35,7 @@ it.each(["en", "ar", "fr", "de", "es", "it"])(
       await page.goto(request.url.href);
       const boxes = page.getByRole("group").getByRole("checkbox");
       expect(await boxes.count()).toBe(areas.length);
-      expect(await boxes.last().isChecked()).toBe(false);
+      for (const box of (await boxes.all()).slice(3)) expect(await box.isChecked()).toBe(false);
       await checkPage(page, locale);
 
       await page.keyboard.press("Tab");

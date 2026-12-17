@@ -35,13 +35,24 @@ function agencyLogo({ name, logoUrl, logoDarkUrl }: AgencyIdentity) {
   return `<picture>${dark}<img src="${escapeText(logoUrl)}" alt="${escapeText(name)}" referrerpolicy="no-referrer"></picture>`;
 }
 
+const sensitive = new Set<AccessScope>([
+  "announcements:read",
+  "client_notes:read",
+  "messages:read",
+  "settings:read",
+  "permissions:read",
+  "tracking:read",
+  "inquiries:read",
+  "forms:read",
+  "reports:read",
+]);
 /** Sensitive areas require an explicit choice. Identity is stated above and isn't a choice. */
 function accessChoices(locale: Locale, offered: readonly AccessScope[]) {
   if (!offered.length) return "";
   const { choose, limit, areas } = accessCopy[locale];
   const rows = offered.map(
     (scope) =>
-      `<label><input type="checkbox" name="access" value="${scope}"${scope === "announcements:read" ? "" : " checked"}>${areas[scope]}</label>`,
+      `<label><input type="checkbox" name="access" value="${scope}"${sensitive.has(scope) ? "" : " checked"}>${areas[scope]}</label>`,
   );
   return `<fieldset aria-describedby="access-limit">
         <legend>${choose}</legend>

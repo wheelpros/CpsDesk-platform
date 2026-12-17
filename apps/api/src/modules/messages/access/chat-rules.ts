@@ -57,7 +57,11 @@ export function canSee(parties: ChatParties, viewer: MessagingViewer): boolean {
   const side = sideOf(parties, viewer);
   if (!side) return false;
   if (parties.kind === "staff" || side === "b") return true;
-  return staffPart(parties) !== "former_account_manager";
+  // A connected app may have been approved before the staff member became Director.
+  return (
+    viewer.kind === "staff" &&
+    (viewer.id === parties.managerId || (viewer.isDirector && parties.staff.role === DIRECTOR_ROLE))
+  );
 }
 
 export function isReadOnly(parties: ChatParties): boolean {

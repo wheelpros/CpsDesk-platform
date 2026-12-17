@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import type { StaffPrincipal } from "./access/principal";
+import { registerPrompts } from "./registry/prompts";
 import { ToolRegistry } from "./registry/tool-registry";
 
 @Injectable()
@@ -18,6 +19,8 @@ export class McpService {
     );
   }
   registerTools(server: McpServer, principal: StaffPrincipal) {
-    for (const tool of this.registry.for(principal)) tool.register(server, principal);
+    const tools = this.registry.for(principal);
+    for (const tool of tools) tool.register(server, principal, this.registry.staffEnabled);
+    if (this.registry.staffEnabled) registerPrompts(server, tools);
   }
 }

@@ -1,10 +1,20 @@
 import { ForbiddenException, NotFoundException } from "@nestjs/common";
-import type { z } from "zod";
-import { contentWarning, readAreas, readReply, type ReadName } from "@cpsdesk/contracts";
+import { z } from "zod";
+import {
+  contentWarning,
+  staffReadAreas,
+  readAreas,
+  readReply,
+  type ReadName,
+} from "@cpsdesk/contracts";
 import type { Permission } from "@cpsdesk/permissions";
 import type { StaffPrincipal } from "../access/principal";
+import { attachRecord } from "./attachments";
 import type { StaffTool } from "./staff-tool";
 
+// Publish a compact envelope for the additional tools so a fully approved list
+// fits in 64 KiB. Every reply is still projected and validated with its exact schema.
+const envelope = readReply(z.looseObject({}));
 export const readFailure = "Unable to read this data. Try again later.";
 
 export function readTool<Input extends z.ZodObject>(
@@ -17,6 +27,7 @@ export function readTool<Input extends z.ZodObject>(
     args: z.output<Input>,
     holds: ReadonlySet<Permission>,
   ) => Promise<unknown>,
+  available?: (holds: ReadonlySet<Permission>, p: StaffPrincipal) => boolean,
 ): StaffTool {
   const inputSchema: z.ZodObject = input;
   const access = readAreas[name];
@@ -24,13 +35,24 @@ export function readTool<Input extends z.ZodObject>(
   return {
     name,
     access,
-    register(server, principal) {
+    available: (p) => {
+      const holds = p.access.get(access);
+      return !!holds && (!available || available(holds, p));
+    },
+    register(server, principal, attachments) {
+      async function read(args: unknown) {
+        const holds = principal.access.get(access);
+        if (!holds || (available && !available(holds, principal))) throw new ForbiddenException();
+        const data = await run(principal, input.parse(args), holds);
+        return outputSchema.parse({ warning: contentWarning, untrusted_content: data });
+      }
+      if (attachments) attachRecord(server, name, read);
       server.registerTool(
         name,
         {
           description,
           inputSchema,
-          outputSchema,
+          outputSchema: Object.hasOwn(staffReadAreas, name) ? envelope : outputSchema,
           annotations: {
             readOnlyHint: true,
             destructiveHint: false,
@@ -41,14 +63,8 @@ export function readTool<Input extends z.ZodObject>(
         async (args, ctx) => {
           try {
             ctx.mcpReq.signal.throwIfAborted();
-            const holds = principal.access.get(access);
-            if (!holds) throw new ForbiddenException();
-            const data = await run(principal, input.parse(args), holds);
+            const structuredContent = await read(args);
             ctx.mcpReq.signal.throwIfAborted();
-            const structuredContent = outputSchema.parse({
-              warning: contentWarning,
-              untrusted_content: data,
-            });
             return {
               structuredContent,
               content: [{ type: "text" as const, text: JSON.stringify(structuredContent) }],

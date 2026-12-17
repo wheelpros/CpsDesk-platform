@@ -4,7 +4,7 @@ import { z } from "zod";
 export const IDENTITY_SCOPE = "whoami";
 
 /** What a person can approve on top of their identity: an area, and whether it is only viewed. */
-export const ACCESS_SCOPES = [
+export const CORE_SCOPES = [
   "work:read",
   "clients:read",
   "projects:read",
@@ -12,6 +12,19 @@ export const ACCESS_SCOPES = [
   "notifications:read",
   "announcements:read",
 ] as const;
+export const STAFF_SCOPES = [
+  "client_notes:read",
+  "content:read",
+  "forms:read",
+  "inquiries:read",
+  "reports:read",
+  "messages:read",
+  "tracking:read",
+  "settings:read",
+  "permissions:read",
+  "summaries:read",
+] as const;
+export const ACCESS_SCOPES = [...CORE_SCOPES, ...STAFF_SCOPES] as const;
 export const accessScope = z.enum(ACCESS_SCOPES);
 export type AccessScope = z.infer<typeof accessScope>;
 

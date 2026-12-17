@@ -1,3 +1,19 @@
+import { ContentModule } from "../content/content.module";
+import { FormsModule } from "../forms/forms.module";
+import { InquiriesModule } from "../inquiries/inquiries.module";
+import { ReportsModule } from "../reports/reports.module";
+import { MessagesModule } from "../messages/messages.module";
+import { AuditModule } from "../audit/audit.module";
+import { SettingsModule } from "../settings/settings.module";
+import { ContentReads } from "../content/content.mcp";
+import { FormReads } from "../forms/forms.mcp";
+import { InquiryReads } from "../inquiries/inquiries.mcp";
+import { ReportReads } from "../reports/reports.mcp";
+import { MessageReads } from "../messages/messages.mcp";
+import { TrackingReads } from "../audit/audit.mcp";
+import { SettingsReads } from "../settings/settings.mcp";
+import { NoteReads } from "../clients/directory/notes.mcp";
+import { WeeklyReads } from "../projects/briefs/weekly.mcp";
 import { Module } from "@nestjs/common";
 import { SummaryRead } from "../dashboard/my-work/summary.mcp";
 import { ClientReads } from "../clients/directory/clients.mcp";
@@ -27,6 +43,13 @@ import { CallService } from "./transport/call.service";
 
 @Module({
   imports: [
+    ContentModule,
+    FormsModule,
+    InquiriesModule,
+    ReportsModule,
+    MessagesModule,
+    AuditModule,
+    SettingsModule,
     DashboardModule,
     ClientsModule,
     ProjectsModule,
@@ -42,6 +65,15 @@ import { CallService } from "./transport/call.service";
     AuthorizationService,
     McpService,
     ToolRegistry,
+    ContentReads,
+    FormReads,
+    InquiryReads,
+    ReportReads,
+    MessageReads,
+    TrackingReads,
+    SettingsReads,
+    NoteReads,
+    WeeklyReads,
     SummaryRead,
     ClientReads,
     ProjectReads,
