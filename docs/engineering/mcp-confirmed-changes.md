@@ -28,6 +28,7 @@ Only after explicit agreement, send `confirm_change` the returned `code` and the
 - A locked claim erases the input and summary before applying the operation. The service checks the approved permissions, current access and relevant record state again. A stale proposal requires a fresh preview.
 - The portal service, Tracking event with AI origin, successful call history and minimal receipt commit in one serializable transaction. Existing creation retry keys use the confirmation ID. Chat and notification events are deferred until commit.
 - A retry with the same valid proof returns the saved receipt. An interrupted claim without a receipt never runs again. Check the record before making any new request. The activity ledger links preparation and confirmation by ID without storing codes, summaries or tool arguments.
+- A change that breaks is logged as `mcp_change_failed` with its operation, request ID and error type, never the error message.
 - Expiry is enforced by the database clock. Cleanup jobs share an agency and expiry minute across replicas. A periodic sweep also removes expired proposals for active agencies after downtime. A queue delay never extends validity.
 - To keep discovery within 64 KiB, connections with write access omit optional read output schemas from the listing. The API still validates the full replies.
 
