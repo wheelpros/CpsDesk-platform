@@ -42,6 +42,13 @@ export class PostsService {
 
   async page(agencyId: string, user: UserRow, query: ContentListQuery): Promise<ContentPage> {
     const viewer = await this.viewers.of(agencyId, user);
+    return this.listFor(agencyId, viewer, query);
+  }
+  async listFor(
+    agencyId: string,
+    viewer: ContentViewer,
+    query: ContentListQuery,
+  ): Promise<ContentPage> {
     const { rows, total, awaiting } = await this.posts.page(agencyId, viewer, query);
     const items = rows.map((row) => presentCard(viewer, row));
     return { ...pageFrom(items, total, query.page), awaiting };
@@ -72,6 +79,9 @@ export class PostsService {
 
   async get(agencyId: string, user: UserRow, postId: string): Promise<Post> {
     const viewer = await this.viewers.of(agencyId, user);
+    return this.getFor(agencyId, viewer, postId);
+  }
+  async getFor(agencyId: string, viewer: ContentViewer, postId: string) {
     return presentPost(viewer, await this.visible(agencyId, viewer, postId));
   }
 

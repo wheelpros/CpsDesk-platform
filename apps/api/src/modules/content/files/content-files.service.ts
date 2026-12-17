@@ -5,6 +5,7 @@ import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { cleanFileName, sniffDocument } from "../../../core/storage/upload/document-kind";
 import type { Upload } from "../../../core/storage/upload/read-upload";
+import type { WebpImage } from "../../../core/storage/image/reencode-image";
 import { toStoredImage } from "../../../core/storage/image/stored-image";
 import { StorageService } from "../../../core/storage/storage.service";
 import { canEditPost } from "../content-rules";
@@ -42,7 +43,38 @@ export class ContentFilesService {
     actor: Actor,
   ): Promise<Post> {
     await this.editable(agencyId, user, postId);
-    const prepared = await prepare(kind, upload);
+    return this.store(agencyId, user, postId, kind, await prepare(kind, upload), actor);
+  }
+
+  async addImage(
+    agencyId: string,
+    user: UserRow,
+    postId: string,
+    image: WebpImage,
+    actor: Actor,
+    onRollback: (cleanup: () => Promise<void>) => void,
+  ) {
+    await this.editable(agencyId, user, postId);
+    return this.store(
+      agencyId,
+      user,
+      postId,
+      "image",
+      { bytes: image.content, name: "image.webp", contentType: image.contentType },
+      actor,
+      onRollback,
+    );
+  }
+
+  private async store(
+    agencyId: string,
+    user: UserRow,
+    postId: string,
+    kind: ContentFileKind,
+    prepared: Prepared,
+    actor: Actor,
+    onRollback?: (cleanup: () => Promise<void>) => void,
+  ) {
     const folder = `content/${postId}`;
     const put = await this.storage.put(agencyId, folder, prepared.bytes, prepared.contentType);
     const outcome = await this.files
@@ -54,6 +86,7 @@ export class ContentFilesService {
     if (outcome !== "added") await this.storage.removeQuietly([put.key]);
     if (outcome === "gone") throw notFound();
     if (outcome === "full") throw new ConflictException("This list is full");
+    onRollback?.(() => this.storage.removeQuietly([put.key]));
     return this.posts.get(agencyId, user, postId);
   }
 

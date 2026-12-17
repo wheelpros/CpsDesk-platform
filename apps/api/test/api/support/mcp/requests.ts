@@ -15,8 +15,10 @@ export function invoke(
   token: string,
   options: {
     host?: string;
+    publicInquiries?: boolean;
     headers?: Record<string, string>;
     method?: string;
+    params?: object;
     version?: string;
     name?: string;
     args?: object;
@@ -26,7 +28,8 @@ export function invoke(
   const method = options.method ?? "tools/call";
   const version = options.version ?? "2026-07-28";
   const call = method === "tools/call";
-  return send(new URL("/api/mcp", "https://" + (options.host ?? "demo") + ".cpsdesk.test"), {
+  const path = options.publicInquiries ? "/api/mcp/public" : "/api/mcp";
+  return send(new URL(path, "https://" + (options.host ?? "demo") + ".cpsdesk.test"), {
     method: "POST",
     signal: options.signal,
     headers: {
@@ -34,7 +37,8 @@ export function invoke(
       "content-type": "application/json",
       "mcp-method": method,
       "mcp-protocol-version": version,
-      ...(call && { "mcp-name": options.name ?? "whoami" }),
+      ...((call || method === "prompts/get") && { "mcp-name": options.name ?? "whoami" }),
+      ...(method === "resources/read" && { "mcp-name": options.name ?? "" }),
       ...(token && { authorization: "Bearer " + token }),
       ...options.headers,
     },
@@ -43,6 +47,7 @@ export function invoke(
       id: 1,
       method,
       params: {
+        ...options.params,
         ...(call && { name: options.name ?? "whoami", arguments: options.args ?? {} }),
         _meta: {
           "io.modelcontextprotocol/protocolVersion": version,

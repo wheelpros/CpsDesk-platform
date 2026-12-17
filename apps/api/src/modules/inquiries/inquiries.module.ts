@@ -42,6 +42,6 @@ import { PublicInquiryService } from "./public/public-inquiry.service";
     PublicInquiryRepository,
     PublicInquiryService,
   ],
-  exports: [NewLeadsSource],
+  exports: [PublicInquiryService, InquiriesService, LeadsService, NewLeadsSource],
 })
 export class InquiriesModule {}

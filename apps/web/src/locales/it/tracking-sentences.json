@@ -68,6 +68,14 @@
         "approval_withdrawn": "<who>{{who}}</who> ha ritirato la richiesta di approvazione di <what>{{what}}</what>",
         "approval_answered": "<who>{{who}}</who> ha risposto alla richiesta di approvazione di <what>{{what}}</what>"
       },
+      "team_form": {
+        "sent": "<who>{{who}}</who> ha inviato un modulo del team",
+        "closed": "<who>{{who}}</who> ha chiuso un modulo del team",
+        "reopened": "<who>{{who}}</who> ha riaperto un modulo del team",
+        "answered": "<who>{{who}}</who> ha risposto a un modulo del team",
+        "exported": "<who>{{who}}</who> ha esportato le risposte a un modulo del team",
+        "downloaded": "<who>{{who}}</who> ha scaricato un allegato di un modulo del team"
+      },
       "form": {
         "created": "<who>{{who}}</who> ha creato il modulo <what>{{what}}</what>",
         "updated": "<who>{{who}}</who> ha modificato il modulo <what>{{what}}</what>",
@@ -85,6 +93,7 @@
         "closed": "<who>{{who}}</who> ha chiuso il modulo di richiesta <what>{{what}}</what>",
         "duplicated": "<who>{{who}}</who> ha copiato un modulo di richiesta come <what>{{what}}</what>",
         "deleted": "<who>{{who}}</who> ha eliminato il modulo di richiesta <what>{{what}}</what>",
+        "answered": "<who>{{who}}</who> ha inviato una risposta a <what>{{what}}</what>",
         "leads_exported": "<who>{{who}}</who> ha esportato i contatti di <what>{{what}}</what>"
       },
       "lead": {
@@ -123,6 +132,7 @@
         "folder_deleted": "<who>{{who}}</who> ha eliminato la cartella <what>{{what}}</what>"
       },
       "report": {
+        "work_saved": "<who>{{who}}</who> ha salvato il lavoro nel rapporto di attività",
         "requested": "<who>{{who}}</who> ha richiesto il report <what>{{what}}</what>",
         "plan_changed": "<who>{{who}}</who> ha modificato il piano del report <what>{{what}}</what>",
         "withdrawn": "<who>{{who}}</who> ha ritirato il report <what>{{what}}</what>",
@@ -176,6 +186,8 @@
         "restored": "<who>{{who}}</who> ha ripristinato il reparto <what>{{what}}</what>"
       },
       "connected_app": {
+        "message_sent": "<who>{{who}}</who> ha inviato un messaggio in chat",
+        "marked_read": "<who>{{who}}</who> ha segnato elementi come letti",
         "client_registered": "<who>{{who}}</who> ha registrato un client OAuth",
         "client_suspended": "<who>{{who}}</who> ha sospeso un client OAuth",
         "client_revoked": "<who>{{who}}</who> ha revocato un client OAuth",

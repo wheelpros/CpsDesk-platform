@@ -40,6 +40,13 @@ export class MeetingNotifier {
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
+  async clientAudience(agencyId: string, id: string, actorId: string) {
+    const found = await this.people.peopleOf(agencyId, id, actorId);
+    return found
+      ? clientRecipients(found, actorId).map(({ userId, email }) => ({ userId, email }))
+      : [];
+  }
+
   /** Something the team did, told to the client side. */
   async toClient(
     agency: AgencyRow,

@@ -65,6 +65,7 @@ export class PublicBookingService {
       agency.id,
       request.id,
       link.id,
+      link.tokenHash,
       {
         agencyId: agency.id,
         clientAccountId: request.clientAccountId,

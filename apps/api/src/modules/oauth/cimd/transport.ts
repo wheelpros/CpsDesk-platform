@@ -1,10 +1,7 @@
 import { Injectable } from "@nestjs/common";
-import { lookup } from "node:dns/promises";
-import { once } from "node:events";
-import { get } from "node:https";
+import { publicGet } from "../../../core/http/public-https";
 import type { IncomingMessage } from "node:http";
 
-import { publicAddress } from "./destination";
 import { documentProfile } from "./document";
 import { freshness } from "./freshness";
 
@@ -35,39 +32,6 @@ export async function readDocument(response: IncomingMessage) {
 export class DocumentTransport {
   async retrieve(id: string, signal: AbortSignal) {
     if (!documentProfile(id)) throw new Error("Unapproved metadata source");
-    signal.throwIfAborted();
-    const { hostname, pathname } = new URL(id);
-    // getaddrinfo cannot be cancelled. Stop waiting at the same deadline as TLS and body I/O.
-    const addresses = await Promise.race([
-      lookup(hostname, { all: true }),
-      once(signal, "abort").then((): never => {
-        throw new Error("Metadata timeout");
-      }),
-    ]);
-    signal.throwIfAborted();
-    if (!addresses.length || addresses.some((entry) => !publicAddress(entry.address)))
-      throw new Error("Unsafe destination");
-    // Dial the validated address directly. SNI and certificate verification use the original host.
-    const address = addresses.find((entry) => entry.family === 4) ?? addresses[0]!;
-    const request = get({
-      hostname: address.address,
-      port: 443,
-      servername: hostname,
-      path: pathname,
-      headers: { host: hostname, accept: "application/json" },
-      rejectUnauthorized: true,
-      agent: false,
-      signal,
-      maxHeaderSize: 16384,
-    });
-    try {
-      const response = await new Promise<IncomingMessage>((resolve, reject) => {
-        request.once("error", reject);
-        request.once("response", resolve);
-      });
-      return await readDocument(response);
-    } finally {
-      request.destroy();
-    }
+    return publicGet(new URL(id), "application/json", signal, readDocument);
   }
 }

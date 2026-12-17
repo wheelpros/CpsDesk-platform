@@ -6,7 +6,7 @@ import { useBuilderContext } from "../builder-context";
 /** The four kinds of answer, for a question that goes in at `index`. */
 export function KindPicker({ index }: { index: number }) {
   const { t } = useTranslation();
-  const { insertQuestion } = useBuilderContext();
+  const { audience, insertQuestion } = useBuilderContext();
   return (
     <div className="grid gap-2 tablet:grid-cols-4 tablet:gap-2.5">
       {FORM_QUESTION_TYPES.map((type) => {
@@ -20,7 +20,13 @@ export function KindPicker({ index }: { index: number }) {
           >
             <Icon className="row-span-2 size-6 text-(--tint) tablet:row-span-1" aria-hidden />
             <span className="text-sm font-bold">{t(`forms.type.${type}`)}</span>
-            <span className="text-[13px] text-ink/80">{t(`forms.typeHint.${type}`)}</span>
+            <span className="text-[13px] text-ink/80">
+              {t(
+                type === "file" && audience === "team"
+                  ? "teamForms.file"
+                  : `forms.typeHint.${type}`,
+              )}
+            </span>
           </button>
         );
       })}

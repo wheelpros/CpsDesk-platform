@@ -3,9 +3,9 @@ import { Logger } from "@nestjs/common";
 import { beforeAll, expect, it, vi } from "vitest";
 import { z } from "zod";
 import {
-  ACCESS_SCOPES,
+  CORE_SCOPES,
   contentWarning,
-  readNames,
+  coreReadAreas,
   type AccessScope,
   type ReadName,
 } from "@cpsdesk/contracts";
@@ -20,7 +20,8 @@ import { coreRecords, inputsFor, notice } from "../support/mcp/core-records";
 import { signIn } from "../support/test-app";
 
 const fixture = mcpFixture(false, true);
-const areas = [...ACCESS_SCOPES];
+const readNames = Object.keys(coreReadAreas) as (keyof typeof coreReadAreas)[];
+const areas = [...CORE_SCOPES];
 const range = { from: "2027-01-01", to: "2027-01-07" };
 
 async function connect(access: AccessScope[] = areas, cookie = fixture().cookie) {

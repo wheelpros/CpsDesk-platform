@@ -32,7 +32,20 @@ export class FormsService {
 
   async page(agencyId: string, user: UserRow, query: FormsQuery): Promise<FormPage> {
     const viewer = await this.viewers.staff(agencyId, user);
-    const { items, total, ...summary } = await this.forms.page(agencyId, viewer, query);
+    return this.listFor(agencyId, viewer, query);
+  }
+  async listFor(
+    agencyId: string,
+    viewer: StaffFormsViewer,
+    query: FormsQuery,
+    responsesOnly = false,
+  ) {
+    const { items, total, ...summary } = await this.forms.page(
+      agencyId,
+      viewer,
+      query,
+      responsesOnly,
+    );
     return { ...pageFrom(items, total, query.page), ...summary };
   }
 
@@ -44,6 +57,35 @@ export class FormsService {
   async open(agencyId: string, user: UserRow, id: string): Promise<FormDetail> {
     const viewer = await this.viewers.staff(agencyId, user);
     return this.visible(agencyId, viewer, id);
+  }
+
+  /** Connected app drafts always wait for review. They never reach clients or trigger delivery. */
+  async saveDraft(
+    agencyId: string,
+    user: UserRow,
+    input: CreateForm,
+    actor: Actor,
+    existing?: { id: string; version: number },
+  ) {
+    const viewer = await this.viewers.staff(agencyId, user);
+    if (!existing) {
+      const id = await this.writes.create(agencyId, viewer, input, "review", actor);
+      if (!id) throw notFound();
+      return id;
+    }
+    const form = await this.visible(agencyId, viewer, existing.id);
+    refuseUnless(form, "edit");
+    if (form.released) throw formChanged();
+    const removed = await this.writes.update(
+      agencyId,
+      viewer,
+      existing.id,
+      { ...input, version: existing.version },
+      "review",
+      actor,
+    );
+    if (!removed) throw notFound();
+    return existing.id;
   }
 
   async create(
@@ -96,11 +138,7 @@ export class FormsService {
   }
 
   /** The form, if the viewer may open it. Otherwise the same 404 as a missing one. */
-  private async visible(
-    agencyId: string,
-    viewer: StaffFormsViewer,
-    id: string,
-  ): Promise<FormDetail> {
+  async visible(agencyId: string, viewer: StaffFormsViewer, id: string): Promise<FormDetail> {
     const form = isUuid(id) ? await this.forms.find(agencyId, viewer, id) : null;
     if (!form) throw notFound();
     return form;

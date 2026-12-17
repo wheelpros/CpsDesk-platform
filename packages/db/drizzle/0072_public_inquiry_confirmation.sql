@@ -1,0 +1,4 @@
+ALTER TABLE "mcp_confirmations" ALTER COLUMN "user_id" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "mcp_confirmations" ALTER COLUMN "grant_hash" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "mcp_confirmations" ADD COLUMN "visitor_hash" text;--> statement-breakpoint
+ALTER TABLE "mcp_confirmations" ADD CONSTRAINT "mcp_confirmations_identity" CHECK (("mcp_confirmations"."visitor_hash" is null and "mcp_confirmations"."user_id" is not null and "mcp_confirmations"."grant_hash" is not null and "mcp_confirmations"."operation" <> 'submit_inquiry_response') or ("mcp_confirmations"."visitor_hash" is not null and "mcp_confirmations"."user_id" is null and "mcp_confirmations"."grant_hash" is null and "mcp_confirmations"."operation" = 'submit_inquiry_response'));

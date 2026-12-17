@@ -19,11 +19,10 @@ export class ActivityService {
       (!personal && !(await this.permissions.can(agencyId, user, "events.view")))
     )
       throw new ForbiddenException();
-    const { rows, total } = await this.history.page(
-      agencyId,
-      query,
-      personal ? user.id : undefined,
-    );
+    return this.list(agencyId, query, personal ? user.id : undefined);
+  }
+  async list(agencyId: string, query: ActivityQuery, owner?: string) {
+    const { rows, total } = await this.history.page(agencyId, query, owner);
     const items = rows.map(({ applicationId, createdAt, ...row }) => ({
       ...row,
       application: applicationId ? appName(applicationId) : null,

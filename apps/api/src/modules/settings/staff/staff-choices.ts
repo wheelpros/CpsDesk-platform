@@ -7,6 +7,8 @@ export interface CurrentPlacement {
   id: string;
   departmentId: string | null;
   managerId: string | null;
+  managerName: string | null;
+  departmentName: string | null;
 }
 
 /**
@@ -20,12 +22,19 @@ export class StaffChoices {
   async assertValid(agencyId: string, current: CurrentPlacement | null, input: UpdateStaff) {
     const { people, departments } = await this.list.options(agencyId);
     const { departmentId, reportsToId } = input;
+    const department = departments.find((d) => d.id === departmentId);
+    const manager = people.find((p) => p.id === reportsToId);
     const keepsDepartment = departmentId === current?.departmentId;
-    if (departmentId && !keepsDepartment && !departments.some((d) => d.id === departmentId)) {
+    if (departmentId !== null && !keepsDepartment && !department) {
       throw new BadRequestException("departmentId: Choose a department from the list");
     }
-    if (!reportsToId || reportsToId === current?.managerId) return;
-    if (!people.some((person) => person.id === reportsToId)) {
+    const placement = {
+      department:
+        departmentId === null ? null : (department?.name ?? current?.departmentName ?? null),
+      manager: reportsToId === null ? null : (manager?.name ?? current?.managerName ?? null),
+    };
+    if (reportsToId === null || reportsToId === current?.managerId) return placement;
+    if (!manager) {
       throw new BadRequestException("reportsToId: Choose an active staff member");
     }
     if (current && (await this.wouldLoop(agencyId, current.id, reportsToId))) {
@@ -34,6 +43,7 @@ export class StaffChoices {
         message: "reportsToId: They can't report to someone who reports to them",
       });
     }
+    return placement;
   }
 
   private async wouldLoop(agencyId: string, personId: string, managerId: string) {

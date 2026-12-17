@@ -89,7 +89,7 @@ export class AppModule {
         SettingsModule,
         HealthModule,
         DemoModule,
-        ...(config.MCP_PILOT ? [McpModule] : []),
+        ...(config.MCP_PILOT ? [McpModule.register(config.MCP_PUBLIC_INQUIRIES)] : []),
       ],
       providers: [
         { provide: APP_CONFIG, useValue: config },
