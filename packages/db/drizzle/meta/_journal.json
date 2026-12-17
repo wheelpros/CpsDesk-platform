@@ -470,6 +470,41 @@
       "when": 1797499657270,
       "tag": "0066_mcp_call_request",
       "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1797509490358,
+      "tag": "0067_mcp_confirmations",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1797509492502,
+      "tag": "0068_mcp_confirmations_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1797510026044,
+      "tag": "0069_team_forms",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1797510028026,
+      "tag": "0070_team_forms_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1797520829340,
+      "tag": "0071_team_form_send_key",
+      "breakpoints": true
     }
   ]
 }

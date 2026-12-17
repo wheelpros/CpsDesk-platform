@@ -10,7 +10,9 @@ import {
 import type { UserRow } from "../auth/sessions/sessions.repository";
 import { PermissionsRepository } from "./permissions.repository";
 
-type PermissionSubject = Pick<UserRow, "kind" | "role" | "id">;
+type PermissionSubject = Pick<UserRow, "kind" | "role" | "id"> & {
+  approvedPermissions?: ReadonlySet<Permission>;
+};
 
 /**
  * Permissions are read from the database on every check, so a change the
@@ -20,7 +22,8 @@ type PermissionSubject = Pick<UserRow, "kind" | "role" | "id">;
 export class PermissionService {
   constructor(private readonly rows: PermissionsRepository) {}
 
-  async can(agencyId: string, user: UserRow, permission: Permission): Promise<boolean> {
+  async can(agencyId: string, user: PermissionSubject, permission: Permission): Promise<boolean> {
+    if (user.approvedPermissions && !user.approvedPermissions.has(permission)) return false;
     const rows = await this.rows.rowsFor(agencyId, user.id, user.role);
     return decide(principalOf(user), permission, rows).allowed;
   }
@@ -41,10 +44,13 @@ export class PermissionService {
 
   async held(agencyId: string, user: PermissionSubject): Promise<Permission[]> {
     if (user.kind !== "staff") return [];
-    return effectivePermissions(
+    const current = effectivePermissions(
       principalOf(user),
       await this.rows.rowsFor(agencyId, user.id, user.role),
     );
+    return user.approvedPermissions
+      ? current.filter((key) => user.approvedPermissions?.has(key))
+      : current;
   }
 }
 

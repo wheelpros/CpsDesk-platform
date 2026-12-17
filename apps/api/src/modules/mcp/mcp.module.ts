@@ -1,3 +1,43 @@
+import { BrandingChanges } from "../settings/branding/branding.changes";
+import { PhotosModule } from "../photos/photos.module";
+import { PhotoChanges } from "../photos/photos.changes";
+import { ImageLinks } from "../../core/storage/image/image-links";
+import { CommunicationsChanges } from "../messages/communications.changes";
+import { AppointmentsChanges } from "../meetings/appointments.changes";
+import { PublicationChanges } from "../content/publication.changes";
+import { ProjectPhaseChanges } from "../projects/phases/project-phase.changes";
+import { ReviewChanges } from "../reports/review.changes";
+import { AccountChanges } from "../profile/account.changes";
+import { ProfileModule } from "../profile/profile.module";
+import { ConfirmationExpiry } from "./changes/confirmation-expiry";
+import { NoteChanges } from "../clients/details/notes.changes";
+import { PhaseChanges } from "../projects/phases/phases.changes";
+import { ContentChanges } from "../content/content.changes";
+import { FormChanges } from "../forms/forms.changes";
+import { InquiryChanges } from "../inquiries/inquiries.changes";
+import { ReportChanges } from "../reports/reports.changes";
+import { MessageChanges } from "../messages/messages.changes";
+import { NotificationChanges } from "../notifications/inbox/notifications.changes";
+import { ChangeTools } from "./changes/change-tools";
+import { ConfirmationRepository } from "./changes/confirmation.repository";
+import { RecordNamesRepository } from "./changes/record-names.repository";
+import { ConfirmationService } from "./changes/confirmation.service";
+import { ContentModule } from "../content/content.module";
+import { FormsModule } from "../forms/forms.module";
+import { InquiriesModule } from "../inquiries/inquiries.module";
+import { ReportsModule } from "../reports/reports.module";
+import { MessagesModule } from "../messages/messages.module";
+import { AuditModule } from "../audit/audit.module";
+import { SettingsModule } from "../settings/settings.module";
+import { ContentReads } from "../content/content.mcp";
+import { FormReads } from "../forms/forms.mcp";
+import { InquiryReads } from "../inquiries/inquiries.mcp";
+import { ReportReads } from "../reports/reports.mcp";
+import { MessageReads } from "../messages/messages.mcp";
+import { TrackingReads } from "../audit/audit.mcp";
+import { SettingsReads } from "../settings/settings.mcp";
+import { NoteReads } from "../clients/directory/notes.mcp";
+import { WeeklyReads } from "../projects/briefs/weekly.mcp";
 import { Module } from "@nestjs/common";
 import { SummaryRead } from "../dashboard/my-work/summary.mcp";
 import { ClientReads } from "../clients/directory/clients.mcp";
@@ -27,6 +67,15 @@ import { CallService } from "./transport/call.service";
 
 @Module({
   imports: [
+    PhotosModule,
+    ProfileModule,
+    ContentModule,
+    FormsModule,
+    InquiriesModule,
+    ReportsModule,
+    MessagesModule,
+    AuditModule,
+    SettingsModule,
     DashboardModule,
     ClientsModule,
     ProjectsModule,
@@ -39,9 +88,41 @@ import { CallService } from "./transport/call.service";
   ],
   controllers: [McpController, ActivityController],
   providers: [
+    ImageLinks,
+    BrandingChanges,
+    PhotoChanges,
     AuthorizationService,
     McpService,
     ToolRegistry,
+    ChangeTools,
+    ConfirmationRepository,
+    RecordNamesRepository,
+    ConfirmationService,
+    ConfirmationExpiry,
+    NoteChanges,
+    PhaseChanges,
+    ContentChanges,
+    FormChanges,
+    InquiryChanges,
+    ReportChanges,
+    MessageChanges,
+    NotificationChanges,
+    CommunicationsChanges,
+    AppointmentsChanges,
+    PublicationChanges,
+    ProjectPhaseChanges,
+    ReviewChanges,
+    AccountChanges,
+
+    ContentReads,
+    FormReads,
+    InquiryReads,
+    ReportReads,
+    MessageReads,
+    TrackingReads,
+    SettingsReads,
+    NoteReads,
+    WeeklyReads,
     SummaryRead,
     ClientReads,
     ProjectReads,

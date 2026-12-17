@@ -1,3 +1,7 @@
+import { useSearch, useNavigate } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
+import { Tabs, TabsList, TabsContent, TabsTrigger } from "@/shared/ui/tabs";
+import { TeamFormsPage } from "../team-forms/team-forms-page";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { ClientFormsPage } from "./client/client-forms-page";
 import { StaffFormsPage } from "./staff/staff-forms-page";
@@ -5,5 +9,29 @@ import { StaffFormsPage } from "./staff/staff-forms-page";
 /** One address for both: staff build and review forms, clients answer them. */
 export function FormsPage() {
   const user = useSignedInUser();
-  return user.kind === "client" ? <ClientFormsPage /> : <StaffFormsPage />;
+  const { t } = useTranslation();
+  const { team, open } = useSearch({ from: "/app/forms" });
+  const navigate = useNavigate();
+  if (user.kind === "client") return <ClientFormsPage />;
+  if (!user.permissions.includes("pages.forms"))
+    return <TeamFormsPage open={team ? open : undefined} />;
+  return (
+    <Tabs
+      value={team ? "team" : "clients"}
+      onValueChange={(value) =>
+        void navigate({ to: "/forms", search: value === "team" ? { team: true } : {} })
+      }
+    >
+      <TabsList aria-label={t("forms.title")} className="mb-5">
+        <TabsTrigger value="clients">{t("teamForms.clients")}</TabsTrigger>
+        <TabsTrigger value="team">{t("teamForms.title")}</TabsTrigger>
+      </TabsList>
+      <TabsContent value="clients">
+        <StaffFormsPage />
+      </TabsContent>
+      <TabsContent value="team">
+        <TeamFormsPage open={open} />
+      </TabsContent>
+    </Tabs>
+  );
 }

@@ -1,6 +1,11 @@
 # MCP automatic OAuth registration
 
 This document describes the identity-only pilot. See [core reads](mcp-core-reads.md) for the optional staff tools, approvals and rollback.
+See [staff reads](mcp-staff-reads.md) for the optional Step 3 tools, prompts, and record attachments.
+See [image links](mcp-image-links.md) for optional draft images, branding and profile photos.
+See [confirmed changes](mcp-confirmed-changes.md) for the Step 4 write approvals, summary and retry rules.
+See [shared changes](mcp-shared-changes.md) for Step 5 approvals, delivery and paginated discovery.
+See [administrative changes](mcp-admin-changes.md) for Step 8 staff invitations, role and personal permissions, and phase deletion.
 
 **Current authorization** Local [Phase 7A readiness work](mcp-phase-7.md) follows the merged [Phase 6 evidence](mcp-phase-6.md) and [Phase 5 review](mcp-phase-5.md). See [decision 0003](decisions/0003-mcp-client-trust-and-registration.md) and the [five-client evidence](mcp-client-compatibility.md). Later work, real host tests, deployments, pushes, merges and infrastructure changes require owner approval. Finish the MCP workstream before independent platform refactors.
 

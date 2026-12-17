@@ -7,5 +7,8 @@ export interface StaffTool {
   name: string;
   /** The area a person must have approved. Null for identity, which every connection has. */
   access: AccessScope | null;
-  register(server: McpServer, principal: StaffPrincipal): void;
+  /** Additional approval for the optional draft image field. */
+  imageAccess?: "content_images:write";
+  available?: (principal: StaffPrincipal) => boolean;
+  register(server: McpServer, principal: StaffPrincipal, attachments?: boolean): void;
 }

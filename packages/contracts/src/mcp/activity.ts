@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { accessScope } from "../connected-apps/access";
+import { changeNames } from "./changes";
 import { readNames } from "./reads";
 import { pageOf, pageQuerySchema } from "../shared/paging";
 
@@ -18,7 +19,9 @@ export const activityQuery = z.strictObject({
   module: z.union([z.enum(["identity", "unknown"]), accessScope]).optional(),
   actor: z.string().trim().max(150).optional(),
   outcome: callOutcome.optional(),
-  operation: z.enum(["whoami", "unknown", ...readNames]).optional(),
+  operation: z
+    .enum(["whoami", "unknown", ...readNames, ...changeNames, "confirm_change"])
+    .optional(),
   day: z.iso.date().optional(),
 });
 export type ActivityQuery = z.infer<typeof activityQuery>;

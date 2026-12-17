@@ -55,6 +55,7 @@
     "kinds": {
       "forms": {
         "needs_review": "أرسل <b>{{actor}}</b> النموذج <b>{{title}}</b> للمراجعة",
+        "team": "نموذج جديد بانتظارك: <b>{{title}}</b>",
         "released": "نموذج جديد بانتظارك: <b>{{title}}</b>",
         "changed": "تم تحديث النموذج <b>{{title}}</b>",
         "approved": "وافق <b>{{actor}}</b> على النموذج <b>{{title}}</b>",

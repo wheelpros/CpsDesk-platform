@@ -3,6 +3,7 @@ import type { Permission } from "@cpsdesk/permissions";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom, type PageRequest } from "../../../core/http/paging";
 import { staffReads } from "../../../core/permissions/staff-reads";
+import { ClientDetailsRepository } from "../details/client-details.repository";
 import { CompanyDirectoryRepository } from "./company-directory.repository";
 
 interface DirectoryViewer {
@@ -18,7 +19,19 @@ function scopeOf(viewer: DirectoryViewer) {
 
 @Injectable()
 export class CompanyDirectoryService {
-  constructor(private readonly companies: CompanyDirectoryRepository) {}
+  constructor(
+    private readonly companies: CompanyDirectoryRepository,
+    private readonly details: ClientDetailsRepository,
+  ) {}
+  async myNote(agencyId: string, viewer: DirectoryViewer, id: string) {
+    const { note } = await this.noteSnapshot(agencyId, viewer, id);
+    return { note: note?.body ?? null };
+  }
+  async noteSnapshot(agencyId: string, viewer: DirectoryViewer, id: string) {
+    if (!viewer.holds.has("clients.edit")) throw new ForbiddenException();
+    const company = await this.overview(agencyId, viewer, id);
+    return { company, note: await this.details.noteSnapshot(agencyId, id, viewer.id) };
+  }
 
   async page(agencyId: string, viewer: DirectoryViewer, query: PageRequest) {
     const { rows, total } = await this.companies.page(agencyId, scopeOf(viewer), query);

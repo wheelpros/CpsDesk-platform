@@ -32,7 +32,7 @@ import { FormReviewService } from "./review/form-review.service";
     MyFormsController,
     ClientFormsController,
   ],
-  exports: [FormsService, MyFormsService],
+  exports: [FormNotifier, FormReviewService, FormResponsesService, FormsService, MyFormsService],
   providers: [
     FormsViewerService,
     FormsRepository,

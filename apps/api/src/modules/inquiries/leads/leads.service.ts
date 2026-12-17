@@ -18,7 +18,7 @@ import { LeadDetailRepository, type StoredLead } from "./lead-detail.repository"
 import { LeadExportRepository } from "./lead-export.repository";
 import { leadSheet } from "./lead-sheet";
 import { LeadWritesRepository } from "./lead-writes.repository";
-import { LeadsRepository } from "./leads.repository";
+import { LeadsRepository, type LeadDates } from "./leads.repository";
 
 export interface ExportedLeads {
   fileName: string;
@@ -48,13 +48,19 @@ export class LeadsService {
 
   async page(agencyId: string, user: UserRow, query: LeadsQuery): Promise<LeadPage> {
     const viewer = await this.viewers.of(agencyId, user);
+    return this.listFor(agencyId, viewer, query);
+  }
+  async listFor(agencyId: string, viewer: InquiryViewer, query: LeadsQuery, dates?: LeadDates) {
     const ownedBy = query.workable && !viewer.manages ? viewer.id : null;
-    const { items, total, counts } = await this.leads.page(agencyId, query, ownedBy);
+    const { items, total, counts } = await this.leads.page(agencyId, query, ownedBy, dates);
     return { ...pageFrom(items, total, query.page), counts };
   }
 
   async open(agencyId: string, user: UserRow, id: string): Promise<LeadDetail> {
     const viewer = await this.viewers.of(agencyId, user);
+    return this.readFor(agencyId, viewer, id);
+  }
+  async readFor(agencyId: string, viewer: InquiryViewer, id: string) {
     return this.detailFor(viewer, await this.find(agencyId, id));
   }
 

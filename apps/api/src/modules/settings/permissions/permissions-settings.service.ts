@@ -38,7 +38,7 @@ export class PermissionsSettingsService {
     return { rows: PERMISSION_KEYS.map((permission) => roleRow(permission, saved)) };
   }
 
-  async saveRoles(agencyId: string, actorId: string, input: RolePermissionChanges, actor: Actor) {
+  async prepareRoles(agencyId: string, actorId: string, input: RolePermissionChanges) {
     const changes = input.changes.map((change) => ({
       ...change,
       permission: known(change.permission),
@@ -54,6 +54,11 @@ export class PermissionsSettingsService {
       const refusal = permissionChangeRefusal(acting, keys, role);
       if (refusal) throw staffRefusal(refusal);
     }
+    return changes;
+  }
+
+  async saveRoles(agencyId: string, actorId: string, input: RolePermissionChanges, actor: Actor) {
+    const changes = await this.prepareRoles(agencyId, actorId, input);
     await this.choices.saveRoleChoices(agencyId, changes, actor);
     return this.roles(agencyId);
   }
@@ -68,13 +73,12 @@ export class PermissionsSettingsService {
     };
   }
 
-  async savePerson(
+  async preparePerson(
     agencyId: string,
     actorId: string,
     userId: string,
     input: PersonPermissionChanges,
-    actor: Actor,
-  ): Promise<PersonPermissions> {
+  ) {
     const target = isUuid(userId) ? await this.staff.find(agencyId, userId) : null;
     if (!target) throw notFound();
     const changes = input.changes.map((change) => ({
@@ -90,8 +94,19 @@ export class PermissionsSettingsService {
         null,
       );
     if (refusal) throw staffRefusal(refusal);
-    await this.choices.savePersonChoices(agencyId, target.id, changes, actor);
-    return this.person(agencyId, target.id);
+    return { changes, status: target.status };
+  }
+
+  async savePerson(
+    agencyId: string,
+    actorId: string,
+    userId: string,
+    input: PersonPermissionChanges,
+    actor: Actor,
+  ): Promise<PersonPermissions> {
+    const { changes } = await this.preparePerson(agencyId, actorId, userId, input);
+    await this.choices.savePersonChoices(agencyId, userId, changes, actor);
+    return this.person(agencyId, userId);
   }
 
   private async actingStaffer(agencyId: string, actorId: string): Promise<Staffer> {

@@ -40,12 +40,24 @@ export class StaffAccessService {
 
   async capture(identity: StaffIdentity, chosen: readonly AccessScope[]) {
     if (!chosen.length) return {};
-    return captureCeiling(chosen, await this.held(identity));
+    const person = await this.staff.active(identity.agencyId, identity.userId);
+    if (!person) throw new ForbiddenException();
+    return captureCeiling(
+      chosen,
+      new Set(await this.permissions.held(identity.agencyId, person)),
+      person.role,
+    );
   }
 
   async discover(connection: StaffConnection) {
     if (!Object.keys(connection.approved).length) return closed;
-    return liveAccess(connection, await this.held(connection));
+    const person = await this.staff.active(connection.agencyId, connection.userId);
+    if (!person) throw new ForbiddenException();
+    return liveAccess(
+      connection,
+      new Set(await this.permissions.held(connection.agencyId, person)),
+      person.role,
+    );
   }
 
   async forRead(connection: ReadContext) {

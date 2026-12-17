@@ -49,6 +49,11 @@ export interface TestApp {
 export async function startTestApp(
   options: {
     coreReads?: boolean;
+    staffReads?: boolean;
+    changes?: boolean;
+    images?: boolean;
+    shared?: boolean;
+    adminChanges?: boolean;
     pilot?: boolean | "multi";
     redis?: boolean;
     rateLimitPerMinute?: number;
@@ -73,6 +78,11 @@ export async function startTestApp(
   const config: AppConfig = {
     NODE_ENV: "test",
     MCP_CORE_READS: options.coreReads,
+    MCP_IMAGE_LINKS: options.images,
+    MCP_CONFIRMED_CHANGES: options.changes,
+    MCP_SHARED_CHANGES: options.shared,
+    MCP_ADMIN_CHANGES: options.adminChanges,
+    MCP_STAFF_READS: options.staffReads,
     DATABASE_URL: database.appUrl,
     REDIS_URL: redis?.getConnectionUrl(),
     BASE_DOMAIN,

@@ -134,13 +134,18 @@ export class MeetingsService {
   }
 
   async answer(agency: AgencyRow, user: UserRow, id: string, input: AnswerMeeting, actor: Actor) {
+    await this.respond(agency, user, id, input, actor);
+    return this.read(agency.id, user, id);
+  }
+
+  /** A declined unassigned request may immediately leave this staff member's scope. */
+  async respond(agency: AgencyRow, user: UserRow, id: string, input: AnswerMeeting, actor: Actor) {
     const viewer = await this.viewers.booker(agency.id, user);
     const meeting = await visibleMeeting(this.meetings, agency.id, viewer, id);
     const plan = planAnswer(viewer, meeting, input, new Date());
     if (!plan) throw cantDoThat();
     await applyChange(this.writes, agency.id, id, input.version, { ...plan.write, actor });
     await this.notifier.toClient(agency, id, plan.event, viewer.id, input.message);
-    return this.read(agency.id, user, id);
   }
 
   async cancel(agency: AgencyRow, user: UserRow, id: string, input: CancelMeeting, actor: Actor) {

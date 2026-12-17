@@ -31,6 +31,13 @@ export class InquiriesService {
 
   async page(agencyId: string, user: UserRow, query: InquiriesQuery): Promise<InquiryPage> {
     const viewer = await this.viewers.of(agencyId, user);
+    return this.listFor(agencyId, viewer, query);
+  }
+  async listFor(
+    agencyId: string,
+    viewer: InquiryViewer,
+    query: InquiriesQuery,
+  ): Promise<InquiryPage> {
     const { items, total, ...summary } = await this.inquiries.page(agencyId, query, viewer.id);
     return { ...pageFrom(items, total, query.page), ...summary, canManage: viewer.manages };
   }
@@ -113,7 +120,7 @@ export class InquiriesService {
    * The owner must be someone who can follow leads up, and a new closing day
    * can't already be over. An unchanged one may be: the inquiry has simply ended.
    */
-  private async checkInput(
+  async checkInput(
     agency: AgencyRow,
     input: CreateInquiry,
     storedClosesOn: string | null,
@@ -126,11 +133,7 @@ export class InquiriesService {
     }
   }
 
-  private async visible(
-    agencyId: string,
-    viewer: InquiryViewer,
-    id: string,
-  ): Promise<InquiryDetail> {
+  async visible(agencyId: string, viewer: InquiryViewer, id: string): Promise<InquiryDetail> {
     const inquiry = isUuid(id) ? await this.inquiries.find(agencyId, id, viewer.id) : null;
     if (!inquiry) throw notFound();
     return { ...inquiry, canManage: viewer.manages };
