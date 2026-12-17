@@ -4,7 +4,7 @@ import { once } from "node:events";
 import { get } from "node:https";
 import type { IncomingMessage } from "node:http";
 
-import { publicAddress } from "./destination";
+import { publicAddress } from "../../../core/http/public-address";
 import { documentProfile } from "./document";
 import { freshness } from "./freshness";
 
