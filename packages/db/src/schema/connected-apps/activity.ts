@@ -17,6 +17,8 @@ export const mcpCalls = pgTable(
     operation: text("operation").notNull(),
     outcome: text("outcome").notNull(),
     durationMs: integer("duration_ms").notNull(),
+    // Ties the call to the audit entries it caused. Null on calls made before it was kept.
+    requestId: text("request_id"),
     createdAt: createdAt(),
   },
   (t) => [
