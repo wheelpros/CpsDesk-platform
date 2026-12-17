@@ -15,9 +15,11 @@ const connection = (n: number, applicationName: string) => ({
   expiresAt: "2099-12-31T09:00:00.000Z",
 });
 
+type Choice = { id: string; access: string[] };
+
 export async function mockConnectedApps(
   page: Page,
-  options: { stale?: boolean; empty?: boolean; personName?: string } = {},
+  options: { stale?: boolean; empty?: boolean; personName?: string; available?: string[] } = {},
 ) {
   const person = {
     id: "00000000-0000-4000-8000-0000000000aa",
@@ -27,17 +29,19 @@ export async function mockConnectedApps(
   let rows = options.empty ? [] : [connection(1, "Claude"), connection(2, "ChatGPT")];
   let revision = 1;
   let staffEnabled = true;
-  let allowed = ["cpsdesk-claude", "cpsdesk-chatgpt"];
+  let allowed: Choice[] = ["cpsdesk-claude", "cpsdesk-chatgpt"].map((id) => ({ id, access: [] }));
+  const chosen = (id: string) => allowed.find((app) => app.id === id);
 
   const list = () => ({ total: rows.length, page: 1, pageSize: 10 });
   const policy = () => ({
     revision,
     staffEnabled,
+    available: options.available ?? [],
     applications: ["ChatGPT", "Claude"].map((name) => ({
       id: `cpsdesk-${name.toLowerCase()}`,
       name,
-      capabilities: ["whoami"],
-      allowed: allowed.includes(`cpsdesk-${name.toLowerCase()}`),
+      access: chosen(`cpsdesk-${name.toLowerCase()}`)?.access ?? [],
+      allowed: !!chosen(`cpsdesk-${name.toLowerCase()}`),
       connections: rows.filter((row) => row.applicationName === name).length,
     })),
     people: rows.length ? [{ ...person, connections: rows.length }] : [],
@@ -98,9 +102,9 @@ export async function mockConnectedApps(
       return route.fulfill({ json: { disconnected, revision: ++revision } });
     }
     if (method === "PUT") {
-      const update = body as { staffEnabled: boolean; applications: string[] };
+      const update = body as { staffEnabled: boolean; applications: Choice[] };
       ({ staffEnabled, applications: allowed } = update);
-      const kept = rows.filter((row) => staffEnabled && allowed.includes(row.applicationId));
+      const kept = rows.filter((row) => staffEnabled && chosen(row.applicationId));
       const disconnected = rows.length - kept.length;
       rows = kept;
       revision += 1;

@@ -1,4 +1,4 @@
-import type { ConnectionPolicy } from "@cpsdesk/contracts";
+import type { AllowedApplication, ConnectionPolicy } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -9,15 +9,17 @@ import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { FormAlert } from "@/shared/ui/form-alert";
 import { toast } from "@/shared/ui/sonner";
 import { SwitchRow } from "@/shared/ui/switch-row";
-import { directorApi, registrationQuery, useDirectorChange } from "./director-api";
+import { AppChoice } from "./app-choice";
+import { directorApi, registrationQuery, useDirectorChange } from "../director-api";
+import { sameChoice, savedChoice } from "./policy-choice";
 import { DISCONNECT_WORD, policyConfirmation } from "./policy-confirmation";
 import { RegistrationHint } from "./registration-hint";
 
-/** The Director's choice: staff access on or off, and which apps. Saved as one. */
+/** The Director's choice: staff access on or off, which apps and what each may view. Saved as one. */
 export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
   const { t } = useTranslation();
   const registrations = useQuery(registrationQuery);
-  const saved = policy.applications.filter((app) => app.allowed).map((app) => app.id);
+  const saved = savedChoice(policy);
   const [enabled, setEnabled] = useState(policy.staffEnabled);
   const [chosen, setChosen] = useState(saved);
   const [confirming, setConfirming] = useState(false);
@@ -33,16 +35,13 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
     setConfirming(false);
   });
 
-  const unchanged =
-    enabled === policy.staffEnabled &&
-    chosen.length === saved.length &&
-    chosen.every((id) => saved.includes(id));
+  const unchanged = enabled === policy.staffEnabled && sameChoice(chosen, saved);
   const needsApp = enabled && chosen.length === 0;
   const confirmation = policyConfirmation(policy, enabled, chosen);
   const submit = () =>
     save.mutate({ revision: policy.revision, staffEnabled: enabled, applications: chosen });
-  const toggle = (id: string, on: boolean) =>
-    setChosen(on ? [...chosen, id] : chosen.filter((other) => other !== id));
+  const choose = (id: string, choice: AllowedApplication | undefined) =>
+    setChosen([...chosen.filter((other) => other.id !== id), ...(choice ? [choice] : [])]);
 
   return (
     <Card aria-labelledby="connected-apps-policy">
@@ -51,7 +50,11 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
           <CardTitle id="connected-apps-policy">
             {t("connectedApps.director.policyTitle")}
           </CardTitle>
-          <CardDescription>{t("connectedApps.director.capability")}</CardDescription>
+          <CardDescription>
+            {t(
+              `connectedApps.director.${policy.available.length ? "capabilityAreas" : "capability"}`,
+            )}
+          </CardDescription>
         </div>
       </CardHeader>
       <div className="grid gap-5 px-4 py-5 tablet:px-6">
@@ -64,25 +67,25 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
         />
         <fieldset disabled={!enabled || save.isPending}>
           <legend className="mb-3 text-sm font-bold">{t("connectedApps.director.apps")}</legend>
-          <div className="grid gap-3 tablet:grid-cols-2">
+          <div className="grid items-start gap-3 tablet:grid-cols-2">
             {policy.applications.map((app) => (
-              <div key={app.id} className="rounded-control border border-line p-4">
-                <SwitchRow
-                  label={<bdi>{app.name}</bdi>}
-                  hint={
-                    <>
-                      {t("connectedApps.director.connections", { count: app.connections })}
-                      <RegistrationHint
-                        applicationId={app.id}
-                        registrations={registrations.isError ? undefined : registrations.data}
-                      />
-                    </>
-                  }
-                  checked={chosen.includes(app.id)}
-                  onChange={(on) => toggle(app.id, on)}
-                  disabled={!enabled || save.isPending}
-                />
-              </div>
+              <AppChoice
+                key={app.id}
+                app={app}
+                available={policy.available}
+                choice={chosen.find((choice) => choice.id === app.id)}
+                hint={
+                  <>
+                    {t("connectedApps.director.connections", { count: app.connections })}
+                    <RegistrationHint
+                      applicationId={app.id}
+                      registrations={registrations.isError ? undefined : registrations.data}
+                    />
+                  </>
+                }
+                disabled={!enabled || save.isPending}
+                onChange={(choice) => choose(app.id, choice)}
+              />
             ))}
           </div>
         </fieldset>

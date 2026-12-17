@@ -16,6 +16,8 @@ const copy = {
     staffAccess: "Staff can connect apps",
     save: "Save",
     saved: "Settings saved",
+    claudeAreas: /^What .?Claude.? can view$/,
+    projects: "Projects and phases",
     everyone: "Disconnect everyone",
     ended: "2 connections ended",
     empty: "No active connections.",
@@ -38,6 +40,8 @@ const copy = {
     staffAccess: "يمكن للموظفين ربط التطبيقات",
     save: "حفظ",
     saved: "تم حفظ الإعدادات",
+    claudeAreas: /Claude.? عرضه$/,
+    projects: "المشاريع والمراحل",
     everyone: "قطع اتصال الجميع",
     ended: "تم إنهاء اتصالين",
     empty: "لا توجد اتصالات نشطة.",
@@ -128,6 +132,31 @@ for (const lang of ["en", "ar"] as const) {
       await expect(toast).toContainText(m.ended);
       await expect(page.getByText(m.empty)).toBeVisible();
       expect(sent[0]?.body).toMatchObject({ revision: 1, staffEnabled: false });
+    });
+
+    test("the Director opens one area for one app", async ({ page }) => {
+      const available = ["clients:read", "projects:read"];
+      const sent = await mockConnectedApps(page, { available });
+      await page.goto(settings);
+      const areas = page.getByRole("group", { name: m.claudeAreas });
+      const projects = areas.getByRole("switch", { name: m.projects });
+      await expect(projects).not.toBeChecked();
+      await expectNoViolations(page);
+      const save = page.getByRole("button", { name: m.save, exact: true });
+      await expect(save).toBeDisabled();
+      await projects.focus();
+      await page.keyboard.press("Space");
+      await save.click();
+      await expect(page.getByText(m.saved)).toBeVisible();
+      await expect(page.getByRole("alertdialog")).toHaveCount(0);
+      expect(sent).toHaveLength(1);
+      const { applications } = sent[0]!.body as { applications: unknown[] };
+      expect(applications).toHaveLength(2);
+      expect(applications).toContainEqual({ id: "cpsdesk-claude", access: ["projects:read"] });
+      expect(applications).toContainEqual({ id: "cpsdesk-chatgpt", access: [] });
+
+      await page.getByRole("switch", { name: "Claude" }).click();
+      await expect(areas).toHaveCount(0);
     });
 
     test("filters fit long names and can be cleared after the last match is removed", async ({
