@@ -43,7 +43,12 @@ export class CommunicationsChanges {
           if (id) {
             const { chat, parties } = await this.chats.visible(agency.id, viewer, id);
             requireChange(chat.kind === kind && canWrite(parties, viewer));
-            return { state: [parties, chat.lastSeq], apply: () => send(id) };
+            const other = parties.staff.id === user.id ? parties.peer : parties.staff;
+            return {
+              state: [parties, chat.lastSeq],
+              names: { [chat.id]: (parties.client ?? other)?.name ?? "" },
+              apply: () => send(id),
+            };
           }
           requireChange(recipientId);
           const contact: OpenChat =

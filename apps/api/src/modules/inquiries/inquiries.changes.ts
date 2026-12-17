@@ -15,6 +15,7 @@ export class InquiryChanges {
           await this.inquiries.checkInput(agency, input, before.closesOn);
           return {
             state: before,
+            names: { [before.id]: before.title },
             apply: async () =>
               (
                 await this.inquiries.update(

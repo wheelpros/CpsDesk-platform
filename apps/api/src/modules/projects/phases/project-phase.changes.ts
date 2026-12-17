@@ -29,8 +29,10 @@ export class ProjectPhaseChanges {
           const state = await this.phases.prepareUpdate(agency.id, user, projectId, id, fields);
           const input = { ...fields, version: state.record.phase.version };
           phaseValuesOf(input);
+          const { phase } = state.record;
           return {
             state,
+            names: { [phase.id]: phase.title },
             apply: async () => {
               await this.phases.update(agency.id, user, projectId, id, input, actor);
               return id;

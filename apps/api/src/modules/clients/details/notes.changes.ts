@@ -19,6 +19,7 @@ export class NoteChanges {
           const state = await this.directory.noteSnapshot(agency.id, viewer, id);
           return {
             state,
+            names: { [state.company.id]: state.company.name },
             apply: async () => {
               await this.details.saveNote(agency.id, user, id, body, actor);
               return id;

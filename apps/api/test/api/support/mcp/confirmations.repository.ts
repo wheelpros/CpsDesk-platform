@@ -1,4 +1,5 @@
 import {
+  clientAccounts,
   createDb,
   withTenant,
   mcpConfirmations,
@@ -38,6 +39,18 @@ export async function inspectProof(portal: TestApp, code: string, expire = false
         events: events.filter((event) => calls.some((call) => event.requestId === call.requestId)),
       };
     });
+  } finally {
+    await pool.end();
+  }
+}
+
+export async function renameClient(portal: TestApp, clientId: string, name: string) {
+  const agencyId = await agencyIdOf(portal.app, "demo");
+  const { db, pool } = createDb(portal.database.appUrl, 1);
+  try {
+    await withTenant(db, agencyId, (tx) =>
+      tx.update(clientAccounts).set({ name }).where(eq(clientAccounts.id, clientId)),
+    );
   } finally {
     await pool.end();
   }

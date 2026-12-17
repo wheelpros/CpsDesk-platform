@@ -45,6 +45,9 @@ it("proposes, books and cancels meetings without allowing forced overlaps", asyn
   expect(
     await (await send({ name: "add_meeting", args: { ...meeting, force: true } })).json(),
   ).not.toHaveProperty("result.structuredContent");
+  const { summary } = await prepare(send, "cancel_meeting", { id, reason: "Moved" });
+  expect(summary).toContain('id = "Launch" (');
+  expect(summary).toContain('attendee = "Test"');
   await apply(send, "cancel_meeting", { id, reason: "Moved" });
   expect(await get("meetings/" + id)).toMatchObject({ status: "cancelled" });
 });
@@ -81,6 +84,8 @@ it("rotates one booking link, never exposes its token and does not resend on ret
   expect(JSON.stringify(receipt)).not.toContain(previous);
   expect((await view(previous)).statusCode).toBe(200);
   const resend = await prepare(send, "resend_booking_request", { id });
+  expect(resend.summary).toContain('id = "Check schedule" (');
+  expect(resend.summary).toContain('guest email = "' + guest.email + '"');
   expect(await confirm(send, resend)).toHaveProperty("result.structuredContent.id", id);
   await portal.mailSettled();
   const next = token();

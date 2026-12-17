@@ -20,6 +20,8 @@ export class FormChanges {
           const form = await this.forms.open(agency.id, user, id);
           requireChange(form.can.review);
           return {
+            names: { [form.id]: form.title },
+            about: { client: form.client.name, author: form.author.name },
             state: [
               form,
               await this.notifier.reviewAudience(agency.id, id, decision === "approve"),
@@ -63,6 +65,7 @@ export class FormChanges {
           const client = await this.client(ctx, input.clientId);
           return {
             state: [form.version, client],
+            names: { [form.id]: form.title },
             apply: () =>
               this.forms.saveDraft(agency.id, user, input, actor, { id, version: form.version }),
           };
