@@ -6,14 +6,18 @@ Section 1 and the last column of section 4 describe what is live. The rest is th
 
 The zone for `cpsdesk.com` is at Hostinger. Every name on our server has its own A record, route and certificate from the HTTP challenge. There is no wildcard.
 
-| Name                         | Value           | Serves                                 |
-| ---------------------------- | --------------- | -------------------------------------- |
-| `@`                          | `72.61.167.209` | The company website, on another server |
-| `demo`, `demo-files`         | `179.67.214.38` | The demo and its file store            |
-| `<agency>`, `<agency>-files` | `179.67.214.38` | The first agency and its file store    |
-| `coolify`                    | `179.67.214.38` | Coolify                                |
+| Name                  | Value           | Serves                                 |
+| --------------------- | --------------- | -------------------------------------- |
+| `@`                   | `72.61.167.209` | The company website, on another server |
+| `demo`, `demo-files`  | `179.67.214.38` | The demo and its file store            |
+| `<portal>`, `<files>` | `179.67.214.38` | The first agency and its file store    |
+| `coolify`             | `179.67.214.38` | Coolify                                |
 
-A new agency needs two records pointing to its own server, one for the portal and one for the file store, and then the environment in section 4.
+A new agency needs two records pointing to its own server, one for the portal and one for the file store, and then the environment in section 4. The agency picks both addresses on a domain it owns:
+
+- **Portal on a subdomain**, such as `portal.acme.com`. The usual choice, because the bare domain often holds the company's website.
+- **Portal on the bare domain**, such as `acme.com`. The configuration allows it, but it hasn't been tried on a live server. `www.acme.com` isn't answered as the portal, so redirect it.
+- **File store** on any other address, such as `files.acme.com`. It is set in `S3_ENDPOINT` and has no tie to the portal's name.
 
 ### The earlier domain
 
@@ -91,12 +95,13 @@ When the labels are in place, add one Cloudflare record: `*`, A, the server's ad
 
 ## 4. Environment
 
-| Variable             | Shared platform                              | An agency's own server         |
-| -------------------- | -------------------------------------------- | ------------------------------ |
-| `BASE_DOMAIN`        | `example.com`                                | the agency's domain            |
-| `WEB_URL_TEMPLATE`   | `https://{subdomain}.example.com`            | the same pattern on its domain |
-| `TRUST_PROXY`        | `uniquelocal`                                | `uniquelocal`                  |
-| `DATABASE_OWNER_URL` | only for migrations and the agencies command | the same                       |
+| Variable             | Shared platform                              | An agency's own server                                                                               |
+| -------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `BASE_DOMAIN`        | `example.com`                                | the portal's address without its first label: `acme.com` for `portal.acme.com`, `com` for `acme.com` |
+| `WEB_URL_TEMPLATE`   | `https://{subdomain}.example.com`            | `https://{subdomain}.` and then `BASE_DOMAIN`                                                        |
+| `S3_ENDPOINT`        | the file store's address                     | the file store's address                                                                             |
+| `TRUST_PROXY`        | `uniquelocal`                                | `uniquelocal`                                                                                        |
+| `DATABASE_OWNER_URL` | only for migrations and the agencies command | the same                                                                                             |
 
 With `TRUST_PROXY` off, every visitor shares the proxy's address, and so one sign-in allowance.
 
