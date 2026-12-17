@@ -6,12 +6,12 @@ Section 1 and the last column of section 4 describe what is live. The rest is th
 
 The zone for `cpsdesk.com` is at Hostinger. Every name on our server has its own A record, route and certificate from the HTTP challenge. There is no wildcard.
 
-| Name                   | Value           | Serves                                 |
-| ---------------------- | --------------- | -------------------------------------- |
-| `@`                    | `72.61.167.209` | The company website, on another server |
-| `demo`, `demo-files`   | `179.67.214.38` | The demo and its file store            |
-| `wzone`, `wzone-files` | `179.67.214.38` | The first agency and its file store    |
-| `coolify`              | `179.67.214.38` | Coolify                                |
+| Name                         | Value           | Serves                                 |
+| ---------------------------- | --------------- | -------------------------------------- |
+| `@`                          | `72.61.167.209` | The company website, on another server |
+| `demo`, `demo-files`         | `179.67.214.38` | The demo and its file store            |
+| `<agency>`, `<agency>-files` | `179.67.214.38` | The first agency and its file store    |
+| `coolify`                    | `179.67.214.38` | Coolify                                |
 
 A new agency needs two records pointing to its own server, one for the portal and one for the file store, and then the environment in section 4.
 
