@@ -24,6 +24,7 @@ import { InquiryChanges } from "../../inquiries/inquiries.changes";
 import { ReportChanges } from "../../reports/reports.changes";
 import { MessageChanges } from "../../messages/messages.changes";
 import { NotificationChanges } from "../../notifications/inbox/notifications.changes";
+import { logFailure } from "../registry/log-failure";
 import type { StaffTool } from "../registry/staff-tool";
 import { ConfirmationService, UnknownChange, StaleChange } from "./confirmation.service";
 import type { Change } from "./change";
@@ -119,8 +120,8 @@ export class ChangeTools {
             },
           },
           async (args, ctx) => {
+            const { signal } = ctx.mcpReq;
             try {
-              const signal = ctx.mcpReq.signal;
               const structuredContent = tool
                 ? await this.service.prepare(p, tool, args, signal)
                 : await this.service.confirm(p, this.changes, confirmInput.parse(args), signal);
@@ -129,7 +130,12 @@ export class ChangeTools {
                 content: [{ type: "text" as const, text: JSON.stringify(structuredContent) }],
               };
             } catch (error) {
-              return { isError: true, content: [{ type: "text" as const, text: failure(error) }] };
+              const text = failure(error);
+              if (text === changeFailure && !signal.aborted) {
+                const { requestId } = p;
+                logFailure({ event: "mcp_change_failed", operation: name, requestId }, error);
+              }
+              return { isError: true, content: [{ type: "text" as const, text }] };
             }
           },
         );

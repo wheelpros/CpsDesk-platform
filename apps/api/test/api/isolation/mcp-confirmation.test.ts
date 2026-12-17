@@ -1,4 +1,6 @@
-import { expect, it, beforeAll } from "vitest";
+import { Logger } from "@nestjs/common";
+import { expect, it, beforeAll, vi } from "vitest";
+import { ClientDetailsService } from "../../../src/modules/clients/details/client-details.service";
 import { mcpFixture } from "../support/mcp/fixture";
 import { staffConnection } from "../support/mcp/staff-reads";
 import { prepare, confirm, type Send } from "../support/mcp/changes";
@@ -110,6 +112,28 @@ it("quotes embedded newlines and direction changes inside the exact summary", as
   expect(
     await confirm(send, { ...proof, summary: proof.summary.replace("done", "todo") }),
   ).not.toHaveProperty("result.structuredContent");
+});
+it("hides why a change broke and logs only the kind of error", async () => {
+  const proof = await make();
+  const broken = vi
+    .spyOn(ClientDetailsService.prototype, "saveNote")
+    .mockRejectedValue(new TypeError("update client_notes"));
+  const logged = vi.spyOn(Logger.prototype, "error");
+  try {
+    const reply = JSON.stringify(await confirm(send, proof));
+    expect(reply).toContain("Unable to complete this request");
+    expect(reply).not.toContain("update client_notes");
+    expect(logged).toHaveBeenCalledWith({
+      event: "mcp_change_failed",
+      operation: "confirm_change",
+      requestId: expect.any(String),
+      errorType: "TypeError",
+    });
+    expect(JSON.stringify(logged.mock.calls)).not.toContain("update client_notes");
+  } finally {
+    broken.mockRestore();
+    logged.mockRestore();
+  }
 });
 it("needs a fresh summary once the record it names is renamed", async () => {
   const proof = await make();
