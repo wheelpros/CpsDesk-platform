@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { beforeAll, expect, it } from "vitest";
+import { Logger } from "@nestjs/common";
+import { beforeAll, expect, it, vi } from "vitest";
 import { z } from "zod";
 import {
   ACCESS_SCOPES,
@@ -14,6 +15,7 @@ import { authorize } from "../support/mcp/oauth/authorization";
 import { allowApps, everyApp } from "../support/mcp/policy";
 import { exchange, invoke } from "../support/mcp/requests";
 import { agencyIdOf, caller, signInAs } from "../support/people";
+import { AnnouncementsService } from "../../../src/modules/announcements/announcements.service";
 import { coreRecords, inputsFor, notice } from "../support/mcp/core-records";
 import { signIn } from "../support/test-app";
 
@@ -131,7 +133,7 @@ it("offers and executes all 15 approved reads across replicas without exposing i
     pageSize: 10,
   });
   expect(await read(token, "list_booking_requests")).toMatchObject({
-    items: [{ id: own.request, topic: "Schedule review" }],
+    items: [{ id: own.request, topic: "Schedule review", attendeeName: "Guest" }],
     pageSize: 10,
   });
   expect(await read(token, "list_my_notifications")).toMatchObject({ pageSize: 10 });
@@ -295,4 +297,35 @@ it("withholds a private reply on activity failure and records the recovered lega
   expect(await reply.text()).toContain(notice);
   const log = await caller(portal.app, "demo")(cookie, "GET", "/api/me/connected-apps/activity");
   expect(log.json().items[0]).toMatchObject({ operation: name, outcome: "success" });
+});
+
+it("hides why a read broke and logs only the kind of error", async () => {
+  const { first, portal, cookie } = fixture();
+  const token = await connect(["announcements:read"]);
+  const broken = vi
+    .spyOn(AnnouncementsService.prototype, "message")
+    .mockRejectedValue(new TypeError("select body from announcements"));
+  const logged = vi.spyOn(Logger.prototype, "error");
+  try {
+    const args = { id: own.announcement };
+    const reply = await invoke(first.fetch, token, { name: "get_announcement", args });
+    expect(await reply.json()).toMatchObject({
+      result: {
+        isError: true,
+        content: [{ text: "Unable to read this data. Try again later." }],
+      },
+    });
+    expect(logged).toHaveBeenCalledWith({
+      event: "mcp_read_failed",
+      operation: "get_announcement",
+      requestId: expect.any(String),
+      errorType: "TypeError",
+    });
+    expect(JSON.stringify(logged.mock.calls)).not.toContain("select body");
+  } finally {
+    broken.mockRestore();
+    logged.mockRestore();
+  }
+  const log = await caller(portal.app, "demo")(cookie, "GET", "/api/me/connected-apps/activity");
+  expect(log.json().items[0]).toMatchObject({ operation: "get_announcement", outcome: "failed" });
 });
