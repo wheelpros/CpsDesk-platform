@@ -27,6 +27,10 @@ function display(value: unknown, indent: string): string {
   );
 }
 
-export function summaryOf(tool: Change, args: Record<string, unknown>) {
-  return tool.title + display(args, "");
+export function summaryOf(
+  tool: Change,
+  args: Record<string, unknown>,
+  review?: Record<string, unknown>,
+) {
+  return tool.title + display(review ? { ...args, review } : args, "");
 }

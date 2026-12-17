@@ -1,3 +1,5 @@
+import { adminAreas, adminInputs } from "./admin-changes";
+export { adminAreas };
 import { sharedAreas, sharedInputs } from "./shared-changes";
 import { z } from "zod";
 import type { AccessScope } from "../connected-apps/access";
@@ -33,7 +35,7 @@ export const personalAreas = {
   remove_report_activity: "reports:write",
   save_end_of_day: "reports:write",
 } as const satisfies Record<string, AccessScope>;
-export const changeAreas = { ...personalAreas, ...sharedAreas };
+export const changeAreas = { ...personalAreas, ...sharedAreas, ...adminAreas };
 export type ChangeName = keyof typeof changeAreas;
 export const changeNames = Object.keys(changeAreas) as ChangeName[];
 export const confirmInput = z.strictObject({
@@ -48,6 +50,7 @@ const draft = createPostSchema
 const item = { reportId: id, activityId: id };
 export const changeInputs = {
   ...sharedInputs,
+  ...adminInputs,
   mark_notifications_read: readAllSchema
     .extend({ id: id.optional(), all: z.literal(true).optional() })
     .strict()

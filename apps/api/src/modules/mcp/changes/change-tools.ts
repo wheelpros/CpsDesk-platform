@@ -1,3 +1,5 @@
+import { StaffChanges } from "../../settings/staff/staff.changes";
+import { PermissionChanges } from "../../settings/permissions/permissions.changes";
 import { CommunicationsChanges } from "../../messages/communications.changes";
 import { AppointmentsChanges } from "../../meetings/appointments.changes";
 import { PublicationChanges } from "../../content/publication.changes";
@@ -48,6 +50,8 @@ export class ChangeTools {
     projectPhase: ProjectPhaseChanges,
     review: ReviewChanges,
     account: AccountChanges,
+    staff: StaffChanges,
+    permissions: PermissionChanges,
   ) {
     this.changes = [
       notes,
@@ -64,6 +68,8 @@ export class ChangeTools {
       projectPhase,
       review,
       account,
+      staff,
+      permissions,
     ].flatMap((module) => module.tools());
   }
   tools() {
@@ -92,7 +98,9 @@ export class ChangeTools {
               readOnlyHint: false,
               destructiveHint: !tool,
               idempotentHint: !tool || tool.immediate,
-              openWorldHint: !tool && SHARED_SCOPES.some((scope) => p.access.has(scope)),
+              openWorldHint:
+                !tool &&
+                (p.access.has("staff:write") || SHARED_SCOPES.some((scope) => p.access.has(scope))),
             },
           },
           async (args, ctx) => {

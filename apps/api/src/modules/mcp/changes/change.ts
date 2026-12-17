@@ -15,6 +15,8 @@ export interface ChangeContext {
   principal: StaffPrincipal;
 }
 interface Plan {
+  /** Only the fields the person must review, never the full state used for stale checks. */
+  review?: Record<string, unknown>;
   /** Only a digest is kept. No old private content is returned to the app. */
   state: unknown;
   apply: () => Promise<string | undefined>;

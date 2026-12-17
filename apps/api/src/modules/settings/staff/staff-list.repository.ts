@@ -72,6 +72,17 @@ export class StaffListRepository {
     });
   }
 
+  async emailTaken(agencyId: string, email: string) {
+    const [match] = await withTenant(this.db, agencyId, (tx) =>
+      tx
+        .select({ id: users.id })
+        .from(users)
+        .where(sql`lower(${users.email}) = lower(${email})`)
+        .limit(1),
+    );
+    return !!match;
+  }
+
   async find(agencyId: string, id: string): Promise<StaffRow | null> {
     const [row] = await withTenant(this.db, agencyId, (tx) =>
       selectStaff(tx).where(and(eq(users.id, id), eq(users.kind, "staff"))),

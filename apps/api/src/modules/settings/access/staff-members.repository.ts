@@ -13,7 +13,7 @@ import { DB } from "../../../core/database/database.module";
  * Staff as the staff rules see them: a role, and any Director-only key a
  * one-person grant handed them. Clients are never found here.
  */
-export type Staffer = StaffMember & { name: string };
+export type Staffer = StaffMember & { name: string; status: "active" | "deactivated" };
 
 @Injectable()
 export class StaffMembersRepository {
@@ -27,7 +27,7 @@ export class StaffMembersRepository {
     if (!ids.length) return new Map();
     return withTenant(this.db, agencyId, async (tx) => {
       const people = await tx
-        .select({ id: users.id, name: users.name, role: users.role })
+        .select({ id: users.id, name: users.name, role: users.role, status: users.status })
         .from(users)
         .where(and(inArray(users.id, ids), eq(users.kind, "staff")));
       const grants = await tx
@@ -64,5 +64,6 @@ function directorKeysOf(
     .filter((grant) => grant.userId === userId)
     .map((grant) => grant.permission)
     .filter(isPermission)
-    .filter(isDirectorOnly);
+    .filter(isDirectorOnly)
+    .sort();
 }

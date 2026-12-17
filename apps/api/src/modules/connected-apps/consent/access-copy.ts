@@ -1,3 +1,4 @@
+import { adminCopy } from "./admin-copy";
 import type { AccessScope, Locale } from "@cpsdesk/contracts";
 
 type Copy = {
@@ -17,6 +18,7 @@ export const accessCopy: Record<Locale, Copy> = {
     choose: "Choose what it can view",
     limit: "It sees only what you can see. You can untick anything you don't want to share.",
     areas: {
+      ...adminCopy.en,
       "chat_sending:write": "Send staff and client chat messages",
       "announcements:write": "Send announcements to staff or clients",
       "meetings:write": "Book, answer and cancel meetings and manage booking links",
@@ -61,6 +63,7 @@ export const accessCopy: Record<Locale, Copy> = {
     choose: "اختر ما يمكنه عرضه",
     limit: "يرى فقط ما يمكنك رؤيته. ألغِ تحديد أي شيء لا تريد مشاركته.",
     areas: {
+      ...adminCopy.ar,
       "chat_sending:write": "إرسال رسائل في محادثات الموظفين والعملاء",
       "announcements:write": "إرسال إعلانات للموظفين أو العملاء",
       "meetings:write": "حجز الاجتماعات والرد عليها وإلغاؤها وإدارة روابط الحجز",
@@ -105,6 +108,7 @@ export const accessCopy: Record<Locale, Copy> = {
     choose: "Choisissez ce qu’elle peut consulter",
     limit: "Elle ne voit que ce que vous pouvez voir. Décochez ce que vous ne voulez pas partager.",
     areas: {
+      ...adminCopy.fr,
       "chat_sending:write": "Envoyer des messages aux collègues et aux clients",
       "announcements:write": "Envoyer des annonces au personnel ou aux clients",
       "meetings:write":
@@ -153,6 +157,7 @@ export const accessCopy: Record<Locale, Copy> = {
     limit:
       "Sie sieht nur, was Sie sehen können. Entfernen Sie das Häkchen bei allem, was Sie nicht teilen möchten.",
     areas: {
+      ...adminCopy.de,
       "chat_sending:write": "Nachrichten an Mitarbeitende und Kunden senden",
       "announcements:write": "Ankündigungen an Mitarbeitende oder Kunden senden",
       "meetings:write": "Termine buchen, beantworten und absagen sowie Buchungslinks verwalten",
@@ -198,6 +203,7 @@ export const accessCopy: Record<Locale, Copy> = {
     choose: "Elige qué puede consultar",
     limit: "Solo ve lo que tú puedes ver. Desmarca lo que no quieras compartir.",
     areas: {
+      ...adminCopy.es,
       "chat_sending:write": "Enviar mensajes al personal y a clientes",
       "announcements:write": "Enviar anuncios al personal o a clientes",
       "meetings:write": "Programar, responder y cancelar reuniones y gestionar enlaces de reserva",
@@ -243,6 +249,7 @@ export const accessCopy: Record<Locale, Copy> = {
     choose: "Scegli cosa può consultare",
     limit: "Vede solo ciò che puoi vedere tu. Deseleziona ciò che non vuoi condividere.",
     areas: {
+      ...adminCopy.it,
       "chat_sending:write": "Inviare messaggi al personale e ai clienti",
       "announcements:write": "Inviare annunci al personale o ai clienti",
       "meetings:write":

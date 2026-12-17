@@ -44,9 +44,10 @@ export class ConfirmationService {
   ) {
     const key = randomUUID();
     if (tool.immediate) return this.apply(p, tool, args, key, signal);
-    const summary = summaryOf(tool, changeInputs[tool.name].parse(args));
+    const input = changeInputs[tool.name].parse(args);
+    const { stamp, plan } = await this.plan(p, tool, key, input);
+    const summary = summaryOf(tool, input, plan.review);
     requireChange(Buffer.byteLength(JSON.stringify(summary)) <= 16000);
-    const { stamp } = await this.plan(p, tool, key, args);
     signal.throwIfAborted();
     const code = newToken();
     p.confirmationId = key;
@@ -55,7 +56,7 @@ export class ConfirmationService {
       operation: tool.name,
       code,
       summary,
-      details: { input: args, stamp, summary },
+      details: { input, stamp, summary },
     });
     await this.expiry.schedule(p.agencyId, expiresAt);
     return pendingChange.parse({
@@ -87,8 +88,8 @@ export class ConfirmationService {
     const { input, stamp, summary } = saved.parse(row.details);
     // Reparse persisted JSON through the original schema before comparing it with the display.
     const fields = changeInputs[tool.name].parse(input);
-    requireChange(summary === proof.summary && summaryOf(tool, fields) === summary);
-    return this.apply(p, tool, fields, row.id, signal, stamp);
+    requireChange(summary === proof.summary);
+    return this.apply(p, tool, fields, row.id, signal, { stamp, summary });
   }
 
   private async plan(p: StaffPrincipal, tool: Change, key: string, input: unknown) {
@@ -120,15 +121,19 @@ export class ConfirmationService {
   private async apply(
     p: StaffPrincipal,
     tool: Change,
-    input: unknown,
+    input: Record<string, unknown>,
     key: string,
     signal: AbortSignal,
-    previous?: string,
+    previous?: { stamp: string; summary: string },
   ) {
     const start = performance.now();
     return this.confirmations.atomic(p.agencyId, async (tx: TenantTx) => {
       const { plan, stamp, actor } = await this.plan(p, tool, key, input);
-      if (previous && previous !== stamp) throw new StaleChange();
+      if (
+        previous &&
+        (previous.stamp !== stamp || summaryOf(tool, input, plan.review) !== previous.summary)
+      )
+        throw new StaleChange();
       signal.throwIfAborted();
       await afterCommit(async () => {
         p.recorded = true;

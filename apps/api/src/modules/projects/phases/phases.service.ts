@@ -12,7 +12,7 @@ import type {
   StaffPhasePage,
   UpdatePhase,
 } from "@cpsdesk/contracts";
-import type { Actor } from "@cpsdesk/db";
+import { afterCommit, type Actor } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
@@ -159,7 +159,7 @@ export class PhasesService {
     const keys = await this.writes.delete(agencyId, phaseId, actor);
     if (!keys) throw notFound();
     await this.notifier.phaseGone(agencyId, phaseId);
-    await this.storage.removeQuietly(keys);
+    await afterCommit(() => this.storage.removeQuietly(keys));
   }
 
   /** A teammate's own status or note on the phase; only they set it, nobody sets it for them. */

@@ -4,6 +4,7 @@ import {
   READ_SCOPES,
   WRITE_SCOPES,
   SHARED_SCOPES,
+  ADMIN_SCOPES,
   accessScope,
   type AccessScope,
 } from "@cpsdesk/contracts";
@@ -29,7 +30,9 @@ export class AccessCatalog {
     if (!this.config?.MCP_CORE_READS) return identityOnly;
     const reads = this.staffEnabled ? READ_SCOPES : CORE_SCOPES;
     if (!this.changesEnabled) return reads;
-    return [...reads, ...WRITE_SCOPES, ...(this.config.MCP_SHARED_CHANGES ? SHARED_SCOPES : [])];
+    const personal = [...reads, ...WRITE_SCOPES];
+    if (!this.config.MCP_SHARED_CHANGES) return personal;
+    return [...personal, ...SHARED_SCOPES, ...(this.config.MCP_ADMIN_CHANGES ? ADMIN_SCOPES : [])];
   }
 
   scope(access: readonly AccessScope[] = this.released) {
