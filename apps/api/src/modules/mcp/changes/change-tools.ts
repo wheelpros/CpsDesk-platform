@@ -1,5 +1,8 @@
+import { BrandingChanges } from "../../settings/branding/branding.changes";
+import { PhotoChanges } from "../../photos/photos.changes";
+import { AccessCatalog } from "../../oauth/access-catalog";
 import { HttpException, Injectable } from "@nestjs/common";
-import { changeAreas, changeInputs, confirmInput } from "@cpsdesk/contracts";
+import { changeAreas, changeInputs, textDraftInputs, confirmInput } from "@cpsdesk/contracts";
 import { z } from "zod";
 import { NoteChanges } from "../../clients/details/notes.changes";
 import { PhaseChanges } from "../../projects/phases/phases.changes";
@@ -28,6 +31,9 @@ export class ChangeTools {
   private readonly changes: Change[];
   constructor(
     private readonly service: ConfirmationService,
+    private readonly catalog: AccessCatalog,
+    branding: BrandingChanges,
+    photos: PhotoChanges,
     notes: NoteChanges,
     phases: PhaseChanges,
     content: ContentChanges,
@@ -38,6 +44,7 @@ export class ChangeTools {
     notifications: NotificationChanges,
   ) {
     this.changes = [
+      ...(catalog.imagesEnabled ? [branding, photos] : []),
       notes,
       phases,
       content,
@@ -54,6 +61,7 @@ export class ChangeTools {
   private entry(tool?: Change): StaffTool {
     const name = tool?.name ?? "confirm_change";
     const inputSchema: z.ZodObject = tool ? changeInputs[tool.name] : confirmInput;
+    const draft = name === "create_content_draft" || name === "update_content_draft";
     const description = tool
       ? tool.immediate
         ? tool.title
@@ -62,19 +70,27 @@ export class ChangeTools {
     return {
       name,
       access: tool ? changeAreas[tool.name] : null,
+      imageAccess: draft && this.catalog.imagesEnabled ? "content_images:write" : undefined,
       available: (p) =>
         tool ? tool.available(p) : this.changes.some((t) => !t.immediate && t.available(p)),
       register: (server, p) => {
+        const linked = draft && this.catalog.imagesEnabled && p.access.has("content_images:write");
+        const downloads =
+          linked || name === "set_logo" || name === "set_my_photo" || name === "add_login_slide";
+        const schema: z.ZodObject = draft && !linked ? textDraftInputs[name] : inputSchema;
         server.registerTool(
           name,
           {
-            description,
-            inputSchema,
+            description: downloads
+              ? description +
+                " Use a public HTTPS imageUrl. The image is fetched during preparation."
+              : description,
+            inputSchema: schema,
             annotations: {
               readOnlyHint: false,
               destructiveHint: !tool,
               idempotentHint: !tool || tool.immediate,
-              openWorldHint: false,
+              openWorldHint: downloads,
             },
           },
           async (args, ctx) => {

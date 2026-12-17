@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import type { WebpImage } from "../../../core/storage/image/reencode-image";
 import type { Change } from "./change";
 
 // Quote text, including embedded newlines and directional overrides. User text cannot
@@ -27,6 +29,9 @@ function display(value: unknown, indent: string): string {
   );
 }
 
-export function summaryOf(tool: Change, args: Record<string, unknown>) {
-  return tool.title + display(args, "");
+export function summaryOf(tool: Change, args: Record<string, unknown>, image?: WebpImage) {
+  const fields = image
+    ? { ...args, imageSha256: createHash("sha256").update(image.content).digest("hex") }
+    : args;
+  return tool.title + display(fields, "");
 }

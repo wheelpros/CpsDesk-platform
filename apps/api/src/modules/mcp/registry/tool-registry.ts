@@ -27,6 +27,7 @@ export function checkTools(tools: readonly StaffTool[], released: readonly Acces
   if (new Set(tools.map((tool) => tool.name)).size !== tools.length)
     throw new Error("Duplicate tool name");
   const used = new Set(tools.flatMap((tool) => tool.access ?? []));
+  for (const tool of tools) if (tool.imageAccess) used.add(tool.imageAccess);
   if (released.length !== used.size || !released.every((access) => used.has(access)))
     throw new Error("Released access and registered tools differ");
   return tools;

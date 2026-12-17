@@ -1,3 +1,7 @@
+import { BrandingChanges } from "../settings/branding/branding.changes";
+import { PhotosModule } from "../photos/photos.module";
+import { PhotoChanges } from "../photos/photos.changes";
+import { ImageLinks } from "../../core/storage/image/image-links";
 import { ConfirmationExpiry } from "./changes/confirmation-expiry";
 import { NoteChanges } from "../clients/details/notes.changes";
 import { PhaseChanges } from "../projects/phases/phases.changes";
@@ -55,6 +59,7 @@ import { CallService } from "./transport/call.service";
 
 @Module({
   imports: [
+    PhotosModule,
     ContentModule,
     FormsModule,
     InquiriesModule,
@@ -74,6 +79,9 @@ import { CallService } from "./transport/call.service";
   ],
   controllers: [McpController, ActivityController],
   providers: [
+    ImageLinks,
+    BrandingChanges,
+    PhotoChanges,
     AuthorizationService,
     McpService,
     ToolRegistry,

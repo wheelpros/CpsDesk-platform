@@ -40,7 +40,7 @@ import { TimeZoneService } from "./time-zone/time-zone.service";
     PermissionsSettingsController,
     DepartmentsController,
   ],
-  exports: [CompanyService, PermissionsSettingsService],
+  exports: [CompanyService, PermissionsSettingsService, BrandingService, SlidesService],
   providers: [
     TimeZoneService,
     TimeZoneRepository,

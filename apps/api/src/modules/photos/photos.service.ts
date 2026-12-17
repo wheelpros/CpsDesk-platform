@@ -1,3 +1,4 @@
+import type { WebpImage } from "../../core/storage/image/reencode-image";
 import { createHash } from "node:crypto";
 import { Injectable } from "@nestjs/common";
 import type { MyPhoto } from "@cpsdesk/contracts";
@@ -13,7 +14,14 @@ export class PhotosService {
   constructor(private readonly photos: PhotosRepository) {}
 
   async upload(agencyId: string, user: UserRow, upload: Buffer, actor: Actor): Promise<MyPhoto> {
-    const photo = await toProfilePhoto(upload);
+    return this.savePhoto(agencyId, user, await toProfilePhoto(upload), actor);
+  }
+
+  async currentHash(agencyId: string, userId: string) {
+    return (await this.photos.find(agencyId, userId))?.photo.sha256 ?? null;
+  }
+
+  async savePhoto(agencyId: string, user: UserRow, photo: WebpImage, actor: Actor) {
     const sha256 = createHash("sha256").update(photo.content).digest("hex");
     await this.photos.save(agencyId, user.id, { ...photo, sha256 }, actor);
     return { photoUrl: photoUrlOf(user.id, sha256) };

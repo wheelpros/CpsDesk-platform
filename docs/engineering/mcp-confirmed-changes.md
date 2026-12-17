@@ -2,6 +2,8 @@
 
 Step 4 adds 17 staff tools. All are off by default. It requires the staff pilot and core reads. Staff reads are optional. With all three features enabled, a fully approved Director can discover 61 tools including `whoami`.
 
+The optional [image links](mcp-image-links.md) switch adds six tools and an image field on each content draft tool. It requires separate approvals. The counts below describe the base feature.
+
 ## What a connection can do
 
 [Decision 0006](decisions/0006-mcp-access-by-area.md) applies independently to reading and changing data. An existing approval never gains any of these areas. Every write choice starts unticked. The Director must enable the area for the app and the person must approve it. The server checks current permissions and limits them to the ones captured at approval.

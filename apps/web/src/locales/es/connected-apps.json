@@ -28,6 +28,9 @@
       "content_write": "Cambiar tu estado y crear o editar borradores de publicaciones",
       "forms_write": "Crear o editar formularios sin publicar para revisión interna",
       "inquiries_write": "Crear consultas cerradas",
+      "branding_write": "Cambiar el logotipo de la agencia y gestionar las diapositivas de inicio de sesión",
+      "profile_photo_write": "Cambiar tu foto de perfil",
+      "content_images_write": "Añadir imágenes de enlaces a borradores que puedes editar",
       "reports_write": "Planificar tus informes y editar tus actividades y respuestas de fin de día"
     },
     "dates": "Conectada el {{connected}}, caduca el {{expires}}",

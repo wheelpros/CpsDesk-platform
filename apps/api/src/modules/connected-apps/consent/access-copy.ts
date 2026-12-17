@@ -17,6 +17,9 @@ export const accessCopy: Record<Locale, Copy> = {
     choose: "Choose what it can view",
     limit: "It sees only what you can see. You can untick anything you don't want to share.",
     areas: {
+      "branding:write": "Change the agency logo and manage sign-in slides",
+      "profile_photo:write": "Change your own profile photo",
+      "content_images:write": "Add pictures from links to content drafts you can edit",
       "notifications:write": "Mark your notifications as read",
       "messages:write": "Mark your staff and client chats as read",
       "client_notes:write": "Save or clear your private client notes",
@@ -50,6 +53,9 @@ export const accessCopy: Record<Locale, Copy> = {
     choose: "اختر ما يمكنه عرضه",
     limit: "يرى فقط ما يمكنك رؤيته. ألغِ تحديد أي شيء لا تريد مشاركته.",
     areas: {
+      "branding:write": "تغيير شعار الوكالة وإدارة شرائح تسجيل الدخول",
+      "profile_photo:write": "تغيير صورتك الشخصية",
+      "content_images:write": "إضافة صور من روابط إلى مسودات المحتوى التي يمكنك تعديلها",
       "notifications:write": "تعليم إشعاراتك كمقروءة",
       "messages:write": "تعليم محادثاتك مع الموظفين والعملاء كمقروءة",
       "client_notes:write": "حفظ ملاحظاتك الخاصة عن العملاء أو مسحها",
@@ -83,6 +89,10 @@ export const accessCopy: Record<Locale, Copy> = {
     choose: "Choisissez ce qu’elle peut consulter",
     limit: "Elle ne voit que ce que vous pouvez voir. Décochez ce que vous ne voulez pas partager.",
     areas: {
+      "branding:write": "Modifier le logo de l’agence et gérer les diapositives de connexion",
+      "profile_photo:write": "Modifier votre photo de profil",
+      "content_images:write":
+        "Ajouter des images à partir de liens aux brouillons que vous pouvez modifier",
       "notifications:write": "Marquer vos notifications comme lues",
       "messages:write": "Marquer vos discussions avec le personnel et les clients comme lues",
       "client_notes:write": "Enregistrer ou effacer vos notes privées sur les clients",
@@ -119,6 +129,9 @@ export const accessCopy: Record<Locale, Copy> = {
     limit:
       "Sie sieht nur, was Sie sehen können. Entfernen Sie das Häkchen bei allem, was Sie nicht teilen möchten.",
     areas: {
+      "branding:write": "Agenturlogo ändern und Anmeldefolien verwalten",
+      "profile_photo:write": "Eigenes Profilfoto ändern",
+      "content_images:write": "Bilder über Links zu bearbeitbaren Entwürfen hinzufügen",
       "notifications:write": "Eigene Benachrichtigungen als gelesen markieren",
       "messages:write": "Eigene Team- und Kundenchats als gelesen markieren",
       "client_notes:write": "Eigene private Kundennotizen speichern oder löschen",
@@ -153,6 +166,10 @@ export const accessCopy: Record<Locale, Copy> = {
     choose: "Elige qué puede consultar",
     limit: "Solo ve lo que tú puedes ver. Desmarca lo que no quieras compartir.",
     areas: {
+      "branding:write":
+        "Cambiar el logotipo de la agencia y gestionar las diapositivas de inicio de sesión",
+      "profile_photo:write": "Cambiar tu foto de perfil",
+      "content_images:write": "Añadir imágenes de enlaces a borradores que puedes editar",
       "notifications:write": "Marcar tus notificaciones como leídas",
       "messages:write": "Marcar tus chats con el equipo y los clientes como leídos",
       "client_notes:write": "Guardar o borrar tus notas privadas sobre clientes",
@@ -187,6 +204,9 @@ export const accessCopy: Record<Locale, Copy> = {
     choose: "Scegli cosa può consultare",
     limit: "Vede solo ciò che puoi vedere tu. Deseleziona ciò che non vuoi condividere.",
     areas: {
+      "branding:write": "Modifica il logo dell’agenzia e gestisci le diapositive di accesso",
+      "profile_photo:write": "Modifica la tua foto del profilo",
+      "content_images:write": "Aggiungi immagini da link alle bozze che puoi modificare",
       "notifications:write": "Segnare le tue notifiche come lette",
       "messages:write": "Segnare le tue chat con personale e clienti come lette",
       "client_notes:write": "Salvare o cancellare le tue note private sui clienti",

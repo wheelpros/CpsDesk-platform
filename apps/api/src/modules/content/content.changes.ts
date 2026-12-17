@@ -1,14 +1,33 @@
 import { Injectable } from "@nestjs/common";
-import { canSetContentStatus, needsContentEstimate, type CreatePost } from "@cpsdesk/contracts";
-import { change, requireChange, type ChangeContext } from "../mcp/changes/change";
+import { toStoredImage } from "../../core/storage/image/stored-image";
+import { ContentFilesService } from "./files/content-files.service";
+import {
+  CONTENT_IMAGE_MAX_BYTES,
+  CONTENT_IMAGE_LIMIT,
+  canSetContentStatus,
+  needsContentEstimate,
+  type CreatePost,
+} from "@cpsdesk/contracts";
+import {
+  change,
+  requireChange,
+  type ChangeContext,
+  type ChangeEffects,
+} from "../mcp/changes/change";
 import { PostsService } from "./posts/posts.service";
 import { PostChecks } from "./posts/post-checks";
 import { canCreate } from "./content-rules";
+
+function picture(imageUrl?: string) {
+  if (imageUrl === undefined) return;
+  return { url: imageUrl, limit: CONTENT_IMAGE_MAX_BYTES, convert: toStoredImage };
+}
 
 const unpublished = { publishNow: false, date: null, time: null };
 @Injectable()
 export class ContentChanges {
   constructor(
+    private readonly files: ContentFilesService,
     private readonly posts: PostsService,
     private readonly checks: PostChecks,
   ) {}
@@ -38,13 +57,16 @@ export class ContentChanges {
       change(
         "create_content_draft",
         "Create a content draft without scheduling or publishing.",
-        async (ctx, fields) => {
+        async (ctx, { imageUrl, ...fields }) => {
           const input = { ...fields, ...unpublished, idempotencyKey: ctx.key };
           const state = await this.check(ctx, input, []);
           return {
             state,
-            apply: async () =>
-              (await this.posts.create(ctx.agency.id, ctx.user, input, ctx.actor)).id,
+            image: picture(imageUrl),
+            apply: async (effects) => {
+              const post = await this.posts.create(ctx.agency.id, ctx.user, input, ctx.actor);
+              return this.attach(ctx, post.id, effects);
+            },
           };
         },
         (holds) => canCreate({ holds }),
@@ -52,22 +74,36 @@ export class ContentChanges {
       change(
         "update_content_draft",
         "Replace the fields of an unpublished content draft.",
-        async (ctx, { id, ...fields }) => {
+        async (ctx, { id, imageUrl, ...fields }) => {
           const { agency, user, actor } = ctx;
           const post = await this.posts.get(agency.id, user, id);
           requireChange(post.view === "staff" && !post.published && post.can.edit);
+          if (imageUrl) requireChange(post.images.length < CONTENT_IMAGE_LIMIT);
           const input = { ...fields, ...unpublished, version: post.version };
           const already = post.teammates.map((t) => t.id);
           if (!post.can.manage) requireChange(!input.teammates.length);
           const state = await this.check(ctx, input, already);
           return {
-            state: [post.version, post.teammates, state],
-            apply: async () => (await this.posts.update(agency.id, user, id, input, actor)).id,
+            state: [post.version, post.teammates, state, ...(imageUrl ? [post.images] : [])],
+            image: picture(imageUrl),
+            apply: async (effects) => {
+              await this.posts.update(agency.id, user, id, input, actor);
+              return this.attach(ctx, id, effects);
+            },
           };
         },
       ),
     ];
   }
+  private async attach(
+    { agency, user, actor }: ChangeContext,
+    id: string,
+    { image, onRollback }: ChangeEffects,
+  ) {
+    if (image) await this.files.addImage(agency.id, user, id, image, actor, onRollback);
+    return id;
+  }
+
   private async check(
     { agency, user, holds }: ChangeContext,
     input: CreatePost,

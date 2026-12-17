@@ -4,12 +4,16 @@ import { staffReads } from "../../../core/permissions/staff-reads";
 
 interface AccessRule {
   /** Without it the area stays closed, whatever was approved. */
-  required: Permission;
+  required: Permission | null;
   /** Permissions that widen what the area returns. Approval freezes the ones held then. */
   optional: readonly Permission[];
 }
 
 const rules: Record<AccessScope, AccessRule> = {
+  "branding:write": { required: "settings.manage", optional: [] },
+  // Changing one's own photo requires an active staff session, just like Profile.
+  "profile_photo:write": { required: null, optional: [] },
+  "content_images:write": { required: "pages.content", optional: [] },
   "client_notes:write": {
     required: "clients.edit",
     optional: ["clients.details", "clients.view_all"],
@@ -84,7 +88,7 @@ export function offeredAccess(
   return requested.filter(
     (scope) =>
       allowed.includes(scope) &&
-      held.has(rules[scope].required) &&
+      (rules[scope].required === null || held.has(rules[scope].required)) &&
       (!scope.startsWith("client_notes:") || held.has("clients.details")) &&
       (scope !== "inquiries:write" || held.has("inquiries.read")),
   );
@@ -118,11 +122,11 @@ export function liveAccess(
   for (const scope of allowed) {
     const ceiling = approved[scope];
     const { required, optional } = rules[scope];
-    if (!ceiling || !held.has(required)) continue;
+    if (!ceiling || (required && !held.has(required))) continue;
     const widening = optional.filter((key) => ceiling.includes(key) && held.has(key));
     if (scope === "inquiries:write" && !widening.includes("inquiries.read")) continue;
     if (scope.startsWith("client_notes:") && !widening.includes("clients.details")) continue;
-    live.set(scope, new Set([required, ...widening]));
+    live.set(scope, new Set(required ? [required, ...widening] : widening));
   }
   return live;
 }

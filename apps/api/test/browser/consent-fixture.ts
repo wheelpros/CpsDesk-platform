@@ -15,6 +15,7 @@ export function consentFixture({ cimd = false, access = [] as AccessScope[] } = 
       pilot: true,
       redis: true,
       coreReads: access.length > 0,
+      images: access.includes("branding:write"),
       changes: access.includes("content:write"),
       staffReads: access.includes("messages:read"),
     });
