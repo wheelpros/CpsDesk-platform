@@ -1,3 +1,5 @@
+import { CORE_SCOPES, READ_SCOPES, SHARED_SCOPES } from "@cpsdesk/contracts";
+import { AccessCatalog } from "../../src/modules/oauth/access-catalog";
 import { expect, it } from "vitest";
 import { loadConfig } from "../../src/config";
 import { newToken } from "../../src/core/auth/tokens";
@@ -43,4 +45,54 @@ it("requires explicit opt-in for core reads", () => {
   expect(loadConfig({ ...env, MCP_CORE_READS: "true" }).MCP_CORE_READS).toBe(true);
   expect(loadConfig({ ...env, MCP_CORE_READS: "false" }).MCP_CORE_READS).toBe(false);
   expect(() => loadConfig({ ...env, MCP_CORE_READS: "yes" })).toThrow();
+});
+
+it("requires both switches to offer staff reads", () => {
+  expect(loadConfig(env).MCP_STAFF_READS).toBeFalsy();
+  expect(() => loadConfig({ ...env, MCP_STAFF_READS: "yes" })).toThrow();
+  const catalog = (core: boolean, staff: boolean) =>
+    new AccessCatalog(
+      loadConfig({ ...env, MCP_CORE_READS: String(core), MCP_STAFF_READS: String(staff) }),
+    );
+  expect(catalog(false, true).released).toEqual([]);
+  expect(catalog(true, false).released).toEqual(CORE_SCOPES);
+  expect(catalog(true, true).released).toEqual(READ_SCOPES);
+  expect(catalog(true, false).carried("whoami projects:read messages:read")).toEqual([
+    "projects:read",
+  ]);
+});
+
+it("requires core reads and explicit opt-in to release changes independently of staff reads", () => {
+  expect(loadConfig(env).MCP_CONFIRMED_CHANGES).toBeFalsy();
+  expect(() => loadConfig({ ...env, MCP_CONFIRMED_CHANGES: "yes" })).toThrow();
+  const catalog = (core: boolean) =>
+    new AccessCatalog(
+      loadConfig({ ...env, MCP_CORE_READS: String(core), MCP_CONFIRMED_CHANGES: "true" }),
+    );
+  expect(catalog(false).released).toEqual([]);
+  expect(catalog(true).released).toContain("forms:write");
+  expect(catalog(true).released).not.toContain("forms:read");
+  expect(
+    new AccessCatalog(
+      loadConfig({ ...env, MCP_CORE_READS: "true", MCP_STAFF_READS: "true" }),
+    ).carried("whoami clients:read client_notes:write"),
+  ).toEqual(["clients:read"]);
+});
+
+it("requires both confirmation and shared changes before offering any shared area", () => {
+  expect(loadConfig(env).MCP_SHARED_CHANGES).toBeFalsy();
+  expect(() => loadConfig({ ...env, MCP_SHARED_CHANGES: "yes" })).toThrow();
+  for (const confirmed of [true, false])
+    for (const shared of [true, false]) {
+      const catalog = new AccessCatalog(
+        loadConfig({
+          ...env,
+          MCP_CORE_READS: "true",
+          MCP_CONFIRMED_CHANGES: String(confirmed),
+          MCP_SHARED_CHANGES: String(shared),
+        }),
+      );
+      for (const scope of SHARED_SCOPES)
+        expect(catalog.released.includes(scope)).toBe(confirmed && shared);
+    }
 });

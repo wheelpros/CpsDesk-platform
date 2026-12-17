@@ -16,6 +16,18 @@ const envSchema = z
       .enum(["true", "false"])
       .transform((value) => value === "true")
       .optional(),
+    MCP_SHARED_CHANGES: z
+      .enum(["true", "false"])
+      .transform((value) => value === "true")
+      .optional(),
+    MCP_CONFIRMED_CHANGES: z
+      .enum(["true", "false"])
+      .transform((value) => value === "true")
+      .optional(),
+    MCP_STAFF_READS: z
+      .enum(["true", "false"])
+      .transform((value) => value === "true")
+      .optional(),
     MCP_CORE_READS: z
       .enum(["true", "false"])
       .transform((value) => value === "true")

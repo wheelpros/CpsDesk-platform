@@ -40,7 +40,13 @@ export class StaffAccessService {
 
   async capture(identity: StaffIdentity, chosen: readonly AccessScope[]) {
     if (!chosen.length) return {};
-    return captureCeiling(chosen, await this.held(identity));
+    const person = await this.staff.active(identity.agencyId, identity.userId);
+    if (!person) throw new ForbiddenException();
+    return captureCeiling(
+      chosen,
+      new Set(await this.permissions.held(identity.agencyId, person)),
+      person.role === "director",
+    );
   }
 
   async discover(connection: StaffConnection) {

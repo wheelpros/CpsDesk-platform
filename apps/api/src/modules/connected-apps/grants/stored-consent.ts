@@ -12,7 +12,7 @@ const identityOnly = z.strictObject({
 const byArea = z.strictObject({
   version: z.literal(2),
   approved: z
-    .partialRecord(accessScope, z.array(z.enum(PERMISSION_KEYS)))
+    .partialRecord(accessScope, z.array(z.enum([...PERMISSION_KEYS, "role.director"])))
     .refine((approved) => Object.keys(approved).length > 0),
 });
 

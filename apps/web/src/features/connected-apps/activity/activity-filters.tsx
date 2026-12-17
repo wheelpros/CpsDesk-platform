@@ -1,7 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { FilterSelect } from "@/shared/ui/filter-select";
 import { Input } from "@/shared/ui/input";
-import { ACCESS_SCOPES, readNames, callOutcome, type ActivityQuery } from "@cpsdesk/contracts";
+import {
+  ACCESS_SCOPES,
+  changeNames,
+  readNames,
+  callOutcome,
+  type ActivityQuery,
+} from "@cpsdesk/contracts";
 import { AREA_LABEL } from "../access-areas";
 
 interface Props {
@@ -51,7 +57,10 @@ export function ActivityFilters({ personal, filters, change }: Props) {
         allLabel={allLabel}
         options={[
           { value: "whoami" as const, label: "whoami" },
-          ...readNames.map((value) => ({ value, label: value })),
+          ...[...readNames, ...changeNames, "confirm_change" as const].map((value) => ({
+            value,
+            label: value,
+          })),
           unknown,
         ]}
         value={filters.operation ?? null}

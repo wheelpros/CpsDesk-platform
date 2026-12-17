@@ -1,0 +1,150 @@
+import { Inject, Injectable } from "@nestjs/common";
+import {
+  activeAgencyById,
+  activeAgencyIds,
+  and,
+  eq,
+  gt,
+  isNull,
+  lt,
+  mcpConfirmations as rows,
+  sql,
+  users,
+  withTenantChange,
+  recordAudit,
+  type Actor,
+  type Db,
+  type TenantTx,
+} from "@cpsdesk/db";
+import { DB } from "../../../core/database/database.module";
+import { hashToken } from "../../../core/auth/tokens";
+import { withPilotTenant } from "../../oauth/pilot-tenant.repository";
+import type { StaffPrincipal } from "../access/principal";
+import type { AccessScope, ChangeName } from "@cpsdesk/contracts";
+
+type Proposal = {
+  id: string;
+  operation: ChangeName;
+  code: string;
+  summary: string;
+  details: unknown;
+};
+type Proof = { code: string; summary: string };
+
+@Injectable()
+export class ConfirmationRepository {
+  constructor(@Inject(DB) private readonly db: Db) {}
+  atomic<T>(agencyId: string, run: (tx: TenantTx) => Promise<T>) {
+    return withTenantChange(this.db, agencyId, run);
+  }
+  agency(id: string) {
+    return activeAgencyById(this.db, id);
+  }
+  async person(agencyId: string, userId: string) {
+    const [person] = await withPilotTenant(this.db, agencyId, (tx) =>
+      tx
+        .select()
+        .from(users)
+        .where(and(eq(users.id, userId), eq(users.kind, "staff"), eq(users.status, "active"))),
+    );
+    return person;
+  }
+  async save(p: StaffPrincipal, q: Proposal) {
+    const [saved] = await withPilotTenant(this.db, p.agencyId, (tx) =>
+      tx
+        .insert(rows)
+        .values({
+          agencyId: p.agencyId,
+          userId: p.userId,
+          grantHash: hashToken(p.grantId),
+          id: q.id,
+          operation: q.operation,
+          details: q.details,
+          codeHash: hashToken(q.code),
+          summaryHash: hashToken(q.summary),
+          expiresAt: sql`now() + interval '15 minutes'`,
+        })
+        .returning({ expiresAt: rows.expiresAt }),
+    );
+    return saved!.expiresAt.toISOString();
+  }
+
+  // Commit the claim separately. A crash can leave an unknown outcome, never a second write.
+  claim(p: StaffPrincipal, proof: Proof, allowed: (operation: string) => boolean) {
+    return withPilotTenant(this.db, p.agencyId, async (tx) => {
+      const [row] = await tx
+        .select()
+        .from(rows)
+        .where(
+          and(
+            eq(rows.userId, p.userId),
+            eq(rows.grantHash, hashToken(p.grantId)),
+            eq(rows.codeHash, hashToken(proof.code)),
+            eq(rows.summaryHash, hashToken(proof.summary)),
+            gt(rows.expiresAt, sql`clock_timestamp()`),
+          ),
+        )
+        .for("update");
+      if (!row || !allowed(row.operation)) return;
+      if (row.claimedAt) return row;
+      const [claimed] = await tx
+        .update(rows)
+        .set({ claimedAt: sql`clock_timestamp()`, details: null })
+        .where(
+          and(
+            eq(rows.id, row.id),
+            isNull(rows.claimedAt),
+            gt(rows.expiresAt, sql`clock_timestamp()`),
+          ),
+        )
+        .returning({ id: rows.id });
+      return claimed ? row : undefined;
+    });
+  }
+
+  async finish(tx: TenantTx, id: string, result: unknown) {
+    const [saved] = await tx
+      .update(rows)
+      .set({ result })
+      .where(and(eq(rows.id, id), isNull(rows.result), gt(rows.expiresAt, sql`clock_timestamp()`)))
+      .returning({ id: rows.id });
+    if (!saved) throw new Error("Confirmation expired");
+  }
+
+  // The portal's other operations already write Tracking through their shared service.
+  async track(
+    tx: TenantTx,
+    agencyId: string,
+    actor: Actor,
+    id: string | undefined,
+    scope: AccessScope,
+  ) {
+    switch (scope) {
+      case "notifications:write":
+      case "messages:write":
+        return recordAudit(tx, agencyId, actor, {
+          action: "connected_app.marked_read",
+          targetId: id,
+        });
+      case "chat_sending:write":
+        return recordAudit(tx, agencyId, actor, {
+          action: "connected_app.message_sent",
+          targetId: id,
+        });
+      case "reports:write":
+        return recordAudit(tx, agencyId, actor, {
+          action: "report.work_saved",
+          targetType: "activity_report",
+          targetId: id,
+        });
+    }
+  }
+  agencies() {
+    return activeAgencyIds(this.db);
+  }
+  async prune(agencyId: string) {
+    await withPilotTenant(this.db, agencyId, (tx) =>
+      tx.delete(rows).where(lt(rows.expiresAt, sql`now()`)),
+    );
+  }
+}

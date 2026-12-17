@@ -3,7 +3,7 @@ import { type AccessScope } from "../connected-apps/access";
 import { assignmentStatusSchema } from "../phases/replies";
 import { readPage, readPageOf, recordInput } from "./paging";
 
-export const readAreas = {
+export const coreReadAreas = {
   get_dashboard: "work:read",
   list_my_phases: "work:read",
   search_clients: "clients:read",
@@ -21,6 +21,37 @@ export const readAreas = {
   get_announcement: "announcements:read",
 } as const satisfies Record<string, AccessScope>;
 
+export const staffReadAreas = {
+  get_my_client_note: "client_notes:read",
+  list_content: "content:read",
+  get_content: "content:read",
+  list_content_types: "content:read",
+  list_content_teammates: "content:read",
+  list_forms: "forms:read",
+  get_form: "forms:read",
+  list_forms_awaiting_review: "forms:read",
+  list_form_responses: "forms:read",
+  get_form_response: "forms:read",
+  list_inquiries: "inquiries:read",
+  get_inquiry_form: "inquiries:read",
+  list_inquiry_leads: "inquiries:read",
+  get_inquiry_lead: "inquiries:read",
+  list_my_activity_reports: "reports:read",
+  get_activity_report: "reports:read",
+  list_team_activity_reports: "reports:read",
+  list_activity_report_reviewers: "reports:read",
+  list_messages: "messages:read",
+  read_chat: "messages:read",
+  list_message_people: "messages:read",
+  list_client_chats: "messages:read",
+  read_client_chat: "messages:read",
+  get_tracking: "tracking:read",
+  get_ai_activity: "tracking:read",
+  get_settings: "settings:read",
+  get_permissions: "permissions:read",
+  get_weekly_summary: "summaries:read",
+} as const satisfies Record<string, AccessScope>;
+export const readAreas = { ...coreReadAreas, ...staffReadAreas };
 export type ReadName = keyof typeof readAreas;
 export const readNames = Object.keys(readAreas) as ReadName[];
 
