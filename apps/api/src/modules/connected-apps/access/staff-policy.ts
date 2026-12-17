@@ -4,12 +4,49 @@ import { staffReads } from "../../../core/permissions/staff-reads";
 
 interface AccessRule {
   /** Without it the area stays closed, whatever was approved. */
-  required: Permission;
+  required: Permission | null;
   /** Permissions that widen what the area returns. Approval freezes the ones held then. */
   optional: readonly Permission[];
 }
 
 const rules: Record<AccessScope, AccessRule> = {
+  "staff:write": { required: "staff.manage", optional: [] },
+  "permissions:write": { required: "permissions.manage", optional: [] },
+  "phase_deletion:write": {
+    required: "pages.projects",
+    optional: ["projects.view_all", "projects.be_manager", "tasks.see_drafts", "tasks.edit_any"],
+  },
+  "branding:write": { required: "settings.manage", optional: [] },
+  // Changing one's own photo requires an active staff session, just like Profile.
+  "profile_photo:write": { required: null, optional: [] },
+  "content_images:write": { required: "pages.content", optional: [] },
+  "chat_sending:write": { required: "pages.messages", optional: [] },
+  "announcements:write": { required: "announcements.send", optional: [] },
+  "meetings:write": { required: "calendar.use", optional: ["clients.view_all"] },
+  "publishing:write": {
+    required: "pages.content",
+    optional: ["content.publish", "content.view_all", "clients.view_all"],
+  },
+  "phases:write": {
+    required: "pages.projects",
+    optional: [
+      "projects.view_all",
+      "projects.be_manager",
+      "tasks.see_drafts",
+      "tasks.write",
+      "tasks.edit_any",
+    ],
+  },
+  "form_review:write": { required: "pages.forms", optional: ["forms.review", "clients.view_all"] },
+  "inquiry_updates:write": { required: "inquiries.write", optional: ["inquiries.read"] },
+  "report_submission:write": { required: "pages.daily_reports", optional: ["reports.self"] },
+  "report_reviews:write": {
+    required: "pages.daily_reports",
+    optional: ["reports.create", "reports.review", "reports.view_all"],
+  },
+  // Every signed-in staff member can edit their own contact details.
+  "profile:write": { required: null, optional: [] },
+  "website:write": { required: "settings.manage", optional: [] },
   "client_notes:write": {
     required: "clients.edit",
     optional: ["clients.details", "clients.view_all"],
@@ -63,8 +100,21 @@ const rules: Record<AccessScope, AccessRule> = {
   "notifications:read": { required: staffReads.notifications, optional: [] },
 };
 
+export const roleMarkers = [
+  "role.director",
+  "role.admin",
+  "role.super_admin",
+  "role.account_manager",
+] as const;
 /** The approved areas, each with the widening permissions the person held when they approved. */
-export type AccessCeiling = Partial<Record<AccessScope, readonly (Permission | "role.director")[]>>;
+export type AccessCeiling = Partial<
+  Record<AccessScope, readonly (Permission | (typeof roleMarkers)[number])[]>
+>;
+
+// Changing roles can change which colleagues or role rows a delegate may edit.
+function roleBound(scope: AccessScope) {
+  return scope === "staff:write" || scope === "permissions:write";
+}
 
 /** The areas open right now, each with the permissions it may use. */
 export type LiveAccess = ReadonlyMap<AccessScope, ReadonlySet<Permission>>;
@@ -75,33 +125,53 @@ export interface AccessLimits {
   approved: AccessCeiling;
 }
 
+function eligible(scope: AccessScope, held: ReadonlySet<Permission>) {
+  const { required } = rules[scope];
+  if (required && !held.has(required)) return false;
+  switch (scope) {
+    case "client_notes:read":
+    case "client_notes:write":
+      return held.has("clients.details");
+    case "inquiries:write":
+    case "inquiry_updates:write":
+      return held.has("inquiries.read");
+    case "publishing:write":
+      return held.has("content.publish");
+    case "form_review:write":
+      return held.has("forms.review");
+    case "report_reviews:write":
+      return held.has("reports.review") || held.has("reports.create");
+    default:
+      return true;
+  }
+}
+
 /** What the person could approve: asked for, allowed by the Director and open to them. */
 export function offeredAccess(
   requested: readonly AccessScope[],
   allowed: readonly AccessScope[],
   held: ReadonlySet<Permission>,
 ) {
-  return requested.filter(
-    (scope) =>
-      allowed.includes(scope) &&
-      held.has(rules[scope].required) &&
-      (!scope.startsWith("client_notes:") || held.has("clients.details")) &&
-      (scope !== "inquiries:write" || held.has("inquiries.read")),
-  );
+  return requested.filter((scope) => allowed.includes(scope) && eligible(scope, held));
 }
 
 export function captureCeiling(
   chosen: readonly AccessScope[],
   held: ReadonlySet<Permission>,
-  director = false,
+  role: string | null = null,
 ): AccessCeiling {
   return Object.fromEntries(
     chosen.map((scope) => [
       scope,
       [
         ...rules[scope].optional.filter((key) => held.has(key)),
-        ...(director &&
-        (scope === "messages:read" || scope === "messages:write" || scope === "reports:read")
+        ...(roleBound(scope) ? roleMarkers.filter((key) => key === "role." + role) : []),
+        ...(role === "director" &&
+        (scope === "messages:read" ||
+          scope === "messages:write" ||
+          scope === "reports:read" ||
+          scope === "chat_sending:write" ||
+          scope === "report_reviews:write")
           ? ["role.director"]
           : []),
       ],
@@ -113,16 +183,17 @@ export function captureCeiling(
 export function liveAccess(
   { allowed, approved }: AccessLimits,
   held: ReadonlySet<Permission>,
+  role: string | null = null,
 ): LiveAccess {
   const live = new Map<AccessScope, ReadonlySet<Permission>>();
   for (const scope of allowed) {
     const ceiling = approved[scope];
     const { required, optional } = rules[scope];
-    if (!ceiling || !held.has(required)) continue;
+    if (!ceiling || (required && !held.has(required))) continue;
+    if (roleBound(scope) && !ceiling.some((key) => key === "role." + role)) continue;
     const widening = optional.filter((key) => ceiling.includes(key) && held.has(key));
-    if (scope === "inquiries:write" && !widening.includes("inquiries.read")) continue;
-    if (scope.startsWith("client_notes:") && !widening.includes("clients.details")) continue;
-    live.set(scope, new Set([required, ...widening]));
+    const effective = new Set(required ? [required, ...widening] : widening);
+    if (eligible(scope, effective)) live.set(scope, effective);
   }
   return live;
 }

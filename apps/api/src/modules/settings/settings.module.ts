@@ -1,3 +1,5 @@
+import { StaffChanges } from "./staff/staff.changes";
+import { PermissionChanges } from "./permissions/permissions.changes";
 import { Module } from "@nestjs/common";
 import { InvitationMailer } from "../../core/auth/account-tokens/invitation/invitation.mailer";
 import { AgencyModule } from "../agency/agency.module";
@@ -40,7 +42,14 @@ import { TimeZoneService } from "./time-zone/time-zone.service";
     PermissionsSettingsController,
     DepartmentsController,
   ],
-  exports: [CompanyService, PermissionsSettingsService],
+  exports: [
+    CompanyService,
+    PermissionsSettingsService,
+    BrandingService,
+    SlidesService,
+    StaffChanges,
+    PermissionChanges,
+  ],
   providers: [
     TimeZoneService,
     TimeZoneRepository,
@@ -50,6 +59,8 @@ import { TimeZoneService } from "./time-zone/time-zone.service";
     BrandingRepository,
     SlidesService,
     SlidesRepository,
+    StaffChanges,
+    PermissionChanges,
     StaffService,
     StaffListRepository,
     StaffChoices,

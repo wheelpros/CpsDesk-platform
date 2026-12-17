@@ -34,8 +34,33 @@ export const WRITE_SCOPES = [
   "inquiries:write",
   "reports:write",
 ] as const;
+export const SHARED_SCOPES = [
+  "chat_sending:write",
+  "announcements:write",
+  "meetings:write",
+  "publishing:write",
+  "phases:write",
+  "form_review:write",
+  "inquiry_updates:write",
+  "report_submission:write",
+  "report_reviews:write",
+  "profile:write",
+  "website:write",
+] as const;
+export const ADMIN_SCOPES = ["staff:write", "permissions:write", "phase_deletion:write"] as const;
 export const READ_SCOPES = [...CORE_SCOPES, ...STAFF_SCOPES] as const;
-export const ACCESS_SCOPES = [...READ_SCOPES, ...WRITE_SCOPES] as const;
+export const IMAGE_SCOPES = [
+  "content_images:write",
+  "branding:write",
+  "profile_photo:write",
+] as const;
+export const ACCESS_SCOPES = [
+  ...READ_SCOPES,
+  ...WRITE_SCOPES,
+  ...SHARED_SCOPES,
+  ...ADMIN_SCOPES,
+  ...IMAGE_SCOPES,
+] as const;
 export const accessScope = z.enum(ACCESS_SCOPES);
 export type AccessScope = z.infer<typeof accessScope>;
 

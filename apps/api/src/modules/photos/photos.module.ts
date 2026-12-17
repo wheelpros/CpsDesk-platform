@@ -7,6 +7,7 @@ import { PhotosService } from "./photos.service";
 
 @Module({
   controllers: [PhotosController, CompanyLogosController],
+  exports: [PhotosService],
   providers: [PhotosService, PhotosRepository, CompanyLogosRepository],
 })
 export class PhotosModule {}

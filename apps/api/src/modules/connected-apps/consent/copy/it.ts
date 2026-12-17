@@ -1,0 +1,57 @@
+import type { AccessCopy } from "./access-copy.types";
+
+export const it: AccessCopy = {
+  actions: "Scegli cosa può fare l’app",
+  changes:
+    "L’app legge il tuo nome, l’azienda e gli accessi approvati. Verifica il riepilogo e conferma ogni modifica in chat. Segnare come letto non richiede conferma.",
+  choose: "Scegli cosa può consultare",
+  limit: "Vede solo ciò che puoi vedere tu. Deseleziona ciò che non vuoi condividere.",
+  areas: {
+    "staff:write":
+      "Invitare e modificare il personale, cambiare responsabili e attivare o disattivare account",
+    "permissions:write": "Modificare i permessi dei ruoli e dei singoli membri del personale",
+    "phase_deletion:write":
+      "Eliminare definitivamente le fasi dei progetti, i file e le assegnazioni",
+    "branding:write": "Modifica il logo dell’agenzia e gestisci le diapositive di accesso",
+    "profile_photo:write": "Modifica la tua foto del profilo",
+    "content_images:write": "Aggiungi immagini da link alle bozze che puoi modificare",
+    "chat_sending:write": "Inviare messaggi al personale e ai clienti",
+    "announcements:write": "Inviare annunci al personale o ai clienti",
+    "meetings:write":
+      "Prenotare e annullare riunioni, rispondere agli inviti e gestire i link di prenotazione",
+    "publishing:write": "Pubblicare bozze di contenuti per i clienti",
+    "phases:write": "Creare e modificare fasi e assegnazioni dei progetti",
+    "form_review:write": "Inviare moduli ai clienti o restituirli per modifiche",
+    "inquiry_updates:write":
+      "Modificare le richieste e aprire o chiudere la raccolta delle risposte",
+    "report_submission:write": "Inviare i tuoi rapporti per la revisione",
+    "report_reviews:write": "Esaminare rapporti e attività",
+    "profile:write": "Modificare nome, telefono e numero WhatsApp",
+    "website:write": "Modificare l’indirizzo del sito dell’agenzia",
+    "notifications:write": "Segnare le tue notifiche come lette",
+    "messages:write": "Segnare le tue chat con personale e clienti come lette",
+    "client_notes:write": "Salvare o cancellare le tue note private sui clienti",
+    "projects:write": "Modificare il tuo stato nelle fasi",
+    "content:write": "Modificare il tuo stato e creare o modificare bozze di post",
+    "forms:write": "Creare o modificare moduli non pubblicati per la revisione interna",
+    "inquiries:write": "Creare richieste chiuse",
+    "reports:write":
+      "Pianificare i tuoi rapporti e modificare le tue attività e risposte di fine giornata",
+    "client_notes:read": "Le tue note private sui clienti",
+    "content:read": "Contenuti e gruppi di lavoro sui post",
+    "forms:read": "Moduli dei clienti e risposte",
+    "inquiries:read": "Richieste, potenziali clienti e risposte",
+    "reports:read": "Rapporti di attività personali e del team",
+    "messages:read": "Messaggi del personale e dei clienti",
+    "tracking:read": "Monitoraggio e attività delle app collegate",
+    "settings:read": "Impostazioni aziendali",
+    "permissions:read": "Ruoli e autorizzazioni",
+    "summaries:read": "Conteggio settimanale delle fasi completate",
+    "work:read": "Panoramica e fasi assegnate",
+    "announcements:read": "Titoli e testi degli annunci",
+    "clients:read": "Clienti",
+    "projects:read": "Progetti e fasi",
+    "meetings:read": "Riunioni",
+    "notifications:read": "Le tue notifiche",
+  },
+};

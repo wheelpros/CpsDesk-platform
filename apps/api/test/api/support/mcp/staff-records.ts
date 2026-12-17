@@ -23,7 +23,14 @@ export async function staffRecords(portal: TestApp, host: string) {
     expect(res.statusCode, path + res.body).toBeLessThan(300);
     return z.object({ id: z.uuid() }).parse(res.json()).id;
   };
-  const { project, phase, user, client: projectClient } = await coreRecords(portal, host, director);
+  const {
+    project,
+    phase,
+    user,
+    client: projectClient,
+    meeting,
+    request,
+  } = await coreRecords(portal, host, director);
   const clientId = z
     .object({ items: z.array(z.object({ id: z.uuid(), name: z.string() })) })
     .parse((await call(director, "GET", "/api/clients")).json())
@@ -91,6 +98,8 @@ export async function staffRecords(portal: TestApp, host: string) {
     clientId,
     project,
     projectClient,
+    meeting,
+    request,
     phase,
     form,
     post,

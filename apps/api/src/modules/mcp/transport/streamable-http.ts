@@ -22,7 +22,7 @@ function toRequest(req: FastifyRequest, resource: string, signal: AbortSignal) {
 export async function dispatchMcp(
   req: FastifyRequest,
   reply: FastifyReply,
-  endpoint: { resource: string; handler: ReturnType<McpService["handler"]> },
+  endpoint: { timeoutMs?: number; resource: string; handler: ReturnType<McpService["handler"]> },
 ) {
   const interruptedResponse = () => ({
     status: 504,
@@ -33,7 +33,7 @@ export async function dispatchMcp(
   const controller = new AbortController();
   const abort = () => controller.abort();
   // Leave time for lease release and the mandatory activity write.
-  const remaining = Math.max(0, 6000 - reply.elapsedTime);
+  const remaining = Math.max(0, (endpoint.timeoutMs ?? 6000) - reply.elapsedTime);
   const expire = () => controller.abort(new Error("timeout"));
   const timer = setTimeout(expire, remaining);
   const interrupted = new Promise<never>((_, reject) =>

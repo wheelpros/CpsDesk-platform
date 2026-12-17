@@ -1,5 +1,10 @@
-/** What each record in a summary is called, by its ID. */
+import type { z } from "zod";
+
+/** What each record or permission in a summary is called, by its ID or key. */
 export type RecordNames = Readonly<Record<string, string>>;
+
+/** Facts about an existing record that its title alone leaves out, such as who a meeting is with. */
+export type RecordFacts = Readonly<Record<string, z.core.util.JSONType>>;
 
 // Only targets every plan checks for access. A caller's own question IDs must never look up a name.
 const LOOKED_UP = new Set([
@@ -13,7 +18,7 @@ const LOOKED_UP = new Set([
   "reviewerIds",
 ]);
 
-export const isIdField = (field: string) => /^ids?$|Ids?$/.test(field);
+export const isNamedField = (field: string) => /^ids?$|Ids?$|^permission$/.test(field);
 
 export function lookedUpIds(value: unknown, field = ""): string[] {
   if (typeof value === "string") return LOOKED_UP.has(field) ? [value.toLowerCase()] : [];

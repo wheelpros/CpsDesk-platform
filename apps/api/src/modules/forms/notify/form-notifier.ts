@@ -35,6 +35,15 @@ export class FormNotifier {
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
+  async reviewAudience(agencyId: string, id: string, release: boolean) {
+    const people = await this.people.peopleOf(agencyId, id);
+    if (!people) return [];
+    const to = release ? [...people.clientPeople, people.author] : [people.author];
+    return to
+      .flatMap((p) => (p ? [{ id: p.id, email: p.email }] : []))
+      .sort((a, b) => a.id.localeCompare(b.id));
+  }
+
   /** The reviewers, except whoever sent it for review. */
   async needsReview(agency: AgencyRow, formId: string, actor: UserRow): Promise<void> {
     const found = await this.people.peopleOf(agency.id, formId);

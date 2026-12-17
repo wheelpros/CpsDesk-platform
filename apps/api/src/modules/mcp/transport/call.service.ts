@@ -17,6 +17,25 @@ import { dispatchMcp } from "./streamable-http";
 const rpcShape = z.object({ method: z.unknown(), params: z.unknown().optional() });
 const toolShape = z.object({ name: z.unknown() });
 
+const imageCall = z.object({ arguments: z.object({ imageUrl: z.string() }) });
+export function callTimeout(
+  name: string | undefined,
+  body: unknown,
+  p: Pick<StaffPrincipal, "access">,
+) {
+  if (name === "set_logo" || name === "add_login_slide")
+    return p.access.has("branding:write") ? 20_000 : 6000;
+  if (name === "set_my_photo") return p.access.has("profile_photo:write") ? 20_000 : 6000;
+  if (
+    (name === "create_content_draft" || name === "update_content_draft") &&
+    p.access.has("content:write") &&
+    p.access.has("content_images:write") &&
+    imageCall.safeParse(rpcShape.safeParse(body).data?.params).success
+  )
+    return 20_000;
+  return 6000;
+}
+
 export function resultOf(body: string, type: string): CallOutcome {
   try {
     // Stateless legacy calls carry the same single JSON-RPC reply in a server-sent event.
@@ -67,8 +86,10 @@ export class CallService {
     const { principal, resource } = context;
     const name = this.operation(req);
     const start = performance.now();
-    const run = () => dispatchMcp(req, reply, { resource, handler: this.mcp.handler(principal) });
-    const response = name ? await this.measured(principal, run) : await run();
+    const timeoutMs = callTimeout(name, req.body, principal);
+    const run = () =>
+      dispatchMcp(req, reply, { resource, timeoutMs, handler: this.mcp.handler(principal) });
+    const response = name ? await this.measured(principal, run, timeoutMs) : await run();
     if (name) {
       const outcome = response.outcome ?? resultOf(response.body, response.type);
       if (!principal.recorded)
@@ -100,9 +121,13 @@ export class CallService {
     if (rpc?.method !== "tools/call" && req.headers["mcp-method"] !== "tools/call") return;
     return this.registry.recordedName(toolShape.safeParse(rpc?.params).data?.name);
   }
-  private async measured(principal: StaffPrincipal, run: () => ReturnType<typeof dispatchMcp>) {
+  private async measured(
+    principal: StaffPrincipal,
+    run: () => ReturnType<typeof dispatchMcp>,
+    timeoutMs: number,
+  ) {
     try {
-      const permit = await this.budget.take(principal);
+      const permit = await this.budget.take(principal, timeoutMs);
       if (!permit.allowed)
         return {
           status: 429,

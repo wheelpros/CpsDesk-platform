@@ -30,6 +30,15 @@ it("quotes names so they can't pass for another field, and leaves unknown IDs an
   expect(summary).toContain(`body = "${id}"`);
 });
 
+it("shows nested facts in the same order however they were stored, with permission names", () => {
+  const names = { "announcements.send": "Send announcements" };
+  const entry = { permission: "announcements.send", was: "Deny", willBe: "Allow" };
+  const stored = { willBe: "Allow", was: "Deny", permission: "announcements.send" };
+  const summary = summaryOf(tool, {}, names, { permissions: [entry] });
+  expect(summary).toContain('permission = "Send announcements" ("announcements.send")');
+  expect(summary).toBe(summaryOf(tool, {}, names, { permissions: [stored] }));
+});
+
 it("looks up only the targets a change checks, never free text or question IDs", () => {
   expect(
     lookedUpIds({

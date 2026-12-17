@@ -1,5 +1,12 @@
 import { expect } from "vitest";
-import { ACCESS_SCOPES, READ_SCOPES, type AccessScope } from "@cpsdesk/contracts";
+import {
+  ADMIN_SCOPES,
+  IMAGE_SCOPES,
+  READ_SCOPES,
+  SHARED_SCOPES,
+  WRITE_SCOPES,
+  type AccessScope,
+} from "@cpsdesk/contracts";
 import { type McpFixture, type Pair } from "./fixture";
 import { authorize } from "./oauth/authorization";
 import { exchange, invoke } from "./requests";
@@ -11,7 +18,14 @@ export async function staffConnection(
   cookie = fixture().cookie,
 ) {
   const { first, second, portal } = fixture();
-  const available = portal.config.MCP_CONFIRMED_CHANGES ? ACCESS_SCOPES : READ_SCOPES;
+  const { config } = portal;
+  const available: AccessScope[] = [
+    ...READ_SCOPES,
+    ...(config.MCP_CONFIRMED_CHANGES ? WRITE_SCOPES : []),
+    ...(config.MCP_SHARED_CHANGES ? SHARED_SCOPES : []),
+    ...(config.MCP_ADMIN_CHANGES ? ADMIN_SCOPES : []),
+    ...(config.MCP_IMAGE_LINKS ? IMAGE_SCOPES : []),
+  ];
   await allowApps(portal, everyApp, "demo", [...available]);
   const { error, ...proof } = await authorize(first.fetch, cookie, "allow", {
     scope: ["whoami", ...available].join(" "),

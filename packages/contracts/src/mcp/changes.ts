@@ -1,3 +1,11 @@
+import { LOGO_VARIANTS } from "../settings/branding/requests";
+import {
+  slideTextSchema,
+  updateSlideSchema,
+  reorderSlidesSchema,
+} from "../settings/slides/requests";
+import { adminAreas, adminInputs } from "./admin-changes";
+import { sharedAreas, sharedInputs } from "./shared-changes";
 import { z } from "zod";
 import type { AccessScope } from "../connected-apps/access";
 import { myPhaseStatusSchema } from "../phases/requests";
@@ -14,7 +22,16 @@ import {
   endOfDaySchema,
 } from "../reports/requests";
 
-export const changeAreas = {
+export const imageAreas = {
+  set_logo: "branding:write",
+  add_login_slide: "branding:write",
+  update_login_slide: "branding:write",
+  reorder_login_slides: "branding:write",
+  remove_login_slide: "branding:write",
+  set_my_photo: "profile_photo:write",
+} as const;
+export { adminAreas };
+export const personalAreas = {
   mark_notifications_read: "notifications:write",
   mark_chat_read: "messages:write",
   mark_client_chat_read: "messages:write",
@@ -32,6 +49,7 @@ export const changeAreas = {
   remove_report_activity: "reports:write",
   save_end_of_day: "reports:write",
 } as const satisfies Record<string, AccessScope>;
+export const changeAreas = { ...personalAreas, ...sharedAreas, ...adminAreas, ...imageAreas };
 export type ChangeName = keyof typeof changeAreas;
 export const changeNames = Object.keys(changeAreas) as ChangeName[];
 export const confirmInput = z.strictObject({
@@ -44,7 +62,21 @@ const draft = createPostSchema
   .omit({ publishNow: true, date: true, time: true, idempotencyKey: true })
   .strict();
 const item = { reportId: id, activityId: id };
+const imageUrl = z.string().min(1).max(4096);
+export const textDraftInputs = {
+  create_content_draft: draft,
+  update_content_draft: draft.extend({ id }),
+};
+const linkedDraft = draft.extend({ imageUrl: imageUrl.optional() });
 export const changeInputs = {
+  set_logo: z.strictObject({ variant: z.enum(LOGO_VARIANTS), imageUrl }),
+  add_login_slide: slideTextSchema.extend({ imageUrl }).strict(),
+  update_login_slide: updateSlideSchema.extend({ id }).strict(),
+  reorder_login_slides: reorderSlidesSchema.strict(),
+  remove_login_slide: z.strictObject({ id }),
+  set_my_photo: z.strictObject({ imageUrl }),
+  ...sharedInputs,
+  ...adminInputs,
   mark_notifications_read: readAllSchema
     .extend({ id: id.optional(), all: z.literal(true).optional() })
     .strict()
@@ -54,8 +86,8 @@ export const changeInputs = {
   save_my_client_note: clientNoteSchema.extend({ id }).strict(),
   set_my_phase_status: myPhaseStatusSchema.extend({ projectId: id, id }).strict(),
   set_my_post_status: myPostStatusSchema.extend({ id }).strict(),
-  create_content_draft: draft,
-  update_content_draft: draft.extend({ id }),
+  create_content_draft: linkedDraft,
+  update_content_draft: linkedDraft.extend({ id }),
   create_form_draft: createFormSchema.strict(),
   update_form: createFormSchema.extend({ id }).strict(),
   create_inquiry_draft: createInquirySchema

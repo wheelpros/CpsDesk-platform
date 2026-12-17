@@ -1,3 +1,4 @@
+import { afterCommit } from "@cpsdesk/db";
 import { Inject, Injectable, Logger } from "@nestjs/common";
 import { MAILER, type Mailer, type OutgoingMail } from "./mailer";
 
@@ -15,6 +16,11 @@ export class MailService {
   constructor(@Inject(MAILER) private readonly mailer: Mailer) {}
 
   sendInBackground(mail: OutgoingMail): void {
+    afterCommit(async () => this.dispatch(mail)).catch(() =>
+      this.logger.error("Email could not be queued"),
+    );
+  }
+  private dispatch(mail: OutgoingMail) {
     const sending = this.mailer
       .send(mail)
       .catch((error: unknown) =>

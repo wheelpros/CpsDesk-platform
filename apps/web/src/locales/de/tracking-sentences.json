@@ -68,6 +68,14 @@
         "approval_withdrawn": "<who>{{who}}</who> hat die Freigabeanfrage für <what>{{what}}</what> zurückgezogen",
         "approval_answered": "<who>{{who}}</who> hat die Freigabeanfrage für <what>{{what}}</what> beantwortet"
       },
+      "team_form": {
+        "sent": "<who>{{who}}</who> hat ein Teamformular gesendet",
+        "closed": "<who>{{who}}</who> hat ein Teamformular geschlossen",
+        "reopened": "<who>{{who}}</who> hat ein Teamformular wieder geöffnet",
+        "answered": "<who>{{who}}</who> hat ein Teamformular beantwortet",
+        "exported": "<who>{{who}}</who> hat Antworten eines Teamformulars exportiert",
+        "downloaded": "<who>{{who}}</who> hat einen Anhang eines Teamformulars heruntergeladen"
+      },
       "form": {
         "created": "<who>{{who}}</who> hat das Formular <what>{{what}}</what> angelegt",
         "updated": "<who>{{who}}</who> hat das Formular <what>{{what}}</what> bearbeitet",
@@ -178,6 +186,7 @@
         "restored": "<who>{{who}}</who> hat die Abteilung <what>{{what}}</what> wiederhergestellt"
       },
       "connected_app": {
+        "message_sent": "<who>{{who}}</who> hat eine Chatnachricht gesendet",
         "marked_read": "<who>{{who}}</who> hat Einträge als gelesen markiert",
         "client_registered": "<who>{{who}}</who> hat einen OAuth-Client registriert",
         "client_suspended": "<who>{{who}}</who> hat einen OAuth-Client gesperrt",

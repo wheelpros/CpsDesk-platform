@@ -4,6 +4,7 @@ import type { NotificationCategory } from "./categories";
 /** What a notification points at; the web turns it into a page address. */
 export const NOTIFICATION_TARGETS = [
   "form",
+  "team_form",
   "meeting",
   "post",
   "phase",
@@ -48,6 +49,7 @@ const meetingKind = () => kind("calendar", "meeting", meeting);
  */
 export const NOTIFICATION_KINDS = {
   "forms.needs_review": kind("forms", "form", byActor),
+  "forms.team": kind("forms", "team_form", titled),
   "forms.released": kind("forms", "form", titled),
   "forms.changed": kind("forms", "form", titled),
   "forms.approved": kind("forms", "form", byActor),

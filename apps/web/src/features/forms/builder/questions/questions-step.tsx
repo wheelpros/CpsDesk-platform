@@ -13,11 +13,15 @@ const LONG_FORM = 10;
 /** Step two: the questions, in one list or in sections. */
 export function QuestionsStep() {
   const { t } = useTranslation();
-  const { draft, sectioned, splitOff } = useBuilderContext();
+  const { draft, sectioned, splitOff, audience } = useBuilderContext();
   const isLong = !sectioned && questionsOf(draft).length > LONG_FORM;
   return (
     <div className="grid gap-3">
-      <BuilderStepHeading step="questions" />
+      {audience === "client" ? (
+        <BuilderStepHeading step="questions" />
+      ) : (
+        <h2 className="text-lg font-bold">{t("forms.builder.step.questions")}</h2>
+      )}
       {isLong && (
         <p className="rounded-control bg-brand-soft p-3 text-[13px]">
           {t("forms.builder.longForm")}

@@ -1,3 +1,5 @@
+import type { WebpImage } from "../../../core/storage/image/reencode-image";
+import type { ImageSource } from "../../../core/storage/image/image-links";
 import { NotFoundException } from "@nestjs/common";
 import { changeAreas, changeInputs, type ChangeName } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
@@ -5,7 +7,7 @@ import type { Permission } from "@cpsdesk/permissions";
 import type { z } from "zod";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import type { StaffPrincipal } from "../access/principal";
-import type { RecordNames } from "./record-names";
+import type { RecordFacts, RecordNames } from "./record-names";
 
 export interface ChangeContext {
   agency: AgencyRow;
@@ -15,12 +17,18 @@ export interface ChangeContext {
   key: string;
   principal: StaffPrincipal;
 }
+export interface ChangeEffects {
+  image?: WebpImage;
+  onRollback: (cleanup: () => Promise<void>) => void;
+}
 interface Plan {
+  image?: ImageSource;
   /** Only a digest is kept. No old private content is returned to the app. */
   state: unknown;
   /** The titles of records this change points at, so the person can recognise them. */
   names?: RecordNames;
-  apply: () => Promise<string | undefined>;
+  about?: RecordFacts;
+  apply: (effects: ChangeEffects) => Promise<string | undefined>;
 }
 export interface Change {
   name: ChangeName;

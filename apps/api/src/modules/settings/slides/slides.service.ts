@@ -1,7 +1,9 @@
+import type { WebpImage } from "../../../core/storage/image/reencode-image";
 import { BadRequestException, ConflictException, Injectable } from "@nestjs/common";
 import {
   MAX_LOGIN_SLIDES,
   slideTextSchema,
+  type SlideText,
   type LoginSlide,
   type LoginSlideList,
   type PublicSlide,
@@ -42,8 +44,11 @@ export class SlidesService {
       const issue = text.error.issues[0]!;
       throw new BadRequestException(`${issue.path.join(".")}: ${issue.message}`);
     }
-    const image = await toSlideImage(upload.bytes);
-    const slide = await this.slides.add(agencyId, text.data, image, MAX_LOGIN_SLIDES, actor);
+    return this.addImage(agencyId, text.data, await toSlideImage(upload.bytes), actor);
+  }
+
+  async addImage(agencyId: string, text: SlideText, image: WebpImage, actor: Actor) {
+    const slide = await this.slides.add(agencyId, text, image, MAX_LOGIN_SLIDES, actor);
     if (!slide) {
       throw new ConflictException({
         code: "slides_full",

@@ -2,6 +2,7 @@ import { iso, type Sentences } from "./sentence";
 
 export const it: Sentences = {
   "forms.needs_review": (p) => `${iso(p.actor)} ha inviato ${iso(p.title)} per la revisione`,
+  "forms.team": (p) => `Un nuovo modulo ti aspetta: ${iso(p.title)}`,
   "forms.released": (p) => `Un nuovo modulo ti aspetta: ${iso(p.title)}`,
   "forms.changed": (p) => `${iso(p.title)} è stato aggiornato`,
   "forms.approved": (p) => `${iso(p.actor)} ha approvato ${iso(p.title)}`,

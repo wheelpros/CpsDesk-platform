@@ -20,7 +20,7 @@ import { DB } from "../../../core/database/database.module";
 import { hashToken } from "../../../core/auth/tokens";
 import { withPilotTenant } from "../../oauth/pilot-tenant.repository";
 import type { StaffPrincipal } from "../access/principal";
-import type { ChangeName } from "@cpsdesk/contracts";
+import type { AccessScope, ChangeName } from "@cpsdesk/contracts";
 
 type Owner = StaffPrincipal | { agencyId: string; visitorHash: string };
 type Proposal = {
@@ -120,16 +120,27 @@ export class ConfirmationRepository {
     agencyId: string,
     actor: Actor,
     id: string | undefined,
-    immediate: boolean,
+    scope: AccessScope,
   ) {
-    await recordAudit(
-      tx,
-      agencyId,
-      actor,
-      immediate
-        ? { action: "connected_app.marked_read", targetId: id }
-        : { action: "report.work_saved", targetType: "activity_report", targetId: id },
-    );
+    switch (scope) {
+      case "notifications:write":
+      case "messages:write":
+        return recordAudit(tx, agencyId, actor, {
+          action: "connected_app.marked_read",
+          targetId: id,
+        });
+      case "chat_sending:write":
+        return recordAudit(tx, agencyId, actor, {
+          action: "connected_app.message_sent",
+          targetId: id,
+        });
+      case "reports:write":
+        return recordAudit(tx, agencyId, actor, {
+          action: "report.work_saved",
+          targetType: "activity_report",
+          targetId: id,
+        });
+    }
   }
   agencies() {
     return activeAgencyIds(this.db);
