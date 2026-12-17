@@ -73,7 +73,15 @@ it("returns only schedule fields and respects a single contributor approval", as
   for (const item of page.items) {
     expect(ids(own)).toContain(item.id);
     expect(ids(foreign)).not.toContain(item.id);
-    expect(Object.keys(item).sort()).toEqual(["durationMinutes", "id", "startsAt", "status"]);
+    const shown = own.json().items.find((row: { id: string }) => row.id === item.id);
+    expect(item).toEqual({
+      id: item.id,
+      topic: shown.topic,
+      attendeeName: shown.attendee.name,
+      startsAt: shown.startsAt,
+      durationMinutes: shown.durationMinutes,
+      status: shown.status,
+    });
   }
   const approved = { "work:read": [], "notifications:read": [] };
   const restricted = { ...connection, approved };
