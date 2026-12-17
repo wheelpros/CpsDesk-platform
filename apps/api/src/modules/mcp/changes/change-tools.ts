@@ -1,3 +1,4 @@
+import { TeamFormChanges } from "../../team-forms/team-forms.changes";
 import { StaffChanges } from "../../settings/staff/staff.changes";
 import { PermissionChanges } from "../../settings/permissions/permissions.changes";
 import { BrandingChanges } from "../../settings/branding/branding.changes";
@@ -65,6 +66,7 @@ export class ChangeTools {
     account: AccountChanges,
     staff: StaffChanges,
     permissions: PermissionChanges,
+    teamForms: TeamFormChanges,
   ) {
     this.changes = [
       ...(catalog.imagesEnabled ? [branding, photos] : []),
@@ -84,6 +86,7 @@ export class ChangeTools {
       account,
       staff,
       permissions,
+      teamForms,
     ].flatMap((module) => module.tools());
   }
   tools() {
@@ -125,6 +128,7 @@ export class ChangeTools {
                 downloads ||
                 (!tool &&
                   (p.access.has("staff:write") ||
+                    p.access.has("team_forms:write") ||
                     SHARED_SCOPES.some((scope) => p.access.has(scope)))),
             },
           },

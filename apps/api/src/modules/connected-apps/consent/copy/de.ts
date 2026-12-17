@@ -8,6 +8,9 @@ export const de: AccessCopy = {
   limit:
     "Sie sieht nur, was Sie sehen können. Entfernen Sie das Häkchen bei allem, was Sie nicht teilen möchten.",
   areas: {
+    "team_forms:read": "Teamformulare, Ihre Antworten und die Teamantworten, die Sie sehen können",
+    "team_forms:write": "Formulare an das Team senden und schließen oder wieder öffnen",
+    "team_form_answers:write": "An Sie gesendete Teamformulare beantworten",
     "staff:write":
       "Mitarbeitende einladen und bearbeiten, Vorgesetzte ändern und Konten aktivieren oder deaktivieren",
     "permissions:write": "Berechtigungen für Rollen und einzelne Mitarbeitende ändern",

@@ -4,6 +4,7 @@ import {
   IMAGE_SCOPES,
   READ_SCOPES,
   SHARED_SCOPES,
+  TEAM_FORM_SCOPES,
   WRITE_SCOPES,
   type AccessScope,
 } from "@cpsdesk/contracts";
@@ -24,6 +25,7 @@ export async function staffConnection(
     ...(config.MCP_CONFIRMED_CHANGES ? WRITE_SCOPES : []),
     ...(config.MCP_SHARED_CHANGES ? SHARED_SCOPES : []),
     ...(config.MCP_ADMIN_CHANGES ? ADMIN_SCOPES : []),
+    ...(config.MCP_TEAM_FORMS ? TEAM_FORM_SCOPES : []),
     ...(config.MCP_IMAGE_LINKS ? IMAGE_SCOPES : []),
   ];
   await allowApps(portal, everyApp, "demo", [...available]);

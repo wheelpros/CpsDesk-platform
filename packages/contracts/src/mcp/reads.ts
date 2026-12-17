@@ -51,7 +51,11 @@ export const staffReadAreas = {
   get_permissions: "permissions:read",
   get_weekly_summary: "summaries:read",
 } as const satisfies Record<string, AccessScope>;
-export const readAreas = { ...coreReadAreas, ...staffReadAreas };
+export const teamFormReadAreas = {
+  list_team_forms: "team_forms:read",
+  get_team_form: "team_forms:read",
+} as const satisfies Record<string, AccessScope>;
+export const readAreas = { ...coreReadAreas, ...staffReadAreas, ...teamFormReadAreas };
 export type ReadName = keyof typeof readAreas;
 export const readNames = Object.keys(readAreas) as ReadName[];
 

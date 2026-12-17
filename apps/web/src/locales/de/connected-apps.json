@@ -5,6 +5,9 @@
     "access": "Kann Ihren Namen, das Unternehmen und genehmigte Zugriffe lesen",
     "canView": "Genehmigter Zugriff — {{areas, list}}",
     "areas": {
+      "team_forms": "Teamformulare, Ihre Antworten und die Teamantworten, die Sie sehen können",
+      "team_forms_write": "Formulare an das Team senden und schließen oder wieder öffnen",
+      "team_form_answers_write": "An Sie gesendete Teamformulare beantworten",
       "chat_sending_write": "Nachrichten an Mitarbeitende und Kunden senden",
       "announcements_write": "Ankündigungen an Mitarbeitende oder Kunden senden",
       "meetings_write": "Termine buchen, beantworten und absagen sowie Buchungslinks verwalten",

@@ -5,6 +5,9 @@
     "access": "Peut lire votre nom, l’entreprise et les accès approuvés",
     "canView": "Accès approuvés — {{areas, list}}",
     "areas": {
+      "team_forms": "Formulaires internes, vos réponses et celles de l’équipe que vous pouvez consulter",
+      "team_forms_write": "Envoyer des formulaires internes, les fermer ou les rouvrir",
+      "team_form_answers_write": "Répondre aux formulaires internes qui vous sont envoyés",
       "chat_sending_write": "Envoyer des messages aux collègues et aux clients",
       "announcements_write": "Envoyer des annonces au personnel ou aux clients",
       "meetings_write": "Planifier et annuler des réunions, répondre aux invitations et gérer les liens de réservation",

@@ -13,21 +13,22 @@ export const teamFormAudienceSchema = z
   .refine((q) =>
     q.everyone ? !q.roles.length && !q.userIds.length : q.roles.length + q.userIds.length > 0,
   );
-export const sendTeamFormSchema = createFormSchema
+const newForm = createFormSchema
   .omit({ clientId: true })
-  .extend({
-    audience: teamFormAudienceSchema,
-    dueDate: z.iso.date().nullable(),
-    idempotencyKey: idempotencyKeySchema,
-  })
-  .strict()
-  .refine((form) => form.sections.every((s) => s.questions.every((q) => q.id === null)));
+  .extend({ audience: teamFormAudienceSchema, dueDate: z.iso.date().nullable() })
+  .strict();
+const asksNewQuestions = ({ sections }: Pick<z.infer<typeof newForm>, "sections">) =>
+  sections.every((s) => s.questions.every((q) => q.id === null));
+export const teamFormContent = newForm.refine(asksNewQuestions);
+export const sendTeamFormSchema = newForm
+  .extend({ idempotencyKey: idempotencyKeySchema })
+  .refine(asksNewQuestions);
 export type SendTeamForm = z.infer<typeof sendTeamFormSchema>;
 export const teamAudienceOptions = z.object({ items: z.array(staffOptionSchema) });
 export const teamSubmission = submitFormSchema.pick({ answers: true }).strict();
 export type TeamSubmission = z.infer<typeof teamSubmission>;
 export const teamFormState = z.strictObject({ closed: z.boolean() });
-const summary = z.object({
+export const teamFormSummary = z.object({
   id: z.uuid(),
   title: z.string(),
   sender: z.string(),
@@ -39,8 +40,8 @@ const summary = z.object({
   canManage: z.boolean(),
   canReadAll: z.boolean(),
 });
-export const teamFormPage = pageOf(summary);
-export const teamFormDetail = summary.extend({
+export const teamFormPage = pageOf(teamFormSummary);
+export const teamFormDetail = teamFormSummary.extend({
   description: z.string().nullable(),
   sections: z.array(formSectionSchema),
   answers: z.array(formAnswerSchema).nullable(),

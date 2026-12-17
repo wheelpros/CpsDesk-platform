@@ -1,3 +1,6 @@
+import { TeamFormsModule } from "../team-forms/team-forms.module";
+import { TeamFormReads } from "../team-forms/team-forms.mcp";
+import { TeamFormChanges } from "../team-forms/team-forms.changes";
 import { BrandingChanges } from "../settings/branding/branding.changes";
 import { PhotosModule } from "../photos/photos.module";
 import { PhotoChanges } from "../photos/photos.changes";
@@ -67,6 +70,7 @@ import { CallService } from "./transport/call.service";
 
 @Module({
   imports: [
+    TeamFormsModule,
     PhotosModule,
     ProfileModule,
     ContentModule,
@@ -89,6 +93,8 @@ import { CallService } from "./transport/call.service";
   controllers: [McpController, ActivityController],
   providers: [
     ImageLinks,
+    TeamFormReads,
+    TeamFormChanges,
     BrandingChanges,
     PhotoChanges,
     AuthorizationService,

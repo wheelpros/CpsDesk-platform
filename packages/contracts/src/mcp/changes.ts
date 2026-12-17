@@ -4,6 +4,7 @@ import {
   updateSlideSchema,
   reorderSlidesSchema,
 } from "../settings/slides/requests";
+import { teamFormInputs } from "../team-forms/mcp";
 import { adminAreas, adminInputs } from "./admin-changes";
 import { sharedAreas, sharedInputs } from "./shared-changes";
 import { z } from "zod";
@@ -49,7 +50,18 @@ export const personalAreas = {
   remove_report_activity: "reports:write",
   save_end_of_day: "reports:write",
 } as const satisfies Record<string, AccessScope>;
-export const changeAreas = { ...personalAreas, ...sharedAreas, ...adminAreas, ...imageAreas };
+export const teamFormAreas = {
+  send_team_form: "team_forms:write",
+  close_team_form: "team_forms:write",
+  answer_team_form: "team_form_answers:write",
+} as const satisfies Record<string, AccessScope>;
+export const changeAreas = {
+  ...personalAreas,
+  ...sharedAreas,
+  ...adminAreas,
+  ...imageAreas,
+  ...teamFormAreas,
+};
 export type ChangeName = keyof typeof changeAreas;
 export const changeNames = Object.keys(changeAreas) as ChangeName[];
 export const confirmInput = z.strictObject({
@@ -77,6 +89,7 @@ export const changeInputs = {
   set_my_photo: z.strictObject({ imageUrl }),
   ...sharedInputs,
   ...adminInputs,
+  ...teamFormInputs,
   mark_notifications_read: readAllSchema
     .extend({ id: id.optional(), all: z.literal(true).optional() })
     .strict()

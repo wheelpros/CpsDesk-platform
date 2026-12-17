@@ -10,6 +10,10 @@ interface AccessRule {
 }
 
 const rules: Record<AccessScope, AccessRule> = {
+  // Any colleague can receive a form. What they sent or were sent bounds the rest.
+  "team_forms:read": { required: null, optional: ["team_forms.responses"] },
+  "team_forms:write": { required: "team_forms.send", optional: [] },
+  "team_form_answers:write": { required: null, optional: [] },
   "staff:write": { required: "staff.manage", optional: [] },
   "permissions:write": { required: "permissions.manage", optional: [] },
   "phase_deletion:write": {
@@ -111,6 +115,18 @@ export type AccessCeiling = Partial<
   Record<AccessScope, readonly (Permission | (typeof roleMarkers)[number])[]>
 >;
 
+/** Areas where the Director reaches more than their permissions say. */
+const directorAreas = [
+  "messages:read",
+  "messages:write",
+  "reports:read",
+  "chat_sending:write",
+  "report_reviews:write",
+  "team_forms:read",
+  "team_forms:write",
+] as const satisfies readonly AccessScope[];
+export type DirectorArea = (typeof directorAreas)[number];
+
 // Changing roles can change which colleagues or role rows a delegate may edit.
 function roleBound(scope: AccessScope) {
   return scope === "staff:write" || scope === "permissions:write";
@@ -166,12 +182,7 @@ export function captureCeiling(
       [
         ...rules[scope].optional.filter((key) => held.has(key)),
         ...(roleBound(scope) ? roleMarkers.filter((key) => key === "role." + role) : []),
-        ...(role === "director" &&
-        (scope === "messages:read" ||
-          scope === "messages:write" ||
-          scope === "reports:read" ||
-          scope === "chat_sending:write" ||
-          scope === "report_reviews:write")
+        ...(role === "director" && directorAreas.some((area) => area === scope)
           ? ["role.director"]
           : []),
       ],

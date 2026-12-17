@@ -1,5 +1,12 @@
 import { beforeAll, expect, it } from "vitest";
-import { ACCESS_SCOPES, ADMIN_SCOPES, changeNames, readNames } from "@cpsdesk/contracts";
+import {
+  ADMIN_SCOPES,
+  ACCESS_SCOPES,
+  TEAM_FORM_SCOPES,
+  changeAreas,
+  readAreas,
+  type AccessScope,
+} from "@cpsdesk/contracts";
 import { z } from "zod";
 import { mcpFixture } from "../support/mcp/fixture";
 import { staffConnection } from "../support/mcp/staff-reads";
@@ -34,7 +41,9 @@ async function lookup(search = "dina") {
 }
 
 it("paginates all 94 approved tools within the discovery budget", async () => {
-  const all = await staffConnection(fixture, [...ACCESS_SCOPES]);
+  const team: readonly AccessScope[] = TEAM_FORM_SCOPES;
+  const released = ACCESS_SCOPES.filter((scope) => !team.includes(scope));
+  const all = await staffConnection(fixture, released);
   const names: string[] = [];
   let cursor: string | undefined;
   for (let page = 0; page < 6; page++) {
@@ -54,7 +63,10 @@ it("paginates all 94 approved tools within the discovery budget", async () => {
   }
   expect(cursor).toBeUndefined();
   expect(names).toHaveLength(94);
-  expect(names.sort()).toEqual(["whoami", ...readNames, ...changeNames, "confirm_change"].sort());
+  const expected = Object.entries({ ...readAreas, ...changeAreas })
+    .filter(([, scope]) => !team.includes(scope))
+    .map(([name]) => name);
+  expect(names.sort()).toEqual(["whoami", ...expected, "confirm_change"].sort());
 });
 
 it("sends one invitation only after commit and never returns the invitation link", async () => {

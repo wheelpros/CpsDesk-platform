@@ -5,6 +5,9 @@
     "access": "Può leggere il tuo nome, l’azienda e le autorizzazioni approvate",
     "canView": "Accesso approvato — {{areas, list}}",
     "areas": {
+      "team_forms": "Moduli del team, le tue risposte e quelle del team che puoi vedere",
+      "team_forms_write": "Inviare moduli al team e chiuderli o riaprirli",
+      "team_form_answers_write": "Rispondere ai moduli del team che ricevi",
       "chat_sending_write": "Inviare messaggi al personale e ai clienti",
       "announcements_write": "Inviare annunci al personale o ai clienti",
       "meetings_write": "Prenotare e annullare riunioni, rispondere agli inviti e gestire i link di prenotazione",

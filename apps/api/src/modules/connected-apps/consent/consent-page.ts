@@ -45,6 +45,7 @@ const sensitive = new Set<AccessScope>([
   "tracking:read",
   "inquiries:read",
   "forms:read",
+  "team_forms:read",
   "reports:read",
 ]);
 /** Sensitive areas require an explicit choice. Identity is stated above and isn't a choice. */

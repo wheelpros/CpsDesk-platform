@@ -54,12 +54,18 @@ export const IMAGE_SCOPES = [
   "branding:write",
   "profile_photo:write",
 ] as const;
+export const TEAM_FORM_SCOPES = [
+  "team_forms:read",
+  "team_forms:write",
+  "team_form_answers:write",
+] as const;
 export const ACCESS_SCOPES = [
   ...READ_SCOPES,
   ...WRITE_SCOPES,
   ...SHARED_SCOPES,
   ...ADMIN_SCOPES,
   ...IMAGE_SCOPES,
+  ...TEAM_FORM_SCOPES,
 ] as const;
 export const accessScope = z.enum(ACCESS_SCOPES);
 export type AccessScope = z.infer<typeof accessScope>;

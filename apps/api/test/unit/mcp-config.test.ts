@@ -4,6 +4,7 @@ import {
   IMAGE_SCOPES,
   READ_SCOPES,
   SHARED_SCOPES,
+  TEAM_FORM_SCOPES,
 } from "@cpsdesk/contracts";
 import { AccessCatalog } from "../../src/modules/oauth/access-catalog";
 import { expect, it } from "vitest";
@@ -137,5 +138,25 @@ it("requires every prerequisite before offering administrative writes and preser
     const catalog = new AccessCatalog(loadConfig({ ...env, ...flags, [flag]: "false" }));
     expect(catalog.requested(scope)).toBeUndefined();
     expect(catalog.carried(scope)).toEqual(flag === "MCP_ADMIN_CHANGES" ? ["phases:write"] : []);
+  }
+});
+
+it("requires every prerequisite before offering team forms", () => {
+  expect(loadConfig(env).MCP_TEAM_FORMS).toBeFalsy();
+  expect(() => loadConfig({ ...env, MCP_TEAM_FORMS: "on" })).toThrow();
+  const flags = {
+    MCP_CORE_READS: "true",
+    MCP_STAFF_READS: "true",
+    MCP_CONFIRMED_CHANGES: "true",
+    MCP_SHARED_CHANGES: "true",
+    MCP_TEAM_FORMS: "true",
+  };
+  const scope = ["whoami", ...TEAM_FORM_SCOPES].join(" ");
+  const all = new AccessCatalog(loadConfig({ ...env, ...flags }));
+  expect(all.requested(scope)).toEqual([...TEAM_FORM_SCOPES]);
+  for (const flag of Object.keys(flags)) {
+    const catalog = new AccessCatalog(loadConfig({ ...env, ...flags, [flag]: "false" }));
+    expect(catalog.requested(scope)).toBeUndefined();
+    expect(catalog.carried(scope)).toEqual([]);
   }
 });

@@ -2,7 +2,7 @@ import { ForbiddenException, NotFoundException } from "@nestjs/common";
 import { z } from "zod";
 import {
   contentWarning,
-  staffReadAreas,
+  coreReadAreas,
   readAreas,
   readReply,
   type ReadName,
@@ -69,7 +69,7 @@ export function readTool<Input extends z.ZodObject>(
           inputSchema,
           ...(hasWrites
             ? {}
-            : { outputSchema: Object.hasOwn(staffReadAreas, name) ? envelope : outputSchema }),
+            : { outputSchema: Object.hasOwn(coreReadAreas, name) ? outputSchema : envelope }),
           annotations: {
             readOnlyHint: true,
             destructiveHint: false,

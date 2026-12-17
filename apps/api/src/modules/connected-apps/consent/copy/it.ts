@@ -7,6 +7,9 @@ export const it: AccessCopy = {
   choose: "Scegli cosa può consultare",
   limit: "Vede solo ciò che puoi vedere tu. Deseleziona ciò che non vuoi condividere.",
   areas: {
+    "team_forms:read": "Moduli del team, le tue risposte e quelle del team che puoi vedere",
+    "team_forms:write": "Inviare moduli al team e chiuderli o riaprirli",
+    "team_form_answers:write": "Rispondere ai moduli del team che ricevi",
     "staff:write":
       "Invitare e modificare il personale, cambiare responsabili e attivare o disattivare account",
     "permissions:write": "Modificare i permessi dei ruoli e dei singoli membri del personale",

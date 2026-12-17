@@ -25,6 +25,6 @@ import { TeamFormsService } from "./team.service";
     ResultsRepository,
     WaitingFormsSource,
   ],
-  exports: [WaitingFormsSource],
+  exports: [WaitingFormsSource, TeamFormsService, TeamAnswerService, TeamResultsService],
 })
 export class TeamFormsModule {}
