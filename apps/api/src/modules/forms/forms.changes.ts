@@ -1,0 +1,78 @@
+import { Injectable } from "@nestjs/common";
+import { change, requireChange, type ChangeContext } from "../mcp/changes/change";
+import { FormNotifier } from "./notify/form-notifier";
+import { FormReviewService } from "./review/form-review.service";
+import { FormsService } from "./build/forms.service";
+
+@Injectable()
+export class FormChanges {
+  constructor(
+    private readonly forms: FormsService,
+    private readonly review: FormReviewService,
+    private readonly notifier: FormNotifier,
+  ) {}
+  tools() {
+    return [
+      change(
+        "review_form",
+        "Approve and release a form to the client or return it to the author with a note.",
+        async ({ agency, user, actor }, { id, decision, note }) => {
+          const form = await this.forms.open(agency.id, user, id);
+          requireChange(form.can.review);
+          return {
+            state: [
+              form,
+              await this.notifier.reviewAudience(agency.id, id, decision === "approve"),
+            ],
+            apply: async () => {
+              if (decision === "approve")
+                await this.review.approve(agency, user, id, form.version, actor);
+              else {
+                requireChange(note);
+                await this.review.sendBack(
+                  agency,
+                  user,
+                  id,
+                  { version: form.version, note },
+                  actor,
+                );
+              }
+              return id;
+            },
+          };
+        },
+      ),
+      change(
+        "create_form_draft",
+        "Create an unreleased form in the internal review queue.",
+        async (ctx, input) => {
+          const state = await this.client(ctx, input.clientId);
+          return {
+            state,
+            apply: () => this.forms.saveDraft(ctx.agency.id, ctx.user, input, ctx.actor),
+          };
+        },
+      ),
+      change(
+        "update_form",
+        "Replace an unreleased form and keep it in the internal review queue.",
+        async (ctx, { id, ...input }) => {
+          const { agency, user, actor } = ctx;
+          const form = await this.forms.open(agency.id, user, id);
+          requireChange(form.can.edit && !form.released);
+          const client = await this.client(ctx, input.clientId);
+          return {
+            state: [form.version, client],
+            apply: () =>
+              this.forms.saveDraft(agency.id, user, input, actor, { id, version: form.version }),
+          };
+        },
+      ),
+    ];
+  }
+  private async client({ agency, user }: ChangeContext, id: string) {
+    const client = (await this.forms.clients(agency.id, user)).items.find((c) => c.id === id);
+    requireChange(client);
+    return client;
+  }
+}

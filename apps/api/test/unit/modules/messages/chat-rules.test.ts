@@ -62,6 +62,7 @@ describe("a client chat", () => {
   it("is the Director's own, whoever manages the client", () => {
     const chat = clientChat(person("dana", "director"), "sara");
     expect(canWrite(chat, staff("dana", true))).toBe(true);
+    expect(canSee(chat, staff("dana", false))).toBe(false);
     expect(canSee(chat, staff("sara"))).toBe(false);
     expect(counterpartOf(chat, owner).role).toBe("director");
   });

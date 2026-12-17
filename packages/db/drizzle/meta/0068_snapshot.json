@@ -1,6 +1,6 @@
 {
-  "id": "ce2ebfd7-1686-46a6-9af1-1f572b7912a9",
-  "prevId": "36f6b4fa-0999-4f12-aca0-0469c5df41a1",
+  "id": "2728e509-2c2a-48a3-90f1-3b3fc7ec73f4",
+  "prevId": "85e193f1-9ded-4aa4-8d7b-c385566384c4",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -1453,6 +1453,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "confirmation_id": {
+          "name": "confirmation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp with time zone",
@@ -1589,6 +1595,237 @@
         }
       },
       "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.mcp_confirmations": {
+      "name": "mcp_confirmations",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "agency_id": {
+          "name": "agency_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "grant_hash": {
+          "name": "grant_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation": {
+          "name": "operation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "code_hash": {
+          "name": "code_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "summary_hash": {
+          "name": "summary_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "details": {
+          "name": "details",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "claimed_at": {
+          "name": "claimed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "result": {
+          "name": "result",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "mcp_confirmations_expiry": {
+          "name": "mcp_confirmations_expiry",
+          "columns": [
+            {
+              "expression": "agency_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "expires_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "mcp_confirmations_grant": {
+          "name": "mcp_confirmations_grant",
+          "columns": [
+            {
+              "expression": "agency_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "grant_hash",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        },
+        "mcp_confirmations_user": {
+          "name": "mcp_confirmations_user",
+          "columns": [
+            {
+              "expression": "agency_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
+        }
+      },
+      "foreignKeys": {
+        "mcp_confirmations_agency_id_agencies_id_fk": {
+          "name": "mcp_confirmations_agency_id_agencies_id_fk",
+          "tableFrom": "mcp_confirmations",
+          "columnsFrom": [
+            "agency_id"
+          ],
+          "tableTo": "agencies",
+          "columnsTo": [
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        },
+        "mcp_confirmations_person_fk": {
+          "name": "mcp_confirmations_person_fk",
+          "tableFrom": "mcp_confirmations",
+          "columnsFrom": [
+            "agency_id",
+            "user_id"
+          ],
+          "tableTo": "users",
+          "columnsTo": [
+            "agency_id",
+            "id"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        },
+        "mcp_confirmations_grant_fk": {
+          "name": "mcp_confirmations_grant_fk",
+          "tableFrom": "mcp_confirmations",
+          "columnsFrom": [
+            "agency_id",
+            "grant_hash"
+          ],
+          "tableTo": "oauth_grants",
+          "columnsTo": [
+            "agency_id",
+            "provider_hash"
+          ],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "mcp_confirmations_agency_id_id_key": {
+          "name": "mcp_confirmations_agency_id_id_key",
+          "columns": [
+            "agency_id",
+            "id"
+          ],
+          "nullsNotDistinct": false
+        },
+        "mcp_confirmations_code": {
+          "name": "mcp_confirmations_code",
+          "columns": [
+            "agency_id",
+            "code_hash"
+          ],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {
+        "tenant_isolation": {
+          "name": "tenant_isolation",
+          "as": "PERMISSIVE",
+          "for": "ALL",
+          "to": [
+            "public"
+          ],
+          "using": "\"mcp_confirmations\".\"agency_id\" = nullif(current_setting('app.agency_id', true), '')::uuid",
+          "withCheck": "\"mcp_confirmations\".\"agency_id\" = nullif(current_setting('app.agency_id', true), '')::uuid"
+        }
+      },
+      "checkConstraints": {
+        "mcp_confirmations_state": {
+          "name": "mcp_confirmations_state",
+          "value": "(\"mcp_confirmations\".\"claimed_at\" is null and \"mcp_confirmations\".\"details\" is not null and \"mcp_confirmations\".\"result\" is null) or (\"mcp_confirmations\".\"claimed_at\" is not null and \"mcp_confirmations\".\"details\" is null)"
+        },
+        "mcp_confirmations_expiry_check": {
+          "name": "mcp_confirmations_expiry_check",
+          "value": "\"mcp_confirmations\".\"expires_at\" > \"mcp_confirmations\".\"created_at\" and \"mcp_confirmations\".\"expires_at\" <= \"mcp_confirmations\".\"created_at\" + interval '15 minutes'"
+        }
+      },
       "isRLSEnabled": false
     },
     "public.connected_app_policies": {
@@ -7015,626 +7252,6 @@
           "value": "\"forms\".\"status\" not in ('with_client', 'completed') or \"forms\".\"released_at\" is not null"
         }
       },
-      "isRLSEnabled": false
-    },
-    "public.team_form_answers": {
-      "name": "team_form_answers",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "agency_id": {
-          "name": "agency_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "form_id": {
-          "name": "form_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "user_id": {
-          "name": "user_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "question_id": {
-          "name": "question_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "text": {
-          "name": "text",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "choices": {
-          "name": "choices",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "storage_key": {
-          "name": "storage_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "name": {
-          "name": "name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "size_bytes": {
-          "name": "size_bytes",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "content_type": {
-          "name": "content_type",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "sha256": {
-          "name": "sha256",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "team_form_answers_agency_id_agencies_id_fk": {
-          "name": "team_form_answers_agency_id_agencies_id_fk",
-          "tableFrom": "team_form_answers",
-          "columnsFrom": [
-            "agency_id"
-          ],
-          "tableTo": "agencies",
-          "columnsTo": [
-            "id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "restrict"
-        },
-        "team_answers_recipient_fk": {
-          "name": "team_answers_recipient_fk",
-          "tableFrom": "team_form_answers",
-          "columnsFrom": [
-            "agency_id",
-            "form_id",
-            "user_id"
-          ],
-          "tableTo": "team_form_recipients",
-          "columnsTo": [
-            "agency_id",
-            "form_id",
-            "user_id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
-        },
-        "team_answers_question_fk": {
-          "name": "team_answers_question_fk",
-          "tableFrom": "team_form_answers",
-          "columnsFrom": [
-            "agency_id",
-            "form_id",
-            "question_id"
-          ],
-          "tableTo": "team_form_questions",
-          "columnsTo": [
-            "agency_id",
-            "form_id",
-            "id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "team_form_answers_agency_id_id_unique": {
-          "name": "team_form_answers_agency_id_id_unique",
-          "columns": [
-            "agency_id",
-            "id"
-          ],
-          "nullsNotDistinct": false
-        },
-        "team_form_answers_agency_id_form_id_user_id_question_id_unique": {
-          "name": "team_form_answers_agency_id_form_id_user_id_question_id_unique",
-          "columns": [
-            "agency_id",
-            "form_id",
-            "user_id",
-            "question_id"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {
-        "tenant_isolation": {
-          "name": "tenant_isolation",
-          "as": "PERMISSIVE",
-          "for": "ALL",
-          "to": [
-            "public"
-          ],
-          "using": "\"team_form_answers\".\"agency_id\" = nullif(current_setting('app.agency_id', true), '')::uuid",
-          "withCheck": "\"team_form_answers\".\"agency_id\" = nullif(current_setting('app.agency_id', true), '')::uuid"
-        }
-      },
-      "checkConstraints": {
-        "team_answer_kind": {
-          "name": "team_answer_kind",
-          "value": "num_nonnulls(\"team_form_answers\".\"text\",\"team_form_answers\".\"choices\",\"team_form_answers\".\"storage_key\") = 1"
-        },
-        "team_answer_file": {
-          "name": "team_answer_file",
-          "value": "\"team_form_answers\".\"storage_key\" is null or (\"team_form_answers\".\"size_bytes\" is not null and \"team_form_answers\".\"size_bytes\" between 1 and 5242880 and \"team_form_answers\".\"name\" is not null)"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "public.team_forms": {
-      "name": "team_forms",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "agency_id": {
-          "name": "agency_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "sender_id": {
-          "name": "sender_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "title": {
-          "name": "title",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "description": {
-          "name": "description",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "due_date": {
-          "name": "due_date",
-          "type": "date",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "closed": {
-          "name": "closed",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "team_forms_agency_id_created_at_id_index": {
-          "name": "team_forms_agency_id_created_at_id_index",
-          "columns": [
-            {
-              "expression": "agency_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {
-        "team_forms_agency_id_agencies_id_fk": {
-          "name": "team_forms_agency_id_agencies_id_fk",
-          "tableFrom": "team_forms",
-          "columnsFrom": [
-            "agency_id"
-          ],
-          "tableTo": "agencies",
-          "columnsTo": [
-            "id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "restrict"
-        },
-        "team_forms_agency_id_sender_id_users_agency_id_id_fk": {
-          "name": "team_forms_agency_id_sender_id_users_agency_id_id_fk",
-          "tableFrom": "team_forms",
-          "columnsFrom": [
-            "agency_id",
-            "sender_id"
-          ],
-          "tableTo": "users",
-          "columnsTo": [
-            "agency_id",
-            "id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "team_forms_agency_id_id_unique": {
-          "name": "team_forms_agency_id_id_unique",
-          "columns": [
-            "agency_id",
-            "id"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {
-        "tenant_isolation": {
-          "name": "tenant_isolation",
-          "as": "PERMISSIVE",
-          "for": "ALL",
-          "to": [
-            "public"
-          ],
-          "using": "\"team_forms\".\"agency_id\" = nullif(current_setting('app.agency_id', true), '')::uuid",
-          "withCheck": "\"team_forms\".\"agency_id\" = nullif(current_setting('app.agency_id', true), '')::uuid"
-        }
-      },
-      "checkConstraints": {
-        "team_form_title": {
-          "name": "team_form_title",
-          "value": "char_length(\"team_forms\".\"title\") between 1 and 200"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "public.team_form_questions": {
-      "name": "team_form_questions",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "agency_id": {
-          "name": "agency_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "form_id": {
-          "name": "form_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "position": {
-          "name": "position",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "section": {
-          "name": "section",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "section_title": {
-          "name": "section_title",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "type": {
-          "name": "type",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "prompt": {
-          "name": "prompt",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "required": {
-          "name": "required",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "options": {
-          "name": "options",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "single": {
-          "name": "single",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "team_form_questions_agency_id_agencies_id_fk": {
-          "name": "team_form_questions_agency_id_agencies_id_fk",
-          "tableFrom": "team_form_questions",
-          "columnsFrom": [
-            "agency_id"
-          ],
-          "tableTo": "agencies",
-          "columnsTo": [
-            "id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "restrict"
-        },
-        "team_form_questions_agency_id_form_id_team_forms_agency_id_id_fk": {
-          "name": "team_form_questions_agency_id_form_id_team_forms_agency_id_id_fk",
-          "tableFrom": "team_form_questions",
-          "columnsFrom": [
-            "agency_id",
-            "form_id"
-          ],
-          "tableTo": "team_forms",
-          "columnsTo": [
-            "agency_id",
-            "id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "team_form_questions_agency_id_id_unique": {
-          "name": "team_form_questions_agency_id_id_unique",
-          "columns": [
-            "agency_id",
-            "id"
-          ],
-          "nullsNotDistinct": false
-        },
-        "team_form_questions_agency_id_form_id_id_unique": {
-          "name": "team_form_questions_agency_id_form_id_id_unique",
-          "columns": [
-            "agency_id",
-            "form_id",
-            "id"
-          ],
-          "nullsNotDistinct": false
-        },
-        "team_form_questions_agency_id_form_id_position_unique": {
-          "name": "team_form_questions_agency_id_form_id_position_unique",
-          "columns": [
-            "agency_id",
-            "form_id",
-            "position"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {
-        "tenant_isolation": {
-          "name": "tenant_isolation",
-          "as": "PERMISSIVE",
-          "for": "ALL",
-          "to": [
-            "public"
-          ],
-          "using": "\"team_form_questions\".\"agency_id\" = nullif(current_setting('app.agency_id', true), '')::uuid",
-          "withCheck": "\"team_form_questions\".\"agency_id\" = nullif(current_setting('app.agency_id', true), '')::uuid"
-        }
-      },
-      "checkConstraints": {
-        "team_question_position": {
-          "name": "team_question_position",
-          "value": "\"team_form_questions\".\"position\" between 0 and 99"
-        },
-        "team_question_type": {
-          "name": "team_question_type",
-          "value": "\"team_form_questions\".\"type\" in ('text','paragraph','checklist','file')"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "public.team_form_recipients": {
-      "name": "team_form_recipients",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "agency_id": {
-          "name": "agency_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "form_id": {
-          "name": "form_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "user_id": {
-          "name": "user_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "submitted_at": {
-          "name": "submitted_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "team_form_recipients_agency_id_user_id_submitted_at_index": {
-          "name": "team_form_recipients_agency_id_user_id_submitted_at_index",
-          "columns": [
-            {
-              "expression": "agency_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "user_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "submitted_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {
-        "team_form_recipients_agency_id_agencies_id_fk": {
-          "name": "team_form_recipients_agency_id_agencies_id_fk",
-          "tableFrom": "team_form_recipients",
-          "columnsFrom": [
-            "agency_id"
-          ],
-          "tableTo": "agencies",
-          "columnsTo": [
-            "id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "restrict"
-        },
-        "team_form_recipients_agency_id_form_id_team_forms_agency_id_id_fk": {
-          "name": "team_form_recipients_agency_id_form_id_team_forms_agency_id_id_fk",
-          "tableFrom": "team_form_recipients",
-          "columnsFrom": [
-            "agency_id",
-            "form_id"
-          ],
-          "tableTo": "team_forms",
-          "columnsTo": [
-            "agency_id",
-            "id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
-        },
-        "team_form_recipients_agency_id_user_id_users_agency_id_id_fk": {
-          "name": "team_form_recipients_agency_id_user_id_users_agency_id_id_fk",
-          "tableFrom": "team_form_recipients",
-          "columnsFrom": [
-            "agency_id",
-            "user_id"
-          ],
-          "tableTo": "users",
-          "columnsTo": [
-            "agency_id",
-            "id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "team_form_recipients_agency_id_id_unique": {
-          "name": "team_form_recipients_agency_id_id_unique",
-          "columns": [
-            "agency_id",
-            "id"
-          ],
-          "nullsNotDistinct": false
-        },
-        "team_form_recipients_agency_id_form_id_user_id_unique": {
-          "name": "team_form_recipients_agency_id_form_id_user_id_unique",
-          "columns": [
-            "agency_id",
-            "form_id",
-            "user_id"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {
-        "tenant_isolation": {
-          "name": "tenant_isolation",
-          "as": "PERMISSIVE",
-          "for": "ALL",
-          "to": [
-            "public"
-          ],
-          "using": "\"team_form_recipients\".\"agency_id\" = nullif(current_setting('app.agency_id', true), '')::uuid",
-          "withCheck": "\"team_form_recipients\".\"agency_id\" = nullif(current_setting('app.agency_id', true), '')::uuid"
-        }
-      },
-      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "public.form_questions": {

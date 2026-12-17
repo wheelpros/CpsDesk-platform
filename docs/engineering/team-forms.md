@@ -23,7 +23,7 @@ Permissions combine. The API checks access on every request, including file down
 
 ## Storage and rollout
 
-Apply migrations 0067 and 0068 before deploying the API. They add four agency-scoped tables with forced row-level security. Each recipient has one row per form. Submission locks the recipient row and takes a shared lock on the form so closing cannot race an answer. Uploads stay private until submission. Replacing a staged file, omitting it on submission or closing the form removes unused uploads.
+Apply migrations 0069 and 0070 before deploying the API. They add four agency-scoped tables with forced row-level security. Each recipient has one row per form. Submission locks the recipient row and takes a shared lock on the form so closing cannot race an answer. Uploads stay private until submission. Replacing a staged file, omitting it on submission or closing the form removes unused uploads.
 
 Audit entries identify the action and form without recording answers. Keep the `forms.team` notification and `team_form` audit readers compatible when rolling back after the first send. Disable sends first, drain pending deliveries and preserve the new tables and private objects for recovery.
 
