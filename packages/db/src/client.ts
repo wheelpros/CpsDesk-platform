@@ -1,3 +1,5 @@
+import { afterCommit, changeTransaction, inChange } from "./change";
+export { afterCommit };
 import { and, eq, sql } from "drizzle-orm";
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
@@ -24,18 +26,24 @@ export async function withTenant<T>(
   agencyId: string,
   fn: (tx: TenantTx) => Promise<T>,
   limits?: { statementMs: number; lockMs: number },
+  isolation?: "serializable",
 ): Promise<T> {
   if (!/^[0-9a-f-]{36}$/i.test(agencyId)) throw new Error("withTenant: invalid agency id");
   if (limits && Object.values(limits).some((ms) => !Number.isSafeInteger(ms) || ms <= 0))
     throw new Error("withTenant: invalid timeout");
-  return db.transaction(async (tx) => {
-    const settings = limits
-      ? sql`, set_config('statement_timeout', ${String(limits.statementMs)}, true),
+  const active = changeTransaction(db, agencyId);
+  if (active) return fn(active);
+  return db.transaction(
+    async (tx) => {
+      const settings = limits
+        ? sql`, set_config('statement_timeout', ${String(limits.statementMs)}, true),
               set_config('lock_timeout', ${String(limits.lockMs)}, true)`
-      : sql``;
-    await tx.execute(sql`select set_config('app.agency_id', ${agencyId}, true)${settings}`);
-    return fn(tx);
-  });
+        : sql``;
+      await tx.execute(sql`select set_config('app.agency_id', ${agencyId}, true)${settings}`);
+      return fn(tx);
+    },
+    isolation ? { isolationLevel: isolation } : undefined,
+  );
 }
 
 export interface AgencyRow {
@@ -114,4 +122,23 @@ export async function runMigrations(connectionString: string, migrationsFolder: 
   } finally {
     await pool.end();
   }
+}
+
+/** Keep portal service writes, Tracking, call history and the receipt atomic. */
+export async function withTenantChange<T>(
+  db: Db,
+  agencyId: string,
+  run: (tx: TenantTx) => Promise<T>,
+) {
+  if (changeTransaction(db, agencyId)) throw new Error("Nested change");
+  const effects: (() => Promise<void>)[] = [];
+  const result = await withTenant(
+    db,
+    agencyId,
+    (tx) => inChange(db, agencyId, tx, effects, () => run(tx)),
+    { statementMs: 1500, lockMs: 500 },
+    "serializable",
+  );
+  for (const effect of effects) await effect();
+  return result;
 }

@@ -52,7 +52,7 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
           </CardTitle>
           <CardDescription>
             {t(
-              `connectedApps.director.${policy.available.length ? "capabilityAreas" : "capability"}`,
+              `connectedApps.director.${policy.available.some((area) => area.endsWith(":write")) ? "capabilityChanges" : policy.available.length ? "capabilityAreas" : "capability"}`,
             )}
           </CardDescription>
         </div>
