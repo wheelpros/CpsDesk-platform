@@ -47,6 +47,7 @@ export class ContentChanges {
             requireChange(work.estimateMinutes);
           return {
             state: [post.version, post.teammates],
+            names: { [post.id]: post.title },
             apply: async () => {
               await this.posts.setOwn(agency.id, user, id, work, actor);
               return id;
@@ -85,6 +86,7 @@ export class ContentChanges {
           const state = await this.check(ctx, input, already);
           return {
             state: [post.version, post.teammates, state, ...(imageUrl ? [post.images] : [])],
+            names: { [post.id]: post.title },
             image: picture(imageUrl),
             apply: async (effects) => {
               await this.posts.update(agency.id, user, id, input, actor);

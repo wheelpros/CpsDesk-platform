@@ -2,7 +2,7 @@ import { expect, it, beforeAll } from "vitest";
 import { mcpFixture } from "../support/mcp/fixture";
 import { staffConnection } from "../support/mcp/staff-reads";
 import { prepare, confirm, type Send } from "../support/mcp/changes";
-import { inspectProof } from "../support/mcp/confirmations.repository";
+import { inspectProof, renameClient } from "../support/mcp/confirmations.repository";
 import { withoutAuditInsert, withoutApprovalAudit } from "../support/mcp/audit-failure.repository";
 import { caller, signInAs } from "../support/people";
 import { allowApps } from "../support/mcp/policy";
@@ -110,6 +110,12 @@ it("quotes embedded newlines and direction changes inside the exact summary", as
   expect(
     await confirm(send, { ...proof, summary: proof.summary.replace("done", "todo") }),
   ).not.toHaveProperty("result.structuredContent");
+});
+it("needs a fresh summary once the record it names is renamed", async () => {
+  const proof = await make();
+  await renameClient(fixture().portal, id, "Renamed company");
+  expect(await confirm(send, proof)).not.toHaveProperty("result.structuredContent");
+  expect((await make()).summary).toContain('"Renamed company"');
 });
 it("withdraws confirmation immediately when the Director disables writes", async () => {
   const proof = await make();

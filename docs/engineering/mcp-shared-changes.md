@@ -21,6 +21,8 @@ All eleven choices start off. Each needs a Director's approval for the app and t
 | `profile:write` | `update_my_profile` | Replace your own name, phone and WhatsApp number. Email, role and photo stay unchanged. |
 | `website:write` | `update_website_address` | Change or clear only the agency website URL. Requires company settings access. |
 
+Summaries name the chat partner, client, colleague or record behind each ID. Where a title is not enough, a `current record` section adds who a meeting or booking request is with, whose report or form it is, or who reviews it. Names count towards the 16,000-byte summary limit. Send an announcement to a very long list of chosen people from the portal instead.
+
 ## Delivery and recovery
 
 The normal portal services run inside the confirmation transaction. Tracking records the AI origin and request ID. A chat send records a message ID without copying the text to Tracking. The successful call and minimal receipt commit with the change. The API waits for commit before initiating email, live chat events or push delivery.

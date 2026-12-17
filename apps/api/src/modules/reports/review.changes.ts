@@ -3,6 +3,7 @@ import type { ActivityVerdict } from "@cpsdesk/contracts";
 import { change, requireChange, type ChangeContext } from "../mcp/changes/change";
 import { reportViewerOf } from "./access/report-viewer";
 import { ReportReader } from "./open/report-reader";
+import { reportNames } from "./report-names";
 import { WorkService } from "./work/work.service";
 import { ReviewService } from "./review/review.service";
 
@@ -29,6 +30,13 @@ export class ReviewChanges {
           );
           return {
             state: report,
+            names: reportNames(report),
+            // With no reviewer left it goes to the Director, as ReportNotifier does.
+            about: {
+              reviewers: report.reviewers.length
+                ? report.reviewers.map((person) => person.name ?? person.id)
+                : "Director",
+            },
             apply: async () => (await this.work.send(agency.id, user, reportId, actor)).id,
           };
         },
@@ -63,6 +71,8 @@ export class ReviewChanges {
     );
     return {
       state: report,
+      names: reportNames(report),
+      about: { author: report.author.name },
       apply: async () =>
         (
           await this.reviews.review(

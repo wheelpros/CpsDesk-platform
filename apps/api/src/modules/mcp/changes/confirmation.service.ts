@@ -1,5 +1,5 @@
 import { ConfirmationExpiry } from "./confirmation-expiry";
-import { summaryOf } from "./summary";
+import { summaryOf, withPicture } from "./summary";
 import { ImageLinks } from "../../../core/storage/image/image-links";
 import type { WebpImage } from "../../../core/storage/image/reencode-image";
 import { randomUUID } from "node:crypto";
@@ -19,6 +19,8 @@ import { ActivityRepository } from "../activity/activity.repository";
 import type { StaffPrincipal } from "../access/principal";
 import { type Change, requireChange } from "./change";
 import { ConfirmationRepository } from "./confirmation.repository";
+import { lookedUpIds } from "./record-names";
+import { RecordNamesRepository } from "./record-names.repository";
 import { z } from "zod";
 
 const saved = z.object({
@@ -26,6 +28,8 @@ const saved = z.object({
   image: z.base64().optional(),
   stamp: z.string(),
   summary: z.string(),
+  names: z.record(z.string(), z.string()),
+  about: z.record(z.string(), z.union([z.string(), z.array(z.string()), z.null()])).optional(),
 });
 export class UnknownChange extends Error {}
 export class StaleChange extends ConflictException {}
@@ -39,6 +43,7 @@ export class ConfirmationService {
     private readonly grants: GrantsRepository,
     private readonly access: StaffAccessService,
     private readonly history: ActivityRepository,
+    private readonly records: RecordNamesRepository,
   ) {}
   async prepare(
     p: StaffPrincipal,
@@ -49,11 +54,11 @@ export class ConfirmationService {
     const key = randomUUID();
     if (tool.immediate) return this.apply(p, tool, args, key, signal);
     const input = changeInputs[tool.name].parse(args);
-    const { stamp, plan } = await this.plan(p, tool, key, input);
+    const { stamp, names, plan } = await this.plan(p, tool, key, input);
     const picture = plan.image ? await this.images.prepare(plan.image, signal) : undefined;
     // Keep the converted bytes in the tenant's expiring proposal, never a signed URL.
     if (plan.image && "imageUrl" in input) input.imageUrl = new URL(plan.image.url).origin;
-    const summary = summaryOf(tool, input, picture);
+    const summary = summaryOf(tool, withPicture(input, picture), names, plan.about);
     requireChange(Buffer.byteLength(JSON.stringify(summary)) <= 16000);
     signal.throwIfAborted();
     const code = newToken();
@@ -63,7 +68,14 @@ export class ConfirmationService {
       operation: tool.name,
       code,
       summary,
-      details: { input, stamp, summary, image: picture?.content.toString("base64") },
+      details: {
+        input,
+        stamp,
+        summary,
+        names,
+        about: plan.about,
+        image: picture?.content.toString("base64"),
+      },
     });
     await this.expiry.schedule(p.agencyId, expiresAt);
     return pendingChange.parse({
@@ -92,13 +104,16 @@ export class ConfirmationService {
     if (row.claimedAt) throw new UnknownChange();
     const tool = find(row.operation);
     requireChange(tool);
-    const { input, stamp, summary, image } = saved.parse(row.details);
+    const { input, stamp, summary, names, about, image } = saved.parse(row.details);
     const picture: WebpImage | undefined = image
       ? { content: Buffer.from(image, "base64"), contentType: "image/webp" }
       : undefined;
     // Reparse persisted JSON through the original schema before comparing it with the display.
     const fields = changeInputs[tool.name].parse(input);
-    requireChange(summary === proof.summary && summaryOf(tool, fields, picture) === summary);
+    requireChange(
+      summary === proof.summary &&
+        summaryOf(tool, withPicture(fields, picture), names, about) === summary,
+    );
     return this.apply(p, tool, fields, row.id, signal, stamp, picture);
   }
 
@@ -127,8 +142,16 @@ export class ConfirmationService {
     if (plan.image && scope === "content:write") {
       requireChange(live.has("content_images:write") && p.access.has("content_images:write"));
     }
-    const stamp = hashToken(JSON.stringify([person.role, [...holds].sort(), plan.state]));
-    return { plan, stamp, actor };
+    const names = tool.immediate
+      ? {}
+      : {
+          ...plan.names,
+          ...(await this.records.find(p.agencyId, lookedUpIds([input, plan.about]))),
+        };
+    // A renamed record needs a fresh summary, because the person agreed to the old name.
+    const shown = [Object.entries(names).sort(([a], [b]) => (a < b ? -1 : 1)), plan.about];
+    const stamp = hashToken(JSON.stringify([person.role, [...holds].sort(), plan.state, shown]));
+    return { plan, stamp, actor, names };
   }
 
   private async apply(
