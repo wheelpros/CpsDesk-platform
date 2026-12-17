@@ -23,8 +23,9 @@ export const mcpConfirmations = pgTable(
     agencyId: uuid("agency_id")
       .notNull()
       .references(() => agencies.id, { onDelete: "restrict" }),
-    userId: uuid("user_id").notNull(),
-    grantHash: text("grant_hash").notNull(),
+    userId: uuid("user_id"),
+    grantHash: text("grant_hash"),
+    visitorHash: text("visitor_hash"),
     operation: text("operation").notNull(),
     codeHash: text("code_hash").notNull(),
     summaryHash: text("summary_hash").notNull(),
@@ -50,6 +51,10 @@ export const mcpConfirmations = pgTable(
       columns: [t.agencyId, t.grantHash],
       foreignColumns: [oauthGrants.agencyId, oauthGrants.providerHash],
     }).onDelete("cascade"),
+    check(
+      "mcp_confirmations_identity",
+      sql`(${t.visitorHash} is null and ${t.userId} is not null and ${t.grantHash} is not null and ${t.operation} <> 'submit_inquiry_response') or (${t.visitorHash} is not null and ${t.userId} is null and ${t.grantHash} is null and ${t.operation} = 'submit_inquiry_response')`,
+    ),
     check(
       "mcp_confirmations_state",
       sql`(${t.claimedAt} is null and ${t.details} is not null and ${t.result} is null) or (${t.claimedAt} is not null and ${t.details} is null)`,

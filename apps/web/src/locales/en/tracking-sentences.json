@@ -85,6 +85,7 @@
         "closed": "<who>{{who}}</who> closed the inquiry form <what>{{what}}</what>",
         "duplicated": "<who>{{who}}</who> made a copy of an inquiry form as <what>{{what}}</what>",
         "deleted": "<who>{{who}}</who> deleted the inquiry form <what>{{what}}</what>",
+        "answered": "<who>{{who}}</who> submitted a response to <what>{{what}}</what>",
         "leads_exported": "<who>{{who}}</who> exported the leads of <what>{{what}}</what>"
       },
       "lead": {

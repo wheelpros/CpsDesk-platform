@@ -85,6 +85,7 @@
         "closed": "أغلق <who>{{who}}</who> نموذج الاستفسار <what>{{what}}</what>",
         "duplicated": "أنشأ <who>{{who}}</who> نسخة من نموذج استفسار باسم <what>{{what}}</what>",
         "deleted": "حذف <who>{{who}}</who> نموذج الاستفسار <what>{{what}}</what>",
+        "answered": "أرسل <who>{{who}}</who> إجابة على <what>{{what}}</what>",
         "leads_exported": "صدّر <who>{{who}}</who> العملاء المحتملين من <what>{{what}}</what>"
       },
       "lead": {

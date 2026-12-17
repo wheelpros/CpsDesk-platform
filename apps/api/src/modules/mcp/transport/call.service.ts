@@ -17,7 +17,7 @@ import { dispatchMcp } from "./streamable-http";
 const rpcShape = z.object({ method: z.unknown(), params: z.unknown().optional() });
 const toolShape = z.object({ name: z.unknown() });
 
-function resultOf(body: string, type: string): CallOutcome {
+export function resultOf(body: string, type: string): CallOutcome {
   try {
     // Stateless legacy calls carry the same single JSON-RPC reply in a server-sent event.
     const data = type.startsWith("text/event-stream")

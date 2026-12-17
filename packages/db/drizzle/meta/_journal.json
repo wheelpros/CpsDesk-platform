@@ -484,6 +484,13 @@
       "when": 1797509492502,
       "tag": "0068_mcp_confirmations_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1797523934155,
+      "tag": "0069_public_inquiry_confirmation",
+      "breakpoints": true
     }
   ]
 }
