@@ -4,7 +4,7 @@ Staff open **Forms → Team forms**. Recipients can also follow a notification d
 
 ## Sending and answering
 
-Staff with `team_forms.send` choose the whole team, roles, people or a combination of roles and people. The API resolves active staff in the current agency when it sends the form. Pending invitations and deactivated accounts are excluded. A colleague selected twice receives one invitation. The sender is excluded. Later role changes leave the recipient list intact.
+Staff with `team_forms.send` choose the whole team, roles, people or a combination of roles and people. The API resolves active staff in the current agency when it sends the form. Pending invitations and deactivated accounts are excluded. A colleague selected twice receives one invitation. The sender is excluded. Sending the same draft again, after a double press or a lost reply, returns the first form and notifies nobody twice. Later role changes leave the recipient list intact.
 
 The builder shares the client question editor, the 100-question limit and the existing question types. Each file can be up to 5 MB. Optional due dates use the agency calendar. They are reminders. The sender or Director decides when to close and reopen the form.
 
@@ -23,7 +23,7 @@ Permissions combine. The API checks access on every request, including file down
 
 ## Storage and rollout
 
-Apply migrations 0069 and 0070 before deploying the API. They add four agency-scoped tables with forced row-level security. Each recipient has one row per form. Submission locks the recipient row and takes a shared lock on the form so closing cannot race an answer. Uploads stay private until submission. Replacing a staged file, omitting it on submission or closing the form removes unused uploads.
+Apply migrations 0069 to 0071 before deploying the API. They add four agency-scoped tables with forced row-level security. Each recipient has one row per form. Submission locks the recipient row and takes a shared lock on the form so closing cannot race an answer. Uploads stay private until submission. Replacing a staged file, omitting it on submission or closing the form removes unused uploads.
 
 Audit entries identify the action and form without recording answers. Keep the `forms.team` notification and `team_form` audit readers compatible when rolling back after the first send. Disable sends first, drain pending deliveries and preserve the new tables and private objects for recovery.
 

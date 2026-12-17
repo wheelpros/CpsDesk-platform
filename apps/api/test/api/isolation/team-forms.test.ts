@@ -137,6 +137,23 @@ it("freezes the union of staff and roles, sends one linked notice, and accepts e
   expect((await call(manager, "GET", url + "/results")).statusCode).toBe(404);
 });
 
+it("sends a repeated draft once, and keeps the key to one sender and agency", async () => {
+  const { app } = agencies.testApp;
+  const call = caller(app);
+  const admin = await signInAs(app, "admin");
+  const noticesFor = async (id: string) =>
+    (await call(admin, "GET", "/api/notifications"))
+      .json()
+      .items.filter((n: { target: { id: string } }) => n.target.id === id);
+  const draft = { ...input, idempotencyKey: randomUUID() };
+  const [first, second] = await Promise.all([create("acme", draft), create("acme", draft)]);
+  expect(second.id).toBe(first.id);
+  expect((await create("acme", draft)).id).toBe(first.id);
+  expect(await noticesFor(first.id)).toHaveLength(1);
+  expect((await create("beta", draft)).id).not.toBe(first.id);
+  expect((await create()).id).not.toBe((await create()).id);
+});
+
 it("binds files to their uploader, form and question and keeps unfinished files private", async () => {
   const form = await create("acme", { ...input, sections: simple(question({ type: "file" })) });
   const url = base + "/" + form.id;

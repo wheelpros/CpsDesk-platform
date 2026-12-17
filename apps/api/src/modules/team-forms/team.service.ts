@@ -45,13 +45,16 @@ export class TeamFormsService {
     if (input.dueDate && input.dueDate < todayIn(agency.timeZone, new Date()))
       throw new BadRequestException("Past due date");
     const { id, recipientIds } = await this.sends.send(agency.id, user.id, input, actor);
-    await this.notices.notify(agency.id, {
-      type: "forms.team",
-      targetId: id,
-      params: { title: input.title },
-      recipientIds,
-      actorUserId: user.id,
-    });
+    // Empty when this repeats an earlier send: those people already have their notice.
+    if (recipientIds.length) {
+      await this.notices.notify(agency.id, {
+        type: "forms.team",
+        targetId: id,
+        params: { title: input.title },
+        recipientIds,
+        actorUserId: user.id,
+      });
+    }
     return this.detail(agency.id, user, id);
   }
   async state(agencyId: string, user: UserRow, id: string, closed: boolean, actor: Actor) {

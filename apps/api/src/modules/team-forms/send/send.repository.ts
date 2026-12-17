@@ -23,6 +23,14 @@ import { notFound } from "../../../core/http/not-found";
 import { staffStatusIs } from "../../settings/staff/staff-status";
 import type { TeamViewer } from "../team-viewer";
 
+async function sentEarlier(tx: TenantTx, senderId: string, idempotencyKey: string) {
+  const [form] = await tx
+    .select({ id: teamForms.id })
+    .from(teamForms)
+    .where(and(eq(teamForms.senderId, senderId), eq(teamForms.idempotencyKey, idempotencyKey)));
+  return form;
+}
+
 function colleagues(tx: TenantTx, senderId: string) {
   return tx
     .select({ id: users.id, name: users.name, role: users.role })
@@ -39,7 +47,10 @@ export class SendRepository {
   }
   send(agencyId: string, senderId: string, input: SendTeamForm, actor: Actor) {
     return withTenant(this.db, agencyId, async (tx) => {
-      const { audience, title, description, dueDate } = input;
+      const { audience, title, description, dueDate, idempotencyKey } = input;
+      // Before the audience is resolved: the team may have changed since the first send.
+      const earlier = idempotencyKey && (await sentEarlier(tx, senderId, idempotencyKey));
+      if (earlier) return { id: earlier.id, recipientIds: [] };
       const people = await colleagues(tx, senderId);
       const chosen = new Set(audience.userIds);
       const recipients = people.filter(
@@ -50,9 +61,14 @@ export class SendRepository {
       if (!recipients.length) throw new ConflictException("No recipients");
       const [form] = await tx
         .insert(teamForms)
-        .values({ agencyId, senderId, title, description, dueDate })
+        .values({ agencyId, senderId, title, description, dueDate, idempotencyKey })
+        .onConflictDoNothing()
         .returning({ id: teamForms.id });
-      const formId = form!.id;
+      if (!form) {
+        const racing = await sentEarlier(tx, senderId, idempotencyKey!);
+        return { id: racing!.id, recipientIds: [] };
+      }
+      const formId = form.id;
       const questions = input.sections.flatMap(({ questions, title }, section) =>
         questions.map(({ type, prompt, single, required, options }) => ({
           type,

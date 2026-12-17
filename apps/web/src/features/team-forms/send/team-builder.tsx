@@ -37,6 +37,7 @@ export function TeamBuilder({
   const { t } = useTranslation();
   const today = useAgencyToday();
   const [initial] = useState(blankDraft);
+  const [idempotencyKey] = useState(() => crypto.randomUUID());
   const builder = useBuilder(initial, "team");
   const { draft, update } = builder;
   const [audience, setAudience] = useState<SendTeamForm["audience"]>({
@@ -50,7 +51,8 @@ export function TeamBuilder({
   const people = useQuery({ queryKey: ["team-forms", "people"], queryFn: teamApi.people });
   const selected = recipients(people.data?.items ?? [], audience);
   const create = useMutation({
-    mutationFn: () => teamApi.create({ ...toInput(draft), audience, dueDate: date || null }),
+    mutationFn: () =>
+      teamApi.create({ ...toInput(draft), audience, dueDate: date || null, idempotencyKey }),
     onSuccess: (form) => {
       toast.success(t("teamForms.sent"));
       void refresh(form);

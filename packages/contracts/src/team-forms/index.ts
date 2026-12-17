@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { createFormSchema, formSectionSchema, formAnswerSchema, submitFormSchema } from "../forms";
+import { idempotencyKeySchema } from "../projects/requests";
 import { pageOf } from "../shared/paging";
 import { staffRoleSchema, staffOptionSchema } from "../settings/staff/replies";
 
@@ -17,6 +18,7 @@ export const sendTeamFormSchema = createFormSchema
   .extend({
     audience: teamFormAudienceSchema,
     dueDate: z.iso.date().nullable(),
+    idempotencyKey: idempotencyKeySchema,
   })
   .strict()
   .refine((form) => form.sections.every((s) => s.questions.every((q) => q.id === null)));

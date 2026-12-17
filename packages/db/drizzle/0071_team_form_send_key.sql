@@ -1,0 +1,2 @@
+ALTER TABLE "team_forms" ADD COLUMN "idempotency_key" text;--> statement-breakpoint
+CREATE UNIQUE INDEX "team_forms_idempotency_key" ON "team_forms" USING btree ("agency_id","sender_id","idempotency_key");

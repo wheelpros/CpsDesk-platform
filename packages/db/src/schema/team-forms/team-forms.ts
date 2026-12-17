@@ -11,6 +11,7 @@ import {
   text,
   timestamp,
   unique,
+  uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
 import { agencies } from "../core/agencies";
@@ -33,11 +34,13 @@ export const teamForms = pgTable(
     description: text("description"),
     dueDate: date("due_date"),
     closed: boolean("closed").notNull().default(false),
+    idempotencyKey: text("idempotency_key"),
     createdAt: createdAt(),
   },
   (t) => [
     unique().on(t.agencyId, t.id),
     index().on(t.agencyId, t.createdAt, t.id),
+    uniqueIndex("team_forms_idempotency_key").on(t.agencyId, t.senderId, t.idempotencyKey),
     foreignKey({ columns: [t.agencyId, t.senderId], foreignColumns: [users.agencyId, users.id] }),
     check("team_form_title", sql`char_length(${t.title}) between 1 and 200`),
     tenantPolicy(() => t.agencyId),
