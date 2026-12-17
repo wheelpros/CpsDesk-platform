@@ -47,12 +47,17 @@ export function readTool<Input extends z.ZodObject>(
         return outputSchema.parse({ warning: contentWarning, untrusted_content: data });
       }
       if (attachments) attachRecord(server, name, read);
+      // Output schemas are optional in MCP. Leave room for draft input schemas on
+      // write-enabled connections. The server always checks the exact response.
+      const hasWrites = [...principal.access.keys()].some((scope) => scope.endsWith(":write"));
       server.registerTool(
         name,
         {
           description,
           inputSchema,
-          outputSchema: Object.hasOwn(staffReadAreas, name) ? envelope : outputSchema,
+          ...(hasWrites
+            ? {}
+            : { outputSchema: Object.hasOwn(staffReadAreas, name) ? envelope : outputSchema }),
           annotations: {
             readOnlyHint: true,
             destructiveHint: false,

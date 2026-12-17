@@ -1,0 +1,52 @@
+import { NotFoundException } from "@nestjs/common";
+import { changeAreas, changeInputs, type ChangeName } from "@cpsdesk/contracts";
+import type { Actor, AgencyRow } from "@cpsdesk/db";
+import type { Permission } from "@cpsdesk/permissions";
+import type { z } from "zod";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
+import type { StaffPrincipal } from "../access/principal";
+
+export interface ChangeContext {
+  agency: AgencyRow;
+  actor: Actor;
+  user: UserRow;
+  holds: ReadonlySet<Permission>;
+  key: string;
+  principal: StaffPrincipal;
+}
+interface Plan {
+  /** Only a digest is kept. No old private content is returned to the app. */
+  state: unknown;
+  apply: () => Promise<string | undefined>;
+}
+export interface Change {
+  name: ChangeName;
+  title: string;
+  immediate: boolean;
+  available: (p: StaffPrincipal) => boolean;
+  plan: (context: ChangeContext, input: unknown) => Promise<Plan>;
+}
+export function requireChange(value: unknown): asserts value {
+  if (!value) throw new NotFoundException();
+}
+export function change<N extends ChangeName>(
+  name: N,
+  title: string,
+  prepare: (context: ChangeContext, args: z.output<(typeof changeInputs)[N]>) => Promise<Plan>,
+  allowed?: (holds: ReadonlySet<Permission>) => boolean,
+): Change {
+  return {
+    name,
+    title,
+    immediate:
+      name === "mark_chat_read" ||
+      name === "mark_client_chat_read" ||
+      name === "mark_notifications_read",
+    available: (p) => {
+      const held = p.access.get(changeAreas[name]);
+      return !!held && (!allowed || allowed(held));
+    },
+    plan: (context, input) =>
+      prepare(context, changeInputs[name].parse(input) as z.output<(typeof changeInputs)[N]>),
+  };
+}

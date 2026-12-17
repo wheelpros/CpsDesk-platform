@@ -1,4 +1,4 @@
-import { CORE_SCOPES, ACCESS_SCOPES } from "@cpsdesk/contracts";
+import { CORE_SCOPES, READ_SCOPES } from "@cpsdesk/contracts";
 import { AccessCatalog } from "../../src/modules/oauth/access-catalog";
 import { expect, it } from "vitest";
 import { loadConfig } from "../../src/config";
@@ -56,8 +56,25 @@ it("requires both switches to offer staff reads", () => {
     );
   expect(catalog(false, true).released).toEqual([]);
   expect(catalog(true, false).released).toEqual(CORE_SCOPES);
-  expect(catalog(true, true).released).toEqual(ACCESS_SCOPES);
+  expect(catalog(true, true).released).toEqual(READ_SCOPES);
   expect(catalog(true, false).carried("whoami projects:read messages:read")).toEqual([
     "projects:read",
   ]);
+});
+
+it("requires core reads and explicit opt-in to release changes independently of staff reads", () => {
+  expect(loadConfig(env).MCP_CONFIRMED_CHANGES).toBeFalsy();
+  expect(() => loadConfig({ ...env, MCP_CONFIRMED_CHANGES: "yes" })).toThrow();
+  const catalog = (core: boolean) =>
+    new AccessCatalog(
+      loadConfig({ ...env, MCP_CORE_READS: String(core), MCP_CONFIRMED_CHANGES: "true" }),
+    );
+  expect(catalog(false).released).toEqual([]);
+  expect(catalog(true).released).toContain("forms:write");
+  expect(catalog(true).released).not.toContain("forms:read");
+  expect(
+    new AccessCatalog(
+      loadConfig({ ...env, MCP_CORE_READS: "true", MCP_STAFF_READS: "true" }),
+    ).carried("whoami clients:read client_notes:write"),
+  ).toEqual(["clients:read"]);
 });

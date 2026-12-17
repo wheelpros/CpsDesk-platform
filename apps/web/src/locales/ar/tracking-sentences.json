@@ -123,6 +123,7 @@
         "folder_deleted": "حذف <who>{{who}}</who> المجلد <what>{{what}}</what>"
       },
       "report": {
+        "work_saved": "<who>{{who}}</who> حفظ العمل في تقرير النشاط",
         "requested": "طلب <who>{{who}}</who> التقرير <what>{{what}}</what>",
         "plan_changed": "غيّر <who>{{who}}</who> خطة التقرير <what>{{what}}</what>",
         "withdrawn": "سحب <who>{{who}}</who> التقرير <what>{{what}}</what>",
@@ -176,6 +177,7 @@
         "restored": "استعاد <who>{{who}}</who> قسم <what>{{what}}</what>"
       },
       "connected_app": {
+        "marked_read": "<who>{{who}}</who> علّم عناصر كمقروءة",
         "client_registered": "<who>{{who}}</who> سجّل عميل OAuth",
         "client_suspended": "<who>{{who}}</who> علّق عميل OAuth",
         "client_revoked": "<who>{{who}}</who> ألغى تسجيل عميل OAuth",

@@ -1,3 +1,4 @@
+import { changeFailure, unknownOutcome } from "../changes/change-tools";
 import { z } from "zod";
 import { Injectable, Logger } from "@nestjs/common";
 import type { FastifyReply, FastifyRequest } from "fastify";
@@ -32,7 +33,11 @@ function resultOf(body: string, type: string): CallOutcome {
       !rpc.result.isError
     )
       return "success";
-    if (rpc?.result?.isError && rpc.result.content?.[0]?.text === readFailure) return "failed";
+    if (
+      rpc?.result?.isError &&
+      [readFailure, changeFailure, unknownOutcome].includes(rpc.result.content?.[0]?.text)
+    )
+      return "failed";
     return rpc?.error?.code === -32603 ? "failed" : "denied";
   } catch {
     return "failed";
@@ -66,13 +71,14 @@ export class CallService {
     const response = name ? await this.measured(principal, run) : await run();
     if (name) {
       const outcome = response.outcome ?? resultOf(response.body, response.type);
-      await this.history.record(principal.agencyId, {
-        principal,
-        requestId: principal.requestId,
-        operation: name,
-        durationMs: Math.round(performance.now() - start),
-        outcome,
-      });
+      if (!principal.recorded)
+        await this.history.record(principal.agencyId, {
+          principal,
+          requestId: principal.requestId,
+          operation: name,
+          durationMs: Math.round(performance.now() - start),
+          outcome,
+        });
       this.logger.log({
         event: "mcp_call",
         operation: name,

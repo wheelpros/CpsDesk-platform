@@ -59,6 +59,35 @@ export class FormsService {
     return this.visible(agencyId, viewer, id);
   }
 
+  /** Connected app drafts always wait for review. They never reach clients or trigger delivery. */
+  async saveDraft(
+    agencyId: string,
+    user: UserRow,
+    input: CreateForm,
+    actor: Actor,
+    existing?: { id: string; version: number },
+  ) {
+    const viewer = await this.viewers.staff(agencyId, user);
+    if (!existing) {
+      const id = await this.writes.create(agencyId, viewer, input, "review", actor);
+      if (!id) throw notFound();
+      return id;
+    }
+    const form = await this.visible(agencyId, viewer, existing.id);
+    refuseUnless(form, "edit");
+    if (form.released) throw formChanged();
+    const removed = await this.writes.update(
+      agencyId,
+      viewer,
+      existing.id,
+      { ...input, version: existing.version },
+      "review",
+      actor,
+    );
+    if (!removed) throw notFound();
+    return existing.id;
+  }
+
   async create(
     agency: AgencyRow,
     user: UserRow,

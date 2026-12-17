@@ -1,5 +1,11 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { CORE_SCOPES, ACCESS_SCOPES, accessScope, type AccessScope } from "@cpsdesk/contracts";
+import {
+  CORE_SCOPES,
+  READ_SCOPES,
+  WRITE_SCOPES,
+  accessScope,
+  type AccessScope,
+} from "@cpsdesk/contracts";
 import { APP_CONFIG, type AppConfig } from "../../config";
 import { pilotScope } from "./policy";
 
@@ -15,9 +21,13 @@ export class AccessCatalog {
   get staffEnabled() {
     return !!this.config?.MCP_CORE_READS && !!this.config.MCP_STAFF_READS;
   }
+  get changesEnabled() {
+    return !!this.config?.MCP_CORE_READS && !!this.config.MCP_CONFIRMED_CHANGES;
+  }
   get released(): readonly AccessScope[] {
     if (!this.config?.MCP_CORE_READS) return identityOnly;
-    return this.config.MCP_STAFF_READS ? ACCESS_SCOPES : CORE_SCOPES;
+    const reads = this.staffEnabled ? READ_SCOPES : CORE_SCOPES;
+    return this.changesEnabled ? [...reads, ...WRITE_SCOPES] : reads;
   }
 
   scope(access: readonly AccessScope[] = this.released) {

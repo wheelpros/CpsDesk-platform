@@ -1,3 +1,4 @@
+import { afterCommit } from "@cpsdesk/db";
 import { Injectable } from "@nestjs/common";
 import {
   PAGE_SIZE,
@@ -73,6 +74,6 @@ export class ThreadService {
   async mark(agencyId: string, user: UserRow, chatId: string, input: MarkChat): Promise<void> {
     const { record, context } = await this.contexts.open(agencyId, user, chatId);
     const chat = await this.thread.mark(agencyId, record.chat.id, context.side, input);
-    await this.events.marks(agencyId, record, context.side, chat);
+    await afterCommit(() => this.events.marks(agencyId, record, context.side, chat));
   }
 }

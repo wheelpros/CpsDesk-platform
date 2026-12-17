@@ -10,6 +10,23 @@ interface AccessRule {
 }
 
 const rules: Record<AccessScope, AccessRule> = {
+  "client_notes:write": {
+    required: "clients.edit",
+    optional: ["clients.details", "clients.view_all"],
+  },
+  "messages:write": { required: "pages.messages", optional: [] },
+  "notifications:write": { required: "pages.notifications", optional: [] },
+  "projects:write": {
+    required: "pages.projects",
+    optional: ["projects.view_all", "projects.be_manager", "tasks.see_drafts"],
+  },
+  "content:write": {
+    required: "pages.content",
+    optional: ["content.create", "content.publish", "content.view_all", "clients.view_all"],
+  },
+  "forms:write": { required: "pages.forms", optional: ["forms.review", "clients.view_all"] },
+  "reports:write": { required: "pages.daily_reports", optional: ["reports.self"] },
+  "inquiries:write": { required: "inquiries.write", optional: ["inquiries.read"] },
   "client_notes:read": {
     required: "clients.edit",
     optional: ["clients.details", "clients.view_all"],
@@ -68,7 +85,8 @@ export function offeredAccess(
     (scope) =>
       allowed.includes(scope) &&
       held.has(rules[scope].required) &&
-      (scope !== "client_notes:read" || held.has("clients.details")),
+      (!scope.startsWith("client_notes:") || held.has("clients.details")) &&
+      (scope !== "inquiries:write" || held.has("inquiries.read")),
   );
 }
 
@@ -82,7 +100,8 @@ export function captureCeiling(
       scope,
       [
         ...rules[scope].optional.filter((key) => held.has(key)),
-        ...(director && (scope === "messages:read" || scope === "reports:read")
+        ...(director &&
+        (scope === "messages:read" || scope === "messages:write" || scope === "reports:read")
           ? ["role.director"]
           : []),
       ],
@@ -101,7 +120,8 @@ export function liveAccess(
     const { required, optional } = rules[scope];
     if (!ceiling || !held.has(required)) continue;
     const widening = optional.filter((key) => ceiling.includes(key) && held.has(key));
-    if (scope === "client_notes:read" && !widening.includes("clients.details")) continue;
+    if (scope === "inquiries:write" && !widening.includes("inquiries.read")) continue;
+    if (scope.startsWith("client_notes:") && !widening.includes("clients.details")) continue;
     live.set(scope, new Set([required, ...widening]));
   }
   return live;

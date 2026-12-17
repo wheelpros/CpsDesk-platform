@@ -1,3 +1,15 @@
+import { ConfirmationExpiry } from "./changes/confirmation-expiry";
+import { NoteChanges } from "../clients/details/notes.changes";
+import { PhaseChanges } from "../projects/phases/phases.changes";
+import { ContentChanges } from "../content/content.changes";
+import { FormChanges } from "../forms/forms.changes";
+import { InquiryChanges } from "../inquiries/inquiries.changes";
+import { ReportChanges } from "../reports/reports.changes";
+import { MessageChanges } from "../messages/messages.changes";
+import { NotificationChanges } from "../notifications/inbox/notifications.changes";
+import { ChangeTools } from "./changes/change-tools";
+import { ConfirmationRepository } from "./changes/confirmation.repository";
+import { ConfirmationService } from "./changes/confirmation.service";
 import { ContentModule } from "../content/content.module";
 import { FormsModule } from "../forms/forms.module";
 import { InquiriesModule } from "../inquiries/inquiries.module";
@@ -65,6 +77,18 @@ import { CallService } from "./transport/call.service";
     AuthorizationService,
     McpService,
     ToolRegistry,
+    ChangeTools,
+    ConfirmationRepository,
+    ConfirmationService,
+    ConfirmationExpiry,
+    NoteChanges,
+    PhaseChanges,
+    ContentChanges,
+    FormChanges,
+    InquiryChanges,
+    ReportChanges,
+    MessageChanges,
+    NotificationChanges,
     ContentReads,
     FormReads,
     InquiryReads,

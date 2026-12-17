@@ -1,4 +1,4 @@
-import type { AccessScope } from "@cpsdesk/contracts";
+import { WRITE_SCOPES, type AccessScope } from "@cpsdesk/contracts";
 import { expect, it } from "vitest";
 import { authorizationRequest } from "../api/support/mcp/oauth/authorization";
 import { issuer } from "../api/support/mcp/oauth/issuer";
@@ -18,6 +18,7 @@ const areas: AccessScope[] = [
   "tracking:read",
   "settings:read",
   "permissions:read",
+  ...WRITE_SCOPES,
 ];
 
 const openBrowser = consentFixture({ access: areas });

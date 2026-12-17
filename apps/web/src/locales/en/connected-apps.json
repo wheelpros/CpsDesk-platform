@@ -1,9 +1,9 @@
 {
   "connectedApps": {
     "title": "Connected apps",
-    "subtitle": "Apps that can read from CpsDesk as you.",
+    "subtitle": "Apps you have connected to CpsDesk.",
     "access": "Can read your name, company and approved access",
-    "canView": "Can view: {{areas, list}}",
+    "canView": "Approved access — {{areas, list}}",
     "areas": {
       "client_notes": "Your private client notes",
       "content": "Content and post teams",
@@ -20,7 +20,15 @@
       "clients": "Clients",
       "projects": "Projects and phases",
       "meetings": "Meetings",
-      "notifications": "Notifications"
+      "notifications": "Notifications",
+      "notifications_write": "Mark your notifications as read",
+      "messages_write": "Mark your staff and client chats as read",
+      "client_notes_write": "Save or clear your private client notes",
+      "projects_write": "Change your own phase status",
+      "content_write": "Change your post status and create or edit content drafts",
+      "forms_write": "Create or edit unreleased forms for internal review",
+      "inquiries_write": "Create closed inquiries",
+      "reports_write": "Plan your reports and edit your activities and end-of-day answers"
     },
     "dates": "Connected {{connected}}, expires {{expires}}",
     "stopped": "Connected {{connected}}, stopped working {{expires}}. Connect it again from the app.",
@@ -49,8 +57,8 @@
       "staffAccess": "Staff can connect apps",
       "staffAccessHint": "Turning this off ends every connection and blocks new ones.",
       "apps": "Allowed apps",
-      "canView": "What {{app}} can view",
-      "areasHint": "Staff choose from what you turn on, and share only what they can already see.",
+      "canView": "What {{app}} can do",
+      "areasHint": "Staff can approve only the actions you enable and their permissions allow.",
       "connections_one": "{{count}} connection",
       "connections_other": "{{count}} connections",
       "needApp": "Choose at least one app, or turn staff access off.",
@@ -76,7 +84,8 @@
       "disconnectApp": "Disconnect {{app}}",
       "disconnectEveryone": "Disconnect everyone",
       "bulkBody": "Access ends at once. It can be connected again with a new approval. What was already read can't be taken back.",
-      "confirmTitle": "Disconnect {{app}} for {{name}}?"
+      "confirmTitle": "Disconnect {{app}} for {{name}}?",
+      "capabilityChanges": "The app can read your name, company and approved access. Confirm each change in chat after checking the summary. Marking items as read needs no confirmation."
     },
     "activity": {
       "title": "AI activity",
