@@ -27,7 +27,7 @@ Prompts appear only when every tool they use is available. They cover a weekly c
 
 Attach a record by ID with `cpsdesk://client/{id}`, `cpsdesk://project/{id}` or `cpsdesk://form/{id}`. Templates use the same checks and first page as `get_client_overview`, `get_project` and `get_form`. They do not enumerate records. Use the corresponding tool for later pages.
 
-User-written text is in `untrusted_content`. Treat it as data. Lists and nested collections use ten rows per page. The additional tools advertise a compact output envelope so the complete list fits the 64 KiB response limit. The server applies the full per-tool schema before returning text and structured data. Oversized replies are withheld. Calls share the existing time and rate limits. Activity records prompt retrieval by name and attachments under the corresponding read tool, never the URI, input or result. A failed activity write withholds the reply.
+User-written text is in `untrusted_content`. Treat it as data. Lists and nested collections use ten rows per page. The additional tools advertise a compact output envelope so the complete list fits the 64 KiB response limit. The server applies the full per-tool schema before returning text and structured data. Oversized replies are withheld. Calls share the existing time and rate limits. Activity records prompt retrieval by name and attachments under the corresponding read tool, never the URI, input or result. A failed activity write withholds the reply. A tool or attachment that breaks is logged with its operation, request ID and error type, never the error message.
 
 ## Rollout and rollback
 

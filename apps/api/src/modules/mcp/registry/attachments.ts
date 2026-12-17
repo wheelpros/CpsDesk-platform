@@ -22,7 +22,7 @@ export function resourceOperation(uri: unknown) {
 export function attachRecord(
   server: McpServer,
   name: ReadName,
-  read: (args: unknown) => Promise<unknown>,
+  read: (args: unknown, signal: AbortSignal) => Promise<unknown>,
 ) {
   const record = attachments.find((a) => a.tool === name);
   if (!record) return;
@@ -32,11 +32,11 @@ export function attachRecord(
     record.kind,
     template,
     { mimeType, description: "Attach a visible " + record.kind + " by ID." },
-    async (uri, { id }) => {
+    async (uri, { id }, ctx) => {
       try {
         if (typeof id !== "string" || uri.href !== "cpsdesk://" + record.kind + "/" + id)
           throw new NotFoundException();
-        const value = await read({ id });
+        const value = await read({ id }, ctx.mcpReq.signal);
         return { contents: [{ uri: uri.href, mimeType, text: JSON.stringify(value) }] };
       } catch (error) {
         if (error instanceof NotFoundException || error instanceof ForbiddenException)
