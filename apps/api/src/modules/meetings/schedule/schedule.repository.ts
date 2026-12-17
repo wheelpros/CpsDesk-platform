@@ -1,5 +1,16 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { and, eq, asc, count, inArray, meetings as m, sql, withTenant, type Db } from "@cpsdesk/db";
+import {
+  and,
+  eq,
+  asc,
+  clientAccounts,
+  count,
+  inArray,
+  meetings as m,
+  sql,
+  withTenant,
+  type Db,
+} from "@cpsdesk/db";
 import { PAGE_SIZE } from "@cpsdesk/contracts";
 import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
@@ -23,11 +34,14 @@ export class ScheduleRepository {
       const items = await tx
         .select({
           id: m.id,
+          topic: m.topic,
+          attendeeName: sql<string>`coalesce(${clientAccounts.name}, ${m.guestName}, '')`,
           startsAt: m.startsAt,
           durationMinutes: m.durationMinutes,
           status: m.status,
         })
         .from(m)
+        .leftJoin(clientAccounts, eq(clientAccounts.id, m.clientAccountId))
         .where(where)
         .orderBy(asc(m.startsAt), asc(m.id))
         .limit(PAGE_SIZE)
