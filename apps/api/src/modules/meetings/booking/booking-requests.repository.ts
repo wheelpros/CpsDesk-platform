@@ -71,7 +71,7 @@ export class BookingRequestsRepository {
           .from(bookingRequests)
           .leftJoin(clientAccounts, eq(clientAccounts.id, bookingRequests.clientAccountId))
           .where(eq(bookingRequests.hostUserId, hostUserId))
-          .orderBy(desc(bookingRequests.createdAt))
+          .orderBy(desc(bookingRequests.createdAt), desc(bookingRequests.id))
           .limit(50)
       ).map(({ request, ...names }) => ({ ...request, ...names })),
     );

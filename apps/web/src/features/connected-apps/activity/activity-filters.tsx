@@ -1,7 +1,8 @@
-import { callOutcome, type ActivityQuery } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { FilterSelect } from "@/shared/ui/filter-select";
 import { Input } from "@/shared/ui/input";
+import { ACCESS_SCOPES, readNames, callOutcome, type ActivityQuery } from "@cpsdesk/contracts";
+import { AREA_LABEL } from "../access-areas";
 
 interface Props {
   personal: boolean;
@@ -39,6 +40,7 @@ export function ActivityFilters({ personal, filters, change }: Props) {
         allLabel={allLabel}
         options={[
           { value: "identity" as const, label: t("connectedApps.activity.identity") },
+          ...ACCESS_SCOPES.map((value) => ({ value, label: t(AREA_LABEL[value]) })),
           unknown,
         ]}
         value={filters.module ?? null}
@@ -47,7 +49,11 @@ export function ActivityFilters({ personal, filters, change }: Props) {
       <FilterSelect
         label={t("connectedApps.activity.operation")}
         allLabel={allLabel}
-        options={[{ value: "whoami" as const, label: "whoami" }, unknown]}
+        options={[
+          { value: "whoami" as const, label: "whoami" },
+          ...readNames.map((value) => ({ value, label: value })),
+          unknown,
+        ]}
         value={filters.operation ?? null}
         onChange={(value) => change({ operation: value ?? undefined })}
       />

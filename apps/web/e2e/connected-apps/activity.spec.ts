@@ -17,7 +17,7 @@ for (const locale of ["en", "ar"] as const) {
           id: "00000000-0000-4000-8000-00000000000" + i,
           actorName: filtered ? "Aisha" : current === 1 ? "Sara" : "Nadia",
           application: "ChatGPT",
-          operation: "whoami",
+          operation: query.get("operation") ?? "whoami",
           outcome: "success",
           durationMs: 3,
           createdAt: "2026-12-03T09:00:00.000Z",
@@ -43,6 +43,27 @@ for (const locale of ["en", "ar"] as const) {
         .fill("Aisha");
       await expect(activity.getByText("Aisha")).toBeVisible();
       await expect(activity.getByRole("navigation")).toHaveCount(0);
+      await expectNoViolations(page);
+
+      const moduleLabel = locale === "en" ? "Module" : "القسم";
+      const operationLabel = locale === "en" ? "Operation" : "العملية";
+      const announcements =
+        locale === "en" ? "Announcement titles and messages" : "عناوين الإعلانات ونصوصها";
+      await activity.getByRole("combobox", { name: moduleLabel }).click();
+      await page.getByRole("option", { name: announcements }).click();
+      await activity.getByRole("combobox", { name: operationLabel }).click();
+      const request = page.waitForRequest((req) => {
+        const { pathname, searchParams } = new URL(req.url());
+        return (
+          pathname === "/api/audit-events/ai/activity" &&
+          searchParams.get("operation") === "get_announcement"
+        );
+      });
+      await page.getByRole("option", { name: "get_announcement" }).click();
+      const params = new URL((await request).url()).searchParams;
+      expect(params.get("module")).toBe("announcements:read");
+      expect(params.get("page")).toBe("1");
+      await expect(activity.getByRole("listitem")).toContainText("get_announcement");
       await expectNoViolations(page);
     });
   });

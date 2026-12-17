@@ -32,8 +32,12 @@ export class BookingRequestsService {
 
   async mine(agency: AgencyRow, user: UserRow): Promise<BookingRequest[]> {
     const viewer = await this.viewers.booker(agency.id, user);
-    const today = todayIn(await this.availability.zoneOf(agency, viewer.id), new Date());
-    return (await this.requests.ofHost(agency.id, viewer.id)).map((row) =>
+    return this.forHost(agency, viewer.id);
+  }
+
+  async forHost(agency: Pick<AgencyRow, "id" | "timeZone">, userId: string) {
+    const today = todayIn(await this.availability.zoneOf(agency, userId), new Date());
+    return (await this.requests.ofHost(agency.id, userId)).map((row) =>
       toBookingRequest(row, today),
     );
   }

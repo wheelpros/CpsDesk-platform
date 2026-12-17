@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { accessScope } from "../connected-apps/access";
+import { readNames } from "./reads";
 import { pageOf, pageQuerySchema } from "../shared/paging";
 
 export const callOutcome = z.enum([
@@ -13,10 +15,10 @@ export type CallOutcome = z.infer<typeof callOutcome>;
 export const activityQuery = z.strictObject({
   page: pageQuerySchema.shape.page,
   applicationId: z.string().max(100).optional(),
-  module: z.enum(["identity", "unknown"]).optional(),
+  module: z.union([z.enum(["identity", "unknown"]), accessScope]).optional(),
   actor: z.string().trim().max(150).optional(),
   outcome: callOutcome.optional(),
-  operation: z.enum(["whoami", "unknown"]).optional(),
+  operation: z.enum(["whoami", "unknown", ...readNames]).optional(),
   day: z.iso.date().optional(),
 });
 export type ActivityQuery = z.infer<typeof activityQuery>;

@@ -10,6 +10,7 @@ export const ACCESS_SCOPES = [
   "projects:read",
   "meetings:read",
   "notifications:read",
+  "announcements:read",
 ] as const;
 export const accessScope = z.enum(ACCESS_SCOPES);
 export type AccessScope = z.infer<typeof accessScope>;

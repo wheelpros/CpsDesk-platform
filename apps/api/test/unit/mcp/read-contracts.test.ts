@@ -1,6 +1,12 @@
 import { expect, it } from "vitest";
 import { randomUUID } from "node:crypto";
 import {
+  openTimesInput,
+  teamInput,
+  readRecord,
+  scheduleInput,
+  workInput,
+  getProjectInput,
   listProjectsInput,
   searchClientsInput,
   searchClientsOutput,
@@ -22,8 +28,39 @@ it("rejects an oversized page, contact fields or private milestone notes", () =>
     expect(searchClientsOutput.safeParse({ ...page, items }).success).toBe(false);
   }
   const project = { id: randomUUID(), title: "Example", status: "active", endDate: "2026-03-30" };
-  const items = [{ title: "Release", dueDate: null, notes: "private" }];
+  const item = { id: randomUUID(), title: "Release", dueDate: null };
+  expect(
+    getProjectOutput.safeParse({ ...project, milestones: { ...page, items: [item] } }).success,
+  ).toBe(true);
+  const items = [{ ...item, notes: "private" }];
   expect(getProjectOutput.safeParse({ ...project, milestones: { ...page, items } }).success).toBe(
     false,
   );
+});
+
+it("never accepts authority or permission fields in a read input", () => {
+  const dates = { from: "2027-01-01", to: "2027-01-14" };
+  for (const [schema, valid] of [
+    [readRecord, { id: randomUUID() }],
+    [getProjectInput, { id: randomUUID() }],
+    [teamInput, { id: randomUUID() }],
+    [scheduleInput, {}],
+    [workInput, {}],
+    [searchClientsInput, {}],
+    [listProjectsInput, {}],
+    [openTimesInput, dates],
+  ] as const) {
+    expect(schema.safeParse(valid).success).toBe(true);
+    for (const key of ["agencyId", "userId", "access", "holds", "seesAll"])
+      expect(schema.safeParse({ ...valid, [key]: randomUUID() }).success).toBe(false);
+  }
+  for (const invalid of [
+    { to: "2026-12-31" },
+    { to: "2027-02-12" },
+    { duration: 0 },
+    { zone: "bad zone" },
+    { page: 0 },
+  ]) {
+    expect(openTimesInput.safeParse({ ...dates, ...invalid }).success).toBe(false);
+  }
 });

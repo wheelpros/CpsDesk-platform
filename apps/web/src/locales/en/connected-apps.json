@@ -5,7 +5,8 @@
     "access": "Can read your name, company and approved access",
     "canView": "Can view: {{areas, list}}",
     "areas": {
-      "work": "Summary of today's work",
+      "work": "Dashboard and assigned phases",
+      "announcements": "Announcement titles and messages",
       "clients": "Clients",
       "projects": "Projects and phases",
       "meetings": "Meetings",

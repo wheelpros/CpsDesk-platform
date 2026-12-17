@@ -1,6 +1,18 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { PAGE_SIZE } from "@cpsdesk/contracts";
-import { and, asc, clientAccounts, count, eq, ilike, sql, withTenant, type Db } from "@cpsdesk/db";
+import {
+  and,
+  asc,
+  clientStaff,
+  users,
+  clientAccounts,
+  count,
+  eq,
+  ilike,
+  sql,
+  withTenant,
+  type Db,
+} from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { containsPattern, offsetOf, type PageRequest } from "../../../core/http/paging";
 import { visibleTo, type ClientScope } from "../client-scope";
@@ -24,6 +36,30 @@ export class CompanyDirectoryRepository {
         .limit(PAGE_SIZE)
         .offset(offsetOf(request.page));
       const [total] = await tx.select({ n: count() }).from(clientAccounts).where(where);
+      return { rows, total: total!.n };
+    });
+  }
+
+  team(agencyId: string, scope: ClientScope, id: string, page: number) {
+    const visible = and(visibleTo(scope), eq(company.id, id));
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [client] = await tx.select({ id: company.id }).from(clientAccounts).where(visible);
+      if (!client) return;
+      const members = eq(clientStaff.clientAccountId, company.id);
+      const rows = await tx
+        .select({ id: users.id, name: users.name, role: users.role })
+        .from(clientAccounts)
+        .innerJoin(clientStaff, members)
+        .innerJoin(users, eq(users.id, clientStaff.userId))
+        .where(visible)
+        .orderBy(asc(clientStaff.addedAt), asc(users.id))
+        .limit(PAGE_SIZE)
+        .offset(offsetOf(page));
+      const [total] = await tx
+        .select({ n: count() })
+        .from(clientAccounts)
+        .innerJoin(clientStaff, members)
+        .where(visible);
       return { rows, total: total!.n };
     });
   }

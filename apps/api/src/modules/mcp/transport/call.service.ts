@@ -2,6 +2,7 @@ import { z } from "zod";
 import { Injectable, Logger } from "@nestjs/common";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import type { CallOutcome } from "@cpsdesk/contracts";
+import { readFailure } from "../registry/read-tool";
 import type { StaffPrincipal } from "../access/principal";
 import { ActivityRepository } from "../activity/activity.repository";
 import { CallBudget } from "../limits/call-budget";
@@ -13,10 +14,19 @@ import { dispatchMcp } from "./streamable-http";
 const rpcShape = z.object({ method: z.unknown(), params: z.unknown().optional() });
 const toolShape = z.object({ name: z.unknown() });
 
-function resultOf(body: string): CallOutcome {
+function resultOf(body: string, type: string): CallOutcome {
   try {
-    const rpc = JSON.parse(body);
+    // Stateless legacy calls carry the same single JSON-RPC reply in a server-sent event.
+    const data = type.startsWith("text/event-stream")
+      ? body
+          .split(/\r?\n/)
+          .find((line) => line.startsWith("data:"))
+          ?.slice(5)
+      : body;
+    if (!data) return "failed";
+    const rpc = JSON.parse(data);
     if (rpc?.result?.structuredContent && !rpc.result.isError) return "success";
+    if (rpc?.result?.isError && rpc.result.content?.[0]?.text === readFailure) return "failed";
     return rpc?.error?.code === -32603 ? "failed" : "denied";
   } catch {
     return "failed";
@@ -49,7 +59,7 @@ export class CallService {
     const run = () => dispatchMcp(req, reply, { resource, handler: this.mcp.handler(principal) });
     const response = name ? await this.measured(principal, run) : await run();
     if (name) {
-      const outcome = response.outcome ?? resultOf(response.body);
+      const outcome = response.outcome ?? resultOf(response.body, response.type);
       await this.history.record(principal.agencyId, {
         principal,
         requestId: principal.requestId,

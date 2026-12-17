@@ -184,7 +184,7 @@ CI builds one image per app (`apps/api/Dockerfile`, `apps/web/Dockerfile`). The 
 - `/.well-known/oauth-protected-resource`
 - `/.well-known/oauth-protected-resource/api/mcp`
 
-With MCP disabled, all three must return 404 without the portal HTML. For `/api/health`, require HTTP 200 and a JSON body with `status` equal to `ok` and `database` equal to `up`. An uptime check that reads only the status should use `/api/health/ready`, which answers 503 when the database is down. Check Redis and workers separately. See [MCP release gates](docs/engineering/mcp-phase-7.md) before any rollout.
+With MCP disabled, all three must return 404 without the portal HTML. For `/api/health`, require HTTP 200 and a JSON body with `status` equal to `ok` and `database` equal to `up`. An uptime check that reads only the status should use `/api/health/ready`, which answers 503 when the database is down. Check Redis and workers separately. See the [core reads guide](docs/engineering/mcp-core-reads.md) for the optional staff tools and their approval limits. Check [MCP release gates](docs/engineering/mcp-phase-7.md) before any rollout.
 
 For an approved schema upgrade, run the reviewed migration sequence once as `cps_owner`.
 

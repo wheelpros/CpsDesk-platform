@@ -20,12 +20,21 @@ export class ProjectBriefService {
 
   async list(agencyId: string, viewer: StaffViewer, query: ProjectBriefListQuery) {
     requireProjects(viewer);
+    if (query.clientId !== undefined && !isUuid(query.clientId)) return pageFrom([], 0, query.page);
     const { rows, total } = await this.projects.page(agencyId, viewer, {
       client: query.clientId,
       page: query.page,
     });
     const items = rows.map(({ id, title, status }) => ({ id, title, status }));
     return pageFrom(items, total, query.page);
+  }
+
+  async team(agencyId: string, viewer: StaffViewer, id: string, page: number) {
+    requireProjects(viewer);
+    if (!isUuid(id)) throw notFound();
+    const result = await this.briefs.team(agencyId, viewer, id, page);
+    if (!result) throw notFound();
+    return pageFrom(result.rows, result.total, page);
   }
 
   async get(agencyId: string, viewer: StaffViewer, query: ProjectBriefQuery) {

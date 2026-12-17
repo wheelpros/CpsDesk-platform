@@ -61,5 +61,5 @@ it("requires each area's permission independently from the dashboard", () => {
     ...liveAccess({ allowed: ACCESS_SCOPES, approved }, holding(key)).keys(),
   ];
   expect(open("pages.dashboard")).toEqual(["work:read"]);
-  expect(open("pages.notifications")).toEqual(["notifications:read"]);
+  expect(open("pages.notifications")).toEqual(["notifications:read", "announcements:read"]);
 });

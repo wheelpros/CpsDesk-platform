@@ -1,23 +1,18 @@
 import type { AccessScope } from "@cpsdesk/contracts";
-import { afterAll, beforeAll, expect, it, vi } from "vitest";
-import { AccessCatalog } from "../../src/modules/oauth/access-catalog";
+import { expect, it } from "vitest";
 import { authorizationRequest } from "../api/support/mcp/oauth/authorization";
 import { issuer } from "../api/support/mcp/oauth/issuer";
 import { exchange } from "../api/support/mcp/requests";
 import { checkPage, consentFixture } from "./consent-fixture";
 
-const areas: AccessScope[] = ["clients:read", "projects:read", "notifications:read"];
+const areas: AccessScope[] = [
+  "clients:read",
+  "projects:read",
+  "notifications:read",
+  "announcements:read",
+];
 
 const openBrowser = consentFixture({ access: areas });
-
-// No area is released yet, so this journey stands in for a release that offers some. It starts
-// after the app, which refuses to start with an area that has no tools.
-beforeAll(() => {
-  vi.spyOn(AccessCatalog.prototype, "released", "get").mockReturnValue(areas);
-});
-afterAll(() => {
-  vi.restoreAllMocks();
-});
 
 it.each(["en", "ar", "fr", "de", "es", "it"])(
   "shares only the ticked areas in %s",
@@ -32,6 +27,7 @@ it.each(["en", "ar", "fr", "de", "es", "it"])(
       await page.goto(request.url.href);
       const boxes = page.getByRole("group").getByRole("checkbox");
       expect(await boxes.count()).toBe(areas.length);
+      expect(await boxes.last().isChecked()).toBe(false);
       await checkPage(page, locale);
 
       await page.keyboard.press("Tab");

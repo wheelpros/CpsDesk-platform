@@ -82,7 +82,12 @@ it("includes only live milestones even for the Director's own drafts", async () 
     title: "Website relaunch",
     status: "active",
     endDate: "2026-03-30",
-    milestones: { items: [{ title: "Ready", dueDate: null }], page: 1, pageSize: 10, total: 1 },
+    milestones: {
+      items: [{ id: expect.any(String), title: "Ready", dueDate: null }],
+      page: 1,
+      pageSize: 10,
+      total: 1,
+    },
   });
   expect((await reads.get(connection, { id, page: 2 })).milestones).toMatchObject({
     items: [],

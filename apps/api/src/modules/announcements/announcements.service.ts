@@ -111,10 +111,21 @@ export class AnnouncementsService {
   /** Its sender, or someone it was sent to; anyone else gets the same 404 as for nothing. */
   private async readable(agencyId: string, viewer: UserRow, id: string): Promise<AnnouncementRow> {
     if (!(await this.readers.allows(agencyId, viewer))) throw new ForbiddenException();
+    return this.visible(agencyId, viewer.id, id);
+  }
+
+  async message(agencyId: string, userId: string, id: string) {
+    const { audience, title, body, eventDate, sentBy, createdAt } = toAnnouncement(
+      await this.visible(agencyId, userId, id),
+    );
+    return { id, audience, title, body, eventDate, sentBy, createdAt };
+  }
+
+  private async visible(agencyId: string, userId: string, id: string) {
     const row = isUuid(id) ? await this.announcements.find(agencyId, id) : null;
     if (!row) throw notFound();
-    const mine = row.sentByUserId === viewer.id;
-    if (!mine && !(await this.announcements.received(agencyId, viewer.id, id))) throw notFound();
+    const mine = row.sentByUserId === userId;
+    if (!mine && !(await this.announcements.received(agencyId, userId, id))) throw notFound();
     return row;
   }
 }

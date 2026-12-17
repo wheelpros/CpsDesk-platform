@@ -7,6 +7,9 @@ import {
   eq,
   projects,
   projectPhases,
+  phaseAssignments,
+  phaseTeammates,
+  users,
   withTenant,
   type Db,
   type SQL,
@@ -23,11 +26,63 @@ const summary = {
   status: projects.status,
   endDate: projects.endDate,
 };
-const milestone = { title: projectPhases.title, dueDate: projectPhases.dueDate };
+const milestone = {
+  id: projectPhases.id,
+  title: projectPhases.title,
+  dueDate: projectPhases.dueDate,
+};
 
 @Injectable()
 export class ProjectBriefRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
+
+  team(agencyId: string, viewer: StaffViewer, id: string, page: number) {
+    const visible = and(
+      eq(projectPhases.id, id),
+      projectScope(viewer),
+      phaseScope(viewer),
+      phaseIsLive,
+    );
+    const parent = eq(projects.id, projectPhases.projectId);
+    const member = eq(phaseTeammates.phaseId, projectPhases.id);
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [phase] = await tx
+        .select({ id: projectPhases.id })
+        .from(projectPhases)
+        .innerJoin(projects, parent)
+        .where(visible);
+      if (!phase) return;
+      const rows = await tx
+        .select({
+          id: users.id,
+          name: users.name,
+          role: users.role,
+          status: phaseAssignments.status,
+        })
+        .from(projectPhases)
+        .innerJoin(projects, parent)
+        .innerJoin(phaseTeammates, member)
+        .innerJoin(users, eq(users.id, phaseTeammates.userId))
+        .innerJoin(
+          phaseAssignments,
+          and(
+            eq(phaseAssignments.phaseId, projectPhases.id),
+            eq(phaseAssignments.userId, users.id),
+          ),
+        )
+        .where(visible)
+        .orderBy(asc(phaseTeammates.addedAt), asc(users.id))
+        .limit(PAGE_SIZE)
+        .offset(offsetOf(page));
+      const [total] = await tx
+        .select({ n: count() })
+        .from(projectPhases)
+        .innerJoin(projects, parent)
+        .innerJoin(phaseTeammates, member)
+        .where(visible);
+      return { rows, total: total!.n };
+    });
+  }
 
   find(agencyId: string, viewer: StaffViewer, query: ProjectBriefQuery) {
     const visible = and(eq(projects.id, query.id), projectScope(viewer));

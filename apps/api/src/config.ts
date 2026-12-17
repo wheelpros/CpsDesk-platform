@@ -16,6 +16,10 @@ const envSchema = z
       .enum(["true", "false"])
       .transform((value) => value === "true")
       .optional(),
+    MCP_CORE_READS: z
+      .enum(["true", "false"])
+      .transform((value) => value === "true")
+      .optional(),
     MCP_OAUTH_CIMD: z
       .enum(["true", "false"])
       .transform((value) => value === "true")

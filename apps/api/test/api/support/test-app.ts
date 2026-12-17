@@ -48,6 +48,7 @@ export interface TestApp {
 
 export async function startTestApp(
   options: {
+    coreReads?: boolean;
     pilot?: boolean | "multi";
     redis?: boolean;
     rateLimitPerMinute?: number;
@@ -71,6 +72,7 @@ export async function startTestApp(
 
   const config: AppConfig = {
     NODE_ENV: "test",
+    MCP_CORE_READS: options.coreReads,
     DATABASE_URL: database.appUrl,
     REDIS_URL: redis?.getConnectionUrl(),
     BASE_DOMAIN,

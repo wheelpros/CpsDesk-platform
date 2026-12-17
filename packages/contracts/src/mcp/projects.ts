@@ -10,11 +10,15 @@ const project = z.strictObject({
   status: projectStatusSchema,
 });
 const milestone = z.strictObject({
+  id: z.uuid(),
   title: z.string().min(1).max(PHASE_TITLE_MAX_LENGTH),
   dueDate: z.iso.date().nullable(),
 });
 
-export const listProjectsInput = z.strictObject({ page: readPage, clientId: z.uuid().optional() });
+export const listProjectsInput = z.strictObject({
+  page: readPage,
+  clientId: recordInput.shape.id.optional(),
+});
 export const listProjectsOutput = readPageOf(project);
 export const getProjectInput = recordInput.extend({ page: readPage });
 export type ProjectBriefQuery = z.infer<typeof getProjectInput>;
