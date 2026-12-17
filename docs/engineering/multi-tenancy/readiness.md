@@ -2,7 +2,7 @@
 
 State on 16 December 2026, evening. The code was merged in [PR 47](https://github.com/wheelpros/CpsDesk-platform/pull/47).
 
-**The first agency is live** at `wzone.cpsdesk.com`. New agencies get their own server and domain, so wildcard routing is no longer needed. The main gap is an automatic backup outside the server.
+**The first agency is live** at its own address. New agencies get their own server and domain, so wildcard routing is no longer needed. The main gap is an automatic backup outside the server.
 
 ## Where each part stands
 

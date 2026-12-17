@@ -6,6 +6,8 @@ export const scheduleInput = z.strictObject({ page: readPage });
 export const meetingSchedule = readPageOf(
   z.strictObject({
     id: z.uuid(),
+    topic: z.string(),
+    attendeeName: z.string(),
     startsAt: z.iso.datetime(),
     durationMinutes: z.number().int().positive(),
     status: z.enum(["pending", "confirmed"]),
