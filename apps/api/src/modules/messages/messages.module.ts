@@ -100,6 +100,7 @@ const LINK_TARGET_TYPES = [ProjectLinkTarget, PhaseLinkTarget, PostLinkTarget, F
     ClientChatService,
   ],
   exports: [
+    MessageWritesService,
     ChatsService,
     ChatContactsService,
     ThreadService,

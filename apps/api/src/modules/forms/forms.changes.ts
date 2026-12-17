@@ -1,12 +1,47 @@
 import { Injectable } from "@nestjs/common";
 import { change, requireChange, type ChangeContext } from "../mcp/changes/change";
+import { FormNotifier } from "./notify/form-notifier";
+import { FormReviewService } from "./review/form-review.service";
 import { FormsService } from "./build/forms.service";
 
 @Injectable()
 export class FormChanges {
-  constructor(private readonly forms: FormsService) {}
+  constructor(
+    private readonly forms: FormsService,
+    private readonly review: FormReviewService,
+    private readonly notifier: FormNotifier,
+  ) {}
   tools() {
     return [
+      change(
+        "review_form",
+        "Approve and release a form to the client or return it to the author with a note.",
+        async ({ agency, user, actor }, { id, decision, note }) => {
+          const form = await this.forms.open(agency.id, user, id);
+          requireChange(form.can.review);
+          return {
+            state: [
+              form,
+              await this.notifier.reviewAudience(agency.id, id, decision === "approve"),
+            ],
+            apply: async () => {
+              if (decision === "approve")
+                await this.review.approve(agency, user, id, form.version, actor);
+              else {
+                requireChange(note);
+                await this.review.sendBack(
+                  agency,
+                  user,
+                  id,
+                  { version: form.version, note },
+                  actor,
+                );
+              }
+              return id;
+            },
+          };
+        },
+      ),
       change(
         "create_form_draft",
         "Create an unreleased form in the internal review queue.",

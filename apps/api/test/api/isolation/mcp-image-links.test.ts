@@ -4,7 +4,7 @@ import { pngOf } from "../settings/settings-calls";
 import { withoutAuditInsert } from "../support/mcp/audit-failure.repository";
 import { expect, it, beforeAll, afterAll, vi } from "vitest";
 import sharp from "sharp";
-import { ACCESS_SCOPES } from "@cpsdesk/contracts";
+import { IMAGE_SCOPES, READ_SCOPES, WRITE_SCOPES } from "@cpsdesk/contracts";
 import { ImageLinks } from "../../../src/core/storage/image/image-links";
 import { ConfirmationRepository } from "../../../src/modules/mcp/changes/confirmation.repository";
 import { caller, signInAs, agencyIdOf } from "../support/people";
@@ -37,7 +37,7 @@ beforeAll(async () => {
     .png()
     .toBuffer();
   download.mockImplementation(async (source) => source.convert(bytes));
-  send = await staffConnection(fixture, [...ACCESS_SCOPES]);
+  send = await staffConnection(fixture, [...READ_SCOPES, ...WRITE_SCOPES, ...IMAGE_SCOPES]);
 });
 afterAll(() => {
   download.mockRestore();

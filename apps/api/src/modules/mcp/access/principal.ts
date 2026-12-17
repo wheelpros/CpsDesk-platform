@@ -14,7 +14,14 @@ export interface StaffPrincipal {
   timeZone: string;
   displayName: string;
   /** Director-only visibility must hold both at approval and on this request. */
-  directorFor?: (area: "reports:read" | "messages:read" | "messages:write") => boolean;
+  directorFor?: (
+    area:
+      | "reports:read"
+      | "messages:read"
+      | "messages:write"
+      | "chat_sending:write"
+      | "report_reviews:write",
+  ) => boolean;
   /** The areas open to this call, with the permissions each may use. Identity is always open. */
   access: LiveAccess;
 }

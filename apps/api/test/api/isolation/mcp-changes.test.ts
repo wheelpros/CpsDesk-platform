@@ -1,6 +1,6 @@
 import { expect, it, beforeAll } from "vitest";
 import { z } from "zod";
-import { READ_SCOPES, WRITE_SCOPES, imageAreas, changeNames, readNames } from "@cpsdesk/contracts";
+import { READ_SCOPES, WRITE_SCOPES, personalAreas, readNames } from "@cpsdesk/contracts";
 import { mcpFixture } from "../support/mcp/fixture";
 import { staffConnection } from "../support/mcp/staff-reads";
 import { staffRecords, type Records } from "../support/mcp/staff-records";
@@ -36,12 +36,7 @@ it("discovers 61 tools including confirmation with change annotations", async ()
     })
     .parse(await response.json());
   expect(result.tools.map((t) => t.name).sort()).toEqual(
-    [
-      "whoami",
-      ...readNames,
-      ...changeNames.filter((name) => !(name in imageAreas)),
-      "confirm_change",
-    ].sort(),
+    ["whoami", ...readNames, ...Object.keys(personalAreas), "confirm_change"].sort(),
   );
   expect(result.tools.filter((t) => !t.annotations.readOnlyHint)).toHaveLength(17);
 });

@@ -1,3 +1,4 @@
+import { pageDiscovery } from "./registry/discovery";
 import { Injectable } from "@nestjs/common";
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import type { StaffPrincipal } from "./access/principal";
@@ -21,6 +22,7 @@ export class McpService {
   registerTools(server: McpServer, principal: StaffPrincipal) {
     const tools = this.registry.for(principal);
     for (const tool of tools) tool.register(server, principal, this.registry.staffEnabled);
+    pageDiscovery(server);
     if (this.registry.staffEnabled) registerPrompts(server, tools);
   }
 }

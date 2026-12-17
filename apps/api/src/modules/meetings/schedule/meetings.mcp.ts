@@ -19,14 +19,14 @@ export class MeetingReads {
     return [
       readTool(
         "list_meetings",
-        "List upcoming pending and confirmed meetings visible to you.",
+        "List upcoming pending and confirmed meetings visible to you, with topic and attendee name.",
         scheduleInput,
         meetingSchedule,
         (p, q) => this.list(p, q),
       ),
       readTool(
         "list_pending_approvals",
-        "List future client requests waiting for your answer.",
+        "List future client requests waiting for your answer, with topic and client name.",
         scheduleInput,
         meetingSchedule,
         (p, q) => this.list(p, q, true),

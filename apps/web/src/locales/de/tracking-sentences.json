@@ -177,6 +177,7 @@
         "restored": "<who>{{who}}</who> hat die Abteilung <what>{{what}}</what> wiederhergestellt"
       },
       "connected_app": {
+        "message_sent": "<who>{{who}}</who> hat eine Chatnachricht gesendet",
         "marked_read": "<who>{{who}}</who> hat Einträge als gelesen markiert",
         "client_registered": "<who>{{who}}</who> hat einen OAuth-Client registriert",
         "client_suspended": "<who>{{who}}</who> hat einen OAuth-Client gesperrt",

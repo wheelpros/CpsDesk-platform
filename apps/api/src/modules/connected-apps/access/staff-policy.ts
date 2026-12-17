@@ -14,6 +14,33 @@ const rules: Record<AccessScope, AccessRule> = {
   // Changing one's own photo requires an active staff session, just like Profile.
   "profile_photo:write": { required: null, optional: [] },
   "content_images:write": { required: "pages.content", optional: [] },
+  "chat_sending:write": { required: "pages.messages", optional: [] },
+  "announcements:write": { required: "announcements.send", optional: [] },
+  "meetings:write": { required: "calendar.use", optional: ["clients.view_all"] },
+  "publishing:write": {
+    required: "pages.content",
+    optional: ["content.publish", "content.view_all", "clients.view_all"],
+  },
+  "phases:write": {
+    required: "pages.projects",
+    optional: [
+      "projects.view_all",
+      "projects.be_manager",
+      "tasks.see_drafts",
+      "tasks.write",
+      "tasks.edit_any",
+    ],
+  },
+  "form_review:write": { required: "pages.forms", optional: ["forms.review", "clients.view_all"] },
+  "inquiry_updates:write": { required: "inquiries.write", optional: ["inquiries.read"] },
+  "report_submission:write": { required: "pages.daily_reports", optional: ["reports.self"] },
+  "report_reviews:write": {
+    required: "pages.daily_reports",
+    optional: ["reports.create", "reports.review", "reports.view_all"],
+  },
+  // Every signed-in staff member can edit their own contact details.
+  "profile:write": { required: null, optional: [] },
+  "website:write": { required: "settings.manage", optional: [] },
   "client_notes:write": {
     required: "clients.edit",
     optional: ["clients.details", "clients.view_all"],
@@ -79,19 +106,34 @@ export interface AccessLimits {
   approved: AccessCeiling;
 }
 
+function eligible(scope: AccessScope, held: ReadonlySet<Permission>) {
+  const { required } = rules[scope];
+  if (required && !held.has(required)) return false;
+  switch (scope) {
+    case "client_notes:read":
+    case "client_notes:write":
+      return held.has("clients.details");
+    case "inquiries:write":
+    case "inquiry_updates:write":
+      return held.has("inquiries.read");
+    case "publishing:write":
+      return held.has("content.publish");
+    case "form_review:write":
+      return held.has("forms.review");
+    case "report_reviews:write":
+      return held.has("reports.review") || held.has("reports.create");
+    default:
+      return true;
+  }
+}
+
 /** What the person could approve: asked for, allowed by the Director and open to them. */
 export function offeredAccess(
   requested: readonly AccessScope[],
   allowed: readonly AccessScope[],
   held: ReadonlySet<Permission>,
 ) {
-  return requested.filter(
-    (scope) =>
-      allowed.includes(scope) &&
-      (rules[scope].required === null || held.has(rules[scope].required)) &&
-      (!scope.startsWith("client_notes:") || held.has("clients.details")) &&
-      (scope !== "inquiries:write" || held.has("inquiries.read")),
-  );
+  return requested.filter((scope) => allowed.includes(scope) && eligible(scope, held));
 }
 
 export function captureCeiling(
@@ -105,7 +147,11 @@ export function captureCeiling(
       [
         ...rules[scope].optional.filter((key) => held.has(key)),
         ...(director &&
-        (scope === "messages:read" || scope === "messages:write" || scope === "reports:read")
+        (scope === "messages:read" ||
+          scope === "messages:write" ||
+          scope === "reports:read" ||
+          scope === "chat_sending:write" ||
+          scope === "report_reviews:write")
           ? ["role.director"]
           : []),
       ],
@@ -124,9 +170,8 @@ export function liveAccess(
     const { required, optional } = rules[scope];
     if (!ceiling || (required && !held.has(required))) continue;
     const widening = optional.filter((key) => ceiling.includes(key) && held.has(key));
-    if (scope === "inquiries:write" && !widening.includes("inquiries.read")) continue;
-    if (scope.startsWith("client_notes:") && !widening.includes("clients.details")) continue;
-    live.set(scope, new Set(required ? [required, ...widening] : widening));
+    const effective = new Set(required ? [required, ...widening] : widening);
+    if (eligible(scope, effective)) live.set(scope, effective);
   }
   return live;
 }

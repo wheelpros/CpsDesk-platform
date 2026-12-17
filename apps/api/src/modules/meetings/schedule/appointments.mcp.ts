@@ -67,7 +67,7 @@ export class AppointmentReads {
       ),
       readTool(
         "list_booking_requests",
-        "List the latest 50 requests you sent to pick a time, newest first.",
+        "List the latest 50 requests you sent to pick a time and who each was sent to, newest first.",
         scheduleInput,
         bookingRequestsOutput,
         async (p, q) => {
@@ -76,14 +76,15 @@ export class AppointmentReads {
             p.userId,
           );
           return slice(
-            rows.map(({ id, topic, windowFrom, windowTo, durationMinutes, status, expired }) => ({
-              id,
-              topic,
-              windowFrom,
-              windowTo,
-              durationMinutes,
-              status,
-              expired,
+            rows.map((row) => ({
+              id: row.id,
+              topic: row.topic,
+              attendeeName: row.attendee.name,
+              windowFrom: row.windowFrom,
+              windowTo: row.windowTo,
+              durationMinutes: row.durationMinutes,
+              status: row.status,
+              expired: row.expired,
             })),
             q.page,
           );

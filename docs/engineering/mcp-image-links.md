@@ -12,7 +12,7 @@ The feature defaults off. It uses the [Step 4 confirmation service](mcp-confirme
 | `branding:write` | Director with `settings.manage` | `set_logo` for light or dark mode, `add_login_slide`, `update_login_slide` for text and visibility, `reorder_login_slides` and `remove_login_slide`. |
 | `profile_photo:write` | Active staff | `set_my_photo` replaces only the signed-in person's picture. |
 
-All three areas start unticked. The Director allows them per app before the person can approve them. An existing draft approval keeps the original text-only tool inputs. With all staff reads and changes enabled, a fully approved Director sees 67 tools including `whoami`.
+All three areas start unticked. The Director allows them per app before the person can approve them. An existing draft approval keeps the original text-only tool inputs. With all staff reads and changes enabled, a fully approved Director sees 67 tools including `whoami`, or 87 when the Step 5 shared changes are on too.
 
 ## Image handling
 

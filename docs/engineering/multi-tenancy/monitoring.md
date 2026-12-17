@@ -23,7 +23,7 @@ What exists in Grafana Cloud, read on 16 December 2026, and what to add. Nothing
 
 ## Agency checks
 
-- Each check calls `/api/agency` on the agency's own address, such as `https://wzone.cpsdesk.com/api/agency`, and requires 200 and the agency's own `"subdomain"` in the body. That catches a wrong route as well as an outage.
+- Each check calls `/api/agency` on the agency's own address, such as `https://<portal-address>/api/agency`, and requires 200 and the agency's own `"subdomain"` in the body. That catches a wrong route as well as an outage.
 - The selector reads the `agency` label, whose only values are subdomains. No names, emails, people or ids go into labels, so a new agency adds only its own check's few series.
 - One probe location and a five-minute interval keep usage low. If the Free allowance runs out, check a sample and rely on the production check for the rest, since all agencies share one application.
 - Adding a check stays a manual step after `create` until the owner approves an access token for it. A suspended or archived agency's check is turned off first, so it doesn't count as an outage.

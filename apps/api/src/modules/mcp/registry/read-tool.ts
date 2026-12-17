@@ -1,4 +1,4 @@
-import { ForbiddenException, NotFoundException } from "@nestjs/common";
+import { ForbiddenException, Logger, NotFoundException } from "@nestjs/common";
 import { z } from "zod";
 import {
   contentWarning,
@@ -16,6 +16,21 @@ import type { StaffTool } from "./staff-tool";
 // fits in 64 KiB. Every reply is still projected and validated with its exact schema.
 const envelope = readReply(z.looseObject({}));
 export const readFailure = "Unable to read this data. Try again later.";
+
+const logger = new Logger("ReadTool");
+
+const isHidden = (error: unknown) =>
+  error instanceof NotFoundException || error instanceof ForbiddenException;
+
+// Only the type is safe to log. Messages can contain queries and private values.
+function logFailure(operation: ReadName, requestId: string, error: unknown) {
+  logger.error({
+    event: "mcp_read_failed",
+    operation,
+    requestId,
+    errorType: error instanceof Error ? error.name : "unknown",
+  });
+}
 
 export function readTool<Input extends z.ZodObject>(
   name: ReadName,
@@ -40,11 +55,16 @@ export function readTool<Input extends z.ZodObject>(
       return !!holds && (!available || available(holds, p));
     },
     register(server, principal, attachments) {
-      async function read(args: unknown) {
-        const holds = principal.access.get(access);
-        if (!holds || (available && !available(holds, principal))) throw new ForbiddenException();
-        const data = await run(principal, input.parse(args), holds);
-        return outputSchema.parse({ warning: contentWarning, untrusted_content: data });
+      async function read(args: unknown, signal: AbortSignal) {
+        try {
+          const holds = principal.access.get(access);
+          if (!holds || (available && !available(holds, principal))) throw new ForbiddenException();
+          const data = await run(principal, input.parse(args), holds);
+          return outputSchema.parse({ warning: contentWarning, untrusted_content: data });
+        } catch (error) {
+          if (!isHidden(error) && !signal.aborted) logFailure(name, principal.requestId, error);
+          throw error;
+        }
       }
       if (attachments) attachRecord(server, name, read);
       // Output schemas are optional in MCP. Leave room for draft input schemas on
@@ -68,7 +88,7 @@ export function readTool<Input extends z.ZodObject>(
         async (args, ctx) => {
           try {
             ctx.mcpReq.signal.throwIfAborted();
-            const structuredContent = await read(args);
+            const structuredContent = await read(args, ctx.mcpReq.signal);
             ctx.mcpReq.signal.throwIfAborted();
             return {
               structuredContent,
@@ -76,10 +96,7 @@ export function readTool<Input extends z.ZodObject>(
             };
           } catch (error) {
             // The SDK would otherwise return the exception message, including database details.
-            const text =
-              error instanceof NotFoundException || error instanceof ForbiddenException
-                ? "Not found"
-                : readFailure;
+            const text = isHidden(error) ? "Not found" : readFailure;
             return { isError: true, content: [{ type: "text" as const, text }] };
           }
         },

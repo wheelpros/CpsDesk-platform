@@ -1,8 +1,20 @@
 import { BrandingChanges } from "../../settings/branding/branding.changes";
 import { PhotoChanges } from "../../photos/photos.changes";
 import { AccessCatalog } from "../../oauth/access-catalog";
+import { CommunicationsChanges } from "../../messages/communications.changes";
+import { AppointmentsChanges } from "../../meetings/appointments.changes";
+import { PublicationChanges } from "../../content/publication.changes";
+import { ProjectPhaseChanges } from "../../projects/phases/project-phase.changes";
+import { ReviewChanges } from "../../reports/review.changes";
+import { AccountChanges } from "../../profile/account.changes";
 import { HttpException, Injectable } from "@nestjs/common";
-import { changeAreas, changeInputs, textDraftInputs, confirmInput } from "@cpsdesk/contracts";
+import {
+  SHARED_SCOPES,
+  changeAreas,
+  changeInputs,
+  textDraftInputs,
+  confirmInput,
+} from "@cpsdesk/contracts";
 import { z } from "zod";
 import { NoteChanges } from "../../clients/details/notes.changes";
 import { PhaseChanges } from "../../projects/phases/phases.changes";
@@ -42,6 +54,12 @@ export class ChangeTools {
     reports: ReportChanges,
     messages: MessageChanges,
     notifications: NotificationChanges,
+    communications: CommunicationsChanges,
+    appointments: AppointmentsChanges,
+    publication: PublicationChanges,
+    projectPhase: ProjectPhaseChanges,
+    review: ReviewChanges,
+    account: AccountChanges,
   ) {
     this.changes = [
       ...(catalog.imagesEnabled ? [branding, photos] : []),
@@ -53,6 +71,12 @@ export class ChangeTools {
       reports,
       messages,
       notifications,
+      communications,
+      appointments,
+      publication,
+      projectPhase,
+      review,
+      account,
     ].flatMap((module) => module.tools());
   }
   tools() {
@@ -90,7 +114,8 @@ export class ChangeTools {
               readOnlyHint: false,
               destructiveHint: !tool,
               idempotentHint: !tool || tool.immediate,
-              openWorldHint: downloads,
+              openWorldHint:
+                downloads || (!tool && SHARED_SCOPES.some((scope) => p.access.has(scope))),
             },
           },
           async (args, ctx) => {

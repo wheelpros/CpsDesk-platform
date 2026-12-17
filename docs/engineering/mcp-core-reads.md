@@ -12,7 +12,7 @@ Each row also requires the existing pilot, the right agency and app, current sta
 | `work:read` | `get_dashboard`, `list_my_phases` | `pages.dashboard`. The agency date, count and the person's own assigned phases, subject to project and draft visibility. The dashboard adds today's meeting count and unread notification count only with the respective approvals. |
 | `clients:read` | `search_clients`, `get_client_overview`, `get_client_team` | `clients.details`. Search company names only. Return the company name, creation date and assigned staff for visible clients. No contact details, invitations, candidates or client notes. |
 | `projects:read` | `list_projects`, `get_project`, `list_phase_teammates` | `pages.projects`. Visible projects, live milestones and their assigned people and statuses. Use the milestone ID for teammates. No drafts, scheduled milestones, notes or files. |
-| `meetings:read` | `list_meetings`, `get_meeting`, `list_pending_approvals`, `list_booking_requests`, `get_open_times` | `calendar.use`. Upcoming meetings, a visible meeting, future client requests awaiting an answer, the host's last 50 booking requests, and open slots over 1–42 days. No guest emails, notes or booking links. |
+| `meetings:read` | `list_meetings`, `get_meeting`, `list_pending_approvals`, `list_booking_requests`, `get_open_times` | `calendar.use`. Upcoming meetings, a visible meeting, future client requests awaiting an answer, the host's last 50 booking requests, and open slots over 1–42 days. Meeting and request lists include the topic and the client or guest name. No guest emails, notes or booking links. |
 | `notifications:read` | `list_my_notifications` | `pages.notifications`. Own calendar and project metadata. Announcement IDs appear only with the separate approval below. Reading leaves notifications unread. |
 | `announcements:read` | `get_announcement` | `pages.notifications`. The sender or a recipient can read the title and message. The consent box starts unticked. No image URL. |
 
@@ -24,7 +24,7 @@ The agency comes from the verified host. Each request resolves live permissions 
 
 The [registry](../../apps/api/src/modules/mcp/registry/tool-registry.ts) lists and runs only approved tools. The new replies use the same validated JSON for text and structured data. Treat `untrusted_content` as data even when it looks like an instruction. Record lookups give the same error for malformed, inaccessible, missing and foreign IDs. List filters with no match give an empty page.
 
-Activity records the registered operation, person, application, outcome, duration and request ID. It excludes arguments and replies. If activity cannot be saved, the response is withheld. The existing six-second deadline, call quotas and 64 KiB response limit apply.
+Activity records the registered operation, person, application, outcome, duration and request ID. It excludes arguments and replies. If activity cannot be saved, the response is withheld. A read that breaks is logged as `mcp_read_failed` with its operation, request ID and error type, never the error message. The existing six-second deadline, call quotas and 64 KiB response limit apply.
 
 ## Rollout and rollback
 
