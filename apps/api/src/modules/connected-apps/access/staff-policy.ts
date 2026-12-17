@@ -1,74 +1,67 @@
+import type { AccessScope } from "@cpsdesk/contracts";
 import type { Permission } from "@cpsdesk/permissions";
 import { staffReads } from "../../../core/permissions/staff-reads";
 
-const clients = { required: staffReads.clients, optional: ["clients.view_all"] } as const;
-const projects = {
-  required: staffReads.projects,
-  optional: ["projects.view_all", "projects.be_manager"],
-} as const;
-
-interface ReadRule {
-  required: Permission | null;
+interface AccessRule {
+  /** Without it the area stays closed, whatever was approved. */
+  required: Permission;
+  /** Permissions that widen what the area returns. Approval freezes the ones held then. */
   optional: readonly Permission[];
 }
 
-const rules = {
-  whoami: { required: null, optional: [] },
-  search_clients: clients,
-  get_client_overview: clients,
-  list_projects: projects,
-  get_project: projects,
-  get_my_work_summary: { required: staffReads.myWork, optional: [] },
-  list_meetings: { required: staffReads.meetings, optional: ["clients.view_all"] },
-  list_my_notifications: { required: staffReads.notifications, optional: [] },
-} satisfies Record<string, ReadRule>;
+const rules: Record<AccessScope, AccessRule> = {
+  "work:read": { required: staffReads.myWork, optional: [] },
+  "clients:read": { required: staffReads.clients, optional: ["clients.view_all"] },
+  "projects:read": {
+    required: staffReads.projects,
+    optional: ["projects.view_all", "projects.be_manager"],
+  },
+  "meetings:read": { required: staffReads.meetings, optional: ["clients.view_all"] },
+  "notifications:read": { required: staffReads.notifications, optional: [] },
+};
 
-export type StaffRead = keyof typeof rules;
-export type ReadCeiling = Partial<Record<StaffRead, readonly Permission[]>>;
+/** The approved areas, each with the widening permissions the person held when they approved. */
+export type AccessCeiling = Partial<Record<AccessScope, readonly Permission[]>>;
 
-export interface StaffAccess {
-  enabled: boolean;
-  applicationId: string;
-  allowed: ReadCeiling;
+/** The areas open right now, each with the permissions it may use. */
+export type LiveAccess = ReadonlyMap<AccessScope, ReadonlySet<Permission>>;
+
+export interface AccessLimits {
+  /** What the Director allows the app. */
+  allowed: readonly AccessScope[];
+  approved: AccessCeiling;
 }
 
-export interface StaffConsent {
-  applicationId: string;
-  approved: ReadCeiling;
-}
-
-// Freeze only the requested access the person could actually use at approval.
-export function captureConsent(
-  policy: StaffAccess,
-  requested: StaffConsent,
-  held: ReadonlySet<Permission>,
-): StaffConsent {
-  const reads = allowedReads(policy, requested, held);
-  const approved: ReadCeiling = {};
-  for (const [operation, permissions] of reads) {
-    approved[operation] = [...permissions].filter((key) => key !== rules[operation].required);
-  }
-  return { applicationId: requested.applicationId, approved };
-}
-
-export function allowedReads(
-  policy: StaffAccess,
-  grant: StaffConsent,
+/** What the person could approve: asked for, allowed by the Director and open to them. */
+export function offeredAccess(
+  requested: readonly AccessScope[],
+  allowed: readonly AccessScope[],
   held: ReadonlySet<Permission>,
 ) {
-  const reads = new Map<StaffRead, ReadonlySet<Permission>>();
-  if (!policy.enabled || policy.applicationId !== grant.applicationId) return reads;
-  for (const operation of Object.keys(rules) as StaffRead[]) {
-    const allowed = policy.allowed[operation];
-    const approved = grant.approved[operation];
-    if (!allowed || !approved) continue;
-    const { required, optional }: ReadRule = rules[operation];
-    if (required && !held.has(required)) continue;
-    const scope = optional.filter(
-      (key) => allowed.includes(key) && approved.includes(key) && held.has(key),
-    );
-    if (required) scope.push(required);
-    reads.set(operation, new Set(scope));
+  return requested.filter((scope) => allowed.includes(scope) && held.has(rules[scope].required));
+}
+
+export function captureCeiling(
+  chosen: readonly AccessScope[],
+  held: ReadonlySet<Permission>,
+): AccessCeiling {
+  return Object.fromEntries(
+    chosen.map((scope) => [scope, rules[scope].optional.filter((key) => held.has(key))]),
+  );
+}
+
+/** Losing a permission narrows a connection at once. Gaining one never widens it. */
+export function liveAccess(
+  { allowed, approved }: AccessLimits,
+  held: ReadonlySet<Permission>,
+): LiveAccess {
+  const live = new Map<AccessScope, ReadonlySet<Permission>>();
+  for (const scope of allowed) {
+    const ceiling = approved[scope];
+    const { required, optional } = rules[scope];
+    if (!ceiling || !held.has(required)) continue;
+    const widening = optional.filter((key) => ceiling.includes(key) && held.has(key));
+    live.set(scope, new Set([required, ...widening]));
   }
-  return reads;
+  return live;
 }

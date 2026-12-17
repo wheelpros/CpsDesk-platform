@@ -2,15 +2,17 @@ import { Injectable, Logger, ForbiddenException, NotFoundException } from "@nest
 import type { FastifyReply } from "fastify";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { PilotDecision } from "@cpsdesk/contracts";
-import type { ApiRequest } from "../../core/http/api-request";
-import { documentProfile } from "../oauth/cimd/document";
-import { OAuthService } from "../oauth/oauth.service";
-import { GrantBindings } from "../oauth/provider/grant-bindings";
-import { ClientsRepository } from "../oauth/registrations/clients.repository";
-import { pilotScope } from "../oauth/policy";
+import type { ApiRequest } from "../../../core/http/api-request";
+import { documentProfile } from "../../oauth/cimd/document";
+import { OAuthService } from "../../oauth/oauth.service";
+import { GrantBindings } from "../../oauth/provider/grant-bindings";
+import { ClientsRepository } from "../../oauth/registrations/clients.repository";
+import { AccessCatalog } from "../../oauth/access-catalog";
+import { StaffAccessService } from "../access/staff-access.service";
 import { ConsentRepository } from "./consent.repository";
-import { RefusalsRepository } from "./grants/refusals.repository";
-import { PolicyRepository } from "./policy/policy.repository";
+import { consentRecord } from "../grants/stored-consent";
+import { RefusalsRepository } from "../grants/refusals.repository";
+import { PolicyRepository } from "../policy/policy.repository";
 
 type Flow = { agency: AgencyRow; req: ApiRequest; reply: FastifyReply; id: string };
 @Injectable()
@@ -23,6 +25,8 @@ export class ConsentService {
     private bindings: GrantBindings,
     private policy: PolicyRepository,
     private refusals: RefusalsRepository,
+    private readonly catalog: AccessCatalog,
+    private readonly access: StaffAccessService,
   ) {}
   async page(flow: Flow) {
     if (!flow.req.auth) {
@@ -32,6 +36,7 @@ export class ConsentService {
     const { request, allowed } = await this.interaction(flow);
     return {
       allowed,
+      offered: request.offered,
       ticket: await this.tickets.issue(request),
       name: flow.req.auth.user.name,
       app: request.client.name,
@@ -50,15 +55,20 @@ export class ConsentService {
       await this.recordRefusal(request.agencyId, request.client.applicationId, actor);
       return { provider, result: { error: "access_denied" as const } };
     }
-    if (!allowed) throw new ForbiddenException();
-    const { client, accountId } = request;
+    if (!allowed || !body.access.every((scope) => request.offered.includes(scope)))
+      throw new ForbiddenException();
+    const { agencyId, client, accountId } = request;
+    const approved = await this.access.capture({ agencyId, userId: accountId }, body.access);
     const grant = new provider.Grant({ accountId, clientId: client.clientId });
-    grant.addResourceScope(request.resource, pilotScope);
+    grant.addResourceScope(request.resource, this.catalog.scope(body.access));
+    // The provider asks again about any requested scope that was neither given nor refused.
+    const declined = request.requested.filter((scope) => !body.access.includes(scope));
+    if (declined.length) grant.rejectResourceScope(request.resource, declined.join(" "));
     const grantId = await grant.save();
     await this.bindings.bind(
-      request.agencyId,
+      agencyId,
       grantId,
-      { sessionId: request.sessionId, accountId, client },
+      { sessionId: request.sessionId, accountId, client, consent: consentRecord(approved) },
       request.revision,
       actor,
     );
@@ -95,11 +105,12 @@ export class ConsentService {
       if (!current) throw new ForbiddenException();
     }
     const client = await this.clients.resolveClient(agency.id, params.client_id);
+    const requested = this.catalog.requested(params.scope);
     if (
       !client ||
+      !requested ||
       details.session ||
       params.resource !== this.oauth.resource(agency) ||
-      params.scope !== pilotScope ||
       params.code_challenge_method !== "S256" ||
       typeof params.code_challenge !== "string" ||
       typeof params.redirect_uri !== "string" ||
@@ -107,15 +118,23 @@ export class ConsentService {
     )
       throw new ForbiddenException();
     const policy = await this.policy.current(agency.id);
+    const accountId = req.auth.user.id;
+    const offered = await this.access.offered(
+      { agencyId: agency.id, userId: accountId },
+      requested,
+      policy.access.get(client.applicationId) ?? [],
+    );
     const request = {
       agencyId: agency.id,
       interactionId: id,
       sessionId: req.auth.session.id,
-      accountId: req.auth.user.id,
+      accountId,
       client,
       redirectUri: client.redirectUris[0],
       resource: params.resource,
       challenge: params.code_challenge,
+      requested,
+      offered,
       revision: policy.revision,
     };
     const allowed = policy.allowed.includes(client.applicationId);

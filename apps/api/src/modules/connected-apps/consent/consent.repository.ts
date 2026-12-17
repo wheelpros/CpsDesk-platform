@@ -1,8 +1,9 @@
 import { Injectable } from "@nestjs/common";
-import { hashToken, newToken } from "../../core/auth/tokens";
-import type { ClientIdentity } from "../oauth/registrations/registration";
-import { lifetimeSeconds, pilotScope } from "../oauth/policy";
-import { OAuthRedis, oauthKey } from "../oauth/provider/oauth-redis";
+import { hashToken, newToken } from "../../../core/auth/tokens";
+import type { ClientIdentity } from "../../oauth/registrations/registration";
+import type { AccessScope } from "@cpsdesk/contracts";
+import { lifetimeSeconds } from "../../oauth/policy";
+import { OAuthRedis, oauthKey } from "../../oauth/provider/oauth-redis";
 
 export type ConsentRequest = {
   agencyId: string;
@@ -13,6 +14,9 @@ export type ConsentRequest = {
   redirectUri: string;
   resource: string;
   challenge: string;
+  /** What the app asked for, and the part of it the person was shown. */
+  requested: readonly AccessScope[];
+  offered: readonly AccessScope[];
   /** The policy the person was shown. */
   revision: number;
 };
@@ -22,7 +26,7 @@ function binding(request: ConsentRequest) {
   const { client } = request;
   return hashToken(
     JSON.stringify([
-      "consent-v2",
+      "consent-v3",
       request.agencyId,
       request.interactionId,
       request.sessionId,
@@ -34,7 +38,8 @@ function binding(request: ConsentRequest) {
       client.profileVersion,
       request.redirectUri,
       request.resource,
-      pilotScope,
+      request.requested,
+      request.offered,
       request.challenge,
       request.revision,
     ]),

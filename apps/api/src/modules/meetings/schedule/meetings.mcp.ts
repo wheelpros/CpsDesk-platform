@@ -11,7 +11,7 @@ export class MeetingReads {
     private readonly schedule: ScheduleService,
   ) {}
   async list(connection: StaffConnection, input: unknown) {
-    const { id, holds } = await this.access.viewer(connection, "list_meetings");
+    const { id, holds } = await this.access.viewer(connection, "meetings:read");
     const { page } = scheduleInput.parse(input);
     return meetingSchedule.parse(
       await this.schedule.upcoming(connection.agencyId, staffMeetingViewer(id, holds), page),

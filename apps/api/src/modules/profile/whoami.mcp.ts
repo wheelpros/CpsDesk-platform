@@ -1,8 +1,9 @@
 import type { McpServer } from "@modelcontextprotocol/server";
-import { whoamiInput, whoamiOutput } from "@cpsdesk/contracts";
+import { IDENTITY_SCOPE, whoamiInput, whoamiOutput } from "@cpsdesk/contracts";
 import type { StaffPrincipal } from "../mcp/access/principal";
+import type { StaffTool } from "../mcp/registry/staff-tool";
 
-export function registerWhoami(server: McpServer, principal: StaffPrincipal) {
+function register(server: McpServer, principal: StaffPrincipal) {
   server.registerTool(
     "whoami",
     {
@@ -16,7 +17,7 @@ export function registerWhoami(server: McpServer, principal: StaffPrincipal) {
       const structuredContent = whoamiOutput.parse({
         agency: principal.agency,
         displayName: principal.displayName,
-        capabilities: principal.capabilities,
+        capabilities: [IDENTITY_SCOPE, ...principal.access.keys()],
       });
       return {
         structuredContent,
@@ -25,3 +26,5 @@ export function registerWhoami(server: McpServer, principal: StaffPrincipal) {
     },
   );
 }
+
+export const whoamiTool: StaffTool = { name: "whoami", access: null, register };

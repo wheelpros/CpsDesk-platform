@@ -75,7 +75,7 @@ async function checkRegistration(page: Page, client: string, applicationId: stri
 }
 
 describe.runIf(process.env.MCP_LOCAL_PORTAL === "1")("built staff portal", () => {
-  const openBrowser = consentFixture(true);
+  const openBrowser = consentFixture({ cimd: true });
   beforeAll(() => {
     vi.spyOn(DocumentTransport.prototype, "retrieve").mockImplementation(async (id) => ({
       body: Object.values(hostedDocuments).find((doc) => doc.client_id === id),

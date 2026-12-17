@@ -13,7 +13,7 @@ import type { AgencyRow } from "@cpsdesk/db";
 import { CurrentAgency } from "../../core/tenancy/tenant.guard";
 import { ProtocolRoute } from "../../core/http/protocol-route";
 import { OAuthService } from "../oauth/oauth.service";
-import { pilotScope } from "../oauth/policy";
+import { AccessCatalog } from "../oauth/access-catalog";
 import { protectedMetadata } from "../oauth/discovery/discovery";
 import { AuthorizationService } from "./access/authorization.service";
 import { CallService } from "./transport/call.service";
@@ -24,6 +24,7 @@ export class McpController {
     private oauth: OAuthService,
     private access: AuthorizationService,
     private calls: CallService,
+    private readonly catalog: AccessCatalog,
   ) {}
   @PilotTraffic("mcp")
   @ProtocolRoute()
@@ -60,7 +61,10 @@ export class McpController {
       const metadata = this.oauth.issuer(agency) + "/" + protectedMetadata;
       return reply
         .code(401)
-        .header("www-authenticate", `Bearer resource_metadata="${metadata}", scope="${pilotScope}"`)
+        .header(
+          "www-authenticate",
+          `Bearer resource_metadata="${metadata}", scope="${this.catalog.scope()}"`,
+        )
         .send();
     }
     return this.calls.serve(req, reply, {

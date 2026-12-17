@@ -8,6 +8,7 @@ import { DiscoveryController } from "./discovery/discovery.controller";
 import { OAuthService } from "./oauth.service";
 import { GrantBindings } from "./provider/grant-bindings";
 import { OAuthRedis } from "./provider/oauth-redis";
+import { AccessCatalog } from "./access-catalog";
 import { StaffRepository } from "./staff.repository";
 @Module({
   imports: [GrantsModule],
@@ -20,7 +21,15 @@ import { StaffRepository } from "./staff.repository";
     OAuthRedis,
     GrantBindings,
     StaffRepository,
+    AccessCatalog,
   ],
-  exports: [ClientsRepository, OAuthService, OAuthRedis, GrantBindings, StaffRepository],
+  exports: [
+    AccessCatalog,
+    ClientsRepository,
+    OAuthService,
+    OAuthRedis,
+    GrantBindings,
+    StaffRepository,
+  ],
 })
 export class OAuthModule {}

@@ -68,9 +68,9 @@ export function ActivityPanel({ personal = false }: { personal?: boolean }) {
                     </bdi>
                   )}
                   <bdi>
-                    {row.operation === "whoami"
-                      ? row.operation
-                      : t("connectedApps.activity.unknown")}
+                    {row.operation === "unknown"
+                      ? t("connectedApps.activity.unknown")
+                      : row.operation}
                   </bdi>
                   <span>{t(`connectedApps.activity.${row.outcome}`)}</span>
                   <time className="ms-auto text-ink-muted" dateTime={row.createdAt}>

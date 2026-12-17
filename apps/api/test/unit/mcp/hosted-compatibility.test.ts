@@ -40,7 +40,7 @@ it.each([
 
 it.each([true, false])("advertises only the pilot capability with CIMD set to %s", (enabled) => {
   const issuer = "https://demo.cpsdesk.test";
-  const metadata = serverDocument(issuer, enabled);
+  const metadata = serverDocument(issuer, "whoami", enabled);
   expect(metadata).toMatchObject({
     issuer,
     grant_types_supported: ["authorization_code", "refresh_token"],
@@ -101,7 +101,10 @@ it("keeps enrollment confined to the immutable reviewed catalog", () => {
 });
 
 it("explicitly disables registration and registration management at the provider", async () => {
-  const features = await providerFeatures("https://demo.cpsdesk.test/api/mcp", async () => {});
+  const features = await providerFeatures(
+    { resource: "https://demo.cpsdesk.test/api/mcp", scope: "whoami" },
+    async () => {},
+  );
   expect(features?.registration?.enabled).toBe(false);
   expect(features?.registrationManagement?.enabled).toBe(false);
 });

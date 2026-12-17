@@ -17,11 +17,11 @@ export class SummaryRead {
   ) {}
   async get(connection: StaffConnection, input: unknown, agency: { id: string; timeZone: string }) {
     const reads = await this.access.discover(connection);
-    if (agency.id !== connection.agencyId || !reads.has("get_my_work_summary"))
+    if (agency.id !== connection.agencyId || !reads.has("work:read"))
       throw new ForbiddenException();
     workInput.parse(input);
     const day = todayIn(agency.timeZone, new Date());
-    const holds = reads.get("list_meetings");
+    const holds = reads.get("meetings:read");
     const { userId } = connection;
     return workSummary.parse({
       day,
@@ -33,7 +33,7 @@ export class SummaryRead {
           agency.timeZone,
         ),
       }),
-      ...(reads.has("list_my_notifications") && {
+      ...(reads.has("notifications:read") && {
         unreadNotifications: await this.notices.unread(agency.id, userId),
       }),
     });

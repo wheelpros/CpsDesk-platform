@@ -3,7 +3,11 @@ import { newToken } from "../../../../../src/core/auth/tokens";
 import { clientId, issuer as defaultIssuer, redirect } from "./issuer";
 import type { localFetch } from "../https";
 
-export function authorizationRequest(client: "Claude" | "ChatGPT", issuer = defaultIssuer) {
+export function authorizationRequest(
+  client: "Claude" | "ChatGPT",
+  issuer = defaultIssuer,
+  scope = "whoami",
+) {
   const client_id = client === "Claude" ? "cpsdesk-claude" : clientId;
   const redirect_uri = client === "Claude" ? "https://claude.ai/api/mcp/auth_callback" : redirect;
   const verifier = newToken();
@@ -11,7 +15,7 @@ export function authorizationRequest(client: "Claude" | "ChatGPT", issuer = defa
   const params = new URLSearchParams({
     client_id,
     resource: issuer + "/api/mcp",
-    scope: "whoami",
+    scope,
     response_type: "code",
     redirect_uri,
     state,
@@ -37,10 +41,14 @@ export async function authorize(
     clientId?: string;
     client?: "Claude" | "ChatGPT";
     beforeDecision?: () => Promise<void>;
+    scope?: string;
+    /** The boxes left ticked on the approval page. */
+    access?: string[];
+    onPage?: (html: string) => void;
   } = {},
 ) {
   const issuer = options.issuer ?? defaultIssuer;
-  const request = authorizationRequest(options.client ?? "ChatGPT", issuer);
+  const request = authorizationRequest(options.client ?? "ChatGPT", issuer, options.scope);
   const { verifier, state, url, redirect_uri } = request;
   if (options.clientId) url.searchParams.set("client_id", options.clientId);
   const jar = new Map<string, string>();
@@ -55,6 +63,7 @@ export async function authorize(
       if (page.status !== 200) throw new Error("No redirect at interaction (" + page.status + ")");
       ticket = html.match(/name="ticket" value="([^"]+)"/)?.[1] ?? "";
       if (!ticket) throw new Error("No redirect at interaction (401)");
+      options.onPage?.(html);
       await options.beforeDecision?.();
     }
     const result = await send(
@@ -63,7 +72,11 @@ export async function authorize(
         ? {
             method: "POST",
             headers: { ...headers, "content-type": "application/x-www-form-urlencoded" },
-            body: new URLSearchParams({ decision, ticket }),
+            body: new URLSearchParams([
+              ["decision", decision],
+              ["ticket", ticket],
+              ...(options.access ?? []).map((area): [string, string] => ["access", area]),
+            ]),
           }
         : { headers },
     );

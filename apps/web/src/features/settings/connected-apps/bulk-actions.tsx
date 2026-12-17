@@ -17,7 +17,7 @@ import { FormAlert } from "@/shared/ui/form-alert";
 import { toast } from "@/shared/ui/sonner";
 import type { Filters } from "./connection-filters";
 import { directorApi, useDirectorChange } from "./director-api";
-import { DISCONNECT_WORD } from "./policy-confirmation";
+import { DISCONNECT_WORD } from "./policy/policy-confirmation";
 
 interface Action {
   label: string;

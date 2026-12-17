@@ -1,12 +1,13 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
+import type { AccessScope } from "@cpsdesk/contracts";
 import { PermissionService } from "../../../core/permissions/permission.service";
 import { StaffRepository } from "../../oauth/staff.repository";
 import {
-  allowedReads,
-  captureConsent,
-  type StaffAccess,
-  type StaffConsent,
-  type StaffRead,
+  captureCeiling,
+  liveAccess,
+  offeredAccess,
+  type AccessLimits,
+  type LiveAccess,
 } from "./staff-policy";
 
 interface StaffIdentity {
@@ -14,10 +15,9 @@ interface StaffIdentity {
   userId: string;
 }
 
-export interface StaffConnection extends StaffIdentity {
-  policy: StaffAccess;
-  consent: StaffConsent & StaffIdentity;
-}
+export interface StaffConnection extends StaffIdentity, AccessLimits {}
+
+const closed: LiveAccess = new Map();
 
 @Injectable()
 export class StaffAccessService {
@@ -26,20 +26,27 @@ export class StaffAccessService {
     private readonly permissions: PermissionService,
   ) {}
 
-  async approve(identity: StaffIdentity, policy: StaffAccess, requested: StaffConsent) {
-    const consent = captureConsent(policy, requested, await this.held(identity));
-    if (!Object.keys(consent.approved).length) throw new ForbiddenException();
-    return { ...consent, agencyId: identity.agencyId, userId: identity.userId };
+  async offered(
+    identity: StaffIdentity,
+    requested: readonly AccessScope[],
+    allowed: readonly AccessScope[],
+  ) {
+    if (!requested.length || !allowed.length) return [];
+    return offeredAccess(requested, allowed, await this.held(identity));
+  }
+
+  async capture(identity: StaffIdentity, chosen: readonly AccessScope[]) {
+    if (!chosen.length) return {};
+    return captureCeiling(chosen, await this.held(identity));
   }
 
   async discover(connection: StaffConnection) {
-    const { consent, agencyId, userId } = connection;
-    if (consent.agencyId !== agencyId || consent.userId !== userId) throw new ForbiddenException();
-    return allowedReads(connection.policy, connection.consent, await this.held(connection));
+    if (!Object.keys(connection.approved).length) return closed;
+    return liveAccess(connection, await this.held(connection));
   }
 
-  async viewer(connection: StaffConnection, operation: StaffRead) {
-    const holds = (await this.discover(connection)).get(operation);
+  async viewer(connection: StaffConnection, scope: AccessScope) {
+    const holds = (await this.discover(connection)).get(scope);
     if (!holds) throw new ForbiddenException();
     return { kind: "staff" as const, id: connection.userId, holds };
   }

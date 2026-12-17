@@ -17,13 +17,13 @@ export class ProjectReads {
   ) {}
 
   async list(connection: StaffConnection, input: unknown) {
-    const viewer = await this.access.viewer(connection, "list_projects");
+    const viewer = await this.access.viewer(connection, "projects:read");
     const query = listProjectsInput.parse(input);
     return listProjectsOutput.parse(await this.briefs.list(connection.agencyId, viewer, query));
   }
 
   async get(connection: StaffConnection, input: unknown) {
-    const viewer = await this.access.viewer(connection, "get_project");
+    const viewer = await this.access.viewer(connection, "projects:read");
     const query = getProjectInput.parse(input);
     return getProjectOutput.parse(await this.briefs.get(connection.agencyId, viewer, query));
   }

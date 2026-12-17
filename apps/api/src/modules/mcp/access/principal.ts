@@ -1,3 +1,5 @@
+import type { LiveAccess } from "../../connected-apps/access/staff-policy";
+
 export interface StaffPrincipal {
   source: "mcp";
   agencyId: string;
@@ -7,5 +9,6 @@ export interface StaffPrincipal {
   requestId: string;
   agency: string;
   displayName: string;
-  capabilities: ["whoami"];
+  /** The areas open to this call, with the permissions each may use. Identity is always open. */
+  access: LiveAccess;
 }

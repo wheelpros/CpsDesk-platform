@@ -1,10 +1,11 @@
-import type { ConnectionPage } from "@cpsdesk/contracts";
+import { accessScope, type ConnectionPage } from "@cpsdesk/contracts";
 import { Cable } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
 import { useFormatDate } from "@/shared/lib/time/dates";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
+import { AREA_LABEL } from "./access-areas";
 
 type Connection = ConnectionPage["items"][number];
 
@@ -18,6 +19,7 @@ interface ConnectionRowProps {
 export function ConnectionRow({ connection, person, onDisconnect }: ConnectionRowProps) {
   const { t } = useTranslation();
   const date = useFormatDate();
+  const areas = connection.capabilities.flatMap((name) => accessScope.safeParse(name).data ?? []);
   const app = connection.applicationName;
   const stopped = new Date(connection.expiresAt) <= new Date();
   return (
@@ -36,6 +38,11 @@ export function ConnectionRow({ connection, person, onDisconnect }: ConnectionRo
           )}
         </span>
         {!person && <span className="text-[13px] text-ink-muted">{t("connectedApps.access")}</span>}
+        {areas.length > 0 && (
+          <span className="text-[13px] text-ink-muted">
+            {t("connectedApps.canView", { areas: areas.map((area) => t(AREA_LABEL[area])) })}
+          </span>
+        )}
         <span className="text-[13px] text-ink-muted">
           {t(stopped ? "connectedApps.stopped" : "connectedApps.dates", {
             connected: date(connection.connectedAt),

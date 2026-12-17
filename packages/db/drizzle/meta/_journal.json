@@ -463,6 +463,13 @@
       "when": 1797447700786,
       "tag": "0065_client_job_titles",
       "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1797499657270,
+      "tag": "0066_mcp_call_request",
+      "breakpoints": true
     }
   ]
 }

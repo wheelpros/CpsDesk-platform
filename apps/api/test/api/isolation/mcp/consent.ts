@@ -5,7 +5,7 @@ import { newToken } from "../../../../src/core/auth/tokens";
 import {
   ConsentRepository,
   type ConsentRequest,
-} from "../../../../src/modules/connected-apps/consent.repository";
+} from "../../../../src/modules/connected-apps/consent/consent.repository";
 import { registry } from "../../../../src/modules/oauth/clients";
 import { lifetimeSeconds } from "../../../../src/modules/oauth/policy";
 import { OAuthRedis, oauthKey } from "../../../../src/modules/oauth/provider/oauth-redis";
@@ -28,6 +28,8 @@ export function consentCases(fixture: McpFixture) {
       redirectUri: redirect,
       resource,
       challenge: newToken(),
+      requested: ["clients:read", "projects:read"],
+      offered: ["clients:read"],
       revision: 3,
     };
     const changes: Partial<ConsentRequest>[] = [
@@ -43,6 +45,9 @@ export function consentCases(fixture: McpFixture) {
       { redirectUri: redirect + "/" },
       { resource: resource + "/" },
       { challenge: newToken() },
+      { requested: ["clients:read"] },
+      { offered: ["clients:read", "projects:read"] },
+      { offered: [] },
       { revision: 4 },
     ];
     for (const change of changes) {

@@ -15,6 +15,7 @@ type IssuerOptions = {
   agencyId: string;
   issuer: string;
   resource: string;
+  scope: string;
   secret: string;
   staff: StaffRepository;
   bindings: GrantBindings;
@@ -22,7 +23,7 @@ type IssuerOptions = {
 
 export async function createIssuer(redis: Redis, options: IssuerOptions) {
   const { default: Provider } = await import("oidc-provider");
-  const { agencyId, issuer, resource, secret, staff, bindings } = options;
+  const { agencyId, issuer, resource, scope, secret, staff, bindings } = options;
   // Only opaque OAuth credentials cross instances. The pilot never issues ID tokens.
   const { privateKey } = await promisify(generateKeyPair)("rsa", { modulusLength: 2048 });
   const document = options.cimd?.configuration(agencyId);
@@ -32,7 +33,7 @@ export async function createIssuer(redis: Redis, options: IssuerOptions) {
     jwks: { keys: [{ ...privateKey.export({ format: "jwk" }), kty: "RSA", use: "sig" }] },
     ...(document && { clientAuthMethods: ["none"] as const, fetch: document.fetch }),
     features: {
-      ...(await providerFeatures(resource, (id) => bindings.revoke(agencyId, id))),
+      ...(await providerFeatures({ resource, scope }, (id) => bindings.revoke(agencyId, id))),
       clientIdMetadataDocument: document?.feature ?? { enabled: false },
     },
     findAccount: async (_, accountId) =>

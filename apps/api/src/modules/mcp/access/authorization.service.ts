@@ -3,7 +3,10 @@ import type { AgencyRow } from "@cpsdesk/db";
 import type { FastifyRequest } from "fastify";
 import { OAuthService } from "../../oauth/oauth.service";
 import { ClientsRepository } from "../../oauth/registrations/clients.repository";
-import { pilotScope } from "../../oauth/policy";
+import { hashToken } from "../../../core/auth/tokens";
+import { StaffAccessService } from "../../connected-apps/access/staff-access.service";
+import { GrantsRepository } from "../../connected-apps/grants/grants.repository";
+import { AccessCatalog } from "../../oauth/access-catalog";
 import { StaffRepository } from "../../oauth/staff.repository";
 import type { StaffPrincipal } from "./principal";
 
@@ -13,12 +16,26 @@ export class AuthorizationService {
     private oauth: OAuthService,
     private readonly clients: ClientsRepository,
     private staff: StaffRepository,
+    private readonly catalog: AccessCatalog,
+    private readonly grants: GrantsRepository,
+    private readonly access: StaffAccessService,
   ) {}
   async resolve(agency: AgencyRow, req: FastifyRequest): Promise<StaffPrincipal | undefined> {
     const token = await this.verifiedToken(agency, req);
     if (!token) return;
     const person = await this.staff.active(agency.id, token.accountId);
     if (!person) return;
+    const limits = await this.grants.limits(agency.id, {
+      accountId: token.accountId,
+      providerHash: hashToken(token.grantId),
+    });
+    if (!limits) return;
+    const access = await this.access.discover({
+      agencyId: agency.id,
+      userId: token.accountId,
+      allowed: token.carried.filter((scope) => limits.allowed.includes(scope)),
+      approved: limits.approved,
+    });
     return {
       source: "mcp",
       agencyId: agency.id,
@@ -28,7 +45,7 @@ export class AuthorizationService {
       requestId: req.id,
       agency: agency.name,
       displayName: person.name,
-      capabilities: [pilotScope],
+      access,
     };
   }
 
@@ -41,25 +58,21 @@ export class AuthorizationService {
     const provider = await this.oauth.provider(agency, req);
     const token = await provider.AccessToken.find(bearer);
     const client = await this.clients.resolveClient(agency.id, token?.clientId);
-    if (
-      !token ||
-      !client ||
-      token.aud !== this.oauth.resource(agency) ||
-      token.scope !== pilotScope
-    )
-      return;
+    const carried = this.catalog.carried(token?.scope);
+    if (!token || !client || !carried || token.aud !== this.oauth.resource(agency)) return;
     const grant = await provider.Grant.find(token.grantId);
     if (
       !grant ||
       grant.clientId !== client.clientId ||
       grant.accountId !== token.accountId ||
-      grant.getResourceScope(this.oauth.resource(agency)) !== pilotScope
+      !this.catalog.carried(grant.getResourceScope(this.oauth.resource(agency)))
     )
       return;
     return {
       applicationId: client.applicationId,
       accountId: token.accountId,
       grantId: token.grantId,
+      carried,
     };
   }
 }

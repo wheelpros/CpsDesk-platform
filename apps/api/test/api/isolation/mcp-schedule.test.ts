@@ -20,12 +20,7 @@ let connection: StaffConnection;
 let meetings: MeetingReads;
 let notifications: NotificationReads;
 let summary: SummaryRead;
-const applicationId = "cpsdesk-chatgpt";
-const allowed = {
-  list_meetings: ["clients.view_all"],
-  list_my_notifications: [],
-  get_my_work_summary: [],
-} as const;
+const allowed = ["work:read", "meetings:read", "notifications:read"] as const;
 beforeAll(async () => {
   portal = await startTestApp({ redis: true, pilot: true });
   const { app } = portal;
@@ -33,13 +28,8 @@ beforeAll(async () => {
     agencyId: await agencyIdOf(app, "demo"),
     userId: (await caller(app, "demo")(await signIn(app, "demo"), "GET", "/api/auth/me")).json().id,
   };
-  const policy = { enabled: true, applicationId, allowed };
   const access = app.get(StaffAccessService);
-  connection = {
-    ...identity,
-    policy,
-    consent: await access.approve(identity, policy, { applicationId, approved: allowed }),
-  };
+  connection = { ...identity, allowed, approved: await access.capture(identity, allowed) };
   const schedule = new ScheduleService(new ScheduleRepository(app.get(DB)));
   const inbox = new MetadataService(new MetadataRepository(app.get(DB)));
   meetings = new MeetingReads(access, schedule);
@@ -53,10 +43,7 @@ it("checks each contributor independently", async () => {
     meetingsToday: expect.any(Number),
     unreadNotifications: expect.any(Number),
   });
-  const restricted = {
-    ...connection,
-    consent: { ...connection.consent, approved: { get_my_work_summary: [] } },
-  };
+  const restricted: StaffConnection = { ...connection, approved: { "work:read": [] } };
   expect(await summary.get(restricted, {}, agency)).toEqual({ day: expect.any(String) });
   for (const reader of [meetings, notifications]) {
     expect(await reader.list(connection, {})).toMatchObject({ pageSize: 10 });
@@ -76,10 +63,7 @@ it("returns only schedule fields and respects a single contributor approval", as
   );
   const page = await meetings.list(connection, {});
   expect(page.items.length).toBeGreaterThan(0);
-  const limited = {
-    ...connection,
-    consent: { ...connection.consent, approved: { list_meetings: [] } },
-  };
+  const limited: StaffConnection = { ...connection, approved: { "meetings:read": [] } };
   expect((await meetings.list(limited, {})).items).toHaveLength(0);
   const ids = (response: typeof own) => response.json().items.map((row: { id: string }) => row.id);
   for (const item of page.items) {
@@ -87,8 +71,8 @@ it("returns only schedule fields and respects a single contributor approval", as
     expect(ids(foreign)).not.toContain(item.id);
     expect(Object.keys(item).sort()).toEqual(["durationMinutes", "id", "startsAt", "status"]);
   }
-  const approved = { get_my_work_summary: [], list_my_notifications: [] };
-  const restricted = { ...connection, consent: { ...connection.consent, approved } };
+  const approved = { "work:read": [], "notifications:read": [] };
+  const restricted = { ...connection, approved };
   expect(
     await summary.get(restricted, {}, { id: connection.agencyId, timeZone: "Asia/Riyadh" }),
   ).toEqual({ day: expect.any(String), unreadNotifications: expect.any(Number) });

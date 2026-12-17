@@ -1,10 +1,14 @@
 import { fastify } from "fastify";
 import { expect, it } from "vitest";
-import type { Locale } from "@cpsdesk/contracts";
-import { consentPage } from "../../../src/modules/connected-apps/consent-page";
+import type { AccessScope, Locale } from "@cpsdesk/contracts";
+import { consentPage } from "../../../src/modules/connected-apps/consent/consent-page";
 import { hostedProfiles } from "../../../src/modules/oauth/profiles/hosted";
 
-async function render(locale: Locale, allowed: boolean, withLogo = false) {
+async function render(
+  locale: Locale,
+  allowed: boolean,
+  { withLogo = false, offered = [] as AccessScope[] } = {},
+) {
   const server = fastify();
   const { name: app, origin: callbackOrigin } = hostedProfiles[locale === "ar" ? 1 : 0];
   server.get("/", (_, reply) =>
@@ -17,7 +21,7 @@ async function render(locale: Locale, allowed: boolean, withLogo = false) {
         logoUrl: withLogo ? "/api/agency/logo?variant=light" : null,
         logoDarkUrl: withLogo ? "/api/agency/logo?variant=dark" : null,
       },
-      { app, callbackOrigin, allowed, ticket: "fixture", name: "<Sam>" },
+      { app, callbackOrigin, allowed, offered, ticket: "fixture", name: "<Sam>" },
     ),
   );
   try {
@@ -57,9 +61,18 @@ it("keeps the host visible when policy only permits denial", async () => {
 });
 
 it("keeps branded agency identity distinct from the callback host", async () => {
-  const { body } = await render("en", true, true);
+  const { body } = await render("en", true, { withLogo: true });
   expect(body).toContain('srcset="/api/agency/logo?variant=dark"');
   expect(body).toContain('alt="شركة &amp; Co"');
   expect(body).toContain("<bdi>&lt;Sam&gt;</bdi> · <bdi>شركة &amp; Co</bdi>");
   expect(body).toContain('App domain <bdi dir="ltr">chatgpt.com</bdi>');
+});
+
+it("offers each area as a ticked choice, and none when the app is blocked", async () => {
+  const offered: AccessScope[] = ["clients:read", "projects:read"];
+  const { body } = await render("ar", true, { offered });
+  for (const scope of offered) expect(body).toContain(`name="access" value="${scope}" checked`);
+  expect(body).not.toContain("meetings:read");
+  expect((await render("en", false, { offered })).body).not.toContain("<fieldset");
+  expect((await render("en", true)).body).not.toContain("<fieldset");
 });

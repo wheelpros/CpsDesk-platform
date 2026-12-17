@@ -1,0 +1,22 @@
+import { z } from "zod";
+
+/** Always granted: who the person is and which agency they are in. */
+export const IDENTITY_SCOPE = "whoami";
+
+/** What a person can approve on top of their identity: an area, and whether it is only viewed. */
+export const ACCESS_SCOPES = [
+  "work:read",
+  "clients:read",
+  "projects:read",
+  "meetings:read",
+  "notifications:read",
+] as const;
+export const accessScope = z.enum(ACCESS_SCOPES);
+export type AccessScope = z.infer<typeof accessScope>;
+
+export const accessScopes = z
+  .array(accessScope)
+  .refine((scopes) => new Set(scopes).size === scopes.length, "Repeated access");
+
+export const capabilities = z.tuple([z.literal(IDENTITY_SCOPE)]).rest(accessScope);
+export type Capabilities = z.infer<typeof capabilities>;

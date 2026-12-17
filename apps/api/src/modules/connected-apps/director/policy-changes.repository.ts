@@ -1,6 +1,10 @@
 import { withPilotTenant } from "../../oauth/pilot-tenant.repository";
 import { Inject, Injectable } from "@nestjs/common";
-import type { BulkDisconnect, ConnectionPolicyUpdate } from "@cpsdesk/contracts";
+import type {
+  AllowedApplication,
+  BulkDisconnect,
+  ConnectionPolicyUpdate,
+} from "@cpsdesk/contracts";
 import {
   and,
   connectedAppPolicies as policies,
@@ -20,7 +24,7 @@ import { appName } from "../../oauth/clients";
 import { activeGrant, originSession } from "../grants/active-grants";
 import { recordDisconnect, revokeGrants } from "../grants/revoke-grants.repository";
 import { lockedPolicyIn, policyIn } from "../policy/policy.repository";
-import { currentPolicy, selectedApplications } from "../policy/stored-policy";
+import { applicationsRecord, currentPolicy, selectedApplications } from "../policy/stored-policy";
 
 function targetOf(target: BulkDisconnect) {
   if (target.target === "person") return eq(sessions.userId, target.userId);
@@ -36,7 +40,12 @@ function moveRevision(tx: TenantTx, values: Partial<typeof policies.$inferInsert
   });
 }
 
-const names = (ids: string[]) => ids.map(appName).join(", ");
+/** Such as "ChatGPT, Claude (clients:read projects:read)". */
+function described(apps: AllowedApplication[]) {
+  return apps
+    .map(({ id, access }) => appName(id) + (access.length ? ` (${access.join(" ")})` : ""))
+    .join(", ");
+}
 
 @Injectable()
 export class PolicyChangesRepository {
@@ -44,7 +53,8 @@ export class PolicyChangesRepository {
 
   /**
    * Saves the Director's choice. Only apps staff could use before and still can
-   * keep their connections, so turning something on never revives an approval.
+   * keep their connections, so turning an app on never revives an approval. Narrowing an
+   * app's access keeps its connections, which lose that access from their next call.
    * "stale" when the policy moved since the Director read it.
    */
   save(agencyId: string, next: ConnectionPolicyUpdate, actor: Actor) {
@@ -52,21 +62,22 @@ export class PolicyChangesRepository {
       const row = await lockedPolicyIn(tx, agencyId);
       if (row.revision !== next.revision) return "stale" as const;
       const before = currentPolicy(row).allowed;
-      const kept = next.staffEnabled ? before.filter((id) => next.applications.includes(id)) : [];
+      const chosen = next.staffEnabled ? next.applications.map((app) => app.id) : [];
+      const kept = before.filter((id) => chosen.includes(id));
       const disconnected = await revokeGrants(tx, notInArray(grants.applicationId, kept));
       await moveRevision(tx, {
         staffEnabled: next.staffEnabled,
-        applications: { version: 1, applications: next.applications },
+        applications: applicationsRecord(next.applications),
       });
       await recordAudit(tx, agencyId, actor, {
         action: "connected_app.policy_changed",
         before: {
           staffAccess: row.staffEnabled ? "on" : "off",
-          applications: names(selectedApplications(row)),
+          applications: described(selectedApplications(row)),
         },
         after: {
           staffAccess: next.staffEnabled ? "on" : "off",
-          applications: names(next.applications),
+          applications: described(next.applications),
           disconnected,
         },
       });

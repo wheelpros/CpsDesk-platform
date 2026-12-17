@@ -23,12 +23,13 @@ import { APP_CONFIG, type AppConfig } from "../../../config";
 import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
 import { appName } from "../../oauth/clients";
+import type { AccessLimits } from "../access/staff-policy";
 import { policyIn } from "../policy/policy.repository";
 import { activeGrant, originSession } from "./active-grants";
 import { recordDisconnect } from "./revoke-grants.repository";
 import { resolveClientIn } from "../../oauth/registrations/clients.repository";
 import type { ClientIdentity } from "../../oauth/registrations/registration";
-import { pilotConsent, type PilotConsent } from "./pilot-consent";
+import { approvedAccess, storedConsent, type StoredConsent } from "./stored-consent";
 
 interface Approval {
   sessionId: string;
@@ -36,7 +37,7 @@ interface Approval {
   client: ClientIdentity;
   providerHash: string;
   expiresAt: Date;
-  consent: PilotConsent;
+  consent: StoredConsent;
 }
 
 export const connectionFields = {
@@ -159,7 +160,7 @@ export class GrantsRepository {
               : eq(grants.registrationId, client.registrationId),
           ),
         );
-      if (!grant || !pilotConsent.safeParse(grant.consent).success) return false;
+      if (!grant || !storedConsent.safeParse(grant.consent).success) return false;
       if (!client.registrationId) return true;
       const used = await tx
         .update(oauthClients)
@@ -172,6 +173,26 @@ export class GrantsRepository {
           ),
         );
       return used.rowCount === 1;
+    });
+  }
+
+  /** What an eligible connection was approved for, and what the Director allows its app. */
+  limits(
+    agencyId: string,
+    { accountId, providerHash }: { accountId: string; providerHash: string },
+  ): Promise<AccessLimits | undefined> {
+    return withPilotTenant(this.db, agencyId, async (tx) => {
+      const { allowed, access } = await policyIn(tx);
+      const [grant] = await tx
+        .select({ applicationId: grants.applicationId, consent: grants.consent })
+        .from(grants)
+        .innerJoin(sessions, originSession)
+        .where(and(activeFor(accountId, allowed), eq(grants.providerHash, providerHash)));
+      if (!grant) return;
+      return {
+        allowed: access.get(grant.applicationId) ?? [],
+        approved: approvedAccess(storedConsent.parse(grant.consent)),
+      };
     });
   }
 
@@ -206,7 +227,7 @@ export class GrantsRepository {
 
   page(agencyId: string, userId: string, page: number) {
     return withPilotTenant(this.db, agencyId, async (tx) => {
-      const { allowed } = await policyIn(tx);
+      const { allowed, access } = await policyIn(tx);
       const where = activeFor(userId, allowed);
       const rows = await tx
         .select(connectionFields)
@@ -221,7 +242,7 @@ export class GrantsRepository {
         .from(grants)
         .innerJoin(sessions, originSession)
         .where(where);
-      return { rows, total: total!.n, enabled: allowed.length > 0 };
+      return { rows, total: total!.n, enabled: allowed.length > 0, access };
     });
   }
 

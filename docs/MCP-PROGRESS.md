@@ -150,3 +150,9 @@ The [registration plan](engineering/mcp-registration.md) and [identity decision]
 The baseline at b177b04 passed 67 targeted tests. After the change, 72 tests in 14 MCP unit and API files passed using disposable PostgreSQL and Redis. The new integration fixture changes one OAuth ID only in tests and checks policy, history, refresh, rejection of a wrong client and disconnection across replicas. All eight local Chromium consent journeys passed with axe across six languages. API build and typecheck, ESLint, formatting and Knip passed. Knip reported the existing web CSS configuration hint.
 
 Real ChatGPT and Claude checks and full repository CI remain pending. No automatic registration is active. Stop here for owner approval before Phase 2 storage or any remote action.
+
+### 17 December 2026 · Local groundwork for access by area
+
+[Decision 0006](engineering/decisions/0006-mcp-access-by-area.md) replaces the single-scope pilot model and the earlier write rules. This step adds area scopes, the choice on the approval page, the Director's switch per area, the tool registry and a request ID on each recorded call. Migration 0066 adds one nullable column. No area is released, so discovery, consent and tools stay at `whoami` in production. The seven unregistered readers now use areas instead of tool names.
+
+The next step registers the read tools. It should wait for a real ChatGPT and Claude connection to complete the `whoami` check. Confirmation references and the marking of changes made by an app arrive with the first tool that changes data.

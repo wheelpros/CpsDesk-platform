@@ -2,16 +2,9 @@ import type { ClientMetadata, Configuration } from "oidc-provider" with {
   "resolution-mode": "import",
 };
 import { registry } from "../clients";
-import {
-  clientAuth,
-  grantTypes,
-  lifetimeSeconds,
-  pilotScope,
-  providerRoutes,
-  resumeCookie,
-} from "../policy";
+import { clientAuth, grantTypes, lifetimeSeconds, providerRoutes, resumeCookie } from "../policy";
 
-// whoami is a resource scope. The provider rejects it as an issuer scope.
+// whoami and the areas are resource scopes. The provider rejects them as issuer scopes.
 export function providerMetadata(client: {
   clientId: string;
   name: string;
@@ -57,7 +50,7 @@ export function providerConfig(secret: string): Configuration {
 }
 
 export async function providerFeatures(
-  resource: string,
+  { resource, scope }: { resource: string; scope: string },
   revokeFamily: (grantId: string) => Promise<void>,
 ): Promise<Configuration["features"]> {
   const { errors } = await import("oidc-provider");
@@ -87,7 +80,7 @@ export async function providerFeatures(
       getResourceServerInfo: (_, url) => {
         if (url !== resource) throw new errors.InvalidTarget();
         return {
-          scope: pilotScope,
+          scope,
           audience: resource,
           accessTokenFormat: "opaque",
           accessTokenTTL: lifetimeSeconds.AccessToken,

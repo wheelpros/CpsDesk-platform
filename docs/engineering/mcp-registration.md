@@ -4,7 +4,7 @@
 
 ## Outcome and evidence
 
-A staff member adds their agency MCP URL to ChatGPT or hosted Claude. The client discovers the issuer and uses an approved client identity. The user still signs in and consents. Only the existing whoami scope and tool can be granted. Static IDs continue to work unchanged.
+A staff member adds their agency MCP URL to ChatGPT or hosted Claude. The client discovers the issuer and uses an approved client identity. The user still signs in and consents. Only the `whoami` scope and tool are released. Wider access follows [decision 0006](decisions/0006-mcp-access-by-area.md). Static IDs continue to work unchanged.
 
 Reviewed on 14 December 2026 at b177b04. The [MCP registration specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration) prioritizes a configured client, recommends CIMD and retains deprecated [RFC 7591 registration](https://www.rfc-editor.org/rfc/rfc7591) for compatibility. See [authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) and [security](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations).
 

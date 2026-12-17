@@ -1,18 +1,18 @@
-import { clientAuth, grantTypes, pilotScope, providerRoutes } from "../policy";
+import { clientAuth, grantTypes, providerRoutes } from "../policy";
 export const protectedMetadata = ".well-known/oauth-protected-resource/api/mcp";
 export const resourcePaths = [protectedMetadata, ".well-known/oauth-protected-resource"];
 export const serverMetadata = ".well-known/oauth-authorization-server";
 export const discoveryPaths = [...resourcePaths, serverMetadata];
 
-export function resourceDocument(issuer: string, resource: string) {
+export function resourceDocument(issuer: string, resource: string, scope: string) {
   return {
     resource,
     authorization_servers: [issuer],
-    scopes_supported: [pilotScope],
+    scopes_supported: scope.split(" "),
     bearer_methods_supported: ["header"],
   };
 }
-export function serverDocument(issuer: string, cimd = false) {
+export function serverDocument(issuer: string, scope: string, cimd = false) {
   return {
     issuer,
     ...(cimd && { client_id_metadata_document_supported: true }),
@@ -23,7 +23,7 @@ export function serverDocument(issuer: string, cimd = false) {
     revocation_endpoint_auth_methods_supported: [clientAuth],
     grant_types_supported: grantTypes,
     response_types_supported: ["code"],
-    scopes_supported: [pilotScope],
+    scopes_supported: scope.split(" "),
     code_challenge_methods_supported: ["S256"],
     authorization_response_iss_parameter_supported: true,
   };

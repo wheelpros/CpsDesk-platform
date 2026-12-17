@@ -16,6 +16,7 @@ import { expect, it } from "vitest";
 import { DB } from "../../../src/core/database/database.module";
 import { PolicyRepository } from "../../../src/modules/connected-apps/policy/policy.repository";
 import { GrantsRepository } from "../../../src/modules/connected-apps/grants/grants.repository";
+import { consentRecord } from "../../../src/modules/connected-apps/grants/stored-consent";
 import { GrantBindings } from "../../../src/modules/oauth/provider/grant-bindings";
 import { oauthKey, OAuthRedis } from "../../../src/modules/oauth/provider/oauth-redis";
 import { sharedStorage } from "../../../src/modules/oauth/provider/redis-adapter";
@@ -230,6 +231,7 @@ it("serializes approval against revocation and refuses mismatched or stale ident
         accountId: user.id,
         sessionId: session!.id,
         client: { ...client, registrationId, digest, profileVersion },
+        consent: consentRecord({}),
       },
       revision,
       { userId: user.id, via: "browser", ipAddress: null, requestId: null },

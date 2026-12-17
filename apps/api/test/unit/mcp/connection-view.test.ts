@@ -19,6 +19,6 @@ describe("when a connection stops working", () => {
     ["the provider's 14 days run out before the approval", daysLater(30), daysLater(14)],
     ["the approval ends first", daysLater(3), daysLater(3)],
   ])("%s", (_, expiresAt, stops) => {
-    expect(toConnection(row(expiresAt)).expiresAt).toBe(stops.toISOString());
+    expect(toConnection(row(expiresAt), []).expiresAt).toBe(stops.toISOString());
   });
 });

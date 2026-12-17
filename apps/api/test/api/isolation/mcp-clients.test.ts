@@ -9,16 +9,7 @@ import {
 import { agencyIdOf, caller, signInAs } from "../support/people";
 import { signIn, startTestApp, type TestApp } from "../support/test-app";
 
-const applicationId = "cpsdesk-chatgpt";
-const policy = {
-  enabled: true,
-  applicationId,
-  allowed: {
-    search_clients: ["clients.view_all"],
-    get_client_overview: ["clients.view_all"],
-  },
-} as const;
-const requested = { applicationId, approved: policy.allowed };
+const allowed = ["clients:read"] as const;
 let portal: TestApp;
 let access: StaffAccessService;
 let reads: ClientReads;
@@ -37,7 +28,7 @@ beforeAll(async () => {
   const identity = { agencyId: await agencyIdOf(app, "demo"), userId };
   access = app.get(StaffAccessService);
   reads = new ClientReads(access, app.get(CompanyDirectoryService));
-  connection = { ...identity, policy, consent: await access.approve(identity, policy, requested) };
+  connection = { ...identity, allowed, approved: await access.capture(identity, allowed) };
 }, 120_000);
 
 afterAll(async () => {
@@ -79,13 +70,12 @@ it("gives the same 404 for malformed, missing, unassigned and other-agency ids",
   }
 });
 
-it("rejects a transplanted approval or caller-selected scope", async () => {
+it("rejects another agency's connection or a caller-selected scope", async () => {
   const agencyId = await agencyIdOf(portal.app, "beta");
-  const userId = (await browser(director, "GET", "/api/auth/me")).json().id;
-  for (const override of [{ agencyId }, { userId }]) {
-    await expect(reads.search({ ...connection, ...override }, {})).rejects.toMatchObject({
-      status: 403,
-    });
+  await expect(reads.search({ ...connection, agencyId }, {})).rejects.toMatchObject({
+    status: 403,
+  });
+  for (const override of [{ agencyId }, { userId: randomUUID() }]) {
     await expect(reads.search(connection, override)).rejects.toMatchObject({ name: "ZodError" });
   }
 });
@@ -100,12 +90,11 @@ it("requires fresh consent after promotion and rechecks permission loss after di
     await change("clients.view_all", true);
     expect((await browser(manager, "GET", "/api/clients")).json().total).toBe(2);
     expect((await reads.search(connection, {})).total).toBe(1);
-    const consent = await access.approve(connection, policy, requested);
-    const renewed = { ...connection, consent };
+    const renewed = { ...connection, approved: await access.capture(connection, allowed) };
     expect((await reads.search(renewed, {})).total).toBe(2);
     await change("clients.view_all", false);
     expect((await reads.search(renewed, {})).total).toBe(1);
-    expect((await access.discover(renewed)).has("search_clients")).toBe(true);
+    expect((await access.discover(renewed)).has("clients:read")).toBe(true);
     await change("clients.details", false);
     expect((await browser(manager, "GET", "/api/clients")).statusCode).toBe(403);
     await expect(reads.search(renewed, {})).rejects.toMatchObject({ status: 403 });

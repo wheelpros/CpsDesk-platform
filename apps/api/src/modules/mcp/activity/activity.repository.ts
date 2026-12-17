@@ -9,7 +9,8 @@ import type { StaffPrincipal } from "../access/principal";
 
 interface Attempt {
   principal?: StaffPrincipal;
-  operation: "whoami" | "unknown";
+  requestId: string;
+  operation: string;
   outcome: CallOutcome;
   durationMs: number;
 }

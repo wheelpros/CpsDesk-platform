@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { policyQuery } from "./director-api";
-import { PolicyCard } from "./policy-card";
+import { PolicyCard } from "./policy/policy-card";
 import { TeamConnections } from "./team-connections";
 
 /** Which apps staff may connect, and everyone's connections. */

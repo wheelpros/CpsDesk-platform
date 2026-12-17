@@ -123,7 +123,7 @@ it("keeps the two existing public clients and their exact callbacks", () => {
     },
   ]);
   expect(registry.resolveClient("https://chatgpt.com/oauth/client.json")).toBeUndefined();
-  const metadata = serverDocument("https://demo.cpsdesk.test");
+  const metadata = serverDocument("https://demo.cpsdesk.test", "whoami");
   expect(metadata.scopes_supported).toEqual(["whoami"]);
   expect(metadata.code_challenge_methods_supported).toEqual(["S256"]);
   expect(metadata).not.toHaveProperty("registration_endpoint");
