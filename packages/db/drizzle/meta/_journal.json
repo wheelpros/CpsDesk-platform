@@ -470,6 +470,20 @@
       "when": 1797499657270,
       "tag": "0066_mcp_call_request",
       "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1797509490358,
+      "tag": "0067_mcp_confirmations",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1797509492502,
+      "tag": "0068_mcp_confirmations_rls",
+      "breakpoints": true
     }
   ]
 }

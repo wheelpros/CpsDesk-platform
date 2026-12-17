@@ -83,6 +83,14 @@ import { WorkService } from "./work/work.service";
     DueReminderService,
     DueReminderRepository,
   ],
-  exports: [WaitingReportsSource],
+  exports: [
+    OwnReportsService,
+    PeopleChecks,
+    WorkService,
+    ReportListsService,
+    ReportReader,
+    ReportStaffService,
+    WaitingReportsSource,
+  ],
 })
 export class ReportsModule {}

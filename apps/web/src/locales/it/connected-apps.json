@@ -1,16 +1,34 @@
 {
   "connectedApps": {
     "title": "App collegate",
-    "subtitle": "App che possono leggere da CpsDesk a tuo nome.",
+    "subtitle": "App collegate a CpsDesk.",
     "access": "Può leggere il tuo nome, l’azienda e le autorizzazioni approvate",
-    "canView": "Può consultare: {{areas, list}}",
+    "canView": "Accesso approvato — {{areas, list}}",
     "areas": {
+      "client_notes": "Le tue note private sui clienti",
+      "content": "Contenuti e gruppi di lavoro sui post",
+      "forms": "Moduli dei clienti e risposte",
+      "inquiries": "Richieste, potenziali clienti e risposte",
+      "reports": "Rapporti di attività personali e del team",
+      "messages": "Messaggi del personale e dei clienti",
+      "tracking": "Monitoraggio e attività delle app collegate",
+      "settings": "Impostazioni aziendali",
+      "permissions": "Ruoli e autorizzazioni",
+      "summaries": "Conteggio settimanale delle fasi completate",
       "work": "Panoramica e fasi assegnate",
       "announcements": "Titoli e testi degli annunci",
       "clients": "Clienti",
       "projects": "Progetti e fasi",
       "meetings": "Riunioni",
-      "notifications": "Notifiche"
+      "notifications": "Notifiche",
+      "notifications_write": "Segnare le tue notifiche come lette",
+      "messages_write": "Segnare le tue chat con personale e clienti come lette",
+      "client_notes_write": "Salvare o cancellare le tue note private sui clienti",
+      "projects_write": "Modificare il tuo stato nelle fasi",
+      "content_write": "Modificare il tuo stato e creare o modificare bozze di post",
+      "forms_write": "Creare o modificare moduli non pubblicati per la revisione interna",
+      "inquiries_write": "Creare richieste chiuse",
+      "reports_write": "Pianificare i tuoi rapporti e modificare le tue attività e risposte di fine giornata"
     },
     "dates": "Collegata il {{connected}}, scade il {{expires}}",
     "stopped": "Collegata il {{connected}}, non funziona più dal {{expires}}. Ricollegala dall’app.",
@@ -39,8 +57,8 @@
       "staffAccess": "Lo staff può collegare app",
       "staffAccessHint": "Disattivando si chiudono tutti i collegamenti e se ne bloccano di nuovi.",
       "apps": "App consentite",
-      "canView": "Cosa può consultare {{app}}",
-      "areasHint": "Il personale sceglie tra ciò che attivi qui e condivide solo ciò che può già vedere.",
+      "canView": "Azioni di {{app}}",
+      "areasHint": "Il personale può approvare solo azioni abilitate e consentite dai propri permessi.",
       "connections_one": "{{count}} collegamento",
       "connections_many": "{{count}} collegamenti",
       "connections_other": "{{count}} collegamenti",
@@ -68,7 +86,8 @@
       "disconnectApp": "Scollega {{app}}",
       "disconnectEveryone": "Scollega tutti",
       "bulkBody": "L’accesso termina subito. Si può ricollegare con una nuova approvazione. Quello già letto non si può recuperare.",
-      "confirmTitle": "Scollegare {{app}} di {{name}}?"
+      "confirmTitle": "Scollegare {{app}} di {{name}}?",
+      "capabilityChanges": "L’app legge il tuo nome, l’azienda e gli accessi approvati. Verifica il riepilogo e conferma ogni modifica in chat. Segnare come letto non richiede conferma."
     },
     "activity": {
       "title": "Attività IA",

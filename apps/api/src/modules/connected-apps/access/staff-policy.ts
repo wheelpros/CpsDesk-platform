@@ -10,6 +10,45 @@ interface AccessRule {
 }
 
 const rules: Record<AccessScope, AccessRule> = {
+  "client_notes:write": {
+    required: "clients.edit",
+    optional: ["clients.details", "clients.view_all"],
+  },
+  "messages:write": { required: "pages.messages", optional: [] },
+  "notifications:write": { required: "pages.notifications", optional: [] },
+  "projects:write": {
+    required: "pages.projects",
+    optional: ["projects.view_all", "projects.be_manager", "tasks.see_drafts"],
+  },
+  "content:write": {
+    required: "pages.content",
+    optional: ["content.create", "content.publish", "content.view_all", "clients.view_all"],
+  },
+  "forms:write": { required: "pages.forms", optional: ["forms.review", "clients.view_all"] },
+  "reports:write": { required: "pages.daily_reports", optional: ["reports.self"] },
+  "inquiries:write": { required: "inquiries.write", optional: ["inquiries.read"] },
+  "client_notes:read": {
+    required: "clients.edit",
+    optional: ["clients.details", "clients.view_all"],
+  },
+  "content:read": { required: "pages.content", optional: ["content.view_all"] },
+  "forms:read": {
+    required: "pages.forms",
+    optional: ["forms.review", "forms.responses", "clients.view_all"],
+  },
+  "inquiries:read": { required: "inquiries.read", optional: [] },
+  "reports:read": {
+    required: "pages.daily_reports",
+    optional: ["reports.create", "reports.review", "reports.view_all", "reports.self"],
+  },
+  "messages:read": { required: "pages.messages", optional: [] },
+  "tracking:read": { required: "events.view", optional: [] },
+  "settings:read": { required: "settings.manage", optional: [] },
+  "permissions:read": { required: "permissions.manage", optional: [] },
+  "summaries:read": {
+    required: "pages.projects",
+    optional: ["projects.view_all", "projects.be_manager"],
+  },
   "work:read": {
     required: staffReads.myWork,
     optional: ["projects.view_all", "projects.be_manager", "tasks.see_drafts"],
@@ -25,7 +64,7 @@ const rules: Record<AccessScope, AccessRule> = {
 };
 
 /** The approved areas, each with the widening permissions the person held when they approved. */
-export type AccessCeiling = Partial<Record<AccessScope, readonly Permission[]>>;
+export type AccessCeiling = Partial<Record<AccessScope, readonly (Permission | "role.director")[]>>;
 
 /** The areas open right now, each with the permissions it may use. */
 export type LiveAccess = ReadonlyMap<AccessScope, ReadonlySet<Permission>>;
@@ -42,15 +81,31 @@ export function offeredAccess(
   allowed: readonly AccessScope[],
   held: ReadonlySet<Permission>,
 ) {
-  return requested.filter((scope) => allowed.includes(scope) && held.has(rules[scope].required));
+  return requested.filter(
+    (scope) =>
+      allowed.includes(scope) &&
+      held.has(rules[scope].required) &&
+      (!scope.startsWith("client_notes:") || held.has("clients.details")) &&
+      (scope !== "inquiries:write" || held.has("inquiries.read")),
+  );
 }
 
 export function captureCeiling(
   chosen: readonly AccessScope[],
   held: ReadonlySet<Permission>,
+  director = false,
 ): AccessCeiling {
   return Object.fromEntries(
-    chosen.map((scope) => [scope, rules[scope].optional.filter((key) => held.has(key))]),
+    chosen.map((scope) => [
+      scope,
+      [
+        ...rules[scope].optional.filter((key) => held.has(key)),
+        ...(director &&
+        (scope === "messages:read" || scope === "messages:write" || scope === "reports:read")
+          ? ["role.director"]
+          : []),
+      ],
+    ]),
   );
 }
 
@@ -65,6 +120,8 @@ export function liveAccess(
     const { required, optional } = rules[scope];
     if (!ceiling || !held.has(required)) continue;
     const widening = optional.filter((key) => ceiling.includes(key) && held.has(key));
+    if (scope === "inquiries:write" && !widening.includes("inquiries.read")) continue;
+    if (scope.startsWith("client_notes:") && !widening.includes("clients.details")) continue;
     live.set(scope, new Set([required, ...widening]));
   }
   return live;
