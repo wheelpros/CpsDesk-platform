@@ -68,6 +68,14 @@
         "approval_withdrawn": "<who>{{who}}</who> ha ritirato la richiesta di approvazione di <what>{{what}}</what>",
         "approval_answered": "<who>{{who}}</who> ha risposto alla richiesta di approvazione di <what>{{what}}</what>"
       },
+      "team_form": {
+        "sent": "<who>{{who}}</who> ha inviato un modulo del team",
+        "closed": "<who>{{who}}</who> ha chiuso un modulo del team",
+        "reopened": "<who>{{who}}</who> ha riaperto un modulo del team",
+        "answered": "<who>{{who}}</who> ha risposto a un modulo del team",
+        "exported": "<who>{{who}}</who> ha esportato le risposte a un modulo del team",
+        "downloaded": "<who>{{who}}</who> ha scaricato un allegato di un modulo del team"
+      },
       "form": {
         "created": "<who>{{who}}</who> ha creato il modulo <what>{{what}}</what>",
         "updated": "<who>{{who}}</who> ha modificato il modulo <what>{{what}}</what>",

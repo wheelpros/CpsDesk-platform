@@ -58,6 +58,14 @@ describe("default menu per role", () => {
     expect(menu).not.toContain("/tracking");
   });
 
+  it("keeps sent and answered team forms accessible without opening the client builder", () => {
+    const person = staff("admin", { "pages.forms": false });
+    expect(canOpen(person, "/forms")).toBe(false);
+    expect(canOpen(person, "/forms", { teamForms: 1 })).toBe(true);
+    expect(canOpen(person, "/forms", { teamForms: 0 })).toBe(true);
+    expect(canOpen(person, "/forms/new", { teamForms: 1 })).toBe(false);
+  });
+
   it("leaves clients and appointments out of the Admin's menu", () => {
     expect(paths(staff("admin"))).not.toEqual(
       expect.arrayContaining(["/clients", "/appointments"]),

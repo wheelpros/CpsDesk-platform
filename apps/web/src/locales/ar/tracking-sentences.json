@@ -68,6 +68,14 @@
         "approval_withdrawn": "سحب <who>{{who}}</who> طلب الموافقة على <what>{{what}}</what>",
         "approval_answered": "ردّ <who>{{who}}</who> على طلب الموافقة على <what>{{what}}</what>"
       },
+      "team_form": {
+        "sent": "<who>{{who}}</who> أرسل نموذج فريق",
+        "closed": "<who>{{who}}</who> أغلق نموذج فريق",
+        "reopened": "<who>{{who}}</who> أعاد فتح نموذج فريق",
+        "answered": "<who>{{who}}</who> أجاب عن نموذج فريق",
+        "exported": "<who>{{who}}</who> صدّر إجابات نموذج فريق",
+        "downloaded": "<who>{{who}}</who> نزّل مرفق نموذج فريق"
+      },
       "form": {
         "created": "أنشأ <who>{{who}}</who> النموذج <what>{{what}}</what>",
         "updated": "عدّل <who>{{who}}</who> النموذج <what>{{what}}</what>",

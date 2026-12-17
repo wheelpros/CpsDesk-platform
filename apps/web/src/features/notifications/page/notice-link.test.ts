@@ -27,6 +27,14 @@ describe("where a notice leads", () => {
     expect(noticeLink(notice({}), "staff")).toMatchObject({ to: "/forms", search: { open: id } });
   });
 
+  it("opens the assigned team form from a staff notice", () => {
+    const form = notice({ type: "forms.team", target: { type: "team_form", id } });
+    expect(noticeLink(form, "staff")).toMatchObject({
+      to: "/forms",
+      search: { team: true, open: id },
+    });
+  });
+
   it("opens a lead on its inquiry, and a phase in its project", () => {
     const lead = notice({ target: { type: "lead", id }, params: { inquiryId: other } });
     expect(noticeLink(lead, "staff")).toMatchObject({

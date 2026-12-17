@@ -68,6 +68,14 @@
         "approval_withdrawn": "<who>{{who}}</who> a retiré la demande d’approbation de <what>{{what}}</what>",
         "approval_answered": "<who>{{who}}</who> a répondu à la demande d’approbation de <what>{{what}}</what>"
       },
+      "team_form": {
+        "sent": "<who>{{who}}</who> a envoyé un formulaire interne",
+        "closed": "<who>{{who}}</who> a fermé un formulaire interne",
+        "reopened": "<who>{{who}}</who> a rouvert un formulaire interne",
+        "answered": "<who>{{who}}</who> a répondu à un formulaire interne",
+        "exported": "<who>{{who}}</who> a exporté les réponses à un formulaire interne",
+        "downloaded": "<who>{{who}}</who> a téléchargé une pièce jointe d’un formulaire interne"
+      },
       "form": {
         "created": "<who>{{who}}</who> a créé le formulaire <what>{{what}}</what>",
         "updated": "<who>{{who}}</who> a modifié le formulaire <what>{{what}}</what>",
