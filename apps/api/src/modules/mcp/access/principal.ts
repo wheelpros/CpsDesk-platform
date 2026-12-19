@@ -10,6 +10,8 @@ export interface StaffPrincipal {
   agency: string;
   timeZone: string;
   displayName: string;
+  /** Director-only visibility must hold both at approval and on this request. */
+  directorFor?: (area: "reports:read" | "messages:read") => boolean;
   /** The areas open to this call, with the permissions each may use. Identity is always open. */
   access: LiveAccess;
 }

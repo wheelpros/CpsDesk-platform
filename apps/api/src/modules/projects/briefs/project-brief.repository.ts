@@ -2,6 +2,7 @@ import { Inject, Injectable } from "@nestjs/common";
 import { PAGE_SIZE, type ProjectBriefQuery } from "@cpsdesk/contracts";
 import {
   and,
+  sql,
   asc,
   count,
   eq,
@@ -35,6 +36,51 @@ const milestone = {
 @Injectable()
 export class ProjectBriefRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
+
+  // Like the dashboard trend, use the current active team. Count each phase once when
+  // the last member entered their final unbroken run of "done" by the end of the week.
+  async completed(
+    agencyId: string,
+    viewer: StaffViewer,
+    zone: string,
+    from: string,
+    clientId?: string,
+  ) {
+    const start = sql`(${from}::date::timestamp at time zone ${zone})`;
+    const end = sql`((${from}::date + 7)::timestamp at time zone ${zone})`;
+    const finished = sql`(
+      select case when count(*)=count(member.done_at) then max(member.done_at) end
+      from phase_assignments a join users u on u.id=a.user_id and u.status='active'
+      cross join lateral (
+        select min(e.changed_at) as done_at from phase_assignment_events e
+        where e.phase_id=a.phase_id and e.user_id=a.user_id and e.status='done'
+          and e.changed_at < ${end}
+          and e.changed_at > coalesce((
+            select max(prev.changed_at) from phase_assignment_events prev
+            where prev.phase_id=a.phase_id and prev.user_id=a.user_id
+            and prev.status <> 'done' and prev.changed_at < ${end}
+          ),'-infinity'::timestamptz)
+      ) member
+      where a.phase_id=project_phases.id
+    )`;
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [row] = await tx
+        .select({ n: count() })
+        .from(projectPhases)
+        .innerJoin(projects, eq(projects.id, projectPhases.projectId))
+        .where(
+          and(
+            projectScope(viewer),
+            phaseIsLive,
+            clientId ? eq(projects.clientAccountId, clientId) : undefined,
+            sql`exists(select 1 from phase_assignment_events e where e.phase_id=project_phases.id
+          and e.status='done' and e.changed_at >= ${start} and e.changed_at < ${end})`,
+            sql`${finished} >= ${start}`,
+          ),
+        );
+      return row!.n;
+    });
+  }
 
   team(agencyId: string, viewer: StaffViewer, id: string, page: number) {
     const visible = and(

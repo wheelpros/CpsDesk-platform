@@ -1,6 +1,6 @@
 # Grant connected apps access by area, and confirm changes in chat
 
-**Status** Accepted by the owner on 17 December 2026. [Core reads](../mcp-core-reads.md) are available behind a switch that defaults off. No tool changes data yet.
+**Status** Accepted by the owner on 17 December 2026. [Core reads](../mcp-core-reads.md) are available behind a switch that defaults off. [Staff reads](../mcp-staff-reads.md) have a separate switch that also defaults off. No tool changes data yet.
 
 ## Context
 

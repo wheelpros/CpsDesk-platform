@@ -17,7 +17,7 @@ const isAuthor = (viewer: ReportViewer, report: ReportFacts) => report.authorUse
 
 export const canCreateOwn = (viewer: ReportViewer) => viewer.holds.has("reports.self");
 export const canRequest = (viewer: ReportViewer) => viewer.holds.has("reports.create");
-export const canUseTemplates = (viewer: ReportViewer) => canCreateOwn(viewer) || canRequest(viewer);
+export const canPlanReports = (viewer: ReportViewer) => canCreateOwn(viewer) || canRequest(viewer);
 
 /** Whoever requests reports reviews them too, without reports.review. */
 export const mayReview = (viewer: Pick<ReportViewer, "holds">) =>

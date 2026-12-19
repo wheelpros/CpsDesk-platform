@@ -2,6 +2,8 @@ import { z } from "zod";
 import { Injectable, Logger } from "@nestjs/common";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import type { CallOutcome } from "@cpsdesk/contracts";
+import { resourceOperation } from "../registry/attachments";
+import { promptOperation } from "../registry/prompts";
 import { readFailure } from "../registry/read-tool";
 import type { StaffPrincipal } from "../access/principal";
 import { ActivityRepository } from "../activity/activity.repository";
@@ -25,7 +27,11 @@ function resultOf(body: string, type: string): CallOutcome {
       : body;
     if (!data) return "failed";
     const rpc = JSON.parse(data);
-    if (rpc?.result?.structuredContent && !rpc.result.isError) return "success";
+    if (
+      (rpc?.result?.structuredContent || rpc?.result?.contents || rpc?.result?.messages) &&
+      !rpc.result.isError
+    )
+      return "success";
     if (rpc?.result?.isError && rpc.result.content?.[0]?.text === readFailure) return "failed";
     return rpc?.error?.code === -32603 ? "failed" : "denied";
   } catch {
@@ -80,6 +86,11 @@ export class CallService {
   }
   private operation(req: FastifyRequest) {
     const rpc = rpcShape.safeParse(req.body).data;
+    const method = rpc?.method ?? req.headers["mcp-method"];
+    if (method === "resources/read")
+      return resourceOperation(z.object({ uri: z.string() }).safeParse(rpc?.params).data?.uri);
+    if (method === "prompts/get")
+      return promptOperation(toolShape.safeParse(rpc?.params).data?.name);
     if (rpc?.method !== "tools/call" && req.headers["mcp-method"] !== "tools/call") return;
     return this.registry.recordedName(toolShape.safeParse(rpc?.params).data?.name);
   }

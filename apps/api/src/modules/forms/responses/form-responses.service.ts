@@ -4,7 +4,7 @@ import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { StorageService } from "../../../core/storage/storage.service";
-import { FormsViewerService } from "../forms-viewer";
+import { FormsViewerService, type StaffFormsViewer } from "../forms-viewer";
 import { FormResponsesRepository, type ReadableResponse } from "./form-responses.repository";
 import { responseSheet } from "./response-sheet";
 
@@ -64,6 +64,9 @@ export class FormResponsesService {
     formId: string,
   ): Promise<ReadableResponse> {
     const viewer = await this.viewers.staff(agencyId, user);
+    return this.responseFor(agencyId, viewer, formId);
+  }
+  async responseFor(agencyId: string, viewer: StaffFormsViewer, formId: string) {
     const found = isUuid(formId) ? await this.responses.find(agencyId, viewer, formId) : null;
     if (!found) throw notFound();
     return found;

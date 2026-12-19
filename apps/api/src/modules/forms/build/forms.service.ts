@@ -32,7 +32,20 @@ export class FormsService {
 
   async page(agencyId: string, user: UserRow, query: FormsQuery): Promise<FormPage> {
     const viewer = await this.viewers.staff(agencyId, user);
-    const { items, total, ...summary } = await this.forms.page(agencyId, viewer, query);
+    return this.listFor(agencyId, viewer, query);
+  }
+  async listFor(
+    agencyId: string,
+    viewer: StaffFormsViewer,
+    query: FormsQuery,
+    responsesOnly = false,
+  ) {
+    const { items, total, ...summary } = await this.forms.page(
+      agencyId,
+      viewer,
+      query,
+      responsesOnly,
+    );
     return { ...pageFrom(items, total, query.page), ...summary };
   }
 
@@ -96,11 +109,7 @@ export class FormsService {
   }
 
   /** The form, if the viewer may open it. Otherwise the same 404 as a missing one. */
-  private async visible(
-    agencyId: string,
-    viewer: StaffFormsViewer,
-    id: string,
-  ): Promise<FormDetail> {
+  async visible(agencyId: string, viewer: StaffFormsViewer, id: string): Promise<FormDetail> {
     const form = isUuid(id) ? await this.forms.find(agencyId, viewer, id) : null;
     if (!form) throw notFound();
     return form;
