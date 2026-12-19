@@ -43,7 +43,10 @@ import { TrackingReads } from "../audit/audit.mcp";
 import { SettingsReads } from "../settings/settings.mcp";
 import { NoteReads } from "../clients/directory/notes.mcp";
 import { WeeklyReads } from "../projects/briefs/weekly.mcp";
-import { Module } from "@nestjs/common";
+import { PublicInquiriesController } from "./public-inquiries.controller";
+import { PublicInquiryTools } from "../inquiries/public/public-inquiry.mcp";
+import { InquirySubmissionService } from "../inquiries/public/inquiry-submission.service";
+import { Module, type DynamicModule } from "@nestjs/common";
 import { SummaryRead } from "../dashboard/my-work/summary.mcp";
 import { ClientReads } from "../clients/directory/clients.mcp";
 import { ProjectReads } from "../projects/briefs/projects.mcp";
@@ -146,4 +149,12 @@ import { CallService } from "./transport/call.service";
     CallService,
   ],
 })
-export class McpModule {}
+export class McpModule {
+  static register(publicInquiries = false): DynamicModule {
+    return {
+      module: McpModule,
+      controllers: publicInquiries ? [PublicInquiriesController] : [],
+      providers: publicInquiries ? [PublicInquiryTools, InquirySubmissionService] : [],
+    };
+  }
+}

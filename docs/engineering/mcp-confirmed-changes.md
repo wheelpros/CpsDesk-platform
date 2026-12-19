@@ -2,6 +2,8 @@
 
 Step 4 adds 17 staff tools. All are off by default. It requires the staff pilot and core reads. Staff reads are optional. With all three features enabled, a fully approved Director can discover 61 tools including `whoami`.
 
+[Public inquiry forms](mcp-public-inquiries.md) use a separate endpoint and visitor proof. The rules below cover staff connections.
+
 The optional [image links](mcp-image-links.md) switch adds six tools and an image field on each content draft tool. It requires separate approvals. The counts below describe the base feature.
 
 ## What a connection can do

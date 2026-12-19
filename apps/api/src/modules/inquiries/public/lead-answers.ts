@@ -36,7 +36,10 @@ type Answer = PublicLead["answers"][string];
 
 const refuse = (field: string, message: string) => new BadRequestException(`${field}: ${message}`);
 
-export function checkLead(inquiry: AskedInquiry, lead: Required<PublicLead>): CheckedLead {
+export function checkLead(
+  inquiry: AskedInquiry,
+  lead: Required<Pick<PublicLead, "name" | "email" | "phone" | "answers">>,
+): CheckedLead {
   const known = new Set(inquiry.questions.map((question) => question.id));
   const stray = Object.keys(lead.answers).find((id) => !known.has(id));
   if (stray) throw refuse(`answers.${stray}`, "unknown question");

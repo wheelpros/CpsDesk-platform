@@ -2,6 +2,8 @@ import { Inject, Injectable, Logger } from "@nestjs/common";
 import {
   changeAreas,
   changeNames,
+  publicInquiryAreas,
+  publicInquiryOperations,
   readAreas,
   readNames,
   PAGE_SIZE,
@@ -17,6 +19,7 @@ import type { StaffPrincipal } from "../access/principal";
 
 interface Attempt {
   principal?: StaffPrincipal;
+  confirmationId?: string;
   requestId: string;
   operation: string;
   outcome: CallOutcome;
@@ -41,6 +44,7 @@ function filters(q: ActivityQuery, owner?: string) {
       ? eq(calls.operation, q.module === "identity" ? "whoami" : "unknown")
       : q.module
         ? inArray(calls.operation, [
+            ...publicInquiryOperations.filter((name) => publicInquiryAreas[name] === q.module),
             ...readNames.filter((name) => readAreas[name] === q.module),
             ...changeNames.filter((name) => changeAreas[name] === q.module),
           ])
@@ -62,7 +66,7 @@ export class ActivityRepository {
       tx.insert(calls).values({
         agencyId,
         ...attempt,
-        confirmationId: p?.confirmationId,
+        confirmationId: p?.confirmationId ?? attempt.confirmationId,
         actorId: p?.userId,
         actorName: p?.displayName,
         applicationId: p?.applicationId,

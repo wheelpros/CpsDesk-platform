@@ -107,6 +107,7 @@ export const AUDIT_ACTIONS = {
   "inquiry.closed": action("inquiries", { status: status("inquiry") }),
   "inquiry.duplicated": action("inquiries"),
   "inquiry.deleted": action("inquiries", { title: text }),
+  "inquiry.answered": action("inquiries"),
   "inquiry.leads_exported": action("inquiries"),
   "lead.status_changed": action("inquiries", { status: status("lead") }),
   "lead.made_client": action("inquiries", { status: status("lead") }),

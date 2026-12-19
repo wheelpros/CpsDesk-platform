@@ -505,6 +505,13 @@
       "when": 1797520829340,
       "tag": "0071_team_form_send_key",
       "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1797525047498,
+      "tag": "0072_public_inquiry_confirmation",
+      "breakpoints": true
     }
   ]
 }

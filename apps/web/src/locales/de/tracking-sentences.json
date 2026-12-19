@@ -93,6 +93,7 @@
         "closed": "<who>{{who}}</who> hat das Anfrageformular <what>{{what}}</what> geschlossen",
         "duplicated": "<who>{{who}}</who> hat ein Anfrageformular als <what>{{what}}</what> kopiert",
         "deleted": "<who>{{who}}</who> hat das Anfrageformular <what>{{what}}</what> gelöscht",
+        "answered": "<who>{{who}}</who> hat eine Antwort auf <what>{{what}}</what> eingereicht",
         "leads_exported": "<who>{{who}}</who> hat die Leads aus <what>{{what}}</what> exportiert"
       },
       "lead": {

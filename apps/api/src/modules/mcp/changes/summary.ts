@@ -31,7 +31,7 @@ function display(value: unknown, indent: string, names: RecordNames, field = "")
   return name ? quote(name) + " (" + quote(value) + ")" : quote(value);
 }
 
-function quote(value: unknown) {
+export function quote(value: unknown) {
   return JSON.stringify(value).replace(
     /[\u2028-\u202e\u2066-\u2069]/g,
     (c) => "\\u" + c.charCodeAt(0).toString(16),

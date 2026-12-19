@@ -36,7 +36,7 @@ export function callTimeout(
   return 6000;
 }
 
-function resultOf(body: string, type: string): CallOutcome {
+export function resultOf(body: string, type: string): CallOutcome {
   try {
     // Stateless legacy calls carry the same single JSON-RPC reply in a server-sent event.
     const data = type.startsWith("text/event-stream")

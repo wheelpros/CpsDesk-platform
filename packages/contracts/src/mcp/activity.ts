@@ -13,6 +13,15 @@ export const callOutcome = z.enum([
   "cancelled",
 ]);
 export type CallOutcome = z.infer<typeof callOutcome>;
+export const publicInquiryAreas = {
+  get_inquiry: "inquiries:read",
+  answer_inquiry: "inquiries:read",
+  prepare_inquiry_submission: "inquiries:write",
+  submit_inquiry_response: "inquiries:write",
+} as const;
+export const publicInquiryOperations = Object.keys(
+  publicInquiryAreas,
+) as (keyof typeof publicInquiryAreas)[];
 export const activityQuery = z.strictObject({
   page: pageQuerySchema.shape.page,
   applicationId: z.string().max(100).optional(),
@@ -20,7 +29,14 @@ export const activityQuery = z.strictObject({
   actor: z.string().trim().max(150).optional(),
   outcome: callOutcome.optional(),
   operation: z
-    .enum(["whoami", "unknown", ...readNames, ...changeNames, "confirm_change"])
+    .enum([
+      "whoami",
+      "unknown",
+      ...readNames,
+      ...changeNames,
+      "confirm_change",
+      ...publicInquiryOperations,
+    ])
     .optional(),
   day: z.iso.date().optional(),
 });

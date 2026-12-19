@@ -15,6 +15,7 @@ export function invoke(
   token: string,
   options: {
     host?: string;
+    publicInquiries?: boolean;
     headers?: Record<string, string>;
     method?: string;
     params?: object;
@@ -27,7 +28,8 @@ export function invoke(
   const method = options.method ?? "tools/call";
   const version = options.version ?? "2026-07-28";
   const call = method === "tools/call";
-  return send(new URL("/api/mcp", "https://" + (options.host ?? "demo") + ".cpsdesk.test"), {
+  const path = options.publicInquiries ? "/api/mcp/public" : "/api/mcp";
+  return send(new URL(path, "https://" + (options.host ?? "demo") + ".cpsdesk.test"), {
     method: "POST",
     signal: options.signal,
     headers: {

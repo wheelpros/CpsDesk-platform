@@ -6,10 +6,10 @@ import {
   type PublicLead,
   type PublicLeadReceipt,
 } from "@cpsdesk/contracts";
-import type { AgencyRow } from "@cpsdesk/db";
+import { afterCommit, type AgencyRow } from "@cpsdesk/db";
 import { notFound } from "../../../core/http/not-found";
 import { LeadNotifier } from "../notify/lead-notifier";
-import { checkLead } from "./lead-answers";
+import { checkLead, type CheckedLead } from "./lead-answers";
 import { PublicInquiryRepository, type PublicInquiryRow } from "./public-inquiry.repository";
 
 const closed = () =>
@@ -24,7 +24,10 @@ export class PublicInquiryService {
   ) {}
 
   async view(agency: AgencyRow, slug: string): Promise<PublicInquiry> {
-    const inquiry = await this.find(agency, slug);
+    return this.display(await this.find(agency, slug));
+  }
+
+  display(inquiry: PublicInquiryRow): PublicInquiry {
     if (!inquiry.takingAnswers) return { state: "closed", title: inquiry.title };
     const { title, intro, emailRule, phoneRule, questions } = inquiry;
     return { state: "open", title, intro, emailRule, phoneRule, questions };
@@ -44,14 +47,23 @@ export class PublicInquiryService {
     if (!inquiry.takingAnswers) throw closed();
     const receipt = { thankYou: inquiry.thankYou };
     if (input.website || now - input.startedAt < INQUIRY_MIN_FILL_MS) return receipt;
-    const lead = checkLead(inquiry, input);
-    const id = await this.inquiries.addLead(agency.id, inquiry.id, lead);
-    await this.notifier.arrived(agency, { id, name: lead.name, inquiry });
-    return receipt;
+    return this.save(agency, inquiry, checkLead(inquiry, input));
+  }
+
+  async save(
+    agency: AgencyRow,
+    inquiry: PublicInquiryRow,
+    lead: CheckedLead,
+    assistantRequestId?: string,
+  ) {
+    if (!inquiry.takingAnswers) throw closed();
+    const id = await this.inquiries.addLead(agency.id, inquiry.id, lead, assistantRequestId);
+    await afterCommit(() => this.notifier.arrived(agency, { id, name: lead.name, inquiry }));
+    return { thankYou: inquiry.thankYou };
   }
 
   /** Unknown, malformed and another agency's links all get the same 404. */
-  private async find(agency: AgencyRow, slug: string): Promise<PublicInquiryRow> {
+  async find(agency: AgencyRow, slug: string): Promise<PublicInquiryRow> {
     const inquiry = inquirySlugSchema.safeParse(slug).success
       ? await this.inquiries.findBySlug(agency.id, slug)
       : null;

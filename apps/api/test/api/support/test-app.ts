@@ -51,6 +51,7 @@ export async function startTestApp(
     coreReads?: boolean;
     staffReads?: boolean;
     changes?: boolean;
+    publicInquiries?: boolean;
     images?: boolean;
     shared?: boolean;
     clientAccounts?: boolean;
@@ -79,6 +80,7 @@ export async function startTestApp(
 
   const config: AppConfig = {
     NODE_ENV: "test",
+    MCP_PUBLIC_INQUIRIES: options.publicInquiries,
     MCP_CORE_READS: options.coreReads,
     MCP_IMAGE_LINKS: options.images,
     MCP_CONFIRMED_CHANGES: options.changes,

@@ -22,9 +22,10 @@ import { withPilotTenant } from "../../oauth/pilot-tenant.repository";
 import type { StaffPrincipal } from "../access/principal";
 import type { AccessScope, ChangeName } from "@cpsdesk/contracts";
 
+type Owner = StaffPrincipal | { agencyId: string; visitorHash: string };
 type Proposal = {
   id: string;
-  operation: ChangeName;
+  operation: ChangeName | "submit_inquiry_response";
   code: string;
   summary: string;
   details: unknown;
@@ -57,14 +58,15 @@ export class ConfirmationRepository {
     );
     return person;
   }
-  async save(p: StaffPrincipal, q: Proposal) {
+  async save(p: Owner, q: Proposal) {
     const [saved] = await withPilotTenant(this.db, p.agencyId, (tx) =>
       tx
         .insert(rows)
         .values({
           agencyId: p.agencyId,
-          userId: p.userId,
-          grantHash: hashToken(p.grantId),
+          ...("visitorHash" in p
+            ? { visitorHash: p.visitorHash }
+            : { userId: p.userId, grantHash: hashToken(p.grantId) }),
           id: q.id,
           operation: q.operation,
           details: q.details,
@@ -78,15 +80,16 @@ export class ConfirmationRepository {
   }
 
   // Commit the claim separately. A crash can leave an unknown outcome, never a second write.
-  claim(p: StaffPrincipal, proof: Proof, allowed: (operation: string) => boolean) {
+  claim(p: Owner, proof: Proof, allowed: (operation: string) => boolean) {
     return withPilotTenant(this.db, p.agencyId, async (tx) => {
       const [row] = await tx
         .select()
         .from(rows)
         .where(
           and(
-            eq(rows.userId, p.userId),
-            eq(rows.grantHash, hashToken(p.grantId)),
+            "visitorHash" in p
+              ? eq(rows.visitorHash, p.visitorHash)
+              : and(eq(rows.userId, p.userId), eq(rows.grantHash, hashToken(p.grantId))),
             eq(rows.codeHash, hashToken(proof.code)),
             eq(rows.summaryHash, hashToken(proof.summary)),
             gt(rows.expiresAt, sql`clock_timestamp()`),

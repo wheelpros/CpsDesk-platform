@@ -8,6 +8,9 @@ export const trafficPolicy = {
   consent: { source: 90, agency: 240 },
   token: { source: 60, agency: 180 },
   revoke: { source: 60, agency: 180 },
+  publicInquiries: { source: 90, agency: 300 },
+  inquiryPreparation: { source: 10, agency: 100 },
+  inquirySubmission: { source: 10, agency: 100 },
   mcp: { source: 300, agency: 600 },
 } as const;
 
