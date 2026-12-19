@@ -12,6 +12,7 @@ import {
   type AccessScope,
 } from "@cpsdesk/contracts";
 import { APP_CONFIG, type AppConfig } from "../../config";
+import { switchedOn } from "./mcp-switches";
 import { pilotScope } from "./policy";
 
 // Releasing an area is a deliberate step, taken together with the tools that use it.
@@ -24,37 +25,29 @@ const isKnown = (name: string) => name === pilotScope || accessScope.safeParse(n
 export class AccessCatalog {
   constructor(@Inject(APP_CONFIG) private readonly config?: AppConfig) {}
   get staffEnabled() {
-    return !!this.config?.MCP_CORE_READS && !!this.config.MCP_STAFF_READS;
+    return switchedOn(this.config, "MCP_STAFF_READS");
   }
   get changesEnabled() {
-    return !!this.config?.MCP_CORE_READS && !!this.config.MCP_CONFIRMED_CHANGES;
+    return switchedOn(this.config, "MCP_CONFIRMED_CHANGES");
   }
   get clientsEnabled() {
-    return (
-      this.changesEnabled && !!this.config?.MCP_SHARED_CHANGES && !!this.config.MCP_CLIENT_ACCOUNTS
-    );
+    return switchedOn(this.config, "MCP_CLIENT_ACCOUNTS");
   }
   get imagesEnabled() {
-    return this.changesEnabled && !!this.config?.MCP_IMAGE_LINKS;
+    return switchedOn(this.config, "MCP_IMAGE_LINKS");
   }
   get teamFormsEnabled() {
-    return (
-      this.staffEnabled &&
-      this.changesEnabled &&
-      !!this.config?.MCP_SHARED_CHANGES &&
-      !!this.config.MCP_TEAM_FORMS
-    );
+    return switchedOn(this.config, "MCP_TEAM_FORMS");
   }
   get released(): readonly AccessScope[] {
-    if (!this.config?.MCP_CORE_READS) return identityOnly;
+    if (!switchedOn(this.config, "MCP_CORE_READS")) return identityOnly;
     const reads = this.staffEnabled ? READ_SCOPES : CORE_SCOPES;
     if (!this.changesEnabled) return reads;
-    const shared = this.config.MCP_SHARED_CHANGES;
     return [
       ...reads,
       ...WRITE_SCOPES,
-      ...(shared ? SHARED_SCOPES : []),
-      ...(shared && this.config.MCP_ADMIN_CHANGES ? ADMIN_SCOPES : []),
+      ...(switchedOn(this.config, "MCP_SHARED_CHANGES") ? SHARED_SCOPES : []),
+      ...(switchedOn(this.config, "MCP_ADMIN_CHANGES") ? ADMIN_SCOPES : []),
       ...(this.imagesEnabled ? IMAGE_SCOPES : []),
       ...(this.teamFormsEnabled ? TEAM_FORM_SCOPES : []),
       ...(this.clientsEnabled ? CLIENT_SCOPES : []),

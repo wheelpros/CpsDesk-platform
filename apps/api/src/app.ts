@@ -11,6 +11,7 @@ import type { AppConfig } from "./config";
 import { registerSecurity } from "./core/http/security";
 import { assignRequestId } from "./core/logging/request-id";
 import { registerDemoLanguage } from "./modules/demo/demo-language.hook";
+import { ineffectiveSwitches } from "./modules/oauth/mcp-switches";
 
 const BODY_LIMIT_BYTES = 1_000_000;
 
@@ -30,6 +31,13 @@ export async function createApp(
     { bufferLogs: true },
   );
   app.useLogger(app.get(Logger));
+  for (const { name, missing } of ineffectiveSwitches(config))
+    app
+      .get(Logger)
+      .warn(
+        { event: "mcp_switch_ineffective", name, missing },
+        "Connected app switch has no effect",
+      );
   if (config.MCP_PILOT) registerIngress(adapter.getInstance(), config, app.get(OAuthRedis).client);
   await registerSecurity(app, config);
   registerDemoLanguage(app, config);
