@@ -2,6 +2,7 @@ import { STAFF_ACCESS } from "@cpsdesk/contracts";
 import { expectNoViolations } from "../support/accessibility";
 import { agencyUrl, sessionFile } from "../support/environment";
 import { expect, test, type Page } from "../support/fixtures";
+import { choose, findArea, openClaudeAreas, summary } from "./area-picker";
 import { mockConnectedApps } from "./connected-apps-mock";
 
 const copy = {
@@ -17,7 +18,6 @@ const copy = {
     staffAccess: "Staff can connect apps",
     save: "Save",
     saved: "Settings saved",
-    claudeAreas: /^What .?Claude.? can do$/,
     projects: "Projects and phases",
     everyone: "Disconnect everyone",
     ended: "2 connections ended",
@@ -41,7 +41,6 @@ const copy = {
     staffAccess: "يمكن للموظفين ربط التطبيقات",
     save: "حفظ",
     saved: "تم حفظ الإعدادات",
-    claudeAreas: /Claude.? فعله$/,
     projects: "المشاريع والمراحل",
     everyone: "قطع اتصال الجميع",
     ended: "تم إنهاء اتصالين",
@@ -139,15 +138,20 @@ for (const lang of ["en", "ar"] as const) {
       const available = [...STAFF_ACCESS];
       const sent = await mockConnectedApps(page, { available });
       await page.goto(settings);
-      const areas = page.getByRole("group", { name: m.claudeAreas });
-      await expect(areas.getByRole("switch")).toHaveCount(available.length);
-      const projects = areas.getByRole("switch", { name: m.projects });
-      await expect(projects).not.toBeChecked();
-      await expectNoViolations(page);
+      await expect(page.getByText(summary(lang, "staff", available.length)).first()).toBeVisible();
       const save = page.getByRole("button", { name: m.save, exact: true });
       await expect(save).toBeDisabled();
+      const areas = await openClaudeAreas(page, lang);
+      await expect(areas.getByRole("checkbox", { name: m.projects, exact: true })).toHaveCount(0);
+      const projects = await findArea(areas, lang, m.projects);
+      await expect(projects).not.toBeChecked();
+      await expectNoViolations(page);
       await projects.focus();
       await page.keyboard.press("Space");
+      await expect(projects).toBeChecked();
+      await page.keyboard.press("Escape");
+      await expect(areas).toHaveCount(0);
+      await expect(page.getByText(summary(lang, "staff", available.length, 1))).toBeVisible();
       await save.click();
       await expect(page.getByText(m.saved)).toBeVisible();
       await expect(page.getByRole("alertdialog")).toHaveCount(0);
@@ -158,7 +162,7 @@ for (const lang of ["en", "ar"] as const) {
       expect(applications).toContainEqual({ id: "cpsdesk-chatgpt", access: [] });
 
       await page.getByRole("switch", { name: "Claude" }).click();
-      await expect(areas).toHaveCount(0);
+      await expect(page.getByRole("button", { name: choose(lang) })).toHaveCount(0);
     });
 
     test("filters fit long names and can be cleared after the last match is removed", async ({
