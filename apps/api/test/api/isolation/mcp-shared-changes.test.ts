@@ -15,7 +15,7 @@ import { caller, signInAs } from "../support/people";
 import { formBody } from "../support/form-fixtures";
 import { inquiryInput } from "../support/inquiry-fixtures";
 import { NO_ANSWERS, activity } from "../reports/reports-testbed";
-const fixture = mcpFixture(false, true, true, true, true);
+const fixture = mcpFixture(false, true, true, true, true, true);
 let own: Records;
 let send: Send;
 beforeAll(async () => {
@@ -29,7 +29,7 @@ async function get(path: string) {
   return response.json();
 }
 
-it("discovers all 81 tools across bounded pages with no gaps or duplicates", async () => {
+it("discovers all 87 tools, image links included, across bounded pages with no gaps or duplicates", async () => {
   const names: string[] = [];
   let cursor: string | undefined;
   for (let i = 0; i < 5; i++) {
@@ -49,7 +49,7 @@ it("discovers all 81 tools across bounded pages with no gaps or duplicates", asy
     if (!cursor) break;
   }
   expect(cursor).toBeUndefined();
-  expect(names.length).toBe(81);
+  expect(names.length).toBe(87);
   expect(names.sort()).toEqual(["whoami", ...readNames, ...changeNames, "confirm_change"].sort());
 });
 

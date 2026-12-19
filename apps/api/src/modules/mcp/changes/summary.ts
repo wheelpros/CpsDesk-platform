@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import type { WebpImage } from "../../../core/storage/image/reencode-image";
 import type { Change } from "./change";
 import { isIdField, type RecordFacts, type RecordNames } from "./record-names";
 
@@ -34,6 +36,11 @@ function quote(value: unknown) {
     /[\u2028-\u202e\u2066-\u2069]/g,
     (c) => "\\u" + c.charCodeAt(0).toString(16),
   );
+}
+
+export function withPicture(args: Record<string, unknown>, image?: WebpImage) {
+  if (!image) return args;
+  return { ...args, imageSha256: createHash("sha256").update(image.content).digest("hex") };
 }
 
 export function summaryOf(

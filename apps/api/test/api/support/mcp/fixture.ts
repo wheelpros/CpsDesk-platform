@@ -15,6 +15,7 @@ export function mcpFixture(
   coreReads = false,
   staffReads = false,
   changes = false,
+  images = false,
   shared = false,
 ) {
   let portal: TestApp;
@@ -31,6 +32,7 @@ export function mcpFixture(
       coreReads,
       staffReads,
       changes,
+      images,
       shared,
     });
     if (cimd) portal.config.MCP_OAUTH_CIMD = true;

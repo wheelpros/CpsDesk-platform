@@ -19,6 +19,7 @@ it("offers only what was asked for, is allowed and the person can open", () => {
     "projects:write",
     "phases:write",
     "profile:write",
+    "profile_photo:write",
   ]);
   expect(offeredAccess(ACCESS_SCOPES, ["projects:read"], held)).toEqual(["projects:read"]);
   expect(offeredAccess(["clients:read"], ACCESS_SCOPES, held)).toEqual(["clients:read"]);
@@ -64,12 +65,13 @@ it("requires each area's permission independently from the dashboard", () => {
   const open = (key: Permission) => [
     ...liveAccess({ allowed: ACCESS_SCOPES, approved }, holding(key)).keys(),
   ];
-  expect(open("pages.dashboard")).toEqual(["work:read", "profile:write"]);
+  expect(open("pages.dashboard")).toEqual(["work:read", "profile:write", "profile_photo:write"]);
   expect(open("pages.notifications")).toEqual([
     "notifications:read",
     "announcements:read",
     "notifications:write",
     "profile:write",
+    "profile_photo:write",
   ]);
 });
 

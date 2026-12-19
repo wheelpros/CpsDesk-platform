@@ -2,6 +2,7 @@
 
 This document describes the identity-only pilot. See [core reads](mcp-core-reads.md) for the optional staff tools, approvals and rollback.
 See [staff reads](mcp-staff-reads.md) for the optional Step 3 tools, prompts, and record attachments.
+See [image links](mcp-image-links.md) for optional draft images, branding and profile photos.
 See [confirmed changes](mcp-confirmed-changes.md) for the Step 4 write approvals, summary and retry rules.
 See [shared changes](mcp-shared-changes.md) for Step 5 approvals, delivery and paginated discovery.
 

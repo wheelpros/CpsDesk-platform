@@ -1,6 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import {
   CORE_SCOPES,
+  IMAGE_SCOPES,
   READ_SCOPES,
   WRITE_SCOPES,
   SHARED_SCOPES,
@@ -25,11 +26,19 @@ export class AccessCatalog {
   get changesEnabled() {
     return !!this.config?.MCP_CORE_READS && !!this.config.MCP_CONFIRMED_CHANGES;
   }
+  get imagesEnabled() {
+    return this.changesEnabled && !!this.config?.MCP_IMAGE_LINKS;
+  }
   get released(): readonly AccessScope[] {
     if (!this.config?.MCP_CORE_READS) return identityOnly;
     const reads = this.staffEnabled ? READ_SCOPES : CORE_SCOPES;
     if (!this.changesEnabled) return reads;
-    return [...reads, ...WRITE_SCOPES, ...(this.config.MCP_SHARED_CHANGES ? SHARED_SCOPES : [])];
+    return [
+      ...reads,
+      ...WRITE_SCOPES,
+      ...(this.config.MCP_SHARED_CHANGES ? SHARED_SCOPES : []),
+      ...(this.imagesEnabled ? IMAGE_SCOPES : []),
+    ];
   }
 
   scope(access: readonly AccessScope[] = this.released) {

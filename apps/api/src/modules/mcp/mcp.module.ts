@@ -1,3 +1,7 @@
+import { BrandingChanges } from "../settings/branding/branding.changes";
+import { PhotosModule } from "../photos/photos.module";
+import { PhotoChanges } from "../photos/photos.changes";
+import { ImageLinks } from "../../core/storage/image/image-links";
 import { CommunicationsChanges } from "../messages/communications.changes";
 import { AppointmentsChanges } from "../meetings/appointments.changes";
 import { PublicationChanges } from "../content/publication.changes";
@@ -63,6 +67,7 @@ import { CallService } from "./transport/call.service";
 
 @Module({
   imports: [
+    PhotosModule,
     ProfileModule,
     ContentModule,
     FormsModule,
@@ -83,6 +88,9 @@ import { CallService } from "./transport/call.service";
   ],
   controllers: [McpController, ActivityController],
   providers: [
+    ImageLinks,
+    BrandingChanges,
+    PhotoChanges,
     AuthorizationService,
     McpService,
     ToolRegistry,

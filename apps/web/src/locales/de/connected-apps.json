@@ -39,6 +39,9 @@
       "content_write": "Eigenen Beitragsstatus ändern und Beitragsentwürfe erstellen oder bearbeiten",
       "forms_write": "Unveröffentlichte Formulare zur internen Prüfung erstellen oder bearbeiten",
       "inquiries_write": "Geschlossene Anfragen erstellen",
+      "branding_write": "Agenturlogo ändern und Anmeldefolien verwalten",
+      "profile_photo_write": "Eigenes Profilfoto ändern",
+      "content_images_write": "Bilder über Links zu bearbeitbaren Entwürfen hinzufügen",
       "reports_write": "Eigene Berichte planen, Aktivitäten und Tagesabschluss bearbeiten"
     },
     "dates": "Verbunden am {{connected}}, läuft am {{expires}} ab",

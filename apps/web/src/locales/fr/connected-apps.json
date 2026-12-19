@@ -39,6 +39,9 @@
       "content_write": "Modifier votre avancement et créer ou modifier des brouillons de publication",
       "forms_write": "Créer ou modifier des formulaires non publiés pour validation interne",
       "inquiries_write": "Créer des demandes fermées",
+      "branding_write": "Modifier le logo de l’agence et gérer les diapositives de connexion",
+      "profile_photo_write": "Modifier votre photo de profil",
+      "content_images_write": "Ajouter des images à partir de liens aux brouillons que vous pouvez modifier",
       "reports_write": "Planifier vos rapports et modifier vos activités et réponses de fin de journée"
     },
     "dates": "Connectée le {{connected}}, expire le {{expires}}",

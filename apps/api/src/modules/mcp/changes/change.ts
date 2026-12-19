@@ -1,3 +1,5 @@
+import type { WebpImage } from "../../../core/storage/image/reencode-image";
+import type { ImageSource } from "../../../core/storage/image/image-links";
 import { NotFoundException } from "@nestjs/common";
 import { changeAreas, changeInputs, type ChangeName } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
@@ -15,13 +17,18 @@ export interface ChangeContext {
   key: string;
   principal: StaffPrincipal;
 }
+export interface ChangeEffects {
+  image?: WebpImage;
+  onRollback: (cleanup: () => Promise<void>) => void;
+}
 interface Plan {
+  image?: ImageSource;
   /** Only a digest is kept. No old private content is returned to the app. */
   state: unknown;
   /** The titles of records this change points at, so the person can recognise them. */
   names?: RecordNames;
   about?: RecordFacts;
-  apply: () => Promise<string | undefined>;
+  apply: (effects: ChangeEffects) => Promise<string | undefined>;
 }
 export interface Change {
   name: ChangeName;
