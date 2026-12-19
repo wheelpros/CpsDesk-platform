@@ -29,7 +29,7 @@ const saved = z.object({
   stamp: z.string(),
   summary: z.string(),
   names: z.record(z.string(), z.string()),
-  about: z.record(z.string(), z.union([z.string(), z.array(z.string()), z.null()])).optional(),
+  about: z.record(z.string(), z.json()).optional(),
 });
 export class UnknownChange extends Error {}
 export class StaleChange extends ConflictException {}

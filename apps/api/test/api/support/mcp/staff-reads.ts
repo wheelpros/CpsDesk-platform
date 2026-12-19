@@ -1,5 +1,6 @@
 import { expect } from "vitest";
 import {
+  ADMIN_SCOPES,
   IMAGE_SCOPES,
   READ_SCOPES,
   SHARED_SCOPES,
@@ -22,6 +23,7 @@ export async function staffConnection(
     ...READ_SCOPES,
     ...(config.MCP_CONFIRMED_CHANGES ? WRITE_SCOPES : []),
     ...(config.MCP_SHARED_CHANGES ? SHARED_SCOPES : []),
+    ...(config.MCP_ADMIN_CHANGES ? ADMIN_SCOPES : []),
     ...(config.MCP_IMAGE_LINKS ? IMAGE_SCOPES : []),
   ];
   await allowApps(portal, everyApp, "demo", [...available]);

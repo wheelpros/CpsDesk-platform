@@ -7,6 +7,9 @@ export const en: AccessCopy = {
   choose: "Choose what it can view",
   limit: "It sees only what you can see. You can untick anything you don't want to share.",
   areas: {
+    "staff:write": "Invite and edit staff, change managers and activate or deactivate accounts",
+    "permissions:write": "Change permissions for roles and individual staff members",
+    "phase_deletion:write": "Permanently delete project phases, their files and assignments",
     "branding:write": "Change the agency logo and manage sign-in slides",
     "profile_photo:write": "Change your own profile photo",
     "content_images:write": "Add pictures from links to content drafts you can edit",

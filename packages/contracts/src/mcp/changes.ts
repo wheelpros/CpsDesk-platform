@@ -4,6 +4,7 @@ import {
   updateSlideSchema,
   reorderSlidesSchema,
 } from "../settings/slides/requests";
+import { adminAreas, adminInputs } from "./admin-changes";
 import { sharedAreas, sharedInputs } from "./shared-changes";
 import { z } from "zod";
 import type { AccessScope } from "../connected-apps/access";
@@ -29,6 +30,7 @@ export const imageAreas = {
   remove_login_slide: "branding:write",
   set_my_photo: "profile_photo:write",
 } as const;
+export { adminAreas };
 export const personalAreas = {
   mark_notifications_read: "notifications:write",
   mark_chat_read: "messages:write",
@@ -47,7 +49,7 @@ export const personalAreas = {
   remove_report_activity: "reports:write",
   save_end_of_day: "reports:write",
 } as const satisfies Record<string, AccessScope>;
-export const changeAreas = { ...personalAreas, ...sharedAreas, ...imageAreas };
+export const changeAreas = { ...personalAreas, ...sharedAreas, ...adminAreas, ...imageAreas };
 export type ChangeName = keyof typeof changeAreas;
 export const changeNames = Object.keys(changeAreas) as ChangeName[];
 export const confirmInput = z.strictObject({
@@ -74,6 +76,7 @@ export const changeInputs = {
   remove_login_slide: z.strictObject({ id }),
   set_my_photo: z.strictObject({ imageUrl }),
   ...sharedInputs,
+  ...adminInputs,
   mark_notifications_read: readAllSchema
     .extend({ id: id.optional(), all: z.literal(true).optional() })
     .strict()

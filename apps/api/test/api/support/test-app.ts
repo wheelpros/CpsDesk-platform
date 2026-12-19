@@ -53,6 +53,7 @@ export async function startTestApp(
     changes?: boolean;
     images?: boolean;
     shared?: boolean;
+    adminChanges?: boolean;
     pilot?: boolean | "multi";
     redis?: boolean;
     rateLimitPerMinute?: number;
@@ -80,6 +81,7 @@ export async function startTestApp(
     MCP_IMAGE_LINKS: options.images,
     MCP_CONFIRMED_CHANGES: options.changes,
     MCP_SHARED_CHANGES: options.shared,
+    MCP_ADMIN_CHANGES: options.adminChanges,
     MCP_STAFF_READS: options.staffReads,
     DATABASE_URL: database.appUrl,
     REDIS_URL: redis?.getConnectionUrl(),

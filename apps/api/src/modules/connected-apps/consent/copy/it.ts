@@ -7,6 +7,11 @@ export const it: AccessCopy = {
   choose: "Scegli cosa può consultare",
   limit: "Vede solo ciò che puoi vedere tu. Deseleziona ciò che non vuoi condividere.",
   areas: {
+    "staff:write":
+      "Invitare e modificare il personale, cambiare responsabili e attivare o disattivare account",
+    "permissions:write": "Modificare i permessi dei ruoli e dei singoli membri del personale",
+    "phase_deletion:write":
+      "Eliminare definitivamente le fasi dei progetti, i file e le assegnazioni",
     "branding:write": "Modifica il logo dell’agenzia e gestisci le diapositive di accesso",
     "profile_photo:write": "Modifica la tua foto del profilo",
     "content_images:write": "Aggiungi immagini da link alle bozze che puoi modificare",

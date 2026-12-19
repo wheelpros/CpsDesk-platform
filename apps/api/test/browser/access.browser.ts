@@ -1,4 +1,10 @@
-import { IMAGE_SCOPES, SHARED_SCOPES, WRITE_SCOPES, type AccessScope } from "@cpsdesk/contracts";
+import {
+  ADMIN_SCOPES,
+  IMAGE_SCOPES,
+  SHARED_SCOPES,
+  WRITE_SCOPES,
+  type AccessScope,
+} from "@cpsdesk/contracts";
 import { expect, it } from "vitest";
 import { authorizationRequest } from "../api/support/mcp/oauth/authorization";
 import { issuer } from "../api/support/mcp/oauth/issuer";
@@ -21,6 +27,7 @@ const areas: AccessScope[] = [
   ...WRITE_SCOPES,
   ...IMAGE_SCOPES,
   ...SHARED_SCOPES,
+  ...ADMIN_SCOPES,
 ];
 
 const openBrowser = consentFixture({ access: areas });

@@ -9,6 +9,26 @@ export class ProjectPhaseChanges {
   tools() {
     return [
       change(
+        "delete_phase",
+        "Permanently delete this project phase, its files and assignments.",
+        async ({ agency, user, actor }, { projectId, id }) => {
+          const { project, record } = await this.phases.editable(agency.id, user, projectId, id);
+          const { phase, files, teammates } = record;
+          return {
+            state: [project.project, phase, files, teammates],
+            names: { [projectId]: project.project.title, [id]: phase.title },
+            about: {
+              files: files.map(({ id, name, purpose }) => ({ id, name, purpose })),
+              assignments: teammates.map(({ id, name, status }) => ({ id, name, status })),
+            },
+            apply: async () => {
+              await this.phases.delete(agency.id, user, projectId, id, actor);
+              return id;
+            },
+          };
+        },
+      ),
+      change(
         "create_phase",
         "Create a project phase. A date schedules it and publishNow releases it immediately.",
         async ({ agency, user, actor, key }, { projectId, ...fields }) => {

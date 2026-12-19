@@ -10,6 +10,12 @@ interface AccessRule {
 }
 
 const rules: Record<AccessScope, AccessRule> = {
+  "staff:write": { required: "staff.manage", optional: [] },
+  "permissions:write": { required: "permissions.manage", optional: [] },
+  "phase_deletion:write": {
+    required: "pages.projects",
+    optional: ["projects.view_all", "projects.be_manager", "tasks.see_drafts", "tasks.edit_any"],
+  },
   "branding:write": { required: "settings.manage", optional: [] },
   // Changing one's own photo requires an active staff session, just like Profile.
   "profile_photo:write": { required: null, optional: [] },
@@ -94,8 +100,21 @@ const rules: Record<AccessScope, AccessRule> = {
   "notifications:read": { required: staffReads.notifications, optional: [] },
 };
 
+export const roleMarkers = [
+  "role.director",
+  "role.admin",
+  "role.super_admin",
+  "role.account_manager",
+] as const;
 /** The approved areas, each with the widening permissions the person held when they approved. */
-export type AccessCeiling = Partial<Record<AccessScope, readonly (Permission | "role.director")[]>>;
+export type AccessCeiling = Partial<
+  Record<AccessScope, readonly (Permission | (typeof roleMarkers)[number])[]>
+>;
+
+// Changing roles can change which colleagues or role rows a delegate may edit.
+function roleBound(scope: AccessScope) {
+  return scope === "staff:write" || scope === "permissions:write";
+}
 
 /** The areas open right now, each with the permissions it may use. */
 export type LiveAccess = ReadonlyMap<AccessScope, ReadonlySet<Permission>>;
@@ -139,14 +158,15 @@ export function offeredAccess(
 export function captureCeiling(
   chosen: readonly AccessScope[],
   held: ReadonlySet<Permission>,
-  director = false,
+  role: string | null = null,
 ): AccessCeiling {
   return Object.fromEntries(
     chosen.map((scope) => [
       scope,
       [
         ...rules[scope].optional.filter((key) => held.has(key)),
-        ...(director &&
+        ...(roleBound(scope) ? roleMarkers.filter((key) => key === "role." + role) : []),
+        ...(role === "director" &&
         (scope === "messages:read" ||
           scope === "messages:write" ||
           scope === "reports:read" ||
@@ -163,12 +183,14 @@ export function captureCeiling(
 export function liveAccess(
   { allowed, approved }: AccessLimits,
   held: ReadonlySet<Permission>,
+  role: string | null = null,
 ): LiveAccess {
   const live = new Map<AccessScope, ReadonlySet<Permission>>();
   for (const scope of allowed) {
     const ceiling = approved[scope];
     const { required, optional } = rules[scope];
     if (!ceiling || (required && !held.has(required))) continue;
+    if (roleBound(scope) && !ceiling.some((key) => key === "role." + role)) continue;
     const widening = optional.filter((key) => ceiling.includes(key) && held.has(key));
     const effective = new Set(required ? [required, ...widening] : widening);
     if (eligible(scope, effective)) live.set(scope, effective);

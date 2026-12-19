@@ -1,4 +1,10 @@
-import { CORE_SCOPES, IMAGE_SCOPES, READ_SCOPES, SHARED_SCOPES } from "@cpsdesk/contracts";
+import {
+  ADMIN_SCOPES,
+  CORE_SCOPES,
+  IMAGE_SCOPES,
+  READ_SCOPES,
+  SHARED_SCOPES,
+} from "@cpsdesk/contracts";
 import { AccessCatalog } from "../../src/modules/oauth/access-catalog";
 import { expect, it } from "vitest";
 import { loadConfig } from "../../src/config";
@@ -113,4 +119,23 @@ it("requires both confirmation and shared changes before offering any shared are
       for (const scope of SHARED_SCOPES)
         expect(catalog.released.includes(scope)).toBe(confirmed && shared);
     }
+});
+
+it("requires every prerequisite before offering administrative writes and preserves older areas on withdrawal", () => {
+  expect(loadConfig(env).MCP_ADMIN_CHANGES).toBeFalsy();
+  expect(() => loadConfig({ ...env, MCP_ADMIN_CHANGES: "on" })).toThrow();
+  const flags = {
+    MCP_CORE_READS: "true",
+    MCP_CONFIRMED_CHANGES: "true",
+    MCP_SHARED_CHANGES: "true",
+    MCP_ADMIN_CHANGES: "true",
+  };
+  const scope = ["whoami", "phases:write", ...ADMIN_SCOPES].join(" ");
+  const all = new AccessCatalog(loadConfig({ ...env, ...flags }));
+  expect(all.requested(scope)).toEqual(["phases:write", ...ADMIN_SCOPES]);
+  for (const flag of Object.keys(flags)) {
+    const catalog = new AccessCatalog(loadConfig({ ...env, ...flags, [flag]: "false" }));
+    expect(catalog.requested(scope)).toBeUndefined();
+    expect(catalog.carried(scope)).toEqual(flag === "MCP_ADMIN_CHANGES" ? ["phases:write"] : []);
+  }
 });

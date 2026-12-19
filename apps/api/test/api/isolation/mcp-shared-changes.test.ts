@@ -1,7 +1,9 @@
 import { expect, it, beforeAll } from "vitest";
 import { z } from "zod";
 import {
-  ACCESS_SCOPES,
+  IMAGE_SCOPES,
+  READ_SCOPES,
+  adminAreas,
   SHARED_SCOPES,
   WRITE_SCOPES,
   changeNames,
@@ -20,7 +22,12 @@ let own: Records;
 let send: Send;
 beforeAll(async () => {
   own = await staffRecords(fixture().portal, "demo");
-  send = await staffConnection(fixture, [...ACCESS_SCOPES]);
+  send = await staffConnection(fixture, [
+    ...READ_SCOPES,
+    ...WRITE_SCOPES,
+    ...SHARED_SCOPES,
+    ...IMAGE_SCOPES,
+  ]);
 });
 async function get(path: string) {
   const { portal, cookie } = fixture();
@@ -50,7 +57,14 @@ it("discovers all 87 tools, image links included, across bounded pages with no g
   }
   expect(cursor).toBeUndefined();
   expect(names.length).toBe(87);
-  expect(names.sort()).toEqual(["whoami", ...readNames, ...changeNames, "confirm_change"].sort());
+  expect(names.sort()).toEqual(
+    [
+      "whoami",
+      ...readNames,
+      ...changeNames.filter((name) => !(name in adminAreas)),
+      "confirm_change",
+    ].sort(),
+  );
 });
 
 it("never widens an existing personal approval to a shared change", async () => {

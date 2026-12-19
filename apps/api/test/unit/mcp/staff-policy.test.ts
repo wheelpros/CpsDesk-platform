@@ -19,6 +19,7 @@ it("offers only what was asked for, is allowed and the person can open", () => {
     "projects:write",
     "phases:write",
     "profile:write",
+    "phase_deletion:write",
     "profile_photo:write",
   ]);
   expect(offeredAccess(ACCESS_SCOPES, ["projects:read"], held)).toEqual(["projects:read"]);
@@ -103,5 +104,21 @@ it("caps report and form permissions at approval and records Director status sep
   expect(access.get("reports:read")).toEqual(holding("pages.daily_reports"));
   expect(access.get("content:read")).toEqual(holding("pages.content"));
   expect(approved["messages:read"]).toEqual([]);
-  expect(captureCeiling(["messages:read"], all, true)["messages:read"]).toEqual(["role.director"]);
+  expect(captureCeiling(["messages:read"], all, "director")["messages:read"]).toEqual([
+    "role.director",
+  ]);
+});
+
+it("binds staff and permission approvals to the approving role and caps phase deletion", () => {
+  const allowed = ["staff:write", "permissions:write", "phase_deletion:write"] as const;
+  const held = holding("staff.manage", "permissions.manage", "pages.projects");
+  const approved = captureCeiling(allowed, held, "admin");
+  const access = liveAccess({ allowed, approved }, all, "admin");
+  expect([...access.keys()]).toEqual(allowed);
+  expect(access.get("phase_deletion:write")).toEqual(holding("pages.projects"));
+  for (const role of ["super_admin", "account_manager", "director"])
+    expect([...liveAccess({ allowed, approved }, all, role).keys()]).toEqual([
+      "phase_deletion:write",
+    ]);
+  expect(liveAccess({ allowed, approved }, holding(), "admin").size).toBe(0);
 });

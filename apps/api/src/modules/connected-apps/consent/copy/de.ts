@@ -8,6 +8,10 @@ export const de: AccessCopy = {
   limit:
     "Sie sieht nur, was Sie sehen können. Entfernen Sie das Häkchen bei allem, was Sie nicht teilen möchten.",
   areas: {
+    "staff:write":
+      "Mitarbeitende einladen und bearbeiten, Vorgesetzte ändern und Konten aktivieren oder deaktivieren",
+    "permissions:write": "Berechtigungen für Rollen und einzelne Mitarbeitende ändern",
+    "phase_deletion:write": "Projektphasen mit Dateien und Zuweisungen endgültig löschen",
     "branding:write": "Agenturlogo ändern und Anmeldefolien verwalten",
     "profile_photo:write": "Eigenes Profilfoto ändern",
     "content_images:write": "Bilder über Links zu bearbeitbaren Entwürfen hinzufügen",
