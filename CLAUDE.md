@@ -15,7 +15,7 @@ Read [the handbook](docs/engineering/README.md) and select relevant project skil
 
 - Split by responsibility within the owning feature. Keep source within the ESLint 300-line limit. Smaller review thresholds are guidance. Preserve contracts and regression coverage when extracting code.
 - Keep changes focused. Use [the review checklist](docs/engineering/code-review-checklist.md) and report checks and remaining gaps. A plan or local implementation never authorizes remote changes.
-- For MCP work consult [the registration plan](docs/engineering/mcp-registration.md). Access areas and tools follow [decision 0006](docs/engineering/decisions/0006-mcp-access-by-area.md). Only `whoami` is released today. Releasing an area needs the owner's approval and ships with its tools, and a change made through a connected app needs the person's confirmation in chat.
+- For MCP work consult [the registration plan](docs/engineering/mcp-registration.md). Access areas and tools follow [decision 0006](docs/engineering/decisions/0006-mcp-access-by-area.md). Every area ships switched off; only `whoami` is switched on, on the demo. The [release guide](docs/engineering/mcp-release.md) lists the switches. Turning an area on needs the owner's approval and ships with its tools, and a change made through a connected app needs the person's confirmation in chat.
 
 ## Code conventions
 

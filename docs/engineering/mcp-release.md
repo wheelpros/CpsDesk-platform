@@ -1,0 +1,73 @@
+# Connected apps release guide
+
+Steps 1 to 10 of the connected apps plan are on `main`. Every area ships switched off. `whoami` is the only tool switched on anywhere, on the demo. This guide covers what each switch offers, the order to turn them on, how to test with Claude and ChatGPT, and how to withdraw them.
+
+Each agency runs its own server, so each one is updated and switched on separately. Every deployment, database update and switch needs the owner's approval.
+
+## Release notes
+
+| Switch | Adds | Migrations | Guide |
+| --- | --- | --- | --- |
+| `MCP_PILOT` | Sign-in, approval, `whoami` and Connected apps | Up to 0066 | [registration](mcp-registration.md) |
+| `MCP_CORE_READS` | 15 reading tools: dashboard, clients, projects, meetings, notifications | None | [core reads](mcp-core-reads.md) |
+| `MCP_STAFF_READS` | 28 reading tools, 7 prompts and 3 attachable records | None | [staff reads](mcp-staff-reads.md) |
+| `MCP_CONFIRMED_CHANGES` | `confirm_change` and 16 changes to a person's own work | 0067, 0068 | [confirmed changes](mcp-confirmed-changes.md) |
+| `MCP_SHARED_CHANGES` | 20 changes others see: messages, meetings, publishing, phases, reviews | None | [shared changes](mcp-shared-changes.md) |
+| `MCP_IMAGE_LINKS` | 6 image tools and an image link on content drafts | None | [image links](mcp-image-links.md) |
+| `MCP_ADMIN_CHANGES` | 7 tools for staff, permissions and deleting a phase | None | [admin changes](mcp-admin-changes.md) |
+| `MCP_TEAM_FORMS` | 5 team form tools and 2 prompts | 0069 to 0071 | [team forms](mcp-team-forms.md) |
+| `MCP_CLIENT_ACCOUNTS` | 13 reading tools, 11 changes and 2 prompts for clients | None | [client accounts](mcp-client-accounts.md) |
+| `MCP_PUBLIC_INQUIRIES` | A public endpoint for answering an inquiry form, with 1 prompt | 0072 | [public inquiries](mcp-public-inquiries.md) |
+
+The team forms page itself is part of the portal and is always on. With every staff switch on, a fully approved Director discovers 99 tools across pages of `tools/list`.
+
+## Switches and what they build on
+
+A switch set without the switches it builds on offers nothing. The API logs `mcp_switch_ineffective` at start-up with the missing names. [`mcp-switches.ts`](../../apps/api/src/modules/oauth/mcp-switches.ts) is the single source.
+
+| Switch | Also needs |
+| --- | --- |
+| `MCP_CORE_READS` | `MCP_PILOT` |
+| `MCP_STAFF_READS` | Core reads |
+| `MCP_CONFIRMED_CHANGES` | Core reads |
+| `MCP_SHARED_CHANGES` | Core reads, confirmed changes |
+| `MCP_IMAGE_LINKS` | Core reads, confirmed changes |
+| `MCP_ADMIN_CHANGES` | Core reads, confirmed and shared changes |
+| `MCP_TEAM_FORMS` | Core reads, staff reads, confirmed and shared changes |
+| `MCP_CLIENT_ACCOUNTS` | Core reads, confirmed and shared changes |
+| `MCP_PUBLIC_INQUIRIES` | `MCP_PILOT` |
+
+Set the same values on every API replica. A switch only makes an area available. The Director still allows it per app in Settings → Connected apps, and each person approves it on the approval page. Sensitive areas start unticked.
+
+## Release order
+
+1. Back up the database and note the current API and web images.
+2. Deploy `main` with every new switch off. Migrations 0067 to 0072 only add tables, columns and checks, so the previous images keep working.
+3. Check that `whoami` still works for an existing connection and that no new area is offered.
+4. On the demo, turn switches on one at a time in the order of the first table. After each, allow its areas for one app, reconnect, and run the tests below with Claude and ChatGPT.
+5. Offer the tested switches to one agency, listed in `MCP_AGENCIES`, then to others one at a time. Public forms and client access go last.
+
+## Tests with Claude and ChatGPT
+
+On claude.ai, add a custom connector with `https://<agency>.<base-domain>/api/mcp`. On ChatGPT, add it as a connector in developer mode. Sign in as the Director, approve, then for each switch:
+
+- **Reading:** ask for a list and one record. Check another agency's ID and a malformed ID get the same refusal.
+- **Changes:** ask for a change. The app must show the whole summary and ask before calling `confirm_change`. Confirm once, then repeat the confirmation and check nothing happens twice.
+- **Limits:** untick the area in Settings and check the next call is refused without reconnecting.
+- **History:** check each call appears under AI activity in Connected apps and in Tracking.
+
+Use demo accounts and designated test recipients, since messages, invitations and notifications are real.
+
+## Withdrawing
+
+- **One area for one app:** untick it in Settings → Connected apps. The next call is refused.
+- **A whole switch:** set it to `false` on every replica. Pending proposals for it can't be confirmed. Completed changes stay.
+- **Every connection:** disconnect the app in Settings, which ends its grants. Data already shared can't be recalled.
+- **Older images:** before rolling back to an image that predates an area, untick its areas, turn off client access and disconnect affected grants. Keep the schema; it is only added to.
+
+## Known limits
+
+- Confirmation relies on the app asking the person. CpsDesk proves what was confirmed, not that a person said yes.
+- Text people typed comes back labelled as untrusted, which lowers the risk of hidden instructions but can't remove it.
+- A team form with a required file, and any file upload, must be completed in the portal.
+- Real-client tests so far cover `whoami` only: ChatGPT on 15 December 2026 and Claude on 19 December 2026.
