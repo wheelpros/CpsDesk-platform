@@ -15,7 +15,7 @@ import {
 import { useVisits } from "./steps/use-visits";
 
 /** The state of the builder: the draft, where the person is in it, and what is left to finish. */
-export function useBuilder(initial: FormDraft) {
+export function useBuilder(initial: FormDraft, audience: "client" | "team" = "client") {
   const { t } = useTranslation();
   const [draft, update] = useState(initial);
   const [step, setStep] = useState<BuilderStep>(1);
@@ -26,7 +26,9 @@ export function useBuilder(initial: FormDraft) {
   const visits = useVisits();
   const focus = useFocusTarget();
 
-  const checks = checksOf(draft);
+  const checks = checksOf(draft).filter(
+    (check) => audience === "client" || check.key !== fieldKey.client,
+  );
   // What the person has been told is missing. It stays until fixed, so a step's mark
   // doesn't drop while its field has focus.
   const outstanding = checks.filter(({ key, step: of }) => visits.isVisited(key) || tried.has(of));
@@ -121,6 +123,7 @@ export function useBuilder(initial: FormDraft) {
   };
 
   return {
+    audience,
     draft,
     update,
     step,

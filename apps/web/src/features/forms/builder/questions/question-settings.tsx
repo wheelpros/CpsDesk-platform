@@ -12,7 +12,7 @@ import { changeQuestion, moveToSection, sectionOf } from "../draft/draft-edits";
 /** What the answer is, whether it must be given, and which section the question sits in. */
 export function QuestionSettings({ question }: { question: DraftQuestion }) {
   const { t } = useTranslation();
-  const { draft, update, sectioned } = useBuilderContext();
+  const { draft, update, sectioned, audience } = useBuilderContext();
   const requiredId = useId();
   const change = (next: Partial<DraftQuestion>) =>
     update(changeQuestion(draft, question.key, next));
@@ -26,7 +26,7 @@ export function QuestionSettings({ question }: { question: DraftQuestion }) {
       />
       {question.type === "checklist" && (
         <Setting
-          label={t("forms.builder.clientChooses")}
+          label={t(audience === "client" ? "forms.builder.clientChooses" : "teamForms.choices")}
           value={question.single ? "one" : "several"}
           options={[
             ["several", t("forms.builder.several")],
