@@ -12,7 +12,7 @@ import type { Send } from "./changes";
 
 export const scope = ["whoami", "projects:read", "messages:read", ...CLIENT_SCOPES].join(" ");
 export function clientFixture() {
-  const fixture = mcpFixture(false, true, true, true, true, true);
+  const fixture = mcpFixture(false, true, true, true, false, true, false, false, true);
   let owner: string, clientId: string;
   const login = (email: string) =>
     signIn(fixture().portal.app, "demo", DEMO_PASSWORD, email + "@acme.test");
