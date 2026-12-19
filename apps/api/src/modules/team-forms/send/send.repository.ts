@@ -39,11 +39,25 @@ function colleagues(tx: TenantTx, senderId: string) {
     .orderBy(asc(users.name), asc(users.id));
 }
 
+async function chosen(tx: TenantTx, senderId: string, audience: SendTeamForm["audience"]) {
+  const picked = new Set(audience.userIds);
+  const people = (await colleagues(tx, senderId)).filter(
+    (p) => audience.everyone || picked.has(p.id) || (p.role && audience.roles.includes(p.role)),
+  );
+  const ids = new Set(people.map((p) => p.id));
+  if (audience.userIds.some((id) => !ids.has(id))) throw notFound();
+  if (!people.length) throw new ConflictException("No recipients");
+  return people;
+}
+
 @Injectable()
 export class SendRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
   options(agencyId: string, senderId: string) {
     return withTenant(this.db, agencyId, (tx) => colleagues(tx, senderId));
+  }
+  recipients(agencyId: string, senderId: string, audience: SendTeamForm["audience"]) {
+    return withTenant(this.db, agencyId, (tx) => chosen(tx, senderId, audience));
   }
   send(agencyId: string, senderId: string, input: SendTeamForm, actor: Actor) {
     return withTenant(this.db, agencyId, async (tx) => {
@@ -51,14 +65,7 @@ export class SendRepository {
       // Before the audience is resolved: the team may have changed since the first send.
       const earlier = idempotencyKey && (await sentEarlier(tx, senderId, idempotencyKey));
       if (earlier) return { id: earlier.id, recipientIds: [] };
-      const people = await colleagues(tx, senderId);
-      const chosen = new Set(audience.userIds);
-      const recipients = people.filter(
-        (p) => audience.everyone || chosen.has(p.id) || (p.role && audience.roles.includes(p.role)),
-      );
-      const ids = new Set(recipients.map((p) => p.id));
-      if (audience.userIds.some((id) => !ids.has(id))) throw notFound();
-      if (!recipients.length) throw new ConflictException("No recipients");
+      const recipients = await chosen(tx, senderId, audience);
       const [form] = await tx
         .insert(teamForms)
         .values({ agencyId, senderId, title, description, dueDate, idempotencyKey })
@@ -91,7 +98,7 @@ export class SendRepository {
         targetType: "team_form",
         targetId: formId,
       });
-      return { id: formId, recipientIds: [...ids] };
+      return { id: formId, recipientIds: recipients.map((p) => p.id) };
     });
   }
   state(agencyId: string, viewer: TeamViewer, id: string, closed: boolean, actor: Actor) {

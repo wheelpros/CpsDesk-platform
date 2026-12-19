@@ -1,5 +1,6 @@
 import { ChangeTools } from "../changes/change-tools";
 import { ContentReads } from "../../content/content.mcp";
+import { TeamFormReads } from "../../team-forms/team-forms.mcp";
 import { FormReads } from "../../forms/forms.mcp";
 import { InquiryReads } from "../../inquiries/inquiries.mcp";
 import { ReportReads } from "../../reports/reports.mcp";
@@ -57,6 +58,7 @@ export class ToolRegistry {
     appointmentReads: AppointmentReads,
     notificationReads: NotificationReads,
     announcementReads: AnnouncementReads,
+    teamFormReads: TeamFormReads,
   ) {
     this.staffEnabled = catalog.staffEnabled;
     const staff = [
@@ -72,6 +74,7 @@ export class ToolRegistry {
     ];
     const modules = [
       ...(this.staffEnabled ? staff : []),
+      ...(catalog.teamFormsEnabled ? [teamFormReads] : []),
       summaryRead,
       clientReads,
       projectReads,

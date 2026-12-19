@@ -1,6 +1,7 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
 import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { PermissionService } from "../../core/permissions/permission.service";
+import type { StaffPrincipal } from "../mcp/access/principal";
 
 export interface TeamViewer {
   id: string;
@@ -22,6 +23,20 @@ export class TeamViewers {
       canSend: held.includes("team_forms.send"),
     };
   }
+}
+
+/** Through a connected app, no one reaches more than they held when they approved it. */
+export function connectedViewer(
+  principal: StaffPrincipal,
+  area: "team_forms:read" | "team_forms:write",
+): TeamViewer {
+  const holds = principal.access.get(area);
+  return {
+    id: principal.userId,
+    director: principal.directorFor?.(area) ?? false,
+    readsAll: holds?.has("team_forms.responses") ?? false,
+    canSend: holds?.has("team_forms.send") ?? false,
+  };
 }
 
 export function rights(viewer: TeamViewer, senderId: string) {

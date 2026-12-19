@@ -20,6 +20,10 @@ const envSchema = z
       .enum(["true", "false"])
       .transform((value) => value === "true")
       .optional(),
+    MCP_TEAM_FORMS: z
+      .enum(["true", "false"])
+      .transform((value) => value === "true")
+      .optional(),
     MCP_ADMIN_CHANGES: z
       .enum(["true", "false"])
       .transform((value) => value === "true")

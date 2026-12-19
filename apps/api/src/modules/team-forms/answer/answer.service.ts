@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { TeamSubmission } from "@cpsdesk/contracts";
-import type { Actor } from "@cpsdesk/db";
+import { afterCommit, type Actor } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { StorageService } from "../../../core/storage/storage.service";
@@ -32,7 +32,7 @@ export class TeamAnswerService {
       input,
       actor,
     );
-    await this.storage.removeQuietly(keys);
+    await afterCommit(() => this.storage.removeQuietly(keys));
   }
   async uploader(agencyId: string, user: UserRow, formId: string, questionId: string) {
     if (!isUuid(formId) || !isUuid(questionId)) throw notFound();

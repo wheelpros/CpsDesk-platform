@@ -21,6 +21,8 @@ it("offers only what was asked for, is allowed and the person can open", () => {
     "profile:write",
     "phase_deletion:write",
     "profile_photo:write",
+    "team_forms:read",
+    "team_form_answers:write",
   ]);
   expect(offeredAccess(ACCESS_SCOPES, ["projects:read"], held)).toEqual(["projects:read"]);
   expect(offeredAccess(["clients:read"], ACCESS_SCOPES, held)).toEqual(["clients:read"]);
@@ -66,13 +68,21 @@ it("requires each area's permission independently from the dashboard", () => {
   const open = (key: Permission) => [
     ...liveAccess({ allowed: ACCESS_SCOPES, approved }, holding(key)).keys(),
   ];
-  expect(open("pages.dashboard")).toEqual(["work:read", "profile:write", "profile_photo:write"]);
+  expect(open("pages.dashboard")).toEqual([
+    "work:read",
+    "profile:write",
+    "profile_photo:write",
+    "team_forms:read",
+    "team_form_answers:write",
+  ]);
   expect(open("pages.notifications")).toEqual([
     "notifications:read",
     "announcements:read",
     "notifications:write",
     "profile:write",
     "profile_photo:write",
+    "team_forms:read",
+    "team_form_answers:write",
   ]);
 });
 
@@ -121,4 +131,17 @@ it("binds staff and permission approvals to the approving role and caps phase de
       "phase_deletion:write",
     ]);
   expect(liveAccess({ allowed, approved }, holding(), "admin").size).toBe(0);
+});
+
+it("freezes who may read every team form answer and requires the right to send", () => {
+  const allowed = ["team_forms:read", "team_forms:write"] as const;
+  expect(offeredAccess(allowed, allowed, holding())).toEqual(["team_forms:read"]);
+  const approved = captureCeiling(allowed, holding("team_forms.send"), "admin");
+  const access = liveAccess({ allowed, approved }, all, "director");
+  expect(access.get("team_forms:read")).toEqual(holding());
+  expect(approved["team_forms:write"]).toEqual([]);
+  expect(captureCeiling(allowed, all, "director")).toEqual({
+    "team_forms:read": ["team_forms.responses", "role.director"],
+    "team_forms:write": ["role.director"],
+  });
 });

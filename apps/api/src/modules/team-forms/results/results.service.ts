@@ -5,7 +5,7 @@ import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { listSeparatorOf } from "../../../core/i18n/list-separator";
 import { StorageService } from "../../../core/storage/storage.service";
-import { TeamViewers } from "../team-viewer";
+import { TeamViewers, type TeamViewer } from "../team-viewer";
 import { ResultsRepository } from "./results.repository";
 
 const headings: Record<Locale, [string, string]> = {
@@ -25,10 +25,16 @@ export class TeamResultsService {
     private readonly storage: StorageService,
   ) {}
   async page(agencyId: string, user: UserRow, id: string, page: number) {
+    return this.pageFor(agencyId, await this.viewers.of(agencyId, user), id, page);
+  }
+  async pageFor(agencyId: string, viewer: TeamViewer, id: string, page: number) {
     if (!isUuid(id)) throw notFound();
-    return teamResultsPage.parse(
-      await this.results.page(agencyId, await this.viewers.of(agencyId, user), id, page),
-    );
+    return teamResultsPage.parse(await this.results.page(agencyId, viewer, id, page));
+  }
+  /** One recipient's answers, or null while they haven't sent them. */
+  async answersOf(agencyId: string, viewer: TeamViewer, id: string, userId: string) {
+    if (!isUuid(id) || !isUuid(userId)) throw notFound();
+    return this.results.answersOf(agencyId, viewer, id, userId);
   }
   async link(agencyId: string, user: UserRow, id: string, fileId: string, actor: Actor) {
     if (!isUuid(id) || !isUuid(fileId)) throw notFound();

@@ -2,6 +2,7 @@ import {
   ADMIN_SCOPES,
   IMAGE_SCOPES,
   SHARED_SCOPES,
+  TEAM_FORM_SCOPES,
   WRITE_SCOPES,
   type AccessScope,
 } from "@cpsdesk/contracts";
@@ -28,6 +29,7 @@ const areas: AccessScope[] = [
   ...IMAGE_SCOPES,
   ...SHARED_SCOPES,
   ...ADMIN_SCOPES,
+  ...TEAM_FORM_SCOPES,
 ];
 
 const openBrowser = consentFixture({ access: areas });

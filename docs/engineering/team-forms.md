@@ -27,4 +27,4 @@ Apply migrations 0069 to 0071 before deploying the API. They add four agency-sco
 
 Audit entries identify the action and form without recording answers. Keep the `forms.team` notification and `team_form` audit readers compatible when rolling back after the first send. Disable sends first, drain pending deliveries and preserve the new tables and private objects for recovery.
 
-Run the API isolation suite in `apps/api/test/api/isolation/team-forms.test.ts` and the English and Arabic journeys in `apps/web/e2e/forms/team-forms.spec.ts` on desktop and phone. The connected-app tools and prompts depend on the separate shared changes work.
+Run the API isolation suite in `apps/api/test/api/isolation/team-forms.test.ts` and the English and Arabic journeys in `apps/web/e2e/forms/team-forms.spec.ts` on desktop and phone. Connected apps use the [team form tools](mcp-team-forms.md).
