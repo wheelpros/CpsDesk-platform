@@ -1,7 +1,12 @@
-import { clientReadAreas } from "@cpsdesk/contracts";
 import { expect, it, beforeAll } from "vitest";
 import { z } from "zod";
-import { READ_SCOPES, WRITE_SCOPES, personalAreas, readNames } from "@cpsdesk/contracts";
+import {
+  READ_SCOPES,
+  WRITE_SCOPES,
+  coreReadAreas,
+  personalAreas,
+  staffReadAreas,
+} from "@cpsdesk/contracts";
 import { mcpFixture } from "../support/mcp/fixture";
 import { staffConnection } from "../support/mcp/staff-reads";
 import { staffRecords, type Records } from "../support/mcp/staff-records";
@@ -39,8 +44,7 @@ it("discovers 61 tools including confirmation with change annotations", async ()
   expect(result.tools.map((t) => t.name).sort()).toEqual(
     [
       "whoami",
-      ...readNames.filter((n) => !(n in clientReadAreas)),
-      ...Object.keys(personalAreas),
+      ...Object.keys({ ...coreReadAreas, ...staffReadAreas, ...personalAreas }),
       "confirm_change",
     ].sort(),
   );

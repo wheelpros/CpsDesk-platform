@@ -35,6 +35,7 @@ export * from "./meetings/booking-requests";
 export * from "./library/library";
 export * from "./library/library-shares";
 export * from "./forms/forms";
+export * from "./team-forms/team-forms";
 export * from "./forms/form-questions";
 export * from "./forms/form-answers";
 export * from "./forms/form-drafts";

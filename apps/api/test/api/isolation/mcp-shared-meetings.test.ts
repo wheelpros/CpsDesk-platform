@@ -7,7 +7,7 @@ import { caller } from "../support/people";
 import { withoutAuditInsert } from "../support/mcp/audit-failure.repository";
 import type { Meeting } from "@cpsdesk/contracts";
 
-const fixture = mcpFixture(false, true, true, true, true);
+const fixture = mcpFixture(false, true, true, true, false, true);
 let send: Send;
 const guest = { kind: "guest", name: "Test", email: "booking@example.test" };
 const booking = { attendee: guest, topic: "Check schedule", durationMinutes: 30, windowDays: 7 };

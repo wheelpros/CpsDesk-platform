@@ -29,7 +29,7 @@ import { ClientContentService } from "./profile/client-content.service";
     PostsController,
     ClientContentController,
   ],
-  exports: [PostChecks, PostsService],
+  exports: [PostChecks, PostsService, ContentFilesService],
   providers: [
     ApprovalNotifier,
     ApprovalRecipientsRepository,

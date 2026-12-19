@@ -8,8 +8,8 @@ import type {
   StaffQuery,
   UpdateStaff,
 } from "@cpsdesk/contracts";
-import type { Actor, AgencyRow } from "@cpsdesk/db";
-import { staffActionRefusal, type StaffAction } from "@cpsdesk/permissions";
+import { afterCommit, type Actor, type AgencyRow } from "@cpsdesk/db";
+import { isStaffRole, staffActionRefusal, type StaffAction } from "@cpsdesk/permissions";
 import { InvitationMailer } from "../../../core/auth/account-tokens/invitation/invitation.mailer";
 import { STAFF_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/invitation-lifetimes";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
@@ -54,6 +54,12 @@ export class StaffService {
     return { people: people.map((person) => ({ ...person, role: person.role! })), departments };
   }
 
+  async prepareInvite(agencyId: string, input: InviteStaff) {
+    const placement = await this.choices.assertValid(agencyId, null, input);
+    if (await this.list.emailTaken(agencyId, input.email)) throw new ConflictException();
+    return placement;
+  }
+
   async invite(
     agency: AgencyRow,
     inviter: UserRow,
@@ -68,8 +74,32 @@ export class StaffService {
         message: "This email already has an account here",
       });
     }
-    this.sendInvitation(agency, inviter, input, outcome.token);
+    await afterCommit(async () => this.sendInvitation(agency, inviter, input, outcome.token));
     return { id: outcome.id };
+  }
+
+  async prepareUpdate(
+    agencyId: string,
+    viewerId: string,
+    id: string,
+    fields: UpdateStaff | Pick<UpdateStaff, "reportsToId">,
+  ) {
+    const { viewer, target, row } = await this.pair(agencyId, viewerId, id);
+    this.assertMay(viewer, target, "edit");
+    if (!row.role || !isStaffRole(row.role)) throw notFound();
+    const input =
+      "role" in fields
+        ? fields
+        : {
+            ...fields,
+            name: row.name,
+            departmentId: row.departmentId,
+            role: row.role,
+          };
+    if (input.role !== row.role) this.assertMay(viewer, target, "role");
+    if (input.reportsToId !== row.managerId) this.assertMay(viewer, target, "manager");
+    const placement = await this.choices.assertValid(agencyId, row, input);
+    return { row, viewer, target, input, placement };
   }
 
   async update(
@@ -79,13 +109,15 @@ export class StaffService {
     input: UpdateStaff,
     actor: Actor,
   ): Promise<StaffMember> {
-    const { viewer, target, row } = await this.pair(agencyId, viewerId, id);
-    this.assertMay(viewer, target, "edit");
-    if (input.role !== row.role) this.assertMay(viewer, target, "role");
-    if (input.reportsToId !== row.managerId) this.assertMay(viewer, target, "manager");
-    await this.choices.assertValid(agencyId, row, input);
+    const { viewer } = await this.prepareUpdate(agencyId, viewerId, id, input);
     await this.writes.update(agencyId, id, input, actor);
     return this.member(agencyId, viewer, id);
+  }
+
+  async prepareActive(agencyId: string, viewerId: string, id: string) {
+    const pair = await this.pair(agencyId, viewerId, id);
+    this.assertMay(pair.viewer, pair.target, "active");
+    return pair;
   }
 
   async setActive(
@@ -95,8 +127,7 @@ export class StaffService {
     active: boolean,
     actor: Actor,
   ): Promise<StaffMember> {
-    const { viewer, target } = await this.pair(agencyId, viewerId, id);
-    this.assertMay(viewer, target, "active");
+    const { viewer } = await this.prepareActive(agencyId, viewerId, id);
     await this.writes.setActive(agencyId, id, active, actor);
     return this.member(agencyId, viewer, id);
   }

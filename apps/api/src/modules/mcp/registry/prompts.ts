@@ -1,11 +1,11 @@
 import type { McpServer } from "@modelcontextprotocol/server";
-import type { ReadName } from "@cpsdesk/contracts";
+import type { ChangeName, ReadName } from "@cpsdesk/contracts";
 import type { StaffTool } from "./staff-tool";
 
 interface Prompt {
   name: string;
   title: string;
-  needs: ReadName[];
+  needs: (ReadName | ChangeName)[];
   task: string;
 }
 const prompts: Prompt[] = [
@@ -62,6 +62,18 @@ const prompts: Prompt[] = [
     title: "New client setup",
     needs: ["search_clients", "get_client_overview", "get_client_team"],
     task: "Ask for the company name and check for a matching client. Verify its assigned team if present. Draft a setup checklist and identify missing information without creating accounts.",
+  },
+  {
+    name: "fill_in_team_form",
+    title: "Fill in a team form",
+    needs: ["list_team_forms", "get_team_form", "answer_team_form"],
+    task: "Ask which team form to answer. Stop if it is closed, already answered, or needs a required file, which only the portal accepts. Show who sent it and the due date. Ask its questions one at a time as written and use only what the person says. Let them change anything, explain that answers are final once sent, then prepare them for confirmation.",
+  },
+  {
+    name: "team_form_answers",
+    title: "Team form answers",
+    needs: ["list_team_forms", "get_team_form"],
+    task: "Ask which team form to summarize. If canReadAll is false, say that only the sender, the Director and permitted colleagues can read every answer, and stop. Report who answered and who is still waiting, then read each person's answers by personId. Summarize question by question, count the choices and quote briefly with names.",
   },
 ];
 

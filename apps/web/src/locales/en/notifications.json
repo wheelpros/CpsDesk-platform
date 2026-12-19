@@ -55,6 +55,7 @@
     "kinds": {
       "forms": {
         "needs_review": "<b>{{actor}}</b> sent <b>{{title}}</b> for review",
+        "team": "A new form is waiting for you: <b>{{title}}</b>",
         "released": "A new form is waiting for you: <b>{{title}}</b>",
         "changed": "<b>{{title}}</b> was updated",
         "approved": "<b>{{actor}}</b> approved <b>{{title}}</b>",

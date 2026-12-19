@@ -1,10 +1,13 @@
 import { Inject, Injectable } from "@nestjs/common";
 import {
   CORE_SCOPES,
+  IMAGE_SCOPES,
+  TEAM_FORM_SCOPES,
   READ_SCOPES,
   WRITE_SCOPES,
   SHARED_SCOPES,
   CLIENT_SCOPES,
+  ADMIN_SCOPES,
   accessScope,
   type AccessScope,
 } from "@cpsdesk/contracts";
@@ -31,14 +34,29 @@ export class AccessCatalog {
       this.changesEnabled && !!this.config?.MCP_SHARED_CHANGES && !!this.config.MCP_CLIENT_ACCOUNTS
     );
   }
+  get imagesEnabled() {
+    return this.changesEnabled && !!this.config?.MCP_IMAGE_LINKS;
+  }
+  get teamFormsEnabled() {
+    return (
+      this.staffEnabled &&
+      this.changesEnabled &&
+      !!this.config?.MCP_SHARED_CHANGES &&
+      !!this.config.MCP_TEAM_FORMS
+    );
+  }
   get released(): readonly AccessScope[] {
     if (!this.config?.MCP_CORE_READS) return identityOnly;
     const reads = this.staffEnabled ? READ_SCOPES : CORE_SCOPES;
     if (!this.changesEnabled) return reads;
+    const shared = this.config.MCP_SHARED_CHANGES;
     return [
       ...reads,
       ...WRITE_SCOPES,
-      ...(this.config.MCP_SHARED_CHANGES ? SHARED_SCOPES : []),
+      ...(shared ? SHARED_SCOPES : []),
+      ...(shared && this.config.MCP_ADMIN_CHANGES ? ADMIN_SCOPES : []),
+      ...(this.imagesEnabled ? IMAGE_SCOPES : []),
+      ...(this.teamFormsEnabled ? TEAM_FORM_SCOPES : []),
       ...(this.clientsEnabled ? CLIENT_SCOPES : []),
     ];
   }

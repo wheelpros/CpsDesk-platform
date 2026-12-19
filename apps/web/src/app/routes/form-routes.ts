@@ -9,7 +9,10 @@ import { appRoute } from "./app-route";
 export const formsRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "/forms",
-  validateSearch: z.object({ open: z.uuid().optional().catch(undefined) }),
+  validateSearch: z.object({
+    team: z.boolean().optional().catch(undefined),
+    open: z.uuid().optional().catch(undefined),
+  }),
   component: FormsPage,
 });
 

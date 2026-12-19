@@ -47,7 +47,18 @@ export const SHARED_SCOPES = [
   "profile:write",
   "website:write",
 ] as const;
+export const ADMIN_SCOPES = ["staff:write", "permissions:write", "phase_deletion:write"] as const;
 export const READ_SCOPES = [...CORE_SCOPES, ...STAFF_SCOPES] as const;
+export const IMAGE_SCOPES = [
+  "content_images:write",
+  "branding:write",
+  "profile_photo:write",
+] as const;
+export const TEAM_FORM_SCOPES = [
+  "team_forms:read",
+  "team_forms:write",
+  "team_form_answers:write",
+] as const;
 export const CLIENT_SCOPES = [
   "my_overview:read",
   "my_calendar:read",
@@ -71,7 +82,14 @@ export const CLIENT_SCOPES = [
 export type ClientScope = (typeof CLIENT_SCOPES)[number];
 export const isClientScope = (scope: string): scope is ClientScope =>
   CLIENT_SCOPES.some((area) => area === scope);
-export const STAFF_ACCESS = [...READ_SCOPES, ...WRITE_SCOPES, ...SHARED_SCOPES] as const;
+export const STAFF_ACCESS = [
+  ...READ_SCOPES,
+  ...WRITE_SCOPES,
+  ...SHARED_SCOPES,
+  ...ADMIN_SCOPES,
+  ...IMAGE_SCOPES,
+  ...TEAM_FORM_SCOPES,
+] as const;
 export const ACCESS_SCOPES = [...STAFF_ACCESS, ...CLIENT_SCOPES] as const;
 export const accessScope = z.enum(ACCESS_SCOPES);
 export type AccessScope = z.infer<typeof accessScope>;

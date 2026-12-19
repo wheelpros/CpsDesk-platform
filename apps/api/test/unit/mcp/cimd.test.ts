@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { approveDocument, documentProfile } from "../../../src/modules/oauth/cimd/document";
-import { publicAddress } from "../../../src/modules/oauth/cimd/destination";
+import { publicAddress } from "../../../src/core/http/public-address";
 import { freshness } from "../../../src/modules/oauth/cimd/freshness";
 
 const id = "https://chatgpt.com/oauth/client.json";

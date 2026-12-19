@@ -1,8 +1,7 @@
-import { clientReadAreas } from "@cpsdesk/contracts";
 import { agencyIdOf } from "../support/people";
 import { beforeAll, expect, it } from "vitest";
 import { z } from "zod";
-import { readNames, contentWarning, staffReadAreas } from "@cpsdesk/contracts";
+import { contentWarning, coreReadAreas, staffReadAreas } from "@cpsdesk/contracts";
 import { mcpFixture } from "../support/mcp/fixture";
 import { staffConnection } from "../support/mcp/staff-reads";
 import { hidden, message, staffRecords, type Records } from "../support/mcp/staff-records";
@@ -62,7 +61,7 @@ it("offers all 44 read-only tools on a fully approved connection", async () => {
     })
     .parse(await res.json());
   expect(result.tools.map((t) => t.name).sort()).toEqual(
-    ["whoami", ...readNames.filter((n) => !(n in clientReadAreas))].sort(),
+    ["whoami", ...Object.keys({ ...coreReadAreas, ...staffReadAreas })].sort(),
   );
 });
 

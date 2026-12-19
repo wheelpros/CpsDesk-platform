@@ -147,6 +147,14 @@ export const CONNECTED_APPS: MenuItem = {
 };
 
 function isOpen(person: MenuPerson, item: MenuItem, counts: ShellCounts): boolean {
+  if (
+    item.badge === "teamForms" &&
+    person.kind === "staff" &&
+    (counts.teamForms !== undefined ||
+      person.permissions.includes("team_forms.send") ||
+      person.permissions.includes("team_forms.responses"))
+  )
+    return true;
   if (item.ownerOnly && !person.ownsCompany) return false;
   if (!item.page || person.permissions.includes(item.page)) return true;
   return Boolean(item.showWhileWaiting && item.badge && (counts[item.badge] ?? 0) > 0);
@@ -184,6 +192,8 @@ export function pageAt(person: MenuPerson, pathname: string): MenuItem | undefin
 /** Whether this person may open the page at a path. Paths outside their menu are closed. */
 export function canOpen(person: MenuPerson, pathname: string, counts: ShellCounts = {}): boolean {
   const page = pageAt(person, pathname);
+  if (page?.badge === "teamForms" && pathname !== "/forms" && pathname !== "/forms/")
+    return person.permissions.includes("pages.forms");
   return Boolean(page && isOpen(person, page, counts));
 }
 

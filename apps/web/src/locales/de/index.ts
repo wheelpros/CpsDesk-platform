@@ -20,6 +20,7 @@ import meetingsBooking from "./meetings-booking.json" with { type: "json" };
 import files from "./files.json" with { type: "json" };
 import filesFolders from "./files-folders.json" with { type: "json" };
 import filesSharing from "./files-sharing.json" with { type: "json" };
+import teamForms from "./team-forms.json" with { type: "json" };
 import forms from "./forms.json" with { type: "json" };
 import formsDetails from "./forms-details.json" with { type: "json" };
 import formsBuilder from "./forms-builder.json" with { type: "json" };
@@ -61,6 +62,7 @@ export default mergeAreas(
   files,
   filesFolders,
   filesSharing,
+  teamForms,
   forms,
   formsDetails,
   formsBuilder,

@@ -1,8 +1,8 @@
-import { ForbiddenException, Logger, NotFoundException } from "@nestjs/common";
+import { ForbiddenException, NotFoundException } from "@nestjs/common";
 import { z } from "zod";
 import {
   contentWarning,
-  staffReadAreas,
+  coreReadAreas,
   readAreas,
   readReply,
   type ReadName,
@@ -10,6 +10,7 @@ import {
 import type { Permission } from "@cpsdesk/permissions";
 import type { StaffPrincipal } from "../access/principal";
 import { attachRecord } from "./attachments";
+import { logFailure } from "./log-failure";
 import type { StaffTool } from "./staff-tool";
 
 // Publish a compact envelope for the additional tools so a fully approved list
@@ -17,20 +18,8 @@ import type { StaffTool } from "./staff-tool";
 const envelope = readReply(z.looseObject({}));
 export const readFailure = "Unable to read this data. Try again later.";
 
-const logger = new Logger("ReadTool");
-
 const isHidden = (error: unknown) =>
   error instanceof NotFoundException || error instanceof ForbiddenException;
-
-// Only the type is safe to log. Messages can contain queries and private values.
-function logFailure(operation: ReadName, requestId: string, error: unknown) {
-  logger.error({
-    event: "mcp_read_failed",
-    operation,
-    requestId,
-    errorType: error instanceof Error ? error.name : "unknown",
-  });
-}
 
 export function readTool<Input extends z.ZodObject>(
   name: ReadName,
@@ -62,7 +51,10 @@ export function readTool<Input extends z.ZodObject>(
           const data = await run(principal, input.parse(args), holds);
           return outputSchema.parse({ warning: contentWarning, untrusted_content: data });
         } catch (error) {
-          if (!isHidden(error) && !signal.aborted) logFailure(name, principal.requestId, error);
+          if (!isHidden(error) && !signal.aborted) {
+            const { requestId } = principal;
+            logFailure({ event: "mcp_read_failed", operation: name, requestId }, error);
+          }
           throw error;
         }
       }
@@ -77,7 +69,7 @@ export function readTool<Input extends z.ZodObject>(
           inputSchema,
           ...(hasWrites
             ? {}
-            : { outputSchema: Object.hasOwn(staffReadAreas, name) ? envelope : outputSchema }),
+            : { outputSchema: Object.hasOwn(coreReadAreas, name) ? outputSchema : envelope }),
           annotations: {
             readOnlyHint: true,
             destructiveHint: false,

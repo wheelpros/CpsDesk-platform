@@ -17,6 +17,8 @@ export function noticeLink(item: NotificationItem, side: Side) {
   if (item.gone) return null;
   const id = item.target.id;
   switch (item.target.type) {
+    case "team_form":
+      return linkOptions({ to: "/forms", search: { team: true, open: id } });
     case "form":
       return formLink(item, side);
     case "meeting":

@@ -1,6 +1,7 @@
 import { AccountReads } from "../client/client-reads";
 import { ChangeTools } from "../changes/change-tools";
 import { ContentReads } from "../../content/content.mcp";
+import { TeamFormReads } from "../../team-forms/team-forms.mcp";
 import { FormReads } from "../../forms/forms.mcp";
 import { InquiryReads } from "../../inquiries/inquiries.mcp";
 import { ReportReads } from "../../reports/reports.mcp";
@@ -28,6 +29,7 @@ export function checkTools(tools: readonly StaffTool[], released: readonly Acces
   if (new Set(tools.map((tool) => tool.name)).size !== tools.length)
     throw new Error("Duplicate tool name");
   const used = new Set(tools.flatMap((tool) => tool.access ?? []));
+  for (const tool of tools) if (tool.imageAccess) used.add(tool.imageAccess);
   if (released.length !== used.size || !released.every((access) => used.has(access)))
     throw new Error("Released access and registered tools differ");
   return tools;
@@ -58,6 +60,7 @@ export class ToolRegistry {
     appointmentReads: AppointmentReads,
     notificationReads: NotificationReads,
     announcementReads: AnnouncementReads,
+    teamFormReads: TeamFormReads,
   ) {
     this.staffEnabled = catalog.staffEnabled;
     const staff = [
@@ -74,6 +77,7 @@ export class ToolRegistry {
     const modules = [
       ...(catalog.clientsEnabled ? [accounts] : []),
       ...(this.staffEnabled ? staff : []),
+      ...(catalog.teamFormsEnabled ? [teamFormReads] : []),
       summaryRead,
       clientReads,
       projectReads,

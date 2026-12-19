@@ -1,5 +1,7 @@
+import { createHash } from "node:crypto";
+import type { WebpImage } from "../../../core/storage/image/reencode-image";
 import type { Change } from "./change";
-import { isIdField, type RecordFacts, type RecordNames } from "./record-names";
+import { isNamedField, type RecordFacts, type RecordNames } from "./record-names";
 
 // Quote text, including embedded newlines and directional overrides. User text cannot
 // add apparent fields to the summary or change which fields are confirmed.
@@ -25,7 +27,7 @@ function display(value: unknown, indent: string, names: RecordNames, field = "")
       )
       .join("");
   }
-  const name = typeof value === "string" && isIdField(field) ? names[value.toLowerCase()] : null;
+  const name = typeof value === "string" && isNamedField(field) ? names[value.toLowerCase()] : null;
   return name ? quote(name) + " (" + quote(value) + ")" : quote(value);
 }
 
@@ -36,13 +38,25 @@ function quote(value: unknown) {
   );
 }
 
+export function withPicture(args: Record<string, unknown>, image?: WebpImage) {
+  if (!image) return args;
+  return { ...args, imageSha256: createHash("sha256").update(image.content).digest("hex") };
+}
+
+// Stored JSON doesn't keep the order of its fields.
+function sorted(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(sorted);
+  if (!value || typeof value !== "object") return value;
+  const fields = Object.entries(value).map(([key, item]) => [key, sorted(item)] as const);
+  return Object.fromEntries(fields.sort(([a], [b]) => (a < b ? -1 : 1)));
+}
+
 export function summaryOf(
   tool: Change,
   args: Record<string, unknown>,
   names: RecordNames,
   about?: RecordFacts,
 ) {
-  // Sorted, because stored JSON doesn't keep the order of its fields.
-  const currentRecord = about && Object.fromEntries(Object.entries(about).sort());
-  return tool.title + display(about ? { ...args, currentRecord } : args, "", names);
+  const shown = about ? { ...args, currentRecord: sorted(about) } : args;
+  return tool.title + display(shown, "", names);
 }

@@ -1,4 +1,10 @@
 import { ClientChanges } from "../client/client-changes";
+import { TeamFormChanges } from "../../team-forms/team-forms.changes";
+import { StaffChanges } from "../../settings/staff/staff.changes";
+import { PermissionChanges } from "../../settings/permissions/permissions.changes";
+import { BrandingChanges } from "../../settings/branding/branding.changes";
+import { PhotoChanges } from "../../photos/photos.changes";
+import { AccessCatalog } from "../../oauth/access-catalog";
 import { CommunicationsChanges } from "../../messages/communications.changes";
 import { AppointmentsChanges } from "../../meetings/appointments.changes";
 import { PublicationChanges } from "../../content/publication.changes";
@@ -6,7 +12,13 @@ import { ProjectPhaseChanges } from "../../projects/phases/project-phase.changes
 import { ReviewChanges } from "../../reports/review.changes";
 import { AccountChanges } from "../../profile/account.changes";
 import { HttpException, Injectable } from "@nestjs/common";
-import { SHARED_SCOPES, changeAreas, changeInputs, confirmInput } from "@cpsdesk/contracts";
+import {
+  SHARED_SCOPES,
+  changeAreas,
+  changeInputs,
+  textDraftInputs,
+  confirmInput,
+} from "@cpsdesk/contracts";
 import { z } from "zod";
 import { NoteChanges } from "../../clients/details/notes.changes";
 import { PhaseChanges } from "../../projects/phases/phases.changes";
@@ -16,6 +28,7 @@ import { InquiryChanges } from "../../inquiries/inquiries.changes";
 import { ReportChanges } from "../../reports/reports.changes";
 import { MessageChanges } from "../../messages/messages.changes";
 import { NotificationChanges } from "../../notifications/inbox/notifications.changes";
+import { logFailure } from "../registry/log-failure";
 import type { StaffTool } from "../registry/staff-tool";
 import { ConfirmationService, UnknownChange, StaleChange } from "./confirmation.service";
 import type { Change } from "./change";
@@ -36,6 +49,9 @@ export class ChangeTools {
   constructor(
     private readonly service: ConfirmationService,
     clients: ClientChanges,
+    private readonly catalog: AccessCatalog,
+    branding: BrandingChanges,
+    photos: PhotoChanges,
     notes: NoteChanges,
     phases: PhaseChanges,
     content: ContentChanges,
@@ -50,9 +66,13 @@ export class ChangeTools {
     projectPhase: ProjectPhaseChanges,
     review: ReviewChanges,
     account: AccountChanges,
+    staff: StaffChanges,
+    permissions: PermissionChanges,
+    teamForms: TeamFormChanges,
   ) {
     this.changes = [
       clients,
+      ...(catalog.imagesEnabled ? [branding, photos] : []),
       notes,
       phases,
       content,
@@ -67,6 +87,9 @@ export class ChangeTools {
       projectPhase,
       review,
       account,
+      staff,
+      permissions,
+      teamForms,
     ].flatMap((module) => module.tools());
   }
   tools() {
@@ -75,6 +98,7 @@ export class ChangeTools {
   private entry(tool?: Change): StaffTool {
     const name = tool?.name ?? "confirm_change";
     const inputSchema: z.ZodObject = tool ? changeInputs[tool.name] : confirmInput;
+    const draft = name === "create_content_draft" || name === "update_content_draft";
     const description = tool
       ? tool.immediate
         ? tool.title
@@ -83,26 +107,38 @@ export class ChangeTools {
     return {
       name,
       access: tool ? changeAreas[tool.name] : null,
+      imageAccess: draft && this.catalog.imagesEnabled ? "content_images:write" : undefined,
       available: (p) =>
         tool ? tool.available(p) : this.changes.some((t) => !t.immediate && t.available(p)),
       register: (server, p) => {
+        const linked = draft && this.catalog.imagesEnabled && p.access.has("content_images:write");
+        const downloads =
+          linked || name === "set_logo" || name === "set_my_photo" || name === "add_login_slide";
+        const schema: z.ZodObject = draft && !linked ? textDraftInputs[name] : inputSchema;
         server.registerTool(
           name,
           {
-            description,
-            inputSchema,
+            description: downloads
+              ? description +
+                " Use a public HTTPS imageUrl. The image is fetched during preparation."
+              : description,
+            inputSchema: schema,
             annotations: {
               readOnlyHint: false,
               destructiveHint: !tool,
               idempotentHint: !tool || tool.immediate,
               openWorldHint:
-                !tool &&
-                (!!p.clientAccountId || SHARED_SCOPES.some((scope) => p.access.has(scope))),
+                downloads ||
+                (!tool &&
+                  (!!p.clientAccountId ||
+                    p.access.has("staff:write") ||
+                    p.access.has("team_forms:write") ||
+                    SHARED_SCOPES.some((scope) => p.access.has(scope)))),
             },
           },
           async (args, ctx) => {
+            const { signal } = ctx.mcpReq;
             try {
-              const signal = ctx.mcpReq.signal;
               const structuredContent = tool
                 ? await this.service.prepare(p, tool, args, signal)
                 : await this.service.confirm(p, this.changes, confirmInput.parse(args), signal);
@@ -111,7 +147,12 @@ export class ChangeTools {
                 content: [{ type: "text" as const, text: JSON.stringify(structuredContent) }],
               };
             } catch (error) {
-              return { isError: true, content: [{ type: "text" as const, text: failure(error) }] };
+              const text = failure(error);
+              if (text === changeFailure && !signal.aborted) {
+                const { requestId } = p;
+                logFailure({ event: "mcp_change_failed", operation: name, requestId }, error);
+              }
+              return { isError: true, content: [{ type: "text" as const, text }] };
             }
           },
         );

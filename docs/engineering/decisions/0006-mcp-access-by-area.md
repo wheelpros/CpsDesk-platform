@@ -1,6 +1,6 @@
 # Grant connected apps access by area, and confirm changes in chat
 
-**Status** Accepted by the owner on 17 December 2026. [Core reads](../mcp-core-reads.md) are available behind a switch that defaults off. [Staff reads](../mcp-staff-reads.md) have a separate switch that also defaults off. [Confirmed changes](../mcp-confirmed-changes.md) require a separate switch that defaults off and separate write approvals. [Shared changes](../mcp-shared-changes.md) add eleven independent choices behind a further switch that defaults off.
+**Status** Accepted by the owner on 17 December 2026. [Core reads](../mcp-core-reads.md) are available behind a switch that defaults off. [Staff reads](../mcp-staff-reads.md) have a separate switch that also defaults off. [Confirmed changes](../mcp-confirmed-changes.md) require a separate switch that defaults off and separate write approvals. [Shared changes](../mcp-shared-changes.md) add eleven independent choices behind a further switch that defaults off. [Administrative changes](../mcp-admin-changes.md) add three separate choices for staff, permissions and phase deletion. [Team forms](../mcp-team-forms.md) add three more. All start off.
 
 ## Context
 

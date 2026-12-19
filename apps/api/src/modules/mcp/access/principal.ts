@@ -1,4 +1,4 @@
-import type { LiveAccess } from "../../connected-apps/access/staff-policy";
+import type { DirectorArea, LiveAccess } from "../../connected-apps/access/staff-policy";
 
 export interface StaffPrincipal {
   source: "mcp";
@@ -15,14 +15,7 @@ export interface StaffPrincipal {
   timeZone: string;
   displayName: string;
   /** Director-only visibility must hold both at approval and on this request. */
-  directorFor?: (
-    area:
-      | "reports:read"
-      | "messages:read"
-      | "messages:write"
-      | "chat_sending:write"
-      | "report_reviews:write",
-  ) => boolean;
+  directorFor?: (area: DirectorArea) => boolean;
   /** The areas open to this call, with the permissions each may use. Identity is always open. */
   access: LiveAccess;
 }

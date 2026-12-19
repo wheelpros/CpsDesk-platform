@@ -1,12 +1,16 @@
-import { clientReadAreas, clientChangeAreas } from "@cpsdesk/contracts";
+import { clientChangeAreas } from "@cpsdesk/contracts";
 import { expect, it, beforeAll } from "vitest";
 import { z } from "zod";
 import {
-  STAFF_ACCESS,
+  IMAGE_SCOPES,
+  READ_SCOPES,
+  adminAreas,
   SHARED_SCOPES,
   WRITE_SCOPES,
   changeNames,
-  readNames,
+  coreReadAreas,
+  staffReadAreas,
+  teamFormAreas,
 } from "@cpsdesk/contracts";
 import { mcpFixture } from "../support/mcp/fixture";
 import { staffConnection } from "../support/mcp/staff-reads";
@@ -16,12 +20,17 @@ import { caller, signInAs } from "../support/people";
 import { formBody } from "../support/form-fixtures";
 import { inquiryInput } from "../support/inquiry-fixtures";
 import { NO_ANSWERS, activity } from "../reports/reports-testbed";
-const fixture = mcpFixture(false, true, true, true, true);
+const fixture = mcpFixture(false, true, true, true, true, true);
 let own: Records;
 let send: Send;
 beforeAll(async () => {
   own = await staffRecords(fixture().portal, "demo");
-  send = await staffConnection(fixture, [...STAFF_ACCESS]);
+  send = await staffConnection(fixture, [
+    ...READ_SCOPES,
+    ...WRITE_SCOPES,
+    ...SHARED_SCOPES,
+    ...IMAGE_SCOPES,
+  ]);
 });
 async function get(path: string) {
   const { portal, cookie } = fixture();
@@ -30,7 +39,7 @@ async function get(path: string) {
   return response.json();
 }
 
-it("discovers all 81 tools across bounded pages with no gaps or duplicates", async () => {
+it("discovers all 87 tools, image links included, across bounded pages with no gaps or duplicates", async () => {
   const names: string[] = [];
   let cursor: string | undefined;
   for (let i = 0; i < 5; i++) {
@@ -50,12 +59,14 @@ it("discovers all 81 tools across bounded pages with no gaps or duplicates", asy
     if (!cursor) break;
   }
   expect(cursor).toBeUndefined();
-  expect(names.length).toBe(81);
+  expect(names.length).toBe(87);
   expect(names.sort()).toEqual(
     [
       "whoami",
-      ...readNames.filter((n) => !(n in clientReadAreas)),
-      ...changeNames.filter((n) => !(n in clientChangeAreas)),
+      ...Object.keys({ ...coreReadAreas, ...staffReadAreas }),
+      ...changeNames.filter(
+        (name) => !(name in adminAreas) && !(name in teamFormAreas) && !(name in clientChangeAreas),
+      ),
       "confirm_change",
     ].sort(),
   );

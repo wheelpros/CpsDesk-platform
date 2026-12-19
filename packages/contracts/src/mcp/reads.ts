@@ -66,7 +66,16 @@ export const clientReadAreas = {
   my_notifications: "my_notifications:read",
   get_my_announcement: "my_announcements:read",
 } as const satisfies Record<string, AccessScope>;
-export const readAreas = { ...coreReadAreas, ...staffReadAreas, ...clientReadAreas };
+export const teamFormReadAreas = {
+  list_team_forms: "team_forms:read",
+  get_team_form: "team_forms:read",
+} as const satisfies Record<string, AccessScope>;
+export const readAreas = {
+  ...coreReadAreas,
+  ...staffReadAreas,
+  ...teamFormReadAreas,
+  ...clientReadAreas,
+};
 export type ReadName = keyof typeof readAreas;
 export const readNames = Object.keys(readAreas) as ReadName[];
 
