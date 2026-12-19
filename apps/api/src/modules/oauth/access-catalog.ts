@@ -2,6 +2,7 @@ import { Inject, Injectable } from "@nestjs/common";
 import {
   CORE_SCOPES,
   IMAGE_SCOPES,
+  TEAM_FORM_SCOPES,
   READ_SCOPES,
   WRITE_SCOPES,
   SHARED_SCOPES,
@@ -30,6 +31,14 @@ export class AccessCatalog {
   get imagesEnabled() {
     return this.changesEnabled && !!this.config?.MCP_IMAGE_LINKS;
   }
+  get teamFormsEnabled() {
+    return (
+      this.staffEnabled &&
+      this.changesEnabled &&
+      !!this.config?.MCP_SHARED_CHANGES &&
+      !!this.config.MCP_TEAM_FORMS
+    );
+  }
   get released(): readonly AccessScope[] {
     if (!this.config?.MCP_CORE_READS) return identityOnly;
     const reads = this.staffEnabled ? READ_SCOPES : CORE_SCOPES;
@@ -41,6 +50,7 @@ export class AccessCatalog {
       ...(shared ? SHARED_SCOPES : []),
       ...(shared && this.config.MCP_ADMIN_CHANGES ? ADMIN_SCOPES : []),
       ...(this.imagesEnabled ? IMAGE_SCOPES : []),
+      ...(this.teamFormsEnabled ? TEAM_FORM_SCOPES : []),
     ];
   }
 

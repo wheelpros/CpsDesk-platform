@@ -64,6 +64,18 @@ export class ResultsRepository {
       };
     });
   }
+  answersOf(agencyId: string, viewer: TeamViewer, id: string, userId: string) {
+    return withTenant(this.db, agencyId, async (tx) => {
+      await access(tx, viewer, id);
+      const [recipient] = await tx
+        .select({ submittedAt: recipients.submittedAt })
+        .from(recipients)
+        .where(and(eq(recipients.formId, id), eq(recipients.userId, userId)));
+      if (!recipient) throw notFound();
+      if (!recipient.submittedAt) return null;
+      return (await answersFor(tx, id, [userId])).get(userId) ?? [];
+    });
+  }
   export(agencyId: string, viewer: TeamViewer, id: string, actor: Actor) {
     return withTenant(this.db, agencyId, async (tx) => {
       const form = await access(tx, viewer, id);

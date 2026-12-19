@@ -7,6 +7,9 @@ export const es: AccessCopy = {
   choose: "Elige qué puede consultar",
   limit: "Solo ve lo que tú puedes ver. Desmarca lo que no quieras compartir.",
   areas: {
+    "team_forms:read": "Formularios internos, tus respuestas y las del equipo que puedes ver",
+    "team_forms:write": "Enviar formularios internos y cerrarlos o reabrirlos",
+    "team_form_answers:write": "Responder a los formularios internos que recibes",
     "staff:write":
       "Invitar y editar al personal, cambiar responsables y activar o desactivar cuentas",
     "permissions:write": "Cambiar permisos de roles y de miembros del personal",

@@ -5,6 +5,9 @@
     "access": "Can read your name, company and approved access",
     "canView": "Approved access — {{areas, list}}",
     "areas": {
+      "team_forms": "Team forms, your answers and the team answers you can see",
+      "team_forms_write": "Send forms to the team and close or reopen them",
+      "team_form_answers_write": "Answer team forms sent to you",
       "chat_sending_write": "Send staff and client chat messages",
       "announcements_write": "Send announcements to staff or clients",
       "meetings_write": "Book, answer and cancel meetings and manage booking links",

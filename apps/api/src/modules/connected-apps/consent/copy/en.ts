@@ -7,6 +7,9 @@ export const en: AccessCopy = {
   choose: "Choose what it can view",
   limit: "It sees only what you can see. You can untick anything you don't want to share.",
   areas: {
+    "team_forms:read": "Team forms, your answers and the team answers you can see",
+    "team_forms:write": "Send forms to the team and close or reopen them",
+    "team_form_answers:write": "Answer team forms sent to you",
     "staff:write": "Invite and edit staff, change managers and activate or deactivate accounts",
     "permissions:write": "Change permissions for roles and individual staff members",
     "phase_deletion:write": "Permanently delete project phases, their files and assignments",

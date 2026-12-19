@@ -7,7 +7,9 @@ import {
   SHARED_SCOPES,
   WRITE_SCOPES,
   changeNames,
-  readNames,
+  coreReadAreas,
+  staffReadAreas,
+  teamFormAreas,
 } from "@cpsdesk/contracts";
 import { mcpFixture } from "../support/mcp/fixture";
 import { staffConnection } from "../support/mcp/staff-reads";
@@ -60,8 +62,8 @@ it("discovers all 87 tools, image links included, across bounded pages with no g
   expect(names.sort()).toEqual(
     [
       "whoami",
-      ...readNames,
-      ...changeNames.filter((name) => !(name in adminAreas)),
+      ...Object.keys({ ...coreReadAreas, ...staffReadAreas }),
+      ...changeNames.filter((name) => !(name in adminAreas) && !(name in teamFormAreas)),
       "confirm_change",
     ].sort(),
   );
