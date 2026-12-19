@@ -86,7 +86,7 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
         )}
         <fieldset disabled={!active || save.isPending}>
           <legend className="mb-3 text-sm font-bold">{t("connectedApps.director.apps")}</legend>
-          <div className="grid items-start gap-3 tablet:grid-cols-2">
+          <div className="divide-y divide-line rounded-control border border-line px-4">
             {policy.applications.map((app) => (
               <AppChoice
                 key={app.id}

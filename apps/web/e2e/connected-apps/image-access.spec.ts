@@ -2,13 +2,13 @@ import { ACCESS_SCOPES } from "@cpsdesk/contracts";
 import { expectNoViolations } from "../support/accessibility";
 import { agencyUrl, sessionFile } from "../support/environment";
 import { expect, test } from "../support/fixtures";
+import { findArea, openClaudeAreas } from "./area-picker";
 import { mockConnectedApps } from "./connected-apps-mock";
 const copy = {
   en: {
     subdomain: "acme",
     save: "Save",
     saved: "Settings saved",
-    claudeAreas: /^What .?Claude.? can do$/,
     branding: "Change the agency logo and manage sign-in slides",
     photo: "Change your own profile photo",
     images: "Add pictures from links to content drafts you can edit",
@@ -17,7 +17,6 @@ const copy = {
     subdomain: "beta",
     save: "حفظ",
     saved: "تم حفظ الإعدادات",
-    claudeAreas: /Claude.? فعله$/,
     branding: "تغيير شعار الوكالة وإدارة شرائح تسجيل الدخول",
     photo: "تغيير صورتك الشخصية",
     images: "إضافة صور من روابط إلى مسودات المحتوى التي يمكنك تعديلها",
@@ -31,11 +30,12 @@ for (const lang of ["en", "ar"] as const) {
     test("image permissions are separate and start off for each app", async ({ page }) => {
       const sent = await mockConnectedApps(page, { available: [...ACCESS_SCOPES] });
       await page.goto(settings);
-      const areas = page.getByRole("group", { name: m.claudeAreas });
+      const areas = await openClaudeAreas(page, lang);
       for (const name of [m.branding, m.photo, m.images]) {
-        await expect(areas.getByRole("switch", { name })).not.toBeChecked();
+        await expect(await findArea(areas, lang, name)).not.toBeChecked();
       }
-      await areas.getByRole("switch", { name: m.photo }).press("Space");
+      await (await findArea(areas, lang, m.photo)).press("Space");
+      await page.keyboard.press("Escape");
       await page.getByRole("button", { name: m.save, exact: true }).click();
       await expect(page.getByText(m.saved)).toBeVisible();
       expect(sent[0]?.body).toMatchObject({

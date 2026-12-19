@@ -1,14 +1,12 @@
-import {
-  isClientScope,
-  type AccessScope,
-  type AllowedApplication,
-  type ConnectionPolicy,
-} from "@cpsdesk/contracts";
-import type { ReactNode } from "react";
+import type { AccessScope, AllowedApplication, ConnectionPolicy } from "@cpsdesk/contracts";
+import { SlidersHorizontal } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { AREA_LABEL } from "@/features/connected-apps/access-areas";
 import { isolate } from "@/shared/lib/bidi";
+import { Button } from "@/shared/ui/button";
 import { SwitchRow } from "@/shared/ui/switch-row";
+import { audienceOf, type Audience } from "./areas/area-groups";
+import { AreaPicker } from "./areas/area-picker";
 
 interface AppChoiceProps {
   app: ConnectionPolicy["applications"][number];
@@ -22,27 +20,27 @@ interface AppChoiceProps {
   onChange: (choice: AllowedApplication | undefined) => void;
 }
 
-/** One app: on or off, and the areas people may share with it. */
-export function AppChoice({
-  app,
-  available,
-  choice,
-  hint,
-  disabled,
-  onChange,
-  staff,
-  clients,
-}: AppChoiceProps) {
+/** One app: on or off, how many areas it may use, and a panel to choose them. */
+export function AppChoice(props: AppChoiceProps) {
+  const { app, available, choice, hint, disabled, onChange, staff, clients } = props;
   const { t } = useTranslation();
+  const [picking, setPicking] = useState(false);
   const access = choice?.access ?? [];
-  const toggle = (scope: AccessScope, on: boolean) =>
-    onChange({
-      id: app.id,
-      access: available.filter((other) => (other === scope ? on : access.includes(other))),
+  const audiences = (["staff", "client"] as const).filter(
+    (of) =>
+      (of === "client" ? clients : staff) && available.some((scope) => audienceOf(scope) === of),
+  );
+  const offered = available.filter((scope) => audiences.includes(audienceOf(scope)));
+  const summary = (of: Audience) => {
+    const areas = offered.filter((scope) => audienceOf(scope) === of);
+    return t(`connectedApps.director.picker.${of}Summary`, {
+      allowed: areas.filter((scope) => access.includes(scope)).length,
+      total: areas.length,
     });
+  };
 
   return (
-    <div className="rounded-control border border-line p-4">
+    <div className="grid gap-3 py-4">
       <SwitchRow
         label={<bdi>{app.name}</bdi>}
         hint={hint}
@@ -50,44 +48,38 @@ export function AppChoice({
         onChange={(on) => onChange(on ? { id: app.id, access: app.access } : undefined)}
         disabled={disabled}
       />
-      {choice && available.length > 0 && (
-        <fieldset className="mt-4 border-t border-line pt-4" disabled={disabled}>
-          <legend className="sr-only">
-            {t("connectedApps.director.canView", { app: isolate(app.name) })}
-          </legend>
-          <p className="mb-3 text-xs text-ink-muted">{t("connectedApps.director.areasHint")}</p>
-          <div className="grid gap-3">
-            {(["staff", "client"] as const).map((kind) => {
-              const client = kind === "client";
-              if (client ? !clients : !staff) return null;
-              const scopes = available.filter((scope) => isClientScope(scope) === client);
-              if (!scopes.length) return null;
-              return (
-                <fieldset key={kind} className="grid gap-3">
-                  {available.some(isClientScope) && (
-                    <legend className="mb-2 text-sm font-bold">
-                      {t(
-                        client
-                          ? "connectedApps.director.clientAreas"
-                          : "connectedApps.director.staffAreas",
-                      )}
-                    </legend>
-                  )}
-                  {scopes.map((scope) => (
-                    <SwitchRow
-                      key={scope}
-                      label={t(AREA_LABEL[scope])}
-                      checked={access.includes(scope)}
-                      onChange={(on) => toggle(scope, on)}
-                      disabled={disabled}
-                    />
-                  ))}
-                </fieldset>
-              );
-            })}
-          </div>
-        </fieldset>
+      {choice && offered.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-control bg-canvas px-3 py-2.5">
+          <p className="text-xs text-ink-muted">{audiences.map(summary).join(" · ")}</p>
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={disabled}
+            onClick={() => setPicking(true)}
+            aria-label={t("connectedApps.director.picker.chooseFor", { app: isolate(app.name) })}
+          >
+            <SlidersHorizontal aria-hidden />
+            {t("connectedApps.director.picker.choose")}
+          </Button>
+        </div>
       )}
+      <AreaPicker
+        app={app.name}
+        open={picking && !!choice}
+        onOpenChange={setPicking}
+        audiences={audiences}
+        available={offered}
+        chosen={access}
+        disabled={disabled}
+        onChange={(chosen) =>
+          onChange({
+            id: app.id,
+            access: available.filter((scope) =>
+              offered.includes(scope) ? chosen.includes(scope) : access.includes(scope),
+            ),
+          })
+        }
+      />
     </div>
   );
 }
