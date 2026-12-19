@@ -1,8 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { beforeAll, expect, it } from "vitest";
 import {
-  ACCESS_SCOPES,
+  STAFF_ACCESS,
   TEAM_FORM_SCOPES,
+  clientChangeAreas,
+  clientReadAreas,
   changeNames,
   readNames,
   teamFormDetail,
@@ -75,7 +77,7 @@ const answersTo = (form: z.infer<typeof teamFormDetail>, text = "The launch") =>
 };
 
 it("discovers every released tool within the size budget, and the two prompts", async () => {
-  const all = await staffConnection(fixture, [...ACCESS_SCOPES]);
+  const all = await staffConnection(fixture, [...STAFF_ACCESS]);
   const names: string[] = [];
   let cursor: string | undefined;
   for (let page = 0; page < 8; page++) {
@@ -95,7 +97,14 @@ it("discovers every released tool within the size budget, and the two prompts", 
   }
   expect(cursor).toBeUndefined();
   expect(names).toHaveLength(99);
-  expect(names.sort()).toEqual(["whoami", ...readNames, ...changeNames, "confirm_change"].sort());
+  expect(names.sort()).toEqual(
+    [
+      "whoami",
+      ...readNames.filter((name) => !(name in clientReadAreas)),
+      ...changeNames.filter((name) => !(name in clientChangeAreas)),
+      "confirm_change",
+    ].sort(),
+  );
   const prompts = await (await admin({ method: "prompts/list" })).text();
   expect(prompts).toContain("fill_in_team_form");
   expect(prompts).toContain("team_form_answers");

@@ -6,6 +6,7 @@ import {
   READ_SCOPES,
   WRITE_SCOPES,
   SHARED_SCOPES,
+  CLIENT_SCOPES,
   ADMIN_SCOPES,
   accessScope,
   type AccessScope,
@@ -27,6 +28,11 @@ export class AccessCatalog {
   }
   get changesEnabled() {
     return !!this.config?.MCP_CORE_READS && !!this.config.MCP_CONFIRMED_CHANGES;
+  }
+  get clientsEnabled() {
+    return (
+      this.changesEnabled && !!this.config?.MCP_SHARED_CHANGES && !!this.config.MCP_CLIENT_ACCOUNTS
+    );
   }
   get imagesEnabled() {
     return this.changesEnabled && !!this.config?.MCP_IMAGE_LINKS;
@@ -51,6 +57,7 @@ export class AccessCatalog {
       ...(shared && this.config.MCP_ADMIN_CHANGES ? ADMIN_SCOPES : []),
       ...(this.imagesEnabled ? IMAGE_SCOPES : []),
       ...(this.teamFormsEnabled ? TEAM_FORM_SCOPES : []),
+      ...(this.clientsEnabled ? CLIENT_SCOPES : []),
     ];
   }
 

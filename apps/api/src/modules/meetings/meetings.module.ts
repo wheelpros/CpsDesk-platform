@@ -29,6 +29,9 @@ import { MeetingRecipientsRepository } from "./notify/meeting-recipients.reposit
 @Module({
   imports: [ClientsModule, NotificationsModule],
   exports: [
+    ClientMeetingsService,
+    PublicBookingService,
+    ClientOpenTimesService,
     MeetingNotifier,
     ScheduleService,
     MeetingsService,

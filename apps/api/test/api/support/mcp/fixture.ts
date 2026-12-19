@@ -19,6 +19,7 @@ export function mcpFixture(
   shared = false,
   adminChanges = false,
   teamForms = false,
+  clientAccounts = false,
 ) {
   let portal: TestApp;
   let first: Awaited<ReturnType<typeof replica>>;
@@ -38,6 +39,7 @@ export function mcpFixture(
       shared,
       adminChanges,
       teamForms,
+      clientAccounts,
     });
     if (cimd) portal.config.MCP_OAUTH_CIMD = true;
     await allowApps(portal);

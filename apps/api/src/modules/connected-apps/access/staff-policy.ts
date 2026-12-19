@@ -1,4 +1,4 @@
-import type { AccessScope } from "@cpsdesk/contracts";
+import { isClientScope, type ClientScope, type AccessScope } from "@cpsdesk/contracts";
 import type { Permission } from "@cpsdesk/permissions";
 import { staffReads } from "../../../core/permissions/staff-reads";
 
@@ -9,7 +9,7 @@ interface AccessRule {
   optional: readonly Permission[];
 }
 
-const rules: Record<AccessScope, AccessRule> = {
+const rules: Record<Exclude<AccessScope, ClientScope>, AccessRule> = {
   // Any colleague can receive a form. What they sent or were sent bounds the rest.
   "team_forms:read": { required: null, optional: ["team_forms.responses"] },
   "team_forms:write": { required: "team_forms.send", optional: [] },
@@ -139,9 +139,11 @@ export interface AccessLimits {
   /** What the Director allows the app. */
   allowed: readonly AccessScope[];
   approved: AccessCeiling;
+  clientAccountId?: string;
 }
 
 function eligible(scope: AccessScope, held: ReadonlySet<Permission>) {
+  if (isClientScope(scope)) return false;
   const { required } = rules[scope];
   if (required && !held.has(required)) return false;
   switch (scope) {
@@ -177,16 +179,18 @@ export function captureCeiling(
   role: string | null = null,
 ): AccessCeiling {
   return Object.fromEntries(
-    chosen.map((scope) => [
-      scope,
-      [
-        ...rules[scope].optional.filter((key) => held.has(key)),
-        ...(roleBound(scope) ? roleMarkers.filter((key) => key === "role." + role) : []),
-        ...(role === "director" && directorAreas.some((area) => area === scope)
-          ? ["role.director"]
-          : []),
-      ],
-    ]),
+    chosen
+      .filter((s) => !isClientScope(s))
+      .map((scope) => [
+        scope,
+        [
+          ...rules[scope].optional.filter((key) => held.has(key)),
+          ...(roleBound(scope) ? roleMarkers.filter((key) => key === "role." + role) : []),
+          ...(role === "director" && directorAreas.some((area) => area === scope)
+            ? ["role.director"]
+            : []),
+        ],
+      ]),
   );
 }
 
@@ -198,6 +202,7 @@ export function liveAccess(
 ): LiveAccess {
   const live = new Map<AccessScope, ReadonlySet<Permission>>();
   for (const scope of allowed) {
+    if (isClientScope(scope)) continue;
     const ceiling = approved[scope];
     const { required, optional } = rules[scope];
     if (!ceiling || (required && !held.has(required))) continue;

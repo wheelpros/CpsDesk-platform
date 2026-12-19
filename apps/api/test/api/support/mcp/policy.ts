@@ -11,13 +11,17 @@ export async function allowApps(
   applications = everyApp,
   subdomain = "demo",
   access: AccessScope[] = [],
+  clientsEnabled = false,
 ) {
   const { db, pool } = createDb(portal.database.appUrl, 1);
   try {
     const agency = (await agencyBySubdomain(db, subdomain))!;
     const policy = {
       staffEnabled: true,
-      applications: applicationsRecord(applications.map((id) => ({ id, access }))),
+      applications: applicationsRecord(
+        applications.map((id) => ({ id, access })),
+        clientsEnabled,
+      ),
     };
     await withTenant(db, agency.id, (tx) =>
       tx

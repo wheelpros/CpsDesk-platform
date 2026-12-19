@@ -59,7 +59,30 @@ export const TEAM_FORM_SCOPES = [
   "team_forms:write",
   "team_form_answers:write",
 ] as const;
-export const ACCESS_SCOPES = [
+export const CLIENT_SCOPES = [
+  "my_overview:read",
+  "my_calendar:read",
+  "my_meetings:read",
+  "my_forms:read",
+  "my_content:read",
+  "my_projects:read",
+  "my_team:read",
+  "my_messages:read",
+  "my_notifications:read",
+  "my_announcements:read",
+  "my_responses:write",
+  "my_bookings:read",
+  "my_meetings:write",
+  "my_forms:write",
+  "my_sending:write",
+  "my_messages:write",
+  "my_notifications:write",
+  "my_team:write",
+] as const;
+export type ClientScope = (typeof CLIENT_SCOPES)[number];
+export const isClientScope = (scope: string): scope is ClientScope =>
+  CLIENT_SCOPES.some((area) => area === scope);
+export const STAFF_ACCESS = [
   ...READ_SCOPES,
   ...WRITE_SCOPES,
   ...SHARED_SCOPES,
@@ -67,6 +90,7 @@ export const ACCESS_SCOPES = [
   ...IMAGE_SCOPES,
   ...TEAM_FORM_SCOPES,
 ] as const;
+export const ACCESS_SCOPES = [...STAFF_ACCESS, ...CLIENT_SCOPES] as const;
 export const accessScope = z.enum(ACCESS_SCOPES);
 export type AccessScope = z.infer<typeof accessScope>;
 

@@ -8,11 +8,11 @@ import { availabilityQuery } from "./connections-api";
 export function useConnectedApps() {
   const { user } = useCurrentUser();
   const staff = user?.kind === "staff";
-  const available = useQuery({ ...availabilityQuery(user?.id ?? ""), enabled: staff });
-  const open = staff && available.data === true;
+  const available = useQuery({ ...availabilityQuery(user?.id ?? ""), enabled: !!user });
+  const open = !!user && available.data === true;
   return {
     open,
-    managed: open && isDirector({ kind: "staff", role: user.role as Role | null }),
-    pending: staff && available.isPending,
+    managed: staff && open && isDirector({ kind: "staff", role: user.role as Role | null }),
+    pending: !!user && available.isPending,
   };
 }

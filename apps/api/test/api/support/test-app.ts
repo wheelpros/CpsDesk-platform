@@ -53,6 +53,7 @@ export async function startTestApp(
     changes?: boolean;
     images?: boolean;
     shared?: boolean;
+    clientAccounts?: boolean;
     adminChanges?: boolean;
     teamForms?: boolean;
     pilot?: boolean | "multi";
@@ -81,6 +82,7 @@ export async function startTestApp(
     MCP_CORE_READS: options.coreReads,
     MCP_IMAGE_LINKS: options.images,
     MCP_CONFIRMED_CHANGES: options.changes,
+    MCP_CLIENT_ACCOUNTS: options.clientAccounts,
     MCP_SHARED_CHANGES: options.shared,
     MCP_ADMIN_CHANGES: options.adminChanges,
     MCP_TEAM_FORMS: options.teamForms,

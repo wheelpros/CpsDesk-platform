@@ -20,14 +20,14 @@ import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
 import { activeGrant, originSession } from "../grants/active-grants";
 import { policyIn, policyRowIn } from "../policy/policy.repository";
-import { currentPolicy, selectedApplications } from "../policy/stored-policy";
+import { clientsEnabled, currentPolicy, selectedApplications } from "../policy/stored-policy";
 
 const owner = eq(users.id, sessions.userId);
 
 /** The policy as the Director sees it, with who holds a live connection. */
 export async function overviewIn(tx: TenantTx) {
   const row = await policyRowIn(tx);
-  const live = activeGrant(currentPolicy(row).allowed);
+  const live = activeGrant(currentPolicy(row, "all").allowed);
   const applications = await tx
     .select({ id: grants.applicationId, connections: count() })
     .from(grants)
@@ -44,6 +44,7 @@ export async function overviewIn(tx: TenantTx) {
     .orderBy(asc(users.name), asc(users.id));
   return {
     revision: row?.revision ?? 0,
+    clientsEnabled: clientsEnabled(row),
     staffEnabled: row?.staffEnabled ?? false,
     selected: selectedApplications(row),
     applications,
@@ -76,7 +77,7 @@ export class OverviewRepository {
 
   page(agencyId: string, { page, userId, applicationId }: StaffConnectionQuery) {
     return withPilotTenant(this.db, agencyId, async (tx) => {
-      const { allowed, access } = await policyIn(tx);
+      const { allowed, access } = await policyIn(tx, undefined, "all");
       const where = and(
         activeGrant(allowed),
         userId ? eq(sessions.userId, userId) : undefined,

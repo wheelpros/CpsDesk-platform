@@ -159,6 +159,33 @@ export class BookingRequestsRepository {
     });
   }
 
+  /** Signed-in owners see only requests addressed to them at their current company.
+   * Reading a list never opens the emailed link. */
+  forRecipient(agencyId: string, accountId: string, userId: string, offset: number, id?: string) {
+    return withTenant(this.db, agencyId, (tx) =>
+      tx
+        .select({ request: bookingRequests, link: bookingRequestLinks, hostName: users.name })
+        .from(bookingRequests)
+        .innerJoin(
+          bookingRequestLinks,
+          eq(bookingRequestLinks.bookingRequestId, bookingRequests.id),
+        )
+        .innerJoin(clientAccounts, eq(clientAccounts.id, bookingRequests.clientAccountId))
+        .innerJoin(users, eq(users.id, bookingRequests.hostUserId))
+        .where(
+          and(
+            eq(clientAccounts.id, accountId),
+            eq(clientAccounts.ownerUserId, userId),
+            eq(bookingRequestLinks.userId, userId),
+            id ? eq(bookingRequests.id, id) : undefined,
+          ),
+        )
+        .orderBy(desc(bookingRequests.createdAt), desc(bookingRequests.id))
+        .offset(offset)
+        .limit(11),
+    );
+  }
+
   /** The request behind a link, with who it's for. Marks the link opened the first time. */
   async byToken(agencyId: string, tokenHash: string) {
     return withTenant(this.db, agencyId, async (tx) => {

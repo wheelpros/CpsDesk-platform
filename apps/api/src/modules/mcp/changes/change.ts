@@ -50,6 +50,8 @@ export function change<N extends ChangeName>(
     name,
     title,
     immediate:
+      name === "mark_my_messages_read" ||
+      name === "mark_my_notifications_read" ||
       name === "mark_chat_read" ||
       name === "mark_client_chat_read" ||
       name === "mark_notifications_read",

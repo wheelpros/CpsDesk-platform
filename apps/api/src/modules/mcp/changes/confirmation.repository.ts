@@ -40,12 +40,20 @@ export class ConfirmationRepository {
   agency(id: string) {
     return activeAgencyById(this.db, id);
   }
-  async person(agencyId: string, userId: string) {
+  async person(agencyId: string, userId: string, clientAccountId?: string) {
     const [person] = await withPilotTenant(this.db, agencyId, (tx) =>
       tx
         .select()
         .from(users)
-        .where(and(eq(users.id, userId), eq(users.kind, "staff"), eq(users.status, "active"))),
+        .where(
+          and(
+            eq(users.id, userId),
+            clientAccountId
+              ? and(eq(users.kind, "client"), eq(users.clientAccountId, clientAccountId))
+              : eq(users.kind, "staff"),
+            eq(users.status, "active"),
+          ),
+        ),
     );
     return person;
   }
@@ -120,12 +128,15 @@ export class ConfirmationRepository {
     scope: AccessScope,
   ) {
     switch (scope) {
+      case "my_notifications:write":
+      case "my_messages:write":
       case "notifications:write":
       case "messages:write":
         return recordAudit(tx, agencyId, actor, {
           action: "connected_app.marked_read",
           targetId: id,
         });
+      case "my_sending:write":
       case "chat_sending:write":
         return recordAudit(tx, agencyId, actor, {
           action: "connected_app.message_sent",

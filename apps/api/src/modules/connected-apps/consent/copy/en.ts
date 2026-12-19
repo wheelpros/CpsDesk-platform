@@ -1,3 +1,4 @@
+import { clientCopy } from "../client-copy";
 import type { AccessCopy } from "./access-copy.types";
 
 export const en: AccessCopy = {
@@ -7,6 +8,7 @@ export const en: AccessCopy = {
   choose: "Choose what it can view",
   limit: "It sees only what you can see. You can untick anything you don't want to share.",
   areas: {
+    ...clientCopy.en,
     "team_forms:read": "Team forms, your answers and the team answers you can see",
     "team_forms:write": "Send forms to the team and close or reopen them",
     "team_form_answers:write": "Answer team forms sent to you",
