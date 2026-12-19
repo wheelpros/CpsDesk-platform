@@ -1,3 +1,4 @@
+import { afterCommit } from "@cpsdesk/db";
 import { Injectable } from "@nestjs/common";
 import type {
   NotificationItem,
@@ -51,13 +52,13 @@ export class NotificationsService {
       ? await this.notices.markRead(agencyId, user.id, id)
       : await this.notices.markUnread(agencyId, user.id, id);
     if (!found) throw notFound();
-    await this.delivery.changed(agencyId, [user.id], false);
+    await afterCommit(() => this.delivery.changed(agencyId, [user.id], false));
   }
 
   async readAll(agencyId: string, user: UserRow, { category }: ReadAll): Promise<void> {
     await this.readers.assert(agencyId, user);
     await this.notices.readAll(agencyId, user.id, category);
-    await this.delivery.changed(agencyId, [user.id], false);
+    await afterCommit(() => this.delivery.changed(agencyId, [user.id], false));
   }
 
   /** The badge: undefined for someone without notifications. */

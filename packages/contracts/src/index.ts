@@ -38,6 +38,7 @@ export * from "./mcp/projects";
 
 export * from "./connected-apps";
 export * from "./mcp/reads";
+export * from "./mcp/changes";
 export * from "./mcp/calendar";
 export * from "./mcp/staff";
 export * from "./content/mcp";

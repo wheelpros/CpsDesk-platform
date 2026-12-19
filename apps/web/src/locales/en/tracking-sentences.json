@@ -123,6 +123,7 @@
         "folder_deleted": "<who>{{who}}</who> deleted the folder <what>{{what}}</what>"
       },
       "report": {
+        "work_saved": "<who>{{who}}</who> saved activity report work",
         "requested": "<who>{{who}}</who> requested the report <what>{{what}}</what>",
         "plan_changed": "<who>{{who}}</who> changed the plan of the report <what>{{what}}</what>",
         "withdrawn": "<who>{{who}}</who> withdrew the report <what>{{what}}</what>",
@@ -176,6 +177,7 @@
         "restored": "<who>{{who}}</who> restored the department <what>{{what}}</what>"
       },
       "connected_app": {
+        "marked_read": "<who>{{who}}</who> marked items as read",
         "client_registered": "<who>{{who}}</who> registered an OAuth client",
         "client_suspended": "<who>{{who}}</who> suspended an OAuth client",
         "client_revoked": "<who>{{who}}</who> revoked an OAuth client",

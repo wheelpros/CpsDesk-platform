@@ -24,9 +24,13 @@ export class CompanyDirectoryService {
     private readonly details: ClientDetailsRepository,
   ) {}
   async myNote(agencyId: string, viewer: DirectoryViewer, id: string) {
+    const { note } = await this.noteSnapshot(agencyId, viewer, id);
+    return { note: note?.body ?? null };
+  }
+  async noteSnapshot(agencyId: string, viewer: DirectoryViewer, id: string) {
     if (!viewer.holds.has("clients.edit")) throw new ForbiddenException();
-    await this.overview(agencyId, viewer, id);
-    return { note: await this.details.noteOf(agencyId, id, viewer.id) };
+    const company = await this.overview(agencyId, viewer, id);
+    return { company, note: await this.details.noteSnapshot(agencyId, id, viewer.id) };
   }
 
   async page(agencyId: string, viewer: DirectoryViewer, query: PageRequest) {

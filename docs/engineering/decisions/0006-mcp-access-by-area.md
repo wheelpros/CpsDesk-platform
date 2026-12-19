@@ -1,6 +1,6 @@
 # Grant connected apps access by area, and confirm changes in chat
 
-**Status** Accepted by the owner on 17 December 2026. [Core reads](../mcp-core-reads.md) are available behind a switch that defaults off. [Staff reads](../mcp-staff-reads.md) have a separate switch that also defaults off. No tool changes data yet.
+**Status** Accepted by the owner on 17 December 2026. [Core reads](../mcp-core-reads.md) are available behind a switch that defaults off. [Staff reads](../mcp-staff-reads.md) have a separate switch that also defaults off. [Confirmed changes](../mcp-confirmed-changes.md) require a separate switch that defaults off and separate write approvals.
 
 ## Context
 
@@ -23,7 +23,7 @@ One approval per tool would make the consent page unreadable at that size. One a
 
 **A tool and its area ship together.** Each module declares its tools with their area. [ToolRegistry](../../../apps/api/src/modules/mcp/registry/tool-registry.ts) stops the API from starting when a tool's area isn't released, when a released area has no tools, or when two tools share a name.
 
-**Changes are confirmed in chat.** A tool that changes data first returns a summary of exactly what will happen. The change runs only after the person agrees in the conversation and the app sends back the confirmation reference. This replaces the approval screen in CpsDesk and the list of excluded operations. Staff, roles, permissions and deleting a phase may be offered this way. Deleting clients, projects, forms or posts, handing over the Director role and the connected app controls themselves stay in the portal.
+**Changes are confirmed in chat.** Only marking your own notifications or conversations as read takes effect immediately. Every other change tool first returns a summary of exactly what will happen. The change runs only after the person agrees in the conversation and the app sends back the confirmation reference. This replaces the approval screen in CpsDesk and the list of excluded operations. Staff, roles, permissions and deleting a phase may be offered this way. Deleting clients, projects, forms or posts, handing over the Director role and the connected app controls themselves stay in the portal.
 
 ## Consequences
 

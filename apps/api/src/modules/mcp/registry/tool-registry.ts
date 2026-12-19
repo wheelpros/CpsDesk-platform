@@ -1,3 +1,4 @@
+import { ChangeTools } from "../changes/change-tools";
 import { ContentReads } from "../../content/content.mcp";
 import { FormReads } from "../../forms/forms.mcp";
 import { InquiryReads } from "../../inquiries/inquiries.mcp";
@@ -38,6 +39,7 @@ export class ToolRegistry {
 
   constructor(
     catalog: AccessCatalog,
+    changes: ChangeTools,
     contentReads: ContentReads,
     formReads: FormReads,
     inquiryReads: InquiryReads,
@@ -78,13 +80,14 @@ export class ToolRegistry {
       announcementReads,
     ];
     const reads = catalog.released.length ? modules.flatMap((module) => module.tools()) : [];
-    this.tools = checkTools([whoamiTool, ...reads], catalog.released);
+    const writes = catalog.changesEnabled ? changes.tools() : [];
+    this.tools = checkTools([whoamiTool, ...reads, ...writes], catalog.released);
   }
 
   for(principal: StaffPrincipal) {
     return this.tools.filter(
       ({ access, available }) =>
-        access === null || (principal.access.has(access) && (!available || available(principal))),
+        (access === null || principal.access.has(access)) && (!available || available(principal)),
     );
   }
 

@@ -120,7 +120,7 @@ export class InquiriesService {
    * The owner must be someone who can follow leads up, and a new closing day
    * can't already be over. An unchanged one may be: the inquiry has simply ended.
    */
-  private async checkInput(
+  async checkInput(
     agency: AgencyRow,
     input: CreateInquiry,
     storedClosesOn: string | null,

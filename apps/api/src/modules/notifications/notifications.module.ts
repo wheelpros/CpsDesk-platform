@@ -40,6 +40,7 @@ import { RetentionService } from "./retention/retention.service";
     RetentionService,
   ],
   exports: [
+    NotificationsService,
     MetadataService,
     NotificationRecorder,
     NotificationReaders,
