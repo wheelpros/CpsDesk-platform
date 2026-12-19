@@ -2,6 +2,17 @@ import type { AccessScope } from "@cpsdesk/contracts";
 
 /** Where each area's name lives. Scopes hold a colon, which i18next reads as a namespace. */
 export const AREA_LABEL = {
+  "chat_sending:write": "connectedApps.areas.chat_sending_write",
+  "announcements:write": "connectedApps.areas.announcements_write",
+  "meetings:write": "connectedApps.areas.meetings_write",
+  "publishing:write": "connectedApps.areas.publishing_write",
+  "phases:write": "connectedApps.areas.phases_write",
+  "form_review:write": "connectedApps.areas.form_review_write",
+  "inquiry_updates:write": "connectedApps.areas.inquiry_updates_write",
+  "report_submission:write": "connectedApps.areas.report_submission_write",
+  "report_reviews:write": "connectedApps.areas.report_reviews_write",
+  "profile:write": "connectedApps.areas.profile_write",
+  "website:write": "connectedApps.areas.website_write",
   "notifications:write": "connectedApps.areas.notifications_write",
   "messages:write": "connectedApps.areas.messages_write",
   "client_notes:write": "connectedApps.areas.client_notes_write",

@@ -5,7 +5,7 @@ import type { Permission } from "@cpsdesk/permissions";
 import type { z } from "zod";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import type { StaffPrincipal } from "../access/principal";
-import type { RecordNames } from "./record-names";
+import type { RecordFacts, RecordNames } from "./record-names";
 
 export interface ChangeContext {
   agency: AgencyRow;
@@ -20,6 +20,7 @@ interface Plan {
   state: unknown;
   /** The titles of records this change points at, so the person can recognise them. */
   names?: RecordNames;
+  about?: RecordFacts;
   apply: () => Promise<string | undefined>;
 }
 export interface Change {

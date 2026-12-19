@@ -26,6 +26,7 @@ const saved = z.object({
   stamp: z.string(),
   summary: z.string(),
   names: z.record(z.string(), z.string()),
+  about: z.record(z.string(), z.union([z.string(), z.array(z.string()), z.null()])).optional(),
 });
 export class UnknownChange extends Error {}
 export class StaleChange extends ConflictException {}
@@ -49,8 +50,8 @@ export class ConfirmationService {
     const key = randomUUID();
     if (tool.immediate) return this.apply(p, tool, args, key, signal);
     const input = changeInputs[tool.name].parse(args);
-    const { stamp, names } = await this.plan(p, tool, key, input);
-    const summary = summaryOf(tool, input, names);
+    const { stamp, names, plan } = await this.plan(p, tool, key, input);
+    const summary = summaryOf(tool, input, names, plan.about);
     requireChange(Buffer.byteLength(JSON.stringify(summary)) <= 16000);
     signal.throwIfAborted();
     const code = newToken();
@@ -60,7 +61,7 @@ export class ConfirmationService {
       operation: tool.name,
       code,
       summary,
-      details: { input, stamp, summary, names },
+      details: { input, stamp, summary, names, about: plan.about },
     });
     await this.expiry.schedule(p.agencyId, expiresAt);
     return pendingChange.parse({
@@ -89,10 +90,10 @@ export class ConfirmationService {
     if (row.claimedAt) throw new UnknownChange();
     const tool = find(row.operation);
     requireChange(tool);
-    const { input, stamp, summary, names } = saved.parse(row.details);
+    const { input, stamp, summary, names, about } = saved.parse(row.details);
     // Reparse persisted JSON through the original schema before comparing it with the display.
     const fields = changeInputs[tool.name].parse(input);
-    requireChange(summary === proof.summary && summaryOf(tool, fields, names) === summary);
+    requireChange(summary === proof.summary && summaryOf(tool, fields, names, about) === summary);
     return this.apply(p, tool, fields, row.id, signal, stamp);
   }
 
@@ -120,9 +121,12 @@ export class ConfirmationService {
     const plan = await tool.plan({ agency, user, actor, holds, key, principal: p }, input);
     const names = tool.immediate
       ? {}
-      : { ...plan.names, ...(await this.records.find(p.agencyId, lookedUpIds(input))) };
+      : {
+          ...plan.names,
+          ...(await this.records.find(p.agencyId, lookedUpIds([input, plan.about]))),
+        };
     // A renamed record needs a fresh summary, because the person agreed to the old name.
-    const shown = Object.entries(names).sort(([a], [b]) => (a < b ? -1 : 1));
+    const shown = [Object.entries(names).sort(([a], [b]) => (a < b ? -1 : 1)), plan.about];
     const stamp = hashToken(JSON.stringify([person.role, [...holds].sort(), plan.state, shown]));
     return { plan, stamp, actor, names };
   }
@@ -145,9 +149,7 @@ export class ConfirmationService {
       });
       const id = await plan.apply();
       const receipt = changeReceipt.parse({ status: "applied", tool: tool.name, id });
-      if (tool.immediate || changeAreas[tool.name] === "reports:write") {
-        await this.confirmations.track(tx, p.agencyId, actor, id, tool.immediate);
-      }
+      await this.confirmations.track(tx, p.agencyId, actor, id, changeAreas[tool.name]);
       if (previous) await this.confirmations.finish(tx, key, receipt);
       await this.history.record(p.agencyId, {
         principal: p,

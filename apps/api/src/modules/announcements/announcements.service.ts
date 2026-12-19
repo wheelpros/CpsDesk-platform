@@ -101,7 +101,7 @@ export class AnnouncementsService {
     return bytes;
   }
 
-  private async recipientsOf(agencyId: string, sender: UserRow, input: SendAnnouncement) {
+  async recipientsOf(agencyId: string, sender: UserRow, input: SendAnnouncement) {
     const chosen = input.everyone ? null : input.recipientIds;
     return input.audience === "team"
       ? this.announcements.team(agencyId, sender.id, chosen)

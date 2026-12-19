@@ -1,5 +1,5 @@
 import { expect, it, beforeAll } from "vitest";
-import { WRITE_SCOPES, type ChangeName } from "@cpsdesk/contracts";
+import { WRITE_SCOPES, personalAreas } from "@cpsdesk/contracts";
 import { mcpFixture } from "../support/mcp/fixture";
 import { staffConnection } from "../support/mcp/staff-reads";
 import { staffRecords, type Records } from "../support/mcp/staff-records";
@@ -32,7 +32,7 @@ it("refuses other agencies' targets across every change area", async () => {
     notes: null,
     teammates: [],
   };
-  const inputs: Record<ChangeName, object> = {
+  const inputs: Record<keyof typeof personalAreas, object> = {
     mark_notifications_read: { id },
     mark_chat_read: { id: foreign.chat, seq: 1 },
     mark_client_chat_read: { id: foreign.clientChat, seq: 1 },

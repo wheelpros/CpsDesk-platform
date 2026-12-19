@@ -1,6 +1,9 @@
 /** What each record in a summary is called, by its ID. */
 export type RecordNames = Readonly<Record<string, string>>;
 
+/** Facts about an existing record that its title alone leaves out, such as who a meeting is with. */
+export type RecordFacts = Readonly<Record<string, string | string[] | null>>;
+
 // Only targets every plan checks for access. A caller's own question IDs must never look up a name.
 const LOOKED_UP = new Set([
   "clientId",

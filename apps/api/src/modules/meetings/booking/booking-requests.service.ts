@@ -43,12 +43,16 @@ export class BookingRequestsService {
   }
 
   async send(agency: AgencyRow, user: UserRow, input: CreateBookingRequest, actor: Actor) {
+    await this.issue(agency, user, input, actor);
+    return this.mine(agency, user);
+  }
+  async issue(agency: AgencyRow, user: UserRow, input: CreateBookingRequest, actor: Actor) {
     const viewer = await this.viewers.booker(agency.id, user);
     const recipient = await this.recipientOf(agency, user, input);
     const windowFrom = todayIn(await this.availability.zoneOf(agency, viewer.id), new Date());
     const windowTo = addDays(windowFrom, input.windowDays - 1);
     const token = newToken();
-    await this.requests.create(
+    const id = await this.requests.create(
       agency.id,
       {
         agencyId: agency.id,
@@ -63,6 +67,46 @@ export class BookingRequestsService {
       { email: recipient.email, userId: recipient.userId, tokenHash: hashToken(token) },
       actor,
     );
+    this.email(agency, user, input, recipient, windowTo, token);
+    return id;
+  }
+
+  async openRequest(agency: AgencyRow, user: UserRow, id: string) {
+    const viewer = await this.viewers.booker(agency.id, user);
+    const found = await this.requests.forHost(agency.id, viewer.id, id);
+    if (!found || found.request.status !== "open" || found.link.usedAt) throw notFound();
+    return found;
+  }
+
+  async prepareResend(agency: AgencyRow, user: UserRow, id: string) {
+    const { request, link } = await this.openRequest(agency, user, id);
+    const today = todayIn(await this.availability.zoneOf(agency, user.id), new Date());
+    if (request.windowTo < today) throw notFound();
+    const attendee: CreateBookingRequest["attendee"] = request.clientAccountId
+      ? { kind: "client", clientAccountId: request.clientAccountId }
+      : { kind: "guest", name: request.guestName!, email: request.guestEmail! };
+    const recipient = await this.recipientOf(agency, user, { attendee });
+    if (recipient.userId !== link.userId || recipient.email !== link.email) throw notFound();
+    return { request, recipient, previous: link.tokenHash };
+  }
+
+  async resend(agency: AgencyRow, user: UserRow, id: string, actor: Actor) {
+    const { request, recipient, previous } = await this.prepareResend(agency, user, id);
+    const token = newToken();
+    if (!(await this.requests.rotate(agency.id, user.id, id, previous, hashToken(token), actor)))
+      throw notFound();
+    this.email(agency, user, request, recipient, request.windowTo, token);
+    return id;
+  }
+
+  private email(
+    agency: AgencyRow,
+    user: UserRow,
+    input: Pick<BookingRequest, "topic" | "notes" | "durationMinutes">,
+    recipient: Awaited<ReturnType<BookingRequestsService["recipientOf"]>>,
+    windowTo: string,
+    token: string,
+  ) {
     const locale = recipient.locale ?? agency.defaultLocale;
     this.mail.sendInBackground(
       bookingLinkEmail({
@@ -78,7 +122,6 @@ export class BookingRequestsService {
         url: webUrlOf(this.config, agency.subdomain, `/book#token=${token}`),
       }),
     );
-    return this.mine(agency, user);
   }
 
   async cancel(agency: AgencyRow, user: UserRow, id: string, actor: Actor) {
@@ -89,7 +132,11 @@ export class BookingRequestsService {
   }
 
   /** A client request goes to the account's owner, who answers for it. */
-  private async recipientOf(agency: AgencyRow, user: UserRow, input: CreateBookingRequest) {
+  async recipientOf(
+    agency: AgencyRow,
+    user: UserRow,
+    input: Pick<CreateBookingRequest, "attendee">,
+  ) {
     if (input.attendee.kind === "guest") {
       const { name, email } = input.attendee;
       return {

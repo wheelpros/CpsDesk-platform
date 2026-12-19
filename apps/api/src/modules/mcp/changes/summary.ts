@@ -1,5 +1,5 @@
 import type { Change } from "./change";
-import { isIdField, type RecordNames } from "./record-names";
+import { isIdField, type RecordFacts, type RecordNames } from "./record-names";
 
 // Quote text, including embedded newlines and directional overrides. User text cannot
 // add apparent fields to the summary or change which fields are confirmed.
@@ -36,6 +36,13 @@ function quote(value: unknown) {
   );
 }
 
-export function summaryOf(tool: Change, args: Record<string, unknown>, names: RecordNames) {
-  return tool.title + display(args, "", names);
+export function summaryOf(
+  tool: Change,
+  args: Record<string, unknown>,
+  names: RecordNames,
+  about?: RecordFacts,
+) {
+  // Sorted, because stored JSON doesn't keep the order of its fields.
+  const currentRecord = about && Object.fromEntries(Object.entries(about).sort());
+  return tool.title + display(about ? { ...args, currentRecord } : args, "", names);
 }
