@@ -1,9 +1,10 @@
 import { beforeAll, expect, it } from "vitest";
 import {
   ADMIN_SCOPES,
-  ACCESS_SCOPES,
+  STAFF_ACCESS,
   TEAM_FORM_SCOPES,
   changeAreas,
+  isClientScope,
   readAreas,
   type AccessScope,
 } from "@cpsdesk/contracts";
@@ -42,7 +43,7 @@ async function lookup(search = "dina") {
 
 it("paginates all 94 approved tools within the discovery budget", async () => {
   const team: readonly AccessScope[] = TEAM_FORM_SCOPES;
-  const released = ACCESS_SCOPES.filter((scope) => !team.includes(scope));
+  const released = STAFF_ACCESS.filter((scope) => !team.includes(scope));
   const all = await staffConnection(fixture, released);
   const names: string[] = [];
   let cursor: string | undefined;
@@ -64,7 +65,7 @@ it("paginates all 94 approved tools within the discovery budget", async () => {
   expect(cursor).toBeUndefined();
   expect(names).toHaveLength(94);
   const expected = Object.entries({ ...readAreas, ...changeAreas })
-    .filter(([, scope]) => !team.includes(scope))
+    .filter(([, scope]) => !team.includes(scope) && !isClientScope(scope))
     .map(([name]) => name);
   expect(names.sort()).toEqual(["whoami", ...expected, "confirm_change"].sort());
 });

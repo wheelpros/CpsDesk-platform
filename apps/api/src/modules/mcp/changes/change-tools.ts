@@ -1,3 +1,4 @@
+import { ClientChanges } from "../client/client-changes";
 import { TeamFormChanges } from "../../team-forms/team-forms.changes";
 import { StaffChanges } from "../../settings/staff/staff.changes";
 import { PermissionChanges } from "../../settings/permissions/permissions.changes";
@@ -47,6 +48,7 @@ export class ChangeTools {
   private readonly changes: Change[];
   constructor(
     private readonly service: ConfirmationService,
+    clients: ClientChanges,
     private readonly catalog: AccessCatalog,
     branding: BrandingChanges,
     photos: PhotoChanges,
@@ -69,6 +71,7 @@ export class ChangeTools {
     teamForms: TeamFormChanges,
   ) {
     this.changes = [
+      clients,
       ...(catalog.imagesEnabled ? [branding, photos] : []),
       notes,
       phases,
@@ -127,7 +130,8 @@ export class ChangeTools {
               openWorldHint:
                 downloads ||
                 (!tool &&
-                  (p.access.has("staff:write") ||
+                  (!!p.clientAccountId ||
+                    p.access.has("staff:write") ||
                     p.access.has("team_forms:write") ||
                     SHARED_SCOPES.some((scope) => p.access.has(scope)))),
             },

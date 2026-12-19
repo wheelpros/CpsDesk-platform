@@ -27,6 +27,7 @@ export type StaffConnectionPage = z.infer<typeof staffConnectionPage>;
 export const connectionPolicy = z.strictObject({
   revision: count,
   staffEnabled: z.boolean(),
+  clientsEnabled: z.boolean().optional(),
   /** Access this release can offer, for the Director to choose from. */
   available: accessScopes,
   applications: z.array(

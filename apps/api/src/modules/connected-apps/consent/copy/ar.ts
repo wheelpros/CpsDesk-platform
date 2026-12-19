@@ -1,3 +1,4 @@
+import { clientCopy } from "../client-copy";
 import type { AccessCopy } from "./access-copy.types";
 
 export const ar: AccessCopy = {
@@ -7,6 +8,7 @@ export const ar: AccessCopy = {
   choose: "اختر ما يمكنه عرضه",
   limit: "يرى فقط ما يمكنك رؤيته. ألغِ تحديد أي شيء لا تريد مشاركته.",
   areas: {
+    ...clientCopy.ar,
     "team_forms:read": "نماذج الفريق وإجاباتك وإجابات الفريق المتاحة لك",
     "team_forms:write": "إرسال نماذج إلى الفريق وإغلاقها أو إعادة فتحها",
     "team_form_answers:write": "الإجابة عن نماذج الفريق المرسلة إليك",

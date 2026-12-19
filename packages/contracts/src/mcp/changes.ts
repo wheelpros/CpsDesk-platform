@@ -1,3 +1,6 @@
+import { requestMeetingSchema, pickBookingTimeSchema } from "../meetings/requests";
+import { submitFormSchema } from "../forms/requests";
+import { inviteTeammateSchema } from "../profile/requests";
 import { LOGO_VARIANTS } from "../settings/branding/requests";
 import {
   slideTextSchema,
@@ -50,6 +53,19 @@ export const personalAreas = {
   remove_report_activity: "reports:write",
   save_end_of_day: "reports:write",
 } as const satisfies Record<string, AccessScope>;
+export const clientChangeAreas = {
+  request_meeting: "my_meetings:write",
+  respond_to_my_meeting: "my_responses:write",
+  pick_meeting_time: "my_responses:write",
+  submit_my_form: "my_forms:write",
+  send_my_message: "my_sending:write",
+  mark_my_messages_read: "my_messages:write",
+  mark_my_notifications_read: "my_notifications:write",
+  invite_teammate: "my_team:write",
+  resend_team_invite: "my_team:write",
+  revoke_team_invite: "my_team:write",
+  remove_teammate: "my_team:write",
+} as const satisfies Record<string, AccessScope>;
 export const teamFormAreas = {
   send_team_form: "team_forms:write",
   close_team_form: "team_forms:write",
@@ -61,6 +77,7 @@ export const changeAreas = {
   ...adminAreas,
   ...imageAreas,
   ...teamFormAreas,
+  ...clientChangeAreas,
 };
 export type ChangeName = keyof typeof changeAreas;
 export const changeNames = Object.keys(changeAreas) as ChangeName[];
@@ -74,6 +91,11 @@ const draft = createPostSchema
   .omit({ publishNow: true, date: true, time: true, idempotencyKey: true })
   .strict();
 const item = { reportId: id, activityId: id };
+const markNotices = readAllSchema
+  .extend({ id: id.optional(), all: z.literal(true).optional() })
+  .strict()
+  .refine((q) => (q.id ? !q.all && !q.category : q.all));
+const target = z.strictObject({ id });
 const imageUrl = z.string().min(1).max(4096);
 export const textDraftInputs = {
   create_content_draft: draft,
@@ -88,12 +110,20 @@ export const changeInputs = {
   remove_login_slide: z.strictObject({ id }),
   set_my_photo: z.strictObject({ imageUrl }),
   ...sharedInputs,
+  request_meeting: requestMeetingSchema.strict(),
+  respond_to_my_meeting: sharedInputs.respond_to_meeting,
+  pick_meeting_time: pickBookingTimeSchema.extend({ id }).strict(),
+  submit_my_form: submitFormSchema.extend({ id }).strict(),
+  send_my_message: sharedInputs.send_message,
+  mark_my_messages_read: chat,
+  mark_my_notifications_read: markNotices,
+  invite_teammate: inviteTeammateSchema.strict(),
+  resend_team_invite: target,
+  revoke_team_invite: target,
+  remove_teammate: target,
   ...adminInputs,
   ...teamFormInputs,
-  mark_notifications_read: readAllSchema
-    .extend({ id: id.optional(), all: z.literal(true).optional() })
-    .strict()
-    .refine((q) => (q.id ? !q.all && !q.category : q.all)),
+  mark_notifications_read: markNotices,
   mark_chat_read: chat,
   mark_client_chat_read: chat,
   save_my_client_note: clientNoteSchema.extend({ id }).strict(),

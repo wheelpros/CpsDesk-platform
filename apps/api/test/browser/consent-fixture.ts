@@ -5,7 +5,11 @@ import { beforeAll, afterAll, expect } from "vitest";
 import { replica } from "../api/support/mcp/replica";
 import { allowApps } from "../api/support/mcp/policy";
 import { signIn, startTestApp, type TestApp } from "../api/support/test-app";
-export function consentFixture({ cimd = false, access = [] as AccessScope[] } = {}) {
+export function consentFixture({
+  cimd = false,
+  clientAccounts = false,
+  access = [] as AccessScope[],
+} = {}) {
   let portal: TestApp;
   let server: Awaited<ReturnType<typeof replica>>;
   let browser: Browser;
@@ -15,15 +19,16 @@ export function consentFixture({ cimd = false, access = [] as AccessScope[] } = 
       pilot: true,
       redis: true,
       coreReads: access.length > 0,
+      clientAccounts,
       teamForms: access.includes("team_forms:read"),
       adminChanges: access.includes("staff:write"),
       images: access.includes("branding:write"),
-      shared: access.includes("website:write"),
-      changes: access.includes("content:write"),
+      shared: clientAccounts || access.includes("website:write"),
+      changes: clientAccounts || access.includes("content:write"),
       staffReads: access.includes("messages:read"),
     });
     if (cimd) portal.config.MCP_OAUTH_CIMD = true;
-    await allowApps(portal, undefined, undefined, access);
+    await allowApps(portal, undefined, undefined, access, clientAccounts);
     server = await replica(portal);
     cookie = await signIn(portal.app, "demo");
     browser = await chromium.launch({

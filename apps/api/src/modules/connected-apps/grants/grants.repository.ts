@@ -24,6 +24,8 @@ import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
 import { appName } from "../../oauth/clients";
 import type { AccessLimits } from "../access/staff-policy";
+import { activePersonIn } from "../../oauth/staff.repository";
+import { AccessCatalog } from "../../oauth/access-catalog";
 import { policyIn } from "../policy/policy.repository";
 import { activeGrant, originSession } from "./active-grants";
 import { recordDisconnect } from "./revoke-grants.repository";
@@ -58,7 +60,7 @@ function activeFor(userId: string, allowed: string[]) {
   return and(eq(sessions.userId, userId), activeGrant(allowed));
 }
 
-async function activeStaffSession(tx: TenantTx, agencyId: string, approval: Approval) {
+async function activeSession(tx: TenantTx, agencyId: string, approval: Approval) {
   const [session] = await tx
     .select({ id: sessions.id })
     .from(sessions)
@@ -70,7 +72,12 @@ async function activeStaffSession(tx: TenantTx, agencyId: string, approval: Appr
         eq(sessions.userId, approval.accountId),
         isNull(sessions.revokedAt),
         gt(sessions.expiresAt, sql`now()`),
-        eq(users.kind, "staff"),
+        approval.consent.version === 3
+          ? and(
+              eq(users.kind, "client"),
+              eq(users.clientAccountId, approval.consent.clientAccountId),
+            )
+          : eq(users.kind, "staff"),
         eq(users.status, "active"),
       ),
     )
@@ -82,19 +89,22 @@ async function activeStaffSession(tx: TenantTx, agencyId: string, approval: Appr
 export class GrantsRepository {
   constructor(
     @Inject(DB) private readonly db: Db,
+    private readonly catalog: AccessCatalog,
     @Inject(APP_CONFIG) private config: AppConfig,
   ) {}
 
   /** False when the policy moved since the person saw it, or no longer allows the app. */
   create(agencyId: string, approval: Approval, revision: number, actor: Actor) {
     return withPilotTenant(this.db, agencyId, async (tx) => {
-      const policy = await policyIn(tx, "share");
+      const clientGrant = approval.consent.version === 3;
+      if (clientGrant && !this.catalog.clientsEnabled) return false;
+      const policy = await policyIn(tx, "share", clientGrant ? "client" : "staff");
       const { accountId, client, ...values } = approval;
       if (
         policy.revision !== revision ||
         !policy.allowed.includes(client.applicationId) ||
         actor.userId !== accountId ||
-        !(await activeStaffSession(tx, agencyId, approval))
+        !(await activeSession(tx, agencyId, approval))
       )
         return false;
       const current = await resolveClientIn(
@@ -132,12 +142,26 @@ export class GrantsRepository {
     });
   }
 
+  private async audience(tx: TenantTx, id: string) {
+    const person = await activePersonIn(tx, id);
+    if (!person || (person.kind === "client" && !this.catalog.clientsEnabled)) return;
+    const policy = await policyIn(tx, undefined, person.kind);
+    const { clientAccountId } = person;
+    function consentOf(raw: unknown) {
+      const consent = storedConsent.safeParse(raw).data;
+      const account = consent?.version === 3 ? consent.clientAccountId : null;
+      return account === clientAccountId ? consent : undefined;
+    }
+    return { ...policy, consentOf };
+  }
   eligible(
     agencyId: string,
     identity: { accountId: string; clientId: string; providerHash: string },
   ) {
     return withPilotTenant(this.db, agencyId, async (tx) => {
-      const { allowed } = await policyIn(tx);
+      const audience = await this.audience(tx, identity.accountId);
+      if (!audience) return false;
+      const { allowed } = audience;
       const client = await resolveClientIn(
         tx,
         agencyId,
@@ -160,7 +184,7 @@ export class GrantsRepository {
               : eq(grants.registrationId, client.registrationId),
           ),
         );
-      if (!grant || !storedConsent.safeParse(grant.consent).success) return false;
+      if (!grant || !audience.consentOf(grant.consent)) return false;
       if (!client.registrationId) return true;
       const used = await tx
         .update(oauthClients)
@@ -182,16 +206,20 @@ export class GrantsRepository {
     { accountId, providerHash }: { accountId: string; providerHash: string },
   ): Promise<AccessLimits | undefined> {
     return withPilotTenant(this.db, agencyId, async (tx) => {
-      const { allowed, access } = await policyIn(tx);
+      const audience = await this.audience(tx, accountId);
+      if (!audience) return;
+      const { allowed, access } = audience;
       const [grant] = await tx
         .select({ applicationId: grants.applicationId, consent: grants.consent })
         .from(grants)
         .innerJoin(sessions, originSession)
         .where(and(activeFor(accountId, allowed), eq(grants.providerHash, providerHash)));
-      if (!grant) return;
+      const consent = audience.consentOf(grant?.consent);
+      if (!grant || !consent) return;
       return {
         allowed: access.get(grant.applicationId) ?? [],
-        approved: approvedAccess(storedConsent.parse(grant.consent)),
+        approved: approvedAccess(consent),
+        ...(consent.version === 3 && { clientAccountId: consent.clientAccountId }),
       };
     });
   }
@@ -225,9 +253,9 @@ export class GrantsRepository {
     });
   }
 
-  page(agencyId: string, userId: string, page: number) {
+  page(agencyId: string, userId: string, page: number, kind: "staff" | "client" = "staff") {
     return withPilotTenant(this.db, agencyId, async (tx) => {
-      const { allowed, access } = await policyIn(tx);
+      const { allowed, access } = await policyIn(tx, undefined, kind);
       const where = activeFor(userId, allowed);
       const rows = await tx
         .select(connectionFields)
@@ -246,9 +274,15 @@ export class GrantsRepository {
     });
   }
 
-  disconnect(agencyId: string, userId: string, id: string, actor: Actor) {
+  disconnect(
+    agencyId: string,
+    userId: string,
+    id: string,
+    actor: Actor,
+    kind: "staff" | "client" = "staff",
+  ) {
     return withPilotTenant(this.db, agencyId, async (tx) => {
-      const { allowed } = await policyIn(tx);
+      const { allowed } = await policyIn(tx, undefined, kind);
       const [changed] = await tx
         .update(grants)
         .set({ revokedAt: sql`now()` })

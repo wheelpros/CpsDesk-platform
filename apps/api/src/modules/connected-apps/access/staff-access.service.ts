@@ -1,5 +1,5 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
-import type { AccessScope } from "@cpsdesk/contracts";
+import { isClientScope, type AccessScope } from "@cpsdesk/contracts";
 import { PermissionService } from "../../../core/permissions/permission.service";
 import { StaffRepository } from "../../oauth/staff.repository";
 import {
@@ -13,6 +13,7 @@ import {
 interface StaffIdentity {
   agencyId: string;
   userId: string;
+  clientAccountId?: string;
 }
 
 export interface StaffConnection extends StaffIdentity, AccessLimits {}
@@ -20,6 +21,18 @@ export interface StaffConnection extends StaffIdentity, AccessLimits {}
 // HTTP calls have already resolved the approval and the live permissions for this request.
 export type ReadContext = StaffConnection | (StaffIdentity & { source: "mcp"; access: LiveAccess });
 
+const ownerOnly = new Set<AccessScope>([
+  "my_team:read",
+  "my_team:write",
+  "my_notifications:read",
+  "my_notifications:write",
+  "my_messages:read",
+  "my_messages:write",
+  "my_sending:write",
+  "my_announcements:read",
+  "my_responses:write",
+  "my_bookings:read",
+]);
 const closed: LiveAccess = new Map();
 
 @Injectable()
@@ -29,16 +42,34 @@ export class StaffAccessService {
     private readonly permissions: PermissionService,
   ) {}
 
+  private async clientAreas(identity: StaffIdentity, areas: readonly AccessScope[]) {
+    const person = await this.staff.account(identity.agencyId, identity.userId);
+    if (!person || person.kind !== "client" || person.clientAccountId !== identity.clientAccountId)
+      throw new ForbiddenException();
+    return areas.filter(
+      (scope) => isClientScope(scope) && (person.owner === person.id || !ownerOnly.has(scope)),
+    );
+  }
   async offered(
     identity: StaffIdentity,
     requested: readonly AccessScope[],
     allowed: readonly AccessScope[],
   ) {
     if (!requested.length || !allowed.length) return [];
+    if (identity.clientAccountId)
+      return this.clientAreas(
+        identity,
+        requested.filter((s) => allowed.includes(s)),
+      );
     return offeredAccess(requested, allowed, await this.held(identity));
   }
 
   async capture(identity: StaffIdentity, chosen: readonly AccessScope[]) {
+    if (identity.clientAccountId) {
+      const current = await this.clientAreas(identity, chosen);
+      if (current.length !== chosen.length) throw new ForbiddenException();
+      return Object.fromEntries(current.map((scope) => [scope, []]));
+    }
     if (!chosen.length) return {};
     const person = await this.staff.active(identity.agencyId, identity.userId);
     if (!person) throw new ForbiddenException();
@@ -49,7 +80,14 @@ export class StaffAccessService {
     );
   }
 
-  async discover(connection: StaffConnection) {
+  async discover(connection: StaffConnection): Promise<LiveAccess> {
+    if (connection.clientAccountId) {
+      const scopes = await this.clientAreas(
+        connection,
+        connection.allowed.filter((scope) => connection.approved[scope]),
+      );
+      return new Map(scopes.map((scope) => [scope, new Set<never>()]));
+    }
     if (!Object.keys(connection.approved).length) return closed;
     const person = await this.staff.active(connection.agencyId, connection.userId);
     if (!person) throw new ForbiddenException();

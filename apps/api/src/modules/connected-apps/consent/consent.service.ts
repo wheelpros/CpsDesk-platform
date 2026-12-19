@@ -58,7 +58,14 @@ export class ConsentService {
     if (!allowed || !body.access.every((scope) => request.offered.includes(scope)))
       throw new ForbiddenException();
     const { agencyId, client, accountId } = request;
-    const approved = await this.access.capture({ agencyId, userId: accountId }, body.access);
+    const approved = await this.access.capture(
+      {
+        agencyId,
+        userId: accountId,
+        ...(request.clientAccountId && { clientAccountId: request.clientAccountId }),
+      },
+      body.access,
+    );
     const grant = new provider.Grant({ accountId, clientId: client.clientId });
     grant.addResourceScope(request.resource, this.catalog.scope(body.access));
     // The provider asks again about any requested scope that was neither given nor refused.
@@ -68,7 +75,12 @@ export class ConsentService {
     await this.bindings.bind(
       agencyId,
       grantId,
-      { sessionId: request.sessionId, accountId, client, consent: consentRecord(approved) },
+      {
+        sessionId: request.sessionId,
+        accountId,
+        client,
+        consent: consentRecord(approved, request.clientAccountId),
+      },
       request.revision,
       actor,
     );
@@ -98,7 +110,8 @@ export class ConsentService {
   private async interaction(flow: Flow) {
     const { agency, req, id } = flow;
     const { provider, details } = await this.pendingInteraction(flow);
-    if (req.auth?.user.kind !== "staff") throw new ForbiddenException();
+    if (!req.auth || (req.auth.user.kind === "client" && !this.catalog.clientsEnabled))
+      throw new ForbiddenException();
     const { params } = details;
     if (typeof params.client_id === "string" && documentProfile(params.client_id)) {
       const current = await provider.Client.find(params.client_id).catch(() => undefined);
@@ -117,16 +130,20 @@ export class ConsentService {
       client.redirectUris[0] !== params.redirect_uri
     )
       throw new ForbiddenException();
-    const policy = await this.policy.current(agency.id);
+    const policy = await this.policy.current(agency.id, req.auth.user.kind);
+    const company = req.auth.user.clientAccountId
+      ? { clientAccountId: req.auth.user.clientAccountId }
+      : {};
     const accountId = req.auth.user.id;
     const offered = await this.access.offered(
-      { agencyId: agency.id, userId: accountId },
+      { agencyId: agency.id, userId: accountId, ...company },
       requested,
       policy.access.get(client.applicationId) ?? [],
     );
     const request = {
       agencyId: agency.id,
       interactionId: id,
+      ...company,
       sessionId: req.auth.session.id,
       accountId,
       client,

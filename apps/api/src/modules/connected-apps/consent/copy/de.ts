@@ -1,3 +1,4 @@
+import { clientCopy } from "../client-copy";
 import type { AccessCopy } from "./access-copy.types";
 
 export const de: AccessCopy = {
@@ -8,6 +9,7 @@ export const de: AccessCopy = {
   limit:
     "Sie sieht nur, was Sie sehen können. Entfernen Sie das Häkchen bei allem, was Sie nicht teilen möchten.",
   areas: {
+    ...clientCopy.de,
     "team_forms:read": "Teamformulare, Ihre Antworten und die Teamantworten, die Sie sehen können",
     "team_forms:write": "Formulare an das Team senden und schließen oder wieder öffnen",
     "team_form_answers:write": "An Sie gesendete Teamformulare beantworten",

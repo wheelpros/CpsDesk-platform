@@ -7,7 +7,7 @@ import type {
   SubmitForm,
   UploadedAnswerFile,
 } from "@cpsdesk/contracts";
-import type { Actor, AgencyRow } from "@cpsdesk/db";
+import { afterCommit, type Actor, type AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
@@ -46,6 +46,12 @@ export class MyFormsService {
     return form;
   }
 
+  async forConnection(agencyId: string, user: UserRow, id: string) {
+    const form = await this.open(agencyId, user, id);
+    const uploads = await this.files.waiting(agencyId, this.viewers.client(user), id);
+    return { ...form, uploads };
+  }
+
   async saveDraft(agencyId: string, user: UserRow, id: string, draft: SaveDraft): Promise<void> {
     const viewer = this.viewers.client(user);
     const saved = isUuid(id) && (await this.forms.saveDraft(agencyId, viewer, id, draft));
@@ -74,8 +80,10 @@ export class MyFormsService {
           `answers.${outcome.problem.questionId}: ${outcome.problem.problem}`,
         );
       case "sent":
-        await this.storage.removeQuietly(outcome.unusedKeys);
-        await this.notifier.answered(agency, id, user);
+        await afterCommit(async () => {
+          await this.storage.removeQuietly(outcome.unusedKeys);
+          await this.notifier.answered(agency, id, user);
+        });
     }
   }
 

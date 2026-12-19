@@ -120,13 +120,13 @@ export class ConfirmationService {
   private async plan(p: StaffPrincipal, tool: Change, key: string, input: unknown) {
     const scope = changeAreas[tool.name];
     const agency = await this.confirmations.agency(p.agencyId);
-    const person = await this.confirmations.person(p.agencyId, p.userId);
+    const person = await this.confirmations.person(p.agencyId, p.userId, p.clientAccountId);
     requireChange(agency && person && tool.available(p));
     const limits = await this.grants.limits(p.agencyId, {
       accountId: p.userId,
       providerHash: hashToken(p.grantId),
     });
-    requireChange(limits);
+    requireChange(limits && limits.clientAccountId === p.clientAccountId);
     const live = await this.access.discover({ ...limits, agencyId: p.agencyId, userId: p.userId });
     const holds = live.get(scope);
     const initial = p.access.get(scope);
@@ -146,7 +146,8 @@ export class ConfirmationService {
       ? {}
       : {
           ...plan.names,
-          ...(await this.records.find(p.agencyId, lookedUpIds([input, plan.about]))),
+          ...(!p.clientAccountId &&
+            (await this.records.find(p.agencyId, lookedUpIds([input, plan.about])))),
         };
     // A renamed record needs a fresh summary, because the person agreed to the old name.
     const shown = [Object.entries(names).sort(([a], [b]) => (a < b ? -1 : 1)), plan.about];

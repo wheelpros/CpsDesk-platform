@@ -1,3 +1,5 @@
+import { ClientChanges } from "./client/client-changes";
+import { AccountReads } from "./client/client-reads";
 import { TeamFormsModule } from "../team-forms/team-forms.module";
 import { TeamFormReads } from "../team-forms/team-forms.mcp";
 import { TeamFormChanges } from "../team-forms/team-forms.changes";
@@ -95,6 +97,8 @@ import { CallService } from "./transport/call.service";
   ],
   controllers: [McpController, ActivityController],
   providers: [
+    ClientChanges,
+    AccountReads,
     ImageLinks,
     TeamFormReads,
     TeamFormChanges,

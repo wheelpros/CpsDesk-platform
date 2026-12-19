@@ -122,6 +122,28 @@ it("requires both confirmation and shared changes before offering any shared are
     }
 });
 
+it("releases client accounts only on top of shared changes and an explicit opt-in", () => {
+  const shared = {
+    ...env,
+    MCP_CORE_READS: "true",
+    MCP_CONFIRMED_CHANGES: "true",
+    MCP_SHARED_CHANGES: "true",
+  };
+  const on = { ...shared, MCP_CLIENT_ACCOUNTS: "true" };
+  expect(new AccessCatalog(loadConfig(shared)).clientsEnabled).toBe(false);
+  expect(new AccessCatalog(loadConfig(on)).clientsEnabled).toBe(true);
+  for (const flag of [
+    "MCP_CORE_READS",
+    "MCP_CONFIRMED_CHANGES",
+    "MCP_SHARED_CHANGES",
+    "MCP_CLIENT_ACCOUNTS",
+  ]) {
+    const catalog = new AccessCatalog(loadConfig({ ...on, [flag]: "false" }));
+    expect(catalog.clientsEnabled).toBe(false);
+    expect(catalog.released).not.toContain("my_projects:read");
+  }
+});
+
 it("requires every prerequisite before offering administrative writes and preserves older areas on withdrawal", () => {
   expect(loadConfig(env).MCP_ADMIN_CHANGES).toBeFalsy();
   expect(() => loadConfig({ ...env, MCP_ADMIN_CHANGES: "on" })).toThrow();

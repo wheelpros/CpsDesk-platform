@@ -36,3 +36,5 @@ A receipt confirms the portal write. Email and live alerts remain best effort. A
 3. Before release, verify discovery across pages, refusal, confirmation, replay, permission loss and Tracking in real ChatGPT and Claude accounts using designated test recipients.
 4. Turn off a shared area or disable `MCP_SHARED_CHANGES` to stop shared tools while retaining Step 4. Re-enabling can restore previously approved access. Disconnect grants to end access permanently.
 5. Before reverting to Step 4, disconnect grants with shared approvals, remove shared areas from saved policies and let outstanding proposals expire. Older versions cannot parse the new areas. Disabling a tool cannot recall delivered messages or undo committed changes.
+
+For the separate client switch and company roles, see [Connected apps for client accounts](mcp-client-accounts.md).

@@ -1,3 +1,4 @@
+import { AccountReads } from "../client/client-reads";
 import { ChangeTools } from "../changes/change-tools";
 import { ContentReads } from "../../content/content.mcp";
 import { TeamFormReads } from "../../team-forms/team-forms.mcp";
@@ -10,7 +11,7 @@ import { SettingsReads } from "../../settings/settings.mcp";
 import { NoteReads } from "../../clients/directory/notes.mcp";
 import { WeeklyReads } from "../../projects/briefs/weekly.mcp";
 import { Injectable } from "@nestjs/common";
-import type { AccessScope } from "@cpsdesk/contracts";
+import { isClientScope, type AccessScope } from "@cpsdesk/contracts";
 import { SummaryRead } from "../../dashboard/my-work/summary.mcp";
 import { ClientReads } from "../../clients/directory/clients.mcp";
 import { ProjectReads } from "../../projects/briefs/projects.mcp";
@@ -40,6 +41,7 @@ export class ToolRegistry {
   private readonly tools: readonly StaffTool[];
 
   constructor(
+    accounts: AccountReads,
     catalog: AccessCatalog,
     changes: ChangeTools,
     contentReads: ContentReads,
@@ -73,6 +75,7 @@ export class ToolRegistry {
       weeklyReads,
     ];
     const modules = [
+      ...(catalog.clientsEnabled ? [accounts] : []),
       ...(this.staffEnabled ? staff : []),
       ...(catalog.teamFormsEnabled ? [teamFormReads] : []),
       summaryRead,
@@ -93,7 +96,10 @@ export class ToolRegistry {
   for(principal: StaffPrincipal) {
     return this.tools.filter(
       ({ access, available }) =>
-        (access === null || principal.access.has(access)) && (!available || available(principal)),
+        (access === null ||
+          (isClientScope(access) === !!principal.clientAccountId &&
+            principal.access.has(access))) &&
+        (!available || available(principal)),
     );
   }
 

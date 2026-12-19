@@ -37,7 +37,7 @@ export async function createIssuer(redis: Redis, options: IssuerOptions) {
       clientIdMetadataDocument: document?.feature ?? { enabled: false },
     },
     findAccount: async (_, accountId) =>
-      (await staff.active(agencyId, accountId))
+      (await staff.account(agencyId, accountId))
         ? { accountId, claims: () => ({ sub: accountId }) }
         : undefined,
   });

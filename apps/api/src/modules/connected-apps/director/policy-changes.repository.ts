@@ -10,6 +10,7 @@ import {
   connectedAppPolicies as policies,
   eq,
   notInArray,
+  or,
   oauthGrants as grants,
   recordAudit,
   sessions,
@@ -24,7 +25,12 @@ import { appName } from "../../oauth/clients";
 import { activeGrant, originSession } from "../grants/active-grants";
 import { recordDisconnect, revokeGrants } from "../grants/revoke-grants.repository";
 import { lockedPolicyIn, policyIn } from "../policy/policy.repository";
-import { applicationsRecord, currentPolicy, selectedApplications } from "../policy/stored-policy";
+import {
+  clientsEnabled,
+  applicationsRecord,
+  currentPolicy,
+  selectedApplications,
+} from "../policy/stored-policy";
 
 function targetOf(target: BulkDisconnect) {
   if (target.target === "person") return eq(sessions.userId, target.userId);
@@ -52,7 +58,7 @@ export class PolicyChangesRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
   /**
-   * Saves the Director's choice. Only apps staff could use before and still can
+   * Saves the Director's choice. Only apps each group could use before and still can
    * keep their connections, so turning an app on never revives an approval. Narrowing an
    * app's access keeps its connections, which lose that access from their next call.
    * "stale" when the policy moved since the Director read it.
@@ -61,21 +67,35 @@ export class PolicyChangesRepository {
     return withPilotTenant(this.db, agencyId, async (tx) => {
       const row = await lockedPolicyIn(tx, agencyId);
       if (row.revision !== next.revision) return "stale" as const;
-      const before = currentPolicy(row).allowed;
-      const chosen = next.staffEnabled ? next.applications.map((app) => app.id) : [];
-      const kept = before.filter((id) => chosen.includes(id));
-      const disconnected = await revokeGrants(tx, notInArray(grants.applicationId, kept));
+      const chosen = next.applications.map((app) => app.id);
+      const kept = (kind: "staff" | "client", enabled = false) =>
+        enabled ? currentPolicy(row, kind).allowed.filter((id) => chosen.includes(id)) : [];
+      const disconnected = await revokeGrants(
+        tx,
+        or(
+          and(
+            sql`${grants.consent}->>'version' = '3'`,
+            notInArray(grants.applicationId, kept("client", next.clientsEnabled)),
+          ),
+          and(
+            sql`${grants.consent}->>'version' is distinct from '3'`,
+            notInArray(grants.applicationId, kept("staff", next.staffEnabled)),
+          ),
+        ),
+      );
       await moveRevision(tx, {
         staffEnabled: next.staffEnabled,
-        applications: applicationsRecord(next.applications),
+        applications: applicationsRecord(next.applications, next.clientsEnabled),
       });
       await recordAudit(tx, agencyId, actor, {
         action: "connected_app.policy_changed",
         before: {
+          clientAccess: clientsEnabled(row) ? "on" : "off",
           staffAccess: row.staffEnabled ? "on" : "off",
           applications: described(selectedApplications(row)),
         },
         after: {
+          clientAccess: next.clientsEnabled ? "on" : "off",
           staffAccess: next.staffEnabled ? "on" : "off",
           applications: described(next.applications),
           disconnected,
@@ -88,13 +108,11 @@ export class PolicyChangesRepository {
   disconnectMany(agencyId: string, target: BulkDisconnect, actor: Actor) {
     return withPilotTenant(this.db, agencyId, async (tx) => {
       if (target.target === "person") {
-        const [staff] = await tx
+        const [person] = await tx
           .select({ id: users.id })
           .from(users)
-          .where(
-            and(eq(users.id, target.userId), eq(users.kind, "staff"), eq(users.status, "active")),
-          );
-        if (!staff) return "missing" as const;
+          .where(and(eq(users.id, target.userId), eq(users.status, "active")));
+        if (!person) return "missing" as const;
       }
       const row = await lockedPolicyIn(tx, agencyId);
       if (row.revision !== target.revision) return "stale" as const;
@@ -114,7 +132,7 @@ export class PolicyChangesRepository {
 
   disconnectOne(agencyId: string, id: string, actor: Actor) {
     return withPilotTenant(this.db, agencyId, async (tx) => {
-      const { allowed } = await policyIn(tx);
+      const { allowed } = await policyIn(tx, undefined, "all");
       const [grant] = await tx
         .update(grants)
         .set({ revokedAt: sql`now()` })

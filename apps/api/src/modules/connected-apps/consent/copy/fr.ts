@@ -1,3 +1,4 @@
+import { clientCopy } from "../client-copy";
 import type { AccessCopy } from "./access-copy.types";
 
 export const fr: AccessCopy = {
@@ -7,6 +8,7 @@ export const fr: AccessCopy = {
   choose: "Choisissez ce qu’elle peut consulter",
   limit: "Elle ne voit que ce que vous pouvez voir. Décochez ce que vous ne voulez pas partager.",
   areas: {
+    ...clientCopy.fr,
     "team_forms:read":
       "Formulaires internes, vos réponses et celles de l’équipe que vous pouvez consulter",
     "team_forms:write": "Envoyer des formulaires internes, les fermer ou les rouvrir",

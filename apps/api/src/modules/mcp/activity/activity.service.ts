@@ -4,18 +4,20 @@ import { pageFrom } from "../../../core/http/paging";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { PermissionService } from "../../../core/permissions/permission.service";
 import { appName } from "../../oauth/clients";
+import { AccessCatalog } from "../../oauth/access-catalog";
 import { ActivityRepository } from "./activity.repository";
 
 @Injectable()
 export class ActivityService {
   constructor(
+    private readonly catalog: AccessCatalog,
     private readonly history: ActivityRepository,
     private readonly permissions: PermissionService,
   ) {}
   async page(viewer: { agencyId: string; user: UserRow }, query: ActivityQuery, personal: boolean) {
     const { agencyId, user } = viewer;
     if (
-      user.kind !== "staff" ||
+      (user.kind === "client" && (!personal || !this.catalog.clientsEnabled)) ||
       (!personal && !(await this.permissions.can(agencyId, user, "events.view")))
     )
       throw new ForbiddenException();

@@ -26,6 +26,7 @@ export const connectionPolicyUpdate = z
   .strictObject({
     revision,
     staffEnabled: z.boolean(),
+    clientsEnabled: z.boolean().optional(),
     applications: z
       .array(allowedApplication)
       .max(20)
@@ -34,10 +35,13 @@ export const connectionPolicyUpdate = z
         "Repeated application",
       ),
   })
-  .refine((policy) => !policy.staffEnabled || policy.applications.length > 0, {
-    message: "Choose at least one application",
-    path: ["applications"],
-  });
+  .refine(
+    (policy) => (!policy.staffEnabled && !policy.clientsEnabled) || policy.applications.length > 0,
+    {
+      message: "Choose at least one application",
+      path: ["applications"],
+    },
+  );
 export type ConnectionPolicyUpdate = z.infer<typeof connectionPolicyUpdate>;
 
 export const staffConnectionQuery = connectionQuery.extend({

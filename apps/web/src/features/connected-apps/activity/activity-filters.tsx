@@ -1,8 +1,12 @@
+import { useSignedInUser } from "@/features/auth/use-session";
 import { useTranslation } from "react-i18next";
 import { FilterSelect } from "@/shared/ui/filter-select";
 import { Input } from "@/shared/ui/input";
 import {
   ACCESS_SCOPES,
+  isClientScope,
+  changeAreas,
+  readAreas,
   changeNames,
   readNames,
   callOutcome,
@@ -17,6 +21,8 @@ interface Props {
 }
 export function ActivityFilters({ personal, filters, change }: Props) {
   const { t } = useTranslation();
+  const client = useSignedInUser().kind === "client";
+  const visible = (scope: string) => !personal || isClientScope(scope) === client;
   const allLabel = t("connectedApps.activity.all");
   const unknown = { value: "unknown" as const, label: t("connectedApps.activity.unknown") };
   return (
@@ -46,7 +52,7 @@ export function ActivityFilters({ personal, filters, change }: Props) {
         allLabel={allLabel}
         options={[
           { value: "identity" as const, label: t("connectedApps.activity.identity") },
-          ...ACCESS_SCOPES.map((value) => ({ value, label: t(AREA_LABEL[value]) })),
+          ...ACCESS_SCOPES.filter(visible).map((value) => ({ value, label: t(AREA_LABEL[value]) })),
           unknown,
         ]}
         value={filters.module ?? null}
@@ -57,7 +63,11 @@ export function ActivityFilters({ personal, filters, change }: Props) {
         allLabel={allLabel}
         options={[
           { value: "whoami" as const, label: "whoami" },
-          ...[...readNames, ...changeNames, "confirm_change" as const].map((value) => ({
+          ...[
+            ...readNames.filter((n) => visible(readAreas[n])),
+            ...changeNames.filter((n) => visible(changeAreas[n])),
+            "confirm_change" as const,
+          ].map((value) => ({
             value,
             label: value,
           })),

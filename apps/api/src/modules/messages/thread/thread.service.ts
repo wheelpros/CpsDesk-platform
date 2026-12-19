@@ -10,7 +10,7 @@ import {
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { notFound } from "../../../core/http/not-found";
 import { ChatsService } from "../chats/chats.service";
-import type { StaffMessagingViewer } from "../access/messaging-viewer";
+import type { MessagingViewer } from "../access/messaging-viewer";
 import { messageOf, threadContextOf } from "./message-view";
 import { summaryOf } from "../chats/chat-summary";
 import { MessageEventsService } from "../live/message-events.service";
@@ -34,7 +34,7 @@ export class ThreadService {
   /** Reading for a connected app never creates chats, loads linked records or advances read marks. */
   async history(
     agencyId: string,
-    viewer: StaffMessagingViewer,
+    viewer: MessagingViewer,
     kind: "client" | "staff",
     id: string,
     before?: number,

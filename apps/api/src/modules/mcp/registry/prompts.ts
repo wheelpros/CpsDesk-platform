@@ -10,6 +10,18 @@ interface Prompt {
 }
 const prompts: Prompt[] = [
   {
+    name: "my_project_update",
+    title: "My project update",
+    needs: ["my_projects", "get_my_project", "my_calendar"],
+    task: "Ask which project and date range to review. Check progress and calendar milestones, separate completed items from upcoming dates, and identify missing information.",
+  },
+  {
+    name: "my_form_checklist",
+    title: "My form checklist",
+    needs: ["my_forms", "get_my_form"],
+    task: "List outstanding forms. Ask which one to review, group required questions by section, and flag files to prepare in the portal. Never invent answers or submit anything.",
+  },
+  {
     name: "weekly_client_report",
     title: "Weekly client report",
     needs: ["get_weekly_summary", "list_projects", "search_clients"],
