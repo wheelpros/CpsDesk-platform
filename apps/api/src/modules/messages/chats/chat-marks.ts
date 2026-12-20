@@ -13,10 +13,6 @@ export function marksOf(chat: ChatRow, side: ChatSide): SideMarks {
     : { delivered: chat.bDeliveredSeq, read: chat.bReadSeq };
 }
 
-/** Side A is always the staff member named on the chat; anyone else wrote from side B. */
-export const senderSideOf = (chat: ChatRow, senderUserId: string): ChatSide =>
-  senderUserId === chat.staffUserId ? "a" : "b";
-
 /** The ticks on a message, from how far the other side has received and read. */
 export function statusOf(seq: number, theirs: SideMarks): NonNullable<Message["status"]> {
   if (theirs.read >= seq) return "read";

@@ -90,34 +90,6 @@ export class ChatPartiesRepository {
     return person ?? null;
   }
 
-  /** Every client for the Director; for anyone else, the clients they manage. */
-  async clientsAnsweredBy(
-    agencyId: string,
-    staff: { id: string; isDirector: boolean },
-  ): Promise<{ id: string; name: string }[]> {
-    return withTenant(this.db, agencyId, (tx) =>
-      tx
-        .select({ id: clientAccounts.id, name: clientAccounts.name })
-        .from(clientAccounts)
-        .where(
-          staff.isDirector
-            ? undefined
-            : sql`${managerIdOf(clientAccounts, clientAccounts.id)} = ${staff.id}`,
-        )
-        .orderBy(asc(sql`lower(${clientAccounts.name})`)),
-    );
-  }
-
-  async clientName(agencyId: string, clientAccountId: string): Promise<string | null> {
-    const [row] = await withTenant(this.db, agencyId, (tx) =>
-      tx
-        .select({ name: clientAccounts.name })
-        .from(clientAccounts)
-        .where(eq(clientAccounts.id, clientAccountId)),
-    );
-    return row?.name ?? null;
-  }
-
   private staffWhere(agencyId: string, condition: SQL | undefined): Promise<ChatPerson[]> {
     return withTenant(this.db, agencyId, (tx) =>
       tx

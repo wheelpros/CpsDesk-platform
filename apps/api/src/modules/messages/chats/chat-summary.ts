@@ -1,7 +1,7 @@
 import { messagePreview, type ChatCounterpart, type ChatSummary } from "@cpsdesk/contracts";
 import { photoUrlOf } from "../../photos/photo-url";
 import type { MessagingViewer } from "../access/messaging-viewer";
-import { marksOf, senderSideOf, statusOf } from "./chat-marks";
+import { marksOf, statusOf } from "./chat-marks";
 import {
   counterpartOf,
   isReadOnly,
@@ -23,7 +23,7 @@ export function counterpartFor(parties: ChatParties, viewer: MessagingViewer): C
 export function summaryOf(record: ChatRecord, viewer: MessagingViewer): ChatSummary {
   const { chat, parties, last } = record;
   const side = sideOf(parties, viewer)!;
-  const mine = last !== null && senderSideOf(chat, last.senderUserId) === side;
+  const mine = last !== null && last.senderUserId === viewer.id;
   return {
     id: chat.id,
     kind: chat.kind,

@@ -30,13 +30,18 @@ const owner: ClientMessagingViewer = {
   id: "owner",
   name: "Owner",
   clientAccountId: "nile",
+  isOwner: true,
 };
 
 const clientChat = (staffPerson: ChatPerson, managerId: string | null): ChatParties => ({
   kind: "client",
   staff: staffPerson,
   peer: null,
-  client: { id: "nile", name: "Nile Prints" },
+  client: {
+    id: "nile",
+    name: "Nile Prints",
+    member: { ...person("owner", "client"), isOwner: true, jobTitle: null },
+  },
   managerId,
 });
 
@@ -65,6 +70,15 @@ describe("a client chat", () => {
     expect(canSee(chat, staff("dana", false))).toBe(false);
     expect(canSee(chat, staff("sara"))).toBe(false);
     expect(counterpartOf(chat, owner).role).toBe("director");
+  });
+
+  it("never grants access by ownership and keeps detached history read-only", () => {
+    const chat = clientChat(person("sara", "account_manager"), "sara");
+    expect(canSee(chat, { ...owner, id: "other" })).toBe(false);
+    chat.client!.member = null;
+    expect(canSee(chat, owner)).toBe(false);
+    expect(canSee(chat, staff("sara"))).toBe(true);
+    expect(canWrite(chat, staff("sara"))).toBe(false);
   });
 
   it("isn't another company's", () => {
