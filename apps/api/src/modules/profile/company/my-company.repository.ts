@@ -54,10 +54,18 @@ export class MyCompanyRepository {
         targetId: accountId,
         before: {
           company: before.name,
+          phone: before.phone,
+          whatsapp: before.whatsapp,
           website: before.website,
           description: before.description,
         },
-        after: { company: input.name, website: input.website, description: input.description },
+        after: {
+          company: input.name,
+          phone: input.phone === undefined ? before.phone : input.phone,
+          whatsapp: input.whatsapp === undefined ? before.whatsapp : input.whatsapp,
+          website: input.website,
+          description: input.description,
+        },
       });
     });
   }

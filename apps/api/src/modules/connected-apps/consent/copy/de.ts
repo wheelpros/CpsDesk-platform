@@ -29,7 +29,7 @@ export const de: AccessCopy = {
     "inquiry_updates:write": "Anfragen bearbeiten und Antworten zulassen oder sperren",
     "report_submission:write": "Eigene Berichte zur Prüfung senden",
     "report_reviews:write": "Berichte und Aktivitäten prüfen",
-    "profile:write": "Eigenen Namen, Telefon- und WhatsApp-Nummer ändern",
+    "profile:write": "Eigenen Namen ändern",
     "website:write": "Website-Adresse der Agentur ändern",
     "notifications:write": "Eigene Benachrichtigungen als gelesen markieren",
     "messages:write": "Eigene Team- und Kundenchats als gelesen markieren",

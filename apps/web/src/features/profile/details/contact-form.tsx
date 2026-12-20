@@ -12,7 +12,7 @@ interface ContactFormProps {
   onSubmit: () => void;
 }
 
-/** Everyone changes their own name, phone and WhatsApp; clients their role too. */
+/** Everyone can change their name. Clients can also change their job title. */
 export function ContactForm({ form, hasJobTitle, onSubmit }: ContactFormProps) {
   const { t } = useTranslation();
   const { errors } = form.formState;
@@ -62,35 +62,6 @@ export function ContactForm({ form, hasJobTitle, onSubmit }: ContactFormProps) {
               )}
             </FormField>
           )}
-          <FormField label={t("clientProfile.details.phone")} error={errorOf("phone")}>
-            {({ id, describedBy, isInvalid }) => (
-              <Input
-                id={id}
-                type="tel"
-                dir="ltr"
-                autoComplete="tel"
-                aria-describedby={describedBy}
-                aria-invalid={isInvalid || undefined}
-                {...field("phone")}
-              />
-            )}
-          </FormField>
-          <FormField
-            label={t("clientProfile.details.whatsapp")}
-            error={errorOf("whatsapp")}
-            hint={t("profile.details.whatsappHint")}
-          >
-            {({ id, describedBy, isInvalid }) => (
-              <Input
-                id={id}
-                type="tel"
-                dir="ltr"
-                aria-describedby={describedBy}
-                aria-invalid={isInvalid || undefined}
-                {...field("whatsapp")}
-              />
-            )}
-          </FormField>
         </div>
       </SettingGroup>
     </form>

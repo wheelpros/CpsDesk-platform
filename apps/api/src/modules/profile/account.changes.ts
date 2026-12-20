@@ -12,7 +12,7 @@ export class AccountChanges {
     return [
       change(
         "update_my_profile",
-        "Replace your own name, phone and WhatsApp number.",
+        "Update your own display name.",
         async ({ agency, user, actor }, input) => ({
           state: await this.profiles.get(agency.id, user),
           apply: async () => {

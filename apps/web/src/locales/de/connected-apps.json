@@ -17,7 +17,7 @@
       "inquiry_updates_write": "Anfragen bearbeiten und Antworten zulassen oder sperren",
       "report_submission_write": "Eigene Berichte zur Prüfung senden",
       "report_reviews_write": "Berichte und Aktivitäten prüfen",
-      "profile_write": "Eigenen Namen, Telefon- und WhatsApp-Nummer ändern",
+      "profile_write": "Eigenen Namen ändern",
       "staff_write": "Mitarbeitende einladen und bearbeiten, Vorgesetzte ändern und Konten aktivieren oder deaktivieren",
       "permissions_write": "Berechtigungen für Rollen und einzelne Mitarbeitende ändern",
       "phase_deletion_write": "Projektphasen mit Dateien und Zuweisungen endgültig löschen",

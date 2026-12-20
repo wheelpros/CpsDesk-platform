@@ -147,6 +147,14 @@ describe("removing someone from a client's account", () => {
 describe("changing a client's owner", () => {
   it("hands the account to a teammate, typed OWNER, and keeps the old owner on", async () => {
     const made = await account("Handover Co", { teammates: 1 });
+    const contacts = { phone: "+44 20 7946 1111", whatsapp: "+44 7700 900111" };
+    const edit = await call(director, "PATCH", `/api/clients/${made.id}`, {
+      company: "Handover Co",
+      website: "",
+      description: "",
+      ...contacts,
+    });
+    expect(edit.statusCode).toBe(200);
     const mate = made.teammates[0]!;
     const untyped = await call(director, "POST", `/api/clients/${made.id}/owner`, {
       personId: mate.id,
@@ -159,6 +167,7 @@ describe("changing a client's owner", () => {
     });
     expect(res.statusCode).toBe(204);
     const after = await profile(made.id);
+    expect(after).toMatchObject(contacts);
     expect(after.owner.email).toBe(mate.email);
     expect(after.people[0]).toMatchObject({ email: mate.email, isOwner: true });
     expect(after.people).toContainEqual(

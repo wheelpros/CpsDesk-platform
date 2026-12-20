@@ -38,8 +38,6 @@ function toContract({ user, account, photoSha256 }: MyProfileRecord): MyProfile 
   return {
     name: user.name,
     email: user.email,
-    phone: user.phone,
-    whatsapp: user.whatsapp,
     photoUrl: photoUrlOf(user.id, photoSha256),
     company: account && {
       name: account.name,

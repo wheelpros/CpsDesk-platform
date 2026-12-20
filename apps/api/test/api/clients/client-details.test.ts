@@ -46,12 +46,16 @@ describe("editing a client's details", () => {
       name: "Northwind Trading Co",
       website: "https://northwind.example/new",
       description: "Now with a café.",
-      owner: { phone: "+44 20 7946 1111", whatsapp: "+44 7700 900111" },
+      phone: "+44 20 7946 1111",
+      whatsapp: "+44 7700 900111",
     });
     const audit = await withTenant(owner.db, acmeId, (tx) =>
       tx.select().from(auditEvents).where(eq(auditEvents.action, "client.details_updated")),
     );
     expect(audit[0]).toMatchObject({ before: { company: "Northwind Trading" } });
+    const client = await signInAs(testApp.app, "client");
+    const company = await call(client, "GET", "/api/me/company");
+    expect(company.json()).toMatchObject({ phone: details.phone, whatsapp: details.whatsapp });
     const undo = { ...details, company: "Northwind Trading" };
     expect((await call(manager, "PATCH", `/api/clients/${id}`, undo)).statusCode).toBe(200);
   });

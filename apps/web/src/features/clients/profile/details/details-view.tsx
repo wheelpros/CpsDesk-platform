@@ -8,36 +8,28 @@ const whatsappLink = (number: string) => `https://wa.me/${number.replace(/\D/g, 
 
 export function DetailsView({ client }: { client: ClientProfile }) {
   const { t } = useTranslation();
-  const owner = client.owner;
   return (
     <DetailGrid>
-      <DetailField label={t("clientProfile.details.name")}>
-        {owner && <bdi>{owner.name}</bdi>}
-      </DetailField>
-      <DetailField label={t("clientProfile.details.email")}>
-        {owner && (
-          <a href={`mailto:${owner.email}`} className="font-bold text-ink underline">
-            <span dir="ltr">{owner.email}</span>
-          </a>
-        )}
+      <DetailField label={t("companySettings.company.name")}>
+        <bdi>{client.name}</bdi>
       </DetailField>
       <DetailField label={t("clientProfile.details.phone")}>
-        {owner?.phone && (
-          <a href={`tel:${owner.phone.replace(/[^\d+]/g, "")}`} className="text-ink">
-            <span dir="ltr">{owner.phone}</span>
+        {client.phone && (
+          <a href={`tel:${client.phone.replace(/[^\d+]/g, "")}`} className="text-ink">
+            <span dir="ltr">{client.phone}</span>
           </a>
         )}
       </DetailField>
       <DetailField label={t("clientProfile.details.whatsapp")}>
-        {owner?.whatsapp && (
+        {client.whatsapp && (
           <a
-            href={whatsappLink(owner.whatsapp)}
+            href={whatsappLink(client.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 font-bold text-success"
           >
             <MessageCircle className="size-4" aria-hidden />
-            <span dir="ltr">{owner.whatsapp}</span>
+            <span dir="ltr">{client.whatsapp}</span>
           </a>
         )}
       </DetailField>

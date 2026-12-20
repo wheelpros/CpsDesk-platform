@@ -5,8 +5,6 @@
     "joined": "Se unió el {{date}}",
     "details": {
       "title": "Datos",
-      "fromProfile": "De la página de perfil del cliente.",
-      "editing": "Editando los datos del perfil del cliente.",
       "name": "Nombre",
       "email": "Correo electrónico",
       "phone": "Teléfono",
@@ -21,11 +19,9 @@
       "saved": "Datos guardados.",
       "whatsappHint": "Necesita el prefijo del país, como +34.",
       "websiteHint": "Se añade https:// si no lo pones.",
-      "companyRequired": "Introduce el nombre de la empresa.",
       "phoneInvalid": "Usa solo dígitos, espacios y + ( ) -.",
       "whatsappInvalid": "Empieza por el prefijo del país, como +34.",
-      "websiteInvalid": "Introduce una dirección web, como example.com.",
-      "tooLong": "Es demasiado largo. Acórtalo un poco."
+      "websiteInvalid": "Introduce una dirección web, como example.com."
     },
     "note": {
       "title": "Nota interna",

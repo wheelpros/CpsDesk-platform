@@ -5,8 +5,6 @@
     "joined": "Dabei seit {{date}}",
     "details": {
       "title": "Angaben",
-      "fromProfile": "Aus der Profilseite des Kunden.",
-      "editing": "Die Profilangaben des Kunden bearbeiten.",
       "name": "Name",
       "email": "E-Mail",
       "phone": "Telefon",
@@ -21,11 +19,9 @@
       "saved": "Angaben gespeichert.",
       "whatsappHint": "Mit Ländervorwahl, zum Beispiel +49.",
       "websiteHint": "https:// wird ergänzt, wenn Sie es weglassen.",
-      "companyRequired": "Geben Sie den Namen des Unternehmens ein.",
       "phoneInvalid": "Nur Ziffern, Leerzeichen und + ( ) - verwenden.",
       "whatsappInvalid": "Beginnen Sie mit der Ländervorwahl, zum Beispiel +49.",
-      "websiteInvalid": "Geben Sie eine Webadresse ein, zum Beispiel example.com.",
-      "tooLong": "Das ist zu lang. Kürzen Sie es etwas."
+      "websiteInvalid": "Geben Sie eine Webadresse ein, zum Beispiel example.com."
     },
     "note": {
       "title": "Interne Notiz",

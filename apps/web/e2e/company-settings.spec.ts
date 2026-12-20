@@ -19,11 +19,15 @@ test.describe("a company's owner, in Settings", () => {
   test("changes the company's description, across the full width", async ({ page }) => {
     await expectNoViolations(page);
     expect(await widthOf(page)).toEqual({ unused: 0, overflow: 0 });
+    await page.getByLabel("Phone").fill("+44 20 7946 0005");
+    await page.getByLabel("WhatsApp").fill("+44 7700 900005");
     await page.getByLabel("Description").fill(`Office supplies since ${Date.now()}.`);
     await page.getByRole("button", { name: "Save changes" }).click();
     await expect(page.getByText("Changes saved.")).toBeVisible();
     await expect(page.getByText("You have unsaved changes")).toHaveCount(0);
     await page.reload();
+    await expect(page.getByLabel("Phone")).toHaveValue("+44 20 7946 0005");
+    await expect(page.getByLabel("WhatsApp")).toHaveValue("+44 7700 900005");
     await expect(page.getByLabel("Description")).toHaveValue(/^Office supplies since \d+\.$/);
   });
 

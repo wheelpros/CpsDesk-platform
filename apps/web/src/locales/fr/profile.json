@@ -7,12 +7,11 @@
       "remove": "Supprimer la photo"
     },
     "details": {
-      "title": "Coordonnées",
-      "hint": "Comment nous nous adressons à vous et vous joignons.",
+      "title": "Informations personnelles",
+      "hint": "Votre nom tel qu’il apparaît aux autres.",
       "name": "Nom complet",
       "email": "E-mail",
       "emailFixed": "Contactez un administrateur pour changer votre e-mail.",
-      "whatsappHint": "Commencez par l'indicatif du pays, comme +33. Les espaces et les tirets sont acceptés.",
       "nameRequired": "Saisissez votre nom."
     },
     "security": {

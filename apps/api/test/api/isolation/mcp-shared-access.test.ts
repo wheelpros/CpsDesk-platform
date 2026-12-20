@@ -75,7 +75,7 @@ it("rejects another agency's records before preparing a shared change", async ()
     expect(await reply.json(), name).toHaveProperty("result.isError", true);
   }
   for (const [name, args] of [
-    ["update_my_profile", { id: foreign.reviewer, name: "A", phone: null, whatsapp: null }],
+    ["update_my_profile", { id: foreign.reviewer, name: "A" }],
     ["update_website_address", { agencyId: foreign.clientId, websiteUrl: null }],
   ] as const)
     expect(await (await send({ name, args })).json()).not.toHaveProperty(

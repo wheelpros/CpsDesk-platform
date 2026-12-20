@@ -8,8 +8,6 @@ export const PHOTO_MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 export const myProfileSchema = z.object({
   name: z.string(),
   email: z.string(),
-  phone: z.string().nullable(),
-  whatsapp: z.string().nullable(),
   photoUrl: z.string().nullable(),
   /** Clients only: the company they belong to. */
   company: z
@@ -30,6 +28,8 @@ export type MyPhoto = z.infer<typeof myPhotoSchema>;
 /** A client's company as its owner sees it in Settings. */
 export const myCompanySchema = z.object({
   name: z.string(),
+  phone: z.string().nullable(),
+  whatsapp: z.string().nullable(),
   website: z.string().nullable(),
   description: z.string().nullable(),
   logoUrl: z.string().nullable(),

@@ -49,8 +49,6 @@ export class MyProfileRepository {
         .update(users)
         .set({
           name: input.name,
-          phone: input.phone,
-          whatsapp: input.whatsapp,
           jobTitle: input.jobTitle,
         })
         .where(eq(users.id, userId));

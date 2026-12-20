@@ -5,8 +5,6 @@
     "joined": "Iscritto il {{date}}",
     "details": {
       "title": "Dettagli",
-      "fromProfile": "Dalla pagina del profilo del cliente.",
-      "editing": "Modifica dei dettagli del profilo del cliente.",
       "name": "Nome",
       "email": "Email",
       "phone": "Telefono",
@@ -21,11 +19,9 @@
       "saved": "Dettagli salvati.",
       "whatsappHint": "Serve il prefisso internazionale, ad esempio +39.",
       "websiteHint": "Se lo ometti, viene aggiunto https://.",
-      "companyRequired": "Inserisci il nome dell'azienda.",
       "phoneInvalid": "Usa solo cifre, spazi e + ( ) -.",
       "whatsappInvalid": "Inizia con il prefisso internazionale, ad esempio +39.",
-      "websiteInvalid": "Inserisci un indirizzo web, ad esempio example.com.",
-      "tooLong": "È troppo lungo. Accorcialo un po'."
+      "websiteInvalid": "Inserisci un indirizzo web, ad esempio example.com."
     },
     "note": {
       "title": "Nota interna",

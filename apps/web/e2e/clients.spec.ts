@@ -87,6 +87,10 @@ test.describe("Clients Management in English", () => {
     await page.getByRole("searchbox").fill("teammate@acme");
     await page.getByRole("link", { name: "View Northwind Trading" }).click();
     const people = page.getByRole("region", { name: "Client’s stakeholders" });
+    const details = page.getByRole("region", { name: "Details", exact: true });
+    await expect(details.getByText("Northwind Trading")).toBeVisible();
+    await expect(details.getByText("Northwind Owner")).toHaveCount(0);
+    await expect(details.locator('a[href^="tel:"]')).toHaveCount(1);
     await expect(people.getByRole("button", { name: "Make owner" })).toBeVisible();
     await expect(people.getByRole("button", { name: /Remove .*Nora Teammate/ })).toBeVisible();
     await expect(people.getByRole("combobox", { name: /merge/i })).toHaveCount(0);
@@ -142,12 +146,17 @@ test.describe("Clients Management in English", () => {
     await expect(page.getByRole("heading", { name: /Forms assigned/ })).toBeVisible();
 
     await page.getByRole("button", { name: "Edit details" }).click();
+    await page.getByLabel("Phone").fill("+44 20 7946 1111");
     await page.getByLabel("WhatsApp").fill("07700 900111");
     await page.getByLabel("WhatsApp").blur();
     await expect(page.getByText("Start with the country code, like +44.")).toBeVisible();
     await page.getByLabel("WhatsApp").fill("+44 7700 900111");
     await page.getByLabel("Website").fill("riverside.example");
     await page.getByRole("button", { name: "Save details" }).click();
+    await expect(page.getByRole("link", { name: "+44 20 7946 1111" })).toHaveAttribute(
+      "href",
+      "tel:+442079461111",
+    );
     await expect(page.getByRole("link", { name: "+44 7700 900111" })).toHaveAttribute(
       "href",
       "https://wa.me/447700900111",

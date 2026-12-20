@@ -40,6 +40,8 @@ export const clientProfileSchema = z.object({
   id: z.uuid(),
   name: z.string(),
   createdAt: z.iso.datetime(),
+  phone: z.string().nullable(),
+  whatsapp: z.string().nullable(),
   website: z.string().nullable(),
   description: z.string().nullable(),
   logoUrl: z.string().nullable(),
@@ -48,8 +50,6 @@ export const clientProfileSchema = z.object({
       id: z.uuid(),
       name: z.string(),
       email: z.string(),
-      phone: z.string().nullable(),
-      whatsapp: z.string().nullable(),
       photoUrl: z.string().nullable(),
     })
     .nullable(),

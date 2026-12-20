@@ -7,12 +7,11 @@
       "remove": "Foto entfernen"
     },
     "details": {
-      "title": "Kontaktdaten",
-      "hint": "Wie wir Sie ansprechen und erreichen.",
+      "title": "Persönliche Angaben",
+      "hint": "So sehen andere Ihren Namen.",
       "name": "Vollständiger Name",
       "email": "E-Mail",
       "emailFixed": "Wenden Sie sich an einen Administrator, um Ihre E-Mail zu ändern.",
-      "whatsappHint": "Beginnen Sie mit der Ländervorwahl, z. B. +49. Leerzeichen und Bindestriche sind erlaubt.",
       "nameRequired": "Geben Sie Ihren Namen ein."
     },
     "security": {

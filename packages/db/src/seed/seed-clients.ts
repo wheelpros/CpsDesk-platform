@@ -32,6 +32,8 @@ export async function seedClients(db: Db, demo: DemoAgency, passwordHash: string
         .update(clientAccounts)
         .set({
           ownerUserId: owner!.id,
+          phone: client.phone ?? null,
+          whatsapp: client.whatsapp ?? null,
           website: client.website ?? null,
           description: client.description ?? null,
         })
@@ -103,8 +105,6 @@ async function placePerson(
     role: null,
     name: person.name,
     clientAccountId: accountId,
-    phone: person.phone ?? null,
-    whatsapp: person.whatsapp ?? null,
     passwordHash,
     status: "active" as const,
   };

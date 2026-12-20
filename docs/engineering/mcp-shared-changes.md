@@ -18,7 +18,7 @@ All eleven choices start off. Each needs a Director's approval for the app and t
 | `inquiry_updates:write` | `update_inquiry` | Replace the inquiry definition including its owner and whether it accepts answers. |
 | `report_submission:write` | `close_activity_report` | Send your own eligible report to its reviewers. |
 | `report_reviews:write` | `review_report_activity`, `review_activity_report` | The portal requires one decision per activity in a single review. Use the first tool for a single-activity report and the second for all activities together. A request for changes needs feedback and returns the report to its author. Self-review and partial decisions are refused. |
-| `profile:write` | `update_my_profile` | Replace your own name, phone and WhatsApp number. Email, role and photo stay unchanged. |
+| `profile:write` | `update_my_profile` | Update your own display name. Email, role and photo stay unchanged. |
 | `website:write` | `update_website_address` | Change or clear only the agency website URL. Requires company settings access. |
 
 Summaries name the chat partner, client, colleague or record behind each ID. Where a title is not enough, a `current record` section adds who a meeting or booking request is with, whose report or form it is, or who reviews it. Names count towards the 16,000-byte summary limit. Send an announcement to a very long list of chosen people from the portal instead.

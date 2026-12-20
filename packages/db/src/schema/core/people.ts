@@ -45,9 +45,6 @@ export const users = pgTable(
     // Google's stable account id ("sub"), recorded on the first Google sign-in.
     googleSubject: text("google_subject"),
     clientAccountId: uuid("client_account_id"),
-    phone: text("phone"),
-    // Starts with the country code, as wa.me needs.
-    whatsapp: text("whatsapp"),
     /*
      * Staff only: who this person works under, set in Settings. Its foreign
      * key (ON DELETE SET NULL of this column alone) is in the
@@ -87,8 +84,6 @@ export const users = pgTable(
       columns: [t.agencyId, t.departmentId],
       foreignColumns: [departments.agencyId, departments.id],
     }),
-    check("users_phone_length", sql`char_length(${t.phone}) <= 40`),
-    check("users_whatsapp_length", sql`char_length(${t.whatsapp}) <= 40`),
     foreignKey({
       name: "users_client_account_fk",
       columns: [t.agencyId, t.clientAccountId],
@@ -117,6 +112,8 @@ export const clientAccounts = pgTable(
     name: text("name").notNull(),
     // Null only inside the transaction that creates the account and then its owner.
     ownerUserId: uuid("owner_user_id"),
+    phone: text("phone"),
+    whatsapp: text("whatsapp"),
     website: text("website"),
     description: text("description"),
     createdAt: createdAt(),
@@ -126,6 +123,8 @@ export const clientAccounts = pgTable(
     unique("client_accounts_agency_id_id_key").on(t.agencyId, t.id),
     uniqueIndex("client_accounts_owner_key").on(t.agencyId, t.ownerUserId),
     check("client_accounts_name_length", sql`char_length(${t.name}) between 1 and 150`),
+    check("client_accounts_phone_length", sql`char_length(${t.phone}) <= 40`),
+    check("client_accounts_whatsapp_length", sql`char_length(${t.whatsapp}) <= 40`),
     check("client_accounts_website_length", sql`char_length(${t.website}) <= 300`),
     check("client_accounts_description_length", sql`char_length(${t.description}) <= 2000`),
     foreignKey({

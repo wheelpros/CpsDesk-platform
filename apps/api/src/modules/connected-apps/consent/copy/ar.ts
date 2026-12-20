@@ -27,7 +27,7 @@ export const ar: AccessCopy = {
     "inquiry_updates:write": "تعديل الاستفسارات وفتح استقبال الإجابات أو إغلاقه",
     "report_submission:write": "إرسال تقاريرك للمراجعة",
     "report_reviews:write": "مراجعة التقارير وأنشطتها",
-    "profile:write": "تعديل اسمك ورقم هاتفك ورقم واتساب",
+    "profile:write": "تعديل اسمك",
     "website:write": "تغيير عنوان موقع الوكالة",
     "notifications:write": "تعليم إشعاراتك كمقروءة",
     "messages:write": "تعليم محادثاتك مع الموظفين والعملاء كمقروءة",
