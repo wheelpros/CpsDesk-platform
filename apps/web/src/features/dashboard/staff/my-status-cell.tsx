@@ -1,5 +1,5 @@
 import type { MyWorkItem } from "@cpsdesk/contracts";
-import { OwnStatusSelect as OwnPostStatus } from "@/features/content/details/own-part";
+import { OwnStatusSelect as OwnPostStatus } from "@/features/content/details/own-part/own-status-select";
 import { LeadTaskStatus } from "@/features/inquiries/slots/lead-task-status";
 import { OwnStatusSelect as OwnPhaseStatus } from "@/features/projects/own-status";
 import { StageBadge } from "@/features/reports/common/badges/stage-badge";

@@ -11,7 +11,9 @@ import { ContentViewerService } from "./content-viewer";
 import { ContentFilesController } from "./files/content-files.controller";
 import { ContentFilesRepository } from "./files/content-files.repository";
 import { ContentFilesService } from "./files/content-files.service";
-import { OwnPartRepository } from "./posts/own-part.repository";
+import { OwnPartController } from "./posts/own-part/own-part.controller";
+import { OwnPartRepository } from "./posts/own-part/own-part.repository";
+import { OwnPartService } from "./posts/own-part/own-part.service";
 import { PostWritesRepository } from "./posts/post-writes.repository";
 import { PostsController } from "./posts/posts.controller";
 import { PostsRepository } from "./posts/posts.repository";
@@ -27,9 +29,10 @@ import { ClientContentService } from "./profile/client-content.service";
     ContentFilesController,
     ApprovalController,
     PostsController,
+    OwnPartController,
     ClientContentController,
   ],
-  exports: [PostChecks, PostsService, ContentFilesService],
+  exports: [PostChecks, PostsService, OwnPartService, ContentFilesService],
   providers: [
     ApprovalNotifier,
     ApprovalRecipientsRepository,
@@ -39,6 +42,7 @@ import { ClientContentService } from "./profile/client-content.service";
     PostChecks,
     PostsRepository,
     PostWritesRepository,
+    OwnPartService,
     OwnPartRepository,
     ApprovalService,
     ApprovalRepository,

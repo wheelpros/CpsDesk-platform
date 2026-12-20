@@ -14,8 +14,8 @@ import {
   type Actor,
   type Db,
 } from "@cpsdesk/db";
-import { DB } from "../../../core/database/database.module";
-import type { PostTeammateRow } from "./post-teammates.repository";
+import { DB } from "../../../../core/database/database.module";
+import type { PostTeammateRow } from "../post-teammates.repository";
 
 type OwnChange =
   { status: PostTeammateRow["status"]; estimateMinutes?: number } | { workNote: string | null };

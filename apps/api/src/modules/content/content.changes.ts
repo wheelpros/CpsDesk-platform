@@ -14,6 +14,7 @@ import {
   type ChangeContext,
   type ChangeEffects,
 } from "../mcp/changes/change";
+import { OwnPartService } from "./posts/own-part/own-part.service";
 import { PostsService } from "./posts/posts.service";
 import { PostChecks } from "./posts/post-checks";
 import { canCreate } from "./content-rules";
@@ -29,6 +30,7 @@ export class ContentChanges {
   constructor(
     private readonly files: ContentFilesService,
     private readonly posts: PostsService,
+    private readonly ownPart: OwnPartService,
     private readonly checks: PostChecks,
   ) {}
   tools() {
@@ -49,7 +51,7 @@ export class ContentChanges {
             state: [post.version, post.teammates],
             names: { [post.id]: post.title },
             apply: async () => {
-              await this.posts.setOwn(agency.id, user, id, work, actor);
+              await this.ownPart.set(agency.id, user, id, work, actor);
               return id;
             },
           };

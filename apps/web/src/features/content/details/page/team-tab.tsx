@@ -1,12 +1,14 @@
 import type { StaffPost } from "@cpsdesk/contracts";
 import { Clock } from "lucide-react";
-import { formatEstimate, summarizeEstimates } from "../estimate-duration";
+import { formatEstimate, summarizeEstimates } from "../own-part/estimate-duration";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
 import { FileList } from "@/shared/ui/file-list";
 import { PictureGrid } from "@/shared/ui/lightbox";
-import { OwnNote, OwnStatusSelect, WorkStatusPill } from "../own-part";
+import { OwnNote } from "../own-part/own-note";
+import { OwnStatusSelect } from "../own-part/own-status-select";
+import { WorkStatusPill } from "../own-part/work-status-pill";
 import { DetailFact, DetailPanel } from "@/shared/ui/detail-panel";
 
 /** What only the agency sees: who works on it and how far each is, the brief, and the team's files. */

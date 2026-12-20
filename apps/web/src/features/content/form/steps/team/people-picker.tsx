@@ -10,7 +10,7 @@ import { Button } from "@/shared/ui/button";
 import { Combobox } from "@/shared/ui/combobox";
 import { isolate } from "@/shared/lib/bidi";
 import { Textarea } from "@/shared/ui/textarea";
-import { WorkStatusPill } from "../../../details/own-part";
+import { WorkStatusPill } from "../../../details/own-part/work-status-pill";
 import type { PostFormValues } from "../../model/post-form-schema";
 
 type Teammate = PostFormValues["teammates"][number];

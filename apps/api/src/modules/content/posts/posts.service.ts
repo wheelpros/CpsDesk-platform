@@ -6,8 +6,6 @@ import {
   type ContentTeamOptions,
   type CreatePost,
   type CreatedPost,
-  type MyPostNote,
-  type MyPostStatus,
   type Post,
   type UpdatePost,
 } from "@cpsdesk/contracts";
@@ -19,7 +17,6 @@ import { StorageService } from "../../../core/storage/storage.service";
 import { ContentPeopleRepository } from "../content-people.repository";
 import { canCreate, canEditPost, canManagePost, canPublish } from "../content-rules";
 import { ContentViewerService, type ContentViewer } from "../content-viewer";
-import { OwnPartRepository } from "./own-part.repository";
 import { PostChecks } from "./post-checks";
 import { presentCard, presentPost } from "./post-view";
 import { PostWritesRepository } from "./post-writes.repository";
@@ -34,7 +31,6 @@ export class PostsService {
     private readonly viewers: ContentViewerService,
     private readonly posts: PostsRepository,
     private readonly writes: PostWritesRepository,
-    private readonly ownParts: OwnPartRepository,
     private readonly people: ContentPeopleRepository,
     private readonly storage: StorageService,
     private readonly checks: PostChecks,
@@ -137,20 +133,6 @@ export class PostsService {
     const keys = await this.writes.delete(agencyId, postId, actor);
     if (!keys) throw notFound();
     await this.storage.removeQuietly(keys);
-  }
-
-  async setOwn(
-    agencyId: string,
-    user: UserRow,
-    postId: string,
-    change: MyPostStatus | MyPostNote,
-    actor: Actor,
-  ): Promise<Post> {
-    const viewer = await this.viewers.staff(agencyId, user);
-    await this.visible(agencyId, viewer, postId);
-    const saved = await this.ownParts.set(agencyId, postId, viewer.id, change, actor);
-    if (!saved) throw new ForbiddenException("You aren't on this post");
-    return this.get(agencyId, user, postId);
   }
 
   /** The post, if the viewer may see it. Otherwise the same 404 as for one that isn't there. */

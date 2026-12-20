@@ -1,4 +1,4 @@
-import { formatEstimate } from "../src/features/content/details/estimate-duration";
+import { formatEstimate } from "../src/features/content/details/own-part/estimate-duration";
 import ar from "../src/locales/ar/index";
 import en from "../src/locales/en/index";
 import { expectNoViolations } from "./support/accessibility";
