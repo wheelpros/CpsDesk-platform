@@ -63,7 +63,7 @@ export const users = pgTable(
   // Typed, because users and client_accounts refer to each other and TypeScript needs a place to stop.
   (t): PgTableExtraConfigValue[] => [
     index("users_agency_id_idx").on(t.agencyId),
-    index("users_client_account_idx").on(t.agencyId, t.clientAccountId),
+    unique("users_agency_client_id_key").on(t.agencyId, t.clientAccountId, t.id),
     unique("users_agency_id_id_key").on(t.agencyId, t.id),
     uniqueIndex("users_agency_email_key").on(t.agencyId, sql`lower(${t.email})`),
     uniqueIndex("users_agency_google_subject_key").on(t.agencyId, t.googleSubject),

@@ -24,10 +24,9 @@ export const MESSAGE_MAX_LENGTH = 2000;
  * A private chat between two people, with two sides:
  *   staff   two staff members; side A is the lower user id, side B the higher.
  *   client  a staff member (the Director or the client's account manager) on
- *           side A and a client company on side B. The company's owner speaks
- *           for it, so a new owner takes over its history.
- * Each side's delivered and read marks are message numbers (seq), kept here so
- * they move with the side rather than with one person.
+ *           side A and one member of that company on side B. Removing
+ *           the member detaches the history, never handing it to another user.
+ * Each side's delivered and read marks are message numbers within this pair.
  */
 export const chats = pgTable(
   "chats",
@@ -40,6 +39,8 @@ export const chats = pgTable(
     staffUserId: uuid("staff_user_id").notNull(),
     peerUserId: uuid("peer_user_id"),
     clientAccountId: uuid("client_account_id"),
+    // The composite FK clears only this column on deletion (private_client_chats_fk).
+    clientUserId: uuid("client_user_id"),
     lastSeq: integer("last_seq").notNull().default(0),
     lastMessageAt: timestamp("last_message_at", { withTimezone: true }),
     aDeliveredSeq: integer("a_delivered_seq").notNull().default(0),
@@ -56,13 +57,14 @@ export const chats = pgTable(
     uniqueIndex("chats_staff_pair_key")
       .on(t.agencyId, t.staffUserId, t.peerUserId)
       .where(sql`${t.kind} = 'staff'`),
+    index("chats_client_member_idx").on(t.agencyId, t.clientUserId),
     uniqueIndex("chats_client_key")
-      .on(t.agencyId, t.clientAccountId, t.staffUserId)
-      .where(sql`${t.kind} = 'client'`),
+      .on(t.agencyId, t.clientAccountId, t.clientUserId, t.staffUserId)
+      .where(sql`${t.kind} = 'client' and ${t.clientUserId} is not null`),
     check("chats_kind_check", sql`${t.kind} in ('staff', 'client')`),
     check(
       "chats_sides_check",
-      sql`(${t.kind} = 'staff' and ${t.peerUserId} is not null and ${t.clientAccountId} is null and ${t.staffUserId} < ${t.peerUserId})
+      sql`(${t.kind} = 'staff' and ${t.peerUserId} is not null and ${t.clientAccountId} is null and ${t.clientUserId} is null and ${t.staffUserId} < ${t.peerUserId})
        or (${t.kind} = 'client' and ${t.peerUserId} is null and ${t.clientAccountId} is not null)`,
     ),
     check(
