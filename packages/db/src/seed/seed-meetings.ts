@@ -17,7 +17,12 @@ function daysFromNow(days: number, hourUtc: number): Date {
  * client nobody is assigned to a request only the Director sees. Only on an
  * agency with no meetings yet, so reseeding never piles them up.
  */
-export async function seedMeetings(db: Db, agencyId: string, subdomain: string) {
+export async function seedMeetings(
+  db: Db,
+  agencyId: string,
+  subdomain: string,
+  clientNames: readonly string[],
+) {
   const demo = demoMeetings[subdomain];
   if (!demo) return;
   const { zone, week: hours, topics } = demo;
@@ -32,11 +37,7 @@ export async function seedMeetings(db: Db, agencyId: string, subdomain: string) 
     const [existing] = await tx.select({ n: sql<number>`count(*)::int` }).from(meetings);
     if ((existing?.n ?? 0) > 0) return;
 
-    const accounts = await tx
-      .select({ id: clientAccounts.id, owner: clientAccounts.ownerUserId })
-      .from(clientAccounts)
-      .orderBy(clientAccounts.createdAt);
-    const [first, second] = accounts;
+    const [first, second] = await accountsInListedOrder(tx, clientNames);
     if (!first?.owner) return;
     const base = { agencyId, timeZone: zone, durationMinutes: 30 };
     await tx.insert(meetings).values([
@@ -86,6 +87,27 @@ export async function seedMeetings(db: Db, agencyId: string, subdomain: string) 
         : []),
     ]);
   });
+}
+
+/**
+ * The demo's own clients in their listed order, then any others by age. The
+ * seed creates its clients in one transaction, so their created_at values tie
+ * and can't order them.
+ */
+async function accountsInListedOrder(tx: TenantTx, clientNames: readonly string[]) {
+  const accounts = await tx
+    .select({
+      id: clientAccounts.id,
+      name: clientAccounts.name,
+      owner: clientAccounts.ownerUserId,
+    })
+    .from(clientAccounts)
+    .orderBy(clientAccounts.createdAt);
+  const position = (name: string) => {
+    const index = clientNames.indexOf(name);
+    return index === -1 ? clientNames.length : index;
+  };
+  return accounts.sort((a, b) => position(a.name) - position(b.name));
 }
 
 async function staffByEmail(tx: TenantTx, email: string): Promise<string | undefined> {
