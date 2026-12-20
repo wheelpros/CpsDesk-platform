@@ -82,13 +82,34 @@ test.describe("Clients Management in English", () => {
     await expect(clients.getByText("No clients match “nothing-like-this”.")).toBeVisible();
   });
 
-  test("directors can manage stakeholders without an account merge option", async ({ page }) => {
+  test("directors can only view profiles in the stakeholders section", async ({ page }) => {
     await page.goto(agencyUrl("acme", "/clients"));
     await page.getByRole("searchbox").fill("teammate@acme");
     await page.getByRole("link", { name: "View Northwind Trading" }).click();
     const people = page.getByRole("region", { name: "Client’s stakeholders" });
-    await expect(people.getByRole("button", { name: "Make owner" })).toBeVisible();
-    await expect(people.getByRole("button", { name: /Remove .*Nora Teammate/ })).toBeVisible();
+    const details = page.getByRole("region", { name: "Details", exact: true });
+    await expect(details.getByText("Northwind Trading", { exact: true })).toBeVisible();
+    await expect(details.getByText("Northwind Owner")).toHaveCount(0);
+    await expect(details.locator('a[href^="tel:"]')).toHaveCount(1);
+    await people.getByRole("button", { name: /View profile for .*Northwind Owner/ }).click();
+    const owner = page.getByRole("dialog", { name: "Northwind Owner" });
+    await expect(owner.getByText("Owner", { exact: true })).toBeVisible();
+    await expect(owner.getByRole("link")).toHaveAttribute("href", "mailto:client@acme.test");
+    await expect(owner.getByText("Date joined")).toBeVisible();
+    await expect(owner.locator('a[href^="tel:"], a[href*="wa.me"]')).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    const view = people.getByRole("button", { name: /View profile for .*Nora Teammate/ });
+    await view.click();
+    const teammate = page.getByRole("dialog", { name: "Nora Teammate" });
+    await expect(teammate.getByText("Teammate", { exact: true })).toBeVisible();
+    await expect(teammate.getByText("Active")).toBeVisible();
+    await expect(teammate.getByRole("button")).toHaveAccessibleName("Close");
+    await expectNoViolations(page);
+    await teammate.getByRole("button", { name: "Close" }).click();
+    await expect(view).toBeFocused();
+    for (const row of await people.getByRole("listitem").all()) {
+      await expect(row.getByRole("button")).toHaveAccessibleName(/^View profile for /);
+    }
     await expect(people.getByRole("combobox", { name: /merge/i })).toHaveCount(0);
   });
 
@@ -136,23 +157,47 @@ test.describe("Clients Management in English", () => {
     await inviteClient(page, company, `emma-${tag}@riverside.test`);
     const people = page.getByRole("region", { name: "Client’s stakeholders" });
     await expect(people.getByText("Invited")).toBeVisible();
+    await expect(people.getByRole("button")).toHaveAccessibleName(/View profile/);
+    await people.getByRole("button").click();
+    const invited = page.getByRole("dialog", { name: "Emma Clark" });
+    await expect(invited.getByText("Pending")).toBeVisible();
+    await expect(invited.getByText("Date joined")).toHaveCount(0);
+    await page.keyboard.press("Escape");
     await expect(
       page.getByRole("heading", { name: "Monthly Schedule", exact: true }),
     ).toBeVisible();
     await expect(page.getByRole("heading", { name: /Forms assigned/ })).toBeVisible();
 
     await page.getByRole("button", { name: "Edit details" }).click();
+    const help = page.getByRole("button", { name: "About the legal name" });
+    if (info.project.name === "phone") await help.tap();
+    else await help.hover();
+    await expect(page.getByRole("tooltip")).toHaveText("As shown on your commercial registration.");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+    await help.click();
+    await expect(page.getByRole("tooltip")).toBeVisible();
+    await page.getByLabel("Legal Name", { exact: true }).fill("Riverside Ltd");
+    await page.getByLabel("Phone").fill("+44 20 7946 1111");
     await page.getByLabel("WhatsApp").fill("07700 900111");
     await page.getByLabel("WhatsApp").blur();
     await expect(page.getByText("Start with the country code, like +44.")).toBeVisible();
     await page.getByLabel("WhatsApp").fill("+44 7700 900111");
     await page.getByLabel("Website").fill("riverside.example");
     await page.getByRole("button", { name: "Save details" }).click();
+    await expect(page.getByRole("link", { name: "+44 20 7946 1111" })).toHaveAttribute(
+      "href",
+      "tel:+442079461111",
+    );
     await expect(page.getByRole("link", { name: "+44 7700 900111" })).toHaveAttribute(
       "href",
       "https://wa.me/447700900111",
     );
     await expect(page.getByRole("link", { name: "riverside.example" })).toBeVisible();
+    await expect(page.getByText("Riverside Ltd", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "About the legal name" }).focus();
+    await expect(page.getByRole("tooltip")).toBeVisible();
+    await page.keyboard.press("Escape");
 
     await page.getByLabel("Internal note").fill("Prefers calls on Tuesdays.");
     await page.getByRole("button", { name: "Save note" }).click();
@@ -226,6 +271,14 @@ test.describe("Clients Management in Arabic", () => {
     const people = page.getByRole("region", { name: "أصحاب القرار" });
     await expect(people).toBeVisible();
     await expect(people.getByRole("combobox", { name: /دمج/ })).toHaveCount(0);
+    await expect(people.getByRole("button")).toHaveAccessibleName(
+      /عرض الملف الشخصي.*صاحب مطاعم الواحة/,
+    );
+    await people.getByRole("button").click();
+    const profile = page.getByRole("dialog", { name: "صاحب مطاعم الواحة" });
+    await expect(profile.getByText("client@beta.test")).toBeVisible();
+    await expectNoViolations(page);
+    await page.keyboard.press("Escape");
     const team = page.getByRole("region", { name: "الفريق" });
     await expect(
       team.getByRole("region", { name: "مدير الحساب" }).getByText("مديرة الحسابات"),

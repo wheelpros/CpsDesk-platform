@@ -95,8 +95,12 @@ describe("a client's profile", () => {
     expect(profile).toMatchObject({
       name: "Northwind Trading",
       website: "https://northwind.example",
-      owner: { email: "client@acme.test", whatsapp: "+44 7700 900000" },
+      owner: { email: "client@acme.test" },
+      phone: "+44 20 7946 0000",
+      whatsapp: "+44 7700 900000",
     });
+    expect(profile.owner).not.toHaveProperty("phone");
+    expect(profile.owner).not.toHaveProperty("whatsapp");
     expect(profile.people).toEqual([
       expect.objectContaining({ email: "client@acme.test", isOwner: true, status: "active" }),
       expect.objectContaining({ email: "teammate@acme.test", isOwner: false, status: "active" }),

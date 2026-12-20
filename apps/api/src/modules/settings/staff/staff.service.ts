@@ -22,9 +22,8 @@ import { toStaffMember } from "./staff-member";
 import { StaffWritesRepository } from "./staff-writes.repository";
 
 /**
- * Settings > Staff. The staff rules in @cpsdesk/permissions bind whoever
- * holds staff.manage: nobody changes the Director, or their own role, manager
- * or access.
+ * Settings > Staff is reserved for the Director. Staff rules still protect
+ * the Director from editing their own role, manager or access.
  */
 @Injectable()
 export class StaffService {
@@ -50,8 +49,7 @@ export class StaffService {
   }
 
   async options(agencyId: string): Promise<StaffFormOptions> {
-    const { people, departments } = await this.list.options(agencyId);
-    return { people: people.map((person) => ({ ...person, role: person.role! })), departments };
+    return this.list.options(agencyId);
   }
 
   async prepareInvite(agencyId: string, input: InviteStaff) {

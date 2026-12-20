@@ -14,6 +14,9 @@
       "title": "Company details",
       "hint": "Shown on reports and reviews.",
       "name": "Company name",
+      "legalName": "Legal Name",
+      "legalNameHelp": "About the legal name",
+      "legalNameHint": "As shown on your commercial registration.",
       "nameRequired": "Enter the company name.",
       "description": "Description"
     },

@@ -1,5 +1,6 @@
 import {
   DIRECTOR_ROLE,
+  isAssignable,
   isDirectorOnly,
   type Permission,
   type Role,
@@ -8,8 +9,8 @@ import {
 
 /*
  * Which staff member an action may touch. These are not permissions: no
- * grant switches them off. Whoever holds staff.manage or permissions.manage,
- * the Director or someone the Director handed one to, is still held to them:
+ * grant switches them off. The Director and staff who manage permissions
+ * are still held to them:
  *   - nobody changes the Director's role, permissions, active state or
  *     manager, edits the Director here, or removes them;
  *   - nobody changes their own role, permissions, active state or manager,
@@ -59,6 +60,7 @@ export function permissionChangeRefusal(
   changes: readonly Permission[],
   roleBeingChanged: StaffRole | null,
 ): StaffRefusal | null {
+  if (changes.some((key) => !isAssignable(key))) return "director_only_permission";
   if (actor.role === DIRECTOR_ROLE) return null;
   if (changes.some(isDirectorOnly)) return "director_only_permission";
   if (roleBeingChanged !== null && roleBeingChanged === actor.role) return "own_role";

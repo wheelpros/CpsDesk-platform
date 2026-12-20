@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/shared/lib/cn";
 
 interface DetailFieldProps {
-  label: string;
+  label: ReactNode;
   children: ReactNode;
   wide?: boolean;
 }

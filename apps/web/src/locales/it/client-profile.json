@@ -5,8 +5,6 @@
     "joined": "Iscritto il {{date}}",
     "details": {
       "title": "Dettagli",
-      "fromProfile": "Dalla pagina del profilo del cliente.",
-      "editing": "Modifica dei dettagli del profilo del cliente.",
       "name": "Nome",
       "email": "Email",
       "phone": "Telefono",
@@ -21,11 +19,9 @@
       "saved": "Dettagli salvati.",
       "whatsappHint": "Serve il prefisso internazionale, ad esempio +39.",
       "websiteHint": "Se lo ometti, viene aggiunto https://.",
-      "companyRequired": "Inserisci il nome dell'azienda.",
       "phoneInvalid": "Usa solo cifre, spazi e + ( ) -.",
       "whatsappInvalid": "Inizia con il prefisso internazionale, ad esempio +39.",
-      "websiteInvalid": "Inserisci un indirizzo web, ad esempio example.com.",
-      "tooLong": "È troppo lungo. Accorcialo un po'."
+      "websiteInvalid": "Inserisci un indirizzo web, ad esempio example.com."
     },
     "note": {
       "title": "Nota interna",
@@ -44,16 +40,16 @@
       "invited": "Invitato",
       "expired": "Invito scaduto",
       "joined": "Iscritto il {{date}}",
-      "makeOwner": "Rendi titolare",
+      "view": "Vedi profilo",
+      "viewNamed": "Vedi profilo di {{name}}",
+      "teammate": "Membro del team",
+      "active": "Attivo",
+      "dateJoined": "Data di iscrizione",
       "remove": "Rimuovi",
       "removeNamed": "Rimuovi {{name}}",
-      "ownerTitle": "Cambia il titolare dell'account",
-      "ownerBody": "{{name}} gestirà il team e i dati aziendali di questo account. L'attuale titolare diventa un membro del team. Entrambi mantengono il proprio accesso.",
       "removeTitle": "Rimuovi dal team del cliente",
       "removeBody": "{{name}} perderà subito l'accesso. Ciò che ha già inviato resta sull'account.",
-      "ownerChanged": "{{name}} ora è il titolare.",
-      "removed": "{{name}} è stato rimosso.",
-      "cantChange": "Non è possibile ora: il titolare non può essere rimosso, e solo chi ha configurato il proprio account può diventare titolare."
+      "removed": "{{name}} è stato rimosso."
     },
     "team": {
       "title": "Team",

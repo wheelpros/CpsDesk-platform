@@ -5,8 +5,6 @@
     "joined": "Se unió el {{date}}",
     "details": {
       "title": "Datos",
-      "fromProfile": "De la página de perfil del cliente.",
-      "editing": "Editando los datos del perfil del cliente.",
       "name": "Nombre",
       "email": "Correo electrónico",
       "phone": "Teléfono",
@@ -21,11 +19,9 @@
       "saved": "Datos guardados.",
       "whatsappHint": "Necesita el prefijo del país, como +34.",
       "websiteHint": "Se añade https:// si no lo pones.",
-      "companyRequired": "Introduce el nombre de la empresa.",
       "phoneInvalid": "Usa solo dígitos, espacios y + ( ) -.",
       "whatsappInvalid": "Empieza por el prefijo del país, como +34.",
-      "websiteInvalid": "Introduce una dirección web, como example.com.",
-      "tooLong": "Es demasiado largo. Acórtalo un poco."
+      "websiteInvalid": "Introduce una dirección web, como example.com."
     },
     "note": {
       "title": "Nota interna",
@@ -44,16 +40,16 @@
       "invited": "Invitado",
       "expired": "Invitación caducada",
       "joined": "Se unió el {{date}}",
-      "makeOwner": "Hacer titular",
+      "view": "Ver perfil",
+      "viewNamed": "Ver perfil de {{name}}",
+      "teammate": "Miembro del equipo",
+      "active": "Activo",
+      "dateJoined": "Fecha de incorporación",
       "remove": "Quitar",
       "removeNamed": "Quitar a {{name}}",
-      "ownerTitle": "Cambiar el titular de la cuenta",
-      "ownerBody": "{{name}} gestionará el equipo y los datos de empresa de esta cuenta. El titular actual pasa a ser un compañero. Ambos conservan su propio acceso.",
       "removeTitle": "Quitar del equipo del cliente",
       "removeBody": "{{name}} perderá el acceso de inmediato. Lo que ya haya enviado se queda en la cuenta.",
-      "ownerChanged": "{{name}} es ahora el titular.",
-      "removed": "Se ha quitado a {{name}}.",
-      "cantChange": "No se puede hacer ahora: no se puede quitar al titular, y solo quien ha configurado su cuenta puede pasar a ser titular."
+      "removed": "Se ha quitado a {{name}}."
     },
     "team": {
       "title": "Equipo",

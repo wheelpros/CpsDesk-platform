@@ -31,7 +31,7 @@ export const it: AccessCopy = {
       "Modificare le richieste e aprire o chiudere la raccolta delle risposte",
     "report_submission:write": "Inviare i tuoi rapporti per la revisione",
     "report_reviews:write": "Esaminare rapporti e attività",
-    "profile:write": "Modificare nome, telefono e numero WhatsApp",
+    "profile:write": "Modificare il nome",
     "website:write": "Modificare l’indirizzo del sito dell’agenzia",
     "notifications:write": "Segnare le tue notifiche come lette",
     "messages:write": "Segnare le tue chat con personale e clienti come lette",

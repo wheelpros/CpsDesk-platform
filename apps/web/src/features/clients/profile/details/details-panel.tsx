@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import type { ClientProfile } from "@cpsdesk/contracts";
 import { useCan } from "@/features/auth/use-session";
 import { Button } from "@/shared/ui/button";
-import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
+import { Card, CardAction, CardHeader, CardTitle } from "@/shared/ui/card";
 import { DetailsForm } from "./details-form";
 import { DetailsView } from "./details-view";
 import { PrivateNote } from "./private-note";
@@ -18,12 +18,7 @@ export function DetailsPanel({ client }: { client: ClientProfile }) {
   return (
     <Card aria-labelledby="client-details" className="mb-5.5">
       <CardHeader>
-        <div>
-          <CardTitle id="client-details">{t("clientProfile.details.title")}</CardTitle>
-          <CardDescription>
-            {t(editing ? "clientProfile.details.editing" : "clientProfile.details.fromProfile")}
-          </CardDescription>
-        </div>
+        <CardTitle id="client-details">{t("clientProfile.details.title")}</CardTitle>
         {edits && !editing && (
           <CardAction>
             <Button variant="soft" size="sm" onClick={() => setEditing(true)}>

@@ -94,29 +94,37 @@ it("does not widen old approvals and enforces delegated limits and permission lo
     });
     expect(result.statusCode, result.body).toBe(200);
   };
-  await grant(delegate, ["permissions.manage", "staff.manage"], true);
+  await refused(send, "set_staff_permissions", {
+    id: delegate,
+    changes: [{ ...choice, permission: "staff.manage" }],
+  });
+  await grant(delegate, ["permissions.manage"], true);
   const listing = await (await old({ method: "tools/list" })).text();
   expect(listing).toContain("update_my_profile");
   expect(listing).not.toContain("add_staff");
   expect(listing).not.toContain("set_staff_permissions");
-  const managed = await staffConnection(fixture, ["permissions:write", "staff:write"], session);
+  // Keep a second write area so confirm_change remains available after revocation.
+  const managed = await staffConnection(fixture, ["permissions:write", "profile:write"], session);
   await refused(managed, "set_role_permissions", { changes: [{ ...choice, role: "super_admin" }] });
   await refused(managed, "set_staff_permissions", {
     id: admin,
     changes: [{ ...choice, permission: "staff.manage" }],
   });
   await refused(managed, "set_staff_permissions", { id: delegate, changes });
-  await refused(managed, "update_staff", { ...staff, id: delegate });
-  await refused(managed, "assign_staff_to_manager", { id: delegate, reportsToId: admin });
-  await refused(managed, "set_staff_active", { id: delegate, active: false });
+  const tools = await (await managed({ method: "tools/list" })).text();
+  for (const name of ["add_staff", "update_staff", "assign_staff_to_manager", "set_staff_active"]) {
+    expect(tools).not.toContain(name);
+  }
   const proof = await prepare(managed, "set_staff_permissions", { id: admin, changes });
-  await grant(admin, ["staff.manage"], true);
-  await refused(managed, "set_staff_active", { id: admin, active: false });
+  await grant(admin, ["settings.manage"], true);
   expect(await confirm(managed, proof)).toHaveProperty("result.isError", true);
-  const pending = await prepare(managed, "add_staff", invite);
-  await grant(delegate, ["staff.manage"], null);
+  await grant(admin, ["settings.manage"], null);
+  const pending = await prepare(managed, "set_staff_permissions", { id: admin, changes });
+  await grant(delegate, ["permissions.manage"], null);
   expect(await confirm(managed, pending)).toHaveProperty("result.isError", true);
-  expect(await (await managed({ method: "tools/list" })).text()).not.toContain("add_staff");
+  expect(await (await managed({ method: "tools/list" })).text()).not.toContain(
+    "set_staff_permissions",
+  );
   expect(portal.mail.lastTo(invite.email)).toBeUndefined();
 });
 

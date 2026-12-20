@@ -23,7 +23,7 @@ export type SettingsSection = (typeof SETTINGS_SECTIONS)[number];
 
 interface SectionDefinition {
   icon: LucideIcon;
-  /** The key that opens it: the Director holds them all, others by a one-person grant. */
+  /** The key that opens it: Staff is restricted to the Director. */
   permission: Permission;
   /** Its strings sit under settings.sections.<key>. */
   key: string;
@@ -51,7 +51,9 @@ export function isSectionOpen(
   section: SettingsSection,
   can: (permission: Permission) => boolean,
   managesApps: boolean,
+  isDirector: boolean,
 ) {
+  if (section === "staff") return isDirector;
   return section === "connected-apps" ? managesApps : can(SECTIONS[section].permission);
 }
 
@@ -59,6 +61,9 @@ export function isSectionOpen(
 export function sectionsFor(
   can: (permission: Permission) => boolean,
   managesApps = false,
+  isDirector = false,
 ): SettingsSection[] {
-  return SETTINGS_SECTIONS.filter((section) => isSectionOpen(section, can, managesApps));
+  return SETTINGS_SECTIONS.filter((section) =>
+    isSectionOpen(section, can, managesApps, isDirector),
+  );
 }

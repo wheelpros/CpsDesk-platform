@@ -137,7 +137,7 @@ Staff report on their own work at `/activity-reports`: a report of their own (`r
 
 ## Settings
 
-A hub at `/settings` with one page per section (`/settings/<section>`). Each tile shows only to people who hold its key: `settings.manage` for General, Branding, Sign-in page and Departments, `staff.manage` for Staff, `permissions.manage` for Roles & permissions (the Director holds all three unless they are granted). Routes are under `/api/settings`, and every change is recorded for Tracking.
+A hub at `/settings` with one page per section (`/settings/<section>`). Only the Director can open Staff or manage staff invitations. The `staff.manage` key ignores legacy grants and cannot be assigned. The Director can still delegate `settings.manage` for General, Branding, Sign-in page and Departments, and `permissions.manage` for Roles & permissions. The permission picker reads active staff names and roles through `/api/settings/permissions/people`. Routes are under `/api/settings`, and every change is recorded for Tracking.
 
 - **General**: the portal name (and its Arabic name), legal name, website, support email and WhatsApp, the starting language for new people, and the agency's time zone.
 - **Sign-in page**: up to eight slides (an image up to 10 MB, re-encoded to WebP, with a caption and an optional second line), shown, hidden and reordered. With none, the sign-in page keeps its built-in slides. `GET /api/agency/slides` serves the shown ones to visitors; a ninth answers 409 `slides_full`.
@@ -164,6 +164,10 @@ pnpm lint && pnpm typecheck && pnpm format:check
 End-to-end tests run against the migrated and seeded compose database, and start the API and web servers themselves if they aren't running. On Windows, `PLAYWRIGHT_CHROMIUM` can point at an installed Chromium binary.
 
 ## Database changes
+
+Client Details and the account owner’s Company Settings share the company name, optional legal name (up to 150 characters), phone, WhatsApp, website and description. Migration `0076_client_legal_name` leaves existing legal names blank. Using or changing the legal name does not change the company’s display name.
+
+Migration `0075_client_company_contacts` moves the original demo owners’ phone and WhatsApp values to their companies. It checks every agency, including suspended ones. Any other saved personal number stops the transaction for review. Keep the existing version running until those records have a separate migration decision. The migration takes locks on users and client accounts, so stop writers before applying it and deploy the API and web changes together. Once applied, reverting to the previous app requires restoring the matching pre-migration database backup.
 
 Edit the tables in `packages/db/src/schema/`, then:
 

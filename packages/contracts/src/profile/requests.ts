@@ -16,8 +16,6 @@ import {
 /** Your own details. The email stays with the agency. */
 export const updateMyProfileSchema = z.object({
   name: z.string().trim().min(1).max(150),
-  phone: phoneSchema,
-  whatsapp: whatsappSchema,
   /** Clients only; staff have none, and leaving it out changes nothing. */
   jobTitle: optionalText(JOB_TITLE_MAX_LENGTH).optional(),
 });
@@ -27,6 +25,9 @@ export type UpdateMyProfileInput = z.input<typeof updateMyProfileSchema>;
 /** A client's company, as its owner changes it. */
 export const updateMyCompanySchema = z.object({
   name: z.string().trim().min(1).max(COMPANY_NAME_MAX_LENGTH),
+  legalName: optionalText(COMPANY_NAME_MAX_LENGTH).optional(),
+  phone: phoneSchema.optional(),
+  whatsapp: whatsappSchema.optional(),
   website: websiteSchema,
   description: optionalText(DESCRIPTION_MAX_LENGTH),
 });

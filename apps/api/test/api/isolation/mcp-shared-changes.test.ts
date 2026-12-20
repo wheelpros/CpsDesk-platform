@@ -225,7 +225,7 @@ it("limits profile and company changes to the approved fields and rejects stale 
     websiteUrl: "https://site.example.test",
   });
   const profile = await get("me/profile");
-  const fields = { name: "New name", phone: null, whatsapp: null };
+  const fields = { name: "New name" };
   expect(
     await (
       await account({ name: "update_my_profile", args: { ...fields, email: "new@example.test" } })

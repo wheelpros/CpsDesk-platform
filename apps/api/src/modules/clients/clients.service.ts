@@ -58,6 +58,9 @@ function toProfile(
     id: account.id,
     name: account.name,
     createdAt: account.createdAt.toISOString(),
+    legalName: account.legalName,
+    phone: account.phone,
+    whatsapp: account.whatsapp,
     website: account.website,
     description: account.description,
     logoUrl: companyLogoUrlOf(account.id, logoSha256),
@@ -65,8 +68,6 @@ function toProfile(
       id: owner.user.id,
       name: owner.user.name,
       email: owner.user.email,
-      phone: owner.user.phone,
-      whatsapp: owner.user.whatsapp,
       photoUrl: photoUrlOf(owner.user.id, owner.photoSha256),
     },
     people: ordered.map(({ user, status, photoSha256 }) => ({

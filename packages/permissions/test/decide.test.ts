@@ -77,9 +77,14 @@ describe("decide", () => {
     expect(decide(staff("account_manager"), "staff.manage", rows).allowed).toBe(false);
   });
 
-  it("does hand out a Director-only key through a one-person grant", () => {
+  it.each(STAFF_ROLES)("ignores old staff management grants for %s", (role) => {
     const rows: PermissionRows = { role: {}, person: { "staff.manage": true } };
-    expect(decide(staff("account_manager"), "staff.manage", rows)).toEqual({
+    expect(effectivePermissions(staff(role), rows)).not.toContain("staff.manage");
+  });
+
+  it("still delegates other Director powers to a person", () => {
+    const rows: PermissionRows = { role: {}, person: { "settings.manage": true } };
+    expect(decide(staff("account_manager"), "settings.manage", rows)).toEqual({
       allowed: true,
       source: "override",
     });

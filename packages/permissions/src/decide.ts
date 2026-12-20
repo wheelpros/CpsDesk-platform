@@ -1,5 +1,6 @@
 import {
   DIRECTOR_ROLE,
+  isAssignable,
   isDirectorOnly,
   isStaffRole,
   PERMISSION_KEYS,
@@ -36,7 +37,7 @@ const NO: Decision = { allowed: false, source: "system" };
  *   override  this person's own Allow or Deny
  *   role      their role's row, which the Director set
  *   default   the catalog default for their role
- * A Director-only key counts a one-person override and nothing else.
+ * Assignable Director-only keys count one-person overrides only.
  */
 export function decide(
   principal: Principal,
@@ -45,7 +46,7 @@ export function decide(
 ): Decision {
   if (principal.kind !== "staff" || !principal.role) return NO;
   if (principal.role === DIRECTOR_ROLE) return { allowed: true, source: "director" };
-  if (!isStaffRole(principal.role)) return NO;
+  if (!isStaffRole(principal.role) || !isAssignable(permission)) return NO;
 
   const override = rows.person[permission];
   if (override !== undefined) return { allowed: override, source: "override" };

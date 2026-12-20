@@ -3,9 +3,6 @@ import { expectNoViolations } from "./support/accessibility";
 import { expectToastAt, pngFile, signInAsClient, widthOf } from "./support/client-pages";
 import { agencyUrl, sessionFile } from "./support/environment";
 
-/** A number not used before, so there is always a change to save. */
-const phoneNow = () => `+44 ${Date.now()}`;
-
 test.describe("a client's own profile, in English", () => {
   test.beforeEach(async ({ page }) => {
     await signInAsClient(page, "acme", "client@acme.test", "Dashboard");
@@ -21,7 +18,7 @@ test.describe("a client's own profile, in English", () => {
     await expect(save).toHaveCount(0);
     const role = `Head of buying ${Date.now()}`;
     await page.getByLabel("Role").fill(role);
-    await page.getByLabel("Phone").fill(phoneNow());
+    await expect(page.locator("input[type=tel]")).toHaveCount(0);
     await expect(page.getByText("You have unsaved changes")).toBeVisible();
     await expectNoViolations(page);
     await save.click();
@@ -83,7 +80,8 @@ test("a client's profile in Arabic reads right to left", async ({ page }) => {
   await page.goto(agencyUrl("beta", "/profile"));
   await expect(page.getByRole("heading", { level: 1, name: "الملف الشخصي" })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await page.locator("input[type=tel]").first().fill(phoneNow());
+  await expect(page.locator("input[type=tel]")).toHaveCount(0);
+  await page.locator("input[autocomplete=organization-title]").fill(`مدير المشتريات ${Date.now()}`);
   await page.getByRole("button", { name: "حفظ التغييرات" }).click();
   await expect(page.getByText("تم حفظ التغييرات.")).toBeVisible();
   await expectToastAt(page, "left");
@@ -94,13 +92,13 @@ for (const { subdomain, title, details, security } of [
   {
     subdomain: "acme",
     title: "Profile",
-    details: "Contact details",
+    details: "Personal details",
     security: "Sign-in and security",
   },
   {
     subdomain: "beta",
     title: "الملف الشخصي",
-    details: "بيانات التواصل",
+    details: "البيانات الشخصية",
     security: "الدخول والأمان",
   },
 ]) {
@@ -112,6 +110,7 @@ for (const { subdomain, title, details, security } of [
       await expect(page.getByRole("region", { name: details })).toBeVisible();
       await expect(page.getByRole("region", { name: security })).toBeVisible();
       await expect(page.locator("input[autocomplete=organization-title]")).toHaveCount(0);
+      await expect(page.locator("input[type=tel]")).toHaveCount(0);
       await expect(page.getByRole("tab")).toHaveCount(0);
       await expectNoViolations(page);
       expect(await widthOf(page)).toEqual({ unused: 0, overflow: 0 });

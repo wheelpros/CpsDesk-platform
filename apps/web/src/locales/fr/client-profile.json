@@ -5,8 +5,6 @@
     "joined": "Inscrit le {{date}}",
     "details": {
       "title": "Informations",
-      "fromProfile": "Depuis la page de profil du client.",
-      "editing": "Modification des informations du profil du client.",
       "name": "Nom",
       "email": "E-mail",
       "phone": "Téléphone",
@@ -21,11 +19,9 @@
       "saved": "Informations enregistrées.",
       "whatsappHint": "Avec l'indicatif du pays, par exemple +33.",
       "websiteHint": "https:// est ajouté si vous l'omettez.",
-      "companyRequired": "Saisissez le nom de l'entreprise.",
       "phoneInvalid": "Utilisez uniquement des chiffres, des espaces et + ( ) -.",
       "whatsappInvalid": "Commencez par l'indicatif du pays, par exemple +33.",
-      "websiteInvalid": "Saisissez une adresse web, par exemple example.com.",
-      "tooLong": "C'est trop long. Raccourcissez un peu."
+      "websiteInvalid": "Saisissez une adresse web, par exemple example.com."
     },
     "note": {
       "title": "Note interne",
@@ -44,16 +40,16 @@
       "invited": "Invité",
       "expired": "Invitation expirée",
       "joined": "Inscrit le {{date}}",
-      "makeOwner": "Nommer titulaire",
+      "view": "Voir le profil",
+      "viewNamed": "Voir le profil de {{name}}",
+      "teammate": "Membre de l’équipe",
+      "active": "Actif",
+      "dateJoined": "Date d’inscription",
       "remove": "Retirer",
       "removeNamed": "Retirer {{name}}",
-      "ownerTitle": "Changer le titulaire du compte",
-      "ownerBody": "{{name}} gérera l'équipe et les informations de l'entreprise de ce compte. Le titulaire actuel devient un coéquipier. Chacun garde sa propre connexion.",
       "removeTitle": "Retirer de l'équipe du client",
       "removeBody": "{{name}} perdra l'accès immédiatement. Ce qui a déjà été envoyé reste sur le compte.",
-      "ownerChanged": "{{name}} est maintenant titulaire.",
-      "removed": "{{name}} a été retiré.",
-      "cantChange": "Impossible pour le moment : le titulaire ne peut pas être retiré, et seule une personne ayant configuré son compte peut devenir titulaire."
+      "removed": "{{name}} a été retiré."
     },
     "team": {
       "title": "Équipe",

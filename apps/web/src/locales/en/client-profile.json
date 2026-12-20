@@ -5,8 +5,6 @@
     "joined": "Joined {{date}}",
     "details": {
       "title": "Details",
-      "fromProfile": "From the client's profile page.",
-      "editing": "Editing the client's profile details.",
       "name": "Name",
       "email": "Email",
       "phone": "Phone",
@@ -21,11 +19,9 @@
       "saved": "Details saved.",
       "whatsappHint": "Needs the country code, like +44.",
       "websiteHint": "https:// is added if you leave it off.",
-      "companyRequired": "Enter the company's name.",
       "phoneInvalid": "Use digits, spaces and + ( ) - only.",
       "whatsappInvalid": "Start with the country code, like +44.",
-      "websiteInvalid": "Enter a web address, like example.com.",
-      "tooLong": "That's too long. Shorten it a little."
+      "websiteInvalid": "Enter a web address, like example.com."
     },
     "note": {
       "title": "Internal note",
@@ -44,16 +40,16 @@
       "invited": "Invited",
       "expired": "Invitation expired",
       "joined": "Joined {{date}}",
-      "makeOwner": "Make owner",
+      "view": "View profile",
+      "viewNamed": "View profile for {{name}}",
+      "teammate": "Teammate",
+      "active": "Active",
+      "dateJoined": "Date joined",
       "remove": "Remove",
       "removeNamed": "Remove {{name}}",
-      "ownerTitle": "Change the account's owner",
-      "ownerBody": "{{name}} will manage this account's team and company details. The current owner becomes a teammate. Both keep their own sign-in.",
       "removeTitle": "Remove from the client's team",
       "removeBody": "{{name}} will lose access straight away. What they've already sent stays on the account.",
-      "ownerChanged": "{{name}} is now the owner.",
-      "removed": "{{name}} was removed.",
-      "cantChange": "That can't be done now: the owner can't be removed, and only someone who has set up their account can become the owner."
+      "removed": "{{name}} was removed."
     },
     "team": {
       "title": "Team",

@@ -32,7 +32,7 @@ export const fr: AccessCopy = {
     "inquiry_updates:write": "Modifier les demandes et ouvrir ou fermer les réponses",
     "report_submission:write": "Envoyer vos rapports pour examen",
     "report_reviews:write": "Évaluer les rapports et leurs activités",
-    "profile:write": "Modifier votre nom, votre téléphone et votre numéro WhatsApp",
+    "profile:write": "Modifier votre nom",
     "website:write": "Modifier l’adresse du site de l’agence",
     "notifications:write": "Marquer vos notifications comme lues",
     "messages:write": "Marquer vos discussions avec le personnel et les clients comme lues",

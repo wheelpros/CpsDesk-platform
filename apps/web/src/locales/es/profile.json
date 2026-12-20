@@ -7,12 +7,11 @@
       "remove": "Quitar foto"
     },
     "details": {
-      "title": "Datos de contacto",
-      "hint": "Cómo nos dirigimos a ti y te contactamos.",
+      "title": "Datos personales",
+      "hint": "Cómo ven los demás tu nombre.",
       "name": "Nombre completo",
       "email": "Correo electrónico",
       "emailFixed": "Contacta con un administrador para cambiar tu correo.",
-      "whatsappHint": "Empieza con el prefijo del país, como +34. Se admiten espacios y guiones.",
       "nameRequired": "Introduce tu nombre."
     },
     "security": {

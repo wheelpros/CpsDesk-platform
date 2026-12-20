@@ -19,11 +19,19 @@ test.describe("a company's owner, in Settings", () => {
   test("changes the company's description, across the full width", async ({ page }) => {
     await expectNoViolations(page);
     expect(await widthOf(page)).toEqual({ unused: 0, overflow: 0 });
+    await page.getByLabel("Legal Name", { exact: true }).fill("Northwind Holdings Ltd");
+    await page.getByLabel("Phone").fill("+44 20 7946 0005");
+    await page.getByLabel("WhatsApp").fill("+44 7700 900005");
     await page.getByLabel("Description").fill(`Office supplies since ${Date.now()}.`);
     await page.getByRole("button", { name: "Save changes" }).click();
     await expect(page.getByText("Changes saved.")).toBeVisible();
     await expect(page.getByText("You have unsaved changes")).toHaveCount(0);
     await page.reload();
+    await expect(page.getByLabel("Legal Name", { exact: true })).toHaveValue(
+      "Northwind Holdings Ltd",
+    );
+    await expect(page.getByLabel("Phone")).toHaveValue("+44 20 7946 0005");
+    await expect(page.getByLabel("WhatsApp")).toHaveValue("+44 7700 900005");
     await expect(page.getByLabel("Description")).toHaveValue(/^Office supplies since \d+\.$/);
   });
 
@@ -96,6 +104,9 @@ test("a company's Settings in Arabic read right to left", async ({ page }) => {
   await page.goto(agencyUrl("beta", "/settings"));
   await expect(page.getByRole("heading", { level: 1, name: "الإعدادات" })).toBeVisible();
   await expect(page.getByRole("region", { name: "بيانات الشركة" })).toBeVisible();
+  await page.getByRole("button", { name: "توضيح الاسم القانوني" }).click();
+  await expect(page.getByRole("tooltip")).toHaveText("كما يظهر في السجل التجاري للشركة.");
+  await page.keyboard.press("Escape");
   await expectNoViolations(page);
   await page.getByRole("tab", { name: "الفريق" }).click();
   await expect(page.getByRole("region", { name: "الأشخاص" })).toBeVisible();

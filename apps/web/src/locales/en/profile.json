@@ -7,12 +7,11 @@
       "remove": "Remove photo"
     },
     "details": {
-      "title": "Contact details",
-      "hint": "How we address and reach you.",
+      "title": "Personal details",
+      "hint": "How your name appears to others.",
       "name": "Full name",
       "email": "Email",
       "emailFixed": "Contact an administrator to change your email.",
-      "whatsappHint": "Start with your country code, like +44. Spaces and dashes are fine.",
       "nameRequired": "Enter your name."
     },
     "security": {

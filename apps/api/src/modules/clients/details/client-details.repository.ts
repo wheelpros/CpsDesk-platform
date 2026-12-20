@@ -26,7 +26,6 @@ export type DeleteOutcome =
 export class ClientDetailsRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
-  /** Company fields on the account; phone and WhatsApp on the owner, whose they are. */
   async update(
     agencyId: string,
     accountId: string,
@@ -35,34 +34,29 @@ export class ClientDetailsRepository {
   ): Promise<void> {
     await withTenant(this.db, agencyId, async (tx) => {
       const [before] = await tx
-        .select({ account: clientAccounts, owner: users })
+        .select()
         .from(clientAccounts)
-        .leftJoin(users, eq(users.id, clientAccounts.ownerUserId))
         .where(eq(clientAccounts.id, accountId))
-        .for("update", { of: clientAccounts });
+        .for("update");
       if (!before) return;
+      const { company, ...fields } = input;
       await tx
         .update(clientAccounts)
-        .set({ name: input.company, website: input.website, description: input.description })
+        .set({ ...fields, name: company })
         .where(eq(clientAccounts.id, accountId));
-      if (before.owner) {
-        await tx
-          .update(users)
-          .set({ phone: input.phone, whatsapp: input.whatsapp })
-          .where(eq(users.id, before.owner.id));
-      }
       await recordAudit(tx, agencyId, actor, {
         action: "client.details_updated",
         targetType: "client_account",
         targetId: accountId,
         before: {
-          company: before.account.name,
-          website: before.account.website,
-          description: before.account.description,
-          phone: before.owner?.phone ?? null,
-          whatsapp: before.owner?.whatsapp ?? null,
+          company: before.name,
+          legalName: before.legalName,
+          phone: before.phone,
+          whatsapp: before.whatsapp,
+          website: before.website,
+          description: before.description,
         },
-        after: input,
+        after: { legalName: before.legalName, ...input },
       });
     });
   }

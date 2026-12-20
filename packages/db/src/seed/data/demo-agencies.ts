@@ -7,10 +7,13 @@ type DemoPerson = {
   name: string;
 };
 
-export type DemoClientPerson = { name: string; email: string; phone?: string; whatsapp?: string };
+export type DemoClientPerson = { name: string; email: string };
 
 export type DemoClient = {
   name: string;
+  legalName?: string;
+  phone?: string;
+  whatsapp?: string;
   website?: string;
   description?: string;
   owner: DemoClientPerson;
@@ -59,13 +62,14 @@ export const demoAgencies: DemoAgency[] = [
     clients: [
       {
         name: "Northwind Trading",
+        legalName: "Northwind Trading Ltd",
+        phone: "+44 20 7946 0000",
+        whatsapp: "+44 7700 900000",
         website: "https://northwind.example",
         description: "Office supplies for small businesses.",
         owner: {
           name: "Northwind Owner",
           email: "client@acme.test",
-          phone: "+44 20 7946 0000",
-          whatsapp: "+44 7700 900000",
         },
         teammates: [{ name: "Nora Teammate", email: "teammate@acme.test" }],
         team: ["account_manager", "super_admin", "admin"],

@@ -6,6 +6,7 @@ const rows = [
   { permission: "clients.delete" },
   { permission: "pages.dashboard" },
   { permission: "made.up" },
+  { permission: "staff.manage" },
 ];
 
 describe("groupByArea", () => {

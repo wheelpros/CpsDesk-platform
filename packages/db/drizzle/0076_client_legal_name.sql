@@ -1,0 +1,2 @@
+ALTER TABLE "client_accounts" ADD COLUMN "legal_name" text;--> statement-breakpoint
+ALTER TABLE "client_accounts" ADD CONSTRAINT "client_accounts_legal_name_length" CHECK (char_length("client_accounts"."legal_name") between 1 and 150);

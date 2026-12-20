@@ -34,6 +34,7 @@ export const AUDIT_ACTIONS = {
   "client.sign_up_rejected": action("clients", { name: text, email: text, company: text }),
   "client.details_updated": action("clients", {
     company: text,
+    legalName: text,
     website: text,
     description: text,
     phone: text,

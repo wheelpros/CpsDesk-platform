@@ -57,7 +57,12 @@ export async function seedDemo(
     const agencyId = await agencyIdOf(db, a.subdomain);
     await seedProjects(db, agencyId, a.subdomain);
     await seedDashboard(db, agencyId, a.subdomain);
-    await seedMeetings(db, agencyId, a.subdomain);
+    await seedMeetings(
+      db,
+      agencyId,
+      a.subdomain,
+      a.clients.map((client) => client.name),
+    );
   }
   return ids;
 }

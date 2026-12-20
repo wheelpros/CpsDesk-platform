@@ -6,6 +6,7 @@ import {
   type PersonPermissions,
   type RolePermissionChanges,
   type RolePermissions,
+  type StaffOption,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { CurrentActor } from "../../../core/audit/current-actor";
@@ -34,6 +35,11 @@ export class PermissionsSettingsController {
     @CurrentActor() actor: Actor,
   ): Promise<RolePermissions> {
     return this.permissions.saveRoles(agency.id, session.user.id, input, actor);
+  }
+
+  @Get("people")
+  people(@CurrentAgency() agency: AgencyRow): Promise<StaffOption[]> {
+    return this.permissions.people(agency.id);
   }
 
   @Get("people/:id")

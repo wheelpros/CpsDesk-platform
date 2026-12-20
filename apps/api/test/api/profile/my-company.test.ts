@@ -31,23 +31,48 @@ describe("a client's company", () => {
     const res = await call(owner, "PATCH", "/api/me/company", {
       name: "  Northwind Supplies ",
       website: "northwind.example/about",
+      legalName: "Northwind Supplies Ltd",
+      phone: "+44 20 7946 2222",
+      whatsapp: "+44 7700 900222",
       description: "Paper and pens.",
     });
     expect(res.statusCode).toBe(200);
     const saved = {
       name: "Northwind Supplies",
       website: "https://northwind.example/about",
+      legalName: "Northwind Supplies Ltd",
+      phone: "+44 20 7946 2222",
+      whatsapp: "+44 7700 900222",
       description: "Paper and pens.",
     };
     expect(res.json()).toMatchObject(saved);
     expect((await call(owner, "GET", "/api/me/company")).json()).toMatchObject(saved);
     const listed = (await call(director, "GET", "/api/clients?search=Northwind%20Supplies")).json();
     expect(listed.items).toHaveLength(1);
-    await call(owner, "PATCH", "/api/me/company", COMPANY);
+    const url = `/api/clients/${listed.items[0].id}`;
+    expect((await call(director, "GET", url)).json()).toMatchObject(saved);
+    const older = await call(owner, "PATCH", "/api/me/company", COMPANY);
+    expect(older.json()).toMatchObject({
+      legalName: saved.legalName,
+      phone: saved.phone,
+      whatsapp: saved.whatsapp,
+    });
+    const cleared = await call(owner, "PATCH", "/api/me/company", {
+      ...COMPANY,
+      phone: "",
+      whatsapp: "",
+    });
+    expect(cleared.json()).toMatchObject({ phone: null, whatsapp: null });
   });
 
   it("needs a name of 150 letters at most, and a real website", async () => {
-    for (const wrong of [{ name: "  " }, { name: "x".repeat(151) }, { website: "not a site" }]) {
+    for (const wrong of [
+      { name: "  " },
+      { name: "x".repeat(151) },
+      { website: "not a site" },
+      { phone: "bad" },
+      { whatsapp: "0123456" },
+    ]) {
       const res = await call(owner, "PATCH", "/api/me/company", { ...COMPANY, ...wrong });
       expect(res.statusCode, JSON.stringify(wrong).slice(0, 30)).toBe(400);
     }

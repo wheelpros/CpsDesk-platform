@@ -20,9 +20,10 @@ export const inviteClientSchema = z.object({
 });
 export type InviteClient = z.infer<typeof inviteClientSchema>;
 
-/** Staff editing the details on a client's profile. Name and email stay the client's own. */
+/** Staff editing a client company's details. */
 export const updateClientDetailsSchema = z.object({
   company: z.string().trim().min(1).max(COMPANY_NAME_MAX_LENGTH),
+  legalName: optionalText(COMPANY_NAME_MAX_LENGTH).optional(),
   phone: phoneSchema,
   whatsapp: whatsappSchema,
   website: websiteSchema,
