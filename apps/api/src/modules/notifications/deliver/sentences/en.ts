@@ -21,12 +21,17 @@ export const en: Sentences = {
   "content.awaiting_approval": (p) => `${iso(p.title)} is waiting for your approval`,
   "content.approved": (p) => `${iso(p.actor)} approved ${iso(p.title)}`,
   "content.changes_requested": (p) => `${iso(p.actor)} asked for changes to ${iso(p.title)}`,
+  "content.assigned": (p) => `${iso(p.actor)} added you to the post ${iso(p.title)}`,
   "projects.phase_published": (p) => `${iso(p.phase)} of ${iso(p.project)} is ready to view`,
   "projects.added_to_team": (p) => `You were added to the team of ${iso(p.project)}`,
+  "projects.phase_assigned": (p) =>
+    `${iso(p.actor)} added you to the phase ${iso(p.phase)} of ${iso(p.project)}`,
+  "projects.manager_assigned": (p) => `${iso(p.actor)} made you the manager of ${iso(p.project)}`,
   "files.shared": (p) =>
     p.count === 1 ? "A new file is waiting for you" : `${p.count} new files are waiting for you`,
   "leads.new": (p) => `New lead from ${iso(p.inquiry)}: ${iso(p.name)}`,
   "clients.manager_assigned": (p) => `You are now the account manager for ${iso(p.client)}`,
+  "clients.team_added": (p) => `${iso(p.actor)} added you to the team of ${iso(p.client)}`,
   "clients.sign_up_waiting": (p) => `${iso(p.name)} of ${iso(p.company)} asked to join`,
   "announcements.sent": (p) => `Announcement: ${iso(p.title)}`,
   "reports.requested": (p) => `${iso(p.actor)} asked you for a report: ${iso(p.title)}`,

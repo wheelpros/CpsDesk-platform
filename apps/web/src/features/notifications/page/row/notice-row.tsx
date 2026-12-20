@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { CircleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { useCan } from "@/features/auth/use-session";
 import { cn } from "@/shared/lib/cn";
 import { noticeTime } from "../../format/notice-time";
 import { noticeLink } from "../notice-link";
@@ -37,7 +38,7 @@ function Meta({ item }: { item: NotificationItem }) {
 /** One notice: what happened and when, a dot while unread, and its menu. */
 export function NoticeRow({ item, side, onOpen, onToggle }: NoticeRowProps) {
   const { t } = useTranslation();
-  const link = noticeLink(item, side);
+  const link = noticeLink(item, side, useCan()("clients.details"));
   const body: ReactNode = (
     <>
       <CategoryIcon category={item.category} />

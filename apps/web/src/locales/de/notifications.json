@@ -78,11 +78,14 @@
       "content": {
         "awaiting_approval": "<b>{{title}}</b> wartet auf Ihre Freigabe",
         "approved": "<b>{{actor}}</b> hat <b>{{title}}</b> freigegeben",
-        "changes_requested": "<b>{{actor}}</b> bittet um Änderungen an <b>{{title}}</b>"
+        "changes_requested": "<b>{{actor}}</b> bittet um Änderungen an <b>{{title}}</b>",
+        "assigned": "<b>{{actor}}</b> hat Sie dem Beitrag <b>{{title}}</b> zugeteilt"
       },
       "projects": {
         "phase_published": "<b>{{phase}}</b> von <b>{{project}}</b> ist bereit zum Ansehen",
-        "added_to_team": "Sie wurden dem Team von <b>{{project}}</b> hinzugefügt"
+        "added_to_team": "Sie wurden dem Team von <b>{{project}}</b> hinzugefügt",
+        "phase_assigned": "<b>{{actor}}</b> hat Sie der Phase <b>{{phase}}</b> von <b>{{project}}</b> zugeteilt",
+        "manager_assigned": "<b>{{actor}}</b> hat Ihnen die Leitung von <b>{{project}}</b> übertragen"
       },
       "files": {
         "shared_one": "Eine neue Datei wartet auf Sie",
@@ -93,6 +96,7 @@
       },
       "clients": {
         "manager_assigned": "Sie betreuen jetzt <b>{{client}}</b>",
+        "team_added": "<b>{{actor}}</b> hat Sie dem Team von <b>{{client}}</b> hinzugefügt",
         "sign_up_waiting": "<b>{{name}}</b> von <b>{{company}}</b> möchte beitreten"
       },
       "announcements": {

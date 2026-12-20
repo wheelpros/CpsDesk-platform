@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 import { ClientsModule } from "../clients/clients.module";
 import { NotificationsModule } from "../notifications/notifications.module";
+import { AssignmentNotifier } from "./notify/assignment-notifier";
 import { ApprovalNotifier } from "./notify/approval-notifier";
 import { ApprovalRecipientsRepository } from "./notify/approval-recipients.repository";
 import { ApprovalController } from "./approval/approval.controller";
@@ -36,6 +37,7 @@ import { ClientContentService } from "./profile/client-content.service";
   exports: [PostChecks, PostsService, OwnPartService, ContentFilesService],
   providers: [
     ApprovalNotifier,
+    AssignmentNotifier,
     ApprovalRecipientsRepository,
     ContentViewerService,
     ContentPeopleRepository,

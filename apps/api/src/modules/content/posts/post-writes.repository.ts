@@ -36,6 +36,12 @@ export type PostUpdateOutcome = "updated" | "stale" | "gone";
 const reviewedChanged = (before: PostRow, after: PostValues) =>
   before.title !== after.title || before.caption !== after.caption || before.link !== after.link;
 
+/** "isNew" is false when an earlier try with the same key already made the post. */
+export interface CreatedPostRow {
+  id: string;
+  isNew: boolean;
+}
+
 /** Changes to posts and their teams. Every query runs inside the agency's transaction. */
 @Injectable()
 export class PostWritesRepository {
@@ -47,7 +53,7 @@ export class PostWritesRepository {
     teammates: readonly WantedTeammate[],
     idempotencyKey: string | undefined,
     actor: Actor,
-  ): Promise<string> {
+  ): Promise<CreatedPostRow> {
     return withTenant(this.db, agencyId, async (tx) => {
       const [made] = await tx
         .insert(contentPosts)
@@ -64,7 +70,7 @@ export class PostWritesRepository {
               eq(contentPosts.idempotencyKey, idempotencyKey!),
             ),
           );
-        return earlier!.id;
+        return { id: earlier!.id, isNew: false };
       }
       await syncTeammates(tx, agencyId, made.id, teammates, actor);
       await recordAudit(tx, agencyId, actor, {
@@ -73,7 +79,7 @@ export class PostWritesRepository {
         targetId: made.id,
         after: { title: values.title, client: values.clientAccountId, status: values.status },
       });
-      return made.id;
+      return { id: made.id, isNew: true };
     });
   }
 

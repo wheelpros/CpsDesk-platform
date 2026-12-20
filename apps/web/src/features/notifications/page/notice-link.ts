@@ -12,8 +12,8 @@ function formLink(item: NotificationItem, side: Side) {
     : linkOptions({ to: "/forms", search: { open: id } });
 }
 
-/** Where a notice leads; null once its target is gone. */
-export function noticeLink(item: NotificationItem, side: Side) {
+/** Where a notice leads; null once its target is gone, or when the reader can't open it. */
+export function noticeLink(item: NotificationItem, side: Side, opensClients: boolean) {
   if (item.gone) return null;
   const id = item.target.id;
   switch (item.target.type) {
@@ -41,7 +41,8 @@ export function noticeLink(item: NotificationItem, side: Side) {
         search: { lead: id },
       });
     case "client":
-      return linkOptions({ to: "/clients/$id", params: { id } });
+      // Someone can work on a client without being allowed into its profile.
+      return opensClients ? linkOptions({ to: "/clients/$id", params: { id } }) : null;
     case "sign_up":
       return linkOptions({ to: "/clients/sign-ups/$id", params: { id } });
     case "report":

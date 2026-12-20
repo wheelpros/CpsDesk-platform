@@ -20,16 +20,19 @@ const notice = (overrides: Partial<NotificationItem>): NotificationItem => ({
 
 describe("where a notice leads", () => {
   it("sends a client to answer a form, and staff to the form on the list", () => {
-    expect(noticeLink(notice({}), "client")).toMatchObject({
+    expect(noticeLink(notice({}), "client", true)).toMatchObject({
       to: "/forms/$id/answer",
       params: { id },
     });
-    expect(noticeLink(notice({}), "staff")).toMatchObject({ to: "/forms", search: { open: id } });
+    expect(noticeLink(notice({}), "staff", true)).toMatchObject({
+      to: "/forms",
+      search: { open: id },
+    });
   });
 
   it("opens the assigned team form from a staff notice", () => {
     const form = notice({ type: "forms.team", target: { type: "team_form", id } });
-    expect(noticeLink(form, "staff")).toMatchObject({
+    expect(noticeLink(form, "staff", true)).toMatchObject({
       to: "/forms",
       search: { team: true, open: id },
     });
@@ -37,16 +40,24 @@ describe("where a notice leads", () => {
 
   it("opens a lead on its inquiry, and a phase in its project", () => {
     const lead = notice({ target: { type: "lead", id }, params: { inquiryId: other } });
-    expect(noticeLink(lead, "staff")).toMatchObject({
+    expect(noticeLink(lead, "staff", true)).toMatchObject({
       to: "/inquiries/$id",
       params: { id: other },
       search: { lead: id },
     });
     const phase = notice({ target: { type: "phase", id }, params: { projectId: other } });
-    expect(noticeLink(phase, "client")).toMatchObject({ params: { id: other, phaseId: id } });
+    expect(noticeLink(phase, "client", true)).toMatchObject({
+      params: { id: other, phaseId: id },
+    });
+  });
+
+  it("opens a client only for someone allowed into client profiles", () => {
+    const client = notice({ target: { type: "client", id } });
+    expect(noticeLink(client, "staff", true)).toMatchObject({ to: "/clients/$id" });
+    expect(noticeLink(client, "staff", false)).toBeNull();
   });
 
   it("leads nowhere once its target is gone", () => {
-    expect(noticeLink(notice({ gone: true }), "staff")).toBeNull();
+    expect(noticeLink(notice({ gone: true }), "staff", true)).toBeNull();
   });
 });
