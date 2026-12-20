@@ -68,8 +68,6 @@ it("hides owner tools from teammates and checks current company and agency on ev
   for (const area of [
     "my_team:read",
     "my_team:write",
-    "my_messages:read",
-    "my_sending:write",
     "my_notifications:read",
     "my_responses:write",
     "my_bookings:read",

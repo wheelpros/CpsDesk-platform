@@ -36,10 +36,10 @@ describe("sending", () => {
     const other = (
       await chat.call(chat.client, "POST", "/api/messages/chats", {
         kind: "person",
-        userId: (await chat.call(chat.client, "GET", "/api/messages/contacts")).json().items[0]
-          .userId,
+        userId: (await chat.call(chat.director, "GET", "/api/auth/me")).json().id,
       })
     ).json();
+    expect(other.id).not.toBe(chat.chatId);
     const elsewhere = (
       await chat.call(chat.client, "POST", `/api/messages/chats/${other.id}/messages`, {
         body: "Hi",
@@ -48,6 +48,7 @@ describe("sending", () => {
         clientRef: crypto.randomUUID(),
       })
     ).json();
+    expect(elsewhere.id).toBeTypeOf("string");
     expect((await send(chat.client, "Re", { replyToId: elsewhere.id })).statusCode).toBe(400);
   });
 

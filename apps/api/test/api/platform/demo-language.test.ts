@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { DEMO_PASSWORD } from "@cpsdesk/db";
+
 import { openEventStream } from "../support/event-stream";
 import { hostOf, originOf, signIn, startTestApp, type TestApp } from "../support/test-app";
 
@@ -82,10 +82,9 @@ describe("demo sample data in the visitor's language", () => {
   });
 
   it("keeps the live stream's refusals", async () => {
-    const teammate = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
     await testApp.app.listen(0, "127.0.0.1");
-    const refused = await openEventStream(await testApp.app.getUrl(), "/api/live/stream", teammate);
+    const refused = await openEventStream(await testApp.app.getUrl(), "/api/live/stream", "");
     refused.close();
-    expect(refused.status).toBe(403);
+    expect(refused.status).toBe(401);
   });
 });

@@ -57,7 +57,7 @@ describe("searching messages", () => {
       chatId: managerChat,
       messageId: sent.id,
       snippet: "Where is the Spring INVOICE?",
-      counterpart: { name: "Northwind Trading" },
+      counterpart: { name: "Northwind Owner" },
     });
     expect((await hitsOf(client, "spring invoice")).map((h) => h.messageId)).toEqual([sent.id]);
   });
@@ -77,9 +77,9 @@ describe("searching messages", () => {
     expect(await hitsOf(client, "file_name")).toHaveLength(1);
   });
 
-  it("asks for two letters at least, and is closed to client teammates", async () => {
+  it("asks for two letters at least, and hides owner messages from teammates", async () => {
     expect((await search(client, "a")).statusCode).toBe(400);
     const teammate = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
-    expect((await search(teammate, "invoice")).statusCode).toBe(403);
+    expect((await search(teammate, "invoice")).json().items).toEqual([]);
   });
 });

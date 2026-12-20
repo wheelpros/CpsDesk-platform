@@ -31,7 +31,12 @@ it("keeps malformed, missing and other agencies' IDs indistinguishable", async (
     const send = await staffConnection(fixture);
     for (const [name, foreignId] of group) {
       for (const id of [foreignId, "bad-id", randomUUID()]) {
-        const args = name === "get_permissions" ? { personId: id } : { id };
+        const args =
+          name === "read_client_chat"
+            ? { id, memberId: foreign.memberId }
+            : name === "get_permissions"
+              ? { personId: id }
+              : { id };
         const reply = await send({ name, args });
         expect(await reply.json(), name).toMatchObject({
           result: { isError: true, content: [{ text: "Not found" }] },
@@ -123,3 +128,26 @@ it.each(["admin", "super_admin", "account_manager"] as const)(
     }
   },
 );
+
+it("binds client tool results to a single member", async () => {
+  const own = await staffRecords(fixture().portal, "demo");
+  const send = await staffConnection(fixture);
+  const memberId = randomUUID();
+  const wrong = await send({ name: "read_client_chat", args: { id: own.clientChat, memberId } });
+  expect(await wrong.json()).toMatchObject({ result: { isError: true } });
+  const none = await send({ name: "list_client_chats", args: { memberId } });
+  expect(await none.json()).toMatchObject({
+    result: { structuredContent: { untrusted_content: { items: [] } } },
+  });
+  const right = await send({
+    name: "read_client_chat",
+    args: { id: own.clientChat, memberId: own.memberId },
+  });
+  expect(await right.json()).toMatchObject({
+    result: {
+      structuredContent: {
+        untrusted_content: { counterpart: { userId: own.memberId, company: { id: own.clientId } } },
+      },
+    },
+  });
+});

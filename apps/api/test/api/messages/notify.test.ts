@@ -70,8 +70,8 @@ describe("browser push", () => {
       publicKey: "test-public-key",
     });
     const teammate = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
-    expect((await call(teammate, "GET", "/api/push/key")).statusCode).toBe(403);
-    expect((await subscribe(teammate, "teammate")).statusCode).toBe(403);
+    expect((await call(teammate, "GET", "/api/push/key")).statusCode).toBe(200);
+    expect((await subscribe(teammate, "teammate")).statusCode).toBe(204);
   });
 
   it("tells an away recipient about a new message, not its sender", async () => {
@@ -79,12 +79,43 @@ describe("browser push", () => {
     await subscribe(manager, "manager-laptop");
     await sendAs(manager, "Your proofs are ready");
     expect(testApp.push.to(browser("client-phone").endpoint).at(-1)?.payload).toEqual({
-      title: "Sara Account Manager",
-      body: "Your proofs are ready",
+      title: expect.any(String),
+      body: "New message from \u2068Sara Account Manager\u2069",
       url: `/messages?chat=${chatId}`,
       tag: chatId,
     });
+    expect(testApp.push.to(browser("teammate").endpoint)).toHaveLength(0);
     expect(testApp.push.to(browser("manager-laptop").endpoint)).toHaveLength(0);
+  });
+
+  it("alerts only the right teammate and hides message text in both directions", async () => {
+    const teammate = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
+    const managerId = (await call(manager, "GET", "/api/auth/me")).json().id;
+    const id = (
+      await call(teammate, "POST", "/api/messages/chats", { kind: "person", userId: managerId })
+    ).json().id;
+    await subscribe(teammate, "teammate-device");
+    await subscribe(client, "owner-device");
+    await subscribe(manager, "staff-device");
+    for (const [from, to, name] of [
+      [manager, "teammate-device", "Sara Account Manager"],
+      [teammate, "staff-device", "Nora Teammate"],
+    ] as const) {
+      const sent = await call(from, "POST", "/api/messages/chats/" + id + "/messages", {
+        body: "Private content",
+        link: null,
+        replyToId: null,
+        clientRef: crypto.randomUUID(),
+      });
+      expect(sent.statusCode).toBe(201);
+      const payload = testApp.push.to(browser(to).endpoint).at(-1)?.payload;
+      expect(payload).toMatchObject({
+        body: "New message from \u2068" + name + "\u2069",
+        url: "/messages?chat=" + id,
+      });
+      expect(JSON.stringify(payload)).not.toContain("Private content");
+    }
+    expect(testApp.push.to(browser("owner-device").endpoint)).toHaveLength(0);
   });
 
   it("stays quiet for a muted chat or an unsubscribed browser", async () => {
