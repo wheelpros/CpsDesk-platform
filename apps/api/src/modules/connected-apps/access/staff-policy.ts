@@ -63,7 +63,13 @@ const rules: Record<Exclude<AccessScope, ClientScope>, AccessRule> = {
   },
   "content:write": {
     required: "pages.content",
-    optional: ["content.create", "content.publish", "content.view_all", "clients.view_all"],
+    optional: [
+      "content.create",
+      "content.edit",
+      "content.publish",
+      "content.view_all",
+      "clients.view_all",
+    ],
   },
   "forms:write": { required: "pages.forms", optional: ["forms.review", "clients.view_all"] },
   "reports:write": { required: "pages.daily_reports", optional: ["reports.self"] },

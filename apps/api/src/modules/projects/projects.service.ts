@@ -95,14 +95,18 @@ export class ProjectsService {
     }
     const memberIds = uniqueIds(input.memberIds);
     await this.choices.check(agencyId, viewer, input, memberIds, null);
-    const id = await this.writes.create(
+    const { id, isNew } = await this.writes.create(
       agencyId,
       projectValuesOf(input),
       memberIds,
       input.idempotencyKey,
       actor,
     );
-    await this.notifier.membersAdded(agencyId, { id, title: input.title }, memberIds, user.id);
+    if (isNew) {
+      const project = { id, title: input.title };
+      await this.notifier.membersAdded(agencyId, project, memberIds, user.id);
+      await this.notifier.managerAssigned(agencyId, project, input.managerId, user);
+    }
     return { id };
   }
 
@@ -143,7 +147,11 @@ export class ProjectsService {
     }
     const before = new Set(record.members.map((member) => member.id));
     const added = memberIds.filter((memberId) => !before.has(memberId));
-    await this.notifier.membersAdded(agencyId, { id, title: input.title }, added, user.id);
+    const project = { id, title: input.title };
+    await this.notifier.membersAdded(agencyId, project, added, user.id);
+    if (input.managerId !== record.project.managerUserId) {
+      await this.notifier.managerAssigned(agencyId, project, input.managerId, user);
+    }
     return this.get(agencyId, user, id);
   }
 

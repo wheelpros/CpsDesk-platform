@@ -15,7 +15,7 @@ const other = crypto.randomUUID();
 beforeAll(async () => {
   const journal = "meta/_journal.json";
   const history = JSON.parse(readFileSync(join(migrationsFolder, journal), "utf8"));
-  const entries = history.entries.filter((entry: { idx: number }) => entry.idx <= 72);
+  const entries = history.entries.filter((entry: { idx: number }) => entry.idx <= 74);
   mkdirSync(join(folder, "meta"));
   writeFileSync(join(folder, journal), JSON.stringify({ ...history, entries }));
   for (const { tag } of entries) {

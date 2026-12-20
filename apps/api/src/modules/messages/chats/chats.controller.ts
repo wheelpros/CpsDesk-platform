@@ -9,11 +9,12 @@ import {
 import type { AgencyRow } from "@cpsdesk/db";
 import { CurrentSession } from "../../../core/auth/auth.guard";
 import type { ActiveSession } from "../../../core/auth/sessions/session.service";
+import { notFound } from "../../../core/http/not-found";
 import { ZodPipe } from "../../../core/http/zod.pipe";
 import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
 import { ChatsService } from "./chats.service";
 
-/** Staff with pages.messages and a client company's owner; everyone else gets 403. */
+/** Staff with pages.messages and joined client members; everyone else gets 403. */
 @Controller("messages")
 export class ChatsController {
   constructor(private readonly chats: ChatsService) {}
@@ -38,7 +39,7 @@ export class ChatsController {
   open(
     @CurrentAgency() agency: AgencyRow,
     @CurrentSession() session: ActiveSession,
-    @Body(new ZodPipe(openChatSchema)) input: OpenChat,
+    @Body(new ZodPipe(openChatSchema, notFound)) input: OpenChat,
   ): Promise<ChatSummary> {
     return this.chats.open(agency.id, session.user, input);
   }

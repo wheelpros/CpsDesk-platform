@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import type { Locale } from "@cpsdesk/contracts";
-import { and, eq, isNotNull, users, withTenant, type Db } from "@cpsdesk/db";
+import { and, eq, joinedSql, users, withTenant, type Db } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 
 export interface LeadRecipient {
@@ -19,9 +19,7 @@ export class LeadRecipientRepository {
       tx
         .select({ id: users.id, email: users.email, locale: users.locale })
         .from(users)
-        .where(
-          and(eq(users.id, userId), eq(users.status, "active"), isNotNull(users.passwordHash)),
-        ),
+        .where(and(eq(users.id, userId), eq(users.status, "active"), joinedSql(users))),
     );
     return owner ?? null;
   }

@@ -6,17 +6,21 @@
     "conversation": "Unterhaltung",
     "newChat": "Neuer Chat",
     "newChatLabel": "Chat beginnen",
-    "searchPeople": "Personen und Kunden suchen",
+    "searchPeople": "Personen, Unternehmen und Nachrichten suchen",
     "noContacts": "Noch niemand, dem Sie schreiben können",
     "contacts": {
       "existing": "Ihre Chats",
-      "others": "Neuen Chat beginnen"
+      "others": "Neuen Chat beginnen",
+      "agency": "Agenturkontakte",
+      "earlier": "Frühere Kontakte",
+      "start": "Chat starten"
     },
     "tabs": {
       "label": "Chats anzeigen",
       "all": "Alle",
       "clients": "Kunden",
-      "team": "Team"
+      "team": "Team",
+      "unread": "Nur ungelesene"
     },
     "empty": {
       "none": "Noch keine Chats. Beginnen Sie einen mit „Neuer Chat“.",
@@ -30,7 +34,10 @@
       "director": "Geschäftsführung",
       "account_manager": "Kundenbetreuung",
       "former_account_manager": "Ehemalige Kundenbetreuung",
-      "client": "Kunde"
+      "client": "Kunde",
+      "owner": "Inhaber",
+      "teammate": "Teammitglied",
+      "removed": "Ehemaliges Mitglied"
     },
     "presence": {
       "online": "online",
@@ -78,20 +85,24 @@
     },
     "readOnly": {
       "short": "Nur lesen",
-      "note": "<name>{{name}}</name> ist nicht mehr Ihre Kundenbetreuung. Sie können diesen Chat lesen, aber nicht antworten."
+      "note": "<name>{{name}}</name> ist nicht mehr Ihre Kundenbetreuung. Sie können diesen Chat lesen, aber nicht antworten.",
+      "removed": "Dieses Mitglied hat das Unternehmen verlassen. Du kannst den Chat weiterhin lesen.",
+      "unavailable": "Dieser Kontakt ist nicht verfügbar. Du kannst den Chat weiterhin lesen."
     },
     "details": {
       "title": "Chat-Infos",
       "toggle": "Chat-Infos",
       "close": "Chat-Infos schließen",
       "role": "Rolle",
-      "linked": "In diesem Chat verknüpft"
+      "linked": "In diesem Chat verknüpft",
+      "openProfile": "Kundenprofil öffnen"
     },
     "errors": {
       "sendFailed": "Ihre Nachricht wurde nicht gesendet. Versuchen Sie es erneut.",
       "openFailed": "Dieser Chat konnte nicht geöffnet werden. Versuchen Sie es erneut.",
       "notFound": "Diese Nachricht ist nicht mehr da.",
-      "tooLate": "Nachrichten können nur in den ersten 5 Minuten geändert werden."
+      "tooLate": "Nachrichten können nur in den ersten 5 Minuten geändert werden.",
+      "unavailable": "Dieser Chat ist nicht verfügbar."
     },
     "askManager": "Ihrer Kundenbetreuung schreiben",
     "links": {
@@ -139,10 +150,18 @@
     },
     "profile": {
       "title": "Nachrichten",
-      "hint": "Ihr Chat mit diesem Kunden.",
+      "hint": "Deine privaten Chats mit Personen in diesem Unternehmen.",
       "none": "Noch keine Nachrichten.",
       "open": "Chat öffnen",
-      "start": "Chat beginnen"
-    }
+      "start": "Chat beginnen",
+      "message": "Nachricht"
+    },
+    "messageTo": "Nachricht an {{name}}",
+    "private": {
+      "title": "Privater Chat",
+      "note": "Nur du und <name>{{name}}</name> könnt diesen Chat lesen."
+    },
+    "reconnecting": "Verbindung wird wiederhergestellt…",
+    "startConversation": "Beginne einen Chat mit <name>{{name}}</name>."
   }
 }

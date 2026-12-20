@@ -7,7 +7,7 @@ import {
 } from "@cpsdesk/contracts";
 import { canWrite, otherSide, sideOf, type ChatSide } from "../access/chat-rules";
 import type { MessagingViewer } from "../access/messaging-viewer";
-import { marksOf, senderSideOf, statusOf, type SideMarks } from "../chats/chat-marks";
+import { marksOf, statusOf, type SideMarks } from "../chats/chat-marks";
 import type { ChatRecord, ChatRow } from "../chats/chats.repository";
 import type { MessageRow, ThreadMessage } from "./thread.repository";
 
@@ -58,7 +58,7 @@ export function messageOf(
   link: MessageLinkCard | null,
 ): Message {
   const { message, replyTo } = item;
-  const mine = senderSideOf(context.chat, message.senderUserId) === context.side;
+  const mine = message.senderUserId === context.viewer.id;
   return {
     id: message.id,
     chatId: message.chatId,

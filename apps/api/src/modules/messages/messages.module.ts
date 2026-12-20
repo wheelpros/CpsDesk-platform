@@ -1,3 +1,5 @@
+import { MessageStaffService } from "./access/message-staff.service";
+import { ClientMembersRepository } from "./access/client-members.repository";
 import { Module } from "@nestjs/common";
 import { ContentModule } from "../content/content.module";
 import { FormsModule } from "../forms/forms.module";
@@ -73,6 +75,8 @@ const LINK_TARGET_TYPES = [ProjectLinkTarget, PhaseLinkTarget, PostLinkTarget, F
     MessageSearchService,
     MessagingViewerService,
     ChatPartiesRepository,
+    ClientMembersRepository,
+    MessageStaffService,
     ChatsRepository,
     ChatsService,
     ChatContactsService,

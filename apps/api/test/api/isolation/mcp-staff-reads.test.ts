@@ -37,7 +37,7 @@ function inputs() {
     read_chat: { id: own.chat },
     list_message_people: {},
     list_client_chats: {},
-    read_client_chat: { id: own.clientChat },
+    read_client_chat: { id: own.clientChat, memberId: own.memberId },
     get_tracking: {},
     get_ai_activity: {},
     get_settings: {},

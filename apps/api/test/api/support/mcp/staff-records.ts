@@ -107,6 +107,7 @@ export async function staffRecords(portal: TestApp, host: string) {
     lead: lead.id,
     report,
     chat: await chat(colleague),
+    memberId: z.uuid().parse((await call(client, "GET", "/api/auth/me")).json().id),
     clientChat: await chat(client),
     reviewer,
   };

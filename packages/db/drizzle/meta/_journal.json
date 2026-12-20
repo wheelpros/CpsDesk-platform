@@ -516,15 +516,29 @@
     {
       "idx": 73,
       "version": "7",
-      "when": 1797776518004,
-      "tag": "0073_client_company_contacts",
+      "when": 1797770296431,
+      "tag": "0073_private_client_chats",
       "breakpoints": true
     },
     {
       "idx": 74,
       "version": "7",
-      "when": 1797776829419,
-      "tag": "0074_client_legal_name",
+      "when": 1797770299193,
+      "tag": "0074_private_client_chats_fk",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1797779924506,
+      "tag": "0075_client_company_contacts",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1797779925954,
+      "tag": "0076_client_legal_name",
       "breakpoints": true
     }
   ]

@@ -1,3 +1,5 @@
+import { CompanyLine } from "../counterpart/company-line";
+import { RoleTag } from "../counterpart/role-tag";
 import type { MessageSearchHit } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { CounterpartAvatar } from "../counterpart/counterpart-avatar";
@@ -16,7 +18,13 @@ export function MessageHitRow({ hit, onOpen }: { hit: MessageSearchHit; onOpen: 
       <span className="grid min-w-0 flex-1 gap-0.5">
         <span className="flex min-w-0 items-center gap-1.5">
           <bdi className="flex-1 truncate font-bold">{hit.counterpart.name}</bdi>
-          <span className="text-xs text-ink-muted">{listTime(hit.at, i18n.language, t)}</span>
+          <span dir="ltr" className="text-xs text-ink-muted">
+            {listTime(hit.at, i18n.language, t)}
+          </span>
+        </span>
+        <span className="flex min-w-0 items-center gap-1.5">
+          <RoleTag person={hit.counterpart} />
+          <CompanyLine person={hit.counterpart} />
         </span>
         <span className="line-clamp-2 text-[13px] text-ink-muted">
           <bdi className="font-bold">{hit.senderName}</bdi>: <bdi>{hit.snippet}</bdi>

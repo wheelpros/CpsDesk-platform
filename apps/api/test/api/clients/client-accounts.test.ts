@@ -10,6 +10,7 @@ import {
 } from "@cpsdesk/db";
 import { hash } from "@node-rs/argon2";
 import { uploadLogo } from "../support/company-logo";
+import { joinedThroughGoogle } from "../support/google-only";
 import { agencyIdOf, caller, signInAs } from "../support/people";
 import {
   freshAddress,
@@ -174,6 +175,22 @@ describe("changing a client's owner", () => {
       expect.objectContaining({ email: made.ownerEmail, isOwner: false, status: "active" }),
     );
     expect(await signInStatus(made.ownerEmail)).toBe(200);
+  });
+
+  it("can go to a teammate who joined through Google", async () => {
+    const made = await account("Google Handover Co", { teammates: 1 });
+    const mate = made.teammates[0]!;
+    await joinedThroughGoogle(owner.db, acmeId, mate.email);
+    const res = await call(director, "POST", `/api/clients/${made.id}/owner`, {
+      personId: mate.id,
+      confirm: "OWNER",
+    });
+    expect(res.statusCode, res.body).toBe(204);
+    expect((await profile(made.id)).people[0]).toMatchObject({
+      email: mate.email,
+      isOwner: true,
+      status: "active",
+    });
   });
 
   it("only goes to someone who has set up their account", async () => {

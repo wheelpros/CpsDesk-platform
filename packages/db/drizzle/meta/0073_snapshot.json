@@ -1,5 +1,5 @@
 {
-  "id": "aaa141ca-e764-41cd-94ca-ea185e96ae1a",
+  "id": "fd412344-9e3a-4775-95cf-6560ccd78165",
   "prevId": "dc8e44e2-dbe8-4638-a977-60ed0546c258",
   "version": "7",
   "dialect": "postgresql",
@@ -337,18 +337,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "phone": {
-          "name": "phone",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "whatsapp": {
-          "name": "whatsapp",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
         "website": {
           "name": "website",
           "type": "text",
@@ -465,14 +453,6 @@
           "name": "client_accounts_name_length",
           "value": "char_length(\"client_accounts\".\"name\") between 1 and 150"
         },
-        "client_accounts_phone_length": {
-          "name": "client_accounts_phone_length",
-          "value": "char_length(\"client_accounts\".\"phone\") <= 40"
-        },
-        "client_accounts_whatsapp_length": {
-          "name": "client_accounts_whatsapp_length",
-          "value": "char_length(\"client_accounts\".\"whatsapp\") <= 40"
-        },
         "client_accounts_website_length": {
           "name": "client_accounts_website_length",
           "value": "char_length(\"client_accounts\".\"website\") <= 300"
@@ -568,6 +548,18 @@
           "primaryKey": false,
           "notNull": false
         },
+        "phone": {
+          "name": "phone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "whatsapp": {
+          "name": "whatsapp",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "reports_to": {
           "name": "reports_to",
           "type": "uuid",
@@ -600,27 +592,6 @@
           "columns": [
             {
               "expression": "agency_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "users_client_account_idx": {
-          "name": "users_client_account_idx",
-          "columns": [
-            {
-              "expression": "agency_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "client_account_id",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -737,6 +708,15 @@
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
+        "users_agency_client_id_key": {
+          "name": "users_agency_client_id_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "agency_id",
+            "client_account_id",
+            "id"
+          ]
+        },
         "users_agency_id_id_key": {
           "name": "users_agency_id_id_key",
           "nullsNotDistinct": false,
@@ -794,6 +774,14 @@
         "users_reports_to_self_check": {
           "name": "users_reports_to_self_check",
           "value": "\"users\".\"reports_to\" is distinct from \"users\".\"id\""
+        },
+        "users_phone_length": {
+          "name": "users_phone_length",
+          "value": "char_length(\"users\".\"phone\") <= 40"
+        },
+        "users_whatsapp_length": {
+          "name": "users_whatsapp_length",
+          "value": "char_length(\"users\".\"whatsapp\") <= 40"
         }
       },
       "isRLSEnabled": false
@@ -10107,6 +10095,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "client_user_id": {
+          "name": "client_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
         "last_seq": {
           "name": "last_seq",
           "type": "integer",
@@ -10242,6 +10236,27 @@
           "method": "btree",
           "with": {}
         },
+        "chats_client_member_idx": {
+          "name": "chats_client_member_idx",
+          "columns": [
+            {
+              "expression": "agency_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "client_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
         "chats_client_key": {
           "name": "chats_client_key",
           "columns": [
@@ -10258,6 +10273,12 @@
               "nulls": "last"
             },
             {
+              "expression": "client_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
               "expression": "staff_user_id",
               "isExpression": false,
               "asc": true,
@@ -10265,7 +10286,7 @@
             }
           ],
           "isUnique": true,
-          "where": "\"chats\".\"kind\" = 'client'",
+          "where": "\"chats\".\"kind\" = 'client' and \"chats\".\"client_user_id\" is not null",
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -10361,7 +10382,7 @@
         },
         "chats_sides_check": {
           "name": "chats_sides_check",
-          "value": "(\"chats\".\"kind\" = 'staff' and \"chats\".\"peer_user_id\" is not null and \"chats\".\"client_account_id\" is null and \"chats\".\"staff_user_id\" < \"chats\".\"peer_user_id\")\n       or (\"chats\".\"kind\" = 'client' and \"chats\".\"peer_user_id\" is null and \"chats\".\"client_account_id\" is not null)"
+          "value": "(\"chats\".\"kind\" = 'staff' and \"chats\".\"peer_user_id\" is not null and \"chats\".\"client_account_id\" is null and \"chats\".\"client_user_id\" is null and \"chats\".\"staff_user_id\" < \"chats\".\"peer_user_id\")\n       or (\"chats\".\"kind\" = 'client' and \"chats\".\"peer_user_id\" is null and \"chats\".\"client_account_id\" is not null)"
         },
         "chats_marks_check": {
           "name": "chats_marks_check",

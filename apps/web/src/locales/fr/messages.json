@@ -6,17 +6,21 @@
     "conversation": "Conversation",
     "newChat": "Nouvelle discussion",
     "newChatLabel": "Démarrer une discussion",
-    "searchPeople": "Rechercher des personnes et des clients",
+    "searchPeople": "Rechercher des personnes, des entreprises et des messages",
     "noContacts": "Personne à qui écrire pour l'instant",
     "contacts": {
       "existing": "Vos discussions",
-      "others": "Démarrer une nouvelle discussion"
+      "others": "Démarrer une nouvelle discussion",
+      "agency": "Contacts de l’agence",
+      "earlier": "Anciens contacts",
+      "start": "Démarrer"
     },
     "tabs": {
       "label": "Afficher les discussions",
       "all": "Toutes",
       "clients": "Clients",
-      "team": "Équipe"
+      "team": "Équipe",
+      "unread": "Non lus uniquement"
     },
     "empty": {
       "none": "Aucune discussion pour l'instant. Démarrez-en une avec Nouvelle discussion.",
@@ -30,7 +34,10 @@
       "director": "Directeur",
       "account_manager": "Chargé de compte",
       "former_account_manager": "Ancien chargé de compte",
-      "client": "Client"
+      "client": "Client",
+      "owner": "Propriétaire",
+      "teammate": "Membre de l’équipe",
+      "removed": "Ancien membre"
     },
     "presence": {
       "online": "en ligne",
@@ -79,20 +86,24 @@
     },
     "readOnly": {
       "short": "Lecture seule",
-      "note": "<name>{{name}}</name> n'est plus votre chargé de compte. Vous pouvez lire cette discussion mais pas y répondre."
+      "note": "<name>{{name}}</name> n'est plus votre chargé de compte. Vous pouvez lire cette discussion mais pas y répondre.",
+      "removed": "Ce membre a quitté l’entreprise. Vous pouvez toujours lire cette discussion.",
+      "unavailable": "Ce contact est indisponible. Vous pouvez toujours lire cette discussion."
     },
     "details": {
       "title": "Infos de la discussion",
       "toggle": "Infos de la discussion",
       "close": "Fermer les infos de la discussion",
       "role": "Rôle",
-      "linked": "Liés dans cette discussion"
+      "linked": "Liés dans cette discussion",
+      "openProfile": "Ouvrir le profil du client"
     },
     "errors": {
       "sendFailed": "Votre message n'a pas été envoyé. Réessayez.",
       "openFailed": "Cette discussion n'a pas pu être ouverte. Réessayez.",
       "notFound": "Ce message n'est plus là.",
-      "tooLate": "Les messages ne peuvent être modifiés que dans les 5 premières minutes."
+      "tooLate": "Les messages ne peuvent être modifiés que dans les 5 premières minutes.",
+      "unavailable": "Cette discussion est indisponible."
     },
     "askManager": "Écrire à votre chargé de compte",
     "links": {
@@ -140,10 +151,18 @@
     },
     "profile": {
       "title": "Messages",
-      "hint": "Votre discussion avec ce client.",
+      "hint": "Vos discussions privées avec les membres de cette entreprise.",
       "none": "Aucun message pour l'instant.",
       "open": "Ouvrir la discussion",
-      "start": "Démarrer une discussion"
-    }
+      "start": "Démarrer une discussion",
+      "message": "Écrire"
+    },
+    "messageTo": "Message à {{name}}",
+    "private": {
+      "title": "Discussion privée",
+      "note": "Seuls <name>{{name}}</name> et vous pouvez lire cette discussion."
+    },
+    "reconnecting": "Reconnexion…",
+    "startConversation": "Démarrez une discussion avec <name>{{name}}</name>."
   }
 }

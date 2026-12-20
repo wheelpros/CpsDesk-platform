@@ -1,6 +1,6 @@
 import type { AuditArea } from "./areas";
 import { fileName, form, meeting, phase, post, project, report } from "./record-fields";
-import { count, date, people, person, status, text, type AuditFieldKind } from "./fields";
+import { count, date, minutes, people, person, status, text, type AuditFieldKind } from "./fields";
 
 export interface AuditActionKind {
   area: AuditArea;
@@ -76,6 +76,7 @@ export const AUDIT_ACTIONS = {
   "content.deleted": action("content", { title: text, files: count }),
   "content.team_changed": action("content", { added: people, removed: people }),
   "content.own_status_changed": action("content", { status: status("work") }),
+  "content.own_estimate_changed": action("content", { estimateMinutes: minutes }),
   "content.own_note_changed": action("content"),
   "content.file_added": action("content", fileName),
   "content.file_removed": action("content", fileName),

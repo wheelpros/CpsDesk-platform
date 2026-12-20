@@ -32,6 +32,8 @@ export type PhaseUpdateOutcome = "updated" | "announced" | "stale" | "gone";
 
 export interface CreatedPhaseRow {
   id: string;
+  /** False when an earlier try with the same key already made the phase. */
+  isNew: boolean;
   announced: boolean;
 }
 
@@ -65,7 +67,7 @@ export class PhaseWritesRepository {
               eq(projectPhases.idempotencyKey, idempotencyKey!),
             ),
           );
-        return { id: earlier!.id, announced: false };
+        return { id: earlier!.id, isNew: false, announced: false };
       }
       await addTeammates(tx, agencyId, made.id, teammates, actor);
       await recomputeCompletion(tx, made.id);
@@ -76,7 +78,7 @@ export class PhaseWritesRepository {
         after: { projectId, title: values.title, status: values.status, date: values.date },
       });
       const announced = await claimClientNotice(tx, agencyId, made.id, actor);
-      return { id: made.id, announced };
+      return { id: made.id, isNew: true, announced };
     });
   }
 

@@ -29,6 +29,7 @@ export interface NewMessage {
 export type SendOutcome =
   | { kind: "sent"; message: MessageRow }
   | { kind: "repeat"; message: MessageRow }
+  | { kind: "detached" }
   | { kind: "bad_reply" };
 
 /** A sender's own change, allowed while the message is younger than the window. */
@@ -50,12 +51,13 @@ export class MessageWritesRepository {
   async send(agencyId: string, input: NewMessage): Promise<SendOutcome> {
     return withTenant(this.db, agencyId, async (tx) => {
       const [chat] = await tx.select().from(chats).where(eq(chats.id, input.chatId)).for("update");
+      if (!chat || (chat.kind === "client" && !chat.clientUserId)) return { kind: "detached" };
       const repeat = await sentBefore(tx, input);
       if (repeat) return { kind: "repeat", message: repeat };
       if (input.replyToId && !(await inChat(tx, input.chatId, input.replyToId))) {
         return { kind: "bad_reply" };
       }
-      const seq = chat!.lastSeq + 1;
+      const seq = chat.lastSeq + 1;
       const [message] = await tx
         .insert(chatMessages)
         .values({

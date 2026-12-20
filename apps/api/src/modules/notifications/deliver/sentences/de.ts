@@ -22,12 +22,18 @@ export const de: Sentences = {
   "content.awaiting_approval": (p) => `${iso(p.title)} wartet auf Ihre Freigabe`,
   "content.approved": (p) => `${iso(p.actor)} hat ${iso(p.title)} freigegeben`,
   "content.changes_requested": (p) => `${iso(p.actor)} hat Änderungen an ${iso(p.title)} angefragt`,
+  "content.assigned": (p) => `${iso(p.actor)} hat Sie dem Beitrag ${iso(p.title)} zugeteilt`,
   "projects.phase_published": (p) => `${iso(p.phase)} von ${iso(p.project)} ist bereit zur Ansicht`,
   "projects.added_to_team": (p) => `Sie wurden dem Team von ${iso(p.project)} hinzugefügt`,
+  "projects.phase_assigned": (p) =>
+    `${iso(p.actor)} hat Sie der Phase ${iso(p.phase)} von ${iso(p.project)} zugeteilt`,
+  "projects.manager_assigned": (p) =>
+    `${iso(p.actor)} hat Ihnen die Leitung von ${iso(p.project)} übertragen`,
   "files.shared": (p) =>
     p.count === 1 ? "Eine neue Datei wartet auf Sie" : `${p.count} neue Dateien warten auf Sie`,
   "leads.new": (p) => `Neuer Lead aus ${iso(p.inquiry)}: ${iso(p.name)}`,
   "clients.manager_assigned": (p) => `Sie betreuen jetzt das Konto von ${iso(p.client)}`,
+  "clients.team_added": (p) => `${iso(p.actor)} hat Sie dem Team von ${iso(p.client)} hinzugefügt`,
   "clients.sign_up_waiting": (p) => `${iso(p.name)} von ${iso(p.company)} möchte beitreten`,
   "announcements.sent": (p) => `Mitteilung: ${iso(p.title)}`,
   "reports.requested": (p) =>

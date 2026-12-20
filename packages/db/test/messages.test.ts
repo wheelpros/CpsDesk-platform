@@ -20,10 +20,16 @@ async function clientChat(agencyId: string) {
     const [staff] = await tx.select().from(users).where(eq(users.kind, "staff"));
     const [chat] = await tx
       .insert(chats)
-      .values({ agencyId, kind: "client", staffUserId: staff!.id, clientAccountId: account!.id })
+      .values({
+        agencyId,
+        kind: "client",
+        staffUserId: staff!.id,
+        clientAccountId: account!.id,
+        clientUserId: account!.ownerUserId,
+      })
       .onConflictDoUpdate({
-        target: [chats.agencyId, chats.clientAccountId, chats.staffUserId],
-        targetWhere: sql`kind = 'client'`,
+        target: [chats.agencyId, chats.clientAccountId, chats.clientUserId, chats.staffUserId],
+        targetWhere: sql`kind = 'client' and client_user_id is not null`,
         set: { lastSeq: sql`${chats.lastSeq}` },
       })
       .returning();
@@ -68,6 +74,7 @@ describe("chats", () => {
         staffUserId: staffUserId!,
         peerUserId,
         clientAccountId: account!.id,
+        clientUserId: account!.ownerUserId,
       }),
     );
     expect(await postgresError(write)).toMatch(/chats_sides_check/);
@@ -84,9 +91,61 @@ describe("chats", () => {
         kind: "client",
         staffUserId: staffUserId!,
         clientAccountId: betaAccount!.id,
+        clientUserId: betaAccount!.ownerUserId,
       }),
     );
     expect(await postgresError(write)).toMatch(/chats_client_fk/);
+  });
+
+  it("keeps each member’s private pair and detaches removed members without losing history", async () => {
+    const [staffUserId] = await staffIds(db.acme);
+    const [mate] = await withTenant(db.app.db, db.acme, (tx) =>
+      tx.select().from(users).where(eq(users.email, "teammate@acme.test")),
+    );
+    const accounts = await withTenant(db.app.db, db.acme, (tx) => tx.select().from(clientAccounts));
+    const account = accounts.find((a) => a.id === mate!.clientAccountId)!;
+    const [foreign] = await withTenant(db.app.db, db.beta, (tx) =>
+      tx.select().from(clientAccounts),
+    );
+    const insert = (clientUserId: string | null) =>
+      withTenant(db.app.db, db.acme, (tx) =>
+        tx
+          .insert(chats)
+          .values({
+            agencyId: db.acme,
+            kind: "client",
+            staffUserId: staffUserId!,
+            clientAccountId: account.id,
+            clientUserId,
+          })
+          .returning(),
+      );
+    await insert(account.ownerUserId);
+    const [chat] = await insert(mate!.id);
+    expect(await postgresError(insert(mate!.id))).toMatch(/chats_client_key/);
+    expect(await postgresError(insert(null))).toMatch(/chats_member_required/);
+    for (const invalid of [
+      accounts.find((a) => a.id !== account.id)!.ownerUserId,
+      foreign!.ownerUserId,
+    ]) {
+      expect(await postgresError(insert(invalid))).toMatch(/chats_client_member_fk/);
+    }
+    const moveTo = (clientUserId: string | null) =>
+      withTenant(db.app.db, db.acme, (tx) =>
+        tx.update(chats).set({ clientUserId }).where(eq(chats.id, chat!.id)),
+      );
+    expect(await postgresError(moveTo(null))).toMatch(/chats_member_required/);
+    expect(await postgresError(moveTo(account.ownerUserId))).toMatch(/chats_member_required/);
+    await message(db.acme, { chatId: chat!.id, seq: 1, senderUserId: mate!.id });
+    await withTenant(db.app.db, db.acme, async (tx) => {
+      await tx.delete(users).where(eq(users.id, mate!.id));
+      const [saved] = await tx.select().from(chats).where(eq(chats.id, chat!.id));
+      expect(saved?.clientUserId).toBeNull();
+      expect(
+        await tx.select().from(chatMessages).where(eq(chatMessages.chatId, chat!.id)),
+      ).toHaveLength(1);
+    });
+    expect(await postgresError(moveTo(account.ownerUserId))).toMatch(/chats_member_required/);
   });
 
   it("keep read marks within the messages sent", async () => {

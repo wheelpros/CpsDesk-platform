@@ -10,7 +10,13 @@ let superAdmin: string;
 let client: string;
 const clientIds: Record<string, string> = {};
 
-type Contact = { name: string; clientId: string | null };
+const owners: Record<string, string> = {};
+type Contact = {
+  company: { name: string };
+  clientRole: string;
+  userId: string;
+  clientId: string | null;
+};
 
 beforeAll(async () => {
   testApp = await startTestApp();
@@ -20,7 +26,11 @@ beforeAll(async () => {
   superAdmin = await signInAs(testApp.app, "super_admin");
   client = await signInAs(testApp.app, "client");
   const contacts: Contact[] = (await call(director, "GET", "/api/messages/contacts")).json().items;
-  for (const contact of contacts) if (contact.clientId) clientIds[contact.name] = contact.clientId;
+  for (const contact of contacts)
+    if (contact.clientId && contact.clientRole === "owner") {
+      clientIds[contact.company.name] = contact.clientId;
+      owners[contact.clientId] = contact.userId;
+    }
 }, 120_000);
 
 afterAll(async () => {
@@ -28,13 +38,18 @@ afterAll(async () => {
 });
 
 const previewOf = (cookie: string, clientId: string) =>
-  call(cookie, "GET", `/api/messages/clients/${clientId}/chat`);
+  call(
+    cookie,
+    "GET",
+    `/api/messages/clients/${clientId}/chat?memberId=${owners[clientId] ?? crypto.randomUUID()}`,
+  );
 
 async function sendToNorthwind(cookie: string, bodies: string[]) {
   const chat = (
     await call(cookie, "POST", "/api/messages/chats", {
       kind: "client",
       clientId: clientIds["Northwind Trading"],
+      memberId: owners[clientIds["Northwind Trading"]!],
     })
   ).json();
   for (const body of bodies) {
@@ -59,7 +74,7 @@ describe("a client's chat on their profile", () => {
     await sendToNorthwind(director, ["From the Director"]);
     const mine = (await previewOf(manager, clientIds["Northwind Trading"]!)).json();
     expect(mine.recent.map((m: { body: string }) => m.body)).toEqual(["Two", "Three", "Four"]);
-    expect(mine.chat.counterpart.name).toBe("Northwind Trading");
+    expect(mine.chat.counterpart.name).toBe("Northwind Owner");
     const theirs = (await previewOf(director, clientIds["Northwind Trading"]!)).json();
     expect(theirs.recent.map((m: { body: string }) => m.body)).toEqual(["From the Director"]);
   });

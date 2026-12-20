@@ -8,6 +8,7 @@ import {
   desc,
   eq,
   gt,
+  joinedSql,
   sql,
   userPhotos,
   users,
@@ -18,6 +19,8 @@ import { managerIdOf } from "../access/chat-parties.repository";
 import type { ChatPerson } from "../access/chat-rules";
 import type { ChatRecord } from "./chats.repository";
 
+const member = alias(users, "member");
+const memberPhoto = alias(userPhotos, "member_photo");
 const peer = alias(users, "peer");
 const staffPhoto = alias(userPhotos, "staff_photo");
 const peerPhoto = alias(userPhotos, "peer_photo");
@@ -35,7 +38,17 @@ export async function records(
   const rows = await tx
     .select({
       chat: chats,
-      staff: users,
+      staff: { id: users.id, name: users.name, role: users.role, status: users.status },
+      member: {
+        id: member.id,
+        name: member.name,
+        role: member.role,
+        status: member.status,
+        jobTitle: member.jobTitle,
+      },
+      joined: joinedSql(member),
+      ownerId: clientAccounts.ownerUserId,
+      memberPhoto: memberPhoto.sha256,
       staffPhoto: staffPhoto.sha256,
       peer: { id: peer.id, name: peer.name, role: peer.role, status: peer.status },
       peerPhoto: peerPhoto.sha256,
@@ -55,6 +68,15 @@ export async function records(
     .leftJoin(peer, eq(peer.id, chats.peerUserId))
     .leftJoin(peerPhoto, eq(peerPhoto.userId, chats.peerUserId))
     .leftJoin(clientAccounts, eq(clientAccounts.id, chats.clientAccountId))
+    .leftJoin(
+      member,
+      and(
+        eq(member.id, chats.clientUserId),
+        eq(member.clientAccountId, chats.clientAccountId),
+        eq(member.agencyId, chats.agencyId),
+      ),
+    )
+    .leftJoin(memberPhoto, eq(memberPhoto.userId, member.id))
     .leftJoin(last, and(eq(last.chatId, chats.id), eq(last.seq, chats.lastSeq)))
     .leftJoin(
       chatMutes,
@@ -72,7 +94,17 @@ export async function records(
       kind: row.chat.kind,
       staff: personOf(row.staff, row.staffPhoto),
       peer: row.peer ? personOf(row.peer, row.peerPhoto) : null,
-      client: row.client,
+      client: row.client && {
+        ...row.client,
+        member: row.member
+          ? {
+              ...personOf(row.member, row.memberPhoto),
+              active: row.joined && row.member.status === "active",
+              isOwner: row.ownerId === row.member.id,
+              jobTitle: row.member.jobTitle,
+            }
+          : null,
+      },
       managerId: row.managerId,
     },
     last: row.last && {
@@ -86,7 +118,7 @@ export async function records(
 }
 
 function personOf(
-  user: { id: string; name: string; role: string | null; status: string },
+  user: { id: string; name: string; role: ChatPerson["role"]; status: string },
   photoSha256: string | null,
 ): ChatPerson {
   return {

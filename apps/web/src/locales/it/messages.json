@@ -6,17 +6,21 @@
     "conversation": "Conversazione",
     "newChat": "Nuova chat",
     "newChatLabel": "Avvia una chat",
-    "searchPeople": "Cerca persone e clienti",
+    "searchPeople": "Cerca persone, aziende e messaggi",
     "noContacts": "Ancora nessuno a cui scrivere",
     "contacts": {
       "existing": "Le tue chat",
-      "others": "Avvia una nuova chat"
+      "others": "Avvia una nuova chat",
+      "agency": "Contatti dell’agenzia",
+      "earlier": "Contatti precedenti",
+      "start": "Avvia chat"
     },
     "tabs": {
       "label": "Mostra chat",
       "all": "Tutte",
       "clients": "Clienti",
-      "team": "Team"
+      "team": "Team",
+      "unread": "Solo non letti"
     },
     "empty": {
       "none": "Ancora nessuna chat. Avviane una con Nuova chat.",
@@ -30,7 +34,10 @@
       "director": "Direttore",
       "account_manager": "Account manager",
       "former_account_manager": "Ex account manager",
-      "client": "Cliente"
+      "client": "Cliente",
+      "owner": "Proprietario",
+      "teammate": "Membro del team",
+      "removed": "Ex membro"
     },
     "presence": {
       "online": "online",
@@ -79,20 +86,24 @@
     },
     "readOnly": {
       "short": "Sola lettura",
-      "note": "<name>{{name}}</name> non è più il tuo account manager. Puoi leggere questa chat ma non rispondere."
+      "note": "<name>{{name}}</name> non è più il tuo account manager. Puoi leggere questa chat ma non rispondere.",
+      "removed": "Questa persona ha lasciato l’azienda. Puoi ancora leggere questa chat.",
+      "unavailable": "Questo contatto non è disponibile. Puoi ancora leggere questa chat."
     },
     "details": {
       "title": "Info chat",
       "toggle": "Info chat",
       "close": "Chiudi info chat",
       "role": "Ruolo",
-      "linked": "Collegati in questa chat"
+      "linked": "Collegati in questa chat",
+      "openProfile": "Apri profilo cliente"
     },
     "errors": {
       "sendFailed": "Il tuo messaggio non è stato inviato. Riprova.",
       "openFailed": "Non è stato possibile aprire questa chat. Riprova.",
       "notFound": "Quel messaggio non c'è più.",
-      "tooLate": "I messaggi si possono modificare solo nei primi 5 minuti."
+      "tooLate": "I messaggi si possono modificare solo nei primi 5 minuti.",
+      "unavailable": "Questa chat non è disponibile."
     },
     "askManager": "Scrivi al tuo account manager",
     "links": {
@@ -140,10 +151,18 @@
     },
     "profile": {
       "title": "Messaggi",
-      "hint": "La tua chat con questo cliente.",
+      "hint": "Le tue chat private con le persone di questa azienda.",
       "none": "Ancora nessun messaggio.",
       "open": "Apri chat",
-      "start": "Avvia una chat"
-    }
+      "start": "Avvia una chat",
+      "message": "Messaggio"
+    },
+    "messageTo": "Messaggio a {{name}}",
+    "private": {
+      "title": "Chat privata",
+      "note": "Solo tu e <name>{{name}}</name> potete leggere questa chat."
+    },
+    "reconnecting": "Riconnessione…",
+    "startConversation": "Inizia una conversazione con <name>{{name}}</name>."
   }
 }

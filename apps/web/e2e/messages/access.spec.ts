@@ -8,11 +8,16 @@ const [english] = LANGUAGES;
 const m = en.messages;
 
 test.describe("who has Messages", () => {
-  test("a client's teammate has no Messages", async ({ page }) => {
+  test("a teammate can contact the agency and has no Notifications or Settings page", async ({
+    page,
+  }) => {
     await signIn(page, "acme", "teammate@acme.test");
-    await expect(page.getByRole("link", { name: en.nav.messages })).toHaveCount(0);
+
     await page.goto(agencyUrl("acme", "/messages"));
-    await expect(page).not.toHaveURL(/\/messages/);
+    await expect(page.getByRole("heading", { name: m.contacts.agency })).toBeVisible();
+    await expect(page.getByRole("link", { name: en.nav.notifications })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: en.nav.settings })).toHaveCount(0);
+    await expectFits(page);
   });
 
   test("an Admin chats with colleagues, never with clients", async ({ page }) => {
@@ -31,7 +36,7 @@ test.describe("who has Messages", () => {
     await signIn(page, "acme", emailOf("super-admin", english));
     await page.goto(agencyUrl("acme", "/clients"));
     const answered = page.waitForResponse((res) =>
-      /\/api\/messages\/clients\/[^/]+\/chat$/.test(res.url()),
+      /\/api\/messages\/clients\/[^/]+\/chat\?memberId=/.test(res.url()),
     );
     await page
       .getByRole("link", { name: en.clients.viewClient.replace("{{name}}", english.client) })

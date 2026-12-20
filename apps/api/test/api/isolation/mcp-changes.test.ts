@@ -29,7 +29,7 @@ async function get(path: string) {
   expect(response.statusCode, path).toBe(200);
   return response.json();
 }
-it("discovers 61 tools including confirmation with change annotations", async () => {
+it("discovers 62 tools including confirmation with change annotations", async () => {
   const response = await send({ method: "tools/list" });
   expect(response.status).toBe(200);
   const { result } = z
@@ -48,7 +48,7 @@ it("discovers 61 tools including confirmation with change annotations", async ()
       "confirm_change",
     ].sort(),
   );
-  expect(result.tools.filter((t) => !t.annotations.readOnlyHint)).toHaveLength(17);
+  expect(result.tools.filter((t) => !t.annotations.readOnlyHint)).toHaveLength(18);
 });
 it("marks only own items as read without a code", async () => {
   for (const [name, args] of [
@@ -88,7 +88,7 @@ it("saves the caller's private note and own phase status only after confirmation
     teammates: [{ status: "in_progress" }],
   });
 });
-it("creates and updates a draft and changes only the caller's work status", async () => {
+it("creates and updates a draft and changes only the caller's own part", async () => {
   const fields = {
     title: "Launch",
     clientId: null,
@@ -107,10 +107,11 @@ it("creates and updates a draft and changes only the caller's work status", asyn
   const id = await apply(send, "create_content_draft", fields);
   await apply(send, "update_content_draft", { ...fields, id, title: "New draft" });
   await apply(send, "set_my_post_status", { id, status: "in_progress" });
+  await apply(send, "set_my_post_estimate", { id, estimateMinutes: 90 });
   expect(await get("content/" + id)).toMatchObject({
     title: "New draft",
     published: false,
-    teammates: [{ status: "in_progress" }],
+    teammates: [{ status: "in_progress", estimateMinutes: 90 }],
   });
 });
 it("keeps reviewer-created forms off the client page and inquiries closed", async () => {

@@ -23,3 +23,13 @@ describe("filterChats", () => {
     expect(names(filterChats(chats, "all", "مه"))).toEqual(["مها"]);
   });
 });
+
+it("combines unread only with person or company matches", () => {
+  const person = chat("Nora", "client");
+  person.counterpart.company = { id: "one", name: "Northwind Trading" };
+  person.unread = 2;
+  const all = [...chats, person];
+  expect(filterChats(all, "clients", "northwind", true)).toEqual([person]);
+  expect(filterChats(all, "all", "nora", true)).toEqual([person]);
+  expect(filterChats(all, "team", "", true)).toEqual([]);
+});

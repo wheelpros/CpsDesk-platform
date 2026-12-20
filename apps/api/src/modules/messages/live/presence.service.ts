@@ -2,9 +2,10 @@ import { Injectable } from "@nestjs/common";
 import type { ChatEvent, ChatPage } from "@cpsdesk/contracts";
 import { LiveBus } from "../../../core/realtime/live-bus";
 import { PresenceTracker } from "../../../core/realtime/presence";
-import { canSee, otherSide, sideOf } from "../access/chat-rules";
+import { canWrite, otherSide, sideOf } from "../access/chat-rules";
 import type { MessagingViewer } from "../access/messaging-viewer";
-import { ChatsRepository, type ChatRecord } from "../chats/chats.repository";
+import { ChatsService } from "../chats/chats.service";
+import type { ChatRecord } from "../chats/chats.repository";
 import { ChatAudienceService } from "./chat-audience.service";
 import { LastSeenRepository } from "./last-seen.repository";
 
@@ -20,7 +21,7 @@ export class PresenceService {
   constructor(
     private readonly tracker: PresenceTracker,
     private readonly lastSeen: LastSeenRepository,
-    private readonly chats: ChatsRepository,
+    private readonly chats: ChatsService,
     private readonly audience: ChatAudienceService,
     private readonly bus: LiveBus,
   ) {}
@@ -41,7 +42,7 @@ export class PresenceService {
   /** The person on the other side of a chat the viewer can write in; null otherwise. */
   async across(agencyId: string, record: ChatRecord, viewer: MessagingViewer) {
     const side = sideOf(record.parties, viewer);
-    const recipients = side ? await this.audience.of(agencyId, record) : [];
+    const recipients = side ? this.audience.participants(record) : [];
     const other = recipients.find((r) => r.side === otherSide(side!));
     return other ? this.of(agencyId, other.viewer.id) : null;
   }
@@ -54,12 +55,10 @@ export class PresenceService {
 
   private async announce(agencyId: string, viewer: MessagingViewer, presence: Presence) {
     const records = await this.chats.involving(agencyId, viewer);
-    const audiences = await Promise.all(
-      records
-        .filter((record) => canSee(record.parties, viewer))
-        .map((record) => this.audience.of(agencyId, record)),
-    );
-    const ids = new Set(audiences.flat().map((r) => r.viewer.id));
+    const audiences = records
+      .filter((record) => canWrite(record.parties, viewer))
+      .flatMap((record) => this.audience.participants(record));
+    const ids = new Set(audiences.map((r) => r.viewer.id));
     ids.delete(viewer.id);
     const event: ChatEvent = { type: "presence", ...presence };
     await this.bus.publish(agencyId, [...ids], event);

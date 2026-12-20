@@ -78,11 +78,14 @@
       "content": {
         "awaiting_approval": "<b>{{title}}</b> is waiting for your approval",
         "approved": "<b>{{actor}}</b> approved <b>{{title}}</b>",
-        "changes_requested": "<b>{{actor}}</b> asked for changes to <b>{{title}}</b>"
+        "changes_requested": "<b>{{actor}}</b> asked for changes to <b>{{title}}</b>",
+        "assigned": "<b>{{actor}}</b> added you to the post <b>{{title}}</b>"
       },
       "projects": {
         "phase_published": "<b>{{phase}}</b> of <b>{{project}}</b> is ready to view",
-        "added_to_team": "You were added to the team of <b>{{project}}</b>"
+        "added_to_team": "You were added to the team of <b>{{project}}</b>",
+        "phase_assigned": "<b>{{actor}}</b> added you to the phase <b>{{phase}}</b> of <b>{{project}}</b>",
+        "manager_assigned": "<b>{{actor}}</b> made you the manager of <b>{{project}}</b>"
       },
       "files": {
         "shared_one": "A new file is waiting for you",
@@ -93,6 +96,7 @@
       },
       "clients": {
         "manager_assigned": "You are now the account manager for <b>{{client}}</b>",
+        "team_added": "<b>{{actor}}</b> added you to the team of <b>{{client}}</b>",
         "sign_up_waiting": "<b>{{name}}</b> of <b>{{company}}</b> asked to join"
       },
       "announcements": {

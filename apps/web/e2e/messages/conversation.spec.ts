@@ -24,11 +24,11 @@ for (const language of LANGUAGES) {
       await page.goto(agencyUrl(subdomain, "/messages"));
       await expect(page.getByRole("heading", { level: 1, name: m.title })).toBeVisible();
       await expectFits(page);
-      await openChatWith(page, m, client);
+      await openChatWith(page, m, language.owner);
       await sendMessage(page, m, hello);
       await expectFits(page);
 
-      const owner = await secondPerson(browser, language, "client");
+      const owner = await secondPerson(browser, language, "client", page);
       await owner.goto(agencyUrl(subdomain, "/messages"));
       await openChatRow(owner, manager);
       await expect(inThread(owner, m, hello)).toBeVisible();
@@ -44,10 +44,10 @@ for (const language of LANGUAGES) {
       const note = unique("From the Director");
       await signIn(page, subdomain, emailOf("director", language));
       await page.goto(agencyUrl(subdomain, "/messages"));
-      await openChatWith(page, m, client);
+      await openChatWith(page, m, language.owner);
       await sendMessage(page, m, note);
 
-      const owner = await secondPerson(browser, language, "client");
+      const owner = await secondPerson(browser, language, "client", page);
       await owner.goto(agencyUrl(subdomain, "/messages"));
       await openChatRow(owner, director);
       await expect(inThread(owner, m, note)).toBeVisible();
@@ -64,7 +64,7 @@ for (const language of LANGUAGES) {
       const latest = unique("Latest");
       await signIn(page, subdomain, emailOf("account-manager", language));
       await page.goto(agencyUrl(subdomain, "/messages"));
-      await openChatWith(page, m, client);
+      await openChatWith(page, m, language.owner);
       await sendMessage(page, m, latest);
 
       await page.goto(agencyUrl(subdomain, "/clients"));
@@ -74,7 +74,10 @@ for (const language of LANGUAGES) {
       const panel = page.getByRole("region", { name: m.profile.title });
       await expect(panel.getByText(latest)).toBeVisible();
       await expectFits(page);
-      await panel.getByRole("button", { name: m.profile.open }).click();
+      await panel
+        .getByRole("region", { name: new RegExp(language.owner) })
+        .getByRole("button", { name: m.profile.open })
+        .click();
       await expect(page).toHaveURL(/\/messages\?chat=/);
       await expect(inThread(page, m, latest)).toBeVisible();
     });

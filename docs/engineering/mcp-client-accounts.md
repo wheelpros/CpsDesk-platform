@@ -26,9 +26,9 @@ Each client area starts unchecked on the approval page. The person may select no
 | `my_projects:read` | `my_projects`, `get_my_project` | Company members |
 | `my_team:read` | `my_team` | Owner |
 | `my_team:write` | `invite_teammate`, `resend_team_invite`, `revoke_team_invite`, `remove_teammate` | Owner. Invitations go by email |
-| `my_messages:read` | `my_messages` | Owner. Omit the chat ID for chats and contacts, or supply it for message history |
-| `my_sending:write` | `send_my_message` | Owner. Specify either the chat ID or an available contact's user ID |
-| `my_messages:write` | `mark_my_messages_read` | Owner, immediately |
+| `my_messages:read` | `my_messages` | Each joined member sees only their own conversations. Omit the chat ID for chats and contacts, or supply it for message history |
+| `my_sending:write` | `send_my_message` | Each joined member. Specify either their own chat ID or an available contact's user ID |
+| `my_messages:write` | `mark_my_messages_read` | Each joined member, immediately, for their own chats |
 | `my_notifications:read` | `my_notifications` | Owner |
 | `my_notifications:write` | `mark_my_notifications_read` | Owner, immediately |
 | `my_announcements:read` | `get_my_announcement` | Owner who received the announcement |

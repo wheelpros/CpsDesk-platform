@@ -40,9 +40,9 @@ describe("GET /shell/counts", () => {
     }
   });
 
-  it("leaves Messages and Notifications out for a client's teammate", async () => {
+  it("shows only Messages for a client's teammate", async () => {
     const cookie = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
-    expect((await counts(cookie)).json()).toEqual({});
+    expect((await counts(cookie)).json()).toEqual({ messages: 0 });
   });
 
   it("rechecks revoked badge permissions on the next refresh for that agency only", async () => {

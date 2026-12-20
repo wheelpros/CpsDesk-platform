@@ -3,28 +3,43 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/shared/ui/dialog";
 import { Input } from "@/shared/ui/input";
-import { estimateFromFields, formatEstimate } from "./estimate-duration";
+import { estimateFromFields, fieldsFromEstimate, formatEstimate } from "./estimate-duration";
 
 const PRESETS = [15, 30, 60, 120, 240];
 
 interface EstimateDialogProps {
+  title: string;
+  /** What the save button does, such as "Start work". */
+  action: string;
+  /** The estimate being changed, if there is one. */
+  current?: number | null;
   pending: boolean;
   close: () => void;
   restoreFocus: () => void;
   submit: (minutes: number) => void;
 }
 
-export function EstimateDialog({ pending, close, restoreFocus, submit }: EstimateDialogProps) {
+/** Asks for a duration in hours and minutes. */
+export function EstimateDialog({
+  title,
+  action,
+  current = null,
+  pending,
+  close,
+  restoreFocus,
+  submit,
+}: EstimateDialogProps) {
   const { t, i18n } = useTranslation();
   const id = useId();
-  const [hours, setHours] = useState("");
-  const [minutes, setMinutes] = useState("");
+  const [hours, setHours] = useState(() => fieldsFromEstimate(current).hours);
+  const [minutes, setMinutes] = useState(() => fieldsFromEstimate(current).minutes);
   const [submitted, setSubmitted] = useState(false);
   const total = estimateFromFields(hours, minutes);
   const invalid = submitted && total === null;
   const applyPreset = (value: number) => {
-    setHours(String(Math.floor(value / 60)));
-    setMinutes(String(value % 60));
+    const preset = fieldsFromEstimate(value);
+    setHours(preset.hours);
+    setMinutes(preset.minutes);
   };
   const fields = [
     { name: "hours", value: hours, change: setHours },
@@ -47,7 +62,7 @@ export function EstimateDialog({ pending, close, restoreFocus, submit }: Estimat
           if (pending) event.preventDefault();
         }}
       >
-        <DialogTitle>{t("content.form.start")}</DialogTitle>
+        <DialogTitle>{title}</DialogTitle>
         <DialogDescription>{t("content.form.estimateHint")}</DialogDescription>
         <form
           className="grid gap-4"
@@ -100,7 +115,7 @@ export function EstimateDialog({ pending, close, restoreFocus, submit }: Estimat
                 {t("content.form.cancelStart")}
               </Button>
               <Button type="submit" disabled={pending}>
-                {t("content.form.start")}
+                {action}
               </Button>
             </div>
           </div>

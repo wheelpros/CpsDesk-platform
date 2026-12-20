@@ -44,7 +44,7 @@ it("rejects another agency's records before preparing a shared change", async ()
   const verdict = { activityId: foreign.clientId, result: "approved" };
   const inputs = {
     send_message: { id: foreign.chat, body: "Text" },
-    send_client_message: { id: foreign.clientChat, body: "Text" },
+    send_client_message: { id: foreign.clientChat, memberId: foreign.memberId, body: "Text" },
     send_announcement: {
       audience: "team",
       everyone: false,

@@ -69,7 +69,9 @@ export function MessageBubble({
           {message.editedAt && !message.deleted && (
             <span className="italic">{t("messages.editedMark")}</span>
           )}
-          <time dateTime={message.createdAt}>{clockTime(message.createdAt, i18n.language)}</time>
+          <time dir="ltr" dateTime={message.createdAt}>
+            {clockTime(message.createdAt, i18n.language)}
+          </time>
           {mine && !message.deleted && <MessageTicks status={statusFor(message.seq, theirs)} />}
         </span>
         {hasMenu && <MessageMenu message={message} {...actions} />}

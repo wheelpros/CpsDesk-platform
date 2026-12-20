@@ -28,6 +28,12 @@ export interface ProjectValues {
 
 export type UpdateOutcome = "updated" | "stale" | "client_locked" | "gone";
 
+/** "isNew" is false when an earlier try with the same key already made the project. */
+export interface CreatedProjectRow {
+  id: string;
+  isNew: boolean;
+}
+
 const AUDIT_FIELDS = [
   "clientAccountId",
   "title",
@@ -53,7 +59,7 @@ export class ProjectWritesRepository {
     memberIds: readonly string[],
     idempotencyKey: string | undefined,
     actor: Actor,
-  ): Promise<string> {
+  ): Promise<CreatedProjectRow> {
     return withTenant(this.db, agencyId, async (tx) => {
       const [made] = await tx
         .insert(projects)
@@ -70,7 +76,7 @@ export class ProjectWritesRepository {
               eq(projects.idempotencyKey, idempotencyKey!),
             ),
           );
-        return earlier!.id;
+        return { id: earlier!.id, isNew: false };
       }
       await addMembers(tx, agencyId, made.id, memberIds, actor);
       await recordAudit(tx, agencyId, actor, {
@@ -79,7 +85,7 @@ export class ProjectWritesRepository {
         targetId: made.id,
         after: { ...pick(values), memberIds },
       });
-      return made.id;
+      return { id: made.id, isNew: true };
     });
   }
 

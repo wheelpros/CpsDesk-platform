@@ -6,12 +6,18 @@ export interface ContentAssignmentProgress {
   estimateMinutes: number | null;
 }
 
-export function canSetContentStatus(part: ContentAssignmentProgress, next: ContentWorkStatus) {
-  if (next === part.status) return true;
-  if (next === "todo") return false;
-  return part.status !== "todo" || next !== "done" || !needsContentEstimate(part);
+/** Work moves on or reopens, but never goes back to "to do". */
+export function canSetContentStatus(
+  part: Pick<ContentAssignmentProgress, "status">,
+  next: ContentWorkStatus,
+) {
+  return next === part.status || next !== "todo";
 }
 
-export function needsContentEstimate(part: ContentAssignmentProgress) {
-  return part.requireEstimate && part.estimateMinutes === null;
+/** A requested estimate comes before the work starts, or is finished without being started. */
+export function needsContentEstimate(
+  part: Omit<ContentAssignmentProgress, "status">,
+  next: ContentWorkStatus,
+) {
+  return next !== "todo" && part.requireEstimate && part.estimateMinutes === null;
 }

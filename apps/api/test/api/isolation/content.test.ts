@@ -39,6 +39,7 @@ describe("content across agencies", () => {
       ["GET", one, undefined],
       ["PATCH", one, { ...post(null), version: 1 }],
       ["PUT", `${one}/my-status`, { status: "done" }],
+      ["PUT", `${one}/my-estimate`, { estimateMinutes: 30 }],
       ["PUT", `${one}/my-note`, { workNote: "From another agency" }],
       ["POST", `${one}/approval`, { note: null }],
       ["DELETE", `${one}/approval`, undefined],

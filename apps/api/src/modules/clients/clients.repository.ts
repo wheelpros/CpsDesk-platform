@@ -8,6 +8,7 @@ import {
   count,
   eq,
   ilike,
+  joinedSql,
   or,
   sql,
   userPhotos,
@@ -51,9 +52,9 @@ export interface ClientRecord {
  * would bind to the subquery's own table.
  */
 
-/** Has a password: joined. Otherwise invited while a link still works, then expired. */
+/** Joined, otherwise invited while a link still works, then expired. */
 const personStatus = sql<PersonStatus>`case
-  when "users"."password_hash" is not null then 'active'
+  when ${joinedSql(users)} then 'active'
   when exists (
     select 1 from account_tokens t
     where t.user_id = "users"."id" and t.purpose = 'invite'

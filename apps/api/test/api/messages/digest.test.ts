@@ -49,14 +49,14 @@ async function runDigest() {
 }
 
 describe("the unread messages email", () => {
-  it("lists each chat with its unread count and newest message", async () => {
+  it("lists each chat with its unread count and sender only", async () => {
     await sendAs(manager, "The launch date is Friday");
     await sendAs(manager, "Call me");
     await runDigest();
     const [email] = emailsToOwner();
     expect(email?.subject).toBe("You have 2 unread messages");
-    expect(email?.text).toContain("Sara Account Manager⁩ (2): ⁨Call me");
-    expect(email?.text).not.toContain("launch date");
+    expect(email?.text).toContain("New message from \u2068Sara Account Manager\u2069 (2)");
+    expect(JSON.stringify(email)).not.toMatch(/launch date|Call me/);
   });
 
   it("waits for a visit to the portal before the next one, and then only for news", async () => {
@@ -116,6 +116,29 @@ describe("the unread messages email", () => {
       emailUnread: true,
     });
     const teammate = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
-    expect((await call(teammate, "GET", "/api/messages/settings")).statusCode).toBe(403);
+    expect((await call(teammate, "GET", "/api/messages/settings")).statusCode).toBe(200);
   });
+});
+
+it("sends a teammate's digest to them alone, without message content", async () => {
+  const teammate = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
+  const { id: userId, email } = (await call(teammate, "GET", "/api/auth/me")).json();
+  const managerId = (await call(manager, "GET", "/api/auth/me")).json().id;
+  const chat = (
+    await call(teammate, "POST", "/api/messages/chats", { kind: "person", userId: managerId })
+  ).json();
+  const secret = "Private pricing details";
+  const before = emailsToOwner().length;
+  await call(manager, "POST", "/api/messages/chats/" + chat.id + "/messages", {
+    body: secret,
+    replyToId: null,
+    link: null,
+    clientRef: crypto.randomUUID(),
+  });
+  await testApp.app.get(UnreadDigestService).send({ agencyId: acmeId, userId });
+  await testApp.mailSettled();
+  const mail = testApp.mail.lastTo(email);
+  expect(mail?.text).toContain("New message from \u2068Sara Account Manager\u2069");
+  expect(JSON.stringify(mail)).not.toContain(secret);
+  expect(emailsToOwner()).toHaveLength(before);
 });

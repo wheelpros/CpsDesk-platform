@@ -44,7 +44,7 @@ export class MessageEventsService {
       const notified = recipients.filter(
         ({ viewer }) => viewer.id !== item.message.senderUserId && !muted.has(viewer.id),
       );
-      await this.notifier.notify(agencyId, record, item, notified);
+      await this.notifier.notify(agencyId, record.chat.id, item.message.senderName, notified);
     });
   }
 

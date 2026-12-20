@@ -73,6 +73,7 @@
         "content": {
           "view_all": "Ver el contenido de todos los clientes",
           "create": "Crear contenido",
+          "edit": "Editar cualquier contenido",
           "publish": "Publicar contenido"
         },
         "projects": {

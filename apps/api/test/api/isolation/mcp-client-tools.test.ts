@@ -125,6 +125,44 @@ it("sends once across replicas and only marks the owner's chat and notifications
     );
   expect(await data(send, "my_notifications")).toMatchObject({ unread: 0 });
 });
+it("limits a separately approved teammate to their own chats and marks", async () => {
+  const { connect, login, call, owner: ownerSession } = fixture();
+  const teammate = await login("teammate");
+  const { send, page } = await connect(teammate, [
+    "my_messages:read",
+    "my_messages:write",
+    "my_sending:write",
+  ]);
+  expect(page).not.toContain("my_notifications:read");
+  const { contacts } = await data(send, "my_messages");
+  const staff = z.object({ items: z.array(z.object({ userId: z.uuid() })) }).parse(contacts)
+    .items[0]!;
+  const ownerChat = idOnly.parse(
+    (
+      await call(ownerSession, "POST", "/api/messages/chats", {
+        kind: "person",
+        userId: staff.userId,
+      })
+    ).json(),
+  );
+  for (const [name, args] of [
+    ["my_messages", ownerChat],
+    ["mark_my_messages_read", { ...ownerChat, seq: 0 }],
+    ["send_my_message", { ...ownerChat, body: "Private" }],
+  ] as const)
+    expect(await (await send({ name, args })).json()).not.toHaveProperty(
+      "result.structuredContent",
+    );
+  await apply(send, "send_my_message", { recipientId: staff.userId, body: "From a teammate" });
+  const mine = z.object({ items: z.array(idOnly) }).parse((await data(send, "my_messages")).chats);
+  expect(mine.items).toHaveLength(1);
+  expect(mine.items[0]!.id).not.toBe(ownerChat.id);
+  const thread = await data(send, "my_messages", mine.items[0]!);
+  expect(thread.thread).toMatchObject({ items: [{ body: "From a teammate" }] });
+  expect(
+    (await call(ownerSession, "GET", "/api/messages/chats/" + mine.items[0]!.id)).statusCode,
+  ).toBe(404);
+});
 it("only the owner manages the team, with named, single-use proposals and immediate loss of removed access", async () => {
   const { connect, login, portal } = fixture();
   const { send } = await connect();

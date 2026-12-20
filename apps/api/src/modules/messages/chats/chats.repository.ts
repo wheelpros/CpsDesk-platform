@@ -14,10 +14,10 @@ export interface ChatRecord {
   mutedUntil: Date | null;
 }
 
-/** Where a new chat goes: two staff members, or a staff member and a client company. */
+/** Where a new chat goes: two staff members, or a staff member and a client member. */
 export type ChatKey =
   | { kind: "staff"; userIds: [string, string] }
-  | { kind: "client"; staffUserId: string; clientAccountId: string };
+  | { kind: "client"; staffUserId: string; clientAccountId: string; clientUserId: string };
 
 @Injectable()
 export class ChatsRepository {
@@ -27,7 +27,7 @@ export class ChatsRepository {
   async involving(agencyId: string, viewer: MessagingViewer): Promise<ChatRecord[]> {
     const where =
       viewer.kind === "client"
-        ? eq(chats.clientAccountId, viewer.clientAccountId)
+        ? and(eq(chats.clientAccountId, viewer.clientAccountId), eq(chats.clientUserId, viewer.id))
         : or(eq(chats.staffUserId, viewer.id), eq(chats.peerUserId, viewer.id));
     return withTenant(this.db, agencyId, (tx) => records(tx, viewer.id, where));
   }
@@ -64,11 +64,13 @@ function valuesOf(agencyId: string, key: ChatKey): typeof chats.$inferInsert {
   return { agencyId, kind: "staff", staffUserId: low!, peerUserId: high! };
 }
 
-function sameChat(values: typeof chats.$inferInsert): SQL | undefined {
+export function sameChat(values: typeof chats.$inferInsert): SQL | undefined {
   return and(
+    eq(chats.agencyId, values.agencyId),
     eq(chats.kind, values.kind),
     eq(chats.staffUserId, values.staffUserId),
     values.peerUserId ? eq(chats.peerUserId, values.peerUserId) : undefined,
-    values.clientAccountId ? eq(chats.clientAccountId, values.clientAccountId) : undefined,
+    values.kind === "client" ? eq(chats.clientAccountId, values.clientAccountId!) : undefined,
+    values.kind === "client" ? eq(chats.clientUserId, values.clientUserId!) : undefined,
   );
 }

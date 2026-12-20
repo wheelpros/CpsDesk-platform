@@ -17,7 +17,7 @@ export function RecentMessage({ message }: { message: Message }) {
       ) : (
         <bdi className="min-w-0 flex-1 truncate text-sm text-ink">{message.body}</bdi>
       )}
-      <time dateTime={message.createdAt} className="shrink-0 text-xs text-ink-muted">
+      <time dir="ltr" dateTime={message.createdAt} className="shrink-0 text-xs text-ink-muted">
         {listTime(message.createdAt, i18n.language, t)}
       </time>
     </li>

@@ -57,6 +57,7 @@ export class MessageWritesService {
       link: input.link,
       clientRef: input.clientRef,
     });
+    if (outcome.kind === "detached") throw notFound();
     if (outcome.kind === "bad_reply") {
       throw new BadRequestException("That message isn't in this chat.");
     }

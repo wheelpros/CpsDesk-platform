@@ -1,6 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { recordAudit } from "../audit-log";
 import type { Db, TenantTx } from "../client";
+import { hasJoined } from "../joined";
 import { agencies, users } from "../schema";
 import type { DbLocale } from "../schema/core/locales";
 import { AgencyExistsError, takingName } from "./errors";
@@ -21,11 +22,11 @@ export interface NewAgency {
 export interface PreparedAgency {
   agencyId: string;
   isNew: boolean;
-  directorHasPassword: boolean;
+  directorHasJoined: boolean;
 }
 
 /**
- * Creates an agency and its Director, who has no password until they accept
+ * Creates an agency and its Director, who has not joined until they accept
  * the invitation. Both rows commit together. Asking again for the same
  * subdomain and Director finds the agency made the first time, so a run that
  * stopped halfway can simply be repeated. Run as cps_owner: the API's role
@@ -65,7 +66,7 @@ async function createOrFind(tx: TenantTx, input: NewAgency): Promise<PreparedAge
     targetId: created.id,
     after: { name: input.name, subdomain: input.subdomain },
   });
-  return { agencyId: created.id, isNew: true, directorHasPassword: false };
+  return { agencyId: created.id, isNew: true, directorHasJoined: false };
 }
 
 async function findPrepared(tx: TenantTx, input: NewAgency): Promise<PreparedAgency> {
@@ -77,7 +78,11 @@ async function findPrepared(tx: TenantTx, input: NewAgency): Promise<PreparedAge
 
   await enterAgency(tx, agency.id);
   const [director] = await tx
-    .select({ email: users.email, passwordHash: users.passwordHash })
+    .select({
+      email: users.email,
+      passwordHash: users.passwordHash,
+      googleSubject: users.googleSubject,
+    })
     .from(users)
     .where(and(eq(users.agencyId, agency.id), eq(users.role, "director")));
   if (director?.email.toLowerCase() !== input.director.email.toLowerCase())
@@ -85,6 +90,6 @@ async function findPrepared(tx: TenantTx, input: NewAgency): Promise<PreparedAge
   return {
     agencyId: agency.id,
     isNew: false,
-    directorHasPassword: director.passwordHash !== null,
+    directorHasJoined: hasJoined(director),
   };
 }

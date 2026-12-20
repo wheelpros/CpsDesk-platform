@@ -30,9 +30,11 @@ describe("chat times", () => {
   });
 
   it("say when the other side was last seen", () => {
-    expect(lastSeen(at(5), "en", t, now)).toBe('messages.presence.seenToday {"time":"14:05"}');
+    expect(lastSeen(at(5), "en", t, now)).toBe(
+      'messages.presence.seenToday {"time":"\u206614:05\u2069"}',
+    );
     expect(lastSeen(at(1), "en", t, now)).toBe(
-      'messages.presence.seenOn {"date":"1 Dec","time":"14:05"}',
+      'messages.presence.seenOn {"date":"1 Dec","time":"\u206614:05\u2069"}',
     );
   });
 });

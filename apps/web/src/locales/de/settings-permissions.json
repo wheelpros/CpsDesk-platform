@@ -72,6 +72,7 @@
         "content": {
           "view_all": "Inhalte aller Kunden sehen",
           "create": "Inhalte erstellen",
+          "edit": "Alle Inhalte bearbeiten",
           "publish": "Inhalte veröffentlichen"
         },
         "projects": {

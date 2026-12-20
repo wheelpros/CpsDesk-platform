@@ -6,17 +6,21 @@
     "conversation": "Conversation",
     "newChat": "New chat",
     "newChatLabel": "Start a chat",
-    "searchPeople": "Search people and clients",
+    "searchPeople": "Search people, companies and messages",
     "noContacts": "No one to message yet",
     "contacts": {
       "existing": "Your chats",
-      "others": "Start a new chat"
+      "others": "Start a new chat",
+      "agency": "Agency contacts",
+      "earlier": "Earlier contacts",
+      "start": "Start chat"
     },
     "tabs": {
       "label": "Show chats",
       "all": "All",
       "clients": "Clients",
-      "team": "Team"
+      "team": "Team",
+      "unread": "Unread only"
     },
     "empty": {
       "none": "No chats yet. Start one with New chat.",
@@ -28,9 +32,12 @@
     "roles": {
       "colleague": "Colleague",
       "director": "Director",
-      "account_manager": "Account Manager",
+      "account_manager": "Account manager",
       "former_account_manager": "Former account manager",
-      "client": "Client"
+      "client": "Client",
+      "owner": "Owner",
+      "teammate": "Teammate",
+      "removed": "Removed member"
     },
     "presence": {
       "online": "online",
@@ -78,20 +85,24 @@
     },
     "readOnly": {
       "short": "Read only",
-      "note": "<name>{{name}}</name> is no longer your account manager. You can read this chat but not reply."
+      "note": "<name>{{name}}</name> is no longer your account manager. You can read this chat but not reply.",
+      "removed": "This member left the company. You can still read this chat.",
+      "unavailable": "This contact is unavailable. You can still read this chat."
     },
     "details": {
       "title": "Chat info",
       "toggle": "Chat info",
       "close": "Close chat info",
       "role": "Role",
-      "linked": "Linked in this chat"
+      "linked": "Linked in this chat",
+      "openProfile": "Open client profile"
     },
     "errors": {
       "sendFailed": "Your message wasn't sent. Try again.",
       "openFailed": "This chat couldn't be opened. Try again.",
       "notFound": "That message is no longer there.",
-      "tooLate": "Messages can only be changed in the first 5 minutes."
+      "tooLate": "Messages can only be changed in the first 5 minutes.",
+      "unavailable": "This chat is unavailable."
     },
     "askManager": "Message your account manager",
     "links": {
@@ -139,10 +150,18 @@
     },
     "profile": {
       "title": "Messages",
-      "hint": "Your chat with this client.",
+      "hint": "Your private chats with people at this company.",
       "none": "No messages yet.",
       "open": "Open chat",
-      "start": "Start a chat"
-    }
+      "start": "Start a chat",
+      "message": "Message"
+    },
+    "messageTo": "Message {{name}}",
+    "private": {
+      "title": "Private chat",
+      "note": "Only you and <name>{{name}}</name> can read this chat."
+    },
+    "reconnecting": "Reconnecting…",
+    "startConversation": "Start your conversation with <name>{{name}}</name>."
   }
 }

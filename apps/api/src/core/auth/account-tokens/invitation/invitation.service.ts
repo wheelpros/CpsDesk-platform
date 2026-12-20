@@ -6,7 +6,7 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import type { AcceptInvitation, Invitation, SendInvitation } from "@cpsdesk/contracts";
-import type { Actor, AgencyRow } from "@cpsdesk/db";
+import { hasJoined, type Actor, type AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../../config";
 import { MailService } from "../../../mail/mail.service";
 import { hashPassword } from "../../password";
@@ -40,7 +40,7 @@ export class InvitationService {
   async send(agency: AgencyRow, input: SendInvitation, inviter: UserRow | null, actor: Actor) {
     const user = await this.accounts.findUserByEmail(agency.id, input.email);
     if (!user || user.status !== "active") throw new NotFoundException("Not found");
-    if (user.passwordHash)
+    if (hasJoined(user))
       throw new ConflictException("This person has already set up their account");
 
     const token = newToken();

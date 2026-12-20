@@ -165,9 +165,9 @@ End-to-end tests run against the migrated and seeded compose database, and start
 
 ## Database changes
 
-Client Details and the account owner’s Company Settings share the company name, optional legal name (up to 150 characters), phone, WhatsApp, website and description. Migration `0074_client_legal_name` leaves existing legal names blank. Using or changing the legal name does not change the company’s display name.
+Client Details and the account owner’s Company Settings share the company name, optional legal name (up to 150 characters), phone, WhatsApp, website and description. Migration `0076_client_legal_name` leaves existing legal names blank. Using or changing the legal name does not change the company’s display name.
 
-Migration `0073_client_company_contacts` moves the original demo owners’ phone and WhatsApp values to their companies. It checks every agency, including suspended ones. Any other saved personal number stops the transaction for review. Keep the existing version running until those records have a separate migration decision. The migration takes locks on users and client accounts, so stop writers before applying it and deploy the API and web changes together. Once applied, reverting to the previous app requires restoring the matching pre-migration database backup.
+Migration `0075_client_company_contacts` moves the original demo owners’ phone and WhatsApp values to their companies. It checks every agency, including suspended ones. Any other saved personal number stops the transaction for review. Keep the existing version running until those records have a separate migration decision. The migration takes locks on users and client accounts, so stop writers before applying it and deploy the API and web changes together. Once applied, reverting to the previous app requires restoring the matching pre-migration database backup.
 
 Edit the tables in `packages/db/src/schema/`, then:
 

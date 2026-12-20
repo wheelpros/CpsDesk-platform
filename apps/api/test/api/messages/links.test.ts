@@ -83,8 +83,8 @@ describe("the # picker", () => {
     expect(found.some((item) => item.id === project.id)).toBe(true);
   });
 
-  it("is closed to a client's teammate", async () => {
+  it("is available to a client's teammate", async () => {
     const teammate = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
-    expect((await call(teammate, "GET", "/api/messages/link-options")).statusCode).toBe(403);
+    expect((await call(teammate, "GET", "/api/messages/link-options")).statusCode).toBe(200);
   });
 });

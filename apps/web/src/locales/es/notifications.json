@@ -79,11 +79,14 @@
       "content": {
         "awaiting_approval": "<b>{{title}}</b> está esperando tu aprobación",
         "approved": "<b>{{actor}}</b> ha aprobado <b>{{title}}</b>",
-        "changes_requested": "<b>{{actor}}</b> ha pedido cambios en <b>{{title}}</b>"
+        "changes_requested": "<b>{{actor}}</b> ha pedido cambios en <b>{{title}}</b>",
+        "assigned": "<b>{{actor}}</b> te ha añadido a la publicación <b>{{title}}</b>"
       },
       "projects": {
         "phase_published": "<b>{{phase}}</b> de <b>{{project}}</b> ya se puede ver",
-        "added_to_team": "Te han añadido al equipo de <b>{{project}}</b>"
+        "added_to_team": "Te han añadido al equipo de <b>{{project}}</b>",
+        "phase_assigned": "<b>{{actor}}</b> te ha añadido a la fase <b>{{phase}}</b> de <b>{{project}}</b>",
+        "manager_assigned": "<b>{{actor}}</b> te ha puesto al frente de <b>{{project}}</b>"
       },
       "files": {
         "shared_one": "Te espera un archivo nuevo",
@@ -95,6 +98,7 @@
       },
       "clients": {
         "manager_assigned": "Ahora eres el gestor de cuenta de <b>{{client}}</b>",
+        "team_added": "<b>{{actor}}</b> te ha añadido al equipo de <b>{{client}}</b>",
         "sign_up_waiting": "<b>{{name}}</b> de <b>{{company}}</b> ha pedido unirse"
       },
       "announcements": {

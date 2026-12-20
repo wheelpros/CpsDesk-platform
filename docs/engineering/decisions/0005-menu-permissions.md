@@ -8,7 +8,7 @@ Each open portal refreshes the session and menu counts every minute and on windo
 
 ## Decision
 
-[ShellService](../../../apps/api/src/modules/shell/shell.service.ts) asks the existing permission service for the current staff grants once. It passes the resulting read-only set, the authenticated person and the host agency together to all four sources. Each feature still decides who may see its count. In particular, Messages and Notifications retain their client ownership checks. Reports still counts waiting work even when the page permission is off. The sources keep their own tenant transactions.
+[ShellService](../../../apps/api/src/modules/shell/shell.service.ts) asks the existing permission service for the current staff grants once. It passes the resulting read-only set, the authenticated person and the host agency together to all four sources. Each feature still decides who may see its count. The [private chat decision](0007-private-client-chats.md) extends Messages to joined client members. Notifications retains its client ownership check. Reports still counts waiting work even when the page permission is off. The sources keep their own tenant transactions.
 
 Discard the set when the request ends. This makes the badges agree about grants within one refresh. A change committed during the request takes effect on the next request. A failed lookup fails the refresh, so a later attempt starts from the database again. Ordinary actions still perform their own authorization.
 

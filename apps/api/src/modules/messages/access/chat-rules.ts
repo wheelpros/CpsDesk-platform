@@ -1,24 +1,28 @@
 import type { ChatCounterpart } from "@cpsdesk/contracts";
-import { DIRECTOR_ROLE } from "@cpsdesk/permissions";
+import { DIRECTOR_ROLE, type Role } from "@cpsdesk/permissions";
 import type { MessagingViewer } from "./messaging-viewer";
 
 export interface ChatPerson {
   id: string;
   name: string;
-  role: string | null;
+  role: Role | null;
   active: boolean;
   photoSha256: string | null;
 }
 
 /**
  * Who a chat is between. Side A is a staff member; side B is either another
- * staff member (a staff chat) or a client company (a client chat).
+ * staff member (a staff chat) or one client member.
  */
 export interface ChatParties {
   kind: "staff" | "client";
   staff: ChatPerson;
   peer: ChatPerson | null;
-  client: { id: string; name: string } | null;
+  client: {
+    id: string;
+    name: string;
+    member: (ChatPerson & { isOwner: boolean; jobTitle: string | null }) | null;
+  } | null;
   /** The client's account manager now; null in a staff chat, or when there is none. */
   managerId: string | null;
 }
@@ -30,7 +34,11 @@ type StaffPart = "director" | "account_manager" | "former_account_manager";
 /** The viewer's side of the chat, or null when it isn't theirs. */
 export function sideOf(parties: ChatParties, viewer: MessagingViewer): ChatSide | null {
   if (viewer.kind === "client") {
-    return parties.client?.id === viewer.clientAccountId ? "b" : null;
+    return parties.client?.id === viewer.clientAccountId &&
+      parties.client.member?.active &&
+      parties.client.member.id === viewer.id
+      ? "b"
+      : null;
   }
   if (parties.staff.id === viewer.id) return "a";
   return parties.kind === "staff" && parties.peer?.id === viewer.id ? "b" : null;
@@ -67,7 +75,7 @@ export function canSee(parties: ChatParties, viewer: MessagingViewer): boolean {
 export function isReadOnly(parties: ChatParties): boolean {
   if (!parties.staff.active) return true;
   if (parties.kind === "staff") return !parties.peer?.active;
-  return staffPart(parties) === "former_account_manager";
+  return !parties.client?.member?.active || staffPart(parties) === "former_account_manager";
 }
 
 export function canWrite(parties: ChatParties, viewer: MessagingViewer): boolean {
@@ -83,10 +91,13 @@ export function counterpartOf(
     const client = parties.client!;
     return {
       role: "client",
-      name: client.name,
-      userId: null,
+      name: client.member?.name ?? client.name,
+      userId: client.member?.id ?? null,
+      company: { id: client.id, name: client.name },
+      clientRole: client.member ? (client.member.isOwner ? "owner" : "teammate") : null,
+      jobTitle: client.member?.jobTitle ?? null,
       clientId: client.id,
-      photoSha256: null,
+      photoSha256: client.member?.photoSha256 ?? null,
     };
   }
   const person = sideOf(parties, viewer) === "a" ? parties.peer! : parties.staff;
@@ -95,6 +106,9 @@ export function counterpartOf(
     name: person.name,
     userId: person.id,
     clientId: null,
+    company: null,
+    clientRole: null,
+    jobTitle: null,
     photoSha256: person.photoSha256,
   };
 }

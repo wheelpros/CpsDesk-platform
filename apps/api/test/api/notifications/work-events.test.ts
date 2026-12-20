@@ -1,20 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import { contentTestbed, createPost } from "../content/content-testbed";
 import { projectBody } from "../support/project-fixtures";
+import { newestNotice } from "./notices";
 import { freshAddress, hostOf, originOf } from "../support/test-app";
 
 const bed = contentTestbed();
 
-type Notice = {
-  type: string;
-  params: Record<string, string>;
-  target: { id: string };
-  gone: boolean;
-};
-const noticesOf = async (cookie: string): Promise<Notice[]> =>
-  (await bed.f.call(cookie, "GET", "/api/notifications")).json().items;
-const newest = async (cookie: string, type: string) =>
-  (await noticesOf(cookie)).find((notice) => notice.type === type);
+const newest = (cookie: string, type: string) => newestNotice(bed, cookie, type);
 
 describe("content approval", () => {
   it("asks the client's owner, then tells whoever asked how they answered", async () => {

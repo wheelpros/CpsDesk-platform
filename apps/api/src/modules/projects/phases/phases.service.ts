@@ -1,3 +1,4 @@
+import { teamAccess } from "../../notifications/record/newcomers";
 import { ProjectNotifier } from "../notify/project-notifier";
 import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
 import type {
@@ -24,12 +25,15 @@ import type { ProjectRecord } from "../projects.repository";
 import { clientPhaseRow, staffPhaseRow } from "./phase-list-view";
 import { PhaseTeamService } from "./phase-team.service";
 import { presentPhase } from "./phase-view";
+import type { TeammateValues } from "./phase-teammates.repository";
 import { PhasesRepository, type PhaseRecord } from "./phases.repository";
 import { phaseValuesOf } from "./phase-checks";
 import { PhaseWritesRepository } from "./phase-writes.repository";
 import { OwnAssignmentRepository } from "./own-assignment.repository";
 
 export const STALE_PHASE = "Someone else changed this phase. Reload to see their changes.";
+
+const idsOf = (team: readonly TeammateValues[]) => team.map((teammate) => teammate.userId);
 
 /** A project's phases: the list and calendar, one phase, and staff's changes to them. */
 @Injectable()
@@ -108,15 +112,21 @@ export class PhasesService {
     input: CreatePhase,
     actor: Actor,
   ): Promise<CreatedPhase> {
-    const { teammates } = await this.prepareCreate(agencyId, user, projectId, input);
-    const { id, announced } = await this.writes.create(
+    const { project, teammates } = await this.prepareCreate(agencyId, user, projectId, input);
+    const values = phaseValuesOf(input);
+    const { id, isNew, announced } = await this.writes.create(
       agencyId,
       projectId,
-      phaseValuesOf(input),
+      values,
       teammates,
       input.idempotencyKey,
       actor,
     );
+    if (isNew) {
+      const after = teamAccess({ createdBy: user.id, status: values.status }, idsOf(teammates));
+      const phase = { id, title: values.title, project };
+      await this.notifier.phaseAssigned(agencyId, phase, { before: null, after }, user);
+    }
     if (announced) await this.notifier.phaseLive(agencyId, id);
     return { id };
   }
@@ -129,17 +139,35 @@ export class PhasesService {
     input: UpdatePhase,
     actor: Actor,
   ): Promise<Phase> {
-    const { teammates } = await this.prepareUpdate(agencyId, user, projectId, phaseId, input);
+    const { project, record, teammates } = await this.prepareUpdate(
+      agencyId,
+      user,
+      projectId,
+      phaseId,
+      input,
+    );
+    const values = phaseValuesOf(input);
     const outcome = await this.writes.update(
       agencyId,
       phaseId,
       input.version,
-      phaseValuesOf(input),
+      values,
       teammates,
       actor,
     );
     if (outcome === "gone") throw notFound();
     if (outcome === "stale") throw new ConflictException(STALE_PHASE);
+    const { createdBy } = record.phase;
+    const already = record.teammates.map((teammate) => teammate.id);
+    await this.notifier.phaseAssigned(
+      agencyId,
+      { id: phaseId, title: values.title, project },
+      {
+        before: teamAccess(record.phase, already),
+        after: teamAccess({ createdBy, status: values.status }, idsOf(teammates)),
+      },
+      user,
+    );
     if (outcome === "announced") await this.notifier.phaseLive(agencyId, phaseId);
     return this.get(agencyId, user, projectId, phaseId);
   }

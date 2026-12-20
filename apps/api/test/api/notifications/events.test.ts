@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { DEMO_PASSWORD, demoEmail } from "@cpsdesk/db";
 import { formFixtures } from "../support/form-fixtures";
+import { joinedThroughGoogle } from "../support/google-only";
 import { inquiryFixtures } from "../support/inquiry-fixtures";
 import { signInAs } from "../support/people";
 import { projectFixtures, type ProjectFixtures } from "../support/project-fixtures";
@@ -76,6 +77,34 @@ describe("forms", () => {
     const to = testApp.mail.sent.slice(before).map((mail) => mail.to);
     expect(to).not.toContain(demoEmail("client", "acme"));
     expect((await noticesOf(client))[0]!.params.title).toBe("No email please");
+  });
+});
+
+describe("people who joined through Google", () => {
+  it("hear about a form waiting for their company", async () => {
+    await joinedThroughGoogle(f.owner.db, f.acmeId, "teammate@acme.test");
+    const before = testApp.mail.sent.length;
+    await forms.create(director, { title: "For Google people too" });
+    await testApp.mailSettled();
+    const to = testApp.mail.sent.slice(before).map((mail) => mail.to);
+    expect(to).toContain("teammate@acme.test");
+  });
+
+  it("hear about new leads on their inquiries", async () => {
+    const inquiryOwner = demoEmail("account_manager", "acme");
+    const manager = await signInAs(testApp.app, "account_manager");
+    await joinedThroughGoogle(f.owner.db, f.acmeId, inquiryOwner);
+    const inquiry = await inquiries.create(director, {
+      title: "Google owner",
+      ownerUserId: await inquiries.idOf(manager),
+    });
+    await inquiries.submit(inquiry);
+    await testApp.mailSettled();
+    expect((await noticesOf(manager))[0]).toMatchObject({
+      type: "leads.new",
+      params: { inquiry: "Google owner" },
+    });
+    expect(testApp.mail.lastTo(inquiryOwner)?.subject).toContain("Google owner");
   });
 });
 

@@ -86,12 +86,12 @@ describe("default menu per role", () => {
     ]);
   });
 
-  it("keeps Messages, Notifications and Settings from the owner's teammates", () => {
-    expect(paths(teammate)).not.toContain("/messages");
+  it("lets teammates open Messages and keeps Notifications and Settings owner-only", () => {
+    expect(paths(teammate)).toContain("/messages");
     expect(paths(teammate)).not.toContain("/notifications");
     expect(paths(teammate)).not.toContain("/settings");
     expect(canOpen(teammate, "/settings")).toBe(false);
-    expect(canOpen(teammate, "/messages", { messages: 3 })).toBe(false);
+    expect(canOpen(teammate, "/messages", { messages: 3 })).toBe(true);
     expect(canOpen(teammate, "/notifications", { notifications: 3 })).toBe(false);
   });
 
