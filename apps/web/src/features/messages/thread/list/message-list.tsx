@@ -1,5 +1,5 @@
 import type { ChatPage, Message } from "@cpsdesk/contracts";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { useSendMessage } from "../../composer/use-send-message";
 import { stillOnTheWay, useOutbox } from "../../state/outbox";
 import { useTypingIn } from "../../state/typing-store";
@@ -13,6 +13,7 @@ import { useThreadScroll } from "./use-thread-scroll";
 
 interface MessageListProps extends MessageActions {
   chatId: string;
+  welcome: string | null;
   messages: readonly Message[];
   theirs: ChatPage["theirs"];
   unreadFrom: number | null;
@@ -26,6 +27,7 @@ interface MessageListProps extends MessageActions {
 /** The scrolling conversation: days, the unread line, messages, sends on their way, typing. */
 export function MessageList({
   chatId,
+  welcome,
   messages,
   theirs,
   unreadFrom,
@@ -64,6 +66,15 @@ export function MessageList({
       className="flex min-h-0 flex-1 flex-col overflow-y-auto bg-canvas px-3 py-3 tablet:px-4.5"
     >
       <div ref={topEdge} aria-hidden className="h-px shrink-0" />
+      {welcome && !messages.length && !outgoing.length && (
+        <p className="m-auto max-w-xs px-3 text-center text-sm text-ink-muted wrap-anywhere">
+          <Trans
+            i18nKey="messages.startConversation"
+            values={{ name: welcome }}
+            components={{ name: <bdi className="font-bold text-ink" /> }}
+          />
+        </p>
+      )}
       {loadingOlder && <p className="py-2 text-center text-xs text-ink-muted">{t("loading")}</p>}
       {threadRows(messages, unreadFrom).map((row) =>
         row.kind === "day" ? (

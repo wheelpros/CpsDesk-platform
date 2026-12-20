@@ -1,3 +1,4 @@
+import { useReconnecting } from "@/shared/live/live-stream";
 import type { MessageSearchHit } from "@cpsdesk/contracts";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
@@ -19,6 +20,7 @@ const route = getRouteApi("/app/messages");
  * it is with. On a phone the list and the chat take turns.
  */
 export function MessagesPage() {
+  const reconnecting = useReconnecting();
   const isStaff = useSignedInUser().kind === "staff";
   const { t } = useTranslation();
   const { chat: openId, at, link } = route.useSearch();
@@ -40,6 +42,11 @@ export function MessagesPage() {
         "tablet:m-0 tablet:h-[calc(100dvh-3rem)] wide:h-[calc(100dvh-4.375rem)]",
       )}
     >
+      {reconnecting && (
+        <p role="status" className="bg-warn-soft px-4 py-2 text-center text-sm text-warn">
+          {t("messages.reconnecting")}
+        </p>
+      )}
       <PageHeader
         title={t("messages.title")}
         actions={

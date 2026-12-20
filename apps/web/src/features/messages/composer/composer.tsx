@@ -1,3 +1,4 @@
+import { isolate } from "@/shared/lib/bidi";
 import { MESSAGE_MAX_LENGTH, type LinkOption } from "@cpsdesk/contracts";
 import { SendHorizontal } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
@@ -15,6 +16,7 @@ import { useTypingSignal } from "./use-typing-signal";
 
 interface ComposerProps {
   chatId: string;
+  recipient: string;
   mode: ComposerMode;
   onModeChange: (mode: ComposerMode) => void;
   /** An item to go out with the first message, such as the page the chat was opened from. */
@@ -22,7 +24,13 @@ interface ComposerProps {
 }
 
 /** The message box. Enter sends on a keyboard; on a phone Enter is a new line and the button sends. */
-export function Composer({ chatId, mode, onModeChange, initialLink = null }: ComposerProps) {
+export function Composer({
+  chatId,
+  recipient,
+  mode,
+  onModeChange,
+  initialLink = null,
+}: ComposerProps) {
   const { t } = useTranslation();
   const isPhone = useIsPhone();
   const box = useRef<HTMLTextAreaElement>(null);
@@ -89,7 +97,7 @@ export function Composer({ chatId, mode, onModeChange, initialLink = null }: Com
               if (mode?.kind !== "edit") signalTyping();
             }}
             onKeyDown={onKeyDown}
-            placeholder={t("messages.typeMessage")}
+            placeholder={t("messages.messageTo", { name: isolate(recipient) })}
             aria-label={t("messages.typeMessage")}
             className="field-sizing-content max-h-36 min-h-11 resize-none"
           />
