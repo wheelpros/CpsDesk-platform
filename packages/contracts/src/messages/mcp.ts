@@ -1,7 +1,15 @@
 import { z } from "zod";
-import { readPageOf, recordInput } from "../mcp/paging";
+import { readPage, readPageOf, recordInput } from "../mcp/paging";
 import { chatSummarySchema, chatContactSchema, messageSchema } from "./replies";
-const other = chatContactSchema.pick({ name: true, userId: true, clientId: true, role: true });
+const other = chatContactSchema.pick({
+  name: true,
+  userId: true,
+  clientId: true,
+  role: true,
+  clientRole: true,
+  jobTitle: true,
+  company: true,
+});
 export const contactsOutput = readPageOf(other.extend({ chatId: chatContactSchema.shape.chatId }));
 export const chatsOutput = readPageOf(
   chatSummarySchema
@@ -26,3 +34,10 @@ export const threadOutput = z.strictObject({
     .max(10),
   before: z.int().nullable(),
 });
+
+export const clientChatsInput = z.strictObject({ page: readPage, memberId: z.uuid().optional() });
+export const clientThreadInput = threadInput.extend({
+  // A null member identifies detached history only.
+  memberId: recordInput.shape.id.nullable(),
+});
+export const clientThreadOutput = threadOutput.extend({ counterpart: other });

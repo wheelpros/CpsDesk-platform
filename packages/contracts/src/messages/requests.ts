@@ -14,10 +14,10 @@ const bodySchema = z
   .min(1, "Write a message first.")
   .max(MESSAGE_MAX_LENGTH, `Keep it to ${MESSAGE_MAX_LENGTH} characters.`);
 
-/** A chat with a colleague or the Director, or, for staff, with a client company. */
+/** A chat with a colleague or the Director, or, for staff, with a specific client member. */
 export const openChatSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("person"), userId: z.uuid() }),
-  z.object({ kind: z.literal("client"), clientId: z.uuid() }),
+  z.object({ kind: z.literal("client"), clientId: z.uuid(), memberId: z.uuid() }),
 ]);
 export type OpenChat = z.infer<typeof openChatSchema>;
 

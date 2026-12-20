@@ -3,13 +3,16 @@ import { z } from "zod";
 import { listOf } from "../shared/paging";
 import { CHAT_COUNTERPARTS, CHAT_KINDS, MESSAGE_LINK_TYPES, MESSAGE_STATUSES } from "./limits";
 
-/** The other side of a chat: a person, or a client company that its owner speaks for. */
+/** The other side of a chat: a colleague or one client member. */
 export const chatCounterpartSchema = z.object({
   role: z.enum(CHAT_COUNTERPARTS),
   name: z.string(),
-  /** The staff member's id; null for a client company. */
+  /** Null for detached history after a member was removed. */
   userId: z.uuid().nullable(),
   clientId: z.uuid().nullable(),
+  clientRole: z.enum(["owner", "teammate"]).nullable(),
+  jobTitle: z.string().nullable(),
+  company: z.object({ id: z.uuid(), name: z.string() }).nullable(),
   photoUrl: z.string().nullable(),
 });
 export type ChatCounterpart = z.infer<typeof chatCounterpartSchema>;
@@ -104,7 +107,7 @@ export const chatPageSchema = z.object({
   before: z.number().int().positive().nullable(),
   /** How far the other side has received and read, by message number. */
   theirs: z.object({ delivered: z.number().int(), read: z.number().int() }),
-  /** The person on the other side (a company's owner); null when nobody can answer. */
+  /** The person on the other side; null when nobody can answer. */
   presence: z
     .object({ userId: z.uuid(), online: z.boolean(), lastSeenAt: z.iso.datetime().nullable() })
     .nullable(),
