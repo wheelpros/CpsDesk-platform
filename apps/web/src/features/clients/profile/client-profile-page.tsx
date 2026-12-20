@@ -63,7 +63,7 @@ function Profile({ client }: { client: ClientProfile }) {
       <DetailsPanel client={client} />
       <PeoplePanel client={client} />
       <TeamPanel clientId={client.id} />
-      {can("pages.messages") && <ClientChatPanel clientId={client.id} />}
+      {can("pages.messages") && <ClientChatPanel clientId={client.id} people={client.people} />}
       {can("pages.projects") && <ClientSchedulePanel clientId={client.id} />}
       <ClientMeetingsPanel clientId={client.id} />
       <ClientFilesPanel clientId={client.id} />

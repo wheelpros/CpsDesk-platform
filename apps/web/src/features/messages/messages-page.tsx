@@ -1,3 +1,4 @@
+import type { MessageSearchHit } from "@cpsdesk/contracts";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -30,6 +31,8 @@ export function MessagesPage() {
   const openChat = (chatId: string | undefined) =>
     void navigate({ to: "/messages", search: { chat: chatId } });
 
+  const openHit = (hit: MessageSearchHit) =>
+    void navigate({ to: "/messages", search: { chat: hit.chatId, at: hit.messageId } });
   return (
     <div
       className={cn(
@@ -42,7 +45,7 @@ export function MessagesPage() {
         actions={
           <>
             <NotificationSettings />
-            {isStaff && <NewChatDialog onOpen={openChat} />}
+            {isStaff && <NewChatDialog onOpen={openChat} onOpenHit={openHit} />}
           </>
         }
         actionsClassName="shrink-0 flex-nowrap items-center"
@@ -64,14 +67,7 @@ export function MessagesPage() {
           )}
         >
           <SearchBox value={search} onChange={setSearch} className="px-3 pt-3" />
-          <InboxColumn
-            search={search}
-            selectedId={openId}
-            onOpen={openChat}
-            onOpenHit={(hit) =>
-              void navigate({ to: "/messages", search: { chat: hit.chatId, at: hit.messageId } })
-            }
-          />
+          <InboxColumn search={search} selectedId={openId} onOpen={openChat} onOpenHit={openHit} />
         </div>
         <div className={cn("flex min-w-0 flex-1", !openId && "max-tablet:hidden")}>
           {openId ? (

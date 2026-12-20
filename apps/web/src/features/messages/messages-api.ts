@@ -54,6 +54,6 @@ export const messagesApi = {
     request(messageSearchSchema, `/messages/search?${new URLSearchParams({ q: words })}`),
   linkOptions: (search: string) =>
     request(linkOptionsSchema, `/messages/link-options?${new URLSearchParams({ q: search })}`),
-  clientChat: (clientId: string) =>
-    request(clientChatPreviewSchema, `/messages/clients/${clientId}/chat`),
+  clientChat: (clientId: string, memberId: string) =>
+    request(clientChatPreviewSchema, `/messages/clients/${clientId}/chat?memberId=${memberId}`),
 };

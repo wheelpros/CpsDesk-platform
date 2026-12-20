@@ -1,5 +1,5 @@
-import type { ClientChatPreview } from "@cpsdesk/contracts";
-import { useQuery } from "@tanstack/react-query";
+import type { ClientPerson, ClientChatPreview } from "@cpsdesk/contracts";
+import { useQueries } from "@tanstack/react-query";
 import { MessageSquare } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ApiRequestError } from "@/shared/lib/api";
@@ -10,18 +10,35 @@ import { clientChatQuery } from "../messages-queries";
 import { RecentMessage } from "./recent-message";
 import { useOpenClientChat } from "./use-open-client-chat";
 
-const notTheirs = (error: unknown) => error instanceof ApiRequestError && error.status === 404;
-
-/**
- * The viewer's own chat with this client: its latest messages and a way in.
- * Only the Director and the client's account manager have one; for anyone
- * else the panel isn't there.
- */
-export function ClientChatPanel({ clientId }: { clientId: string }) {
+/** A preview never marks a chat read. Only show the staff participant's conversations. */
+export function ClientChatPanel({
+  clientId,
+  people,
+}: {
+  clientId: string;
+  people: ClientPerson[];
+}) {
   const { t } = useTranslation();
-  const preview = useQuery(clientChatQuery(clientId));
-  if (preview.isPending || notTheirs(preview.error)) return null;
-
+  const active = people.filter((person) => person.status === "active");
+  const previews = useQueries({
+    queries: active.map((person) => clientChatQuery(clientId, person.id)),
+  });
+  const rows = active.flatMap((person, i) => {
+    const result = previews[i]!;
+    if (
+      result.isPending ||
+      (result.error instanceof ApiRequestError && result.error.status === 404)
+    )
+      return [];
+    return [
+      result.isError ? (
+        <LoadFailure key={person.id} error={result.error} />
+      ) : (
+        <MemberChat key={person.id} clientId={clientId} person={person} preview={result.data} />
+      ),
+    ];
+  });
+  if (!rows.length) return null;
   return (
     <Card aria-labelledby="client-chat-title" className="mb-5.5">
       <CardHeader>
@@ -29,32 +46,46 @@ export function ClientChatPanel({ clientId }: { clientId: string }) {
           <CardTitle id="client-chat-title">{t("messages.profile.title")}</CardTitle>
           <CardDescription>{t("messages.profile.hint")}</CardDescription>
         </div>
-        {preview.data && <OpenChatButton clientId={clientId} preview={preview.data} />}
       </CardHeader>
-      <div className="px-4 py-4 tablet:px-6">
-        {preview.isError ? (
-          <LoadFailure error={preview.error} />
-        ) : preview.data.recent.length ? (
-          <ul className="divide-y divide-line">
-            {preview.data.recent.map((message) => (
-              <RecentMessage key={message.id} message={message} />
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm text-ink-muted">{t("messages.profile.none")}</p>
-        )}
-      </div>
+      <div className="divide-y divide-line px-4 tablet:px-6">{rows}</div>
     </Card>
   );
 }
 
-function OpenChatButton({ clientId, preview }: { clientId: string; preview: ClientChatPreview }) {
+function MemberChat({
+  clientId,
+  person,
+  preview,
+}: {
+  clientId: string;
+  person: ClientPerson;
+  preview: ClientChatPreview;
+}) {
   const { t } = useTranslation();
-  const { open, pending } = useOpenClientChat(clientId, preview.chat?.id ?? null);
+  const { open, pending } = useOpenClientChat(clientId, person.id, preview.chat?.id ?? null);
   return (
-    <Button variant="secondary" size="sm" onClick={open} disabled={pending}>
-      <MessageSquare aria-hidden />
-      {t(preview.chat ? "messages.profile.open" : "messages.profile.start")}
-    </Button>
+    <section aria-labelledby={person.id + "-chat"} className="grid gap-2 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 id={person.id + "-chat"} className="min-w-0 break-words font-bold">
+          <bdi>{person.name}</bdi>{" "}
+          <span className="text-xs font-normal text-ink-muted">
+            {t(person.isOwner ? "messages.roles.owner" : "messages.roles.teammate")}
+          </span>
+        </h3>
+        <Button variant="secondary" size="sm" onClick={open} disabled={pending}>
+          <MessageSquare aria-hidden />
+          {t(preview.chat ? "messages.profile.open" : "messages.profile.message")}
+        </Button>
+      </div>
+      {preview.recent.length ? (
+        <ul className="divide-y divide-line">
+          {preview.recent.map((message) => (
+            <RecentMessage key={message.id} message={message} />
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm text-ink-muted">{t("messages.profile.none")}</p>
+      )}
+    </section>
   );
 }

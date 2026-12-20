@@ -1,3 +1,5 @@
+import type { MessageSearchHit } from "@cpsdesk/contracts";
+import { LoadFailure } from "@/shared/ui/load-failure";
 import { useStartChat } from "../counterpart/use-start-chat";
 import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
@@ -17,7 +19,13 @@ import { contactsQuery } from "../messages-queries";
 import { ContactPicker } from "./contact-picker";
 
 /** A button that opens a searchable list of everyone the viewer may message. */
-export function NewChatDialog({ onOpen }: { onOpen: (chatId: string) => void }) {
+export function NewChatDialog({
+  onOpen,
+  onOpenHit,
+}: {
+  onOpen: (chatId: string) => void;
+  onOpenHit: (hit: MessageSearchHit) => void;
+}) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const contacts = useQuery({ ...contactsQuery, enabled: isOpen });
@@ -43,11 +51,19 @@ export function NewChatDialog({ onOpen }: { onOpen: (chatId: string) => void }) 
         <DialogHeader className="px-5.5">
           <DialogTitle>{t("messages.newChatLabel")}</DialogTitle>
         </DialogHeader>
-        <ContactPicker
-          contacts={contacts.data?.items}
-          busy={start.isPending}
-          onPick={start.mutate}
-        />
+        {contacts.isError ? (
+          <LoadFailure error={contacts.error} />
+        ) : (
+          <ContactPicker
+            onHit={(hit) => {
+              setIsOpen(false);
+              onOpenHit(hit);
+            }}
+            contacts={contacts.data?.items}
+            busy={start.isPending}
+            onPick={start.mutate}
+          />
+        )}
       </DialogContent>
     </Dialog>
   );

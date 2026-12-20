@@ -6,11 +6,12 @@ import { errorMessage } from "@/shared/lib/error-message";
 import { messagesApi } from "../messages-api";
 
 /** Opens the viewer's chat with a client on the Messages page, starting it if need be. */
-export function useOpenClientChat(clientId: string, chatId: string | null) {
+export function useOpenClientChat(clientId: string, memberId: string, chatId: string | null) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const open = useMutation({
-    mutationFn: async () => chatId ?? (await messagesApi.open({ kind: "client", clientId })).id,
+    mutationFn: async () =>
+      chatId ?? (await messagesApi.open({ kind: "client", clientId, memberId })).id,
     onSuccess: (id) => void navigate({ to: "/messages", search: { chat: id } }),
     onError: (error) => toast.error(errorMessage(error, t, {}, "messages.errors.openFailed")),
   });

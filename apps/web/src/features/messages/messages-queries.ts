@@ -38,10 +38,10 @@ export const linkOptionsQuery = (search: string) =>
 const CLIENT_CHATS = [...MESSAGES, "client-chat"] as const;
 
 /** The viewer's own chat with a client, for the client's profile. */
-export const clientChatQuery = (clientId: string) =>
+export const clientChatQuery = (clientId: string, memberId: string) =>
   queryOptions({
-    queryKey: [...CLIENT_CHATS, clientId],
-    queryFn: () => messagesApi.clientChat(clientId),
+    queryKey: [...CLIENT_CHATS, clientId, memberId],
+    queryFn: () => messagesApi.clientChat(clientId, memberId),
   });
 
 /** One chat, newest page first; each next page reaches further back. */
