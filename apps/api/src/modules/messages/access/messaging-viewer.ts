@@ -3,7 +3,7 @@ import { DIRECTOR_ROLE } from "@cpsdesk/permissions";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { PermissionService } from "../../../core/permissions/permission.service";
 import type { ShellViewer } from "../../shell/shell-counts";
-import { ChatPartiesRepository } from "./chat-parties.repository";
+import { ClientMembersRepository } from "./client-members.repository";
 
 /** Staff with pages.messages: chats with colleagues, and the clients they answer. */
 export interface StaffMessagingViewer {
@@ -13,22 +13,23 @@ export interface StaffMessagingViewer {
   isDirector: boolean;
 }
 
-/** A client company's owner, who speaks for the company. */
+/** An active, joined member. Ownership does not grant access to other chats. */
 export interface ClientMessagingViewer {
   kind: "client";
   id: string;
   name: string;
   clientAccountId: string;
+  isOwner: boolean;
 }
 
 export type MessagingViewer = StaffMessagingViewer | ClientMessagingViewer;
 
-/** Decides who may use Messages at all; teammates of a client company may not. */
+/** Decides who may use Messages. */
 @Injectable()
 export class MessagingViewerService {
   constructor(
     private readonly permissions: PermissionService,
-    private readonly parties: ChatPartiesRepository,
+    private readonly members: ClientMembersRepository,
   ) {}
 
   async of(agencyId: string, user: UserRow): Promise<MessagingViewer> {
@@ -52,10 +53,16 @@ export class MessagingViewerService {
 
   private async client(agencyId: string, user: UserRow): Promise<ClientMessagingViewer> {
     const accountId = user.clientAccountId;
-    const ownerId = accountId ? await this.parties.ownerOf(agencyId, accountId) : null;
-    if (!accountId || ownerId !== user.id) {
-      throw new ForbiddenException("Only your company's owner can use Messages");
+    const member = accountId ? await this.members.activeMember(agencyId, accountId, user.id) : null;
+    if (!accountId || !member) {
+      throw new ForbiddenException("Join the company to use Messages");
     }
-    return { kind: "client", id: user.id, name: user.name, clientAccountId: accountId };
+    return {
+      kind: "client",
+      id: user.id,
+      name: user.name,
+      clientAccountId: accountId,
+      isOwner: member.isOwner,
+    };
   }
 }

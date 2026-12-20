@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 /**
  * One event stream per tab, shared by every module that listens for live
  * events (Messages, Notifications). Each listener reads the raw JSON and keeps
@@ -14,12 +15,33 @@ const STREAM_URL = "/api/live/stream";
 const listeners = new Set<LiveListener>();
 let source: EventSource | null = null;
 
+const watchers = new Set<() => void>();
+let reconnecting = false;
+function setReconnecting(value: boolean) {
+  if (value === reconnecting) return;
+  reconnecting = value;
+  for (const watcher of watchers) watcher();
+}
+function subscribe(watcher: () => void) {
+  watchers.add(watcher);
+  return () => {
+    watchers.delete(watcher);
+  };
+}
+export function useReconnecting() {
+  return useSyncExternalStore(subscribe, () => reconnecting);
+}
+
 function open(): EventSource {
   const stream = new EventSource(STREAM_URL);
-  let reconnecting = false;
+  let connected = false;
+  stream.onerror = () => {
+    if (stream === source) setReconnecting(true);
+  };
   stream.onopen = () => {
-    if (reconnecting) for (const listener of listeners) listener.reconnected();
-    reconnecting = true;
+    setReconnecting(false);
+    if (connected) for (const listener of listeners) listener.reconnected();
+    connected = true;
   };
   stream.onmessage = ({ data }: MessageEvent<string>) => {
     for (const listener of listeners) listener.event(data);
@@ -36,5 +58,6 @@ export function listenLive(listener: LiveListener): () => void {
     if (listeners.size > 0) return;
     source?.close();
     source = null;
+    setReconnecting(false);
   };
 }

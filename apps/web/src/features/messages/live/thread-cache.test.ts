@@ -78,3 +78,25 @@ describe("withPresence", () => {
     expect(theirs.pages[0]!.presence!.online).toBe(true);
   });
 });
+
+it("preserves the member when another person from the same company comes online", () => {
+  const chat = {
+    id: "a",
+    counterpart: {
+      userId: "teammate",
+      name: "Nora",
+      clientRole: "teammate",
+      company: { id: "client", name: "Northwind" },
+    },
+  } as ChatPage["chat"];
+  const data = thread(
+    page([], { chat, presence: { userId: "teammate", online: false, lastSeenAt: null } }),
+  );
+  const next = withPresence(withMessage(data, message(1)), {
+    userId: "owner",
+    online: true,
+    lastSeenAt: null,
+  });
+  expect(next.pages[0]!.chat.counterpart).toEqual(chat.counterpart);
+  expect(next.pages[0]!.presence?.online).toBe(false);
+});

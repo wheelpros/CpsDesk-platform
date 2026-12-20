@@ -19,12 +19,12 @@ export class CommunicationsChanges {
     const sends = (["staff", "client"] as const).map((kind) =>
       change(
         kind === "staff" ? "send_message" : "send_client_message",
-        "Send text to a " +
-          kind +
-          " chat by id or to a " +
-          (kind === "staff" ? "colleague" : "client company") +
-          " by recipientId.",
-        async ({ agency, user, principal, key }, { id, recipientId, body }) => {
+        kind === "staff"
+          ? "Send text by chat id or colleague recipientId."
+          : "Send text to memberId by chat id or company recipientId.",
+        async ({ agency, user, principal, key }, input) => {
+          const { id, recipientId, body } = input;
+          const memberId = "memberId" in input ? input.memberId : null;
           const viewer = {
             kind: "staff" as const,
             id: user.id,
@@ -42,24 +42,35 @@ export class CommunicationsChanges {
             ).id;
           if (id) {
             const { chat, parties } = await this.chats.visible(agency.id, viewer, id);
-            requireChange(chat.kind === kind && canWrite(parties, viewer));
+            requireChange(
+              chat.kind === kind && chat.clientUserId === memberId && canWrite(parties, viewer),
+            );
             const other = parties.staff.id === user.id ? parties.peer : parties.staff;
             return {
               state: [parties, chat.lastSeq],
-              names: { [chat.id]: (parties.client ?? other)?.name ?? "" },
+              names: parties.client?.member
+                ? {
+                    [chat.id]: parties.client.name,
+                    [parties.client.member.id]: parties.client.member.name,
+                  }
+                : { [chat.id]: other?.name ?? "" },
               apply: () => send(id),
             };
           }
           requireChange(recipientId);
-          const contact: OpenChat =
-            kind === "staff"
-              ? { kind: "person", userId: recipientId }
-              : { kind: "client", clientId: recipientId };
+          const contact: OpenChat = !memberId
+            ? { kind: "person", userId: recipientId }
+            : { kind: "client", clientId: recipientId, memberId };
           const target = await this.contacts.keyFor(agency.id, viewer, contact);
           requireChange(target);
+          const member = memberId
+            ? await this.contacts.clientRecipient(agency.id, recipientId, memberId)
+            : null;
+          if (memberId) requireChange(member);
           // Opening an empty chat is a write. Wait for confirmation before doing it.
           return {
             state: target,
+            names: member ? { [member.id]: member.name, [recipientId]: member.company.name } : {},
             apply: async () => send((await this.chats.open(agency.id, user, contact)).id),
           };
         },

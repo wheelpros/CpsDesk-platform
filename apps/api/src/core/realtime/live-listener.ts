@@ -1,22 +1,16 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
+import { hasJoined } from "@cpsdesk/db";
 import type { UserRow } from "../auth/sessions/sessions.repository";
-import { SessionsRepository } from "../auth/sessions/sessions.repository";
 
-/**
- * Who hears live events and browser push: staff, and a client company's
- * owner. Teammates of a client company have neither Messages nor
- * Notifications, so they are turned away.
- */
+/** Access to the shared transport does not confer access to any module's events. */
 @Injectable()
 export class LiveListenerPolicy {
-  constructor(private readonly sessions: SessionsRepository) {}
-
-  async allows(agencyId: string, user: UserRow): Promise<boolean> {
-    return user.kind === "staff" || this.sessions.ownsCompany(agencyId, user);
-  }
-
-  async assert(agencyId: string, user: UserRow): Promise<void> {
-    if (await this.allows(agencyId, user)) return;
-    throw new ForbiddenException("Only your company's owner gets live updates");
+  assert(user: UserRow): void {
+    if (
+      user.status === "active" &&
+      (user.kind === "staff" || (user.clientAccountId && hasJoined(user)))
+    )
+      return;
+    throw new ForbiddenException("Live updates require an active account");
   }
 }

@@ -4,8 +4,8 @@ import {
   and,
   clientAccounts,
   eq,
-  isNotNull,
-  isNull,
+  joinedSql,
+  not,
   recordAudit,
   sql,
   users,
@@ -39,7 +39,7 @@ export class ClientTeamRepository {
         .select({ userId: users.id, sentAt: sql<Date>`max(t.created_at)` })
         .from(users)
         .innerJoin(sql`account_tokens t`, sql`t.user_id = "users"."id" and t.purpose = 'invite'`)
-        .where(and(eq(users.clientAccountId, accountId), isNull(users.passwordHash)))
+        .where(and(eq(users.clientAccountId, accountId), not(joinedSql(users))))
         .groupBy(users.id);
       const sentAt = new Map(sent.map((row) => [row.userId, new Date(row.sentAt)]));
       return {
@@ -93,7 +93,7 @@ export class ClientTeamRepository {
           and(
             eq(users.id, personId),
             eq(users.clientAccountId, accountId),
-            joined ? isNotNull(users.passwordHash) : isNull(users.passwordHash),
+            joined ? joinedSql(users) : not(joinedSql(users)),
           ),
         )
         .returning({ email: users.email });

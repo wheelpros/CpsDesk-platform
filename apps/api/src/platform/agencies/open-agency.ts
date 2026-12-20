@@ -18,7 +18,7 @@ export interface OpenedAgency {
   agencyId: string;
   signInUrl: string;
   isNew: boolean;
-  /** "not_needed" once the Director has a password. */
+  /** "not_needed" once the Director has joined. */
   invitation: "sent" | "failed" | "not_needed";
   address: AddressCheck;
 }
@@ -32,8 +32,8 @@ export async function openAgency(
   input: OpenAgency,
   { config, ownerUrl, mailer, request }: PlatformAccess,
 ): Promise<OpenedAgency> {
-  const { agencyId, isNew, directorHasPassword } = await prepare(input, ownerUrl);
-  const invitation = directorHasPassword
+  const { agencyId, isNew, directorHasJoined } = await prepare(input, ownerUrl);
+  const invitation = directorHasJoined
     ? "not_needed"
     : await inviteDirector(
         config,

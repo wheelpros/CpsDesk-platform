@@ -31,7 +31,11 @@ describe("the chat list", () => {
 
   it("keeps a former account manager's chat for the client to read only", async () => {
     const chat = (
-      await open(people.manager, { kind: "client", clientId: people.northwind })
+      await open(people.manager, {
+        kind: "client",
+        clientId: people.northwind,
+        memberId: people.ids.client,
+      })
     ).json();
     await sendAs(people.manager, chat.id);
     const [karim] = await withTenant(people.owner.db, people.acmeId, async (tx) =>
@@ -55,10 +59,14 @@ describe("the chat list", () => {
     expect(seen).toMatchObject({ readOnly: true, counterpart: { role: "former_account_manager" } });
     expect((await listOf(people.manager)).map((c) => c.id)).not.toContain(chat.id);
     expect((await contactsOf(people.client)).map((c) => c.name)).toEqual([
-      "Acme Director",
       "Karim Manager",
+      "Acme Director",
     ]);
 
+    expect((await sendAs(people.client, chat.id)).statusCode).toBe(403);
+    const fresh = (await open(people.client, { kind: "person", userId: karim!.id })).json();
+    expect(fresh).toMatchObject({ lastMessage: null, readOnly: false });
+    expect(fresh.id).not.toBe(chat.id);
     await replace(people.ids["account-manager"]!);
   });
 });

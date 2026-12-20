@@ -50,7 +50,7 @@ const EMAILS: Record<string, (locale: Locale) => OutgoingMail> = {
       locale,
       brand,
       to: "a@b.test",
-      chats: [{ name: "Sam", unread: 2, preview: "Hi" }],
+      chats: [{ name: "Sam", unread: 2 }],
       url,
     }),
   ...Object.fromEntries(

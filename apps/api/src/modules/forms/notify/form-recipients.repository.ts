@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { and, eq, forms, isNotNull, users, withTenant, type Db } from "@cpsdesk/db";
+import { and, eq, forms, joinedSql, users, withTenant, type Db } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { DB } from "../../../core/database/database.module";
 
@@ -10,7 +10,7 @@ export interface FormPeople {
   clientPeople: UserRow[];
 }
 
-const canSignIn = and(eq(users.status, "active"), isNotNull(users.passwordHash));
+const canSignIn = and(eq(users.status, "active"), joinedSql(users));
 
 /** Who could be told about a form. */
 @Injectable()

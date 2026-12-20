@@ -68,7 +68,7 @@ it("checks each owner's current delivery choice and sends only their agency's pr
   ] as const) {
     const message = mail.lastTo(recipient.email);
     for (const body of [message?.text, message?.html]) {
-      expect(body).toContain(recipient.preview);
+      expect(body).not.toContain(recipient.preview);
       expect(body).toContain(recipient.url);
       expect(body).not.toContain(other.preview);
       expect(body).not.toContain(other.url);

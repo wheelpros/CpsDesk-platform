@@ -1,3 +1,4 @@
+import { isolate } from "@/shared/lib/bidi";
 import { messagePreview, type ChatEvent } from "@cpsdesk/contracts";
 import type { TFunction } from "i18next";
 import { toast } from "sonner";
@@ -17,9 +18,9 @@ export function toastNewMessage(event: ChatEvent, { isWatching, open, t }: Toast
   if (event.type !== "message.created" || event.muted) return;
   const { message } = event;
   if (message.sender.mine || isWatching(message.chatId)) return;
-  toast.info(message.sender.name, {
+  toast.success(isolate(message.sender.name), {
     id: `message-${message.chatId}`,
-    description: messagePreview(message.body),
+    description: isolate(messagePreview(message.body)),
     action: { label: t("messages.toast.open"), onClick: () => open(message.chatId) },
   });
 }

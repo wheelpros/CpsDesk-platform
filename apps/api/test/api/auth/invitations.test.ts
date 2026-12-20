@@ -10,6 +10,8 @@ import {
   withTenant,
   type Db,
 } from "@cpsdesk/db";
+import { joinedThroughGoogle } from "../support/google-only";
+import { agencyIdOf } from "../support/people";
 import {
   freshAddress,
   hostOf,
@@ -80,6 +82,12 @@ describe("sending an invitation", () => {
   it("refuses someone who already has a password", async () => {
     const res = await invite("acme", demoEmail("admin", "acme"));
     expect(res.statusCode).toBe(409);
+  });
+
+  it("refuses someone who already joined through Google", async () => {
+    const email = demoEmail("account_manager", "acme");
+    await joinedThroughGoogle(owner.db, await agencyIdOf(testApp.app, "acme"), email);
+    expect((await invite("acme", email)).statusCode).toBe(409);
   });
 
   it("can't reach another agency's people", async () => {

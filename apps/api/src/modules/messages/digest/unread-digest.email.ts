@@ -9,16 +9,7 @@ const CHATS_SHOWN = 5;
 export interface DigestChat {
   name: string;
   unread: number;
-  /** The newest message, already shortened. */
-  preview: string;
 }
-
-/** Keeps names and previews in their own direction inside the other language. */
-const isolate = (value: string) => `\u2068${value}\u2069`;
-
-/** Same shape in every language; a deleted newest message leaves no preview. */
-const chatLine = ({ name, unread, preview }: DigestChat) =>
-  `${isolate(name)} (${unread})${preview ? `: ${isolate(preview)}` : ""}`;
 
 interface DigestEmailInput {
   locale: Locale;
@@ -29,14 +20,14 @@ interface DigestEmailInput {
   url: string;
 }
 
-/** Each unread chat with its count and newest message, and a link to Messages. */
+/** Each unread chat with its count and a link to Messages. */
 export function unreadDigestEmail(input: DigestEmailInput): OutgoingMail {
   const { locale, brand, to, chats, url } = input;
   const copy = DIGEST_COPY[locale];
   const count = chats.reduce((sum, chat) => sum + chat.unread, 0);
   const hidden = chats.length - CHATS_SHOWN;
   const paragraphs = [
-    ...chats.slice(0, CHATS_SHOWN).map(chatLine),
+    ...chats.slice(0, CHATS_SHOWN).map((chat) => copy.from(chat.name) + " (" + chat.unread + ")"),
     ...(hidden > 0 ? [copy.more(hidden)] : []),
     copy.body,
   ];

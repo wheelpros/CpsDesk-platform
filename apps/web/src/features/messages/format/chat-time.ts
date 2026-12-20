@@ -45,7 +45,7 @@ export function listTime(iso: string, language: string, t: TFunction, now = new 
 
 /** "last seen today at 14:05", "last seen yesterday at …", "last seen 3 Dec at …". */
 export function lastSeen(iso: string, language: string, t: TFunction, now = new Date()): string {
-  const time = clockTime(iso, language);
+  const time = "\u2066" + clockTime(iso, language) + "\u2069";
   const days = daysAgo(iso, now);
   if (days === 0) return t("messages.presence.seenToday", { time });
   if (days === 1) return t("messages.presence.seenYesterday", { time });

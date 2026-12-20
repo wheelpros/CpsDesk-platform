@@ -26,7 +26,7 @@ The [preference regression](../../apps/api/test/api/isolation/notifications.test
 
 Unread message email is a separate setting from notification categories. The [digest handler](../../apps/api/src/modules/messages/digest/unread-digest.service.ts) receives agency and user IDs. It reads current preferences and visible unread chats, resolves the active agency and prepares the recipient's email. The [settings repository](../../apps/api/src/modules/messages/digest/message-settings.repository.ts) stores when delivery last occurred.
 
-The [digest regression](../../apps/api/test/api/isolation/message-digests.test.ts) creates a conversation in each agency and changes one owner's preference after the messages arrive. The first delivery goes to Acme. When Beta opts back in, only Beta receives a new email. Check both text and HTML for the expected preview and agency link.
+The [digest regression](../../apps/api/test/api/isolation/message-digests.test.ts) creates a conversation in each agency and changes one owner's preference after the messages arrive. The first delivery goes to Acme. When Beta opts back in, only Beta receives a new email. Check that both text and HTML contain the correct agency link and omit all message previews.
 
 The test invokes the handler directly. The [Redis test](../../apps/api/test/api/platform/delayed-jobs.test.ts) separately checks duplicate scheduling. These cases do not establish delivery guarantees across worker restarts or through a real mail provider.
 

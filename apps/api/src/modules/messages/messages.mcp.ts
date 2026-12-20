@@ -1,6 +1,9 @@
 import { Injectable } from "@nestjs/common";
 import {
   chatsOutput,
+  clientChatsInput,
+  clientThreadInput,
+  clientThreadOutput,
   contactsOutput,
   pageInput,
   threadInput,
@@ -50,31 +53,33 @@ export class MessageReads {
         async (p, q) => {
           const people = await this.contacts.list(p.agencyId, viewer(p));
           return pageOfItems(
-            people.filter((person) => person.userId !== null),
+            people.filter((person) => person.role !== "client"),
             q.page,
           );
         },
       ),
       readTool(
         "list_client_chats",
-        "List your client conversations with unread counts.",
-        pageInput,
+        "List your client chats, optionally filtered by memberId.",
+        clientChatsInput,
         chatsOutput,
-        (p, q) => this.list(p, q.page, "client"),
+        (p, q) => this.list(p, q.page, "client", q.memberId),
       ),
       readTool(
         "read_client_chat",
-        "Read a client conversation by chat ID. Use before for older messages. Leaves unread marks unchanged.",
-        threadInput,
-        threadOutput,
-        (p, q) => this.thread.history(p.agencyId, viewer(p), "client", q.id, q.before),
+        "Read by chat ID and memberId (null for removed members). Leaves unread marks unchanged.",
+        clientThreadInput,
+        clientThreadOutput,
+        (p, q) => this.thread.history(p.agencyId, viewer(p), "client", q.id, q.before, q.memberId),
       ),
     ];
   }
-  private async list(p: StaffPrincipal, page: number, kind: "staff" | "client") {
+  private async list(p: StaffPrincipal, page: number, kind: "staff" | "client", memberId?: string) {
     const { items } = await this.chats.listForViewer(p.agencyId, viewer(p));
     return pageOfItems(
-      items.filter((chat) => chat.kind === kind),
+      items.filter(
+        (chat) => chat.kind === kind && (!memberId || chat.counterpart.userId === memberId),
+      ),
       page,
     );
   }

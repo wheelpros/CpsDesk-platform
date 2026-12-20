@@ -10,11 +10,15 @@ export function filterChats(
   chats: readonly ChatSummary[],
   tab: InboxTab,
   search: string,
+  unreadOnly = false,
 ): ChatSummary[] {
   const needle = search.trim().toLocaleLowerCase();
   return chats.filter(
     (chat) =>
       (tab === "all" || chat.kind === KIND_OF_TAB[tab]) &&
-      chat.counterpart.name.toLocaleLowerCase().includes(needle),
+      (!unreadOnly || chat.unread > 0) &&
+      [chat.counterpart.name, chat.counterpart.company?.name].some((value) =>
+        value?.toLocaleLowerCase().includes(needle),
+      ),
   );
 }

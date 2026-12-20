@@ -17,6 +17,7 @@ export const LANGUAGES = [
     director: "Acme Director",
     manager: "Sara Account Manager",
     client: "Northwind Trading",
+    owner: "Northwind Owner",
   },
   {
     name: "Arabic",
@@ -26,6 +27,7 @@ export const LANGUAGES = [
     director: "مدير بيتا",
     manager: "مديرة الحسابات",
     client: "مطاعم الواحة",
+    owner: "صاحب مطاعم الواحة",
   },
 ] as const;
 
@@ -33,12 +35,17 @@ export type Language = (typeof LANGUAGES)[number];
 
 export const emailOf = (role: string, { subdomain }: Language) => `${role}@${subdomain}.test`;
 
-/** A second person in their own browser, signed in, for a chat seen from both sides. */
-export async function secondPerson(browser: Browser, language: Language, role: string) {
-  const context = await browser.newContext();
+/** Give every participant the same phone login and language handling as the first page. */
+export async function participantPage(browser: Browser, like: Page) {
+  const context = await browser.newContext({ viewport: like.viewportSize() });
   await browseLikeAgencyVisitors(context);
   const page = await context.newPage();
   await page.addLocatorHandler(slideshowIntro(page), (intro) => intro.click());
+  return page;
+}
+
+export async function secondPerson(browser: Browser, language: Language, role: string, like: Page) {
+  const page = await participantPage(browser, like);
   await signIn(page, language.subdomain, emailOf(role, language));
   return page;
 }
@@ -47,7 +54,11 @@ export async function secondPerson(browser: Browser, language: Language, role: s
 export async function openChatWith(page: Page, m: Copy, name: string) {
   await page.getByRole("button", { name: m.newChat }).click();
   await page.getByPlaceholder(m.searchPeople).fill(name);
-  await page.getByRole("option", { name: new RegExp(name) }).click();
+  await page
+    .getByRole("option", { name: new RegExp(name) })
+    .filter({ hasText: name })
+    .first()
+    .click();
   await expect(page.getByRole("textbox", { name: m.typeMessage })).toBeVisible();
 }
 

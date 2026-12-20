@@ -4,7 +4,7 @@ import { Composer } from "../composer/composer";
 import type { ComposerMode } from "../composer/composer-mode";
 import { ReadOnlyBar } from "../composer/read-only-bar";
 import { DetailsSlot, ROOMY_QUERY } from "../details/details-slot";
-import { LoadFailure } from "@/shared/ui/load-failure";
+import { UnavailableChat } from "./unavailable-chat";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { ChatHeader } from "./chat-header";
 import { MessageList } from "./list/message-list";
@@ -32,12 +32,7 @@ export function ChatPanel({ chatId, initialLink, focusMessageId, onBack }: ChatP
   const { remove } = useChangeMessage(chatId);
   useMarkRead(chatId, messages);
 
-  if (query.isError)
-    return (
-      <div className="flex-1 p-6">
-        <LoadFailure error={query.error} />
-      </div>
-    );
+  if (query.isError) return <UnavailableChat error={query.error} onBack={onBack} />;
   if (!newest)
     return (
       <div className="flex-1">
@@ -56,6 +51,7 @@ export function ChatPanel({ chatId, initialLink, focusMessageId, onBack }: ChatP
           onBack={onBack}
         />
         <MessageList
+          welcome={chat.readOnly ? null : chat.counterpart.name}
           chatId={chatId}
           messages={messages}
           theirs={newest.theirs}
@@ -69,9 +65,15 @@ export function ChatPanel({ chatId, initialLink, focusMessageId, onBack }: ChatP
           onDelete={setDeleting}
         />
         {chat.readOnly ? (
-          <ReadOnlyBar name={chat.counterpart.name} />
+          <ReadOnlyBar person={chat.counterpart} />
         ) : (
-          <Composer chatId={chatId} mode={mode} onModeChange={setMode} initialLink={firstLink} />
+          <Composer
+            recipient={chat.counterpart.name}
+            chatId={chatId}
+            mode={mode}
+            onModeChange={setMode}
+            initialLink={firstLink}
+          />
         )}
       </section>
       <DetailsSlot page={newest} open={detailsOpen} onOpenChange={setDetailsOpen} />

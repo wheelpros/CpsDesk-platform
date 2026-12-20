@@ -29,7 +29,11 @@ export class PermissionService {
   }
 
   /** Those of these people who hold a permission. */
-  async holders(agencyId: string, users: UserRow[], permission: Permission): Promise<UserRow[]> {
+  async holders<T extends PermissionSubject>(
+    agencyId: string,
+    users: T[],
+    permission: Permission,
+  ): Promise<T[]> {
     const { roles, people } = await this.rows.rowsForPermission(agencyId, permission);
     const byRole = new Map<string | null, boolean>(roles.map((row) => [row.role, row.allowed]));
     const byPerson = new Map(people.map((row) => [row.userId, row.allowed]));

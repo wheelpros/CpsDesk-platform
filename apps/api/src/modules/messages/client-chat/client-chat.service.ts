@@ -27,11 +27,19 @@ export class ClientChatService {
     private readonly render: MessageRenderService,
   ) {}
 
-  async preview(agencyId: string, user: UserRow, clientId: string): Promise<ClientChatPreview> {
+  async preview(
+    agencyId: string,
+    user: UserRow,
+    clientId: string,
+    memberId: string,
+  ): Promise<ClientChatPreview> {
     const viewer = await this.viewers.of(agencyId, user);
     const key =
-      viewer.kind === "staff" && isUuid(clientId)
-        ? await this.contacts.keyFor(agencyId, viewer, { kind: "client", clientId })
+      viewer.kind === "staff" &&
+      isUuid(clientId) &&
+      typeof memberId === "string" &&
+      isUuid(memberId)
+        ? await this.contacts.keyFor(agencyId, viewer, { kind: "client", clientId, memberId })
         : null;
     if (!key) throw notFound();
     const record = await this.chats.byKey(agencyId, viewer.id, key);

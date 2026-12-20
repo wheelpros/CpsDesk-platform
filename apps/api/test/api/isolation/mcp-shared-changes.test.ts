@@ -90,6 +90,11 @@ it("never widens an existing personal approval to a shared change", async () => 
 
 it("sends text only to the selected type of chat and a targeted staff announcement", async () => {
   const body = "Confirmed text";
+  const wrong = await send({
+    name: "send_client_message",
+    args: { id: own.clientChat, memberId: crypto.randomUUID(), body },
+  });
+  expect(await wrong.json()).toMatchObject({ result: { isError: true } });
   expect(
     await (await send({ name: "send_message", args: { id: own.clientChat, body } })).json(),
   ).toHaveProperty("result.isError", true);
@@ -98,14 +103,14 @@ it("sends text only to the selected type of chat and a targeted staff announceme
   for (const [name, args, recipient] of [
     ["send_message", { id: own.chat }, reviewer],
     ["send_message", { recipientId: own.reviewer }, reviewer],
-    ["send_client_message", { id: own.clientChat }, client],
-    ["send_client_message", { recipientId: own.clientId }, client],
+    ["send_client_message", { memberId: own.memberId, id: own.clientChat }, client],
+    ["send_client_message", { memberId: own.memberId, recipientId: own.clientId }, client],
   ] as const)
     expect((await prepare(send, name, { ...args, body })).summary).toContain(
       'id = "' + recipient + '" (',
     );
   await apply(send, "send_message", { id: own.chat, body });
-  await apply(send, "send_client_message", { id: own.clientChat, body });
+  await apply(send, "send_client_message", { memberId: own.memberId, id: own.clientChat, body });
   await apply(send, "send_announcement", {
     audience: "team",
     everyone: false,

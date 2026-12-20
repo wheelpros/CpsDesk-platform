@@ -1,9 +1,9 @@
 import { Injectable } from "@nestjs/common";
 import { DIRECTOR_ROLE } from "@cpsdesk/permissions";
-import { ChatPartiesRepository } from "../access/chat-parties.repository";
-import { canSee, type ChatPerson, type ChatSide } from "../access/chat-rules";
+import { MessageStaffService } from "../access/message-staff.service";
+import { canWrite, type ChatPerson, type ChatSide } from "../access/chat-rules";
 import type { MessagingViewer } from "../access/messaging-viewer";
-import type { ChatRecord } from "../chats/chats.repository";
+import { ChatsRepository, type ChatRecord } from "../chats/chats.repository";
 
 export interface Recipient {
   side: ChatSide;
@@ -20,22 +20,38 @@ const staffViewer = (person: ChatPerson): MessagingViewer => ({
 /** The people who see a chat right now: one on each side, if they may. */
 @Injectable()
 export class ChatAudienceService {
-  constructor(private readonly parties: ChatPartiesRepository) {}
+  constructor(
+    private readonly chats: ChatsRepository,
+    private readonly staff: MessageStaffService,
+  ) {}
 
+  /** After commit the member may already have been removed or the manager changed. */
   async of(agencyId: string, record: ChatRecord): Promise<Recipient[]> {
-    const { parties } = record;
-    const sideB = parties.peer ? staffViewer(parties.peer) : await this.ownerOf(agencyId, record);
-    const candidates: Recipient[] = [
-      { side: "a", viewer: staffViewer(parties.staff) },
-      ...(sideB ? [{ side: "b" as const, viewer: sideB }] : []),
-    ];
-    return candidates.filter((recipient) => canSee(parties, recipient.viewer));
+    const fresh = await this.chats.find(agencyId, record.chat.staffUserId, record.chat.id);
+    if (!fresh) return [];
+    await this.staff.checkAnswerers(agencyId, [fresh]);
+    return this.participants(fresh);
   }
 
-  private async ownerOf(agencyId: string, record: ChatRecord): Promise<MessagingViewer | null> {
-    const client = record.parties.client;
-    const ownerId = client ? await this.parties.ownerOf(agencyId, client.id) : null;
-    if (!client || !ownerId) return null;
-    return { kind: "client", id: ownerId, name: client.name, clientAccountId: client.id };
+  participants({ parties }: ChatRecord): Recipient[] {
+    const client = parties.client;
+    const member = client?.member;
+    const sideB: MessagingViewer | null = parties.peer
+      ? staffViewer(parties.peer)
+      : client && member?.active
+        ? {
+            kind: "client",
+            id: member.id,
+            name: member.name,
+            clientAccountId: client.id,
+            isOwner: member.isOwner,
+          }
+        : null;
+    if (!sideB) return [];
+    const candidates: Recipient[] = [
+      { side: "a", viewer: staffViewer(parties.staff) },
+      { side: "b", viewer: sideB },
+    ];
+    return candidates.filter((recipient) => canWrite(parties, recipient.viewer));
   }
 }

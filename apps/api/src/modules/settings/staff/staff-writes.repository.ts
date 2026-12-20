@@ -6,6 +6,8 @@ import {
   eq,
   isNull,
   isUniqueViolation,
+  joinedSql,
+  not,
   recordAudit,
   sessions,
   users,
@@ -100,7 +102,7 @@ export class StaffWritesRepository {
       const [pending] = await tx
         .select({ id: users.id })
         .from(users)
-        .where(and(eq(users.id, id), isNull(users.passwordHash), isNull(users.googleSubject)));
+        .where(and(eq(users.id, id), not(joinedSql(users))));
       if (!pending) return null;
       const token = await issueInvitation(tx, agencyId, {
         userId: id,

@@ -1,3 +1,5 @@
+import { RoleTag } from "../counterpart/role-tag";
+import { CompanyLine } from "../counterpart/company-line";
 import type { ChatPage } from "@cpsdesk/contracts";
 import { ArrowLeft, PanelRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -33,9 +35,13 @@ export function ChatHeader({ page, detailsOpen, onToggleDetails, onBack }: ChatH
       </Button>
       <CounterpartAvatar counterpart={counterpart} online={page.presence?.online} />
       <div className="grid min-w-0 flex-1">
-        <h2 className="truncate text-[15px] font-bold">
-          <bdi>{counterpart.name}</bdi>
-        </h2>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+          <h2 className="truncate text-[15px] font-bold">
+            <bdi>{counterpart.name}</bdi>
+          </h2>
+          <RoleTag person={counterpart} />
+        </div>
+        <CompanyLine person={counterpart} />
         <p className="truncate text-[12.5px] text-ink-muted" aria-live="polite">
           <PresenceText presence={page.presence} typing={typing} />
         </p>

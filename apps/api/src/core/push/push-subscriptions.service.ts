@@ -15,12 +15,12 @@ export class PushSubscriptionsService {
   ) {}
 
   async key(agencyId: string, user: UserRow): Promise<PushKey> {
-    await this.listeners.assert(agencyId, user);
+    this.listeners.assert(user);
     return { publicKey: this.sender.publicKey };
   }
 
   async subscribe(agencyId: string, user: UserRow, input: PushSubscriptionInput): Promise<void> {
-    await this.listeners.assert(agencyId, user);
+    this.listeners.assert(user);
     await this.subscriptions.save(agencyId, user.id, input);
   }
 

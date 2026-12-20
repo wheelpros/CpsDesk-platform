@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { accountTokens, createDb, sql, users, withTenant, type Db } from "@cpsdesk/db";
+import { joinedThroughGoogle } from "../support/google-only";
 import { agencyIdOf, caller, signInAs } from "../support/people";
 import { hostOf, originOf, signIn, startTestApp, type TestApp } from "../support/test-app";
 
@@ -59,6 +60,25 @@ describe("a client's team", () => {
       ["client@acme.test", true, true],
       ["teammate@acme.test", false, false],
     ]);
+  });
+
+  it("counts a teammate who joined through Google as joined, not as a pending invitation", async () => {
+    const email = "gina@northwind.test";
+    const invited = (await invite(email)).json() as Team;
+    const { id } = invited.invites.find((i) => i.email === email)!;
+    await joinedThroughGoogle(ownerDb.db, acmeId, email);
+
+    const now = await team();
+    expect(now.people.map((p) => p.email)).toContain(email);
+    expect(now.invites).toEqual([]);
+    expect(now.seatsUsed).toBe(2);
+    const invitePath = `/api/me/team/invites/${id}`;
+    expect((await call(owner, "POST", `${invitePath}/resend`)).statusCode).toBe(404);
+    expect((await call(owner, "DELETE", invitePath)).statusCode).toBe(404);
+
+    const removed = await call(owner, "DELETE", `/api/me/team/${id}`);
+    expect(removed.statusCode, removed.body).toBe(200);
+    expect(removed.json().seatsUsed).toBe(1);
   });
 
   it("is the owner's alone", async () => {

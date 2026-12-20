@@ -9,12 +9,16 @@ type Contact = { userId: string | null; clientId: string | null };
 const contactsOf = async (subdomain: string): Promise<Contact[]> =>
   (await call("GET", "/api/messages/contacts", host(subdomain))).json().items;
 
+async function clientTarget(subdomain: string) {
+  const member = (await contactsOf(subdomain)).find((c) => c.clientId && c.userId)!;
+  return { kind: "client", clientId: member.clientId, memberId: member.userId };
+}
+
 describe("messages across agencies", () => {
   it("never opens a chat with another agency's client or staff", async () => {
-    const [betaClient] = await clientsOf("beta");
     const betaPerson = (await contactsOf("beta")).find((c) => c.userId)!;
     for (const body of [
-      { kind: "client", clientId: betaClient!.id },
+      await clientTarget("beta"),
       { kind: "person", userId: betaPerson.userId },
     ]) {
       const res = await call("POST", "/api/messages/chats", host("acme"), body);
@@ -25,10 +29,7 @@ describe("messages across agencies", () => {
 
   it("lists only the agency's own people, clients and chats", async () => {
     const betaChat = (
-      await call("POST", "/api/messages/chats", host("beta"), {
-        kind: "client",
-        clientId: (await clientsOf("beta"))[0]!.id,
-      })
+      await call("POST", "/api/messages/chats", host("beta"), await clientTarget("beta"))
     ).json();
     const betaIds = new Set((await contactsOf("beta")).map((c) => c.userId ?? c.clientId));
     const acme = await contactsOf("acme");
@@ -38,12 +39,8 @@ describe("messages across agencies", () => {
   });
 
   it("never reads, writes to or marks another agency's chat", async () => {
-    const [betaClient] = await clientsOf("beta");
     const betaChat = (
-      await call("POST", "/api/messages/chats", host("beta"), {
-        kind: "client",
-        clientId: betaClient!.id,
-      })
+      await call("POST", "/api/messages/chats", host("beta"), await clientTarget("beta"))
     ).json();
     const sent = (
       await call("POST", `/api/messages/chats/${betaChat.id}/messages`, host("beta"), {
@@ -83,10 +80,7 @@ describe("messages across agencies", () => {
     expect(betaItems.some((o) => acmeIds.has(o.id))).toBe(false);
 
     const acmeChat = (
-      await call("POST", "/api/messages/chats", host("acme"), {
-        kind: "client",
-        clientId: (await clientsOf("acme"))[0]!.id,
-      })
+      await call("POST", "/api/messages/chats", host("acme"), await clientTarget("acme"))
     ).json();
     for (const item of betaItems) {
       const res = await call("POST", `/api/messages/chats/${acmeChat.id}/messages`, host("acme"), {
@@ -102,10 +96,7 @@ describe("messages across agencies", () => {
 
   it("never finds another agency's messages", async () => {
     const betaChat = (
-      await call("POST", "/api/messages/chats", host("beta"), {
-        kind: "client",
-        clientId: (await clientsOf("beta"))[0]!.id,
-      })
+      await call("POST", "/api/messages/chats", host("beta"), await clientTarget("beta"))
     ).json();
     await call("POST", `/api/messages/chats/${betaChat.id}/messages`, host("beta"), {
       body: "Beta-only quarterly numbers",
@@ -120,18 +111,45 @@ describe("messages across agencies", () => {
   });
 
   it("never shows another agency's client chat on a profile", async () => {
-    const [betaClient] = await clientsOf("beta");
-    const res = await call("GET", `/api/messages/clients/${betaClient!.id}/chat`, host("acme"));
+    const target = await clientTarget("beta");
+    const res = await call(
+      "GET",
+      `/api/messages/clients/${target.clientId}/chat?memberId=${target.memberId}`,
+      host("acme"),
+    );
     expect(res.statusCode).toBe(404);
     expect(res.json()).toEqual({ error: { code: "not_found", message: "Not found" } });
   });
 
+  it("gives the same response for a foreign, mismatched, missing or malformed member", async () => {
+    const target = await clientTarget("acme");
+    const other = (await clientsOf("acme")).find((c) => c.id !== target.clientId)!;
+    const wrong = (await contactsOf("acme")).find((c) => c.clientId === other.id)!;
+    for (const memberId of [
+      (await clientTarget("beta")).memberId,
+      wrong.userId,
+      crypto.randomUUID(),
+      "broken",
+      null,
+    ]) {
+      const requests = [
+        call("POST", "/api/messages/chats", host("acme"), { ...target, memberId }),
+        call(
+          "GET",
+          `/api/messages/clients/${target.clientId}/chat?memberId=${memberId}`,
+          host("acme"),
+        ),
+      ];
+      for (const res of await Promise.all(requests)) {
+        expect(res.statusCode).toBe(404);
+        expect(res.json()).toEqual({ error: { code: "not_found", message: "Not found" } });
+      }
+    }
+  });
+
   it("never mutes another agency's chat", async () => {
     const betaChat = (
-      await call("POST", "/api/messages/chats", host("beta"), {
-        kind: "client",
-        clientId: (await clientsOf("beta"))[0]!.id,
-      })
+      await call("POST", "/api/messages/chats", host("beta"), await clientTarget("beta"))
     ).json();
     const res = await call("PUT", `/api/messages/chats/${betaChat.id}/mute`, host("acme"), {
       duration: "8h",

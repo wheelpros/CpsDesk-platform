@@ -51,7 +51,7 @@ const phase = createPhaseSchema.omit({ idempotencyKey: true }).extend({ projectI
 const review = reviewReportSchema.omit({ version: true }).extend({ reportId: id }).strict();
 export const sharedInputs = {
   send_message: message,
-  send_client_message: message,
+  send_client_message: message.safeExtend({ memberId: id }),
   send_announcement: sendAnnouncementSchema
     .strict()
     .refine((input) => !input.everyone || !input.recipientIds.length),

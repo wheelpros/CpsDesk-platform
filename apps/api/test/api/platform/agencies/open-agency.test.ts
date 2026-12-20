@@ -1,9 +1,11 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { openAgencySchema } from "@cpsdesk/contracts";
+import { createDb } from "@cpsdesk/db";
 import { create } from "../../../../src/cli/agencies/create";
 import type { Mailer, OutgoingMail } from "../../../../src/core/mail/mailer";
 import { openAgency, type PlatformAccess } from "../../../../src/platform/agencies/open-agency";
 import { freshAddress, hostOf, originOf, startTestApp, type TestApp } from "../../support/test-app";
+import { joinedThroughGoogle } from "../../support/google-only";
 import { platformAccess } from "../../support/platform-access";
 
 let testApp: TestApp;
@@ -72,6 +74,18 @@ describe("opening an agency", () => {
     expect((await accept("agency2", sent[0]!)).statusCode).toBe(200);
     const third = await openAgency(agency("agency2"), access());
     expect(third).toMatchObject({ isNew: false, invitation: "not_needed" });
+    expect(sent).toHaveLength(1);
+  });
+
+  it("does not invite a Director who already joined through Google", async () => {
+    const request = agency("agency5");
+    const { agencyId } = await openAgency(request, access());
+    const owner = createDb(testApp.database.ownerUrl, 1);
+    await joinedThroughGoogle(owner.db, agencyId, request.director.email);
+    await owner.pool.end();
+
+    const again = await openAgency(request, access());
+    expect(again).toMatchObject({ isNew: false, invitation: "not_needed" });
     expect(sent).toHaveLength(1);
   });
 

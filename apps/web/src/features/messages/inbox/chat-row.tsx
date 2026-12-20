@@ -1,3 +1,5 @@
+import { RoleTag } from "../counterpart/role-tag";
+import { CompanyLine } from "../counterpart/company-line";
 import type { ChatSummary } from "@cpsdesk/contracts";
 import { BellOff, Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -32,10 +34,17 @@ export function ChatRow({ chat, selected, onOpen }: ChatRowProps) {
         <span className="flex min-w-0 items-center gap-1.5">
           <bdi className="flex-1 truncate font-bold">{chat.counterpart.name}</bdi>
           {last && (
-            <span className={cn("text-xs text-ink-muted", hasUnread && "font-bold text-success")}>
+            <span
+              dir="ltr"
+              className={cn("text-xs text-ink-muted", hasUnread && "font-bold text-success")}
+            >
               {listTime(last.at, i18n.language, t)}
             </span>
           )}
+        </span>
+        <span className="flex min-w-0 items-center gap-1.5">
+          <RoleTag person={chat.counterpart} />
+          <CompanyLine person={chat.counterpart} />
         </span>
         <span className="flex min-w-0 items-center gap-1.5">
           <ChatPreview chat={chat} />

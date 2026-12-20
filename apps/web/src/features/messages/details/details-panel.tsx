@@ -1,7 +1,12 @@
+import { Link } from "@tanstack/react-router";
+import { useCan } from "@/features/auth/use-session";
+import { buttonVariants, Button } from "@/shared/ui/button";
+import { PrivateNote } from "../counterpart/private-note";
+import { RoleTag } from "../counterpart/role-tag";
+import { CompanyLine } from "../counterpart/company-line";
 import type { ChatPage } from "@cpsdesk/contracts";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/shared/ui/button";
 import { CounterpartAvatar } from "../counterpart/counterpart-avatar";
 import { PresenceText } from "../counterpart/presence-text";
 import { useTypingIn } from "../state/typing-store";
@@ -10,6 +15,7 @@ import { LinkedItems } from "./linked-items";
 /** About the other side of the chat, beside it on wide screens. */
 export function DetailsPanel({ page, onClose }: { page: ChatPage; onClose: () => void }) {
   const { t } = useTranslation();
+  const can = useCan();
   const typing = useTypingIn(page.chat.id);
   const { counterpart } = page.chat;
   return (
@@ -33,14 +39,26 @@ export function DetailsPanel({ page, onClose }: { page: ChatPage; onClose: () =>
           <p className="mt-2 text-base font-bold">
             <bdi>{counterpart.name}</bdi>
           </p>
+          <RoleTag person={counterpart} />
+          <CompanyLine stacked person={counterpart} />
           <p className="text-[12.5px] text-ink-muted">
             <PresenceText presence={page.presence} typing={typing} />
           </p>
         </div>
-        <dl className="border-t border-line py-2.5">
-          <dt className="text-[11.5px] text-ink-muted">{t("messages.details.role")}</dt>
-          <dd className="mt-0.5">{t(`messages.roles.${counterpart.role}`)}</dd>
-        </dl>
+        {counterpart.clientId && can("clients.details") && (
+          <Link
+            to="/clients/$id"
+            params={{ id: counterpart.clientId }}
+            className={buttonVariants({
+              variant: "secondary",
+              size: "sm",
+              className: "mb-4 w-full",
+            })}
+          >
+            {t("messages.details.openProfile")}
+          </Link>
+        )}
+        <PrivateNote person={counterpart} />
         <LinkedItems chatId={page.chat.id} />
         {page.chat.readOnly && (
           <p className="rounded-lg bg-warn-soft px-3 py-2 text-[13px] text-warn">
