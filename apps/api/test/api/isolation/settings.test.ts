@@ -70,6 +70,9 @@ describe("settings across agencies", () => {
       publicSlides: (await call("GET", "/api/agency/slides", host("acme"))).json().items,
       departments: (await call("GET", "/api/settings/departments", host("acme"))).json().items,
       staff: (await call("GET", "/api/settings/staff", host("acme"))).json().items,
+      permissionPeople: (
+        await call("GET", "/api/settings/permissions/people", host("acme"))
+      ).json(),
       options: (await call("GET", "/api/settings/staff/options", host("acme"))).json(),
     };
     const text = JSON.stringify(reads);

@@ -41,7 +41,7 @@ export type StaffPage = z.infer<typeof staffPageSchema>;
 export const staffOptionSchema = namedSchema.extend({ role: staffRoleSchema });
 export type StaffOption = z.infer<typeof staffOptionSchema>;
 
-/** What the staff form and the "one person" picker choose from: active staff, open departments. */
+/** What the staff form chooses from: active staff, open departments. */
 export const staffFormOptionsSchema = z.object({
   people: z.array(staffOptionSchema),
   departments: z.array(namedSchema),

@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { Combobox } from "@/shared/ui/combobox";
 import { EmptyState } from "@/shared/ui/empty-state";
-import { staffOptionsQuery } from "../../staff/staff-api";
+import { permissionPeopleQuery } from "../permissions-api";
 import { PermissionSearch } from "../areas/permission-search";
 import { useAreaFolding } from "../areas/use-area-folding";
 import { PersonPermissionsForm } from "./person-permissions-form";
@@ -19,8 +19,7 @@ interface PersonPermissionsProps {
 /** Pick someone, then allow or deny single permissions for them alone. */
 export function PersonPermissions({ personId, onChoose }: PersonPermissionsProps) {
   const { t } = useTranslation();
-  const options = useQuery(staffOptionsQuery);
-  const people = (options.data?.people ?? []).filter((person) => person.role !== "director");
+  const { data: people = [] } = useQuery(permissionPeopleQuery);
   const chosen = people.find((person) => person.id === personId);
   const [query, setQuery] = useState("");
   const folding = useAreaFolding(PERMISSION_AREAS, query.trim() !== "");

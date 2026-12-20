@@ -50,7 +50,7 @@ describe("Settings > Roles & permissions, by role", () => {
   });
 
   it("refuses unknown keys and giving a Director-only key to a role", async () => {
-    for (const permission of ["nope.never", "settings.manage"]) {
+    for (const permission of ["nope.never", "settings.manage", "staff.manage"]) {
       const res = await call(director, "PUT", "/api/settings/permissions/roles", {
         changes: [{ role: "admin", permission, allowed: true }],
       });
@@ -89,6 +89,11 @@ describe("Settings > Roles & permissions, one person", () => {
       changes: [{ permission: "permissions.manage", allowed: true }],
     });
     const delegate = await signInAs(testApp.app, "super_admin");
+    const people = await call(delegate, "GET", "/api/settings/permissions/people");
+    expect(people.statusCode).toBe(200);
+    expect(people.json()).toContainEqual({ id: ids.admin, name: "Lina Admin", role: "admin" });
+    expect(people.json()).not.toContainEqual(expect.objectContaining({ role: "director" }));
+    expect((await call(delegate, "GET", "/api/settings/staff/options")).statusCode).toBe(403);
     const handOut = await call(delegate, "PUT", `/api/settings/permissions/people/${ids.admin}`, {
       changes: [{ permission: "staff.manage", allowed: true }],
     });

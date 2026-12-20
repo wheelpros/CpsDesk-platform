@@ -1,4 +1,5 @@
 import {
+  isAssignable,
   isPermission,
   PERMISSION_AREAS,
   PERMISSIONS,
@@ -24,7 +25,10 @@ export function groupByArea<R extends { permission: string }>(
     .map((area) => ({
       area,
       rows: rows.filter(
-        (row) => isPermission(row.permission) && PERMISSIONS[row.permission].area === area,
+        (row) =>
+          isPermission(row.permission) &&
+          isAssignable(row.permission) &&
+          PERMISSIONS[row.permission].area === area,
       ),
     }))
     .filter((group) => group.rows.length > 0);

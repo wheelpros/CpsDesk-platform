@@ -137,7 +137,7 @@ Staff report on their own work at `/activity-reports`: a report of their own (`r
 
 ## Settings
 
-A hub at `/settings` with one page per section (`/settings/<section>`). Each tile shows only to people who hold its key: `settings.manage` for General, Branding, Sign-in page and Departments, `staff.manage` for Staff, `permissions.manage` for Roles & permissions (the Director holds all three unless they are granted). Routes are under `/api/settings`, and every change is recorded for Tracking.
+A hub at `/settings` with one page per section (`/settings/<section>`). Only the Director can open Staff or manage staff invitations. The `staff.manage` key ignores legacy grants and cannot be assigned. The Director can still delegate `settings.manage` for General, Branding, Sign-in page and Departments, and `permissions.manage` for Roles & permissions. The permission picker reads active staff names and roles through `/api/settings/permissions/people`. Routes are under `/api/settings`, and every change is recorded for Tracking.
 
 - **General**: the portal name (and its Arabic name), legal name, website, support email and WhatsApp, the starting language for new people, and the agency's time zone.
 - **Sign-in page**: up to eight slides (an image up to 10 MB, re-encoded to WebP, with a caption and an optional second line), shown, hidden and reordered. With none, the sign-in page keeps its built-in slides. `GET /api/agency/slides` serves the shown ones to visitors; a ninth answers 409 `slides_full`.

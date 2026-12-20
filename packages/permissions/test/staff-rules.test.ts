@@ -6,7 +6,7 @@ const manager: StaffMember = { id: "m", role: "account_manager", directorPermiss
 const delegate: StaffMember = {
   id: "x",
   role: "super_admin",
-  directorPermissions: ["staff.manage"],
+  directorPermissions: ["permissions.manage"],
 };
 const admin: StaffMember = { id: "a", role: "admin", directorPermissions: [] };
 
@@ -33,7 +33,10 @@ describe("staffActionRefusal", () => {
 });
 
 describe("permissionChangeRefusal", () => {
-  it("lets the Director change anything", () => {
+  it("keeps staff management out of individual overrides even for the Director", () => {
+    expect(permissionChangeRefusal(director, ["staff.manage"], null)).toBe(
+      "director_only_permission",
+    );
     expect(permissionChangeRefusal(director, ["permissions.manage"], "account_manager")).toBeNull();
   });
 

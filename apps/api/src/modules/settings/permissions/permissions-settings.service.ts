@@ -4,10 +4,12 @@ import type {
   PersonPermissions,
   RolePermissionChanges,
   RolePermissions,
+  StaffOption,
 } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
 import {
   decide,
+  isAssignable,
   isDirectorOnly,
   isPermission,
   permissionChangeRefusal,
@@ -22,7 +24,10 @@ import { isUuid, notFound } from "../../../core/http/not-found";
 import { PermissionsRepository } from "../../../core/permissions/permissions.repository";
 import { staffRefusal } from "../access/staff-refusal";
 import { StaffMembersRepository, type Staffer } from "../access/staff-members.repository";
+import { StaffListRepository } from "../staff/staff-list.repository";
 import { PermissionChoicesRepository, type RoleChoiceRow } from "./permission-choices.repository";
+
+const editablePermissions = PERMISSION_KEYS.filter(isAssignable);
 
 /** Settings > Roles & permissions: who may do what, by role and for one person. */
 @Injectable()
@@ -31,11 +36,12 @@ export class PermissionsSettingsService {
     private readonly choices: PermissionChoicesRepository,
     private readonly stored: PermissionsRepository,
     private readonly staff: StaffMembersRepository,
+    private readonly list: StaffListRepository,
   ) {}
 
   async roles(agencyId: string): Promise<RolePermissions> {
     const saved = await this.choices.roleChoices(agencyId);
-    return { rows: PERMISSION_KEYS.map((permission) => roleRow(permission, saved)) };
+    return { rows: editablePermissions.map((permission) => roleRow(permission, saved)) };
   }
 
   async prepareRoles(agencyId: string, actorId: string, input: RolePermissionChanges) {
@@ -63,13 +69,19 @@ export class PermissionsSettingsService {
     return this.roles(agencyId);
   }
 
+  /** Permission managers only need names and roles for the person picker. */
+  async people(agencyId: string): Promise<StaffOption[]> {
+    const people = await this.list.activePeople(agencyId);
+    return people.filter((person) => person.role !== "director");
+  }
+
   async person(agencyId: string, userId: string): Promise<PersonPermissions> {
     const person = isUuid(userId) ? await this.staff.find(agencyId, userId) : null;
     if (!person) throw notFound();
     const rows = await this.stored.rowsFor(agencyId, person.id, person.role);
     return {
       person: { id: person.id, name: person.name, role: person.role },
-      rows: PERMISSION_KEYS.map((permission) => personRow(person, permission, rows)),
+      rows: editablePermissions.map((permission) => personRow(person, permission, rows)),
     };
   }
 

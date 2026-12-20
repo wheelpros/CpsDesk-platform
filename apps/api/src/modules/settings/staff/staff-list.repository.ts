@@ -90,14 +90,14 @@ export class StaffListRepository {
     return (row as StaffRow | undefined) ?? null;
   }
 
+  activePeople(agencyId: string) {
+    return withTenant(this.db, agencyId, activeStaff);
+  }
+
   /** Active staff and open departments, for the pickers. */
   async options(agencyId: string) {
     return withTenant(this.db, agencyId, async (tx) => ({
-      people: await tx
-        .select({ id: users.id, name: users.name, role: users.role })
-        .from(users)
-        .where(and(eq(users.kind, "staff"), eq(users.status, "active")))
-        .orderBy(asc(users.name)),
+      people: await activeStaff(tx),
       departments: await tx
         .select({ id: departments.id, name: departments.name })
         .from(departments)
@@ -120,6 +120,15 @@ export class StaffListRepository {
     );
     return rows.map((row) => row.id);
   }
+}
+
+async function activeStaff(tx: TenantTx) {
+  const people = await tx
+    .select({ id: users.id, name: users.name, role: users.role })
+    .from(users)
+    .where(and(eq(users.kind, "staff"), eq(users.status, "active")))
+    .orderBy(asc(users.name));
+  return people.map((person) => ({ ...person, role: person.role! }));
 }
 
 function selectStaff(tx: TenantTx) {

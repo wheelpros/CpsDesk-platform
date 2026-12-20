@@ -1,6 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { and, eq, inArray, userPermissionOverrides, users, withTenant, type Db } from "@cpsdesk/db";
 import {
+  isAssignable,
   isDirectorOnly,
   isPermission,
   type Permission,
@@ -64,6 +65,7 @@ function directorKeysOf(
     .filter((grant) => grant.userId === userId)
     .map((grant) => grant.permission)
     .filter(isPermission)
+    .filter(isAssignable)
     .filter(isDirectorOnly)
     .sort();
 }

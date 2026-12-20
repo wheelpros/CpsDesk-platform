@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { projectFixtures } from "../support/project-fixtures";
 import { caller, signInAs } from "../support/people";
 import { hostOf, originOf, signIn, startTestApp, type TestApp } from "../support/test-app";
 import { demoStaffIds } from "./settings-calls";
@@ -140,21 +141,40 @@ describe("Settings > Staff", () => {
     expect(on.json().status).toBe("active");
   });
 
-  it("never lets anyone change the Director, or their own role or access", async () => {
+  it("protects the Director from deactivation", async () => {
     const director_ = ids.director!;
     const refused = await call(director, "PUT", `/api/settings/staff/${director_}/active`, {
       active: false,
     });
     expect(refused.json().error.code).toBe("director.active");
+  });
 
-    await call(director, "PUT", `/api/settings/permissions/people/${ids.super_admin}`, {
+  it("rejects new staff management grants and ignores existing ones on every request", async () => {
+    const id = ids.super_admin!;
+    const manager = await signInAs(testApp.app, "super_admin");
+    const url = `/api/settings/permissions/people/${id}`;
+    const grant = await call(director, "PUT", url, {
       changes: [{ permission: "staff.manage", allowed: true }],
     });
-    const manager = await signInAs(testApp.app, "super_admin");
-    const own = await call(manager, "PUT", `/api/settings/staff/${ids.super_admin}/active`, {
-      active: false,
-    });
-    expect(own.json().error.code).toBe("self.active");
+    expect(grant.statusCode).toBe(403);
+    const fixture = await projectFixtures(testApp);
+    try {
+      await fixture.grant(id, "staff.manage");
+      const me = (await call(manager, "GET", "/api/auth/me")).json();
+      expect(me.permissions).not.toContain("staff.manage");
+      expect((await call(manager, "GET", "/api/settings/staff")).statusCode).toBe(403);
+      expect((await call(manager, "GET", "/api/settings/staff/options")).statusCode).toBe(403);
+      expect((await call(manager, "POST", "/api/invitations", {})).statusCode).toBe(403);
+      const off = await call(manager, "PUT", `/api/settings/staff/${ids.admin}/active`, {
+        active: false,
+      });
+      expect(off.statusCode).toBe(403);
+      expect((await call(director, "GET", url)).json().rows).not.toContainEqual(
+        expect.objectContaining({ permission: "staff.manage" }),
+      );
+    } finally {
+      await fixture.close();
+    }
   });
 
   it("is closed to staff without staff.manage", async () => {

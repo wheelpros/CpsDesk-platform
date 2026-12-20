@@ -1,6 +1,7 @@
 import {
   personPermissionsSchema,
   rolePermissionsSchema,
+  staffOptionSchema,
   type PersonPermissionChanges,
   type PersonPermissions,
   type RolePermissionChanges,
@@ -26,6 +27,11 @@ export const permissionsApi = {
 
 /** Role changes move everyone's answer, so a role save drops every cached person too. */
 export const PERMISSIONS_KEY = ["settings", "permissions"] as const;
+
+export const permissionPeopleQuery = queryOptions({
+  queryKey: [...PERMISSIONS_KEY, "people"],
+  queryFn: () => request(staffOptionSchema.array(), `${PERMISSIONS}/people`),
+});
 
 export const rolePermissionsQuery = queryOptions({
   queryKey: [...PERMISSIONS_KEY, "roles"],
