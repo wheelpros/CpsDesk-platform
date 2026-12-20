@@ -45,6 +45,8 @@ export function ContactPicker({ contacts, busy, onPick, onHit }: Props) {
     t(`messages.roles.${roleOf(person)}`),
   );
   const waiting = searching && (words !== settled || hits.isPending);
+  const loading = !contacts || waiting;
+  const failed = !loading && searching && hits.isError;
   const matches = searching && !waiting ? hits.data?.items : undefined;
   return (
     <Command
@@ -103,14 +105,13 @@ export function ContactPicker({ contacts, busy, onPick, onHit }: Props) {
             ))}
           </CommandGroup>
         ) : null}
-        {!contacts || waiting ? (
-          <LoadingRows rows={2} />
-        ) : searching && hits.isError ? (
-          <LoadFailure error={hits.error} />
-        ) : (
+        {loading || failed ? null : (
           <CommandEmpty>{t(words ? "messages.empty.noMatch" : "messages.noContacts")}</CommandEmpty>
         )}
       </CommandList>
+      {/* Outside the list: a listbox may only hold options, not live messages. */}
+      {loading ? <LoadingRows rows={2} /> : null}
+      {failed ? <LoadFailure error={hits.error} /> : null}
     </Command>
   );
 }
