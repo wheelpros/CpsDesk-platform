@@ -39,6 +39,7 @@ it("refuses other agencies' targets across every change area", async () => {
     save_my_client_note: { id, body: "Do not save" },
     set_my_phase_status: { projectId: foreign.project, id: foreign.phase, status: "todo" },
     set_my_post_status: { id: foreign.post, status: "in_progress" },
+    set_my_post_estimate: { id: foreign.post, estimateMinutes: 30 },
     create_content_draft: post,
     update_content_draft: { ...post, id: foreign.post },
     create_form_draft: formBody(id),

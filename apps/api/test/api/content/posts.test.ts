@@ -151,7 +151,7 @@ describe("posts", () => {
     const start = { status: "in_progress" };
     expect(
       (await bed.f.call(bed.as.admin, "PUT", url + "/my-status", { status: "done" })).statusCode,
-    ).toBe(409);
+    ).toBe(422);
     expect((await bed.f.call(bed.as.admin, "PUT", url + "/my-status", start)).statusCode).toBe(422);
     const started = await bed.f.call(bed.as.admin, "PUT", url + "/my-status", {
       ...start,

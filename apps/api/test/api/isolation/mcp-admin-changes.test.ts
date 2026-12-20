@@ -63,7 +63,7 @@ it("paginates all 94 approved tools within the discovery budget", async () => {
     if (!cursor) break;
   }
   expect(cursor).toBeUndefined();
-  expect(names).toHaveLength(94);
+  expect(names).toHaveLength(95);
   const expected = Object.entries({ ...readAreas, ...changeAreas })
     .filter(([, scope]) => !team.includes(scope) && !isClientScope(scope))
     .map(([name]) => name);

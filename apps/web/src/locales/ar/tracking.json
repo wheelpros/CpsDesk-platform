@@ -84,6 +84,7 @@
       "topic": "الموضوع",
       "startsAt": "الوقت",
       "durationMinutes": "المدة",
+      "estimateMinutes": "الوقت التقديري",
       "hostUserId": "المضيف",
       "windowFrom": "من",
       "windowTo": "إلى",

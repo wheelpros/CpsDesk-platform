@@ -11,6 +11,7 @@ import { ContentViewerService } from "./content-viewer";
 import { ContentFilesController } from "./files/content-files.controller";
 import { ContentFilesRepository } from "./files/content-files.repository";
 import { ContentFilesService } from "./files/content-files.service";
+import { OwnEstimateRepository } from "./posts/own-part/own-estimate.repository";
 import { OwnPartController } from "./posts/own-part/own-part.controller";
 import { OwnPartRepository } from "./posts/own-part/own-part.repository";
 import { OwnPartService } from "./posts/own-part/own-part.service";
@@ -44,6 +45,7 @@ import { ClientContentService } from "./profile/client-content.service";
     PostWritesRepository,
     OwnPartService,
     OwnPartRepository,
+    OwnEstimateRepository,
     ApprovalService,
     ApprovalRepository,
     ContentFilesService,

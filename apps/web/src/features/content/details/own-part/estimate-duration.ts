@@ -22,6 +22,12 @@ export function estimateFromFields(hoursInput: string, minutesInput: string) {
   return total;
 }
 
+/** An estimate as the dialog's two fields; empty when there is none yet. */
+export function fieldsFromEstimate(total: number | null) {
+  if (total === null) return { hours: "", minutes: "" };
+  return { hours: String(Math.floor(total / 60)), minutes: String(total % 60) };
+}
+
 export function formatEstimate(total: number, language: string) {
   const hours = Math.floor(total / 60);
   const minutes = total % 60;

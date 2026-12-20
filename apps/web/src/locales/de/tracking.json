@@ -80,6 +80,7 @@
       "topic": "Thema",
       "startsAt": "Uhrzeit",
       "durationMinutes": "Dauer",
+      "estimateMinutes": "Geschätzte Zeit",
       "hostUserId": "Gastgeber",
       "windowFrom": "Von",
       "windowTo": "Bis",

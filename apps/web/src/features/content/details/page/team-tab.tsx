@@ -1,11 +1,12 @@
 import type { StaffPost } from "@cpsdesk/contracts";
-import { Clock } from "lucide-react";
 import { formatEstimate, summarizeEstimates } from "../own-part/estimate-duration";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
 import { FileList } from "@/shared/ui/file-list";
 import { PictureGrid } from "@/shared/ui/lightbox";
+import { EstimateLine } from "../own-part/estimate-line";
+import { OwnEstimate } from "../own-part/own-estimate";
 import { OwnNote } from "../own-part/own-note";
 import { OwnStatusSelect } from "../own-part/own-status-select";
 import { WorkStatusPill } from "../own-part/work-status-pill";
@@ -66,7 +67,7 @@ export function TeamTab({ post }: { post: StaffPost }) {
 
 /** Each person with their progress; the viewer sets their own, and the author sets anyone's in the form. */
 function TeamPeople({ post }: { post: StaffPost }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const me = useSignedInUser();
   if (post.teammates.length === 0) {
     return <p className="text-[13px] text-ink-muted">{t("content.details.noPeople")}</p>;
@@ -105,21 +106,7 @@ function TeamPeople({ post }: { post: StaffPost }) {
                 <bdi>{person.assignmentNote}</bdi>
               </p>
             )}
-            {(person.estimateMinutes !== null || person.requireEstimate) && (
-              <p className="flex items-center gap-1.5 text-xs text-ink-muted tabular-nums">
-                <Clock aria-hidden className="size-3.5 shrink-0" />
-                {person.estimateMinutes === null ? (
-                  t("content.form.estimatePending")
-                ) : (
-                  <>
-                    <span>{t("content.form.estimateLabel")}</span>
-                    <bdi className="font-semibold text-ink">
-                      {formatEstimate(person.estimateMinutes, i18n.language)}
-                    </bdi>
-                  </>
-                )}
-              </p>
-            )}
+            {mine ? <OwnEstimate postId={post.id} part={person} /> : <EstimateLine {...person} />}
             {mine ? (
               <OwnNote postId={post.id} note={person.workNote} />
             ) : (

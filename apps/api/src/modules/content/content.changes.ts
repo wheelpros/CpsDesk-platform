@@ -45,13 +45,30 @@ export class ContentChanges {
           requireChange(
             part && part.status !== work.status && canSetContentStatus(part, work.status),
           );
-          if (work.status === "in_progress" && needsContentEstimate(part))
-            requireChange(work.estimateMinutes);
+          if (needsContentEstimate(part, work.status)) requireChange(work.estimateMinutes);
           return {
             state: [post.version, post.teammates],
             names: { [post.id]: post.title },
             apply: async () => {
               await this.ownPart.set(agency.id, user, id, work, actor);
+              return id;
+            },
+          };
+        },
+      ),
+      change(
+        "set_my_post_estimate",
+        "Change your estimated minutes on an assigned post you have in progress.",
+        async ({ agency, user, actor }, { id, estimateMinutes }) => {
+          const post = await this.posts.get(agency.id, user, id);
+          requireChange(post.view === "staff" && post.can.setOwnStatus);
+          const part = post.teammates.find((t) => t.id === user.id);
+          requireChange(part?.status === "in_progress" && part.estimateMinutes !== estimateMinutes);
+          return {
+            state: [post.version, post.teammates],
+            names: { [post.id]: post.title },
+            apply: async () => {
+              await this.ownPart.setEstimate(agency.id, user, id, estimateMinutes, actor);
               return id;
             },
           };

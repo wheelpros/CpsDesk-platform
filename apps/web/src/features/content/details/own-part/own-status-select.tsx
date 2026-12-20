@@ -42,12 +42,13 @@ export function OwnStatusSelect({
     estimateMinutes: minutes ?? null,
   };
   const statusTrigger = useRef<HTMLButtonElement>(null);
-  const [prompt, setPrompt] = useState(false);
+  /** The status that waits for an estimate, while the dialog asks for it. */
+  const [awaiting, setAwaiting] = useState<ContentWorkStatus | null>(null);
   const save = useMutation({
     mutationFn: ({ next, estimate }: { next: ContentWorkStatus; estimate?: number }) =>
       contentApi.setMyStatus(postId, next, estimate),
     onSuccess: async () => {
-      setPrompt(false);
+      setAwaiting(null);
       toast.success(t("content.work.saved"));
       await refresh();
     },
@@ -55,23 +56,22 @@ export function OwnStatusSelect({
       if (
         error instanceof ApiRequestError &&
         error.status === 422 &&
-        save.variables?.next === "in_progress" &&
+        save.variables &&
         save.variables.estimate === undefined
       ) {
-        setPrompt(true);
+        setAwaiting(save.variables.next);
         return;
       }
       toast.error(errorMessage(error, t));
     },
   });
+  const askTitle = t(awaiting === "done" ? "content.form.finish" : "content.form.start");
   return (
     <>
       <WorkStatusSelect
         value={save.isPending && save.variables ? save.variables.next : status}
         onChange={(next) =>
-          next === "in_progress" && needsContentEstimate(part)
-            ? setPrompt(true)
-            : save.mutate({ next })
+          needsContentEstimate(part, next) ? setAwaiting(next) : save.mutate({ next })
         }
         options={CONTENT_WORK_STATUSES.filter((next) => canSetContentStatus(part, next))}
         triggerRef={statusTrigger}
@@ -79,12 +79,14 @@ export function OwnStatusSelect({
         wide={wide}
         disabled={save.isPending}
       />
-      {prompt && (
+      {awaiting && (
         <EstimateDialog
+          title={askTitle}
+          action={askTitle}
           restoreFocus={() => statusTrigger.current?.focus({ preventScroll: true })}
           pending={save.isPending}
-          close={() => setPrompt(false)}
-          submit={(estimate) => save.mutate({ next: "in_progress", estimate })}
+          close={() => setAwaiting(null)}
+          submit={(estimate) => save.mutate({ next: awaiting, estimate })}
         />
       )}
     </>

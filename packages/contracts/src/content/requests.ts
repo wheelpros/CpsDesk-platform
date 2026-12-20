@@ -91,6 +91,11 @@ export const myPostStatusSchema = z.object({
 });
 export type MyPostStatus = z.infer<typeof myPostStatusSchema>;
 
+export const myPostEstimateSchema = z.object({
+  estimateMinutes: z.int().positive().max(CONTENT_ESTIMATE_MAX_MINUTES),
+});
+export type MyPostEstimate = z.infer<typeof myPostEstimateSchema>;
+
 export const myPostNoteSchema = z.object({ workNote: optionalText(CONTENT_WORK_NOTE_MAX_LENGTH) });
 export type MyPostNote = z.infer<typeof myPostNoteSchema>;
 

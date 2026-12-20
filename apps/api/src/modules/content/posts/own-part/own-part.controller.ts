@@ -1,7 +1,9 @@
 import { Body, Controller, Param, Put } from "@nestjs/common";
 import {
+  myPostEstimateSchema,
   myPostNoteSchema,
   myPostStatusSchema,
+  type MyPostEstimate,
   type MyPostNote,
   type MyPostStatus,
   type Post,
@@ -28,6 +30,17 @@ export class OwnPartController {
     @CurrentActor() actor: Actor,
   ): Promise<Post> {
     return this.ownPart.set(agency.id, session.user, id, input, actor);
+  }
+
+  @Put("my-estimate")
+  setEstimate(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Param("id") id: string,
+    @Body(new ZodPipe(myPostEstimateSchema)) input: MyPostEstimate,
+    @CurrentActor() actor: Actor,
+  ): Promise<Post> {
+    return this.ownPart.setEstimate(agency.id, session.user, id, input.estimateMinutes, actor);
   }
 
   @Put("my-note")
