@@ -1,3 +1,4 @@
+import { ContactList } from "./contact-list";
 import { MESSAGE_SEARCH_MIN_LENGTH, type MessageSearchHit } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -46,6 +47,8 @@ export function InboxColumn({ search, selectedId, onOpen, onOpenHit }: InboxColu
           <LoadingRows rows={5} />
         ) : chats.isError ? (
           <LoadFailure error={chats.error} />
+        ) : !isStaff && !words ? (
+          <ContactList chats={matched} selectedId={selectedId} onOpen={onOpen} />
         ) : (
           <>
             {(!searching || matched.length > 0) && (

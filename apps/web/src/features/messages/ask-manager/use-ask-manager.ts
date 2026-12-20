@@ -9,15 +9,15 @@ import { messagesApi } from "../messages-api";
 import { contactsQuery } from "../messages-queries";
 
 /**
- * The company owner's account manager, and a way to open their chat with a
- * portal item ready on the first message. No manager, or not the owner: nothing.
+ * The member’s account manager, and a way to open their chat with a
+ * portal item ready on the first message. Only available for clients with an eligible manager.
  */
 export function useAskManager(link: LinkOption) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const user = useSignedInUser();
-  const isOwner = user.kind === "client" && user.ownsCompany;
-  const contacts = useQuery({ ...contactsQuery, enabled: isOwner });
+  const isClient = user.kind === "client";
+  const contacts = useQuery({ ...contactsQuery, enabled: isClient });
   const manager = contacts.data?.items.find(
     (contact): contact is ChatContact & { userId: string } =>
       contact.role === "account_manager" && contact.userId !== null,
@@ -31,7 +31,7 @@ export function useAskManager(link: LinkOption) {
   });
 
   return {
-    available: isOwner && manager !== undefined,
+    available: isClient && manager !== undefined,
     pending: open.isPending,
     ask: () => manager && open.mutate(manager),
   };

@@ -1,3 +1,4 @@
+import { useSignedInUser } from "@/features/auth/use-session";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -5,7 +6,7 @@ import { cn } from "@/shared/lib/cn";
 import { PageHeader } from "@/shared/ui/page-header";
 import { SearchBox } from "./search/search-box";
 import { InboxColumn } from "./inbox/inbox-column";
-import { NewChatDialog } from "./inbox/new-chat-dialog";
+import { NewChatDialog } from "./new-chat/new-chat-dialog";
 import { NotificationSettings } from "./settings/notification-settings";
 import { ChatPanel } from "./thread/chat-panel";
 import { EmptyChat } from "./thread/empty-chat";
@@ -17,6 +18,7 @@ const route = getRouteApi("/app/messages");
  * it is with. On a phone the list and the chat take turns.
  */
 export function MessagesPage() {
+  const isStaff = useSignedInUser().kind === "staff";
   const { t } = useTranslation();
   const { chat: openId, at, link } = route.useSearch();
   const navigate = useNavigate();
@@ -40,7 +42,7 @@ export function MessagesPage() {
         actions={
           <>
             <NotificationSettings />
-            <NewChatDialog onOpen={openChat} />
+            {isStaff && <NewChatDialog onOpen={openChat} />}
           </>
         }
         actionsClassName="shrink-0 flex-nowrap items-center"

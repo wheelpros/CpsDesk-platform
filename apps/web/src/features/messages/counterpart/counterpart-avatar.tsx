@@ -8,13 +8,13 @@ interface CounterpartAvatarProps {
   size?: "sm" | "md" | "lg";
 }
 
-/** A person's photo or initial, round; a client company's, rounded square. A dot while online. */
+/** A person's photo or initial, round; detached history, rounded square. A dot while online. */
 export function CounterpartAvatar({
   counterpart,
   online = false,
   size = "sm",
 }: CounterpartAvatarProps) {
-  const company = counterpart.role === "client";
+  const company = !counterpart.userId;
   return (
     <span className="relative shrink-0" aria-hidden>
       <Avatar size={size} className={cn(company && "rounded-xl")}>
