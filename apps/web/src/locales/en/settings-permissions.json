@@ -72,6 +72,7 @@
         "content": {
           "view_all": "See every client's content",
           "create": "Create content",
+          "edit": "Edit any content",
           "publish": "Publish content"
         },
         "projects": {

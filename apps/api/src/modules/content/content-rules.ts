@@ -22,12 +22,13 @@ export const canPublish = (viewer: Pick<StaffViewer, "holds">) =>
 export const canCreate = (viewer: Pick<StaffViewer, "holds">) =>
   viewer.holds.has("content.create") || canPublish(viewer);
 
+/** Drafts: whoever is on them, and holders of content.edit. Once scheduled or live, only publishers. */
 export function canEditPost(
   viewer: StaffViewer,
   post: Pick<PostFacts, "status" | "isOnPost">,
 ): boolean {
   if (canPublish(viewer)) return true;
-  return post.status === "draft" && post.isOnPost;
+  return post.status === "draft" && (viewer.holds.has("content.edit") || post.isOnPost);
 }
 
 /** Changing the team and deleting: publishers and the author. */
