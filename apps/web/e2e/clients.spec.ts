@@ -82,7 +82,7 @@ test.describe("Clients Management in English", () => {
     await expect(clients.getByText("No clients match “nothing-like-this”.")).toBeVisible();
   });
 
-  test("directors can manage stakeholders without an account merge option", async ({ page }) => {
+  test("directors can only view profiles in the stakeholders section", async ({ page }) => {
     await page.goto(agencyUrl("acme", "/clients"));
     await page.getByRole("searchbox").fill("teammate@acme");
     await page.getByRole("link", { name: "View Northwind Trading" }).click();
@@ -103,19 +103,13 @@ test.describe("Clients Management in English", () => {
     const teammate = page.getByRole("dialog", { name: "Nora Teammate" });
     await expect(teammate.getByText("Teammate", { exact: true })).toBeVisible();
     await expect(teammate.getByText("Active")).toBeVisible();
+    await expect(teammate.getByRole("button")).toHaveAccessibleName("Close");
     await expectNoViolations(page);
     await teammate.getByRole("button", { name: "Close" }).click();
     await expect(view).toBeFocused();
-    const actions = people.getByRole("button", { name: /Actions for .*Nora Teammate/ });
-    await actions.click();
-    await page.getByRole("menuitem", { name: "Make owner" }).click();
-    const transfer = page.getByRole("alertdialog");
-    await expect(transfer.getByRole("button", { name: "Make owner" })).toBeDisabled();
-    await transfer.getByRole("button", { name: "Cancel" }).click();
-    await actions.click();
-    await page.getByRole("menuitem", { name: "Remove" }).click();
-    await expect(page.getByRole("alertdialog")).toContainText("Nora Teammate");
-    await page.getByRole("button", { name: "Cancel" }).click();
+    for (const row of await people.getByRole("listitem").all()) {
+      await expect(row.getByRole("button")).toHaveAccessibleName(/^View profile for /);
+    }
     await expect(people.getByRole("combobox", { name: /merge/i })).toHaveCount(0);
   });
 
@@ -163,7 +157,8 @@ test.describe("Clients Management in English", () => {
     await inviteClient(page, company, `emma-${tag}@riverside.test`);
     const people = page.getByRole("region", { name: "Client’s stakeholders" });
     await expect(people.getByText("Invited")).toBeVisible();
-    await people.getByRole("button", { name: /View profile/ }).click();
+    await expect(people.getByRole("button")).toHaveAccessibleName(/View profile/);
+    await people.getByRole("button").click();
     const invited = page.getByRole("dialog", { name: "Emma Clark" });
     await expect(invited.getByText("Pending")).toBeVisible();
     await expect(invited.getByText("Date joined")).toHaveCount(0);
@@ -276,7 +271,10 @@ test.describe("Clients Management in Arabic", () => {
     const people = page.getByRole("region", { name: "أصحاب القرار" });
     await expect(people).toBeVisible();
     await expect(people.getByRole("combobox", { name: /دمج/ })).toHaveCount(0);
-    await people.getByRole("button", { name: /عرض الملف الشخصي.*صاحب مطاعم الواحة/ }).click();
+    await expect(people.getByRole("button")).toHaveAccessibleName(
+      /عرض الملف الشخصي.*صاحب مطاعم الواحة/,
+    );
+    await people.getByRole("button").click();
     const profile = page.getByRole("dialog", { name: "صاحب مطاعم الواحة" });
     await expect(profile.getByText("client@beta.test")).toBeVisible();
     await expectNoViolations(page);

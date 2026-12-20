@@ -42,20 +42,14 @@
       "joined": "Inscrit le {{date}}",
       "view": "Voir le profil",
       "viewNamed": "Voir le profil de {{name}}",
-      "actionsFor": "Actions pour {{name}}",
       "teammate": "Membre de l’équipe",
       "active": "Actif",
       "dateJoined": "Date d’inscription",
-      "makeOwner": "Nommer titulaire",
       "remove": "Retirer",
       "removeNamed": "Retirer {{name}}",
-      "ownerTitle": "Changer le titulaire du compte",
-      "ownerBody": "{{name}} gérera l'équipe et les informations de l'entreprise de ce compte. Le titulaire actuel devient un coéquipier. Chacun garde sa propre connexion.",
       "removeTitle": "Retirer de l'équipe du client",
       "removeBody": "{{name}} perdra l'accès immédiatement. Ce qui a déjà été envoyé reste sur le compte.",
-      "ownerChanged": "{{name}} est maintenant titulaire.",
-      "removed": "{{name}} a été retiré.",
-      "cantChange": "Impossible pour le moment : le titulaire ne peut pas être retiré, et seule une personne ayant configuré son compte peut devenir titulaire."
+      "removed": "{{name}} a été retiré."
     },
     "team": {
       "title": "Équipe",

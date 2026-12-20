@@ -42,20 +42,14 @@
       "joined": "Dabei seit {{date}}",
       "view": "Profil ansehen",
       "viewNamed": "Profil von {{name}} ansehen",
-      "actionsFor": "Aktionen für {{name}}",
       "teammate": "Teammitglied",
       "active": "Aktiv",
       "dateJoined": "Beitrittsdatum",
-      "makeOwner": "Zum Inhaber machen",
       "remove": "Entfernen",
       "removeNamed": "{{name}} entfernen",
-      "ownerTitle": "Inhaber des Kontos ändern",
-      "ownerBody": "{{name}} verwaltet dann das Team und die Unternehmensangaben dieses Kontos. Der bisherige Inhaber wird Teammitglied. Beide behalten ihre eigene Anmeldung.",
       "removeTitle": "Aus dem Team des Kunden entfernen",
       "removeBody": "{{name}} verliert sofort den Zugriff. Was bereits gesendet wurde, bleibt im Konto.",
-      "ownerChanged": "{{name}} ist jetzt Inhaber.",
-      "removed": "{{name}} wurde entfernt.",
-      "cantChange": "Das geht gerade nicht: Der Inhaber kann nicht entfernt werden, und nur wer sein Konto eingerichtet hat, kann Inhaber werden."
+      "removed": "{{name}} wurde entfernt."
     },
     "team": {
       "title": "Team",

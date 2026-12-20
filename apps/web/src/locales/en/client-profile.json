@@ -42,20 +42,14 @@
       "joined": "Joined {{date}}",
       "view": "View profile",
       "viewNamed": "View profile for {{name}}",
-      "actionsFor": "Actions for {{name}}",
       "teammate": "Teammate",
       "active": "Active",
       "dateJoined": "Date joined",
-      "makeOwner": "Make owner",
       "remove": "Remove",
       "removeNamed": "Remove {{name}}",
-      "ownerTitle": "Change the account's owner",
-      "ownerBody": "{{name}} will manage this account's team and company details. The current owner becomes a teammate. Both keep their own sign-in.",
       "removeTitle": "Remove from the client's team",
       "removeBody": "{{name}} will lose access straight away. What they've already sent stays on the account.",
-      "ownerChanged": "{{name}} is now the owner.",
-      "removed": "{{name}} was removed.",
-      "cantChange": "That can't be done now: the owner can't be removed, and only someone who has set up their account can become the owner."
+      "removed": "{{name}} was removed."
     },
     "team": {
       "title": "Team",

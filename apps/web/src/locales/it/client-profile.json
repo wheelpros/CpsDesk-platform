@@ -42,20 +42,14 @@
       "joined": "Iscritto il {{date}}",
       "view": "Vedi profilo",
       "viewNamed": "Vedi profilo di {{name}}",
-      "actionsFor": "Azioni per {{name}}",
       "teammate": "Membro del team",
       "active": "Attivo",
       "dateJoined": "Data di iscrizione",
-      "makeOwner": "Rendi titolare",
       "remove": "Rimuovi",
       "removeNamed": "Rimuovi {{name}}",
-      "ownerTitle": "Cambia il titolare dell'account",
-      "ownerBody": "{{name}} gestirà il team e i dati aziendali di questo account. L'attuale titolare diventa un membro del team. Entrambi mantengono il proprio accesso.",
       "removeTitle": "Rimuovi dal team del cliente",
       "removeBody": "{{name}} perderà subito l'accesso. Ciò che ha già inviato resta sull'account.",
-      "ownerChanged": "{{name}} ora è il titolare.",
-      "removed": "{{name}} è stato rimosso.",
-      "cantChange": "Non è possibile ora: il titolare non può essere rimosso, e solo chi ha configurato il proprio account può diventare titolare."
+      "removed": "{{name}} è stato rimosso."
     },
     "team": {
       "title": "Team",

@@ -42,20 +42,14 @@
       "joined": "Se unió el {{date}}",
       "view": "Ver perfil",
       "viewNamed": "Ver perfil de {{name}}",
-      "actionsFor": "Acciones para {{name}}",
       "teammate": "Miembro del equipo",
       "active": "Activo",
       "dateJoined": "Fecha de incorporación",
-      "makeOwner": "Hacer titular",
       "remove": "Quitar",
       "removeNamed": "Quitar a {{name}}",
-      "ownerTitle": "Cambiar el titular de la cuenta",
-      "ownerBody": "{{name}} gestionará el equipo y los datos de empresa de esta cuenta. El titular actual pasa a ser un compañero. Ambos conservan su propio acceso.",
       "removeTitle": "Quitar del equipo del cliente",
       "removeBody": "{{name}} perderá el acceso de inmediato. Lo que ya haya enviado se queda en la cuenta.",
-      "ownerChanged": "{{name}} es ahora el titular.",
-      "removed": "Se ha quitado a {{name}}.",
-      "cantChange": "No se puede hacer ahora: no se puede quitar al titular, y solo quien ha configurado su cuenta puede pasar a ser titular."
+      "removed": "Se ha quitado a {{name}}."
     },
     "team": {
       "title": "Equipo",

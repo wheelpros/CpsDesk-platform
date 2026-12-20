@@ -55,11 +55,6 @@ export const clientsApi = {
   delete: (id: string, ownerEmail: string | null) =>
     request(nothing, `/clients/${id}`, send("DELETE", { confirm: "DELETE", ownerEmail })),
 
-  removePerson: (id: string, personId: string) =>
-    request(nothing, `/clients/${id}/people/${personId}`, send("DELETE")),
-  changeOwner: (id: string, personId: string) =>
-    request(nothing, `/clients/${id}/owner`, send("POST", { personId, confirm: "OWNER" })),
-
   staff: (id: string): Promise<ClientStaffTeam> =>
     request(clientStaffTeamSchema, `/clients/${id}/staff`),
   addStaff: (id: string, userId: string): Promise<ClientStaffTeam> =>
