@@ -58,6 +58,7 @@ function toProfile(
     id: account.id,
     name: account.name,
     createdAt: account.createdAt.toISOString(),
+    legalName: account.legalName,
     phone: account.phone,
     whatsapp: account.whatsapp,
     website: account.website,

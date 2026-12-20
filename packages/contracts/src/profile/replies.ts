@@ -28,6 +28,7 @@ export type MyPhoto = z.infer<typeof myPhotoSchema>;
 /** A client's company as its owner sees it in Settings. */
 export const myCompanySchema = z.object({
   name: z.string(),
+  legalName: z.string().nullable(),
   phone: z.string().nullable(),
   whatsapp: z.string().nullable(),
   website: z.string().nullable(),

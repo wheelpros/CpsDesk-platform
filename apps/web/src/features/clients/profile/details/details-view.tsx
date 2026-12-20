@@ -1,6 +1,7 @@
 import { MessageCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { ClientProfile } from "@cpsdesk/contracts";
+import { LegalNameHelp } from "@/features/company/details/legal-name-help";
 import { DetailField, DetailGrid } from "../../detail-field";
 
 /** wa.me wants the number as digits only, country code first. */
@@ -12,6 +13,16 @@ export function DetailsView({ client }: { client: ClientProfile }) {
     <DetailGrid>
       <DetailField label={t("companySettings.company.name")}>
         <bdi>{client.name}</bdi>
+      </DetailField>
+      <DetailField
+        label={
+          <span className="inline-flex items-center gap-1">
+            {t("companySettings.company.legalName")}
+            <LegalNameHelp />
+          </span>
+        }
+      >
+        {client.legalName && <bdi>{client.legalName}</bdi>}
       </DetailField>
       <DetailField label={t("clientProfile.details.phone")}>
         {client.phone && (
@@ -33,7 +44,7 @@ export function DetailsView({ client }: { client: ClientProfile }) {
           </a>
         )}
       </DetailField>
-      <DetailField label={t("clientProfile.details.website")}>
+      <DetailField label={t("clientProfile.details.website")} wide>
         {client.website && (
           <a
             href={client.website}

@@ -11,6 +11,7 @@ export type DemoClientPerson = { name: string; email: string };
 
 export type DemoClient = {
   name: string;
+  legalName?: string;
   phone?: string;
   whatsapp?: string;
   website?: string;
@@ -61,6 +62,7 @@ export const demoAgencies: DemoAgency[] = [
     clients: [
       {
         name: "Northwind Trading",
+        legalName: "Northwind Trading Ltd",
         phone: "+44 20 7946 0000",
         whatsapp: "+44 7700 900000",
         website: "https://northwind.example",

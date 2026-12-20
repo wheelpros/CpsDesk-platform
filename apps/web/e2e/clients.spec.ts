@@ -88,7 +88,7 @@ test.describe("Clients Management in English", () => {
     await page.getByRole("link", { name: "View Northwind Trading" }).click();
     const people = page.getByRole("region", { name: "Client’s stakeholders" });
     const details = page.getByRole("region", { name: "Details", exact: true });
-    await expect(details.getByText("Northwind Trading")).toBeVisible();
+    await expect(details.getByText("Northwind Trading", { exact: true })).toBeVisible();
     await expect(details.getByText("Northwind Owner")).toHaveCount(0);
     await expect(details.locator('a[href^="tel:"]')).toHaveCount(1);
     await expect(people.getByRole("button", { name: "Make owner" })).toBeVisible();
@@ -146,6 +146,15 @@ test.describe("Clients Management in English", () => {
     await expect(page.getByRole("heading", { name: /Forms assigned/ })).toBeVisible();
 
     await page.getByRole("button", { name: "Edit details" }).click();
+    const help = page.getByRole("button", { name: "About the legal name" });
+    if (info.project.name === "phone") await help.tap();
+    else await help.hover();
+    await expect(page.getByRole("tooltip")).toHaveText("As shown on your commercial registration.");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+    await help.click();
+    await expect(page.getByRole("tooltip")).toBeVisible();
+    await page.getByLabel("Legal Name", { exact: true }).fill("Riverside Ltd");
     await page.getByLabel("Phone").fill("+44 20 7946 1111");
     await page.getByLabel("WhatsApp").fill("07700 900111");
     await page.getByLabel("WhatsApp").blur();
@@ -162,6 +171,10 @@ test.describe("Clients Management in English", () => {
       "https://wa.me/447700900111",
     );
     await expect(page.getByRole("link", { name: "riverside.example" })).toBeVisible();
+    await expect(page.getByText("Riverside Ltd", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "About the legal name" }).focus();
+    await expect(page.getByRole("tooltip")).toBeVisible();
+    await page.keyboard.press("Escape");
 
     await page.getByLabel("Internal note").fill("Prefers calls on Tuesdays.");
     await page.getByRole("button", { name: "Save note" }).click();

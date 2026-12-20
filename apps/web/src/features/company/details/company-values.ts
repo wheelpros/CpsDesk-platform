@@ -14,6 +14,7 @@ export const companyForm = z.object({
     .trim()
     .min(1, "companySettings.company.nameRequired")
     .max(COMPANY_NAME_MAX_LENGTH, "shared.tooLong"),
+  legalName: z.string().trim().max(COMPANY_NAME_MAX_LENGTH, "shared.tooLong"),
   phone: z
     .string()
     .refine((v) => phoneSchema.safeParse(v).success, "clientProfile.edit.phoneInvalid"),
@@ -29,12 +30,14 @@ export type CompanyValues = z.infer<typeof companyForm>;
 
 export const companyValues = ({
   name,
+  legalName,
   phone,
   whatsapp,
   website,
   description,
 }: MyCompany): CompanyValues => ({
   name,
+  legalName: legalName ?? "",
   phone: phone ?? "",
   whatsapp: whatsapp ?? "",
   website: website ?? "",

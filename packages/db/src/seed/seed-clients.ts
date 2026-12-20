@@ -32,6 +32,7 @@ export async function seedClients(db: Db, demo: DemoAgency, passwordHash: string
         .update(clientAccounts)
         .set({
           ownerUserId: owner!.id,
+          legalName: client.legalName ?? null,
           phone: client.phone ?? null,
           whatsapp: client.whatsapp ?? null,
           website: client.website ?? null,

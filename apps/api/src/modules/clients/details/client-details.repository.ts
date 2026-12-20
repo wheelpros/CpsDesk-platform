@@ -50,12 +50,13 @@ export class ClientDetailsRepository {
         targetId: accountId,
         before: {
           company: before.name,
+          legalName: before.legalName,
           phone: before.phone,
           whatsapp: before.whatsapp,
           website: before.website,
           description: before.description,
         },
-        after: input,
+        after: { legalName: before.legalName, ...input },
       });
     });
   }

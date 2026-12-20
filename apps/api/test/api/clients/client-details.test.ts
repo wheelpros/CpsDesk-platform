@@ -31,6 +31,7 @@ async function idOf(name: string): Promise<string> {
 
 const details = {
   company: "Northwind Trading Co",
+  legalName: "  Northwind Holdings Ltd  ",
   phone: "+44 20 7946 1111",
   whatsapp: "+44 7700 900111",
   website: "northwind.example/new",
@@ -44,6 +45,7 @@ describe("editing a client's details", () => {
     expect(res.statusCode).toBe(200);
     expect(res.json()).toMatchObject({
       name: "Northwind Trading Co",
+      legalName: "Northwind Holdings Ltd",
       website: "https://northwind.example/new",
       description: "Now with a café.",
       phone: "+44 20 7946 1111",
@@ -55,7 +57,11 @@ describe("editing a client's details", () => {
     expect(audit[0]).toMatchObject({ before: { company: "Northwind Trading" } });
     const client = await signInAs(testApp.app, "client");
     const company = await call(client, "GET", "/api/me/company");
-    expect(company.json()).toMatchObject({ phone: details.phone, whatsapp: details.whatsapp });
+    expect(company.json()).toMatchObject({
+      legalName: "Northwind Holdings Ltd",
+      phone: details.phone,
+      whatsapp: details.whatsapp,
+    });
     const undo = { ...details, company: "Northwind Trading" };
     expect((await call(manager, "PATCH", `/api/clients/${id}`, undo)).statusCode).toBe(200);
   });
@@ -65,15 +71,17 @@ describe("editing a client's details", () => {
     const res = await call(director, "PATCH", `/api/clients/${id}`, {
       ...details,
       company: "Blue Dune Cafe",
+      legalName: "  ",
       website: "",
       description: "  ",
     });
-    expect(res.json()).toMatchObject({ website: null, description: null });
+    expect(res.json()).toMatchObject({ legalName: null, website: null, description: null });
   });
 
   it.each([
     ["a WhatsApp number without its country code", { whatsapp: "07700 900111" }],
     ["a website that isn't a web link", { website: "javascript:alert(1)" }],
+    ["a legal name longer than 150 characters", { legalName: "x".repeat(151) }],
     ["an empty company name", { company: " " }],
   ])("refuses %s", async (_, change) => {
     const id = await idOf("Blue Dune Cafe");

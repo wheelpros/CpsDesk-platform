@@ -23,6 +23,7 @@ export type InviteClient = z.infer<typeof inviteClientSchema>;
 /** Staff editing a client company's details. */
 export const updateClientDetailsSchema = z.object({
   company: z.string().trim().min(1).max(COMPANY_NAME_MAX_LENGTH),
+  legalName: optionalText(COMPANY_NAME_MAX_LENGTH).optional(),
   phone: phoneSchema,
   whatsapp: whatsappSchema,
   website: websiteSchema,

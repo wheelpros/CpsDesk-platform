@@ -15,6 +15,9 @@
       "title": "Dati dell'azienda",
       "hint": "Mostrata su report e revisioni.",
       "name": "Nome dell'azienda",
+      "legalName": "Ragione sociale",
+      "legalNameHelp": "Informazioni sulla ragione sociale",
+      "legalNameHint": "Come indicata nel registro delle imprese.",
       "nameRequired": "Inserisci il nome dell'azienda.",
       "description": "Descrizione"
     },

@@ -25,6 +25,7 @@ export type UpdateMyProfileInput = z.input<typeof updateMyProfileSchema>;
 /** A client's company, as its owner changes it. */
 export const updateMyCompanySchema = z.object({
   name: z.string().trim().min(1).max(COMPANY_NAME_MAX_LENGTH),
+  legalName: optionalText(COMPANY_NAME_MAX_LENGTH).optional(),
   phone: phoneSchema.optional(),
   whatsapp: whatsappSchema.optional(),
   website: websiteSchema,

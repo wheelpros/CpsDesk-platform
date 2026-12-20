@@ -56,6 +56,7 @@ export class MyCompanyService {
 function toContract({ account, logoSha256 }: MyCompanyRecord): MyCompany {
   return {
     name: account.name,
+    legalName: account.legalName,
     phone: account.phone,
     whatsapp: account.whatsapp,
     website: account.website,

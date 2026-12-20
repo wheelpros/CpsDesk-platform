@@ -15,6 +15,9 @@
       "title": "Informations sur l'entreprise",
       "hint": "Affichée sur les rapports et les avis.",
       "name": "Nom de l'entreprise",
+      "legalName": "Raison sociale",
+      "legalNameHelp": "À propos de la raison sociale",
+      "legalNameHint": "Telle qu’elle figure au registre du commerce.",
       "nameRequired": "Saisissez le nom de l'entreprise.",
       "description": "Description"
     },

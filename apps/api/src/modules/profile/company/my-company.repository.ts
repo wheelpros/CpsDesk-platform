@@ -54,6 +54,7 @@ export class MyCompanyRepository {
         targetId: accountId,
         before: {
           company: before.name,
+          legalName: before.legalName,
           phone: before.phone,
           whatsapp: before.whatsapp,
           website: before.website,
@@ -61,6 +62,7 @@ export class MyCompanyRepository {
         },
         after: {
           company: input.name,
+          legalName: input.legalName === undefined ? before.legalName : input.legalName,
           phone: input.phone === undefined ? before.phone : input.phone,
           whatsapp: input.whatsapp === undefined ? before.whatsapp : input.whatsapp,
           website: input.website,

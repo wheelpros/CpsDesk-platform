@@ -112,6 +112,7 @@ export const clientAccounts = pgTable(
     name: text("name").notNull(),
     // Null only inside the transaction that creates the account and then its owner.
     ownerUserId: uuid("owner_user_id"),
+    legalName: text("legal_name"),
     phone: text("phone"),
     whatsapp: text("whatsapp"),
     website: text("website"),
@@ -123,6 +124,7 @@ export const clientAccounts = pgTable(
     unique("client_accounts_agency_id_id_key").on(t.agencyId, t.id),
     uniqueIndex("client_accounts_owner_key").on(t.agencyId, t.ownerUserId),
     check("client_accounts_name_length", sql`char_length(${t.name}) between 1 and 150`),
+    check("client_accounts_legal_name_length", sql`char_length(${t.legalName}) between 1 and 150`),
     check("client_accounts_phone_length", sql`char_length(${t.phone}) <= 40`),
     check("client_accounts_whatsapp_length", sql`char_length(${t.whatsapp}) <= 40`),
     check("client_accounts_website_length", sql`char_length(${t.website}) <= 300`),

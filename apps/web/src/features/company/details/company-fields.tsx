@@ -4,6 +4,7 @@ import { COMPANY_NAME_MAX_LENGTH, DESCRIPTION_MAX_LENGTH } from "@cpsdesk/contra
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
+import { LegalNameHelp } from "./legal-name-help";
 import type { CompanyValues } from "./company-values";
 
 /** Both the account owner and staff edit the same company record. */
@@ -35,6 +36,22 @@ export function CompanyFields({
           />
         )}
       </FormField>
+      <FormField
+        label={t("companySettings.company.legalName")}
+        labelHelp={<LegalNameHelp />}
+        error={errorOf("legalName")}
+      >
+        {({ id, describedBy, isInvalid }) => (
+          <Input
+            id={id}
+            dir="auto"
+            maxLength={COMPANY_NAME_MAX_LENGTH}
+            aria-describedby={describedBy}
+            aria-invalid={isInvalid || undefined}
+            {...field("legalName")}
+          />
+        )}
+      </FormField>
       <FormField label={t("clientProfile.details.phone")} error={errorOf("phone")}>
         {({ id, describedBy, isInvalid }) => (
           <Input
@@ -63,22 +80,24 @@ export function CompanyFields({
           />
         )}
       </FormField>
-      <FormField
-        label={t("clientProfile.details.website")}
-        error={errorOf("website")}
-        hint={t("clientProfile.edit.websiteHint")}
-      >
-        {({ id, describedBy, isInvalid }) => (
-          <Input
-            id={id}
-            dir="ltr"
-            inputMode="url"
-            aria-describedby={describedBy}
-            aria-invalid={isInvalid || undefined}
-            {...field("website")}
-          />
-        )}
-      </FormField>
+      <div className="tablet:col-span-2">
+        <FormField
+          label={t("clientProfile.details.website")}
+          error={errorOf("website")}
+          hint={t("clientProfile.edit.websiteHint")}
+        >
+          {({ id, describedBy, isInvalid }) => (
+            <Input
+              id={id}
+              dir="ltr"
+              inputMode="url"
+              aria-describedby={describedBy}
+              aria-invalid={isInvalid || undefined}
+              {...field("website")}
+            />
+          )}
+        </FormField>
+      </div>
       <div className="tablet:col-span-2">
         <FormField
           label={t(staff ? "clientProfile.details.about" : "companySettings.company.description")}

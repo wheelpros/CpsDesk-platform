@@ -31,6 +31,7 @@ describe("a client's company", () => {
     const res = await call(owner, "PATCH", "/api/me/company", {
       name: "  Northwind Supplies ",
       website: "northwind.example/about",
+      legalName: "Northwind Supplies Ltd",
       phone: "+44 20 7946 2222",
       whatsapp: "+44 7700 900222",
       description: "Paper and pens.",
@@ -39,6 +40,7 @@ describe("a client's company", () => {
     const saved = {
       name: "Northwind Supplies",
       website: "https://northwind.example/about",
+      legalName: "Northwind Supplies Ltd",
       phone: "+44 20 7946 2222",
       whatsapp: "+44 7700 900222",
       description: "Paper and pens.",
@@ -50,7 +52,11 @@ describe("a client's company", () => {
     const url = `/api/clients/${listed.items[0].id}`;
     expect((await call(director, "GET", url)).json()).toMatchObject(saved);
     const older = await call(owner, "PATCH", "/api/me/company", COMPANY);
-    expect(older.json()).toMatchObject({ phone: saved.phone, whatsapp: saved.whatsapp });
+    expect(older.json()).toMatchObject({
+      legalName: saved.legalName,
+      phone: saved.phone,
+      whatsapp: saved.whatsapp,
+    });
     const cleared = await call(owner, "PATCH", "/api/me/company", {
       ...COMPANY,
       phone: "",
