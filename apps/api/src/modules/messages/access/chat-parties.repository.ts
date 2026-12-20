@@ -55,16 +55,6 @@ export class ChatPartiesRepository {
     return row ?? null;
   }
 
-  async ownerOf(agencyId: string, clientAccountId: string): Promise<string | null> {
-    const [row] = await withTenant(this.db, agencyId, (tx) =>
-      tx
-        .select({ ownerId: clientAccounts.ownerUserId })
-        .from(clientAccounts)
-        .where(eq(clientAccounts.id, clientAccountId)),
-    );
-    return row?.ownerId ?? null;
-  }
-
   async managerOf(agencyId: string, clientAccountId: string): Promise<string | null> {
     const [row] = await withTenant(this.db, agencyId, (tx) =>
       tx

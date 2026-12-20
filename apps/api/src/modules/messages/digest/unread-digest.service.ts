@@ -1,5 +1,4 @@
 import { ForbiddenException, Inject, Injectable, type OnModuleInit } from "@nestjs/common";
-import type { ChatSummary } from "@cpsdesk/contracts";
 import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
 import { agencyNameIn } from "../../../core/auth/account-tokens/agency-name";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
@@ -7,7 +6,8 @@ import { DelayedJobs } from "../../../core/jobs/delayed-jobs";
 import { MailService } from "../../../core/mail/mail.service";
 import { ChatPartiesRepository } from "../access/chat-parties.repository";
 import { MessagingViewerService } from "../access/messaging-viewer";
-import { summaryOf } from "../chats/chat-summary";
+import { counterpartOf, isReadOnly, sideOf } from "../access/chat-rules";
+import { marksOf } from "../chats/chat-marks";
 import { ChatsService } from "../chats/chats.service";
 import { MessageSettingsRepository, type DigestSettings } from "./message-settings.repository";
 import { unreadDigestEmail } from "./unread-digest.email";
@@ -65,9 +65,10 @@ export class UnreadDigestService implements OnModuleInit {
     const settings = await this.settings.of(agencyId, userId);
     if (!settings.emailUnread || awaitsVisit(settings)) return;
     const user = await this.parties.user(agencyId, userId);
-    const unread = user ? await this.unreadChats(agencyId, user) : [];
-    if (!user || !unread.length) return;
-    const newest = Math.max(...unread.map((chat) => Date.parse(chat.lastMessage!.at)));
+    if (!user || user.status !== "active") return;
+    const unread = await this.unreadChats(agencyId, user);
+    if (!unread.length) return;
+    const newest = Math.max(...unread.map((chat) => chat.at));
     if (settings.lastEmailedAt && newest <= settings.lastEmailedAt.getTime()) return;
 
     const agency = await this.settings.agency(agencyId);
@@ -78,11 +79,7 @@ export class UnreadDigestService implements OnModuleInit {
         locale,
         brand: { name: agencyNameIn(agency, locale), color: agency.brandColor },
         to: user.email,
-        chats: unread.map((chat) => ({
-          name: chat.counterpart.name,
-          unread: chat.unread,
-          preview: chat.lastMessage!.preview,
-        })),
+        chats: unread,
         url: webUrlOf(this.config, agency.subdomain, "/messages"),
       }),
     );
@@ -90,15 +87,20 @@ export class UnreadDigestService implements OnModuleInit {
   }
 
   /** Chats with unread messages and notifications on, the latest first. */
-  private async unreadChats(agencyId: string, user: UserRow): Promise<ChatSummary[]> {
+  private async unreadChats(agencyId: string, user: UserRow) {
     try {
       const viewer = await this.viewers.of(agencyId, user);
       const listed = await this.chats.listed(agencyId, viewer);
-      return listed
-        .map((record) => summaryOf(record, viewer))
-        .filter((chat) => chat.unread > 0 && chat.lastMessage && !chat.mutedUntil);
+      return listed.flatMap(({ chat, mutedUntil, last, parties }) => {
+        if (!last || mutedUntil || isReadOnly(parties)) return [];
+        const unread = chat.lastSeq - marksOf(chat, sideOf(parties, viewer)!).read;
+        if (!unread) return [];
+        return [
+          { name: counterpartOf(parties, viewer).name, unread, at: last.createdAt.getTime() },
+        ];
+      });
     } catch (error) {
-      // No longer uses Messages, such as a client who stopped owning the company.
+      // No longer uses Messages.
       if (error instanceof ForbiddenException) return [];
       throw error;
     }

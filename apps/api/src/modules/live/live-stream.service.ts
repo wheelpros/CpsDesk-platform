@@ -28,7 +28,7 @@ export class LiveStreamService {
   ) {}
 
   async open(agencyId: string, user: UserRow): Promise<Observable<MessageEvent>> {
-    await this.listeners.assert(agencyId, user);
+    this.listeners.assert(user);
     return new Observable<MessageEvent>((subscriber) => {
       const stop = this.bus.subscribe(agencyId, user.id, (data) => subscriber.next({ data }));
       const forget = this.streams.add(agencyId, () => subscriber.complete());

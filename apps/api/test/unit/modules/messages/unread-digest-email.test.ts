@@ -5,10 +5,9 @@ import {
 } from "../../../../src/modules/messages/digest/unread-digest.email";
 
 const brand = { name: "Acme", color: "#123456" };
-const chat = (name: string, unread = 1, preview = "Hello"): DigestChat => ({
+const chat = (name: string, unread = 1): DigestChat => ({
   name,
   unread,
-  preview,
 });
 const email = (chats: DigestChat[], locale: "en" | "ar" = "en") =>
   unreadDigestEmail({ locale, brand, to: "owner@acme.test", chats, url: "https://acme/messages" });
@@ -27,7 +26,7 @@ describe("unreadDigestEmail", () => {
     expect(text).toContain("And 2 more chats.");
   });
 
-  it("leaves the preview out when the newest message was deleted", () => {
-    expect(email([chat("Sara", 1, "")]).text).toContain("\u2068Sara\u2069 (1)\n");
+  it("uses the sender name only", () => {
+    expect(email([chat("Sara")]).text).toContain("New message from \u2068Sara\u2069 (1)\n");
   });
 });
