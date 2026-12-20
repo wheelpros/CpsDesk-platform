@@ -1,4 +1,4 @@
-import { Controller, Get, Param } from "@nestjs/common";
+import { Controller, Get, Param, Query } from "@nestjs/common";
 import type { ClientChatPreview } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
 import { CurrentSession } from "../../../core/auth/auth.guard";
@@ -15,7 +15,8 @@ export class ClientChatController {
     @CurrentAgency() agency: AgencyRow,
     @CurrentSession() session: ActiveSession,
     @Param("clientId") clientId: string,
+    @Query("memberId") memberId: string,
   ): Promise<ClientChatPreview> {
-    return this.clientChat.preview(agency.id, session.user, clientId);
+    return this.clientChat.preview(agency.id, session.user, clientId, memberId);
   }
 }

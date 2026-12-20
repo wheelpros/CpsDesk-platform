@@ -35,7 +35,7 @@ export const clientCopy: Record<Locale, Record<ClientScope, string>> = {
     "my_bookings:read": "طلبات الحجز المرسلة إليك",
     "my_meetings:write": "طلب اجتماعات",
     "my_forms:write": "إرسال إجابات نماذج الشركة",
-    "my_sending:write": "إرسال رسائل إلى وكالتك",
+    "my_sending:write": "إرسال رسائل إلى جهات الاتصال في الشركة",
     "my_messages:write": "وضع علامة مقروء على محادثاتك",
     "my_notifications:write": "وضع علامة مقروء على إشعاراتك",
     "my_team:write": "إدارة الدعوات وإزالة أعضاء الفريق",

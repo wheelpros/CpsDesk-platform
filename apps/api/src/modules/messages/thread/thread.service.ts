@@ -12,7 +12,7 @@ import { notFound } from "../../../core/http/not-found";
 import { ChatsService } from "../chats/chats.service";
 import type { MessagingViewer } from "../access/messaging-viewer";
 import { messageOf, threadContextOf } from "./message-view";
-import { summaryOf } from "../chats/chat-summary";
+import { counterpartFor, summaryOf } from "../chats/chat-summary";
 import { MessageEventsService } from "../live/message-events.service";
 import { PresenceService } from "../live/presence.service";
 import { MessageRenderService } from "./message-render.service";
@@ -38,16 +38,23 @@ export class ThreadService {
     kind: "client" | "staff",
     id: string,
     before?: number,
+    memberId?: string | null,
   ) {
     const record = await this.chats.visible(agencyId, viewer, id);
     if (record.chat.kind !== kind) throw notFound();
+    const clientChat = kind === "client" && viewer.kind === "staff";
+    if (clientChat && memberId !== record.chat.clientUserId) throw notFound();
     const context = threadContextOf(record, viewer);
     const rows = await this.thread.page(agencyId, id, before, PAGE_SIZE);
     const items = rows
       .slice(0, PAGE_SIZE)
       .reverse()
       .map((row) => messageOf(row, context, null));
-    return { items, before: rows.length > PAGE_SIZE ? items[0]!.seq : null };
+    return {
+      ...(clientChat ? { counterpart: counterpartFor(record.parties, viewer) } : {}),
+      items,
+      before: rows.length > PAGE_SIZE ? items[0]!.seq : null,
+    };
   }
 
   async page(

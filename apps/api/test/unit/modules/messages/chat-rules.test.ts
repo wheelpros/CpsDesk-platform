@@ -12,7 +12,7 @@ import type {
   StaffMessagingViewer,
 } from "../../../../src/modules/messages/access/messaging-viewer";
 
-const person = (id: string, role: string, active = true): ChatPerson => ({
+const person = (id: string, role: ChatPerson["role"], active = true): ChatPerson => ({
   id,
   name: id,
   role,
@@ -40,7 +40,7 @@ const clientChat = (staffPerson: ChatPerson, managerId: string | null): ChatPart
   client: {
     id: "nile",
     name: "Nile Prints",
-    member: { ...person("owner", "client"), isOwner: true, jobTitle: null },
+    member: { ...person("owner", null), isOwner: true, jobTitle: null },
   },
   managerId,
 });

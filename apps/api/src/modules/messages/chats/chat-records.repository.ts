@@ -117,7 +117,7 @@ export async function records(
 }
 
 function personOf(
-  user: { id: string; name: string; role: string | null; status: string },
+  user: { id: string; name: string; role: ChatPerson["role"]; status: string },
   photoSha256: string | null,
 ): ChatPerson {
   return {

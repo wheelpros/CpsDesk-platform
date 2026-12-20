@@ -1,11 +1,11 @@
 import type { ChatCounterpart } from "@cpsdesk/contracts";
-import { DIRECTOR_ROLE } from "@cpsdesk/permissions";
+import { DIRECTOR_ROLE, type Role } from "@cpsdesk/permissions";
 import type { MessagingViewer } from "./messaging-viewer";
 
 export interface ChatPerson {
   id: string;
   name: string;
-  role: string | null;
+  role: Role | null;
   active: boolean;
   photoSha256: string | null;
 }

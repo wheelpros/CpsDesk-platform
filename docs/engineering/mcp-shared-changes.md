@@ -8,7 +8,7 @@ All eleven choices start off. Each needs a Director's approval for the app and t
 
 | Area | Tools | Effect after confirmation |
 | --- | --- | --- |
-| `chat_sending:write` | `send_message`, `send_client_message` | Send plain text. Give either the existing chat `id` or a `recipientId` for a colleague or client company. Opening a new conversation waits until confirmation. Client chats still require the current account manager or an approved Director. |
+| `chat_sending:write` | `send_message`, `send_client_message` | Send plain text. Give either the existing chat `id` or a `recipientId` for a colleague or client company. For a client, also pass the intended `memberId` in either case. The confirmation identifies both the member and company. Opening a new conversation waits until confirmation. Client chats still require the current account manager or an approved Director. |
 | `announcements:write` | `send_announcement` | Choose the team or clients. Supply staff or company IDs for a selection, or explicitly choose everyone. The portal resolves client owners and applies email preferences. |
 | `meetings:write` | `propose_meeting`, `add_meeting`, `respond_to_meeting`, `cancel_meeting` | Propose a time to a client, book directly with a client or guest, answer a client's request or cancel an eligible meeting. The tools cannot override a calendar clash. |
 | `meetings:write` | `send_booking_request`, `withdraw_booking_request`, `resend_booking_request` | Email a booking link or withdraw your open request. Resending an unexpired request replaces its secret for the same recipient, preserving the request and dates. Only the email carries the link. |

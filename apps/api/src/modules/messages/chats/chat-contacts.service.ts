@@ -105,13 +105,17 @@ export class ChatContactsService {
     };
   }
 
+  clientRecipient(agencyId: string, clientId: string, memberId: string) {
+    return this.members.activeMember(agencyId, clientId, memberId);
+  }
+
   private async staffClientKey(
     agencyId: string,
     viewer: StaffMessagingViewer,
     clientId: string,
     memberId: string,
   ): Promise<ChatKey | null> {
-    const member = await this.members.activeMember(agencyId, clientId, memberId);
+    const member = await this.clientRecipient(agencyId, clientId, memberId);
     const answers =
       viewer.isDirector || (await this.parties.managerOf(agencyId, clientId)) === viewer.id;
     return member && answers
