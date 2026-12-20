@@ -61,6 +61,7 @@
         "deleted": "حذف <who>{{who}}</who> المنشور <what>{{what}}</what>",
         "team_changed": "غيّر <who>{{who}}</who> الفريق في <what>{{what}}</what>",
         "own_status_changed": "حدّث <who>{{who}}</who> تقدّمه في <what>{{what}}</what>",
+        "own_estimate_changed": "عدّل <who>{{who}}</who> تقدير وقته في <what>{{what}}</what>",
         "own_note_changed": "حدّث <who>{{who}}</who> ملاحظته على <what>{{what}}</what>",
         "file_added": "أضاف <who>{{who}}</who> ملفًا إلى <what>{{what}}</what>",
         "file_removed": "أزال <who>{{who}}</who> ملفًا من <what>{{what}}</what>",

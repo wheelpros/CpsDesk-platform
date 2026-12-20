@@ -22,9 +22,14 @@ export const fr: Sentences = {
   "content.approved": (p) => `${iso(p.actor)} a approuvé ${iso(p.title)}`,
   "content.changes_requested": (p) =>
     `${iso(p.actor)} a demandé des modifications sur ${iso(p.title)}`,
+  "content.assigned": (p) => `${iso(p.actor)} vous a ajouté à la publication ${iso(p.title)}`,
   "projects.phase_published": (p) =>
     `${iso(p.phase)} de ${iso(p.project)} est prête à être consultée`,
   "projects.added_to_team": (p) => `Vous avez été ajouté à l'équipe de ${iso(p.project)}`,
+  "projects.phase_assigned": (p) =>
+    `${iso(p.actor)} vous a ajouté à la phase ${iso(p.phase)} de ${iso(p.project)}`,
+  "projects.manager_assigned": (p) =>
+    `${iso(p.actor)} vous a confié la gestion de ${iso(p.project)}`,
   "files.shared": (p) =>
     p.count === 1
       ? "Un nouveau fichier vous attend"
@@ -32,6 +37,7 @@ export const fr: Sentences = {
   "leads.new": (p) => `Nouveau prospect via ${iso(p.inquiry)} : ${iso(p.name)}`,
   "clients.manager_assigned": (p) =>
     `Vous êtes désormais le gestionnaire du compte ${iso(p.client)}`,
+  "clients.team_added": (p) => `${iso(p.actor)} vous a ajouté à l'équipe de ${iso(p.client)}`,
   "clients.sign_up_waiting": (p) =>
     `${iso(p.name)} de ${iso(p.company)} a demandé à rejoindre le portail`,
   "announcements.sent": (p) => `Annonce : ${iso(p.title)}`,

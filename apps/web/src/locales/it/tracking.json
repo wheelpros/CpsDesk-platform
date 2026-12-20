@@ -81,6 +81,7 @@
       "topic": "Argomento",
       "startsAt": "Ora",
       "durationMinutes": "Durata",
+      "estimateMinutes": "Tempo stimato",
       "hostUserId": "Organizzatore",
       "windowFrom": "Da",
       "windowTo": "A",

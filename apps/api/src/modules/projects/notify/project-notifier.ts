@@ -1,8 +1,10 @@
 import { Injectable } from "@nestjs/common";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
+import { newcomers, type TeamAccess } from "../../notifications/record/newcomers";
 import { NotificationRecorder } from "../../notifications/record/notification-recorder";
 import { PhaseNoticeRepository } from "./phase-notice.repository";
 
-/** Tells the client a phase is ready to view, and staff that they joined a project. */
+/** Tells the client a phase is ready to view, and staff what they were put in charge of or added to. */
 @Injectable()
 export class ProjectNotifier {
   constructor(
@@ -18,6 +20,42 @@ export class ProjectNotifier {
       targetId: phaseId,
       params: { project: found.project, phase: found.phase, projectId: found.projectId },
       recipientIds: [found.clientOwnerId],
+    });
+  }
+
+  async phaseAssigned(
+    agencyId: string,
+    phase: { id: string; title: string; project: { id: string; title: string } },
+    team: { before: TeamAccess | null; after: TeamAccess },
+    by: UserRow,
+  ): Promise<void> {
+    const { project } = phase;
+    await this.notifications.notify(agencyId, {
+      type: "projects.phase_assigned",
+      targetId: phase.id,
+      params: {
+        project: project.title,
+        phase: phase.title,
+        projectId: project.id,
+        actor: by.name,
+      },
+      recipientIds: newcomers(team.before, team.after),
+      actorUserId: by.id,
+    });
+  }
+
+  async managerAssigned(
+    agencyId: string,
+    project: { id: string; title: string },
+    managerId: string | null,
+    by: UserRow,
+  ): Promise<void> {
+    await this.notifications.notify(agencyId, {
+      type: "projects.manager_assigned",
+      targetId: project.id,
+      params: { project: project.title, actor: by.name },
+      recipientIds: [managerId],
+      actorUserId: by.id,
     });
   }
 

@@ -52,6 +52,8 @@ export const contentApi = {
 
   setMyStatus: (id: string, status: ContentWorkStatus, estimateMinutes?: number): Promise<Post> =>
     request(postSchema, `${post(id)}/my-status`, send("PUT", { status, estimateMinutes })),
+  setMyEstimate: (id: string, estimateMinutes: number): Promise<Post> =>
+    request(postSchema, `${post(id)}/my-estimate`, send("PUT", { estimateMinutes })),
   setMyNote: (id: string, workNote: string): Promise<Post> =>
     request(postSchema, `${post(id)}/my-note`, send("PUT", { workNote })),
 

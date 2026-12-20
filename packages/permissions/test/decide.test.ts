@@ -107,5 +107,7 @@ describe("the catalog", () => {
     ]);
     expect(held("account_manager")).toContain("content.publish");
     expect(held("super_admin")).not.toContain("content.publish");
+    expect(held("account_manager")).toContain("content.edit");
+    expect(held("super_admin")).not.toContain("content.edit");
   });
 });

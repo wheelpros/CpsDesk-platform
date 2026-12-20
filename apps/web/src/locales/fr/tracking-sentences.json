@@ -61,6 +61,7 @@
         "deleted": "<who>{{who}}</who> a supprimé la publication <what>{{what}}</what>",
         "team_changed": "<who>{{who}}</who> a changé l’équipe de <what>{{what}}</what>",
         "own_status_changed": "<who>{{who}}</who> a mis à jour son avancement sur <what>{{what}}</what>",
+        "own_estimate_changed": "<who>{{who}}</who> a modifié son estimation de temps sur <what>{{what}}</what>",
         "own_note_changed": "<who>{{who}}</who> a mis à jour sa note sur <what>{{what}}</what>",
         "file_added": "<who>{{who}}</who> a ajouté un fichier à <what>{{what}}</what>",
         "file_removed": "<who>{{who}}</who> a retiré un fichier de <what>{{what}}</what>",

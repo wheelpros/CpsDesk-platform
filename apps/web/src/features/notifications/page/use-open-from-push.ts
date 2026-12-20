@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { useCan } from "@/features/auth/use-session";
 import { notificationsApi } from "../notifications-api";
 import { refreshNotifications } from "../notifications-queries";
 import { noticeLink } from "./notice-link";
@@ -13,6 +14,7 @@ import { noticeLink } from "./notice-link";
 export function useOpenFromPush(open: string | undefined, side: "staff" | "client") {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+  const opensClients = useCan()("clients.details");
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
@@ -22,7 +24,7 @@ export function useOpenFromPush(open: string | undefined, side: "staff" | "clien
       .then(async (item) => {
         if (!item.read) await notificationsApi.setRead(item.id, true);
         void refreshNotifications(queryClient);
-        const link = noticeLink(item, side);
+        const link = noticeLink(item, side, opensClients);
         if (cancelled) return;
         if (link) void navigate({ ...link, replace: true });
         else stay();
@@ -31,5 +33,5 @@ export function useOpenFromPush(open: string | undefined, side: "staff" | "clien
     return () => {
       cancelled = true;
     };
-  }, [open, side, navigate, queryClient]);
+  }, [open, side, opensClients, navigate, queryClient]);
 }

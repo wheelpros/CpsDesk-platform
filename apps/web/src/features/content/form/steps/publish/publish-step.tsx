@@ -18,6 +18,7 @@ interface PublishStepProps {
 export function PublishStep({ form, canPublish, post }: PublishStepProps) {
   const { t } = useTranslation();
   const clientId = form.watch("clientId");
+  const canAsk = canPublish || !post || post.can.askApproval;
   return (
     <div className="grid gap-4.5">
       <StepHeading step="publish" />
@@ -34,7 +35,7 @@ export function PublishStep({ form, canPublish, post }: PublishStepProps) {
           </p>
         )}
       </Card>
-      {clientId && <ApprovalCard form={form} post={post} />}
+      {clientId && canAsk && <ApprovalCard form={form} post={post} />}
     </div>
   );
 }

@@ -86,29 +86,30 @@ export class ClientStaffRepository {
   /**
    * Puts someone on the team. With `replacing`, whoever else holds that role
    * leaves in the same transaction; the account row is locked so two
-   * replacements at once can't both stay.
+   * replacements at once can't both stay. False when they were already on it.
    */
   async add(
     agencyId: string,
     accountId: string,
     member: { userId: string; role: TeamRole; replacing: boolean },
     actor: Actor,
-  ): Promise<void> {
+  ): Promise<boolean> {
     const { userId } = member;
-    await withTenant(this.db, agencyId, async (tx) => {
+    return withTenant(this.db, agencyId, async (tx) => {
       if (member.replacing) await releaseRole(tx, { agencyId, accountId }, member, actor);
       const added = await tx
         .insert(clientStaff)
         .values({ agencyId, clientAccountId: accountId, userId, addedBy: actor.userId })
         .onConflictDoNothing()
         .returning();
-      if (!added.length) return;
+      if (!added.length) return false;
       await recordAudit(tx, agencyId, actor, {
         action: "client.staff_added",
         targetType: "client_account",
         targetId: accountId,
         after: { userId },
       });
+      return true;
     });
   }
 

@@ -6,8 +6,6 @@ import {
   type ContentTeamOptions,
   type CreatePost,
   type CreatedPost,
-  type MyPostNote,
-  type MyPostStatus,
   type Post,
   type UpdatePost,
 } from "@cpsdesk/contracts";
@@ -16,12 +14,14 @@ import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
 import { StorageService } from "../../../core/storage/storage.service";
+import { teamAccess } from "../../notifications/record/newcomers";
 import { ContentPeopleRepository } from "../content-people.repository";
 import { canCreate, canEditPost, canManagePost, canPublish } from "../content-rules";
+import { AssignmentNotifier } from "../notify/assignment-notifier";
 import { ContentViewerService, type ContentViewer } from "../content-viewer";
-import { OwnPartRepository } from "./own-part.repository";
 import { PostChecks } from "./post-checks";
 import { presentCard, presentPost } from "./post-view";
+import type { WantedTeammate } from "./post-teammates.repository";
 import { PostWritesRepository } from "./post-writes.repository";
 import { PostsRepository, type PostRecord } from "./posts.repository";
 
@@ -34,10 +34,10 @@ export class PostsService {
     private readonly viewers: ContentViewerService,
     private readonly posts: PostsRepository,
     private readonly writes: PostWritesRepository,
-    private readonly ownParts: OwnPartRepository,
     private readonly people: ContentPeopleRepository,
     private readonly storage: StorageService,
     private readonly checks: PostChecks,
+    private readonly assignments: AssignmentNotifier,
   ) {}
 
   async page(agencyId: string, user: UserRow, query: ContentListQuery): Promise<ContentPage> {
@@ -95,7 +95,22 @@ export class PostsService {
     if (!canCreate(viewer)) throw new ForbiddenException("You can't create posts");
     const values = await this.checks.valuesFor(agencyId, viewer, input);
     const teammates = await this.checks.checkTeam(agencyId, input.clientId, input.teammates, []);
-    const id = await this.writes.create(agencyId, values, teammates, input.idempotencyKey, actor);
+    const { id, isNew } = await this.writes.create(
+      agencyId,
+      values,
+      teammates,
+      input.idempotencyKey,
+      actor,
+    );
+    if (isNew) {
+      const after = teamAccess({ createdBy: user.id, status: values.status }, idsOf(teammates));
+      await this.assignments.assigned(
+        agencyId,
+        { id, title: values.title },
+        { before: null, after },
+        user,
+      );
+    }
     return { id };
   }
 
@@ -125,6 +140,19 @@ export class PostsService {
     );
     if (outcome === "gone") throw notFound();
     if (outcome === "stale") throw new ConflictException(STALE_POST);
+    const { createdBy } = record.post;
+    await this.assignments.assigned(
+      agencyId,
+      { id: postId, title: values.title },
+      {
+        before: teamAccess(record.post, already),
+        after: teamAccess(
+          { createdBy, status: values.status },
+          teammates ? idsOf(teammates) : already,
+        ),
+      },
+      user,
+    );
     return this.get(agencyId, user, postId);
   }
 
@@ -136,21 +164,8 @@ export class PostsService {
     }
     const keys = await this.writes.delete(agencyId, postId, actor);
     if (!keys) throw notFound();
+    await this.assignments.postGone(agencyId, postId);
     await this.storage.removeQuietly(keys);
-  }
-
-  async setOwn(
-    agencyId: string,
-    user: UserRow,
-    postId: string,
-    change: MyPostStatus | MyPostNote,
-    actor: Actor,
-  ): Promise<Post> {
-    const viewer = await this.viewers.staff(agencyId, user);
-    await this.visible(agencyId, viewer, postId);
-    const saved = await this.ownParts.set(agencyId, postId, viewer.id, change, actor);
-    if (!saved) throw new ForbiddenException("You aren't on this post");
-    return this.get(agencyId, user, postId);
   }
 
   /** The post, if the viewer may see it. Otherwise the same 404 as for one that isn't there. */
@@ -161,6 +176,8 @@ export class PostsService {
     return record;
   }
 }
+
+const idsOf = (team: readonly WantedTeammate[]) => team.map((mate) => mate.userId);
 
 export const factsOf = (record: PostRecord) => ({
   ...record.post,

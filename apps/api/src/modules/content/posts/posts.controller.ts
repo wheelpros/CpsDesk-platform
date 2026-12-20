@@ -8,7 +8,6 @@ import {
   Param,
   Patch,
   Post as HttpPost,
-  Put,
   Query,
 } from "@nestjs/common";
 import {
@@ -16,8 +15,6 @@ import {
   contentListQuerySchema,
   contentTeamQuerySchema,
   createPostSchema,
-  myPostNoteSchema,
-  myPostStatusSchema,
   updatePostSchema,
   type ContentListQuery,
   type ContentOptions,
@@ -26,8 +23,6 @@ import {
   type ContentTeamQuery,
   type CreatePost,
   type CreatedPost,
-  type MyPostNote,
-  type MyPostStatus,
   type Post,
   type UpdatePost,
 } from "@cpsdesk/contracts";
@@ -112,27 +107,5 @@ export class PostsController {
     @CurrentActor() actor: Actor,
   ): Promise<void> {
     await this.posts.delete(agency.id, session.user, id, actor);
-  }
-
-  @Put(":id/my-status")
-  setMyStatus(
-    @CurrentAgency() agency: AgencyRow,
-    @CurrentSession() session: ActiveSession,
-    @Param("id") id: string,
-    @Body(new ZodPipe(myPostStatusSchema)) input: MyPostStatus,
-    @CurrentActor() actor: Actor,
-  ): Promise<Post> {
-    return this.posts.setOwn(agency.id, session.user, id, input, actor);
-  }
-
-  @Put(":id/my-note")
-  setMyNote(
-    @CurrentAgency() agency: AgencyRow,
-    @CurrentSession() session: ActiveSession,
-    @Param("id") id: string,
-    @Body(new ZodPipe(myPostNoteSchema)) input: MyPostNote,
-    @CurrentActor() actor: Actor,
-  ): Promise<Post> {
-    return this.posts.setOwn(agency.id, session.user, id, input, actor);
   }
 }

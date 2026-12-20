@@ -43,21 +43,13 @@ export class ClientStaffService {
     const role = await this.staff.activeStaffRole(agencyId, userId);
     if (!isTeamRole(role)) throw notFound();
     this.assertManages(viewer, role);
-    await this.staff.add(
+    const isNew = await this.staff.add(
       agencyId,
       account.id,
       { userId, role, replacing: isSoleTeamRole(role) },
       actor,
     );
-    if (role === "account_manager") {
-      await this.notifications.notify(agencyId, {
-        type: "clients.manager_assigned",
-        targetId: account.id,
-        params: { client: account.name },
-        recipientIds: [userId],
-        actorUserId: viewer.id,
-      });
-    }
+    if (isNew) await this.tellNewcomer(agencyId, account, { userId, role }, viewer);
     return this.teamOf(agencyId, viewer, account.id);
   }
 
@@ -76,6 +68,28 @@ export class ClientStaffService {
     this.assertManages(viewer, member.role);
     await this.staff.remove(agencyId, account.id, userId, actor);
     return this.teamOf(agencyId, viewer, account.id);
+  }
+
+  private async tellNewcomer(
+    agencyId: string,
+    client: { id: string; name: string },
+    newcomer: { userId: string; role: (typeof TEAM_ROLES)[number] },
+    by: UserRow,
+  ) {
+    const notice = { targetId: client.id, recipientIds: [newcomer.userId], actorUserId: by.id };
+    if (newcomer.role === "account_manager") {
+      await this.notifications.notify(agencyId, {
+        ...notice,
+        type: "clients.manager_assigned",
+        params: { client: client.name },
+      });
+      return;
+    }
+    await this.notifications.notify(agencyId, {
+      ...notice,
+      type: "clients.team_added",
+      params: { client: client.name, actor: by.name },
+    });
   }
 
   private assertManages(viewer: UserRow, role: (typeof TEAM_ROLES)[number]) {
