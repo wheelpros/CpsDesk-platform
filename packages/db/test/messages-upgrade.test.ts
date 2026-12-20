@@ -7,7 +7,7 @@ import { createDb, runMigrations, withTenant } from "../src/client";
 import { chats } from "../src/schema";
 import { migrationsFolder, startTestDatabase } from "../src/testing";
 
-it("attaches old chats to each company's owner under forced RLS, including suspended agencies", async () => {
+it("attaches old chats to each company's owner, or to nobody without one, under forced RLS, including suspended agencies", async () => {
   const folder = mkdtempSync(join(tmpdir(), "messages-upgrade-"));
   const journal = "meta/_journal.json";
   const history = JSON.parse(readFileSync(join(migrationsFolder, journal), "utf8"));
@@ -24,6 +24,7 @@ it("attaches old chats to each company's owner under forced RLS, including suspe
       const agency = crypto.randomUUID(),
         member = crypto.randomUUID(),
         company = crypto.randomUUID(),
+        ownerless = crypto.randomUUID(),
         director = crypto.randomUUID();
       ids.set(agency, member);
       await owner.db.execute(
@@ -39,13 +40,23 @@ it("attaches old chats to each company's owner under forced RLS, including suspe
         await tx.execute(sql`update client_accounts set owner_user_id=${member}`);
         await tx.execute(sql`insert into chats(agency_id,kind,staff_user_id,client_account_id,last_seq,b_read_seq)
       values (${agency},'client',${director},${company},3,2)`);
+        await tx.execute(
+          sql`insert into client_accounts(id,agency_id,name) values (${ownerless},${agency},'Ownerless')`,
+        );
+        await tx.execute(sql`insert into chats(agency_id,kind,staff_user_id,client_account_id,last_seq,b_read_seq)
+      values (${agency},'client',${director},${ownerless},5,4)`);
       });
     }
     await runMigrations(database.ownerUrl, migrationsFolder);
     await runMigrations(database.ownerUrl, migrationsFolder);
     for (const [agency, member] of ids) {
-      const rows = await withTenant(owner.db, agency, (tx) => tx.select().from(chats));
-      expect(rows).toMatchObject([{ clientUserId: member, lastSeq: 3, bReadSeq: 2 }]);
+      const rows = await withTenant(owner.db, agency, (tx) =>
+        tx.select().from(chats).orderBy(chats.lastSeq),
+      );
+      expect(rows).toMatchObject([
+        { clientUserId: member, lastSeq: 3, bReadSeq: 2 },
+        { clientUserId: null, lastSeq: 5, bReadSeq: 4 },
+      ]);
     }
   } finally {
     await owner.pool.end();

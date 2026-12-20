@@ -3,7 +3,8 @@ DROP INDEX "users_client_account_idx";--> statement-breakpoint
 DROP INDEX "chats_client_key";--> statement-breakpoint
 ALTER TABLE "chats" ADD COLUMN "client_user_id" uuid;--> statement-breakpoint
 CREATE INDEX "chats_client_member_idx" ON "chats" USING btree ("agency_id","client_user_id");--> statement-breakpoint
--- The owner of each company is the existing participant. Include suspended
+-- The owner of each company is the existing participant. A company with no owner
+-- keeps its chats detached, as if the member had been removed. Include suspended
 -- agencies and run each update under forced RLS before creating the new key.
 DO $$
 DECLARE
@@ -16,9 +17,6 @@ BEGIN
     FROM client_accounts a
     WHERE c.agency_id = tenant AND a.agency_id = c.agency_id
       AND c.kind = 'client' AND a.id = c.client_account_id;
-    IF EXISTS (SELECT 1 FROM chats WHERE kind = 'client' AND client_user_id IS NULL) THEN
-      RAISE EXCEPTION 'Client conversation without an owner';
-    END IF;
   END LOOP;
   PERFORM set_config('app.agency_id', coalesce(previous_tenant, ''), true);
 END
