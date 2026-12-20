@@ -4,7 +4,6 @@ import {
   asc,
   clientAccounts,
   eq,
-  isNotNull,
   sql,
   users,
   userPhotos,
@@ -12,6 +11,7 @@ import {
   type Db,
   type SQL,
 } from "@cpsdesk/db";
+import { joinedSql } from "../../../core/auth/joined";
 import { DB } from "../../../core/database/database.module";
 import { managerIdOf, personColumns } from "./chat-parties.repository";
 import type { StaffMessagingViewer } from "./messaging-viewer";
@@ -52,12 +52,7 @@ export class ClientMembersRepository {
         .innerJoin(clientAccounts, eq(clientAccounts.id, users.clientAccountId))
         .leftJoin(userPhotos, eq(userPhotos.userId, users.id))
         .where(
-          and(
-            eq(users.kind, "client"),
-            eq(users.status, "active"),
-            isNotNull(users.passwordHash),
-            condition,
-          ),
+          and(eq(users.kind, "client"), eq(users.status, "active"), joinedSql(users), condition),
         )
         .orderBy(
           asc(sql`lower(${clientAccounts.name})`),

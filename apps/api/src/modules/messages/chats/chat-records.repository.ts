@@ -14,6 +14,7 @@ import {
   type SQL,
   type TenantTx,
 } from "@cpsdesk/db";
+import { joinedSql } from "../../../core/auth/joined";
 import { managerIdOf } from "../access/chat-parties.repository";
 import type { ChatPerson } from "../access/chat-rules";
 import type { ChatRecord } from "./chats.repository";
@@ -45,7 +46,7 @@ export async function records(
         status: member.status,
         jobTitle: member.jobTitle,
       },
-      joined: sql<boolean>`${member.passwordHash} is not null`,
+      joined: joinedSql(member),
       ownerId: clientAccounts.ownerUserId,
       memberPhoto: memberPhoto.sha256,
       staffPhoto: staffPhoto.sha256,
