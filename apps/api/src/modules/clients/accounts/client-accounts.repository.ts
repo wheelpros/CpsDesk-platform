@@ -3,6 +3,7 @@ import {
   and,
   clientAccounts,
   eq,
+  hasJoined,
   recordAudit,
   users,
   withTenant,
@@ -65,7 +66,7 @@ export class ClientAccountsRepository {
         .from(users)
         .where(and(eq(users.id, personId), eq(users.clientAccountId, accountId)));
       if (!person) return "gone";
-      if (!person.passwordHash || person.status !== "active") return "not_joined";
+      if (!hasJoined(person) || person.status !== "active") return "not_joined";
       await tx
         .update(clientAccounts)
         .set({ ownerUserId: personId })

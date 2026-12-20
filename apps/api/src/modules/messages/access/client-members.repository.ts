@@ -4,6 +4,7 @@ import {
   asc,
   clientAccounts,
   eq,
+  joinedSql,
   sql,
   users,
   userPhotos,
@@ -11,7 +12,6 @@ import {
   type Db,
   type SQL,
 } from "@cpsdesk/db";
-import { joinedSql } from "../../../core/auth/joined";
 import { DB } from "../../../core/database/database.module";
 import { managerIdOf, personColumns } from "./chat-parties.repository";
 import type { StaffMessagingViewer } from "./messaging-viewer";

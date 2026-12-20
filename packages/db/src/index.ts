@@ -1,6 +1,7 @@
 export * from "./schema";
 export * from "./client";
 export * from "./audit-log";
+export { hasJoined, joinedSql } from "./joined";
 export { rolesSql } from "./roles";
 export { isUniqueViolation } from "./unique-violation";
 export { seedDemo, DEMO_PASSWORD } from "./seed/seed";
@@ -28,6 +29,7 @@ export {
   isNull,
   lt,
   ne,
+  not,
   notExists,
   or,
   sql,

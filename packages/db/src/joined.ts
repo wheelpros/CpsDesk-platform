@@ -1,4 +1,5 @@
-import { sql, users, type Column, type SQL } from "@cpsdesk/db";
+import { sql, type Column, type SQL } from "drizzle-orm";
+import type { users } from "./schema";
 
 type SignInMethod = "passwordHash" | "googleSubject";
 

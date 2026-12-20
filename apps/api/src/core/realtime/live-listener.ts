@@ -1,5 +1,5 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
-import { hasJoined } from "../auth/joined";
+import { hasJoined } from "@cpsdesk/db";
 import type { UserRow } from "../auth/sessions/sessions.repository";
 
 /** Access to the shared transport does not confer access to any module's events. */

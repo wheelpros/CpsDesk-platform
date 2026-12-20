@@ -5,11 +5,10 @@ import {
   clientAccounts,
   eq,
   inArray,
-  isNotNull,
+  joinedSql,
   libraryFiles,
   libraryShares,
   ne,
-  or,
   recordAudit,
   sql,
   users,
@@ -125,7 +124,7 @@ export class LibraryAudienceRepository {
           and(
             eq(users.clientAccountId, clientAccountId),
             eq(users.status, "active"),
-            or(isNotNull(users.passwordHash), isNotNull(users.googleSubject)),
+            joinedSql(users),
           ),
         ),
     );

@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { CLIENT_TEAMMATE_LIMIT, type InviteTeammate } from "@cpsdesk/contracts";
-import { recordAudit, sql, users, withTenant, type Actor, type Db } from "@cpsdesk/db";
+import { hasJoined, recordAudit, sql, users, withTenant, type Actor, type Db } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { peopleOf, seatsTaken } from "../clients.repository";
 import { TEAMMATE_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/invitation-lifetimes";
@@ -13,7 +13,7 @@ export type InviteOutcome =
 export type ResendOutcome =
   { kind: "sent"; token: string; email: string } | { kind: "full" } | { kind: "gone" };
 
-/** Invitations to a client's team: a person on the account with no password yet and a live link. */
+/** Invitations to a client's team: a person on the account who has not joined yet, and a live link. */
 @Injectable()
 export class ClientTeamInvitesRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
@@ -69,7 +69,7 @@ export class ClientTeamInvitesRepository {
     return withTenant(this.db, agencyId, async (tx) => {
       await lockAccount(tx, accountId);
       const invited = (await peopleOf(tx, accountId)).find(
-        (p) => p.user.id === inviteId && !p.user.passwordHash,
+        (p) => p.user.id === inviteId && !hasJoined(p.user),
       );
       if (!invited) return { kind: "gone" };
       if (

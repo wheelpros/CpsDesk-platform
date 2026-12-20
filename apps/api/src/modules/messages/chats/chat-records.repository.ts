@@ -8,13 +8,13 @@ import {
   desc,
   eq,
   gt,
+  joinedSql,
   sql,
   userPhotos,
   users,
   type SQL,
   type TenantTx,
 } from "@cpsdesk/db";
-import { joinedSql } from "../../../core/auth/joined";
 import { managerIdOf } from "../access/chat-parties.repository";
 import type { ChatPerson } from "../access/chat-rules";
 import type { ChatRecord } from "./chats.repository";
