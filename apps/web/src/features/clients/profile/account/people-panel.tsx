@@ -1,3 +1,4 @@
+import { EllipsisVertical, UserMinus, UserRoundCheck } from "lucide-react";
 import { useState } from "react";
 import { isolate } from "@/shared/lib/bidi";
 import { useTranslation } from "react-i18next";
@@ -10,9 +11,16 @@ import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/shared/ui/dropdown-menu";
 import { toast } from "@/shared/ui/sonner";
 import { clientsApi } from "../../clients-api";
 import { useClientMutation } from "../use-client-mutation";
+import { StakeholderProfile } from "./stakeholder-profile";
 
 type Asking = { kind: "owner" | "remove"; person: ClientPerson } | null;
 
@@ -82,7 +90,7 @@ export function PeoplePanel({ client }: { client: ClientProfile }) {
           asking?.kind === "owner"
             ? "clientProfile.people.ownerBody"
             : "clientProfile.people.removeBody",
-          { name: asking?.person.name ?? "" },
+          { name: isolate(asking?.person.name ?? "") },
         )}
         word={asking?.kind === "owner" ? "OWNER" : undefined}
         wordLabel={t("shared.typeToConfirm", { word: "OWNER" })}
@@ -117,7 +125,7 @@ function PersonRow({ person, onMakeOwner, onRemove }: PersonRowProps) {
   const formatDate = useFormatDate();
   const joined = person.status === "active";
   return (
-    <li className="flex flex-wrap items-center gap-3 border-t border-line px-4 py-3 first:border-t-0 tablet:px-6">
+    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 border-t border-line px-4 py-3 first:border-t-0 tablet:grid-cols-[auto_minmax(0,1fr)_auto_auto] tablet:px-6">
       <Avatar>
         {person.photoUrl && <AvatarImage src={person.photoUrl} alt="" />}
         <AvatarFallback>{initialOf(joined ? person.name : person.email)}</AvatarFallback>
@@ -125,7 +133,7 @@ function PersonRow({ person, onMakeOwner, onRemove }: PersonRowProps) {
       <div className="min-w-0 flex-1">
         <p className="flex flex-wrap items-center gap-2 font-bold">
           {joined ? (
-            <bdi>{person.name}</bdi>
+            <bdi className="wrap-anywhere">{person.name}</bdi>
           ) : (
             <span className="text-ink-muted">{t("clientProfile.people.invited")}</span>
           )}
@@ -141,30 +149,43 @@ function PersonRow({ person, onMakeOwner, onRemove }: PersonRowProps) {
           <span dir="ltr">{person.email}</span>
         </p>
       </div>
-      <span className="text-xs text-ink-muted tabular-nums">
+      <span className="col-start-2 text-xs text-ink-muted tabular-nums tablet:col-start-auto">
         {joined && t("clientProfile.people.joined", { date: formatDate(person.joinedAt) })}
         {person.status === "invited" && t("clients.status.pending")}
         {person.status === "expired" && t("clientProfile.people.expired")}
       </span>
-      {(onMakeOwner || onRemove) && (
-        <div className="flex gap-2">
-          {onMakeOwner && (
-            <Button variant="soft" size="sm" onClick={onMakeOwner}>
-              {t("clientProfile.people.makeOwner")}
-            </Button>
-          )}
-          {onRemove && (
-            <Button
-              variant="soft"
-              size="sm"
-              onClick={onRemove}
-              aria-label={t("clientProfile.people.removeNamed", { name: person.name })}
-            >
-              {t("clientProfile.people.remove")}
-            </Button>
-          )}
-        </div>
-      )}
+      <div className="col-start-2 flex flex-wrap items-center gap-2 tablet:col-start-auto">
+        <StakeholderProfile person={person} />
+        {(onMakeOwner || onRemove) && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label={t("clientProfile.people.actionsFor", {
+                  name: isolate(joined ? person.name : person.email),
+                })}
+              >
+                <EllipsisVertical aria-hidden />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {onMakeOwner && (
+                <DropdownMenuItem onSelect={onMakeOwner}>
+                  <UserRoundCheck aria-hidden />
+                  {t("clientProfile.people.makeOwner")}
+                </DropdownMenuItem>
+              )}
+              {onRemove && (
+                <DropdownMenuItem variant="danger" onSelect={onRemove}>
+                  <UserMinus aria-hidden />
+                  {t("clientProfile.people.remove")}
+                </DropdownMenuItem>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+      </div>
     </li>
   );
 }
