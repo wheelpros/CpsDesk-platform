@@ -42,7 +42,7 @@ Set the same values on every API replica. A switch only makes an area available.
 ## Release order
 
 1. Back up the database and note the current API and web images.
-2. Deploy `main` with every new switch off. Migrations 0067 to 0072 only add tables, columns and checks, so the previous images keep working.
+2. [Release](../../README.md#releasing) with every new switch off. Migrations 0067 to 0072 only add tables, columns and checks. Later ones don't: 0073 and 0074 give each client member [their own chats](decisions/0007-private-client-chats.md), and 0075 moves [client contact numbers](../../README.md#database-changes) to the company. Going back past those needs the matching database backup.
 3. Check that `whoami` still works for an existing connection and that no new area is offered.
 4. On the demo, turn switches on one at a time in the order of the first table. After each, allow its areas for one app, reconnect, and run the tests below with Claude and ChatGPT.
 5. Offer the tested switches to one agency, listed in `MCP_AGENCIES`, then to others one at a time. Public forms and client access go last.
@@ -63,7 +63,7 @@ Use demo accounts and designated test recipients, since messages, invitations an
 - **One area for one app:** untick it in Settings → Connected apps. The next call is refused.
 - **A whole switch:** set it to `false` on every replica. Pending proposals for it can't be confirmed. Completed changes stay.
 - **Every connection:** disconnect the app in Settings, which ends its grants. Data already shared can't be recalled.
-- **Older images:** before rolling back to an image that predates an area, untick its areas, turn off client access and disconnect affected grants. Keep the schema; it is only added to.
+- **Older images:** before rolling back to an image that predates an area, untick its areas, turn off client access and disconnect affected grants. Keep the schema when going back no further than migration 0072. Before 0073 to 0076, restore the matching backup.
 
 ## Known limits
 

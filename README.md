@@ -178,6 +178,8 @@ pnpm db:migrate
 
 Hand-written SQL (functions, grants, `FORCE ROW LEVEL SECURITY`) goes in a custom migration: `pnpm --filter @cpsdesk/db exec drizzle-kit generate --custom --name <name>`.
 
+Two open branches must not add the same migration number. Whichever merges second merges `main` in and generates its migrations again, with new numbers and timestamps. Drizzle skips a migration whose timestamp is older than the last one applied, without an error.
+
 ## Deployment
 
 See the [delivery and recovery checklist](docs/engineering/delivery-and-recovery.md) for image verification, rollback and restore rehearsals.
@@ -190,11 +192,23 @@ CI builds one image per app (`apps/api/Dockerfile`, `apps/web/Dockerfile`). The 
 
 With MCP disabled, all three must return 404 without the portal HTML. For `/api/health`, require HTTP 200 and a JSON body with `status` equal to `ok` and `database` equal to `up`. An uptime check that reads only the status should use `/api/health/ready`, which answers 503 when the database is down. Check Redis and workers separately. See the [core reads guide](docs/engineering/mcp-core-reads.md) for the optional staff tools and their approval limits. Check [MCP release gates](docs/engineering/mcp-phase-7.md) and the [release guide](docs/engineering/mcp-release.md) before any rollout.
 
-For an approved schema upgrade, run the reviewed migration sequence once as `cps_owner`.
+### Releasing
+
+Coolify deploys the demo on every push to `main` and production on every push to the `production` branch. A merge to `main` is a demo release.
+
+1. Merge to `main`, wait for CI and check the demo.
+2. Read the migrations that production doesn't have yet. If one can stop on existing data or breaks the running version, plan it first. The [client company contacts](#database-changes) migration does both.
+3. Back up the production database.
+4. With the owner's approval, fast-forward `production` to the tested `main` commit. Coolify deploys the API and the web app side by side.
+5. Coolify runs the migrations as `cps_owner` after the API deploy, so the new version briefly meets the old schema. A failed migration doesn't fail the deploy. Check the API deploy log for `Migrations applied.` and then check the site.
 
 ```sh
-node node_modules/@cpsdesk/db/dist/cli/migrate.js
+node node_modules/@cpsdesk/db/dist/cli/migrate.js   # what Coolify runs, with DATABASE_OWNER_URL set
 ```
+
+All pending migrations run in one transaction, so a failure leaves the old schema under the new version. To go back, redeploy the previous version in Coolify, or move `production` back to the last good commit. If the migrations ran and removed or rewrote data, restore the backup as well.
+
+### Demo site
 
 A demo site sets `DEMO_MODE=true`: every signed-in page then shows a bar to switch to any account in the agency, so a visitor can see each role's view. The sample data is stored in one language, and the API shows it in the reader's language (English for one the portal doesn't speak): every seeded value has all six languages, in `packages/db/src/seed/data/translations/` and `packages/db/src/seed/showcase/texts/`, and a test fails when one is missing. Leave it unset on a real portal.
 

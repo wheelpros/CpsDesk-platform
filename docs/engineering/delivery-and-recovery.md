@@ -13,7 +13,7 @@ Use this checklist for one environment and one release at a time. The release ow
 
 - [ ] Compare the non-secret configuration with the approved snapshot. Include agency host routing, TLS termination, trusted proxies, service identities, datastore and bucket identifiers, worker topology, authentication settings and flag states. Record secret **version references** only. Keep demo accounts, seeds and reset controls out of production. Keep existing MCP settings unchanged.
 - [ ] Confirm API and workers share the intended database and queue namespace. Verify the web fallback cannot answer API or discovery requests. See [deployment routing and health](../../README.md#deployment).
-- [ ] Compare the applied migration history with the candidate journal and SQL. Record compatibility, lock impact, migration owner and a forward repair plan. If a migration is necessary, require an approved single execution using the owner role. Stop on a partial migration or incompatible fallback.
+- [ ] Compare the applied migration history with the candidate journal and SQL. Record compatibility, lock impact, migration owner and a forward repair plan. Coolify runs pending migrations after the API deploy, using the owner role, so approving a push to `production` approves its migrations too. See [releasing](../../README.md#releasing). Stop on a partial migration or incompatible fallback.
 - [ ] Record the agreed maximum data loss and recovery time, backup completion time, independent storage location, encryption key availability and latest successful restore. Include database recovery logs and versioned object data at a consistent cutoff. A backup on the same host alone cannot cover host loss.
 
 ## 3. Compare the running and retained releases
