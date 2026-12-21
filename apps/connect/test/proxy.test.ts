@@ -3,7 +3,7 @@ import { expect, it, vi, afterEach } from "vitest";
 import { host } from "../src/testing/gateway.js";
 import { fixture } from "./fixture.js";
 import { allowed } from "../src/rate.js";
-import { origin } from "../src/profiles.js";
+import { origin } from "../src/oauth/profiles.js";
 
 const context = fixture();
 const body =

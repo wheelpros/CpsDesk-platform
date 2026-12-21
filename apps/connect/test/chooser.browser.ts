@@ -2,7 +2,7 @@ import { chromium, type Browser } from "@playwright/test";
 import { AxeBuilder } from "@axe-core/playwright";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { page as html, styles } from "../src/pages.js";
-import { origin } from "../src/profiles.js";
+import { origin } from "../src/oauth/profiles.js";
 
 let browser: Browser;
 beforeAll(async () => {

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { hostFrom } from "../src/portal-address.js";
+import { hostFrom } from "../../src/companies/portal-address.js";
 
 it.each([
   "cpsdesk.orbsai.com",

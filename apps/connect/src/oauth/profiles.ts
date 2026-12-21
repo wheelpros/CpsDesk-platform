@@ -1,7 +1,7 @@
 import { CORE_SCOPES, WRITE_SCOPES } from "@cpsdesk/contracts";
 import { z } from "zod";
-import { appName, type App } from "./connection.repository.js";
-import { readJson, type Remote } from "./transport.js";
+import { appName, type App } from "../connections/connection.repository.js";
+import { readJson, type Remote } from "../portal/transport.js";
 
 export const origin = "https://mcp.cpsdesk.com";
 export const resource = origin + "/mcp";

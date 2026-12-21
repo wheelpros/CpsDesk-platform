@@ -6,14 +6,14 @@ import rateLimit from "@fastify/rate-limit";
 import { ZodError } from "zod";
 import type { Pool } from "pg";
 import type { Redis } from "ioredis";
-import { Connections } from "./connection.repository.js";
-import { oauth } from "./oauth.js";
-import { Portal } from "./portal.js";
+import { Connections } from "./connections/connection.repository.js";
+import { oauth } from "./oauth/oauth.js";
+import { Portal } from "./portal/portal.js";
 import { page, styles } from "./pages.js";
-import { origin } from "./profiles.js";
-import { Registry } from "./registry.repository.js";
-import { send, type Remote } from "./transport.js";
-import { Tickets, Vault } from "./vault.js";
+import { origin } from "./oauth/profiles.js";
+import { Registry } from "./companies/registry.repository.js";
+import { send, type Remote } from "./portal/transport.js";
+import { Tickets, Vault } from "./connections/vault.js";
 
 export function server(options: {
   pool: Pool;

@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
-import { database } from "../src/testing/database.js";
-import { Registry } from "../src/registry.repository.js";
+import { database } from "../../src/testing/database.js";
+import { Registry } from "../../src/companies/registry.repository.js";
 
 it("limits enrollment to the operator and invalidates pending logins on disable", async () => {
   const db = await database();

@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { LOCALES } from "@cpsdesk/contracts";
 import { z } from "zod";
-import { clients, resource } from "./profiles.js";
-import type { App } from "./connection.repository.js";
+import { clients, resource } from "./oauth/profiles.js";
+import type { App } from "./connections/connection.repository.js";
 const bundle = z.object({
   gateway: z.object({
     question: z.string(),

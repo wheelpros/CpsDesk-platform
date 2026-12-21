@@ -1,9 +1,9 @@
 import { Readable } from "node:stream";
 import { expect, it } from "vitest";
-import { clients, documentFor, verifyClient } from "../src/profiles.js";
-import { Portal } from "../src/portal.js";
-import { publicAddress } from "../src/public-address.js";
-import { readJson, send } from "../src/transport.js";
+import { clients, documentFor, verifyClient } from "../../src/oauth/profiles.js";
+import { Portal } from "../../src/portal/portal.js";
+import { publicAddress } from "../../src/portal/public-address.js";
+import { readJson, send } from "../../src/portal/transport.js";
 
 const json = (value: unknown) => ({
   status: 200,

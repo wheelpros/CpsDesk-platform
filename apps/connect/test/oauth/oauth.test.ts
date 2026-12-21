@@ -1,9 +1,9 @@
 import { expect, it } from "vitest";
-import { host } from "../src/testing/gateway.js";
-import { fixture } from "./fixture.js";
-import { clients, resource, origin } from "../src/profiles.js";
-import { nonce } from "../src/vault.js";
-import { server } from "../src/server.js";
+import { host } from "../../src/testing/gateway.js";
+import { fixture } from "../fixture.js";
+import { clients, resource, origin } from "../../src/oauth/profiles.js";
+import { nonce } from "../../src/connections/vault.js";
+import { server } from "../../src/server.js";
 
 const context = fixture();
 it("serves discovery and the exact plain text domain challenge", async () => {

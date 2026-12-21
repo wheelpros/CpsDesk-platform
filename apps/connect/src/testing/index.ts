@@ -1,2 +1,2 @@
-export { clients, origin } from "../profiles.js";
+export { clients, origin } from "../oauth/profiles.js";
 export { host, startGateway, type Gateway } from "./gateway.js";

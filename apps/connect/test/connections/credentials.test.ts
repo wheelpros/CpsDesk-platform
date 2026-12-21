@@ -3,10 +3,10 @@ import { expect, it, vi } from "vitest";
 import { RedisContainer } from "@testcontainers/redis";
 import { Redis } from "ioredis";
 import { z } from "zod";
-import { database } from "../src/testing/database.js";
-import { Registry } from "../src/registry.repository.js";
-import { Connections, type Credentials } from "../src/connection.repository.js";
-import { Vault, Tickets } from "../src/vault.js";
+import { database } from "../../src/testing/database.js";
+import { Registry } from "../../src/companies/registry.repository.js";
+import { Connections, type Credentials } from "../../src/connections/connection.repository.js";
+import { Vault, Tickets } from "../../src/connections/vault.js";
 
 const vault = new Vault(randomBytes(32).toString("base64"));
 it("stores one-use encrypted state bound to the Redis key", async () => {

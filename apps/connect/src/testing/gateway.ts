@@ -9,11 +9,11 @@ import { RedisContainer } from "@testcontainers/redis";
 import { Redis } from "ioredis";
 import { database } from "./database.js";
 import { server } from "../server.js";
-import { Registry } from "../registry.repository.js";
-import { clients, origin, resource, documentFor, scopes } from "../profiles.js";
-import type { App } from "../connection.repository.js";
-import { digest, nonce } from "../vault.js";
-import type { Remote } from "../transport.js";
+import { Registry } from "../companies/registry.repository.js";
+import { clients, origin, resource, documentFor, scopes } from "../oauth/profiles.js";
+import type { App } from "../connections/connection.repository.js";
+import { digest, nonce } from "../connections/vault.js";
+import type { Remote } from "../portal/transport.js";
 
 const json = (body: unknown, status = 200) => ({
   status,

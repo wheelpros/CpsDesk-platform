@@ -1,9 +1,9 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { afterAll, beforeAll, expect, it } from "vitest";
-import { Connections } from "../src/connection.repository.js";
-import { Registry, type Company } from "../src/registry.repository.js";
-import { database, script } from "../src/testing/database.js";
-import { Vault } from "../src/vault.js";
+import { Connections } from "../../src/connections/connection.repository.js";
+import { Registry, type Company } from "../../src/companies/registry.repository.js";
+import { database, script } from "../../src/testing/database.js";
+import { Vault } from "../../src/connections/vault.js";
 
 let db: Awaited<ReturnType<typeof database>>;
 let company: Company;

@@ -1,7 +1,7 @@
 import type { FastifyRateLimitStore, FastifyRateLimitStoreCtor } from "@fastify/rate-limit";
 import type { Redis } from "ioredis";
 import { z } from "zod";
-import { digest } from "./vault.js";
+import { digest } from "./connections/vault.js";
 
 const count = `
  local used=redis.call('incr',KEYS[1])

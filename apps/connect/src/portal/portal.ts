@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { type App, type Credentials, tokens } from "./connection.repository.js";
-import { documentFor, scopes } from "./profiles.js";
+import { type App, type Credentials, tokens } from "../connections/connection.repository.js";
+import { documentFor, scopes } from "../oauth/profiles.js";
 import { readJson, type Remote } from "./transport.js";
-import { digest } from "./vault.js";
+import { digest } from "../connections/vault.js";
 
 const reply = z.object({
   access_token: z.string(),

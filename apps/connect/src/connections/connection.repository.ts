@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import { z } from "zod";
-import type { Company } from "./registry.repository.js";
+import type { Company } from "../companies/registry.repository.js";
 import type { Vault } from "./vault.js";
 
 export const appName = z.enum(["claude", "chatgpt"]);

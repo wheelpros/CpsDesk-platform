@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
-import { appName, tokens, type Connections } from "./connection.repository.js";
+import { appName, tokens, type Connections } from "../connections/connection.repository.js";
 import {
   authorizationServer,
   clients,
@@ -11,12 +11,12 @@ import {
   scopes,
   verifyClient,
 } from "./profiles.js";
-import type { Portal } from "./portal.js";
-import type { Registry } from "./registry.repository.js";
-import type { Remote } from "./transport.js";
-import { digest, nonce, type Tickets } from "./vault.js";
-import { page } from "./pages.js";
-import { limits } from "./rate.js";
+import type { Portal } from "../portal/portal.js";
+import type { Registry } from "../companies/registry.repository.js";
+import type { Remote } from "../portal/transport.js";
+import { digest, nonce, type Tickets } from "../connections/vault.js";
+import { page } from "../pages.js";
+import { limits } from "../rate.js";
 
 interface Services {
   tickets: Tickets;

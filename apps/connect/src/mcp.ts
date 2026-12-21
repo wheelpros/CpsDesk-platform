@@ -1,10 +1,10 @@
 import type { FastifyInstance, FastifyReply } from "fastify";
 import { readNames, changeNames } from "@cpsdesk/contracts";
 import type { Redis } from "ioredis";
-import type { Connections } from "./connection.repository.js";
+import type { Connections } from "./connections/connection.repository.js";
 import { allowed, limits } from "./rate.js";
-import { origin, scopes } from "./profiles.js";
-import type { Remote } from "./transport.js";
+import { origin, scopes } from "./oauth/profiles.js";
+import type { Remote } from "./portal/transport.js";
 
 const protocolHeaders = [
   "accept",

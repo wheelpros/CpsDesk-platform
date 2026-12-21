@@ -1,5 +1,5 @@
 import pg from "pg";
-import { Registry } from "./registry.repository.js";
+import { Registry } from "./companies/registry.repository.js";
 
 const url = process.env.CONNECT_OWNER_URL;
 if (!url) throw new Error("Set CONNECT_OWNER_URL for the operator command.");
