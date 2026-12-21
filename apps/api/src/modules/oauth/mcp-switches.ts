@@ -2,6 +2,7 @@ import type { AppConfig } from "../../config";
 
 /** Each area switch and the switches it builds on. Setting one without them offers nothing. */
 const PREREQUISITES = {
+  MCP_GATEWAY: ["MCP_PILOT", "MCP_OAUTH_CIMD"],
   MCP_CORE_READS: [],
   MCP_STAFF_READS: ["MCP_CORE_READS"],
   MCP_CONFIRMED_CHANGES: ["MCP_CORE_READS"],
@@ -18,7 +19,9 @@ const PREREQUISITES = {
 } as const satisfies Record<string, readonly (keyof AppConfig)[]>;
 
 export type AreaSwitch = keyof typeof PREREQUISITES;
-type Switches = Partial<Pick<AppConfig, AreaSwitch | "MCP_PILOT" | "MCP_PUBLIC_INQUIRIES">>;
+type Switches = Partial<
+  Pick<AppConfig, AreaSwitch | "MCP_PILOT" | "MCP_PUBLIC_INQUIRIES" | "MCP_OAUTH_CIMD">
+>;
 
 /** Whether a switch is set together with everything it builds on. */
 export function switchedOn(config: Switches | undefined, name: AreaSwitch) {
@@ -30,7 +33,7 @@ export function ineffectiveSwitches(config: Switches) {
   const pilot = config.MCP_PILOT ? [] : (["MCP_PILOT"] as const);
   const areas = Object.entries(PREREQUISITES).flatMap(([name, needs]) => {
     if (!config[name as AreaSwitch]) return [];
-    const missing = [...pilot, ...needs.filter((needed) => !config[needed])];
+    const missing = [...new Set([...pilot, ...needs.filter((needed) => !config[needed])])];
     return missing.length ? [{ name, missing }] : [];
   });
   const publicForms =

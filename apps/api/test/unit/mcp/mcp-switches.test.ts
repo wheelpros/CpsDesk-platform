@@ -38,3 +38,15 @@ it("names every switch that is set without what it builds on", () => {
     { name: "MCP_PUBLIC_INQUIRIES", missing: ["MCP_PILOT"] },
   ]);
 });
+
+it("reports missing directory prerequisites without opening other areas", () => {
+  const gateway = { MCP_GATEWAY: true };
+  expect(ineffectiveSwitches(gateway)).toEqual([
+    { name: "MCP_GATEWAY", missing: ["MCP_PILOT", "MCP_OAUTH_CIMD"] },
+  ]);
+  expect(switchedOn({ ...gateway, MCP_OAUTH_CIMD: true }, "MCP_GATEWAY")).toBe(false);
+  const enabled = { ...gateway, MCP_OAUTH_CIMD: true, MCP_PILOT: true };
+  expect(switchedOn(enabled, "MCP_GATEWAY")).toBe(true);
+  expect(switchedOn(enabled, "MCP_CORE_READS")).toBe(false);
+  expect(ineffectiveSwitches(enabled)).toEqual([]);
+});

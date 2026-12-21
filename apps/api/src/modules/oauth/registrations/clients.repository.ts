@@ -1,3 +1,4 @@
+import { switchedOn } from "../mcp-switches";
 import { withPilotTenant } from "../pilot-tenant.repository";
 import { Inject, Injectable } from "@nestjs/common";
 import {
@@ -39,7 +40,7 @@ function enabledDocument(config: Switches, id: unknown) {
   return !!(
     config.MCP_OAUTH_CIMD &&
     profile &&
-    (!isGateway(profile.applicationId) || (config.MCP_PILOT && config.MCP_GATEWAY))
+    (!isGateway(profile.applicationId) || switchedOn(config, "MCP_GATEWAY"))
   );
 }
 

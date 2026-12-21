@@ -1,6 +1,6 @@
 # Connected apps release guide
 
-Steps 1 to 10 of the connected apps plan are on `main`. Every area ships switched off. `whoami` is the only tool switched on anywhere, on the demo. This guide covers what each switch offers, the order to turn them on, how to test with Claude and ChatGPT, and how to withdraw them.
+Every area ships switched off. Check the current per-company configuration before a rollout. A direct identity pilot can remain available independently of the directory gateway. This guide covers what each switch offers, the order to turn them on, how to test with Claude and ChatGPT, and how to withdraw them.
 
 Each agency runs its own server, so each one is updated and switched on separately. Every deployment, database update and switch needs the owner's approval.
 
@@ -8,6 +8,7 @@ Each agency runs its own server, so each one is updated and switched on separate
 
 | Switch | Adds | Migrations | Guide |
 | --- | --- | --- | --- |
+| `MCP_GATEWAY` | Two directory applications, without additional tool approvals | 0077 | [gateway](mcp-gateway.md) |
 | `MCP_PILOT` | Sign-in, approval, `whoami` and Connected apps | Up to 0066 | [registration](mcp-registration.md) |
 | `MCP_CORE_READS` | 15 reading tools: dashboard, clients, projects, meetings, notifications | None | [core reads](mcp-core-reads.md) |
 | `MCP_STAFF_READS` | 28 reading tools, 7 prompts and 3 attachable records | None | [staff reads](mcp-staff-reads.md) |
@@ -27,6 +28,7 @@ A switch set without the switches it builds on offers nothing. The API logs `mcp
 
 | Switch | Also needs |
 | --- | --- |
+| `MCP_GATEWAY` | `MCP_PILOT` and `MCP_OAUTH_CIMD` |
 | `MCP_CORE_READS` | `MCP_PILOT` |
 | `MCP_STAFF_READS` | Core reads |
 | `MCP_CONFIRMED_CHANGES` | Core reads |
