@@ -142,18 +142,21 @@ export class Connections {
       return;
     }
     const renewed = { ...h, generation: h.generation + Number(rotate) };
-    await tx.query(
+    // Each rotation keeps an active connection for another 14 days, up to 90 days from sign-in.
+    const { rows } = await tx.query<Pick<Row, "remaining">>(
       `UPDATE connect.connections SET generation=$3,credentials=$4,
- access_until=CASE WHEN $5 THEN now()+interval '15 minutes' ELSE access_until END
- WHERE agency_id=$1 AND id=$2`,
+ access_until=CASE WHEN $5 THEN now()+interval '15 minutes' ELSE access_until END,
+ expires_at=CASE WHEN $5 THEN least(now()+interval '14 days',created_at+interval '90 days') ELSE expires_at END
+ WHERE agency_id=$1 AND id=$2
+ RETURNING floor(extract(epoch FROM expires_at-now()))::int AS remaining`,
       [h.agency, h.id, renewed.generation, this.vault.seal(aad(renewed, row.app), next), rotate],
     );
-    return { renewed, next };
+    return { renewed, next, remaining: rows[0]?.remaining };
   }
   refresh(token: string, app: App) {
     return this.locked("refresh", token, app, async (tx, h, row, proof) => {
       const result = await this.update(tx, h, row, proof, true);
-      if (result) return this.pair(result.renewed, result.next.scope, row.remaining);
+      if (result) return this.pair(result.renewed, result.next.scope, result.remaining);
     });
   }
   resolve(token: string) {

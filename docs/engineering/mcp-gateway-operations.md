@@ -1,6 +1,6 @@
 # Directory gateway operations
 
-Use a dedicated PostgreSQL database and a private Redis instance. Keep both separate from the portal, restrict network access and require TLS outside a trusted private network. Create a login role named `connect_app` without ownership, superuser, role management or RLS bypass. Apply the numbered scripts in [apps/connect/sql](../../apps/connect/sql) once in order as the database owner. The web process uses only the restricted login.
+Use a dedicated PostgreSQL database and a private Redis instance. Keep both separate from the portal, restrict network access and require TLS outside a trusted private network. Create a login role named `connect_app` without ownership, superuser, role management or RLS bypass. Apply the numbered scripts in [apps/connect/sql](../../apps/connect/sql) once in order as the database owner. When upgrading, apply new scripts before starting the new image. The web process uses only the restricted login.
 
 ## Company enrollment
 
