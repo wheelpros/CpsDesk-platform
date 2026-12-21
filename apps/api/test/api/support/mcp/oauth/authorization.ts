@@ -40,6 +40,7 @@ export async function authorize(
     issuer?: string;
     clientId?: string;
     redirectUri?: string;
+    authorizationUrl?: URL;
     client?: "Claude" | "ChatGPT";
     beforeDecision?: () => Promise<void>;
     scope?: string;
@@ -50,7 +51,10 @@ export async function authorize(
 ) {
   const issuer = options.issuer ?? defaultIssuer;
   const request = authorizationRequest(options.client ?? "ChatGPT", issuer, options.scope);
-  const { verifier, state, url } = request;
+  const { verifier } = request;
+  const url = options.authorizationUrl ?? request.url;
+  if (url.origin !== issuer) throw Error("Unexpected test issuer");
+  const state = url.searchParams.get("state");
   const redirect_uri = options.redirectUri ?? request.redirect_uri;
   url.searchParams.set("redirect_uri", redirect_uri);
   if (options.clientId) url.searchParams.set("client_id", options.clientId);

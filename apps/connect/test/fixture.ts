@@ -25,7 +25,7 @@ export function fixture() {
   let web: ReturnType<typeof server>;
   const seen: string[] = [];
   const registry = () => new Registry(db.owner);
-  const state: { override?: Remote } = {};
+  const state: { override?: Remote; approve?: (destination: URL) => Promise<string> } = {};
   const upstream: Remote = async (url, signal, post) => {
     seen.push(url.href);
     if (state.override) return state.override(url, signal, post);
@@ -99,7 +99,7 @@ export function fixture() {
       redirect_uri: clients[app].redirect,
       code_challenge_method: "S256",
       code_challenge: digest(verifier),
-      scope: "whoami work:read",
+      scope: "whoami work:read clients:read",
       state: "original",
     });
     const start = await web.inject({ url: "/oauth/authorize?" + params, headers: { host } });
@@ -112,6 +112,9 @@ export function fixture() {
     );
     return { verifier, selected };
   }
+  async function approval(destination: URL) {
+    return state.approve ? state.approve(destination) : "company-code";
+  }
   async function redirect(app: App, company: string) {
     const { verifier, selected } = await choose(app, company);
     expect(selected.statusCode, selected.body).toBe(303);
@@ -123,7 +126,7 @@ export function fixture() {
     callback.search = new URLSearchParams({
       iss: destination.origin,
       state,
-      code: "company-code",
+      code: await approval(destination),
     }).toString();
     return { verifier, callback, headers: { host, cookie: cookie.name + "=" + cookie.value } };
   }
