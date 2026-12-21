@@ -13,7 +13,7 @@ This is a plan for an approved demo trial. No live result or permission to publi
 
 A fully approved Director can see **34 tools**. These include `whoami`, [15 core reads](mcp-core-reads.md), [17 personal changes](mcp-confirmed-changes.md) and `confirm_change`. Three actions that mark notifications or chats as read take effect immediately. The other 14 prepare a summary. Apply them only after explicit agreement to that exact summary. Broader staff reads, shared changes, administration, image links, team forms, client accounts and public inquiries are outside this listing.
 
-The [portal integration test](../../apps/connect/test/company-portal.test.ts) checks titles, all three hints, both directory profiles, a narrower client-only read grant, and two isolated agencies through the gateway. Its vendor metadata is simulated. Run the following cases in **each** hosted product and exercise every advertised tool, including cancel and removal paths. Supply sample record references out of band when a related read tool is outside the listing.
+The [portal integration test](../../apps/api/test/api/isolation/mcp-gateway-portal.test.ts) checks titles, all three hints, both directory profiles, a narrower client-only read grant, and two isolated agencies through the gateway. Its vendor metadata is simulated. Run the following cases in **each** hosted product and exercise every advertised tool, including cancel and removal paths. Supply sample record references out of band when a related read tool is outside the listing.
 
 | Case | Action in the demo | Expected result |
 | --- | --- | --- |

@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
-import { fixture, host } from "./fixture.js";
+import { host } from "../src/testing/gateway.js";
+import { fixture } from "./fixture.js";
 import { clients, resource, origin } from "../src/profiles.js";
 import { nonce } from "../src/vault.js";
 import { server } from "../src/server.js";

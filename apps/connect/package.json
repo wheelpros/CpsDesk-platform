@@ -3,6 +3,12 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "exports": {
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
+    }
+  },
   "files": [
     "dist",
     "sql"
@@ -12,7 +18,7 @@
     "typecheck": "tsc --noEmit",
     "start": "node dist/main.js",
     "company": "tsx src/company.ts",
-    "test": "vitest run --hookTimeout=120000 --testTimeout=30000",
+    "test": "vitest run",
     "test:browser": "vitest run --config vitest.browser.config.mts"
   },
   "dependencies": {

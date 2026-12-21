@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { database } from "./database.js";
+import { database } from "../src/testing/database.js";
 import { Registry } from "../src/registry.repository.js";
 
 it("limits enrollment to the operator and invalidates pending logins on disable", async () => {

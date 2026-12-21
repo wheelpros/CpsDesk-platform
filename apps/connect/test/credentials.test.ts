@@ -3,7 +3,7 @@ import { expect, it, vi } from "vitest";
 import { RedisContainer } from "@testcontainers/redis";
 import { Redis } from "ioredis";
 import { z } from "zod";
-import { database } from "./database.js";
+import { database } from "../src/testing/database.js";
 import { Registry } from "../src/registry.repository.js";
 import { Connections, type Credentials } from "../src/connection.repository.js";
 import { Vault, Tickets } from "../src/vault.js";

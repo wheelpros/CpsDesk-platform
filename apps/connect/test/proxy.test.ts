@@ -1,6 +1,7 @@
 import { Readable } from "node:stream";
 import { expect, it, vi, afterEach } from "vitest";
-import { fixture, host } from "./fixture.js";
+import { host } from "../src/testing/gateway.js";
+import { fixture } from "./fixture.js";
 import { allowed } from "../src/rate.js";
 import { origin } from "../src/profiles.js";
 

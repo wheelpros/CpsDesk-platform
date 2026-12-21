@@ -7,7 +7,9 @@ export async function database() {
   const owner = new pg.Pool({ connectionString: container.getConnectionUri() });
   await owner.query("CREATE ROLE connect_app LOGIN PASSWORD 'fixture'");
   for (const file of ["001_registry", "002_connections"]) {
-    await owner.query(await readFile(new URL("../sql/" + file + ".sql", import.meta.url), "utf8"));
+    await owner.query(
+      await readFile(new URL("../../sql/" + file + ".sql", import.meta.url), "utf8"),
+    );
   }
   const url = new URL(container.getConnectionUri());
   url.username = "connect_app";

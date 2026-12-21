@@ -70,6 +70,6 @@ For an eligible host continue through the four hosted steps above. For a blocked
 
 ## Directory gateway • local interoperability
 
-The directory suite exercises both hosted profiles using synthetic client metadata. The company portal test uses the actual API issuer, consent, token exchange, refresh and MCP endpoints over a disposable HTTPS proxy. It authorizes two seeded agencies separately, reads each agency's client, checks that a foreign ID and a malformed ID give the same denial, then withdraws one approval and repeats the other read. Run `pnpm --filter @cpsdesk/connect test company-portal` after building the shared workspaces.
+The directory suite exercises both hosted profiles using synthetic client metadata. The company portal test uses the actual API issuer, consent, token exchange, refresh and MCP endpoints over a disposable HTTPS proxy. It authorizes two seeded agencies separately, reads each agency's client, checks that a foreign ID and a malformed ID give the same denial, then withdraws one approval and repeats the other read. Run `pnpm --filter @cpsdesk/api exec vitest run test/api/isolation/mcp-gateway-portal.test.ts` after building the shared workspaces.
 
 These checks do not establish hosted interoperability. Capture real Claude and ChatGPT results separately, including client version, revision, date, discovery size, elapsed sign-in response times, refresh behavior, denied cases and each visible tool. Never record live credentials, tool arguments or private replies.

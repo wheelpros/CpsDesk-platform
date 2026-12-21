@@ -8,17 +8,15 @@ import {
 import { z } from "zod";
 import { Readable } from "node:stream";
 import { beforeAll, afterAll, expect, it, vi } from "vitest";
-import { DocumentTransport } from "../../api/src/modules/oauth/cimd/transport.js";
-import { startTestApp, hostOf, signIn } from "../../api/test/api/support/test-app.js";
-import { replica } from "../../api/test/api/support/mcp/replica.js";
-import { allowApps } from "../../api/test/api/support/mcp/policy.js";
-import { authorize } from "../../api/test/api/support/mcp/oauth/authorization.js";
-import { hostedDocuments } from "../../api/test/api/support/mcp/oauth/hosted-documents.js";
-import { clients, origin } from "../src/profiles.js";
-import { fixture, host } from "./fixture.js";
+import type { Gateway } from "@cpsdesk/connect/testing" with { "resolution-mode": "import" };
+import { DocumentTransport } from "../../../src/modules/oauth/cimd/transport";
+import { startTestApp, hostOf, signIn } from "../support/test-app";
+import { replica } from "../support/mcp/replica";
+import { allowApps } from "../support/mcp/policy";
+import { authorize } from "../support/mcp/oauth/authorization";
+import { hostedDocuments } from "../support/mcp/oauth/hosted-documents";
 
-const gateway = fixture();
-
+let gateway: Gateway;
 let portal: Awaited<ReturnType<typeof startTestApp>>;
 let company: Awaited<ReturnType<typeof replica>>;
 beforeAll(async () => {
@@ -26,14 +24,18 @@ beforeAll(async () => {
   portal.config.MCP_OAUTH_CIMD = true;
   portal.config.MCP_GATEWAY = true;
   company = await replica(portal);
+  const { startGateway } = await import("@cpsdesk/connect/testing");
+  gateway = await startGateway();
 });
 afterAll(async () => {
+  await gateway?.close();
   await company?.close();
   await portal?.close();
 });
 
 it("keeps company reads isolated through both OAuth legs and the real portal", async () => {
-  const { web, login, registry, state, token } = gateway();
+  const { clients, host, origin } = await import("@cpsdesk/connect/testing");
+  const { web, login, registry, state, token } = gateway;
   const transport = vi
     .spyOn(DocumentTransport.prototype, "retrieve")
     .mockImplementation(async (id) => {

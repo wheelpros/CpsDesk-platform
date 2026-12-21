@@ -1,2 +1,10 @@
-// The portal integration loads the real NestJS modules and needs their decorator metadata.
-export { default } from "../api/vitest.config.mts";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    include: ["test/**/*.test.ts"],
+    testTimeout: 30_000,
+    hookTimeout: 120_000,
+    env: { NODE_ENV: "test" },
+  },
+});

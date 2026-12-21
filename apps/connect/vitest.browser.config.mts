@@ -1,2 +1,7 @@
-import config from "../api/vitest.config.mts";
-export default { ...config, test: { ...config.test, include: ["test/*.browser.ts"] } };
+import { defineConfig } from "vitest/config";
+import config from "./vitest.config.mts";
+
+export default defineConfig({
+  ...config,
+  test: { ...config.test, include: ["test/**/*.browser.ts"] },
+});
