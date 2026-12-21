@@ -43,3 +43,7 @@ Only after explicit agreement, send `confirm_change` the returned `code` and the
 3. Before wider rollout, verify tool discovery and the complete prepare, decline, confirm and retry flow in real ChatGPT and Claude accounts. Check that permission loss blocks the next call and that Tracking shows the request ID.
 4. Disable a write area for one app or switch off `MCP_CONFIRMED_CHANGES` across replicas to stop all changes while keeping reads. Disconnect a grant to end it permanently. Re-enabling a switch can restore an existing approval. Wait for outstanding codes to expire and cleanup to complete before reverting to an older API.
 5. Before reverting to Step 3, disconnect grants containing write approvals and remove write areas from policies. Older releases cannot parse them. Leave the additive migrations in place. Disabling changes never undoes completed work.
+
+## Discovery labels and safety
+
+Each tool advertises a short title and explicit read-only, destructive and open-world hints. A proposal to remove, cancel, close, clear or revoke access carries the destructive hint even though preparation only creates a pending summary. For example, an empty private note clears the existing note. The hint cannot authorize an action. The confirmation and immediate mark-as-read rules above still apply.

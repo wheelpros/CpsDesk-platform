@@ -1,3 +1,4 @@
+import { toolTitle } from "./tool-title";
 import { ForbiddenException, NotFoundException } from "@nestjs/common";
 import { z } from "zod";
 import {
@@ -65,6 +66,7 @@ export function readTool<Input extends z.ZodObject>(
       server.registerTool(
         name,
         {
+          title: toolTitle(name),
           description,
           inputSchema,
           ...(hasWrites
