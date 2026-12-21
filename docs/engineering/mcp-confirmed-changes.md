@@ -46,4 +46,4 @@ Only after explicit agreement, send `confirm_change` the returned `code` and the
 
 ## Discovery labels and safety
 
-Each tool advertises a short title and explicit read-only, destructive and open-world hints. A proposal to remove, cancel, close, clear or revoke access carries the destructive hint even though preparation only creates a pending summary. For example, an empty private note clears the existing note. The hint cannot authorize an action. The confirmation and immediate mark-as-read rules above still apply.
+Each tool advertises a short title and explicit read-only, destructive and open-world hints. A proposal to remove, cancel, close, clear or revoke access carries the destructive hint even though preparation only creates a pending summary. An empty private note clears the existing note. Resending a booking or invitation invalidates its earlier link. Submitting a client form clears drafts and unused uploads. A tool that can decline a meeting, clear a website or remove an assignment reports that possibility for every input. The hint cannot authorize an action. The confirmation and immediate mark-as-read rules above still apply.

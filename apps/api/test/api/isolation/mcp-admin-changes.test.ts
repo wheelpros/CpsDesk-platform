@@ -41,11 +41,12 @@ async function lookup(search = "dina") {
   ).json().items;
 }
 
-it("paginates all 94 approved tools within the discovery budget", async () => {
+it("paginates all 95 approved tools within the discovery budget", async () => {
   const team: readonly AccessScope[] = TEAM_FORM_SCOPES;
   const released = STAFF_ACCESS.filter((scope) => !team.includes(scope));
   const all = await staffConnection(fixture, released);
   const names: string[] = [];
+  const destructive: string[] = [];
   let cursor: string | undefined;
   for (let page = 0; page < 6; page++) {
     const body = await (await all({ method: "tools/list", params: { cursor } })).text();
@@ -53,17 +54,37 @@ it("paginates all 94 approved tools within the discovery budget", async () => {
     const { result } = z
       .object({
         result: z.object({
-          tools: z.array(z.object({ name: z.string() })),
+          tools: z.array(
+            z.object({ name: z.string(), annotations: z.object({ destructiveHint: z.boolean() }) }),
+          ),
           nextCursor: z.string().optional(),
         }),
       })
       .parse(JSON.parse(body));
     names.push(...result.tools.map((tool) => tool.name));
+    destructive.push(
+      ...result.tools.filter((t) => t.annotations.destructiveHint).map((t) => t.name),
+    );
     cursor = result.nextCursor;
     if (!cursor) break;
   }
   expect(cursor).toBeUndefined();
   expect(names).toHaveLength(95);
+  expect(destructive).toEqual(
+    expect.arrayContaining([
+      "respond_to_meeting",
+      "cancel_meeting",
+      "resend_booking_request",
+      "withdraw_booking_request",
+      "update_phase",
+      "delete_phase",
+      "update_website_address",
+      "assign_staff_to_manager",
+      "update_staff",
+      "remove_login_slide",
+    ]),
+  );
+  expect(destructive).not.toContain("add_staff");
   const expected = Object.entries({ ...readAreas, ...changeAreas })
     .filter(([, scope]) => !team.includes(scope) && !isClientScope(scope))
     .map(([name]) => name);

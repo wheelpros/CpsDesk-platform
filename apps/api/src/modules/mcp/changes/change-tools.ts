@@ -37,6 +37,15 @@ import type { Change } from "./change";
 // Classify the effect being proposed. Preparation itself cannot apply it.
 const destructive = new Set<Change["name"]>([
   "cancel_meeting",
+  "respond_to_meeting",
+  "respond_to_my_meeting",
+  "resend_booking_request",
+  "resend_team_invite",
+  "submit_my_form",
+  "update_phase",
+  "update_website_address",
+  "assign_staff_to_manager",
+  "update_staff",
   "withdraw_booking_request",
   "delete_phase",
   "remove_login_slide",

@@ -29,10 +29,29 @@ it("offers only the client's choices and two prompts, with no staff or client ar
   for (const scope of CLIENT_SCOPES) expect(page).toContain('value="' + scope + '"');
   const listing = await (await send({ method: "tools/list" })).text();
   expect(Buffer.byteLength(listing)).toBeLessThanOrEqual(65536);
-  const names = z
-    .object({ result: z.object({ tools: z.array(z.object({ name: z.string() })) }) })
-    .parse(JSON.parse(listing))
-    .result.tools.map((t) => t.name);
+  const tools = z
+    .object({
+      result: z.object({
+        tools: z.array(
+          z.object({ name: z.string(), annotations: z.object({ destructiveHint: z.boolean() }) }),
+        ),
+      }),
+    })
+    .parse(JSON.parse(listing)).result.tools;
+  const names = tools.map((t) => t.name);
+  expect(
+    tools
+      .filter((t) => t.annotations.destructiveHint)
+      .map((t) => t.name)
+      .sort(),
+  ).toEqual([
+    "confirm_change",
+    "remove_teammate",
+    "resend_team_invite",
+    "respond_to_my_meeting",
+    "revoke_team_invite",
+    "submit_my_form",
+  ]);
   expect(names.sort()).toEqual(
     [
       "whoami",
