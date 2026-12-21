@@ -12,6 +12,7 @@ import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
 import { snapshot } from "../../oauth/cimd/document";
 import { OAuthService } from "../../oauth/oauth.service";
+import { isGateway } from "../../oauth/profiles/hosted";
 import { registry } from "../../oauth/clients";
 import { AccessCatalog } from "../../oauth/access-catalog";
 import { toConnection } from "../grants/connection-view";
@@ -29,6 +30,10 @@ export class DirectorService {
     private readonly catalog: AccessCatalog,
   ) {}
 
+  private visible(id: string) {
+    return !isGateway(id) || this.oauth.gatewayEnabled;
+  }
+
   async policy(agencyId: string): Promise<ConnectionPolicy> {
     const { revision, staffEnabled, clientsEnabled, selected, applications, people } =
       await this.views.overview(agencyId);
@@ -39,13 +44,15 @@ export class DirectorService {
       staffEnabled,
       ...(this.catalog.clientsEnabled && { clientsEnabled }),
       available: [...this.catalog.released],
-      applications: registry.applications.map(({ id, name }) => ({
-        id,
-        name,
-        access: this.catalog.within(chosen.get(id) ?? []),
-        allowed: chosen.has(id),
-        connections: connections.get(id) ?? 0,
-      })),
+      applications: registry.applications
+        .filter((app) => this.visible(app.id))
+        .map(({ id, name }) => ({
+          id,
+          name,
+          access: this.catalog.within(chosen.get(id) ?? []),
+          allowed: chosen.has(id),
+          connections: connections.get(id) ?? 0,
+        })),
       people,
       connections: applications.reduce((sum, app) => sum + app.connections, 0),
     };
@@ -53,7 +60,7 @@ export class DirectorService {
 
   // No network lookup, cache refresh, registration writes or exposure of provider metadata.
   async registrationStatus(agencyId: string): Promise<RegistrationStatus> {
-    const { profiles } = registry;
+    const profiles = registry.profiles.filter((p) => this.visible(p.applicationId));
     const rows = await this.views.hostedRegistrations(
       agencyId,
       profiles.map((p) => p.documentId),
@@ -76,7 +83,7 @@ export class DirectorService {
     if (update.clientsEnabled && !this.catalog.clientsEnabled)
       throw new BadRequestException("Client access unavailable");
     for (const { id, access } of update.applications) {
-      if (!registry.hasApplication(id))
+      if (!registry.hasApplication(id) || !this.visible(id))
         throw new BadRequestException("applications: Unknown application");
       if (this.catalog.within(access).length !== access.length)
         throw new BadRequestException("applications: Unknown access");

@@ -39,6 +39,7 @@ export async function authorize(
   options: {
     issuer?: string;
     clientId?: string;
+    redirectUri?: string;
     client?: "Claude" | "ChatGPT";
     beforeDecision?: () => Promise<void>;
     scope?: string;
@@ -49,7 +50,9 @@ export async function authorize(
 ) {
   const issuer = options.issuer ?? defaultIssuer;
   const request = authorizationRequest(options.client ?? "ChatGPT", issuer, options.scope);
-  const { verifier, state, url, redirect_uri } = request;
+  const { verifier, state, url } = request;
+  const redirect_uri = options.redirectUri ?? request.redirect_uri;
+  url.searchParams.set("redirect_uri", redirect_uri);
   if (options.clientId) url.searchParams.set("client_id", options.clientId);
   const jar = new Map<string, string>();
   let next = url;

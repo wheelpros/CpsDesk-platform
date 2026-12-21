@@ -26,6 +26,9 @@ export class OAuthService {
   get cimdEnabled() {
     return !!(this.config.MCP_PILOT && this.config.MCP_OAUTH_CIMD);
   }
+  get gatewayEnabled() {
+    return this.cimdEnabled && !!this.config.MCP_GATEWAY;
+  }
   issuer(agency: AgencyRow) {
     return "https://" + agency.subdomain + "." + this.config.BASE_DOMAIN;
   }

@@ -107,13 +107,7 @@ export class GrantsRepository {
         !(await activeSession(tx, agencyId, approval))
       )
         return false;
-      const current = await resolveClientIn(
-        tx,
-        agencyId,
-        client.clientId,
-        !!this.config.MCP_OAUTH_CIMD,
-        true,
-      );
+      const current = await resolveClientIn(tx, agencyId, client.clientId, this.config, true);
       if (
         !current ||
         current.applicationId !== client.applicationId ||
@@ -162,12 +156,7 @@ export class GrantsRepository {
       const audience = await this.audience(tx, identity.accountId);
       if (!audience) return false;
       const { allowed } = audience;
-      const client = await resolveClientIn(
-        tx,
-        agencyId,
-        identity.clientId,
-        !!this.config.MCP_OAUTH_CIMD,
-      );
+      const client = await resolveClientIn(tx, agencyId, identity.clientId, this.config);
       if (!client || !allowed.includes(client.applicationId)) return false;
       const [grant] = await tx
         .select({ consent: grants.consent })
