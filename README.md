@@ -217,3 +217,7 @@ A demo site's own database gets the showcase once: a Riyadh studio with five cli
 ```sh
 SEED_PASSWORD=... DEMO_SUBDOMAIN=demo DEMO_NAME=CpsDesk node dist/cli/seed-demo-site.js
 ```
+
+### Optional directory gateway
+
+[Connect](docs/engineering/mcp-gateway.md) is a separate service in `apps/connect` for Claude and ChatGPT. It uses a dedicated company registry, PostgreSQL database and Redis. Follow the [operations guide](docs/engineering/mcp-gateway-operations.md) to install it. Company servers opt in separately with `MCP_GATEWAY` and the [Connected Apps controls](docs/engineering/mcp-release.md). Local portal development and existing direct connections do not require this service.

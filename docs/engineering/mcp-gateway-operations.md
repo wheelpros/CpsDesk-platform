@@ -14,3 +14,11 @@ pnpm --filter @cpsdesk/connect company remove studio
 ```
 
 The first argument after add is the management slug. Users enter the exact hostname. No paths, aliases, arbitrary URLs or self-registration are accepted. Disabling changes the enrollment revision, invalidating existing authorizations even after re-enabling. Remove only a disabled company after disconnecting it at the portal. Re-enrollment gets a fresh ID.
+
+## Runtime and checks
+
+Build with `pnpm turbo run build --filter=@cpsdesk/connect...` and run `pnpm --filter @cpsdesk/connect start`. Supply `CONNECT_DATABASE_URL`, `CONNECT_REDIS_URL` and [the encryption key](mcp-gateway-security.md). Bind port 3200 behind HTTPS. Preserve the public Host header. Set `CONNECT_TRUSTED_PROXY` to the exact proxy address or private CIDR only if the proxy replaces inbound forwarding headers. Keep proxy request and response bodies, cookies, authorization headers and query strings out of access logs. Turn off response buffering for event streams.
+
+Alert on failed `/health` checks, repeated 5xx responses and rising sign-in latency. Readiness requires a restricted PostgreSQL connection with forced tenant isolation and Redis. Rate counters use 60-second windows. Each source gets 90 OAuth, 180 discovery/help and 300 MCP requests per window. Each enrollment gets 600 MCP requests and each connection 120. A limited request returns 429 and Retry-After. The portal can enforce stricter limits. A failed request is never automatically replayed.
+
+The gateway forwards only the JSON payload, protocol headers and the company credential to the enrolled HTTPS endpoint. It streams responses. Operational events contain the enrollment ID, directory app, known tool name or unknown, status and elapsed milliseconds. Company-side logs remain the activity record.

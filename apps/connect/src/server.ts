@@ -1,3 +1,5 @@
+import { allowed } from "./rate.js";
+import { mcp } from "./mcp.js";
 import Fastify from "fastify";
 import cookie from "@fastify/cookie";
 import { ZodError } from "zod";
@@ -78,6 +80,24 @@ export function server(options: {
         return reply.code(415).send({ error: "invalid_request" });
     }
   });
+  app.addHook("onRequest", async (req, reply) => {
+    const route = req.routeOptions.url;
+    if (route === "/health" || route === "/connect.css" || !route) return;
+    const group = route === "/mcp" ? "mcp" : route.startsWith("/oauth/") ? "oauth" : "public";
+    if (
+      !(await allowed(redis, group, req.ip, group === "mcp" ? 300 : group === "oauth" ? 90 : 180))
+    )
+      return reply.code(429).header("retry-after", "60").send({ error: "rate_limited" });
+  });
+  app.get("/health", async (_, reply) => {
+    try {
+      await Promise.all([registry.ready(), redis.ping()]);
+      return { status: "ok" };
+    } catch {
+      return reply.code(503).send({ status: "unavailable" });
+    }
+  });
+  mcp(app, connections, redis, remote);
   app.get("/connect.css", async (_, reply) => reply.type("text/css").send(styles));
   app.get("/", async (req, reply) =>
     reply.type("text/html").send(page(req.headers["accept-language"])),

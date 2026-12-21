@@ -15,6 +15,13 @@ export type Company = z.infer<typeof agency>;
 // The directory is operator-managed. No request creates a host or overrides its location.
 export class Registry {
   constructor(private pool: Pool) {}
+  async ready() {
+    await this.pool.query("SELECT id FROM connect.agencies LIMIT 0");
+    const { rows } = await this.pool.query(
+      "SELECT row_security_active('connect.connections') AS isolated",
+    );
+    if (rows[0]?.isolated !== true) throw new Error("Use the restricted runtime role");
+  }
   async lookup(input: string) {
     const parsed = host.safeParse(input);
     if (!parsed.success) return;
