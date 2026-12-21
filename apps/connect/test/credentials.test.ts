@@ -81,9 +81,15 @@ it("isolates tenants, serializes upstream refresh, detects replay and rejects ex
     expect(await sessions.resolve(second.access_token)).toBeUndefined();
     await sessions.revoke(second.refresh_token, "chatgpt");
     expect(await sessions.refresh(second.refresh_token, "chatgpt")).toBeUndefined();
+    await sessions.create(two, "chatgpt", prior);
+    await db.owner.query("UPDATE connect.connections SET expires_at=now()-interval '1 minute'");
+    const valid = (await sessions.create(two, "chatgpt", prior))!;
     const last = (await sessions.create(one, "claude", prior))!;
     await operator.manage(["disable", "one"]);
     await operator.manage(["enable", "one"]);
+    expect(await sessions.prune()).toBe(2);
+    expect(await sessions.prune()).toBe(0);
+    expect(await sessions.resolve(valid.access_token)).toBeDefined();
     expect(await sessions.resolve(last.access_token)).toBeUndefined();
     expect(await sessions.create(one, "claude", prior)).toBeUndefined();
   } finally {

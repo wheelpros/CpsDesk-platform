@@ -7,6 +7,8 @@ it("limits enrollment to the operator and invalidates pending logins on disable"
   try {
     const read = new Registry(db.pool),
       operator = new Registry(db.owner);
+    await expect(operator.ready()).rejects.toThrow();
+    await read.ready();
     const add = ["add", "studio", "portal.studio.test", "Studio"];
     await expect(read.manage(add)).rejects.toThrow();
     await operator.manage(add);

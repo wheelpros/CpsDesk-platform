@@ -36,6 +36,28 @@ export function server(options: {
     requestTimeout: 10000,
   });
   app.register(cookie);
+  app.addHook("onReady", async () => {
+    await registry.ready();
+  });
+  let sweeping = false;
+  const cleanup = setInterval(
+    async () => {
+      if (sweeping) return;
+      sweeping = true;
+      try {
+        await connections.prune();
+      } catch {
+        console.error("Gateway credential cleanup unavailable");
+      } finally {
+        sweeping = false;
+      }
+    },
+    15 * 60 * 1000,
+  );
+  cleanup.unref();
+  app.addHook("onClose", async () => {
+    clearInterval(cleanup);
+  });
   app.setErrorHandler((error, _, reply) => {
     if (reply.sent) return;
     const bad =

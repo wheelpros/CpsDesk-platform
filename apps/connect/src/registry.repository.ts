@@ -18,7 +18,7 @@ export class Registry {
   async ready() {
     await this.pool.query("SELECT id FROM connect.agencies LIMIT 0");
     const { rows } = await this.pool.query(
-      "SELECT row_security_active('connect.connections') AS isolated",
+      "SELECT row_security_active('connect.connections') AND NOT has_table_privilege('connect.agencies','INSERT,UPDATE,DELETE') AS isolated",
     );
     if (rows[0]?.isolated !== true) throw new Error("Use the restricted runtime role");
   }

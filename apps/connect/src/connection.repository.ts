@@ -163,6 +163,32 @@ export class Connections {
         };
     });
   }
+  // Bound each transaction. Another replica may be cleaning or rotating this row.
+  async prune() {
+    let cursor: string | null = null;
+    let deleted = 0;
+    for (;;) {
+      const page: { rows: { id: string }[] } = await this.pool.query(
+        "SELECT id FROM connect.agencies WHERE ($1::uuid IS NULL OR id>$1) ORDER BY id LIMIT 50",
+        [cursor],
+      );
+      for (const { id } of page.rows) {
+        const result = await withTenant(this.pool, id, (tx) =>
+          tx.query(
+            `DELETE FROM connect.connections WHERE agency_id=$1 AND id IN (
+            SELECT c.id FROM connect.connections c JOIN connect.agencies a ON a.id=c.agency_id
+            WHERE c.agency_id=$1 AND (c.expires_at<=now() OR NOT a.enabled OR c.revision<>a.revision)
+            ORDER BY c.expires_at LIMIT 500 FOR UPDATE OF c SKIP LOCKED)`,
+            [id],
+          ),
+        );
+        deleted += result.rowCount ?? 0;
+        cursor = id;
+      }
+      if (page.rows.length < 50) return deleted;
+    }
+  }
+
   async revoke(token: string, app: App) {
     const remove = async (tx: PoolClient, h: Handle, row: Row, proof: Credentials) => {
       await this.erase(tx, h);
