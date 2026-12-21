@@ -34,24 +34,28 @@ export const oauthClients = pgTable(
     check(
       "oauth_clients_identity",
       sql`
-      ${t.clientId} not in ('cpsdesk-chatgpt', 'cpsdesk-claude') and (
-        (${t.method} = 'dcr' and ${t.clientId} ~ '^[A-Za-z0-9_-]{1,128}$') or
+      ${t.clientId} not in ('cpsdesk-chatgpt', 'cpsdesk-claude', 'gateway-claude', 'gateway-chatgpt') and (
+        (${t.method} = 'dcr' and ${t.applicationId} in ('cpsdesk-chatgpt', 'cpsdesk-claude') and ${t.clientId} ~ '^[A-Za-z0-9_-]{1,128}$') or
         (${t.method} = 'cimd' and ${t.clientId} = case ${t.applicationId}
           when 'cpsdesk-chatgpt' then 'https://chatgpt.com/oauth/client.json'
           when 'cpsdesk-claude' then 'https://claude.ai/oauth/mcp-oauth-client-metadata'
+          when 'gateway-claude' then 'https://mcp.cpsdesk.com/oauth/claude.json'
+          when 'gateway-chatgpt' then 'https://mcp.cpsdesk.com/oauth/chatgpt.json'
           else '' end))`,
     ),
     check(
       "oauth_clients_metadata",
       sql`
       ${t.label} = 'OAuth client' and ${t.digest} ~ '^[0-9a-f]{64}$'
-      and ${t.applicationId} in ('cpsdesk-chatgpt', 'cpsdesk-claude')
+      and ${t.applicationId} in ('cpsdesk-chatgpt', 'cpsdesk-claude', 'gateway-claude', 'gateway-chatgpt')
       and jsonb_typeof(${t.metadata}->'refresh') = 'boolean'
       and ${t.metadata} = jsonb_build_object(
         'refresh', ${t.metadata}->'refresh',
         'redirectUri', case ${t.applicationId}
           when 'cpsdesk-chatgpt' then 'https://chatgpt.com/connector_platform_oauth_redirect'
-          when 'cpsdesk-claude' then 'https://claude.ai/api/mcp/auth_callback' end)`,
+          when 'cpsdesk-claude' then 'https://claude.ai/api/mcp/auth_callback'
+          when 'gateway-claude' then 'https://mcp.cpsdesk.com/oauth/callback/claude'
+          when 'gateway-chatgpt' then 'https://mcp.cpsdesk.com/oauth/callback/chatgpt' end)`,
     ),
     check(
       "oauth_clients_lifecycle",

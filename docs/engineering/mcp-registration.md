@@ -150,3 +150,9 @@ Run Vitest, disposable DB RLS and replica tests, browser consent with contained 
 ### Phase 7 — rollout and rollback
 
 Follow the [Phase 7 gates and containment sequence](mcp-phase-7.md). An approved pilot starts with one agency and an accepted static client. Neither disabling CIMD nor shutting down the pilot revokes existing grants. Preserve a restricted management path for authorized revocation before disabling the module. Verify denial across the fleet and portal continuity. Keep all later stages on hold pending separate approvals.
+
+## Directory client migration
+
+Migration `0077_gateway_profiles` extends the identity and metadata checks from 0058. Each directory application must use CIMD at `https://mcp.cpsdesk.com/oauth/{app}.json` and return to `https://mcp.cpsdesk.com/oauth/callback/{app}`, where the same app is either `claude` or `chatgpt`. The original two direct applications keep their static and existing registered grants. Neither directory identity can use a static grant or DCR. The migration alone grants no access.
+
+Before upgrading, check for existing dynamic identifiers equal to `gateway-claude` or `gateway-chatgpt` and resolve any collision before migrating. There is no data backfill. Disable gateway access before reverting application code. Leave the additive profile support in place to retain registration and audit history.

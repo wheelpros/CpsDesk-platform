@@ -116,3 +116,39 @@ it("binds approvals to a tenant and application and reserves null for static pro
     ),
   ).toMatch(/permission denied/);
 });
+
+it.each(["claude", "chatgpt"])("pins gateway %s to CIMD and its own callback", async (app) => {
+  const base = "https://mcp.cpsdesk.com/oauth/";
+  const entry = {
+    ...client,
+    agencyId: db.beta,
+    method: "cimd" as const,
+    clientId: base + app + ".json",
+    applicationId: "gateway-" + app,
+    metadata: { refresh: true, redirectUri: base + "callback/" + app },
+  };
+  const store = (data: Partial<typeof clients.$inferInsert>) =>
+    withTenant(db.app.db, db.beta, (tx) =>
+      tx
+        .insert(clients)
+        .values({ ...entry, ...data })
+        .returning(),
+    );
+  expect(await postgresError(store({ clientId: base + "wrong.json" }))).toMatch(
+    /oauth_clients_identity/,
+  );
+  expect(await postgresError(store({ method: "dcr", clientId: "dynamic" }))).toMatch(
+    /oauth_clients_identity/,
+  );
+  expect(
+    await postgresError(
+      store({
+        metadata: {
+          refresh: true,
+          redirectUri: base + "callback/" + (app === "claude" ? "chatgpt" : "claude"),
+        },
+      }),
+    ),
+  ).toMatch(/oauth_clients_metadata/);
+  expect(await store({})).toHaveLength(1);
+});
