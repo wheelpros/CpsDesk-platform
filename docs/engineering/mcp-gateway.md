@@ -37,3 +37,7 @@ Publish protected resource metadata at `/.well-known/oauth-protected-resource/mc
 The gateway validates the returning portal issuer, application and enrollment before exchanging the company code. It gives the hosted client a different one-time code. Form-encoded requests to `/oauth/token` redeem it with the original verifier or rotate a refresh token. `/oauth/revoke` invalidates the gateway connection and attempts upstream revocation. If the portal is unreachable, disconnect the grant in the company's Connected Apps settings.
 
 The help page lives at `/`. Set `CONNECT_OPENAI_CHALLENGE` to the publisher's exact plain-text challenge for `/.well-known/openai-apps-challenge`. Leave it unset to serve a 404. The challenge is public and must never be an API key.
+
+## Browser verification
+
+Run `pnpm --filter @cpsdesk/connect test:browser` after installing Playwright Chromium. The browser suite serves local fixtures only. It checks English and Arabic at phone and desktop widths, the first tab stop, keyboard submission, recovery after an unknown company and automated WCAG 2.1 AA scans of the chooser and help page. It runs alongside the portal consent job in CI.

@@ -95,6 +95,7 @@ jobs:
       # The portal journeys serve the built web app, so both apps are built first.
       - run: pnpm build
       - run: pnpm --filter @cpsdesk/api exec playwright install --with-deps chromium
+      - run: pnpm --filter @cpsdesk/connect test:browser
       # Without MCP_LOCAL_PORTAL the portal journeys are skipped and the job still passes.
       - run: pnpm --filter @cpsdesk/api test:consent --maxWorkers=1
         env:

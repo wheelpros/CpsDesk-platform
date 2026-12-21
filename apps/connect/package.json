@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "start": "node dist/main.js",
     "company": "tsx src/company.ts",
-    "test": "vitest run --hookTimeout=120000 --testTimeout=30000"
+    "test": "vitest run --hookTimeout=120000 --testTimeout=30000",
+    "test:browser": "vitest run --config vitest.browser.config.mts"
   },
   "dependencies": {
     "@cpsdesk/contracts": "workspace:*",
@@ -23,7 +24,9 @@
     "zod": "^4.1.5"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
     "@cpsdesk/config": "workspace:*",
+    "@playwright/test": "1.65.1",
     "@testcontainers/postgresql": "^12.2.2",
     "@testcontainers/redis": "^12.2.2",
     "@types/node": "^22.18.0",
