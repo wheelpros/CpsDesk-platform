@@ -96,3 +96,28 @@ it("isolates tenants, serializes upstream refresh, detects replay and rejects ex
     await db.close();
   }
 });
+
+it("never sends a previously approved credential to a reassigned portal hostname", async () => {
+  const db = await database();
+  try {
+    const operator = new Registry(db.owner);
+    await operator.manage(["add", "one", "one.example", "One"]);
+    const company = (await operator.lookup("one.example"))!;
+    const renew = vi.fn(async () => undefined);
+    const sessions = new Connections(db.pool, vault, renew);
+    const grant = (await sessions.create(company, "claude", {
+      access: "local",
+      refresh: "local",
+      scope: "whoami",
+      expires: Date.now() - 1,
+    }))!;
+    await db.owner.query("UPDATE connect.agencies SET host='reassigned.example' WHERE id=$1", [
+      company.id,
+    ]);
+    expect(await sessions.resolve(grant.access_token)).toBeUndefined();
+    expect(await sessions.refresh(grant.refresh_token, "claude")).toBeUndefined();
+    expect(renew).not.toHaveBeenCalled();
+  } finally {
+    await db.close();
+  }
+});

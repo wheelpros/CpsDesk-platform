@@ -1,6 +1,6 @@
 # Directory gateway security
 
-The gateway operator holds credentials on behalf of users. An API token issued by a portal stays within the gateway and that portal. Access and refresh handles issued to a directory are separate opaque values. A handle authenticates an enrollment ID, a random connection ID and a generation. Only the server selects the portal hostname.
+The gateway operator holds credentials on behalf of users. An API token issued by a portal stays within the gateway and that portal. Access and refresh handles issued to a directory are separate opaque values. A handle authenticates the enrollment ID, exact portal hostname, enrollment revision, random connection ID and generation. Reassigning a hostname requires fresh approval. Only the server selects the portal hostname.
 
 | Risk | Control | Verification |
 | --- | --- | --- |

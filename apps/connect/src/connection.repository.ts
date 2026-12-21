@@ -16,12 +16,15 @@ export type Credentials = z.infer<typeof tokens>;
 type Renew = (host: string, app: App, prior: Credentials) => Promise<Credentials | undefined>;
 const handle = z.object({
   agency: z.uuid(),
+  host: z.string(),
+  revision: z.number().int().positive(),
   id: z.uuid(),
   generation: z.number().int().positive(),
 });
 type Handle = z.infer<typeof handle>;
 const lifetime = 900;
-const aad = (h: Handle, app: App) => ["company", h.agency, h.id, h.generation, app].join(":");
+const aad = (h: Handle, app: App) =>
+  ["company", h.agency, h.host, h.revision, h.id, h.generation, app].join(":");
 interface Row {
   host: string;
   app: App;
@@ -64,7 +67,13 @@ export class Connections {
     };
   }
   async create(company: Company, app: App, proof: Credentials) {
-    const h = { agency: company.id, id: randomUUID(), generation: 1 };
+    const h = {
+      agency: company.id,
+      host: company.host,
+      revision: company.revision,
+      id: randomUUID(),
+      generation: 1,
+    };
     return withTenant(this.pool, company.id, async (tx) => {
       const result = await tx.query(
         `INSERT INTO connect.connections(agency_id,id,revision,app,credentials,access_until)
@@ -98,12 +107,12 @@ export class Connections {
     return withTenant(this.pool, h.agency, async (tx) => {
       const { rows } = await tx.query<Row>(
         `SELECT a.host,c.app,c.generation,c.credentials,
- (a.enabled AND a.revision=c.revision AND c.expires_at>clock_timestamp()) AS live,
+ (a.enabled AND a.host=$3 AND a.revision=$4 AND a.revision=c.revision AND c.expires_at>clock_timestamp()) AS live,
  c.access_until>clock_timestamp() AS fresh,
  floor(extract(epoch FROM c.expires_at-clock_timestamp()))::int AS remaining
  FROM connect.connections c JOIN connect.agencies a ON a.id=c.agency_id
  WHERE c.agency_id=$1 AND c.id=$2 FOR UPDATE OF c`,
-        [h.agency, h.id],
+        [h.agency, h.id, h.host, h.revision],
       );
       const row = rows[0];
       if (!row || (app && row.app !== app)) return;
