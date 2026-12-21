@@ -1,4 +1,4 @@
-import type { AllowedApplication, ConnectionPolicy } from "@cpsdesk/contracts";
+import type { ConnectionPolicy } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -11,9 +11,8 @@ import { toast } from "@/shared/ui/sonner";
 import { SwitchRow } from "@/shared/ui/switch-row";
 import { AppChoice } from "./app-choice";
 import { directorApi, registrationQuery, useDirectorChange } from "../director-api";
-import { sameChoice, savedChoice } from "./policy-choice";
+import { sameChoice, savedChoice, type PlatformChoice } from "./policy-choice";
 import { DISCONNECT_WORD, policyConfirmation } from "./policy-confirmation";
-import { RegistrationHint } from "./registration-hint";
 
 /** The Director's choice: staff access on or off, which apps and what each may view. Saved as one. */
 export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
@@ -50,7 +49,7 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
       ...(policy.clientsEnabled !== undefined && { clientsEnabled: clients }),
       applications: chosen,
     });
-  const choose = (id: string, choice: AllowedApplication | undefined) =>
+  const choose = (id: string, choice: PlatformChoice | undefined) =>
     setChosen([...chosen.filter((other) => other.id !== id), ...(choice ? [choice] : [])]);
 
   return (
@@ -95,15 +94,7 @@ export function PolicyCard({ policy }: { policy: ConnectionPolicy }) {
                 staff={enabled}
                 clients={clients}
                 choice={chosen.find((choice) => choice.id === app.id)}
-                hint={
-                  <>
-                    {t("connectedApps.director.connections", { count: app.connections })}
-                    <RegistrationHint
-                      applicationId={app.id}
-                      registrations={registrations.isError ? undefined : registrations.data}
-                    />
-                  </>
-                }
+                registrations={registrations.isError ? undefined : registrations.data}
                 disabled={!active || save.isPending}
                 onChange={(choice) => choose(app.id, choice)}
               />

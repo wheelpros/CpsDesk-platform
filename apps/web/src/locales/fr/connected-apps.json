@@ -82,6 +82,16 @@
     "offTitle": "Les connexions d’applications sont désactivées",
     "offBody": "Votre directeur n’a encore autorisé aucune application.",
     "director": {
+      "methods": {
+        "direct": "Accès direct",
+        "directory": "Annuaire",
+        "shared": "En direct et via l’annuaire",
+        "directOnly": "Seules les connexions directes sont autorisées.",
+        "directoryOnly": "Seules les connexions via l’annuaire sont autorisées.",
+        "different": "Les autorisations diffèrent selon la méthode. En les regroupant, seuls les domaines autorisés pour les deux méthodes sont présélectionnés.",
+        "combine": "Utiliser les deux méthodes",
+        "combineFor": "Utiliser les deux méthodes pour {{app}}"
+      },
       "registration": {
         "revoked": "L’enregistrement automatique a été révoqué. Contactez l’assistance pour établir une nouvelle connexion.",
         "invalid": "Impossible de vérifier l’enregistrement. Contactez l’assistance.",

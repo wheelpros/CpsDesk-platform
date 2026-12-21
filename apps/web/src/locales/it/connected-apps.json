@@ -82,6 +82,16 @@
     "offTitle": "I collegamenti delle app sono disattivati",
     "offBody": "Il tuo direttore non ha ancora autorizzato nessuna app.",
     "director": {
+      "methods": {
+        "direct": "Diretta",
+        "directory": "Directory",
+        "shared": "Dirette e tramite directory",
+        "directOnly": "Sono consentite solo le connessioni dirette.",
+        "directoryOnly": "Sono consentite solo le connessioni tramite directory.",
+        "different": "Le autorizzazioni sono diverse. Quando le unisci, vengono selezionate inizialmente solo le aree consentite per entrambi i metodi.",
+        "combine": "Usa entrambi i metodi",
+        "combineFor": "Usa entrambi i metodi per {{app}}"
+      },
       "registration": {
         "revoked": "La registrazione automatica è stata revocata. Contatta l’assistenza per una nuova connessione.",
         "invalid": "Impossibile verificare la registrazione. Contatta l’assistenza.",

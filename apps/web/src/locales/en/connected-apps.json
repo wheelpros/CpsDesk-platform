@@ -82,6 +82,16 @@
     "offTitle": "App connections are off",
     "offBody": "Your Director hasn't allowed any app yet.",
     "director": {
+      "methods": {
+        "direct": "Direct",
+        "directory": "Directory",
+        "shared": "Direct and directory",
+        "directOnly": "Only direct connections are allowed.",
+        "directoryOnly": "Only directory connections are allowed.",
+        "different": "Direct and directory permissions differ. Combining them starts with the areas both allow.",
+        "combine": "Use both methods",
+        "combineFor": "Use both methods for {{app}}"
+      },
       "registration": {
         "revoked": "Automatic registration was revoked. Ask support about a new connection.",
         "invalid": "Registration could not be verified. Contact support.",

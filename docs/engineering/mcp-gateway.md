@@ -24,6 +24,12 @@ The two OAuth legs have different issuers, resources, states, verifiers and toke
 
 See [security](mcp-gateway-security.md), [enrollment](mcp-gateway-operations.md), [company setup](mcp-release.md), [registration constraints](mcp-registration.md) and the [directory review checklist](mcp-directory-submission.md).
 
+## Managing connections
+
+In **Settings → Connected apps**, Directors choose **ChatGPT** and **Claude** independently. Each platform has one switch, one set of allowed areas and a total across both connection methods. For example, one direct ChatGPT connection plus one through the directory counts as two. Filtering by ChatGPT shows both, with the directory connection labelled **ChatGPT via CpsDesk**.
+
+If a company previously approved only one method or set different permissions for each, follow the [steps to combine existing approvals](mcp-release.md#company-opt-in-for-the-shared-directory). Turning off a platform ends both kinds of connections. Each person must reconnect if the platform is enabled again.
+
 ## Finding the right portal
 
 The sign-in form asks only for the CpsDesk hostname. Passwords and approval prompts belong on the company portal. Check the address bar before signing in. If the address is unavailable, verify it with the company administrator. The same message covers unknown, suspended and malformed addresses.

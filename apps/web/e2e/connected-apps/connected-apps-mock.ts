@@ -15,11 +15,13 @@ const connection = (n: number, applicationName: string) => ({
   expiresAt: "2099-12-31T09:00:00.000Z",
 });
 
-type Choice = { id: string; access: string[] };
+type Choice = { id: string; access: string[]; methods?: "both" | "preserve" };
+const platformId = (id: string) => id.replace(/^gateway-/, "cpsdesk-");
 
 export async function mockConnectedApps(
   page: Page,
   options: {
+    directory?: boolean;
     stale?: boolean;
     empty?: boolean;
     personName?: string;
@@ -33,12 +35,22 @@ export async function mockConnectedApps(
   };
   const sent: { method: string; path: string; body: unknown }[] = [];
   let rows = options.empty ? [] : [connection(1, "Claude"), connection(2, "ChatGPT")];
+  if (options.directory && !options.empty) {
+    rows.push({ ...connection(3, "ChatGPT via CpsDesk"), applicationId: "gateway-chatgpt" });
+  }
   let revision = 1;
   let clientsEnabled = options.clientAccess;
   let staffEnabled = true;
   let allowed: Choice[] = ["cpsdesk-claude", "cpsdesk-chatgpt"].map((id) => ({ id, access: [] }));
   const chosen = (id: string) => allowed.find((app) => app.id === id);
 
+  const directory = (name: string) => {
+    if (!options.directory) return;
+    const key = name.toLowerCase();
+    const choice = chosen("cpsdesk-" + key);
+    const legacy = name === "Claude" && choice && choice.methods !== "both";
+    return { id: "gateway-" + key, mode: legacy ? "directOnly" : "shared" };
+  };
   const list = () => ({ total: rows.length, page: 1, pageSize: 10 });
   const policy = () => ({
     revision,
@@ -50,7 +62,10 @@ export async function mockConnectedApps(
       name,
       access: chosen(`cpsdesk-${name.toLowerCase()}`)?.access ?? [],
       allowed: !!chosen(`cpsdesk-${name.toLowerCase()}`),
-      connections: rows.filter((row) => row.applicationName === name).length,
+      directory: directory(name),
+      connections: rows.filter(
+        (row) => platformId(row.applicationId) === "cpsdesk-" + name.toLowerCase(),
+      ).length,
     })),
     people: rows.length ? [{ ...person, connections: rows.length }] : [],
     connections: rows.length,
@@ -66,6 +81,12 @@ export async function mockConnectedApps(
           applications: [
             { applicationId: "cpsdesk-chatgpt", status: "active" },
             { applicationId: "cpsdesk-claude", status: "suspended" },
+            ...(options.directory
+              ? [
+                  { applicationId: "gateway-claude", status: "unregistered" },
+                  { applicationId: "gateway-chatgpt", status: "invalid" },
+                ]
+              : []),
           ],
         },
       });
@@ -116,7 +137,7 @@ export async function mockConnectedApps(
         applications: Choice[];
       };
       ({ staffEnabled, clientsEnabled, applications: allowed } = update);
-      const kept = rows.filter((row) => staffEnabled && chosen(row.applicationId));
+      const kept = rows.filter((row) => staffEnabled && chosen(platformId(row.applicationId)));
       const disconnected = rows.length - kept.length;
       rows = kept;
       revision += 1;
@@ -128,7 +149,9 @@ export async function mockConnectedApps(
       const app = searchParams.get("applicationId");
       const user = searchParams.get("userId");
       const items = rows
-        .filter((row) => (!app || row.applicationId === app) && (!user || user === person.id))
+        .filter(
+          (row) => (!app || platformId(row.applicationId) === app) && (!user || user === person.id),
+        )
         .map((row) => ({ ...row, person }));
       return route.fulfill({ json: { ...list(), items, total: items.length } });
     }

@@ -82,6 +82,16 @@
     "offTitle": "App-Verbindungen sind ausgeschaltet",
     "offBody": "Die Geschäftsführung hat noch keine App freigegeben.",
     "director": {
+      "methods": {
+        "direct": "Direkt",
+        "directory": "Verzeichnis",
+        "shared": "Direkt und über das Verzeichnis",
+        "directOnly": "Nur direkte Verbindungen sind erlaubt.",
+        "directoryOnly": "Nur Verbindungen über das Verzeichnis sind erlaubt.",
+        "different": "Die Berechtigungen unterscheiden sich. Beim Zusammenführen sind zunächst nur die für beide Methoden erlaubten Bereiche ausgewählt.",
+        "combine": "Beide Methoden nutzen",
+        "combineFor": "Beide Methoden für {{app}} nutzen"
+      },
       "registration": {
         "revoked": "Die automatische Registrierung wurde widerrufen. Bitten Sie den Support um eine neue Verbindung.",
         "invalid": "Die Registrierung konnte nicht überprüft werden. Wenden Sie sich an den Support.",

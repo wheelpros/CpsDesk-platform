@@ -82,6 +82,16 @@
     "offTitle": "Las conexiones de aplicaciones están desactivadas",
     "offBody": "Tu director aún no ha permitido ninguna aplicación.",
     "director": {
+      "methods": {
+        "direct": "Directa",
+        "directory": "Directorio",
+        "shared": "Directas y desde el directorio",
+        "directOnly": "Solo se permiten conexiones directas.",
+        "directoryOnly": "Solo se permiten conexiones desde el directorio.",
+        "different": "Los permisos de cada método son distintos. Al unificarlos, se seleccionan primero las áreas permitidas en ambos.",
+        "combine": "Usar ambos métodos",
+        "combineFor": "Usar ambos métodos para {{app}}"
+      },
       "registration": {
         "revoked": "Se ha revocado el registro automático. Consulta con soporte cómo crear una nueva conexión.",
         "invalid": "No se pudo verificar el registro. Contacta con soporte.",
