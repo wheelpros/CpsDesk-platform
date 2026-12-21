@@ -90,9 +90,11 @@ it.each(["ChatGPT", "Claude"] as const)(
 it("keeps enrollment confined to the immutable reviewed catalog", () => {
   expect(Object.isFrozen(registry.profiles)).toBe(true);
   expect(registry.profiles.map((profile) => profile.documentId).sort()).toEqual(
-    Object.values(hostedDocuments)
-      .map((doc) => doc.client_id)
-      .sort(),
+    [
+      ...Object.values(hostedDocuments).map((doc) => doc.client_id),
+      "https://mcp.cpsdesk.com/oauth/claude.json",
+      "https://mcp.cpsdesk.com/oauth/chatgpt.json",
+    ].sort(),
   );
   for (const id of ["cpsdesk-gemini", "cpsdesk-grok", "cpsdesk-muse"]) {
     expect(registry.hasApplication(id)).toBe(false);

@@ -1,3 +1,4 @@
+import { switchedOn } from "../mcp-switches";
 import { withPilotTenant } from "../pilot-tenant.repository";
 import { Inject, Injectable } from "@nestjs/common";
 import {
@@ -15,6 +16,7 @@ import {
 import { DB } from "../../../core/database/database.module";
 import { APP_CONFIG, type AppConfig } from "../../../config";
 import { documentProfile, snapshot, type ApprovedDocument } from "../cimd/document";
+import { isGateway } from "../profiles/hosted";
 import { registry } from "../clients";
 import { approvedRegistration, isStoredClientId, storedClient } from "./registration";
 
@@ -32,16 +34,26 @@ async function registrationIn(tx: TenantTx, agencyId: string, clientId: string, 
   return row && storedClient(row);
 }
 
+type Switches = Pick<AppConfig, "MCP_PILOT" | "MCP_OAUTH_CIMD" | "MCP_GATEWAY">;
+function enabledDocument(config: Switches, id: unknown) {
+  const profile = documentProfile(id);
+  return !!(
+    config.MCP_OAUTH_CIMD &&
+    profile &&
+    (!isGateway(profile.applicationId) || switchedOn(config, "MCP_GATEWAY"))
+  );
+}
+
 export async function resolveClientIn(
   tx: TenantTx,
   agencyId: string,
   clientId: string,
-  cimd: boolean,
+  config: Switches,
   lock = false,
 ) {
   const fixed = registry.resolveClient(clientId);
   if (fixed) return fixed;
-  if (cimd && documentProfile(clientId)) {
+  if (enabledDocument(config, clientId)) {
     const query = tx
       .select()
       .from(clients)
@@ -59,15 +71,21 @@ export class ClientsRepository {
     @Inject(APP_CONFIG) private config: AppConfig,
   ) {}
 
+  allowsDocument(id: unknown) {
+    return enabledDocument(this.config, id);
+  }
+
   async resolveClient(agencyId: string, id: unknown) {
-    if (this.config.MCP_OAUTH_CIMD && typeof id === "string" && documentProfile(id)) {
-      return withPilotTenant(this.db, agencyId, (tx) => resolveClientIn(tx, agencyId, id, true));
+    if (typeof id === "string" && this.allowsDocument(id)) {
+      return withPilotTenant(this.db, agencyId, (tx) =>
+        resolveClientIn(tx, agencyId, id, this.config),
+      );
     }
     return registry.resolveClient(id) ?? this.find(agencyId, id);
   }
 
   async documentState(agencyId: string, id: string) {
-    if (!this.config.MCP_OAUTH_CIMD || !documentProfile(id)) throw new Error("CIMD disabled");
+    if (!this.allowsDocument(id)) throw new Error("CIMD disabled");
     return withPilotTenant(this.db, agencyId, async (tx) => {
       const [row] = await tx.select().from(clients).where(identity(agencyId, id));
       if (!row) return;
@@ -93,6 +111,7 @@ export class ClientsRepository {
     approved: ApprovedDocument | NonNullable<ReturnType<typeof approvedRegistration>>,
   ) {
     const id = approved.clientId;
+    if (approved.method === "cimd" && !this.allowsDocument(id)) throw new Error("CIMD disabled");
     await withPilotTenant(this.db, agencyId, async (tx) => {
       const [created] = await tx
         .insert(clients)

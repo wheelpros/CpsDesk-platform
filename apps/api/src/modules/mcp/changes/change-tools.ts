@@ -1,3 +1,4 @@
+import { toolTitle } from "../registry/tool-title";
 import { ClientChanges } from "../client/client-changes";
 import { TeamFormChanges } from "../../team-forms/team-forms.changes";
 import { StaffChanges } from "../../settings/staff/staff.changes";
@@ -32,6 +33,32 @@ import { logFailure } from "../registry/log-failure";
 import type { StaffTool } from "../registry/staff-tool";
 import { ConfirmationService, UnknownChange, StaleChange } from "./confirmation.service";
 import type { Change } from "./change";
+
+// Classify the effect being proposed. Preparation itself cannot apply it.
+const destructive = new Set<Change["name"]>([
+  "cancel_meeting",
+  "respond_to_meeting",
+  "respond_to_my_meeting",
+  "resend_booking_request",
+  "resend_team_invite",
+  "submit_my_form",
+  "update_phase",
+  "update_website_address",
+  "assign_staff_to_manager",
+  "update_staff",
+  "withdraw_booking_request",
+  "delete_phase",
+  "remove_login_slide",
+  "remove_report_activity",
+  "remove_teammate",
+  "revoke_team_invite",
+  "close_team_form",
+  "close_activity_report",
+  "set_staff_active",
+  "set_staff_permissions",
+  "set_role_permissions",
+  "save_my_client_note",
+]);
 
 export const unknownOutcome = "Outcome unknown. Check the record. Do not repeat this change.";
 export const changeFailure = "Unable to complete this request. Check the record before retrying.";
@@ -118,6 +145,7 @@ export class ChangeTools {
         server.registerTool(
           name,
           {
+            title: toolTitle(name),
             description: downloads
               ? description +
                 " Use a public HTTPS imageUrl. The image is fetched during preparation."
@@ -125,7 +153,7 @@ export class ChangeTools {
             inputSchema: schema,
             annotations: {
               readOnlyHint: false,
-              destructiveHint: !tool,
+              destructiveHint: !tool || destructive.has(tool.name),
               idempotentHint: !tool || tool.immediate,
               openWorldHint:
                 downloads ||

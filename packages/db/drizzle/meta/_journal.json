@@ -540,6 +540,13 @@
       "when": 1797779925954,
       "tag": "0076_client_legal_name",
       "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1797859996275,
+      "tag": "0077_gateway_profiles",
+      "breakpoints": true
     }
   ]
 }

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { clientAuth } from "../policy";
 
-// Reviewed pairs must also pass the SQL identity and metadata constraints in 0058.
+// Reviewed pairs must also pass the SQL identity and metadata constraints in 0058 and 0077.
 // A new document alone never grants ownership of an application or its callback.
 const endpoints = {
   "cpsdesk-chatgpt": {
@@ -13,6 +13,16 @@ const endpoints = {
     origin: "https://claude.ai",
     callbackPath: "/api/mcp/auth_callback",
     documentPath: "/oauth/mcp-oauth-client-metadata",
+  },
+  "gateway-claude": {
+    origin: "https://mcp.cpsdesk.com",
+    callbackPath: "/oauth/callback/claude",
+    documentPath: "/oauth/claude.json",
+  },
+  "gateway-chatgpt": {
+    origin: "https://mcp.cpsdesk.com",
+    callbackPath: "/oauth/callback/chatgpt",
+    documentPath: "/oauth/chatgpt.json",
   },
 } as const;
 
@@ -35,6 +45,10 @@ const schema = z.strictObject({
   auth: z.literal(clientAuth),
 });
 
+export function isGateway(id: string) {
+  return id === "gateway-claude" || id === "gateway-chatgpt";
+}
+
 function activate(id: keyof typeof endpoints, name: string) {
   return Object.freeze({
     id,
@@ -48,6 +62,8 @@ function activate(id: keyof typeof endpoints, name: string) {
 export const hostedProfiles = Object.freeze([
   activate("cpsdesk-chatgpt", "ChatGPT"),
   activate("cpsdesk-claude", "Claude"),
+  activate("gateway-claude", "Claude via CpsDesk"),
+  activate("gateway-chatgpt", "ChatGPT via CpsDesk"),
 ] as const);
 
 export function trustedProfile(input: unknown) {

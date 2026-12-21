@@ -1,0 +1,12 @@
+{
+  "gateway": {
+    "question": "Per quale azienda lavori?",
+    "label": "Indirizzo CpsDesk della tua azienda",
+    "hint": "Inserisci l’indirizzo che usi per aprire CpsDesk. Accederai al portale della tua azienda per controllare le autorizzazioni.",
+    "continueText": "Continua",
+    "error": "Connessione non riuscita. Verifica l’indirizzo o contatta l’amministratore.",
+    "install": "Collega CpsDesk",
+    "steps": "Scegli CpsDesk in Claude o ChatGPT e seleziona Collega. Inserisci l’indirizzo del portale aziendale, accedi e concedi solo le autorizzazioni necessarie.",
+    "custom": "Per una connessione personalizzata usa questo indirizzo del server."
+  }
+}

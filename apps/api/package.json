@@ -50,6 +50,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
     "@cpsdesk/config": "workspace:*",
+    "@cpsdesk/connect": "workspace:*",
     "@modelcontextprotocol/client": "2.5.0",
     "@nestjs/cli": "^11.0.10",
     "@playwright/test": "1.65.1",

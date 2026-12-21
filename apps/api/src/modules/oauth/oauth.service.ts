@@ -1,3 +1,4 @@
+import { switchedOn } from "./mcp-switches";
 import { createHmac } from "node:crypto";
 import { Inject, Injectable, NotFoundException, ForbiddenException } from "@nestjs/common";
 import type { AgencyRow } from "@cpsdesk/db";
@@ -25,6 +26,9 @@ export class OAuthService {
   ) {}
   get cimdEnabled() {
     return !!(this.config.MCP_PILOT && this.config.MCP_OAUTH_CIMD);
+  }
+  get gatewayEnabled() {
+    return switchedOn(this.config, "MCP_GATEWAY");
   }
   issuer(agency: AgencyRow) {
     return "https://" + agency.subdomain + "." + this.config.BASE_DOMAIN;

@@ -36,7 +36,15 @@ it("discovers 62 tools including confirmation with change annotations", async ()
     .object({
       result: z.object({
         tools: z.array(
-          z.object({ name: z.string(), annotations: z.object({ readOnlyHint: z.boolean() }) }),
+          z.object({
+            name: z.string(),
+            title: z.string().trim().min(1),
+            annotations: z.object({
+              readOnlyHint: z.boolean(),
+              destructiveHint: z.boolean(),
+              openWorldHint: z.boolean(),
+            }),
+          }),
         ),
       }),
     })
@@ -49,6 +57,12 @@ it("discovers 62 tools including confirmation with change annotations", async ()
     ].sort(),
   );
   expect(result.tools.filter((t) => !t.annotations.readOnlyHint)).toHaveLength(18);
+  expect(
+    result.tools
+      .filter((t) => t.annotations.destructiveHint)
+      .map((t) => t.name)
+      .sort(),
+  ).toEqual(["confirm_change", "remove_report_activity", "save_my_client_note"]);
 });
 it("marks only own items as read without a code", async () => {
   for (const [name, args] of [

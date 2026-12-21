@@ -1,6 +1,6 @@
 # Connected apps release guide
 
-Steps 1 to 10 of the connected apps plan are on `main`. Every area ships switched off. `whoami` is the only tool switched on anywhere, on the demo. This guide covers what each switch offers, the order to turn them on, how to test with Claude and ChatGPT, and how to withdraw them.
+Every area ships switched off. Check the current per-company configuration before a rollout. A direct identity pilot can remain available independently of the directory gateway. This guide covers what each switch offers, the order to turn them on, how to test with Claude and ChatGPT, and how to withdraw them.
 
 Each agency runs its own server, so each one is updated and switched on separately. Every deployment, database update and switch needs the owner's approval.
 
@@ -8,6 +8,7 @@ Each agency runs its own server, so each one is updated and switched on separate
 
 | Switch | Adds | Migrations | Guide |
 | --- | --- | --- | --- |
+| `MCP_GATEWAY` | Two directory applications, without additional tool approvals | 0077 | [gateway](mcp-gateway.md) |
 | `MCP_PILOT` | Sign-in, approval, `whoami` and Connected apps | Up to 0066 | [registration](mcp-registration.md) |
 | `MCP_CORE_READS` | 15 reading tools: dashboard, clients, projects, meetings, notifications | None | [core reads](mcp-core-reads.md) |
 | `MCP_STAFF_READS` | 28 reading tools, 7 prompts and 3 attachable records | None | [staff reads](mcp-staff-reads.md) |
@@ -27,6 +28,7 @@ A switch set without the switches it builds on offers nothing. The API logs `mcp
 
 | Switch | Also needs |
 | --- | --- |
+| `MCP_GATEWAY` | `MCP_PILOT` and `MCP_OAUTH_CIMD` |
 | `MCP_CORE_READS` | `MCP_PILOT` |
 | `MCP_STAFF_READS` | Core reads |
 | `MCP_CONFIRMED_CHANGES` | Core reads |
@@ -71,3 +73,9 @@ Use demo accounts and designated test recipients, since messages, invitations an
 - Text people typed comes back labelled as untrusted, which lowers the risk of hidden instructions but can't remove it.
 - A team form with a required file, and any file upload, must be completed in the portal.
 - Real-client tests so far cover `whoami` only: ChatGPT on 15 December 2026 and Claude on 19 December 2026.
+
+## Company opt-in for the shared directory
+
+Apply migration 0077 first. Keep `MCP_GATEWAY=false` unless the operator has approved directory access. The gateway requires `MCP_PILOT`, an enrolled agency in `MCP_AGENCIES`, `MCP_OAUTH_CIMD` and `MCP_GATEWAY` on each API replica. A Director can then allow **Claude via CpsDesk** and **ChatGPT via CpsDesk** separately. Existing direct approvals never grant directory access. Every area still requires its own release switch, Director permission and personal approval.
+
+Withdraw the two approvals and disconnect their grants for a permanent shutdown. To temporarily block discovery of the two clients and use of existing gateway tokens, turn off MCP_GATEWAY and restart every replica. Direct connections retain their settings. Turning the switch back on may restore unexpired grants. Verify a direct login, a blocked gateway call and a denied token refresh before declaring withdrawal complete.

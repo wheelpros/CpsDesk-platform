@@ -1,3 +1,4 @@
+import { toolTitle } from "../mcp/registry/tool-title";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { IDENTITY_SCOPE, whoamiInput, whoamiOutput } from "@cpsdesk/contracts";
 import type { StaffPrincipal } from "../mcp/access/principal";
@@ -7,10 +8,11 @@ function register(server: McpServer, principal: StaffPrincipal) {
   server.registerTool(
     "whoami",
     {
+      title: toolTitle("whoami"),
       description: "Return the signed-in person and approved capabilities.",
       inputSchema: whoamiInput,
       outputSchema: whoamiOutput,
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     },
     (_, ctx) => {
       ctx.mcpReq.signal.throwIfAborted();

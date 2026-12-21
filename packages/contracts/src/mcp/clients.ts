@@ -15,4 +15,4 @@ export const searchClientsInput = z.strictObject({
 
 export const searchClientsOutput = readPageOf(company);
 export const clientOverviewInput = recordInput;
-export const clientOverviewOutput = company.extend({ createdAt: z.iso.datetime() });
+export const clientOverviewOutput = company.pick({ name: true });

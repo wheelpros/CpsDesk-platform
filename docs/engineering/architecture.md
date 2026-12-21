@@ -16,3 +16,7 @@ See [menu permission lifetime](decisions/0005-menu-permissions.md) for request-s
 ## Make a durable decision
 
 For changes crossing module, security or persistence boundaries record context, options, chosen owner, trade-offs, rollback and observable acceptance criteria in decisions/. Start with an existing module unless a separate lifecycle justifies another boundary. Cite real dependencies and measured load when proposing new services.
+
+## Directory connections
+
+The [directory gateway](decisions/0008-directory-gateway.md) has its own database and Redis. Its [company registry](mcp-gateway-operations.md) maps a hostname to a gateway enrollment. That ID has no standing inside a portal. TenantGuard on the destination still resolves the portal agency from its own host, and its OAuth grant and permission checks are authoritative.

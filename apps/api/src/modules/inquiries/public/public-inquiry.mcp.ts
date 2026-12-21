@@ -1,3 +1,4 @@
+import { toolTitle } from "../../mcp/registry/tool-title";
 import { HttpException, Injectable, NotFoundException } from "@nestjs/common";
 import {
   ProtocolError,
@@ -42,6 +43,7 @@ export class PublicInquiryTools {
       server.registerTool(
         name,
         {
+          title: toolTitle(name),
           description,
           inputSchema,
           annotations: {

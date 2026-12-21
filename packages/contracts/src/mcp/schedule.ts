@@ -30,4 +30,6 @@ export const workSummary = z.strictObject({
   meetingsToday: z.number().int().nonnegative().optional(),
   unreadNotifications: z.number().int().nonnegative().optional(),
 });
-export const announcementOutput = announcementSchema.omit({ imageUrl: true }).strict();
+export const announcementOutput = announcementSchema
+  .pick({ title: true, body: true, eventDate: true, sentBy: true })
+  .strict();

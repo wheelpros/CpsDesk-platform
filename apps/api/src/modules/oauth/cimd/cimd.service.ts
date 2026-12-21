@@ -33,12 +33,12 @@ export class CimdService {
       // The shared cache owns freshness. Never let a provider-local hit extend it.
       cacheDuration: { min: 0, max: 0 },
       allowFetch: (ctx, id) => {
-        if (!documentProfile(id) || (ctx && attempted.has(ctx))) return false;
+        if (!this.clients.allowsDocument(id) || (ctx && attempted.has(ctx))) return false;
         if (ctx) attempted.add(ctx);
         return true;
       },
       allowClient: async (_, client) => {
-        if (!documentProfile(client.clientId)) return false;
+        if (!this.clients.allowsDocument(client.clientId)) return false;
         const current = await this.clients.documentState(agency, client.clientId);
         return (
           !!current &&
@@ -50,7 +50,11 @@ export class CimdService {
       },
     };
     const fetch: NonNullable<Configuration["fetch"]> = async (input, init) => {
-      if (typeof input !== "string" || !documentProfile(input) || init?.method !== "GET")
+      if (
+        typeof input !== "string" ||
+        !this.clients.allowsDocument(input) ||
+        init?.method !== "GET"
+      )
         throw new Error("Unexpected provider request");
       const signal = AbortSignal.any([
         AbortSignal.timeout(3000),

@@ -115,10 +115,10 @@ export class AnnouncementsService {
   }
 
   async message(agencyId: string, userId: string, id: string) {
-    const { audience, title, body, eventDate, sentBy, createdAt } = toAnnouncement(
+    const { title, body, eventDate, sentBy } = toAnnouncement(
       await this.visible(agencyId, userId, id),
     );
-    return { id, audience, title, body, eventDate, sentBy, createdAt };
+    return { title, body, eventDate, sentBy };
   }
 
   private async visible(agencyId: string, userId: string, id: string) {

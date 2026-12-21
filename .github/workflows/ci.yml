@@ -95,6 +95,7 @@ jobs:
       # The portal journeys serve the built web app, so both apps are built first.
       - run: pnpm build
       - run: pnpm --filter @cpsdesk/api exec playwright install --with-deps chromium
+      - run: pnpm --filter @cpsdesk/connect test:browser
       # Without MCP_LOCAL_PORTAL the portal journeys are skipped and the job still passes.
       - run: pnpm --filter @cpsdesk/api test:consent --maxWorkers=1
         env:
@@ -121,7 +122,7 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       matrix:
-        app: [api, web]
+        app: [api, web, connect]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: docker build -f apps/${{ matrix.app }}/Dockerfile -t cpsdesk-${{ matrix.app }}:${{ github.sha }} .

@@ -11,12 +11,20 @@ test("the shared Docker context excludes local credentials, sessions and backups
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const input = join(root, "input");
   const output = join(root, "output");
-  const keep = [".env.example", "packages/db/drizzle/migration.sql", "apps/api/src/main.ts"];
+  const keep = [
+    ".env.example",
+    "packages/db/drizzle/migration.sql",
+    "apps/api/src/main.ts",
+    "apps/connect/sql/001_registry.sql",
+    "apps/connect/src/main.ts",
+  ];
   const omit = [
     ".env",
     ".env.production",
     "apps/web/.env.local",
     "apps/api/.env",
+    "apps/connect/.env",
+    "apps/connect/.env.production",
     ".npmrc",
     "apps/web/e2e/.auth/account.json",
     "local/key.pem",

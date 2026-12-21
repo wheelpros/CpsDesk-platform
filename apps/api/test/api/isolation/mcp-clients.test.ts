@@ -51,9 +51,7 @@ it("uses the browser assignment before counting and paging, without matching con
     expect(await reads.search(connection, { search })).toMatchObject({ items: [], total: 0 });
   }
   expect(await reads.overview(connection, { id })).toEqual({
-    id,
     name,
-    createdAt: items[0].createdAt,
   });
 });
 

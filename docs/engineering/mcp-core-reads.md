@@ -10,7 +10,7 @@ Each row also requires the existing pilot, the right agency and app, current sta
 | Area | Tools | Portal permission and limits |
 | --- | --- | --- |
 | `work:read` | `get_dashboard`, `list_my_phases` | `pages.dashboard`. The agency date, count and the person's own assigned phases, subject to project and draft visibility. The dashboard adds today's meeting count and unread notification count only with the respective approvals. |
-| `clients:read` | `search_clients`, `get_client_overview`, `get_client_team` | `clients.details`. Search company names only. Return the company name, creation date and assigned staff for visible clients. No contact details, invitations, candidates or client notes. |
+| `clients:read` | `search_clients`, `get_client_overview`, `get_client_team` | `clients.details`. Search company names only. Search returns names and IDs for follow-up calls. Overview returns only the name. The team tool lists assigned staff. No contact details, invitations, candidates or client notes. |
 | `projects:read` | `list_projects`, `get_project`, `list_phase_teammates` | `pages.projects`. Visible projects, live milestones and their assigned people and statuses. Use the milestone ID for teammates. No drafts, scheduled milestones, notes or files. |
 | `meetings:read` | `list_meetings`, `get_meeting`, `list_pending_approvals`, `list_booking_requests`, `get_open_times` | `calendar.use`. Upcoming meetings, a visible meeting, future client requests awaiting an answer, the host's last 50 booking requests, and open slots over 1–42 days. Meeting and request lists include the topic and the client or guest name. No guest emails, notes or booking links. |
 | `notifications:read` | `list_my_notifications` | `pages.notifications`. Own calendar and project metadata. Announcement IDs appear only with the separate approval below. Reading leaves notifications unread. |
@@ -36,3 +36,5 @@ Activity records the registered operation, person, application, outcome, duratio
 ## Local evidence
 
 [Core read integration tests](../../apps/api/test/api/isolation/mcp-core-reads.test.ts) use two agencies, two local replicas, actual OAuth grants and disposable PostgreSQL and Redis. [Consent journeys](../../apps/api/test/browser/access.browser.ts) check the sensitive default in six languages. These fixtures do not establish live host compatibility.
+
+The announcement lookup returns the title, message, event date and sender name. The notification supplies the lookup ID. Neither the announcement nor company overview echoes that ID or includes a record creation timestamp. Keep actionable IDs in search results and keep scheduling dates, notification times and confirmation references where they serve the next step.

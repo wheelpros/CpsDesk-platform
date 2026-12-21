@@ -23,7 +23,13 @@ it("discovers the modern protocol and advertises only the read-only identity too
   const list = await invoke(second.fetch, access_token, { method: "tools/list" });
   expect(await list.json()).toMatchObject({
     result: {
-      tools: [{ name: "whoami", annotations: { readOnlyHint: true, openWorldHint: false } }],
+      tools: [
+        {
+          name: "whoami",
+          title: "Show my account and access",
+          annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+        },
+      ],
     },
   });
   const identity = { agency: "Acme Agency", displayName: user.name, capabilities: ["whoami"] };

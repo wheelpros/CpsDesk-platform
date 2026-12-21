@@ -1,5 +1,16 @@
 # MCP client compatibility
 
+## Shared directory gateway
+
+Run the [demo cases](mcp-directory-submission.md) through the shared URL separately from any direct portal tests. Record one row per tool and client once observed, including denials and timeouts. An earlier direct connection cannot establish gateway interoperability.
+
+| Client | Build and date | Sign-in and refresh | Tool results and timing | Isolation and disconnect |
+| --- | --- | --- | --- | --- |
+| Hosted Claude | Pending | Pending | Pending | Pending |
+| ChatGPT | Pending | Pending | Pending | Pending |
+
+## Earlier direct client evidence
+
 Evidence reviewed 15 December 2026 at `6daf30a`. Public documentation and metadata establish possible flows. Local fixtures exercise CpsDesk. No live account or vendor connection was tested.
 
 The [MCP 2026-07-28 registration specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration) prefers a configured client and recommends CIMD for automatic registration. [DCR is deprecated](https://modelcontextprotocol.io/specification/2026-07-28/deprecated). The earliest eligible removal revision is 2027-07-28. This is not a scheduled removal. See [decision 0003](decisions/0003-mcp-client-trust-and-registration.md).
@@ -56,3 +67,9 @@ For an eligible host continue through the four hosted steps above. For a blocked
 | High     | Platform and security | Verify outbound origin restrictions, TLS and internal-address denial in the actual network before enabling CIMD. A test fixture cannot establish these controls.    |
 | Medium   | Backend and database  | Any new identity needs explicit callback and schema review. Terminal IDs cannot be recycled. Verify grant containment before changing a profile or retiring an app. |
 | Medium   | Operations            | Production capacity, latency, shared-egress behavior and multi-replica cutover remain Phase 5 work. Local timings are not production guarantees.                    |
+
+## Directory gateway • local interoperability
+
+The directory suite exercises both hosted profiles using synthetic client metadata. The company portal test uses the actual API issuer, consent, token exchange, refresh and MCP endpoints over a disposable HTTPS proxy. It authorizes two seeded agencies separately, reads each agency's client, checks that a foreign ID and a malformed ID give the same denial, then withdraws one approval and repeats the other read. Run `pnpm --filter @cpsdesk/api exec vitest run test/api/isolation/mcp-gateway-portal.test.ts` after building the shared workspaces.
+
+These checks do not establish hosted interoperability. Capture real Claude and ChatGPT results separately, including client version, revision, date, discovery size, elapsed sign-in response times, refresh behavior, denied cases and each visible tool. Never record live credentials, tool arguments or private replies.
