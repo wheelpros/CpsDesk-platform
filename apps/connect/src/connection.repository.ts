@@ -1,0 +1,176 @@
+import { randomUUID } from "node:crypto";
+import type { Pool, PoolClient } from "pg";
+import { z } from "zod";
+import type { Company } from "./registry.repository.js";
+import type { Vault } from "./vault.js";
+
+export const appName = z.enum(["claude", "chatgpt"]);
+export type App = z.infer<typeof appName>;
+export const tokens = z.object({
+  access: z.string().min(1).max(8192),
+  refresh: z.string().min(1).max(8192),
+  scope: z.string(),
+  expires: z.number().int(),
+});
+export type Credentials = z.infer<typeof tokens>;
+type Renew = (host: string, app: App, prior: Credentials) => Promise<Credentials | undefined>;
+const handle = z.object({
+  agency: z.uuid(),
+  id: z.uuid(),
+  generation: z.number().int().positive(),
+});
+type Handle = z.infer<typeof handle>;
+const lifetime = 900;
+const aad = (h: Handle, app: App) => ["company", h.agency, h.id, h.generation, app].join(":");
+interface Row {
+  host: string;
+  app: App;
+  generation: number;
+  credentials: string;
+  live: boolean;
+  fresh: boolean;
+  remaining: number;
+}
+
+async function withTenant<T>(pool: Pool, agency: string, run: (tx: PoolClient) => Promise<T>) {
+  const tx = await pool.connect();
+  try {
+    await tx.query("BEGIN");
+    await tx.query("SELECT set_config('app.agency_id',$1,true)", [agency]);
+    const result = await run(tx);
+    await tx.query("COMMIT");
+    return result;
+  } catch (e) {
+    await tx.query("ROLLBACK");
+    throw e;
+  } finally {
+    tx.release();
+  }
+}
+
+export class Connections {
+  constructor(
+    private pool: Pool,
+    private vault: Vault,
+    private renew: Renew,
+  ) {}
+  private pair(h: Handle, scope: string, seconds = lifetime) {
+    return {
+      access_token: this.vault.seal("access", h),
+      refresh_token: this.vault.seal("refresh", h),
+      token_type: "Bearer",
+      scope,
+      expires_in: Math.min(seconds, lifetime),
+    };
+  }
+  async create(company: Company, app: App, proof: Credentials) {
+    const h = { agency: company.id, id: randomUUID(), generation: 1 };
+    return withTenant(this.pool, company.id, async (tx) => {
+      const result = await tx.query(
+        `INSERT INTO connect.connections(agency_id,id,revision,app,credentials,access_until)
+ SELECT id,$2,revision,$3,$4,now()+interval '15 minutes' FROM connect.agencies
+ WHERE id=$1 AND host=$5 AND enabled AND revision=$6`,
+        [
+          company.id,
+          h.id,
+          app,
+          this.vault.seal(aad(h, app), tokens.parse(proof)),
+          company.host,
+          company.revision,
+        ],
+      );
+      if (result.rowCount === 1) return this.pair(h, proof.scope);
+    });
+  }
+
+  private async locked<T>(
+    kind: "access" | "refresh",
+    token: string,
+    app: App | undefined,
+    run: (tx: PoolClient, h: Handle, row: Row, proof: Credentials) => Promise<T>,
+  ) {
+    let h: Handle;
+    try {
+      h = this.vault.open(kind, token, handle);
+    } catch {
+      return;
+    }
+    return withTenant(this.pool, h.agency, async (tx) => {
+      const { rows } = await tx.query<Row>(
+        `SELECT a.host,c.app,c.generation,c.credentials,
+ (a.enabled AND a.revision=c.revision AND c.expires_at>clock_timestamp()) AS live,
+ c.access_until>clock_timestamp() AS fresh,
+ floor(extract(epoch FROM c.expires_at-clock_timestamp()))::int AS remaining
+ FROM connect.connections c JOIN connect.agencies a ON a.id=c.agency_id
+ WHERE c.agency_id=$1 AND c.id=$2 FOR UPDATE OF c`,
+        [h.agency, h.id],
+      );
+      const row = rows[0];
+      if (!row || (app && row.app !== app)) return;
+      if (
+        !row.live ||
+        row.remaining < 1 ||
+        (kind === "refresh" && row.generation !== h.generation)
+      ) {
+        await this.erase(tx, h);
+        return;
+      }
+      if (row.generation !== h.generation || (kind === "access" && !row.fresh)) return;
+      const proof = this.vault.open(aad(h, row.app), row.credentials, tokens);
+      return run(tx, h, row, proof);
+    });
+  }
+  private erase(tx: PoolClient, h: Handle) {
+    return tx.query("DELETE FROM connect.connections WHERE agency_id=$1 AND id=$2", [
+      h.agency,
+      h.id,
+    ]);
+  }
+  private async update(tx: PoolClient, h: Handle, row: Row, prior: Credentials, rotate: boolean) {
+    const next = await this.renew(row.host, row.app, prior);
+    if (!next) {
+      await this.erase(tx, h);
+      return;
+    }
+    const renewed = { ...h, generation: h.generation + Number(rotate) };
+    await tx.query(
+      `UPDATE connect.connections SET generation=$3,credentials=$4,
+ access_until=CASE WHEN $5 THEN now()+interval '15 minutes' ELSE access_until END
+ WHERE agency_id=$1 AND id=$2`,
+      [h.agency, h.id, renewed.generation, this.vault.seal(aad(renewed, row.app), next), rotate],
+    );
+    return { renewed, next };
+  }
+  refresh(token: string, app: App) {
+    return this.locked("refresh", token, app, async (tx, h, row, proof) => {
+      const result = await this.update(tx, h, row, proof, true);
+      if (result) return this.pair(result.renewed, result.next.scope, row.remaining);
+    });
+  }
+  resolve(token: string) {
+    return this.locked("access", token, undefined, async (tx, h, row, proof) => {
+      const current =
+        proof.expires > Date.now() + 15000
+          ? proof
+          : (await this.update(tx, h, row, proof, false))?.next;
+      if (current)
+        return {
+          host: row.host,
+          app: row.app,
+          access: current.access,
+          agency: h.agency,
+          connection: h.id,
+        };
+    });
+  }
+  async revoke(token: string, app: App) {
+    const remove = async (tx: PoolClient, h: Handle, row: Row, proof: Credentials) => {
+      await this.erase(tx, h);
+      return { host: row.host, refresh: proof.refresh };
+    };
+    return (
+      (await this.locked("refresh", token, app, remove)) ??
+      (await this.locked("access", token, app, remove))
+    );
+  }
+}
