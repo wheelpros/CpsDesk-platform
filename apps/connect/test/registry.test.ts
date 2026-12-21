@@ -14,13 +14,15 @@ it("limits enrollment to the operator and invalidates pending logins on disable"
     await operator.manage(add);
     const company = await read.lookup("Portal.STUDIO.test");
     expect(company?.host).toBe("portal.studio.test");
+    expect(await read.lookup("https://portal.studio.test:443/login")).toEqual(company);
+    await expect(
+      operator.manage(["add", "other", "https://other.studio.test", "Other"]),
+    ).rejects.toThrow();
     for (const host of [
       "unknown.test",
-      "portal.studio.test:80",
-      "https://portal.studio.test",
+      "https://unknown.test/portal.studio.test",
       "portal.studio.test@bad.test",
       "127.0.0.1",
-      "portal.studio.test/path",
     ])
       expect(await read.lookup(host)).toBeUndefined();
     await expect(operator.manage(["remove", "studio"])).rejects.toThrow();

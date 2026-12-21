@@ -32,7 +32,7 @@ The page follows the browser language in English, Arabic, German, Spanish, Frenc
 
 ## HTTP contract
 
-Publish protected resource metadata at `/.well-known/oauth-protected-resource/mcp` and the issuer at `/.well-known/oauth-authorization-server`. The authorization endpoint accepts the exact hosted document ID, registered callback, resource, S256 challenge, state and requested scopes. The company form accepts a hostname by same-origin POST. The browser receives a separate secure, HTTP-only, SameSite=Lax cookie for each one-time stage. Sign-in tickets expire after ten minutes and a code expires after 90 seconds.
+Publish protected resource metadata at `/.well-known/oauth-protected-resource/mcp` and the issuer at `/.well-known/oauth-authorization-server`. The authorization endpoint accepts the exact hosted document ID, registered callback, resource, S256 challenge, state and requested scopes. The company form accepts a hostname, or a pasted portal address reduced to its hostname, by same-origin POST. The browser receives a separate secure, HTTP-only, SameSite=Lax cookie for each one-time stage. Sign-in tickets expire after ten minutes and a code expires after 90 seconds.
 
 The gateway validates the returning portal issuer, application and enrollment before exchanging the company code. It gives the hosted client a different one-time code. Form-encoded requests to `/oauth/token` redeem it with the original verifier or rotate a refresh token. `/oauth/revoke` invalidates the gateway connection and attempts upstream revocation. If the portal is unreachable, disconnect the grant in the company's Connected Apps settings.
 

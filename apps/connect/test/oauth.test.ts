@@ -26,12 +26,21 @@ it("serves discovery and the exact plain text domain challenge", async () => {
 });
 it("rejects unknown companies without a network request to the submitted host", async () => {
   const { choose, seen } = context();
-  for (const host of ["unknown.example", "127.0.0.1", "alpha.example/path"]) {
+  const pages = new Set<string>();
+  for (const host of ["unknown.example", "127.0.0.1", "alpha.example@unknown.example", "alpha"]) {
     const { selected } = await choose("claude", host);
     expect(selected.statusCode).toBe(400);
     expect(selected.body).toContain('role="alert"');
     expect(seen.some((url) => url.includes(host))).toBe(false);
+    pages.add(selected.body.replace(/name="ticket" value="[^"]+"/, ""));
   }
+  expect(pages.size).toBe(1);
+});
+it("continues to the enrolled portal from a pasted address", async () => {
+  const { choose } = context();
+  const { selected } = await choose("claude", "https://ALPHA.example:443/en/login?next=/");
+  expect(selected.statusCode).toBe(303);
+  expect(new URL(String(selected.headers.location)).origin).toBe("https://alpha.example");
 });
 it("binds the callback to the issuer, browser, app and one-time state", async () => {
   const { web, redirect } = context();

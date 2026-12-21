@@ -13,7 +13,7 @@ pnpm --filter @cpsdesk/connect company enable studio
 pnpm --filter @cpsdesk/connect company remove studio
 ```
 
-The first argument after add is the management slug. Users enter the exact hostname. No paths, aliases, arbitrary URLs or self-registration are accepted. Disabling changes the enrollment revision, invalidating existing authorizations even after re-enabling. Remove only a disabled company after disconnecting it at the portal. Re-enrollment gets a fresh ID.
+The first argument after add is the management slug. Enroll the bare hostname. Users may type or paste it with `https://`, a port, a path or a trailing dot. The gateway keeps only the hostname, which must match an enrolled company exactly. Aliases and self-registration are not accepted. Disabling changes the enrollment revision, invalidating existing authorizations even after re-enabling. Remove only a disabled company after disconnecting it at the portal. Re-enrollment gets a fresh ID.
 
 ## Runtime and checks
 

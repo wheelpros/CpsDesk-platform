@@ -1,15 +1,9 @@
 import type { Pool } from "pg";
 import { z } from "zod";
+import { hostFrom, portalHost } from "./portal-address.js";
 
 const slug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,62}$/);
-const host = z
-  .string()
-  .trim()
-  .toLowerCase()
-  .max(253)
-  .regex(/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/)
-  .refine((h) => !/(^|\.)(localhost|internal|local|home|arpa)$/.test(h) && h !== "mcp.cpsdesk.com");
-const agency = z.object({ id: z.uuid(), host, revision: z.number().int().positive() });
+const agency = z.object({ id: z.uuid(), host: portalHost, revision: z.number().int().positive() });
 export type Company = z.infer<typeof agency>;
 
 // The directory is operator-managed. No request creates a host or overrides its location.
@@ -22,12 +16,12 @@ export class Registry {
     );
     if (rows[0]?.isolated !== true) throw new Error("Use the restricted runtime role");
   }
-  async lookup(input: string) {
-    const parsed = host.safeParse(input);
-    if (!parsed.success) return;
+  async lookup(address: string) {
+    const host = hostFrom(address);
+    if (!host) return;
     const { rows } = await this.pool.query(
       "SELECT id,host,revision FROM connect.agencies WHERE enabled AND host=$1",
-      [parsed.data],
+      [host],
     );
     return rows[0] ? agency.parse(rows[0]) : undefined;
   }
@@ -41,7 +35,7 @@ export class Registry {
     if (action === "add" && args.length === 4) {
       await this.pool.query("INSERT INTO connect.agencies(slug,host,name) VALUES ($1,$2,$3)", [
         key,
-        host.parse(domain),
+        portalHost.parse(domain),
         z.string().trim().min(1).max(120).parse(name),
       ]);
       return;
