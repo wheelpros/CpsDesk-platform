@@ -12,7 +12,7 @@ The release switch, Director policy for the specific app, personal approval and 
 | `permissions:write` | Settings → Roles and permissions, `permissions.manage` | `set_role_permissions`, `set_staff_permissions` |
 | `phase_deletion:write` | Projects, `pages.projects` and permission to edit the visible phase | `delete_phase` |
 
-Staff and permissions management belong to the Director by default. Delegation follows Settings. A delegate cannot change their own role, manager, access or role permissions, grant a Director-only permission, or act on someone holding a Director-only permission. Nobody can edit the Director here or assign that role.
+Only the Director manages staff. `staff.manage` cannot be granted, and older grants are ignored. Permissions management belongs to the Director by default and can be delegated in Settings. A delegate cannot change their own role, manager, access or role permissions, grant a Director-only permission, or act on someone holding a Director-only permission. Nobody can edit the Director here or assign that role.
 
 Staff and permission approvals record the approving role. A different role requires fresh approval for these choices. Phase deletion uses only the project visibility and editing rights held both at approval and at the time of the call. Granting a person more rights through Settings or a confirmed change does not expand existing approvals.
 
@@ -34,7 +34,7 @@ Invitation delivery and removal of stored phase files start after commit. If the
 
 1. Deploy with `MCP_ADMIN_CHANGES` off. No new schema migration is required. Keep the Step 4 confirmation migrations and expiry worker in place.
 2. On an approved demo agency, the feature requires `MCP_PILOT`, `MCP_CORE_READS`, `MCP_CONFIRMED_CHANGES`, `MCP_SHARED_CHANGES` and `MCP_ADMIN_CHANGES`. Set the same flags on every replica. Staff reads remain a separate option.
-3. Allow only the needed choices per app and approve a fresh connection. With all Step 5 tools and these seven enabled, a fully approved Director can discover 88 tools. Follow every `nextCursor` in `tools/list`. Verify both real hosts separately before wider release.
+3. Allow only the needed choices per app and approve a fresh connection. With all Step 5 tools and these seven enabled, a fully approved Director can discover 89 tools. Follow every `nextCursor` in `tools/list`. Verify both real hosts separately before wider release.
 4. To withdraw these tools, disable the specific area or turn off `MCP_ADMIN_CHANGES` across replicas. This blocks pending administrative proposals. Completed changes remain. Re-enabling can restore previous approvals. Disconnect grants to end them permanently. Before rolling back to an older binary, remove the new scopes from policy and disconnect affected grants.
 
 ## Regression coverage

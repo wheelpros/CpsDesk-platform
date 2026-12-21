@@ -2,7 +2,7 @@
 
 Read-only audit, 16 December 2026, of `main` at `05426e1`, public DNS and TLS, and the Coolify screens for the proxy, resources, deployments and backups. Nothing was changed. No automated tests were run for this audit. Where it says a test covers something, the test was read. The plan is in [roadmap.md](roadmap.md).
 
-**Since the audit:** gaps 5 to 9, 13 and 14 are fixed and deployed, and gap 10 has the setting it needs. The platform has also left `cpsdesk.co.uk`, so the addresses, DNS and certificates below describe the earlier setup. The live ones are in [infrastructure](infrastructure.md#1-live-addresses).
+**Since the audit:** gaps 5 to 9, 13 and 14 are fixed and deployed, and gap 10 has the setting it needs. The platform has also left `cpsdesk.co.uk`, so the addresses, DNS and certificates below describe the earlier setup. The live ones are in [infrastructure](infrastructure.md#1-live-addresses). Since 19 December 2026 production deploys automatically from the `production` branch, as described in [releasing](../../../README.md#releasing).
 
 ## Summary
 
