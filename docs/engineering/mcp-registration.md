@@ -155,4 +155,14 @@ Follow the [Phase 7 gates and containment sequence](mcp-phase-7.md). An approved
 
 Migration `0077_gateway_profiles` extends the identity and metadata checks from 0058. Each directory application must use CIMD at `https://mcp.cpsdesk.com/oauth/{app}.json` and return to `https://mcp.cpsdesk.com/oauth/callback/{app}`, where the same app is either `claude` or `chatgpt`. The original two direct applications keep their static and existing registered grants. Neither directory identity can use a static grant or DCR. The migration alone grants no access.
 
+### Director policy and OAuth identities
+
+The Director policy groups `cpsdesk-chatgpt` with `gateway-chatgpt` and `cpsdesk-claude` with `gateway-claude`. Each platform uses its direct application ID for settings, totals, connection filters and bulk disconnection. Each connection, consent, registration status and activity record keeps its original identity. Disconnecting an individual grant leaves other grants alone. Disabling a platform revokes grants for both identities. Re-enabling it requires fresh consent.
+
+With the gateway enabled, `GET /api/settings/connected-apps` returns a `directory` ID and mode for each platform. For `PUT`, send `methods: "both"` to apply the selected areas to both identities. An older direct-only, directory-only or unequal pair remains unchanged with `methods: "preserve"` and an empty `access` list. For unequal areas the form proposes their intersection. The server retains the original lists under the policy lock until an explicit change. Omitting a platform removes its approval. The existing policy versions and OAuth tables require no backfill.
+
+With the gateway disabled, omit `methods`. A direct save cannot create a directory approval. Removing a previously paired platform or area still withdraws it from the dormant approval. When the form and replica disagree about method availability, reload before saving. Deploy the API and web client together and refresh open settings pages.
+
+Run `pnpm --filter @cpsdesk/api exec vitest run test/unit/mcp/platforms.test.ts test/api/isolation/mcp-gateway.test.ts` to check split approvals, scoped grants, per-platform filtering, revocation and refresh denial.
+
 Before upgrading, check for existing dynamic identifiers equal to `gateway-claude` or `gateway-chatgpt` and resolve any collision before migrating. There is no data backfill. Disable gateway access before reverting application code. Leave the additive profile support in place to retain registration and audit history.

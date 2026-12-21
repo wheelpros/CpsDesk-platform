@@ -9,6 +9,7 @@ import {
   and,
   connectedAppPolicies as policies,
   eq,
+  inArray,
   notInArray,
   or,
   oauthGrants as grants,
@@ -31,10 +32,12 @@ import {
   currentPolicy,
   selectedApplications,
 } from "../policy/stored-policy";
+import { methodIds, resolveApplications } from "./platforms";
 
 function targetOf(target: BulkDisconnect) {
   if (target.target === "person") return eq(sessions.userId, target.userId);
-  if (target.target === "application") return eq(grants.applicationId, target.applicationId);
+  if (target.target === "application")
+    return inArray(grants.applicationId, methodIds(target.applicationId));
   return undefined;
 }
 
@@ -63,11 +66,14 @@ export class PolicyChangesRepository {
    * app's access keeps its connections, which lose that access from their next call.
    * "stale" when the policy moved since the Director read it.
    */
-  save(agencyId: string, next: ConnectionPolicyUpdate, actor: Actor) {
+  save(agencyId: string, next: ConnectionPolicyUpdate, actor: Actor, gatewayEnabled: boolean) {
     return withPilotTenant(this.db, agencyId, async (tx) => {
       const row = await lockedPolicyIn(tx, agencyId);
       if (row.revision !== next.revision) return "stale" as const;
-      const chosen = next.applications.map((app) => app.id);
+      const previous = selectedApplications(row);
+      const applications = resolveApplications(next.applications, previous, gatewayEnabled);
+      if (!applications) return "stale" as const;
+      const chosen = applications.map((app) => app.id);
       const kept = (kind: "staff" | "client", enabled = false) =>
         enabled ? currentPolicy(row, kind).allowed.filter((id) => chosen.includes(id)) : [];
       const disconnected = await revokeGrants(
@@ -85,19 +91,19 @@ export class PolicyChangesRepository {
       );
       await moveRevision(tx, {
         staffEnabled: next.staffEnabled,
-        applications: applicationsRecord(next.applications, next.clientsEnabled),
+        applications: applicationsRecord(applications, next.clientsEnabled),
       });
       await recordAudit(tx, agencyId, actor, {
         action: "connected_app.policy_changed",
         before: {
           clientAccess: clientsEnabled(row) ? "on" : "off",
           staffAccess: row.staffEnabled ? "on" : "off",
-          applications: described(selectedApplications(row)),
+          applications: described(previous),
         },
         after: {
           clientAccess: next.clientsEnabled ? "on" : "off",
           staffAccess: next.staffEnabled ? "on" : "off",
-          applications: described(next.applications),
+          applications: described(applications),
           disconnected,
         },
       });

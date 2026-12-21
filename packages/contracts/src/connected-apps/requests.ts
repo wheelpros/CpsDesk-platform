@@ -22,18 +22,26 @@ const revision = z.number().int().nonnegative();
 export const allowedApplication = z.strictObject({ id: applicationId, access: accessScopes });
 export type AllowedApplication = z.infer<typeof allowedApplication>;
 
+const uniqueApps = (apps: { id: string }[]) =>
+  new Set(apps.map((app) => app.id)).size === apps.length;
+
+/** Stored OAuth approvals never contain the Director form's method selection. */
+export const allowedApplications = z
+  .array(allowedApplication)
+  .max(20)
+  .refine(uniqueApps, "Repeated application");
+
+const platformChoice = allowedApplication.extend({
+  /** Required when the directory is available. Preserve keeps an existing split approval intact. */
+  methods: z.enum(["both", "preserve"]).optional(),
+});
+
 export const connectionPolicyUpdate = z
   .strictObject({
     revision,
     staffEnabled: z.boolean(),
     clientsEnabled: z.boolean().optional(),
-    applications: z
-      .array(allowedApplication)
-      .max(20)
-      .refine(
-        (apps) => new Set(apps.map((app) => app.id)).size === apps.length,
-        "Repeated application",
-      ),
+    applications: z.array(platformChoice).max(20).refine(uniqueApps, "Repeated application"),
   })
   .refine(
     (policy) => (!policy.staffEnabled && !policy.clientsEnabled) || policy.applications.length > 0,
