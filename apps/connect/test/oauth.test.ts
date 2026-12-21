@@ -1,0 +1,114 @@
+import { expect, it } from "vitest";
+import { fixture, host } from "./fixture.js";
+import { clients, resource, origin } from "../src/profiles.js";
+import { nonce } from "../src/vault.js";
+import { server } from "../src/server.js";
+
+const context = fixture();
+it("serves discovery and the exact plain text domain challenge", async () => {
+  const { web } = context();
+  const get = (url: string) => web.inject({ url, headers: { host } });
+  expect((await get("/.well-known/oauth-protected-resource/mcp")).json()).toMatchObject({
+    resource,
+    authorization_servers: [origin],
+  });
+  expect((await get("/.well-known/oauth-authorization-server")).json()).toMatchObject({
+    client_id_metadata_document_supported: true,
+    token_endpoint_auth_methods_supported: ["none"],
+  });
+  expect((await get("/oauth/chatgpt.json")).json().redirect_uris).toEqual([
+    origin + "/oauth/callback/chatgpt",
+  ]);
+  const challenge = await get("/.well-known/openai-apps-challenge");
+  expect(challenge.headers["content-type"]).toContain("text/plain");
+  expect(challenge.body).toBe("fixture-proof");
+});
+it("rejects unknown companies without a network request to the submitted host", async () => {
+  const { choose, seen } = context();
+  for (const host of ["unknown.example", "127.0.0.1", "alpha.example/path"]) {
+    const { selected } = await choose("claude", host);
+    expect(selected.statusCode).toBe(400);
+    expect(selected.body).toContain('role="alert"');
+    expect(seen.some((url) => url.includes(host))).toBe(false);
+  }
+});
+it("binds the callback to the issuer, browser, app and one-time state", async () => {
+  const { web, redirect } = context();
+  const { callback, headers } = await redirect("chatgpt", "alpha.example");
+  const url = callback.pathname + callback.search;
+  expect((await web.inject({ url, headers: { host } })).statusCode).toBe(400);
+  expect(
+    (await web.inject({ url: url.replace("alpha.example", "beta.example"), headers })).statusCode,
+  ).toBe(400);
+  expect((await web.inject({ url, headers })).statusCode).toBe(400);
+  const next = await redirect("claude", "alpha.example");
+  expect(
+    (
+      await web.inject({
+        url: "/oauth/callback/chatgpt" + next.callback.search,
+        headers: next.headers,
+      })
+    ).statusCode,
+  ).toBe(400);
+});
+it.each(["claude", "chatgpt"] as const)(
+  "redeems %s only once with correct PKCE, client and resource",
+  async (app) => {
+    const { authorize, token, post } = context();
+    const proof = await authorize(app, "alpha.example");
+    expect((await token({ ...proof, resource: "https://beta.example/api/mcp" })).statusCode).toBe(
+      400,
+    );
+    expect((await token({ ...proof, code_verifier: nonce() })).json().error).toBe("invalid_grant");
+    expect((await token(proof)).statusCode).toBe(400);
+    const valid = await authorize(app, "beta.example");
+    const result = await token(valid);
+    expect(result.statusCode, result.body).toBe(200);
+    expect(result.body).not.toContain("portal-beta");
+    expect(result.json().scope).toBe("whoami");
+    expect((await token(valid)).statusCode).toBe(400);
+    const refresh = {
+      grant_type: "refresh_token",
+      client_id: clients[app].id,
+      refresh_token: result.json().refresh_token,
+    };
+    expect(
+      (await token({ ...refresh, client_id: clients[app === "claude" ? "chatgpt" : "claude"].id }))
+        .statusCode,
+    ).toBe(400);
+    const rotated = await token(refresh);
+    expect(rotated.statusCode).toBe(200);
+    expect(rotated.json().refresh_token).not.toBe(refresh.refresh_token);
+    await post("/oauth/revoke", {
+      client_id: refresh.client_id,
+      token: rotated.json().access_token,
+    });
+    expect(
+      (await token({ ...refresh, refresh_token: rotated.json().refresh_token })).json().error,
+    ).toBe("invalid_grant");
+  },
+);
+it("bounds an unresponsive identity service below the 10 second budget", async () => {
+  const { pool, redis, key } = context();
+  const web = server({
+    pool,
+    redis,
+    key,
+    oauthTimeout: 75,
+    remote: async () => new Promise(() => {}),
+  });
+  const query = new URLSearchParams({
+    client_id: clients.claude.id,
+    response_type: "code",
+    redirect_uri: clients.claude.redirect,
+    resource,
+    code_challenge_method: "S256",
+    code_challenge: nonce(),
+    state: "test",
+  });
+  const before = Date.now();
+  const result = await web.inject({ url: "/oauth/authorize?" + query, headers: { host } });
+  expect(result.statusCode).toBe(503);
+  expect(Date.now() - before).toBeLessThan(10000);
+  await web.close();
+});
