@@ -7,6 +7,7 @@ const ci = [
   "Secret scan",
   "Docker images (api)",
   "Docker images (web)",
+  "Docker images (connect)",
   "Compose file",
   ...[1, 2, 3, 4].map((part) => `End-to-end (Arabic and English, part ${part} of 4)`),
 ];

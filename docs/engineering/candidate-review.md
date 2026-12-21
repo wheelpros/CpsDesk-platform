@@ -20,7 +20,7 @@ gh run view "$analysis" --repo "$repo" --json "$fields" > "$exports/codeql.json"
 node scripts/candidate-checks.mjs "$revision" "$exports/ci.json" "$exports/codeql.json"
 ```
 
-Run the checker from the checkout containing the P14 tooling. Run application tests in a clean checkout of the exact candidate. Keep exports outside the repository. A failed download or an incomplete export is a hold.
+Run the checker from the revision under review. The current CI inventory includes a Docker build and scan for Connect as well as the API and web images. The historical example predates Connect and needs its own revision’s inventory. Run application tests in a clean checkout of the exact candidate. Keep exports outside the repository. A failed download or an incomplete export is a hold.
 
 | Exit | Meaning | Action |
 | --- | --- | --- |

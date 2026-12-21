@@ -32,6 +32,7 @@ function check(t, edit, expected = 1) {
     "Secret scan",
     "Docker images (api)",
     "Docker images (web)",
+    "Docker images (connect)",
     "OAuth consent and MCP readiness",
     "Lint, types and tests",
     ...[4, 3, 2, 1].map((i) => `End-to-end (Arabic and English, part ${i} of 4)`),

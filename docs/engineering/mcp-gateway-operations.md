@@ -22,3 +22,9 @@ Build with `pnpm turbo run build --filter=@cpsdesk/connect...` and run `pnpm --f
 Alert on failed `/health` checks, repeated 5xx responses and rising sign-in latency. Readiness requires a restricted PostgreSQL connection with forced tenant isolation and Redis. Rate counters use 60-second windows. Each source gets 90 OAuth, 180 discovery/help and 300 MCP requests per window. Each enrollment gets 600 MCP requests and each connection 120. A limited request returns 429 and Retry-After. The portal can enforce stricter limits. A failed request is never automatically replayed.
 
 The gateway forwards only the JSON payload, protocol headers and the company credential to the enrolled HTTPS endpoint. It streams responses. Operational events contain the enrollment ID, directory app, known tool name or unknown, status and elapsed milliseconds. Company-side logs remain the activity record.
+
+## Package and deploy
+
+Build from the repository root with `docker build -f apps/connect/Dockerfile -t cpsdesk-connect:local .`. CI includes the connect image in the Docker build and vulnerability scan matrix. The offline candidate check expects that job. Record the gateway's image digest and configuration versions separately from the portal release. Check both the previous gateway image and database backup before rollout.
+
+Deploy only after approval for the server, DNS and issuer. Install the schema outside the app container. Keep the operator credentials out of the runtime. Bring up the gateway, check readiness and discovery at the intended host, then enable one demo company. If verification fails, disable that enrollment, withdraw the portal switch and restore the previous compatible image. Direct connections use the portal independently.
