@@ -23,3 +23,9 @@ sequenceDiagram
 The two OAuth legs have different issuers, resources, states, verifiers and tokens. The gateway offers identity, core reads and personal changes. It narrows the request to the portal's advertised scopes. The Director's policy, personal approval and current role can reduce it further. Existing direct integrations remain available.
 
 See [security](mcp-gateway-security.md), [enrollment](mcp-gateway-operations.md), [company setup](mcp-release.md) and [registration constraints](mcp-registration.md).
+
+## Finding the right portal
+
+The sign-in form asks only for the CpsDesk hostname. Passwords and approval prompts belong on the company portal. Check the address bar before signing in. If the address is unavailable, verify it with the company administrator. The same message covers unknown, suspended and malformed addresses.
+
+The page follows the browser language in English, Arabic, German, Spanish, French or Italian. Hostnames remain left to right. The build packages only the gateway translations from the web locale folders. The help page shows the shared server address for manual setup.

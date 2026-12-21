@@ -8,7 +8,7 @@
     "sql"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-locales.mjs",
     "typecheck": "tsc --noEmit",
     "start": "node dist/main.js",
     "company": "tsx src/company.ts",

@@ -1,0 +1,12 @@
+{
+  "gateway": {
+    "question": "Für welches Unternehmen arbeiten Sie?",
+    "label": "CpsDesk-Adresse Ihres Unternehmens",
+    "hint": "Geben Sie die Adresse ein, über die Sie CpsDesk öffnen. Im Firmenportal melden Sie sich an und prüfen den Zugriff.",
+    "continueText": "Weiter",
+    "error": "Verbindung fehlgeschlagen. Prüfen Sie die Adresse oder wenden Sie sich an die Administration.",
+    "install": "CpsDesk verbinden",
+    "steps": "Wählen Sie CpsDesk in Claude oder ChatGPT und dann Verbinden. Geben Sie die Adresse Ihres Firmenportals ein, melden Sie sich dort an und erteilen Sie nur die nötigen Berechtigungen.",
+    "custom": "Für eine eigene Verbindung verwenden Sie diese Serveradresse."
+  }
+}
