@@ -24,6 +24,7 @@
   "dependencies": {
     "@cpsdesk/contracts": "workspace:*",
     "@fastify/cookie": "^11.1.5",
+    "@fastify/rate-limit": "^11.3.0",
     "fastify": "^5.6.0",
     "ioredis": "^6.0.0",
     "pg": "^8.16.3",

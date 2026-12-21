@@ -381,6 +381,9 @@ importers:
       '@fastify/cookie':
         specifier: ^11.1.5
         version: 11.1.5
+      '@fastify/rate-limit':
+        specifier: ^11.3.0
+        version: 11.3.0
       fastify:
         specifier: ^5.6.0
         version: 5.12.8

@@ -2,7 +2,7 @@ import type { FastifyInstance, FastifyReply } from "fastify";
 import { readNames, changeNames } from "@cpsdesk/contracts";
 import type { Redis } from "ioredis";
 import type { Connections } from "./connection.repository.js";
-import { allowed } from "./rate.js";
+import { allowed, limits } from "./rate.js";
 import { origin, scopes } from "./profiles.js";
 import type { Remote } from "./transport.js";
 
@@ -30,10 +30,10 @@ export function mcp(app: FastifyInstance, connections: Connections, redis: Redis
   app.addContentTypeParser("application/json", { parseAs: "buffer" }, (_, bytes, done) =>
     done(null, bytes),
   );
-  app.get("/mcp", async (req, reply) =>
+  app.get("/mcp", { config: { rateLimit: limits.mcp } }, async (req, reply) =>
     req.headers.authorization ? reply.header("allow", "POST").code(405).send() : challenge(reply),
   );
-  app.post("/mcp", async (req, reply) => {
+  app.post("/mcp", { config: { rateLimit: limits.mcp } }, async (req, reply) => {
     const start = Date.now();
     if (req.headers.origin && req.headers.origin !== origin) return reply.code(403).send();
     const bearer = /^Bearer ([a-zA-Z0-9_-]{32,1024})$/i.exec(req.headers.authorization ?? "")?.[1];

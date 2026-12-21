@@ -16,6 +16,7 @@ import type { Registry } from "./registry.repository.js";
 import type { Remote } from "./transport.js";
 import { digest, nonce, type Tickets } from "./vault.js";
 import { page } from "./pages.js";
+import { limits } from "./rate.js";
 
 interface Services {
   tickets: Tickets;
@@ -86,7 +87,9 @@ export function oauth(
     }));
   }
   for (const app of appName.options)
-    server.get("/oauth/" + app + ".json", async () => documentFor(app));
+    server.get("/oauth/" + app + ".json", { config: { rateLimit: limits.oauth } }, async () =>
+      documentFor(app),
+    );
   async function prompt(
     req: FastifyRequest,
     reply: FastifyReply,
@@ -99,7 +102,7 @@ export function oauth(
       .type("text/html")
       .send(page(req.headers["accept-language"], { ticket, app: auth.app, failed }));
   }
-  server.get("/oauth/authorize", async (req, reply) => {
+  server.get("/oauth/authorize", { config: { rateLimit: limits.oauth } }, async (req, reply) => {
     const input = start.parse(req.query);
     const app = identify(input.client_id);
     if (!app || clients[app].redirect !== input.redirect_uri) return invalid(reply);
@@ -111,7 +114,7 @@ export function oauth(
       return reply.redirect(destination(auth, { error: "invalid_scope" }));
     return prompt(req, reply, auth);
   });
-  server.post("/oauth/company", async (req, reply) => {
+  server.post("/oauth/company", { config: { rateLimit: limits.oauth } }, async (req, reply) => {
     if (req.headers.origin !== origin) return invalid(reply);
     const form = z
       .strictObject({ ticket: challenge, company: z.string().max(1024) })
@@ -133,34 +136,38 @@ export function oauth(
     });
     return reply.redirect(plan.url(state, verifier), 303);
   });
-  server.get("/oauth/callback/:app", async (req, reply) => {
-    const { app } = z.object({ app: appName }).parse(req.params);
-    const query = z
-      .object({ state: challenge, iss: text, code: text.optional(), error: text.optional() })
-      .parse(req.query);
-    const auth = await useForm(tickets, req, reply, "portal", query.state, pending);
-    if (
-      !auth ||
-      auth.app !== app ||
-      query.iss !== "https://" + auth.company.host ||
-      !(await registry.current(auth.company))
-    )
-      return invalid(reply);
-    if (!query.code || query.error)
-      return reply.redirect(destination(auth, { error: "access_denied" }));
-    const proof = await portal.redeem(
-      auth.company.host,
-      app,
-      auth.scope,
-      query.code,
-      auth.verifier,
-      AbortSignal.timeout(5500),
-    );
-    if (!proof) return reply.redirect(destination(auth, { error: "access_denied" }));
-    const code = await tickets.issue("code", { ...auth, proof }, 90);
-    return reply.redirect(destination(auth, { code }));
-  });
-  server.post("/oauth/token", async (req, reply) => {
+  server.get(
+    "/oauth/callback/:app",
+    { config: { rateLimit: limits.oauth } },
+    async (req, reply) => {
+      const { app } = z.object({ app: appName }).parse(req.params);
+      const query = z
+        .object({ state: challenge, iss: text, code: text.optional(), error: text.optional() })
+        .parse(req.query);
+      const auth = await useForm(tickets, req, reply, "portal", query.state, pending);
+      if (
+        !auth ||
+        auth.app !== app ||
+        query.iss !== "https://" + auth.company.host ||
+        !(await registry.current(auth.company))
+      )
+        return invalid(reply);
+      if (!query.code || query.error)
+        return reply.redirect(destination(auth, { error: "access_denied" }));
+      const proof = await portal.redeem(
+        auth.company.host,
+        app,
+        auth.scope,
+        query.code,
+        auth.verifier,
+        AbortSignal.timeout(5500),
+      );
+      if (!proof) return reply.redirect(destination(auth, { error: "access_denied" }));
+      const code = await tickets.issue("code", { ...auth, proof }, 90);
+      return reply.redirect(destination(auth, { code }));
+    },
+  );
+  server.post("/oauth/token", { config: { rateLimit: limits.oauth } }, async (req, reply) => {
     if (req.headers.authorization) return invalid(reply, "invalid_client");
     const form = z
       .object({
@@ -197,7 +204,7 @@ export function oauth(
       (await connections.create(auth.company, app, auth.proof)) ?? invalid(reply, "invalid_grant")
     );
   });
-  server.post("/oauth/revoke", async (req, reply) => {
+  server.post("/oauth/revoke", { config: { rateLimit: limits.oauth } }, async (req, reply) => {
     const form = z
       .object({ client_id: text, token: text, client_secret: z.never().optional() })
       .parse(req.body);

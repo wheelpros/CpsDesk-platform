@@ -1,7 +1,8 @@
-import { allowed } from "./rate.js";
+import { publicLimit, sharedStore } from "./rate.js";
 import { mcp } from "./mcp.js";
 import Fastify from "fastify";
 import cookie from "@fastify/cookie";
+import rateLimit from "@fastify/rate-limit";
 import { ZodError } from "zod";
 import type { Pool } from "pg";
 import type { Redis } from "ioredis";
@@ -35,6 +36,7 @@ export function server(options: {
     requestTimeout: 10000,
   });
   app.register(cookie);
+  app.register(rateLimit, { max: publicLimit, timeWindow: "1 minute", store: sharedStore(redis) });
   app.addHook("onReady", async () => {
     await registry.ready();
   });
@@ -59,9 +61,9 @@ export function server(options: {
   });
   app.setErrorHandler((error, _, reply) => {
     if (reply.sent) return;
-    const bad =
-      error instanceof ZodError ||
-      (error instanceof Error && "statusCode" in error && Number(error.statusCode) < 500);
+    const status = error instanceof Error && "statusCode" in error ? Number(error.statusCode) : 500;
+    if (status === 429) return reply.code(429).send({ error: "rate_limited" });
+    const bad = error instanceof ZodError || status < 500;
     return reply
       .code(bad ? 400 : 503)
       .send({ error: bad ? "invalid_request" : "temporarily_unavailable" });
@@ -101,31 +103,27 @@ export function server(options: {
         return reply.code(415).send({ error: "invalid_request" });
     }
   });
-  app.addHook("onRequest", async (req, reply) => {
-    const route = req.routeOptions.url;
-    if (route === "/health" || route === "/connect.css" || !route) return;
-    const group = route === "/mcp" ? "mcp" : route.startsWith("/oauth/") ? "oauth" : "public";
-    if (
-      !(await allowed(redis, group, req.ip, group === "mcp" ? 300 : group === "oauth" ? 90 : 180))
-    )
-      return reply.code(429).header("retry-after", "60").send({ error: "rate_limited" });
+  // The limiter attaches to routes registered after it has loaded.
+  app.register(async (routes) => {
+    routes.get("/health", { config: { rateLimit: false } }, async (_, reply) => {
+      try {
+        await Promise.all([registry.ready(), redis.ping()]);
+        return { status: "ok" };
+      } catch {
+        return reply.code(503).send({ status: "unavailable" });
+      }
+    });
+    routes.get("/connect.css", { config: { rateLimit: false } }, async (_, reply) =>
+      reply.type("text/css").send(styles),
+    );
+    routes.get("/", async (req, reply) =>
+      reply.type("text/html").send(page(req.headers["accept-language"])),
+    );
+    routes.get("/.well-known/openai-apps-challenge", async (_, reply) =>
+      options.challenge ? reply.type("text/plain").send(options.challenge) : reply.callNotFound(),
+    );
+    mcp(routes, connections, redis, remote);
+    oauth(routes, { tickets, registry, connections, portal, remote });
   });
-  app.get("/health", async (_, reply) => {
-    try {
-      await Promise.all([registry.ready(), redis.ping()]);
-      return { status: "ok" };
-    } catch {
-      return reply.code(503).send({ status: "unavailable" });
-    }
-  });
-  mcp(app, connections, redis, remote);
-  app.get("/connect.css", async (_, reply) => reply.type("text/css").send(styles));
-  app.get("/", async (req, reply) =>
-    reply.type("text/html").send(page(req.headers["accept-language"])),
-  );
-  app.get("/.well-known/openai-apps-challenge", async (_, reply) =>
-    options.challenge ? reply.type("text/plain").send(options.challenge) : reply.callNotFound(),
-  );
-  oauth(app, { tickets, registry, connections, portal, remote });
   return app;
 }
