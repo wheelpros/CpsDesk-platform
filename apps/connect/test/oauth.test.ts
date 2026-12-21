@@ -94,7 +94,6 @@ it("bounds an unresponsive identity service below the 10 second budget", async (
     pool,
     redis,
     key,
-    oauthTimeout: 75,
     remote: async () => new Promise(() => {}),
   });
   const query = new URLSearchParams({
@@ -106,9 +105,12 @@ it("bounds an unresponsive identity service below the 10 second budget", async (
     code_challenge: nonce(),
     state: "test",
   });
-  const before = Date.now();
+  await web.ready();
+  const before = performance.now();
   const result = await web.inject({ url: "/oauth/authorize?" + query, headers: { host } });
   expect(result.statusCode).toBe(503);
-  expect(Date.now() - before).toBeLessThan(10000);
+  const elapsed = performance.now() - before;
+  expect(elapsed).toBeGreaterThanOrEqual(8400);
+  expect(elapsed).toBeLessThan(10000);
   await web.close();
 });

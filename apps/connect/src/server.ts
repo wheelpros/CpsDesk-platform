@@ -21,7 +21,6 @@ export function server(options: {
   remote?: Remote;
   challenge?: string;
   trustedProxy?: string;
-  oauthTimeout?: number;
 }) {
   const { pool, redis, key, remote = send } = options;
   const vault = new Vault(key);
@@ -91,7 +90,7 @@ export function server(options: {
     if (req.routeOptions.url?.startsWith("/oauth/")) {
       const timer = setTimeout(() => {
         if (!reply.sent) reply.code(503).send({ error: "temporarily_unavailable" });
-      }, options.oauthTimeout ?? 8500);
+      }, 8500);
       timer.unref();
       reply.raw.once("close", () => clearTimeout(timer));
       reply.raw.once("finish", () => clearTimeout(timer));
