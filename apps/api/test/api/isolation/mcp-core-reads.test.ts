@@ -110,8 +110,8 @@ it("offers and executes all 15 approved reads across replicas without exposing i
   expect(await read(token, "search_clients")).toMatchObject({
     items: expect.arrayContaining([expect.objectContaining({ id: own.client })]),
   });
-  expect(await read(token, "get_client_overview", { id: own.client })).toMatchObject({
-    id: own.client,
+  expect(await read(token, "get_client_overview", { id: own.client })).toEqual({
+    name: expect.any(String),
   });
   expect(await read(token, "get_client_team", { id: own.client })).toMatchObject({ pageSize: 10 });
   expect(await read(token, "list_projects", { clientId: own.client })).toMatchObject({
@@ -141,7 +141,10 @@ it("offers and executes all 15 approved reads across replicas without exposing i
   expect(await read(token, "get_open_times", range)).toMatchObject({
     timeZone: expect.any(String),
   });
-  expect(await read(token, "get_announcement", { id: own.announcement })).toMatchObject({
+  expect(await read(token, "get_announcement", { id: own.announcement })).toEqual({
+    title: expect.any(String),
+    sentBy: expect.any(String),
+    eventDate: expect.toBeOneOf([expect.any(String), null]),
     body: notice,
   });
   const log = await caller(portal.app, "demo")(

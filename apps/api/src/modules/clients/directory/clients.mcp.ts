@@ -32,7 +32,7 @@ export class ClientReads {
       ),
       readTool(
         "get_client_overview",
-        "Get a company name and creation date by client ID.",
+        "Look up a visible company name by client ID.",
         clientOverviewInput,
         clientOverviewOutput,
         (p, q) => this.overview(p, q),
@@ -62,8 +62,7 @@ export class ClientReads {
   async overview(connection: ReadContext, input: unknown) {
     const viewer = await this.access.viewer(connection, "clients:read");
     const { id } = clientOverviewInput.parse(input);
-    return clientOverviewOutput.parse(
-      await this.directory.overview(connection.agencyId, viewer, id),
-    );
+    const { name } = await this.directory.overview(connection.agencyId, viewer, id);
+    return clientOverviewOutput.parse({ name });
   }
 }
