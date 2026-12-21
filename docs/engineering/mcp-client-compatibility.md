@@ -1,5 +1,16 @@
 # MCP client compatibility
 
+## Shared directory gateway
+
+Run the [demo cases](mcp-directory-submission.md) through the shared URL separately from any direct portal tests. Record one row per tool and client once observed, including denials and timeouts. An earlier direct connection cannot establish gateway interoperability.
+
+| Client | Build and date | Sign-in and refresh | Tool results and timing | Isolation and disconnect |
+| --- | --- | --- | --- | --- |
+| Hosted Claude | Pending | Pending | Pending | Pending |
+| ChatGPT | Pending | Pending | Pending | Pending |
+
+## Earlier direct client evidence
+
 Evidence reviewed 15 December 2026 at `6daf30a`. Public documentation and metadata establish possible flows. Local fixtures exercise CpsDesk. No live account or vendor connection was tested.
 
 The [MCP 2026-07-28 registration specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration) prefers a configured client and recommends CIMD for automatic registration. [DCR is deprecated](https://modelcontextprotocol.io/specification/2026-07-28/deprecated). The earliest eligible removal revision is 2027-07-28. This is not a scheduled removal. See [decision 0003](decisions/0003-mcp-client-trust-and-registration.md).

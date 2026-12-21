@@ -6,7 +6,7 @@ import { beforeAll, afterAll, expect } from "vitest";
 import { database } from "./database.js";
 import { server } from "../src/server.js";
 import { Registry } from "../src/registry.repository.js";
-import { clients, origin, resource, documentFor } from "../src/profiles.js";
+import { clients, origin, resource, documentFor, scopes } from "../src/profiles.js";
 import type { App } from "../src/connection.repository.js";
 import { digest, nonce } from "../src/vault.js";
 import type { Remote } from "../src/transport.js";
@@ -99,7 +99,7 @@ export function fixture() {
       redirect_uri: clients[app].redirect,
       code_challenge_method: "S256",
       code_challenge: digest(verifier),
-      scope: "whoami work:read clients:read",
+      scope: scopes.join(" "),
       state: "original",
     });
     const start = await web.inject({ url: "/oauth/authorize?" + params, headers: { host } });

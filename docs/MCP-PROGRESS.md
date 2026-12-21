@@ -1,5 +1,11 @@
 # MCP and Connected Apps
 
+## Directory gateway · local development
+
+The `feat/mcp-directory-gateway` branch adds the [shared sign-in service](engineering/mcp-gateway.md), operator enrollment, two separate Director controls and portal migration 0077. The [directory review checklist](engineering/mcp-directory-submission.md) describes the proposed demo scope and the hosted evidence still needed. Deployment, enrollment and production switches remain pending. The following notes record earlier phases.
+
+## Earlier releases
+
 13 December 2026 · Release 1 · `feat/mcp-connected-apps` based on Settings at `103ce46`.
 
 ## Phase 7B–7H engineering

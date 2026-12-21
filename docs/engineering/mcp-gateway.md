@@ -22,7 +22,7 @@ sequenceDiagram
 
 The two OAuth legs have different issuers, resources, states, verifiers and tokens. The gateway offers identity, core reads and personal changes. It narrows the request to the portal's advertised scopes. The Director's policy, personal approval and current role can reduce it further. Existing direct integrations remain available.
 
-See [security](mcp-gateway-security.md), [enrollment](mcp-gateway-operations.md), [company setup](mcp-release.md) and [registration constraints](mcp-registration.md).
+See [security](mcp-gateway-security.md), [enrollment](mcp-gateway-operations.md), [company setup](mcp-release.md), [registration constraints](mcp-registration.md) and the [directory review checklist](mcp-directory-submission.md).
 
 ## Finding the right portal
 
