@@ -5,27 +5,25 @@ import { Card, CardTitle } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
 import { ContentStatusAnchor } from "../tasks/content-status-anchor";
 import { TaskCell } from "../tasks/kinds/task-cell";
-import { taskKey, taskSearchText, taskTypeOf } from "../tasks/kinds/task-details";
+import { taskKey } from "../tasks/kinds/task-details";
 import { TaskTypeBadge } from "../tasks/kinds/task-type-badge";
 import { TaskTypeFilter } from "../tasks/kinds/task-type-filter";
 import { DueCell, EmptyTasks } from "../tasks/task-cells";
 import { TaskGroups } from "../tasks/task-groups";
 import { TaskToolbar } from "../tasks/task-toolbar";
-import { useMyTaskOrder } from "../tasks/use-my-task-order";
-import { useTaskList } from "../tasks/use-task-list";
+import type { TaskList } from "../tasks/use-task-list";
 import { MyStatusCell } from "./my-status-cell";
 
-const statusOf = (item: MyWorkItem) => item.myStatus;
+interface MyTasksPanelProps {
+  list: TaskList<MyWorkItem, MyTaskType>;
+  /** Nothing is on this person at all, rather than nothing matching the filters. */
+  isEmpty: boolean;
+}
 
 /** My tasks: what needs me, grouped by my own status. All but a report's changes right here. */
-export function MyTasksPanel({ items }: { items: readonly MyWorkItem[] }) {
+export function MyTasksPanel({ list, isEmpty }: MyTasksPanelProps) {
   const { t } = useTranslation();
   const activePost = useRef<string | null>(null);
-  const list = useTaskList<MyWorkItem, MyTaskType>(useMyTaskOrder(items), {
-    statusOf,
-    typeOf: taskTypeOf,
-    searchText: taskSearchText,
-  });
 
   function statusCell(item: MyWorkItem, wide = false) {
     const control = <MyStatusCell item={item} wide={wide} />;
@@ -58,9 +56,7 @@ export function MyTasksPanel({ items }: { items: readonly MyWorkItem[] }) {
         <TaskTypeFilter value={list.type} onChange={list.setType} />
       </TaskToolbar>
       {list.shown.length === 0 ? (
-        <EmptyTasks
-          text={t(items.length === 0 ? "dashboard.empty.mine" : "dashboard.empty.filtered")}
-        />
+        <EmptyTasks text={t(isEmpty ? "dashboard.empty.mine" : "dashboard.empty.filtered")} />
       ) : (
         <TaskGroups
           groups={list.groups}

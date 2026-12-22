@@ -22,7 +22,8 @@ const LANGUAGES = [
       team: "Team tasks",
       teamSubtitle: "All the agency's tasks.",
       figures: "Task figures",
-      byStatus: /^Tasks by status:/,
+      byStatus: "Tasks by status",
+      status: "Status",
       yourStatus: "Your status",
       statuses: ["To do", "In progress", "Done"],
       saved: "Your status was saved.",
@@ -54,7 +55,8 @@ const LANGUAGES = [
       team: "مهام الفريق",
       teamSubtitle: "كل مهام الشركة.",
       figures: "أرقام المهام",
-      byStatus: /^المهام حسب الحالة:/,
+      byStatus: "المهام حسب الحالة",
+      status: "الحالة",
       yourStatus: "حالتك",
       statuses: ["للتنفيذ", "قيد التنفيذ", "مكتملة"],
       saved: "تم حفظ حالتك.",
@@ -93,7 +95,7 @@ for (const { name, subdomain, t, seed } of LANGUAGES) {
       await expect(page.getByRole("tab", { name: new RegExp(t.mine) })).toBeVisible();
       await expect(page.getByText(t.teamSubtitle)).toBeVisible();
       await expect(page.getByRole("list", { name: t.figures })).toBeVisible();
-      await expect(page.getByRole("group", { name: t.byStatus })).toBeVisible();
+      await expect(page.getByRole("region", { name: t.byStatus })).toBeVisible();
       await expectNoViolations(page);
     });
 
@@ -102,8 +104,8 @@ for (const { name, subdomain, t, seed } of LANGUAGES) {
       await page.getByRole("tab", { name: new RegExp(t.mine) }).click();
       const panel = page.getByRole("region", { name: t.mine });
       await expect(panel.getByRole("link", { name: seed.directorPhase })).toBeVisible();
-      const bar = page.getByRole("group", { name: t.byStatus });
-      const before = await bar.getAttribute("aria-label");
+      const ring = page.getByRole("region", { name: t.byStatus });
+      const before = await ring.textContent();
 
       const select = panel.getByRole("combobox", { name: t.yourStatus }).first();
       const current = (await select.textContent())?.trim();
@@ -112,8 +114,29 @@ for (const { name, subdomain, t, seed } of LANGUAGES) {
       await page.getByRole("option", { name: next, exact: true }).click();
 
       await expect(page.getByText(t.saved)).toBeVisible();
-      await expect(bar).not.toHaveAttribute("aria-label", before!);
+      await expect(ring).not.toHaveText(before!);
       await expectNoViolations(page);
+    });
+
+    test("filters the list from the status ring, and clears it again", async ({ page }) => {
+      await page.goto(agencyUrl(subdomain, "/"));
+      const panel = page.getByRole("region", { name: t.team });
+      const filter = panel.getByRole("combobox", { name: t.status, exact: true });
+      const inRing = page
+        .getByRole("region", { name: t.byStatus })
+        .getByRole("button", { disabled: false })
+        .first();
+
+      await inRing.press("Enter");
+      await expect(inRing).toHaveAttribute("aria-pressed", "true");
+      const [, status, count] = await inRing.locator("> span").allTextContents();
+      await expect(filter).toHaveText(status!);
+      await expect(panel.getByRole("link")).toHaveCount(Math.min(Number(count), 10));
+      await expectNoViolations(page);
+
+      await inRing.click();
+      await expect(inRing).toHaveAttribute("aria-pressed", "false");
+      await expect(filter).toHaveText(t.status);
     });
 
     test("filters the team's tasks by person", async ({ page }) => {
@@ -196,10 +219,6 @@ test.describe("German task counts", () => {
     await expect(cards).toHaveCount(4);
     await page.evaluate(() => document.fonts.ready);
     for (const card of await cards.all()) {
-      const plot = await card.getByRole("img").boundingBox();
-      const bounds = await card.boundingBox();
-      expect(plot!.x).toBeGreaterThan(bounds!.x);
-      expect(plot!.x + plot!.width).toBeLessThan(bounds!.x + bounds!.width);
       expect(await card.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
     }
     await mine.click();
