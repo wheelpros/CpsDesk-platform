@@ -25,6 +25,23 @@
       "wrongCurrent": "That isn't your current password. Check it and try again.",
       "saved": "Password changed.",
       "demo": "Turned off on the demo site, because its accounts are shared."
+    },
+    "devices": {
+      "title": "Signed-in devices",
+      "hint": "Where your account is open now. Signing a device out also disconnects the apps you approved from it.",
+      "name": "{{browser}} on {{system}}",
+      "unknown": "Unknown browser",
+      "current": "This device",
+      "dates": "Signed in {{signedIn}}, last used {{lastSeen}}",
+      "apps_one": "{{count}} connected app was approved here",
+      "apps_other": "{{count}} connected apps were approved here",
+      "signOut": "Sign out",
+      "signOutNamed": "Sign out {{device}}",
+      "confirmTitle": "Sign out {{device}}?",
+      "confirmBody": "That device will need to sign in again.",
+      "confirmApps_one": "That device will need to sign in again, and {{count}} app connected from it will be disconnected.",
+      "confirmApps_other": "That device will need to sign in again, and {{count}} apps connected from it will be disconnected.",
+      "signedOut": "Signed out {{device}}."
     }
   }
 }

@@ -20,6 +20,7 @@ export const AUDIT_ACTIONS = {
   "auth.signed_in": action("account"),
   "auth.signed_out": action("account"),
   "auth.sign_in_failed": action("account"),
+  "auth.device_signed_out": action("account"),
   "auth.password_changed": action("account"),
   "auth.password_reset_requested": action("account"),
   "auth.password_reset": action("account"),

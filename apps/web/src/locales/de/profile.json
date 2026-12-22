@@ -25,6 +25,23 @@
       "wrongCurrent": "Das ist nicht Ihr aktuelles Passwort. Prüfen Sie es und versuchen Sie es erneut.",
       "saved": "Passwort geändert.",
       "demo": "Auf der Demo-Seite deaktiviert, da die Konten gemeinsam genutzt werden."
+    },
+    "devices": {
+      "title": "Angemeldete Geräte",
+      "hint": "Wo Ihr Konto gerade geöffnet ist. Beim Abmelden eines Geräts werden auch die Apps getrennt, die Sie dort freigegeben haben.",
+      "name": "{{browser}} auf {{system}}",
+      "unknown": "Unbekannter Browser",
+      "current": "Dieses Gerät",
+      "dates": "Angemeldet am {{signedIn}}, zuletzt verwendet am {{lastSeen}}",
+      "apps_one": "{{count}} verbundene App wurde hier freigegeben",
+      "apps_other": "{{count}} verbundene Apps wurden hier freigegeben",
+      "signOut": "Abmelden",
+      "signOutNamed": "{{device}} abmelden",
+      "confirmTitle": "{{device}} abmelden?",
+      "confirmBody": "Auf diesem Gerät ist danach eine neue Anmeldung nötig.",
+      "confirmApps_one": "Auf diesem Gerät ist danach eine neue Anmeldung nötig, und {{count}} dort verbundene App wird getrennt.",
+      "confirmApps_other": "Auf diesem Gerät ist danach eine neue Anmeldung nötig, und {{count}} dort verbundene Apps werden getrennt.",
+      "signedOut": "{{device}} wurde abgemeldet."
     }
   }
 }

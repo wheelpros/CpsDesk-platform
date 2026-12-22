@@ -9,6 +9,9 @@ import { AuthService } from "./auth.service";
 import type { IdentityProvider } from "./google/google-identity";
 import { GoogleModule } from "./google/google.module";
 import { KnownDevicesRepository } from "./devices/known-devices.repository";
+import { SignedInDevicesController } from "./devices/signed-in-devices.controller";
+import { SignedInDevicesRepository } from "./devices/signed-in-devices.repository";
+import { SignedInDevicesService } from "./devices/signed-in-devices.service";
 import { SecurityMailer } from "./security-emails/security-mailer";
 import { BrowserSessions } from "./sessions/browser-sessions";
 import { SessionService } from "./sessions/session.service";
@@ -22,7 +25,12 @@ export class AuthModule {
     return {
       module: AuthModule,
       imports: [GoogleModule.register(identityProvider)],
-      controllers: [AuthController, PasswordResetController, InvitationController],
+      controllers: [
+        AuthController,
+        SignedInDevicesController,
+        PasswordResetController,
+        InvitationController,
+      ],
       providers: [
         AuthService,
         SessionService,
@@ -31,6 +39,8 @@ export class AuthModule {
         KnownDevicesRepository,
         SignInThrottle,
         SecurityMailer,
+        SignedInDevicesService,
+        SignedInDevicesRepository,
         AccountTokensRepository,
         PasswordResetService,
         InvitationService,

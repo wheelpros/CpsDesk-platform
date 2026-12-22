@@ -74,3 +74,14 @@ describe("the sign-up queue across agencies", () => {
     expect((await call("GET", url, host("beta"))).statusCode).toBe(200);
   });
 });
+
+describe("signed-in devices across agencies", () => {
+  it("lists only the host's, and can't sign out another agency's", async () => {
+    const betaDevices = (await call("GET", "/api/me/devices", host("beta"))).json().items;
+    const acmeDevices = (await call("GET", "/api/me/devices", host("acme"))).json().items;
+    const url = `/api/me/devices/${betaDevices[0].id}`;
+    expect(acmeDevices.map((d: { id: string }) => d.id)).not.toContain(betaDevices[0].id);
+    expect((await call("DELETE", url, host("acme"))).statusCode).toBe(404);
+    expect((await call("GET", "/api/me/devices", host("beta"))).statusCode).toBe(200);
+  });
+});

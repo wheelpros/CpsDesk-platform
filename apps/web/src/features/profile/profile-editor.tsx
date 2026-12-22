@@ -2,12 +2,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import type { MyProfile } from "@cpsdesk/contracts";
+import { useAgency } from "@/shared/agency/agency-context";
 import { Card } from "@/shared/ui/card";
 import { useImageDraft } from "@/shared/ui/image-field/use-image-draft";
 import { UnsavedBar } from "@/shared/ui/settings/unsaved-bar";
 import { useSaveDraft } from "@/shared/ui/settings/use-save-draft";
 import { ContactForm } from "./details/contact-form";
 import { contactForm, contactValues, type ContactValues } from "./details/contact-values";
+import { DevicesGroup } from "./devices/devices-group";
 import { profileApi, PROFILE } from "./profile-api";
 import { ProfileIdentity } from "./profile-identity";
 import { SecurityGroup } from "./security/security-group";
@@ -15,6 +17,7 @@ import { SecurityGroup } from "./security/security-group";
 /** The photo and the contact details, saved together; the password has its own dialog. */
 export function ProfileEditor({ profile }: { profile: MyProfile }) {
   const queryClient = useQueryClient();
+  const { demo } = useAgency();
   const image = useImageDraft(profile.photoUrl);
   const form = useForm<ContactValues>({
     resolver: zodResolver(contactForm),
@@ -41,6 +44,7 @@ export function ProfileEditor({ profile }: { profile: MyProfile }) {
       <Card>
         <ContactForm form={form} hasJobTitle={profile.company !== null} onSubmit={draft.onSave} />
         <SecurityGroup email={profile.email} />
+        {!demo && <DevicesGroup />}
       </Card>
       <UnsavedBar {...draft} />
     </>

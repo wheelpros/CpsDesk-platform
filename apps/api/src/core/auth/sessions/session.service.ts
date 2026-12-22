@@ -4,12 +4,8 @@ import type { DeviceStanding } from "../devices/known-devices.repository";
 import { SessionsRepository, type SessionRow, type UserRow } from "./sessions.repository";
 import { hashToken, newToken } from "../tokens";
 import type { Browser } from "./browser-sessions";
+import { ABSOLUTE_TIMEOUT_MS, IDLE_TIMEOUT_MS } from "./session-lifetimes";
 
-const HOUR_MS = 60 * 60 * 1000;
-/** Signed out after this long without a request. */
-const IDLE_TIMEOUT_MS = 12 * HOUR_MS;
-/** Signed out after this long no matter what. */
-const ABSOLUTE_TIMEOUT_MS = 7 * 24 * HOUR_MS;
 /** last_seen_at is written at most this often, to keep reads cheap. */
 const TOUCH_INTERVAL_MS = 5 * 60 * 1000;
 
