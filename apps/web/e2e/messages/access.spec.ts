@@ -1,23 +1,25 @@
 import en from "../../src/locales/en/index";
 import { agencyUrl } from "../support/environment";
 import { expect, test } from "../support/fixtures";
-import { expectFits, signIn } from "../support/forms";
+import { expectFits, isPhone, signIn } from "../support/forms";
 import { emailOf, LANGUAGES } from "./support";
 
 const [english] = LANGUAGES;
 const m = en.messages;
 
 test.describe("who has Messages", () => {
-  test("a teammate can contact the agency and has no Notifications or Settings page", async ({
+  test("a teammate can contact the agency and see Notifications but not Settings", async ({
     page,
-  }) => {
+  }, info) => {
     await signIn(page, "acme", "teammate@acme.test");
 
     await page.goto(agencyUrl("acme", "/messages"));
     await expect(page.getByRole("heading", { name: m.contacts.agency })).toBeVisible();
-    await expect(page.getByRole("link", { name: en.nav.notifications })).toHaveCount(0);
-    await expect(page.getByRole("link", { name: en.nav.settings })).toHaveCount(0);
     await expectFits(page);
+
+    if (isPhone(info)) await page.getByRole("button", { name: en.shell.openMenu }).click();
+    await expect(page.getByRole("link", { name: en.nav.notifications })).toBeVisible();
+    await expect(page.getByRole("link", { name: en.nav.settings })).toHaveCount(0);
   });
 
   test("an Admin chats with colleagues, never with clients", async ({ page }) => {
