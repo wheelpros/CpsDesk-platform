@@ -1,35 +1,13 @@
-import { hash } from "@node-rs/argon2";
 import { clientMemberSchema, meetingSchema } from "@cpsdesk/contracts";
-import { DEMO_PASSWORD, eq, users, withTenant } from "@cpsdesk/db";
+import { eq, users, withTenant } from "@cpsdesk/db";
 import { describe, expect, it } from "vitest";
+import { clientPerson } from "../support/client-person";
 import { signInAs } from "../support/people";
-import { signIn } from "../support/test-app";
 import { meetingFixture } from "./meeting-fixture";
 
 const fixture = meetingFixture();
-let made = 0;
-
-/** Someone on Northwind's team; without a password they were invited and never joined. */
-async function person({ joined = true } = {}) {
-  const { f, testApp } = fixture();
-  const email = `member-${++made}@northwind.test`;
-  const [row] = await withTenant(f.owner.db, f.acmeId, async (tx) =>
-    tx
-      .insert(users)
-      .values({
-        agencyId: f.acmeId,
-        kind: "client",
-        clientAccountId: f.northwind,
-        name: `Member ${made}`,
-        email,
-        passwordHash: joined ? await hash(DEMO_PASSWORD) : null,
-      })
-      .returning(),
-  );
-  const cookie = joined ? await signIn(testApp.app, "acme", DEMO_PASSWORD, email) : "";
-  return { id: row!.id, name: row!.name, email, cookie };
-}
-
+const person = (options?: { joined: boolean }) =>
+  clientPerson(fixture().f, fixture().testApp, options);
 const owner = () => signInAs(fixture().testApp.app, "client");
 const withMember = (memberId: string) => ({
   attendee: { kind: "client", clientAccountId: fixture().f.northwind, memberId },

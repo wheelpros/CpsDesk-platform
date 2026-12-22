@@ -79,8 +79,8 @@ export class ClientsController {
     return this.clients.profile(agency.id, session.user, id);
   }
 
+  /** Names only, for whoever works with the client: they may ask someone there without the Clients page. */
   @Get(":id/members")
-  @RequirePermission(staffReads.clients)
   members(
     @CurrentAgency() agency: AgencyRow,
     @CurrentSession() session: ActiveSession,

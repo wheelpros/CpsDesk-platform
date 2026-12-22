@@ -10,7 +10,7 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { containsPattern } from "../../../core/http/paging";
-import { isOnPost, postStage } from "../content-scope";
+import { isOnPost, postStage, waitsFor } from "../content-scope";
 
 type PostRow = typeof contentPosts.$inferSelect;
 
@@ -45,7 +45,7 @@ const teamCount = sql<number>`(select count(*)::int from content_teammates t
   where t.post_id = "content_posts"."id")`;
 
 /** The Content page's search and filters as conditions; what isn't set adds none. */
-export function filtersOf(query: ContentListQuery): (SQL | undefined)[] {
+export function filtersOf(query: ContentListQuery, viewerId: string): (SQL | undefined)[] {
   const client =
     query.client === "public"
       ? isNull(contentPosts.clientAccountId)
@@ -56,6 +56,7 @@ export function filtersOf(query: ContentListQuery): (SQL | undefined)[] {
     query.search ? ilike(contentPosts.title, containsPattern(query.search)) : undefined,
     query.type ? eq(contentPosts.type, query.type) : undefined,
     query.stage ? sql`${postStage} = ${query.stage}` : undefined,
+    query.toAnswer ? waitsFor(viewerId) : undefined,
     client,
   ];
 }

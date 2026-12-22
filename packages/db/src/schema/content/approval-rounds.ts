@@ -32,6 +32,8 @@ export const contentApprovalRounds = pgTable(
       .references(() => agencies.id, { onDelete: "restrict" }),
     postId: uuid("post_id").notNull(),
     askedBy: uuid("asked_by"),
+    /** The one person at the client who may answer; none lets anyone on the account. */
+    askedUserId: uuid("asked_user_id"),
     note: text("note"),
     postVersion: integer("post_version").notNull(),
     snapshot: jsonb("snapshot").$type<ContentSnapshot>().notNull(),

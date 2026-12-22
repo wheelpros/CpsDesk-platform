@@ -4,12 +4,14 @@ import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { ClientAccountsRepository } from "./client-accounts.repository";
 import { ClientsService } from "../clients.service";
+import { ApprovalHandoverNotifier } from "../team/approval-handover.notifier";
 
 @Injectable()
 export class ClientAccountsService {
   constructor(
     private readonly clients: ClientsService,
     private readonly accounts: ClientAccountsRepository,
+    private readonly handover: ApprovalHandoverNotifier,
   ) {}
 
   async removePerson(
@@ -26,6 +28,7 @@ export class ClientAccountsService {
     if (outcome === "owner") {
       throw new ConflictException("Make someone else the owner before removing this person");
     }
+    await this.handover.handedOver(agencyId, outcome);
   }
 
   async changeOwner(

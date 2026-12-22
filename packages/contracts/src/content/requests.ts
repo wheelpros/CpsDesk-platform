@@ -77,6 +77,8 @@ export const contentListQuerySchema = z.object({
     .union([z.uuid(), z.literal("public")])
     .optional()
     .catch(undefined),
+  /** Only posts waiting for this client's own answer. */
+  toAnswer: z.literal("true").optional().catch(undefined),
   sort: z.enum(CONTENT_SORTS).catch("newest"),
 });
 export type ContentListQuery = z.infer<typeof contentListQuerySchema>;
@@ -102,7 +104,11 @@ export type MyPostNote = z.infer<typeof myPostNoteSchema>;
 export const contentFileQuerySchema = z.object({ kind: z.enum(CONTENT_FILE_KINDS) });
 export type ContentFileKind = z.infer<typeof contentFileQuerySchema>["kind"];
 
-export const askApprovalSchema = z.object({ note: optionalText(CONTENT_APPROVAL_TEXT_MAX_LENGTH) });
+/** `memberId` is who at the client is asked; none asks the account's owner. */
+export const askApprovalSchema = z.object({
+  note: optionalText(CONTENT_APPROVAL_TEXT_MAX_LENGTH),
+  memberId: z.uuid().nullable().default(null),
+});
 export type AskApproval = z.infer<typeof askApprovalSchema>;
 
 /** A client's answer. Asking for changes needs a comment saying what to change. */

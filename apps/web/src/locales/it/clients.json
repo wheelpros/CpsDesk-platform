@@ -55,7 +55,9 @@
       "search": "Cerca persone",
       "none": "Nessuno del team di questo cliente si è ancora unito.",
       "failed": "Impossibile caricare il team del cliente.",
-      "owner": "Titolare"
+      "owner": "Titolare",
+      "approver": "Chi approva",
+      "approverHint": "Solo questa persona riceve la notifica e può rispondere."
     }
   }
 }

@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Check, MessageSquareWarning } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Button } from "@/shared/ui/button";
 import { toast } from "@/shared/ui/sonner";
@@ -42,7 +43,14 @@ export function ClientAnswer({ post }: { post: ClientPost }) {
     answer.mutate(false);
   };
 
-  if (!post.can.answer) return null;
+  if (!post.can.answer) {
+    if (!post.waitingFor) return null;
+    return (
+      <p className="rounded-control bg-warn-soft px-3.5 py-3 text-[13px]">
+        {t("content.approval.waiting", { name: isolate(post.waitingFor) })}
+      </p>
+    );
+  }
   return (
     <section
       aria-labelledby="post-answer"

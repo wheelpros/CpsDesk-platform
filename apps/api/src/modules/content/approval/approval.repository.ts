@@ -29,7 +29,7 @@ export class ApprovalRepository {
   async ask(
     agencyId: string,
     postId: string,
-    note: string | null,
+    { note, askedUserId }: { note: string | null; askedUserId: string | null },
     actor: Actor,
   ): Promise<ApprovalOutcome> {
     return withTenant(this.db, agencyId, async (tx) => {
@@ -45,6 +45,7 @@ export class ApprovalRepository {
         agencyId,
         postId,
         askedBy: actor.userId,
+        askedUserId,
         note,
         postVersion: post.version,
         snapshot: {

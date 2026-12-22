@@ -1,4 +1,5 @@
-import type { StaffViewer } from "./content-viewer";
+import type { ContentApproval } from "@cpsdesk/contracts";
+import type { ClientViewer, StaffViewer } from "./content-viewer";
 
 /*
  * Who may do what to a post, as the old portal decided it, with the audit's
@@ -38,6 +39,16 @@ export function canManagePost(
 ): boolean {
   if (canPublish(viewer)) return true;
   return post.createdBy === viewer.id && post.status === "draft";
+}
+
+/** Only the person who was asked answers; an ask that names nobody is for anyone at the client. */
+export function canAnswer(
+  viewer: ClientViewer,
+  post: { clientAccountId: string | null; approval: ContentApproval | null },
+  open: { askedUserId: string | null } | undefined,
+): boolean {
+  if (post.clientAccountId !== viewer.clientAccountId || post.approval !== "pending") return false;
+  return !open?.askedUserId || open.askedUserId === viewer.id;
 }
 
 /** Only a client's post goes for approval: asked by a publisher, or by someone on the post and the client's team. */

@@ -3,6 +3,7 @@ import { contentApprovalRounds, desc, eq, sql, type TenantTx } from "@cpsdesk/db
 export interface RoundRow {
   round: typeof contentApprovalRounds.$inferSelect;
   askedBy: string | null;
+  askedUser: string | null;
   answeredBy: string | null;
 }
 
@@ -14,6 +15,9 @@ export async function roundsOf(tx: TenantTx, postId: string): Promise<RoundRow[]
       askedBy: sql<
         string | null
       >`(select u.name from users u where u.id = ${contentApprovalRounds.askedBy})`,
+      askedUser: sql<
+        string | null
+      >`(select u.name from users u where u.id = ${contentApprovalRounds.askedUserId})`,
       answeredBy: sql<
         string | null
       >`(select u.name from users u where u.id = ${contentApprovalRounds.answeredBy})`,

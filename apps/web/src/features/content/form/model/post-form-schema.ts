@@ -57,6 +57,8 @@ export const postForm = z.object({
   time: z.string(),
   /** Sent after the save, as its own request: ask the client to approve what was saved. */
   askApproval: z.boolean(),
+  /** Who at the client is asked; none asks the owner. */
+  approver: z.object({ id: z.string(), name: z.string() }).nullable(),
   approvalNote: z.string().max(CONTENT_APPROVAL_TEXT_MAX_LENGTH, "content.form.tooLong"),
 });
 export type PostFormValues = z.infer<typeof postForm>;
@@ -97,6 +99,7 @@ export const emptyPost = (): PostFormValues => ({
   date: "",
   time: "",
   askApproval: false,
+  approver: null,
   approvalNote: "",
 });
 
@@ -119,6 +122,7 @@ export const postValuesOf = (post: StaffPost): PostFormValues => ({
   date: post.date ?? "",
   time: post.time ?? "",
   askApproval: false,
+  approver: null,
   approvalNote: "",
 });
 

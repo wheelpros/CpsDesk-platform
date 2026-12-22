@@ -44,7 +44,10 @@ export async function savePost(save: PostSave): Promise<PostSaved> {
   const wantsApproval = save.values.askApproval && Boolean(save.values.clientId);
   const askedApproval = wantsApproval
     ? await contentApi
-        .askApproval(id, save.values.approvalNote.trim())
+        .askApproval(id, {
+          note: save.values.approvalNote.trim() || null,
+          memberId: save.values.approver?.id ?? null,
+        })
         .then(() => true)
         .catch(() => false)
     : null;

@@ -108,6 +108,8 @@ const postCore = {
   images: z.array(storedFileSchema),
   clientFiles: z.array(storedFileSchema),
   rounds: z.array(approvalRoundSchema),
+  /** Who was asked and hasn't answered yet; none when anyone at the client may answer. */
+  waitingFor: z.string().nullable(),
 };
 
 export const staffPostSchema = z.object({

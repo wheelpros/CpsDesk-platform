@@ -3,8 +3,10 @@ import type { AnswerApproval, AskApproval, Post } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { notFound } from "../../../core/http/not-found";
-import { canAskApproval } from "../content-rules";
+import { ClientsService } from "../../clients/clients.service";
+import { canAnswer, canAskApproval } from "../content-rules";
 import { ContentViewerService } from "../content-viewer";
+import { openRoundOf } from "../posts/post-view";
 import { factsOf, PostsService } from "../posts/posts.service";
 import { ApprovalNotifier } from "../notify/approval-notifier";
 import { ApprovalRepository, type ApprovalOutcome } from "./approval.repository";
@@ -18,6 +20,7 @@ export class ApprovalService {
   constructor(
     private readonly viewers: ContentViewerService,
     private readonly posts: PostsService,
+    private readonly clients: ClientsService,
     private readonly approvals: ApprovalRepository,
     private readonly notifier: ApprovalNotifier,
   ) {}
@@ -29,9 +32,10 @@ export class ApprovalService {
     input: AskApproval,
     actor: Actor,
   ): Promise<Post> {
-    await this.askable(agencyId, user, postId);
+    const { clientAccountId } = await this.askable(agencyId, user, postId);
+    const askedUserId = await this.clients.approver(agencyId, clientAccountId, input.memberId);
     settle(
-      await this.approvals.ask(agencyId, postId, input.note, actor),
+      await this.approvals.ask(agencyId, postId, { note: input.note, askedUserId }, actor),
       "This post is already waiting for the client",
     );
     await this.notifier.asked(agencyId, postId, user);
@@ -55,7 +59,13 @@ export class ApprovalService {
     actor: Actor,
   ): Promise<Post> {
     const viewer = await this.viewers.client(agencyId, user);
-    await this.posts.visible(agencyId, viewer, postId);
+    const record = await this.posts.visible(agencyId, viewer, postId);
+    if (
+      record.post.approval === "pending" &&
+      !canAnswer(viewer, record.post, openRoundOf(record)?.round)
+    ) {
+      throw new ForbiddenException("Someone else on your team was asked to answer");
+    }
     settle(
       await this.approvals.answer(agencyId, postId, viewer.clientAccountId, input, actor),
       "Someone already answered, or the team took the request back",
@@ -64,12 +74,18 @@ export class ApprovalService {
     return this.posts.get(agencyId, user, postId);
   }
 
-  private async askable(agencyId: string, user: UserRow, postId: string) {
+  private async askable(
+    agencyId: string,
+    user: UserRow,
+    postId: string,
+  ): Promise<{ clientAccountId: string }> {
     const viewer = await this.viewers.staff(agencyId, user);
     const record = await this.posts.visible(agencyId, viewer, postId);
-    if (!canAskApproval(viewer, factsOf(record))) {
+    const { clientAccountId } = record.post;
+    if (!clientAccountId || !canAskApproval(viewer, factsOf(record))) {
       throw new ForbiddenException("You can't ask for approval on this post");
     }
+    return { clientAccountId };
   }
 }
 

@@ -45,7 +45,7 @@ export class PostsRepository {
 
   async page(agencyId: string, viewer: ContentViewer, query: ContentListQuery) {
     const visible = postScope(viewer);
-    const where = and(visible, ...filtersOf(query));
+    const where = and(visible, ...filtersOf(query, viewer.id));
     return withTenant(this.db, agencyId, async (tx) => {
       const rows = await cardsWhere(tx, viewer.id, where)
         .orderBy(...CARD_ORDER[query.sort], desc(contentPosts.id))

@@ -1,6 +1,7 @@
 import { CONTENT_APPROVAL_TEXT_MAX_LENGTH, type StaffPost } from "@cpsdesk/contracts";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { ApproverField } from "@/features/clients/approver-field";
 import { Card } from "@/shared/ui/card";
 import { FormField } from "@/shared/ui/form-field";
 import { Textarea } from "@/shared/ui/textarea";
@@ -15,7 +16,7 @@ interface ApprovalCardProps {
 /** Whether to ask the client to approve the post, with an optional note to them. */
 export function ApprovalCard({ form, post }: ApprovalCardProps) {
   const { t } = useTranslation();
-  const askApproval = form.watch("askApproval");
+  const [askApproval, clientId] = form.watch(["askApproval", "clientId"]);
   const waiting = post?.approval === "pending";
   return (
     <Card className="grid gap-4 px-4 py-5 tablet:px-6">
@@ -38,6 +39,15 @@ export function ApprovalCard({ form, post }: ApprovalCardProps) {
               />
             )}
           />
+          {askApproval && (
+            <Controller
+              control={form.control}
+              name="approver"
+              render={({ field }) => (
+                <ApproverField clientId={clientId} picked={field.value} onPick={field.onChange} />
+              )}
+            />
+          )}
           {askApproval && (
             <FormField label={t("content.approval.note")}>
               {({ id }) => (

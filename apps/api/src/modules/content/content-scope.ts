@@ -38,6 +38,12 @@ export const clientSees = (clientAccountId: string) => sql<boolean>`(
   or ("content_posts"."client_account_id" = ${clientAccountId}
     and (${postIsLive} or "content_posts"."approval" in ('pending', 'approved', 'changes_requested'))))`;
 
+/** Posts waiting for this very person's answer; an ask that names nobody waits for all of them. */
+export const waitsFor = (userId: string) => sql<boolean>`exists (
+  select 1 from content_approval_rounds r
+  where r.post_id = "content_posts"."id" and r.outcome is null
+    and (r.asked_user_id is null or r.asked_user_id = ${userId}))`;
+
 /** A draft stays with its author; the people on it see it once it moves on. */
 const staffSees = (userId: string) => sql<boolean>`("content_posts"."created_by" = ${userId}
   or (${postStage} <> 'draft' and exists (select 1 from content_teammates ct

@@ -20,6 +20,7 @@ import { ClientsService } from "./clients.service";
 import { SignUpQueueController } from "./sign-ups/sign-up-queue.controller";
 import { SignUpQueueRepository } from "./sign-ups/sign-up-queue.repository";
 import { SignUpQueueService } from "./sign-ups/sign-up-queue.service";
+import { ApprovalHandoverNotifier } from "./team/approval-handover.notifier";
 import { ClientTeamInvitesRepository } from "./team/client-team-invites.repository";
 import { ClientTeamRepository } from "./team/client-team.repository";
 import { ClientTeamService } from "./team/client-team.service";
@@ -50,6 +51,7 @@ import { ClientTeamService } from "./team/client-team.service";
     ClientAccountsRepository,
     SignUpQueueService,
     SignUpQueueRepository,
+    ApprovalHandoverNotifier,
     ClientTeamService,
     ClientTeamRepository,
     ClientTeamInvitesRepository,

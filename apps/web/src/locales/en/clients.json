@@ -55,7 +55,9 @@
       "search": "Search people",
       "none": "Nobody on this client's team has joined yet.",
       "failed": "The client's team couldn't be loaded.",
-      "owner": "Owner"
+      "owner": "Owner",
+      "approver": "Who approves",
+      "approverHint": "Only this person is notified and can answer."
     }
   }
 }

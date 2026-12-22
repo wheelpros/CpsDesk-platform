@@ -18,5 +18,5 @@ export const POST_STEP_FIELDS: Record<PostStep, readonly (keyof PostFormValues)[
     "notes",
   ],
   team: ["teammates"],
-  publish: ["date", "time", "askApproval", "approvalNote"],
+  publish: ["date", "time", "askApproval", "approver", "approvalNote"],
 };

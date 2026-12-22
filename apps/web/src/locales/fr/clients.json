@@ -55,7 +55,9 @@
       "search": "Rechercher des personnes",
       "none": "Personne de l'équipe de ce client n'a encore rejoint l'espace.",
       "failed": "Impossible de charger l'équipe du client.",
-      "owner": "Titulaire"
+      "owner": "Titulaire",
+      "approver": "Qui valide",
+      "approverHint": "Seule cette personne est prévenue et peut répondre."
     }
   }
 }

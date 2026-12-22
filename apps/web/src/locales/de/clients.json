@@ -55,7 +55,9 @@
       "search": "Personen suchen",
       "none": "Aus dem Team dieses Kunden ist noch niemand beigetreten.",
       "failed": "Das Kundenteam konnte nicht geladen werden.",
-      "owner": "Inhaber"
+      "owner": "Inhaber",
+      "approver": "Wer genehmigt",
+      "approverHint": "Nur diese Person wird benachrichtigt und kann antworten."
     }
   }
 }

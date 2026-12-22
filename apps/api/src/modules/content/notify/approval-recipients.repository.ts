@@ -15,9 +15,10 @@ export interface ApprovalPeople {
   clientOwnerId: string | null;
   authorId: string | null;
   askedById: string | null;
+  askedUserId: string | null;
 }
 
-/** Who hears about a post's approval: the client's owner, its author and whoever asked. */
+/** Who hears about a post's approval: who was asked or else the client's owner, its author and whoever asked. */
 @Injectable()
 export class ApprovalRecipientsRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
@@ -35,12 +36,19 @@ export class ApprovalRecipientsRepository {
         .where(eq(contentPosts.id, postId));
       if (!post) return null;
       const [round] = await tx
-        .select({ askedById: contentApprovalRounds.askedBy })
+        .select({
+          askedById: contentApprovalRounds.askedBy,
+          askedUserId: contentApprovalRounds.askedUserId,
+        })
         .from(contentApprovalRounds)
         .where(eq(contentApprovalRounds.postId, postId))
         .orderBy(desc(contentApprovalRounds.askedAt))
         .limit(1);
-      return { ...post, askedById: round?.askedById ?? null };
+      return {
+        ...post,
+        askedById: round?.askedById ?? null,
+        askedUserId: round?.askedUserId ?? null,
+      };
     });
   }
 }

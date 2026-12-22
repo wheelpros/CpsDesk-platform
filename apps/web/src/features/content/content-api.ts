@@ -6,6 +6,7 @@ import {
   createdPostSchema,
   postSchema,
   type AnswerApproval,
+  type AskApproval,
   type ClientContent,
   type ContentFileKind,
   type ContentListQuery,
@@ -62,8 +63,8 @@ export const contentApi = {
   removeFile: (id: string, fileId: string): Promise<Post> =>
     request(postSchema, `${post(id)}/files/${encodeURIComponent(fileId)}`, send("DELETE")),
 
-  askApproval: (id: string, note: string): Promise<Post> =>
-    request(postSchema, `${post(id)}/approval`, send("POST", { note })),
+  askApproval: (id: string, ask: AskApproval): Promise<Post> =>
+    request(postSchema, `${post(id)}/approval`, send("POST", ask)),
   withdrawApproval: (id: string): Promise<Post> =>
     request(postSchema, `${post(id)}/approval`, send("DELETE")),
   answer: (id: string, answer: AnswerApproval): Promise<Post> =>

@@ -72,6 +72,7 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
   const changeClient = async (next: string) => {
     form.setValue("clientId", next, { shouldDirty: true });
     if (!next) form.setValue("askApproval", false);
+    form.setValue("approver", null);
     const pool = await queryClient.ensureQueryData(contentTeamOptionsQuery(next || null));
     const kept = form
       .getValues("teammates")

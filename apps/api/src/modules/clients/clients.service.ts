@@ -7,7 +7,7 @@ import { PermissionService } from "../../core/permissions/permission.service";
 import { companyLogoUrlOf } from "../photos/company-logo-url";
 import { photoUrlOf } from "../photos/photo-url";
 import { ClientDetailsRepository } from "./details/client-details.repository";
-import { membersOf } from "./client-members";
+import { memberOf, membersOf } from "./client-members";
 import { ClientScopeService, type ClientScope } from "./client-scope";
 import { ClientsRepository, type ClientRecord } from "./clients.repository";
 
@@ -44,6 +44,12 @@ export class ClientsService {
 
   async membersWithin(agencyId: string, scope: ClientScope, id: string): Promise<ClientMember[]> {
     return membersOf(await this.within(agencyId, scope, id));
+  }
+
+  /** Who at the client is asked for an approval: the member chosen, otherwise the owner. */
+  async approver(agencyId: string, id: string, memberId: string | null): Promise<string | null> {
+    const client = await this.within(agencyId, { viewerId: "", seesAll: true }, id);
+    return memberId ? memberOf(client, memberId).id : (client.owner?.user.id ?? null);
   }
 
   /** The client, if the viewer may see it. Otherwise the same 404 as a missing one. */

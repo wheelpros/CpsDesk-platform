@@ -55,7 +55,9 @@
       "search": "Buscar personas",
       "none": "Nadie del equipo de este cliente se ha unido todavía.",
       "failed": "No se pudo cargar el equipo del cliente.",
-      "owner": "Titular"
+      "owner": "Titular",
+      "approver": "Quién aprueba",
+      "approverHint": "Solo esta persona recibe el aviso y puede responder."
     }
   }
 }

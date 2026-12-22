@@ -1,6 +1,12 @@
 import type { ApprovalRound, ContentCard, Post, StoredFile } from "@cpsdesk/contracts";
 import { photoUrlOf } from "../../photos/photo-url";
-import { canAskApproval, canEditPost, canManagePost, canPublish } from "../content-rules";
+import {
+  canAnswer,
+  canAskApproval,
+  canEditPost,
+  canManagePost,
+  canPublish,
+} from "../content-rules";
 import type { ContentViewer } from "../content-viewer";
 import type { CardRow } from "./post-cards.repository";
 import type { RoundRow } from "./post-rounds.repository";
@@ -34,6 +40,9 @@ const toRound = ({ round, askedBy, answeredBy }: RoundRow): ApprovalRound => ({
   comment: round.comment,
   answeredAt: round.answeredAt?.toISOString() ?? null,
 });
+
+export const openRoundOf = ({ rounds }: Pick<PostRecord, "rounds">) =>
+  rounds.find(({ round }) => round.outcome === null);
 
 export function presentCard(viewer: ContentViewer, row: CardRow): ContentCard {
   const { post } = row;
@@ -71,6 +80,7 @@ export function presentCard(viewer: ContentViewer, row: CardRow): ContentCard {
 /** One post in the viewer's shape. A client never gets the team, notes, team files or priority. */
 export function presentPost(viewer: ContentViewer, record: PostRecord): Post {
   const { post } = record;
+  const open = openRoundOf(record);
   const core = {
     id: post.id,
     title: post.title,
@@ -90,10 +100,10 @@ export function presentPost(viewer: ContentViewer, record: PostRecord): Post {
     images: filesOf(record, "image"),
     clientFiles: filesOf(record, "client"),
     rounds: record.rounds.map(toRound),
+    waitingFor: open?.askedUser ?? null,
   };
   if (viewer.kind === "client") {
-    const isTheirs = post.clientAccountId === viewer.clientAccountId;
-    return { view: "client", ...core, can: { answer: isTheirs && post.approval === "pending" } };
+    return { view: "client", ...core, can: { answer: canAnswer(viewer, post, open?.round) } };
   }
   const facts = { ...post, isOnPost: record.isOnPost, isOnClientTeam: record.isOnClientTeam };
   return {
