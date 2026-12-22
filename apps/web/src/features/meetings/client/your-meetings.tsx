@@ -4,9 +4,12 @@ import { useTranslation } from "react-i18next";
 import { Badge } from "@/shared/ui/badge";
 import { Card, CardHeader, CardTitle } from "@/shared/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
+import { CalledOffList } from "../details/called-off-list";
 import { MeetingList } from "../details/meeting-list";
 
-type Tab = "upcoming" | "pending";
+const LIST_TABS = ["upcoming", "pending"] as const;
+type ListKey = (typeof LIST_TABS)[number];
+type Tab = ListKey | "cancelled";
 
 interface YourMeetingsProps {
   meetings: readonly Meeting[];
@@ -14,11 +17,11 @@ interface YourMeetingsProps {
   onAction: (action: MeetingAction, meeting: Meeting) => void;
 }
 
-/** The client's meetings still to come: the confirmed ones, and the requests waiting on the team. */
+/** The client's confirmed meetings, the requests waiting on the team, and what was called off. */
 export function YourMeetings({ meetings, onOpen, onAction }: YourMeetingsProps) {
   const { t } = useTranslation();
   const [tab, setTab] = useState<Tab>("upcoming");
-  const lists: Record<Tab, Meeting[]> = {
+  const lists: Record<ListKey, Meeting[]> = {
     upcoming: meetings.filter((m) => m.viewerState === "confirmed"),
     pending: meetings.filter((m) => m.viewerState === "waiting_on_them"),
   };
@@ -27,8 +30,8 @@ export function YourMeetings({ meetings, onOpen, onAction }: YourMeetingsProps) 
       <Tabs value={tab} onValueChange={(next) => setTab(next as Tab)}>
         <CardHeader className="flex-wrap gap-3">
           <CardTitle id="your-meetings-title">{t("meetings.yourMeetings")}</CardTitle>
-          <TabsList aria-label={t("meetings.yourMeetings")}>
-            {(["upcoming", "pending"] as const).map((key) => (
+          <TabsList aria-label={t("meetings.yourMeetings")} className="max-w-full overflow-x-auto">
+            {LIST_TABS.map((key) => (
               <TabsTrigger key={key} value={key} className="gap-1.5">
                 {t(`meetings.tabs.${key}`)}
                 <Badge variant="count" size="sm">
@@ -36,10 +39,11 @@ export function YourMeetings({ meetings, onOpen, onAction }: YourMeetingsProps) 
                 </Badge>
               </TabsTrigger>
             ))}
+            <TabsTrigger value="cancelled">{t("meetings.tabs.cancelled")}</TabsTrigger>
           </TabsList>
         </CardHeader>
         <div className="px-4 py-4 tablet:px-6">
-          {(["upcoming", "pending"] as const).map((key) => (
+          {LIST_TABS.map((key) => (
             <TabsContent key={key} value={key}>
               <MeetingList
                 meetings={lists[key]}
@@ -50,6 +54,9 @@ export function YourMeetings({ meetings, onOpen, onAction }: YourMeetingsProps) 
               />
             </TabsContent>
           ))}
+          <TabsContent value="cancelled">
+            <CalledOffList side="client" onOpen={onOpen} onAction={onAction} />
+          </TabsContent>
         </div>
       </Tabs>
     </Card>

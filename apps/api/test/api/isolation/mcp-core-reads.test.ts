@@ -126,8 +126,19 @@ it("offers and executes all 15 approved reads across replicas without exposing i
   expect(await read(token, "list_meetings")).toMatchObject({
     items: expect.arrayContaining([expect.objectContaining({ id: own.meeting })]),
   });
-  expect(await read(token, "get_meeting", { id: own.meeting })).toMatchObject({ id: own.meeting });
   const { portal, cookie } = fixture();
+  expect(await read(token, "get_meeting", { id: own.meeting })).toMatchObject({
+    id: own.meeting,
+    calledOff: null,
+  });
+  const staff = caller(portal.app, "demo");
+  const { version } = (await staff(cookie, "GET", `/api/meetings/${own.meeting}`)).json();
+  const decline = { answer: "decline", message: "Office closed", version };
+  await staff(cookie, "POST", `/api/meetings/${own.meeting}/answer`, decline);
+  expect(await read(token, "get_meeting", { id: own.meeting })).toMatchObject({
+    status: "declined",
+    calledOff: { by: expect.any(String), at: expect.any(String), reason: decline.message },
+  });
   const upcoming = await caller(portal.app, "demo")(cookie, "GET", "/api/meetings/upcoming");
   expect(await read(token, "list_pending_approvals")).toMatchObject({
     total: upcoming.json().counts.needsAnswer,

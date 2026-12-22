@@ -2,6 +2,7 @@ import { Inject, Injectable } from "@nestjs/common";
 import {
   and,
   asc,
+  desc,
   clientAccounts,
   eq,
   inArray,
@@ -23,13 +24,20 @@ const record = {
   answeredByName: sql<
     string | null
   >`(select u.name from users u where u.id = ${meetings.answeredByUserId})`,
+  cancelledByName: sql<
+    string | null
+  >`(select u.name from users u where u.id = ${meetings.cancelledByUserId})`,
 };
+
+/** When a meeting was called off; ones cancelled before that was kept fall back to their last change. */
+const calledOffAt = sql`coalesce(${meetings.cancelledAt}, ${meetings.answeredAt}, ${meetings.updatedAt})`;
 
 type Selected = {
   meeting: MeetingRow;
   clientName: string | null;
   hostName: string | null;
   answeredByName: string | null;
+  cancelledByName: string | null;
 };
 const flatten = ({ meeting, ...names }: Selected): MeetingRecord => ({ ...meeting, ...names });
 
@@ -84,6 +92,23 @@ export class MeetingsRepository {
             ),
           )
           .orderBy(asc(meetings.startsAt))
+      ).map(flatten),
+    );
+  }
+
+  /** Visible meetings cancelled or declined since an instant, latest first. */
+  async calledOff(agencyId: string, viewer: MeetingViewer, since: Date) {
+    return withTenant(this.db, agencyId, async (tx) =>
+      (
+        await selectMeetings(tx)
+          .where(
+            and(
+              meetingScope(viewer),
+              inArray(meetings.status, ["cancelled", "declined"]),
+              sql`${calledOffAt} >= ${since.toISOString()}::timestamptz`,
+            ),
+          )
+          .orderBy(desc(calledOffAt))
       ).map(flatten),
     );
   }

@@ -51,7 +51,7 @@
       "title": "Annullare {{topic}}?",
       "body": "Tutti ricevono un'email e l'invito viene rimosso dai loro calendari.",
       "withdrawTitle": "Ritirare la tua richiesta per {{topic}}?",
-      "withdrawBody": "Il team non la vedrà più.",
+      "withdrawBody": "Il team viene avvisato, con il tuo motivo.",
       "reason": "Motivo (facoltativo)",
       "keep": "Mantienila"
     }

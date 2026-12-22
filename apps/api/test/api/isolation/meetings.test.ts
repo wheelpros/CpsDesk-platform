@@ -39,6 +39,28 @@ describe("meetings across agencies", () => {
     expect(acmeTopics).not.toContain(meeting.id);
   });
 
+  it("never lists another agency's cancelled meetings", async () => {
+    const [client] = await clientsOf("beta");
+    const { id } = (
+      await call("POST", "/api/meetings", host("beta"), {
+        mode: "direct",
+        attendee: { kind: "client", clientAccountId: client!.id },
+        topic: "Beta only",
+        notes: "",
+        startsAt: "2027-05-05T10:00:00Z",
+        durationMinutes: 30,
+        timeZone: "Asia/Riyadh",
+      })
+    ).json();
+    await call("POST", `/api/meetings/${id}/cancel`, host("beta"), { reason: "", version: 1 });
+    const idsOf = async (subdomain: string) =>
+      (await call("GET", "/api/meetings/cancelled", host(subdomain)))
+        .json()
+        .map((m: { id: string }) => m.id);
+    expect(await idsOf("beta")).toContain(id);
+    expect(await idsOf("acme")).not.toContain(id);
+  });
+
   it("won't book another agency's client", async () => {
     const [betaClient] = await clientsOf("beta");
     const res = await call("POST", "/api/meetings", host("acme"), {

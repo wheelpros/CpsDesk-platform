@@ -15,7 +15,7 @@ import { ClientsService } from "../../clients/clients.service";
 import { futureInstant } from "../rules/future-instant";
 import { applyChange } from "../meeting-changes";
 import { cantDoThat, clashError } from "../rules/meeting-errors";
-import { listOf, upcomingOf, visibleMeeting } from "../view/meeting-queries";
+import { calledOffOf, listOf, upcomingOf, visibleMeeting } from "../view/meeting-queries";
 import { planAnswer, planCancellation } from "../rules/meeting-responses";
 import { canEdit } from "../rules/meeting-rules";
 import { countsOf, toMeeting } from "../view/meeting-view";
@@ -45,6 +45,10 @@ export class MeetingsService {
   async upcoming(agencyId: string, user: UserRow): Promise<MeetingList> {
     const viewer = await this.viewers.booker(agencyId, user);
     return upcomingOf(this.meetings, agencyId, viewer);
+  }
+
+  async calledOff(agencyId: string, user: UserRow): Promise<Meeting[]> {
+    return calledOffOf(this.meetings, agencyId, await this.viewers.booker(agencyId, user));
   }
 
   /**

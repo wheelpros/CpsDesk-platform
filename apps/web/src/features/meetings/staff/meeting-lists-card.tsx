@@ -6,11 +6,12 @@ import { Card, CardHeader, CardTitle } from "@/shared/ui/card";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { BookingLinksList } from "../booking-links/booking-links-list";
+import { CalledOffList } from "../details/called-off-list";
 import { MeetingList } from "../details/meeting-list";
 
 const LIST_TABS = ["needs", "waiting", "upcoming"] as const;
 type ListKey = (typeof LIST_TABS)[number];
-type ListTab = ListKey | "links";
+type ListTab = ListKey | "cancelled" | "links";
 
 const STATE_OF = {
   needs: "needs_answer",
@@ -26,7 +27,7 @@ interface MeetingListsCardProps {
   onAction: (action: MeetingAction, meeting: Meeting) => void;
 }
 
-/** What waits on the team, what waits on clients, what is confirmed, and the booking links sent. */
+/** What waits on the team or on clients, what is confirmed or called off, and the booking links sent. */
 export function MeetingListsCard({ meetings, error, onOpen, onAction }: MeetingListsCardProps) {
   const { t } = useTranslation();
   const [tab, setTab] = useState<ListTab>("needs");
@@ -51,6 +52,7 @@ export function MeetingListsCard({ meetings, error, onOpen, onAction }: MeetingL
                 )}
               </TabsTrigger>
             ))}
+            <TabsTrigger value="cancelled">{t("meetings.tabs.cancelled")}</TabsTrigger>
             <TabsTrigger value="links">{t("meetings.tabs.links")}</TabsTrigger>
           </TabsList>
         </CardHeader>
@@ -70,6 +72,9 @@ export function MeetingListsCard({ meetings, error, onOpen, onAction }: MeetingL
               </TabsContent>
             ))
           )}
+          <TabsContent value="cancelled">
+            <CalledOffList side="staff" onOpen={onOpen} onAction={onAction} />
+          </TabsContent>
           <TabsContent value="links">
             <BookingLinksList />
           </TabsContent>

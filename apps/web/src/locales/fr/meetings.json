@@ -28,7 +28,8 @@
       "waiting": "En attente des autres",
       "upcoming": "À venir",
       "links": "Liens de réservation",
-      "pending": "En attente"
+      "pending": "En attente",
+      "cancelled": "Annulées"
     },
     "empty": {
       "needs": "Rien n'attend votre réponse.",
@@ -36,7 +37,8 @@
       "upcoming": "Aucune réunion à venir.",
       "links": "Vous n'avez envoyé aucun lien de réservation.",
       "pending": "Aucune demande en attente.",
-      "day": "Aucune réunion ce jour-là."
+      "day": "Aucune réunion ce jour-là.",
+      "cancelled": "Rien n'a été annulé ces 30 derniers jours."
     },
     "waitingOnYou": "Attend votre réponse",
     "waitingOnYouHint": "{{agency}} propose une réunion. Confirmez ou refusez.",
@@ -91,7 +93,8 @@
       "slotTaken": "Ce créneau n'est plus libre. Choisissez-en un autre.",
       "passed": "Choisissez un horaire qui n'est pas passé.",
       "noOwner": "Ce client n'a pas encore de titulaire à qui l'envoyer.",
-      "forbidden": "Vous ne pouvez plus faire cela avec cette réunion."
+      "forbidden": "Vous ne pouvez plus faire cela avec cette réunion.",
+      "gone": "Cette réunion ne vous est plus accessible."
     },
     "calendar": {
       "legend": "Réunions",
@@ -112,6 +115,13 @@
       "hint": "Les réunions de ce client ce mois-ci.",
       "none": "Aucune réunion ce mois-ci."
     },
-    "pager": "Pages des réunions"
+    "pager": "Pages des réunions",
+    "calledOff": {
+      "cancelledBy": "{{name}} a annulé cette réunion",
+      "cancelled": "Cette réunion a été annulée",
+      "declinedBy": "{{name}} a refusé cette réunion",
+      "declined": "Cette réunion a été refusée",
+      "noReason": "Aucun motif indiqué."
+    }
   }
 }

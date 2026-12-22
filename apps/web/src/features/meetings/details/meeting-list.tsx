@@ -1,4 +1,4 @@
-import type { Meeting, MeetingAction } from "@cpsdesk/contracts";
+import { calledOffOf, type Meeting, type MeetingAction } from "@cpsdesk/contracts";
 import { MoreHorizontal } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -76,6 +76,7 @@ function MeetingRow({
 }) {
   const { t, i18n } = useTranslation();
   const counterpart = counterpartOf(meeting, side);
+  const reason = calledOffOf(meeting)?.reason;
   return (
     <li className="flex items-center gap-3 rounded-xl border border-line px-3.5 py-3">
       <button
@@ -98,6 +99,12 @@ function MeetingRow({
             </>
           )}
         </span>
+        {reason && (
+          <span className="line-clamp-2 text-xs text-ink">
+            <span className="font-bold">{t("meetings.reason")}: </span>
+            <bdi>{reason}</bdi>
+          </span>
+        )}
       </button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>

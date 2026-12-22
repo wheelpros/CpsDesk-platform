@@ -53,6 +53,9 @@ export const meetingSchema = z.object({
   answeredAt: z.iso.datetime({ offset: true }).nullable(),
   attendeeMessage: z.string().nullable(),
   cancelReason: z.string().nullable(),
+  /** Null unless cancelled, and for meetings cancelled before this was kept. */
+  cancelledBy: personSchema.nullable(),
+  cancelledAt: z.iso.datetime({ offset: true }).nullable(),
   version: z.number().int().positive(),
   viewerState: meetingViewerStateSchema,
   actions: z.array(meetingActionSchema),

@@ -51,7 +51,7 @@
       "title": "¿Cancelar {{topic}}?",
       "body": "Todos reciben un correo y la invitación se elimina de sus calendarios.",
       "withdrawTitle": "¿Retirar tu solicitud para {{topic}}?",
-      "withdrawBody": "El equipo ya no la verá.",
+      "withdrawBody": "Se avisará al equipo, junto con tu motivo.",
       "reason": "Motivo (opcional)",
       "keep": "Mantenerla"
     }

@@ -1,10 +1,17 @@
-import type { MeetingList, MeetingsQuery } from "@cpsdesk/contracts";
+import {
+  CALLED_OFF_LIST_DAYS,
+  type Meeting,
+  type MeetingList,
+  type MeetingsQuery,
+} from "@cpsdesk/contracts";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { countsOf, toMeeting } from "./meeting-view";
 import type { MeetingViewer } from "./meeting-viewer";
 import type { MeetingRecord } from "../meeting-record";
 import type { MeetingsRepository } from "../meetings.repository";
 import { rangeOf } from "../rules/time";
+
+const DAY_MS = 86_400_000;
 
 /* Reads shared by the staff and client sides, which see meetings through the same rules. */
 
@@ -36,6 +43,19 @@ export async function upcomingOf(
     toMeeting(row, viewer, now),
   );
   return { items, counts: countsOf(items) };
+}
+
+/** What was cancelled or declined lately, for the Cancelled lists. */
+export async function calledOffOf(
+  meetings: MeetingsRepository,
+  agencyId: string,
+  viewer: MeetingViewer,
+): Promise<Meeting[]> {
+  const now = new Date();
+  const since = new Date(now.getTime() - CALLED_OFF_LIST_DAYS * DAY_MS);
+  return (await meetings.calledOff(agencyId, viewer, since)).map((row) =>
+    toMeeting(row, viewer, now),
+  );
 }
 
 export async function visibleMeeting(

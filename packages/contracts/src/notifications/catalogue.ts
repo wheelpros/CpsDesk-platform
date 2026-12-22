@@ -26,6 +26,8 @@ const meeting = z.object({
   actor: text,
   startsAt: z.iso.datetime({ offset: true }),
   timeZone: z.string().max(64),
+  /** What the other side wrote with it, such as why they cancelled. */
+  note: text.optional(),
 });
 const project = z.object({ project: text });
 

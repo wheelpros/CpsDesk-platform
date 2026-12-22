@@ -51,7 +51,7 @@
       "title": "{{topic}} absagen?",
       "body": "Alle erhalten eine E-Mail, und die Einladung wird aus ihren Kalendern entfernt.",
       "withdrawTitle": "Ihre Anfrage für {{topic}} zurückziehen?",
-      "withdrawBody": "Das Team sieht sie dann nicht mehr.",
+      "withdrawBody": "Das Team wird mit Ihrem Grund informiert.",
       "reason": "Grund (optional)",
       "keep": "Behalten"
     }

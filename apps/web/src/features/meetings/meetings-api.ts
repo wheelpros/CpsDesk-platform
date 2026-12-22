@@ -36,6 +36,8 @@ export const staffMeetingsApi = {
   between: (from: string, to: string): Promise<MeetingList> =>
     request(meetingListSchema, `/meetings?${range(from, to)}`),
   upcoming: (): Promise<MeetingList> => request(meetingListSchema, "/meetings/upcoming"),
+  calledOff: (): Promise<Meeting[]> => request(z.array(meetingSchema), "/meetings/cancelled"),
+  read: (id: string): Promise<Meeting> => request(meetingSchema, `/meetings/${id}`),
   create: (input: CreateMeeting): Promise<CreatedMeeting> =>
     request(createdMeetingSchema, "/meetings", send("POST", input)),
   edit: (id: string, input: EditMeeting): Promise<Meeting> =>
@@ -64,6 +66,8 @@ export const clientMeetingsApi = {
   between: (from: string, to: string): Promise<MeetingList> =>
     request(meetingListSchema, `/my-meetings?${range(from, to)}`),
   upcoming: (): Promise<MeetingList> => request(meetingListSchema, "/my-meetings/upcoming"),
+  calledOff: (): Promise<Meeting[]> => request(z.array(meetingSchema), "/my-meetings/cancelled"),
+  read: (id: string): Promise<Meeting> => request(meetingSchema, `/my-meetings/${id}`),
   openTimes: (from: string, to: string, duration: number, zone: string): Promise<OpenTimes> =>
     request(openTimesSchema, openTimesPath("/my-meetings/open-times", from, to, duration, zone)),
   request: (input: RequestMeeting): Promise<CreatedMeeting> =>

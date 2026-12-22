@@ -20,6 +20,11 @@ const INVITES: Partial<Record<MeetingEvent, "request" | "cancel">> = {
   cancelled: "cancel",
 };
 
+/** A notice shows a line or two; the meeting itself has the whole note. */
+const NOTE_EXCERPT_LENGTH = 200;
+const excerptOf = (note: string) =>
+  note.length > NOTE_EXCERPT_LENGTH ? `${note.slice(0, NOTE_EXCERPT_LENGTH).trimEnd()}…` : note;
+
 /**
  * Tells the other side of a meeting what happened. Only people who can open
  * the meeting are emailed: the client account's owner and whoever asked on
@@ -93,6 +98,7 @@ export class MeetingNotifier {
         actor: actorName,
         startsAt: meeting.startsAt.toISOString(),
         timeZone: meeting.timeZone,
+        ...(note && { note: excerptOf(note) }),
       },
       recipientIds: to.map((recipient) => recipient.userId),
     });

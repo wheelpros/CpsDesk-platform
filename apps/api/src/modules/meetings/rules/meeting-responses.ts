@@ -56,7 +56,12 @@ export function planCancellation(
     event,
     write: {
       action: `meeting.${event}`,
-      change: { status: "cancelled", cancelReason: reason },
+      change: {
+        status: "cancelled",
+        cancelReason: reason,
+        cancelledByUserId: viewer.id,
+        cancelledAt: now,
+      },
     },
   } as const;
 }

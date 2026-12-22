@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import {
+  calledOffOf,
   PAGE_SIZE,
   readRecord,
   meetingOutput,
@@ -32,11 +33,13 @@ export class AppointmentReads {
     return [
       readTool(
         "get_meeting",
-        "Get one visible meeting by ID, including participants and whether it needs your answer.",
+        "Get one visible meeting by ID, including participants, whether it needs your answer, and who called it off and why.",
         readRecord,
         meetingOutput,
         async (p, q, holds) => {
           const viewer = staffMeetingViewer(p.userId, holds);
+          const meeting = await this.meetings.readFor(p.agencyId, viewer, q.id);
+          const calledOff = calledOffOf(meeting);
           const {
             id,
             topic,
@@ -49,7 +52,7 @@ export class AppointmentReads {
             requestedBy,
             host,
             attendee,
-          } = await this.meetings.readFor(p.agencyId, viewer, q.id);
+          } = meeting;
           return {
             id,
             topic,
@@ -62,6 +65,11 @@ export class AppointmentReads {
             requestedBy,
             hostName: host?.name ?? null,
             attendeeName: attendee.name,
+            calledOff: calledOff && {
+              by: calledOff.by,
+              at: calledOff.at,
+              reason: calledOff.reason,
+            },
           };
         },
       ),

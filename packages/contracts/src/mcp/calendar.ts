@@ -17,7 +17,19 @@ export const meetingOutput = meetingSchema
     viewerState: true,
     requestedBy: true,
   })
-  .extend({ hostName: z.string().nullable(), attendeeName: z.string() })
+  .extend({
+    hostName: z.string().nullable(),
+    attendeeName: z.string(),
+    /** Who cancelled or declined it, when and why; null while it is still on. */
+    calledOff: z
+      .object({
+        by: z.string().nullable(),
+        at: meetingSchema.shape.cancelledAt,
+        reason: z.string().nullable(),
+      })
+      .strict()
+      .nullable(),
+  })
   .strict();
 
 export const bookingRequestsOutput = readPageOf(

@@ -54,6 +54,14 @@ export class MeetingsController {
     return this.meetings.upcoming(agency.id, session.user);
   }
 
+  @Get("cancelled")
+  calledOff(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+  ): Promise<Meeting[]> {
+    return this.meetings.calledOff(agency.id, session.user);
+  }
+
   @Get(":id")
   read(
     @CurrentAgency() agency: AgencyRow,

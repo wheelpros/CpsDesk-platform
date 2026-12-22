@@ -51,7 +51,7 @@
       "title": "Annuler {{topic}} ?",
       "body": "Tout le monde reçoit un e-mail, et l'invitation est retirée de leurs agendas.",
       "withdrawTitle": "Retirer votre demande pour {{topic}} ?",
-      "withdrawBody": "L'équipe ne la verra plus.",
+      "withdrawBody": "L'équipe en est informée, avec votre motif.",
       "reason": "Motif (facultatif)",
       "keep": "La garder"
     }

@@ -51,7 +51,7 @@
       "title": "Cancel {{topic}}?",
       "body": "Everyone gets an email, and the invite is removed from their calendars.",
       "withdrawTitle": "Withdraw your request for {{topic}}?",
-      "withdrawBody": "The team won't see it any more.",
+      "withdrawBody": "The team is told, along with your reason.",
       "reason": "Reason (optional)",
       "keep": "Keep it"
     }

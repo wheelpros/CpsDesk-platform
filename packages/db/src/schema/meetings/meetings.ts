@@ -47,7 +47,7 @@ export const meetings = pgTable(
     hostUserId: uuid("host_user_id"),
     requestedBy: text("requested_by", { enum: MEETING_REQUESTERS }).notNull(),
     source: text("source", { enum: MEETING_SOURCES }).notNull(),
-    // No foreign keys: who asked and who answered outlive their accounts.
+    // No foreign keys: who asked, answered and cancelled outlive their accounts.
     requestedByUserId: uuid("requested_by_user_id"),
     answeredByUserId: uuid("answered_by_user_id"),
     answeredAt: timestamp("answered_at", { withTimezone: true }),
@@ -60,6 +60,8 @@ export const meetings = pgTable(
     timeZone: text("time_zone").notNull(),
     status: text("status", { enum: MEETING_STATUSES }).notNull().default("pending"),
     cancelReason: text("cancel_reason"),
+    cancelledByUserId: uuid("cancelled_by_user_id"),
+    cancelledAt: timestamp("cancelled_at", { withTimezone: true }),
     bookingRequestId: uuid("booking_request_id"),
     version: integer("version").notNull().default(1),
     createdAt: createdAt(),

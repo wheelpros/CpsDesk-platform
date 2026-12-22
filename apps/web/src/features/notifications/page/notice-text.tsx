@@ -13,6 +13,13 @@ function valuesOf(item: NotificationItem, language: string) {
   };
 }
 
+/** What the other side wrote with it, such as why they cancelled. */
+export function NoticeNote({ item }: { item: NotificationItem }) {
+  const { note } = item.params;
+  if (!note) return null;
+  return <bdi className="mt-1 line-clamp-2 text-[13px] text-ink-muted">{note}</bdi>;
+}
+
 /** The notice's sentence in the reader's language, with names and titles in bold and isolated. */
 export function NoticeText({ item }: { item: NotificationItem }) {
   const { i18n } = useTranslation();

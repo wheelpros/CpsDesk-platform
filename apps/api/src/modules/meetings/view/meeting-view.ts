@@ -28,6 +28,8 @@ export function toMeeting(row: MeetingRecord, viewer: MeetingViewer, now: Date):
     answeredAt: row.answeredAt ? iso(row.answeredAt) : null,
     attendeeMessage: row.attendeeMessage,
     cancelReason: row.cancelReason,
+    cancelledBy: person(row.cancelledByUserId, row.cancelledByName),
+    cancelledAt: row.cancelledAt ? iso(row.cancelledAt) : null,
     version: row.version,
     viewerState: viewerStateOf(viewer, row, now),
     actions: actionsOf(viewer, row, now),

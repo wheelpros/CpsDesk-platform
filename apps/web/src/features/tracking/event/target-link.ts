@@ -24,6 +24,7 @@ export function targetLink(target: AuditEvent["target"]) {
     case "inquiry_lead":
       return linkOptions({ to: "/inquiries", search: { tab: "leads", lead: id } });
     case "meeting":
+      return linkOptions({ to: "/appointments", search: { meeting: id } });
     case "booking_request":
       return linkOptions({ to: "/appointments" });
     case "library_file":

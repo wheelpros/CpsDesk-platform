@@ -88,7 +88,12 @@ describe("planning a cancellation", () => {
       event: "withdrawn",
       write: {
         action: "meeting.withdrawn",
-        change: { status: "cancelled", cancelReason: "Away" },
+        change: {
+          status: "cancelled",
+          cancelReason: "Away",
+          cancelledByUserId: owner.id,
+          cancelledAt: now,
+        },
       },
     });
   });
@@ -101,7 +106,12 @@ describe("planning a cancellation", () => {
         event: "cancelled",
         write: {
           action: "meeting.cancelled",
-          change: { status: "cancelled", cancelReason: null },
+          change: {
+            status: "cancelled",
+            cancelReason: null,
+            cancelledByUserId: viewer.id,
+            cancelledAt: now,
+          },
         },
       });
       expect(planCancellation(viewer, booked, "cancel", null, booked.startsAt)).toBeNull();

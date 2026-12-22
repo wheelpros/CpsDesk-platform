@@ -1,4 +1,4 @@
-import type { Meeting, MeetingAction } from "@cpsdesk/contracts";
+import { calledOffOf, type Meeting, type MeetingAction } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
 import { dateLocaleOf } from "@/shared/lib/time/dates";
@@ -11,6 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/ui/dialog";
+import { CalledOffBanner } from "./called-off-banner";
 import { MeetingBadge } from "./meeting-badge";
 import { browserZone } from "@/shared/lib/time/time-zones";
 import { whenOf } from "../meeting-time";
@@ -34,6 +35,7 @@ export function MeetingDetailsDialog({
 }: MeetingDetailsDialogProps) {
   const { t, i18n } = useTranslation();
   const locale = dateLocaleOf(i18n.language);
+  const calledOff = meeting && calledOffOf(meeting);
   return (
     <Dialog open={meeting !== null} onOpenChange={(open) => !open && onClose()}>
       {meeting && (
@@ -46,6 +48,7 @@ export function MeetingDetailsDialog({
               {whenOf(meeting.startsAt, meeting.endsAt, locale)}
             </DialogDescription>
           </DialogHeader>
+          {calledOff && <CalledOffBanner calledOff={calledOff} />}
           <dl className="grid gap-3 text-[13px] tablet:grid-cols-[8rem_1fr]">
             <Fact label={t("meetings.with")}>
               {side === "client" ? (
@@ -83,7 +86,7 @@ export function MeetingDetailsDialog({
                 <bdi className="whitespace-pre-line">{meeting.notes}</bdi>
               </Fact>
             )}
-            {meeting.attendeeMessage && (
+            {meeting.attendeeMessage && calledOff?.how !== "declined" && (
               <Fact label={t("meetings.message")}>
                 <bdi className="whitespace-pre-line">{meeting.attendeeMessage}</bdi>
                 {meeting.answeredBy && (
@@ -91,11 +94,6 @@ export function MeetingDetailsDialog({
                     {t("meetings.answeredBy", { name: isolate(meeting.answeredBy.name) })}
                   </span>
                 )}
-              </Fact>
-            )}
-            {meeting.cancelReason && (
-              <Fact label={t("meetings.reason")}>
-                <bdi className="whitespace-pre-line">{meeting.cancelReason}</bdi>
               </Fact>
             )}
           </dl>

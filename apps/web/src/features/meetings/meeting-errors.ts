@@ -13,5 +13,9 @@ export function meetingError(error: unknown, t: TFunction): string {
   return errorMessage(error, t, { 409: "meetings.errors.stale", 403: "meetings.errors.forbidden" });
 }
 
+/** A meeting that can't be opened from its link: gone, or not the reader's to see any more. */
+export const linkedMeetingError = (error: unknown, t: TFunction) =>
+  errorMessage(error, t, { 404: "meetings.errors.gone", 403: "meetings.errors.gone" });
+
 export const isClash = (error: unknown) =>
   error instanceof ApiRequestError && error.code === "meeting_clash";
