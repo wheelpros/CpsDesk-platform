@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { Actor } from "@cpsdesk/db";
+import type { DeviceStanding } from "../devices/known-devices.repository";
 import { SessionsRepository, type SessionRow, type UserRow } from "./sessions.repository";
 import { hashToken, newToken } from "../tokens";
 import type { Browser } from "./browser-sessions";
@@ -22,6 +23,7 @@ export interface StartedSession {
   token: string;
   expiresAt: Date;
   deviceToken: string;
+  device: DeviceStanding;
 }
 
 @Injectable()
@@ -37,7 +39,7 @@ export class SessionService {
     const token = newToken();
     const deviceToken = browser.deviceToken ?? newToken();
     const expiresAt = new Date(Date.now() + ABSOLUTE_TIMEOUT_MS);
-    await this.sessions.create(
+    const device = await this.sessions.create(
       agencyId,
       {
         userId,
@@ -48,7 +50,7 @@ export class SessionService {
       },
       actor,
     );
-    return { token, expiresAt, deviceToken };
+    return { token, expiresAt, deviceToken, device };
   }
 
   /**

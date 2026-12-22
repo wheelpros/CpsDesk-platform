@@ -1,6 +1,6 @@
 import { Inject, Injectable, NotFoundException } from "@nestjs/common";
 import type { DemoAccount } from "@cpsdesk/contracts";
-import type { Actor } from "@cpsdesk/db";
+import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, type AppConfig } from "../../config";
 import { AuthService } from "../../core/auth/auth.service";
 import type { Browser } from "../../core/auth/sessions/browser-sessions";
@@ -30,17 +30,17 @@ export class DemoService {
 
   /** Starts a session as the chosen account and ends the current one. */
   async switchTo(
-    agencyId: string,
+    agency: AgencyRow,
     current: ActiveSession,
     userId: string,
     browser: Browser,
     actor: Actor,
   ) {
     this.requireDemo();
-    const target = await this.accounts.findActive(agencyId, userId);
+    const target = await this.accounts.findActive(agency.id, userId);
     if (!target) throw new NotFoundException("Not found");
-    const started = await this.auth.startSession(agencyId, target, browser, actor);
-    await this.auth.signOut(agencyId, current.session.id, actor);
+    const started = await this.auth.startSession(agency, target, browser, actor);
+    await this.auth.signOut(agency.id, current.session.id, actor);
     return started;
   }
 

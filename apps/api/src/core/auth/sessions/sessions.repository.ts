@@ -14,7 +14,11 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
-import { forgetDevices, rememberDevice } from "../devices/known-devices.repository";
+import {
+  forgetDevices,
+  rememberDevice,
+  type DeviceStanding,
+} from "../devices/known-devices.repository";
 
 export type SessionRow = typeof sessions.$inferSelect;
 export type UserRow = typeof users.$inferSelect;
@@ -38,6 +42,16 @@ export class SessionsRepository {
         .select()
         .from(users)
         .where(sql`lower(${users.email}) = ${email.toLowerCase()}`),
+    );
+    return rows[0] ?? null;
+  }
+
+  async findActiveUser(agencyId: string, userId: string): Promise<UserRow | null> {
+    const rows = await withTenant(this.db, agencyId, (tx) =>
+      tx
+        .select()
+        .from(users)
+        .where(and(eq(users.id, userId), eq(users.status, "active"))),
     );
     return rows[0] ?? null;
   }
@@ -68,14 +82,15 @@ export class SessionsRepository {
     );
   }
 
-  async create(agencyId: string, session: NewSession, actor: Actor): Promise<SessionRow> {
+  /** Opens the session, and says whether the person had used this browser before. */
+  async create(agencyId: string, session: NewSession, actor: Actor): Promise<DeviceStanding> {
     return withTenant(this.db, agencyId, async (tx) => {
       await tx.update(users).set({ lastSignInAt: new Date() }).where(eq(users.id, session.userId));
       const [row] = await tx
         .insert(sessions)
         .values({ agencyId, ...session, ipAddress: actor.ipAddress })
         .returning();
-      await rememberDevice(tx, agencyId, {
+      const device = await rememberDevice(tx, agencyId, {
         userId: session.userId,
         tokenHash: session.deviceHash,
       });
@@ -85,7 +100,7 @@ export class SessionsRepository {
         { ...actor, userId: session.userId },
         { action: "auth.signed_in", targetType: "session", targetId: row!.id },
       );
-      return row!;
+      return device;
     });
   }
 

@@ -3,7 +3,8 @@ import { Inject, Injectable, Logger } from "@nestjs/common";
 import { agencyBySubdomain, type Actor, type AgencyRow, type Db } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
 import type { Browser } from "../sessions/browser-sessions";
-import { SessionService } from "../sessions/session.service";
+import { SessionsRepository } from "../sessions/sessions.repository";
+import { AuthService } from "../auth.service";
 import { GoogleLoginsRepository } from "./google-logins.repository";
 import { IDENTITY_PROVIDER, type IdentityProvider } from "./google-identity";
 
@@ -35,7 +36,8 @@ export class GoogleSignInService {
     @Inject(IDENTITY_PROVIDER) private readonly google: IdentityProvider,
     @Inject(DB) private readonly db: Db,
     private readonly logins: GoogleLoginsRepository,
-    private readonly sessions: SessionService,
+    private readonly accounts: SessionsRepository,
+    private readonly auth: AuthService,
   ) {}
 
   async start(agency: AgencyRow, returnOrigin: string, redirectPath: string) {
@@ -102,10 +104,9 @@ export class GoogleSignInService {
   ) {
     const login = await this.logins.consume(agency.id, sha256(handoff));
     if (!login?.userId || !browserToken || login.browserHash !== sha256(browserToken)) return null;
-    const session = await this.sessions.start(agency.id, login.userId, browser, {
-      ...actor,
-      userId: login.userId,
-    });
+    const user = await this.accounts.findActiveUser(agency.id, login.userId);
+    if (!user) return null;
+    const { session } = await this.auth.startSession(agency, user, browser, actor);
     return { session, redirectPath: login.redirectPath };
   }
 }

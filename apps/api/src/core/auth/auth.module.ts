@@ -9,6 +9,7 @@ import { AuthService } from "./auth.service";
 import type { IdentityProvider } from "./google/google-identity";
 import { GoogleModule } from "./google/google.module";
 import { KnownDevicesRepository } from "./devices/known-devices.repository";
+import { SecurityMailer } from "./security-emails/security-mailer";
 import { BrowserSessions } from "./sessions/browser-sessions";
 import { SessionService } from "./sessions/session.service";
 import { SessionsRepository } from "./sessions/sessions.repository";
@@ -29,6 +30,7 @@ export class AuthModule {
         BrowserSessions,
         KnownDevicesRepository,
         SignInThrottle,
+        SecurityMailer,
         AccountTokensRepository,
         PasswordResetService,
         InvitationService,

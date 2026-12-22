@@ -4,6 +4,8 @@ import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../../config";
 import { MailService } from "../../../mail/mail.service";
 import { hashPassword } from "../../password";
+import { SecurityMailer } from "../../security-emails/security-mailer";
+import type { Browser } from "../../sessions/browser-sessions";
 import { SessionsRepository } from "../../sessions/sessions.repository";
 import { hashToken, newToken } from "../../tokens";
 import { AccountTokensRepository } from "../account-tokens.repository";
@@ -22,6 +24,7 @@ export class PasswordResetService {
     private readonly tokens: AccountTokensRepository,
     private readonly accounts: SessionsRepository,
     private readonly mail: MailService,
+    private readonly security: SecurityMailer,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
@@ -66,9 +69,14 @@ export class PasswordResetService {
   }
 
   /** Sets the new password and signs the person out everywhere, so a thief's session ends too. */
-  async complete(agencyId: string, input: CompletePasswordReset, actor: Actor): Promise<void> {
+  async complete(
+    agency: AgencyRow,
+    input: CompletePasswordReset,
+    browser: Browser,
+    actor: Actor,
+  ): Promise<void> {
     const user = await this.tokens.setPasswordWithToken(
-      agencyId,
+      agency.id,
       {
         tokenHash: hashToken(input.token),
         purpose: "password_reset",
@@ -78,5 +86,6 @@ export class PasswordResetService {
       "auth.password_reset",
     );
     if (!user) throw new GoneException(LINK_GONE);
+    this.security.send(agency, user, "passwordChanged", browser.userAgent);
   }
 }

@@ -40,7 +40,7 @@ export class DemoController {
     @CurrentActor() actor: Actor,
   ): Promise<CurrentUser> {
     const { user, session } = await this.demo.switchTo(
-      agency.id,
+      agency,
       current,
       input.userId,
       this.browsers.browserOf(request),

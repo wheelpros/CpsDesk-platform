@@ -70,7 +70,7 @@ export class InvitationController {
   ): Promise<CurrentUser> {
     const user = await this.invitations.accept(agency.id, input, actor);
     const browser = this.browsers.browserOf(request);
-    const started = await this.auth.startSession(agency.id, user, browser, actor);
+    const started = await this.auth.startSession(agency, user, browser, actor);
     this.browsers.open(reply, started.session);
     return started.user;
   }

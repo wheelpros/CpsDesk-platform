@@ -1,4 +1,4 @@
-import { Body, Controller, HttpCode, HttpStatus, Post } from "@nestjs/common";
+import { Body, Controller, HttpCode, HttpStatus, Post, Req } from "@nestjs/common";
 import { RouteConfig } from "@nestjs/platform-fastify";
 import {
   checkAccountTokenSchema,
@@ -10,9 +10,11 @@ import {
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { CurrentActor } from "../../../audit/current-actor";
+import type { ApiRequest } from "../../../http/api-request";
 import { ZodPipe } from "../../../http/zod.pipe";
 import { CurrentAgency } from "../../../tenancy/tenant.guard";
 import { Public } from "../../auth.guard";
+import { BrowserSessions } from "../../sessions/browser-sessions";
 import { SIGN_IN_RATE_LIMIT } from "../../sign-in-rate-limit";
 import { PasswordResetService } from "./password-reset.service";
 
@@ -20,7 +22,10 @@ import { PasswordResetService } from "./password-reset.service";
 @Controller("auth/password-reset")
 @Public()
 export class PasswordResetController {
-  constructor(private readonly resets: PasswordResetService) {}
+  constructor(
+    private readonly resets: PasswordResetService,
+    private readonly browsers: BrowserSessions,
+  ) {}
 
   /** 202 whatever the address, so the form can't be used to find out who has an account. */
   @Post()
@@ -50,8 +55,9 @@ export class PasswordResetController {
   complete(
     @CurrentAgency() agency: AgencyRow,
     @Body(new ZodPipe(completePasswordResetSchema)) input: CompletePasswordReset,
+    @Req() request: ApiRequest,
     @CurrentActor() actor: Actor,
   ): Promise<void> {
-    return this.resets.complete(agency.id, input, actor);
+    return this.resets.complete(agency, input, this.browsers.browserOf(request), actor);
   }
 }

@@ -51,7 +51,7 @@ export class AuthController {
     const browser = this.browsers.browserOf(request);
     const who = { email: input.email, deviceToken: browser.deviceToken };
     const { user, session } = await this.throttle.attempt(request, agency, who, () =>
-      this.auth.signIn(agency.id, input, browser, actor),
+      this.auth.signIn(agency, input, browser, actor),
     );
     this.browsers.open(reply, session);
     return user;
@@ -85,8 +85,9 @@ export class AuthController {
     @CurrentAgency() agency: AgencyRow,
     @CurrentSession() auth: ActiveSession,
     @Body(new ZodPipe(changePasswordSchema)) input: ChangePassword,
+    @Req() request: ApiRequest,
     @CurrentActor() actor: Actor,
   ): Promise<void> {
-    return this.auth.changePassword(agency.id, auth, input, actor);
+    return this.auth.changePassword(agency, auth, input, this.browsers.browserOf(request), actor);
   }
 }

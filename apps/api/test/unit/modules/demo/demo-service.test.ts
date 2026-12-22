@@ -1,5 +1,6 @@
 import { NotFoundException } from "@nestjs/common";
 import { describe, expect, it } from "vitest";
+import type { AgencyRow } from "@cpsdesk/db";
 import type { AppConfig } from "../../../../src/config";
 import type { AuthService } from "../../../../src/core/auth/auth.service";
 import type { ActiveSession } from "../../../../src/core/auth/sessions/session.service";
@@ -31,7 +32,7 @@ describe("DemoService outside demo mode", () => {
 
   it("refuses to switch before looking anything up", async () => {
     await expect(
-      service.switchTo("agency", {} as ActiveSession, "user", browser, actor),
+      service.switchTo({} as AgencyRow, {} as ActiveSession, "user", browser, actor),
     ).rejects.toThrow(NotFoundException);
   });
 });
