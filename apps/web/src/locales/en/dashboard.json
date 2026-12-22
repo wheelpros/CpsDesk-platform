@@ -94,18 +94,12 @@
       "same": "The same as last week",
       "rise_one": "+{{count}}",
       "rise_other": "+{{count}}",
-      "overdueCaption": "Past their due date",
-      "trend": "Last 8 weeks: {{values}}"
+      "overdueCaption": "Past their due date"
     },
-    "legend": {
-      "title": "Tasks by status"
-    },
-    "bar": {
-      "total_one": "{{count}} task",
-      "total_other": "{{count}} tasks",
-      "label": "Tasks by status: {{todo}} new, {{inProgress}} in progress, {{done}} done",
-      "block": "{{status}}: {{count}} ({{percent}}%)",
-      "percent": "{{percent}}%"
+    "ring": {
+      "title": "Tasks by status",
+      "tasks_one": "task",
+      "tasks_other": "tasks"
     },
     "type": {
       "phase": "Phase",

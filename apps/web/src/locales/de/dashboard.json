@@ -94,18 +94,12 @@
       "same": "Genauso viele wie letzte Woche",
       "rise_one": "+{{count}}",
       "rise_other": "+{{count}}",
-      "overdueCaption": "Fälligkeitsdatum überschritten",
-      "trend": "Letzte 8 Wochen: {{values}}"
+      "overdueCaption": "Fälligkeitsdatum überschritten"
     },
-    "legend": {
-      "title": "Aufgaben nach Status"
-    },
-    "bar": {
-      "total_one": "{{count}} Aufgabe",
-      "total_other": "{{count}} Aufgaben",
-      "label": "Aufgaben nach Status: {{todo}} neu, {{inProgress}} in Arbeit, {{done}} erledigt",
-      "block": "{{status}}: {{count}} ({{percent}} %)",
-      "percent": "{{percent}} %"
+    "ring": {
+      "title": "Aufgaben nach Status",
+      "tasks_one": "Aufgabe",
+      "tasks_other": "Aufgaben"
     },
     "type": {
       "phase": "Phase",

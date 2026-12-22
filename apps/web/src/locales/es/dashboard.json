@@ -98,19 +98,13 @@
       "rise_one": "+{{count}}",
       "rise_many": "+{{count}}",
       "rise_other": "+{{count}}",
-      "overdueCaption": "Con la fecha límite pasada",
-      "trend": "Últimas 8 semanas: {{values}}"
+      "overdueCaption": "Con la fecha límite pasada"
     },
-    "legend": {
-      "title": "Tareas por estado"
-    },
-    "bar": {
-      "total_one": "{{count}} tarea",
-      "total_many": "{{count}} tareas",
-      "total_other": "{{count}} tareas",
-      "label": "Tareas por estado: {{todo}} nuevas, {{inProgress}} en curso, {{done}} hechas",
-      "block": "{{status}}: {{count}} ({{percent}} %)",
-      "percent": "{{percent}} %"
+    "ring": {
+      "title": "Tareas por estado",
+      "tasks_one": "tarea",
+      "tasks_many": "tareas",
+      "tasks_other": "tareas"
     },
     "type": {
       "phase": "Fase",

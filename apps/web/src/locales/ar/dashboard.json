@@ -110,22 +110,16 @@
       "rise_few": "+{{count}}",
       "rise_many": "+{{count}}",
       "rise_other": "+{{count}}",
-      "overdueCaption": "تجاوزت تاريخ الاستحقاق",
-      "trend": "آخر 8 أسابيع: {{values}}"
+      "overdueCaption": "تجاوزت تاريخ الاستحقاق"
     },
-    "legend": {
-      "title": "المهام حسب الحالة"
-    },
-    "bar": {
-      "total_zero": "لا مهام",
-      "total_one": "مهمة واحدة",
-      "total_two": "مهمتان",
-      "total_few": "{{count}} مهام",
-      "total_many": "{{count}} مهمة",
-      "total_other": "{{count}} مهمة",
-      "label": "المهام حسب الحالة: {{todo}} جديدة، {{inProgress}} قيد التنفيذ، {{done}} مكتملة",
-      "block": "{{status}}: {{count}} ({{percent}}٪)",
-      "percent": "{{percent}}٪"
+    "ring": {
+      "title": "المهام حسب الحالة",
+      "tasks_zero": "مهمة",
+      "tasks_one": "مهمة",
+      "tasks_two": "مهمتان",
+      "tasks_few": "مهام",
+      "tasks_many": "مهمة",
+      "tasks_other": "مهمة"
     },
     "type": {
       "phase": "مرحلة",

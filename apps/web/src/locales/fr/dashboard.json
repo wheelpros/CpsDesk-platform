@@ -98,19 +98,13 @@
       "rise_one": "+{{count}}",
       "rise_many": "+{{count}}",
       "rise_other": "+{{count}}",
-      "overdueCaption": "Échéance dépassée",
-      "trend": "8 dernières semaines : {{values}}"
+      "overdueCaption": "Échéance dépassée"
     },
-    "legend": {
-      "title": "Tâches par statut"
-    },
-    "bar": {
-      "total_one": "{{count}} tâche",
-      "total_many": "{{count}} tâches",
-      "total_other": "{{count}} tâches",
-      "label": "Tâches par statut : {{todo}} nouvelles, {{inProgress}} en cours, {{done}} terminées",
-      "block": "{{status}} : {{count}} ({{percent}} %)",
-      "percent": "{{percent}} %"
+    "ring": {
+      "title": "Tâches par statut",
+      "tasks_one": "tâche",
+      "tasks_many": "tâches",
+      "tasks_other": "tâches"
     },
     "type": {
       "phase": "Phase",

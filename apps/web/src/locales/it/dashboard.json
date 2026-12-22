@@ -98,19 +98,13 @@
       "rise_one": "+{{count}}",
       "rise_many": "+{{count}}",
       "rise_other": "+{{count}}",
-      "overdueCaption": "Oltre la scadenza",
-      "trend": "Ultime 8 settimane: {{values}}"
+      "overdueCaption": "Oltre la scadenza"
     },
-    "legend": {
-      "title": "Attività per stato"
-    },
-    "bar": {
-      "total_one": "{{count}} attività",
-      "total_many": "{{count}} attività",
-      "total_other": "{{count}} attività",
-      "label": "Attività per stato: {{todo}} nuove, {{inProgress}} in corso, {{done}} completate",
-      "block": "{{status}}: {{count}} ({{percent}}%)",
-      "percent": "{{percent}}%"
+    "ring": {
+      "title": "Attività per stato",
+      "tasks_one": "attività",
+      "tasks_many": "attività",
+      "tasks_other": "attività"
     },
     "type": {
       "phase": "Fase",

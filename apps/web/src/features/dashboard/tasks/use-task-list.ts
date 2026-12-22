@@ -10,6 +10,8 @@ interface TaskListOptions<T, K extends string> {
   typeOf?: (item: T) => K;
 }
 
+export type TaskList<T, K extends string> = ReturnType<typeof useTaskList<T, K>>;
+
 /**
  * A task list's search, type and status filters and its page, and the rows
  * they leave. Status counts follow the search and type, so they add up to
