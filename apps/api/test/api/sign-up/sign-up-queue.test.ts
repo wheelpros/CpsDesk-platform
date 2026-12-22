@@ -9,7 +9,6 @@ import {
   withTenant,
   type Db,
 } from "@cpsdesk/db";
-import { hash } from "@node-rs/argon2";
 import {
   freshAddress,
   hostOf,
@@ -48,7 +47,7 @@ function call(cookie: string, method: "GET" | "POST", url: string) {
 
 /** A waiting request, written straight to the database. */
 async function waitingRequest(overrides: Partial<typeof signUpRequests.$inferInsert> = {}) {
-  const [row] = await withTenant(owner.db, acmeId, async (tx) =>
+  const [row] = await withTenant(owner.db, acmeId, (tx) =>
     tx
       .insert(signUpRequests)
       .values({
@@ -57,7 +56,6 @@ async function waitingRequest(overrides: Partial<typeof signUpRequests.$inferIns
         email: `khalid-${crypto.randomUUID()}@nakheel.test`,
         companyName: "Nakheel Dental",
         locale: "en",
-        passwordHash: await hash("khalid-passphrase-1"),
         ...overrides,
       })
       .returning(),
@@ -102,12 +100,22 @@ describe("the sign-up queue", () => {
 });
 
 describe("approving a sign-up", () => {
-  it("makes a client account whose owner signs in with the password they chose", async () => {
+  it("makes a client account whose owner sets a password from the emailed link", async () => {
     const request = await waitingRequest();
     const res = await call(director, "POST", `/api/clients/sign-ups/${request.id}/approve`);
     expect(res.statusCode).toBe(200);
     const { clientId } = res.json();
 
+    await testApp.mailSettled();
+    const token = /#token=([\w-]{43})/.exec(testApp.mail.lastTo(request.email)!.text)![1]!;
+    const accepted = await testApp.app.inject({
+      method: "POST",
+      url: "/api/invitations/accept",
+      headers: { host: hostOf("acme"), origin: originOf("acme") },
+      payload: { token, name: request.name, password: "khalid-passphrase-1" },
+      remoteAddress: freshAddress(),
+    });
+    expect(accepted.statusCode).toBe(200);
     await signIn(testApp.app, "acme", "khalid-passphrase-1", request.email);
     const [decided] = await withTenant(owner.db, acmeId, (tx) =>
       tx.select().from(signUpRequests).where(eq(signUpRequests.id, request.id)),
@@ -117,6 +125,13 @@ describe("approving a sign-up", () => {
       tx.select().from(auditEvents).where(eq(auditEvents.targetId, clientId)),
     );
     expect(audit.map((a) => a.action)).toContain("client.sign_up_approved");
+  });
+
+  it("writes to the owner in the language they registered in", async () => {
+    const request = await waitingRequest({ locale: "ar" });
+    await call(director, "POST", `/api/clients/sign-ups/${request.id}/approve`);
+    await testApp.mailSettled();
+    expect(testApp.mail.lastTo(request.email)!.html).toContain('dir="rtl"');
   });
 
   it("happens once", async () => {

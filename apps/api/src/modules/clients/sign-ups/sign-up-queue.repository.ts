@@ -10,7 +10,6 @@ import {
   recordAudit,
   signUpRequests,
   sql,
-  users,
   withTenant,
   type Actor,
   type Db,
@@ -18,11 +17,14 @@ import {
 import { DB } from "../../../core/database/database.module";
 import { containsPattern, offsetOf, type PageRequest } from "../../../core/http/paging";
 import { PAGE_SIZE } from "@cpsdesk/contracts";
+import { openClient } from "../invitations/open-client.repository";
 
 export type SignUpRequestRow = typeof signUpRequests.$inferSelect;
 
 export type ApproveOutcome =
-  { kind: "approved"; clientId: string } | { kind: "gone" } | { kind: "email_taken" };
+  | { kind: "approved"; clientId: string; token: string; request: SignUpRequestRow }
+  | { kind: "gone" }
+  | { kind: "email_taken" };
 
 /** The waiting sign-ups of one agency, and the decisions on them. */
 @Injectable()
@@ -76,8 +78,8 @@ export class SignUpQueueRepository {
   }
 
   /**
-   * Turns a waiting request into a client account and its owner, who signs
-   * in with the password they chose, all in one transaction.
+   * Turns a waiting request into a client account whose owner chooses a
+   * password from the emailed link, all in one transaction.
    */
   async approve(agencyId: string, id: string, actor: Actor): Promise<ApproveOutcome> {
     return withTenant(this.db, agencyId, async (tx) => {
@@ -87,33 +89,12 @@ export class SignUpQueueRepository {
         .where(and(eq(signUpRequests.id, id), eq(signUpRequests.status, "pending")))
         .for("update");
       if (!request) return { kind: "gone" };
-      const [existing] = await tx
-        .select({ id: users.id })
-        .from(users)
-        .where(sql`lower(${users.email}) = lower(${request.email})`);
-      if (existing) return { kind: "email_taken" };
-
-      const [account] = await tx
-        .insert(clientAccounts)
-        .values({ agencyId, name: request.companyName.slice(0, 150) })
-        .returning({ id: clientAccounts.id });
-      const [owner] = await tx
-        .insert(users)
-        .values({
-          agencyId,
-          kind: "client",
-          clientAccountId: account!.id,
-          email: request.email,
-          name: request.name,
-          locale: request.locale,
-          passwordHash: request.passwordHash,
-          passwordChangedAt: new Date(),
-        })
-        .returning({ id: users.id });
-      await tx
-        .update(clientAccounts)
-        .set({ ownerUserId: owner!.id })
-        .where(eq(clientAccounts.id, account!.id));
+      const outcome = await openClient(tx, agencyId, {
+        company: request.companyName.slice(0, 150),
+        owner: { email: request.email, name: request.name, locale: request.locale },
+        invitedBy: actor.userId,
+      });
+      if (outcome.kind === "email_taken") return outcome;
       await tx
         .update(signUpRequests)
         .set({ status: "approved", decidedAt: new Date(), decidedBy: actor.userId })
@@ -121,10 +102,10 @@ export class SignUpQueueRepository {
       await recordAudit(tx, agencyId, actor, {
         action: "client.sign_up_approved",
         targetType: "client_account",
-        targetId: account!.id,
+        targetId: outcome.clientId,
         after: { company: request.companyName, owner: request.email, signUpRequestId: id },
       });
-      return { kind: "approved", clientId: account!.id };
+      return { kind: "approved", clientId: outcome.clientId, token: outcome.token, request };
     });
   }
 

@@ -96,7 +96,8 @@ export const accountTokens = pgTable(
 /**
  * Someone asking for a client account from the sign-in page, as the original
  * portal's Register tab did. Nothing can sign in with it: staff approve it
- * (clients.approve) into a client account and a person, or decline it.
+ * (clients.approve) into a client account whose owner is emailed an invitation,
+ * or decline it. The address is unproven until that link is used.
  */
 export const signUpRequests = pgTable(
   "sign_up_requests",
@@ -109,8 +110,6 @@ export const signUpRequests = pgTable(
     email: text("email").notNull(),
     companyName: text("company_name").notNull(),
     locale: text("locale", { enum: LOCALES }).notNull(),
-    // argon2id, so approval can turn it into the person's password without asking again.
-    passwordHash: text("password_hash").notNull(),
     status: text("status", { enum: ["pending", "approved", "declined"] })
       .notNull()
       .default("pending"),

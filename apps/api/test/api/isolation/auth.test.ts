@@ -52,7 +52,6 @@ describe("sign-up requests across agencies", () => {
       name: "Huda",
       email: "huda@isolation.test",
       company: "Desert Rose",
-      password: "a-long-enough-passphrase",
       locale: "ar",
       agencyId: acmeId,
     });

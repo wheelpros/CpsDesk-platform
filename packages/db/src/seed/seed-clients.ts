@@ -74,7 +74,6 @@ export async function seedClients(db: Db, demo: DemoAgency, passwordHash: string
         email: demo.signUp.email,
         companyName: demo.signUp.company,
         locale: demo.defaultLocale,
-        passwordHash,
       })
       .onConflictDoNothing();
   });

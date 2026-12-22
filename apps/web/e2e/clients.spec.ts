@@ -31,7 +31,6 @@ async function fileSignUp(page: Page, company: string, email: string) {
           name: "Khalid Mansour",
           email,
           company,
-          password: "khalid-passphrase-1",
           locale: "en",
         }),
       });
@@ -125,7 +124,8 @@ test.describe("Clients Management in English", () => {
 
     await page.getByRole("button", { name: "Approve" }).click();
     const confirm = page.getByRole("alertdialog", { name: "Approve sign-up" });
-    await expect(confirm).toContainText(`${company} becomes a client`);
+    await expect(confirm).toContainText("becomes a client");
+    await expect(confirm).toContainText(`khalid-${tag}@nakheel.test`);
     await expectNoViolations(page);
     await confirm.getByRole("button", { name: "Approve" }).click();
 

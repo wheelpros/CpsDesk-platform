@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { isolate } from "@/shared/lib/bidi";
 import { useMutation } from "@tanstack/react-query";
-import { ArrowRight, Building2, Lock, Mail, User } from "lucide-react";
+import { ArrowRight, Building2, Mail, User } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -12,22 +12,16 @@ import { ApiRequestError } from "@/shared/lib/api";
 import { Button } from "@/shared/ui/button";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
-import { PasswordInput } from "@/shared/ui/password-input";
 import { FormStatus, PlainAuthLayout, switchLinkClass } from "../layout/auth-layout";
 import { cn } from "@/shared/lib/cn";
 import { plainField, plainForm, plainSubmit } from "../plain-form";
-import { emailField, PASSWORD_MIN_LENGTH } from "../fields";
+import { emailField } from "../fields";
 import { authApi } from "@/features/auth/auth-api";
 
 const signUpForm = z.object({
   name: z.string().trim().min(1, "auth.nameRequired").max(150, "auth.nameTooLong"),
   email: emailField,
   company: z.string().trim().min(1, "auth.companyRequired").max(150, "auth.nameTooLong"),
-  password: z
-    .string()
-    .min(1, "auth.newPasswordRequired")
-    .min(PASSWORD_MIN_LENGTH, "auth.passwordTooShort")
-    .max(200, "auth.passwordTooLong"),
 });
 type SignUpForm = z.infer<typeof signUpForm>;
 
@@ -40,7 +34,7 @@ export function SignUpPage() {
     resolver: zodResolver(signUpForm),
     mode: "onBlur",
     reValidateMode: "onBlur",
-    defaultValues: { name: "", email: "", company: "", password: "" },
+    defaultValues: { name: "", email: "", company: "" },
   });
   const { errors } = form.formState;
   const submit = form.handleSubmit((values) =>
@@ -69,8 +63,7 @@ export function SignUpPage() {
   const field = (name: keyof SignUpForm) => ({
     ...form.register(name, { onChange: () => form.clearErrors(name) }),
   });
-  const errorOf = (name: keyof SignUpForm) =>
-    errors[name] && t(errors[name].message!, { count: PASSWORD_MIN_LENGTH });
+  const errorOf = (name: keyof SignUpForm) => errors[name] && t(errors[name].message!);
 
   return (
     <PlainAuthLayout
@@ -127,25 +120,6 @@ export function SignUpPage() {
               aria-describedby={describedBy}
               aria-invalid={isInvalid || undefined}
               {...field("company")}
-            />
-          )}
-        </FormField>
-        <FormField
-          label={t("auth.password")}
-          hint={t("auth.passwordHint", { count: PASSWORD_MIN_LENGTH })}
-          error={errorOf("password")}
-        >
-          {({ id, describedBy, isInvalid }) => (
-            <PasswordInput
-              id={id}
-              size="lg"
-              icon={Lock}
-              className={plainField}
-              autoComplete="new-password"
-              required
-              aria-describedby={describedBy}
-              aria-invalid={isInvalid || undefined}
-              {...field("password")}
             />
           )}
         </FormField>

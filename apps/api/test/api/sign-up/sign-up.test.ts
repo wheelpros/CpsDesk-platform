@@ -24,7 +24,6 @@ const request = (subdomain: string, overrides: object = {}) =>
       name: "Huda Ali",
       email: "huda@desert-rose.test",
       company: "Desert Rose",
-      password: "a-long-enough-passphrase",
       locale: "en",
       ...overrides,
     },
@@ -41,7 +40,7 @@ async function requestsOf(subdomain: string) {
 }
 
 describe("asking for a client account", () => {
-  it("records a pending request with a hashed password, and audits it", async () => {
+  it("records a pending request, and audits it", async () => {
     expect((await request("acme")).statusCode).toBe(202);
     const saved = (await requestsOf("acme")).find((r) => r.email === "huda@desert-rose.test");
     expect(saved).toMatchObject({
@@ -50,7 +49,6 @@ describe("asking for a client account", () => {
       companyName: "Desert Rose",
       status: "pending",
     });
-    expect(saved!.passwordHash).toMatch(/^\$argon2id\$/);
     const audit = await withTenant(owner.db, saved!.agencyId, (tx) =>
       tx.select().from(auditEvents).where(eq(auditEvents.action, "auth.sign_up_requested")),
     );
@@ -98,7 +96,6 @@ describe("asking for a client account", () => {
 
   it.each([
     ["no company", { company: "  " }],
-    ["a short password", { password: "short" }],
     ["a bad email", { email: "huda" }],
     ["a language the portal does not offer", { email: "ja@desert-rose.test", locale: "ja" }],
   ])("refuses %s", async (_, overrides) => {

@@ -1,0 +1,1 @@
+ALTER TABLE "sign_up_requests" DROP COLUMN "password_hash";
