@@ -14,6 +14,7 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
+import { cancelLinks } from "../account-tokens/issue-account-token.repository";
 import {
   forgetDevices,
   rememberDevice,
@@ -161,6 +162,7 @@ export class SessionsRepository {
             ne(sessions.id, change.keep.id),
           ),
         );
+      await cancelLinks(tx, change.userId);
       await forgetDevices(tx, change.userId, change.keep.deviceHash);
       await recordAudit(tx, agencyId, actor, {
         action: "auth.password_changed",

@@ -1,6 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { and, eq, gt, isNull, oauthLogins, users, withTenant, type Db } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
+import { cancelLinks } from "../account-tokens/issue-account-token.repository";
 
 export type GoogleLoginRow = typeof oauthLogins.$inferSelect;
 
@@ -50,6 +51,8 @@ export class GoogleLoginsRepository {
     approval: { userId: string; googleSubject: string; handoffHash: string },
   ): Promise<void> {
     await withTenant(this.db, agencyId, async (tx) => {
+      // Signing in with Google joins the agency too, so an invitation has done its work.
+      await cancelLinks(tx, approval.userId, "invite");
       await tx
         .update(users)
         .set({ googleSubject: approval.googleSubject })

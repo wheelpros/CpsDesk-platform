@@ -14,17 +14,26 @@ export async function issueAccountToken(
   agencyId: string,
   link: NewAccountToken,
 ): Promise<string> {
+  await cancelLinks(tx, link.userId, link.purpose);
+  const token = newToken();
+  await tx.insert(accountTokens).values({ agencyId, ...link, tokenHash: hashToken(token) });
+  return token;
+}
+
+/** Stops a person's unused links from working: one kind, or all of them. */
+export async function cancelLinks(
+  tx: TenantTx,
+  userId: string,
+  purpose?: AccountToken["purpose"],
+): Promise<void> {
   await tx
     .update(accountTokens)
     .set({ usedAt: new Date() })
     .where(
       and(
-        eq(accountTokens.userId, link.userId),
-        eq(accountTokens.purpose, link.purpose),
+        eq(accountTokens.userId, userId),
+        purpose && eq(accountTokens.purpose, purpose),
         isNull(accountTokens.usedAt),
       ),
     );
-  const token = newToken();
-  await tx.insert(accountTokens).values({ agencyId, ...link, tokenHash: hashToken(token) });
-  return token;
 }
