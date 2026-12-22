@@ -14,6 +14,8 @@ import { KnownDevicesRepository } from "./devices/known-devices.repository";
 import { SignedInDevicesController } from "./devices/signed-in-devices.controller";
 import { SignedInDevicesRepository } from "./devices/signed-in-devices.repository";
 import { SignedInDevicesService } from "./devices/signed-in-devices.service";
+import { ExpiredRecordsRepository } from "./retention/expired-records.repository";
+import { ExpiredRecordsService } from "./retention/expired-records.service";
 import { SecurityMailer } from "./security-emails/security-mailer";
 import { BrowserSessions } from "./sessions/browser-sessions";
 import { SessionService } from "./sessions/session.service";
@@ -41,6 +43,8 @@ export class AuthModule {
         KnownDevicesRepository,
         SignInThrottle,
         SecurityMailer,
+        ExpiredRecordsService,
+        ExpiredRecordsRepository,
         SignedInDevicesService,
         SignedInDevicesRepository,
         AccountTokensRepository,
