@@ -4,6 +4,7 @@
       "auth": {
         "signed_in": "سجّل <who>{{who}}</who> الدخول",
         "signed_out": "سجّل <who>{{who}}</who> الخروج",
+        "sign_in_failed": "حاول <who>{{who}}</who> تسجيل الدخول باسم <what>{{what}}</what> بكلمة مرور خاطئة",
         "password_changed": "غيّر <who>{{who}}</who> كلمة المرور",
         "password_reset_requested": "طلب <who>{{who}}</who> إعادة تعيين كلمة المرور لـ <what>{{what}}</what>",
         "password_reset": "عيّن <who>{{who}}</who> كلمة مرور جديدة",

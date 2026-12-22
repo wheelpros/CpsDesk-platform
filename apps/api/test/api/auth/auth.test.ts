@@ -196,17 +196,17 @@ describe("changing the password", () => {
 });
 
 describe("sign-in rate limit", () => {
-  it("stops guessing after 10 tries from one address", async () => {
-    const attempt = () =>
+  it("stops guessing after 10 tries from one address, whichever accounts they aim at", async () => {
+    const attempt = (n: number) =>
       testApp.app.inject({
         method: "POST",
         url: "/api/auth/sign-in",
         headers: { host: hostOf("beta"), origin: originOf("beta") },
-        payload: { email: staffEmailOf("beta"), password: "guess" },
+        payload: { email: `guess-${n}@beta.test`, password: "guess" },
         remoteAddress: "10.9.9.9",
       });
     const statuses: number[] = [];
-    for (let i = 0; i < 11; i++) statuses.push((await attempt()).statusCode);
+    for (let i = 0; i < 11; i++) statuses.push((await attempt(i)).statusCode);
     expect(statuses.slice(0, 10).every((s) => s === 401)).toBe(true);
     expect(statuses[10]).toBe(429);
   });

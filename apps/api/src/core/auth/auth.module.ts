@@ -8,8 +8,11 @@ import { AuthController } from "./auth.controller";
 import { AuthService } from "./auth.service";
 import type { IdentityProvider } from "./google/google-identity";
 import { GoogleModule } from "./google/google.module";
+import { KnownDevicesRepository } from "./devices/known-devices.repository";
+import { BrowserSessions } from "./sessions/browser-sessions";
 import { SessionService } from "./sessions/session.service";
 import { SessionsRepository } from "./sessions/sessions.repository";
+import { SignInThrottle } from "./throttle/sign-in-throttle";
 
 @Global()
 @Module({})
@@ -23,11 +26,14 @@ export class AuthModule {
         AuthService,
         SessionService,
         SessionsRepository,
+        BrowserSessions,
+        KnownDevicesRepository,
+        SignInThrottle,
         AccountTokensRepository,
         PasswordResetService,
         InvitationService,
       ],
-      exports: [AuthService, SessionService, SessionsRepository],
+      exports: [AuthService, SessionService, SessionsRepository, BrowserSessions],
     };
   }
 }

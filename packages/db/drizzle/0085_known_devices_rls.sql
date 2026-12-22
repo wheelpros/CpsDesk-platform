@@ -1,0 +1,1 @@
+ALTER TABLE "known_devices" FORCE ROW LEVEL SECURITY;

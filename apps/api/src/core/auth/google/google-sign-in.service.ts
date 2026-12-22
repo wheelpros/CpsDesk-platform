@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { Inject, Injectable, Logger } from "@nestjs/common";
 import { agencyBySubdomain, type Actor, type AgencyRow, type Db } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
+import type { Browser } from "../sessions/browser-sessions";
 import { SessionService } from "../sessions/session.service";
 import { GoogleLoginsRepository } from "./google-logins.repository";
 import { IDENTITY_PROVIDER, type IdentityProvider } from "./google-identity";
@@ -96,15 +97,15 @@ export class GoogleSignInService {
     agency: AgencyRow,
     handoff: string,
     browserToken: string | undefined,
-    userAgent: string | null,
+    browser: Browser,
     actor: Actor,
   ) {
     const login = await this.logins.consume(agency.id, sha256(handoff));
     if (!login?.userId || !browserToken || login.browserHash !== sha256(browserToken)) return null;
-    const session = await this.sessions.start(agency.id, login.userId, userAgent, {
+    const session = await this.sessions.start(agency.id, login.userId, browser, {
       ...actor,
       userId: login.userId,
     });
-    return { ...session, redirectPath: login.redirectPath };
+    return { session, redirectPath: login.redirectPath };
   }
 }

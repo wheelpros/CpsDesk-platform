@@ -15,6 +15,7 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
+import { forgetDevices } from "../devices/known-devices.repository";
 import type { UserRow } from "../sessions/sessions.repository";
 
 export type AccountTokenRow = typeof accountTokens.$inferSelect;
@@ -126,6 +127,7 @@ export class AccountTokensRepository {
         .update(sessions)
         .set({ revokedAt: new Date() })
         .where(and(eq(sessions.userId, found.user.id), isNull(sessions.revokedAt)));
+      await forgetDevices(tx, found.user.id);
       await recordAudit(
         tx,
         agencyId,

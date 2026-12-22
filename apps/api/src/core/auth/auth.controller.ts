@@ -4,7 +4,6 @@ import {
   Get,
   HttpCode,
   HttpStatus,
-  Inject,
   Post,
   Req,
   Res,
@@ -21,7 +20,6 @@ import {
   type SignIn,
 } from "@cpsdesk/contracts";
 import type { FastifyReply } from "fastify";
-import { APP_CONFIG, type AppConfig } from "../../config";
 import type { ApiRequest } from "../http/api-request";
 import { ZodPipe } from "../http/zod.pipe";
 import { CurrentAgency } from "../tenancy/tenant.guard";
@@ -29,19 +27,20 @@ import { CurrentSession, Public } from "./auth.guard";
 import { AuthService } from "./auth.service";
 import { SIGN_IN_RATE_LIMIT } from "./sign-in-rate-limit";
 import type { ActiveSession } from "./sessions/session.service";
-import { sessionCookieName, sessionCookieOptions } from "./sessions/session-cookie";
+import { BrowserSessions } from "./sessions/browser-sessions";
+import { SignInThrottle } from "./throttle/sign-in-throttle";
 
 @Controller("auth")
 export class AuthController {
   constructor(
     private readonly auth: AuthService,
-    @Inject(APP_CONFIG) private readonly config: AppConfig,
+    private readonly browsers: BrowserSessions,
+    private readonly throttle: SignInThrottle,
   ) {}
 
   @Post("sign-in")
   @Public()
   @HttpCode(HttpStatus.OK)
-  @RouteConfig(SIGN_IN_RATE_LIMIT)
   async signIn(
     @CurrentAgency() agency: AgencyRow,
     @Body(new ZodPipe(signInSchema)) input: SignIn,
@@ -49,13 +48,12 @@ export class AuthController {
     @Res({ passthrough: true }) reply: FastifyReply,
     @CurrentActor() actor: Actor,
   ): Promise<CurrentUser> {
-    const userAgent = request.headers["user-agent"]?.slice(0, 500) ?? null;
-    const { user, token, expiresAt } = await this.auth.signIn(agency.id, input, userAgent, actor);
-    reply.setCookie(
-      sessionCookieName(this.config),
-      token,
-      sessionCookieOptions(this.config, expiresAt),
+    const browser = this.browsers.browserOf(request);
+    const who = { email: input.email, deviceToken: browser.deviceToken };
+    const { user, session } = await this.throttle.attempt(request, agency, who, () =>
+      this.auth.signIn(agency.id, input, browser, actor),
     );
+    this.browsers.open(reply, session);
     return user;
   }
 
@@ -70,7 +68,7 @@ export class AuthController {
     if (request.agency && request.auth) {
       await this.auth.signOut(request.agency.id, request.auth.session.id, actor);
     }
-    reply.clearCookie(sessionCookieName(this.config), sessionCookieOptions(this.config));
+    this.browsers.close(reply);
   }
 
   @Get("me")

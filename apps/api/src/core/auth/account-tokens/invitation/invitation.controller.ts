@@ -1,4 +1,4 @@
-import { Body, Controller, HttpCode, HttpStatus, Inject, Post, Req, Res } from "@nestjs/common";
+import { Body, Controller, HttpCode, HttpStatus, Post, Req, Res } from "@nestjs/common";
 import { RouteConfig } from "@nestjs/platform-fastify";
 import {
   acceptInvitationSchema,
@@ -12,7 +12,6 @@ import {
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { FastifyReply } from "fastify";
-import { APP_CONFIG, type AppConfig } from "../../../../config";
 import { CurrentActor } from "../../../audit/current-actor";
 import type { ApiRequest } from "../../../http/api-request";
 import { ZodPipe } from "../../../http/zod.pipe";
@@ -21,7 +20,7 @@ import { CurrentAgency } from "../../../tenancy/tenant.guard";
 import { CurrentSession, Public } from "../../auth.guard";
 import { AuthService } from "../../auth.service";
 import type { ActiveSession } from "../../sessions/session.service";
-import { sessionCookieName, sessionCookieOptions } from "../../sessions/session-cookie";
+import { BrowserSessions } from "../../sessions/browser-sessions";
 import { SIGN_IN_RATE_LIMIT } from "../../sign-in-rate-limit";
 import { InvitationService } from "./invitation.service";
 
@@ -30,7 +29,7 @@ export class InvitationController {
   constructor(
     private readonly invitations: InvitationService,
     private readonly auth: AuthService,
-    @Inject(APP_CONFIG) private readonly config: AppConfig,
+    private readonly browsers: BrowserSessions,
   ) {}
 
   /** Staff only for now; inviting clients joins it with the people screens. */
@@ -70,13 +69,9 @@ export class InvitationController {
     @CurrentActor() actor: Actor,
   ): Promise<CurrentUser> {
     const user = await this.invitations.accept(agency.id, input, actor);
-    const userAgent = request.headers["user-agent"]?.slice(0, 500) ?? null;
-    const session = await this.auth.startSession(agency.id, user, userAgent, actor);
-    reply.setCookie(
-      sessionCookieName(this.config),
-      session.token,
-      sessionCookieOptions(this.config, session.expiresAt),
-    );
-    return session.user;
+    const browser = this.browsers.browserOf(request);
+    const started = await this.auth.startSession(agency.id, user, browser, actor);
+    this.browsers.open(reply, started.session);
+    return started.user;
   }
 }

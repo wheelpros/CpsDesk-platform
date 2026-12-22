@@ -14,6 +14,7 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
+import { forgetDevices, rememberDevice } from "../devices/known-devices.repository";
 
 export type SessionRow = typeof sessions.$inferSelect;
 export type UserRow = typeof users.$inferSelect;
@@ -21,6 +22,7 @@ export type UserRow = typeof users.$inferSelect;
 export interface NewSession {
   userId: string;
   tokenHash: string;
+  deviceHash: string;
   expiresAt: Date;
   userAgent: string | null;
 }
@@ -56,6 +58,16 @@ export class SessionsRepository {
     return account !== undefined;
   }
 
+  async recordFailedSignIn(agencyId: string, userId: string, actor: Actor): Promise<void> {
+    await withTenant(this.db, agencyId, (tx) =>
+      recordAudit(tx, agencyId, actor, {
+        action: "auth.sign_in_failed",
+        targetType: "user",
+        targetId: userId,
+      }),
+    );
+  }
+
   async create(agencyId: string, session: NewSession, actor: Actor): Promise<SessionRow> {
     return withTenant(this.db, agencyId, async (tx) => {
       await tx.update(users).set({ lastSignInAt: new Date() }).where(eq(users.id, session.userId));
@@ -63,6 +75,10 @@ export class SessionsRepository {
         .insert(sessions)
         .values({ agencyId, ...session, ipAddress: actor.ipAddress })
         .returning();
+      await rememberDevice(tx, agencyId, {
+        userId: session.userId,
+        tokenHash: session.deviceHash,
+      });
       await recordAudit(
         tx,
         agencyId,
@@ -112,7 +128,7 @@ export class SessionsRepository {
   /** Sets a new password and ends every other session of that person, in one transaction. */
   async changePassword(
     agencyId: string,
-    change: { userId: string; passwordHash: string; keepSessionId: string },
+    change: { userId: string; passwordHash: string; keep: SessionRow },
     actor: Actor,
   ): Promise<void> {
     await withTenant(this.db, agencyId, async (tx) => {
@@ -127,9 +143,10 @@ export class SessionsRepository {
           and(
             eq(sessions.userId, change.userId),
             isNull(sessions.revokedAt),
-            ne(sessions.id, change.keepSessionId),
+            ne(sessions.id, change.keep.id),
           ),
         );
+      await forgetDevices(tx, change.userId, change.keep.deviceHash);
       await recordAudit(tx, agencyId, actor, {
         action: "auth.password_changed",
         targetType: "user",

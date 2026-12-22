@@ -23,13 +23,15 @@ describe("DemoService outside demo mode", () => {
   );
   const actor = { userId: null, via: "browser" as const, ipAddress: null, requestId: null };
 
+  const browser = { userAgent: null, deviceToken: null };
+
   it("hides the account list", async () => {
     await expect(service.list("agency")).rejects.toThrow(NotFoundException);
   });
 
   it("refuses to switch before looking anything up", async () => {
     await expect(
-      service.switchTo("agency", {} as ActiveSession, "user", null, actor),
+      service.switchTo("agency", {} as ActiveSession, "user", browser, actor),
     ).rejects.toThrow(NotFoundException);
   });
 });

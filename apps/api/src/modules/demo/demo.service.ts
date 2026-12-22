@@ -3,6 +3,7 @@ import type { DemoAccount } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
 import { APP_CONFIG, type AppConfig } from "../../config";
 import { AuthService } from "../../core/auth/auth.service";
+import type { Browser } from "../../core/auth/sessions/browser-sessions";
 import type { ActiveSession } from "../../core/auth/sessions/session.service";
 import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { DemoRepository } from "./demo.repository";
@@ -32,13 +33,13 @@ export class DemoService {
     agencyId: string,
     current: ActiveSession,
     userId: string,
-    userAgent: string | null,
+    browser: Browser,
     actor: Actor,
   ) {
     this.requireDemo();
     const target = await this.accounts.findActive(agencyId, userId);
     if (!target) throw new NotFoundException("Not found");
-    const started = await this.auth.startSession(agencyId, target, userAgent, actor);
+    const started = await this.auth.startSession(agencyId, target, browser, actor);
     await this.auth.signOut(agencyId, current.session.id, actor);
     return started;
   }
