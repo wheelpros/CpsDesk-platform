@@ -16,7 +16,8 @@ export class SecurityMailer {
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
-  send(agency: AgencyRow, user: UserRow, event: SecurityEvent, userAgent: string | null): void {
+  /** Leave the browser out when someone else made the change. */
+  send(agency: AgencyRow, user: UserRow, event: SecurityEvent, userAgent?: string | null): void {
     // A demo site's accounts are shared, so every visitor would be a stranger to them.
     if (this.config.DEMO_MODE) return;
     this.mail.sendInBackground(
@@ -27,7 +28,7 @@ export class SecurityMailer {
         to: { email: user.email, name: user.name },
         at: new Date(),
         timeZone: agency.timeZone,
-        browser: describeBrowser(userAgent),
+        browser: userAgent === undefined ? null : describeBrowser(userAgent),
         url: webUrlOf(this.config, agency.subdomain, "/forgot-password"),
       }),
     );

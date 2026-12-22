@@ -88,8 +88,10 @@ export class GoogleController {
     reply.clearCookie(this.browserCookie(), sessionCookieOptions(this.config));
     if (!signedIn) return reply.redirect("/sign-in?error=google", 302);
 
-    this.browsers.open(reply, signedIn.session);
-    return reply.redirect(safeRedirect(signedIn.redirectPath), 302);
+    const target = safeRedirect(signedIn.redirectPath);
+    const { kind } = signedIn.admission;
+    this.browsers.admit(reply, signedIn.admission);
+    return reply.redirect(kind === "signed_in" ? target : twoStepUrl(target), 302);
   }
 
   private requireEnabled() {
@@ -101,3 +103,6 @@ export class GoogleController {
     return hostCookieName(this.config, "cps_google");
   }
 }
+
+const twoStepUrl = (target: string) =>
+  target === "/" ? "/two-step" : `/two-step?redirect=${encodeURIComponent(target)}`;

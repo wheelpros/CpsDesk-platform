@@ -1,26 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { demoEmail } from "@cpsdesk/db";
-import type {
-  GoogleIdentity,
-  IdentityProvider,
-} from "../../../src/core/auth/google/google-identity";
+import type { GoogleIdentity } from "../../../src/core/auth/google/google-identity";
+import { codeFor, fakeGoogle } from "../support/fake-google";
 import { freshAddress, hostOf, startTestApp, type TestApp } from "../support/test-app";
-
-/**
- * Stands in for Google. The "code" Google would return is just the identity
- * we want Google to vouch for, so each test picks who signs in.
- */
-const fakeGoogle: IdentityProvider = {
-  authorizationUrl: ({ state, nonce, codeVerifier }) => {
-    const url = new URL("https://google.test/auth");
-    url.search = new URLSearchParams({ state, nonce, verifier: codeVerifier }).toString();
-    return url;
-  },
-  exchange: async (code) => JSON.parse(Buffer.from(code, "base64url").toString()),
-};
-
-const codeFor = (identity: Partial<GoogleIdentity>) =>
-  Buffer.from(JSON.stringify(identity)).toString("base64url");
 
 let testApp: TestApp;
 

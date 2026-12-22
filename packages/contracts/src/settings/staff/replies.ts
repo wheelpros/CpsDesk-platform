@@ -17,6 +17,8 @@ export const staffAbilitiesSchema = z.object({
   manager: z.boolean(),
   active: z.boolean(),
   permissions: z.boolean(),
+  /** The Director's, for someone who lost their phone and recovery codes. */
+  resetTwoStep: z.boolean(),
 });
 export type StaffAbilities = z.infer<typeof staffAbilitiesSchema>;
 

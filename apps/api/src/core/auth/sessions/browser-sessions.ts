@@ -1,10 +1,13 @@
 import { Inject, Injectable } from "@nestjs/common";
+import type { SignInReply } from "@cpsdesk/contracts";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { APP_CONFIG, type AppConfig } from "../../../config";
+import type { Admission, PendingSignIn } from "../two-step/sign-in-gate";
 import type { StartedSession } from "./session.service";
 import {
   DEVICE_COOKIE_MS,
   deviceCookieName,
+  pendingCookieName,
   sessionCookieName,
   sessionCookieOptions,
 } from "./session-cookie";
@@ -39,6 +42,33 @@ export class BrowserSessions {
       started.deviceToken,
       sessionCookieOptions(this.config, new Date(Date.now() + DEVICE_COOKIE_MS)),
     );
+  }
+
+  pendingTokenOf(request: FastifyRequest): string | null {
+    return request.cookies?.[pendingCookieName(this.config)] || null;
+  }
+
+  /** The password was right; the two-step page comes next. */
+  wait(reply: FastifyReply, { token, expiresAt }: PendingSignIn): void {
+    reply.setCookie(
+      pendingCookieName(this.config),
+      token,
+      sessionCookieOptions(this.config, expiresAt),
+    );
+  }
+
+  stopWaiting(reply: FastifyReply): void {
+    reply.clearCookie(pendingCookieName(this.config), sessionCookieOptions(this.config));
+  }
+
+  /** Signs the browser in, or has it wait for the code, and answers which. */
+  admit(reply: FastifyReply, admission: Admission): SignInReply {
+    if (admission.kind === "code_needed") {
+      this.wait(reply, admission.pending);
+      return { twoStep: true };
+    }
+    this.open(reply, admission.session);
+    return admission.user;
   }
 
   /** Signs the browser out. It stays recognised, so its next sign-in isn't a stranger's. */

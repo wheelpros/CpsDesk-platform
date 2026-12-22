@@ -3,7 +3,7 @@ import { agencyBySubdomain, type Actor, type AgencyRow, type Db } from "@cpsdesk
 import { DB } from "../../database/database.module";
 import type { Browser } from "../sessions/browser-sessions";
 import { SessionsRepository } from "../sessions/sessions.repository";
-import { AuthService } from "../auth.service";
+import { SignInGate } from "../two-step/sign-in-gate";
 import { hashToken, newToken } from "../tokens";
 import { GoogleLoginsRepository } from "./google-logins.repository";
 import { IDENTITY_PROVIDER, type IdentityProvider } from "./google-identity";
@@ -20,7 +20,7 @@ export type GoogleStep =
  *   start     on the agency's host: remember the attempt, send the browser to Google
  *   callback  on the one host registered with Google: check Google's answer, find
  *             the person, hand back a one-time code to the agency's host
- *   finish    on the agency's host: same browser, code unused, then a normal session
+ *   finish    on the agency's host: same browser, code unused, then a session or the two-step page
  *
  * The agency rides along in the OAuth state ("acme.<random>"), so the shared
  * callback knows which agency's rows to look in.
@@ -34,7 +34,7 @@ export class GoogleSignInService {
     @Inject(DB) private readonly db: Db,
     private readonly logins: GoogleLoginsRepository,
     private readonly accounts: SessionsRepository,
-    private readonly auth: AuthService,
+    private readonly gate: SignInGate,
   ) {}
 
   async start(agency: AgencyRow, returnOrigin: string, redirectPath: string) {
@@ -104,7 +104,7 @@ export class GoogleSignInService {
       return null;
     const user = await this.accounts.findActiveUser(agency.id, login.userId);
     if (!user) return null;
-    const { session } = await this.auth.startSession(agency, user, browser, actor);
-    return { session, redirectPath: login.redirectPath };
+    const admission = await this.gate.admit(agency, user, browser, actor);
+    return { admission, redirectPath: login.redirectPath };
   }
 }

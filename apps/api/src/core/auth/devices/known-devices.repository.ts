@@ -2,9 +2,11 @@ import { Inject, Injectable } from "@nestjs/common";
 import {
   and,
   eq,
+  gt,
   isNull,
   knownDevices,
   ne,
+  pendingSignIns,
   sql,
   users,
   withTenant,
@@ -38,6 +40,33 @@ export class KnownDevicesRepository {
     );
     return rows.length > 0;
   }
+
+  /** Skips the two-step code on a browser the person is signed in on, until then. */
+  async trust(agencyId: string, userId: string, tokenHash: string, until: Date): Promise<void> {
+    await withTenant(this.db, agencyId, (tx) =>
+      tx
+        .update(knownDevices)
+        .set({ trustedUntil: until })
+        .where(and(eq(knownDevices.userId, userId), eq(knownDevices.tokenHash, tokenHash))),
+    );
+  }
+
+  async isTrusted(agencyId: string, userId: string, tokenHash: string): Promise<boolean> {
+    const rows = await withTenant(this.db, agencyId, (tx) =>
+      tx
+        .select({ id: knownDevices.id })
+        .from(knownDevices)
+        .where(
+          and(
+            eq(knownDevices.userId, userId),
+            eq(knownDevices.tokenHash, tokenHash),
+            isNull(knownDevices.forgottenAt),
+            gt(knownDevices.trustedUntil, new Date()),
+          ),
+        ),
+    );
+    return rows.length > 0;
+  }
 }
 
 /** Notes a sign-in on this browser, and says whether the person had used it before. */
@@ -63,12 +92,18 @@ export async function rememberDevice(
     : "new";
 }
 
-/** After a password change nothing but the browser that made it is still known. */
+/**
+ * After a password change nothing but the browser that made it is still known.
+ * None skips the two-step code any more, and a sign-in that got the old
+ * password right can't be finished.
+ */
 export async function forgetDevices(
   tx: TenantTx,
   userId: string,
   keepTokenHash?: string | null,
 ): Promise<void> {
+  await tx.delete(pendingSignIns).where(eq(pendingSignIns.userId, userId));
+  await tx.update(knownDevices).set({ trustedUntil: null }).where(eq(knownDevices.userId, userId));
   await tx
     .update(knownDevices)
     .set({ forgottenAt: new Date() })

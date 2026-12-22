@@ -21,6 +21,8 @@ export const knownDevices = pgTable(
     lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
     // Set when the password changes: the browser is a stranger again until its next sign-in.
     forgottenAt: timestamp("forgotten_at", { withTimezone: true }),
+    // Two-step sign-in asks for no code on this browser until then.
+    trustedUntil: timestamp("trusted_until", { withTimezone: true }),
   },
   (t) => [
     index("known_devices_agency_id_idx").on(t.agencyId),

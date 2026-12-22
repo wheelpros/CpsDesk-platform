@@ -18,6 +18,7 @@ import {
   type ChangePassword,
   type CurrentUser,
   type SignIn,
+  type SignInReply,
 } from "@cpsdesk/contracts";
 import type { FastifyReply } from "fastify";
 import type { ApiRequest } from "../http/api-request";
@@ -28,12 +29,14 @@ import { AuthService } from "./auth.service";
 import { SIGN_IN_RATE_LIMIT } from "./sign-in-rate-limit";
 import type { ActiveSession } from "./sessions/session.service";
 import { BrowserSessions } from "./sessions/browser-sessions";
+import { SignInGate } from "./two-step/sign-in-gate";
 import { SignInThrottle } from "./throttle/sign-in-throttle";
 
 @Controller("auth")
 export class AuthController {
   constructor(
     private readonly auth: AuthService,
+    private readonly gate: SignInGate,
     private readonly browsers: BrowserSessions,
     private readonly throttle: SignInThrottle,
   ) {}
@@ -47,14 +50,17 @@ export class AuthController {
     @Req() request: ApiRequest,
     @Res({ passthrough: true }) reply: FastifyReply,
     @CurrentActor() actor: Actor,
-  ): Promise<CurrentUser> {
+  ): Promise<SignInReply> {
     const browser = this.browsers.browserOf(request);
-    const who = { email: input.email, deviceToken: browser.deviceToken };
-    const { user, session } = await this.throttle.attempt(request, agency, who, () =>
-      this.auth.signIn(agency, input, browser, actor),
+    const who = {
+      step: "password" as const,
+      email: input.email,
+      deviceToken: browser.deviceToken,
+    };
+    const user = await this.throttle.attempt(request, agency, who, () =>
+      this.auth.verifyPassword(agency, input, actor),
     );
-    this.browsers.open(reply, session);
-    return user;
+    return this.browsers.admit(reply, await this.gate.admit(agency, user, browser, actor));
   }
 
   @Post("sign-out")

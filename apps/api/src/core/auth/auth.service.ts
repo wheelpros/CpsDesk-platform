@@ -22,7 +22,8 @@ export class AuthService {
     private readonly security: SecurityMailer,
   ) {}
 
-  async signIn(agency: AgencyRow, input: SignIn, browser: Browser, actor: Actor) {
+  /** Whose email and password these are. SignInGate decides what comes next. */
+  async verifyPassword(agency: AgencyRow, input: SignIn, actor: Actor): Promise<UserRow> {
     const user = await this.accounts.findUserByEmail(agency.id, input.email);
     const isMatch = await verifyPassword(user?.passwordHash ?? null, input.password);
     if (!user || !isMatch || user.status !== "active") {
@@ -31,10 +32,10 @@ export class AuthService {
       if (user) await this.accounts.recordFailedSignIn(agency.id, user.id, actor);
       throw new UnauthorizedException(WRONG_CREDENTIALS);
     }
-    return this.startSession(agency, user, browser, actor);
+    return user;
   }
 
-  /** For a person who has just proved who they are, by password, Google or an emailed link. */
+  /** For a person SignInGate lets in, or a demo visitor switching accounts. */
   async startSession(agency: AgencyRow, user: UserRow, browser: Browser, actor: Actor) {
     const session = await this.sessions.start(agency.id, user.id, browser, actor);
     if (session.device === "new") {

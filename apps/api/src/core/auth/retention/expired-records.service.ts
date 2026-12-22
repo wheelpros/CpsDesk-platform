@@ -20,7 +20,7 @@ export class ExpiredRecordsService implements OnModuleInit {
 
   async run(): Promise<void> {
     const before = {
-      googleAttempts: daysAgo(1),
+      unfinishedSignIns: daysAgo(1),
       linksAndSessions: daysAgo(30),
       declinedSignUps: daysAgo(90),
       unseenBrowsers: daysAgo(365),

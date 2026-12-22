@@ -92,7 +92,7 @@ export class SignedInDevicesRepository {
       if (ended.deviceHash) {
         await tx
           .update(knownDevices)
-          .set({ forgottenAt: new Date() })
+          .set({ forgottenAt: new Date(), trustedUntil: null })
           .where(
             and(eq(knownDevices.userId, userId), eq(knownDevices.tokenHash, ended.deviceHash)),
           );

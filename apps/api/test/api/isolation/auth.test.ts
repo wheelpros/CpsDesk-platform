@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
-import { hostOf as host } from "../support/test-app";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { hostOf as host, startTestApp, type TestApp } from "../support/test-app";
+import { appCode, browserOn, setUpApp } from "../support/two-step";
 import { twoAgencies } from "../support/two-agencies";
 
 const agencies = twoAgencies();
@@ -83,5 +84,36 @@ describe("signed-in devices across agencies", () => {
     expect(acmeDevices.map((d: { id: string }) => d.id)).not.toContain(betaDevices[0].id);
     expect((await call("DELETE", url, host("acme"))).statusCode).toBe(404);
     expect((await call("GET", "/api/me/devices", host("beta"))).statusCode).toBe(200);
+  });
+});
+
+describe("two-step sign-in across agencies", () => {
+  let twoStep: TestApp;
+  beforeAll(async () => {
+    twoStep = await startTestApp({ twoStep: true });
+  }, 120_000);
+  afterAll(() => twoStep?.close());
+
+  it("a sign-in waiting at one agency can't be finished at another", async () => {
+    const acme = browserOn(twoStep, "acme");
+    const { key } = await setUpApp(acme, "admin");
+    const waiting = browserOn(twoStep, "acme");
+    await waiting.signIn("admin");
+    const intruder = browserOn(twoStep, "beta");
+    intruder.jar.set("cps_pending", waiting.jar.get("cps_pending")!);
+    expect((await intruder.get("/api/auth/two-step")).statusCode).toBe(410);
+    const code = { code: appCode(key), trustDevice: false };
+    expect((await intruder.post("/api/auth/two-step/verify", code)).statusCode).toBe(410);
+    expect((await waiting.post("/api/auth/two-step/verify", code)).statusCode).toBe(200);
+  });
+
+  it("a Director can't reset someone at another agency", async () => {
+    const theirs = browserOn(twoStep, "beta");
+    await setUpApp(theirs, "admin");
+    const { id } = (await theirs.get("/api/auth/me")).json();
+    const director = browserOn(twoStep, "acme");
+    await setUpApp(director, "director");
+    expect((await director.post(`/api/people/${id}/two-step/reset`)).statusCode).toBe(404);
+    expect(await theirs.isSignedIn()).toBe(true);
   });
 });

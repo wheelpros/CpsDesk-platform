@@ -6,6 +6,7 @@ Review of the code on `feat/agency-subdomains`, 16 December 2026. It covers the 
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | One agency reads another's data       | The agency comes from the host only, and PostgreSQL enforces it underneath                                    | `packages/db/test/rls.test.ts`, `apps/api/test/api/isolation/`                              |
 | A session used on another agency      | Host-only `__Host-` cookie, and the token is looked up inside the host's agency                               | `isolation/platform.test.ts`, `host-cookie.test.ts`                                         |
+| A stolen or guessed password | A second code before any session exists, ten wrong tries per account, single-use codes | `auth/two-step/`, `auth/sign-in-throttle.test.ts` |
 | A sibling subdomain writes to another | Exact Origin check. Subdomains count as the same site, so SameSite alone isn't enough                         | `auth/auth.test.ts`                                                                         |
 | An invitation used on another agency  | Tokens are looked up inside the agency                                                                        | `platform/agencies/open-agency.test.ts`                                                     |
 | Redirect to an arbitrary site         | Google has one fixed callback and returns only to an existing agency. Page redirects accept in-app paths only | `auth/google.test.ts`                                                                       |
@@ -17,6 +18,7 @@ Review of the code on `feat/agency-subdomains`, 16 December 2026. It covers the 
 
 ## Left open
 
+- **A code typed into a fake page.** An app or email code can be passed on by a site that imitates the portal within its short life. Passkeys would close this.
 - **Owner database login in the API container.** Anyone who takes over the API process could read it. Keep it out of the container's environment and pass it to each migration or command. This is a release step; the API logs `owner_login_exposed` at start while it is still there.
 - **An unused old name can be recognised.** `/api/agency/moved` tells a visitor who knows a former name what the new one is. That is its purpose, and it shows nothing else.
 - **Lost emails.** A failed email is tried again for about 70 minutes, then given up and logged as `email_undelivered`. An invitation that didn't go out is marked in the staff, client and team lists. `create` reports a refused invitation and can be repeated.

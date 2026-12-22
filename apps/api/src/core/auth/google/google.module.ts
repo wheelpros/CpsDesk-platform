@@ -4,6 +4,7 @@ import { GoogleController } from "./google.controller";
 import { GoogleLoginsRepository } from "./google-logins.repository";
 import { GoogleSignInService } from "./google-sign-in.service";
 import { GoogleOidcProvider, IDENTITY_PROVIDER, type IdentityProvider } from "./google-identity";
+import { TwoStepModule } from "../two-step/two-step.module";
 
 /** A provider that refuses everything, for when Google sign-in isn't configured. */
 const disabledProvider: IdentityProvider = {
@@ -19,6 +20,7 @@ export class GoogleModule {
   static register(identityProvider?: IdentityProvider): DynamicModule {
     return {
       module: GoogleModule,
+      imports: [TwoStepModule],
       controllers: [GoogleController],
       providers: [
         GoogleSignInService,

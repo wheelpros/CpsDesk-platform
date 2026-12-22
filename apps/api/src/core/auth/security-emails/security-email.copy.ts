@@ -1,6 +1,13 @@
 import type { Locale } from "@cpsdesk/contracts";
+import { TWO_STEP_COPY, type TwoStepEvent } from "./two-step-email.copy";
 
-export type SecurityEvent = "newDevice" | "passwordChanged";
+export type SecurityEvent = "newDevice" | "passwordChanged" | TwoStepEvent;
+
+export interface EventCopy {
+  subject: string;
+  body: string;
+  notYou: string;
+}
 
 interface SecurityCopy {
   greeting: (name: string) => string;
@@ -10,7 +17,7 @@ interface SecurityCopy {
   unknownBrowser: string;
   action: string;
   footnote: string;
-  events: Record<SecurityEvent, { subject: string; body: string; notYou: string }>;
+  events: Record<SecurityEvent, EventCopy>;
 }
 
 export const SECURITY_COPY: Record<Locale, SecurityCopy> = {
@@ -35,6 +42,7 @@ export const SECURITY_COPY: Record<Locale, SecurityCopy> = {
         notYou:
           "If this was you, there is nothing to do. If not, reset your password now and tell your agency.",
       },
+      ...TWO_STEP_COPY.en,
     },
   },
   ar: {
@@ -58,6 +66,7 @@ export const SECURITY_COPY: Record<Locale, SecurityCopy> = {
         notYou:
           "إذا كنت أنت فلا داعي لفعل شيء. وإن لم تكن أنت فأعد تعيين كلمة المرور الآن وأخبر وكالتك.",
       },
+      ...TWO_STEP_COPY.ar,
     },
   },
   fr: {
@@ -81,6 +90,7 @@ export const SECURITY_COPY: Record<Locale, SecurityCopy> = {
         notYou:
           "Si c'était vous, vous n'avez rien à faire. Sinon, réinitialisez votre mot de passe maintenant et prévenez votre agence.",
       },
+      ...TWO_STEP_COPY.fr,
     },
   },
   de: {
@@ -104,6 +114,7 @@ export const SECURITY_COPY: Record<Locale, SecurityCopy> = {
         notYou:
           "Waren Sie das, müssen Sie nichts tun. Falls nicht, setzen Sie Ihr Passwort jetzt zurück und informieren Sie Ihre Agentur.",
       },
+      ...TWO_STEP_COPY.de,
     },
   },
   es: {
@@ -127,6 +138,7 @@ export const SECURITY_COPY: Record<Locale, SecurityCopy> = {
         notYou:
           "Si has sido tú, no tienes que hacer nada. Si no, restablece tu contraseña ahora y avisa a tu agencia.",
       },
+      ...TWO_STEP_COPY.es,
     },
   },
   it: {
@@ -150,6 +162,7 @@ export const SECURITY_COPY: Record<Locale, SecurityCopy> = {
         notYou:
           "Se sei stato tu, non devi fare nulla. In caso contrario, reimposta subito la password e avvisa la tua agenzia.",
       },
+      ...TWO_STEP_COPY.it,
     },
   },
 };

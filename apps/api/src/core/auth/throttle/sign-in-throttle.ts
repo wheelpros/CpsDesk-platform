@@ -10,8 +10,15 @@ const WINDOW = "15 minutes";
 type Limiter = ReturnType<FastifyInstance["createRateLimit"]>;
 type ThrottledRequest = FastifyRequest & { throttledAccount?: string };
 
+/** Passwords and two-step codes have tries of their own, so using up one doesn't block the other. */
+interface Attempt {
+  step: "password" | "code";
+  email: string;
+  deviceToken: string | null;
+}
+
 /**
- * Slows down password guessing. Wrong passwords are limited per client address,
+ * Slows down guessing of passwords and two-step codes. Wrong ones are limited per client address,
  * and to the same number per account from anywhere. Right ones don't count, so
  * an office behind one address never uses up its tries.
  *
@@ -52,7 +59,7 @@ export class SignInThrottle implements OnModuleInit {
   async attempt<T>(
     request: FastifyRequest,
     agency: AgencyRow,
-    who: { email: string; deviceToken: string | null },
+    who: Attempt,
     signIn: () => Promise<T>,
   ): Promise<T> {
     (request as ThrottledRequest).throttledAccount = await this.accountKey(agency, who);
@@ -72,9 +79,9 @@ export class SignInThrottle implements OnModuleInit {
 
   private async accountKey(
     agency: AgencyRow,
-    { email, deviceToken }: { email: string; deviceToken: string | null },
+    { step, email, deviceToken }: Attempt,
   ): Promise<string> {
-    const account = `sign-in:account:${agency.id}:${hashToken(email.toLowerCase())}`;
+    const account = `sign-in:${step}:${agency.id}:${hashToken(email.toLowerCase())}`;
     if (!deviceToken) return account;
     const deviceHash = hashToken(deviceToken);
     const isKnown = await this.devices.isKnownFor(agency.id, email, deviceHash);

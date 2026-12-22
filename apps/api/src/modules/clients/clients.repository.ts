@@ -17,6 +17,7 @@ import {
   type Db,
   type TenantTx,
 } from "@cpsdesk/db";
+import { hasTwoStepSql } from "../../core/auth/two-step/two-step-set-up.sql";
 import { invitationUndeliveredSql } from "../../core/auth/account-tokens/invitation/invitation-delivery.repository";
 import { DB } from "../../core/database/database.module";
 import { containsPattern, offsetOf, type PageRequest } from "../../core/http/paging";
@@ -38,6 +39,7 @@ export interface ClientPersonRow {
   user: ClientUserRow;
   status: PersonStatus;
   emailFailed: boolean;
+  hasTwoStep: boolean;
   photoSha256: string | null;
 }
 
@@ -148,6 +150,7 @@ export async function peopleOf(tx: TenantTx, accountId: string): Promise<ClientP
       user: users,
       status: personStatus,
       emailFailed: invitationUndeliveredSql,
+      hasTwoStep: hasTwoStepSql,
       photoSha256: userPhotos.sha256,
     })
     .from(users)

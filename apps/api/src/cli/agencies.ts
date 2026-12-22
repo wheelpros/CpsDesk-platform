@@ -7,6 +7,7 @@ import { statusCommands } from "./agencies/change-status";
 import { create } from "./agencies/create";
 import { list } from "./agencies/list";
 import { rename } from "./agencies/rename";
+import { resetTwoStepCommand } from "./agencies/reset-two-step";
 
 /*
  * Opens and manages agencies from inside the API container:
@@ -15,7 +16,13 @@ import { rename } from "./agencies/rename";
  */
 const LOCAL_ENV_FILE = resolve(__dirname, "../../../../.env");
 
-const COMMANDS: Record<string, Command> = { create, list, rename, ...statusCommands };
+const COMMANDS: Record<string, Command> = {
+  create,
+  list,
+  rename,
+  "reset-two-step": resetTwoStepCommand,
+  ...statusCommands,
+};
 
 const USAGE = [
   "node dist/cli/agencies.js <command>",

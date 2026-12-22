@@ -11,7 +11,7 @@ export function securityEmail(input: {
   to: { email: string; name: string };
   at: Date;
   timeZone: string;
-  browser: BrowserLabel;
+  browser: BrowserLabel | null;
   url: string;
 }): OutgoingMail {
   const copy = SECURITY_COPY[input.locale];
@@ -24,7 +24,7 @@ export function securityEmail(input: {
       copy.greeting(input.to.name),
       event.body,
       `${copy.when}: ${formatAt(input.at, input.timeZone, input.locale)}`,
-      `${copy.browser}: ${browserName(input.browser, input.locale)}`,
+      ...(input.browser ? [`${copy.browser}: ${browserName(input.browser, input.locale)}`] : []),
       event.notYou,
     ],
     action: { label: copy.action, url: input.url },

@@ -6,9 +6,9 @@ import {
   sendInvitationSchema,
   type AcceptInvitation,
   type CheckAccountToken,
-  type CurrentUser,
   type Invitation,
   type SendInvitation,
+  type SignInReply,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { FastifyReply } from "fastify";
@@ -18,17 +18,17 @@ import { ZodPipe } from "../../../http/zod.pipe";
 import { RequirePermission } from "../../../permissions/permission.guard";
 import { CurrentAgency } from "../../../tenancy/tenant.guard";
 import { CurrentSession, Public } from "../../auth.guard";
-import { AuthService } from "../../auth.service";
 import type { ActiveSession } from "../../sessions/session.service";
 import { BrowserSessions } from "../../sessions/browser-sessions";
 import { SIGN_IN_RATE_LIMIT } from "../../sign-in-rate-limit";
+import { SignInGate } from "../../two-step/sign-in-gate";
 import { InvitationService } from "./invitation.service";
 
 @Controller("invitations")
 export class InvitationController {
   constructor(
     private readonly invitations: InvitationService,
-    private readonly auth: AuthService,
+    private readonly gate: SignInGate,
     private readonly browsers: BrowserSessions,
   ) {}
 
@@ -56,7 +56,7 @@ export class InvitationController {
     return this.invitations.details(agency.id, input.token);
   }
 
-  /** Accepting signs the person straight in: they just proved they hold the email. */
+  /** Accepting signs the person in: they just proved they hold the email. */
   @Post("accept")
   @Public()
   @RouteConfig(SIGN_IN_RATE_LIMIT)
@@ -67,11 +67,9 @@ export class InvitationController {
     @Req() request: ApiRequest,
     @Res({ passthrough: true }) reply: FastifyReply,
     @CurrentActor() actor: Actor,
-  ): Promise<CurrentUser> {
+  ): Promise<SignInReply> {
     const user = await this.invitations.accept(agency.id, input, actor);
     const browser = this.browsers.browserOf(request);
-    const started = await this.auth.startSession(agency, user, browser, actor);
-    this.browsers.open(reply, started.session);
-    return started.user;
+    return this.browsers.admit(reply, await this.gate.admit(agency, user, browser, actor));
   }
 }

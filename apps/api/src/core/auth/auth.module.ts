@@ -20,6 +20,7 @@ import { SecurityMailer } from "./security-emails/security-mailer";
 import { BrowserSessions } from "./sessions/browser-sessions";
 import { SessionService } from "./sessions/session.service";
 import { SessionsRepository } from "./sessions/sessions.repository";
+import { TwoStepModule } from "./two-step/two-step.module";
 import { SignInThrottle } from "./throttle/sign-in-throttle";
 
 @Global()
@@ -28,7 +29,7 @@ export class AuthModule {
   static register(identityProvider?: IdentityProvider): DynamicModule {
     return {
       module: AuthModule,
-      imports: [GoogleModule.register(identityProvider)],
+      imports: [GoogleModule.register(identityProvider), TwoStepModule],
       controllers: [
         AuthController,
         SignedInDevicesController,
@@ -53,7 +54,16 @@ export class AuthModule {
         InvitationDeliveryRepository,
         InvitationService,
       ],
-      exports: [InvitationMailer, AuthService, SessionService, SessionsRepository, BrowserSessions],
+      exports: [
+        InvitationMailer,
+        AuthService,
+        SessionService,
+        SessionsRepository,
+        BrowserSessions,
+        KnownDevicesRepository,
+        SecurityMailer,
+        SignInThrottle,
+      ],
     };
   }
 }

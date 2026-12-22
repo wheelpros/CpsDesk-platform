@@ -80,6 +80,8 @@ const envSchema = z
     GOOGLE_CLIENT_ID: optional(z.string()),
     GOOGLE_CLIENT_SECRET: optional(z.string()),
     GOOGLE_REDIRECT_URI: optional(z.url()),
+    // Protects what two-step sign-in stores: `openssl rand -base64 32`. Without it, off (demo and local only).
+    TWO_STEP_SECRET: optional(z.string().min(32, "must be at least 32 characters")),
     // Links in emails point at each agency's own address: {subdomain} is filled in.
     WEB_URL_TEMPLATE: z
       .string()
@@ -124,6 +126,10 @@ const envSchema = z
   )
   .refine((env) => !env.MCP_AGENCIES || !env.DEMO_MODE, {
     message: "MCP_AGENCIES cannot use demo account switching",
+  })
+  .refine((env) => env.NODE_ENV !== "production" || env.DEMO_MODE || env.TWO_STEP_SECRET, {
+    message: "TWO_STEP_SECRET is required in production, except on a demo site",
+    path: ["TWO_STEP_SECRET"],
   })
   .refine((env) => env.NODE_ENV !== "production" || env.REDIS_URL, {
     message: "REDIS_URL is required in production",
