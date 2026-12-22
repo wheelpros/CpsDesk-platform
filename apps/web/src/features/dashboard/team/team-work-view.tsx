@@ -4,12 +4,11 @@ import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { teamWorkQuery } from "../dashboard-queries";
 import { OverviewSkeleton } from "../overview/overview-skeleton";
-import { StatusOverview } from "../overview/status-overview";
-import { TeamTasksPanel } from "./team-tasks-panel";
+import { TeamWork } from "./team-work";
 
 /**
- * Team tasks: the team's figures, then every task.
- * Picking a person narrows the figures and the list to that person's phases.
+ * Team tasks, once they have loaded. Picking a person narrows the figures and
+ * the list to that person's phases.
  */
 export function TeamWorkView() {
   const [person, setPerson] = useState<string | null>(null);
@@ -23,17 +22,9 @@ export function TeamWorkView() {
       </>
     );
   }
-  const { items, counts, people, trend, doneThisWeek, doneLastWeek } = work.data;
   return (
     <div aria-busy={work.isFetching}>
-      <StatusOverview
-        counts={counts}
-        overdue={counts.overdue}
-        trend={trend}
-        doneThisWeek={doneThisWeek}
-        doneLastWeek={doneLastWeek}
-      />
-      <TeamTasksPanel items={items} people={people} person={person} onPerson={setPerson} />
+      <TeamWork work={work.data} person={person} onPerson={setPerson} />
     </div>
   );
 }

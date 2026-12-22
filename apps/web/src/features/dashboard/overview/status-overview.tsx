@@ -1,12 +1,14 @@
 import { KpiRow, type KpiFigures } from "./kpi-row";
-import { StatusBar } from "./status-bar";
+import { TaskStatusRing, type TaskStatusRingProps } from "./task-status-ring";
 
-/** The figures above a task list: four KPIs with their trends, then tasks by status. */
-export function StatusOverview(figures: KpiFigures) {
+type StatusOverviewProps = KpiFigures & Omit<TaskStatusRingProps, "counts">;
+
+/** The figures above a task list: tasks by status, beside four KPIs where there is room. */
+export function StatusOverview({ status, onStatus, ...figures }: StatusOverviewProps) {
   return (
-    <div className="mb-5.5 grid gap-4">
+    <div className="mb-5.5 grid gap-4 xl:grid-cols-2">
+      <TaskStatusRing counts={figures.counts} status={status} onStatus={onStatus} />
       <KpiRow {...figures} />
-      <StatusBar counts={figures.counts} />
     </div>
   );
 }

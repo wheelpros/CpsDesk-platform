@@ -2,11 +2,10 @@ import { useQuery } from "@tanstack/react-query";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { OverviewSkeleton } from "../overview/overview-skeleton";
-import { StatusOverview } from "../overview/status-overview";
 import { myWorkQuery } from "../dashboard-queries";
-import { MyTasksPanel } from "./my-tasks-panel";
+import { MyWork } from "./my-work";
 
-/** My tasks: my figures, then the list of my phases. */
+/** My tasks, once they have loaded. */
 export function MyWorkView() {
   const work = useQuery(myWorkQuery);
   if (work.isError && !work.data) return <LoadFailure error={work.error} />;
@@ -18,11 +17,5 @@ export function MyWorkView() {
       </>
     );
   }
-  const { items, ...figures } = work.data;
-  return (
-    <>
-      <StatusOverview {...figures} />
-      <MyTasksPanel items={items} />
-    </>
-  );
+  return <MyWork work={work.data} />;
 }

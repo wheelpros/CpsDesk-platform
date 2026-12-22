@@ -1,29 +1,40 @@
-import type { FormPage, FormStatus } from "@cpsdesk/contracts";
-import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
-import { statusHeading } from "../common/form-status";
-import { RING_STATUSES, ringArcs, ringTotal, type RingStatus } from "./status-ring";
+import { ringArcs, ringTotal, type RingPart } from "./ring-geometry";
 
 const RADIUS = 78;
 const AROUND = 2 * Math.PI * RADIUS;
+const WIDTH = 22;
+const WIDTH_SHOWN = 28;
+const GAP = 5;
 
-interface RingProps {
-  page: FormPage;
-  reviews: boolean;
-  shown: FormStatus | null;
-  onPoint: (status: RingStatus | null) => void;
-  onPick: (status: RingStatus) => void;
+interface RingChartProps<S extends string> {
+  parts: readonly RingPart<S>[];
+  /** What the total counts, such as "tasks". */
+  unit: string;
+  shown: S | null;
+  onPoint: (status: S | null) => void;
+  onPick: (status: S) => void;
 }
 
 /** The same numbers as the legend, which is what keyboards and screen readers use. */
-export function Ring({ page, reviews, shown, onPoint, onPick }: RingProps) {
-  const { t } = useTranslation();
-  const inRing = RING_STATUSES.find((part) => part.status === shown)?.status;
-  const total = ringTotal(page.counts);
+export function RingChart<S extends string>(props: RingChartProps<S>) {
+  const { parts, unit, shown, onPoint, onPick } = props;
+  const inRing = parts.find((part) => part.status === shown);
+  const total = ringTotal(parts);
   return (
     <div className="relative grid place-items-center" aria-hidden>
       <svg viewBox="0 0 200 200" className="w-full overflow-visible">
-        {ringArcs(page.counts, AROUND, 5).map((arc) => (
+        {total === 0 && (
+          <circle
+            cx="100"
+            cy="100"
+            r={RADIUS}
+            fill="none"
+            strokeWidth={WIDTH}
+            className="stroke-line dark:stroke-field-line"
+          />
+        )}
+        {ringArcs(parts, AROUND, GAP).map((arc) => (
           <circle
             key={arc.status}
             cx="100"
@@ -31,13 +42,13 @@ export function Ring({ page, reviews, shown, onPoint, onPick }: RingProps) {
             r={RADIUS}
             fill="none"
             stroke={arc.colour}
-            strokeWidth={inRing === arc.status ? 28 : 22}
+            strokeWidth={inRing?.status === arc.status ? WIDTH_SHOWN : WIDTH}
             strokeDasharray={`${arc.length} ${AROUND}`}
             strokeDashoffset={-arc.offset}
             transform="rotate(-90 100 100)"
             className={cn(
               "cursor-pointer transition-[opacity,stroke-width]",
-              inRing && inRing !== arc.status && "opacity-30",
+              inRing && inRing.status !== arc.status && "opacity-30",
             )}
             onPointerEnter={() => onPoint(arc.status)}
             onPointerLeave={() => onPoint(null)}
@@ -47,10 +58,10 @@ export function Ring({ page, reviews, shown, onPoint, onPick }: RingProps) {
       </svg>
       <span className="pointer-events-none absolute grid max-w-17.5 justify-items-center text-center tablet:max-w-29">
         <span className="text-[25px] leading-none font-bold tabular-nums tablet:text-[44px]">
-          {inRing ? page.counts[inRing] : total}
+          {inRing ? inRing.count : total}
         </span>
         <span className="mt-0.5 text-xs text-ink/80 tablet:mt-1.5 tablet:text-[13px]">
-          {inRing ? statusHeading(inRing, reviews, t) : t("forms.summary.forms", { count: total })}
+          {inRing ? inRing.label : unit}
         </span>
       </span>
     </div>

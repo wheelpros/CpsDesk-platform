@@ -3,33 +3,28 @@ import { useTranslation } from "react-i18next";
 import { Card, CardTitle } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
 import { TaskCell } from "../tasks/kinds/task-cell";
-import { taskKey, taskSearchText, taskTypeOf } from "../tasks/kinds/task-details";
+import { taskKey } from "../tasks/kinds/task-details";
 import { TaskTypeBadge } from "../tasks/kinds/task-type-badge";
 import { TaskTypeFilter } from "../tasks/kinds/task-type-filter";
 import { DueCell, EmptyTasks } from "../tasks/task-cells";
 import { TaskGroups } from "../tasks/task-groups";
 import { TaskToolbar } from "../tasks/task-toolbar";
-import { useTaskList } from "../tasks/use-task-list";
+import type { TaskList } from "../tasks/use-task-list";
 import { PeopleStack } from "./people-stack";
 import { PersonFilter } from "./person-filter";
 import { TeamStatusCell } from "./team-status-cell";
 
-const statusOf = (item: TeamWorkItem) => item.status;
-
 interface TeamTasksPanelProps {
-  items: readonly TeamWorkItem[];
+  list: TaskList<TeamWorkItem, MyTaskType>;
   people: readonly TeamMember[];
   person: string | null;
   onPerson: (person: string | null) => void;
 }
 
 /** Every task in scope, with who is on it, filtered by search, status, type and person. */
-export function TeamTasksPanel({ items, people, person, onPerson }: TeamTasksPanelProps) {
+export function TeamTasksPanel({ list, people, person, onPerson }: TeamTasksPanelProps) {
   const { t } = useTranslation();
-  const { counts, shown, groups, page, setPage, ...list } = useTaskList<TeamWorkItem, MyTaskType>(
-    items,
-    { statusOf, typeOf: taskTypeOf, searchText: taskSearchText },
-  );
+  const { counts, shown, groups, page, setPage } = list;
   const choosePerson = (next: string | null) => {
     onPerson(next);
     setPage(1);
