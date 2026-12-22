@@ -65,8 +65,8 @@ describe("notification preferences", () => {
     expect(res.statusCode).toBe(400);
   });
 
-  it("aren't for a client company's teammates", async () => {
+  it("are each client person's own", async () => {
     const teammate = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
-    expect((await call(teammate, "GET", "/api/notifications/preferences")).statusCode).toBe(403);
+    expect((await call(teammate, "GET", "/api/notifications/preferences")).statusCode).toBe(200);
   });
 });

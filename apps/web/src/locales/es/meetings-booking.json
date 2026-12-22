@@ -39,7 +39,7 @@
     },
     "link": {
       "title": "Enviar un enlace de reserva",
-      "description": "Eligen uno de tus horarios libres y queda reservado directamente. El enlace de un cliente va a su titular.",
+      "description": "Eligen uno de tus horarios libres y queda reservado directamente. El enlace de un cliente va a la persona que elijas.",
       "window": "Abierto durante",
       "send": "Enviar enlace",
       "until": "Hasta el {{date}}",

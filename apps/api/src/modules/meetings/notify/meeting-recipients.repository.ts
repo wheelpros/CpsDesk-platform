@@ -19,6 +19,8 @@ export type MeetingRow = typeof meetings.$inferSelect;
 export interface MeetingPeople {
   meeting: MeetingRow;
   owner: UserRow | null;
+  /** Who on the client's team it's with, when staff chose someone. */
+  attendee: UserRow | null;
   requester: UserRow | null;
   host: UserRow | null;
   actor: UserRow | null;
@@ -46,6 +48,7 @@ export class MeetingRecipientsRepository {
         : [];
       const ids = [
         account?.ownerUserId,
+        meeting.attendeeUserId,
         meeting.requestedByUserId,
         meeting.hostUserId,
         actorUserId,
@@ -69,6 +72,7 @@ export class MeetingRecipientsRepository {
       return {
         meeting,
         owner: byId(account?.ownerUserId),
+        attendee: byId(meeting.attendeeUserId),
         requester: byId(meeting.requestedByUserId),
         host: byId(meeting.hostUserId),
         actor: byId(actorUserId),

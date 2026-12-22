@@ -74,7 +74,8 @@
         "requested": "<b>{{actor}}</b> ha chiesto una riunione: <b>{{topic}}</b>, <t>{{when}}</t>",
         "request_changed": "<b>{{actor}}</b> ha modificato la sua richiesta: <b>{{topic}}</b>",
         "withdrawn": "<b>{{actor}}</b> ha ritirato la sua richiesta: <b>{{topic}}</b>",
-        "picked": "<b>{{actor}}</b> ha prenotato un orario: <t>{{when}}</t>"
+        "picked": "<b>{{actor}}</b> ha prenotato un orario: <t>{{when}}</t>",
+        "handed_over": "<b>{{actor}}</b> ha passato <b>{{topic}}</b> del <t>{{when}}</t> a un'altra persona del tuo team"
       },
       "content": {
         "awaiting_approval": "<b>{{title}}</b> attende la tua approvazione",

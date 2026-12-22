@@ -10,7 +10,7 @@ Each agency runs its own server, so each one is updated and switched on separate
 | --- | --- | --- | --- |
 | `MCP_GATEWAY` | Two directory applications, without additional tool approvals | 0077 | [gateway](mcp-gateway.md) |
 | `MCP_PILOT` | Sign-in, approval, `whoami` and Connected apps | Up to 0066 | [registration](mcp-registration.md) |
-| `MCP_CORE_READS` | 15 reading tools: dashboard, clients, projects, meetings, notifications | None | [core reads](mcp-core-reads.md) |
+| `MCP_CORE_READS` | 16 reading tools: dashboard, clients, projects, meetings, notifications | None | [core reads](mcp-core-reads.md) |
 | `MCP_STAFF_READS` | 28 reading tools, 7 prompts and 3 attachable records | None | [staff reads](mcp-staff-reads.md) |
 | `MCP_CONFIRMED_CHANGES` | `confirm_change` and 17 changes to a person's own work | 0067, 0068 | [confirmed changes](mcp-confirmed-changes.md) |
 | `MCP_SHARED_CHANGES` | 20 changes others see: messages, meetings, publishing, phases, reviews | None | [shared changes](mcp-shared-changes.md) |

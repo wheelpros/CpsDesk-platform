@@ -61,6 +61,7 @@ export const NOTIFICATION_KINDS = {
   "meetings.booked": meetingKind(),
   "meetings.proposed": meetingKind(),
   "meetings.moved": meetingKind(),
+  "meetings.handed_over": meetingKind(),
   "meetings.confirmed": meetingKind(),
   "meetings.declined": meetingKind(),
   "meetings.cancelled": meetingKind(),

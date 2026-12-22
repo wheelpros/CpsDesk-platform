@@ -8,6 +8,7 @@ import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { hashToken, newToken } from "../../../core/auth/tokens";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { MailService } from "../../../core/mail/mail.service";
+import { memberOf } from "../../clients/client-members";
 import { ClientsService } from "../../clients/clients.service";
 import { AvailabilityService } from "../availability/availability.service";
 import { MeetingViewerService } from "../view/meeting-viewer";
@@ -18,7 +19,7 @@ import {
   type BookingRequestRecord,
 } from "./booking-requests.repository";
 
-/** Staff ask a client's owner or a guest to pick one of their open times, by emailed link. */
+/** Staff ask someone at a client or a guest to pick one of their open times, by emailed link. */
 @Injectable()
 export class BookingRequestsService {
   constructor(
@@ -83,7 +84,11 @@ export class BookingRequestsService {
     const today = todayIn(await this.availability.zoneOf(agency, user.id), new Date());
     if (request.windowTo < today) throw notFound();
     const attendee: CreateBookingRequest["attendee"] = request.clientAccountId
-      ? { kind: "client", clientAccountId: request.clientAccountId }
+      ? {
+          kind: "client",
+          clientAccountId: request.clientAccountId,
+          memberId: request.attendeeUserId,
+        }
       : { kind: "guest", name: request.guestName!, email: request.guestEmail! };
     const recipient = await this.recipientOf(agency, user, { attendee });
     if (recipient.userId !== link.userId || recipient.email !== link.email) throw notFound();
@@ -131,7 +136,7 @@ export class BookingRequestsService {
     return this.mine(agency, user);
   }
 
-  /** A client request goes to the account's owner, who answers for it. */
+  /** A client request goes to the chosen person, or the account's owner when nobody was. */
   async recipientOf(
     agency: AgencyRow,
     user: UserRow,
@@ -141,23 +146,28 @@ export class BookingRequestsService {
       const { name, email } = input.attendee;
       return {
         attendee: { guestName: name, guestEmail: email },
+        name,
         email,
         userId: null,
         locale: null,
       };
     }
-    const { account } = await this.clients.visible(agency.id, user, input.attendee.clientAccountId);
-    const owner = await this.requests.ownerOf(agency.id, account.id);
-    if (!owner)
+    const { clientAccountId, memberId } = input.attendee;
+    const client = await this.clients.visible(agency.id, user, clientAccountId);
+    const person = memberId
+      ? memberOf(client, memberId)
+      : await this.requests.ownerOf(agency.id, client.account.id);
+    if (!person)
       throw new ConflictException({
         code: "no_owner",
         message: "This client has no owner to send it to yet",
       });
     return {
-      attendee: { clientAccountId: account.id },
-      email: owner.email,
-      userId: owner.id,
-      locale: owner.locale,
+      attendee: { clientAccountId: client.account.id, attendeeUserId: memberId },
+      name: person.name,
+      email: person.email,
+      userId: person.id,
+      locale: person.locale,
     };
   }
 }
@@ -169,7 +179,15 @@ export function toBookingRequest(row: BookingRequestRecord, today: string): Book
     notes: row.notes,
     attendee:
       row.clientAccountId !== null
-        ? { kind: "client", id: row.clientAccountId, name: row.clientName ?? "" }
+        ? {
+            kind: "client",
+            id: row.clientAccountId,
+            name: row.clientName ?? "",
+            member:
+              row.attendeeUserId && row.attendeeName
+                ? { id: row.attendeeUserId, name: row.attendeeName }
+                : null,
+          }
         : { kind: "guest", name: row.guestName ?? "", email: row.guestEmail ?? "" },
     host: { id: row.hostUserId, name: row.hostName },
     durationMinutes: row.durationMinutes,

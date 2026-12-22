@@ -30,7 +30,7 @@ import { MeetingRecipientsRepository } from "../notify/meeting-recipients.reposi
 /**
  * The client side, on their Dashboard: their account's meetings, requests
  * from the team's open times, and answers to what the team sends, which only
- * the account's owner gives.
+ * the person it's with gives, or the account's owner when nobody was chosen.
  */
 @Injectable()
 export class ClientMeetingsService {

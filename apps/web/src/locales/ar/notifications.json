@@ -77,7 +77,8 @@
         "requested": "طلب <b>{{actor}}</b> اجتماعًا: <b>{{topic}}</b>، <t>{{when}}</t>",
         "request_changed": "عدّل <b>{{actor}}</b> طلب الاجتماع: <b>{{topic}}</b>",
         "withdrawn": "سحب <b>{{actor}}</b> طلب الاجتماع: <b>{{topic}}</b>",
-        "picked": "حجز <b>{{actor}}</b> موعدًا: <t>{{when}}</t>"
+        "picked": "حجز <b>{{actor}}</b> موعدًا: <t>{{when}}</t>",
+        "handed_over": "حوّل <b>{{actor}}</b> اجتماع <b>{{topic}}</b> في <t>{{when}}</t> إلى شخص آخر من فريقك"
       },
       "content": {
         "awaiting_approval": "<b>{{title}}</b> بانتظار موافقتك",

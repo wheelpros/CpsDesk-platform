@@ -3,12 +3,12 @@
     "form": {
       "titleNew": "New appointment",
       "titleEdit": "Edit appointment",
-      "description": "Book a client or a guest, or ask a client's owner to confirm a time.",
+      "description": "Book a client or a guest, or ask someone at a client to confirm a time.",
       "mode": "How",
       "direct": "Book it",
       "directHint": "It goes straight into both calendars.",
       "proposal": "Ask to confirm",
-      "proposalHint": "The client's owner confirms or declines it.",
+      "proposalHint": "The person you chose confirms or declines it.",
       "attendee": "With",
       "client": "A client",
       "guest": "A guest",
@@ -28,7 +28,8 @@
       "book": "Book",
       "send": "Send",
       "save": "Save changes",
-      "choose": "Choose"
+      "choose": "Choose",
+      "memberHint": "Only this person is notified, and only they can answer."
     },
     "requestForm": {
       "title": "Request a meeting",

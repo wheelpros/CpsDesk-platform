@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from "@/shared/ui/dialog";
 import { CalledOffBanner } from "./called-off-banner";
+import { attendeeLabel, memberOf } from "./meeting-labels";
 import { MeetingBadge } from "./meeting-badge";
 import { browserZone } from "@/shared/lib/time/time-zones";
 import { whenOf } from "../meeting-time";
@@ -36,6 +37,7 @@ export function MeetingDetailsDialog({
   const { t, i18n } = useTranslation();
   const locale = dateLocaleOf(i18n.language);
   const calledOff = meeting && calledOffOf(meeting);
+  const member = meeting && memberOf(meeting.attendee);
   return (
     <Dialog open={meeting !== null} onOpenChange={(open) => !open && onClose()}>
       {meeting && (
@@ -55,7 +57,7 @@ export function MeetingDetailsDialog({
                 <bdi>{meeting.host?.name ?? t("meetings.hostNone")}</bdi>
               ) : (
                 <>
-                  <bdi>{meeting.attendee.name}</bdi>
+                  <bdi>{attendeeLabel(meeting.attendee)}</bdi>
                   {meeting.attendee.kind === "guest" && (
                     <>
                       {" · "}
@@ -65,6 +67,11 @@ export function MeetingDetailsDialog({
                 </>
               )}
             </Fact>
+            {side === "client" && member && (
+              <Fact label={t("meetings.fromYourTeam")}>
+                <bdi>{member.name}</bdi>
+              </Fact>
+            )}
             {side === "staff" && (
               <Fact label={t("meetings.host")}>
                 <bdi>{meeting.host?.name ?? t("meetings.hostNone")}</bdi>

@@ -73,7 +73,8 @@
         "requested": "<b>{{actor}}</b> bittet um einen Termin: <b>{{topic}}</b>, <t>{{when}}</t>",
         "request_changed": "<b>{{actor}}</b> hat die Anfrage geändert: <b>{{topic}}</b>",
         "withdrawn": "<b>{{actor}}</b> hat die Anfrage zurückgezogen: <b>{{topic}}</b>",
-        "picked": "<b>{{actor}}</b> hat eine Zeit gebucht: <t>{{when}}</t>"
+        "picked": "<b>{{actor}}</b> hat eine Zeit gebucht: <t>{{when}}</t>",
+        "handed_over": "<b>{{actor}}</b> hat <b>{{topic}}</b> am <t>{{when}}</t> an jemand anderen aus Ihrem Team übergeben"
       },
       "content": {
         "awaiting_approval": "<b>{{title}}</b> wartet auf Ihre Freigabe",

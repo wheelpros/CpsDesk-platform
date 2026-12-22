@@ -18,7 +18,8 @@
         "waiting_on_them": "Waiting on {{agency}}",
         "confirmed": "Confirmed",
         "declined": "Declined",
-        "cancelled": "Cancelled"
+        "cancelled": "Cancelled",
+        "waiting_on_owner": "Waiting on your account owner"
       },
       "guest": "Waiting on the guest"
     },
@@ -118,6 +119,7 @@
       "declinedBy": "{{name}} declined this meeting",
       "declined": "This meeting was declined",
       "noReason": "No reason given."
-    }
+    },
+    "fromYourTeam": "From your team"
   }
 }

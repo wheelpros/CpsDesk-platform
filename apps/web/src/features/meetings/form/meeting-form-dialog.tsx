@@ -26,6 +26,7 @@ import {
   meetingValuesOf,
   type MeetingFormValues,
 } from "./meeting-form-schema";
+import { MemberField } from "../pickers/member-field";
 import { MeetingTimingFields } from "./meeting-timing-fields";
 import { MEETINGS } from "../meetings-queries";
 import { saveMeeting } from "./save-meeting";
@@ -47,7 +48,7 @@ interface MeetingFormDialogProps {
 }
 
 /**
- * Staff book a meeting outright or send it to a client's owner to confirm.
+ * Staff book a meeting outright or send it to someone at a client to confirm.
  * When the time overlaps one of theirs, they're told and can book it anyway.
  */
 export function MeetingFormDialog({
@@ -100,6 +101,13 @@ export function MeetingFormDialog({
         </DialogHeader>
         <form noValidate className="grid gap-4" onSubmit={submit(false)}>
           {!editing && <MeetingAttendeeFields values={values} />}
+          {meeting?.attendee.kind === "client" && (
+            <MemberField
+              clientId={meeting.attendee.id}
+              picked={values.watch("member")}
+              onPick={(member) => values.setValue("member", member)}
+            />
+          )}
           <FormField label={t("meetings.topic")} error={errorOf("topic")}>
             {({ id, describedBy, isInvalid }) => (
               <Input

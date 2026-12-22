@@ -1,5 +1,6 @@
 import {
   approvedSignUpSchema,
+  clientMemberSchema,
   clientPageSchema,
   clientProfileSchema,
   clientStaffTeamSchema,
@@ -7,6 +8,7 @@ import {
   signUpRequestDetailSchema,
   signUpRequestPageSchema,
   type ApprovedSignUp,
+  type ClientMember,
   type ClientPage,
   type ClientProfile,
   type ClientStaffTeam,
@@ -48,6 +50,8 @@ export const clientsApi = {
   reject: (id: string) => request(nothing, `/clients/sign-ups/${id}/reject`, send("POST")),
 
   profile: (id: string): Promise<ClientProfile> => request(clientProfileSchema, `/clients/${id}`),
+  members: (id: string): Promise<ClientMember[]> =>
+    request(z.array(clientMemberSchema), `/clients/${id}/members`),
   updateDetails: (id: string, input: UpdateClientDetailsInput): Promise<ClientProfile> =>
     request(clientProfileSchema, `/clients/${id}`, send("PATCH", input)),
   saveNote: (id: string, body: string) =>

@@ -52,11 +52,11 @@ const inbox = async (cookie: string, query = "") =>
   (await call(cookie, "GET", `/api/notifications${query}`)).json();
 
 describe("recording a notification", () => {
-  it("reaches staff and the client's owner, never the actor or a teammate", async () => {
+  it("reaches everyone it is addressed to, never the actor", async () => {
     const got = await formAnswered([directorId, clientId, teammateId, directorId], {
       actorUserId: clientId,
     });
-    expect(got).toEqual([directorId]);
+    expect(got.sort()).toEqual([directorId, teammateId].sort());
   });
 
   it("only reaches the side that gets its category", async () => {
@@ -182,10 +182,14 @@ describe("the inbox", () => {
     expect((await call(admin, "GET", "/api/shell/counts")).json().notifications).toBeUndefined();
   });
 
-  it("isn't for a client company's teammates", async () => {
+  it("shows a client's teammate their own notices and nobody else's", async () => {
     const teammate = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
-    expect((await call(teammate, "GET", "/api/notifications")).statusCode).toBe(403);
+    await formAnswered([clientId]);
+    const before = await inbox(teammate);
+    await formAnswered([teammateId]);
+    const after = await inbox(teammate);
+    expect(after.total).toBe(before.total + 1);
     const counts = (await call(teammate, "GET", "/api/shell/counts")).json();
-    expect(counts.notifications).toBeUndefined();
+    expect(counts.notifications).toBe(after.unread);
   });
 });

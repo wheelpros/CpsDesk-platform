@@ -21,7 +21,12 @@ export function toMeeting(row: MeetingRecord, viewer: MeetingViewer, now: Date):
     requestedBy: row.requestedBy,
     attendee:
       row.clientAccountId !== null
-        ? { kind: "client", id: row.clientAccountId, name: row.clientName ?? "" }
+        ? {
+            kind: "client",
+            id: row.clientAccountId,
+            name: row.clientName ?? "",
+            member: person(row.attendeeUserId, row.attendeeName),
+          }
         : { kind: "guest", name: row.guestName ?? "", email: row.guestEmail ?? "" },
     host: person(row.hostUserId, row.hostName),
     answeredBy: person(row.answeredByUserId, row.answeredByName),

@@ -18,7 +18,8 @@
         "waiting_on_them": "Wartet auf {{agency}}",
         "confirmed": "Bestätigt",
         "declined": "Abgelehnt",
-        "cancelled": "Abgesagt"
+        "cancelled": "Abgesagt",
+        "waiting_on_owner": "Wartet auf den Inhaber Ihres Kontos"
       },
       "guest": "Wartet auf den Gast"
     },
@@ -118,6 +119,7 @@
       "declinedBy": "{{name}} hat diesen Termin abgelehnt",
       "declined": "Dieser Termin wurde abgelehnt",
       "noReason": "Kein Grund angegeben."
-    }
+    },
+    "fromYourTeam": "Aus Ihrem Team"
   }
 }

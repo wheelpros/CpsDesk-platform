@@ -17,6 +17,7 @@ export const coreReadAreas = {
   list_pending_approvals: "meetings:read",
   list_booking_requests: "meetings:read",
   get_open_times: "meetings:read",
+  list_client_people: "meetings:read",
   list_my_notifications: "notifications:read",
   get_announcement: "announcements:read",
 } as const satisfies Record<string, AccessScope>;

@@ -18,7 +18,8 @@
         "waiting_on_them": "بانتظار {{agency}}",
         "confirmed": "مؤكَّد",
         "declined": "معتذَر عنه",
-        "cancelled": "ملغى"
+        "cancelled": "ملغى",
+        "waiting_on_owner": "بانتظار مالك حسابكم"
       },
       "guest": "بانتظار الضيف"
     },
@@ -134,6 +135,7 @@
       "declinedBy": "اعتذر {{name}} عن هذا الاجتماع",
       "declined": "تم الاعتذار عن هذا الاجتماع",
       "noReason": "لم يُذكر سبب."
-    }
+    },
+    "fromYourTeam": "من فريقك"
   }
 }

@@ -18,7 +18,8 @@
         "waiting_on_them": "In attesa di {{agency}}",
         "confirmed": "Confermata",
         "declined": "Rifiutata",
-        "cancelled": "Annullata"
+        "cancelled": "Annullata",
+        "waiting_on_owner": "In attesa del titolare del tuo account"
       },
       "guest": "In attesa dell'ospite"
     },
@@ -122,6 +123,7 @@
       "declinedBy": "{{name}} ha rifiutato questa riunione",
       "declined": "Questa riunione è stata rifiutata",
       "noReason": "Nessun motivo indicato."
-    }
+    },
+    "fromYourTeam": "Dal tuo team"
   }
 }

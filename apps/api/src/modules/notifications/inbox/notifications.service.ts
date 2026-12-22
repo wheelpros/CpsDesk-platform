@@ -15,7 +15,7 @@ import { NotificationReaders } from "../notification-readers";
 import { toNotificationItem } from "./notification-item";
 import { NotificationsRepository } from "./notifications.repository";
 
-/** Staff, and a client company's owner, read their own notices. */
+/** Staff and client people read their own notices. */
 @Injectable()
 export class NotificationsService {
   constructor(
@@ -63,7 +63,7 @@ export class NotificationsService {
 
   /** The badge: undefined for someone without notifications. */
   async unreadFor(viewer: ShellViewer): Promise<number | undefined> {
-    if (!(await this.readers.forShell(viewer))) return undefined;
+    if (!this.readers.forShell(viewer)) return undefined;
     return this.notices.countUnread(viewer.agencyId, viewer.user.id);
   }
 }

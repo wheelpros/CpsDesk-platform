@@ -52,6 +52,22 @@ it("proposes, books and cancels meetings without allowing forced overlaps", asyn
   expect(await get("meetings/" + id)).toMatchObject({ status: "cancelled" });
 });
 
+it("names the chosen person at the client before booking them", async () => {
+  const clientAccountId = (await get("clients")).items[0].id;
+  const [member] = await get("clients/" + clientAccountId + "/members");
+  const meeting = {
+    attendee: { kind: "client", clientAccountId, memberId: member.id },
+    topic: "With one person",
+    startsAt: time(62),
+    durationMinutes: 30,
+    timeZone: "Europe/London",
+  };
+  const { summary } = await prepare(send, "add_meeting", meeting);
+  expect(summary).toContain('member id = "' + member.name + '" (');
+  const id = await apply(send, "add_meeting", meeting);
+  expect(await get("meetings/" + id)).toMatchObject({ attendee: { member: { id: member.id } } });
+});
+
 it("answers an actual client request through the meeting service", async () => {
   const pending = (await get("meetings/upcoming")).items.find((row: Meeting) =>
     row.actions.includes("decline"),

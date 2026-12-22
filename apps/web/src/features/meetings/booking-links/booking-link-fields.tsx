@@ -5,6 +5,7 @@ import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { ClientPicker } from "../pickers/client-picker";
+import { MemberField } from "../pickers/member-field";
 import { DurationSelect } from "../pickers/duration-select";
 import type { BookingLinkDraft, WindowDays } from "./booking-link-draft";
 
@@ -37,15 +38,28 @@ export function BookingLinkAttendeeFields({
         ]}
       />
       {draft.kind === "client" ? (
-        <FormField label={t("meetings.form.client")} error={errorOf("client")}>
-          {({ id }) => (
-            <ClientPicker
-              id={id}
-              picked={draft.client}
-              onPick={(client) => set("client", client)}
+        <>
+          <FormField label={t("meetings.form.client")} error={errorOf("client")}>
+            {({ id }) => (
+              <ClientPicker
+                id={id}
+                picked={draft.client}
+                onPick={(client) => {
+                  set("client", client);
+                  set("member", null);
+                }}
+              />
+            )}
+          </FormField>
+          {draft.client && (
+            <MemberField
+              clientId={draft.client.id}
+              picked={draft.member}
+              onPick={(member) => set("member", member)}
+              ownerByDefault
             />
           )}
-        </FormField>
+        </>
       ) : (
         <div className="grid gap-4 tablet:grid-cols-2">
           <FormField label={t("meetings.form.guestName")} error={errorOf("guestName")}>

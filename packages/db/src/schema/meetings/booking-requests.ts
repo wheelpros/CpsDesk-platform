@@ -19,7 +19,7 @@ import { clientAccounts, users } from "../core/people";
 import { BOOKING_REQUEST_STATUSES } from "./meetings";
 
 /**
- * A staff member asks a client account's owner or a guest to pick one of their
+ * A staff member asks someone on a client's team or a guest to pick one of their
  * open times. Expiry isn't a status: a request is expired once window_to has passed.
  */
 export const bookingRequests = pgTable(
@@ -31,6 +31,8 @@ export const bookingRequests = pgTable(
       .references(() => agencies.id, { onDelete: "restrict" }),
     hostUserId: uuid("host_user_id").notNull(),
     clientAccountId: uuid("client_account_id"),
+    // Who on the client's team was asked; null means the account's owner.
+    attendeeUserId: uuid("attendee_user_id"),
     guestName: text("guest_name"),
     guestEmail: text("guest_email"),
     topic: text("topic").notNull(),
@@ -50,6 +52,10 @@ export const bookingRequests = pgTable(
     check(
       "booking_requests_attendee_check",
       sql`(${t.clientAccountId} is null) <> (${t.guestEmail} is null)`,
+    ),
+    check(
+      "booking_requests_attendee_user_check",
+      sql`${t.attendeeUserId} is null or ${t.clientAccountId} is not null`,
     ),
     check("booking_requests_topic_length", sql`char_length(${t.topic}) between 1 and 200`),
     check("booking_requests_notes_length", sql`char_length(${t.notes}) <= 2000`),

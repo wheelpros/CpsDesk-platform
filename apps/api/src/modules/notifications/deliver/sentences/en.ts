@@ -11,6 +11,8 @@ export const en: Sentences = {
   "meetings.booked": (p, w) => `${iso(p.actor)} booked ${iso(p.topic)} for ${w}`,
   "meetings.proposed": (p, w) => `${iso(p.actor)} proposed ${iso(p.topic)} for ${w}`,
   "meetings.moved": (p, w) => `${iso(p.actor)} moved ${iso(p.topic)} to ${w}`,
+  "meetings.handed_over": (p, w) =>
+    `${iso(p.actor)} handed ${iso(p.topic)} on ${w} to someone else on your team`,
   "meetings.confirmed": (p, w) => `${iso(p.actor)} confirmed ${iso(p.topic)} on ${w}`,
   "meetings.declined": (p, w) => `${iso(p.actor)} declined ${iso(p.topic)} on ${w}`,
   "meetings.cancelled": (p, w) => `${iso(p.actor)} cancelled ${iso(p.topic)} on ${w}`,

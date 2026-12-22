@@ -1,6 +1,6 @@
 # Connected apps · core reads
 
-Step 2 adds 15 staff tools behind `MCP_CORE_READS`. Unset or false keeps the existing identity-only pilot. No new migration is needed on top of Step 1 (0066). There is no new public or client access.
+Step 2 adds 16 staff tools behind `MCP_CORE_READS`. Unset or false keeps the existing identity-only pilot. No new migration is needed on top of Step 1 (0066). There is no new public or client access.
 See [staff reads](mcp-staff-reads.md) for Step 3. Its ten additional areas require separate approval.
 
 ## What staff can share
@@ -12,7 +12,7 @@ Each row also requires the existing pilot, the right agency and app, current sta
 | `work:read` | `get_dashboard`, `list_my_phases` | `pages.dashboard`. The agency date, count and the person's own assigned phases, subject to project and draft visibility. The dashboard adds today's meeting count and unread notification count only with the respective approvals. |
 | `clients:read` | `search_clients`, `get_client_overview`, `get_client_team` | `clients.details`. Search company names only. Search returns names and IDs for follow-up calls. Overview returns only the name. The team tool lists assigned staff. No contact details, invitations, candidates or client notes. |
 | `projects:read` | `list_projects`, `get_project`, `list_phase_teammates` | `pages.projects`. Visible projects, live milestones and their assigned people and statuses. Use the milestone ID for teammates. No drafts, scheduled milestones, notes or files. |
-| `meetings:read` | `list_meetings`, `get_meeting`, `list_pending_approvals`, `list_booking_requests`, `get_open_times` | `calendar.use`. Upcoming meetings, a visible meeting, future client requests awaiting an answer, the host's last 50 booking requests, and open slots over 1–42 days. Meeting and request lists include the topic and the client or guest name. A cancelled or declined meeting says who called it off, when and the reason given. No guest emails, notes or booking links. |
+| `meetings:read` | `list_meetings`, `get_meeting`, `list_pending_approvals`, `list_booking_requests`, `get_open_times`, `list_client_people` | `calendar.use`. Upcoming meetings, a visible meeting, future client requests awaiting an answer, the host's last 50 booking requests, and open slots over 1–42 days. Meeting and request lists include the topic and the client or guest name, and who at the client it is with when staff chose someone. The people list gives the names and job titles of those who have joined a visible client, for `memberId` when booking. A cancelled or declined meeting says who called it off, when and the reason given. No guest emails, notes or booking links. |
 | `notifications:read` | `list_my_notifications` | `pages.notifications`. Own calendar and project metadata. Announcement IDs appear only with the separate approval below. Reading leaves notifications unread. |
 | `announcements:read` | `get_announcement` | `pages.notifications`. The sender or a recipient can read the title and message. The consent box starts unticked. No image URL. |
 

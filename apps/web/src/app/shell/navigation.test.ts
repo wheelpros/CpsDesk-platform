@@ -86,13 +86,12 @@ describe("default menu per role", () => {
     ]);
   });
 
-  it("lets teammates open Messages and keeps Notifications and Settings owner-only", () => {
+  it("lets teammates open Messages and Notifications and keeps Settings owner-only", () => {
     expect(paths(teammate)).toContain("/messages");
-    expect(paths(teammate)).not.toContain("/notifications");
+    expect(paths(teammate)).toContain("/notifications");
     expect(paths(teammate)).not.toContain("/settings");
     expect(canOpen(teammate, "/settings")).toBe(false);
     expect(canOpen(teammate, "/messages", { messages: 3 })).toBe(true);
-    expect(canOpen(teammate, "/notifications", { notifications: 3 })).toBe(false);
   });
 
   it("names staff and client pages that share a URL differently where the portal did", () => {

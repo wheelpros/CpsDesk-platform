@@ -30,8 +30,8 @@ export type WeeklyHours = Record<
 /**
  * One meeting between the agency and a client account or a guest. A pending
  * one waits on whoever didn't ask: requested_by says which side that is. The
- * host's and the booking request's foreign keys (SET NULL of that column
- * alone) are in the meetings_rls migration.
+ * host's, the booking request's and the client member's foreign keys (SET NULL
+ * of that column alone) are in the meetings_rls and client_attendee migrations.
  */
 export const meetings = pgTable(
   "meetings",
@@ -41,6 +41,8 @@ export const meetings = pgTable(
       .notNull()
       .references(() => agencies.id, { onDelete: "restrict" }),
     clientAccountId: uuid("client_account_id"),
+    // Who on the client's team it's with; null leaves it to the account's owner.
+    attendeeUserId: uuid("attendee_user_id"),
     guestName: text("guest_name"),
     guestEmail: text("guest_email"),
     // Null while a client's request waits for someone to answer it.
@@ -75,6 +77,10 @@ export const meetings = pgTable(
     check(
       "meetings_attendee_check",
       sql`(${t.clientAccountId} is null) <> (${t.guestEmail} is null)`,
+    ),
+    check(
+      "meetings_attendee_user_check",
+      sql`${t.attendeeUserId} is null or ${t.clientAccountId} is not null`,
     ),
     check(
       "meetings_guest_check",

@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { ClientPage, ClientProfile, PageQuery } from "@cpsdesk/contracts";
+import type { ClientMember, ClientPage, ClientProfile, PageQuery } from "@cpsdesk/contracts";
 import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../core/http/not-found";
 import { pageFrom } from "../../core/http/paging";
@@ -7,7 +7,8 @@ import { PermissionService } from "../../core/permissions/permission.service";
 import { companyLogoUrlOf } from "../photos/company-logo-url";
 import { photoUrlOf } from "../photos/photo-url";
 import { ClientDetailsRepository } from "./details/client-details.repository";
-import { ClientScopeService } from "./client-scope";
+import { membersOf } from "./client-members";
+import { ClientScopeService, type ClientScope } from "./client-scope";
 import { ClientsRepository, type ClientRecord } from "./clients.repository";
 
 /** Finding clients: the list, one profile, and the visibility check every other service uses. */
@@ -36,10 +37,22 @@ export class ClientsService {
     return toProfile(record, note);
   }
 
+  /** Who staff can meet or ask at a client. */
+  async members(agencyId: string, viewer: UserRow, id: string): Promise<ClientMember[]> {
+    return this.membersWithin(agencyId, await this.scopes.of(agencyId, viewer), id);
+  }
+
+  async membersWithin(agencyId: string, scope: ClientScope, id: string): Promise<ClientMember[]> {
+    return membersOf(await this.within(agencyId, scope, id));
+  }
+
   /** The client, if the viewer may see it. Otherwise the same 404 as a missing one. */
   async visible(agencyId: string, viewer: UserRow, id: string): Promise<ClientRecord> {
+    return this.within(agencyId, await this.scopes.of(agencyId, viewer), id);
+  }
+
+  private async within(agencyId: string, scope: ClientScope, id: string): Promise<ClientRecord> {
     if (!isUuid(id)) throw notFound();
-    const scope = await this.scopes.of(agencyId, viewer);
     const record = await this.clients.findVisible(agencyId, id, scope);
     if (!record) throw notFound();
     return record;

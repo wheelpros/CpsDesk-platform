@@ -14,6 +14,8 @@ export const meetingForm = z
     mode: z.enum(["direct", "proposal"]),
     kind: z.enum(["client", "guest"]),
     client: z.object({ id: z.string(), name: z.string() }).nullable(),
+    /** Who there it's with; null leaves it to the account's owner. */
+    member: z.object({ id: z.string(), name: z.string() }).nullable(),
     guestName: z.string().trim().max(150, "meetings.form.tooLong"),
     guestEmail: z.string(),
     topic: z
@@ -54,6 +56,7 @@ export const blankMeeting = (): MeetingFormValues => ({
   mode: "direct",
   kind: "client",
   client: null,
+  member: null,
   guestName: "",
   guestEmail: "",
   topic: "",
@@ -64,8 +67,10 @@ export const blankMeeting = (): MeetingFormValues => ({
 });
 
 export function meetingValuesOf(meeting: Meeting): MeetingFormValues {
+  const { attendee } = meeting;
   return {
     ...blankMeeting(),
+    ...(attendee.kind === "client" && { client: attendee, member: attendee.member }),
     topic: meeting.topic,
     notes: meeting.notes ?? "",
     date: dayOf(meeting.startsAt),

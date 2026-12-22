@@ -24,5 +24,9 @@ export const signUpQuery = (id: string) =>
 export const clientProfileQuery = (id: string) =>
   queryOptions({ queryKey: [...CLIENTS, "profile", id], queryFn: () => clientsApi.profile(id) });
 
+/** Who has joined a client's account, for choosing one of them. */
+export const clientMembersQuery = (id: string) =>
+  queryOptions({ queryKey: [...CLIENTS, "members", id], queryFn: () => clientsApi.members(id) });
+
 export const clientStaffQuery = (id: string) =>
   queryOptions({ queryKey: [...CLIENTS, "staff", id], queryFn: () => clientsApi.staff(id) });

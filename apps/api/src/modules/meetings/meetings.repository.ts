@@ -20,6 +20,9 @@ import type { MeetingViewer } from "./view/meeting-viewer";
 const record = {
   meeting: meetings,
   clientName: clientAccounts.name,
+  attendeeName: sql<
+    string | null
+  >`(select u.name from users u where u.id = ${meetings.attendeeUserId})`,
   hostName: sql<string | null>`(select u.name from users u where u.id = ${meetings.hostUserId})`,
   answeredByName: sql<
     string | null
@@ -32,13 +35,7 @@ const record = {
 /** When a meeting was called off; ones cancelled before that was kept fall back to their last change. */
 const calledOffAt = sql`coalesce(${meetings.cancelledAt}, ${meetings.answeredAt}, ${meetings.updatedAt})`;
 
-type Selected = {
-  meeting: MeetingRow;
-  clientName: string | null;
-  hostName: string | null;
-  answeredByName: string | null;
-  cancelledByName: string | null;
-};
+type Selected = Omit<MeetingRecord, keyof MeetingRow> & { meeting: MeetingRow };
 const flatten = ({ meeting, ...names }: Selected): MeetingRecord => ({ ...meeting, ...names });
 
 @Injectable()

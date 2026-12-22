@@ -10,7 +10,7 @@ import { shareEmail } from "./share.email";
 
 /**
  * Tells a client's people that files are waiting for them in the portal:
- * the owner gets a notification, and everyone who wants it an email.
+ * everyone gets a notification, and those who want it an email.
  */
 @Injectable()
 export class ShareNotifier {

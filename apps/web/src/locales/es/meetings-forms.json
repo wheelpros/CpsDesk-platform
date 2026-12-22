@@ -3,12 +3,12 @@
     "form": {
       "titleNew": "Nueva cita",
       "titleEdit": "Editar cita",
-      "description": "Reserva con un cliente o un invitado, o pide al titular de un cliente que confirme un horario.",
+      "description": "Reserva con un cliente o un invitado, o pide a alguien del cliente que confirme un horario.",
       "mode": "Cómo",
       "direct": "Reservar",
       "directHint": "Se añade directamente a ambos calendarios.",
       "proposal": "Pedir confirmación",
-      "proposalHint": "El titular del cliente la confirma o la rechaza.",
+      "proposalHint": "La persona que elijas la confirma o la rechaza.",
       "attendee": "Con",
       "client": "Un cliente",
       "guest": "Un invitado",
@@ -28,7 +28,8 @@
       "book": "Reservar",
       "send": "Enviar",
       "save": "Guardar cambios",
-      "choose": "Elegir"
+      "choose": "Elegir",
+      "memberHint": "Solo se avisa a esta persona, y solo ella puede responder."
     },
     "requestForm": {
       "title": "Solicitar una reunión",

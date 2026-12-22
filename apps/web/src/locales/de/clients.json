@@ -48,6 +48,14 @@
       "nameRequired": "Geben Sie den Namen des Inhabers ein.",
       "tooLong": "Das ist zu lang. Kürzen Sie es etwas.",
       "emailTaken": "Für diese E-Mail gibt es hier bereits ein Konto."
+    },
+    "members": {
+      "label": "Person im Kundenteam",
+      "choose": "Person auswählen",
+      "search": "Personen suchen",
+      "none": "Aus dem Team dieses Kunden ist noch niemand beigetreten.",
+      "failed": "Das Kundenteam konnte nicht geladen werden.",
+      "owner": "Inhaber"
     }
   }
 }

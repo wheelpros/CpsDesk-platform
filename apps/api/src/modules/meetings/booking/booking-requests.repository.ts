@@ -24,6 +24,7 @@ type NewBookingRequest = typeof bookingRequests.$inferInsert;
 
 export interface BookingRequestRecord extends BookingRequestRow {
   clientName: string | null;
+  attendeeName: string | null;
   hostName: string;
 }
 
@@ -33,6 +34,9 @@ export type PickOutcome =
 const withNames = {
   request: bookingRequests,
   clientName: clientAccounts.name,
+  attendeeName: sql<
+    string | null
+  >`(select u.name from users u where u.id = ${bookingRequests.attendeeUserId})`,
   hostName: sql<string>`(select u.name from users u where u.id = ${bookingRequests.hostUserId})`,
 };
 
@@ -159,7 +163,7 @@ export class BookingRequestsRepository {
     });
   }
 
-  /** Signed-in owners see only requests addressed to them at their current company.
+  /** Signed-in client people see only requests addressed to them at their current company.
    * Reading a list never opens the emailed link. */
   forRecipient(agencyId: string, accountId: string, userId: string, offset: number, id?: string) {
     return withTenant(this.db, agencyId, (tx) =>
@@ -175,7 +179,7 @@ export class BookingRequestsRepository {
         .where(
           and(
             eq(clientAccounts.id, accountId),
-            eq(clientAccounts.ownerUserId, userId),
+            sql`coalesce(${bookingRequests.attendeeUserId}, ${clientAccounts.ownerUserId}) = ${userId}`,
             eq(bookingRequestLinks.userId, userId),
             id ? eq(bookingRequests.id, id) : undefined,
           ),

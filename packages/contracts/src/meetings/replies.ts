@@ -30,7 +30,13 @@ const personSchema = z.object({ id: z.uuid(), name: z.string() });
 export type MeetingPerson = z.infer<typeof personSchema>;
 
 export const meetingAttendeeSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("client"), id: z.uuid(), name: z.string() }),
+  z.object({
+    kind: z.literal("client"),
+    id: z.uuid(),
+    name: z.string(),
+    /** Who on the client's team it's with; null leaves it to the account's owner. */
+    member: personSchema.nullable(),
+  }),
   z.object({ kind: z.literal("guest"), name: z.string(), email: z.string() }),
 ]);
 export type MeetingAttendee = z.infer<typeof meetingAttendeeSchema>;

@@ -39,7 +39,7 @@ async function get(path: string) {
   return response.json();
 }
 
-it("discovers all 88 tools, image links included, across bounded pages with no gaps or duplicates", async () => {
+it("discovers all 89 tools, image links included, across bounded pages with no gaps or duplicates", async () => {
   const names: string[] = [];
   let cursor: string | undefined;
   for (let i = 0; i < 5; i++) {
@@ -59,7 +59,7 @@ it("discovers all 88 tools, image links included, across bounded pages with no g
     if (!cursor) break;
   }
   expect(cursor).toBeUndefined();
-  expect(names.length).toBe(88);
+  expect(names.length).toBe(89);
   expect(names.sort()).toEqual(
     [
       "whoami",

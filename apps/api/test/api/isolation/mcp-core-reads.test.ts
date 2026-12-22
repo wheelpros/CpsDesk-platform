@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { Logger } from "@nestjs/common";
-import { beforeAll, expect, it, vi } from "vitest";
+import { beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { z } from "zod";
 import {
   CORE_SCOPES,
@@ -15,6 +15,7 @@ import { authorize } from "../support/mcp/oauth/authorization";
 import { allowApps, everyApp } from "../support/mcp/policy";
 import { exchange, invoke } from "../support/mcp/requests";
 import { agencyIdOf, caller, signInAs } from "../support/people";
+import { OAuthRedis, oauthKey } from "../../../src/modules/oauth/provider/oauth-redis";
 import { AnnouncementsService } from "../../../src/modules/announcements/announcements.service";
 import { coreRecords, inputsFor, notice } from "../support/mcp/core-records";
 import { signIn } from "../support/test-app";
@@ -43,6 +44,13 @@ beforeAll(async () => {
   await allowApps(portal, everyApp, "demo", areas);
   own = await coreRecords(portal, "demo", cookie);
   foreign = await coreRecords(portal, "beta", await signIn(portal.app, "beta"));
+});
+
+// The whole file runs as one person, whose calls a minute are limited.
+beforeEach(async () => {
+  const { portal, user } = fixture();
+  const agencyId = await agencyIdOf(portal.app, "demo");
+  await portal.app.get(OAuthRedis).client.del(oauthKey(agencyId, "staff-budget", user.id));
 });
 
 async function list(token: string) {
@@ -96,7 +104,7 @@ async function read(token: string, name: ReadName, args?: object) {
   return result.structuredContent.untrusted_content;
 }
 
-it("offers and executes all 15 approved reads across replicas without exposing internal fields", async () => {
+it("offers and executes all 16 approved reads across replicas without exposing internal fields", async () => {
   const token = await connect();
   expect(await list(token)).toEqual(["whoami", ...readNames].sort());
   expect(await read(token, "get_dashboard")).toMatchObject({
@@ -152,6 +160,11 @@ it("offers and executes all 15 approved reads across replicas without exposing i
   expect(await read(token, "get_open_times", range)).toMatchObject({
     timeZone: expect.any(String),
   });
+  expect(await read(token, "list_client_people", { id: own.client })).toMatchObject({
+    items: expect.arrayContaining([
+      { id: expect.any(String), name: expect.any(String), jobTitle: null, isOwner: true },
+    ]),
+  });
   expect(await read(token, "get_announcement", { id: own.announcement })).toEqual({
     title: expect.any(String),
     sentBy: expect.any(String),
@@ -185,6 +198,7 @@ it("treats foreign, missing and malformed IDs alike", async () => {
   for (const [tool, id] of [
     ["get_client_overview", foreign.client],
     ["get_client_team", foreign.client],
+    ["list_client_people", foreign.client],
     ["get_project", foreign.project],
     ["list_phase_teammates", foreign.phase],
     ["get_meeting", foreign.meeting],

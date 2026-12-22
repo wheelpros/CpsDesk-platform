@@ -14,6 +14,10 @@ export const de: MeetingCopy = {
       subject: (t) => `Termin verschoben: ${t}`,
       heading: (a) => `${a} hat Ihren Termin verschoben`,
     },
+    handed_over: {
+      subject: (t) => `Termin übergeben: ${t}`,
+      heading: (a) => `${a} trifft jetzt jemand anderen aus Ihrem Team`,
+    },
     confirmed: {
       subject: (t) => `Termin bestätigt: ${t}`,
       heading: (a) => `${a} hat den Termin bestätigt`,

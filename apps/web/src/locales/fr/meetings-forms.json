@@ -3,12 +3,12 @@
     "form": {
       "titleNew": "Nouveau rendez-vous",
       "titleEdit": "Modifier le rendez-vous",
-      "description": "Réservez un client ou un invité, ou demandez au titulaire d'un client de confirmer un horaire.",
+      "description": "Réservez un client ou un invité, ou demandez à quelqu'un chez le client de confirmer un horaire.",
       "mode": "Comment",
       "direct": "Réserver",
       "directHint": "Il s'ajoute directement aux deux agendas.",
       "proposal": "Demander confirmation",
-      "proposalHint": "Le titulaire du client le confirme ou le refuse.",
+      "proposalHint": "La personne choisie le confirme ou le refuse.",
       "attendee": "Avec",
       "client": "Un client",
       "guest": "Un invité",
@@ -28,7 +28,8 @@
       "book": "Réserver",
       "send": "Envoyer",
       "save": "Enregistrer les modifications",
-      "choose": "Choisir"
+      "choose": "Choisir",
+      "memberHint": "Seule cette personne est prévenue, et elle seule peut répondre."
     },
     "requestForm": {
       "title": "Demander une réunion",

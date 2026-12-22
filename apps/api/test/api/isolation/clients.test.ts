@@ -25,6 +25,15 @@ describe("client accounts across agencies", () => {
     expect(res.statusCode).toBe(404);
   });
 
+  it("won't list another agency's client members, nor tell a malformed id apart", async () => {
+    const [betaClient] = await clientsOf("beta");
+    for (const id of [betaClient!.id, crypto.randomUUID(), "not-a-uuid"]) {
+      const res = await call("GET", `/api/clients/${id}/members`, host("acme"));
+      expect(res.statusCode).toBe(404);
+      expect(res.json()).toEqual({ error: { code: "not_found", message: "Not found" } });
+    }
+  });
+
   it("keeps staff teams inside their agency", async () => {
     const [acmeClient] = await clientsOf("acme");
     const betaClient = (await clientsOf("beta")).find((c) => c.name === "مطاعم الواحة");

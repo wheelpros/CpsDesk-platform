@@ -48,6 +48,14 @@
       "nameRequired": "Introduce el nombre del titular.",
       "tooLong": "Es demasiado largo. Acórtalo un poco.",
       "emailTaken": "Este correo ya tiene una cuenta aquí."
+    },
+    "members": {
+      "label": "Persona del equipo del cliente",
+      "choose": "Elegir una persona",
+      "search": "Buscar personas",
+      "none": "Nadie del equipo de este cliente se ha unido todavía.",
+      "failed": "No se pudo cargar el equipo del cliente.",
+      "owner": "Titular"
     }
   }
 }

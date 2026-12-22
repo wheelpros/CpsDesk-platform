@@ -39,7 +39,7 @@
     },
     "link": {
       "title": "Envoyer un lien de réservation",
-      "description": "La personne choisit l'un de vos créneaux libres, et la réservation est faite directement. Le lien d'un client est envoyé à son titulaire.",
+      "description": "La personne choisit l'un de vos créneaux libres, et la réservation est faite directement. Le lien d'un client est envoyé à la personne que vous choisissez.",
       "window": "Ouvert pendant",
       "send": "Envoyer le lien",
       "until": "Jusqu'au {{date}}",

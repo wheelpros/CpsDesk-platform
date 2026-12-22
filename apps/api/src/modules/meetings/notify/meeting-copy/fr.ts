@@ -14,6 +14,10 @@ export const fr: MeetingCopy = {
       subject: (t) => `Réunion déplacée : ${t}`,
       heading: (a) => `${a} a déplacé votre réunion`,
     },
+    handed_over: {
+      subject: (t) => `Réunion confiée à quelqu'un d'autre : ${t}`,
+      heading: (a) => `${a} rencontrera désormais une autre personne de votre équipe`,
+    },
     confirmed: {
       subject: (t) => `Réunion confirmée : ${t}`,
       heading: (a) => `${a} a confirmé la réunion`,

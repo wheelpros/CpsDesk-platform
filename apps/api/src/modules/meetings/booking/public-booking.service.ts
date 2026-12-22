@@ -165,6 +165,7 @@ export class PublicBookingService {
       {
         agencyId: agency.id,
         clientAccountId: request.clientAccountId,
+        attendeeUserId: request.attendeeUserId,
         guestName: request.guestName,
         guestEmail: request.guestEmail,
         hostUserId,

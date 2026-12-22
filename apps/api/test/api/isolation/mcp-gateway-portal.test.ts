@@ -149,7 +149,7 @@ it("keeps company reads isolated through both OAuth legs and the real portal", a
       ...Object.keys(personalAreas),
       "confirm_change",
     ].sort();
-    expect(proposed).toHaveLength(34);
+    expect(proposed).toHaveLength(35);
     expect(await listed(a.access_token)).toEqual(proposed);
     expect(await listed(b.access_token)).toEqual([
       "get_client_overview",

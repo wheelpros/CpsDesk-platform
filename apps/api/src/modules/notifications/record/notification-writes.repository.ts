@@ -1,15 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import {
-  and,
-  eq,
-  inArray,
-  notifications,
-  sql,
-  users,
-  clientAccounts,
-  withTenant,
-  type Db,
-} from "@cpsdesk/db";
+import { and, eq, inArray, notifications, sql, users, withTenant, type Db } from "@cpsdesk/db";
 import type { NotificationCategory, NotificationTarget } from "@cpsdesk/contracts";
 import { DB } from "../../../core/database/database.module";
 import type { RecordedNotice } from "./notification-event";
@@ -29,9 +19,8 @@ export class NotificationWritesRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
   /**
-   * Gives the notice to whichever of these people may receive it: active,
-   * on a side that gets this category, and on the client side only the
-   * company's owner. Answers each notice given, and to whom.
+   * Gives the notice to whichever of these people may receive it: active
+   * and on a side that gets this category. Answers each notice given, and to whom.
    */
   async record(
     agencyId: string,
@@ -44,19 +33,11 @@ export class NotificationWritesRepository {
       const recipients = await tx
         .select({ id: users.id })
         .from(users)
-        .leftJoin(
-          clientAccounts,
-          and(
-            eq(clientAccounts.agencyId, users.agencyId),
-            eq(clientAccounts.id, users.clientAccountId),
-          ),
-        )
         .where(
           and(
             inArray(users.id, [...userIds]),
             eq(users.status, "active"),
             inArray(users.kind, [...kinds]),
-            sql`(${users.kind} = 'staff' or ${clientAccounts.ownerUserId} = ${users.id})`,
           ),
         );
       if (recipients.length === 0) return [];

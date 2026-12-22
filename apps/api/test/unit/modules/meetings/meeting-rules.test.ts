@@ -32,6 +32,7 @@ const meeting = (over: Partial<MeetingFacts> = {}): MeetingFacts => ({
   requestedBy: "client",
   requestedByUserId: "owner",
   hostUserId: null,
+  attendeeUserId: null,
   startsAt: tomorrow,
   ...over,
 });
@@ -61,6 +62,17 @@ describe("meeting rules", () => {
     const teammate = client({ id: "teammate", isOwner: false });
     expect(viewerStateOf(teammate, proposal, now)).toBe("waiting_on_them");
     expect(actionsOf(teammate, proposal, now)).toEqual([]);
+  });
+
+  it("send a proposal for one person to them alone, not the account's owner", () => {
+    const chosen = client({ id: "sara", isOwner: false });
+    const forSara = { ...proposal, attendeeUserId: "sara" };
+    expect(actionsOf(chosen, forSara, now)).toEqual(["confirm", "decline"]);
+    expect(viewerStateOf(client(), forSara, now)).toBe("waiting_on_them");
+    expect(actionsOf(client(), forSara, now)).toEqual([]);
+    const confirmed = { ...forSara, status: "confirmed" as const };
+    expect(actionsOf(chosen, confirmed, now)).toEqual(["cancel"]);
+    expect(actionsOf(client(), confirmed, now)).toEqual([]);
   });
 
   it("let the sender edit or cancel a proposal while it waits", () => {

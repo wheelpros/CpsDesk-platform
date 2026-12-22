@@ -17,6 +17,7 @@ import {
   inviteClientSchema,
   pageQuerySchema,
   updateClientDetailsSchema,
+  type ClientMember,
   type ClientNote,
   type ClientPage,
   type ClientProfile,
@@ -76,6 +77,16 @@ export class ClientsController {
     @Param("id") id: string,
   ): Promise<ClientProfile> {
     return this.clients.profile(agency.id, session.user, id);
+  }
+
+  @Get(":id/members")
+  @RequirePermission(staffReads.clients)
+  members(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Param("id") id: string,
+  ): Promise<ClientMember[]> {
+    return this.clients.members(agency.id, session.user, id);
   }
 
   @Patch(":id")

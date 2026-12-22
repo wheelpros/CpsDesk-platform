@@ -4,6 +4,7 @@ import { ChoiceCards } from "@/shared/ui/choice-cards";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { ClientPicker } from "../pickers/client-picker";
+import { MemberField } from "../pickers/member-field";
 import type { MeetingFormValues } from "./meeting-form-schema";
 import { useFormError } from "./use-form-error";
 
@@ -12,6 +13,8 @@ export function MeetingAttendeeFields({ values }: { values: UseFormReturn<Meetin
   const { t } = useTranslation();
   const errorOf = useFormError(values);
   const kind = values.watch("kind");
+  const client = values.watch("client");
+  const member = values.watch("member");
   return (
     <>
       <Controller
@@ -33,24 +36,35 @@ export function MeetingAttendeeFields({ values }: { values: UseFormReturn<Meetin
         )}
       />
       {kind === "client" ? (
-        <Controller
-          control={values.control}
-          name="client"
-          render={({ field }) => (
-            <FormField label={t("meetings.form.client")} error={errorOf("client")}>
-              {({ id }) => (
-                <ClientPicker
-                  id={id}
-                  picked={field.value}
-                  onPick={(client) => {
-                    field.onChange(client);
-                    values.clearErrors("client");
-                  }}
-                />
-              )}
-            </FormField>
+        <>
+          <Controller
+            control={values.control}
+            name="client"
+            render={({ field }) => (
+              <FormField label={t("meetings.form.client")} error={errorOf("client")}>
+                {({ id }) => (
+                  <ClientPicker
+                    id={id}
+                    picked={field.value}
+                    onPick={(client) => {
+                      field.onChange(client);
+                      values.setValue("member", null);
+                      values.clearErrors("client");
+                    }}
+                  />
+                )}
+              </FormField>
+            )}
+          />
+          {client && (
+            <MemberField
+              clientId={client.id}
+              picked={member}
+              onPick={(next) => values.setValue("member", next)}
+              ownerByDefault
+            />
           )}
-        />
+        </>
       ) : (
         <div className="grid gap-4 tablet:grid-cols-2">
           <FormField label={t("meetings.form.guestName")} error={errorOf("guestName")}>

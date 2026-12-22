@@ -12,8 +12,9 @@ export interface Recipient {
   path: string | null;
 }
 
+/** The person it's with, or the owner when nobody was chosen, and whoever asked for it. */
 export function clientRecipients(
-  { meeting, owner, requester }: MeetingPeople,
+  { meeting, owner, attendee, requester }: MeetingPeople,
   actorUserId: string,
 ): Recipient[] {
   if (!meeting.clientAccountId) {
@@ -29,11 +30,14 @@ export function clientRecipients(
         ]
       : [];
   }
-  const people = [owner, requester?.kind === "client" ? requester : null];
+  const people = [attendee ?? owner, requester?.kind === "client" ? requester : null];
   return unique(people)
     .filter((p) => p.id !== actorUserId)
     .map((p) => person(p, `/?meeting=${meeting.id}`));
 }
+
+export const isSamePerson = (a: Recipient, b: Recipient) =>
+  a.userId === b.userId && a.email === b.email;
 
 /** Resolve the wider team only when the meeting has no named staff. */
 export async function teamRecipients(

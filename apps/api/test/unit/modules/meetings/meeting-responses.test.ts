@@ -13,6 +13,7 @@ const request = {
   requestedBy: "client",
   requestedByUserId: owner.id,
   hostUserId: null,
+  attendeeUserId: null,
   startsAt: new Date("2026-12-02T10:00:00Z"),
   durationMinutes: 30,
 } as const;

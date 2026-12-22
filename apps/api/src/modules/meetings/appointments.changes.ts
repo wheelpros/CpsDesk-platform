@@ -2,6 +2,7 @@ import { Injectable } from "@nestjs/common";
 import type { CreateMeeting, Meeting } from "@cpsdesk/contracts";
 import { change, requireChange, type ChangeContext } from "../mcp/changes/change";
 import type { RecordFacts } from "../mcp/changes/record-names";
+import { memberOf } from "../clients/client-members";
 import { ClientsService } from "../clients/clients.service";
 import { MeetingsService } from "./staff/meetings.service";
 import { BookingRequestsService } from "./booking/booking-requests.service";
@@ -28,12 +29,14 @@ export class AppointmentsChanges {
   ) {}
   tools() {
     return [
-      change("propose_meeting", "Propose a time for the client to confirm.", (ctx, input) =>
-        this.create(ctx, { ...input, mode: "proposal", force: false }),
+      change(
+        "propose_meeting",
+        "Propose a time for a client to confirm. memberId picks who; null asks the account owner.",
+        (ctx, input) => this.create(ctx, { ...input, mode: "proposal", force: false }),
       ),
       change(
         "add_meeting",
-        "Book a confirmed meeting and notify the client or guest.",
+        "Book a confirmed meeting and notify the guest or the client's memberId (null: account owner).",
         (ctx, input) => this.create(ctx, { ...input, mode: "direct", force: false }),
       ),
       change(
@@ -82,11 +85,15 @@ export class AppointmentsChanges {
       ),
       change(
         "send_booking_request",
-        "Email a booking link to a guest or the client owner.",
-        async ({ agency, user, actor }, input) => ({
-          state: await this.bookings.recipientOf(agency, user, input),
-          apply: () => this.bookings.issue(agency, user, input, actor),
-        }),
+        "Email a booking link to a guest or the client's memberId (null: account owner).",
+        async ({ agency, user, actor }, input) => {
+          const recipient = await this.bookings.recipientOf(agency, user, input);
+          return {
+            state: recipient,
+            names: recipient.userId ? { [recipient.userId]: recipient.name } : {},
+            apply: () => this.bookings.issue(agency, user, input, actor),
+          };
+        },
       ),
       change(
         "withdraw_booking_request",
@@ -124,8 +131,13 @@ export class AppointmentsChanges {
       attendee.kind === "client"
         ? await this.clients.visible(agency.id, user, attendee.clientAccountId)
         : null;
+    const member =
+      client && attendee.kind === "client" && attendee.memberId
+        ? memberOf(client, attendee.memberId)
+        : (client?.owner?.user ?? null);
     return {
-      state: client ? [client.account, client.owner?.user.email] : attendee,
+      state: client ? [client.account, member?.id, member?.email] : attendee,
+      names: member ? { [member.id]: member.name } : {},
       apply: async () => (await this.meetings.create(agency, user, input, actor)).id,
     };
   }
