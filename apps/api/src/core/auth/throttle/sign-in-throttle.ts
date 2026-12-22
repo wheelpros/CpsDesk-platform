@@ -1,4 +1,4 @@
-import { HttpException, HttpStatus, Injectable, type OnModuleInit } from "@nestjs/common";
+import { HttpException, HttpStatus, Injectable, Logger, type OnModuleInit } from "@nestjs/common";
 import { HttpAdapterHost } from "@nestjs/core";
 import type { AgencyRow } from "@cpsdesk/db";
 import type { FastifyInstance, FastifyRequest } from "fastify";
@@ -20,6 +20,7 @@ type ThrottledRequest = FastifyRequest & { throttledAccount?: string };
  */
 @Injectable()
 export class SignInThrottle implements OnModuleInit {
+  private readonly logger = new Logger(SignInThrottle.name);
   private limiters: Limiter[] = [];
 
   constructor(
@@ -55,7 +56,15 @@ export class SignInThrottle implements OnModuleInit {
     signIn: () => Promise<T>,
   ): Promise<T> {
     (request as ThrottledRequest).throttledAccount = await this.accountKey(agency, who);
-    for (const limiter of this.limiters) await count(limiter, request);
+    for (const limiter of this.limiters) {
+      const minutes = await minutesBlocked(limiter, request);
+      if (minutes === null) continue;
+      this.logger.warn({ event: "sign_in_blocked", agency: agency.subdomain });
+      throw new HttpException(
+        `Too many attempts. Try again in ${minutes} min.`,
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+    }
     const result = await signIn();
     for (const limiter of this.limiters) await limiter(request, { refund: true });
     return result;
@@ -73,12 +82,9 @@ export class SignInThrottle implements OnModuleInit {
   }
 }
 
-async function count(limiter: Limiter, request: FastifyRequest): Promise<void> {
+/** Counts one try. Null while there are tries left, otherwise how long to wait. */
+async function minutesBlocked(limiter: Limiter, request: FastifyRequest): Promise<number | null> {
   const tally = await limiter(request);
-  if (tally.isAllowed || !tally.isExceeded) return;
-  const minutes = Math.max(1, Math.ceil(tally.ttlInSeconds / 60));
-  throw new HttpException(
-    `Too many attempts. Try again in ${minutes} min.`,
-    HttpStatus.TOO_MANY_REQUESTS,
-  );
+  if (tally.isAllowed || !tally.isExceeded) return null;
+  return Math.max(1, Math.ceil(tally.ttlInSeconds / 60));
 }

@@ -17,7 +17,7 @@ Review of the code on `feat/agency-subdomains`, 16 December 2026. It covers the 
 
 ## Left open
 
-- **Owner database login in the API container.** Anyone who takes over the API process could read it. Keep it out of the container's environment and pass it to each migration or command. This is a release step, not code.
+- **Owner database login in the API container.** Anyone who takes over the API process could read it. Keep it out of the container's environment and pass it to each migration or command. This is a release step; the API logs `owner_login_exposed` at start while it is still there.
 - **An unused old name can be recognised.** `/api/agency/moved` tells a visitor who knows a former name what the new one is. That is its purpose, and it shows nothing else.
 - **Lost emails.** A failed email is tried again for about 70 minutes, then given up and logged as `email_undelivered`. An invitation that didn't go out is marked in the staff, client and team lists. `create` reports a refused invitation and can be repeated.
 - **Suspension and streams.** An open stream can live for up to 30 seconds after suspension.

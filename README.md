@@ -206,6 +206,8 @@ Coolify deploys the demo on every push to `main` and production on every push to
 node node_modules/@cpsdesk/db/dist/cli/migrate.js   # what Coolify runs, with DATABASE_OWNER_URL set
 ```
 
+Set `DATABASE_OWNER_URL` in that command (`DATABASE_OWNER_URL=... node ...`), never as an environment variable of the API: anyone who took over the running API could read it there and skip row-level security. The API logs `owner_login_exposed` at start when it finds one.
+
 All pending migrations run in one transaction, so a failure leaves the old schema under the new version. To go back, redeploy the previous version in Coolify, or move `production` back to the last good commit. If the migrations ran and removed or rewrote data, restore the backup as well.
 
 ### Demo site

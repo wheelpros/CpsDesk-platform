@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from "@nestjs/common";
+import { Injectable, Logger, UnauthorizedException } from "@nestjs/common";
 import type { ChangePassword, CurrentUser, SignIn } from "@cpsdesk/contracts";
 import { PermissionService } from "../permissions/permission.service";
 import { hashPassword, verifyPassword } from "./password";
@@ -13,6 +13,8 @@ const WRONG_CREDENTIALS = "That email and password don't match an account here";
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(
     private readonly sessions: SessionService,
     private readonly accounts: SessionsRepository,
@@ -24,6 +26,8 @@ export class AuthService {
     const user = await this.accounts.findUserByEmail(agency.id, input.email);
     const isMatch = await verifyPassword(user?.passwordHash ?? null, input.password);
     if (!user || !isMatch || user.status !== "active") {
+      // Counted by alerts. Who it was stays out of the logs and in the change history.
+      this.logger.warn({ event: "sign_in_failed", agency: agency.subdomain });
       if (user) await this.accounts.recordFailedSignIn(agency.id, user.id, actor);
       throw new UnauthorizedException(WRONG_CREDENTIALS);
     }
