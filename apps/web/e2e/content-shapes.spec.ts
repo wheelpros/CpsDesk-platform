@@ -35,8 +35,11 @@ for (const { name, subdomain, m, files } of AGENCIES) {
       await page.getByRole("button", { name: m.form.saveDraft, exact: true }).click();
 
       await expect(page).toHaveURL(/\/content\/[0-9a-f-]{36}$/);
-      const picture = (await page.getByRole("button", { name: /me\.png/ }).boundingBox())!;
-      const words = (await page.getByText(caption).boundingBox())!;
+      const post = page.getByRole("region", { name: m.details.tabs.post, exact: true });
+      const preview = post.getByRole("button").filter({ has: page.locator("img") });
+      await expect(preview).toBeVisible();
+      const picture = (await preview.boundingBox())!;
+      const words = (await post.getByText(caption).boundingBox())!;
       expect(picture.width / picture.height).toBeCloseTo(ratio, 1);
       const isBeside = words.y < picture.y + picture.height;
       expect(isBeside).toBe(beside && !isPhone(info));
