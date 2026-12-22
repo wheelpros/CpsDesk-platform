@@ -48,8 +48,14 @@ export class ClientsService {
 
   /** Who at the client is asked for an approval: the member chosen, otherwise the owner. */
   async approver(agencyId: string, id: string, memberId: string | null): Promise<string | null> {
+    return (await this.askedPerson(agencyId, id, memberId))?.id ?? null;
+  }
+
+  /** As approver(), with their name. */
+  async askedPerson(agencyId: string, id: string, memberId: string | null) {
     const client = await this.within(agencyId, { viewerId: "", seesAll: true }, id);
-    return memberId ? memberOf(client, memberId).id : (client.owner?.user.id ?? null);
+    const person = memberId ? memberOf(client, memberId) : client.owner?.user;
+    return person ? { id: person.id, name: person.name } : null;
   }
 
   /** The client, if the viewer may see it. Otherwise the same 404 as a missing one. */

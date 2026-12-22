@@ -37,6 +37,12 @@ export interface CreatedPhaseRow {
   announced: boolean;
 }
 
+/** What the client approved: once any of it changes, the approval no longer covers the phase. */
+const reviewedChanged = (before: PhaseRow, after: PhaseValues) =>
+  before.title !== after.title ||
+  (before.description ?? "") !== after.description ||
+  before.link !== after.link;
+
 /** Changes to phases and their teams. Every query runs inside the agency's transaction. */
 @Injectable()
 export class PhaseWritesRepository {
@@ -98,9 +104,13 @@ export class PhaseWritesRepository {
         .for("update");
       if (!before) return "gone";
       if (before.version !== version) return "stale";
+      const approval =
+        before.approval === "approved" && reviewedChanged(before, values)
+          ? "edited"
+          : before.approval;
       await tx
         .update(projectPhases)
-        .set({ ...values, version: before.version + 1, updatedAt: new Date() })
+        .set({ ...values, approval, version: before.version + 1, updatedAt: new Date() })
         .where(eq(projectPhases.id, phaseId));
       await syncTeammates(tx, agencyId, phaseId, teammates, actor);
       await recomputeCompletion(tx, phaseId);

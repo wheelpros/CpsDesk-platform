@@ -86,7 +86,10 @@
         "phase_published": "<b>{{phase}}</b> von <b>{{project}}</b> ist bereit zum Ansehen",
         "added_to_team": "Sie wurden dem Team von <b>{{project}}</b> hinzugefügt",
         "phase_assigned": "<b>{{actor}}</b> hat Sie der Phase <b>{{phase}}</b> von <b>{{project}}</b> zugeteilt",
-        "manager_assigned": "<b>{{actor}}</b> hat Ihnen die Leitung von <b>{{project}}</b> übertragen"
+        "manager_assigned": "<b>{{actor}}</b> hat Ihnen die Leitung von <b>{{project}}</b> übertragen",
+        "phase_awaiting_approval": "<b>{{phase}}</b> von <b>{{project}}</b> wartet auf Ihre Freigabe",
+        "phase_approved": "<b>{{actor}}</b> hat <b>{{phase}}</b> von <b>{{project}}</b> freigegeben",
+        "phase_changes_requested": "<b>{{actor}}</b> bittet um Änderungen an <b>{{phase}}</b> von <b>{{project}}</b>"
       },
       "files": {
         "shared_one": "Eine neue Datei wartet auf Sie",

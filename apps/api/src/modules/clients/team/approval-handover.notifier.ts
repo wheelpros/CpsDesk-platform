@@ -13,13 +13,8 @@ export class ApprovalHandoverNotifier {
   constructor(private readonly notifications: NotificationRecorder) {}
 
   async handedOver(agencyId: string, { ownerId, handed }: PersonRemoved): Promise<void> {
-    for (const { type, id, title } of handed) {
-      await this.notifications.notify(agencyId, {
-        type,
-        targetId: id,
-        params: { title },
-        recipientIds: [ownerId],
-      });
+    for (const approval of handed) {
+      await this.notifications.notify(agencyId, { ...approval, recipientIds: [ownerId] });
     }
   }
 }

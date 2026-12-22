@@ -1,15 +1,14 @@
-import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
+import { ForbiddenException, Injectable } from "@nestjs/common";
 import type { AnswerApproval, AskApproval, Post } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
-import { notFound } from "../../../core/http/not-found";
+import { ALREADY_ANSWERED, notTheOneAsked, settle } from "../../approvals/approval-outcome";
 import { ClientsService } from "../../clients/clients.service";
 import { canAnswer, canAskApproval } from "../content-rules";
 import { ContentViewerService } from "../content-viewer";
-import { openRoundOf } from "../posts/post-view";
 import { factsOf, PostsService } from "../posts/posts.service";
 import { ApprovalNotifier } from "../notify/approval-notifier";
-import { ApprovalRepository, type ApprovalOutcome } from "./approval.repository";
+import { ApprovalRepository } from "./approval.repository";
 
 /**
  * Client approval. It is tracked beside the post's status and never moves
@@ -60,15 +59,12 @@ export class ApprovalService {
   ): Promise<Post> {
     const viewer = await this.viewers.client(agencyId, user);
     const record = await this.posts.visible(agencyId, viewer, postId);
-    if (
-      record.post.approval === "pending" &&
-      !canAnswer(viewer, record.post, openRoundOf(record)?.round)
-    ) {
-      throw new ForbiddenException("Someone else on your team was asked to answer");
+    if (record.post.approval === "pending" && !canAnswer(viewer, record.post, record.rounds)) {
+      throw notTheOneAsked();
     }
     settle(
       await this.approvals.answer(agencyId, postId, viewer.clientAccountId, input, actor),
-      "Someone already answered, or the team took the request back",
+      ALREADY_ANSWERED,
     );
     await this.notifier.answered(agencyId, postId, input.answer, user);
     return this.posts.get(agencyId, user, postId);
@@ -87,9 +83,4 @@ export class ApprovalService {
     }
     return { clientAccountId };
   }
-}
-
-function settle(outcome: ApprovalOutcome, conflict: string) {
-  if (outcome === "gone") throw notFound();
-  if (outcome === "conflict") throw new ConflictException(conflict);
 }

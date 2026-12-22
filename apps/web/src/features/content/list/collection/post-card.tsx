@@ -1,5 +1,5 @@
 import type { ContentCard } from "@cpsdesk/contracts";
-import { ApprovalBadge, StageBadge } from "../../content-labels";
+import { AnswerBadge, StageBadge } from "../../content-labels";
 import { PostCover } from "./post-cover";
 import { PostFacts } from "./post-facts";
 
@@ -21,7 +21,7 @@ export function PostCard({ post, onOpen }: PostCardProps) {
         <div className="grid flex-1 content-start gap-2 p-3.5">
           <div className="flex flex-wrap items-center gap-1.5">
             <StageBadge stage={post.stage} size="sm" />
-            <ApprovalBadge approval={post.approval} size="sm" />
+            <AnswerBadge approval={post.approval} size="sm" />
           </div>
           <h3 className="line-clamp-2 text-[15px] font-bold">
             <bdi>{post.title}</bdi>

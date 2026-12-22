@@ -5,7 +5,7 @@ import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { Link } from "@tanstack/react-router";
 import { buttonVariants } from "@/shared/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
-import { ApprovalBadge, StageBadge } from "../../content-labels";
+import { AnswerBadge, StageBadge } from "../../content-labels";
 import { PostCover } from "../collection/post-cover";
 import { PostWhen } from "../collection/post-facts";
 import { PostRowMenu } from "./post-row-menu";
@@ -104,7 +104,7 @@ function PostBadges({ post }: { post: ContentCard }) {
   return (
     <span className="flex flex-wrap items-center gap-1.5">
       <StageBadge stage={post.stage} size="sm" />
-      <ApprovalBadge approval={post.approval} size="sm" />
+      <AnswerBadge approval={post.approval} size="sm" />
     </span>
   );
 }

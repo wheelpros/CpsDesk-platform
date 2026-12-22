@@ -30,15 +30,17 @@ export function useSavePhase({ projectId, phase, cover, files }: SavePhaseOption
   return useMutation({
     mutationFn: ({ values, intent }: { values: PhaseFormValues; intent: SaveIntent }) =>
       savePhase({ projectId, phase, idempotencyKey, values, intent, cover, files }),
-    onSuccess: async ({ id, failedFiles }, { values }) => {
+    onSuccess: async ({ id, failedFiles, askedApproval }, { values }) => {
+      if (askedApproval === false) toast.error(t("approvals.askFailed"));
       if (failedFiles.length) {
         toast.error(
           t("projects.phaseForm.filesFailed", {
             names: formatList(failedFiles.map(isolate), i18n.language),
           }),
         );
-      } else {
-        toast.success(t("projects.phaseForm.saved", { name: isolate(values.title) }));
+      } else if (askedApproval !== false) {
+        const key = askedApproval ? "approvals.savedAndAsked" : "projects.phaseForm.saved";
+        toast.success(t(key, { name: isolate(values.title) }));
       }
       await queryClient.invalidateQueries({ queryKey: PROJECTS });
       await navigate({

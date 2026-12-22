@@ -39,6 +39,12 @@ export const ar: Sentences = {
   "content.changes_requested": (p) => `طلب ${iso(p.actor)} تعديلات على ${iso(p.title)}`,
   "content.assigned": (p) => `أضافك ${iso(p.actor)} إلى المنشور ${iso(p.title)}`,
   "projects.phase_published": (p) => `مرحلة ${iso(p.phase)} من ${iso(p.project)} جاهزة للعرض`,
+  "projects.phase_awaiting_approval": (p) =>
+    `مرحلة ${iso(p.phase)} من ${iso(p.project)} بانتظار موافقتك`,
+  "projects.phase_approved": (p) =>
+    `وافق ${iso(p.actor)} على مرحلة ${iso(p.phase)} من ${iso(p.project)}`,
+  "projects.phase_changes_requested": (p) =>
+    `طلب ${iso(p.actor)} تعديلات على مرحلة ${iso(p.phase)} من ${iso(p.project)}`,
   "projects.added_to_team": (p) => `تمت إضافتك إلى فريق ${iso(p.project)}`,
   "projects.phase_assigned": (p) =>
     `أضافك ${iso(p.actor)} إلى مرحلة ${iso(p.phase)} من ${iso(p.project)}`,

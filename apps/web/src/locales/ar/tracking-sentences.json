@@ -54,7 +54,10 @@
         "own_status_changed": "حدّث <who>{{who}}</who> تقدّمه في <what>{{what}}</what>",
         "client_notified": "أبلغ <who>{{who}}</who> العميل بـ <what>{{what}}</what>",
         "own_estimate_changed": "عدّل <who>{{who}}</who> تقدير وقته في <what>{{what}}</what>",
-        "own_note_changed": "حدّث <who>{{who}}</who> ملاحظته على <what>{{what}}</what>"
+        "own_note_changed": "حدّث <who>{{who}}</who> ملاحظته على <what>{{what}}</what>",
+        "approval_asked": "طلب <who>{{who}}</who> موافقة العميل على <what>{{what}}</what>",
+        "approval_withdrawn": "سحب <who>{{who}}</who> طلب الموافقة على <what>{{what}}</what>",
+        "approval_answered": "ردّ <who>{{who}}</who> على طلب الموافقة على <what>{{what}}</what>"
       },
       "content": {
         "created": "أنشأ <who>{{who}}</who> المنشور <what>{{what}}</what>",

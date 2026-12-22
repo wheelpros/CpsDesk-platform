@@ -17,13 +17,16 @@ import {
 } from "drizzle-orm/pg-core";
 import { createdAt, tenantPolicy, updatedAt } from "../core/tenancy";
 import { agencies } from "../core/agencies";
+import { APPROVAL_STATES } from "../core/approvals";
 import { users } from "../core/people";
 import { PHASE_STATUSES, PHASE_PRIORITIES, projects } from "./projects";
 
 /**
  * A phase of a project. Clients see it once it is published and its date
- * (if any) has come. is_complete is recomputed from the active people's
- * assignments in the same transaction as any change to them.
+ * (if any) has come, or once they are asked to approve it. Approval is
+ * tracked beside the status and never publishes anything. is_complete is
+ * recomputed from the active people's assignments in the same transaction
+ * as any change to them.
  */
 export const projectPhases = pgTable(
   "project_phases",
@@ -44,6 +47,9 @@ export const projectPhases = pgTable(
     notes: text("notes"),
     status: text("status", { enum: PHASE_STATUSES }).notNull().default("draft"),
     isComplete: boolean("is_complete").notNull().default(false),
+    approval: text("approval", { enum: APPROVAL_STATES }),
+    // What approval was before the open ask, so taking the ask back restores it.
+    approvalBefore: text("approval_before", { enum: APPROVAL_STATES }),
     // No foreign key: authorship outlives the author.
     createdBy: uuid("created_by"),
     // Claimed once, in the transaction that first makes the phase live for the client.
@@ -72,6 +78,10 @@ export const projectPhases = pgTable(
     check("project_phases_notes_length", sql`char_length(${t.notes}) <= 5000`),
     check("project_phases_priority_check", sql`${t.priority} in ('low', 'medium', 'high')`),
     check("project_phases_status_check", sql`${t.status} in ('draft', 'published')`),
+    check(
+      "project_phases_approval_check",
+      sql`${t.approval} in ('pending', 'approved', 'changes_requested', 'edited')`,
+    ),
     foreignKey({
       name: "project_phases_project_fk",
       columns: [t.agencyId, t.projectId],

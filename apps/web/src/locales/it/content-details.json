@@ -1,41 +1,5 @@
 {
   "content": {
-    "approval": {
-      "pending": "In attesa del cliente",
-      "approved": "Approvato",
-      "changes_requested": "Modifiche richieste",
-      "edited": "Modificato dopo l'approvazione",
-      "title": "Approvazione del cliente",
-      "ask": "Chiedi l'approvazione del cliente",
-      "note": "Nota per il cliente",
-      "notePlaceholder": "Qualcosa che il cliente dovrebbe guardare (facoltativo)",
-      "asked": "È stato chiesto a {{name}} di approvare il post.",
-      "alreadyAsked": "Questo post è già in attesa del cliente.",
-      "waiting": "In attesa della risposta di {{name}}.",
-      "withdraw": "Ritira",
-      "withdrawn": "La richiesta di approvazione è stata ritirata.",
-      "notAsked": "Al cliente non è stato chiesto di approvare questo post.",
-      "history": "Cronologia approvazioni",
-      "askedBy": "Richiesta da {{name}} il {{date}}",
-      "open": "In attesa di risposta",
-      "outcome": {
-        "approved": "Approvato da {{name}}",
-        "changes_requested": "Modifiche richieste da {{name}}",
-        "withdrawn": "Ritirata da {{name}}"
-      }
-    },
-    "answer": {
-      "title": "Serve la tua revisione",
-      "hint": "Approva il post così com'è, oppure di' al team cosa cambiare.",
-      "comment": "Il tuo commento",
-      "commentPlaceholder": "Cosa deve cambiare? (necessario per richiedere modifiche)",
-      "commentRequired": "Indica cosa cambiare prima di inviare.",
-      "approve": "Approva",
-      "requestChanges": "Richiedi modifiche",
-      "approved": "Grazie, il post è approvato.",
-      "changesSent": "Le tue modifiche sono state inviate al team.",
-      "alreadyAnswered": "Questo post ha già ricevuto una risposta."
-    },
     "details": {
       "title": "Dettagli del post",
       "images": "Immagini del post",
@@ -48,14 +12,11 @@
       "tabs": {
         "label": "Sezioni del post",
         "post": "Post",
-        "team": "Team",
-        "approval": "Approvazione e cronologia"
+        "team": "Team"
       },
       "facts": {
         "status": "Stato",
-        "approval": "Approvazione",
-        "publish": "Data di pubblicazione",
-        "notAsked": "Non richiesta"
+        "publish": "Data di pubblicazione"
       },
       "about": "Dettagli",
       "brief": "Brief",

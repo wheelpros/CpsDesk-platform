@@ -10,6 +10,7 @@ import { CommunicationsChanges } from "../../messages/communications.changes";
 import { AppointmentsChanges } from "../../meetings/appointments.changes";
 import { PublicationChanges } from "../../content/publication.changes";
 import { ProjectPhaseChanges } from "../../projects/phases/project-phase.changes";
+import { PhaseApprovalChanges } from "../../projects/phases/approval/phase-approval.changes";
 import { ReviewChanges } from "../../reports/review.changes";
 import { AccountChanges } from "../../profile/account.changes";
 import { HttpException, Injectable } from "@nestjs/common";
@@ -47,6 +48,7 @@ const destructive = new Set<Change["name"]>([
   "assign_staff_to_manager",
   "update_staff",
   "withdraw_booking_request",
+  "withdraw_phase_approval",
   "delete_phase",
   "remove_login_slide",
   "remove_report_activity",
@@ -91,6 +93,7 @@ export class ChangeTools {
     appointments: AppointmentsChanges,
     publication: PublicationChanges,
     projectPhase: ProjectPhaseChanges,
+    phaseApproval: PhaseApprovalChanges,
     review: ReviewChanges,
     account: AccountChanges,
     staff: StaffChanges,
@@ -112,6 +115,7 @@ export class ChangeTools {
       appointments,
       publication,
       projectPhase,
+      phaseApproval,
       review,
       account,
       staff,

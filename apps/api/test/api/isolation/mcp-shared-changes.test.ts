@@ -1,5 +1,5 @@
 import { clientChangeAreas } from "@cpsdesk/contracts";
-import { expect, it, beforeAll } from "vitest";
+import { beforeAll, beforeEach, expect, it } from "vitest";
 import { z } from "zod";
 import {
   IMAGE_SCOPES,
@@ -12,11 +12,12 @@ import {
   staffReadAreas,
   teamFormAreas,
 } from "@cpsdesk/contracts";
+import { OAuthRedis, oauthKey } from "../../../src/modules/oauth/provider/oauth-redis";
 import { mcpFixture } from "../support/mcp/fixture";
 import { staffConnection } from "../support/mcp/staff-reads";
 import { staffRecords, type Records } from "../support/mcp/staff-records";
 import { apply, confirm, prepare, type Send } from "../support/mcp/changes";
-import { caller, signInAs } from "../support/people";
+import { agencyIdOf, caller, signInAs } from "../support/people";
 import { formBody } from "../support/form-fixtures";
 import { inquiryInput } from "../support/inquiry-fixtures";
 import { NO_ANSWERS, activity } from "../reports/reports-testbed";
@@ -32,6 +33,12 @@ beforeAll(async () => {
     ...IMAGE_SCOPES,
   ]);
 });
+// The whole file runs as one person, whose calls a minute are limited.
+beforeEach(async () => {
+  const { portal, user } = fixture();
+  const agencyId = await agencyIdOf(portal.app, "demo");
+  await portal.app.get(OAuthRedis).client.del(oauthKey(agencyId, "staff-budget", user.id));
+});
 async function get(path: string) {
   const { portal, cookie } = fixture();
   const response = await caller(portal.app, "demo")(cookie, "GET", "/api/" + path);
@@ -39,7 +46,7 @@ async function get(path: string) {
   return response.json();
 }
 
-it("discovers all 90 tools, image links included, across bounded pages with no gaps or duplicates", async () => {
+it("discovers all 92 tools, image links included, across bounded pages with no gaps or duplicates", async () => {
   const names: string[] = [];
   let cursor: string | undefined;
   for (let i = 0; i < 5; i++) {
@@ -59,7 +66,7 @@ it("discovers all 90 tools, image links included, across bounded pages with no g
     if (!cursor) break;
   }
   expect(cursor).toBeUndefined();
-  expect(names.length).toBe(90);
+  expect(names.length).toBe(92);
   expect(names.sort()).toEqual(
     [
       "whoami",
@@ -151,6 +158,19 @@ it("creates and edits a phase with the normal project team rules", async () => {
   expect(await get("projects/" + own.project + "/phases/" + id)).toMatchObject({
     title: "Changed",
   });
+});
+it("sends a phase to the client for approval, naming who is asked, and takes it back", async () => {
+  const phases = await staffConnection(fixture, ["phases:write"]);
+  const target = { projectId: own.project, id: own.phase };
+  const ask = { ...target, note: "Ready?", memberId: null };
+  expect((await prepare(phases, "ask_phase_approval", ask)).summary).toContain("asked");
+  await apply(phases, "ask_phase_approval", ask);
+  const path = "projects/" + own.project + "/phases/" + own.phase;
+  const asked = await get(path);
+  expect(asked).toMatchObject({ approval: "pending", rounds: [{ note: "Ready?" }] });
+  expect(asked.waitingFor).toBeTruthy();
+  await apply(phases, "withdraw_phase_approval", target);
+  expect(await get(path)).toMatchObject({ approval: null, waitingFor: null });
 });
 it("releases an approved form and opens an inquiry for answers", async () => {
   const id = await apply(send, "create_form_draft", formBody(own.clientId));

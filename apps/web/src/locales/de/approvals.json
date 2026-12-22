@@ -1,0 +1,48 @@
+{
+  "approvals": {
+    "title": "Freigabe durch den Kunden",
+    "label": "Freigabe",
+    "tab": "Freigabe und Verlauf",
+    "state": {
+      "none": "Nicht angefragt",
+      "pending": "Wartet auf Freigabe",
+      "approved": "Freigegeben",
+      "changes_requested": "Änderungen gewünscht",
+      "edited": "Nach Freigabe bearbeitet"
+    },
+    "ask": "Kunden um Freigabe bitten",
+    "note": "Notiz für den Kunden",
+    "notePlaceholder": "Worauf der Kunde achten soll (optional)",
+    "asked": "{{name}} wurde um Freigabe gebeten.",
+    "alreadyAsked": "Die Freigabe wartet bereits auf den Kunden.",
+    "waiting": "Wartet auf die Antwort von {{name}}.",
+    "withdraw": "Zurücknehmen",
+    "withdrawn": "Die Bitte um Freigabe wurde zurückgenommen.",
+    "notAsked": "Der Kunde wurde noch nicht um Freigabe gebeten.",
+    "askOnSave": "Kunden um Freigabe bitten",
+    "askOnSaveHint": "Die Anfrage geht nach dem Speichern raus. Eine Freigabe allein veröffentlicht nichts.",
+    "askFailed": "Gespeichert, aber der Kunde konnte nicht um Freigabe gebeten werden. Versuchen Sie es im Tab Freigabe erneut.",
+    "savedAndAsked": "{{name}} wurde gespeichert und dem Kunden zur Freigabe gesendet.",
+    "history": "Freigabeverlauf",
+    "askedBy": "Angefragt von {{name}} am {{date}}",
+    "open": "Wartet auf eine Antwort",
+    "outcome": {
+      "approved": "Freigegeben von {{name}}",
+      "changes_requested": "Änderungen gewünscht von {{name}}",
+      "withdrawn": "Zurückgenommen von {{name}}"
+    },
+    "someone": "Jemand",
+    "answer": {
+      "title": "Ihre Prüfung ist gefragt",
+      "hint": "Geben Sie es so frei, wie es ist, oder sagen Sie dem Team, was sich ändern soll.",
+      "comment": "Ihr Kommentar",
+      "commentPlaceholder": "Was soll sich ändern? (nötig, um Änderungen zu erbitten)",
+      "commentRequired": "Sagen Sie vor dem Senden, was sich ändern soll.",
+      "approve": "Freigeben",
+      "requestChanges": "Änderungen erbitten",
+      "approved": "Danke, Ihre Freigabe ist eingegangen.",
+      "changesSent": "Ihre Änderungswünsche wurden an das Team gesendet.",
+      "alreadyAnswered": "Diese Anfrage wurde bereits beantwortet."
+    }
+  }
+}

@@ -25,6 +25,12 @@ export const it: Sentences = {
   "content.changes_requested": (p) => `${iso(p.actor)} ha chiesto modifiche a ${iso(p.title)}`,
   "content.assigned": (p) => `${iso(p.actor)} ti ha aggiunto al post ${iso(p.title)}`,
   "projects.phase_published": (p) => `${iso(p.phase)} di ${iso(p.project)} è pronta da vedere`,
+  "projects.phase_awaiting_approval": (p) =>
+    `${iso(p.phase)} di ${iso(p.project)} attende la tua approvazione`,
+  "projects.phase_approved": (p) =>
+    `${iso(p.actor)} ha approvato ${iso(p.phase)} di ${iso(p.project)}`,
+  "projects.phase_changes_requested": (p) =>
+    `${iso(p.actor)} ha chiesto modifiche a ${iso(p.phase)} di ${iso(p.project)}`,
   "projects.added_to_team": (p) => `Sei stato aggiunto al team di ${iso(p.project)}`,
   "projects.phase_assigned": (p) =>
     `${iso(p.actor)} ti ha aggiunto alla fase ${iso(p.phase)} di ${iso(p.project)}`,

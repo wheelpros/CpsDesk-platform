@@ -9,6 +9,7 @@ import {
   createBookingRequestSchema,
 } from "../meetings/requests";
 import { createPhaseSchema } from "../phases/requests";
+import { askApprovalSchema } from "../shared/approvals";
 import { returnFormSchema } from "../forms/requests";
 import { createInquirySchema } from "../inquiries/requests";
 import { reviewReportSchema } from "../reports/requests";
@@ -29,6 +30,8 @@ export const sharedAreas = {
   publish_content: "publishing:write",
   create_phase: "phases:write",
   update_phase: "phases:write",
+  ask_phase_approval: "phases:write",
+  withdraw_phase_approval: "phases:write",
   review_form: "form_review:write",
   update_inquiry: "inquiry_updates:write",
   close_activity_report: "report_submission:write",
@@ -68,6 +71,8 @@ export const sharedInputs = {
   publish_content: target.extend({ clientId: id.nullable(), title: z.string().min(1) }),
   create_phase: phase,
   update_phase: phase.extend({ id }),
+  ask_phase_approval: askApprovalSchema.extend({ projectId: id, id }).strict(),
+  withdraw_phase_approval: target.extend({ projectId: id }),
   review_form: target
     .extend({
       decision: z.enum(["approve", "return"]),

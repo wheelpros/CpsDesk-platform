@@ -6,11 +6,13 @@ import { useFormatDate } from "@/shared/lib/time/dates";
 import { Card } from "@/shared/ui/card";
 import { FileList } from "@/shared/ui/file-list";
 import { Lightbox, PictureButton, PictureGrid } from "@/shared/ui/lightbox";
+import { ApprovalBadge } from "@/features/approvals/approval-badge";
 import { DoneBadge } from "../project-labels";
+import { PhaseAnswer } from "./phase-answer";
 
 /**
- * A live phase as the client sees it: picture, words, their pictures and files, the date
- * and the link. Never the team, notes, team files or gallery.
+ * A phase as the client sees it: picture, words, their pictures and files, the date
+ * and the link, and their answer when the team asks for approval. Never the team, notes, team files or gallery.
  */
 export function ClientPhaseDetail({ phase }: { phase: ClientPhase }) {
   const { t } = useTranslation();
@@ -30,7 +32,10 @@ export function ClientPhaseDetail({ phase }: { phase: ClientPhase }) {
           <h2 id={`phase-${phase.id}`} className="text-lg font-extrabold">
             <bdi>{phase.title}</bdi>
           </h2>
-          <DoneBadge done={phase.isComplete} />
+          <span className="flex flex-wrap gap-1.5">
+            <ApprovalBadge approval={phase.approval} />
+            <DoneBadge done={phase.isComplete} />
+          </span>
         </div>
         {phase.description && (
           <div
@@ -74,6 +79,7 @@ export function ClientPhaseDetail({ phase }: { phase: ClientPhase }) {
           </h3>
           <FileList files={phase.clientFiles} empty={t("projects.phasePage.noFiles")} />
         </section>
+        <PhaseAnswer phase={phase} />
       </div>
       {phase.cover && (
         <Lightbox picture={coverOpen ? phase.cover : null} onClose={() => setCoverOpen(false)} />

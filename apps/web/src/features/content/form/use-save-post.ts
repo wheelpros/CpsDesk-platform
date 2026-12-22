@@ -31,9 +31,9 @@ export function useSavePost({ post, files }: SavePostOptions) {
         }),
       );
     }
-    if (saved.askedApproval === false) toast.error(t("content.form.approvalFailed"));
+    if (saved.askedApproval === false) toast.error(t("approvals.askFailed"));
     if (!saved.failedFiles.length && saved.askedApproval !== false) {
-      const key = saved.askedApproval ? "content.form.savedAndAsked" : "content.form.saved";
+      const key = saved.askedApproval ? "approvals.savedAndAsked" : "content.form.saved";
       toast.success(t(key, { name: isolate(title) }));
     }
   }

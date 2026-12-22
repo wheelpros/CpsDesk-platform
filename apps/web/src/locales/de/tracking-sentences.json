@@ -54,7 +54,10 @@
         "own_status_changed": "<who>{{who}}</who> hat den eigenen Fortschritt für <what>{{what}}</what> aktualisiert",
         "client_notified": "<who>{{who}}</who> hat den Kunden über <what>{{what}}</what> informiert",
         "own_estimate_changed": "<who>{{who}}</who> hat die eigene Zeitschätzung für <what>{{what}}</what> geändert",
-        "own_note_changed": "<who>{{who}}</who> hat die eigene Notiz zu <what>{{what}}</what> aktualisiert"
+        "own_note_changed": "<who>{{who}}</who> hat die eigene Notiz zu <what>{{what}}</what> aktualisiert",
+        "approval_asked": "<who>{{who}}</who> hat den Kunden um Freigabe von <what>{{what}}</what> gebeten",
+        "approval_withdrawn": "<who>{{who}}</who> hat die Freigabeanfrage für <what>{{what}}</what> zurückgezogen",
+        "approval_answered": "<who>{{who}}</who> hat die Freigabeanfrage für <what>{{what}}</what> beantwortet"
       },
       "content": {
         "created": "<who>{{who}}</who> hat den Beitrag <what>{{what}}</what> angelegt",

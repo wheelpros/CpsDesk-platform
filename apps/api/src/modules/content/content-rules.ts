@@ -1,4 +1,5 @@
-import type { ContentApproval } from "@cpsdesk/contracts";
+import type { ApprovalState } from "@cpsdesk/contracts";
+import { mayAnswer, type RoundRow } from "../approvals/approval-round";
 import type { ClientViewer, StaffViewer } from "./content-viewer";
 
 /*
@@ -41,14 +42,14 @@ export function canManagePost(
   return post.createdBy === viewer.id && post.status === "draft";
 }
 
-/** Only the person who was asked answers; an ask that names nobody is for anyone at the client. */
+/** While their company's post waits for an answer; see mayAnswer for who gives it. */
 export function canAnswer(
   viewer: ClientViewer,
-  post: { clientAccountId: string | null; approval: ContentApproval | null },
-  open: { askedUserId: string | null } | undefined,
+  post: { clientAccountId: string | null; approval: ApprovalState | null },
+  rounds: readonly RoundRow[],
 ): boolean {
   if (post.clientAccountId !== viewer.clientAccountId || post.approval !== "pending") return false;
-  return !open?.askedUserId || open.askedUserId === viewer.id;
+  return mayAnswer(viewer.id, rounds);
 }
 
 /** Only a client's post goes for approval: asked by a publisher, or by someone on the post and the client's team. */

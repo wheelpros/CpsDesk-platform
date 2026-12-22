@@ -8,7 +8,7 @@ import { Card } from "@/shared/ui/card";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { DeletePostDialog } from "../delete-post-dialog";
-import { StaffApproval } from "../staff-approval";
+import { PostApproval } from "../post-approval";
 import { FactsStrip } from "./facts-strip";
 import { EditPostLink, PhoneEditBar, PostMenu } from "./post-actions";
 import { PostTab } from "./post-tab";
@@ -62,9 +62,7 @@ export function StaffPostView({ post, tab, onTab }: StaffPostViewProps) {
         >
           <TabsTrigger value="post">{t("content.details.tabs.post")}</TabsTrigger>
           <TabsTrigger value="team">{t("content.details.tabs.team")}</TabsTrigger>
-          {post.client && (
-            <TabsTrigger value="approval">{t("content.details.tabs.approval")}</TabsTrigger>
-          )}
+          {post.client && <TabsTrigger value="approval">{t("approvals.tab")}</TabsTrigger>}
         </TabsList>
         <TabsContent value="post">
           <PostTab post={post} />
@@ -75,7 +73,7 @@ export function StaffPostView({ post, tab, onTab }: StaffPostViewProps) {
         {post.client && (
           <TabsContent value="approval">
             <Card className="px-4 py-5 tablet:px-6">
-              <StaffApproval post={post} />
+              <PostApproval post={post} />
             </Card>
           </TabsContent>
         )}

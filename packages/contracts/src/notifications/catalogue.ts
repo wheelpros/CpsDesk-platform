@@ -30,6 +30,8 @@ const meeting = z.object({
   note: text.optional(),
 });
 const project = z.object({ project: text });
+const phase = project.extend({ phase: text, projectId: z.uuid() });
+const phaseByActor = phase.extend({ actor: text });
 
 interface Kind {
   category: NotificationCategory;
@@ -75,17 +77,12 @@ export const NOTIFICATION_KINDS = {
   "content.changes_requested": kind("content", "post", byActor),
   "content.assigned": kind("content", "post", byActor),
 
-  "projects.phase_published": kind(
-    "projects",
-    "phase",
-    project.extend({ phase: text, projectId: z.uuid() }),
-  ),
+  "projects.phase_published": kind("projects", "phase", phase),
+  "projects.phase_awaiting_approval": kind("projects", "phase", phase),
+  "projects.phase_approved": kind("projects", "phase", phaseByActor),
+  "projects.phase_changes_requested": kind("projects", "phase", phaseByActor),
   "projects.added_to_team": kind("projects", "project", project),
-  "projects.phase_assigned": kind(
-    "projects",
-    "phase",
-    project.extend({ phase: text, projectId: z.uuid(), actor: text }),
-  ),
+  "projects.phase_assigned": kind("projects", "phase", phaseByActor),
   "projects.manager_assigned": kind("projects", "project", project.extend({ actor: text })),
 
   "files.shared": kind("files", "files", z.object({ count: z.number().int().positive() })),

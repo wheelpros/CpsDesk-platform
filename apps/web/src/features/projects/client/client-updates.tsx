@@ -11,6 +11,7 @@ import { Skeleton } from "@/shared/ui/skeleton";
 import { monthOfDate } from "@/shared/calendar/calendar-grid";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
+import { ApprovalBadge } from "@/features/approvals/approval-badge";
 import { DoneBadge } from "../project-labels";
 import { PhaseCalendarCard } from "../phase-calendar-card";
 import { PhaseListHeader } from "../phase-list-header";
@@ -18,7 +19,7 @@ import { clientPhasePageQuery, phaseQuery } from "../projects-queries";
 import { ClientPhaseDetail } from "./client-phase-detail";
 
 /**
- * The project's live phases, as the client follows them: on the calendar and
+ * The phases the client can see, live or waiting for them: on the calendar and
  * as update cards, one opening at a time below the cards.
  */
 export function ClientUpdates({ project }: { project: ClientProject }) {
@@ -110,6 +111,11 @@ function UpdateCard({ phase, onOpen }: { phase: ClientPhaseCard; onOpen: () => v
         <span className="text-xs text-ink-muted tabular-nums">
           {phase.date ? formatDate(phase.date) : t("projects.phases.noDate")}
         </span>
+        {phase.approval && (
+          <span>
+            <ApprovalBadge approval={phase.approval} size="sm" />
+          </span>
+        )}
         <Button
           size="sm"
           className="mt-1 justify-self-start"

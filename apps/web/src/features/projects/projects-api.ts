@@ -10,6 +10,8 @@ import {
   projectSchema,
   staffPhasePageSchema,
   staffProjectPageSchema,
+  type AnswerApproval,
+  type AskApproval,
   type AssignmentStatus,
   type ClientPhasePage,
   type ClientProjectPage,
@@ -110,6 +112,12 @@ export const projectsApi = {
     ),
   setMyNote: (projectId: string, phaseId: string, workNote: string): Promise<Phase> =>
     request(phaseSchema, `${phase(projectId, phaseId)}/my-note`, send("PUT", { workNote })),
+  askApproval: (projectId: string, phaseId: string, ask: AskApproval): Promise<Phase> =>
+    request(phaseSchema, `${phase(projectId, phaseId)}/approval`, send("POST", ask)),
+  withdrawApproval: (projectId: string, phaseId: string): Promise<Phase> =>
+    request(phaseSchema, `${phase(projectId, phaseId)}/approval`, send("DELETE")),
+  answer: (projectId: string, phaseId: string, answer: AnswerApproval): Promise<Phase> =>
+    request(phaseSchema, `${phase(projectId, phaseId)}/approval/answer`, send("POST", answer)),
   addFile: (projectId: string, phaseId: string, kind: PhaseFileKind, file: File): Promise<Phase> =>
     request(phaseSchema, `${phase(projectId, phaseId)}/files?kind=${kind}`, {
       method: "POST",

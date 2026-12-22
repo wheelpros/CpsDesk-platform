@@ -15,7 +15,7 @@ Check agency, staff membership, project visibility, then phase membership. A man
 
 ## A client reports an unexpected approval
 
-Identify whether the item is a form or a post. For a form, compare the version offered to the client with the submitted answers using the [form guide](../../README.md#client-forms). For a post, check the exact approval round. The first answer wins. A withdrawal restores the earlier state. Editing approved content changes its status and must not publish it automatically. See [approval tests](../../apps/api/test/api/content/approval.test.ts).
+Identify whether the item is a form, a post or a phase. For a form, compare the version offered to the client with the submitted answers using the [form guide](../../README.md#client-forms). For a post or a phase, check the exact approval round and who was asked: only that person can answer. The first answer wins. A withdrawal restores the earlier state. Editing approved content changes its status and must not publish it automatically. A draft phase is visible to the client only while its approval covers it. See the [post](../../apps/api/test/api/content/approval.test.ts) and [phase](../../apps/api/test/api/projects/phase-approval.test.ts) approval tests.
 
 ## Two guests choose the same meeting slot
 

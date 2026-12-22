@@ -90,7 +90,10 @@
         "phase_published": "مرحلة <b>{{phase}}</b> من <b>{{project}}</b> جاهزة للعرض",
         "added_to_team": "تمت إضافتك إلى فريق <b>{{project}}</b>",
         "phase_assigned": "أضافك <b>{{actor}}</b> إلى مرحلة <b>{{phase}}</b> من <b>{{project}}</b>",
-        "manager_assigned": "عيّنك <b>{{actor}}</b> مديرًا للمشروع <b>{{project}}</b>"
+        "manager_assigned": "عيّنك <b>{{actor}}</b> مديرًا للمشروع <b>{{project}}</b>",
+        "phase_awaiting_approval": "مرحلة <b>{{phase}}</b> من <b>{{project}}</b> بانتظار موافقتك",
+        "phase_approved": "وافق <b>{{actor}}</b> على مرحلة <b>{{phase}}</b> من <b>{{project}}</b>",
+        "phase_changes_requested": "طلب <b>{{actor}}</b> تعديلات على مرحلة <b>{{phase}}</b> من <b>{{project}}</b>"
       },
       "files": {
         "shared_zero": "لا ملفات جديدة",

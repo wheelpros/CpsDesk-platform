@@ -11,6 +11,7 @@ import { CommunicationsChanges } from "../messages/communications.changes";
 import { AppointmentsChanges } from "../meetings/appointments.changes";
 import { PublicationChanges } from "../content/publication.changes";
 import { ProjectPhaseChanges } from "../projects/phases/project-phase.changes";
+import { PhaseApprovalChanges } from "../projects/phases/approval/phase-approval.changes";
 import { ReviewChanges } from "../reports/review.changes";
 import { AccountChanges } from "../profile/account.changes";
 import { ProfileModule } from "../profile/profile.module";
@@ -124,6 +125,7 @@ import { CallService } from "./transport/call.service";
     AppointmentsChanges,
     PublicationChanges,
     ProjectPhaseChanges,
+    PhaseApprovalChanges,
     ReviewChanges,
     AccountChanges,
 

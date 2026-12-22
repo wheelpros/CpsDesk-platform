@@ -7,5 +7,5 @@ export type PhaseStep = (typeof PHASE_STEPS)[number];
 export const PHASE_STEP_FIELDS: Record<PhaseStep, readonly (keyof PhaseFormValues)[]> = {
   details: ["title", "link", "description"],
   team: ["teammates", "priority", "dueDate", "notes"],
-  publish: ["date", "time"],
+  publish: ["date", "time", "ask"],
 };

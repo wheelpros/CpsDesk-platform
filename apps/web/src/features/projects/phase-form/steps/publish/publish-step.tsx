@@ -1,7 +1,8 @@
 import type { StaffPhase } from "@cpsdesk/contracts";
 import { Trash2 } from "lucide-react";
-import type { UseFormReturn } from "react-hook-form";
+import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { AskOnSaveCard } from "@/features/approvals/ask-on-save-card";
 import { Button } from "@/shared/ui/button";
 import { VisibilityBadge } from "@/features/projects/project-labels";
 import { FormCard } from "@/shared/ui/form-steps/form-card";
@@ -11,12 +12,13 @@ import { ScheduleFields } from "./schedule-fields";
 
 interface PublishStepProps {
   form: UseFormReturn<PhaseFormValues>;
+  clientId: string;
   phase?: StaffPhase;
   onDelete: () => void;
 }
 
-/** Step three: when the client sees the phase. A saved phase can be deleted from here. */
-export function PublishStep({ form, phase, onDelete }: PublishStepProps) {
+/** Step three: when the client sees the phase, and whether to ask them first. A saved phase can be deleted from here. */
+export function PublishStep({ form, clientId, phase, onDelete }: PublishStepProps) {
   const { t } = useTranslation();
   return (
     <div className="grid gap-4.5">
@@ -28,6 +30,18 @@ export function PublishStep({ form, phase, onDelete }: PublishStepProps) {
       >
         <ScheduleFields form={form} />
       </FormCard>
+      <Controller
+        control={form.control}
+        name="ask"
+        render={({ field }) => (
+          <AskOnSaveCard
+            clientId={clientId}
+            approval={phase?.approval ?? null}
+            value={field.value}
+            onChange={field.onChange}
+          />
+        )}
+      />
       {phase?.can.delete && (
         <div>
           <Button type="button" variant="ghost" className="text-danger" onClick={onDelete}>

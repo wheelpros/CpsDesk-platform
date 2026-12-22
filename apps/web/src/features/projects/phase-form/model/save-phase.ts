@@ -1,4 +1,5 @@
 import type { PhaseFileKind, StaffPhase } from "@cpsdesk/contracts";
+import { askAfterSave } from "@/features/approvals/ask-on-save";
 import type { ImageChange } from "@/shared/ui/image-picker";
 import { projectsApi } from "../../projects-api";
 import type { FileChanges } from "@/shared/ui/files/files-field";
@@ -20,10 +21,13 @@ export interface PhaseSaved {
   id: string;
   /** Files the phase was saved without: the phase is kept, these can be tried again. */
   failedFiles: string[];
+  /** Whether the client was asked to approve; false when it was asked for and failed. */
+  askedApproval: boolean | null;
 }
 
 /**
- * Saves the phase, then its files. The phase comes first because files hang
+ * Saves the phase, then its files, then asks the client to approve it when
+ * that was ticked. The phase comes first because files hang
  * off it; a file that fails doesn't undo the phase, and is named instead.
  */
 export async function savePhase(save: PhaseSave): Promise<PhaseSaved> {
@@ -61,5 +65,8 @@ export async function savePhase(save: PhaseSave): Promise<PhaseSaved> {
       await attempt(file.name, () => projectsApi.addFile(save.projectId, id, kind, file));
     }
   }
-  return { id, failedFiles };
+  const askedApproval = await askAfterSave(save.values.ask, (ask) =>
+    projectsApi.askApproval(save.projectId, id, ask),
+  );
+  return { id, failedFiles, askedApproval };
 }

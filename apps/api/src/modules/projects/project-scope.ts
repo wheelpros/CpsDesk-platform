@@ -51,13 +51,17 @@ export const phaseIsLive = sql<boolean>`("project_phases"."status" = 'published'
   and ("project_phases"."date" is null or "project_phases"."date" <= ${agencyToday}))`;
 
 /**
- * The phases a viewer may see in a project they can open. Clients: live ones.
+ * The phases a viewer may see in a project they can open. Clients: live ones,
+ * and those sent for their approval until an approved one is edited.
  * Staff: published ones and their own drafts, and every draft with
  * tasks.see_drafts or as the acting manager. One rule for the list, a single
  * phase, the calendar and the files.
  */
 export function phaseScope(viewer: ProjectViewer): SQL {
-  if (viewer.kind === "client") return phaseIsLive;
+  if (viewer.kind === "client") {
+    return sql`(${phaseIsLive}
+      or "project_phases"."approval" in ('pending', 'approved', 'changes_requested'))`;
+  }
   if (viewer.holds.has("tasks.see_drafts")) return sql`true`;
   const asManager = viewer.holds.has("projects.be_manager")
     ? sql`or "projects"."manager_user_id" = ${viewer.id}`

@@ -2,7 +2,7 @@ import type { Post } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { FactTile } from "@/shared/ui/fact-tile";
 import { useFormatDate } from "@/shared/lib/time/dates";
-import { ApprovalBadge, StageBadge } from "../../content-labels";
+import { AnswerBadge, StageBadge } from "../../content-labels";
 
 /** The few things to know at a glance, as tiles across the top: two by two on a phone. */
 export function FactsStrip({ post }: { post: Post }) {
@@ -13,12 +13,8 @@ export function FactsStrip({ post }: { post: Post }) {
       <FactTile label={t("content.details.facts.status")}>
         <StageBadge stage={post.stage} />
       </FactTile>
-      <FactTile label={t("content.details.facts.approval")}>
-        {post.approval ? (
-          <ApprovalBadge approval={post.approval} />
-        ) : (
-          t("content.details.facts.notAsked")
-        )}
+      <FactTile label={t("approvals.label")}>
+        {post.approval ? <AnswerBadge approval={post.approval} /> : t("approvals.state.none")}
       </FactTile>
       <FactTile label={t("content.details.facts.publish")}>
         {post.date ? (

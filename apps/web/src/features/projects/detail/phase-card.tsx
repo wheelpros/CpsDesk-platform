@@ -11,6 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
+import { ApprovalBadge } from "@/features/approvals/approval-badge";
 import { DeletePhaseDialog } from "../dialogs/delete-phase-dialog";
 import { DoneBadge, VisibilityTag } from "../project-labels";
 
@@ -61,6 +62,11 @@ export function PhaseCard({ phase, projectId, clientName }: PhaseCardProps) {
             ? `${formatDate(phase.date)}${phase.time ? ` · ${phase.time}` : ""}`
             : t("projects.phases.noDate")}
         </span>
+        {phase.approval && (
+          <span>
+            <ApprovalBadge approval={phase.approval} size="sm" />
+          </span>
+        )}
       </div>
       <DeletePhaseDialog
         projectId={projectId}

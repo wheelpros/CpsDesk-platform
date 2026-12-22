@@ -2,6 +2,7 @@ import type { StaffPhase } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { summarizeEstimates } from "@/shared/estimates/estimate-duration";
 import { EstimateTotal } from "@/shared/estimates/estimate-total";
+import { ApprovalBadge } from "@/features/approvals/approval-badge";
 import { cn } from "@/shared/lib/cn";
 import { FactTile } from "@/shared/ui/fact-tile";
 import { useFormatDate } from "@/shared/lib/time/dates";
@@ -20,7 +21,10 @@ export function FactsStrip({ phase }: { phase: StaffPhase }) {
       )}
     >
       <FactTile label={t("projects.phasePage.facts.visibility")}>
-        <VisibilityBadge visibility={phase.visibility} />
+        <span className="flex flex-wrap gap-1.5">
+          <VisibilityBadge visibility={phase.visibility} />
+          <ApprovalBadge approval={phase.approval} />
+        </span>
       </FactTile>
       <FactTile label={t("projects.phasePage.facts.progress")}>
         <DoneBadge done={phase.isComplete} />

@@ -13,12 +13,12 @@ export function ApprovalRounds({ rounds: all }: { rounds: readonly ApprovalRound
   const rounds = shownRounds(all);
   if (!rounds.length) return null;
   return (
-    <ol aria-label={t("content.approval.history")} className="grid gap-2">
+    <ol aria-label={t("approvals.history")} className="grid gap-2">
       {rounds.map((round) => (
         <li key={round.id} className="grid gap-1 rounded-control bg-canvas px-3 py-2.5 text-[13px]">
           <span className="text-ink-muted">
-            {t("content.approval.askedBy", {
-              name: round.askedBy ?? t("content.someone"),
+            {t("approvals.askedBy", {
+              name: round.askedBy ?? t("approvals.someone"),
               date: formatDate(round.askedAt.slice(0, 10)),
             })}
           </span>
@@ -29,10 +29,10 @@ export function ApprovalRounds({ rounds: all }: { rounds: readonly ApprovalRound
           )}
           <span className="font-bold">
             {round.outcome
-              ? t(`content.approval.outcome.${round.outcome}`, {
-                  name: round.answeredBy ?? t("content.someone"),
+              ? t(`approvals.outcome.${round.outcome}`, {
+                  name: round.answeredBy ?? t("approvals.someone"),
                 })
-              : t("content.approval.open")}
+              : t("approvals.open")}
           </span>
           {round.comment && (
             <p className="border-s-2 border-line ps-2.5 whitespace-pre-line">

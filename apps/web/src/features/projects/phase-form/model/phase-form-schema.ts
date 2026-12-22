@@ -8,6 +8,7 @@ import {
   PHASE_TITLE_MAX_LENGTH,
   type StaffPhase,
 } from "@cpsdesk/contracts";
+import { askOnSaveSchema, dontAsk } from "@/features/approvals/ask-on-save";
 import type { SaveIntent } from "./phase-schedule";
 
 const webLink = (value: string) => {
@@ -46,6 +47,8 @@ export const phaseForm = z.object({
       }),
     )
     .max(PHASE_TEAMMATE_LIMIT, "projects.phaseForm.tooManyPeople"),
+  /** Asking the client to approve, sent after the save. */
+  ask: askOnSaveSchema,
 });
 export type PhaseFormValues = z.infer<typeof phaseForm>;
 
@@ -59,6 +62,7 @@ export const emptyPhase = (): PhaseFormValues => ({
   priority: "medium",
   notes: "",
   teammates: [],
+  ask: dontAsk(),
 });
 
 export const phaseValuesOf = (phase: StaffPhase): PhaseFormValues => ({
@@ -75,6 +79,7 @@ export const phaseValuesOf = (phase: StaffPhase): PhaseFormValues => ({
     status,
     requireEstimate,
   })),
+  ask: dontAsk(),
 });
 
 type SavedTeammate = Pick<StaffPhase["teammates"][number], "id" | "status">;

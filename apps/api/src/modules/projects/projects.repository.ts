@@ -174,14 +174,17 @@ export async function membersOf(tx: TenantTx, projectId: string) {
 }
 
 /**
- * Once the client has seen something (a published phase) or been handed a
- * file, the project can't move to another client.
+ * Once the client has seen something (a published phase, or one sent for
+ * their approval) or been handed a file, the project can't move to another
+ * client.
  */
 export async function clientLocked(tx: TenantTx, projectId: string): Promise<boolean> {
   const [row] = await tx
     .execute<{ locked: boolean }>(
       sql`select (
       exists (select 1 from project_phases p where p.project_id = ${projectId} and p.status = 'published')
+      or exists (select 1 from phase_approval_rounds r join project_phases p on p.id = r.phase_id
+        where p.project_id = ${projectId})
       or exists (select 1 from stored_files f where f.project_id = ${projectId} and f.purpose in ('phase_client', 'phase_client_image'))
     ) as locked`,
     )

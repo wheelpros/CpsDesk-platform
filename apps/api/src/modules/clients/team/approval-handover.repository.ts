@@ -1,10 +1,24 @@
-import { and, contentApprovalRounds, contentPosts, eq, isNull, type TenantTx } from "@cpsdesk/db";
+import type { NotificationParams } from "@cpsdesk/contracts";
+import {
+  and,
+  contentApprovalRounds,
+  contentPosts,
+  eq,
+  isNull,
+  phaseApprovalRounds,
+  projectPhases,
+  projects,
+  type TenantTx,
+} from "@cpsdesk/db";
 
-export interface HandedApproval {
-  type: "content.awaiting_approval";
-  id: string;
-  title: string;
-}
+type Handed<T extends "content.awaiting_approval" | "projects.phase_awaiting_approval"> = {
+  type: T;
+  targetId: string;
+  params: NotificationParams<T>;
+};
+/** An approval that came to the owner, as the notice about it. */
+export type HandedApproval =
+  Handed<"content.awaiting_approval"> | Handed<"projects.phase_awaiting_approval">;
 
 interface Handover {
   accountId: string;
@@ -18,6 +32,13 @@ interface Handover {
  * transaction. Answers what the owner now has to look at.
  */
 export async function handOverApprovals(
+  tx: TenantTx,
+  handover: Handover,
+): Promise<HandedApproval[]> {
+  return [...(await handOverPosts(tx, handover)), ...(await handOverPhases(tx, handover))];
+}
+
+async function handOverPosts(
   tx: TenantTx,
   { accountId, from, to }: Handover,
 ): Promise<HandedApproval[]> {
@@ -34,5 +55,39 @@ export async function handOverApprovals(
       ),
     )
     .returning({ id: contentPosts.id, title: contentPosts.title });
-  return posts.map((post) => ({ type: "content.awaiting_approval", ...post }));
+  return posts.map(({ id, title }) => ({
+    type: "content.awaiting_approval",
+    targetId: id,
+    params: { title },
+  }));
+}
+
+async function handOverPhases(
+  tx: TenantTx,
+  { accountId, from, to }: Handover,
+): Promise<HandedApproval[]> {
+  const phases = await tx
+    .update(phaseApprovalRounds)
+    .set({ askedUserId: to })
+    .from(projectPhases)
+    .innerJoin(projects, eq(projects.id, projectPhases.projectId))
+    .where(
+      and(
+        eq(projectPhases.id, phaseApprovalRounds.phaseId),
+        eq(projects.clientAccountId, accountId),
+        eq(phaseApprovalRounds.askedUserId, from),
+        isNull(phaseApprovalRounds.outcome),
+      ),
+    )
+    .returning({
+      id: projectPhases.id,
+      phase: projectPhases.title,
+      project: projects.title,
+      projectId: projects.id,
+    });
+  return phases.map(({ id, ...params }) => ({
+    type: "projects.phase_awaiting_approval",
+    targetId: id,
+    params,
+  }));
 }

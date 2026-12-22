@@ -4,12 +4,14 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { cn } from "@/shared/lib/cn";
+import { Card } from "@/shared/ui/card";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { DeletePhaseDialog } from "../dialogs/delete-phase-dialog";
 import { EditPhaseLink, PhaseMenu, PhaseStepper, PhoneActionBar } from "./phase-nav";
 import { FactsStrip } from "./facts-strip";
 import type { PhasePageTab } from "./phase-page-tabs";
+import { PhaseApproval } from "./phase-approval";
 import { PhaseTab } from "./phase-tab";
 import { TeamTab } from "./team-tab";
 
@@ -21,8 +23,9 @@ interface StaffPhaseViewProps {
 
 /**
  * A phase for staff, laid out like a content post's page: the facts across the
- * top, then what the client sees and the team's part in tabs. On a phone,
- * moving between phases and editing sit in a bar at the bottom.
+ * top, then what the client sees, the team's part and the client's approval
+ * in tabs. On a phone, moving between phases and editing sit in a bar at the
+ * bottom.
  */
 export function StaffPhaseView({ phase, tab, onTab }: StaffPhaseViewProps) {
   const { t } = useTranslation();
@@ -35,7 +38,7 @@ export function StaffPhaseView({ phase, tab, onTab }: StaffPhaseViewProps) {
     <section className={cn("grid gap-4 wide:gap-5.5", isPhone && "pb-24")}>
       <PageHeader
         title={phase.title}
-        description={<bdi>{phase.clientName}</bdi>}
+        description={<bdi>{phase.client.name}</bdi>}
         back={{
           to: "/projects/$id",
           params: { id: phase.projectId },
@@ -66,12 +69,18 @@ export function StaffPhaseView({ phase, tab, onTab }: StaffPhaseViewProps) {
         >
           <TabsTrigger value="phase">{t("projects.phasePage.tabs.phase")}</TabsTrigger>
           <TabsTrigger value="team">{t("projects.phasePage.tabs.team")}</TabsTrigger>
+          <TabsTrigger value="approval">{t("approvals.tab")}</TabsTrigger>
         </TabsList>
         <TabsContent value="phase">
           <PhaseTab phase={phase} />
         </TabsContent>
         <TabsContent value="team">
           <TeamTab phase={phase} />
+        </TabsContent>
+        <TabsContent value="approval">
+          <Card className="px-4 py-5 tablet:px-6">
+            <PhaseApproval phase={phase} />
+          </Card>
         </TabsContent>
       </Tabs>
       {isPhone && <PhoneActionBar phase={phase} />}

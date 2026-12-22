@@ -9,6 +9,13 @@ export const PHASE_FILE_KINDS = {
   client_images: "phase_client_image",
 } as const satisfies Record<PhaseFileKind, FilePurpose>;
 
+/** What the client sees of a phase, and so what they approve. */
+export const CLIENT_FILE_PURPOSES: FilePurpose[] = [
+  "phase_cover",
+  "phase_client",
+  "phase_client_image",
+];
+
 const IMAGE_PURPOSES: readonly FilePurpose[] = [
   "phase_gallery",
   "phase_client_image",

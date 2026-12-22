@@ -15,8 +15,7 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-
-export type ApprovalOutcome = "done" | "gone" | "conflict";
+import type { ApprovalOutcome } from "../../approvals/approval-outcome";
 
 /**
  * Asking a client to approve a post, taking the ask back, and the client's

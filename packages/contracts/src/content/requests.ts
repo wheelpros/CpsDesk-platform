@@ -4,7 +4,6 @@ import { optionalText } from "../shared/contact-fields";
 import { estimateMinutesSchema } from "../shared/estimates";
 import { idempotencyKeySchema, isoDateSchema } from "../projects/requests";
 import {
-  CONTENT_APPROVAL_TEXT_MAX_LENGTH,
   CONTENT_CAPTION_HTML_MAX_LENGTH,
   CONTENT_FILE_KINDS,
   CONTENT_LINK_MAX_LENGTH,
@@ -103,23 +102,3 @@ export type MyPostNote = z.infer<typeof myPostNoteSchema>;
 
 export const contentFileQuerySchema = z.object({ kind: z.enum(CONTENT_FILE_KINDS) });
 export type ContentFileKind = z.infer<typeof contentFileQuerySchema>["kind"];
-
-/** `memberId` is who at the client is asked; none asks the account's owner. */
-export const askApprovalSchema = z.object({
-  note: optionalText(CONTENT_APPROVAL_TEXT_MAX_LENGTH),
-  memberId: z.uuid().nullable().default(null),
-});
-export type AskApproval = z.infer<typeof askApprovalSchema>;
-
-/** A client's answer. Asking for changes needs a comment saying what to change. */
-export const answerApprovalSchema = z.discriminatedUnion("answer", [
-  z.object({
-    answer: z.literal("approved"),
-    comment: optionalText(CONTENT_APPROVAL_TEXT_MAX_LENGTH),
-  }),
-  z.object({
-    answer: z.literal("changes_requested"),
-    comment: z.string().trim().min(1).max(CONTENT_APPROVAL_TEXT_MAX_LENGTH),
-  }),
-]);
-export type AnswerApproval = z.infer<typeof answerApprovalSchema>;

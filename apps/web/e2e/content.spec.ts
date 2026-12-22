@@ -19,6 +19,7 @@ const LANGUAGES = [
     m: en.content,
     files: en.projects.files,
     estimates: en.estimates,
+    approvals: en.approvals,
     shared: en.shared,
   },
   {
@@ -28,6 +29,7 @@ const LANGUAGES = [
     m: ar.content as unknown as Copy,
     files: ar.projects.files as unknown as typeof en.projects.files,
     estimates: ar.estimates as unknown as typeof en.estimates,
+    approvals: ar.approvals as unknown as typeof en.approvals,
     shared: ar.shared as unknown as typeof en.shared,
   },
 ] as const;
@@ -51,7 +53,7 @@ async function expectNoSideScroll(page: Page) {
   expect(wide).toBeLessThanOrEqual(0);
 }
 
-for (const { name, subdomain, client, m, files, estimates, shared } of LANGUAGES) {
+for (const { name, subdomain, client, m, files, estimates, approvals, shared } of LANGUAGES) {
   test.describe(`Content in ${name}`, () => {
     test("an assignee enters minutes before starting work", async ({ page }) => {
       test.slow();
@@ -156,7 +158,7 @@ for (const { name, subdomain, client, m, files, estimates, shared } of LANGUAGES
       await expectNoViolations(page);
 
       await page.getByRole("button", { name: m.form.next }).click();
-      await page.getByRole("switch", { name: m.form.askApproval }).click();
+      await page.getByRole("switch", { name: approvals.askOnSave }).click();
       await expectNoViolations(page);
       await page.getByRole("button", { name: m.form.saveDraft, exact: true }).click();
 
@@ -202,18 +204,18 @@ for (const { name, subdomain, client, m, files, estimates, shared } of LANGUAGES
       await expectNoViolations(page);
       await expectNoSideScroll(page);
 
-      await page.getByRole("button", { name: m.answer.requestChanges }).click();
-      await expect(page.getByText(m.answer.commentRequired)).toBeVisible();
-      await page.getByRole("button", { name: m.answer.approve }).click();
-      await expect(page.getByText(m.answer.approved)).toBeVisible();
-      await expect(page.getByRole("heading", { name: m.answer.title })).toHaveCount(0);
+      await page.getByRole("button", { name: approvals.answer.requestChanges }).click();
+      await expect(page.getByText(approvals.answer.commentRequired)).toBeVisible();
+      await page.getByRole("button", { name: approvals.answer.approve }).click();
+      await expect(page.getByText(approvals.answer.approved)).toBeVisible();
+      await expect(page.getByRole("heading", { name: approvals.answer.title })).toHaveCount(0);
 
       // The Director sees the answer in the history and removes the post.
       await signIn(page, subdomain, `director@${subdomain}.test`);
       await page.goto(agencyUrl(subdomain, postUrl));
-      await page.getByRole("tab", { name: m.details.tabs.approval }).click();
+      await page.getByRole("tab", { name: approvals.tab }).click();
       await expect(
-        page.getByRole("tabpanel").getByText(m.approval.outcome.approved.split("{{")[0]!.trim()),
+        page.getByRole("tabpanel").getByText(approvals.outcome.approved.split("{{")[0]!.trim()),
       ).toBeVisible();
       await expectNoViolations(page);
       await page.getByRole("button", { name: m.actionsFor.replace("{{name}}", title) }).click();

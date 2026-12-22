@@ -1,5 +1,4 @@
 import {
-  CONTENT_APPROVAL_TEXT_MAX_LENGTH,
   CONTENT_CAPTION_TEXT_MAX_LENGTH,
   CONTENT_LINK_MAX_LENGTH,
   CONTENT_NOTES_MAX_LENGTH,
@@ -14,6 +13,7 @@ import {
   type StaffPost,
 } from "@cpsdesk/contracts";
 import { z } from "zod";
+import { askOnSaveSchema, dontAsk } from "@/features/approvals/ask-on-save";
 
 const webLink = (value: string) => {
   if (!value.trim()) return true;
@@ -55,11 +55,8 @@ export const postForm = z.object({
   notes: z.string().max(CONTENT_NOTES_MAX_LENGTH, "content.form.tooLong"),
   date: z.string(),
   time: z.string(),
-  /** Sent after the save, as its own request: ask the client to approve what was saved. */
-  askApproval: z.boolean(),
-  /** Who at the client is asked; none asks the owner. */
-  approver: z.object({ id: z.string(), name: z.string() }).nullable(),
-  approvalNote: z.string().max(CONTENT_APPROVAL_TEXT_MAX_LENGTH, "content.form.tooLong"),
+  /** Asking the client to approve, sent after the save. */
+  ask: askOnSaveSchema,
 });
 export type PostFormValues = z.infer<typeof postForm>;
 
@@ -98,9 +95,7 @@ export const emptyPost = (): PostFormValues => ({
   notes: "",
   date: "",
   time: "",
-  askApproval: false,
-  approver: null,
-  approvalNote: "",
+  ask: dontAsk(),
 });
 
 export const postValuesOf = (post: StaffPost): PostFormValues => ({
@@ -121,9 +116,7 @@ export const postValuesOf = (post: StaffPost): PostFormValues => ({
   notes: post.notes ?? "",
   date: post.date ?? "",
   time: post.time ?? "",
-  askApproval: false,
-  approver: null,
-  approvalNote: "",
+  ask: dontAsk(),
 });
 
 /** What a save does: keep the post a draft, or publish it, now or on its date. */

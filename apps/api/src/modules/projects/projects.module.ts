@@ -23,24 +23,37 @@ import { OwnAssignmentController } from "./phases/own-part/own-assignment.contro
 import { OwnAssignmentRepository } from "./phases/own-part/own-assignment.repository";
 import { OwnAssignmentService } from "./phases/own-part/own-assignment.service";
 import { OwnPhaseEstimateRepository } from "./phases/own-part/own-estimate.repository";
+import { PhaseApprovalController } from "./phases/approval/phase-approval.controller";
+import { PhaseApprovalRepository } from "./phases/approval/phase-approval.repository";
+import { PhaseApprovalService } from "./phases/approval/phase-approval.service";
+import { ClientsModule } from "../clients/clients.module";
 import { NotificationsModule } from "../notifications/notifications.module";
 import { PhaseNoticeRepository } from "./notify/phase-notice.repository";
 import { ProjectNotifier } from "./notify/project-notifier";
+import { PhaseApprovalNotifier } from "./notify/phase-approval-notifier";
 
 @Module({
-  imports: [NotificationsModule],
+  imports: [ClientsModule, NotificationsModule],
   controllers: [
     ProjectsController,
     PhasesController,
     OwnAssignmentController,
+    PhaseApprovalController,
     ProjectFilesController,
     FilesController,
     ClientScheduleController,
   ],
-  exports: [ProjectsService, PhasesService, OwnAssignmentService, ProjectBriefService],
+  exports: [
+    ProjectsService,
+    PhasesService,
+    OwnAssignmentService,
+    PhaseApprovalService,
+    ProjectBriefService,
+  ],
   providers: [
     ProjectNotifier,
     PhaseNoticeRepository,
+    PhaseApprovalNotifier,
     ProjectViewerService,
     ProjectsService,
     ProjectChoicesService,
@@ -56,6 +69,8 @@ import { ProjectNotifier } from "./notify/project-notifier";
     OwnAssignmentService,
     OwnAssignmentRepository,
     OwnPhaseEstimateRepository,
+    PhaseApprovalService,
+    PhaseApprovalRepository,
     ProjectFilesService,
     ProjectFilesRepository,
     ClientScheduleService,
