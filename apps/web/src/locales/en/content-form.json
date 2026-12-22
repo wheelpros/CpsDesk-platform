@@ -81,12 +81,12 @@
       "post": {
         "title": "Post",
         "audience": "The client sees this",
-        "hint": "Who it's for and everything the client will see."
+        "hint": "Who it's for, everything the client will see, and the brief for your team."
       },
       "team": {
         "title": "Team",
         "audience": "Team only",
-        "hint": "Who works on it and what they need. The client never sees this step."
+        "hint": "Who works on it and their files. The client never sees this step."
       },
       "publish": {
         "title": "Publish",

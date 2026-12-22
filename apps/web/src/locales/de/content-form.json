@@ -81,12 +81,12 @@
       "post": {
         "title": "Beitrag",
         "audience": "Das sieht der Kunde",
-        "hint": "Für wen er ist und alles, was der Kunde sehen wird."
+        "hint": "Für wen er ist, alles, was der Kunde sehen wird, und das Briefing für Ihr Team."
       },
       "team": {
         "title": "Team",
         "audience": "Nur das Team",
-        "hint": "Wer daran arbeitet und was gebraucht wird. Der Kunde sieht diesen Schritt nie."
+        "hint": "Wer daran arbeitet und die Dateien des Teams. Der Kunde sieht diesen Schritt nie."
       },
       "publish": {
         "title": "Veröffentlichen",

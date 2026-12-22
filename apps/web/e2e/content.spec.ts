@@ -79,14 +79,16 @@ for (const { name, subdomain, client, m, files, shared } of LANGUAGES) {
       await expectNoViolations(page);
       await dialog.getByRole("button", { name: m.form.start }).click();
       const duration = formatEstimate(150, subdomain === "acme" ? "en" : "ar");
-      await expect(page.getByText(duration, { exact: true })).toHaveCount(2);
-      await expect(page.getByText(m.form.estimateTotal, { exact: true })).toBeVisible();
+      await expect(page.getByText(duration, { exact: true })).toHaveCount(1);
       await page.reload();
-      await expect(page.getByText(duration, { exact: true })).toHaveCount(2);
+      await expect(page.getByText(duration, { exact: true })).toHaveCount(1);
       await expect(page.getByRole("combobox", { name: m.work.mine })).toHaveText(
         m.work.in_progress,
       );
-      await expect(page.getByText(m.form.estimateTotal, { exact: true })).toBeVisible();
+      await page.getByRole("tab", { name: m.details.tabs.post }).click();
+      const brief = page.getByRole("region", { name: m.details.brief });
+      await expect(brief.getByText(m.form.estimateTotal, { exact: true })).toBeVisible();
+      await expect(brief.getByText(duration, { exact: true })).toBeVisible();
       await page.getByRole("button", { name: m.actionsFor.replace("{{name}}", title) }).click();
       await page.getByRole("menuitem", { name: m.delete.action }).click();
       const confirm = page.getByRole("alertdialog");
@@ -128,6 +130,7 @@ for (const { name, subdomain, client, m, files, shared } of LANGUAGES) {
       await page.getByRole("option", { name: client }).click();
       await page.getByLabel(m.form.title, { exact: true }).fill(title);
       await expect(page.getByText(m.form.titleRequired)).toBeHidden();
+      await page.getByLabel(m.form.notes, { exact: true }).fill(teamNote);
 
       await page.getByRole("button", { name: m.form.next }).click();
       await expect(page.getByRole("heading", { level: 2, name: m.steps.team.title })).toBeVisible();
@@ -136,7 +139,6 @@ for (const { name, subdomain, client, m, files, shared } of LANGUAGES) {
       await page.getByRole("option").first().click();
       await page.getByPlaceholder(m.form.assignmentNote).fill("Review artwork");
       await page.getByLabel(m.form.requireEstimate).check();
-      await page.getByLabel(m.form.notes, { exact: true }).fill(teamNote);
       // The team's own images sit beside its files, as on the post step.
       await page
         .getByLabel(files.addImages, { exact: true })
@@ -162,9 +164,10 @@ for (const { name, subdomain, client, m, files, shared } of LANGUAGES) {
       await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
       await expectNoViolations(page);
       await expectNoSideScroll(page);
+      await expect(page.getByRole("region", { name: m.details.brief })).toContainText(teamNote);
       await page.getByRole("tab", { name: m.details.tabs.team }).click();
       await expect(page).toHaveURL(/tab=team/);
-      await expect(page.getByText(teamNote)).toBeVisible();
+      await expect(page.getByText(teamNote)).toHaveCount(0);
       await expect(page.getByText(m.work.todo, { exact: true })).toBeVisible();
       await expect(page.getByText("Review artwork")).toBeVisible();
       await expect(page.getByRole("list", { name: m.details.teamImages })).toBeVisible();

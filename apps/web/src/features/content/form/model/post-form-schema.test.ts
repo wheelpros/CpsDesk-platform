@@ -74,8 +74,9 @@ describe("stageAfterSave", () => {
 
 describe("steps", () => {
   it("marks the steps holding failed fields, in order", () => {
+    const teammate = { userId: "", assignmentNote: "x".repeat(6000), requireEstimate: false };
     const result = postForm.safeParse(
-      values({ title: " ", link: "ftp://x", notes: "x".repeat(6000) }),
+      values({ title: " ", notes: "x".repeat(6000), teammates: [teammate] }),
     );
     expect(result.success).toBe(false);
     const errors = Object.fromEntries(

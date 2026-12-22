@@ -1,18 +1,12 @@
-import {
-  CONTENT_CAPTION_TEXT_MAX_LENGTH,
-  CONTENT_LINK_MAX_LENGTH,
-  CONTENT_SHAPES,
-} from "@cpsdesk/contracts";
+import { CONTENT_CAPTION_TEXT_MAX_LENGTH, CONTENT_LINK_MAX_LENGTH } from "@cpsdesk/contracts";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { FIELD_LABEL, FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { RichTextEditor } from "@/shared/ui/rich-text-editor";
 import type { PostFormValues } from "../../model/post-form-schema";
-import { Segmented } from "@/shared/ui/segmented";
-import { ShapeFrame } from "./shape-frame";
 
-/** The post's shape, caption and link. */
+/** The post's caption and link. */
 export function PostWordsFields({ form }: { form: UseFormReturn<PostFormValues> }) {
   const { t } = useTranslation();
   const { errors } = form.formState;
@@ -20,22 +14,6 @@ export function PostWordsFields({ form }: { form: UseFormReturn<PostFormValues> 
   const captionError = errors.caption?.message;
   return (
     <>
-      <Controller
-        control={form.control}
-        name="shape"
-        render={({ field: shape }) => (
-          <Segmented
-            label={t("content.form.shape")}
-            value={shape.value}
-            onChange={shape.onChange}
-            options={CONTENT_SHAPES.map((value) => ({
-              value,
-              label: t(`content.shape.${value}`),
-              icon: <ShapeFrame shape={value} />,
-            }))}
-          />
-        )}
-      />
       <Controller
         control={form.control}
         name="caption"

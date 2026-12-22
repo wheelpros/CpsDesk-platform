@@ -60,7 +60,8 @@
       "about": "Détails",
       "brief": "Brief",
       "teamMedia": "Images et fichiers de l'équipe",
-      "noNotes": "Aucune note pour l'équipe."
+      "noNotes": "Aucune note pour l'équipe.",
+      "showImage": "Afficher {{name}}"
     },
     "work": {
       "todo": "À faire",

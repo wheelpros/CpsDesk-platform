@@ -81,12 +81,12 @@
       "post": {
         "title": "Publicación",
         "audience": "El cliente ve esto",
-        "hint": "Para quién es y todo lo que verá el cliente."
+        "hint": "Para quién es, todo lo que verá el cliente y el brief para tu equipo."
       },
       "team": {
         "title": "Equipo",
         "audience": "Solo el equipo",
-        "hint": "Quién trabaja en ella y qué necesita. El cliente nunca ve este paso."
+        "hint": "Quién trabaja en ella y los archivos del equipo. El cliente nunca ve este paso."
       },
       "publish": {
         "title": "Publicar",

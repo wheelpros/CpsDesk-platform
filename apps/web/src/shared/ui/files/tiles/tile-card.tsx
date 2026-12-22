@@ -21,7 +21,8 @@ export function TileCard({ kind, name, size, url, pending, onRemove, disabled }:
   const { t } = useTranslation();
   return (
     <li className="grid content-start overflow-hidden rounded-xl border border-line bg-surface">
-      <div className="relative grid aspect-square place-items-center bg-canvas">
+      {/* A form may set --tile-aspect to preview pictures in the shape they'll have. */}
+      <div className="relative grid aspect-(--tile-aspect,1/1) place-items-center bg-canvas">
         {kind === "images" ? (
           url && <img src={url} alt="" className="absolute inset-0 size-full object-cover" />
         ) : (

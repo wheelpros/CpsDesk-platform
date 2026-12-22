@@ -1,7 +1,7 @@
 import type { StaffPost } from "@cpsdesk/contracts";
-import { formatEstimate, summarizeEstimates } from "../own-part/estimate-duration";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
+import { cn } from "@/shared/lib/cn";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
 import { FileList } from "@/shared/ui/file-list";
 import { PictureGrid } from "@/shared/ui/lightbox";
@@ -10,57 +10,32 @@ import { OwnEstimate } from "../own-part/own-estimate";
 import { OwnNote } from "../own-part/own-note";
 import { OwnStatusSelect } from "../own-part/own-status-select";
 import { WorkStatusPill } from "../own-part/work-status-pill";
-import { DetailFact, DetailPanel } from "@/shared/ui/detail-panel";
+import { DetailPanel } from "@/shared/ui/detail-panel";
 
-/** What only the agency sees: who works on it and how far each is, the brief, and the team's files. */
+/** What only the agency sees: who works on it and how far each is, and the team's files. */
 export function TeamTab({ post }: { post: StaffPost }) {
-  const { t, i18n } = useTranslation();
-  const estimates = summarizeEstimates(post.teammates);
+  const { t } = useTranslation();
   const hasMedia = post.teamImages.length > 0 || post.teamFiles.length > 0;
   return (
-    <div className="grid gap-4 wide:grid-cols-[minmax(0,1fr)_20rem] wide:gap-5.5">
-      <div className="grid content-start gap-4 wide:gap-5.5">
-        <DetailPanel id="post-people" title={t("content.form.people")}>
-          <TeamPeople post={post} />
-        </DetailPanel>
-        {hasMedia && (
-          <DetailPanel id="post-team-media" title={t("content.details.teamMedia")}>
-            <div className="grid gap-4">
-              {post.teamImages.length > 0 && (
-                <PictureGrid pictures={post.teamImages} label={t("content.details.teamImages")} />
-              )}
-              {post.teamFiles.length > 0 && <FileList files={post.teamFiles} empty="" />}
-            </div>
-          </DetailPanel>
-        )}
-      </div>
-      <DetailPanel id="post-brief" title={t("content.details.brief")} className="self-start">
-        <div className="grid gap-4 text-[13px]">
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
-            <DetailFact label={t("content.form.priority")}>
-              {t(`content.priority.${post.priority}`)}
-            </DetailFact>
-            <DetailFact label={t("content.details.author")}>
-              {post.author ? <bdi>{post.author}</bdi> : "—"}
-            </DetailFact>
-            {estimates.hasEstimates && (
-              <DetailFact label={t("content.form.estimateTotal")}>
-                <span className="block font-semibold tabular-nums">
-                  {estimates.total > 0
-                    ? formatEstimate(estimates.total, i18n.language)
-                    : t("content.form.estimatePending")}
-                </span>
-              </DetailFact>
-            )}
-          </dl>
-          <div className="grid gap-1">
-            <span className="text-xs text-ink-muted">{t("content.form.notes")}</span>
-            <p className="whitespace-pre-line">
-              {post.notes ? <bdi>{post.notes}</bdi> : t("content.details.noNotes")}
-            </p>
-          </div>
-        </div>
+    <div
+      className={cn(
+        "grid items-start gap-4 wide:gap-5.5",
+        hasMedia && "wide:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]",
+      )}
+    >
+      <DetailPanel id="post-people" title={t("content.form.people")}>
+        <TeamPeople post={post} />
       </DetailPanel>
+      {hasMedia && (
+        <DetailPanel id="post-team-media" title={t("content.details.teamMedia")}>
+          <div className="grid gap-4">
+            {post.teamImages.length > 0 && (
+              <PictureGrid pictures={post.teamImages} label={t("content.details.teamImages")} />
+            )}
+            {post.teamFiles.length > 0 && <FileList files={post.teamFiles} empty="" />}
+          </div>
+        </DetailPanel>
+      )}
     </div>
   );
 }

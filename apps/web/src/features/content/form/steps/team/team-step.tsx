@@ -6,7 +6,6 @@ import type { PostFormValues } from "../../model/post-form-schema";
 import { StepHeading } from "../step-heading";
 import { PeoplePicker } from "./people-picker";
 import { TeamMedia } from "./team-media";
-import { WorkBriefFields } from "./work-brief-fields";
 
 interface TeamStepProps {
   form: UseFormReturn<PostFormValues>;
@@ -19,7 +18,7 @@ interface TeamStepProps {
   disabled: boolean;
 }
 
-/** Step two, the agency's own: who works on it, how pressing it is, the brief and working files. */
+/** Step two, the agency's own: who works on it and the working files. */
 export function TeamStep(props: TeamStepProps) {
   const { form, people, post, disabled } = props;
   // Changing the team is for publishers and the author; others edit the rest.
@@ -41,9 +40,6 @@ export function TeamStep(props: TeamStepProps) {
             />
           )}
         />
-      </Card>
-      <Card className="grid gap-4.5 px-4 py-5 tablet:px-6">
-        <WorkBriefFields form={form} disabled={disabled} />
       </Card>
       <Card className="grid gap-4.5 px-4 py-5 tablet:px-6">
         <TeamMedia

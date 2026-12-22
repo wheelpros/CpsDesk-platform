@@ -20,7 +20,7 @@ interface UploadTileProps {
 export function UploadTile({ kind, upload, disabled }: UploadTileProps) {
   const { t } = useTranslation();
   return (
-    <li className="grid">
+    <li className="grid aspect-(--tile-aspect,auto)">
       <FileUploadTile
         kind={kind}
         label={t(kind === "images" ? "projects.files.addImages" : "projects.files.addFiles")}

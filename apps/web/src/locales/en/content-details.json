@@ -60,7 +60,8 @@
       "about": "Details",
       "brief": "Brief",
       "teamMedia": "Team images and files",
-      "noNotes": "No notes for the team."
+      "noNotes": "No notes for the team.",
+      "showImage": "Show {{name}}"
     },
     "work": {
       "todo": "To do",

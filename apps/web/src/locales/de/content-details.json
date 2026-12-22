@@ -60,7 +60,8 @@
       "about": "Details",
       "brief": "Briefing",
       "teamMedia": "Bilder und Dateien des Teams",
-      "noNotes": "Keine Notizen für das Team."
+      "noNotes": "Keine Notizen für das Team.",
+      "showImage": "{{name}} anzeigen"
     },
     "work": {
       "todo": "Zu erledigen",
