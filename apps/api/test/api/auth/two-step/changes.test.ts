@@ -94,6 +94,17 @@ describe("the Director's reset", () => {
     expect((await reset(director, id)).statusCode).toBe(404);
   });
 
+  it("cancels a sign-in that still waits for its code", async () => {
+    const person = browserOn(testApp);
+    await setUpApp(person, "account_manager");
+    const waiting = browserOn(testApp);
+    await waiting.signIn("account_manager");
+    expect((await waiting.get("/api/auth/two-step")).json().step).toBe("verify");
+    expect((await reset(director, await idOf(person))).statusCode).toBe(204);
+    expect((await waiting.get("/api/auth/two-step")).statusCode).toBe(410);
+    expect((await waiting.post("/api/auth/two-step/app")).statusCode).toBe(410);
+  });
+
   it("is the Director's alone, and never for themself", async () => {
     const client = browserOn(testApp);
     await client.signIn("client");

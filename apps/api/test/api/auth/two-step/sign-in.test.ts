@@ -165,11 +165,14 @@ describe("trusting a device", () => {
   it("ends when the password changes, also on the browser that changed it", async () => {
     const browser = browserOn(testApp, "beta");
     await setUpApp(browser, "account_manager", true);
+    const waiting = browserOn(testApp, "beta");
+    await waiting.signIn("account_manager");
     const changed = await browser.post("/api/auth/password", {
       currentPassword: DEMO_PASSWORD,
       newPassword: "a-brand-new-passphrase",
     });
     expect(changed.statusCode).toBe(204);
+    expect((await waiting.get("/api/auth/two-step")).statusCode).toBe(410);
     await browser.post("/api/auth/sign-out");
     const res = await browser.signIn("account_manager", "a-brand-new-passphrase");
     expect(res.json()).toEqual({ twoStep: true });
