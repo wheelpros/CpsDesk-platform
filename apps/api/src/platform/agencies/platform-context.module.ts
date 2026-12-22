@@ -1,6 +1,7 @@
 import { Module, type DynamicModule } from "@nestjs/common";
 import { APP_CONFIG, type AppConfig } from "../../config";
 import { AccountTokensRepository } from "../../core/auth/account-tokens/account-tokens.repository";
+import { InvitationMailer } from "../../core/auth/account-tokens/invitation/invitation.mailer";
 import { InvitationService } from "../../core/auth/account-tokens/invitation/invitation.service";
 import { SessionsRepository } from "../../core/auth/sessions/sessions.repository";
 import { DatabaseModule } from "../../core/database/database.module";
@@ -19,6 +20,7 @@ export class PlatformContextModule {
         { provide: APP_CONFIG, useValue: config },
         AccountTokensRepository,
         SessionsRepository,
+        InvitationMailer,
         InvitationService,
       ],
       exports: [APP_CONFIG],

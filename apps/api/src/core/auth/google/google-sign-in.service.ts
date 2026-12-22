@@ -1,17 +1,14 @@
-import { createHash, randomBytes } from "node:crypto";
 import { Inject, Injectable, Logger } from "@nestjs/common";
 import { agencyBySubdomain, type Actor, type AgencyRow, type Db } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
 import type { Browser } from "../sessions/browser-sessions";
 import { SessionsRepository } from "../sessions/sessions.repository";
 import { AuthService } from "../auth.service";
+import { hashToken, newToken } from "../tokens";
 import { GoogleLoginsRepository } from "./google-logins.repository";
 import { IDENTITY_PROVIDER, type IdentityProvider } from "./google-identity";
 
 const ATTEMPT_TTL_MS = 10 * 60 * 1000;
-
-const random = () => randomBytes(32).toString("base64url");
-const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
 
 /** Where the browser goes next. Failures always land on the agency's sign-in page. */
 export type GoogleStep =
@@ -41,13 +38,13 @@ export class GoogleSignInService {
   ) {}
 
   async start(agency: AgencyRow, returnOrigin: string, redirectPath: string) {
-    const state = `${agency.subdomain}.${random()}`;
-    const browserToken = random();
-    const codeVerifier = random();
-    const nonce = random();
+    const state = `${agency.subdomain}.${newToken()}`;
+    const browserToken = newToken();
+    const codeVerifier = newToken();
+    const nonce = newToken();
     await this.logins.create(agency.id, {
-      stateHash: sha256(state),
-      browserHash: sha256(browserToken),
+      stateHash: hashToken(state),
+      browserHash: hashToken(browserToken),
       codeVerifier,
       nonce,
       returnOrigin,
@@ -60,7 +57,7 @@ export class GoogleSignInService {
   async callback(state: string, code: string | undefined): Promise<GoogleStep> {
     const subdomain = state.split(".")[0] ?? "";
     const agency = await agencyBySubdomain(this.db, subdomain);
-    const login = agency ? await this.logins.findPendingByState(agency.id, sha256(state)) : null;
+    const login = agency ? await this.logins.findPendingByState(agency.id, hashToken(state)) : null;
     if (!agency || !login) return { ok: false, location: null, reason: "unknown_state" };
 
     const failed = (reason: string): GoogleStep => ({
@@ -78,17 +75,17 @@ export class GoogleSignInService {
     if (identity.nonce !== login.nonce) return failed("nonce_mismatch");
     if (!identity.emailVerified) return failed("email_unverified");
 
-    const user = await this.logins.findUserByEmail(agency.id, identity.email);
+    const user = await this.accounts.findUserByEmail(agency.id, identity.email);
     if (!user || user.status !== "active") return failed("no_account");
     // Once linked, only that Google account signs in, even if the address is later reused.
     if (user.googleSubject && user.googleSubject !== identity.subject)
       return failed("other_account");
 
-    const handoff = random();
+    const handoff = newToken();
     await this.logins.approve(agency.id, login.id, {
       userId: user.id,
       googleSubject: identity.subject,
-      handoffHash: sha256(handoff),
+      handoffHash: hashToken(handoff),
     });
     const finish = new URL(`${login.returnOrigin}/api/auth/google/finish`);
     finish.searchParams.set("code", handoff);
@@ -102,8 +99,9 @@ export class GoogleSignInService {
     browser: Browser,
     actor: Actor,
   ) {
-    const login = await this.logins.consume(agency.id, sha256(handoff));
-    if (!login?.userId || !browserToken || login.browserHash !== sha256(browserToken)) return null;
+    const login = await this.logins.consume(agency.id, hashToken(handoff));
+    if (!login?.userId || !browserToken || login.browserHash !== hashToken(browserToken))
+      return null;
     const user = await this.accounts.findActiveUser(agency.id, login.userId);
     if (!user) return null;
     const { session } = await this.auth.startSession(agency, user, browser, actor);

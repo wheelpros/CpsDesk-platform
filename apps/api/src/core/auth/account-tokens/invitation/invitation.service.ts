@@ -1,23 +1,15 @@
-import {
-  ConflictException,
-  GoneException,
-  Inject,
-  Injectable,
-  NotFoundException,
-} from "@nestjs/common";
+import { ConflictException, GoneException, Injectable, NotFoundException } from "@nestjs/common";
 import type { AcceptInvitation, Invitation, SendInvitation } from "@cpsdesk/contracts";
 import { hasJoined, type Actor, type AgencyRow } from "@cpsdesk/db";
-import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../../config";
-import { MailService } from "../../../mail/mail.service";
 import { hashPassword } from "../../password";
 import { SessionsRepository, type UserRow } from "../../sessions/sessions.repository";
-import { hashToken, newToken } from "../../tokens";
+import { hashToken } from "../../tokens";
 import { AccountTokensRepository } from "../account-tokens.repository";
-import { invitationEmail } from "./invitation.email";
-import { agencyNameIn } from "../agency-name";
+import { InvitationMailer } from "./invitation.mailer";
+import { STAFF_INVITATION_DAYS } from "./invitation-lifetimes";
 import { LINK_GONE } from "../password-reset/password-reset.service";
 
-const INVITATION_DAYS = 7;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
  * Invitations: a person added to the agency without a password gets a link
@@ -29,8 +21,7 @@ export class InvitationService {
   constructor(
     private readonly tokens: AccountTokensRepository,
     private readonly accounts: SessionsRepository,
-    private readonly mail: MailService,
-    @Inject(APP_CONFIG) private readonly config: AppConfig,
+    private readonly mailer: InvitationMailer,
   ) {}
 
   /**
@@ -43,29 +34,19 @@ export class InvitationService {
     if (hasJoined(user))
       throw new ConflictException("This person has already set up their account");
 
-    const token = newToken();
-    await this.tokens.issue(
+    const days = STAFF_INVITATION_DAYS;
+    const token = await this.tokens.issue(
       agency.id,
       {
         userId: user.id,
         purpose: "invite",
-        tokenHash: hashToken(token),
-        expiresAt: new Date(Date.now() + INVITATION_DAYS * 24 * 60 * 60 * 1000),
+        expiresAt: new Date(Date.now() + days * DAY_MS),
         createdBy: inviter?.id ?? null,
       },
       actor,
       "auth.invitation_sent",
     );
-    this.mail.sendInBackground(
-      invitationEmail({
-        locale: user.locale ?? agency.defaultLocale,
-        brand: { name: agencyNameIn(agency, user.locale), color: agency.brandColor },
-        to: { email: user.email, name: user.name },
-        inviter: inviter?.name ?? null,
-        url: webUrlOf(this.config, agency.subdomain, `/accept-invitation#token=${token}`),
-        days: INVITATION_DAYS,
-      }),
-    );
+    this.mailer.send(agency, { to: user, inviter: inviter?.name ?? null, token, days });
   }
 
   async details(agencyId: string, token: string): Promise<Invitation> {

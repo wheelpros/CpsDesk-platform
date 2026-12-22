@@ -14,7 +14,8 @@ import { FormStatus, PlainAuthLayout, switchLinkClass } from "../layout/auth-lay
 import { plainField, plainForm, plainSubmit } from "../plain-form";
 import { emailField } from "../fields";
 import { GoogleSignIn } from "./google-button";
-import { isConsentRedirect, safeRedirect } from "./safe-redirect";
+import { safeRedirect } from "@cpsdesk/contracts";
+import { isConsentRedirect } from "./consent-redirect";
 import { useCurrentUser, useSignIn } from "../use-session";
 
 const signInForm = z.object({

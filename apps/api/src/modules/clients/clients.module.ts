@@ -6,7 +6,6 @@ import { ClientAccountsService } from "./accounts/client-accounts.service";
 import { ClientDetailsService } from "./details/client-details.service";
 import { ClientInvitesRepository } from "./invitations/client-invites.repository";
 import { ClientInvitesService } from "./invitations/client-invites.service";
-import { InvitationMailer } from "../../core/auth/account-tokens/invitation/invitation.mailer";
 import { ClientDetailsRepository } from "./details/client-details.repository";
 import { ClientScopeService } from "./client-scope";
 import { ClientStaffController } from "./staff/client-staff.controller";
@@ -44,7 +43,6 @@ import { ClientTeamService } from "./team/client-team.service";
     ClientDetailsRepository,
     ClientInvitesService,
     ClientInvitesRepository,
-    InvitationMailer,
     ClientStaffService,
     ClientStaffRepository,
     ClientAccountsService,

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useAgency } from "@/shared/agency/agency-context";
 import { Button } from "@/shared/ui/button";
-import { safeRedirect } from "./safe-redirect";
+import { safeRedirect } from "@cpsdesk/contracts";
 
 /** "or", then Continue with Google, when the agency offers it. */
 export function GoogleSignIn({ redirect }: { redirect: string | undefined }) {

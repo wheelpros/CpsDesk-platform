@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { isConsentRedirect, safeRedirect } from "./safe-redirect";
+import { safeRedirect } from "@cpsdesk/contracts";
+import { isConsentRedirect } from "./consent-redirect";
 
 describe("safeRedirect", () => {
   it.each(["/", "/clients", "/clients?page=2"])("keeps the in-app path %s", (path) => {

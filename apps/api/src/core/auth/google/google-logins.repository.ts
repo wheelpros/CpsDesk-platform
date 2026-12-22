@@ -1,7 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { and, eq, gt, isNull, oauthLogins, sql, users, withTenant, type Db } from "@cpsdesk/db";
+import { and, eq, gt, isNull, oauthLogins, users, withTenant, type Db } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
-import type { UserRow } from "../sessions/sessions.repository";
 
 export type GoogleLoginRow = typeof oauthLogins.$inferSelect;
 
@@ -15,7 +14,7 @@ export interface NewGoogleLogin {
   expiresAt: Date;
 }
 
-/** oauth_logins, plus the user lookup and linking Google sign-in needs. One agency per call. */
+/** oauth_logins, plus the linking Google sign-in needs. One agency per call. */
 @Injectable()
 export class GoogleLoginsRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
@@ -40,16 +39,6 @@ export class GoogleLoginsRepository {
             gt(oauthLogins.expiresAt, new Date()),
           ),
         ),
-    );
-    return rows[0] ?? null;
-  }
-
-  async findUserByEmail(agencyId: string, email: string): Promise<UserRow | null> {
-    const rows = await withTenant(this.db, agencyId, (tx) =>
-      tx
-        .select()
-        .from(users)
-        .where(sql`lower(${users.email}) = ${email.toLowerCase()}`),
     );
     return rows[0] ?? null;
   }

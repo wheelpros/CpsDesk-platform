@@ -1,7 +1,8 @@
 import { Controller, Get, Inject, NotFoundException, Query, Req, Res } from "@nestjs/common";
 import { RouteConfig } from "@nestjs/platform-fastify";
+import { safeRedirect } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
-import type { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply } from "fastify";
 import { APP_CONFIG, googleConfig, type AppConfig } from "../../../config";
 import { CurrentActor } from "../../audit/current-actor";
 import type { ApiRequest } from "../../http/api-request";
@@ -9,20 +10,10 @@ import { CurrentAgency, NoTenant } from "../../tenancy/tenant.guard";
 import { Public } from "../auth.guard";
 import { BrowserSessions } from "../sessions/browser-sessions";
 import { hostCookieName, sessionCookieOptions } from "../sessions/session-cookie";
+import { SIGN_IN_RATE_LIMIT } from "../sign-in-rate-limit";
 import { GoogleSignInService } from "./google-sign-in.service";
 
 const ATTEMPT_SECONDS = 10 * 60;
-
-const SIGN_IN_RATE_LIMIT = {
-  rateLimit: {
-    max: (request: FastifyRequest) => request.server.signInAttemptLimit,
-    timeWindow: "15 minutes",
-  },
-};
-
-/** In-app paths only, so the round trip through Google can't end on another site. */
-const safeRedirectPath = (path: unknown) =>
-  typeof path === "string" && /^\/(?![/\\])/.test(path) ? path : "/";
 
 @Controller("auth/google")
 @Public()
@@ -46,7 +37,7 @@ export class GoogleController {
     const { url, browserToken } = await this.google.start(
       agency,
       returnOrigin,
-      safeRedirectPath(redirect),
+      safeRedirect(redirect),
     );
     reply.setCookie(this.browserCookie(), browserToken, {
       ...sessionCookieOptions(this.config),
@@ -98,7 +89,7 @@ export class GoogleController {
     if (!signedIn) return reply.redirect("/sign-in?error=google", 302);
 
     this.browsers.open(reply, signedIn.session);
-    return reply.redirect(safeRedirectPath(signedIn.redirectPath), 302);
+    return reply.redirect(safeRedirect(signedIn.redirectPath), 302);
   }
 
   private requireEnabled() {

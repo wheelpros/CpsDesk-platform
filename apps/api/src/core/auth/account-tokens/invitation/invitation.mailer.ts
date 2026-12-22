@@ -8,7 +8,8 @@ import { MailService } from "../../../mail/mail.service";
 
 export interface InvitationLetter {
   to: { email: string; name: string; locale: Locale | null };
-  inviter: string;
+  /** Null when the platform itself invites an agency's first Director. */
+  inviter: string | null;
   token: string;
   days: number;
 }
