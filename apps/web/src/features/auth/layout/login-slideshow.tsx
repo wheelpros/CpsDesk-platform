@@ -14,9 +14,10 @@ const prefersReducedMotion = () =>
  * The original portal's slideshow beside the Log In / Register form: full
  * height, one slide at a time with a crossfade, a caption over a dark fade and
  * a row of dots. It moves on every six seconds unless the visitor prefers
- * reduced motion, has paused it, or is pointing at or tabbed into it.
+ * reduced motion, has paused it, or is pointing at or tabbed into it. Phones
+ * leave it out and show the form alone.
  */
-export function LoginSlideshow({ className }: { className?: string }) {
+export function LoginSlideshow() {
   const { t } = useTranslation();
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(prefersReducedMotion);
@@ -43,7 +44,7 @@ export function LoginSlideshow({ className }: { className?: string }) {
     <section
       aria-roledescription="carousel"
       aria-label={t("loginSlides.label")}
-      className={cn("relative h-dvh overflow-hidden bg-brand text-on-slide", className)}
+      className="sticky top-0 col-start-1 row-start-1 h-dvh overflow-hidden bg-brand text-on-slide max-[900px]:hidden"
       onPointerEnter={() => setHeld(true)}
       onPointerLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
@@ -67,6 +68,8 @@ export function LoginSlideshow({ className }: { className?: string }) {
             alt=""
             draggable={false}
             decoding="async"
+            // Not fetched on a phone, where the slideshow is hidden.
+            loading="lazy"
             className="size-full object-cover select-none"
           />
           {/* Keeps the caption and dots readable over a pale image. */}
@@ -74,12 +77,12 @@ export function LoginSlideshow({ className }: { className?: string }) {
             aria-hidden
             className="absolute inset-0 bg-linear-to-t from-slide-shade/78 via-slide-shade/35 via-32% to-transparent to-62%"
           />
-          <figcaption className="absolute inset-x-12 bottom-15 z-10 max-[900px]:inset-x-6 max-[900px]:bottom-39.5">
-            <p className="m-0 max-w-[32ch] text-[28px] leading-tight max-[900px]:max-w-[15ch] max-[900px]:text-[26px] max-[900px]:leading-[1.2] max-[900px]:font-bold">
+          <figcaption className="absolute inset-x-12 bottom-15 z-10">
+            <p className="m-0 max-w-[32ch] text-[28px] leading-tight">
               <Caption slide={slide} text={slide.title} />
             </p>
             {slide.subtitle && (
-              <p className="mt-3 mb-0 max-w-[32ch] text-[15px] leading-[1.55] opacity-85 max-[900px]:mt-2.5 max-[900px]:text-sm">
+              <p className="mt-3 mb-0 max-w-[32ch] text-[15px] leading-[1.55] opacity-85">
                 <Caption slide={slide} text={slide.subtitle} />
               </p>
             )}
@@ -87,7 +90,7 @@ export function LoginSlideshow({ className }: { className?: string }) {
         </figure>
       ))}
       {count > 1 && (
-        <div className="absolute start-12 bottom-5.5 z-20 flex items-center gap-2 max-[900px]:start-6 max-[900px]:bottom-29">
+        <div className="absolute start-12 bottom-5.5 z-20 flex items-center gap-2">
           {slides.map((slide, index) => (
             <button
               key={slide.key}

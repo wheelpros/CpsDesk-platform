@@ -2,7 +2,7 @@ import type { Browser } from "@playwright/test";
 import ar from "../../src/locales/ar/index";
 import en from "../../src/locales/en/index";
 import { browseLikeAgencyVisitors } from "../support/environment";
-import { expect, slideshowIntro, type Page } from "../support/fixtures";
+import { expect, type Page } from "../support/fixtures";
 import { signIn } from "../support/forms";
 
 export type Copy = typeof en.messages;
@@ -35,13 +35,11 @@ export type Language = (typeof LANGUAGES)[number];
 
 export const emailOf = (role: string, { subdomain }: Language) => `${role}@${subdomain}.test`;
 
-/** Give every participant the same phone login and language handling as the first page. */
+/** Give every participant the same language handling as the first page. */
 export async function participantPage(browser: Browser, like: Page) {
   const context = await browser.newContext({ viewport: like.viewportSize() });
   await browseLikeAgencyVisitors(context);
-  const page = await context.newPage();
-  await page.addLocatorHandler(slideshowIntro(page), (intro) => intro.click());
-  return page;
+  return context.newPage();
 }
 
 export async function secondPerson(browser: Browser, language: Language, role: string, like: Page) {
