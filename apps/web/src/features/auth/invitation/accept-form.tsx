@@ -13,7 +13,7 @@ import { newPasswordField, PASSWORD_MIN_LENGTH } from "../fields";
 import { FormStatus } from "../layout/auth-layout";
 import { PasswordLengthHint } from "../password/password-length-hint";
 import { plainField, plainForm, plainSubmit } from "../plain-form";
-import type { useAcceptInvitation } from "../use-session";
+import { needsCode, type useAcceptInvitation } from "../use-session";
 import { invitationProblem } from "./invitation-problem";
 
 const acceptForm = z.object({
@@ -45,7 +45,10 @@ export function AcceptForm({ token, invitation, accept }: AcceptFormProps) {
     if (accept.isPending) return;
     accept.mutate(
       { token, ...fields },
-      { onSuccess: () => void navigate({ to: "/", replace: true }) },
+      {
+        onSuccess: (reply) =>
+          void navigate({ to: needsCode(reply) ? "/two-step" : "/", replace: true }),
+      },
     );
   });
   const clear = (field: keyof AcceptFields) => () => {

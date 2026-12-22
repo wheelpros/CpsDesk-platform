@@ -7,6 +7,8 @@ const API_TARGET = process.env.API_TARGET ?? "http://127.0.0.1:3100";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Two dev servers started together must not share one cache of prepared dependencies.
+  cacheDir: process.env.VITE_CACHE_DIR,
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },

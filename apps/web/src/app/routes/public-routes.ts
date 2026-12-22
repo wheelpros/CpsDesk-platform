@@ -5,6 +5,7 @@ import { ForgotPasswordPage } from "@/features/auth/password/forgot-password-pag
 import { ResetPasswordPage } from "@/features/auth/password/reset-password-page";
 import { SignInPage } from "@/features/auth/sign-in/sign-in-page";
 import { SignUpPage } from "@/features/auth/sign-up/sign-up-page";
+import { TwoStepPage } from "@/features/auth/two-step/two-step-page";
 import { BookPage } from "@/features/meetings/book/book-page";
 import { rootRoute } from "./root-route";
 
@@ -17,6 +18,13 @@ export const signInRoute = createRoute({
     notice: z.enum(["password-reset"]).optional().catch(undefined),
   }),
   component: SignInPage,
+});
+
+export const twoStepRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/two-step",
+  validateSearch: z.object({ redirect: z.string().optional() }),
+  component: TwoStepPage,
 });
 
 export const signUpRoute = createRoute({

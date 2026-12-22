@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link, Navigate, useSearch } from "@tanstack/react-router";
+import { Link, Navigate, useNavigate, useSearch } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { ArrowRight, Lock, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -16,7 +16,7 @@ import { emailField } from "../fields";
 import { GoogleSignIn } from "./google-button";
 import { safeRedirect } from "@cpsdesk/contracts";
 import { isConsentRedirect } from "./consent-redirect";
-import { useCurrentUser, useSignIn } from "../use-session";
+import { needsCode, useCurrentUser, useSignIn } from "../use-session";
 
 const signInForm = z.object({
   email: emailField,
@@ -29,6 +29,7 @@ export function SignInPage() {
   const { user } = useCurrentUser();
   const { redirect, error, notice } = useSearch({ from: "/sign-in" });
   const signIn = useSignIn();
+  const navigate = useNavigate();
   const form = useForm<SignInForm>({
     resolver: zodResolver(signInForm),
     // Errors appear when a field is left, and clear on the first keystroke that follows.
@@ -42,7 +43,13 @@ export function SignInPage() {
   const resumeConsent = isConsentRedirect(target);
   if (user) return <Navigate to={target} reloadDocument={resumeConsent} replace />;
 
-  const submit = form.handleSubmit((values) => signIn.mutate(values));
+  const submit = form.handleSubmit((values) =>
+    signIn.mutate(values, {
+      onSuccess: (reply) => {
+        if (needsCode(reply)) void navigate({ to: "/two-step", search: { redirect } });
+      },
+    }),
+  );
   const failure = signIn.error
     ? signInFailureKey(signIn.error)
     : error === "google" && "auth.googleFailed";

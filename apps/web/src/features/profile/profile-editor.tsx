@@ -13,6 +13,7 @@ import { DevicesGroup } from "./devices/devices-group";
 import { profileApi, PROFILE } from "./profile-api";
 import { ProfileIdentity } from "./profile-identity";
 import { SecurityGroup } from "./security/security-group";
+import { TwoStepGroup } from "./two-step/two-step-group";
 
 /** The photo and the contact details, saved together; the password has its own dialog. */
 export function ProfileEditor({ profile }: { profile: MyProfile }) {
@@ -44,6 +45,7 @@ export function ProfileEditor({ profile }: { profile: MyProfile }) {
       <Card>
         <ContactForm form={form} hasJobTitle={profile.company !== null} onSubmit={draft.onSave} />
         <SecurityGroup email={profile.email} />
+        {!demo && <TwoStepGroup />}
         {!demo && <DevicesGroup />}
       </Card>
       <UnsavedBar {...draft} />

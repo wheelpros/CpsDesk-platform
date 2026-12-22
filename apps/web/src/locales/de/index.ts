@@ -2,6 +2,7 @@
 import { mergeAreas } from "../merge-areas";
 import common from "./common.json" with { type: "json" };
 import auth from "./auth.json" with { type: "json" };
+import authTwoStep from "./auth-two-step.json" with { type: "json" };
 import clients from "./clients.json" with { type: "json" };
 import clientProfile from "./client-profile.json" with { type: "json" };
 import profile from "./profile.json" with { type: "json" };
@@ -47,6 +48,7 @@ import reportsDetails from "./reports-details.json" with { type: "json" };
 export default mergeAreas(
   common,
   auth,
+  authTwoStep,
   clients,
   clientProfile,
   profile,

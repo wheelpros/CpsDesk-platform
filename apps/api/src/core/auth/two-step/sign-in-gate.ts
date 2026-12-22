@@ -7,6 +7,7 @@ import type { Browser } from "../sessions/browser-sessions";
 import type { StartedSession } from "../sessions/session.service";
 import type { UserRow } from "../sessions/sessions.repository";
 import { hashToken, newToken } from "../tokens";
+import { TwoStepCodesService } from "./codes/two-step-codes.service";
 import type { TwoStepVault } from "./codes/two-step-vault";
 import { TWO_STEP_VAULT } from "./codes/two-step-vault.provider";
 import { PendingSignInsRepository } from "./pending/pending-sign-ins.repository";
@@ -33,6 +34,7 @@ export class SignInGate {
   constructor(
     @Inject(TWO_STEP_VAULT) private readonly vault: TwoStepVault | null,
     private readonly auth: AuthService,
+    private readonly codes: TwoStepCodesService,
     private readonly settings: TwoStepSettingsRepository,
     private readonly devices: KnownDevicesRepository,
     private readonly pending: PendingSignInsRepository,
@@ -45,7 +47,10 @@ export class SignInGate {
     actor: Actor,
   ): Promise<Admission> {
     if (await this.needsCode(user, browser)) {
-      return { kind: "code_needed", pending: await this.hold(user, false) };
+      const pending = await this.hold(user, false);
+      const settings = await this.settings.find(agency.id, user.id);
+      if (settings?.method === "email") await this.codes.email(agency, user);
+      return { kind: "code_needed", pending };
     }
     const started = await this.auth.startSession(agency, user, browser, actor);
     return { kind: "signed_in", ...started };

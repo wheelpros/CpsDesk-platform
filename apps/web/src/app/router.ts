@@ -10,6 +10,7 @@ import { appRoute } from "./routes/app-route";
 import {
   signInRoute,
   signUpRoute,
+  twoStepRoute,
   forgotPasswordRoute,
   resetPasswordRoute,
   acceptInvitationRoute,
@@ -52,6 +53,7 @@ import { trackingRoute } from "./routes/tracking-route";
 const routeTree = rootRoute.addChildren([
   signInRoute,
   signUpRoute,
+  twoStepRoute,
   forgotPasswordRoute,
   resetPasswordRoute,
   acceptInvitationRoute,
