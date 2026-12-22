@@ -34,7 +34,7 @@ Invitation delivery and removal of stored phase files start after commit. If the
 
 1. Deploy with `MCP_ADMIN_CHANGES` off. No new schema migration is required. Keep the Step 4 confirmation migrations and expiry worker in place.
 2. On an approved demo agency, the feature requires `MCP_PILOT`, `MCP_CORE_READS`, `MCP_CONFIRMED_CHANGES`, `MCP_SHARED_CHANGES` and `MCP_ADMIN_CHANGES`. Set the same flags on every replica. Staff reads remain a separate option.
-3. Allow only the needed choices per app and approve a fresh connection. With all Step 5 tools and these seven enabled, a fully approved Director can discover 90 tools. Follow every `nextCursor` in `tools/list`. Verify both real hosts separately before wider release.
+3. Allow only the needed choices per app and approve a fresh connection. With all Step 5 tools and these seven enabled, a fully approved Director can discover 91 tools. Follow every `nextCursor` in `tools/list`. Verify both real hosts separately before wider release.
 4. To withdraw these tools, disable the specific area or turn off `MCP_ADMIN_CHANGES` across replicas. This blocks pending administrative proposals. Completed changes remain. Re-enabling can restore previous approvals. Disconnect grants to end them permanently. Before rolling back to an older binary, remove the new scopes from policy and disconnect affected grants.
 
 ## Regression coverage

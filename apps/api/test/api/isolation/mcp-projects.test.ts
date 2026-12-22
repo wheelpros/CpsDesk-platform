@@ -82,6 +82,7 @@ it("includes only live milestones even for the Director's own drafts", async () 
     title: "Website relaunch",
     status: "active",
     endDate: "2026-03-30",
+    estimate: { minutes: 0, missing: 0 },
     milestones: {
       items: [{ id: expect.any(String), title: "Ready", dueDate: null }],
       page: 1,

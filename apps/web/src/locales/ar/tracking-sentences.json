@@ -52,8 +52,9 @@
         "teammates_added": "أضاف <who>{{who}}</who> زملاء إلى المرحلة <what>{{what}}</what>",
         "team_status_set": "حدّد <who>{{who}}</who> تقدّم الفريق في <what>{{what}}</what>",
         "own_status_changed": "حدّث <who>{{who}}</who> تقدّمه في <what>{{what}}</what>",
-        "own_note_changed": "حدّث <who>{{who}}</who> ملاحظته على <what>{{what}}</what>",
-        "client_notified": "أبلغ <who>{{who}}</who> العميل بـ <what>{{what}}</what>"
+        "client_notified": "أبلغ <who>{{who}}</who> العميل بـ <what>{{what}}</what>",
+        "own_estimate_changed": "عدّل <who>{{who}}</who> تقدير وقته في <what>{{what}}</what>",
+        "own_note_changed": "حدّث <who>{{who}}</who> ملاحظته على <what>{{what}}</what>"
       },
       "content": {
         "created": "أنشأ <who>{{who}}</who> المنشور <what>{{what}}</what>",

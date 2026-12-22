@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { type AccessScope } from "../connected-apps/access";
 import { assignmentStatusSchema } from "../phases/replies";
+import { estimateFields } from "../shared/estimates";
 import { readPage, readPageOf, recordInput } from "./paging";
 
 export const coreReadAreas = {
@@ -89,7 +90,9 @@ export const readRecord = recordInput;
 export const teamInput = recordInput.extend({ page: readPage });
 const teammate = z.strictObject({ id: z.uuid(), name: z.string(), role: z.string().nullable() });
 export const clientTeamOutput = readPageOf(teammate);
-export const phaseTeamOutput = readPageOf(teammate.extend({ status: assignmentStatusSchema }));
+export const phaseTeamOutput = readPageOf(
+  teammate.extend({ status: assignmentStatusSchema, ...estimateFields }),
+);
 export const myPhasesOutput = readPageOf(
   z.strictObject({
     phaseId: z.uuid(),
@@ -98,5 +101,6 @@ export const myPhasesOutput = readPageOf(
     title: z.string(),
     dueDate: z.iso.date().nullable(),
     myStatus: assignmentStatusSchema,
+    ...estimateFields,
   }),
 );

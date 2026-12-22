@@ -5,10 +5,12 @@ import { cn } from "@/shared/lib/cn";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
 import { FileList } from "@/shared/ui/file-list";
 import { PictureGrid } from "@/shared/ui/lightbox";
-import { EstimateLine } from "../own-part/estimate-line";
-import { OwnEstimate } from "../own-part/own-estimate";
+import { EstimateLine } from "@/shared/estimates/estimate-line";
+import { OwnEstimate } from "@/shared/estimates/own-estimate";
+import { contentApi } from "../../content-api";
 import { OwnNote } from "../own-part/own-note";
 import { OwnStatusSelect } from "../own-part/own-status-select";
+import { useRefreshContent } from "../own-part/use-refresh-content";
 import { WorkStatusPill } from "../own-part/work-status-pill";
 import { DetailPanel } from "@/shared/ui/detail-panel";
 
@@ -44,6 +46,7 @@ export function TeamTab({ post }: { post: StaffPost }) {
 function TeamPeople({ post }: { post: StaffPost }) {
   const { t } = useTranslation();
   const me = useSignedInUser();
+  const refresh = useRefreshContent();
   if (post.teammates.length === 0) {
     return <p className="text-[13px] text-ink-muted">{t("content.details.noPeople")}</p>;
   }
@@ -65,12 +68,7 @@ function TeamPeople({ post }: { post: StaffPost }) {
                 )}
               </div>
               {mine ? (
-                <OwnStatusSelect
-                  postId={post.id}
-                  status={person.status}
-                  requireEstimate={person.requireEstimate}
-                  minutes={person.estimateMinutes}
-                />
+                <OwnStatusSelect postId={post.id} part={person} />
               ) : (
                 <WorkStatusPill status={person.status} />
               )}
@@ -81,7 +79,15 @@ function TeamPeople({ post }: { post: StaffPost }) {
                 <bdi>{person.assignmentNote}</bdi>
               </p>
             )}
-            {mine ? <OwnEstimate postId={post.id} part={person} /> : <EstimateLine {...person} />}
+            {mine ? (
+              <OwnEstimate
+                part={person}
+                save={(minutes) => contentApi.setMyEstimate(post.id, minutes)}
+                refresh={refresh}
+              />
+            ) : (
+              <EstimateLine {...person} />
+            )}
             {mine ? (
               <OwnNote postId={post.id} note={person.workNote} />
             ) : (

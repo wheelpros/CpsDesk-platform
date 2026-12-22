@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { estimateFromFields, formatEstimate, summarizeEstimates } from "./estimate-duration";
 
-describe("content estimates", () => {
+describe("estimates", () => {
   it.each([
     ["", "15", 15],
     ["2", "", 120],
@@ -22,11 +22,12 @@ describe("content estimates", () => {
   it("totals submitted estimates and detects estimate requirements", () => {
     expect(
       summarizeEstimates([
-        { requireEstimate: true, estimateMinutes: 75 },
-        { requireEstimate: false, estimateMinutes: 90 },
-        { requireEstimate: true, estimateMinutes: null },
-        { requireEstimate: false, estimateMinutes: null },
+        { requireEstimate: true, estimateMinutes: 75, active: true },
+        { requireEstimate: false, estimateMinutes: 90, active: false },
+        { requireEstimate: true, estimateMinutes: null, active: true },
+        { requireEstimate: true, estimateMinutes: null, active: false },
+        { requireEstimate: false, estimateMinutes: null, active: true },
       ]),
-    ).toEqual({ total: 165, hasEstimates: true });
+    ).toEqual({ total: 165, missing: 1, hasEstimates: true });
   });
 });

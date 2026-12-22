@@ -27,7 +27,14 @@ it("rejects an oversized page, contact fields or private milestone notes", () =>
   for (const items of [Array(11).fill(company), [{ ...company, email: "private@example.test" }]]) {
     expect(searchClientsOutput.safeParse({ ...page, items }).success).toBe(false);
   }
-  const project = { id: randomUUID(), title: "Example", status: "active", endDate: "2026-03-30" };
+  const estimate = { minutes: 90, missing: 1 };
+  const project = {
+    id: randomUUID(),
+    title: "Example",
+    status: "active",
+    endDate: "2026-03-30",
+    estimate,
+  };
   const item = { id: randomUUID(), title: "Release", dueDate: null };
   expect(
     getProjectOutput.safeParse({ ...project, milestones: { ...page, items: [item] } }).success,

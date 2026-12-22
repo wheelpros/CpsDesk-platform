@@ -75,6 +75,8 @@ export function presentPhase(
       photoUrl: photoUrlOf(teammate.id, teammate.photoSha256),
       workNote: teammate.workNote,
       status: teammate.status,
+      requireEstimate: teammate.requireEstimate,
+      estimateMinutes: teammate.estimateMinutes,
       active: teammate.active,
     })),
     can: {

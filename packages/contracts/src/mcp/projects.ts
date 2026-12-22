@@ -2,6 +2,7 @@ import { z } from "zod";
 import { PHASE_TITLE_MAX_LENGTH } from "../phases/limits";
 import { PROJECT_TITLE_MAX_LENGTH } from "../projects/limits";
 import { projectStatusSchema } from "../projects/replies";
+import { estimateTotalSchema } from "../shared/estimates";
 import { readPage, readPageOf, recordInput } from "./paging";
 
 const project = z.strictObject({
@@ -26,5 +27,7 @@ export type ProjectBriefListQuery = z.infer<typeof listProjectsInput>;
 
 export const getProjectOutput = project.extend({
   endDate: z.iso.date(),
+  /** Everyone's time on the published phases. */
+  estimate: estimateTotalSchema,
   milestones: readPageOf(milestone),
 });

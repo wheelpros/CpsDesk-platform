@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { offsetOf } from "../../../core/http/paging";
-import { PAGE_SIZE, type AssignmentStatus } from "@cpsdesk/contracts";
+import { PAGE_SIZE, type AssignmentStatus, type EstimatedPart } from "@cpsdesk/contracts";
 import {
   and,
   asc,
@@ -34,6 +34,8 @@ const assignmentFields = {
   title: projectPhases.title,
   dueDate: phaseDue,
   myStatus: phaseAssignments.status,
+  requireEstimate: phaseAssignments.requireEstimate,
+  estimateMinutes: phaseAssignments.estimateMinutes,
 };
 
 async function countAssigned(tx: TenantTx, viewer: StaffViewer) {
@@ -50,7 +52,7 @@ function assignedTo(viewer: StaffViewer) {
   return and(eq(phaseAssignments.userId, viewer.id), projectScope(viewer), phaseScope(viewer));
 }
 
-export interface MyPhaseRow {
+export interface MyPhaseRow extends EstimatedPart {
   phaseId: string;
   projectId: string;
   projectTitle: string;

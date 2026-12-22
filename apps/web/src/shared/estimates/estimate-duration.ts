@@ -1,4 +1,4 @@
-import { CONTENT_ESTIMATE_MAX_MINUTES } from "@cpsdesk/contracts";
+import { ESTIMATE_MAX_MINUTES, type EstimatedPart } from "@cpsdesk/contracts";
 
 function parseWholeNumber(input: string) {
   const digits = input
@@ -11,12 +11,7 @@ export function estimateFromFields(hoursInput: string, minutesInput: string) {
   const hours = parseWholeNumber(hoursInput);
   const minutes = parseWholeNumber(minutesInput);
   const total = hours * 60 + minutes;
-  if (
-    minutes > 59 ||
-    !Number.isInteger(total) ||
-    total <= 0 ||
-    total > CONTENT_ESTIMATE_MAX_MINUTES
-  ) {
+  if (minutes > 59 || !Number.isInteger(total) || total <= 0 || total > ESTIMATE_MAX_MINUTES) {
     return null;
   }
   return total;
@@ -38,11 +33,13 @@ export function formatEstimate(total: number, language: string) {
     .join(" ");
 }
 
-export function summarizeEstimates(
-  members: readonly { requireEstimate: boolean; estimateMinutes: number | null }[],
-) {
+/** Several people's time together; someone deactivated isn't waited for. */
+export function summarizeEstimates(members: readonly (EstimatedPart & { active: boolean })[]) {
   return {
     total: members.reduce((sum, member) => sum + (member.estimateMinutes ?? 0), 0),
+    missing: members.filter(
+      (member) => member.active && member.requireEstimate && member.estimateMinutes === null,
+    ).length,
     hasEstimates: members.some(
       (member) => member.requireEstimate || member.estimateMinutes !== null,
     ),

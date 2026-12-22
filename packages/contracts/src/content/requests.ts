@@ -1,6 +1,7 @@
 /* What staff and clients send about content posts. */
 import { z } from "zod";
 import { optionalText } from "../shared/contact-fields";
+import { estimateMinutesSchema } from "../shared/estimates";
 import { idempotencyKeySchema, isoDateSchema } from "../projects/requests";
 import {
   CONTENT_APPROVAL_TEXT_MAX_LENGTH,
@@ -17,7 +18,6 @@ import {
   CONTENT_TITLE_MAX_LENGTH,
   CONTENT_TYPES,
   CONTENT_WORK_NOTE_MAX_LENGTH,
-  CONTENT_ESTIMATE_MAX_MINUTES,
   CONTENT_WORK_STATUSES,
 } from "./limits";
 
@@ -89,12 +89,12 @@ export type ContentTeamQuery = z.infer<typeof contentTeamQuerySchema>;
 
 export const myPostStatusSchema = z.object({
   status: z.enum(CONTENT_WORK_STATUSES),
-  estimateMinutes: z.int().positive().max(CONTENT_ESTIMATE_MAX_MINUTES).optional(),
+  estimateMinutes: estimateMinutesSchema.optional(),
 });
 export type MyPostStatus = z.infer<typeof myPostStatusSchema>;
 
 export const myPostEstimateSchema = z.object({
-  estimateMinutes: z.int().positive().max(CONTENT_ESTIMATE_MAX_MINUTES),
+  estimateMinutes: estimateMinutesSchema,
 });
 export type MyPostEstimate = z.infer<typeof myPostEstimateSchema>;
 

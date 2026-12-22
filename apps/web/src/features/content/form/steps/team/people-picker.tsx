@@ -8,6 +8,7 @@ import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { Combobox } from "@/shared/ui/combobox";
+import { RequireEstimate } from "@/shared/estimates/require-estimate";
 import { isolate } from "@/shared/lib/bidi";
 import { Textarea } from "@/shared/ui/textarea";
 import { WorkStatusPill } from "../../../details/own-part/work-status-pill";
@@ -87,15 +88,11 @@ export function PeoplePicker({ people, post, value, onChange, disabled }: People
                 value={row.assignmentNote}
                 onChange={(event) => update(row.id, { assignmentNote: event.target.value })}
               />
-              <label className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  checked={row.requireEstimate}
-                  disabled={disabled}
-                  onChange={(event) => update(row.id, { requireEstimate: event.target.checked })}
-                />
-                {t("content.form.requireEstimate")}
-              </label>
+              <RequireEstimate
+                checked={row.requireEstimate}
+                disabled={disabled}
+                onChange={(requireEstimate) => update(row.id, { requireEstimate })}
+              />
             </li>
           ))}
         </ul>

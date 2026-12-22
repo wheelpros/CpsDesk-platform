@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import type { StaffProject } from "@cpsdesk/contracts";
-import { CircleCheck, Layers, Plus, Timer } from "lucide-react";
+import { CircleCheck, Clock, Layers, Plus, Timer } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { EstimateTotal } from "@/shared/estimates/estimate-total";
 import { buttonVariants } from "@/shared/ui/button";
 import { PageHeader } from "@/shared/ui/page-header";
 import { StatTiles } from "@/shared/ui/stat-tiles";
@@ -42,6 +43,11 @@ export function StaffProjectView({ project }: { project: StaffProject }) {
             label: t("projects.phases.inProgress"),
             value: project.phaseCounts.inProgress,
             icon: Timer,
+          },
+          {
+            label: t("estimates.total"),
+            value: <EstimateTotal {...project.estimate} />,
+            icon: Clock,
           },
         ]}
       />

@@ -113,7 +113,7 @@ it("offers and executes all 16 approved reads across replicas without exposing i
     unreadNotifications: expect.any(Number),
   });
   expect(await read(token, "list_my_phases")).toMatchObject({
-    items: [{ phaseId: own.phase, myStatus: "todo" }],
+    items: [{ phaseId: own.phase, myStatus: "todo", estimateMinutes: null }],
   });
   expect(await read(token, "search_clients")).toMatchObject({
     items: expect.arrayContaining([expect.objectContaining({ id: own.client })]),

@@ -8,27 +8,20 @@ import { DASHBOARD } from "../dashboard-queries";
 /** The viewer's own progress, in the terms of the task's kind. A report moves on its own page. */
 export function MyStatusCell({ item, wide }: { item: MyWorkItem; wide?: boolean }) {
   if (item.type === "phase") {
+    const part = { ...item, status: item.myStatus };
     return (
       <OwnPhaseStatus
         projectId={item.projectId}
         phaseId={item.phaseId}
-        status={item.myStatus}
+        part={part}
         alsoRefresh={DASHBOARD}
         wide={wide}
       />
     );
   }
   if (item.type === "content") {
-    return (
-      <OwnPostStatus
-        requireEstimate={item.requireEstimate}
-        minutes={item.estimateMinutes}
-        postId={item.postId}
-        status={item.myStatus}
-        alsoRefresh={DASHBOARD}
-        wide={wide}
-      />
-    );
+    const part = { ...item, status: item.myStatus };
+    return <OwnPostStatus postId={item.postId} part={part} alsoRefresh={DASHBOARD} wide={wide} />;
   }
   if (item.type === "report") return <StageBadge stage={item.stage} />;
   return <LeadTaskStatus leadId={item.leadId} alsoRefresh={DASHBOARD} wide={wide} />;

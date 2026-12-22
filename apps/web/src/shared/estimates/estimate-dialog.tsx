@@ -43,7 +43,7 @@ export function EstimateDialog({
   };
   const fields = [
     { name: "hours", value: hours, change: setHours },
-    { name: "minuteField", value: minutes, change: setMinutes },
+    { name: "minutes", value: minutes, change: setMinutes },
   ] as const;
 
   return (
@@ -63,7 +63,7 @@ export function EstimateDialog({
         }}
       >
         <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{t("content.form.estimateHint")}</DialogDescription>
+        <DialogDescription>{t("estimates.hint")}</DialogDescription>
         <form
           className="grid gap-4"
           onSubmit={(event) => {
@@ -75,7 +75,7 @@ export function EstimateDialog({
           <div className="grid grid-cols-2 gap-3">
             {fields.map(({ name, value, change }) => (
               <label className="grid gap-1.5 text-sm font-medium" key={name}>
-                {t(`content.form.${name}`)}
+                {t(`estimates.${name}`)}
                 <Input
                   inputMode="numeric"
                   value={value}
@@ -89,7 +89,7 @@ export function EstimateDialog({
           </div>
           {invalid && (
             <p role="alert" id={id} className="text-sm text-danger">
-              {t("content.form.estimateInvalid")}
+              {t("estimates.invalid")}
             </p>
           )}
           <div className="flex flex-wrap gap-2">
@@ -112,7 +112,7 @@ export function EstimateDialog({
             </output>
             <div className="flex gap-2">
               <Button type="button" variant="ghost" onClick={close} disabled={pending}>
-                {t("content.form.cancelStart")}
+                {t("estimates.cancel")}
               </Button>
               <Button type="submit" disabled={pending}>
                 {action}

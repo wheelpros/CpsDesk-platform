@@ -52,8 +52,9 @@
         "teammates_added": "<who>{{who}}</who> ha aggiunto colleghi alla fase <what>{{what}}</what>",
         "team_status_set": "<who>{{who}}</who> ha impostato l’avanzamento del team su <what>{{what}}</what>",
         "own_status_changed": "<who>{{who}}</who> ha aggiornato il proprio avanzamento su <what>{{what}}</what>",
-        "own_note_changed": "<who>{{who}}</who> ha aggiornato la propria nota su <what>{{what}}</what>",
-        "client_notified": "<who>{{who}}</who> ha avvisato il cliente di <what>{{what}}</what>"
+        "client_notified": "<who>{{who}}</who> ha avvisato il cliente di <what>{{what}}</what>",
+        "own_estimate_changed": "<who>{{who}}</who> ha modificato la propria stima di tempo su <what>{{what}}</what>",
+        "own_note_changed": "<who>{{who}}</who> ha aggiornato la propria nota su <what>{{what}}</what>"
       },
       "content": {
         "created": "<who>{{who}}</who> ha creato il post <what>{{what}}</what>",

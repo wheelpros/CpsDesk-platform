@@ -1,0 +1,22 @@
+{
+  "estimates": {
+    "require": "Require an estimate when starting",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "hint": "Enter your estimated duration.",
+    "invalid": "Enter a positive duration in whole hours and 0 to 59 minutes within the supported range.",
+    "pending": "Estimate pending",
+    "label": "Estimate",
+    "total": "Total estimated time",
+    "start": "Start work",
+    "finish": "Finish work",
+    "cancel": "Cancel",
+    "add": "Add estimate",
+    "change": "Change",
+    "changeTitle": "Change your estimate",
+    "save": "Save estimate",
+    "saved": "Your estimate was saved.",
+    "missing_one": "{{count}} estimate to come",
+    "missing_other": "{{count}} estimates to come"
+  }
+}

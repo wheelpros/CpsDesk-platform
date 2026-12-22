@@ -1,6 +1,7 @@
 import type { AssignmentStatus, StaffPhase } from "@cpsdesk/contracts";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { RequireEstimate } from "@/shared/estimates/require-estimate";
 import { cn } from "@/shared/lib/cn";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
 import { Button } from "@/shared/ui/button";
@@ -14,6 +15,7 @@ export interface RowPerson {
   role: string | null;
   photoUrl: string | null;
   status: AssignmentStatus;
+  requireEstimate: boolean;
   workNote: string | null;
   isMe: boolean;
   /** On the phase as saved; someone just added has no note yet. */
@@ -24,6 +26,7 @@ interface PersonRowProps {
   person: RowPerson;
   phase?: StaffPhase;
   onStatus: (status: AssignmentStatus) => void;
+  onRequireEstimate: (required: boolean) => void;
   onRemove: () => void;
   disabled: boolean;
 }
@@ -33,7 +36,8 @@ interface PersonRowProps {
  * and role (wrapping, never pushed aside), then their status at the end of
  * the line. Only the signed-in person writes their own note.
  */
-export function PersonRow({ person, phase, onStatus, onRemove, disabled }: PersonRowProps) {
+export function PersonRow(props: PersonRowProps) {
+  const { person, phase, onStatus, onRequireEstimate, onRemove, disabled } = props;
   const { t } = useTranslation();
   const ownsNote = person.isMe && person.isSaved && phase;
   return (
@@ -84,6 +88,13 @@ export function PersonRow({ person, phase, onStatus, onRemove, disabled }: Perso
             <X aria-hidden />
           </Button>
         </span>
+      </div>
+      <div className="ps-11.5">
+        <RequireEstimate
+          checked={person.requireEstimate}
+          onChange={onRequireEstimate}
+          disabled={disabled}
+        />
       </div>
       {ownsNote ? (
         <OwnNote

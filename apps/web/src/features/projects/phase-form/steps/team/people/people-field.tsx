@@ -1,9 +1,4 @@
-import {
-  PHASE_TEAMMATE_LIMIT,
-  type AssignmentStatus,
-  type PhaseTeamOptions,
-  type StaffPhase,
-} from "@cpsdesk/contracts";
+import { PHASE_TEAMMATE_LIMIT, type PhaseTeamOptions, type StaffPhase } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { Combobox } from "@/shared/ui/combobox";
@@ -32,7 +27,7 @@ export function PeopleField({ people, value, onChange, phase, disabled }: People
   const me = useSignedInUser();
   const full = value.length >= PHASE_TEAMMATE_LIMIT;
   const saved = new Map(phase?.teammates.map((person) => [person.id, person]));
-  const rows: RowPerson[] = value.map(({ userId, status }) => {
+  const rows: RowPerson[] = value.map(({ userId, status, requireEstimate }) => {
     const savedPerson = saved.get(userId);
     const option = people.find((person) => person.id === userId);
     return {
@@ -41,6 +36,7 @@ export function PeopleField({ people, value, onChange, phase, disabled }: People
       role: option?.role ?? savedPerson?.role ?? null,
       photoUrl: savedPerson?.photoUrl ?? null,
       status,
+      requireEstimate,
       workNote: savedPerson?.workNote ?? null,
       isMe: userId === me.id,
       isSaved: Boolean(savedPerson),
@@ -53,8 +49,8 @@ export function PeopleField({ people, value, onChange, phase, disabled }: People
       label: person.name,
       description: t(`roles.${person.role}`),
     }));
-  const setStatus = (userId: string, status: AssignmentStatus) =>
-    onChange(value.map((person) => (person.userId === userId ? { ...person, status } : person)));
+  const update = (userId: string, fields: Partial<Teammate>) =>
+    onChange(value.map((person) => (person.userId === userId ? { ...person, ...fields } : person)));
   const remove = (userId: string) => onChange(value.filter((person) => person.userId !== userId));
 
   return (
@@ -68,7 +64,8 @@ export function PeopleField({ people, value, onChange, phase, disabled }: People
                 key={row.id}
                 person={row}
                 phase={phase}
-                onStatus={(status) => setStatus(row.id, status)}
+                onStatus={(status) => update(row.id, { status })}
+                onRequireEstimate={(requireEstimate) => update(row.id, { requireEstimate })}
                 onRemove={() => remove(row.id)}
                 disabled={disabled}
               />
@@ -86,7 +83,9 @@ export function PeopleField({ people, value, onChange, phase, disabled }: People
         label={t("projects.phaseForm.addPeople")}
         searchPlaceholder={t("projects.form.searchPeople")}
         emptyText={t("projects.phaseForm.noTeamOptions")}
-        onSelect={(option) => onChange([...value, { userId: option.value, status: "todo" }])}
+        onSelect={(option) =>
+          onChange([...value, { userId: option.value, status: "todo", requireEstimate: false }])
+        }
         disabled={disabled || full}
         className="tablet:w-64"
       />

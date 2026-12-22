@@ -54,6 +54,7 @@ export function presentProject(
       completed: record.phaseCounts.completed,
       inProgress: record.phaseCounts.total - record.phaseCounts.completed,
     },
+    estimate: record.estimate,
     can: {
       edit: canEditProject(viewer, project),
       delete: canDeleteProject(viewer, project),

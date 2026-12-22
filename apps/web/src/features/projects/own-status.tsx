@@ -1,12 +1,11 @@
-import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
-import type { AssignmentStatus } from "@cpsdesk/contracts";
+import type { AssignmentStatus, EstimatedPart } from "@cpsdesk/contracts";
+import type { QueryKey } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { errorMessage } from "@/shared/lib/error-message";
+import { useOwnStatus } from "@/shared/estimates/use-own-status";
 import { Badge } from "@/shared/ui/badge";
-import { toast } from "@/shared/ui/sonner";
 import { AssignmentStatusSelect } from "./assignment-status-select";
 import { projectsApi } from "./projects-api";
-import { PROJECTS } from "./projects-queries";
+import { useRefreshProjects } from "./use-refresh-projects";
 
 const VARIANT = { todo: "neutral", in_progress: "warn", done: "success" } as const;
 
@@ -23,7 +22,7 @@ export function StatusPill({ status, size }: { status: AssignmentStatus; size?: 
 interface OwnStatusSelectProps {
   projectId: string;
   phaseId: string;
-  status: AssignmentStatus;
+  part: EstimatedPart & { status: AssignmentStatus };
   /** Full width on a phone card; a fixed width in a table row. */
   wide?: boolean;
   /** Other lists showing this status, such as the dashboard's, to refresh after a save. */
@@ -34,30 +33,28 @@ interface OwnStatusSelectProps {
 export function OwnStatusSelect({
   projectId,
   phaseId,
-  status,
+  part,
   wide,
   alsoRefresh,
 }: OwnStatusSelectProps) {
   const { t } = useTranslation();
-  const queryClient = useQueryClient();
-  const save = useMutation({
-    mutationFn: (next: AssignmentStatus) => projectsApi.setMyStatus(projectId, phaseId, next),
-    onSuccess: async () => {
-      toast.success(t("projects.assignment.saved"));
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: PROJECTS }),
-        alsoRefresh && queryClient.invalidateQueries({ queryKey: alsoRefresh }),
-      ]);
-    },
-    onError: (error) => toast.error(errorMessage(error, t)),
+  const own = useOwnStatus({
+    part,
+    save: (status, minutes) => projectsApi.setMyStatus(projectId, phaseId, status, minutes),
+    refresh: useRefreshProjects(alsoRefresh),
+    savedMessage: t("projects.assignment.saved"),
   });
   return (
-    <AssignmentStatusSelect
-      value={save.isPending && save.variables ? save.variables : status}
-      onChange={(next) => save.mutate(next)}
-      label={t("projects.assignment.mine")}
-      wide={wide}
-      disabled={save.isPending}
-    />
+    <>
+      <AssignmentStatusSelect
+        value={own.status}
+        onChange={own.setStatus}
+        triggerRef={own.trigger}
+        label={t("projects.assignment.mine")}
+        wide={wide}
+        disabled={own.pending}
+      />
+      {own.dialog}
+    </>
   );
 }

@@ -38,6 +38,11 @@ it("refuses other agencies' targets across every change area", async () => {
     mark_client_chat_read: { id: foreign.clientChat, seq: 1 },
     save_my_client_note: { id, body: "Do not save" },
     set_my_phase_status: { projectId: foreign.project, id: foreign.phase, status: "todo" },
+    set_my_phase_estimate: {
+      projectId: foreign.project,
+      id: foreign.phase,
+      estimateMinutes: 30,
+    },
     set_my_post_status: { id: foreign.post, status: "in_progress" },
     set_my_post_estimate: { id: foreign.post, estimateMinutes: 30 },
     create_content_draft: post,

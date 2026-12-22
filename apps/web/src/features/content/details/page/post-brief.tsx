@@ -2,7 +2,7 @@ import type { StaffPost } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { DetailFact, DetailPanel } from "@/shared/ui/detail-panel";
 import { AudienceTag } from "@/shared/ui/form-steps/audience-tag";
-import { formatEstimate, summarizeEstimates } from "../own-part/estimate-duration";
+import { formatEstimate, summarizeEstimates } from "@/shared/estimates/estimate-duration";
 
 /** What the team needs to know to do the post. Never shown to the client. */
 export function PostBrief({ post }: { post: StaffPost }) {
@@ -23,11 +23,11 @@ export function PostBrief({ post }: { post: StaffPost }) {
             {post.author ? <bdi>{post.author}</bdi> : "—"}
           </DetailFact>
           {estimates.hasEstimates && (
-            <DetailFact label={t("content.form.estimateTotal")}>
+            <DetailFact label={t("estimates.total")}>
               <span className="block font-semibold tabular-nums">
                 {estimates.total > 0
                   ? formatEstimate(estimates.total, i18n.language)
-                  : t("content.form.estimatePending")}
+                  : t("estimates.pending")}
               </span>
             </DetailFact>
           )}

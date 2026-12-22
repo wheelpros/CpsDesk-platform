@@ -1,30 +1,29 @@
-import type { StaffPost } from "@cpsdesk/contracts";
+import type { AssignmentStatus, EstimatedPart } from "@cpsdesk/contracts";
 import { useMutation } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/shared/lib/error-message";
 import { toast } from "@/shared/ui/sonner";
-import { contentApi } from "../../content-api";
 import { EstimateDialog } from "./estimate-dialog";
 import { EstimateLine } from "./estimate-line";
-import { useRefreshContent } from "./use-refresh-content";
 
 interface OwnEstimateProps {
-  postId: string;
-  part: StaffPost["teammates"][number];
+  part: EstimatedPart & { status: AssignmentStatus };
+  save: (minutes: number) => Promise<unknown>;
+  /** Reloads what shows the estimate. */
+  refresh: () => Promise<unknown>;
 }
 
 /** The viewer's own estimate, which they may add or change only while their part is in progress. */
-export function OwnEstimate({ postId, part }: OwnEstimateProps) {
+export function OwnEstimate({ part, save, refresh }: OwnEstimateProps) {
   const { t } = useTranslation();
-  const refresh = useRefreshContent();
   const trigger = useRef<HTMLButtonElement>(null);
   const [editing, setEditing] = useState(false);
-  const save = useMutation({
-    mutationFn: (minutes: number) => contentApi.setMyEstimate(postId, minutes),
+  const change = useMutation({
+    mutationFn: save,
     onSuccess: async () => {
       setEditing(false);
-      toast.success(t("content.form.estimateSaved"));
+      toast.success(t("estimates.saved"));
       await refresh();
     },
     onError: (error) => toast.error(errorMessage(error, t)),
@@ -38,20 +37,20 @@ export function OwnEstimate({ postId, part }: OwnEstimateProps) {
         ref={trigger}
         type="button"
         className="min-h-6 text-xs font-bold text-brand hover:underline"
-        aria-label={isNew ? undefined : t("content.form.changeEstimateTitle")}
+        aria-label={isNew ? undefined : t("estimates.changeTitle")}
         onClick={() => setEditing(true)}
       >
-        {t(isNew ? "content.form.addEstimate" : "content.form.changeEstimate")}
+        {t(isNew ? "estimates.add" : "estimates.change")}
       </button>
       {editing && (
         <EstimateDialog
-          title={t(isNew ? "content.form.addEstimate" : "content.form.changeEstimateTitle")}
-          action={t("content.form.saveEstimate")}
+          title={t(isNew ? "estimates.add" : "estimates.changeTitle")}
+          action={t("estimates.save")}
           current={part.estimateMinutes}
           restoreFocus={() => trigger.current?.focus({ preventScroll: true })}
-          pending={save.isPending}
+          pending={change.isPending}
           close={() => setEditing(false)}
-          submit={(minutes) => save.mutate(minutes)}
+          submit={(minutes) => change.mutate(minutes)}
         />
       )}
     </div>

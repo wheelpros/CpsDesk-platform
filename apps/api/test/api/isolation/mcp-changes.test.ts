@@ -29,7 +29,7 @@ async function get(path: string) {
   expect(response.statusCode, path).toBe(200);
   return response.json();
 }
-it("discovers 62 tools including confirmation with change annotations", async () => {
+it("lists every tool, including confirmation with change annotations", async () => {
   const response = await send({ method: "tools/list" });
   expect(response.status).toBe(200);
   const { result } = z
@@ -56,7 +56,7 @@ it("discovers 62 tools including confirmation with change annotations", async ()
       "confirm_change",
     ].sort(),
   );
-  expect(result.tools.filter((t) => !t.annotations.readOnlyHint)).toHaveLength(18);
+  expect(result.tools.filter((t) => !t.annotations.readOnlyHint)).toHaveLength(19);
   expect(
     result.tools
       .filter((t) => t.annotations.destructiveHint)
@@ -100,6 +100,11 @@ it("saves the caller's private note and own phase status only after confirmation
   await apply(send, "set_my_phase_status", phase);
   expect(await get("projects/" + own.project + "/phases/" + own.phase)).toMatchObject({
     teammates: [{ status: "in_progress" }],
+  });
+  const estimate = { projectId: own.project, id: own.phase, estimateMinutes: 90 };
+  await apply(send, "set_my_phase_estimate", estimate);
+  expect(await get("projects/" + own.project)).toMatchObject({
+    estimate: { minutes: 90, missing: 0 },
   });
 });
 it("creates and updates a draft and changes only the caller's own part", async () => {

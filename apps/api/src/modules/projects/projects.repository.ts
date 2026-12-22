@@ -1,5 +1,10 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { PAGE_SIZE, type ProjectBucket, type ProjectListQuery } from "@cpsdesk/contracts";
+import {
+  PAGE_SIZE,
+  type EstimateTotal,
+  type ProjectBucket,
+  type ProjectListQuery,
+} from "@cpsdesk/contracts";
 import {
   and,
   asc,
@@ -21,6 +26,7 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../core/database/database.module";
 import { containsPattern, offsetOf } from "../../core/http/paging";
+import { estimateTotal } from "./phases/estimate-total.repository";
 import { phaseScope, projectBucket, projectScope } from "./project-scope";
 import type { ProjectViewer } from "./project-viewer";
 
@@ -50,6 +56,7 @@ export interface ProjectRecord {
   isMember: boolean;
   clientLocked: boolean;
   phaseCounts: { total: number; completed: number };
+  estimate: EstimateTotal;
 }
 
 /** projects and their members. Every query runs inside the agency's transaction. */
@@ -145,6 +152,7 @@ export class ProjectsRepository {
         isMember: members.some((member) => member.id === viewer.id),
         clientLocked: await clientLocked(tx, id),
         phaseCounts: phases!,
+        estimate: await estimateTotal(tx, and(eq(projectPhases.projectId, id), phaseScope(viewer))),
       };
     });
   }

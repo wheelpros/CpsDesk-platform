@@ -20,6 +20,8 @@ const row = (
     title,
     dueDate,
     myStatus,
+    requireEstimate: false,
+    estimateMinutes: null,
   }) satisfies MyPhaseRow;
 
 const phasesOnly = (phases: MyPhaseRow[]): MyTaskRows => ({

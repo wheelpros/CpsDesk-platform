@@ -16,7 +16,7 @@ import { AccountChanges } from "../profile/account.changes";
 import { ProfileModule } from "../profile/profile.module";
 import { ConfirmationExpiry } from "./changes/confirmation-expiry";
 import { NoteChanges } from "../clients/details/notes.changes";
-import { PhaseChanges } from "../projects/phases/phases.changes";
+import { PhaseChanges } from "../projects/phases/own-part/own-assignment.changes";
 import { ContentChanges } from "../content/content.changes";
 import { FormChanges } from "../forms/forms.changes";
 import { InquiryChanges } from "../inquiries/inquiries.changes";

@@ -1,5 +1,6 @@
 /* What the API answers about phases: the staff shape, and the client's narrower one. */
 import { z } from "zod";
+import { estimateFields } from "../shared/estimates";
 import { pageOf } from "../shared/paging";
 import { ASSIGNMENT_STATUSES, PHASE_PRIORITIES } from "./limits";
 import { projectStaffMemberSchema } from "../projects/replies";
@@ -77,6 +78,7 @@ export const phaseTeammateSchema = z.object({
   photoUrl: z.string().nullable(),
   workNote: z.string().nullable(),
   status: assignmentStatusSchema,
+  ...estimateFields,
   /** Deactivated people stay on the phase but no longer count towards it being done. */
   active: z.boolean(),
 });

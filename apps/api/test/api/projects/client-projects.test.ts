@@ -143,6 +143,7 @@ describe("a client's view of phases", () => {
     for (const [method, url, payload] of [
       ["GET", `/api/projects/${projectId}/phases/team-options`, undefined],
       ["PUT", `${one}/my-status`, { status: "done" }],
+      ["PUT", `${one}/my-estimate`, { estimateMinutes: 30 }],
       ["DELETE", one, { confirm: "DELETE" }],
       ["DELETE", `/api/projects/${projectId}`, { confirm: "DELETE" }],
     ] as const) {

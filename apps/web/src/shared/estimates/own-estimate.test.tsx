@@ -1,26 +1,16 @@
-import type { ContentWorkStatus } from "@cpsdesk/contracts";
+import type { AssignmentStatus } from "@cpsdesk/contracts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import { OwnEstimate } from "./own-estimate";
 
-const offersEstimate = (status: ContentWorkStatus, estimateMinutes: number | null) =>
+const offersEstimate = (status: AssignmentStatus, estimateMinutes: number | null) =>
   renderToStaticMarkup(
     <QueryClientProvider client={new QueryClient()}>
       <OwnEstimate
-        postId="post"
-        part={{
-          id: "me",
-          name: "Me",
-          photoUrl: null,
-          role: "admin",
-          active: true,
-          status,
-          requireEstimate: false,
-          estimateMinutes,
-          assignmentNote: null,
-          workNote: null,
-        }}
+        part={{ status, requireEstimate: false, estimateMinutes }}
+        save={async () => undefined}
+        refresh={async () => undefined}
       />
     </QueryClientProvider>,
   ).includes("<button");

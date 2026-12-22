@@ -1,0 +1,23 @@
+{
+  "estimates": {
+    "require": "Pedir una estimación al empezar",
+    "hours": "Horas",
+    "minutes": "Minutos",
+    "hint": "Introduce la duración estimada.",
+    "invalid": "Introduce una duración positiva con horas enteras y entre 0 y 59 minutos dentro del intervalo admitido.",
+    "pending": "Estimación pendiente",
+    "label": "Estimación",
+    "total": "Tiempo total estimado",
+    "start": "Empezar",
+    "finish": "Terminar el trabajo",
+    "cancel": "Cancelar",
+    "add": "Añadir estimación",
+    "change": "Cambiar",
+    "changeTitle": "Cambiar tu estimación",
+    "save": "Guardar estimación",
+    "saved": "Tu estimación se ha guardado.",
+    "missing_one": "Falta {{count}} estimación",
+    "missing_many": "Faltan {{count}} estimaciones",
+    "missing_other": "Faltan {{count}} estimaciones"
+  }
+}

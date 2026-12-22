@@ -1,5 +1,6 @@
 /* What the API answers about content posts: the staff shape, and the client's narrower one. */
 import { z } from "zod";
+import { estimateFields } from "../shared/estimates";
 import { pageOf } from "../shared/paging";
 import { storedFileSchema } from "../phases/replies";
 import { projectStaffMemberSchema } from "../projects/replies";
@@ -70,8 +71,7 @@ export const contentTeammateSchema = z.object({
   role: z.string().nullable(),
   photoUrl: z.string().nullable(),
   assignmentNote: z.string().nullable(),
-  requireEstimate: z.boolean(),
-  estimateMinutes: z.number().nullable(),
+  ...estimateFields,
   workNote: z.string().nullable(),
   status: contentWorkStatusSchema,
   active: z.boolean(),

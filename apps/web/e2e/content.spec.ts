@@ -1,4 +1,4 @@
-import { formatEstimate } from "../src/features/content/details/own-part/estimate-duration";
+import { formatEstimate } from "../src/shared/estimates/estimate-duration";
 import ar from "../src/locales/ar/index";
 import en from "../src/locales/en/index";
 import { expectNoViolations } from "./support/accessibility";
@@ -18,6 +18,7 @@ const LANGUAGES = [
     client: "Northwind Trading",
     m: en.content,
     files: en.projects.files,
+    estimates: en.estimates,
     shared: en.shared,
   },
   {
@@ -26,6 +27,7 @@ const LANGUAGES = [
     client: "مطاعم الواحة",
     m: ar.content as unknown as Copy,
     files: ar.projects.files as unknown as typeof en.projects.files,
+    estimates: ar.estimates as unknown as typeof en.estimates,
     shared: ar.shared as unknown as typeof en.shared,
   },
 ] as const;
@@ -49,7 +51,7 @@ async function expectNoSideScroll(page: Page) {
   expect(wide).toBeLessThanOrEqual(0);
 }
 
-for (const { name, subdomain, client, m, files, shared } of LANGUAGES) {
+for (const { name, subdomain, client, m, files, estimates, shared } of LANGUAGES) {
   test.describe(`Content in ${name}`, () => {
     test("an assignee enters minutes before starting work", async ({ page }) => {
       test.slow();
@@ -62,22 +64,22 @@ for (const { name, subdomain, client, m, files, shared } of LANGUAGES) {
       await page
         .getByRole("option", { name: subdomain === "acme" ? /Acme Director/ : /مدير بيتا/ })
         .click();
-      await page.getByLabel(m.form.requireEstimate).check();
+      await page.getByLabel(estimates.require).check();
       await page.getByRole("button", { name: m.form.saveDraft, exact: true }).click();
       await page.getByRole("tab", { name: m.details.tabs.team }).click();
       await page.getByRole("combobox", { name: m.work.mine }).click();
       await page.getByRole("option", { name: m.work.in_progress }).click();
       const dialog = page.getByRole("dialog");
-      await dialog.getByRole("button", { name: m.form.cancelStart, exact: true }).click();
+      await dialog.getByRole("button", { name: estimates.cancel, exact: true }).click();
       const status = page.getByRole("combobox", { name: m.work.mine });
       await expect(status).toHaveText(m.work.todo);
       await expect(status).toBeFocused();
       await status.click();
       await page.getByRole("option", { name: m.work.in_progress }).click();
-      await dialog.getByLabel(m.form.hours, { exact: true }).fill("2");
-      await dialog.getByLabel(m.form.minuteField, { exact: true }).fill("30");
+      await dialog.getByLabel(estimates.hours, { exact: true }).fill("2");
+      await dialog.getByLabel(estimates.minutes, { exact: true }).fill("30");
       await expectNoViolations(page);
-      await dialog.getByRole("button", { name: m.form.start }).click();
+      await dialog.getByRole("button", { name: estimates.start }).click();
       const duration = formatEstimate(150, subdomain === "acme" ? "en" : "ar");
       await expect(page.getByText(duration, { exact: true })).toHaveCount(1);
       await page.reload();
@@ -87,7 +89,7 @@ for (const { name, subdomain, client, m, files, shared } of LANGUAGES) {
       );
       await page.getByRole("tab", { name: m.details.tabs.post }).click();
       const brief = page.getByRole("region", { name: m.details.brief });
-      await expect(brief.getByText(m.form.estimateTotal, { exact: true })).toBeVisible();
+      await expect(brief.getByText(estimates.total, { exact: true })).toBeVisible();
       await expect(brief.getByText(duration, { exact: true })).toBeVisible();
       await page.getByRole("button", { name: m.actionsFor.replace("{{name}}", title) }).click();
       await page.getByRole("menuitem", { name: m.delete.action }).click();
@@ -138,7 +140,7 @@ for (const { name, subdomain, client, m, files, shared } of LANGUAGES) {
       await page.getByRole("combobox", { name: m.form.addPeople }).click();
       await page.getByRole("option").first().click();
       await page.getByPlaceholder(m.form.assignmentNote).fill("Review artwork");
-      await page.getByLabel(m.form.requireEstimate).check();
+      await page.getByLabel(estimates.require).check();
       // The team's own images sit beside its files, as on the post step.
       await page
         .getByLabel(files.addImages, { exact: true })

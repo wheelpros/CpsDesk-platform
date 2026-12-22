@@ -19,7 +19,10 @@ import { ProjectsRepository } from "./projects.repository";
 import { ProjectsService } from "./projects.service";
 import { ProjectWritesRepository } from "./project-writes.repository";
 import { PhaseWritesRepository } from "./phases/phase-writes.repository";
-import { OwnAssignmentRepository } from "./phases/own-assignment.repository";
+import { OwnAssignmentController } from "./phases/own-part/own-assignment.controller";
+import { OwnAssignmentRepository } from "./phases/own-part/own-assignment.repository";
+import { OwnAssignmentService } from "./phases/own-part/own-assignment.service";
+import { OwnPhaseEstimateRepository } from "./phases/own-part/own-estimate.repository";
 import { NotificationsModule } from "../notifications/notifications.module";
 import { PhaseNoticeRepository } from "./notify/phase-notice.repository";
 import { ProjectNotifier } from "./notify/project-notifier";
@@ -29,11 +32,12 @@ import { ProjectNotifier } from "./notify/project-notifier";
   controllers: [
     ProjectsController,
     PhasesController,
+    OwnAssignmentController,
     ProjectFilesController,
     FilesController,
     ClientScheduleController,
   ],
-  exports: [ProjectsService, PhasesService, ProjectBriefService],
+  exports: [ProjectsService, PhasesService, OwnAssignmentService, ProjectBriefService],
   providers: [
     ProjectNotifier,
     PhaseNoticeRepository,
@@ -49,7 +53,9 @@ import { ProjectNotifier } from "./notify/project-notifier";
     PhaseTeamService,
     PhasesRepository,
     PhaseWritesRepository,
+    OwnAssignmentService,
     OwnAssignmentRepository,
+    OwnPhaseEstimateRepository,
     ProjectFilesService,
     ProjectFilesRepository,
     ClientScheduleService,

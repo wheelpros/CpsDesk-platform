@@ -4,7 +4,7 @@ Step 5 adds 20 staff tools. Every tool prepares a proposal. Only `confirm_change
 
 ## Approval and scope
 
-All eleven choices start off. Each needs a Director's approval for the app and the person's approval for the connection, subject to current permissions and those held at approval. Previous read, mark-as-read and draft approvals never acquire any of these actions. With the features up to Step 5 and every approval enabled, a Director can discover 83 tools. Follow the opaque `nextCursor` on `tools/list` until it is absent. Each page recomputes access and stays within the existing 64 KiB response limit. Restart discovery if access changes during paging.
+All eleven choices start off. Each needs a Director's approval for the app and the person's approval for the connection, subject to current permissions and those held at approval. Previous read, mark-as-read and draft approvals never acquire any of these actions. With the features up to Step 5 and every approval enabled, a Director can discover 84 tools. Follow the opaque `nextCursor` on `tools/list` until it is absent. Each page recomputes access and stays within the existing 64 KiB response limit. Restart discovery if access changes during paging.
 
 | Area | Tools | Effect after confirmation |
 | --- | --- | --- |
