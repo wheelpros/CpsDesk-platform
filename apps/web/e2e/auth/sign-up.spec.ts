@@ -16,7 +16,7 @@ test("a client asks for an account from the Register tab and is told what happen
   await page.getByLabel("Company name").fill("Desert Rose");
   await expect(page.getByLabel("Password", { exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Register" }).click();
-  await expect(page.getByRole("heading", { name: "Request sent" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Request sent" })).toBeFocused();
   await expect(page.getByText("Acme Agency will review your request")).toBeVisible();
 });
 
