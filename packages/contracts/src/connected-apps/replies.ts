@@ -36,6 +36,12 @@ export const connectionPolicy = z.strictObject({
       name: z.string(),
       access: accessScopes,
       allowed: z.boolean(),
+      directory: z
+        .strictObject({
+          id: z.string(),
+          mode: z.enum(["shared", "directOnly", "directoryOnly", "different"]),
+        })
+        .optional(),
       connections: count,
     }),
   ),

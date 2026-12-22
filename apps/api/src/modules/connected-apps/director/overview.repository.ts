@@ -21,6 +21,7 @@ import { offsetOf } from "../../../core/http/paging";
 import { activeGrant, originSession } from "../grants/active-grants";
 import { policyIn, policyRowIn } from "../policy/policy.repository";
 import { clientsEnabled, currentPolicy, selectedApplications } from "../policy/stored-policy";
+import { methodIds } from "./platforms";
 
 const owner = eq(users.id, sessions.userId);
 
@@ -81,7 +82,7 @@ export class OverviewRepository {
       const where = and(
         activeGrant(allowed),
         userId ? eq(sessions.userId, userId) : undefined,
-        applicationId ? eq(grants.applicationId, applicationId) : undefined,
+        applicationId ? inArray(grants.applicationId, methodIds(applicationId)) : undefined,
       );
       const rows = await tx
         .select({

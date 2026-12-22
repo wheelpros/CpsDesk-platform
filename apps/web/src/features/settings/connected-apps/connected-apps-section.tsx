@@ -3,6 +3,7 @@ import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { policyQuery } from "./director-api";
 import { PolicyCard } from "./policy/policy-card";
+import { formKey } from "./policy/policy-choice";
 import { TeamConnections } from "./team-connections";
 
 /** Which apps staff may connect, and everyone's connections. */
@@ -12,8 +13,8 @@ export function ConnectedAppsSection() {
   if (policy.isError) return <LoadFailure error={policy.error} />;
   return (
     <div className="grid gap-5">
-      {/* A new revision starts the form from what is now saved. */}
-      <PolicyCard key={policy.data.revision} policy={policy.data} />
+      {/* A new revision or a gateway switch starts the form from what is now saved. */}
+      <PolicyCard key={formKey(policy.data)} policy={policy.data} />
       <TeamConnections policy={policy.data} />
     </div>
   );

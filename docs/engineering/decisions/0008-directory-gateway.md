@@ -8,4 +8,4 @@ A single listing must work across independently hosted portals. A URL template w
 
 ## Verification and reversal
 
-Test two separate company hosts with the same client, different grants and wrong-tenant attempts. Separate callback paths keep the registry's duplicate-callback rejection. Disable enrollment and withdraw company approvals to stop routing without interrupting direct connections. Revisit if both directories support arbitrary company domains or key custody or uptime requirements change.
+Test two separate company hosts with the same client, different grants and wrong-tenant attempts. Separate callback paths keep the registry's duplicate-callback rejection. Directors manage both connection methods under one switch per platform. Disabling a platform ends both methods. Disable enrollment and turn off the portal gateway switch to stop directory routing while retaining direct connections. Revisit if both directories support arbitrary company domains or key custody or uptime requirements change.

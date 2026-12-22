@@ -6,7 +6,7 @@ This is a plan for an approved demo trial. No live result or permission to publi
 
 1. Review [enrollment and rollback](mcp-gateway-operations.md), [credential handling](mcp-gateway-security.md) and the [company release guide](mcp-release.md). Use disposable sample data, test-only destinations and a dedicated reviewer account. Share the login privately with each reviewer. Never put credentials in this repository.
 2. With approval, deploy the gateway and configure HTTPS, health alerts and the OpenAI challenge. Apply portal migration 0077. On the demo portal, verify `MCP_PILOT`, the pilot agency list and `MCP_OAUTH_CIMD` before enabling `MCP_GATEWAY`. Enroll the exact company hostname.
-3. Verify identity first. For the proposed listing, enable `MCP_CORE_READS` and then `MCP_CONFIRMED_CHANGES` with separate approvals. A Director allows each directory app and its areas independently. Reconnect and approve only the areas to be tested.
+3. Verify identity first. For the proposed listing, enable `MCP_CORE_READS` and then `MCP_CONFIRMED_CHANGES` with separate approvals. A Director enables **ChatGPT** and **Claude** in Connected apps and chooses areas for each platform. If an older approval covers one method, choose **Use both methods** and save. Verify the shared permissions before connecting. Reconnect and approve only the areas to be tested.
 4. Provide a sample client called North Studio, a project assigned to the reviewer, and an unread test notification. Start with an empty private note on the sample client. Use a second isolated test company for the cross-company check. Reset the fixtures between runs.
 
 ## What the reviewer should see

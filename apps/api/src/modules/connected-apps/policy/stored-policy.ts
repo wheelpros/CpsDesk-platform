@@ -1,5 +1,5 @@
 import {
-  connectionPolicyUpdate,
+  allowedApplications,
   isClientScope,
   type AccessScope,
   type AllowedApplication,
@@ -7,7 +7,7 @@ import {
 import { registry } from "../../oauth/clients";
 import { z } from "zod";
 
-const applications = connectionPolicyUpdate.shape.applications.refine((apps) =>
+const applications = allowedApplications.refine((apps) =>
   apps.every((app) => registry.hasApplication(app.id)),
 );
 /** The first version only named applications, which meant identity alone. */

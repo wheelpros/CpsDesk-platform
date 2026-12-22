@@ -8,7 +8,7 @@ Each agency runs its own server, so each one is updated and switched on separate
 
 | Switch | Adds | Migrations | Guide |
 | --- | --- | --- | --- |
-| `MCP_GATEWAY` | Two directory applications, without additional tool approvals | 0077 | [gateway](mcp-gateway.md) |
+| `MCP_GATEWAY` | Directory connections for ChatGPT and Claude, subject to each platform’s permissions | 0077 | [gateway](mcp-gateway.md) |
 | `MCP_PILOT` | Sign-in, approval, `whoami` and Connected apps | Up to 0066 | [registration](mcp-registration.md) |
 | `MCP_CORE_READS` | 15 reading tools: dashboard, clients, projects, meetings, notifications | None | [core reads](mcp-core-reads.md) |
 | `MCP_STAFF_READS` | 28 reading tools, 7 prompts and 3 attachable records | None | [staff reads](mcp-staff-reads.md) |
@@ -76,6 +76,12 @@ Use demo accounts and designated test recipients, since messages, invitations an
 
 ## Company opt-in for the shared directory
 
-Apply migration 0077 first. Keep `MCP_GATEWAY=false` unless the operator has approved directory access. The gateway requires `MCP_PILOT`, an enrolled agency in `MCP_AGENCIES`, `MCP_OAUTH_CIMD` and `MCP_GATEWAY` on each API replica. A Director can then allow **Claude via CpsDesk** and **ChatGPT via CpsDesk** separately. Existing direct approvals never grant directory access. Every area still requires its own release switch, Director permission and personal approval.
+Apply migration 0077 first. Keep `MCP_GATEWAY=false` unless the operator has approved directory access. The gateway requires `MCP_PILOT`, an enrolled agency in `MCP_AGENCIES`, `MCP_OAUTH_CIMD` and `MCP_GATEWAY` on each API replica.
 
-Withdraw the two approvals and disconnect their grants for a permanent shutdown. To temporarily block discovery of the two clients and use of existing gateway tokens, turn off MCP_GATEWAY and restart every replica. Direct connections retain their settings. Turning the switch back on may restore unexpired grants. Verify a direct login, a blocked gateway call and a denied token refresh before declaring withdrawal complete.
+In **Settings → Connected apps → Allowed apps**, a Director sees one switch for **ChatGPT** and one for **Claude**. With directory access available, enabling a new platform allows both direct and directory connections. Choose areas once for that platform and save. Each connection still needs personal consent. The release switches, the person’s permissions and what the app requests can further restrict access.
+
+Existing approvals stay in place when the gateway becomes available. If only one method was allowed or the areas differed, select **Use both methods** for that platform, review its areas and save. A single existing approval supplies the initial areas, and its areas can also be changed on their own without allowing the other method. If both methods had different permissions, only the common areas start selected. Saving unrelated settings leaves those earlier approvals intact.
+
+Turning a platform off and saving blocks both methods and ends its connections. To end the current connections while allowing fresh approvals, filter by platform and use **Disconnect** in the connection actions. Each row identifies its method so you can also disconnect a single connection.
+
+To pause only directory access, turn off `MCP_GATEWAY` and restart every API replica. This blocks discovery of the gateway clients and use of their tokens, while direct connections keep working. Turning it back on may restore unexpired grants. For permanent directory withdrawal, disable the [enrollment](mcp-gateway-operations.md) and disconnect any remaining directory grants individually. Verify a direct login, a blocked gateway call and a denied token refresh.
