@@ -18,6 +18,7 @@ import {
   type SQL,
   type TenantTx,
 } from "@cpsdesk/db";
+import { invitationUndeliveredSql } from "../../../core/auth/account-tokens/invitation/invitation-delivery.repository";
 import { DB } from "../../../core/database/database.module";
 import { containsPattern, offsetOf, pageFrom, type Page } from "../../../core/http/paging";
 import { staffStatusIs, staffStatusSql } from "./staff-status";
@@ -30,6 +31,7 @@ const listed = {
   email: users.email,
   role: users.role,
   status: staffStatusSql,
+  emailFailed: invitationUndeliveredSql,
   departmentId: departments.id,
   departmentName: departments.name,
   managerId: manager.id,
@@ -44,6 +46,7 @@ export interface StaffRow {
   email: string;
   role: string | null;
   status: StaffStatus;
+  emailFailed: boolean;
   departmentId: string | null;
   departmentName: string | null;
   managerId: string | null;

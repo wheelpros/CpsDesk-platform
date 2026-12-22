@@ -26,6 +26,8 @@ export const staffMemberSchema = z.object({
   email: z.string(),
   role: staffRoleSchema,
   status: staffStatusSchema,
+  /** Their invitation email hasn't gone out. */
+  emailFailed: z.boolean(),
   department: namedSchema.nullable(),
   reportsTo: namedSchema.nullable(),
   photoUrl: z.string().nullable(),

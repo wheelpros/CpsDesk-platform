@@ -36,7 +36,7 @@ function StaffTable({ people }: { people: readonly StaffMember[] }) {
             <TableCell>{person.department ? <bdi>{person.department.name}</bdi> : "—"}</TableCell>
             <TableCell>{person.reportsTo ? <bdi>{person.reportsTo.name}</bdi> : "—"}</TableCell>
             <TableCell>
-              <StaffStatusBadge status={person.status} />
+              <StaffStatusBadge person={person} />
             </TableCell>
             <TableCell className="text-end">
               <StaffRowMenu person={person} />
@@ -61,7 +61,7 @@ function StaffCards({ people }: { people: readonly StaffMember[] }) {
           <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-[13px]">
             <Fact label={t("settings.staff.columns.role")}>{t(`roles.${person.role}`)}</Fact>
             <Fact label={t("settings.staff.columns.status")}>
-              <StaffStatusBadge status={person.status} />
+              <StaffStatusBadge person={person} />
             </Fact>
             <Fact label={t("settings.staff.columns.department")}>
               {person.department ? <bdi>{person.department.name}</bdi> : "—"}

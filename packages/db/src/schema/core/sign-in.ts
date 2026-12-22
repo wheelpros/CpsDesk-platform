@@ -77,6 +77,8 @@ export const accountTokens = pgTable(
     createdAt: createdAt(),
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
     usedAt: timestamp("used_at", { withTimezone: true }),
+    // Set while its email hasn't gone out; cleared when a later try gets through.
+    undeliveredAt: timestamp("undelivered_at", { withTimezone: true }),
   },
   (t) => [
     index("account_tokens_agency_id_idx").on(t.agencyId),

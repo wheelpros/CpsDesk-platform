@@ -11,6 +11,7 @@ export function toStaffMember(row: StaffRow, viewer: RuleMember, target: RuleMem
     email: row.email,
     role: row.role as StaffRoleName,
     status: row.status,
+    emailFailed: row.emailFailed,
     department: row.departmentId ? { id: row.departmentId, name: row.departmentName! } : null,
     reportsTo: row.managerId ? { id: row.managerId, name: row.managerName! } : null,
     photoUrl: photoUrlOf(row.id, row.photoSha256),

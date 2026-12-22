@@ -32,6 +32,8 @@ export const clientPersonSchema = z.object({
   isOwner: z.boolean(),
   photoUrl: z.string().nullable(),
   status: z.enum(["active", "invited", "expired"]),
+  /** Their invitation email hasn't gone out. */
+  emailFailed: z.boolean(),
   joinedAt: z.iso.datetime(),
 });
 export type ClientPerson = z.infer<typeof clientPersonSchema>;

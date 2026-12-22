@@ -21,7 +21,10 @@ import { S3_ACCESS_KEY, S3_SECRET_KEY, startSeaweedFs } from "./seaweedfs";
 /** Keeps every email the API sends, so a test can read the link inside. */
 class RecordingMailer implements Mailer {
   readonly sent: OutgoingMail[] = [];
+  /** Set to act as a mail server that is down. */
+  isDown = false;
   async send(mail: OutgoingMail): Promise<void> {
+    if (this.isDown) throw new Error("connect ECONNREFUSED");
     this.sent.push(mail);
   }
   /** The last email to an address. */

@@ -59,6 +59,7 @@
     "languageNamed": "Lingua: {{name}}"
   },
   "shared": {
+    "emailNotDelivered": "Email non consegnata",
     "cancel": "Annulla",
     "close": "Chiudi",
     "save": "Salva",

@@ -57,6 +57,7 @@ export const myTeamSchema = z.object({
       email: z.string(),
       jobTitle: z.string().nullable(),
       sentAt: z.iso.datetime(),
+      emailFailed: z.boolean(),
       expired: z.boolean(),
     }),
   ),

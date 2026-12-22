@@ -5,6 +5,7 @@ import type { MyTeam } from "@cpsdesk/contracts";
 import { errorMessage } from "@/shared/lib/error-message";
 import { useFormatDate } from "@/shared/lib/time/dates";
 import { toast } from "@/shared/ui/sonner";
+import { UndeliveredBadge } from "@/shared/ui/undelivered-badge";
 import { companyApi } from "../company-api";
 import { RowAction } from "./row-action";
 import { TeamRow } from "./team-row";
@@ -42,9 +43,12 @@ export function InviteList({ invites, onChange }: InviteListProps) {
             key={invite.id}
             initial={invite.email}
             name={
-              <span dir="ltr" className="break-all">
-                {invite.email}
-              </span>
+              <>
+                <span dir="ltr" className="break-all">
+                  {invite.email}
+                </span>
+                {invite.emailFailed && <UndeliveredBadge />}
+              </>
             }
             detail={
               <>

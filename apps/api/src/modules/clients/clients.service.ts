@@ -95,7 +95,7 @@ function toProfile(
       email: owner.user.email,
       photoUrl: photoUrlOf(owner.user.id, owner.photoSha256),
     },
-    people: ordered.map(({ user, status, photoSha256 }) => ({
+    people: ordered.map(({ user, status, emailFailed, photoSha256 }) => ({
       id: user.id,
       name: user.name,
       email: user.email,
@@ -103,6 +103,7 @@ function toProfile(
       isOwner: isOwner(user.id),
       photoUrl: photoUrlOf(user.id, photoSha256),
       status,
+      emailFailed,
       joinedAt: user.createdAt.toISOString(),
     })),
     note,

@@ -62,6 +62,7 @@
     "languageNamed": "اللغة: {{name}}"
   },
   "shared": {
+    "emailNotDelivered": "لم تصل الرسالة",
     "cancel": "إلغاء",
     "close": "إغلاق",
     "save": "حفظ",

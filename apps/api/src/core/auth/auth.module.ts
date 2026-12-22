@@ -1,6 +1,7 @@
 import { Global, Module, type DynamicModule } from "@nestjs/common";
 import { AccountTokensRepository } from "./account-tokens/account-tokens.repository";
 import { InvitationController } from "./account-tokens/invitation/invitation.controller";
+import { InvitationDeliveryRepository } from "./account-tokens/invitation/invitation-delivery.repository";
 import { InvitationMailer } from "./account-tokens/invitation/invitation.mailer";
 import { InvitationService } from "./account-tokens/invitation/invitation.service";
 import { PasswordResetController } from "./account-tokens/password-reset/password-reset.controller";
@@ -45,6 +46,7 @@ export class AuthModule {
         AccountTokensRepository,
         PasswordResetService,
         InvitationMailer,
+        InvitationDeliveryRepository,
         InvitationService,
       ],
       exports: [InvitationMailer, AuthService, SessionService, SessionsRepository, BrowserSessions],

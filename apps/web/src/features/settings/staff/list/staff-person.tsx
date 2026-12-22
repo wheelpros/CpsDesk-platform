@@ -1,7 +1,8 @@
-import type { StaffMember, StaffStatus } from "@cpsdesk/contracts";
+import type { StaffMember } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
 import { Badge } from "@/shared/ui/badge";
+import { UndeliveredBadge } from "@/shared/ui/undelivered-badge";
 
 /** Photo, name and email. */
 export function StaffPerson({ person }: { person: StaffMember }) {
@@ -23,7 +24,9 @@ export function StaffPerson({ person }: { person: StaffMember }) {
 
 const VARIANTS = { active: "success", invited: "neutral", deactivated: "warn" } as const;
 
-export function StaffStatusBadge({ status }: { status: StaffStatus }) {
+export function StaffStatusBadge({ person }: { person: StaffMember }) {
   const { t } = useTranslation();
+  const { status } = person;
+  if (status === "invited" && person.emailFailed) return <UndeliveredBadge />;
   return <Badge variant={VARIANTS[status]}>{t(`settings.staff.status.${status}`)}</Badge>;
 }
