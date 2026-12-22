@@ -21,11 +21,15 @@ export function RequestNewLink() {
   );
 }
 
-/** Sits on the password label's row. */
-export function ForgotPasswordLink() {
+/** Sits on the password label's row. Takes the email typed so far along to the next page. */
+export function ForgotPasswordLink({ typedEmail }: { typedEmail: () => string }) {
   const { t } = useTranslation();
   return (
-    <Link to="/forgot-password" className="text-xs font-bold text-brand hover:underline">
+    <Link
+      to="/forgot-password"
+      state={() => ({ email: typedEmail() })}
+      className="text-xs font-bold text-brand hover:underline"
+    >
       {t("auth.forgotPassword")}
     </Link>
   );

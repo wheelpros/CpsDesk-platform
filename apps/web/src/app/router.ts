@@ -111,4 +111,8 @@ declare module "@tanstack/react-router" {
   interface Register {
     router: typeof router;
   }
+  interface HistoryState {
+    /** Typed on Log In, for Forgot password. Kept out of the address, so it reaches no log. */
+    email?: string;
+  }
 }

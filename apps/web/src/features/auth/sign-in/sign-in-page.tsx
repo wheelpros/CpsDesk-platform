@@ -84,7 +84,7 @@ export function SignInPage() {
         </FormField>
         <FormField
           label={t("auth.password")}
-          aside={<ForgotPasswordLink />}
+          aside={<ForgotPasswordLink typedEmail={() => form.getValues("email")} />}
           error={errors.password && t(errors.password.message!)}
         >
           {({ id, describedBy, isInvalid }) => (
