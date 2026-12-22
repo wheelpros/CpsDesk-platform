@@ -127,10 +127,19 @@ it.each(["ChatGPT", "Claude"] as const)(
         access: ["clients:read"],
         directory: { mode: "directOnly" },
       });
-      const reply = await save(unchanged.revision, [shared, retained]);
+      const edited = await save(unchanged.revision, [
+        { id, methods: "single", access: [] },
+        retained,
+      ]);
+      const single = savedConnectionPolicy.parse(await edited.json()).policy;
+      expect(single.applications.find((app) => app.id === id)).toMatchObject({
+        access: [],
+        directory: { mode: "directOnly" },
+      });
+      const reply = await save(single.revision, [shared, retained]);
       const unified = savedConnectionPolicy.parse(await reply.json()).policy;
       expect(unified.applications.every((app) => app.directory?.mode === "shared")).toBe(true);
-      expect((await save(unchanged.revision, [retained])).status).toBe(409);
+      expect((await save(single.revision, [retained])).status).toBe(409);
 
       async function connect(client: "Claude" | "ChatGPT", directory = false) {
         const { error, ...proof } = await authorize(send, cookie, "allow", {

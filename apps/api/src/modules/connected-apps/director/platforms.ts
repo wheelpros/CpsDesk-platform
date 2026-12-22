@@ -65,6 +65,12 @@ export function resolveApplications(
       selected.push(...previous.filter((app) => methodIds(id).includes(app.id)));
       continue;
     }
+    if (methods === "single") {
+      const approved = previous.filter((app) => methodIds(id).includes(app.id));
+      if (approved.length !== 1) return;
+      selected.push({ id: approved[0]!.id, access });
+      continue;
+    }
     selected.push({ id, access });
     if (!directoryId) continue;
     if (methods === "both") {

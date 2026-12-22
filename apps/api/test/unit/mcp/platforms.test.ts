@@ -39,6 +39,19 @@ it("keeps directory-only and differing permissions intact until explicitly share
   }
 });
 
+it("edits the one approved method without approving the other", () => {
+  const single = { id, methods: "single" as const, access: direct.access };
+  expect(resolveApplications([{ ...single, access: [] }], [direct], true)).toEqual([
+    { id, access: [] },
+  ]);
+  expect(resolveApplications([single], [directory], true)).toEqual([
+    { id: directory.id, access: direct.access },
+  ]);
+  for (const existing of [[], [direct, directory]])
+    expect(resolveApplications([single], existing, true)).toBeUndefined();
+  expect(resolveApplications([single], [direct], false)).toBeUndefined();
+});
+
 it("treats equivalent grants as shared regardless of order and rejects invented approvals", () => {
   const same = [direct, { ...directory, access: direct.access.toReversed() }];
   expect(platformChoice(id, same, true).directory?.mode).toBe("shared");

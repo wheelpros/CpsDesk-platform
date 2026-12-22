@@ -32,8 +32,11 @@ export const allowedApplications = z
   .refine(uniqueApps, "Repeated application");
 
 const platformChoice = allowedApplication.extend({
-  /** Required when the directory is available. Preserve keeps an existing split approval intact. */
-  methods: z.enum(["both", "preserve"]).optional(),
+  /**
+   * Required when the directory is available. Single edits the one method already approved.
+   * Preserve keeps an existing split approval intact.
+   */
+  methods: z.enum(["both", "single", "preserve"]).optional(),
 });
 
 export const connectionPolicyUpdate = z

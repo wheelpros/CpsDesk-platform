@@ -83,6 +83,23 @@ for (const lang of ["en", "ar"] as const) {
       });
     });
 
+    test("edits an earlier approval without allowing the other method", async ({ page }) => {
+      const sent = await mockConnectedApps(page, { directory: true, available: ["projects:read"] });
+      await page.goto(settings);
+      const panel = await openClaudeAreas(page, lang);
+      await (await findArea(panel, lang, m.projects)).click();
+      await page.keyboard.press("Escape");
+      await page.getByRole("button", { name: m.save, exact: true }).click();
+      await expect(page.getByText(m.saved)).toBeVisible();
+      await expect(page.getByRole("button", { name: m.combine })).toBeVisible();
+      expect(sent[0]?.body).toMatchObject({
+        applications: [
+          { id: "cpsdesk-chatgpt", methods: "both", access: [] },
+          { id: "cpsdesk-claude", methods: "single", access: ["projects:read"] },
+        ],
+      });
+    });
+
     test("explicitly shares one area selection across both methods", async ({ page }) => {
       const sent = await mockConnectedApps(page, { directory: true, available: ["projects:read"] });
       await page.goto(settings);

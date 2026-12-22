@@ -7,7 +7,13 @@ import { Button } from "@/shared/ui/button";
 import { SwitchRow } from "@/shared/ui/switch-row";
 import { audienceOf, type Audience } from "./areas/area-groups";
 import { AreaPicker } from "./areas/area-picker";
-import { initialChoice, sharedChoice, type PlatformChoice } from "./policy-choice";
+import {
+  areasOf,
+  initialChoice,
+  sharedChoice,
+  withAreas,
+  type PlatformChoice,
+} from "./policy-choice";
 import { RegistrationHint } from "./registration-hint";
 
 interface AppChoiceProps {
@@ -27,8 +33,10 @@ export function AppChoice(props: AppChoiceProps) {
   const { app, available, choice, registrations, disabled, onChange, staff, clients } = props;
   const { t } = useTranslation();
   const [picking, setPicking] = useState(false);
-  const access = choice?.access ?? [];
-  const separate = choice?.methods === "preserve";
+  const access = choice ? areasOf(app, choice) : [];
+  const separate = choice?.methods === "preserve" || choice?.methods === "single";
+  // Two different lists cannot be edited as one until they are combined.
+  const editable = !(separate && app.directory?.mode === "different");
   const audiences = (["staff", "client"] as const).filter(
     (of) =>
       (of === "client" ? clients : staff) && available.some((scope) => audienceOf(scope) === of),
@@ -82,13 +90,13 @@ export function AppChoice(props: AppChoiceProps) {
           size="sm"
           className="justify-self-start"
           disabled={disabled}
-          onClick={() => onChange(sharedChoice(app))}
+          onClick={() => onChange({ ...sharedChoice(app), access })}
           aria-label={t("connectedApps.director.methods.combineFor", { app: isolate(app.name) })}
         >
           {t("connectedApps.director.methods.combine")}
         </Button>
       )}
-      {choice && !separate && offered.length > 0 && (
+      {choice && editable && offered.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-control bg-canvas px-3 py-2.5">
           <p className="text-xs text-ink-muted">{audiences.map(summary).join(" · ")}</p>
           <Button
@@ -111,14 +119,13 @@ export function AppChoice(props: AppChoiceProps) {
         available={offered}
         chosen={access}
         disabled={disabled}
-        onChange={(chosen) =>
-          onChange({
-            ...sharedChoice(app),
-            access: available.filter((scope) =>
-              offered.includes(scope) ? chosen.includes(scope) : access.includes(scope),
-            ),
-          })
-        }
+        onChange={(chosen) => {
+          if (!choice) return;
+          const areas = available.filter((scope) =>
+            offered.includes(scope) ? chosen.includes(scope) : access.includes(scope),
+          );
+          onChange(withAreas(app, choice, areas));
+        }}
       />
     </div>
   );

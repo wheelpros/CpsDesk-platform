@@ -80,7 +80,7 @@ Apply migration 0077 first. Keep `MCP_GATEWAY=false` unless the operator has app
 
 In **Settings → Connected apps → Allowed apps**, a Director sees one switch for **ChatGPT** and one for **Claude**. With directory access available, enabling a new platform allows both direct and directory connections. Choose areas once for that platform and save. Each connection still needs personal consent. The release switches, the person’s permissions and what the app requests can further restrict access.
 
-Existing approvals stay in place when the gateway becomes available. If only one method was allowed or the areas differed, select **Use both methods** for that platform, review its areas and save. A single existing approval supplies the initial areas. If both methods had different permissions, only the common areas start selected. Saving unrelated settings leaves those earlier approvals intact.
+Existing approvals stay in place when the gateway becomes available. If only one method was allowed or the areas differed, select **Use both methods** for that platform, review its areas and save. A single existing approval supplies the initial areas, and its areas can also be changed on their own without allowing the other method. If both methods had different permissions, only the common areas start selected. Saving unrelated settings leaves those earlier approvals intact.
 
 Turning a platform off and saving blocks both methods and ends its connections. To end the current connections while allowing fresh approvals, filter by platform and use **Disconnect** in the connection actions. Each row identifies its method so you can also disconnect a single connection.
 

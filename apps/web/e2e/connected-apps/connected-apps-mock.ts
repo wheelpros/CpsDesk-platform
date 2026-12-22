@@ -15,7 +15,7 @@ const connection = (n: number, applicationName: string) => ({
   expiresAt: "2099-12-31T09:00:00.000Z",
 });
 
-type Choice = { id: string; access: string[]; methods?: "both" | "preserve" };
+type Choice = { id: string; access: string[]; methods?: "both" | "single" | "preserve" };
 const platformId = (id: string) => id.replace(/^gateway-/, "cpsdesk-");
 
 export async function mockConnectedApps(
