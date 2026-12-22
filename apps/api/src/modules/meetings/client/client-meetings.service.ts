@@ -17,7 +17,7 @@ import { ClientOpenTimesService } from "./client-open-times.service";
 import { futureInstant } from "../rules/future-instant";
 import { applyChange } from "../meeting-changes";
 import { cantDoThat, notAnOpenTime } from "../rules/meeting-errors";
-import { listOf, upcomingOf, visibleMeeting } from "../view/meeting-queries";
+import { calledOffOf, listOf, upcomingOf, visibleMeeting } from "../view/meeting-queries";
 import { planAnswer, planCancellation } from "../rules/meeting-responses";
 import { canEdit } from "../rules/meeting-rules";
 import { toMeeting } from "../view/meeting-view";
@@ -30,7 +30,7 @@ import { MeetingRecipientsRepository } from "../notify/meeting-recipients.reposi
 /**
  * The client side, on their Dashboard: their account's meetings, requests
  * from the team's open times, and answers to what the team sends, which only
- * the account's owner gives.
+ * the person it's with gives, or the account's owner when nobody was chosen.
  */
 @Injectable()
 export class ClientMeetingsService {
@@ -49,6 +49,10 @@ export class ClientMeetingsService {
 
   async upcoming(agencyId: string, user: UserRow): Promise<MeetingList> {
     return upcomingOf(this.meetings, agencyId, await this.viewer(agencyId, user));
+  }
+
+  async calledOff(agencyId: string, user: UserRow): Promise<Meeting[]> {
+    return calledOffOf(this.meetings, agencyId, await this.viewer(agencyId, user));
   }
 
   async read(agencyId: string, user: UserRow, id: string): Promise<Meeting> {

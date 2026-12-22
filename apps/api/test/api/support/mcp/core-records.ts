@@ -59,6 +59,7 @@ export function inputsFor(
     list_phase_teammates: { id: records.phase },
     get_meeting: { id: records.meeting },
     get_open_times: range,
+    list_client_people: { id: records.client },
     get_announcement: { id: records.announcement },
   };
 }

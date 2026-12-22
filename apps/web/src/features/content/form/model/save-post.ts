@@ -1,4 +1,5 @@
 import type { ContentFileKind, StaffPost } from "@cpsdesk/contracts";
+import { askAfterSave } from "@/features/approvals/ask-on-save";
 import type { FileChanges } from "@/shared/ui/files/files-field";
 import { contentApi } from "../../content-api";
 import { postBodyOf, type PostFormValues, type SaveIntent } from "./post-form-schema";
@@ -41,12 +42,8 @@ export async function savePost(save: PostSave): Promise<PostSaved> {
     }
   }
 
-  const wantsApproval = save.values.askApproval && Boolean(save.values.clientId);
-  const askedApproval = wantsApproval
-    ? await contentApi
-        .askApproval(id, save.values.approvalNote.trim())
-        .then(() => true)
-        .catch(() => false)
+  const askedApproval = save.values.clientId
+    ? await askAfterSave(save.values.ask, (ask) => contentApi.askApproval(id, ask))
     : null;
   return { id, failedFiles, askedApproval };
 }

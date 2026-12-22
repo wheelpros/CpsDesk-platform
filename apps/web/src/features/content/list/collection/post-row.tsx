@@ -1,5 +1,5 @@
 import type { ContentCard } from "@cpsdesk/contracts";
-import { ApprovalBadge, StageBadge } from "../../content-labels";
+import { AnswerBadge, StageBadge } from "../../content-labels";
 import { PostCover } from "./post-cover";
 import { PostFacts } from "./post-facts";
 
@@ -26,7 +26,7 @@ export function PostRow({ post, onOpen }: PostRowProps) {
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1 max-tablet:hidden">
           <StageBadge stage={post.stage} size="sm" />
-          <ApprovalBadge approval={post.approval} size="sm" />
+          <AnswerBadge approval={post.approval} size="sm" />
         </div>
       </button>
     </li>

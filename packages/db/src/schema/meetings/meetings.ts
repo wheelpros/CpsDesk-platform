@@ -30,8 +30,8 @@ export type WeeklyHours = Record<
 /**
  * One meeting between the agency and a client account or a guest. A pending
  * one waits on whoever didn't ask: requested_by says which side that is. The
- * host's and the booking request's foreign keys (SET NULL of that column
- * alone) are in the meetings_rls migration.
+ * host's, the booking request's and the client member's foreign keys (SET NULL
+ * of that column alone) are in the meetings_rls and client_attendee migrations.
  */
 export const meetings = pgTable(
   "meetings",
@@ -41,13 +41,15 @@ export const meetings = pgTable(
       .notNull()
       .references(() => agencies.id, { onDelete: "restrict" }),
     clientAccountId: uuid("client_account_id"),
+    // Who on the client's team it's with; null leaves it to the account's owner.
+    attendeeUserId: uuid("attendee_user_id"),
     guestName: text("guest_name"),
     guestEmail: text("guest_email"),
     // Null while a client's request waits for someone to answer it.
     hostUserId: uuid("host_user_id"),
     requestedBy: text("requested_by", { enum: MEETING_REQUESTERS }).notNull(),
     source: text("source", { enum: MEETING_SOURCES }).notNull(),
-    // No foreign keys: who asked and who answered outlive their accounts.
+    // No foreign keys: who asked, answered and cancelled outlive their accounts.
     requestedByUserId: uuid("requested_by_user_id"),
     answeredByUserId: uuid("answered_by_user_id"),
     answeredAt: timestamp("answered_at", { withTimezone: true }),
@@ -60,6 +62,8 @@ export const meetings = pgTable(
     timeZone: text("time_zone").notNull(),
     status: text("status", { enum: MEETING_STATUSES }).notNull().default("pending"),
     cancelReason: text("cancel_reason"),
+    cancelledByUserId: uuid("cancelled_by_user_id"),
+    cancelledAt: timestamp("cancelled_at", { withTimezone: true }),
     bookingRequestId: uuid("booking_request_id"),
     version: integer("version").notNull().default(1),
     createdAt: createdAt(),
@@ -73,6 +77,10 @@ export const meetings = pgTable(
     check(
       "meetings_attendee_check",
       sql`(${t.clientAccountId} is null) <> (${t.guestEmail} is null)`,
+    ),
+    check(
+      "meetings_attendee_user_check",
+      sql`${t.attendeeUserId} is null or ${t.clientAccountId} is not null`,
     ),
     check(
       "meetings_guest_check",

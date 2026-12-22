@@ -35,9 +35,9 @@ describe("the phase body sent to the API", () => {
     const body = phaseBodyOf(
       values({
         teammates: [
-          { userId: "u1", status: "done" },
-          { userId: "u2", status: "in_progress" },
-          { userId: "u3", status: "todo" },
+          { userId: "u1", status: "done", requireEstimate: false },
+          { userId: "u2", status: "in_progress", requireEstimate: true },
+          { userId: "u3", status: "todo", requireEstimate: false },
         ],
       }),
       "publish",
@@ -47,9 +47,9 @@ describe("the phase body sent to the API", () => {
       ],
     );
     expect(body.teammates).toEqual([
-      { userId: "u1" },
-      { userId: "u2", status: "in_progress" },
-      { userId: "u3", status: "todo" },
+      { userId: "u1", requireEstimate: false },
+      { userId: "u2", status: "in_progress", requireEstimate: true },
+      { userId: "u3", status: "todo", requireEstimate: false },
     ]);
   });
 });

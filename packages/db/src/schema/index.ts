@@ -27,6 +27,7 @@ export * from "./core/login-slides";
 export * from "./core/push";
 export * from "./projects/projects";
 export * from "./projects/phases";
+export * from "./projects/phase-approval-rounds";
 export * from "./projects/phase-assignments";
 export * from "./projects/project-files";
 export * from "./meetings/meetings";

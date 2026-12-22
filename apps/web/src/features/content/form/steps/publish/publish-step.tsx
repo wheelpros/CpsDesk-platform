@@ -1,11 +1,11 @@
 import type { StaffPost } from "@cpsdesk/contracts";
-import type { UseFormReturn } from "react-hook-form";
+import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { AskOnSaveCard } from "@/features/approvals/ask-on-save-card";
 import { Card } from "@/shared/ui/card";
 import { StageBadge } from "../../../content-labels";
 import type { PostFormValues } from "../../model/post-form-schema";
 import { StepHeading } from "../step-heading";
-import { ApprovalCard } from "./approval-card";
 import { ScheduleFields } from "./schedule-fields";
 
 interface PublishStepProps {
@@ -35,7 +35,20 @@ export function PublishStep({ form, canPublish, post }: PublishStepProps) {
           </p>
         )}
       </Card>
-      {clientId && canAsk && <ApprovalCard form={form} post={post} />}
+      {clientId && canAsk && (
+        <Controller
+          control={form.control}
+          name="ask"
+          render={({ field }) => (
+            <AskOnSaveCard
+              clientId={clientId}
+              approval={post?.approval ?? null}
+              value={field.value}
+              onChange={field.onChange}
+            />
+          )}
+        />
+      )}
     </div>
   );
 }

@@ -57,13 +57,13 @@ describe("forms", () => {
     });
   });
 
-  it("still email teammates, who have no notifications", async () => {
+  it("email and notify teammates too", async () => {
     const before = testApp.mail.sent.length;
     await forms.create(director, { title: "Teammates hear by email" });
     await testApp.mailSettled();
     const to = testApp.mail.sent.slice(before).map((mail) => mail.to);
     expect(to).toContain("teammate@acme.test");
-    expect((await f.call(teammate, "GET", "/api/notifications")).statusCode).toBe(403);
+    expect((await noticesOf(teammate))[0]!.params.title).toBe("Teammates hear by email");
   });
 
   it("skip the email for someone who turned forms email off, not the notification", async () => {

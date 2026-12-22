@@ -14,6 +14,10 @@ export const es: MeetingCopy = {
       subject: (t) => `Reunión cambiada: ${t}`,
       heading: (a) => `${a} ha cambiado tu reunión`,
     },
+    handed_over: {
+      subject: (t) => `Reunión traspasada: ${t}`,
+      heading: (a) => `${a} se reunirá ahora con otra persona de tu equipo`,
+    },
     confirmed: {
       subject: (t) => `Reunión confirmada: ${t}`,
       heading: (a) => `${a} ha confirmado la reunión`,

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { StepHeading, type StepAudience } from "@/shared/ui/form-steps/step-heading";
+import type { StepAudience } from "@/shared/ui/form-steps/audience-tag";
+import { StepHeading } from "@/shared/ui/form-steps/step-heading";
 import type { InquiryStep } from "../model/inquiry-steps";
 
 const AUDIENCE: Record<InquiryStep, StepAudience> = {

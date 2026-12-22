@@ -1,5 +1,6 @@
 import type { Phase, StoredFile } from "@cpsdesk/contracts";
 import type { FilePurpose } from "@cpsdesk/db";
+import { mayAnswer, presentRounds } from "../../approvals/approval-round";
 import { photoUrlOf } from "../../photos/photo-url";
 import { fileUrlOf } from "../file-url";
 import { canEditNotes, canEditPhase } from "../project-rules";
@@ -32,6 +33,7 @@ export function presentPhase(
 ): Phase {
   const { phase } = record;
   const cover = filesOf(record, "phase_cover")[0] ?? null;
+  const approval = { approval: phase.approval, ...presentRounds(record.rounds) };
   if (viewer.kind === "client") {
     return {
       view: "client",
@@ -45,6 +47,8 @@ export function presentPhase(
       cover,
       clientFiles: filesOf(record, "phase_client"),
       clientImages: filesOf(record, "phase_client_image"),
+      ...approval,
+      can: { answer: phase.approval === "pending" && mayAnswer(viewer.id, record.rounds) },
     };
   }
   const mayEdit = canEditPhase(viewer, phase);
@@ -52,7 +56,7 @@ export function presentPhase(
     view: "staff",
     id: phase.id,
     projectId: phase.projectId,
-    clientName: project.clientName,
+    client: { id: project.project.clientAccountId, name: project.clientName },
     title: phase.title,
     link: phase.link,
     description: phase.description ?? "",
@@ -75,13 +79,17 @@ export function presentPhase(
       photoUrl: photoUrlOf(teammate.id, teammate.photoSha256),
       workNote: teammate.workNote,
       status: teammate.status,
+      requireEstimate: teammate.requireEstimate,
+      estimateMinutes: teammate.estimateMinutes,
       active: teammate.active,
     })),
+    ...approval,
     can: {
       edit: mayEdit,
       delete: mayEdit,
       setOwnStatus: record.teammates.some((teammate) => teammate.id === viewer.id),
       editNotes: canEditNotes(viewer, phase),
+      askApproval: mayEdit,
     },
     position: record.position,
     version: phase.version,

@@ -12,7 +12,7 @@ import { adminAreas, adminInputs } from "./admin-changes";
 import { sharedAreas, sharedInputs } from "./shared-changes";
 import { z } from "zod";
 import type { AccessScope } from "../connected-apps/access";
-import { myPhaseStatusSchema } from "../phases/requests";
+import { myPhaseEstimateSchema, myPhaseStatusSchema } from "../phases/requests";
 import { clientNoteSchema } from "../clients/requests";
 import { createPostSchema, myPostEstimateSchema, myPostStatusSchema } from "../content/requests";
 import { createFormSchema } from "../forms/requests";
@@ -41,6 +41,7 @@ export const personalAreas = {
   mark_client_chat_read: "messages:write",
   save_my_client_note: "client_notes:write",
   set_my_phase_status: "projects:write",
+  set_my_phase_estimate: "projects:write",
   set_my_post_status: "content:write",
   set_my_post_estimate: "content:write",
   create_content_draft: "content:write",
@@ -129,6 +130,7 @@ export const changeInputs = {
   mark_client_chat_read: chat,
   save_my_client_note: clientNoteSchema.extend({ id }).strict(),
   set_my_phase_status: myPhaseStatusSchema.extend({ projectId: id, id }).strict(),
+  set_my_phase_estimate: myPhaseEstimateSchema.extend({ projectId: id, id }).strict(),
   set_my_post_status: myPostStatusSchema.extend({ id }).strict(),
   set_my_post_estimate: myPostEstimateSchema.extend({ id }).strict(),
   create_content_draft: linkedDraft,

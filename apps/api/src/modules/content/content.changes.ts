@@ -5,7 +5,7 @@ import {
   CONTENT_IMAGE_MAX_BYTES,
   CONTENT_IMAGE_LIMIT,
   canSetContentStatus,
-  needsContentEstimate,
+  needsEstimate,
   type CreatePost,
 } from "@cpsdesk/contracts";
 import {
@@ -45,7 +45,7 @@ export class ContentChanges {
           requireChange(
             part && part.status !== work.status && canSetContentStatus(part, work.status),
           );
-          if (needsContentEstimate(part, work.status)) requireChange(work.estimateMinutes);
+          if (needsEstimate(part, work.status)) requireChange(work.estimateMinutes);
           return {
             state: [post.version, post.teammates],
             names: { [post.id]: post.title },

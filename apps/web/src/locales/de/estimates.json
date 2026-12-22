@@ -1,0 +1,22 @@
+{
+  "estimates": {
+    "require": "Beim Start eine Schätzung anfordern",
+    "hours": "Stunden",
+    "minutes": "Minuten",
+    "hint": "Geben Sie die geschätzte Dauer ein.",
+    "invalid": "Geben Sie eine positive Dauer im zulässigen Bereich ein. Verwenden Sie ganze Stunden und 0 bis 59 Minuten.",
+    "pending": "Schätzung ausstehend",
+    "label": "Schätzung",
+    "total": "Geschätzte Gesamtdauer",
+    "start": "Arbeit beginnen",
+    "finish": "Arbeit abschließen",
+    "cancel": "Abbrechen",
+    "add": "Schätzung hinzufügen",
+    "change": "Ändern",
+    "changeTitle": "Ihre Schätzung ändern",
+    "save": "Schätzung speichern",
+    "saved": "Ihre Schätzung wurde gespeichert.",
+    "missing_one": "{{count}} Schätzung fehlt noch",
+    "missing_other": "{{count}} Schätzungen fehlen noch"
+  }
+}

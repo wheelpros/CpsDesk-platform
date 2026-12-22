@@ -6,7 +6,7 @@ import { LoadFailure } from "@/shared/ui/load-failure";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { postQuery } from "../../content-queries";
-import { ClientAnswer } from "../client-answer";
+import { PostAnswer } from "../post-answer";
 import { FactsStrip } from "./facts-strip";
 import type { PostPageTab } from "./post-page-tabs";
 import { PostSubtitle } from "./post-subtitle";
@@ -44,7 +44,7 @@ export function PostPage() {
       />
       {post.data?.view === "client" && (
         <>
-          <ClientAnswer post={post.data} />
+          <PostAnswer post={post.data} />
           <FactsStrip post={post.data} />
           <PostTab post={post.data} />
         </>

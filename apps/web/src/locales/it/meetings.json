@@ -18,7 +18,8 @@
         "waiting_on_them": "In attesa di {{agency}}",
         "confirmed": "Confermata",
         "declined": "Rifiutata",
-        "cancelled": "Annullata"
+        "cancelled": "Annullata",
+        "waiting_on_owner": "In attesa del titolare del tuo account"
       },
       "guest": "In attesa dell'ospite"
     },
@@ -28,7 +29,8 @@
       "waiting": "In attesa di altri",
       "upcoming": "In programma",
       "links": "Link di prenotazione",
-      "pending": "In sospeso"
+      "pending": "In sospeso",
+      "cancelled": "Annullate"
     },
     "empty": {
       "needs": "Niente attende una tua risposta.",
@@ -36,7 +38,8 @@
       "upcoming": "Nessuna riunione in programma.",
       "links": "Non hai inviato link di prenotazione.",
       "pending": "Nessuna richiesta in attesa.",
-      "day": "Nessuna riunione in questo giorno."
+      "day": "Nessuna riunione in questo giorno.",
+      "cancelled": "Niente è stato annullato negli ultimi 30 giorni."
     },
     "waitingOnYou": "In attesa della tua risposta",
     "waitingOnYouHint": "{{agency}} ha proposto una riunione. Conferma o rifiuta.",
@@ -91,7 +94,8 @@
       "slotTaken": "Quell'orario non è più libero. Scegline un altro.",
       "passed": "Scegli un orario non ancora passato.",
       "noOwner": "Questo cliente non ha ancora un titolare a cui inviarlo.",
-      "forbidden": "Non puoi più farlo con questa riunione."
+      "forbidden": "Non puoi più farlo con questa riunione.",
+      "gone": "Questa riunione non è più disponibile per te."
     },
     "calendar": {
       "legend": "Riunioni",
@@ -112,6 +116,14 @@
       "hint": "Le riunioni di questo cliente in questo mese.",
       "none": "Nessuna riunione questo mese."
     },
-    "pager": "Pagine delle riunioni"
+    "pager": "Pagine delle riunioni",
+    "calledOff": {
+      "cancelledBy": "{{name}} ha annullato questa riunione",
+      "cancelled": "Questa riunione è stata annullata",
+      "declinedBy": "{{name}} ha rifiutato questa riunione",
+      "declined": "Questa riunione è stata rifiutata",
+      "noReason": "Nessun motivo indicato."
+    },
+    "fromYourTeam": "Dal tuo team"
   }
 }

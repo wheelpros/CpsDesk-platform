@@ -63,6 +63,8 @@ it("rejects another agency's records before preparing a shared change", async ()
     publish_content: { id: foreign.post, clientId: foreign.clientId, title: "Campaign" },
     create_phase: phase,
     update_phase: { ...phase, id: foreign.phase },
+    ask_phase_approval: { projectId: phase.projectId, id: foreign.phase, note: null },
+    withdraw_phase_approval: { projectId: phase.projectId, id: foreign.phase },
     review_form: { id: foreign.form, decision: "approve" },
     update_inquiry: { id: foreign.inquiry, ...inquiryInput({ ownerUserId: foreign.reviewer }) },
     close_activity_report: { reportId },

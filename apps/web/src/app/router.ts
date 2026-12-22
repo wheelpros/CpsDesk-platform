@@ -1,9 +1,7 @@
 import { createRouter } from "@tanstack/react-router";
 import { ClientsPage } from "@/features/clients/list/clients-page";
 import { ConnectedAppsPage } from "@/features/connected-apps/connected-apps-page";
-import { DashboardPage } from "@/features/dashboard/dashboard-page";
 import { FilesPage } from "@/features/files/files-page";
-import { AppointmentsPage } from "@/features/meetings/staff/appointments-page";
 import { ProfilePage } from "@/features/profile/profile-page";
 import { ProjectsPage } from "@/features/projects/list/projects-page";
 import { ComingSoonPage } from "./coming-soon-page";
@@ -35,6 +33,7 @@ import {
   editInquiryRoute,
   publicInquiryRoute,
 } from "./routes/inquiry-routes";
+import { appointmentsRoute, dashboardRoute } from "./routes/meeting-routes";
 import { COMING_SOON, page } from "./routes/menu-routes";
 import { messagesRoute } from "./routes/messages-route";
 import { notificationsRoute } from "./routes/notification-routes";
@@ -59,14 +58,14 @@ const routeTree = rootRoute.addChildren([
   bookRoute,
   publicInquiryRoute,
   appRoute.addChildren([
-    page("/", DashboardPage),
+    dashboardRoute,
     page("/clients", ClientsPage),
     signUpRequestRoute,
     clientProfileRoute,
     page("/profile", ProfilePage),
     page("/connected-apps", ConnectedAppsPage),
     page("/projects", ProjectsPage),
-    page("/appointments", AppointmentsPage),
+    appointmentsRoute,
     page("/files", FilesPage),
     settingsRoute,
     settingsSectionRoute,

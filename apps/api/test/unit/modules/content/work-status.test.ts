@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   canSetContentStatus,
-  CONTENT_ESTIMATE_MAX_MINUTES,
+  ESTIMATE_MAX_MINUTES,
   myPostEstimateSchema,
-  needsContentEstimate,
+  needsEstimate,
 } from "@cpsdesk/contracts";
 
 describe("a teammate's progress", () => {
@@ -14,18 +14,16 @@ describe("a teammate's progress", () => {
   });
 
   it.each(["in_progress", "done"] as const)("needs a requested estimate before %s", (next) => {
-    expect(needsContentEstimate({ requireEstimate: true, estimateMinutes: null }, next)).toBe(true);
-    expect(needsContentEstimate({ requireEstimate: true, estimateMinutes: 30 }, next)).toBe(false);
-    expect(needsContentEstimate({ requireEstimate: false, estimateMinutes: null }, next)).toBe(
-      false,
-    );
+    expect(needsEstimate({ requireEstimate: true, estimateMinutes: null }, next)).toBe(true);
+    expect(needsEstimate({ requireEstimate: true, estimateMinutes: 30 }, next)).toBe(false);
+    expect(needsEstimate({ requireEstimate: false, estimateMinutes: null }, next)).toBe(false);
   });
 });
 
 describe("myPostEstimateSchema", () => {
   it("takes whole minutes within the supported range", () => {
     expect(myPostEstimateSchema.safeParse({ estimateMinutes: 90 }).success).toBe(true);
-    for (const estimateMinutes of [0, -5, 1.5, null, "90", CONTENT_ESTIMATE_MAX_MINUTES + 1]) {
+    for (const estimateMinutes of [0, -5, 1.5, null, "90", ESTIMATE_MAX_MINUTES + 1]) {
       expect(myPostEstimateSchema.safeParse({ estimateMinutes }).success).toBe(false);
     }
   });

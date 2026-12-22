@@ -1,22 +1,14 @@
-import { contentApprovalRounds, desc, eq, sql, type TenantTx } from "@cpsdesk/db";
-
-export interface RoundRow {
-  round: typeof contentApprovalRounds.$inferSelect;
-  askedBy: string | null;
-  answeredBy: string | null;
-}
+import { contentApprovalRounds, desc, eq, type TenantTx } from "@cpsdesk/db";
+import { personName, type RoundRow } from "../../approvals/approval-round";
 
 /** A post's approval rounds with who asked and who answered, newest first. */
 export async function roundsOf(tx: TenantTx, postId: string): Promise<RoundRow[]> {
   return tx
     .select({
       round: contentApprovalRounds,
-      askedBy: sql<
-        string | null
-      >`(select u.name from users u where u.id = ${contentApprovalRounds.askedBy})`,
-      answeredBy: sql<
-        string | null
-      >`(select u.name from users u where u.id = ${contentApprovalRounds.answeredBy})`,
+      askedBy: personName(contentApprovalRounds.askedBy),
+      askedUser: personName(contentApprovalRounds.askedUserId),
+      answeredBy: personName(contentApprovalRounds.answeredBy),
     })
     .from(contentApprovalRounds)
     .where(eq(contentApprovalRounds.postId, postId))

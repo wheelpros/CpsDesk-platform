@@ -29,8 +29,13 @@ const versionSchema = z.number().int().positive();
 export const meetingsQuerySchema = calendarQuerySchema;
 export type MeetingsQuery = z.infer<typeof meetingsQuerySchema>;
 
+/** memberId says who on the client's team it's with; without one it's the account's owner. */
 export const meetingAttendeeInputSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("client"), clientAccountId: z.uuid() }),
+  z.object({
+    kind: z.literal("client"),
+    clientAccountId: z.uuid(),
+    memberId: z.uuid().nullable().default(null),
+  }),
   z.object({
     kind: z.literal("guest"),
     name: z.string().trim().min(1).max(GUEST_NAME_MAX_LENGTH),
@@ -40,7 +45,7 @@ export const meetingAttendeeInputSchema = z.discriminatedUnion("kind", [
 export type MeetingAttendeeInput = z.infer<typeof meetingAttendeeInputSchema>;
 
 /**
- * Staff add a meeting outright (direct) or send it to a client's owner to
+ * Staff add a meeting outright (direct) or send it to someone at a client to
  * confirm (proposal). A guest can't sign in to answer, so only direct suits one.
  * force books it even when it overlaps the host's other meetings.
  */
@@ -61,9 +66,13 @@ export const createMeetingSchema = z
   });
 export type CreateMeeting = z.infer<typeof createMeetingSchema>;
 
-/** Moving or rewording a meeting. The version guards against two people editing at once. */
+/**
+ * Moving or rewording a meeting, or handing it to another of the client's
+ * people: memberId left out keeps whoever it's with. The version guards against two people editing at once.
+ */
 export const editMeetingSchema = z.object({
   topic: topicSchema,
+  memberId: z.uuid().optional(),
   notes: optionalText(MEETING_NOTES_MAX_LENGTH).default(null),
   startsAt: instantSchema,
   durationMinutes: durationSchema,
@@ -166,7 +175,7 @@ export const saveAvailabilitySchema = z.object({
 });
 export type SaveAvailability = z.infer<typeof saveAvailabilitySchema>;
 
-/** Staff send a client's owner or a guest a link to pick one of their open times. */
+/** Staff send someone at a client or a guest a link to pick one of their open times. */
 export const createBookingRequestSchema = z.object({
   attendee: meetingAttendeeInputSchema,
   topic: topicSchema,

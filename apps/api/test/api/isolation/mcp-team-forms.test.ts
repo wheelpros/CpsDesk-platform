@@ -96,7 +96,7 @@ it("discovers every released tool within the size budget, and the two prompts", 
     if (!cursor) break;
   }
   expect(cursor).toBeUndefined();
-  expect(names).toHaveLength(100);
+  expect(names).toHaveLength(104);
   expect(names.sort()).toEqual(
     [
       "whoami",

@@ -60,6 +60,7 @@ export class ProjectBriefService {
     if (!isUuid(query.id)) throw notFound();
     const brief = await this.briefs.find(agencyId, viewer, query);
     if (!brief) throw notFound();
-    return { ...brief.project, milestones: pageFrom(brief.rows, brief.total, query.page) };
+    const { project, rows, total, estimate } = brief;
+    return { ...project, estimate, milestones: pageFrom(rows, total, query.page) };
   }
 }

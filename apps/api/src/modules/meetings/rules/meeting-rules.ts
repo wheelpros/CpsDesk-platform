@@ -1,5 +1,5 @@
 import type { MeetingAction, MeetingStatus, MeetingViewerState } from "@cpsdesk/contracts";
-import type { MeetingViewer } from "../view/meeting-viewer";
+import type { ClientMeetingViewer, MeetingViewer } from "../view/meeting-viewer";
 
 /** The parts of a meeting the rules read. */
 export interface MeetingFacts {
@@ -7,6 +7,8 @@ export interface MeetingFacts {
   requestedBy: "staff" | "client";
   requestedByUserId: string | null;
   hostUserId: string | null;
+  /** The client's person it's with; null leaves it to the account's owner. */
+  attendeeUserId: string | null;
   startsAt: Date;
 }
 
@@ -15,10 +17,16 @@ const hasStarted = (meeting: MeetingFacts, now: Date) => meeting.startsAt <= now
 const isHostOrRequester = (meeting: MeetingFacts, id: string) =>
   meeting.hostUserId === id || meeting.requestedByUserId === id;
 
+/** Only the person the team chose speaks for the client; the owner when nobody was chosen. */
+const speaksForClient = (viewer: ClientMeetingViewer, meeting: MeetingFacts) =>
+  meeting.attendeeUserId ? meeting.attendeeUserId === viewer.id : viewer.isOwner;
+
 /** Whether this viewer is the one a pending meeting is waiting on. */
 export function canAnswer(viewer: MeetingViewer, meeting: MeetingFacts, now: Date): boolean {
   if (!isPending(meeting) || hasStarted(meeting, now)) return false;
-  if (viewer.kind === "client") return meeting.requestedBy === "staff" && viewer.isOwner;
+  if (viewer.kind === "client") {
+    return meeting.requestedBy === "staff" && speaksForClient(viewer, meeting);
+  }
   return meeting.requestedBy === "client" && viewer.canUse;
 }
 
@@ -51,13 +59,14 @@ export function canWithdraw(viewer: MeetingViewer, meeting: MeetingFacts, now: D
 
 /**
  * Calling off a meeting that hasn't happened: the staff who sent or host it,
- * and on the client side the owner or whoever asked for it.
+ * and on the client side whoever it's with or asked for it.
  */
 export function canCancel(viewer: MeetingViewer, meeting: MeetingFacts, now: Date): boolean {
   if (hasStarted(meeting, now)) return false;
   if (viewer.kind === "client") {
     return (
-      meeting.status === "confirmed" && (viewer.isOwner || meeting.requestedByUserId === viewer.id)
+      meeting.status === "confirmed" &&
+      (speaksForClient(viewer, meeting) || meeting.requestedByUserId === viewer.id)
     );
   }
   if (!viewer.canUse) return false;

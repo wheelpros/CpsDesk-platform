@@ -79,7 +79,8 @@ function task(panel: Locator, title: string) {
 
 async function startTask(trigger: Locator, copy: typeof en, requireEstimate = false) {
   const page = trigger.page();
-  const { work, form } = copy.content;
+  const { content, estimates } = copy;
+  const { work } = content;
   await expect(trigger).toHaveText(work.todo);
   await trigger.click();
   const menu = page.getByRole("listbox");
@@ -88,8 +89,8 @@ async function startTask(trigger: Locator, copy: typeof en, requireEstimate = fa
   await page.getByRole("option", { name: work.in_progress, exact: true }).click();
   if (requireEstimate) {
     const dialog = page.getByRole("dialog");
-    await dialog.getByLabel(form.minuteField, { exact: true }).fill("30");
-    await dialog.getByRole("button", { name: form.start, exact: true }).click();
+    await dialog.getByLabel(estimates.minutes, { exact: true }).fill("30");
+    await dialog.getByRole("button", { name: estimates.start, exact: true }).click();
     await expect(dialog).toHaveCount(0);
   }
   await expect(page.getByText(work.saved, { exact: true }).last()).toBeVisible();

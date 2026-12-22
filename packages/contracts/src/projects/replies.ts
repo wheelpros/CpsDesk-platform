@@ -1,5 +1,6 @@
 /* What the API answers about projects: the staff shape, and the client's narrower one. */
 import { z } from "zod";
+import { estimateTotalSchema } from "../shared/estimates";
 import { pageOf } from "../shared/paging";
 import { PROJECT_STATUSES } from "./limits";
 
@@ -93,6 +94,8 @@ export const staffProjectSchema = z.object({
     completed: z.number().int().nonnegative(),
     inProgress: z.number().int().nonnegative(),
   }),
+  /** Everyone's time on the phases the viewer sees. */
+  estimate: estimateTotalSchema,
   can: z.object({ edit: z.boolean(), delete: z.boolean(), addPhase: z.boolean() }),
   version: z.number().int().positive(),
 });

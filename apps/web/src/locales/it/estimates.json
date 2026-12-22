@@ -1,0 +1,23 @@
+{
+  "estimates": {
+    "require": "Richiedi una stima all’avvio",
+    "hours": "Ore",
+    "minutes": "Minuti",
+    "hint": "Inserisci la durata stimata.",
+    "invalid": "Inserisci una durata positiva con ore intere e da 0 a 59 minuti nell’intervallo consentito.",
+    "pending": "Stima in attesa",
+    "label": "Stima",
+    "total": "Tempo totale stimato",
+    "start": "Inizia",
+    "finish": "Termina il lavoro",
+    "cancel": "Annulla",
+    "add": "Aggiungi stima",
+    "change": "Modifica",
+    "changeTitle": "Modifica la tua stima",
+    "save": "Salva stima",
+    "saved": "La tua stima è stata salvata.",
+    "missing_one": "{{count}} stima mancante",
+    "missing_many": "{{count}} stime mancanti",
+    "missing_other": "{{count}} stime mancanti"
+  }
+}

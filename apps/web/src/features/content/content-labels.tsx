@@ -1,5 +1,6 @@
-import type { ContentApproval, ContentStage } from "@cpsdesk/contracts";
+import type { ApprovalState, ContentStage } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
+import { ApprovalBadge } from "@/features/approvals/approval-badge";
 import { Badge } from "@/shared/ui/badge";
 
 const STAGE_VARIANT = {
@@ -19,26 +20,13 @@ export function StageBadge({ stage, size }: { stage: ContentStage; size?: "sm" |
   );
 }
 
-const APPROVAL_VARIANT = {
-  pending: "warn",
-  approved: "success",
-  changes_requested: "danger",
-  edited: "neutral",
-} as const;
-
 /** The client's last answer, once one was asked for. A pending ask shows as the stage instead. */
-export function ApprovalBadge({
+export function AnswerBadge({
   approval,
   size,
 }: {
-  approval: ContentApproval | null;
+  approval: ApprovalState | null;
   size?: "sm" | "md";
 }) {
-  const { t } = useTranslation();
-  if (!approval || approval === "pending") return null;
-  return (
-    <Badge variant={APPROVAL_VARIANT[approval]} size={size}>
-      {t(`content.approval.${approval}`)}
-    </Badge>
-  );
+  return approval === "pending" ? null : <ApprovalBadge approval={approval} size={size} />;
 }

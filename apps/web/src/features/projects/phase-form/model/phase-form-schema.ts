@@ -8,6 +8,7 @@ import {
   PHASE_TITLE_MAX_LENGTH,
   type StaffPhase,
 } from "@cpsdesk/contracts";
+import { askOnSaveSchema, dontAsk } from "@/features/approvals/ask-on-save";
 import type { SaveIntent } from "./phase-schedule";
 
 const webLink = (value: string) => {
@@ -38,8 +39,16 @@ export const phaseForm = z.object({
   notes: z.string().max(PHASE_NOTES_MAX_LENGTH, "projects.form.tooLong"),
   /** Who is on the phase and how far each one is. What they do is theirs to write. */
   teammates: z
-    .array(z.object({ userId: z.string(), status: z.enum(ASSIGNMENT_STATUSES) }))
+    .array(
+      z.object({
+        userId: z.string(),
+        status: z.enum(ASSIGNMENT_STATUSES),
+        requireEstimate: z.boolean(),
+      }),
+    )
     .max(PHASE_TEAMMATE_LIMIT, "projects.phaseForm.tooManyPeople"),
+  /** Asking the client to approve, sent after the save. */
+  ask: askOnSaveSchema,
 });
 export type PhaseFormValues = z.infer<typeof phaseForm>;
 
@@ -53,6 +62,7 @@ export const emptyPhase = (): PhaseFormValues => ({
   priority: "medium",
   notes: "",
   teammates: [],
+  ask: dontAsk(),
 });
 
 export const phaseValuesOf = (phase: StaffPhase): PhaseFormValues => ({
@@ -64,7 +74,12 @@ export const phaseValuesOf = (phase: StaffPhase): PhaseFormValues => ({
   dueDate: phase.dueDate ?? "",
   priority: phase.priority,
   notes: phase.notes ?? "",
-  teammates: phase.teammates.map((person) => ({ userId: person.id, status: person.status })),
+  teammates: phase.teammates.map(({ id, status, requireEstimate }) => ({
+    userId: id,
+    status,
+    requireEstimate,
+  })),
+  ask: dontAsk(),
 });
 
 type SavedTeammate = Pick<StaffPhase["teammates"][number], "id" | "status">;
@@ -92,8 +107,8 @@ export const phaseBodyOf = (
     priority: values.priority,
     notes: values.notes.trim() || null,
     publishNow: publishing && !date,
-    teammates: values.teammates.map(({ userId, status }) =>
-      savedStatus.get(userId) === status ? { userId } : { userId, status },
+    teammates: values.teammates.map(({ status, ...person }) =>
+      savedStatus.get(person.userId) === status ? person : { ...person, status },
     ),
   };
 };

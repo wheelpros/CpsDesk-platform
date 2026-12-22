@@ -39,7 +39,7 @@
     },
     "link": {
       "title": "Send a booking link",
-      "description": "They pick one of your open times, and it's booked straight in. A client's link goes to its owner.",
+      "description": "They pick one of your open times, and it's booked straight in. A client's link goes to the person you choose.",
       "window": "Open for",
       "send": "Send link",
       "until": "Until {{date}}",

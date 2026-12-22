@@ -19,6 +19,7 @@ import {
 import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
 import { phaseIsLive, phaseScope, projectScope } from "../project-scope";
+import { estimateTotal } from "../phases/estimate-total.repository";
 import type { StaffViewer } from "../project-viewer";
 
 const summary = {
@@ -104,6 +105,8 @@ export class ProjectBriefRepository {
           name: users.name,
           role: users.role,
           status: phaseAssignments.status,
+          requireEstimate: phaseAssignments.requireEstimate,
+          estimateMinutes: phaseAssignments.estimateMinutes,
         })
         .from(projectPhases)
         .innerJoin(projects, parent)
@@ -138,7 +141,7 @@ export class ProjectBriefRepository {
       const [project] = await tx.select(summary).from(projects).where(visible);
       if (!project) return;
       const milestones = await milestonePage(tx, published, query.page);
-      return { project, ...milestones };
+      return { project, ...milestones, estimate: await estimateTotal(tx, published) };
     });
   }
 }

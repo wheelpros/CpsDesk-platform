@@ -1,4 +1,4 @@
-import { canSetContentStatus, needsContentEstimate } from "@cpsdesk/contracts";
+import { canSetContentStatus, needsEstimate } from "@cpsdesk/contracts";
 import {
   ConflictException,
   UnprocessableEntityException,
@@ -50,7 +50,7 @@ export class OwnPartRepository {
         if (part.status === change.status) return true;
         if (!canSetContentStatus(part, change.status))
           throw new ConflictException("This status change is unavailable");
-        const needsTime = needsContentEstimate(part, change.status);
+        const needsTime = needsEstimate(part, change.status);
         if (needsTime && !change.estimateMinutes)
           throw new UnprocessableEntityException("Enter estimated minutes");
         if (!needsTime) update = { status: change.status };

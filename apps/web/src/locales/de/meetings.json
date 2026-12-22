@@ -18,7 +18,8 @@
         "waiting_on_them": "Wartet auf {{agency}}",
         "confirmed": "Bestätigt",
         "declined": "Abgelehnt",
-        "cancelled": "Abgesagt"
+        "cancelled": "Abgesagt",
+        "waiting_on_owner": "Wartet auf den Inhaber Ihres Kontos"
       },
       "guest": "Wartet auf den Gast"
     },
@@ -28,7 +29,8 @@
       "waiting": "Wartet auf andere",
       "upcoming": "Anstehend",
       "links": "Buchungslinks",
-      "pending": "Offen"
+      "pending": "Offen",
+      "cancelled": "Abgesagt"
     },
     "empty": {
       "needs": "Nichts wartet auf Sie.",
@@ -36,7 +38,8 @@
       "upcoming": "Keine anstehenden Termine.",
       "links": "Sie haben noch keine Buchungslinks gesendet.",
       "pending": "Keine offenen Anfragen.",
-      "day": "Keine Termine an diesem Tag."
+      "day": "Keine Termine an diesem Tag.",
+      "cancelled": "In den letzten 30 Tagen wurde nichts abgesagt."
     },
     "waitingOnYou": "Wartet auf Sie",
     "waitingOnYouHint": "{{agency}} möchte einen Termin. Bestätigen oder ablehnen.",
@@ -88,7 +91,8 @@
       "slotTaken": "Diese Zeit ist nicht mehr frei. Wählen Sie eine andere.",
       "passed": "Wählen Sie eine Zeit, die noch nicht vorbei ist.",
       "noOwner": "Dieser Kunde hat noch keinen Inhaber, an den es gesendet werden kann.",
-      "forbidden": "Das können Sie mit diesem Termin nicht mehr tun."
+      "forbidden": "Das können Sie mit diesem Termin nicht mehr tun.",
+      "gone": "Dieser Termin ist für Sie nicht mehr verfügbar."
     },
     "calendar": {
       "legend": "Termine",
@@ -108,6 +112,14 @@
       "hint": "Die Termine dieses Kunden in diesem Monat.",
       "none": "Keine Termine in diesem Monat."
     },
-    "pager": "Seiten der Termine"
+    "pager": "Seiten der Termine",
+    "calledOff": {
+      "cancelledBy": "{{name}} hat diesen Termin abgesagt",
+      "cancelled": "Dieser Termin wurde abgesagt",
+      "declinedBy": "{{name}} hat diesen Termin abgelehnt",
+      "declined": "Dieser Termin wurde abgelehnt",
+      "noReason": "Kein Grund angegeben."
+    },
+    "fromYourTeam": "Aus Ihrem Team"
   }
 }

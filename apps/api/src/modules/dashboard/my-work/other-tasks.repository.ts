@@ -1,4 +1,4 @@
-import type { AssignmentStatus } from "@cpsdesk/contracts";
+import type { AssignmentStatus, EstimatedPart } from "@cpsdesk/contracts";
 import {
   and,
   clientAccounts,
@@ -18,14 +18,12 @@ import { postStage } from "../../content/content-scope";
  * posts the person works on and new leads on the inquiries they own.
  */
 
-export interface MyPostRow {
+export interface MyPostRow extends EstimatedPart {
   postId: string;
   title: string;
   clientName: string | null;
   dueDate: string | null;
   myStatus: AssignmentStatus;
-  requireEstimate: boolean;
-  estimateMinutes: number | null;
 }
 
 export interface MyLeadRow {

@@ -74,7 +74,8 @@
         "requested": "<b>{{actor}}</b> ha chiesto una riunione: <b>{{topic}}</b>, <t>{{when}}</t>",
         "request_changed": "<b>{{actor}}</b> ha modificato la sua richiesta: <b>{{topic}}</b>",
         "withdrawn": "<b>{{actor}}</b> ha ritirato la sua richiesta: <b>{{topic}}</b>",
-        "picked": "<b>{{actor}}</b> ha prenotato un orario: <t>{{when}}</t>"
+        "picked": "<b>{{actor}}</b> ha prenotato un orario: <t>{{when}}</t>",
+        "handed_over": "<b>{{actor}}</b> ha passato <b>{{topic}}</b> del <t>{{when}}</t> a un'altra persona del tuo team"
       },
       "content": {
         "awaiting_approval": "<b>{{title}}</b> attende la tua approvazione",
@@ -86,7 +87,10 @@
         "phase_published": "<b>{{phase}}</b> di <b>{{project}}</b> è pronta da vedere",
         "added_to_team": "Sei stato aggiunto al team di <b>{{project}}</b>",
         "phase_assigned": "<b>{{actor}}</b> ti ha aggiunto alla fase <b>{{phase}}</b> di <b>{{project}}</b>",
-        "manager_assigned": "<b>{{actor}}</b> ti ha affidato la gestione di <b>{{project}}</b>"
+        "manager_assigned": "<b>{{actor}}</b> ti ha affidato la gestione di <b>{{project}}</b>",
+        "phase_awaiting_approval": "<b>{{phase}}</b> di <b>{{project}}</b> attende la tua approvazione",
+        "phase_approved": "<b>{{actor}}</b> ha approvato <b>{{phase}}</b> di <b>{{project}}</b>",
+        "phase_changes_requested": "<b>{{actor}}</b> ha chiesto modifiche a <b>{{phase}}</b> di <b>{{project}}</b>"
       },
       "files": {
         "shared_one": "Ti aspetta un nuovo file",

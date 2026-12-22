@@ -1,4 +1,6 @@
-import type { StaffViewer } from "./content-viewer";
+import type { ApprovalState } from "@cpsdesk/contracts";
+import { mayAnswer, type RoundRow } from "../approvals/approval-round";
+import type { ClientViewer, StaffViewer } from "./content-viewer";
 
 /*
  * Who may do what to a post, as the old portal decided it, with the audit's
@@ -38,6 +40,16 @@ export function canManagePost(
 ): boolean {
   if (canPublish(viewer)) return true;
   return post.createdBy === viewer.id && post.status === "draft";
+}
+
+/** While their company's post waits for an answer; see mayAnswer for who gives it. */
+export function canAnswer(
+  viewer: ClientViewer,
+  post: { clientAccountId: string | null; approval: ApprovalState | null },
+  rounds: readonly RoundRow[],
+): boolean {
+  if (post.clientAccountId !== viewer.clientAccountId || post.approval !== "pending") return false;
+  return mayAnswer(viewer.id, rounds);
 }
 
 /** Only a client's post goes for approval: asked by a publisher, or by someone on the post and the client's team. */

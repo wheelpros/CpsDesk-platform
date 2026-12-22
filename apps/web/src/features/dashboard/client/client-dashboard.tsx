@@ -45,7 +45,7 @@ export function ClientDashboard() {
   const { openDetails, onAction, dialogs } = useMeetingDialogs("client", (meeting) =>
     setRequest({ open: true, meeting }),
   );
-  useLinkedMeeting(upcoming.data?.items, openDetails);
+  useLinkedMeeting("client", openDetails);
 
   const items = calendar.data?.items ?? [];
   const live = (meetings.data?.items ?? []).filter(isLive);

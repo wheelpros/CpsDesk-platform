@@ -68,8 +68,12 @@ export const AUDIT_ACTIONS = {
   "phase.teammates_added": action("phases", { userIds: people }),
   "phase.team_status_set": action("phases"),
   "phase.own_status_changed": action("phases", { status: status("work") }),
+  "phase.own_estimate_changed": action("phases", { estimateMinutes: minutes }),
   "phase.own_note_changed": action("phases"),
   "phase.client_notified": action("phases"),
+  "phase.approval_asked": action("phases"),
+  "phase.approval_withdrawn": action("phases"),
+  "phase.approval_answered": action("phases", { answer: status("approval") }),
 
   "content.created": action("content", post),
   "content.updated": action("content", post),

@@ -97,6 +97,7 @@ describe("a client's view of phases", () => {
     expect(page.items.map((p: { title: string }) => p.title).sort()).toEqual(["dated", "live"]);
     expect(page.calendar.map((p: { title: string }) => p.title)).toEqual(["dated"]);
     expect(Object.keys(page.items[0]).sort()).toEqual([
+      "approval",
       "coverUrl",
       "date",
       "id",
@@ -111,6 +112,8 @@ describe("a client's view of phases", () => {
     ).json();
     expect(Object.keys(phase).sort()).toEqual(
       [
+        "approval",
+        "can",
         "clientFiles",
         "clientImages",
         "cover",
@@ -120,8 +123,10 @@ describe("a client's view of phases", () => {
         "isComplete",
         "link",
         "projectId",
+        "rounds",
         "title",
         "view",
+        "waitingFor",
       ].sort(),
     );
     expect(phase).toMatchObject({
@@ -143,6 +148,7 @@ describe("a client's view of phases", () => {
     for (const [method, url, payload] of [
       ["GET", `/api/projects/${projectId}/phases/team-options`, undefined],
       ["PUT", `${one}/my-status`, { status: "done" }],
+      ["PUT", `${one}/my-estimate`, { estimateMinutes: 30 }],
       ["DELETE", one, { confirm: "DELETE" }],
       ["DELETE", `/api/projects/${projectId}`, { confirm: "DELETE" }],
     ] as const) {

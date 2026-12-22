@@ -1,5 +1,6 @@
 /* What the dashboard shows: the staff member's own work, the team's, and a client's calendar. */
 import { z } from "zod";
+import { estimateFields } from "../shared/estimates";
 import { assignmentStatusSchema } from "../phases/replies";
 import { reportStageSchema } from "../reports/replies";
 
@@ -50,17 +51,17 @@ const myPhaseTaskSchema = z.object({
   projectId: z.uuid(),
   projectTitle: z.string(),
   clientName: z.string(),
+  ...estimateFields,
   ...taskFields,
 });
 
 /** A post the person is a teammate on, with their own progress. */
 const myContentTaskSchema = z.object({
-  requireEstimate: z.boolean(),
-  estimateMinutes: z.int().positive().nullable(),
   type: z.literal("content"),
   postId: z.uuid(),
   /** Null for a public post. */
   clientName: z.string().nullable(),
+  ...estimateFields,
   ...taskFields,
 });
 

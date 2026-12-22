@@ -3,7 +3,7 @@ import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { NotificationRecorder } from "../../notifications/record/notification-recorder";
 import { ApprovalRecipientsRepository } from "./approval-recipients.repository";
 
-/** Tells the client's owner a post waits for them, and the team how the client answered. */
+/** Tells the person who was asked that a post waits for them, and the team how the client answered. */
 @Injectable()
 export class ApprovalNotifier {
   constructor(
@@ -18,7 +18,7 @@ export class ApprovalNotifier {
       type: "content.awaiting_approval",
       targetId: postId,
       params: { title: found.title },
-      recipientIds: [found.clientOwnerId],
+      recipientIds: [found.askedUserId ?? found.clientOwnerId],
       actorUserId: by.id,
     });
   }

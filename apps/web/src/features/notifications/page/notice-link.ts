@@ -22,7 +22,9 @@ export function noticeLink(item: NotificationItem, side: Side, opensClients: boo
     case "form":
       return formLink(item, side);
     case "meeting":
-      return side === "client" ? linkOptions({ to: "/" }) : linkOptions({ to: "/appointments" });
+      return side === "client"
+        ? linkOptions({ to: "/", search: { meeting: id } })
+        : linkOptions({ to: "/appointments", search: { meeting: id } });
     case "post":
       return linkOptions({ to: "/content/$id", params: { id } });
     case "project":

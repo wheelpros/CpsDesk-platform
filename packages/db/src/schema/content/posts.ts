@@ -18,6 +18,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { createdAt, tenantPolicy, updatedAt } from "../core/tenancy";
 import { agencies } from "../core/agencies";
+import { APPROVAL_STATES } from "../core/approvals";
 import { clientAccounts, users } from "../core/people";
 
 export const CONTENT_TYPES = [
@@ -35,12 +36,6 @@ export const CONTENT_TYPES = [
 export const CONTENT_SHAPES = ["square", "portrait", "story", "landscape"] as const;
 export const CONTENT_STATUSES = ["draft", "published"] as const;
 export const CONTENT_PRIORITIES = ["low", "medium", "high"] as const;
-export const CONTENT_APPROVAL_STATES = [
-  "pending",
-  "approved",
-  "changes_requested",
-  "edited",
-] as const;
 export const CONTENT_WORK_STATUSES = ["todo", "in_progress", "done"] as const;
 
 /**
@@ -70,9 +65,9 @@ export const contentPosts = pgTable(
     priority: text("priority", { enum: CONTENT_PRIORITIES }).notNull().default("medium"),
     dueDate: date("due_date", { mode: "string" }),
     notes: text("notes"),
-    approval: text("approval", { enum: CONTENT_APPROVAL_STATES }),
+    approval: text("approval", { enum: APPROVAL_STATES }),
     // What approval was before the open ask, so taking the ask back restores it.
-    approvalBefore: text("approval_before", { enum: CONTENT_APPROVAL_STATES }),
+    approvalBefore: text("approval_before", { enum: APPROVAL_STATES }),
     // No foreign key: authorship outlives the author.
     createdBy: uuid("created_by"),
     clientNotifiedAt: timestamp("client_notified_at", { withTimezone: true }),

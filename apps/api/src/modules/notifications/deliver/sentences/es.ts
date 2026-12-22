@@ -11,6 +11,8 @@ export const es: Sentences = {
   "meetings.booked": (p, w) => `${iso(p.actor)} ha reservado ${iso(p.topic)} para el ${w}`,
   "meetings.proposed": (p, w) => `${iso(p.actor)} ha propuesto ${iso(p.topic)} para el ${w}`,
   "meetings.moved": (p, w) => `${iso(p.actor)} ha cambiado ${iso(p.topic)} al ${w}`,
+  "meetings.handed_over": (p, w) =>
+    `${iso(p.actor)} ha pasado ${iso(p.topic)} del ${w} a otra persona de tu equipo`,
   "meetings.confirmed": (p, w) => `${iso(p.actor)} ha confirmado ${iso(p.topic)} el ${w}`,
   "meetings.declined": (p, w) => `${iso(p.actor)} ha rechazado ${iso(p.topic)} el ${w}`,
   "meetings.cancelled": (p, w) => `${iso(p.actor)} ha cancelado ${iso(p.topic)} el ${w}`,
@@ -24,6 +26,12 @@ export const es: Sentences = {
   "content.changes_requested": (p) => `${iso(p.actor)} ha pedido cambios en ${iso(p.title)}`,
   "content.assigned": (p) => `${iso(p.actor)} te ha añadido a la publicación ${iso(p.title)}`,
   "projects.phase_published": (p) => `${iso(p.phase)} de ${iso(p.project)} ya se puede ver`,
+  "projects.phase_awaiting_approval": (p) =>
+    `${iso(p.phase)} de ${iso(p.project)} espera tu aprobación`,
+  "projects.phase_approved": (p) =>
+    `${iso(p.actor)} ha aprobado ${iso(p.phase)} de ${iso(p.project)}`,
+  "projects.phase_changes_requested": (p) =>
+    `${iso(p.actor)} ha pedido cambios en ${iso(p.phase)} de ${iso(p.project)}`,
   "projects.added_to_team": (p) => `Te han añadido al equipo de ${iso(p.project)}`,
   "projects.phase_assigned": (p) =>
     `${iso(p.actor)} te ha añadido a la fase ${iso(p.phase)} de ${iso(p.project)}`,

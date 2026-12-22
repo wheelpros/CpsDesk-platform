@@ -1,9 +1,9 @@
 /* What staff and clients send about content posts. */
 import { z } from "zod";
 import { optionalText } from "../shared/contact-fields";
+import { estimateMinutesSchema } from "../shared/estimates";
 import { idempotencyKeySchema, isoDateSchema } from "../projects/requests";
 import {
-  CONTENT_APPROVAL_TEXT_MAX_LENGTH,
   CONTENT_CAPTION_HTML_MAX_LENGTH,
   CONTENT_FILE_KINDS,
   CONTENT_LINK_MAX_LENGTH,
@@ -17,7 +17,6 @@ import {
   CONTENT_TITLE_MAX_LENGTH,
   CONTENT_TYPES,
   CONTENT_WORK_NOTE_MAX_LENGTH,
-  CONTENT_ESTIMATE_MAX_MINUTES,
   CONTENT_WORK_STATUSES,
 } from "./limits";
 
@@ -77,6 +76,8 @@ export const contentListQuerySchema = z.object({
     .union([z.uuid(), z.literal("public")])
     .optional()
     .catch(undefined),
+  /** Only posts waiting for this client's own answer. */
+  toAnswer: z.literal("true").optional().catch(undefined),
   sort: z.enum(CONTENT_SORTS).catch("newest"),
 });
 export type ContentListQuery = z.infer<typeof contentListQuerySchema>;
@@ -87,12 +88,12 @@ export type ContentTeamQuery = z.infer<typeof contentTeamQuerySchema>;
 
 export const myPostStatusSchema = z.object({
   status: z.enum(CONTENT_WORK_STATUSES),
-  estimateMinutes: z.int().positive().max(CONTENT_ESTIMATE_MAX_MINUTES).optional(),
+  estimateMinutes: estimateMinutesSchema.optional(),
 });
 export type MyPostStatus = z.infer<typeof myPostStatusSchema>;
 
 export const myPostEstimateSchema = z.object({
-  estimateMinutes: z.int().positive().max(CONTENT_ESTIMATE_MAX_MINUTES),
+  estimateMinutes: estimateMinutesSchema,
 });
 export type MyPostEstimate = z.infer<typeof myPostEstimateSchema>;
 
@@ -101,19 +102,3 @@ export type MyPostNote = z.infer<typeof myPostNoteSchema>;
 
 export const contentFileQuerySchema = z.object({ kind: z.enum(CONTENT_FILE_KINDS) });
 export type ContentFileKind = z.infer<typeof contentFileQuerySchema>["kind"];
-
-export const askApprovalSchema = z.object({ note: optionalText(CONTENT_APPROVAL_TEXT_MAX_LENGTH) });
-export type AskApproval = z.infer<typeof askApprovalSchema>;
-
-/** A client's answer. Asking for changes needs a comment saying what to change. */
-export const answerApprovalSchema = z.discriminatedUnion("answer", [
-  z.object({
-    answer: z.literal("approved"),
-    comment: optionalText(CONTENT_APPROVAL_TEXT_MAX_LENGTH),
-  }),
-  z.object({
-    answer: z.literal("changes_requested"),
-    comment: z.string().trim().min(1).max(CONTENT_APPROVAL_TEXT_MAX_LENGTH),
-  }),
-]);
-export type AnswerApproval = z.infer<typeof answerApprovalSchema>;

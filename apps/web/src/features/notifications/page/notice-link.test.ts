@@ -51,6 +51,18 @@ describe("where a notice leads", () => {
     });
   });
 
+  it("opens the exact meeting, on the dashboard for a client and on Appointments for staff", () => {
+    const cancelled = notice({ type: "meetings.cancelled", target: { type: "meeting", id } });
+    expect(noticeLink(cancelled, "client", true)).toMatchObject({
+      to: "/",
+      search: { meeting: id },
+    });
+    expect(noticeLink(cancelled, "staff", true)).toMatchObject({
+      to: "/appointments",
+      search: { meeting: id },
+    });
+  });
+
   it("opens a client only for someone allowed into client profiles", () => {
     const client = notice({ target: { type: "client", id } });
     expect(noticeLink(client, "staff", true)).toMatchObject({ to: "/clients/$id" });

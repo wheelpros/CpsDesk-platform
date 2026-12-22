@@ -71,7 +71,8 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
   /** A new client brings a new team: people who aren't on it come off the post. */
   const changeClient = async (next: string) => {
     form.setValue("clientId", next, { shouldDirty: true });
-    if (!next) form.setValue("askApproval", false);
+    if (!next) form.setValue("ask.wanted", false);
+    form.setValue("ask.approver", null);
     const pool = await queryClient.ensureQueryData(contentTeamOptionsQuery(next || null));
     const kept = form
       .getValues("teammates")

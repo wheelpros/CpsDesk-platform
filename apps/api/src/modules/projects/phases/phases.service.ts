@@ -5,8 +5,6 @@ import type {
   ClientPhasePage,
   CreatePhase,
   CreatedPhase,
-  MyPhaseNote,
-  MyPhaseStatus,
   Phase,
   PhaseListQuery,
   PhaseTeamOptions,
@@ -29,7 +27,6 @@ import type { TeammateValues } from "./phase-teammates.repository";
 import { PhasesRepository, type PhaseRecord } from "./phases.repository";
 import { phaseValuesOf } from "./phase-checks";
 import { PhaseWritesRepository } from "./phase-writes.repository";
-import { OwnAssignmentRepository } from "./own-assignment.repository";
 
 export const STALE_PHASE = "Someone else changed this phase. Reload to see their changes.";
 
@@ -43,7 +40,6 @@ export class PhasesService {
     private readonly projects: ProjectsService,
     private readonly phases: PhasesRepository,
     private readonly writes: PhaseWritesRepository,
-    private readonly ownAssignments: OwnAssignmentRepository,
     private readonly team: PhaseTeamService,
     private readonly storage: StorageService,
     private readonly notifier: ProjectNotifier,
@@ -188,31 +184,6 @@ export class PhasesService {
     if (!keys) throw notFound();
     await this.notifier.phaseGone(agencyId, phaseId);
     await afterCommit(() => this.storage.removeQuietly(keys));
-  }
-
-  /** A teammate's own status or note on the phase; only they set it, nobody sets it for them. */
-  async setOwn(
-    agencyId: string,
-    user: UserRow,
-    projectId: string,
-    phaseId: string,
-    change: MyPhaseStatus | MyPhaseNote,
-    actor: Actor,
-  ): Promise<Phase> {
-    const viewer = await this.viewers.staff(agencyId, user);
-    await this.visible(agencyId, viewer, projectId, phaseId);
-    const saved =
-      "status" in change
-        ? await this.ownAssignments.setOwnStatus(agencyId, phaseId, viewer.id, change.status, actor)
-        : await this.ownAssignments.setOwnNote(
-            agencyId,
-            phaseId,
-            viewer.id,
-            change.workNote,
-            actor,
-          );
-    if (!saved) throw new ForbiddenException("You aren't assigned to this phase");
-    return this.get(agencyId, user, projectId, phaseId);
   }
 
   /** Shared edit access for phase details, covers and attachments. Notes have a separate rule. */

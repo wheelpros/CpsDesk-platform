@@ -36,6 +36,15 @@ export const clientPersonSchema = z.object({
 });
 export type ClientPerson = z.infer<typeof clientPersonSchema>;
 
+/** Someone who has joined a client's account, as pickers offer them to staff. */
+export const clientMemberSchema = clientPersonSchema.pick({
+  id: true,
+  name: true,
+  jobTitle: true,
+  isOwner: true,
+});
+export type ClientMember = z.infer<typeof clientMemberSchema>;
+
 export const clientProfileSchema = z.object({
   id: z.uuid(),
   name: z.string(),

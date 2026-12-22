@@ -1,9 +1,13 @@
 import type { PhaseTeammate, StaffPhase } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
+import { EstimateLine } from "@/shared/estimates/estimate-line";
+import { OwnEstimate } from "@/shared/estimates/own-estimate";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
 import { OwnNote } from "../own-note";
 import { OwnStatusSelect, StatusPill } from "../own-status";
+import { projectsApi } from "../projects-api";
+import { useRefreshProjects } from "../use-refresh-projects";
 
 /** How many are done, then each person with their progress; the viewer sets their own here. */
 export function TeamPeople({ phase }: { phase: StaffPhase }) {
@@ -29,6 +33,7 @@ export function TeamPeople({ phase }: { phase: StaffPhase }) {
 function TeammateRow({ phase, person }: { phase: StaffPhase; person: PhaseTeammate }) {
   const { t } = useTranslation();
   const me = useSignedInUser();
+  const refresh = useRefreshProjects();
   const mine = person.id === me.id && phase.can.setOwnStatus;
   return (
     <li className="grid gap-2 rounded-control bg-canvas px-3 py-2.5">
@@ -46,11 +51,20 @@ function TeammateRow({ phase, person }: { phase: StaffPhase; person: PhaseTeamma
           </span>
         </div>
         {mine ? (
-          <OwnStatusSelect projectId={phase.projectId} phaseId={phase.id} status={person.status} />
+          <OwnStatusSelect projectId={phase.projectId} phaseId={phase.id} part={person} />
         ) : (
           <StatusPill status={person.status} size="sm" />
         )}
       </div>
+      {mine ? (
+        <OwnEstimate
+          part={person}
+          save={(minutes) => projectsApi.setMyEstimate(phase.projectId, phase.id, minutes)}
+          refresh={refresh}
+        />
+      ) : (
+        <EstimateLine {...person} />
+      )}
       {mine ? (
         <OwnNote
           projectId={phase.projectId}

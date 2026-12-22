@@ -39,7 +39,7 @@
     },
     "link": {
       "title": "Invia un link di prenotazione",
-      "description": "Scelgono uno dei tuoi orari liberi e la prenotazione è fatta. Il link di un cliente va al suo titolare.",
+      "description": "Scelgono uno dei tuoi orari liberi e la prenotazione è fatta. Il link di un cliente va alla persona che scegli.",
       "window": "Aperto per",
       "send": "Invia link",
       "until": "Fino al {{date}}",

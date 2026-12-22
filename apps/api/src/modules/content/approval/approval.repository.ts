@@ -15,8 +15,7 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-
-export type ApprovalOutcome = "done" | "gone" | "conflict";
+import type { ApprovalOutcome } from "../../approvals/approval-outcome";
 
 /**
  * Asking a client to approve a post, taking the ask back, and the client's
@@ -29,7 +28,7 @@ export class ApprovalRepository {
   async ask(
     agencyId: string,
     postId: string,
-    note: string | null,
+    { note, askedUserId }: { note: string | null; askedUserId: string | null },
     actor: Actor,
   ): Promise<ApprovalOutcome> {
     return withTenant(this.db, agencyId, async (tx) => {
@@ -45,6 +44,7 @@ export class ApprovalRepository {
         agencyId,
         postId,
         askedBy: actor.userId,
+        askedUserId,
         note,
         postVersion: post.version,
         snapshot: {

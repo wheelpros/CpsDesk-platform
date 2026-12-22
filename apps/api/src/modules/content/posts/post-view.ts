@@ -1,9 +1,15 @@
-import type { ApprovalRound, ContentCard, Post, StoredFile } from "@cpsdesk/contracts";
+import type { ContentCard, Post, StoredFile } from "@cpsdesk/contracts";
+import { presentRounds } from "../../approvals/approval-round";
 import { photoUrlOf } from "../../photos/photo-url";
-import { canAskApproval, canEditPost, canManagePost, canPublish } from "../content-rules";
+import {
+  canAnswer,
+  canAskApproval,
+  canEditPost,
+  canManagePost,
+  canPublish,
+} from "../content-rules";
 import type { ContentViewer } from "../content-viewer";
 import type { CardRow } from "./post-cards.repository";
-import type { RoundRow } from "./post-rounds.repository";
 import type { ContentFileRow, PostRecord } from "./posts.repository";
 
 /** Postgres answers 14:30:00; pages show 14:30. */
@@ -23,17 +29,6 @@ const toFile = (file: ContentFileRow): StoredFile => ({
 
 const filesOf = (record: PostRecord, purpose: ContentFileRow["purpose"]) =>
   record.files.filter((file) => file.purpose === purpose).map(toFile);
-
-const toRound = ({ round, askedBy, answeredBy }: RoundRow): ApprovalRound => ({
-  id: round.id,
-  askedBy,
-  note: round.note,
-  askedAt: round.askedAt.toISOString(),
-  outcome: round.outcome,
-  answeredBy,
-  comment: round.comment,
-  answeredAt: round.answeredAt?.toISOString() ?? null,
-});
 
 export function presentCard(viewer: ContentViewer, row: CardRow): ContentCard {
   const { post } = row;
@@ -89,11 +84,10 @@ export function presentPost(viewer: ContentViewer, record: PostRecord): Post {
     approval: post.approval,
     images: filesOf(record, "image"),
     clientFiles: filesOf(record, "client"),
-    rounds: record.rounds.map(toRound),
+    ...presentRounds(record.rounds),
   };
   if (viewer.kind === "client") {
-    const isTheirs = post.clientAccountId === viewer.clientAccountId;
-    return { view: "client", ...core, can: { answer: isTheirs && post.approval === "pending" } };
+    return { view: "client", ...core, can: { answer: canAnswer(viewer, post, record.rounds) } };
   }
   const facts = { ...post, isOnPost: record.isOnPost, isOnClientTeam: record.isOnClientTeam };
   return {

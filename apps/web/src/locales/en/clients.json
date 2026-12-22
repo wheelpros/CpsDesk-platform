@@ -48,6 +48,16 @@
       "nameRequired": "Enter the owner's name.",
       "tooLong": "That's too long. Shorten it a little.",
       "emailTaken": "This email already has an account here."
+    },
+    "members": {
+      "label": "Client team member",
+      "choose": "Choose a person",
+      "search": "Search people",
+      "none": "Nobody on this client's team has joined yet.",
+      "failed": "The client's team couldn't be loaded.",
+      "owner": "Owner",
+      "approver": "Who approves",
+      "approverHint": "Only this person is notified and can answer."
     }
   }
 }

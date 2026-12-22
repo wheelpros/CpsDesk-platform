@@ -1,6 +1,7 @@
 /* What staff send about a project's phases. */
 import { z } from "zod";
 import { optionalText } from "../shared/contact-fields";
+import { estimateMinutesSchema } from "../shared/estimates";
 import {
   ASSIGNMENT_STATUSES,
   PHASE_DESCRIPTION_HTML_MAX_LENGTH,
@@ -21,12 +22,15 @@ const phaseLinkSchema = optionalText(PHASE_LINK_MAX_LENGTH).refine(
 
 /**
  * Who is on the phase. Whoever edits the phase may set each person's status;
- * left out, it stays as it is. What each person does is theirs to write
+ * left out, it stays as it is, and so does whether they are asked for an
+ * estimate. What each person does is theirs to write
  * (PUT .../my-note), and they set their own status too (PUT .../my-status).
  */
 export const phaseTeammateInputSchema = z.object({
   userId: z.uuid(),
   status: z.enum(ASSIGNMENT_STATUSES).optional(),
+  /** Ask them how long it will take before they start. */
+  requireEstimate: z.boolean().optional(),
 });
 export type PhaseTeammateInput = z.infer<typeof phaseTeammateInputSchema>;
 
@@ -71,8 +75,15 @@ export const phaseListQuerySchema = z.object({
 });
 export type PhaseListQuery = z.infer<typeof phaseListQuerySchema>;
 
-export const myPhaseStatusSchema = z.object({ status: z.enum(ASSIGNMENT_STATUSES) });
+export const myPhaseStatusSchema = z.object({
+  status: z.enum(ASSIGNMENT_STATUSES),
+  /** Kept only when the phase asks for an estimate and has none yet. */
+  estimateMinutes: estimateMinutesSchema.optional(),
+});
 export type MyPhaseStatus = z.infer<typeof myPhaseStatusSchema>;
+
+export const myPhaseEstimateSchema = z.object({ estimateMinutes: estimateMinutesSchema });
+export type MyPhaseEstimate = z.infer<typeof myPhaseEstimateSchema>;
 
 /** The signed-in teammate's own note on what they do on the phase. Empty clears it. */
 export const myPhaseNoteSchema = z.object({ workNote: optionalText(WORK_NOTE_MAX_LENGTH) });

@@ -1,0 +1,48 @@
+{
+  "approvals": {
+    "title": "Approbation du client",
+    "label": "Approbation",
+    "tab": "Approbation et historique",
+    "state": {
+      "none": "Non demandée",
+      "pending": "En attente d'approbation",
+      "approved": "Approuvé",
+      "changes_requested": "Modifications demandées",
+      "edited": "Modifié après approbation"
+    },
+    "ask": "Demander l'approbation du client",
+    "note": "Note pour le client",
+    "notePlaceholder": "Ce que le client doit regarder (facultatif)",
+    "asked": "L'approbation a été demandée à {{name}}.",
+    "alreadyAsked": "La réponse du client est déjà attendue.",
+    "waiting": "En attente de la réponse de {{name}}.",
+    "withdraw": "Retirer la demande",
+    "withdrawn": "La demande d'approbation a été retirée.",
+    "notAsked": "L'approbation du client n'a pas encore été demandée.",
+    "askOnSave": "Demander l'approbation du client",
+    "askOnSaveHint": "La demande part à l'enregistrement. L'approbation ne publie rien.",
+    "askFailed": "L'enregistrement est fait, mais l'approbation n'a pas pu être demandée au client. Réessayez depuis l'onglet Approbation.",
+    "savedAndAsked": "{{name}} : enregistrement effectué et envoi au client pour approbation.",
+    "history": "Historique des approbations",
+    "askedBy": "Demandé par {{name}} le {{date}}",
+    "open": "En attente de réponse",
+    "outcome": {
+      "approved": "Approuvé par {{name}}",
+      "changes_requested": "Modifications demandées par {{name}}",
+      "withdrawn": "Retiré par {{name}}"
+    },
+    "someone": "Quelqu'un",
+    "answer": {
+      "title": "Votre avis est nécessaire",
+      "hint": "Approuvez tel quel, ou dites à l'équipe ce qu'il faut changer.",
+      "comment": "Votre commentaire",
+      "commentPlaceholder": "Que faut-il changer ? (obligatoire pour demander des modifications)",
+      "commentRequired": "Indiquez ce qu'il faut changer avant d'envoyer.",
+      "approve": "Approuver",
+      "requestChanges": "Demander des modifications",
+      "approved": "Merci, votre approbation a été envoyée.",
+      "changesSent": "Vos modifications ont été envoyées à l'équipe.",
+      "alreadyAnswered": "Cette demande a déjà reçu une réponse."
+    }
+  }
+}

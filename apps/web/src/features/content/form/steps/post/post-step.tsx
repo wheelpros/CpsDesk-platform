@@ -1,12 +1,15 @@
-import type { ContentOptions, StaffPost } from "@cpsdesk/contracts";
+import { CONTENT_FILE_LIMIT, type ContentOptions, type StaffPost } from "@cpsdesk/contracts";
 import type { UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { Card } from "@/shared/ui/card";
-import type { FileChanges } from "@/shared/ui/files/files-field";
+import { FilesBlock } from "@/shared/ui/files/files-block";
+import { FilesField, type FileChanges } from "@/shared/ui/files/files-field";
+import { AudienceTag } from "@/shared/ui/form-steps/audience-tag";
 import type { PostFormValues } from "../../model/post-form-schema";
 import { StepHeading } from "../step-heading";
+import { PostComposition } from "./post-composition";
 import { PostDetailsFields } from "./post-details-fields";
-import { PostMedia } from "./post-media";
-import { PostWordsFields } from "./post-words-fields";
+import { WorkBriefFields } from "./work-brief-fields";
 
 interface PostStepProps {
   form: UseFormReturn<PostFormValues>;
@@ -20,8 +23,9 @@ interface PostStepProps {
   disabled: boolean;
 }
 
-/** Step one, everything the client will see: who it is for, what it is, its words and pictures. */
+/** Step one: who it is for, its pictures and words as the client will see them, and the team's brief. */
 export function PostStep(props: PostStepProps) {
+  const { t } = useTranslation();
   const { form, disabled } = props;
   return (
     <div className="grid gap-4.5">
@@ -33,17 +37,38 @@ export function PostStep(props: PostStepProps) {
           onClient={props.onClient}
           disabled={disabled}
         />
-        <PostWordsFields form={form} />
       </Card>
       <Card className="grid gap-4.5 px-4 py-5 tablet:px-6">
-        <PostMedia
-          post={props.post}
+        <PostComposition
+          form={form}
+          saved={props.post?.images ?? []}
           images={props.images}
           onImages={props.onImages}
-          clientFiles={props.clientFiles}
-          onClientFiles={props.onClientFiles}
           disabled={disabled}
         />
+      </Card>
+      <Card aria-labelledby="brief-title" className="grid gap-4.5 px-4 py-5 tablet:px-6">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h3 id="brief-title" className="text-[15px] font-bold">
+            {t("content.details.brief")}
+          </h3>
+          <AudienceTag kind="team" label={t("content.steps.team.audience")} />
+        </div>
+        <WorkBriefFields form={form} disabled={disabled} />
+      </Card>
+      <Card className="grid gap-4.5 px-4 py-5 tablet:px-6">
+        <FilesBlock title={t("content.form.clientFiles")} hint={t("content.form.clientFilesHint")}>
+          <FilesField
+            uploadLabel={t("projects.files.addClientFiles")}
+            hint={t("projects.files.documentHint")}
+            accepts="documents"
+            limit={CONTENT_FILE_LIMIT}
+            existing={props.post?.clientFiles ?? []}
+            changes={props.clientFiles}
+            onChange={props.onClientFiles}
+            disabled={disabled}
+          />
+        </FilesBlock>
       </Card>
     </div>
   );

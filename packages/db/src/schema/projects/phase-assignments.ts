@@ -1,8 +1,10 @@
 import { sql } from "drizzle-orm";
 import {
+  boolean,
   check,
   foreignKey,
   index,
+  integer,
   pgTable,
   primaryKey,
   text,
@@ -26,6 +28,9 @@ export const phaseAssignments = pgTable(
     userId: uuid("user_id").notNull(),
     workNote: text("work_note"),
     status: text("status", { enum: ASSIGNMENT_STATUSES }).notNull().default("todo"),
+    /** Whether they must say how long it will take before starting. */
+    requireEstimate: boolean("require_estimate").notNull().default(false),
+    estimateMinutes: integer("estimate_minutes"),
     updatedAt: updatedAt(),
   },
   (t) => [
@@ -33,6 +38,10 @@ export const phaseAssignments = pgTable(
     index("phase_assignments_user_idx").on(t.agencyId, t.userId),
     check("phase_assignments_work_note_length", sql`char_length(${t.workNote}) <= 2000`),
     check("phase_assignments_status_check", sql`${t.status} in ('todo', 'in_progress', 'done')`),
+    check(
+      "phase_assignments_estimate_positive",
+      sql`${t.estimateMinutes} is null or ${t.estimateMinutes} > 0`,
+    ),
     foreignKey({
       name: "phase_assignments_teammate_fk",
       columns: [t.agencyId, t.phaseId, t.userId],

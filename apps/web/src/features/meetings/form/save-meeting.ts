@@ -18,10 +18,20 @@ export async function saveMeeting(
     timeZone: browserZone(),
     force,
   };
-  if (meeting) return staffMeetingsApi.edit(meeting.id, { ...timing, version: meeting.version });
+  if (meeting) {
+    return staffMeetingsApi.edit(meeting.id, {
+      ...timing,
+      memberId: input.member?.id,
+      version: meeting.version,
+    });
+  }
   const attendee =
     input.kind === "client"
-      ? { kind: "client" as const, clientAccountId: input.client!.id }
+      ? {
+          kind: "client" as const,
+          clientAccountId: input.client!.id,
+          memberId: input.member?.id ?? null,
+        }
       : { kind: "guest" as const, name: input.guestName, email: input.guestEmail };
   return staffMeetingsApi.create({ ...timing, mode: input.mode, attendee });
 }

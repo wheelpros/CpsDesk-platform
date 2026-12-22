@@ -109,7 +109,11 @@ describe("phases across agencies", () => {
       ["GET", one, undefined],
       ["PATCH", one, { ...phase, version: 1 }],
       ["PUT", `${one}/my-status`, { status: "done" }],
+      ["PUT", `${one}/my-estimate`, { estimateMinutes: 30 }],
       ["PUT", `${one}/my-note`, { workNote: "From another agency" }],
+      ["POST", `${one}/approval`, { note: null }],
+      ["DELETE", `${one}/approval`, undefined],
+      ["POST", `${one}/approval/answer`, { answer: "approved", comment: null }],
       ["DELETE", one, { confirm: "DELETE" }],
     ] as const) {
       expect((await call(method, url, host("acme"), payload)).statusCode, `${method} ${url}`).toBe(

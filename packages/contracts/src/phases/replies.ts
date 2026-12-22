@@ -1,5 +1,7 @@
 /* What the API answers about phases: the staff shape, and the client's narrower one. */
 import { z } from "zod";
+import { approvalFields, approvalStateSchema } from "../shared/approvals";
+import { estimateFields } from "../shared/estimates";
 import { pageOf } from "../shared/paging";
 import { ASSIGNMENT_STATUSES, PHASE_PRIORITIES } from "./limits";
 import { projectStaffMemberSchema } from "../projects/replies";
@@ -34,6 +36,7 @@ export const staffPhaseCardSchema = z.object({
   visibility: phaseVisibilitySchema,
   isComplete: z.boolean(),
   coverUrl: z.string().nullable(),
+  approval: approvalStateSchema.nullable(),
   canEdit: z.boolean(),
 });
 export type StaffPhaseCard = z.infer<typeof staffPhaseCardSchema>;
@@ -61,6 +64,7 @@ export const clientPhaseCardSchema = z.object({
   date: z.iso.date().nullable(),
   isComplete: z.boolean(),
   coverUrl: z.string().nullable(),
+  approval: approvalStateSchema.nullable(),
 });
 export type ClientPhaseCard = z.infer<typeof clientPhaseCardSchema>;
 
@@ -77,6 +81,7 @@ export const phaseTeammateSchema = z.object({
   photoUrl: z.string().nullable(),
   workNote: z.string().nullable(),
   status: assignmentStatusSchema,
+  ...estimateFields,
   /** Deactivated people stay on the phase but no longer count towards it being done. */
   active: z.boolean(),
 });
@@ -86,7 +91,7 @@ export const staffPhaseSchema = z.object({
   view: z.literal("staff"),
   id: z.uuid(),
   projectId: z.uuid(),
-  clientName: z.string(),
+  client: z.object({ id: z.uuid(), name: z.string() }),
   title: z.string(),
   link: z.string().nullable(),
   /** Sanitised by the API on the way in; safe to render. */
@@ -105,6 +110,7 @@ export const staffPhaseSchema = z.object({
   /** Pictures the client sees on a live phase. */
   clientImages: z.array(storedFileSchema),
   teammates: z.array(phaseTeammateSchema),
+  ...approvalFields,
   can: z.object({
     edit: z.boolean(),
     delete: z.boolean(),
@@ -112,6 +118,7 @@ export const staffPhaseSchema = z.object({
     setOwnStatus: z.boolean(),
     /** The Director, the phase's creator, or staff who may add or edit phases. */
     editNotes: z.boolean(),
+    askApproval: z.boolean(),
   }),
   /** Its place among the phases the viewer sees, for "2 of 7" and previous/next. */
   position: z.object({
@@ -124,7 +131,10 @@ export const staffPhaseSchema = z.object({
 });
 export type StaffPhase = z.infer<typeof staffPhaseSchema>;
 
-/** A live phase as the client sees it: no team, notes, team files or gallery. */
+/**
+ * A phase as the client sees it, live or sent for their approval: no team,
+ * notes, team files or gallery.
+ */
 export const clientPhaseSchema = z.object({
   view: z.literal("client"),
   id: z.uuid(),
@@ -137,6 +147,8 @@ export const clientPhaseSchema = z.object({
   cover: storedFileSchema.nullable(),
   clientFiles: z.array(storedFileSchema),
   clientImages: z.array(storedFileSchema),
+  ...approvalFields,
+  can: z.object({ answer: z.boolean() }),
 });
 export type ClientPhase = z.infer<typeof clientPhaseSchema>;
 

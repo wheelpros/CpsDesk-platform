@@ -1,10 +1,11 @@
 /* What the API answers about content posts: the staff shape, and the client's narrower one. */
 import { z } from "zod";
+import { approvalFields, approvalStateSchema } from "../shared/approvals";
+import { estimateFields } from "../shared/estimates";
 import { pageOf } from "../shared/paging";
 import { storedFileSchema } from "../phases/replies";
 import { projectStaffMemberSchema } from "../projects/replies";
 import {
-  CONTENT_APPROVAL_STATES,
   CONTENT_PRIORITIES,
   CONTENT_SHAPES,
   CONTENT_STAGES,
@@ -18,8 +19,6 @@ export const contentShapeSchema = z.enum(CONTENT_SHAPES);
 export type ContentShape = z.infer<typeof contentShapeSchema>;
 export const contentStageSchema = z.enum(CONTENT_STAGES);
 export type ContentStage = z.infer<typeof contentStageSchema>;
-export const contentApprovalSchema = z.enum(CONTENT_APPROVAL_STATES);
-export type ContentApproval = z.infer<typeof contentApprovalSchema>;
 export const contentWorkStatusSchema = z.enum(CONTENT_WORK_STATUSES);
 export type ContentWorkStatus = z.infer<typeof contentWorkStatusSchema>;
 export const contentPrioritySchema = z.enum(CONTENT_PRIORITIES);
@@ -35,7 +34,7 @@ export const contentCardSchema = z.object({
   platform: z.string().nullable(),
   shape: contentShapeSchema,
   stage: contentStageSchema,
-  approval: contentApprovalSchema.nullable(),
+  approval: approvalStateSchema.nullable(),
   date: z.iso.date().nullable(),
   time: z.string().nullable(),
   coverUrl: z.string().nullable(),
@@ -70,26 +69,12 @@ export const contentTeammateSchema = z.object({
   role: z.string().nullable(),
   photoUrl: z.string().nullable(),
   assignmentNote: z.string().nullable(),
-  requireEstimate: z.boolean(),
-  estimateMinutes: z.number().nullable(),
+  ...estimateFields,
   workNote: z.string().nullable(),
   status: contentWorkStatusSchema,
   active: z.boolean(),
 });
 export type ContentTeammate = z.infer<typeof contentTeammateSchema>;
-
-/** One ask for approval and how it ended; an open one has no outcome yet. */
-export const approvalRoundSchema = z.object({
-  id: z.uuid(),
-  askedBy: z.string().nullable(),
-  note: z.string().nullable(),
-  askedAt: z.iso.datetime({ offset: true }),
-  outcome: z.enum(["approved", "changes_requested", "withdrawn"]).nullable(),
-  answeredBy: z.string().nullable(),
-  comment: z.string().nullable(),
-  answeredAt: z.iso.datetime({ offset: true }).nullable(),
-});
-export type ApprovalRound = z.infer<typeof approvalRoundSchema>;
 
 const postCore = {
   id: z.uuid(),
@@ -104,10 +89,9 @@ const postCore = {
   date: z.iso.date().nullable(),
   time: z.string().nullable(),
   stage: contentStageSchema,
-  approval: contentApprovalSchema.nullable(),
   images: z.array(storedFileSchema),
   clientFiles: z.array(storedFileSchema),
-  rounds: z.array(approvalRoundSchema),
+  ...approvalFields,
 };
 
 export const staffPostSchema = z.object({

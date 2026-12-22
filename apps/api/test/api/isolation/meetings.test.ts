@@ -39,6 +39,28 @@ describe("meetings across agencies", () => {
     expect(acmeTopics).not.toContain(meeting.id);
   });
 
+  it("never lists another agency's cancelled meetings", async () => {
+    const [client] = await clientsOf("beta");
+    const { id } = (
+      await call("POST", "/api/meetings", host("beta"), {
+        mode: "direct",
+        attendee: { kind: "client", clientAccountId: client!.id },
+        topic: "Beta only",
+        notes: "",
+        startsAt: "2027-05-05T10:00:00Z",
+        durationMinutes: 30,
+        timeZone: "Asia/Riyadh",
+      })
+    ).json();
+    await call("POST", `/api/meetings/${id}/cancel`, host("beta"), { reason: "", version: 1 });
+    const idsOf = async (subdomain: string) =>
+      (await call("GET", "/api/meetings/cancelled", host(subdomain)))
+        .json()
+        .map((m: { id: string }) => m.id);
+    expect(await idsOf("beta")).toContain(id);
+    expect(await idsOf("acme")).not.toContain(id);
+  });
+
   it("won't book another agency's client", async () => {
     const [betaClient] = await clientsOf("beta");
     const res = await call("POST", "/api/meetings", host("acme"), {
@@ -51,6 +73,27 @@ describe("meetings across agencies", () => {
       timeZone: "Europe/London",
     });
     expect(res.statusCode).toBe(404);
+  });
+
+  it("won't book this agency's client with another agency's person", async () => {
+    const [acmeClient] = await clientsOf("acme");
+    const [betaClient] = await clientsOf("beta");
+    const [stranger] = (
+      await call("GET", `/api/clients/${betaClient!.id}/members`, host("beta"))
+    ).json();
+    const attendee = {
+      kind: "client",
+      clientAccountId: acmeClient!.id,
+      memberId: stranger.id,
+    };
+    const shared = { attendee, topic: "Cross", notes: "", durationMinutes: 30 };
+    const booking = { ...shared, mode: "direct", timeZone: "Europe/London" };
+    for (const [url, body] of [
+      ["/api/meetings", { ...booking, startsAt: "2027-05-04T10:00:00Z" }],
+      ["/api/meetings/booking-requests", { ...shared, windowDays: 7 }],
+    ] as const) {
+      expect((await call("POST", url, host("acme"), body)).statusCode).toBe(404);
+    }
   });
 });
 

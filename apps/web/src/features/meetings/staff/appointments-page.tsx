@@ -60,7 +60,7 @@ export function AppointmentsPage() {
   const { openDetails, onAction, dialogs } = useMeetingDialogs("staff", (meeting) =>
     setForm({ open: true, meeting, start: null }),
   );
-  useLinkedMeeting(upcoming.data?.items, openDetails);
+  useLinkedMeeting("staff", openDetails);
 
   const inRange = (calendar.data?.items ?? []).filter(isLive);
   const openMeeting = (id: string) => {

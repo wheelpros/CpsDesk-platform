@@ -15,6 +15,8 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { peopleOf, seatsTaken, type ClientPersonRow } from "../clients.repository";
+import type { PersonRemoved } from "./approval-handover.notifier";
+import { handOverApprovals } from "./approval-handover.repository";
 import { lockAccount } from "./lock-account.repository";
 
 export interface TeamSnapshot {
@@ -56,7 +58,7 @@ export class ClientTeamRepository {
     accountId: string,
     inviteId: string,
     actor: Actor,
-  ): Promise<boolean> {
+  ): Promise<PersonRemoved | null> {
     return this.removeWhere(
       agencyId,
       accountId,
@@ -72,7 +74,7 @@ export class ClientTeamRepository {
     accountId: string,
     personId: string,
     actor: Actor,
-  ): Promise<boolean> {
+  ): Promise<PersonRemoved | null> {
     return this.removeWhere(agencyId, accountId, personId, actor, "client.teammate_removed", true);
   }
 
@@ -83,10 +85,14 @@ export class ClientTeamRepository {
     actor: Actor,
     action: AuditAction,
     joined: boolean,
-  ): Promise<boolean> {
+  ): Promise<PersonRemoved | null> {
     return withTenant(this.db, agencyId, async (tx) => {
       const account = await lockAccount(tx, accountId);
-      if (!account || account.ownerUserId === personId) return false;
+      if (!account || account.ownerUserId === personId) return null;
+      const ownerId = account.ownerUserId;
+      const handed = joined
+        ? await handOverApprovals(tx, { accountId, from: personId, to: ownerId })
+        : [];
       const [removed] = await tx
         .delete(users)
         .where(
@@ -97,14 +103,14 @@ export class ClientTeamRepository {
           ),
         )
         .returning({ email: users.email });
-      if (!removed) return false;
+      if (!removed) return null;
       await recordAudit(tx, agencyId, actor, {
         action,
         targetType: "client_account",
         targetId: accountId,
         before: { personId, email: removed.email },
       });
-      return true;
+      return { ownerId, handed };
     });
   }
 }

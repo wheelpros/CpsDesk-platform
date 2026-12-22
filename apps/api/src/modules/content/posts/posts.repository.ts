@@ -20,7 +20,8 @@ import { offsetOf } from "../../../core/http/paging";
 import { isOnClientTeam, isOnPost, postScope, postStage } from "../content-scope";
 import type { ContentViewer } from "../content-viewer";
 import { CARD_ORDER, cardsWhere, filtersOf, toCard } from "./post-cards.repository";
-import { roundsOf, type RoundRow } from "./post-rounds.repository";
+import type { RoundRow } from "../../approvals/approval-round";
+import { roundsOf } from "./post-rounds.repository";
 import { teammatesOf, type PostTeammateRow } from "./post-teammates.repository";
 
 export type PostRow = typeof contentPosts.$inferSelect;
@@ -45,7 +46,7 @@ export class PostsRepository {
 
   async page(agencyId: string, viewer: ContentViewer, query: ContentListQuery) {
     const visible = postScope(viewer);
-    const where = and(visible, ...filtersOf(query));
+    const where = and(visible, ...filtersOf(query, viewer.id));
     return withTenant(this.db, agencyId, async (tx) => {
       const rows = await cardsWhere(tx, viewer.id, where)
         .orderBy(...CARD_ORDER[query.sort], desc(contentPosts.id))

@@ -7,7 +7,7 @@ import { contentPageQuery } from "../content-queries";
 /** Posts waiting for the client's answer, first and apart from the rest. Nothing when none wait. */
 export function ReviewStrip({ onOpen }: { onOpen: (post: ContentCard) => void }) {
   const { t } = useTranslation();
-  const waiting = useQuery(contentPageQuery({ page: 1, sort: "newest", stage: "awaiting" }));
+  const waiting = useQuery(contentPageQuery({ page: 1, sort: "newest", toAnswer: "true" }));
   const posts = waiting.data?.items ?? [];
   if (!posts.length) return null;
   return (

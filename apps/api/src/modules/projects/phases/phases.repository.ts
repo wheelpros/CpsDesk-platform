@@ -20,6 +20,8 @@ import { offsetOf } from "../../../core/http/paging";
 import { nextMonth } from "../months";
 import { phaseScope, phaseVisibility } from "../project-scope";
 import type { ProjectViewer } from "../project-viewer";
+import type { RoundRow } from "../../approvals/approval-round";
+import { phaseRoundsOf } from "./approval/phase-rounds.repository";
 import { teammatesOf, type PhaseTeammateRow } from "./phase-teammates.repository";
 
 export type PhaseRow = typeof projectPhases.$inferSelect;
@@ -30,6 +32,7 @@ export interface PhaseRecord {
   visibility: PhaseVisibility;
   files: StoredFileRow[];
   teammates: PhaseTeammateRow[];
+  rounds: RoundRow[];
   position: { index: number; total: number; previousId: string | null; nextId: string | null };
 }
 
@@ -103,6 +106,7 @@ export class PhasesRepository {
           .where(eq(storedFiles.phaseId, phaseId))
           .orderBy(asc(storedFiles.createdAt), asc(storedFiles.id)),
         teammates: await teammatesOf(tx, phaseId),
+        rounds: await phaseRoundsOf(tx, phaseId),
         position: {
           index: at + 1,
           total: order.length,

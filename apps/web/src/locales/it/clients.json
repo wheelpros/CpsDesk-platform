@@ -48,6 +48,16 @@
       "nameRequired": "Inserisci il nome del titolare.",
       "tooLong": "È troppo lungo. Accorcialo un po'.",
       "emailTaken": "Questa email ha già un account qui."
+    },
+    "members": {
+      "label": "Persona del team del cliente",
+      "choose": "Scegli una persona",
+      "search": "Cerca persone",
+      "none": "Nessuno del team di questo cliente si è ancora unito.",
+      "failed": "Impossibile caricare il team del cliente.",
+      "owner": "Titolare",
+      "approver": "Chi approva",
+      "approverHint": "Solo questa persona riceve la notifica e può rispondere."
     }
   }
 }

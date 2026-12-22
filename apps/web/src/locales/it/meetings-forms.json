@@ -3,12 +3,12 @@
     "form": {
       "titleNew": "Nuovo appuntamento",
       "titleEdit": "Modifica appuntamento",
-      "description": "Prenota con un cliente o un ospite, oppure chiedi al titolare di un cliente di confermare un orario.",
+      "description": "Prenota con un cliente o un ospite, oppure chiedi a qualcuno del cliente di confermare un orario.",
       "mode": "Come",
       "direct": "Prenota",
       "directHint": "Viene aggiunto subito a entrambi i calendari.",
       "proposal": "Chiedi conferma",
-      "proposalHint": "Il titolare del cliente lo conferma o lo rifiuta.",
+      "proposalHint": "La persona scelta lo conferma o lo rifiuta.",
       "attendee": "Con",
       "client": "Un cliente",
       "guest": "Un ospite",
@@ -28,7 +28,8 @@
       "book": "Prenota",
       "send": "Invia",
       "save": "Salva modifiche",
-      "choose": "Scegli"
+      "choose": "Scegli",
+      "memberHint": "Solo questa persona viene avvisata, e solo lei può rispondere."
     },
     "requestForm": {
       "title": "Richiedi una riunione",
@@ -51,7 +52,7 @@
       "title": "Annullare {{topic}}?",
       "body": "Tutti ricevono un'email e l'invito viene rimosso dai loro calendari.",
       "withdrawTitle": "Ritirare la tua richiesta per {{topic}}?",
-      "withdrawBody": "Il team non la vedrà più.",
+      "withdrawBody": "Il team viene avvisato, con il tuo motivo.",
       "reason": "Motivo (facoltativo)",
       "keep": "Mantienila"
     }

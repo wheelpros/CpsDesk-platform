@@ -18,6 +18,19 @@ export const upcomingMeetingsQuery = (side: MeetingSide, enabled = true) =>
     enabled,
   });
 
+/** One meeting whatever its status, for a link to it. */
+export const meetingQuery = (side: MeetingSide, id: string) =>
+  queryOptions({
+    queryKey: [...MEETINGS, side, "one", id],
+    queryFn: () => (side === "staff" ? staffMeetingsApi : clientMeetingsApi).read(id),
+  });
+
+export const calledOffMeetingsQuery = (side: MeetingSide) =>
+  queryOptions({
+    queryKey: [...MEETINGS, side, "cancelled"],
+    queryFn: () => (side === "staff" ? staffMeetingsApi : clientMeetingsApi).calledOff(),
+  });
+
 export const openTimesQuery = (
   side: MeetingSide,
   from: string,

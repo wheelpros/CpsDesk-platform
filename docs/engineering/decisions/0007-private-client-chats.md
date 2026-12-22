@@ -10,7 +10,7 @@ The [Messages module](../../../apps/api/src/modules/messages/access/chat-rules.t
 
 The current account manager and Director each have their own conversations. A replacement manager starts fresh and cannot read the former manager’s messages. A client may still read their own history with the former manager. Removing a client member detaches the conversation permanently. The participating staff member can still read it while entitled to answer that company. A new account using the same email cannot inherit it.
 
-Live updates go to the participants. Access to the shared transport grants no access to the Notifications page or the company settings. Browser push and email give the sender’s name and a link to the signed-in portal. Message content stays out of those alerts.
+Live updates go to the participants. Access to the shared transport grants no access to other people's notifications or the company settings. Browser push and email give the sender’s name and a link to the signed-in portal. Message content stays out of those alerts.
 
 ## Release and rollback
 

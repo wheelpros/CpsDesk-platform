@@ -16,7 +16,7 @@ export interface StaffMeetingViewer {
   seesUnassigned: boolean;
 }
 
-/** A client person. Only the account's owner answers what the team sends. */
+/** A client person. The account's owner answers what the team sends to nobody in particular. */
 export interface ClientMeetingViewer {
   kind: "client";
   id: string;

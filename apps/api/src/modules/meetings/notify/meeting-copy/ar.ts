@@ -8,6 +8,10 @@ export const ar: MeetingCopy = {
       heading: (a) => `يطلب ${a} اجتماعًا. أكّده أو اعتذر عنه من البوابة`,
     },
     moved: { subject: (t) => `تغيّر موعد الاجتماع: ${t}`, heading: (a) => `غيّر ${a} موعد اجتماعك` },
+    handed_over: {
+      subject: (t) => `انتقل الاجتماع إلى زميل لك: ${t}`,
+      heading: (a) => `حوّل ${a} الاجتماع إلى شخص آخر من فريقك`,
+    },
     confirmed: { subject: (t) => `تم تأكيد الاجتماع: ${t}`, heading: (a) => `أكّد ${a} الاجتماع` },
     declined: {
       subject: (t) => `تم الاعتذار عن الاجتماع: ${t}`,

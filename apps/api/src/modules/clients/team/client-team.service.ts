@@ -6,6 +6,7 @@ import { isUuid, notFound } from "../../../core/http/not-found";
 import { InvitationMailer } from "../../../core/auth/account-tokens/invitation/invitation.mailer";
 import { TEAMMATE_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/invitation-lifetimes";
 import { photoUrlOf } from "../../photos/photo-url";
+import { ApprovalHandoverNotifier } from "./approval-handover.notifier";
 import { ClientTeamInvitesRepository } from "./client-team-invites.repository";
 import { ClientTeamRepository, type TeamSnapshot } from "./client-team.repository";
 
@@ -18,6 +19,7 @@ export class ClientTeamService {
     private readonly teams: ClientTeamRepository,
     private readonly invites: ClientTeamInvitesRepository,
     private readonly mailer: InvitationMailer,
+    private readonly handover: ApprovalHandoverNotifier,
   ) {}
 
   async team(agencyId: string, user: UserRow): Promise<MyTeam> {
@@ -60,12 +62,10 @@ export class ClientTeamService {
 
   async remove(agencyId: string, owner: UserRow, personId: string, actor: Actor): Promise<MyTeam> {
     const accountId = await this.ownedAccount(agencyId, owner);
-    if (
-      !isUuid(personId) ||
-      !(await this.teams.removeTeammate(agencyId, accountId, personId, actor))
-    ) {
-      throw notFound();
-    }
+    if (!isUuid(personId)) throw notFound();
+    const removed = await this.teams.removeTeammate(agencyId, accountId, personId, actor);
+    if (!removed) throw notFound();
+    await this.handover.handedOver(agencyId, removed);
     return this.team(agencyId, owner);
   }
 

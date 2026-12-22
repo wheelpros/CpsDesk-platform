@@ -15,8 +15,10 @@ export interface MeetingWrite {
 /** A meeting with the names the pages show. */
 export interface MeetingRecord extends MeetingRow {
   clientName: string | null;
+  attendeeName: string | null;
   hostName: string | null;
   answeredByName: string | null;
+  cancelledByName: string | null;
 }
 
 /** What a write changes. The version moves on with every one. */
@@ -30,10 +32,13 @@ export type MeetingChange = Partial<
     | "timeZone"
     | "status"
     | "hostUserId"
+    | "attendeeUserId"
     | "answeredByUserId"
     | "answeredAt"
     | "attendeeMessage"
     | "cancelReason"
+    | "cancelledByUserId"
+    | "cancelledAt"
   >
 >;
 

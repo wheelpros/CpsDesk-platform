@@ -14,7 +14,7 @@ describe("adding a phase", () => {
     expect((await getPhase(manager, id)).json()).toMatchObject({
       view: "staff",
       title: "Homepage design",
-      clientName: "Northwind Trading",
+      client: { name: "Northwind Trading" },
       visibility: "published",
       isComplete: false,
       teammates: [

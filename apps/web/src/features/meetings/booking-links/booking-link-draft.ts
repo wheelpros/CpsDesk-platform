@@ -7,6 +7,8 @@ export type WindowDays = (typeof BOOKING_WINDOW_DAYS)[number];
 export interface BookingLinkDraft {
   kind: "client" | "guest";
   client: { id: string; name: string } | null;
+  /** Who there gets it; null means the account's owner. */
+  member: { id: string; name: string } | null;
   guestName: string;
   guestEmail: string;
   topic: string;
@@ -18,6 +20,7 @@ export interface BookingLinkDraft {
 export const blankDraft: BookingLinkDraft = {
   kind: "client",
   client: null,
+  member: null,
   guestName: "",
   guestEmail: "",
   topic: "",

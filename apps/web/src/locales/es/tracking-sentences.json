@@ -52,8 +52,12 @@
         "teammates_added": "<who>{{who}}</who> añadió compañeros a la fase <what>{{what}}</what>",
         "team_status_set": "<who>{{who}}</who> fijó el progreso del equipo en <what>{{what}}</what>",
         "own_status_changed": "<who>{{who}}</who> actualizó su progreso en <what>{{what}}</what>",
+        "client_notified": "<who>{{who}}</who> avisó al cliente de <what>{{what}}</what>",
+        "own_estimate_changed": "<who>{{who}}</who> cambió su estimación de tiempo en <what>{{what}}</what>",
         "own_note_changed": "<who>{{who}}</who> actualizó su nota en <what>{{what}}</what>",
-        "client_notified": "<who>{{who}}</who> avisó al cliente de <what>{{what}}</what>"
+        "approval_asked": "<who>{{who}}</who> pidió al cliente que aprobara <what>{{what}}</what>",
+        "approval_withdrawn": "<who>{{who}}</who> retiró la solicitud de aprobación de <what>{{what}}</what>",
+        "approval_answered": "<who>{{who}}</who> respondió a la solicitud de aprobación de <what>{{what}}</what>"
       },
       "content": {
         "created": "<who>{{who}}</who> creó la publicación <what>{{what}}</what>",

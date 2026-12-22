@@ -12,8 +12,10 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
+import type { PersonRemoved } from "../team/approval-handover.notifier";
+import { handOverApprovals } from "../team/approval-handover.repository";
 
-export type RemoveOutcome = "removed" | "owner" | "gone";
+export type RemoveOutcome = PersonRemoved | "owner" | "gone";
 export type OwnerOutcome = "changed" | "gone" | "not_joined" | "already_owner";
 
 /**
@@ -35,6 +37,8 @@ export class ClientAccountsRepository {
       const account = await lockAccount(tx, accountId);
       if (!account) return "gone";
       if (account.ownerUserId === personId) return "owner";
+      const ownerId = account.ownerUserId;
+      const handed = await handOverApprovals(tx, { accountId, from: personId, to: ownerId });
       const [removed] = await tx
         .delete(users)
         .where(and(eq(users.id, personId), eq(users.clientAccountId, accountId)))
@@ -46,7 +50,7 @@ export class ClientAccountsRepository {
         targetId: accountId,
         before: { personId, name: removed.name, email: removed.email },
       });
-      return "removed";
+      return { ownerId, handed };
     });
   }
 

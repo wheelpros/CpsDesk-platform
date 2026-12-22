@@ -21,13 +21,20 @@ export function toMeeting(row: MeetingRecord, viewer: MeetingViewer, now: Date):
     requestedBy: row.requestedBy,
     attendee:
       row.clientAccountId !== null
-        ? { kind: "client", id: row.clientAccountId, name: row.clientName ?? "" }
+        ? {
+            kind: "client",
+            id: row.clientAccountId,
+            name: row.clientName ?? "",
+            member: person(row.attendeeUserId, row.attendeeName),
+          }
         : { kind: "guest", name: row.guestName ?? "", email: row.guestEmail ?? "" },
     host: person(row.hostUserId, row.hostName),
     answeredBy: person(row.answeredByUserId, row.answeredByName),
     answeredAt: row.answeredAt ? iso(row.answeredAt) : null,
     attendeeMessage: row.attendeeMessage,
     cancelReason: row.cancelReason,
+    cancelledBy: person(row.cancelledByUserId, row.cancelledByName),
+    cancelledAt: row.cancelledAt ? iso(row.cancelledAt) : null,
     version: row.version,
     viewerState: viewerStateOf(viewer, row, now),
     actions: actionsOf(viewer, row, now),

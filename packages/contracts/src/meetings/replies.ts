@@ -30,7 +30,13 @@ const personSchema = z.object({ id: z.uuid(), name: z.string() });
 export type MeetingPerson = z.infer<typeof personSchema>;
 
 export const meetingAttendeeSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("client"), id: z.uuid(), name: z.string() }),
+  z.object({
+    kind: z.literal("client"),
+    id: z.uuid(),
+    name: z.string(),
+    /** Who on the client's team it's with; null leaves it to the account's owner. */
+    member: personSchema.nullable(),
+  }),
   z.object({ kind: z.literal("guest"), name: z.string(), email: z.string() }),
 ]);
 export type MeetingAttendee = z.infer<typeof meetingAttendeeSchema>;
@@ -53,6 +59,9 @@ export const meetingSchema = z.object({
   answeredAt: z.iso.datetime({ offset: true }).nullable(),
   attendeeMessage: z.string().nullable(),
   cancelReason: z.string().nullable(),
+  /** Null unless cancelled, and for meetings cancelled before this was kept. */
+  cancelledBy: personSchema.nullable(),
+  cancelledAt: z.iso.datetime({ offset: true }).nullable(),
   version: z.number().int().positive(),
   viewerState: meetingViewerStateSchema,
   actions: z.array(meetingActionSchema),

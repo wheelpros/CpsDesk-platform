@@ -17,6 +17,7 @@ import { DB } from "../../../core/database/database.module";
 import type { PutResult } from "../../../core/storage/storage.service";
 import { phaseScope, projectScope } from "../project-scope";
 import type { ProjectViewer } from "../project-viewer";
+import { CLIENT_FILE_PURPOSES } from "./project-file-purposes";
 
 export type StoredFileRow = typeof storedFiles.$inferSelect;
 
@@ -73,6 +74,7 @@ export class ProjectFilesRepository {
           createdBy: actor.userId,
         })
         .returning({ id: storedFiles.id });
+      await markEdited(tx, file);
       await recordAudit(tx, agencyId, actor, {
         action: "file.added",
         targetType: file.phaseId ? "phase" : "project",
@@ -103,6 +105,7 @@ export class ProjectFilesRepository {
         )
         .returning();
       if (!removed) return null;
+      await markEdited(tx, removed);
       await recordAudit(tx, agencyId, actor, {
         action: "file.removed",
         targetType: removed.phaseId ? "phase" : "project",
@@ -132,10 +135,7 @@ export class ProjectFilesRepository {
         .where(and(eq(storedFiles.id, id), projectScope(viewer)));
       if (!file) return null;
       if (!file.file.phaseId) return file.file;
-      if (
-        viewer.kind === "client" &&
-        !["phase_cover", "phase_client", "phase_client_image"].includes(file.file.purpose)
-      ) {
+      if (viewer.kind === "client" && !CLIENT_FILE_PURPOSES.includes(file.file.purpose)) {
         return null;
       }
       const [phase] = await tx
@@ -154,6 +154,18 @@ function ownedBy(projectId: string, phaseId: string | null, purpose: FilePurpose
     phaseId ? eq(storedFiles.phaseId, phaseId) : undefined,
     eq(storedFiles.purpose, purpose),
   );
+}
+
+/** Changing something the client approved means the approval no longer covers the phase. */
+async function markEdited(
+  tx: TenantTx,
+  { phaseId, purpose }: { phaseId: string | null; purpose: FilePurpose },
+) {
+  if (!phaseId || !CLIENT_FILE_PURPOSES.includes(purpose)) return;
+  await tx
+    .update(projectPhases)
+    .set({ approval: "edited" })
+    .where(and(eq(projectPhases.id, phaseId), eq(projectPhases.approval, "approved")));
 }
 
 async function lockOwner(tx: TenantTx, file: NewFile): Promise<boolean> {

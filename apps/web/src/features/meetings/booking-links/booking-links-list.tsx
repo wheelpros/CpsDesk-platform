@@ -12,6 +12,7 @@ import { Skeleton } from "@/shared/ui/skeleton";
 import { toast } from "@/shared/ui/sonner";
 import { meetingError } from "../meeting-errors";
 import { staffMeetingsApi } from "../meetings-api";
+import { attendeeLabel } from "../details/meeting-labels";
 import { bookingRequestsQuery, MEETINGS } from "../meetings-queries";
 
 const statusOf = (request: BookingRequest) => (request.expired ? "expired" : request.status);
@@ -69,7 +70,7 @@ export function BookingLinksList() {
                   </Badge>
                 </span>
                 <span className="truncate text-xs text-ink-muted">
-                  <bdi>{request.attendee.name}</bdi>
+                  <bdi>{attendeeLabel(request.attendee)}</bdi>
                   {" · "}
                   {t("meetings.minutes", { count: request.durationMinutes })}
                   {" · "}

@@ -21,6 +21,7 @@ export const clientPhaseRow = ({
   date: phase.date,
   isComplete: phase.isComplete,
   coverUrl: coverUrlOf(cover),
+  approval: phase.approval,
 });
 
 export const staffPhaseRow =
@@ -33,5 +34,6 @@ export const staffPhaseRow =
     visibility,
     isComplete: phase.isComplete,
     coverUrl: coverUrlOf(cover),
+    approval: phase.approval,
     canEdit: canEditPhase(viewer, phase),
   });

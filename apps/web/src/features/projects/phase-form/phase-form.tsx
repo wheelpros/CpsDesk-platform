@@ -89,7 +89,12 @@ export function PhaseForm({ project, people, phase, step, onStep }: PhaseFormPro
         />
       </div>
       <div hidden={step !== "publish"}>
-        <PublishStep form={form} phase={phase} onDelete={() => setDeleting(true)} />
+        <PublishStep
+          form={form}
+          clientId={project.client.id}
+          phase={phase}
+          onDelete={() => setDeleting(true)}
+        />
       </div>
 
       {error && (

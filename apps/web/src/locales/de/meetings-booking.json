@@ -39,7 +39,7 @@
     },
     "link": {
       "title": "Buchungslink senden",
-      "description": "Die Person wählt eine Ihrer freien Zeiten, und der Termin wird direkt gebucht. Der Link eines Kunden geht an dessen Inhaber.",
+      "description": "Die Person wählt eine Ihrer freien Zeiten, und der Termin wird direkt gebucht. Der Link eines Kunden geht an die Person, die Sie auswählen.",
       "window": "Geöffnet für",
       "send": "Link senden",
       "until": "Bis {{date}}",

@@ -11,6 +11,10 @@ export const en: MeetingCopy = {
       heading: (a) => `${a} asks to meet. Confirm or decline in the portal`,
     },
     moved: { subject: (t) => `Meeting moved: ${t}`, heading: (a) => `${a} moved your meeting` },
+    handed_over: {
+      subject: (t) => `Meeting handed over: ${t}`,
+      heading: (a) => `${a} is now meeting someone else on your team`,
+    },
     confirmed: {
       subject: (t) => `Meeting confirmed: ${t}`,
       heading: (a) => `${a} confirmed the meeting`,

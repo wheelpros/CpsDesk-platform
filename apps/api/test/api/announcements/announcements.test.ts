@@ -60,7 +60,7 @@ describe("sending an announcement", () => {
       imageUrl: null,
       sentBy: expect.any(String),
     });
-    expect((await call(teammate, "GET", `/api/announcements/${id}`)).statusCode).toBe(403);
+    expect((await call(teammate, "GET", `/api/announcements/${id}`)).statusCode).toBe(404);
   });
 
   it("goes only to the people chosen, and stays hidden from the rest", async () => {

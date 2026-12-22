@@ -18,7 +18,8 @@
         "waiting_on_them": "Esperando a {{agency}}",
         "confirmed": "Confirmada",
         "declined": "Rechazada",
-        "cancelled": "Cancelada"
+        "cancelled": "Cancelada",
+        "waiting_on_owner": "Esperando al titular de tu cuenta"
       },
       "guest": "Esperando al invitado"
     },
@@ -28,7 +29,8 @@
       "waiting": "Esperando a otros",
       "upcoming": "Próximas",
       "links": "Enlaces de reserva",
-      "pending": "Pendientes"
+      "pending": "Pendientes",
+      "cancelled": "Canceladas"
     },
     "empty": {
       "needs": "No hay nada esperándote.",
@@ -36,7 +38,8 @@
       "upcoming": "No hay reuniones próximas.",
       "links": "No has enviado ningún enlace de reserva.",
       "pending": "No hay solicitudes pendientes.",
-      "day": "No hay reuniones este día."
+      "day": "No hay reuniones este día.",
+      "cancelled": "No se ha cancelado nada en los últimos 30 días."
     },
     "waitingOnYou": "Esperando tu respuesta",
     "waitingOnYouHint": "{{agency}} ha propuesto una reunión. Confírmala o recházala.",
@@ -91,7 +94,8 @@
       "slotTaken": "Ese horario ya no está libre. Elige otro.",
       "passed": "Elige un horario que no haya pasado.",
       "noOwner": "Este cliente aún no tiene titular a quien enviarlo.",
-      "forbidden": "Ya no puedes hacer eso con esta reunión."
+      "forbidden": "Ya no puedes hacer eso con esta reunión.",
+      "gone": "Esta reunión ya no está disponible para ti."
     },
     "calendar": {
       "legend": "Reuniones",
@@ -112,6 +116,14 @@
       "hint": "Las reuniones de este cliente este mes.",
       "none": "No hay reuniones este mes."
     },
-    "pager": "Páginas de reuniones"
+    "pager": "Páginas de reuniones",
+    "calledOff": {
+      "cancelledBy": "{{name}} ha cancelado esta reunión",
+      "cancelled": "Esta reunión se ha cancelado",
+      "declinedBy": "{{name}} ha rechazado esta reunión",
+      "declined": "Esta reunión se ha rechazado",
+      "noReason": "No se indicó ningún motivo."
+    },
+    "fromYourTeam": "De tu equipo"
   }
 }

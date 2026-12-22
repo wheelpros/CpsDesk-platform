@@ -18,7 +18,8 @@
         "waiting_on_them": "Waiting on {{agency}}",
         "confirmed": "Confirmed",
         "declined": "Declined",
-        "cancelled": "Cancelled"
+        "cancelled": "Cancelled",
+        "waiting_on_owner": "Waiting on your account owner"
       },
       "guest": "Waiting on the guest"
     },
@@ -28,7 +29,8 @@
       "waiting": "Waiting on others",
       "upcoming": "Upcoming",
       "links": "Booking links",
-      "pending": "Pending"
+      "pending": "Pending",
+      "cancelled": "Cancelled"
     },
     "empty": {
       "needs": "Nothing waits on you.",
@@ -36,7 +38,8 @@
       "upcoming": "No meetings coming up.",
       "links": "You haven't sent any booking links.",
       "pending": "No requests waiting.",
-      "day": "No meetings on this day."
+      "day": "No meetings on this day.",
+      "cancelled": "Nothing was cancelled in the last 30 days."
     },
     "waitingOnYou": "Waiting on you",
     "waitingOnYouHint": "{{agency}} asked to meet. Confirm or decline.",
@@ -88,7 +91,8 @@
       "slotTaken": "That time isn't open any more. Pick another.",
       "passed": "Pick a time that hasn't passed.",
       "noOwner": "This client has no owner to send it to yet.",
-      "forbidden": "You can't do that with this meeting any more."
+      "forbidden": "You can't do that with this meeting any more.",
+      "gone": "This meeting is no longer available to you."
     },
     "calendar": {
       "legend": "Meetings",
@@ -108,6 +112,14 @@
       "hint": "This client's meetings this month.",
       "none": "No meetings this month."
     },
-    "pager": "Pages of meetings"
+    "pager": "Pages of meetings",
+    "calledOff": {
+      "cancelledBy": "{{name}} cancelled this meeting",
+      "cancelled": "This meeting was cancelled",
+      "declinedBy": "{{name}} declined this meeting",
+      "declined": "This meeting was declined",
+      "noReason": "No reason given."
+    },
+    "fromYourTeam": "From your team"
   }
 }

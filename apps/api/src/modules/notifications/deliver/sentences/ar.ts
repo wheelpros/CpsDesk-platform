@@ -25,6 +25,8 @@ export const ar: Sentences = {
   "meetings.booked": (p, w) => `حجز ${iso(p.actor)} اجتماع ${iso(p.topic)} في ${w}`,
   "meetings.proposed": (p, w) => `اقترح ${iso(p.actor)} اجتماع ${iso(p.topic)} في ${w}`,
   "meetings.moved": (p, w) => `نقل ${iso(p.actor)} اجتماع ${iso(p.topic)} إلى ${w}`,
+  "meetings.handed_over": (p, w) =>
+    `حوّل ${iso(p.actor)} اجتماع ${iso(p.topic)} في ${w} إلى شخص آخر من فريقك`,
   "meetings.confirmed": (p, w) => `أكّد ${iso(p.actor)} اجتماع ${iso(p.topic)} في ${w}`,
   "meetings.declined": (p, w) => `اعتذر ${iso(p.actor)} عن اجتماع ${iso(p.topic)} في ${w}`,
   "meetings.cancelled": (p, w) => `ألغى ${iso(p.actor)} اجتماع ${iso(p.topic)} في ${w}`,
@@ -37,6 +39,12 @@ export const ar: Sentences = {
   "content.changes_requested": (p) => `طلب ${iso(p.actor)} تعديلات على ${iso(p.title)}`,
   "content.assigned": (p) => `أضافك ${iso(p.actor)} إلى المنشور ${iso(p.title)}`,
   "projects.phase_published": (p) => `مرحلة ${iso(p.phase)} من ${iso(p.project)} جاهزة للعرض`,
+  "projects.phase_awaiting_approval": (p) =>
+    `مرحلة ${iso(p.phase)} من ${iso(p.project)} بانتظار موافقتك`,
+  "projects.phase_approved": (p) =>
+    `وافق ${iso(p.actor)} على مرحلة ${iso(p.phase)} من ${iso(p.project)}`,
+  "projects.phase_changes_requested": (p) =>
+    `طلب ${iso(p.actor)} تعديلات على مرحلة ${iso(p.phase)} من ${iso(p.project)}`,
   "projects.added_to_team": (p) => `تمت إضافتك إلى فريق ${iso(p.project)}`,
   "projects.phase_assigned": (p) =>
     `أضافك ${iso(p.actor)} إلى مرحلة ${iso(p.phase)} من ${iso(p.project)}`,

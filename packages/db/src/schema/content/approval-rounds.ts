@@ -14,10 +14,9 @@ import {
 } from "drizzle-orm/pg-core";
 import { tenantPolicy } from "../core/tenancy";
 import { agencies } from "../core/agencies";
+import { APPROVAL_OUTCOMES } from "../core/approvals";
 import { contentPosts } from "./posts";
 import { ContentSnapshot } from "./content-files";
-
-export const CONTENT_ROUND_OUTCOMES = ["approved", "changes_requested", "withdrawn"] as const;
 
 /**
  * Each time the team asks the client to approve a post: what was asked, the
@@ -32,11 +31,13 @@ export const contentApprovalRounds = pgTable(
       .references(() => agencies.id, { onDelete: "restrict" }),
     postId: uuid("post_id").notNull(),
     askedBy: uuid("asked_by"),
+    /** The one person at the client who may answer; none lets anyone on the account. */
+    askedUserId: uuid("asked_user_id"),
     note: text("note"),
     postVersion: integer("post_version").notNull(),
     snapshot: jsonb("snapshot").$type<ContentSnapshot>().notNull(),
     askedAt: timestamp("asked_at", { withTimezone: true }).notNull().defaultNow(),
-    outcome: text("outcome", { enum: CONTENT_ROUND_OUTCOMES }),
+    outcome: text("outcome", { enum: APPROVAL_OUTCOMES }),
     answeredBy: uuid("answered_by"),
     comment: text("comment"),
     answeredAt: timestamp("answered_at", { withTimezone: true }),

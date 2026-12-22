@@ -1,41 +1,5 @@
 {
   "content": {
-    "approval": {
-      "pending": "Wartet auf Kunden",
-      "approved": "Freigegeben",
-      "changes_requested": "Änderungen gewünscht",
-      "edited": "Nach Freigabe bearbeitet",
-      "title": "Freigabe durch den Kunden",
-      "ask": "Kunden um Freigabe bitten",
-      "note": "Notiz für den Kunden",
-      "notePlaceholder": "Worauf der Kunde achten soll (optional)",
-      "asked": "{{name}} wurde um Freigabe des Beitrags gebeten.",
-      "alreadyAsked": "Dieser Beitrag wartet bereits auf den Kunden.",
-      "waiting": "Wartet auf die Antwort von {{name}}.",
-      "withdraw": "Zurücknehmen",
-      "withdrawn": "Die Bitte um Freigabe wurde zurückgenommen.",
-      "notAsked": "Der Kunde wurde noch nicht um Freigabe dieses Beitrags gebeten.",
-      "history": "Freigabeverlauf",
-      "askedBy": "Angefragt von {{name}} am {{date}}",
-      "open": "Wartet auf eine Antwort",
-      "outcome": {
-        "approved": "Freigegeben von {{name}}",
-        "changes_requested": "Änderungen gewünscht von {{name}}",
-        "withdrawn": "Zurückgenommen von {{name}}"
-      }
-    },
-    "answer": {
-      "title": "Ihre Prüfung ist gefragt",
-      "hint": "Geben Sie den Beitrag so frei, wie er ist, oder sagen Sie dem Team, was sich ändern soll.",
-      "comment": "Ihr Kommentar",
-      "commentPlaceholder": "Was soll sich ändern? (nötig, um Änderungen zu erbitten)",
-      "commentRequired": "Sagen Sie vor dem Senden, was sich ändern soll.",
-      "approve": "Freigeben",
-      "requestChanges": "Änderungen erbitten",
-      "approved": "Danke, der Beitrag ist freigegeben.",
-      "changesSent": "Ihre Änderungswünsche wurden an das Team gesendet.",
-      "alreadyAnswered": "Dieser Beitrag wurde bereits beantwortet."
-    },
     "details": {
       "title": "Details zum Beitrag",
       "images": "Bilder des Beitrags",
@@ -48,19 +12,17 @@
       "tabs": {
         "label": "Bereiche des Beitrags",
         "post": "Beitrag",
-        "team": "Team",
-        "approval": "Freigabe und Verlauf"
+        "team": "Team"
       },
       "facts": {
         "status": "Status",
-        "approval": "Freigabe",
-        "publish": "Veröffentlichungsdatum",
-        "notAsked": "Nicht angefragt"
+        "publish": "Veröffentlichungsdatum"
       },
       "about": "Details",
       "brief": "Briefing",
       "teamMedia": "Bilder und Dateien des Teams",
-      "noNotes": "Keine Notizen für das Team."
+      "noNotes": "Keine Notizen für das Team.",
+      "showImage": "{{name}} anzeigen"
     },
     "work": {
       "todo": "Zu erledigen",

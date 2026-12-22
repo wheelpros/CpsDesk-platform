@@ -52,8 +52,12 @@
         "teammates_added": "<who>{{who}}</who> added teammates to the phase <what>{{what}}</what>",
         "team_status_set": "<who>{{who}}</who> set the team's progress on <what>{{what}}</what>",
         "own_status_changed": "<who>{{who}}</who> updated their progress on <what>{{what}}</what>",
+        "client_notified": "<who>{{who}}</who> told the client about <what>{{what}}</what>",
+        "own_estimate_changed": "<who>{{who}}</who> changed their time estimate on <what>{{what}}</what>",
         "own_note_changed": "<who>{{who}}</who> updated their note on <what>{{what}}</what>",
-        "client_notified": "<who>{{who}}</who> told the client about <what>{{what}}</what>"
+        "approval_asked": "<who>{{who}}</who> asked the client to approve <what>{{what}}</what>",
+        "approval_withdrawn": "<who>{{who}}</who> withdrew the approval request for <what>{{what}}</what>",
+        "approval_answered": "<who>{{who}}</who> answered the approval request for <what>{{what}}</what>"
       },
       "content": {
         "created": "<who>{{who}}</who> created the post <what>{{what}}</what>",

@@ -90,10 +90,17 @@ for (const { name, subdomain, m } of LANGUAGES) {
       );
     });
 
-    test("a client's teammate has no Notifications", async ({ page }) => {
+    test("a client's teammate can open their Notifications inbox", async ({ page }, info) => {
       test.skip(subdomain !== "acme", "Only the English agency has a teammate");
       await signIn(page, subdomain, "teammate@acme.test");
-      await expect(page.getByRole("link", { name: m.nav.notifications })).toHaveCount(0);
+      if (isPhone(info)) await page.getByRole("button", { name: m.shell.openMenu }).click();
+      const inbox = page.waitForResponse(
+        (res) => new URL(res.url()).pathname === "/api/notifications",
+      );
+      await page.getByRole("link", { name: m.nav.notifications }).click();
+      expect((await inbox).status()).toBe(200);
+      await expect(page.getByRole("heading", { level: 1, name: n.title })).toBeVisible();
+      await expectFits(page);
     });
   });
 }

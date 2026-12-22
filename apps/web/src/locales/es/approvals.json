@@ -1,0 +1,48 @@
+{
+  "approvals": {
+    "title": "Aprobación del cliente",
+    "label": "Aprobación",
+    "tab": "Aprobación e historial",
+    "state": {
+      "none": "No solicitada",
+      "pending": "Esperando aprobación",
+      "approved": "Aprobado",
+      "changes_requested": "Cambios solicitados",
+      "edited": "Editado tras la aprobación"
+    },
+    "ask": "Pedir la aprobación del cliente",
+    "note": "Nota para el cliente",
+    "notePlaceholder": "Algo que el cliente deba revisar (opcional)",
+    "asked": "Se ha pedido la aprobación a {{name}}.",
+    "alreadyAsked": "Ya se está esperando la respuesta del cliente.",
+    "waiting": "Esperando la respuesta de {{name}}.",
+    "withdraw": "Retirar",
+    "withdrawn": "Se ha retirado la solicitud de aprobación.",
+    "notAsked": "Aún no se ha pedido la aprobación del cliente.",
+    "askOnSave": "Pedir la aprobación del cliente",
+    "askOnSaveHint": "Se le pide al guardar. Aprobar no publica nada.",
+    "askFailed": "Se ha guardado, pero no se ha podido pedir la aprobación del cliente. Inténtalo de nuevo desde la pestaña de aprobación.",
+    "savedAndAsked": "Se ha guardado {{name}} y se ha enviado al cliente para su aprobación.",
+    "history": "Historial de aprobación",
+    "askedBy": "Solicitado por {{name}} el {{date}}",
+    "open": "Esperando respuesta",
+    "outcome": {
+      "approved": "Aprobado por {{name}}",
+      "changes_requested": "Cambios solicitados por {{name}}",
+      "withdrawn": "Retirado por {{name}}"
+    },
+    "someone": "Alguien",
+    "answer": {
+      "title": "Necesitamos tu revisión",
+      "hint": "Apruébalo tal como está o di al equipo qué cambiar.",
+      "comment": "Tu comentario",
+      "commentPlaceholder": "¿Qué hay que cambiar? (necesario para solicitar cambios)",
+      "commentRequired": "Indica qué cambiar antes de enviar.",
+      "approve": "Aprobar",
+      "requestChanges": "Solicitar cambios",
+      "approved": "Gracias, hemos enviado tu aprobación.",
+      "changesSent": "Tus cambios se han enviado al equipo.",
+      "alreadyAnswered": "Esta solicitud ya tiene respuesta."
+    }
+  }
+}

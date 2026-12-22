@@ -1,0 +1,48 @@
+{
+  "approvals": {
+    "title": "Client approval",
+    "label": "Approval",
+    "tab": "Approval and history",
+    "state": {
+      "none": "Not asked",
+      "pending": "Waiting for approval",
+      "approved": "Approved",
+      "changes_requested": "Changes requested",
+      "edited": "Edited after approval"
+    },
+    "ask": "Ask the client to approve",
+    "note": "Note for the client",
+    "notePlaceholder": "Anything the client should look at (optional)",
+    "asked": "{{name}} was asked to approve it.",
+    "alreadyAsked": "This is already waiting for the client's answer.",
+    "waiting": "Waiting for {{name}} to answer.",
+    "withdraw": "Take back",
+    "withdrawn": "The ask for approval was taken back.",
+    "notAsked": "The client hasn't been asked for approval yet.",
+    "askOnSave": "Ask the client to approve it",
+    "askOnSaveHint": "They're asked once it's saved. Approving doesn't publish it.",
+    "askFailed": "It was saved, but the client couldn't be asked to approve it. Try again from the approval tab.",
+    "savedAndAsked": "{{name}} was saved and sent to the client for approval.",
+    "history": "Approval history",
+    "askedBy": "Asked by {{name}} on {{date}}",
+    "open": "Waiting for an answer",
+    "outcome": {
+      "approved": "Approved by {{name}}",
+      "changes_requested": "Changes requested by {{name}}",
+      "withdrawn": "Taken back by {{name}}"
+    },
+    "someone": "Someone",
+    "answer": {
+      "title": "Your review is needed",
+      "hint": "Approve it as it is, or tell the team what to change.",
+      "comment": "Your comment",
+      "commentPlaceholder": "What should change? (needed to request changes)",
+      "commentRequired": "Say what to change before sending.",
+      "approve": "Approve",
+      "requestChanges": "Request changes",
+      "approved": "Thanks, your approval was sent.",
+      "changesSent": "Your changes were sent to the team.",
+      "alreadyAnswered": "This was already answered."
+    }
+  }
+}

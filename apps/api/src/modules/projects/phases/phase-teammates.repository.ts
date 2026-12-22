@@ -3,6 +3,7 @@ import {
   asc,
   eq,
   inArray,
+  ne,
   phaseAssignmentEvents,
   phaseAssignments,
   phaseTeammates,
@@ -18,10 +19,11 @@ import {
 
 export type AssignmentStatus = "todo" | "in_progress" | "done";
 
-/** Someone the phase should have, and the status its editor set for them, if any. */
+/** Someone the phase should have, and what its editor set for them, if anything. */
 export interface TeammateValues {
   userId: string;
   status?: AssignmentStatus;
+  requireEstimate?: boolean;
 }
 
 export interface PhaseTeammateRow {
@@ -32,6 +34,8 @@ export interface PhaseTeammateRow {
   photoSha256: string | null;
   workNote: string | null;
   status: AssignmentStatus;
+  requireEstimate: boolean;
+  estimateMinutes: number | null;
 }
 
 export async function teammatesOf(tx: TenantTx, phaseId: string): Promise<PhaseTeammateRow[]> {
@@ -44,6 +48,8 @@ export async function teammatesOf(tx: TenantTx, phaseId: string): Promise<PhaseT
       photoSha256: userPhotos.sha256,
       workNote: phaseAssignments.workNote,
       status: phaseAssignments.status,
+      requireEstimate: phaseAssignments.requireEstimate,
+      estimateMinutes: phaseAssignments.estimateMinutes,
     })
     .from(phaseTeammates)
     .innerJoin(users, eq(users.id, phaseTeammates.userId))
@@ -78,11 +84,12 @@ export async function addTeammates(
   const added = await tx
     .insert(phaseAssignments)
     .values(
-      teammates.map(({ userId, status }) => ({
+      teammates.map(({ userId, status, requireEstimate }) => ({
         agencyId,
         phaseId,
         userId,
         status: status ?? "todo",
+        requireEstimate: requireEstimate ?? false,
       })),
     )
     .onConflictDoNothing()
@@ -101,8 +108,8 @@ export async function addTeammates(
 }
 
 /**
- * Makes the phase's people exactly these. Those who stay keep their note,
- * and their status unless the editor set a new one.
+ * Makes the phase's people exactly these. Those who stay keep their note and
+ * estimate, and their status unless the editor set a new one.
  */
 export async function syncTeammates(
   tx: TenantTx,
@@ -134,6 +141,31 @@ export async function syncTeammates(
     status && current.has(userId) && status !== current.get(userId) ? [{ userId, status }] : [],
   );
   await setStatuses(tx, agencyId, phaseId, moved, actor);
+  await askForEstimates(tx, phaseId, teammates);
+}
+
+/** Who must estimate before starting. Left as it was for anyone the editor didn't say. */
+async function askForEstimates(
+  tx: TenantTx,
+  phaseId: string,
+  teammates: readonly TeammateValues[],
+) {
+  for (const requireEstimate of [true, false]) {
+    const ids = teammates
+      .filter((teammate) => teammate.requireEstimate === requireEstimate)
+      .map((teammate) => teammate.userId);
+    if (!ids.length) continue;
+    await tx
+      .update(phaseAssignments)
+      .set({ requireEstimate })
+      .where(
+        and(
+          eq(phaseAssignments.phaseId, phaseId),
+          inArray(phaseAssignments.userId, ids),
+          ne(phaseAssignments.requireEstimate, requireEstimate),
+        ),
+      );
+  }
 }
 
 /** The editor's new status for people already on the phase, kept in their history. */
@@ -141,7 +173,7 @@ async function setStatuses(
   tx: TenantTx,
   agencyId: string,
   phaseId: string,
-  moved: readonly Required<TeammateValues>[],
+  moved: readonly { userId: string; status: AssignmentStatus }[],
   actor: Actor,
 ) {
   if (!moved.length) return;

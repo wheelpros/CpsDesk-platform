@@ -7,7 +7,7 @@ import { useCan } from "@/features/auth/use-session";
 import { cn } from "@/shared/lib/cn";
 import { noticeTime } from "../../format/notice-time";
 import { noticeLink } from "../notice-link";
-import { NoticeText } from "../notice-text";
+import { NoticeNote, NoticeText } from "../notice-text";
 import { CategoryIcon } from "./category-icon";
 import { NoticeRowMenu } from "./notice-row-menu";
 
@@ -46,6 +46,7 @@ export function NoticeRow({ item, side, onOpen, onToggle }: NoticeRowProps) {
         <span className="block text-ink">
           <NoticeText item={item} />
         </span>
+        <NoticeNote item={item} />
         <Meta item={item} />
       </span>
     </>

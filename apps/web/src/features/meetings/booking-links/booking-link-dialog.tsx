@@ -31,7 +31,7 @@ import {
   type SetDraftField,
 } from "./booking-link-fields";
 
-/** Staff send a client's owner or a guest a link to pick one of their open times. */
+/** Staff send someone at a client or a guest a link to pick one of their open times. */
 export function BookingLinkDialog({
   open,
   onOpenChange,
@@ -59,7 +59,11 @@ export function BookingLinkDialog({
       staffMeetingsApi.sendBookingRequest({
         attendee:
           draft.kind === "client"
-            ? { kind: "client", clientAccountId: draft.client!.id }
+            ? {
+                kind: "client",
+                clientAccountId: draft.client!.id,
+                memberId: draft.member?.id ?? null,
+              }
             : { kind: "guest", name: draft.guestName.trim(), email: draft.guestEmail.trim() },
         topic: draft.topic.trim(),
         notes: draft.notes.trim() || null,
@@ -69,7 +73,8 @@ export function BookingLinkDialog({
     onSuccess: (requests) => {
       queryClient.setQueryData(bookingRequestsQuery.queryKey, requests);
       void queryClient.invalidateQueries({ queryKey: MEETINGS });
-      const to = draft.kind === "client" ? draft.client!.name : draft.guestEmail.trim();
+      const to =
+        draft.kind === "client" ? (draft.member ?? draft.client!).name : draft.guestEmail.trim();
       toast.success(t("meetings.toast.linkSent", { email: isolate(to) }));
       onOpenChange(false);
     },
