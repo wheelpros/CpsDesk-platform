@@ -104,23 +104,27 @@ describe("the live stream", () => {
     expect(page.presence).toMatchObject({ userId: managerId, online: false });
   });
 
-  it("delivers only the teammate’s own messages and no owner notifications", async () => {
+  it("keeps the owner's and teammate's live messages and notifications separate", async () => {
     const teammate = await signIn(testApp.app, "acme", DEMO_PASSWORD, "teammate@acme.test");
     const tab = await stream(teammate);
     const ownerTab = await stream(client);
     expect(tab.status).toBe(200);
-    const ids = await Promise.all(
-      [client, teammate].map(
-        async (cookie) => (await call(cookie, "GET", "/api/auth/me")).json().id,
-      ),
-    );
-    await recorderOf(testApp.app).notify(await agencyIdOf(testApp.app, "acme"), {
-      type: "forms.answered",
-      targetId: crypto.randomUUID(),
-      params: { title: "Private", actor: "Director" },
-      recipientIds: ids,
-    });
-    await ownerTab.next((e) => e.type === "notifications.changed");
+    const agencyId = await agencyIdOf(testApp.app, "acme");
+    const notice = (event: Event) => event.type === "notifications.changed";
+    const notifyOnly = async (cookie: string, recipient: EventStream, other: EventStream) => {
+      const { id } = (await call(cookie, "GET", "/api/auth/me")).json();
+      await recorderOf(testApp.app).notify(agencyId, {
+        type: "forms.answered",
+        targetId: crypto.randomUUID(),
+        params: { title: "Private", actor: "Director" },
+        recipientIds: [id],
+      });
+      expect(await recipient.next(notice)).toMatchObject({ arrived: true });
+      await expect(other.next(notice, 150)).rejects.toThrow("no matching");
+    };
+    await notifyOnly(client, ownerTab, tab);
+    await notifyOnly(teammate, tab, ownerTab);
+
     const own = (
       await call(teammate, "POST", "/api/messages/chats", { kind: "person", userId: managerId })
     ).json();
@@ -131,10 +135,15 @@ describe("the live stream", () => {
       link: null,
       clientRef: crypto.randomUUID(),
     });
-    const next = (event: MessageEvent) =>
-      event.type === "message.created" || event.type === "notifications.changed";
-    expect((await tab.next(next)).message.body).toBe("Teammate only");
-    expect((await ownerTab.next(next)).message.body).toBe("Owner only");
+    const next = (event: Event) => event.type === "message.created" || notice(event);
+    expect(await tab.next(next)).toMatchObject({
+      type: "message.created",
+      message: { body: "Teammate only" },
+    });
+    expect(await ownerTab.next(next)).toMatchObject({
+      type: "message.created",
+      message: { body: "Owner only" },
+    });
     await expect(ownerTab.next(next, 150)).rejects.toThrow("no matching");
     await expect(tab.next(next, 150)).rejects.toThrow("no matching");
   });
