@@ -29,8 +29,8 @@
         "description": "Die Teams, zu denen Ihre Mitarbeitenden gehören."
       },
       "connectedApps": {
-        "title": "Verbundene Apps",
-        "description": "Welche Apps das Team verbinden darf und wer sie nutzt."
+        "title": "App-Zugriff",
+        "description": "Welche Apps das Team und Kunden verbinden dürfen und wer sie nutzt."
       }
     },
     "company": {

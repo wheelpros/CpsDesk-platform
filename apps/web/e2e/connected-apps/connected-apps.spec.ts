@@ -10,7 +10,8 @@ const copy = {
     subdomain: "acme",
     director: "Acme Director",
     openMenu: "Open menu",
-    title: "Connected apps",
+    title: "My connected apps",
+    settingsTitle: "App access",
     disconnectClaude: "Disconnect Claude",
     disconnect: "Disconnect",
     disconnected: /Claude.* disconnected/,
@@ -33,7 +34,8 @@ const copy = {
     subdomain: "beta",
     director: "مدير بيتا",
     openMenu: "فتح القائمة",
-    title: "التطبيقات المرتبطة",
+    title: "تطبيقاتي المرتبطة",
+    settingsTitle: "صلاحيات التطبيقات",
     disconnectClaude: /^قطع اتصال .?Claude/,
     disconnect: "قطع الاتصال",
     disconnected: /تم قطع اتصال .?Claude/,
@@ -102,7 +104,7 @@ for (const lang of ["en", "ar"] as const) {
     test("the Director turns staff access off and is warned first", async ({ page }) => {
       const sent = await mockConnectedApps(page);
       await page.goto(settings);
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(m.title);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(m.settingsTitle);
       await expectNoViolations(page);
 
       // Production only allows stylesheets from the site's own origin. Keep Vite's
@@ -251,10 +253,10 @@ for (const lang of ["en", "ar"] as const) {
 
 // The other four languages: the screen reads in them, and holds up in dark.
 for (const [lang, title] of [
-  ["fr", "Applications connectées"],
-  ["de", "Verbundene Apps"],
-  ["es", "Aplicaciones conectadas"],
-  ["it", "App collegate"],
+  ["fr", "Accès des applications"],
+  ["de", "App-Zugriff"],
+  ["es", "Acceso de aplicaciones"],
+  ["it", "Accesso delle app"],
 ] as const) {
   test.describe(`Connected apps, ${lang}`, () => {
     test.use({ locale: lang, colorScheme: "dark", storageState: sessionFile("acme") });

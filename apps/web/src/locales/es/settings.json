@@ -29,8 +29,8 @@
         "description": "Los equipos a los que pertenece tu personal."
       },
       "connectedApps": {
-        "title": "Aplicaciones conectadas",
-        "description": "Qué aplicaciones puede conectar el equipo y quién las usa."
+        "title": "Acceso de aplicaciones",
+        "description": "Qué aplicaciones pueden conectar el equipo y los clientes, y quién las usa."
       }
     },
     "company": {

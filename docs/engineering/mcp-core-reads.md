@@ -29,7 +29,7 @@ Activity records the registered operation, person, application, outcome, duratio
 ## Rollout and rollback
 
 1. Keep core reads off pending owner approval and checks of `whoami` with real ChatGPT and Claude accounts on the demo. The [identity pilot checks](mcp-phase-7.md) cover only that configuration.
-2. For an approved demo, enable `MCP_CORE_READS=true` consistently across its API replicas. This does not enable the pilot, add an agency or change Director settings. Start with no allowed areas. In Settings → Connected apps, allow an area for one app. Reconnect and approve that area. Check discovery, tool listing, one successful read, one denied read and the activity history. Check both hosts before extending access.
+2. For an approved demo, enable `MCP_CORE_READS=true` consistently across its API replicas. This does not enable the pilot, add an agency or change Director settings. Start with no allowed areas. In Settings → App access, allow an area for one app. Reconnect and approve that area. Check discovery, tool listing, one successful read, one denied read and the activity history. Check both hosts before extending access.
 3. To pause access, turn off an area for the app. To withdraw the full set, disable `MCP_CORE_READS` across replicas. Neither action deletes approvals. Re-enabling can restore previously approved access. Disconnect the app to end grants. Previously shared data cannot be recalled.
 4. Before reverting to Step 1, remove the new areas from policies and disconnect affected grants. Step 1 does not recognize the announcements scope and can reject a policy or grant containing it.
 

@@ -29,8 +29,8 @@
         "description": "I team a cui appartiene il tuo staff."
       },
       "connectedApps": {
-        "title": "App collegate",
-        "description": "Quali app può collegare lo staff e chi le usa."
+        "title": "Accesso delle app",
+        "description": "Quali app possono collegare lo staff e i clienti e chi le usa."
       }
     },
     "company": {
