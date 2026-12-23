@@ -7,7 +7,7 @@ import type {
   FormsQuery,
   UpdateForm,
 } from "@cpsdesk/contracts";
-import type { Actor, AgencyRow } from "@cpsdesk/db";
+import { afterCommit, type Actor, type AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
@@ -152,7 +152,7 @@ export class FormsService {
     if (form.version !== version) throw formChanged();
     if (!form.can.delete) throw notAllowed();
     const files = await this.deletion.delete(agencyId, id, version, actor);
-    await this.storage.removeQuietly(files);
+    await afterCommit(() => this.storage.removeQuietly(files));
     await this.notifier.deleted(agencyId, id);
   }
 

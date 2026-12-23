@@ -28,7 +28,7 @@ export class TeamViewers {
 /** Through a connected app, no one reaches more than they held when they approved it. */
 export function connectedViewer(
   principal: StaffPrincipal,
-  area: "team_forms:read" | "team_forms:write",
+  area: "team_forms:read" | "team_forms:write" | "form_deletion:write",
 ): TeamViewer {
   const holds = principal.access.get(area);
   return {

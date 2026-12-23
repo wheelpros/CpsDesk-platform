@@ -21,6 +21,7 @@
       "staff_write": "Invite and edit staff, change managers and activate or deactivate accounts",
       "permissions_write": "Change permissions for roles and individual staff members",
       "phase_deletion_write": "Permanently delete project phases, their files and assignments",
+      "form_deletion_write": "Permanently delete client and team forms, with their answers and files",
       "website_write": "Change the agency website address",
       "client_notes": "Your private client notes",
       "content": "Content and post teams",

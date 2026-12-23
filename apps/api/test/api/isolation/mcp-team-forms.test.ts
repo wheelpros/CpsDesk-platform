@@ -20,7 +20,7 @@ import { checklist, question, simple } from "../support/form-fixtures";
 import { caller, signInAs } from "../support/people";
 import { signIn } from "../support/test-app";
 
-const fixture = mcpFixture(false, true, true, true, true, true, true, true);
+const fixture = mcpFixture(false, true, true, true, true, true, true, true, false, true);
 const everyone = { everyone: true, roles: [], userIds: [] };
 const input = {
   title: "Weekly check-in",
@@ -96,7 +96,7 @@ it("discovers every released tool within the size budget, and the two prompts", 
     if (!cursor) break;
   }
   expect(cursor).toBeUndefined();
-  expect(names).toHaveLength(108);
+  expect(names).toHaveLength(110);
   expect(names.sort()).toEqual(
     [
       "whoami",

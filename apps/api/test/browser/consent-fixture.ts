@@ -21,6 +21,7 @@ export function consentFixture({
       coreReads: access.length > 0,
       clientAccounts,
       teamForms: access.includes("team_forms:read"),
+      formDeletion: access.includes("form_deletion:write"),
       adminChanges: access.includes("staff:write"),
       images: access.includes("branding:write"),
       shared: clientAccounts || access.includes("website:write"),

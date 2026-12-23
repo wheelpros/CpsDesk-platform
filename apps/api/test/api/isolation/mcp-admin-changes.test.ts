@@ -1,6 +1,7 @@
 import { beforeAll, expect, it } from "vitest";
 import {
   ADMIN_SCOPES,
+  FORM_DELETION_SCOPES,
   STAFF_ACCESS,
   TEAM_FORM_SCOPES,
   changeAreas,
@@ -42,8 +43,8 @@ async function lookup(search = "dina") {
 }
 
 it("paginates all 103 approved tools within the discovery budget", async () => {
-  const team: readonly AccessScope[] = TEAM_FORM_SCOPES;
-  const released = STAFF_ACCESS.filter((scope) => !team.includes(scope));
+  const apart: readonly AccessScope[] = [...TEAM_FORM_SCOPES, ...FORM_DELETION_SCOPES];
+  const released = STAFF_ACCESS.filter((scope) => !apart.includes(scope));
   const all = await staffConnection(fixture, released);
   const names: string[] = [];
   const destructive: string[] = [];
@@ -87,7 +88,7 @@ it("paginates all 103 approved tools within the discovery budget", async () => {
   );
   expect(destructive).not.toContain("add_staff");
   const expected = Object.entries({ ...readAreas, ...changeAreas })
-    .filter(([, scope]) => !team.includes(scope) && !isClientScope(scope))
+    .filter(([, scope]) => !apart.includes(scope) && !isClientScope(scope))
     .map(([name]) => name);
   expect(names.sort()).toEqual(["whoami", ...expected, "confirm_change"].sort());
 });

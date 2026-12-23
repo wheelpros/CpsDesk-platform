@@ -12,6 +12,8 @@ export const es: AccessCopy = {
     "staff:write":
       "Invitar y editar al personal, cambiar responsables y activar o desactivar cuentas",
     "permissions:write": "Cambiar permisos de roles y de miembros del personal",
+    "form_deletion:write":
+      "Eliminar permanentemente formularios de clientes e internos, con sus respuestas y archivos",
     "phase_deletion:write":
       "Eliminar permanentemente fases de proyectos, sus archivos y asignaciones",
     "branding:write":

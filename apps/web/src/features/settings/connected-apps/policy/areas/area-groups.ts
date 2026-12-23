@@ -1,4 +1,9 @@
-import { ADMIN_SCOPES, isClientScope, type AccessScope } from "@cpsdesk/contracts";
+import {
+  ADMIN_SCOPES,
+  FORM_DELETION_SCOPES,
+  isClientScope,
+  type AccessScope,
+} from "@cpsdesk/contracts";
 
 /** Groups in the order the Director reads them: staff modules, then the client portal's. */
 export const GROUPS = [
@@ -43,6 +48,7 @@ const GROUP_OF = {
   "forms:read": "forms",
   "forms:write": "forms",
   "form_review:write": "forms",
+  "form_deletion:write": "forms",
   "team_forms:read": "teamForms",
   "team_forms:write": "teamForms",
   "team_form_answers:write": "teamForms",
@@ -102,9 +108,11 @@ export const groupOf = (scope: AccessScope): AreaGroup => GROUP_OF[scope];
 export const audienceOf = (scope: AccessScope): Audience =>
   isClientScope(scope) ? "client" : "staff";
 
-/** Changes are marked apart from views; the admin areas also as sensitive. */
+const SENSITIVE: ReadonlySet<AccessScope> = new Set([...ADMIN_SCOPES, ...FORM_DELETION_SCOPES]);
+
+/** Changes are marked apart from views; the admin and deletion areas also as sensitive. */
 export const isChange = (scope: AccessScope) => scope.endsWith(":write");
-export const isSensitive = (scope: AccessScope) => ADMIN_SCOPES.some((admin) => admin === scope);
+export const isSensitive = (scope: AccessScope) => SENSITIVE.has(scope);
 
 /**
  * The areas one audience can be given, by module, views before changes.

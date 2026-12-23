@@ -21,6 +21,7 @@
       "staff_write": "Mitarbeitende einladen und bearbeiten, Vorgesetzte ändern und Konten aktivieren oder deaktivieren",
       "permissions_write": "Berechtigungen für Rollen und einzelne Mitarbeitende ändern",
       "phase_deletion_write": "Projektphasen mit Dateien und Zuweisungen endgültig löschen",
+      "form_deletion_write": "Kunden- und Teamformulare mit Antworten und Dateien endgültig löschen",
       "website_write": "Website-Adresse der Agentur ändern",
       "client_notes": "Ihre privaten Kundennotizen",
       "content": "Inhalte und Beitragsteams",

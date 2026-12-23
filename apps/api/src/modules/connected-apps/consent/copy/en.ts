@@ -11,6 +11,7 @@ export const en: AccessCopy = {
     "team_form_answers:write": "Answer team forms sent to you",
     "staff:write": "Invite and edit staff, change managers and activate or deactivate accounts",
     "permissions:write": "Change permissions for roles and individual staff members",
+    "form_deletion:write": "Permanently delete client and team forms, with their answers and files",
     "phase_deletion:write": "Permanently delete project phases, their files and assignments",
     "branding:write": "Change the agency logo and manage sign-in slides",
     "profile_photo:write": "Change your own profile photo",

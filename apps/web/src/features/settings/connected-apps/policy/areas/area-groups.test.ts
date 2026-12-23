@@ -28,10 +28,11 @@ describe("groupAreas", () => {
     ]);
   });
 
-  it("marks changes, and the admin areas as sensitive", () => {
+  it("marks changes, and the admin and deletion areas as sensitive", () => {
     expect(isChange("staff:write")).toBe(true);
     expect(isChange("clients:read")).toBe(false);
     expect(isSensitive("permissions:write")).toBe(true);
+    expect(isSensitive("form_deletion:write")).toBe(true);
     expect(isSensitive("permissions:read")).toBe(false);
   });
 });

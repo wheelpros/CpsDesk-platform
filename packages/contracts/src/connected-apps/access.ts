@@ -59,6 +59,7 @@ export const TEAM_FORM_SCOPES = [
   "team_forms:write",
   "team_form_answers:write",
 ] as const;
+export const FORM_DELETION_SCOPES = ["form_deletion:write"] as const;
 export const CLIENT_SCOPES = [
   "my_overview:read",
   "my_calendar:read",
@@ -89,6 +90,7 @@ export const STAFF_ACCESS = [
   ...ADMIN_SCOPES,
   ...IMAGE_SCOPES,
   ...TEAM_FORM_SCOPES,
+  ...FORM_DELETION_SCOPES,
 ] as const;
 export const ACCESS_SCOPES = [...STAFF_ACCESS, ...CLIENT_SCOPES] as const;
 export const accessScope = z.enum(ACCESS_SCOPES);

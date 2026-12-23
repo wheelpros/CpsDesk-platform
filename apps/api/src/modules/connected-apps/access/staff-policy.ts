@@ -14,6 +14,11 @@ const rules: Record<Exclude<AccessScope, ClientScope>, AccessRule> = {
   "team_forms:read": { required: null, optional: ["team_forms.responses"] },
   "team_forms:write": { required: "team_forms.send", optional: [] },
   "team_form_answers:write": { required: null, optional: [] },
+  // Client forms need the Forms page, team forms only the right to send them.
+  "form_deletion:write": {
+    required: null,
+    optional: ["pages.forms", "forms.review", "team_forms.send"],
+  },
   "staff:write": { required: "staff.manage", optional: [] },
   "permissions:write": { required: "permissions.manage", optional: [] },
   "phase_deletion:write": {
@@ -133,6 +138,7 @@ const directorAreas = [
   "report_reviews:write",
   "team_forms:read",
   "team_forms:write",
+  "form_deletion:write",
   "announcements:read",
   "announcements:write",
 ] as const satisfies readonly AccessScope[];
@@ -168,6 +174,8 @@ function eligible(scope: AccessScope, held: ReadonlySet<Permission>) {
       return held.has("content.publish");
     case "form_review:write":
       return held.has("forms.review");
+    case "form_deletion:write":
+      return held.has("pages.forms") || held.has("team_forms.send");
     case "report_reviews:write":
       return held.has("reports.review") || held.has("reports.create");
     default:

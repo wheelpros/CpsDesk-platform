@@ -24,12 +24,14 @@ Approval freezes `team_forms.responses` and Director reach. Someone who gains ei
 - **Close or reopen.** Set `closed`. The summary shows how many answered and how many are still waiting. An answer that arrives first needs a fresh summary.
 - **Answer.** The summary shows each question beside its answer. Answers are final. A form with a required file is refused and must be answered in the portal.
 
+Deleting a team form is a [separate approval](mcp-form-deletion.md).
+
 The prompts `fill_in_team_form` and `team_form_answers` appear only when every tool they use is approved.
 
 ## Rollout and rollback
 
 1. Apply migrations 0069 to 0071, then deploy with `MCP_TEAM_FORMS` off.
-2. The switch also needs `MCP_CORE_READS`, `MCP_STAFF_READS`, `MCP_CONFIRMED_CHANGES` and `MCP_SHARED_CHANGES`. Set the same flags on every replica. With every area enabled a fully approved Director can discover 108 tools.
+2. The switch also needs `MCP_CORE_READS`, `MCP_STAFF_READS`, `MCP_CONFIRMED_CHANGES` and `MCP_SHARED_CHANGES`. Set the same flags on every replica. With every area enabled a fully approved Director can discover 110 tools.
 3. To withdraw the tools, turn off `MCP_TEAM_FORMS`. Pending team form proposals can no longer apply. Completed changes remain. Other approvals keep working.
 
 The API isolation suite `mcp-team-forms` covers foreign records, approval limits, stale summaries, replay and rollback.

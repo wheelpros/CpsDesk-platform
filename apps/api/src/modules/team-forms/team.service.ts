@@ -81,7 +81,7 @@ export class TeamFormsService {
     if (!isUuid(id)) throw notFound();
     const viewer = await this.viewers.of(agencyId, user);
     const files = await this.deletion.delete(agencyId, viewer, id, answered, actor);
-    await this.storage.removeQuietly(files);
+    await afterCommit(() => this.storage.removeQuietly(files));
     await this.notices.targetGone(agencyId, "forms.team", id);
   }
   private async assertMaySend(agency: AgencyRow, user: UserRow, { dueDate }: SendTeamForm) {

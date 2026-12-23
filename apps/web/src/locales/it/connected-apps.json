@@ -21,6 +21,7 @@
       "staff_write": "Invitare e modificare il personale, cambiare responsabili e attivare o disattivare account",
       "permissions_write": "Modificare i permessi dei ruoli e dei singoli membri del personale",
       "phase_deletion_write": "Eliminare definitivamente le fasi dei progetti, i file e le assegnazioni",
+      "form_deletion_write": "Eliminare definitivamente i moduli dei clienti e del team, con risposte e file",
       "website_write": "Modificare l’indirizzo del sito dell’agenzia",
       "client_notes": "Le tue note private sui clienti",
       "content": "Contenuti e gruppi di lavoro sui post",

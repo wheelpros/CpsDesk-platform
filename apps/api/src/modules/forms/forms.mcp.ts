@@ -14,15 +14,11 @@ import { pageFrom, pageOfItems } from "../../core/http/paging";
 import { readTool } from "../mcp/registry/read-tool";
 import type { StaffPrincipal } from "../mcp/access/principal";
 import { FormsService } from "./build/forms.service";
+import { connectedViewer } from "./forms-viewer";
 import { FormResponsesService } from "./responses/form-responses.service";
-const viewer = (p: StaffPrincipal, holds: ReadonlySet<Permission>) => ({
-  id: p.userId,
-  reviews: holds.has("forms.review"),
-  readsAllResponses: holds.has("forms.responses"),
-  seesAllClients: holds.has("clients.view_all"),
-  // Only for deleting, which no connected app can do.
-  director: false,
-});
+
+const viewer = (p: StaffPrincipal, holds: ReadonlySet<Permission>) =>
+  connectedViewer(p, holds, "forms:read");
 
 @Injectable()
 export class FormReads {

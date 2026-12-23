@@ -52,6 +52,8 @@ const destructive = new Set<Change["name"]>([
   "withdraw_booking_request",
   "withdraw_phase_approval",
   "delete_phase",
+  "delete_form",
+  "delete_team_form",
   "edit_announcement",
   "delete_announcement",
   "remove_login_slide",

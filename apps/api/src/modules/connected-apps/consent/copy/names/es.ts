@@ -39,6 +39,7 @@ export const es: Record<AccessScope, string> = {
   "website:write": "Web de la agencia",
   "staff:write": "Cuentas del equipo",
   "permissions:write": "Permisos",
+  "form_deletion:write": "Borrar formularios",
   "phase_deletion:write": "Borrar fases",
   "content_images:write": "Imágenes del contenido",
   "branding:write": "Imagen de marca",

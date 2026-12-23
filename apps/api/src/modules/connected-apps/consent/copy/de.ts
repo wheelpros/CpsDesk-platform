@@ -12,6 +12,7 @@ export const de: AccessCopy = {
     "staff:write":
       "Mitarbeitende einladen und bearbeiten, Vorgesetzte ändern und Konten aktivieren oder deaktivieren",
     "permissions:write": "Berechtigungen für Rollen und einzelne Mitarbeitende ändern",
+    "form_deletion:write": "Kunden- und Teamformulare mit Antworten und Dateien endgültig löschen",
     "phase_deletion:write": "Projektphasen mit Dateien und Zuweisungen endgültig löschen",
     "branding:write": "Agenturlogo ändern und Anmeldefolien verwalten",
     "profile_photo:write": "Eigenes Profilfoto ändern",

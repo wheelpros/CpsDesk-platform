@@ -1,6 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import {
   CORE_SCOPES,
+  FORM_DELETION_SCOPES,
   IMAGE_SCOPES,
   TEAM_FORM_SCOPES,
   READ_SCOPES,
@@ -50,6 +51,7 @@ export class AccessCatalog {
       ...(switchedOn(this.config, "MCP_ADMIN_CHANGES") ? ADMIN_SCOPES : []),
       ...(this.imagesEnabled ? IMAGE_SCOPES : []),
       ...(this.teamFormsEnabled ? TEAM_FORM_SCOPES : []),
+      ...(switchedOn(this.config, "MCP_FORM_DELETION") ? FORM_DELETION_SCOPES : []),
       ...(this.clientsEnabled ? CLIENT_SCOPES : []),
     ];
   }
