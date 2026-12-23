@@ -23,6 +23,8 @@ export const FORM_STATUSES = [
   "completed",
   "withdrawn",
 ] as const;
+/** How staff can sort their list. "review" puts what needs them first, by status. */
+export const FORM_SORTS = ["review", "newest", "oldest", "title"] as const;
 export const FORM_QUESTION_TYPES = ["text", "paragraph", "file", "checklist"] as const;
 /** What a client calls the two statuses they can see. */
 export const CLIENT_FORM_STATUSES = ["waiting", "answered"] as const;

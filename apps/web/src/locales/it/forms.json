@@ -20,7 +20,23 @@
       "client": "Cliente",
       "allClients": "Tutti i clienti",
       "status": "Stato",
-      "allStatuses": "Tutti gli stati"
+      "allStatuses": "Tutti gli stati",
+      "sort": "Ordina",
+      "show_one": "Mostra {{count}} modulo",
+      "show_other": "Mostra {{count}} moduli",
+      "show_many": "Mostra {{count}} moduli"
+    },
+    "sort": {
+      "review": "Prima da rivedere",
+      "newest": "Prima i più recenti",
+      "oldest": "Prima i meno recenti",
+      "title": "Titolo A–Z"
+    },
+    "columns": {
+      "form": "Modulo",
+      "client": "Cliente",
+      "since": "Da",
+      "status": "Stato"
     },
     "status": {
       "review": "In revisione",

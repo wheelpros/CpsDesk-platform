@@ -36,6 +36,9 @@
     "results": "Réponses",
     "export": "Télécharger le tableur",
     "pending": "Sans réponse",
-    "file": "Joindre un fichier"
+    "file": "Joindre un fichier",
+    "waitingCount_one": "{{count}} attend votre réponse",
+    "waitingCount_other": "{{count}} attendent votre réponse",
+    "waitingCount_many": "{{count}} attendent votre réponse"
   }
 }

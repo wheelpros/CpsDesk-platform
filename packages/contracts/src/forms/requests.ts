@@ -11,6 +11,7 @@ import {
   FORM_QUESTION_TYPES,
   FORM_SECTION_LIMIT,
   FORM_SECTION_TITLE_MAX_LENGTH,
+  FORM_SORTS,
   FORM_STATUSES,
   FORM_TITLE_MAX_LENGTH,
 } from "./limits";
@@ -28,6 +29,7 @@ export const formsQuerySchema = z.object({
   ...listFields,
   status: z.enum(FORM_STATUSES).optional().catch(undefined),
   client: z.uuid().optional().catch(undefined),
+  sort: z.enum(FORM_SORTS).catch("review"),
 });
 export type FormsQuery = z.infer<typeof formsQuerySchema>;
 

@@ -65,12 +65,14 @@ export const LANGUAGES = [
     subdomain: "acme",
     m: en.forms,
     shared: en.shared,
+    filtersLabel: en.files.filters.label,
   },
   {
     name: "Arabic",
     subdomain: "beta",
     m: ar.forms as unknown as Copy,
     shared: ar.shared,
+    filtersLabel: ar.files.filters.label,
   },
 ] as const;
 
@@ -88,7 +90,11 @@ export function journeysIn({ subdomain, m }: (typeof LANGUAGES)[number]) {
     await expect(card(page, title)).toBeVisible();
   };
   const card = (page: Page, title: string) =>
-    page.getByRole("listitem").getByRole("button").filter({ hasText: title });
+    page
+      .getByRole("listitem")
+      .or(page.getByRole("row"))
+      .getByRole("button")
+      .filter({ hasText: title });
   const button = (page: Page, label: string) =>
     page.getByRole("button", { name: label, exact: true });
   const answer = (page: Page, id: string) => page.goto(agencyUrl(subdomain, `/forms/${id}/answer`));

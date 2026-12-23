@@ -93,7 +93,7 @@ export class FormReads {
     const { items, total } = await this.forms.listFor(
       p.agencyId,
       viewer(p, holds),
-      { client, page, status, q },
+      { client, page, status, q, sort: "review" },
       answers,
     );
     return pageFrom(items, total, page);

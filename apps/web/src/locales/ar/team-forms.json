@@ -36,6 +36,12 @@
     "results": "الإجابات",
     "export": "تنزيل جدول البيانات",
     "pending": "لم يُجب بعد",
-    "file": "إرفاق ملف"
+    "file": "إرفاق ملف",
+    "waitingCount_zero": "لا شيء بانتظار إجابتك",
+    "waitingCount_one": "نموذج واحد بانتظار إجابتك",
+    "waitingCount_two": "نموذجان بانتظار إجابتك",
+    "waitingCount_few": "{{count}} نماذج بانتظار إجابتك",
+    "waitingCount_many": "{{count}} نموذجاً بانتظار إجابتك",
+    "waitingCount_other": "{{count}} نموذج بانتظار إجابتك"
   }
 }

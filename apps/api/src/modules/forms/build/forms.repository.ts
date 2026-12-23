@@ -1,7 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import {
   FORM_CARD_QUESTIONS,
-  FORM_STATUSES,
   PAGE_SIZE,
   type FormDetail,
   type FormsQuery,
@@ -22,7 +21,6 @@ import {
   users,
   withTenant,
   type Db,
-  type SQL,
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
@@ -31,6 +29,7 @@ import { actionsOn } from "../form-rules";
 import { authoredBy, clientInScope, listedFor, responseOpenTo } from "../form-scope";
 import { sectionsOf } from "../form-structure.repository";
 import type { StaffFormsViewer } from "../forms-viewer";
+import { FORMS_ORDER } from "./forms-order";
 import { countsOf, longestInReview, clientsListed } from "./forms-summary.repository";
 
 export interface NamedRow {
@@ -45,14 +44,6 @@ export interface FormsPageData {
   longestInReview: { id: string; title: string; clientName: string; since: string } | null;
   clients: NamedRow[];
 }
-
-/** In the order of the page's sections; within one, oldest first, but newest answers first. */
-const pageOrder: SQL[] = [
-  sql`array_position(${sql.param([...FORM_STATUSES])}::text[], "forms"."status")`,
-  sql`case when "forms"."status" = 'completed' then "forms"."status_since" end desc`,
-  asc(forms.statusSince),
-  asc(forms.id),
-];
 
 /** Reading forms as staff. Every query runs inside the agency's transaction. */
 @Injectable()
@@ -79,7 +70,7 @@ export class FormsRepository {
     return withTenant(this.db, agencyId, async (tx) => {
       const rows = await rowsOf(tx, viewer)
         .where(where)
-        .orderBy(...pageOrder)
+        .orderBy(...FORMS_ORDER[query.sort])
         .limit(PAGE_SIZE)
         .offset(offsetOf(query.page));
       const [total] = await tx.select({ n: count() }).from(forms).where(where);

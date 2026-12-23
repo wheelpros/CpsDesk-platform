@@ -28,7 +28,7 @@ export class FormLinkTarget implements LinkTarget {
     const query = { page: 1, q: search || undefined };
     const page =
       user.kind === "staff"
-        ? await this.forms.page(agencyId, user, query)
+        ? await this.forms.page(agencyId, user, { ...query, sort: "review" })
         : await this.myForms.page(agencyId, user, query);
     return page.items
       .slice(0, LINK_OPTIONS_PER_TYPE)

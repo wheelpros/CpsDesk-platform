@@ -18,7 +18,22 @@
       "client": "Client",
       "allClients": "All clients",
       "status": "Status",
-      "allStatuses": "All statuses"
+      "allStatuses": "All statuses",
+      "sort": "Sort",
+      "show_one": "Show {{count}} form",
+      "show_other": "Show {{count}} forms"
+    },
+    "sort": {
+      "review": "To review first",
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "title": "Title A to Z"
+    },
+    "columns": {
+      "form": "Form",
+      "client": "Client",
+      "since": "Since",
+      "status": "Status"
     },
     "status": {
       "review": "In review",

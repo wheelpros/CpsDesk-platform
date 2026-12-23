@@ -36,6 +36,8 @@
     "results": "Antworten",
     "export": "Tabelle herunterladen",
     "pending": "Keine Antwort",
-    "file": "Datei anhängen"
+    "file": "Datei anhängen",
+    "waitingCount_one": "{{count}} wartet auf Ihre Antwort",
+    "waitingCount_other": "{{count}} warten auf Ihre Antwort"
   }
 }

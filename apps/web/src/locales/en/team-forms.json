@@ -36,6 +36,8 @@
     "results": "Responses",
     "export": "Download spreadsheet",
     "pending": "No response",
-    "file": "Attach a file"
+    "file": "Attach a file",
+    "waitingCount_one": "{{count}} waiting for your answer",
+    "waitingCount_other": "{{count}} waiting for your answer"
   }
 }

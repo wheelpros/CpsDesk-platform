@@ -20,7 +20,23 @@
       "client": "Cliente",
       "allClients": "Todos los clientes",
       "status": "Estado",
-      "allStatuses": "Todos los estados"
+      "allStatuses": "Todos los estados",
+      "sort": "Ordenar",
+      "show_one": "Ver {{count}} formulario",
+      "show_other": "Ver {{count}} formularios",
+      "show_many": "Ver {{count}} formularios"
+    },
+    "sort": {
+      "review": "Por revisar primero",
+      "newest": "Más recientes primero",
+      "oldest": "Más antiguos primero",
+      "title": "Título A–Z"
+    },
+    "columns": {
+      "form": "Formulario",
+      "client": "Cliente",
+      "since": "Desde",
+      "status": "Estado"
     },
     "status": {
       "review": "En revisión",
