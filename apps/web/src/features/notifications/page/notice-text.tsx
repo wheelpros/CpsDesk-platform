@@ -1,6 +1,7 @@
 import type { NotificationItem } from "@cpsdesk/contracts";
 import { Trans, useTranslation } from "react-i18next";
 import { meetingWhen } from "../format/notice-time";
+import { sentenceKeyOf } from "../format/notice-sentence";
 
 /** Values the sentence uses beyond the notice's own: the meeting time, how many it stands for. */
 function valuesOf(item: NotificationItem, language: string) {
@@ -25,7 +26,7 @@ export function NoticeText({ item }: { item: NotificationItem }) {
   const { i18n } = useTranslation();
   return (
     <Trans
-      i18nKey={`notifications.kinds.${item.type}`}
+      i18nKey={sentenceKeyOf(item)}
       values={valuesOf(item, i18n.language)}
       components={{ b: <bdi className="font-bold text-ink" />, t: <bdi /> }}
     />

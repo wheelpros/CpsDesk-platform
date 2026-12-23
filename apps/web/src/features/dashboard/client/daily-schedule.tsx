@@ -1,4 +1,4 @@
-import type { CalendarItem, Meeting } from "@cpsdesk/contracts";
+import type { CalendarItem, TimedMeeting } from "@cpsdesk/contracts";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { MeetingBadge } from "@/features/meetings/details/meeting-badge";
@@ -11,13 +11,13 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 interface DailyScheduleProps {
   day: string;
   items: readonly CalendarItem[];
-  meetings?: readonly Meeting[];
-  onOpenMeeting?: (meeting: Meeting) => void;
+  meetings?: readonly TimedMeeting[];
+  onOpenMeeting?: (meeting: TimedMeeting) => void;
 }
 
 type Row =
   | { kind: "update"; time: string | null; item: CalendarItem }
-  | { kind: "meeting"; time: string; meeting: Meeting };
+  | { kind: "meeting"; time: string; meeting: TimedMeeting };
 
 /** The chosen day's updates and meetings in time order, each opening its page or details. */
 export function DailySchedule({ day, items, meetings = [], onOpenMeeting }: DailyScheduleProps) {
@@ -92,8 +92,8 @@ function MeetingRow({
   meeting,
   onOpen,
 }: {
-  meeting: Meeting;
-  onOpen?: (meeting: Meeting) => void;
+  meeting: TimedMeeting;
+  onOpen?: (meeting: TimedMeeting) => void;
 }) {
   const { t } = useTranslation();
   return (

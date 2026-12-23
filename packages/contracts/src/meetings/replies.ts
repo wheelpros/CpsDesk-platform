@@ -23,7 +23,14 @@ export const meetingViewerStateSchema = z.enum([
 export type MeetingViewerState = z.infer<typeof meetingViewerStateSchema>;
 
 /** What the viewer may do with it now. The API checks again on every write. */
-export const meetingActionSchema = z.enum(["confirm", "decline", "edit", "withdraw", "cancel"]);
+export const meetingActionSchema = z.enum([
+  "confirm",
+  "set_time",
+  "decline",
+  "edit",
+  "withdraw",
+  "cancel",
+]);
 export type MeetingAction = z.infer<typeof meetingActionSchema>;
 
 const personSchema = z.object({ id: z.uuid(), name: z.string() });
@@ -45,13 +52,16 @@ export const meetingSchema = z.object({
   id: z.uuid(),
   topic: z.string(),
   notes: z.string().nullable(),
-  startsAt: z.iso.datetime({ offset: true }),
-  endsAt: z.iso.datetime({ offset: true }),
-  durationMinutes: z.number().int().positive(),
-  timeZone: z.string(),
+  /** When it is; all four are null while a client's request waits for staff to set a time. */
+  startsAt: z.iso.datetime({ offset: true }).nullable(),
+  endsAt: z.iso.datetime({ offset: true }).nullable(),
+  durationMinutes: z.number().int().positive().nullable(),
+  timeZone: z.string().nullable(),
   status: meetingStatusSchema,
   source: meetingSourceSchema,
   requestedBy: z.enum(["staff", "client"]),
+  /** Who first asked for it; null once their account is closed. */
+  requester: personSchema.nullable(),
   attendee: meetingAttendeeSchema,
   /** Null while a client's request waits for someone on the team to take it. */
   host: personSchema.nullable(),

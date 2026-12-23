@@ -82,6 +82,15 @@ export const editMeetingSchema = z.object({
 });
 export type EditMeeting = z.infer<typeof editMeetingSchema>;
 
+/**
+ * Staff give a client's request its time, and either book it or send it back
+ * to be confirmed. memberId left out keeps it with whoever asked.
+ */
+export const setMeetingTimeSchema = editMeetingSchema.extend({
+  mode: createMeetingSchema.shape.mode,
+});
+export type SetMeetingTime = z.infer<typeof setMeetingTimeSchema>;
+
 export const answerMeetingSchema = z.object({
   answer: z.enum(["confirm", "decline"]),
   message: optionalText(MEETING_MESSAGE_MAX_LENGTH).default(null),
@@ -98,13 +107,10 @@ export const cancelMeetingSchema = z.object({
 });
 export type CancelMeeting = z.infer<typeof cancelMeetingSchema>;
 
-/** A client asks for one of the team's open times. */
+/** A client asks to meet; the team sets the time. */
 export const requestMeetingSchema = z.object({
   topic: topicSchema,
   notes: optionalText(MEETING_NOTES_MAX_LENGTH).default(null),
-  startsAt: instantSchema,
-  durationMinutes: durationSchema,
-  timeZone: timeZoneSchema,
 });
 export type RequestMeeting = z.infer<typeof requestMeetingSchema>;
 

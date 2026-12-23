@@ -8,7 +8,7 @@ export interface HostTime {
   exceptId?: string;
 }
 
-export type Clash = Pick<typeof meetings.$inferSelect, "id" | "topic" | "startsAt">;
+export type Clash = Pick<typeof meetings.$inferSelect, "id" | "topic">;
 
 /**
  * The host's live meetings that overlap a time. Takes the host's calendar
@@ -19,7 +19,7 @@ export async function claimTime(tx: TenantTx, time: HostTime): Promise<Clash[]> 
   const endsAt = new Date(startsAt.getTime() + durationMinutes * 60_000);
   await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${hostUserId}, 0))`);
   return tx
-    .select({ id: meetings.id, topic: meetings.topic, startsAt: meetings.startsAt })
+    .select({ id: meetings.id, topic: meetings.topic })
     .from(meetings)
     .where(
       and(

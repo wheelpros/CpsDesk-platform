@@ -19,14 +19,14 @@ export class MeetingReads {
     return [
       readTool(
         "list_meetings",
-        "List upcoming pending and confirmed meetings visible to you, with topic and attendee name.",
+        "List upcoming pending and confirmed meetings visible to you, with topic and attendee name. startsAt is null for a client request that still needs a time.",
         scheduleInput,
         meetingSchedule,
         (p, q) => this.list(p, q),
       ),
       readTool(
         "list_pending_approvals",
-        "List future client requests waiting for your answer, with topic and client name.",
+        "List client requests waiting for your answer, with topic and client name. startsAt is null when you still have to set the time.",
         scheduleInput,
         meetingSchedule,
         (p, q) => this.list(p, q, true),

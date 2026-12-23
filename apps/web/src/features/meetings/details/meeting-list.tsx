@@ -2,7 +2,6 @@ import { calledOffOf, type Meeting, type MeetingAction } from "@cpsdesk/contract
 import { MoreHorizontal } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { Button } from "@/shared/ui/button";
 import {
   DropdownMenu,
@@ -14,7 +13,7 @@ import {
 import { ListPager } from "@/shared/ui/list-pager";
 import { MeetingBadge } from "./meeting-badge";
 import { counterpartOf } from "./meeting-labels";
-import { whenOf } from "../meeting-time";
+import { useMeetingWhen } from "../use-meeting-when";
 import type { MeetingSide } from "../meetings-api";
 
 const PAGE_SIZE = 10;
@@ -74,7 +73,8 @@ function MeetingRow({
   onOpen: (meeting: Meeting) => void;
   onAction: (action: MeetingAction, meeting: Meeting) => void;
 }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const whenIs = useMeetingWhen();
   const counterpart = counterpartOf(meeting, side);
   const reason = calledOffOf(meeting)?.reason;
   return (
@@ -91,7 +91,7 @@ function MeetingRow({
           <MeetingBadge meeting={meeting} side={side} />
         </span>
         <span className="truncate text-xs text-ink-muted">
-          {whenOf(meeting.startsAt, meeting.endsAt, dateLocaleOf(i18n.language))}
+          {whenIs(meeting)}
           {counterpart && (
             <>
               {" · "}

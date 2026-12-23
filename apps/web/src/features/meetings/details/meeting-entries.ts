@@ -1,13 +1,13 @@
-import type { Meeting } from "@cpsdesk/contracts";
+import { hasTime, type Meeting, type TimedMeeting } from "@cpsdesk/contracts";
 import type { CalendarEntry } from "@/shared/calendar/calendar-entry";
 import { clockOf, dayOf } from "../meeting-time";
 
-/** Meetings still on: a declined or cancelled one leaves the calendar. */
-export const isLive = (meeting: Meeting) =>
-  meeting.status === "pending" || meeting.status === "confirmed";
+/** What a calendar shows: a declined or cancelled meeting leaves it, and a request without a time isn't on it yet. */
+export const isLive = (meeting: Meeting): meeting is TimedMeeting =>
+  hasTime(meeting) && (meeting.status === "pending" || meeting.status === "confirmed");
 
 /** A meeting on the calendar, on its day in this browser's zone. */
-export function meetingEntry(meeting: Meeting): CalendarEntry {
+export function meetingEntry(meeting: TimedMeeting): CalendarEntry {
   return {
     id: meeting.id,
     title: meeting.topic,
@@ -20,5 +20,5 @@ export function meetingEntry(meeting: Meeting): CalendarEntry {
   };
 }
 
-export const onDay = (meetings: readonly Meeting[], day: string) =>
+export const onDay = (meetings: readonly TimedMeeting[], day: string) =>
   meetings.filter((meeting) => dayOf(meeting.startsAt) === day);

@@ -7,16 +7,12 @@ import type {
   Meeting,
   MeetingList,
   MeetingsQuery,
-  OpenTimes,
-  OpenTimesQuery,
   RequestMeeting,
 } from "@cpsdesk/contracts";
 import { afterCommit, type Actor, type AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
-import { ClientOpenTimesService } from "./client-open-times.service";
-import { futureInstant } from "../rules/future-instant";
 import { applyChange } from "../meeting-changes";
-import { cantDoThat, notAnOpenTime } from "../rules/meeting-errors";
+import { cantDoThat, clashError } from "../rules/meeting-errors";
 import { calledOffOf, listOf, upcomingOf, visibleMeeting } from "../view/meeting-queries";
 import { planAnswer, planCancellation } from "../rules/meeting-responses";
 import { canEdit } from "../rules/meeting-rules";
@@ -28,9 +24,9 @@ import { MeetingNotifier } from "../notify/meeting-notifier";
 import { MeetingRecipientsRepository } from "../notify/meeting-recipients.repository";
 
 /**
- * The client side, on their Dashboard: their account's meetings, requests
- * from the team's open times, and answers to what the team sends, which only
- * the person it's with gives, or the account's owner when nobody was chosen.
+ * The client side, on their Dashboard: their account's meetings, requests the
+ * team sets a time for, and answers to what the team sends, which only the
+ * person it's with gives, or the account's owner when nobody was chosen.
  */
 @Injectable()
 export class ClientMeetingsService {
@@ -39,7 +35,6 @@ export class ClientMeetingsService {
     private readonly meetings: MeetingsRepository,
     private readonly writes: MeetingWritesRepository,
     private readonly people: MeetingRecipientsRepository,
-    private readonly openTimes: ClientOpenTimesService,
     private readonly notifier: MeetingNotifier,
   ) {}
 
@@ -60,14 +55,6 @@ export class ClientMeetingsService {
     return toMeeting(await visibleMeeting(this.meetings, agencyId, viewer, id), viewer, new Date());
   }
 
-  /** The team's open times, shown in the zone the client's browser is in. */
-  async openTimesOf(agency: AgencyRow, user: UserRow, query: OpenTimesQuery): Promise<OpenTimes> {
-    const agencyId = agency.id;
-    const zone = query.zone ?? agency.timeZone;
-    const viewer = await this.viewer(agencyId, user);
-    return this.openTimes.of(agencyId, viewer.clientAccountId, query, zone);
-  }
-
   async request(
     agency: AgencyRow,
     user: UserRow,
@@ -75,12 +62,6 @@ export class ClientMeetingsService {
     actor: Actor,
   ): Promise<CreatedMeeting> {
     const viewer = await this.viewer(agency.id, user);
-    const startsAt = await this.openTimes.check(
-      agency.id,
-      viewer.clientAccountId,
-      input.startsAt,
-      input.durationMinutes,
-    );
     const outcome = await this.writes.insert(
       agency.id,
       {
@@ -91,18 +72,16 @@ export class ClientMeetingsService {
         requestedByUserId: viewer.id,
         topic: input.topic,
         notes: input.notes,
-        startsAt,
-        durationMinutes: input.durationMinutes,
-        timeZone: input.timeZone,
       },
       actor,
     );
-    if (outcome.kind === "clash") throw notAnOpenTime();
+    if (outcome.kind === "clash") throw clashError(outcome.clashes);
     const { id } = outcome;
     await afterCommit(() => this.notifier.toTeam(agency, id, "requested", viewer.id));
     return { id };
   }
 
+  /** Rewording a request; one asked for with a time, as they once were, keeps it. */
   async edit(
     agency: AgencyRow,
     user: UserRow,
@@ -113,20 +92,9 @@ export class ClientMeetingsService {
     const viewer = await this.viewer(agency.id, user);
     const meeting = await visibleMeeting(this.meetings, agency.id, viewer, id);
     if (!canEdit(viewer, meeting, new Date())) throw cantDoThat();
-    const unchanged =
-      new Date(input.startsAt).getTime() === meeting.startsAt.getTime() &&
-      input.durationMinutes === meeting.durationMinutes;
-    const startsAt = unchanged
-      ? futureInstant(input.startsAt)
-      : await this.openTimes.check(
-          agency.id,
-          viewer.clientAccountId,
-          input.startsAt,
-          input.durationMinutes,
-        );
-    const { topic, notes, durationMinutes, timeZone } = input;
-    await applyChange(this.writes, agency.id, id, input.version, {
-      change: { topic, notes, startsAt, durationMinutes, timeZone },
+    const { topic, notes, version } = input;
+    await applyChange(this.writes, agency.id, id, version, {
+      change: { topic, notes },
       action: "meeting.updated",
       actor,
     });

@@ -17,7 +17,7 @@ Each client area starts unchecked on the approval page. The person may select no
 | `my_overview:read` | `my_overview` | Company members see project, form and meeting counts |
 | `my_calendar:read` | `my_calendar` | Company members see milestones and meetings for up to 42 days. Supply a duration for available times |
 | `my_meetings:read` | `get_my_meeting` | Company members |
-| `my_meetings:write` | `request_meeting` | Company members |
+| `my_meetings:write` | `request_meeting` | Company members. Give a topic and a description. The agency sets the time |
 | `my_bookings:read` | `list_my_booking_requests` | Current owner and original recipient. Supply a request ID to include available times |
 | `my_responses:write` | `respond_to_my_meeting`, `pick_meeting_time` | Owner. Picking a time also requires the original recipient and a free slot in the host's booking window |
 | `my_forms:read` | `my_forms`, `get_my_form` | Company members see released forms, their own drafts and upload names, and submitted text and choices |

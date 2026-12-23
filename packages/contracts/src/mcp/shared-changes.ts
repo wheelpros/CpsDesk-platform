@@ -7,6 +7,7 @@ import {
   answerMeetingSchema,
   cancelMeetingSchema,
   createBookingRequestSchema,
+  setMeetingTimeSchema,
 } from "../meetings/requests";
 import { createPhaseSchema } from "../phases/requests";
 import { askApprovalSchema } from "../shared/approvals";
@@ -25,6 +26,7 @@ export const sharedAreas = {
   propose_meeting: "meetings:write",
   add_meeting: "meetings:write",
   respond_to_meeting: "meetings:write",
+  set_meeting_time: "meetings:write",
   cancel_meeting: "meetings:write",
   send_booking_request: "meetings:write",
   withdraw_booking_request: "meetings:write",
@@ -66,6 +68,10 @@ export const sharedInputs = {
   add_meeting: meeting,
   respond_to_meeting: answerMeetingSchema
     .omit({ version: true, force: true })
+    .extend({ id })
+    .strict(),
+  set_meeting_time: setMeetingTimeSchema
+    .omit({ topic: true, notes: true, version: true, force: true })
     .extend({ id })
     .strict(),
   cancel_meeting: cancelMeetingSchema.omit({ version: true }).extend({ id }).strict(),

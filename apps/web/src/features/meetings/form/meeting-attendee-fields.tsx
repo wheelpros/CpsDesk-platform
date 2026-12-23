@@ -6,6 +6,7 @@ import { Input } from "@/shared/ui/input";
 import { ClientPicker } from "../pickers/client-picker";
 import { MemberField } from "../pickers/member-field";
 import type { MeetingFormValues } from "./meeting-form-schema";
+import { MeetingModeField } from "./meeting-mode-field";
 import { useFormError } from "./use-form-error";
 
 /** Who the meeting is with, and whether it's booked outright or sent to confirm. */
@@ -94,30 +95,7 @@ export function MeetingAttendeeFields({ values }: { values: UseFormReturn<Meetin
           </FormField>
         </div>
       )}
-      <Controller
-        control={values.control}
-        name="mode"
-        render={({ field }) => (
-          <ChoiceCards
-            legend={t("meetings.form.mode")}
-            value={field.value}
-            onChange={field.onChange}
-            choices={[
-              {
-                value: "direct",
-                label: t("meetings.form.direct"),
-                hint: t("meetings.form.directHint"),
-              },
-              {
-                value: "proposal",
-                label: t("meetings.form.proposal"),
-                hint: t("meetings.form.proposalHint"),
-                disabled: kind === "guest",
-              },
-            ]}
-          />
-        )}
-      />
+      <MeetingModeField values={values} />
     </>
   );
 }

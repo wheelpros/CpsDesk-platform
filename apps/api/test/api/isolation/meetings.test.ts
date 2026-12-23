@@ -19,6 +19,15 @@ describe("meetings across agencies", () => {
       call("GET", url, host("acme")),
       call("POST", `${url}/answer`, host("acme"), { answer: "decline", message: "", version }),
       call("POST", `${url}/cancel`, host("acme"), { reason: "", version }),
+      call("POST", `${url}/time`, host("acme"), {
+        mode: "direct",
+        topic: "Taken",
+        notes: "",
+        startsAt: "2027-05-03T10:00:00Z",
+        durationMinutes: 30,
+        timeZone: "Asia/Riyadh",
+        version,
+      }),
       call("PUT", url, host("acme"), {
         topic: "Taken",
         notes: "",

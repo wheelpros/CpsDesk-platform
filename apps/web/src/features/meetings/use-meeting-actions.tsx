@@ -12,7 +12,7 @@ import { isClash, meetingError } from "./meeting-errors";
 import { clientMeetingsApi, staffMeetingsApi, type MeetingSide } from "./meetings-api";
 import { MEETINGS } from "./meetings-queries";
 
-type Answerable = Exclude<MeetingAction, "edit">;
+type Answerable = Exclude<MeetingAction, "edit" | "set_time">;
 
 const COPY: Record<Answerable, { title: string; body: string; confirm: string; field: string }> = {
   confirm: {
@@ -71,7 +71,8 @@ function write(side: MeetingSide, { action, meeting, force }: Write, text: strin
 /**
  * Every action on a meeting, from a row's menu or the details dialog. The
  * answers and cancellations go through one confirmation with an optional
- * note; editing is the caller's, since staff and clients edit differently.
+ * note; editing and setting a time are the caller's, since staff and clients
+ * have their own forms.
  */
 export function useMeetingActions(side: MeetingSide, onEdit: (meeting: Meeting) => void) {
   const { t } = useTranslation();
@@ -91,7 +92,7 @@ export function useMeetingActions(side: MeetingSide, onEdit: (meeting: Meeting) 
   });
 
   function act(action: MeetingAction, meeting: Meeting) {
-    if (action === "edit") return onEdit(meeting);
+    if (action === "edit" || action === "set_time") return onEdit(meeting);
     mutation.reset();
     setText("");
     setPending({ action, meeting });

@@ -41,7 +41,7 @@ async function lookup(search = "dina") {
   ).json().items;
 }
 
-it("paginates all 102 approved tools within the discovery budget", async () => {
+it("paginates all 103 approved tools within the discovery budget", async () => {
   const team: readonly AccessScope[] = TEAM_FORM_SCOPES;
   const released = STAFF_ACCESS.filter((scope) => !team.includes(scope));
   const all = await staffConnection(fixture, released);
@@ -69,7 +69,7 @@ it("paginates all 102 approved tools within the discovery budget", async () => {
     if (!cursor) break;
   }
   expect(cursor).toBeUndefined();
-  expect(names).toHaveLength(102);
+  expect(names).toHaveLength(103);
   expect(destructive).toEqual(
     expect.arrayContaining([
       "respond_to_meeting",

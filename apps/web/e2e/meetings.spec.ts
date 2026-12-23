@@ -96,23 +96,19 @@ for (const { name, subdomain, m, nav, cal, shared } of LANGUAGES) {
       await expect(topic).toBeFocused();
       await send.click();
       await expect(dialog.getByText(m.form.topicRequired)).toBeVisible();
-      await expect(dialog.getByText(m.form.timeRequired)).toBeVisible();
+      await expect(dialog.getByRole("radio")).toHaveCount(0);
 
       await topic.fill("Review");
-      const slot = dialog.getByRole("radio").first();
-      await slot.click();
       await expect(dialog.getByText(m.form.topicRequired)).toHaveCount(0);
-      await expect(dialog.getByText(m.form.timeRequired)).toHaveCount(0);
       await page.route(
         "**/api/my-meetings",
         (route) =>
-          route.fulfill({ status: 409, json: { error: { code: "slot_taken", message: "Taken" } } }),
+          route.fulfill({ status: 403, json: { error: { code: "forbidden", message: "No" } } }),
         { times: 1 },
       );
       await send.click();
-      await expect(dialog.getByRole("alert")).toHaveText(m.errors.slotTaken);
+      await expect(dialog.getByRole("alert")).toHaveText(m.errors.forbidden);
       await expect(topic).toHaveValue("Review");
-      await expect(slot).toHaveAttribute("aria-checked", "true");
       await expect(send).toBeEnabled();
 
       await dialog.getByRole("button", { name: shared.cancel }).click();
@@ -126,15 +122,12 @@ for (const { name, subdomain, m, nav, cal, shared } of LANGUAGES) {
       await expect(opener).toBeFocused();
     });
 
-    test("a client edits a pending request without losing the chosen time", async ({ page }) => {
+    test("a client edits a request that is waiting for a time", async ({ page }) => {
       await signIn(page, subdomain, client);
       const topic = unique("Draft");
       await page.getByRole("button", { name: m.request }).click();
       const create = page.getByRole("dialog", { name: m.requestForm.title });
       await create.getByLabel(m.topic).fill(topic);
-      const slot = create.getByRole("radio").last();
-      await slot.click();
-      const time = await slot.innerText();
       await create.getByRole("button", { name: m.requestForm.send }).click();
       await expect(page.getByText(toastText(m.toast.requested, { topic }))).toBeVisible();
 
@@ -144,7 +137,6 @@ for (const { name, subdomain, m, nav, cal, shared } of LANGUAGES) {
       await page.getByRole("menuitem", { name: m.actions.edit }).click();
       const edit = page.getByRole("dialog", { name: m.requestForm.editTitle });
       await expect(edit.getByLabel(m.topic)).toHaveValue(topic);
-      await expect(edit.getByRole("radio", { checked: true })).toHaveText(time);
       const updated = unique("Revised");
       await edit.getByLabel(m.topic).fill(updated);
       await edit.getByRole("button", { name: m.form.save, exact: true }).click();
@@ -152,33 +144,53 @@ for (const { name, subdomain, m, nav, cal, shared } of LANGUAGES) {
       await expect(
         mine.getByRole("button", { name: fill(m.actions.more, { topic: updated }) }),
       ).toBeVisible();
+      const row = mine.getByRole("listitem").filter({ hasText: updated });
+      await expect(row).toContainText(m.state.client.waiting_for_time);
+      await expect(row).toContainText(m.noTime);
     });
 
-    test("a client asks for an open time, and staff confirm it", async ({ page }) => {
-      const topic = unique("Review");
-      await signIn(page, subdomain, client);
-      await page.getByRole("button", { name: m.request }).click();
-      const dialog = page.getByRole("dialog", { name: m.requestForm.title });
-      await dialog.getByLabel(m.topic).fill(topic);
-      await dialog.getByRole("radio").first().click();
-      await expectNoViolations(page);
-      await dialog.getByRole("button", { name: m.requestForm.send }).click();
-      await expect(page.getByText(toastText(m.toast.requested, { topic }))).toBeVisible();
-      const mine = page.getByRole("region", { name: m.yourMeetings });
-      await mine.getByRole("tab", { name: new RegExp(m.tabs.pending) }).click();
-      await expect(mine.getByRole("button", { name: loosely(topic) }).first()).toBeVisible();
+    for (const answer of ["ask", "book"] as const) {
+      const asking = answer === "ask";
+      const outcome = asking ? "ask the client to confirm it" : "book it at once";
+      test(`a client asks to meet, and staff set a time and ${outcome}`, async ({ page }) => {
+        const topic = unique("Review");
+        await signIn(page, subdomain, client);
+        await page.getByRole("button", { name: m.request }).click();
+        const dialog = page.getByRole("dialog", { name: m.requestForm.title });
+        await dialog.getByLabel(m.topic).fill(topic);
+        await expectNoViolations(page);
+        await dialog.getByRole("button", { name: m.requestForm.send }).click();
+        await expect(page.getByText(toastText(m.toast.requested, { topic }))).toBeVisible();
 
-      await page.context().clearCookies();
-      await signIn(page, subdomain, manager);
-      await page.goto(agencyUrl(subdomain, "/appointments"));
-      const lists = page.getByRole("region", { name: m.tabs.label });
-      await lists.getByRole("button", { name: fill(m.actions.more, { topic }) }).click();
-      await page.getByRole("menuitem", { name: m.actions.confirm }).click();
-      const confirm = page.getByRole("alertdialog");
-      await expectNoViolations(page);
-      await confirm.getByRole("button", { name: m.actions.confirm }).click();
-      await expect(page.getByText(toastText(m.toast.confirmed, { topic }))).toBeVisible();
-    });
+        await page.context().clearCookies();
+        await signIn(page, subdomain, manager);
+        await page.goto(agencyUrl(subdomain, "/appointments"));
+        const lists = page.getByRole("region", { name: m.tabs.label });
+        await lists.getByRole("button", { name: fill(m.actions.more, { topic }) }).click();
+        await expect(page.getByRole("menuitem", { name: m.actions.confirm })).toHaveCount(0);
+        await page.getByRole("menuitem", { name: m.actions.set_time }).click();
+        const form = page.getByRole("dialog", { name: m.form.titleTime });
+        await expect(form.getByLabel(m.topic)).toHaveValue(topic);
+        await expect(form.getByRole("radio", { name: m.form.askClient })).toBeChecked();
+        if (!asking) await form.getByRole("radio", { name: m.form.bookNow }).check();
+        await form.getByLabel(m.time, { exact: true }).fill(randomTime());
+        await expectNoViolations(page);
+        const save = asking ? m.form.send : m.form.book;
+        await form.getByRole("button", { name: save, exact: true }).click();
+        const anyway = form.getByRole("button", { name: m.form.bookAnyway });
+        const done = page.getByText(
+          toastText(asking ? m.toast.proposed : m.toast.booked, { topic }),
+        );
+        await expect(done.or(anyway)).toBeVisible();
+        if (await anyway.isVisible()) await anyway.click();
+        await expect(done).toBeVisible();
+
+        await page.context().clearCookies();
+        await signIn(page, subdomain, client);
+        const card = asking ? m.waitingOnYou : m.yourMeetings;
+        await expect(page.getByRole("region", { name: card })).toContainText(topic);
+      });
+    }
 
     test("staff open a meeting's details as a pop-up and set their hours", async ({ page }) => {
       await signIn(page, subdomain, manager);

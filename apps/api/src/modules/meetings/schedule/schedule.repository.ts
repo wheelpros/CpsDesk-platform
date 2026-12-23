@@ -14,6 +14,7 @@ import {
 import { PAGE_SIZE } from "@cpsdesk/contracts";
 import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
+import { stillToCome } from "../meetings.repository";
 import { meetingScope } from "../rules/meeting-scope";
 import type { StaffMeetingViewer } from "../view/meeting-viewer";
 
@@ -27,7 +28,7 @@ export class ScheduleRepository {
   page(agencyId: string, viewer: StaffMeetingViewer, page: number, pendingOnly: boolean) {
     const where = and(
       active(viewer),
-      sql`${m.startsAt} > now()`,
+      stillToCome(new Date()),
       pendingOnly ? and(eq(m.requestedBy, "client"), eq(m.status, "pending")) : undefined,
     );
     return withTenant(this.db, agencyId, async (tx) => {

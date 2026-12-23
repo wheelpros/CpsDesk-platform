@@ -15,6 +15,7 @@ export interface MeetingWrite {
 /** A meeting with the names the pages show. */
 export interface MeetingRecord extends MeetingRow {
   clientName: string | null;
+  requesterName: string | null;
   attendeeName: string | null;
   hostName: string | null;
   answeredByName: string | null;
@@ -31,6 +32,7 @@ export type MeetingChange = Partial<
     | "durationMinutes"
     | "timeZone"
     | "status"
+    | "requestedBy"
     | "hostUserId"
     | "attendeeUserId"
     | "answeredByUserId"

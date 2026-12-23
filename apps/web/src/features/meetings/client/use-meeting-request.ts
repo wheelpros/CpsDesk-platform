@@ -1,14 +1,17 @@
 import type { Meeting, RequestMeeting } from "@cpsdesk/contracts";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
-import { browserZone } from "@/shared/lib/time/time-zones";
 import { toast } from "@/shared/ui/sonner";
 import { clientMeetingsApi } from "../meetings-api";
-import { MEETINGS, openTimesQuery } from "../meetings-queries";
-import { blankRequest, requestFromMeeting, type RequestDraft } from "./request-meeting-draft";
-import { useFirstOpenDay } from "./use-first-open-day";
+import { MEETINGS } from "../meetings-queries";
+
+const draftOf = (meeting: Meeting | null) => ({
+  topic: meeting?.topic ?? "",
+  notes: meeting?.notes ?? "",
+});
+type RequestDraft = ReturnType<typeof draftOf>;
 
 function useSaveRequest(meeting: Meeting | null, onSaved: () => void) {
   const { t } = useTranslation();
@@ -33,22 +36,14 @@ export function useMeetingRequest(
   onOpenChange: (open: boolean) => void,
 ) {
   const { t } = useTranslation();
-  const [draft, setDraft] = useState<RequestDraft>(blankRequest);
-  const [errors, setErrors] = useState<{ topic?: string; startsAt?: string }>({});
+  const [draft, setDraft] = useState<RequestDraft>(() => draftOf(meeting));
+  const [topicError, setTopicError] = useState<string>();
   useEffect(() => {
     if (open) {
-      setDraft(meeting ? requestFromMeeting(meeting) : blankRequest());
-      setErrors({});
+      setDraft(draftOf(meeting));
+      setTopicError(undefined);
     }
   }, [open, meeting]);
-  const zone = browserZone();
-  useFirstOpenDay(open && !meeting, draft.duration, zone, (day) =>
-    setDraft((d) => (d.startsAt ? d : { ...d, day })),
-  );
-  const times = useQuery({
-    ...openTimesQuery("client", draft.day, draft.day, draft.duration, zone),
-    enabled: open,
-  });
   const save = useSaveRequest(meeting, () => onOpenChange(false));
 
   function changeOpen(next: boolean) {
@@ -56,37 +51,21 @@ export function useMeetingRequest(
     onOpenChange(next);
   }
 
-  function change<K extends keyof RequestDraft>(key: K, value: RequestDraft[K]) {
-    setDraft((current) => {
-      const next = { ...current, [key]: value };
-      if (key === "duration" || key === "day") next.startsAt = null;
-      return next;
-    });
-    if (key === "topic" || key === "startsAt")
-      setErrors((current) => ({ ...current, [key]: undefined }));
+  function change(key: keyof RequestDraft, value: string) {
+    setDraft((current) => ({ ...current, [key]: value }));
+    if (key === "topic") setTopicError(undefined);
   }
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
     const topic = draft.topic.trim();
-    setErrors({
-      topic: topic ? undefined : t("meetings.form.topicRequired"),
-      startsAt: draft.startsAt ? undefined : t("meetings.form.timeRequired"),
-    });
-    if (!topic || !draft.startsAt) return;
-    save.mutate({
-      topic,
-      notes: draft.notes.trim() || null,
-      startsAt: draft.startsAt,
-      durationMinutes: draft.duration,
-      timeZone: zone,
-    });
+    if (!topic) return setTopicError(t("meetings.form.topicRequired"));
+    save.mutate({ topic, notes: draft.notes.trim() || null });
   }
 
   return {
     draft,
-    errors,
-    times,
+    topicError,
     change,
     changeOpen,
     submit,

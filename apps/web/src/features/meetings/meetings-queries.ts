@@ -31,20 +31,6 @@ export const calledOffMeetingsQuery = (side: MeetingSide) =>
     queryFn: () => (side === "staff" ? staffMeetingsApi : clientMeetingsApi).calledOff(),
   });
 
-export const openTimesQuery = (
-  side: MeetingSide,
-  from: string,
-  to: string,
-  duration: number,
-  zone: string,
-) =>
-  queryOptions({
-    queryKey: [...MEETINGS, side, "open-times", from, to, duration, zone],
-    queryFn: () =>
-      (side === "staff" ? staffMeetingsApi : clientMeetingsApi).openTimes(from, to, duration, zone),
-    placeholderData: keepPreviousData,
-  });
-
 export const availabilityQuery = queryOptions({
   queryKey: [...MEETINGS, "availability"],
   queryFn: staffMeetingsApi.availability,

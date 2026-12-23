@@ -16,6 +16,7 @@
       "client": {
         "needs_answer": "Waiting on you",
         "waiting_on_them": "Waiting on {{agency}}",
+        "waiting_for_time": "Waiting for a time",
         "confirmed": "Confirmed",
         "declined": "Declined",
         "cancelled": "Cancelled",
@@ -51,6 +52,7 @@
     "topic": "Topic",
     "notes": "Notes",
     "when": "When",
+    "noTime": "No time set",
     "duration": "Length",
     "date": "Date",
     "time": "Time",
@@ -66,6 +68,7 @@
     "daysN_other": "{{count}} days",
     "actions": {
       "confirm": "Confirm",
+      "set_time": "Set a time",
       "decline": "Decline",
       "edit": "Edit",
       "withdraw": "Withdraw",

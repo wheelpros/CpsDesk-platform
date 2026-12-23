@@ -10,7 +10,7 @@ export class ScheduleService {
   async upcoming(agencyId: string, viewer: StaffMeetingViewer, page: number, pendingOnly = false) {
     const { items, total } = await this.repo.page(agencyId, viewer, page, pendingOnly);
     return pageFrom(
-      items.map((row) => ({ ...row, startsAt: row.startsAt.toISOString() })),
+      items.map((row) => ({ ...row, startsAt: row.startsAt?.toISOString() ?? null })),
       total,
       page,
     );

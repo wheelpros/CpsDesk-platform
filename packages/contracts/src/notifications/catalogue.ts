@@ -26,8 +26,9 @@ const announcement = titled.extend({ edited: z.literal(1).optional() });
 const meeting = z.object({
   topic: text,
   actor: text,
-  startsAt: z.iso.datetime({ offset: true }),
-  timeZone: z.string().max(64),
+  /** Both left out for a client's request that has no time yet. */
+  startsAt: z.iso.datetime({ offset: true }).optional(),
+  timeZone: z.string().max(64).optional(),
   /** What the other side wrote with it, such as why they cancelled. */
   note: text.optional(),
 });

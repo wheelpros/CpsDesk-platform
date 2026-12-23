@@ -95,6 +95,14 @@ describe("meeting rules", () => {
     expect(actionsOf(client(), meeting({ startsAt: yesterday }), now)).toEqual([]);
   });
 
+  it("have staff set a time on a request without one, which never expires", () => {
+    const untimed = meeting({ startsAt: null });
+    expect(viewerStateOf(staff(), untimed, now)).toBe("needs_answer");
+    expect(actionsOf(staff(), untimed, now)).toEqual(["set_time", "decline"]);
+    expect(actionsOf(staff({ canUse: false }), untimed, now)).toEqual([]);
+    expect(actionsOf(client(), untimed, now)).toEqual(["edit", "withdraw"]);
+  });
+
   it("show settled meetings as they ended", () => {
     expect(viewerStateOf(client(), meeting({ status: "declined" }), now)).toBe("declined");
     expect(actionsOf(client(), meeting({ status: "cancelled" }), now)).toEqual([]);

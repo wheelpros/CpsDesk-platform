@@ -76,6 +76,14 @@ describe("planning a meeting answer", () => {
     expect(plan?.write).not.toHaveProperty("needs");
   });
 
+  it("won't confirm a request without a time, even with force, but declines it", () => {
+    const untimed = { ...request, startsAt: null, durationMinutes: null };
+    expect(planAnswer(staff, untimed, { ...confirm, force: true }, now)).toBeNull();
+    expect(planAnswer(staff, untimed, { ...confirm, answer: "decline" }, now)?.event).toBe(
+      "declined",
+    );
+  });
+
   it("denies the wrong side and closes answers at the start time even with force", () => {
     expect(planAnswer(owner, request, confirm, now)).toBeNull();
     expect(planAnswer(staff, request, { ...confirm, force: true }, request.startsAt)).toBeNull();

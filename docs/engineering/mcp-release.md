@@ -10,17 +10,17 @@ Each agency runs its own server, so each one is updated and switched on separate
 | --- | --- | --- | --- |
 | `MCP_GATEWAY` | Directory connections for ChatGPT and Claude, subject to each platform’s permissions | 0077 | [gateway](mcp-gateway.md) |
 | `MCP_PILOT` | Sign-in, approval, `whoami` and Connected apps | Up to 0066 | [registration](mcp-registration.md) |
-| `MCP_CORE_READS` | 16 reading tools: dashboard, clients, projects, meetings, notifications | None | [core reads](mcp-core-reads.md) |
+| `MCP_CORE_READS` | 17 reading tools: dashboard, clients, projects, meetings, notifications, announcements | None | [core reads](mcp-core-reads.md) |
 | `MCP_STAFF_READS` | 28 reading tools, 7 prompts and 3 attachable records | None | [staff reads](mcp-staff-reads.md) |
 | `MCP_CONFIRMED_CHANGES` | `confirm_change` and 18 changes to a person's own work | 0067, 0068 | [confirmed changes](mcp-confirmed-changes.md) |
-| `MCP_SHARED_CHANGES` | 22 changes others see: messages, meetings, publishing, phases, reviews | None | [shared changes](mcp-shared-changes.md) |
+| `MCP_SHARED_CHANGES` | 25 changes others see: messages, announcements, meetings, publishing, phases, reviews | None | [shared changes](mcp-shared-changes.md) |
 | `MCP_IMAGE_LINKS` | 6 image tools and an image link on content drafts | None | [image links](mcp-image-links.md) |
 | `MCP_ADMIN_CHANGES` | 7 tools for staff, permissions and deleting a phase | None | [admin changes](mcp-admin-changes.md) |
 | `MCP_TEAM_FORMS` | 5 team form tools and 2 prompts | 0069 to 0071 | [team forms](mcp-team-forms.md) |
 | `MCP_CLIENT_ACCOUNTS` | 13 reading tools, 11 changes and 2 prompts for clients | None | [client accounts](mcp-client-accounts.md) |
 | `MCP_PUBLIC_INQUIRIES` | A public endpoint for answering an inquiry form, with 1 prompt | 0072 | [public inquiries](mcp-public-inquiries.md) |
 
-The team forms page itself is part of the portal and is always on. With every staff switch on, a fully approved Director discovers 104 tools across pages of `tools/list`.
+The team forms page itself is part of the portal and is always on. With every staff switch on, a fully approved Director discovers 108 tools across pages of `tools/list`.
 
 ## Switches and what they build on
 

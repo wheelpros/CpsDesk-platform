@@ -18,6 +18,7 @@ Separate an OAuth lookup from a consent service by passing a resolved client to 
 
 The [response rules](../../apps/api/src/modules/meetings/rules/meeting-responses.ts) take the viewer, meeting facts, requested action and current time. They return either a refusal or the change, audit action and notification event. Both services resolve visibility before calling the rules and notify the other side only after a successful versioned write.
 
+- A client asks without a time. [Setting one](../../apps/api/src/modules/meetings/rules/meeting-timing.ts) updates the same meeting: asking turns it into a staff proposal, booking confirms it. A database check keeps every confirmed or staff meeting timed.
 - Staff confirmation keeps the assigned host or assigns the answerer. Only a staff confirmation can require a new availability check. A client answer leaves the host and reservation alone.
 - Cancellation and withdrawal both store `cancelled`. They have distinct eligibility rules and audit events. Keep those distinctions when changing the [response tests](../../apps/api/test/unit/modules/meetings/meeting-responses.test.ts).
 - Verify [denied and stale answers](../../apps/api/test/api/meetings/meetings.test.ts) leave the version and outgoing mail unchanged. [Cross-agency requests](../../apps/api/test/api/isolation/meetings.test.ts) must return the same 404 as a missing record.

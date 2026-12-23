@@ -8,8 +8,9 @@ export const meetingSchedule = readPageOf(
     id: z.uuid(),
     topic: z.string(),
     attendeeName: z.string(),
-    startsAt: z.iso.datetime(),
-    durationMinutes: z.number().int().positive(),
+    /** Both null while a client's request waits for a time. */
+    startsAt: z.iso.datetime().nullable(),
+    durationMinutes: z.number().int().positive().nullable(),
     status: z.enum(["pending", "confirmed"]),
   }),
 );

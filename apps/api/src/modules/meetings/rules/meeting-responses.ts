@@ -3,9 +3,12 @@ import type { MeetingWrite } from "../meeting-record";
 import type { MeetingViewer } from "../view/meeting-viewer";
 import { canAnswer, canCancel, canWithdraw, type MeetingFacts } from "./meeting-rules";
 
-type AnswerableMeeting = MeetingFacts & { id: string; durationMinutes: number };
+type AnswerableMeeting = MeetingFacts & { id: string; durationMinutes: number | null };
 
-/** Only staff confirmations can assign a host or require a new time check. */
+/**
+ * Only staff confirmations can assign a host or require a new time check. A
+ * request without a time can be declined, but not confirmed as it is.
+ */
 export function planAnswer(
   viewer: MeetingViewer,
   meeting: AnswerableMeeting,
@@ -13,6 +16,9 @@ export function planAnswer(
   now: Date,
 ) {
   if (!canAnswer(viewer, meeting, now)) return null;
+  const { startsAt, durationMinutes } = meeting;
+  const hasTime = startsAt !== null && durationMinutes !== null;
+  if (input.answer === "confirm" && !hasTime) return null;
 
   const event = input.answer === "confirm" ? "confirmed" : "declined";
   const write: Omit<MeetingWrite, "actor"> = {
@@ -28,13 +34,8 @@ export function planAnswer(
     const hostUserId = meeting.hostUserId ?? viewer.id;
     write.change.hostUserId = event === "confirmed" ? hostUserId : meeting.hostUserId;
     write.needs =
-      event === "confirmed" && !input.force
-        ? {
-            hostUserId,
-            startsAt: meeting.startsAt,
-            durationMinutes: meeting.durationMinutes,
-            exceptId: meeting.id,
-          }
+      event === "confirmed" && hasTime && !input.force
+        ? { hostUserId, startsAt, durationMinutes, exceptId: meeting.id }
         : null;
   }
   return { event, write } as const;

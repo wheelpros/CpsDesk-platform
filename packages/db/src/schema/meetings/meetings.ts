@@ -56,10 +56,11 @@ export const meetings = pgTable(
     topic: text("topic").notNull(),
     notes: text("notes"),
     attendeeMessage: text("attendee_message"),
-    startsAt: timestamp("starts_at", { withTimezone: true }).notNull(),
-    durationMinutes: integer("duration_minutes").notNull(),
+    // A client asks without a time, so these three are null until staff set one.
+    startsAt: timestamp("starts_at", { withTimezone: true }),
+    durationMinutes: integer("duration_minutes"),
     // The zone the time was chosen in, for invites and for showing it as the host sees it.
-    timeZone: text("time_zone").notNull(),
+    timeZone: text("time_zone"),
     status: text("status", { enum: MEETING_STATUSES }).notNull().default("pending"),
     cancelReason: text("cancel_reason"),
     cancelledByUserId: uuid("cancelled_by_user_id"),
@@ -92,6 +93,12 @@ export const meetings = pgTable(
     check("meetings_cancel_reason_length", sql`char_length(${t.cancelReason}) <= 500`),
     check("meetings_duration_check", sql`${t.durationMinutes} between 5 and 480`),
     check("meetings_time_zone_length", sql`char_length(${t.timeZone}) between 1 and 64`),
+    check(
+      "meetings_time_check",
+      sql`num_nulls(${t.startsAt}, ${t.durationMinutes}, ${t.timeZone}) = 0
+        or (num_nulls(${t.startsAt}, ${t.durationMinutes}, ${t.timeZone}) = 3
+          and ${t.requestedBy} = 'client' and ${t.status} <> 'confirmed')`,
+    ),
     check(
       "meetings_status_check",
       sql`${t.status} in ('pending', 'confirmed', 'declined', 'cancelled')`,

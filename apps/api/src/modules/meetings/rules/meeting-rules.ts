@@ -1,5 +1,9 @@
 import type { MeetingAction, MeetingStatus, MeetingViewerState } from "@cpsdesk/contracts";
-import type { ClientMeetingViewer, MeetingViewer } from "../view/meeting-viewer";
+import type {
+  ClientMeetingViewer,
+  MeetingViewer,
+  StaffMeetingViewer,
+} from "../view/meeting-viewer";
 
 /** The parts of a meeting the rules read. */
 export interface MeetingFacts {
@@ -9,11 +13,12 @@ export interface MeetingFacts {
   hostUserId: string | null;
   /** The client's person it's with; null leaves it to the account's owner. */
   attendeeUserId: string | null;
-  startsAt: Date;
+  /** Null while a client's request waits for a time, so it never starts or expires. */
+  startsAt: Date | null;
 }
 
 const isPending = (meeting: MeetingFacts) => meeting.status === "pending";
-const hasStarted = (meeting: MeetingFacts, now: Date) => meeting.startsAt <= now;
+const hasStarted = ({ startsAt }: MeetingFacts, now: Date) => startsAt !== null && startsAt <= now;
 const isHostOrRequester = (meeting: MeetingFacts, id: string) =>
   meeting.hostUserId === id || meeting.requestedByUserId === id;
 
@@ -29,6 +34,13 @@ export function canAnswer(viewer: MeetingViewer, meeting: MeetingFacts, now: Dat
   }
   return meeting.requestedBy === "client" && viewer.canUse;
 }
+
+/** Giving a client's request the time it came without. */
+export const canSetTime = (viewer: StaffMeetingViewer, meeting: MeetingFacts): boolean =>
+  meeting.startsAt === null &&
+  isPending(meeting) &&
+  meeting.requestedBy === "client" &&
+  viewer.canUse;
 
 /** Rewording or moving it: whoever asked, while it's pending; the host once it's confirmed. */
 export function canEdit(viewer: MeetingViewer, meeting: MeetingFacts, now: Date): boolean {
@@ -92,7 +104,9 @@ export function actionsOf(
   now: Date,
 ): MeetingAction[] {
   const actions: MeetingAction[] = [];
-  if (canAnswer(viewer, meeting, now)) actions.push("confirm", "decline");
+  if (canAnswer(viewer, meeting, now)) {
+    actions.push(meeting.startsAt ? "confirm" : "set_time", "decline");
+  }
   if (canEdit(viewer, meeting, now)) actions.push("edit");
   if (canWithdraw(viewer, meeting, now)) actions.push("withdraw");
   else if (canCancel(viewer, meeting, now)) actions.push("cancel");

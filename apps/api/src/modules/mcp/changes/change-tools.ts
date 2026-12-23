@@ -41,6 +41,7 @@ const destructive = new Set<Change["name"]>([
   "cancel_meeting",
   "respond_to_meeting",
   "respond_to_my_meeting",
+  "set_meeting_time",
   "resend_booking_request",
   "resend_team_invite",
   "submit_my_form",

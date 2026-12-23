@@ -23,6 +23,9 @@ const record = {
   attendeeName: sql<
     string | null
   >`(select u.name from users u where u.id = ${meetings.attendeeUserId})`,
+  requesterName: sql<
+    string | null
+  >`(select u.name from users u where u.id = ${meetings.requestedByUserId} and u.status = 'active')`,
   hostName: sql<string | null>`(select u.name from users u where u.id = ${meetings.hostUserId})`,
   answeredByName: sql<
     string | null
@@ -76,7 +79,7 @@ export class MeetingsRepository {
     );
   }
 
-  /** Visible meetings still to come that are pending or confirmed. */
+  /** Visible meetings still to come that are pending or confirmed; those without a time come last. */
   async upcoming(agencyId: string, viewer: MeetingViewer, now: Date) {
     return withTenant(this.db, agencyId, async (tx) =>
       (
@@ -85,10 +88,10 @@ export class MeetingsRepository {
             and(
               meetingScope(viewer),
               inArray(meetings.status, ["pending", "confirmed"]),
-              sql`${meetings.startsAt} > ${now.toISOString()}::timestamptz`,
+              stillToCome(now),
             ),
           )
-          .orderBy(asc(meetings.startsAt))
+          .orderBy(asc(meetings.startsAt), asc(meetings.createdAt))
       ).map(flatten),
     );
   }
@@ -124,8 +127,8 @@ export class MeetingsRepository {
       tx
         .select({
           hostUserId: meetings.hostUserId,
-          startsAt: meetings.startsAt,
-          durationMinutes: meetings.durationMinutes,
+          startsAt: sql<Date>`${meetings.startsAt}`.mapWith(meetings.startsAt),
+          durationMinutes: sql<number>`${meetings.durationMinutes}`,
         })
         .from(meetings)
         .where(
@@ -139,6 +142,10 @@ export class MeetingsRepository {
     );
   }
 }
+
+/** A request without a time never expires. */
+export const stillToCome = (now: Date) =>
+  sql`(${meetings.startsAt} is null or ${meetings.startsAt} > ${now.toISOString()}::timestamptz)`;
 
 function selectMeetings(tx: TenantTx) {
   return tx

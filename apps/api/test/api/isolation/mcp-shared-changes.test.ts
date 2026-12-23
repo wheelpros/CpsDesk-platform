@@ -46,7 +46,7 @@ async function get(path: string) {
   return response.json();
 }
 
-it("discovers all 95 tools, image links included, across bounded pages with no gaps or duplicates", async () => {
+it("discovers all 96 tools, image links included, across bounded pages with no gaps or duplicates", async () => {
   const names: string[] = [];
   let cursor: string | undefined;
   for (let i = 0; i < 5; i++) {
@@ -66,7 +66,7 @@ it("discovers all 95 tools, image links included, across bounded pages with no g
     if (!cursor) break;
   }
   expect(cursor).toBeUndefined();
-  expect(names.length).toBe(95);
+  expect(names.length).toBe(96);
   expect(names.sort()).toEqual(
     [
       "whoami",

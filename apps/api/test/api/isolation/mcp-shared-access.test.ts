@@ -58,6 +58,13 @@ it("rejects another agency's records before preparing a shared change", async ()
     add_meeting: meeting,
     propose_meeting: meeting,
     respond_to_meeting: { id: foreign.meeting, answer: "confirm" },
+    set_meeting_time: {
+      id: foreign.meeting,
+      mode: "direct",
+      startsAt: meeting.startsAt,
+      durationMinutes: 30,
+      timeZone: "Europe/London",
+    },
     cancel_meeting: { id: foreign.meeting },
     send_booking_request: { attendee, topic: "Test", durationMinutes: 30, windowDays: 7 },
     resend_booking_request: { id: foreign.request },
