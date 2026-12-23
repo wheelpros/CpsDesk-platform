@@ -26,7 +26,7 @@ See [security](mcp-gateway-security.md), [enrollment](mcp-gateway-operations.md)
 
 ## Managing connections
 
-In **Settings → Connected apps**, Directors choose **ChatGPT** and **Claude** independently. Each platform has one switch, one set of allowed areas and a total across both connection methods. For example, one direct ChatGPT connection plus one through the directory counts as two. Filtering by ChatGPT shows both, with the directory connection labelled **ChatGPT via CpsDesk**.
+In **Settings → App access**, Directors choose **ChatGPT** and **Claude** independently. Each platform has one switch, one set of allowed areas and a total across both connection methods. For example, one direct ChatGPT connection plus one through the directory counts as two. Filtering by ChatGPT shows both, with the directory connection labelled **ChatGPT via CpsDesk**.
 
 If a company previously approved only one method or set different permissions for each, follow the [steps to combine existing approvals](mcp-release.md#company-opt-in-for-the-shared-directory). Turning off a platform ends both kinds of connections. Each person must reconnect if the platform is enabled again.
 

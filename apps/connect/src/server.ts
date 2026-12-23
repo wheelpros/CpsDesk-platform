@@ -81,7 +81,7 @@ export function server(options: {
   app.addHook("onRequest", async (req, reply) => {
     reply.headers({
       "cache-control": "no-store",
-      "referrer-policy": "no-referrer",
+      "referrer-policy": "same-origin",
       "x-content-type-options": "nosniff",
       "content-security-policy":
         "default-src 'none'; style-src 'self'; frame-ancestors 'none'; base-uri 'none'",

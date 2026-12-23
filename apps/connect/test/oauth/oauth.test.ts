@@ -24,6 +24,21 @@ it("serves discovery and the exact plain text domain challenge", async () => {
   expect(challenge.headers["content-type"]).toContain("text/plain");
   expect(challenge.body).toBe("fixture-proof");
 });
+it("lets same-origin forms send their origin while keeping codes out of other sites", async () => {
+  const { web, post } = context();
+  const health = await web.inject({ url: "/health" });
+  expect(health.headers["referrer-policy"]).toBe("same-origin");
+  const forged = await web.inject({
+    url: "/oauth/company",
+    method: "POST",
+    headers: { host, origin: "null", "content-type": "application/x-www-form-urlencoded" },
+    payload: "ticket=x&company=alpha.example",
+  });
+  expect(forged.statusCode).toBe(400);
+  expect((await post("/oauth/company", { ticket: "x", company: "alpha.example" })).statusCode).toBe(
+    400,
+  );
+});
 it("rejects unknown companies without a network request to the submitted host", async () => {
   const { choose, seen } = context();
   const pages = new Set<string>();

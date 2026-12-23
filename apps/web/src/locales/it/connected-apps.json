@@ -1,6 +1,6 @@
 {
   "connectedApps": {
-    "title": "App collegate",
+    "title": "Le mie app collegate",
     "subtitle": "App collegate a CpsDesk.",
     "access": "Può leggere il tuo nome, l’azienda e le autorizzazioni approvate",
     "canView": "Accesso approvato — {{areas, list}}",

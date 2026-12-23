@@ -39,7 +39,7 @@ A switch set without the switches it builds on offers nothing. The API logs `mcp
 | `MCP_CLIENT_ACCOUNTS` | Core reads, confirmed and shared changes |
 | `MCP_PUBLIC_INQUIRIES` | `MCP_PILOT` |
 
-Set the same values on every API replica. A switch only makes an area available. The Director still allows it per app in Settings → Connected apps, and each person approves it on the approval page. Sensitive areas start unticked.
+Set the same values on every API replica. A switch only makes an area available. The Director still allows it per app in Settings → App access, and each person approves it on the approval page. Sensitive areas start unticked.
 
 ## Release order
 
@@ -62,7 +62,7 @@ Use demo accounts and designated test recipients, since messages, invitations an
 
 ## Withdrawing
 
-- **One area for one app:** untick it in Settings → Connected apps. The next call is refused.
+- **One area for one app:** untick it in Settings → App access. The next call is refused.
 - **A whole switch:** set it to `false` on every replica. Pending proposals for it can't be confirmed. Completed changes stay.
 - **Every connection:** disconnect the app in Settings, which ends its grants. Data already shared can't be recalled.
 - **Older images:** before rolling back to an image that predates an area, untick its areas, turn off client access and disconnect affected grants. Keep the schema when going back no further than migration 0072. Before 0073 to 0076, restore the matching backup.
@@ -78,7 +78,7 @@ Use demo accounts and designated test recipients, since messages, invitations an
 
 Apply migration 0077 first. Keep `MCP_GATEWAY=false` unless the operator has approved directory access. The gateway requires `MCP_PILOT`, an enrolled agency in `MCP_AGENCIES`, `MCP_OAUTH_CIMD` and `MCP_GATEWAY` on each API replica.
 
-In **Settings → Connected apps → Allowed apps**, a Director sees one switch for **ChatGPT** and one for **Claude**. With directory access available, enabling a new platform allows both direct and directory connections. Choose areas once for that platform and save. Each connection still needs personal consent. The release switches, the person’s permissions and what the app requests can further restrict access.
+In **Settings → App access → Allowed apps**, a Director sees one switch for **ChatGPT** and one for **Claude**. With directory access available, enabling a new platform allows both direct and directory connections. Choose areas once for that platform and save. Each connection still needs personal consent. The release switches, the person’s permissions and what the app requests can further restrict access.
 
 Existing approvals stay in place when the gateway becomes available. If only one method was allowed or the areas differed, select **Use both methods** for that platform, review its areas and save. A single existing approval supplies the initial areas, and its areas can also be changed on their own without allowing the other method. If both methods had different permissions, only the common areas start selected. Saving unrelated settings leaves those earlier approvals intact.
 

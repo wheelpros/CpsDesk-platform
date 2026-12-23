@@ -29,8 +29,8 @@
         "description": "Les équipes auxquelles appartiennent vos collaborateurs."
       },
       "connectedApps": {
-        "title": "Applications connectées",
-        "description": "Les applications que le personnel peut connecter, et qui les utilise."
+        "title": "Accès des applications",
+        "description": "Les applications que le personnel et les clients peuvent connecter, et qui les utilise."
       }
     },
     "company": {

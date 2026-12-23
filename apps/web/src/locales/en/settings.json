@@ -29,8 +29,8 @@
         "description": "The teams your staff belong to."
       },
       "connectedApps": {
-        "title": "Connected apps",
-        "description": "Which apps staff can connect, and who has connected them."
+        "title": "App access",
+        "description": "Which apps staff and clients can connect, and who has connected them."
       }
     },
     "company": {

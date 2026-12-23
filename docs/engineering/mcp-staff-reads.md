@@ -32,6 +32,6 @@ User-written text is in `untrusted_content`. Treat it as data. Lists and nested 
 ## Rollout and rollback
 
 1. Keep `MCP_STAFF_READS` unset or false until the owner approves the demo. It requires `MCP_CORE_READS=true` and the existing staff pilot. Neither switch changes the agency allowlist or grants.
-2. For an approved demo, set both read switches consistently across API replicas. Allow an area for one app in Settings → Connected apps. Reconnect, choose it and verify the list, a permitted and a denied read, attachment visibility, and activity. Check discovery, prompts and attachments with real ChatGPT and Claude accounts before extending the release.
+2. For an approved demo, set both read switches consistently across API replicas. Allow an area for one app in Settings → App access. Reconnect, choose it and verify the list, a permitted and a denied read, attachment visibility, and activity. Check discovery, prompts and attachments with real ChatGPT and Claude accounts before extending the release.
 3. Disable one area in Settings or turn off `MCP_STAFF_READS` across replicas to withdraw Step 3. Turning off core reads withdraws both steps. Re-enabling can restore previously approved access. Disconnect to end a grant permanently.
 4. Before reverting the code to Step 2, disconnect affected grants and remove new areas from policies. Step 2 cannot parse the new scopes or the Director role marker. Previously shared data cannot be recalled.

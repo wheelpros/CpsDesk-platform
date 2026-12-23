@@ -6,7 +6,7 @@ Step 9 builds on [shared changes](mcp-shared-changes.md). A client signs in thro
 
 Client access starts off. The API needs the pilot configuration, `MCP_CORE_READS`, `MCP_CONFIRMED_CHANGES`, `MCP_SHARED_CHANGES` and `MCP_CLIENT_ACCOUNTS` enabled. The staff reading switch remains independent. Keep these settings consistent across replicas.
 
-In Settings → Connected apps, the Director enables client access and chooses applications. Staff and clients share the application list. Each application has separate staff and client areas. Removing the application ends its connections for both groups. Turning off one group's switch ends just that group's connections. Turning it back on requires new approvals.
+In Settings → App access, the Director enables client access and chooses applications. Staff and clients share the application list. Each application has separate staff and client areas. Removing the application ends its connections for both groups. Turning off one group's switch ends just that group's connections. Turning it back on requires new approvals.
 
 Each client area starts unchecked on the approval page. The person may select none for identity alone. Every connection includes `whoami`. The application must request the scopes it needs. Effective access is the intersection of the request, personal approval, current Director policy and current company role. Old approvals cannot gain new scopes. People can inspect their own activity and disconnect from Connected apps in the account menu.
 
