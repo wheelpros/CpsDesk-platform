@@ -7,6 +7,8 @@
     "error": "Connexion impossible. Vérifiez l’adresse ou contactez votre administrateur.",
     "install": "Connecter CpsDesk",
     "steps": "Choisissez CpsDesk dans Claude ou ChatGPT, puis Connecter. Saisissez l’adresse du portail de votre entreprise, connectez-vous et accordez uniquement les autorisations nécessaires.",
-    "custom": "Pour une connexion personnalisée, utilisez cette adresse de serveur."
+    "custom": "Pour une connexion personnalisée, utilisez cette adresse de serveur.",
+    "returning": "Retour vers {{app}}",
+    "returnLink": "Continuer vers {{app}}"
   }
 }

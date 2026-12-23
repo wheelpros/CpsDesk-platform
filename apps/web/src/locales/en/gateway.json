@@ -7,6 +7,8 @@
     "error": "We couldn’t connect to that address. Check it or contact your administrator.",
     "install": "Connect CpsDesk",
     "steps": "Choose CpsDesk in Claude or ChatGPT and select Connect. Enter your company’s portal address, sign in there and approve only the access you need.",
-    "custom": "For a custom connection, use this server address."
+    "custom": "For a custom connection, use this server address.",
+    "returning": "Returning you to {{app}}",
+    "returnLink": "Continue to {{app}}"
   }
 }

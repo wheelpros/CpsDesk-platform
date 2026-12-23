@@ -1,45 +1,20 @@
-import { chromium, type Browser, type Route } from "@playwright/test";
-import { afterAll, beforeAll, expect, it } from "vitest";
+import { expect, it } from "vitest";
 import { clients, origin, resource, scopes } from "../src/oauth/profiles.js";
 import { digest, nonce } from "../src/connections/vault.js";
 import { fixture } from "./fixture.js";
+import { launch, relay } from "./browser.js";
 
 const gateway = fixture();
-let browser: Browser;
-beforeAll(async () => {
-  browser = await chromium.launch({
-    executablePath: process.env.PLAYWRIGHT_CHROMIUM,
-    args: ["--no-proxy-server", "--host-resolver-rules=MAP * ~NOTFOUND"],
-  });
-});
-afterAll(async () => {
-  await browser?.close();
-});
-
-/** Serves the gateway's own responses, so the browser applies its real headers and cookies. */
-async function relay(route: Route) {
-  const req = route.request();
-  const url = new URL(req.url());
-  const reply = await gateway().web.inject({
-    method: req.method() as "GET" | "POST",
-    url: url.pathname + url.search,
-    headers: { ...(await req.allHeaders()), host: url.host },
-    payload: req.postData() ?? undefined,
-  });
-  const headers = Object.fromEntries(
-    Object.entries(reply.headers).map(([name, value]) => [name, [value].flat().join("\n")]),
-  );
-  return route.fulfill({ status: reply.statusCode, headers, body: reply.rawPayload });
-}
+const browser = launch();
 
 it("takes a person from the company form to their portal", async () => {
-  const context = await browser.newContext();
+  const context = await browser().newContext();
   try {
     const page = await context.newPage();
     await page.route("https://alpha.example/**", (route) =>
       route.fulfill({ contentType: "text/html", body: "<title>Portal</title>" }),
     );
-    await page.route(origin + "/**", relay);
+    await page.route(origin + "/**", (route) => relay(gateway(), route));
     const params = new URLSearchParams({
       response_type: "code",
       resource,
