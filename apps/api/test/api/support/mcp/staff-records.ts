@@ -26,6 +26,7 @@ export async function staffRecords(portal: TestApp, host: string) {
   const {
     project,
     phase,
+    announcement,
     user,
     client: projectClient,
     meeting,
@@ -100,6 +101,7 @@ export async function staffRecords(portal: TestApp, host: string) {
     projectClient,
     meeting,
     request,
+    announcement,
     phase,
     form,
     post,

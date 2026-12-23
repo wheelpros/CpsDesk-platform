@@ -21,7 +21,8 @@ export const de: AccessCopy = {
     "profile_photo:write": "Eigenes Profilfoto ändern",
     "content_images:write": "Bilder über Links zu bearbeitbaren Entwürfen hinzufügen",
     "chat_sending:write": "Nachrichten an Mitarbeitende und Kunden senden",
-    "announcements:write": "Ankündigungen an Mitarbeitende oder Kunden senden",
+    "announcements:write":
+      "Ankündigungen an Mitarbeitende oder Kunden senden, bearbeiten und löschen",
     "meetings:write": "Termine buchen, beantworten und absagen sowie Buchungslinks verwalten",
     "publishing:write": "Inhaltsentwürfe für Kunden veröffentlichen",
     "phases:write": "Projektphasen und Zuweisungen erstellen und bearbeiten",

@@ -4,7 +4,8 @@ import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AnnouncementDialog } from "@/features/announcements/detail/announcement-dialog";
-import { useSignedInUser } from "@/features/auth/use-session";
+import { SentAnnouncements } from "@/features/announcements/sent/sent-announcements";
+import { useCan, useSignedInUser } from "@/features/auth/use-session";
 import { Card } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
 import { LoadFailure } from "@/shared/ui/load-failure";
@@ -19,7 +20,7 @@ import { useNoticeActions } from "./use-notice-actions";
 import { useOpenFromPush } from "./use-open-from-push";
 
 const STATUSES = ["all", "unread"] as const;
-type Status = (typeof STATUSES)[number];
+type Tab = (typeof STATUSES)[number] | "sent";
 
 /** Everything that needs the person, newest first, filtered by read state and category. */
 export function NotificationsPage() {
@@ -28,7 +29,9 @@ export function NotificationsPage() {
   const { open, announcement } = useSearch({ from: "/app/notifications" });
   const navigate = useNavigate({ from: "/notifications" });
   useOpenFromPush(open, side);
-  const [status, setStatus] = useState<Status>("all");
+  const announces = useCan()("announcements.send");
+  const [tab, setTab] = useState<Tab>("all");
+  const status = tab === "sent" ? "all" : tab;
   const [category, setCategory] = useState<NotificationCategory | null>(null);
   const [page, setPage] = useState(1);
   const notices = useQuery(
@@ -42,8 +45,8 @@ export function NotificationsPage() {
   };
 
   return (
-    <Tabs value={status} onValueChange={(next) => filter(() => setStatus(next as Status))}>
-      <NotificationsHeader unread={data?.unread ?? 0} />
+    <Tabs value={tab} onValueChange={(next) => filter(() => setTab(next as Tab))}>
+      <NotificationsHeader unread={data?.unread ?? 0} announces={announces} />
       {STATUSES.map((value) => (
         <TabsContent key={value} value={value}>
           <Card aria-label={t("notifications.title")}>
@@ -81,6 +84,11 @@ export function NotificationsPage() {
           </Card>
         </TabsContent>
       ))}
+      {announces && (
+        <TabsContent value="sent">
+          <SentAnnouncements />
+        </TabsContent>
+      )}
       <AnnouncementDialog
         id={announcement}
         onClose={() => void navigate({ search: {}, replace: true })}

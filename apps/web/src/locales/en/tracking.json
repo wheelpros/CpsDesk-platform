@@ -101,7 +101,9 @@
       "staffAccess": "Staff access",
       "applications": "Apps",
       "application": "App",
-      "disconnected": "Connections ended"
+      "disconnected": "Connections ended",
+      "eventDate": "Event date",
+      "recipients": "Recipients"
     },
     "status": {
       "project": {

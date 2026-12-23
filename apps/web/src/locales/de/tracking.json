@@ -101,7 +101,9 @@
       "staffAccess": "Zugriff für das Team",
       "applications": "Apps",
       "application": "App",
-      "disconnected": "Getrennte Verbindungen"
+      "disconnected": "Getrennte Verbindungen",
+      "eventDate": "Datum der Veranstaltung",
+      "recipients": "Empfänger"
     },
     "status": {
       "project": {

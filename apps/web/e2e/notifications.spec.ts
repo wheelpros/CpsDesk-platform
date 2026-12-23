@@ -66,6 +66,43 @@ for (const { name, subdomain, m } of LANGUAGES) {
       await expect(page.getByRole("link", { name: new RegExp(title) })).toHaveCount(0);
     });
 
+    test("a sent announcement is corrected, then deleted from everyone's list", async ({
+      page,
+    }) => {
+      test.slow();
+      const s = m.announcements.sent;
+      const title = unique("Closed early");
+      const corrected = `${title} at noon`;
+      await announce(page, title);
+      await page.getByRole("tab", { name: n.tabs.sent }).click();
+      const openMenu = (about: string) =>
+        page.getByRole("button", { name: s.actionsFor.replace("{{title}}", about) }).click();
+      await expectFits(page);
+
+      await openMenu(title);
+      await page.getByRole("menuitem", { name: s.edit.action }).click();
+      const editing = page.getByRole("dialog");
+      await expect(editing.getByText(s.noRecall)).toBeVisible();
+      await editing.getByLabel(c.title, { exact: true }).fill(corrected);
+      await expectFits(page);
+      await editing.getByRole("button", { name: s.edit.submit }).click();
+      await expect(editing).toBeHidden();
+      await expect(page.getByRole("link", { name: corrected })).toBeVisible();
+
+      await openMenu(corrected);
+      await page.getByRole("menuitem", { name: s.delete.action }).click();
+      const removing = page.getByRole("alertdialog");
+      await expect(removing.getByText(s.noRecall)).toBeVisible();
+      await removing.getByRole("textbox").fill("DELETE");
+      await removing.getByRole("button", { name: s.delete.submit }).click();
+      await expect(page.getByRole("link", { name: corrected })).toHaveCount(0);
+
+      await signIn(page, subdomain, clientOwner);
+      await page.goto(agencyUrl(subdomain, "/notifications"));
+      await expect(page.getByRole("tab", { name: n.tabs.sent })).toHaveCount(0);
+      await expect(page.getByRole("link", { name: new RegExp(title) })).toHaveCount(0);
+    });
+
     test("preferences change how a category arrives, and are kept", async ({ page }) => {
       await signIn(page, subdomain, clientOwner);
       await page.goto(agencyUrl(subdomain, "/notifications"));

@@ -57,7 +57,44 @@
       "eventDate": "Date de l'événement",
       "sentBy": "Envoyée par",
       "sentOn": "Envoyée le",
-      "gone": "Cette annonce n'est plus disponible."
+      "gone": "Cette annonce n'est plus disponible.",
+      "editedOn": "Modifiée le"
+    },
+    "sent": {
+      "label": "Annonces envoyées",
+      "columns": {
+        "title": "Titre",
+        "audience": "Public",
+        "recipients": "Destinataires",
+        "email": "E-mail",
+        "sentBy": "Envoyée par",
+        "sentOn": "Envoyée le",
+        "actions": "Actions"
+      },
+      "emailed": "Envoyée par e-mail",
+      "notEmailed": "Pas d'e-mail",
+      "edited": "Modifiée",
+      "actionsFor": "Actions pour {{title}}",
+      "noRecall": "Les e-mails et alertes sur téléphone déjà envoyés ne peuvent pas être rappelés.",
+      "empty": {
+        "title": "Rien d'envoyé pour l'instant",
+        "body": "Les annonces apparaissent ici une fois envoyées, pour que vous puissiez les corriger ou les supprimer."
+      },
+      "edit": {
+        "action": "Modifier",
+        "title": "Modifier l'annonce",
+        "body": "Toutes les personnes qui l'ont reçue voient la nouvelle version, signalée comme modifiée. Elles ne sont pas alertées à nouveau.",
+        "submit": "Enregistrer les modifications",
+        "done": "Annonce mise à jour.",
+        "imageFailed": "Le texte a été enregistré, mais l'image n'a pas pu être modifiée."
+      },
+      "delete": {
+        "action": "Supprimer",
+        "title": "Supprimer cette annonce ?",
+        "body": "{{title}} et son image seront définitivement supprimées, ainsi que la notification reçue par chaque personne.",
+        "submit": "Supprimer l'annonce",
+        "done": "{{title}} a été supprimée."
+      }
     }
   }
 }

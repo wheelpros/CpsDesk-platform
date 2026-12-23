@@ -57,7 +57,44 @@
       "eventDate": "Data dell'evento",
       "sentBy": "Inviato da",
       "sentOn": "Inviato il",
-      "gone": "Questo annuncio non è più disponibile."
+      "gone": "Questo annuncio non è più disponibile.",
+      "editedOn": "Modificato il"
+    },
+    "sent": {
+      "label": "Annunci inviati",
+      "columns": {
+        "title": "Titolo",
+        "audience": "Pubblico",
+        "recipients": "Destinatari",
+        "email": "Email",
+        "sentBy": "Inviato da",
+        "sentOn": "Inviato il",
+        "actions": "Azioni"
+      },
+      "emailed": "Inviato via email",
+      "notEmailed": "Non inviato via email",
+      "edited": "Modificato",
+      "actionsFor": "Azioni per {{title}}",
+      "noRecall": "Le email e gli avvisi sul telefono già inviati non si possono ritirare.",
+      "empty": {
+        "title": "Ancora nessun invio",
+        "body": "Gli annunci compaiono qui una volta inviati, così puoi correggerli o eliminarli."
+      },
+      "edit": {
+        "action": "Modifica",
+        "title": "Modifica annuncio",
+        "body": "Chi l'ha ricevuto vede la nuova versione, contrassegnata come modificata. Nessuno riceve un nuovo avviso.",
+        "submit": "Salva modifiche",
+        "done": "Annuncio aggiornato.",
+        "imageFailed": "Il testo è stato salvato, ma non è stato possibile cambiare l'immagine."
+      },
+      "delete": {
+        "action": "Elimina",
+        "title": "Eliminare questo annuncio?",
+        "body": "{{title}} e la sua immagine verranno eliminati definitivamente, insieme alla notifica ricevuta da ogni persona.",
+        "submit": "Elimina annuncio",
+        "done": "{{title}} è stato eliminato."
+      }
     }
   }
 }

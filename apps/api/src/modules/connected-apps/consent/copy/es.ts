@@ -22,7 +22,7 @@ export const es: AccessCopy = {
     "profile_photo:write": "Cambiar tu foto de perfil",
     "content_images:write": "Añadir imágenes de enlaces a borradores que puedes editar",
     "chat_sending:write": "Enviar mensajes al personal y a clientes",
-    "announcements:write": "Enviar anuncios al personal o a clientes",
+    "announcements:write": "Enviar anuncios al personal o a clientes, y editarlos o eliminarlos",
     "meetings:write": "Programar, responder y cancelar reuniones y gestionar enlaces de reserva",
     "publishing:write": "Publicar borradores de contenido para clientes",
     "phases:write": "Crear y editar fases y asignaciones de proyectos",

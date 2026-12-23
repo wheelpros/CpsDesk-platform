@@ -161,7 +161,9 @@
         "template_deleted": "<who>{{who}}</who> ha eliminato il modello di report <what>{{what}}</what>"
       },
       "announcement": {
-        "sent": "<who>{{who}}</who> ha inviato l’annuncio <what>{{what}}</what>"
+        "sent": "<who>{{who}}</who> ha inviato l’annuncio <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> ha modificato l'annuncio <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> ha eliminato l'annuncio <what>{{what}}</what>"
       },
       "agency": {
         "created": "<who>{{who}}</who> ha aperto il portale",

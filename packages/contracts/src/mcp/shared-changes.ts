@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { AccessScope } from "../connected-apps/access";
 import { sendMessageSchema } from "../messages/requests";
-import { sendAnnouncementSchema } from "../announcements/requests";
+import { editAnnouncementSchema, sendAnnouncementSchema } from "../announcements/requests";
 import {
   createMeetingSchema,
   answerMeetingSchema,
@@ -20,6 +20,8 @@ export const sharedAreas = {
   send_message: "chat_sending:write",
   send_client_message: "chat_sending:write",
   send_announcement: "announcements:write",
+  edit_announcement: "announcements:write",
+  delete_announcement: "announcements:write",
   propose_meeting: "meetings:write",
   add_meeting: "meetings:write",
   respond_to_meeting: "meetings:write",
@@ -58,6 +60,8 @@ export const sharedInputs = {
   send_announcement: sendAnnouncementSchema
     .strict()
     .refine((input) => !input.everyone || !input.recipientIds.length),
+  edit_announcement: editAnnouncementSchema.extend({ id }).strict(),
+  delete_announcement: target,
   propose_meeting: meeting.extend({ attendee: attendee.options[0] }),
   add_meeting: meeting,
   respond_to_meeting: answerMeetingSchema

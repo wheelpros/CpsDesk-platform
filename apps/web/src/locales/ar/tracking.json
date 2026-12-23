@@ -105,7 +105,9 @@
       "staffAccess": "وصول الموظفين",
       "applications": "التطبيقات",
       "application": "التطبيق",
-      "disconnected": "الاتصالات المنتهية"
+      "disconnected": "الاتصالات المنتهية",
+      "eventDate": "تاريخ الحدث",
+      "recipients": "المستلمون"
     },
     "status": {
       "project": {

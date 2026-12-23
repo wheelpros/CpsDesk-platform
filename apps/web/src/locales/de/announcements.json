@@ -56,7 +56,44 @@
       "eventDate": "Datum der Veranstaltung",
       "sentBy": "Gesendet von",
       "sentOn": "Gesendet am",
-      "gone": "Diese Mitteilung ist nicht mehr verfügbar."
+      "gone": "Diese Mitteilung ist nicht mehr verfügbar.",
+      "editedOn": "Bearbeitet am"
+    },
+    "sent": {
+      "label": "Gesendete Mitteilungen",
+      "columns": {
+        "title": "Titel",
+        "audience": "Zielgruppe",
+        "recipients": "Empfänger",
+        "email": "E-Mail",
+        "sentBy": "Gesendet von",
+        "sentOn": "Gesendet am",
+        "actions": "Aktionen"
+      },
+      "emailed": "Per E-Mail gesendet",
+      "notEmailed": "Nicht per E-Mail",
+      "edited": "Bearbeitet",
+      "actionsFor": "Aktionen für {{title}}",
+      "noRecall": "Bereits versendete E-Mails und Push-Nachrichten lassen sich nicht zurückholen.",
+      "empty": {
+        "title": "Noch nichts gesendet",
+        "body": "Gesendete Mitteilungen erscheinen hier, damit Sie sie korrigieren oder löschen können."
+      },
+      "edit": {
+        "action": "Bearbeiten",
+        "title": "Mitteilung bearbeiten",
+        "body": "Alle Empfänger sehen die neue Fassung mit dem Hinweis „Bearbeitet“. Sie werden nicht erneut benachrichtigt.",
+        "submit": "Änderungen speichern",
+        "done": "Mitteilung aktualisiert.",
+        "imageFailed": "Der Text wurde gespeichert, aber das Bild konnte nicht geändert werden."
+      },
+      "delete": {
+        "action": "Löschen",
+        "title": "Diese Mitteilung löschen?",
+        "body": "{{title}} und das Bild werden endgültig gelöscht, ebenso die Benachrichtigung aller Empfänger.",
+        "submit": "Mitteilung löschen",
+        "done": "{{title}} wurde gelöscht."
+      }
     }
   }
 }

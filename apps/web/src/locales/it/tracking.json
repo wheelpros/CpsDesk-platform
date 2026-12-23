@@ -102,7 +102,9 @@
       "staffAccess": "Accesso dello staff",
       "applications": "App",
       "application": "App",
-      "disconnected": "Collegamenti chiusi"
+      "disconnected": "Collegamenti chiusi",
+      "eventDate": "Data dell'evento",
+      "recipients": "Destinatari"
     },
     "status": {
       "project": {

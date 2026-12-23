@@ -12,24 +12,10 @@ import { isUuid, notFound } from "../../core/http/not-found";
 import { StorageService } from "../../core/storage/storage.service";
 import { toStoredImage } from "../../core/storage/image/stored-image";
 import { NotificationReaders } from "../notifications/notification-readers";
+import { managerOf, manages, type AnnouncementManager } from "./announcement-manager";
+import { toAnnouncement } from "./announcement-view";
 import { AnnouncementsRepository, type AnnouncementRow } from "./announcements.repository";
 import { AnnouncementNotifier } from "./notify/announcement-notifier";
-
-const imageUrlOf = (row: AnnouncementRow) =>
-  row.imageKey ? `/api/announcements/${row.id}/image` : null;
-
-function toAnnouncement(row: AnnouncementRow): Announcement {
-  return {
-    id: row.id,
-    audience: row.audience,
-    title: row.title,
-    body: row.body,
-    eventDate: row.eventDate,
-    imageUrl: imageUrlOf(row),
-    sentBy: row.sentByName,
-    createdAt: row.createdAt.toISOString(),
-  };
-}
 
 @Injectable()
 export class AnnouncementsService {
@@ -63,6 +49,7 @@ export class AnnouncementsService {
     if (to.length === 0) throw new ConflictException("Nobody to send this to");
     const row = await this.announcements.create(agency.id, input, sender, actor);
     const recipients = await this.notifier.sent(agency, row, to);
+    await this.announcements.saveReach(agency.id, row.id, recipients);
     return { id: row.id, recipients };
   }
 
@@ -70,7 +57,7 @@ export class AnnouncementsService {
     return toAnnouncement(await this.readable(agencyId, viewer, id));
   }
 
-  /** The sender adds the picture straight after sending; it can't be swapped later. */
+  /** The sender adds the picture straight after sending. Later it is changed by editing. */
   async attachImage(
     agencyId: string,
     sender: UserRow,
@@ -108,24 +95,24 @@ export class AnnouncementsService {
       : this.announcements.clientOwners(agencyId, chosen);
   }
 
-  /** Its sender, or someone it was sent to; anyone else gets the same 404 as for nothing. */
+  /** Who may manage it, or was sent it; anyone else gets the same 404 as for nothing. */
   private async readable(agencyId: string, viewer: UserRow, id: string): Promise<AnnouncementRow> {
     if (!(await this.readers.allows(agencyId, viewer))) throw new ForbiddenException();
-    return this.visible(agencyId, viewer.id, id);
+    return this.visible(agencyId, managerOf(viewer), id);
   }
 
-  async message(agencyId: string, userId: string, id: string) {
+  async message(agencyId: string, viewer: AnnouncementManager, id: string) {
     const { title, body, eventDate, sentBy } = toAnnouncement(
-      await this.visible(agencyId, userId, id),
+      await this.visible(agencyId, viewer, id),
     );
     return { title, body, eventDate, sentBy };
   }
 
-  private async visible(agencyId: string, userId: string, id: string) {
+  private async visible(agencyId: string, viewer: AnnouncementManager, id: string) {
     const row = isUuid(id) ? await this.announcements.find(agencyId, id) : null;
     if (!row) throw notFound();
-    const mine = row.sentByUserId === userId;
-    if (!mine && !(await this.announcements.received(agencyId, userId, id))) throw notFound();
+    if (manages(viewer, row.sentByUserId)) return row;
+    if (!(await this.announcements.received(agencyId, viewer.id, id))) throw notFound();
     return row;
   }
 }

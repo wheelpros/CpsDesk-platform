@@ -53,6 +53,8 @@ it("rejects another agency's records before preparing a shared change", async ()
       body: "Text",
       email: false,
     },
+    edit_announcement: { id: foreign.announcement, title: "One", body: "Text", eventDate: null },
+    delete_announcement: { id: foreign.announcement },
     add_meeting: meeting,
     propose_meeting: meeting,
     respond_to_meeting: { id: foreign.meeting, answer: "confirm" },

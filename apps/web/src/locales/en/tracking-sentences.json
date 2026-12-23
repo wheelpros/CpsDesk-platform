@@ -161,7 +161,9 @@
         "template_deleted": "<who>{{who}}</who> deleted the report template <what>{{what}}</what>"
       },
       "announcement": {
-        "sent": "<who>{{who}}</who> sent the announcement <what>{{what}}</what>"
+        "sent": "<who>{{who}}</who> sent the announcement <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> edited the announcement <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> deleted the announcement <what>{{what}}</what>"
       },
       "agency": {
         "created": "<who>{{who}}</who> opened the portal",

@@ -53,6 +53,11 @@ export class NotificationRecorder {
     return notices.map((notice) => notice.userId);
   }
 
+  /** Notices these people have were changed or taken away: their open tabs catch up, silently. */
+  refreshInBackground(agencyId: string, userIds: string[]): void {
+    this.delivery.refreshInBackground(agencyId, userIds);
+  }
+
   targetGone(agencyId: string, type: NotificationType, targetId: string): Promise<void> {
     return this.writes.targetGone(agencyId, NOTIFICATION_KINDS[type].target, targetId);
   }

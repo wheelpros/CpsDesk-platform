@@ -23,7 +23,8 @@ export const fr: AccessCopy = {
     "content_images:write":
       "Ajouter des images à partir de liens aux brouillons que vous pouvez modifier",
     "chat_sending:write": "Envoyer des messages aux collègues et aux clients",
-    "announcements:write": "Envoyer des annonces au personnel ou aux clients",
+    "announcements:write":
+      "Envoyer des annonces au personnel ou aux clients, les modifier et les supprimer",
     "meetings:write":
       "Planifier et annuler des réunions, répondre aux invitations et gérer les liens de réservation",
     "publishing:write": "Publier des brouillons de contenu pour les clients",

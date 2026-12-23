@@ -186,6 +186,8 @@ export const AUDIT_ACTIONS = {
   "report.template_deleted": action("reports", { name: text }),
 
   "announcement.sent": action("announcements", { title: text }),
+  "announcement.updated": action("announcements", { title: text, eventDate: date }),
+  "announcement.deleted": action("announcements", { title: text, recipients: count }),
 
   "agency.created": action("settings", { name: text, subdomain: text }),
   "agency.suspended": action("settings"),

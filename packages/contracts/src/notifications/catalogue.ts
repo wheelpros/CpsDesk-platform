@@ -21,6 +21,8 @@ export type NotificationTarget = (typeof NOTIFICATION_TARGETS)[number];
 const text = z.string().max(300);
 const titled = z.object({ title: text });
 const byActor = titled.extend({ actor: text });
+/** `edited` is set on notices already sent when their announcement changes. */
+const announcement = titled.extend({ edited: z.literal(1).optional() });
 const meeting = z.object({
   topic: text,
   actor: text,
@@ -93,7 +95,7 @@ export const NOTIFICATION_KINDS = {
   "clients.team_added": kind("clients", "client", z.object({ client: text, actor: text })),
   "clients.sign_up_waiting": kind("clients", "sign_up", z.object({ name: text, company: text })),
 
-  "announcements.sent": kind("announcements", "announcement", titled),
+  "announcements.sent": kind("announcements", "announcement", announcement),
 
   "reports.requested": kind("reports", "report", byActor),
   "reports.plan_changed": kind("reports", "report", byActor),

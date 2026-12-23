@@ -57,6 +57,13 @@ export class AnnouncementsRepository {
     });
   }
 
+  /** Kept with the announcement, because its notices are cleared in time. */
+  async saveReach(agencyId: string, id: string, recipientCount: number): Promise<void> {
+    await withTenant(this.db, agencyId, (tx) =>
+      tx.update(announcements).set({ recipientCount }).where(eq(announcements.id, id)),
+    );
+  }
+
   async find(agencyId: string, id: string): Promise<AnnouncementRow | null> {
     const [row] = await withTenant(this.db, agencyId, (tx) =>
       tx.select().from(announcements).where(eq(announcements.id, id)),

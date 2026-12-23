@@ -24,10 +24,11 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
 function Details({ announcement }: { announcement: Announcement }) {
   const { t, i18n } = useTranslation();
   const formatDate = useFormatDate();
-  const sentOn = new Intl.DateTimeFormat(dateLocaleOf(i18n.language), {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(new Date(announcement.createdAt));
+  const at = (instant: string) =>
+    new Intl.DateTimeFormat(dateLocaleOf(i18n.language), {
+      dateStyle: "medium",
+      timeStyle: "short",
+    }).format(new Date(instant));
   return (
     <>
       {announcement.imageUrl && (
@@ -47,7 +48,10 @@ function Details({ announcement }: { announcement: Announcement }) {
         <Fact label={t("announcements.detail.sentBy")}>
           <bdi>{announcement.sentBy}</bdi>
         </Fact>
-        <Fact label={t("announcements.detail.sentOn")}>{sentOn}</Fact>
+        <Fact label={t("announcements.detail.sentOn")}>{at(announcement.createdAt)}</Fact>
+        {announcement.editedAt && (
+          <Fact label={t("announcements.detail.editedOn")}>{at(announcement.editedAt)}</Fact>
+        )}
       </dl>
     </>
   );

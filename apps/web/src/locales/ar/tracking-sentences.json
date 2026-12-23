@@ -161,7 +161,9 @@
         "template_deleted": "حذف <who>{{who}}</who> قالب التقرير <what>{{what}}</what>"
       },
       "announcement": {
-        "sent": "أرسل <who>{{who}}</who> الإعلان <what>{{what}}</what>"
+        "sent": "أرسل <who>{{who}}</who> الإعلان <what>{{what}}</what>",
+        "updated": "عدّل <who>{{who}}</who> الإعلان <what>{{what}}</what>",
+        "deleted": "حذف <who>{{who}}</who> الإعلان <what>{{what}}</what>"
       },
       "agency": {
         "created": "فتح <who>{{who}}</who> البوابة",

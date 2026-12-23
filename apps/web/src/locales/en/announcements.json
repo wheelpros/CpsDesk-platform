@@ -56,7 +56,44 @@
       "eventDate": "Event date",
       "sentBy": "Sent by",
       "sentOn": "Sent on",
-      "gone": "This announcement is no longer available."
+      "gone": "This announcement is no longer available.",
+      "editedOn": "Edited on"
+    },
+    "sent": {
+      "label": "Sent announcements",
+      "columns": {
+        "title": "Title",
+        "audience": "Audience",
+        "recipients": "Recipients",
+        "email": "Email",
+        "sentBy": "Sent by",
+        "sentOn": "Sent on",
+        "actions": "Actions"
+      },
+      "emailed": "Emailed",
+      "notEmailed": "Not emailed",
+      "edited": "Edited",
+      "actionsFor": "Actions for {{title}}",
+      "noRecall": "Emails and phone alerts that already went out can't be recalled.",
+      "empty": {
+        "title": "Nothing sent yet",
+        "body": "Announcements appear here once sent, so you can correct or delete them."
+      },
+      "edit": {
+        "action": "Edit",
+        "title": "Edit announcement",
+        "body": "Everyone who got it sees the new version, marked as edited. They aren't alerted again.",
+        "submit": "Save changes",
+        "done": "Announcement updated.",
+        "imageFailed": "The text was saved, but the picture couldn't be changed."
+      },
+      "delete": {
+        "action": "Delete",
+        "title": "Delete this announcement?",
+        "body": "{{title}} and its picture are removed for good, along with the notification everyone got.",
+        "submit": "Delete announcement",
+        "done": "{{title}} was deleted."
+      }
     }
   }
 }

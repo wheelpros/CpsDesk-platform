@@ -5,7 +5,8 @@
     "tabs": {
       "label": "Mostra",
       "all": "Tutte",
-      "unread": "Non lette"
+      "unread": "Non lette",
+      "sent": "Inviati"
     },
     "filter": {
       "label": "Categoria",
@@ -33,7 +34,8 @@
       "markRead": "Segna come letta",
       "markUnread": "Segna come non letta",
       "unread": "Non letta",
-      "gone": "Non più disponibile"
+      "gone": "Non più disponibile",
+      "edited": "Modificato"
     },
     "actions": {
       "readAll": "Segna tutte come lette",

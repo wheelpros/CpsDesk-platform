@@ -106,7 +106,10 @@ const rules: Record<Exclude<AccessScope, ClientScope>, AccessRule> = {
     optional: ["projects.view_all", "projects.be_manager"],
   },
   "meetings:read": { required: staffReads.meetings, optional: ["clients.view_all"] },
-  "announcements:read": { required: staffReads.notifications, optional: [] },
+  "announcements:read": {
+    required: staffReads.notifications,
+    optional: ["announcements.send"],
+  },
   "notifications:read": { required: staffReads.notifications, optional: [] },
 };
 
@@ -130,6 +133,8 @@ const directorAreas = [
   "report_reviews:write",
   "team_forms:read",
   "team_forms:write",
+  "announcements:read",
+  "announcements:write",
 ] as const satisfies readonly AccessScope[];
 export type DirectorArea = (typeof directorAreas)[number];
 

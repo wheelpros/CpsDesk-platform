@@ -30,6 +30,12 @@ export const workSummary = z.strictObject({
   meetingsToday: z.number().int().nonnegative().optional(),
   unreadNotifications: z.number().int().nonnegative().optional(),
 });
+export const sentAnnouncementsOutput = readPageOf(
+  announcementSchema
+    .pick({ id: true, audience: true, title: true, sentBy: true, createdAt: true, editedAt: true })
+    .extend({ recipients: z.number().int().nonnegative(), alsoByEmail: z.boolean() })
+    .strict(),
+);
 export const announcementOutput = announcementSchema
   .pick({ title: true, body: true, eventDate: true, sentBy: true })
   .strict();

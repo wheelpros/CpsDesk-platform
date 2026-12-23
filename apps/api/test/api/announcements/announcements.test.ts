@@ -1,9 +1,8 @@
-import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { DEMO_PASSWORD } from "@cpsdesk/db";
-import { multipartFile } from "../support/multipart";
 import { caller, signInAs } from "../support/people";
-import { hostOf, originOf, signIn, startTestApp, type TestApp } from "../support/test-app";
+import { signIn, startTestApp, type TestApp } from "../support/test-app";
+import { announcement, putPicture } from "./announcement-fixtures";
 
 let testApp: TestApp;
 let call: ReturnType<typeof caller>;
@@ -25,16 +24,6 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await testApp?.close();
-});
-
-const announcement = (extra: object = {}) => ({
-  audience: "clients",
-  everyone: true,
-  title: "Office closed on 25 December",
-  body: "Our office will be closed.\nMeetings move to the 28th.",
-  eventDate: "2026-12-25",
-  email: false,
-  ...extra,
 });
 
 const send = (cookie: string, body: object) => call(cookie, "POST", "/api/announcements", body);
@@ -101,29 +90,8 @@ describe("sending an announcement", () => {
 });
 
 describe("an announcement's picture", () => {
-  const upload = async (cookie: string, id: string) => {
-    const content = await sharp({
-      create: { width: 40, height: 20, channels: 3, background: "#0055aa" },
-    })
-      .png()
-      .toBuffer();
-    const { payload, contentType } = multipartFile("image", {
-      name: "notice.png",
-      type: "image/png",
-      content,
-    });
-    return testApp.app.inject({
-      method: "PUT",
-      url: `/api/announcements/${id}/image`,
-      payload,
-      headers: {
-        host: hostOf("acme"),
-        origin: originOf("acme"),
-        cookie,
-        "content-type": contentType,
-      },
-    });
-  };
+  const upload = (cookie: string, id: string) =>
+    putPicture(testApp, cookie, `/api/announcements/${id}/image`);
 
   it("is added once by the sender and shown to recipients as WebP", async () => {
     const { id } = (await send(director, announcement())).json();

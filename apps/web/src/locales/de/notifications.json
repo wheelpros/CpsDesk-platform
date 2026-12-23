@@ -5,7 +5,8 @@
     "tabs": {
       "label": "Anzeigen",
       "all": "Alle",
-      "unread": "Ungelesen"
+      "unread": "Ungelesen",
+      "sent": "Gesendet"
     },
     "filter": {
       "label": "Kategorie",
@@ -33,7 +34,8 @@
       "markRead": "Als gelesen markieren",
       "markUnread": "Als ungelesen markieren",
       "unread": "Ungelesen",
-      "gone": "Nicht mehr verfügbar"
+      "gone": "Nicht mehr verfügbar",
+      "edited": "Bearbeitet"
     },
     "actions": {
       "readAll": "Alle als gelesen markieren",

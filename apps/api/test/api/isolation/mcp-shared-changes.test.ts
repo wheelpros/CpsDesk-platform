@@ -46,7 +46,7 @@ async function get(path: string) {
   return response.json();
 }
 
-it("discovers all 92 tools, image links included, across bounded pages with no gaps or duplicates", async () => {
+it("discovers all 95 tools, image links included, across bounded pages with no gaps or duplicates", async () => {
   const names: string[] = [];
   let cursor: string | undefined;
   for (let i = 0; i < 5; i++) {
@@ -66,7 +66,7 @@ it("discovers all 92 tools, image links included, across bounded pages with no g
     if (!cursor) break;
   }
   expect(cursor).toBeUndefined();
-  expect(names.length).toBe(92);
+  expect(names.length).toBe(95);
   expect(names.sort()).toEqual(
     [
       "whoami",
@@ -126,6 +126,32 @@ it("sends text only to the selected type of chat and a targeted staff announceme
     body,
     email: false,
   });
+});
+it("corrects, then deletes a sent announcement, naming it and what is lost", async () => {
+  const send = await staffConnection(fixture, ["announcements:write"]);
+  const id = await apply(send, "send_announcement", {
+    audience: "team",
+    everyone: false,
+    recipientIds: [own.reviewer],
+    title: "Closing early",
+    body: "Text",
+    email: false,
+  });
+  const sent = async () =>
+    (await get("announcements/sent")).items.find((item: { id: string }) => item.id === id);
+  const text = { title: "Closing at noon", body: "On Thursday.", eventDate: null };
+  const { summary } = await prepare(send, "edit_announcement", { id, ...text });
+  expect(summary).toContain('id = "Closing early" (');
+  await apply(send, "edit_announcement", { id, ...text });
+  expect(await sent()).toMatchObject({ ...text, recipients: 1, editedAt: expect.any(String) });
+
+  const stale = await prepare(send, "delete_announcement", { id });
+  expect(stale.summary).toContain('id = "Closing at noon" (');
+  expect(stale.summary).toContain("recipients = 1");
+  await apply(send, "edit_announcement", { id, ...text, body: "On Friday." });
+  expect(await confirm(send, stale)).toHaveProperty("result.isError", true);
+  await apply(send, "delete_announcement", { id });
+  expect(await sent()).toBeUndefined();
 });
 it("checks the intended audience, then publishes the existing draft and keeps its content", async () => {
   const input = { id: own.post, clientId: own.clientId, title: "Campaign" };
