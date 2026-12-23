@@ -35,6 +35,7 @@ afterAll(async () => {
 const SENT = "/api/announcements/sent";
 const REMOVE = { confirm: "DELETE" };
 const CHANGED = { title: "Office open after all", body: "See you then.", eventDate: null };
+const EDIT = { ...CHANGED, version: 1 };
 
 async function send(cookie: string, extra: object = {}): Promise<string> {
   const sent = await call(cookie, "POST", "/api/announcements", announcement(extra));
@@ -81,7 +82,7 @@ describe("the Sent list", () => {
     for (const cookie of [manager, client]) {
       const tries = await Promise.all([
         call(cookie, "GET", SENT),
-        call(cookie, "PATCH", `${SENT}/${id}`, CHANGED),
+        call(cookie, "PATCH", `${SENT}/${id}`, EDIT),
         call(cookie, "DELETE", `${SENT}/${id}/image`),
         call(cookie, "DELETE", `${SENT}/${id}`, REMOVE),
       ]);
@@ -92,7 +93,7 @@ describe("the Sent list", () => {
   it("answers a sender 404 for someone else's, and for ids that name nothing", async () => {
     const theirs = await send(director);
     for (const id of [theirs, crypto.randomUUID(), "not-an-id"]) {
-      expect((await call(admin, "PATCH", `${SENT}/${id}`, CHANGED)).statusCode).toBe(404);
+      expect((await call(admin, "PATCH", `${SENT}/${id}`, EDIT)).statusCode).toBe(404);
       expect((await putPicture(testApp, admin, `${SENT}/${id}/image`)).statusCode).toBe(404);
       expect((await call(admin, "DELETE", `${SENT}/${id}/image`)).statusCode).toBe(404);
       expect((await call(admin, "DELETE", `${SENT}/${id}`, REMOVE)).statusCode).toBe(404);
@@ -109,7 +110,7 @@ describe("editing a sent announcement", () => {
     const { unread, total } = await inbox(client);
     const mails = testApp.mail.sent.length;
 
-    const edited = await call(admin, "PATCH", `${SENT}/${id}`, CHANGED);
+    const edited = await call(admin, "PATCH", `${SENT}/${id}`, EDIT);
     expect(edited.statusCode).toBe(200);
     expect(edited.json()).toMatchObject({ ...CHANGED, editedAt: expect.any(String) });
 
@@ -132,7 +133,12 @@ describe("editing a sent announcement", () => {
   it("isn't an edit when nothing changed", async () => {
     const id = await send(admin);
     const { title, body, eventDate } = announcement();
-    const same = await call(admin, "PATCH", `${SENT}/${id}`, { title, body, eventDate });
+    const same = await call(admin, "PATCH", `${SENT}/${id}`, {
+      title,
+      body,
+      eventDate,
+      version: 1,
+    });
     expect(same.json().editedAt).toBeNull();
     expect((await noticeOf(client, id)).params).toEqual({ title });
   });
@@ -140,8 +146,8 @@ describe("editing a sent announcement", () => {
   it("refuses an empty title and doesn't accept a new audience", async () => {
     const id = await send(admin);
     const url = `${SENT}/${id}`;
-    expect((await call(admin, "PATCH", url, { ...CHANGED, title: " " })).statusCode).toBe(400);
-    await call(admin, "PATCH", url, { ...CHANGED, audience: "team" });
+    expect((await call(admin, "PATCH", url, { ...EDIT, title: " " })).statusCode).toBe(400);
+    await call(admin, "PATCH", url, { ...EDIT, audience: "team" });
     expect(await listed(admin, id)).toMatchObject({ audience: "clients" });
   });
 
@@ -184,7 +190,7 @@ describe("deleting a sent announcement", () => {
 
   it("is kept in Tracking under its title, as is an edit", async () => {
     const id = await send(admin);
-    await call(director, "PATCH", `${SENT}/${id}`, CHANGED);
+    await call(director, "PATCH", `${SENT}/${id}`, EDIT);
     await call(director, "DELETE", `${SENT}/${id}`, REMOVE);
     const { items } = (await call(director, "GET", "/api/audit-events?area=announcements")).json();
     const about = items.filter((e: { target: { label: string } }) => e.target.label);

@@ -18,9 +18,10 @@ import { createdAt, tenantPolicy } from "../core/tenancy";
 export const ANNOUNCEMENT_AUDIENCES = ["team", "clients"] as const;
 
 /**
- * A notice written by hand, to the team or to clients. Who received it lives
- * in their notifications, which point here. The sender is kept by name too,
- * so the notice still says who sent it after their account is gone.
+ * A notice written by hand, to the team or to clients. Who it went to is in
+ * announcement_recipients, and each of them reads it from a notification that
+ * points here. The sender is kept by name too, so the notice still says who
+ * sent it after their account is gone.
  */
 export const announcements = pgTable(
   "announcements",
@@ -35,8 +36,14 @@ export const announcements = pgTable(
     eventDate: date("event_date"),
     imageKey: text("image_key"),
     emailed: boolean("emailed").notNull().default(false),
-    /** How many people it reached. Their notices are cleared in time, so it is kept here. */
+    /** Sent to the whole audience, rather than to people picked by name. */
+    everyone: boolean("everyone").notNull().default(false),
+    /** How many people it reached. Someone deleted since still counts. */
     recipientCount: integer("recipient_count").notNull().default(0),
+    /** False where the list was rebuilt after some notices had been cleared. */
+    recipientsComplete: boolean("recipients_complete").notNull().default(true),
+    /** Goes up with every change, so an edit made on an older copy is refused. */
+    version: integer("version").notNull().default(1),
     editedAt: timestamp("edited_at", { withTimezone: true }),
     sentByUserId: uuid("sent_by_user_id"),
     sentByName: text("sent_by_name").notNull(),

@@ -18,6 +18,7 @@ import {
   pageQuerySchema,
   type EditAnnouncement,
   type ManagedAnnouncement,
+  type ManagedAnnouncementDetail,
   type PageQuery,
   type SentAnnouncementsPage,
 } from "@cpsdesk/contracts";
@@ -48,6 +49,15 @@ export class SentAnnouncementsController {
     return this.sent.page(agency.id, managerOf(session.user), query.page);
   }
 
+  @Get(":id")
+  detail(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Param("id") id: string,
+  ): Promise<ManagedAnnouncementDetail> {
+    return this.sent.detail(agency.id, managerOf(session.user), id);
+  }
+
   @Patch(":id")
   edit(
     @CurrentAgency() agency: AgencyRow,
@@ -56,7 +66,7 @@ export class SentAnnouncementsController {
     @Body(new ZodPipe(editAnnouncementSchema)) input: EditAnnouncement,
     @CurrentActor() actor: Actor,
   ): Promise<ManagedAnnouncement> {
-    return this.sent.edit(agency.id, managerOf(session.user), id, input, actor);
+    return this.sent.edit(agency, managerOf(session.user), id, input, actor);
   }
 
   /** multipart/form-data with one file field, "image". */

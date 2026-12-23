@@ -21,12 +21,18 @@ describe("announcements across agencies", () => {
     const tries = await Promise.all([
       call("GET", `/api/announcements/${theirs}`, host("acme")),
       call("GET", `/api/announcements/${theirs}/image`, host("acme")),
-      call("PATCH", sentUrl, host("acme"), { title: "Ours", body: "Now", eventDate: null }),
+      call("GET", sentUrl, host("acme")),
+      call("PATCH", sentUrl, host("acme"), {
+        title: "Ours",
+        body: "Now",
+        eventDate: null,
+        version: 1,
+      }),
       putPicture(agencies.testApp, agencies.cookies.acme!, `${sentUrl}/image`),
       call("DELETE", `${sentUrl}/image`, host("acme")),
       call("DELETE", sentUrl, host("acme"), { confirm: "DELETE" }),
     ]);
-    expect(tries.map((res) => res.statusCode)).toEqual([404, 404, 404, 404, 404, 404]);
+    expect(tries.map((res) => res.statusCode)).toEqual([404, 404, 404, 404, 404, 404, 404]);
     const sentAt = async (name: string) =>
       (await call("GET", "/api/announcements/sent", host(name))).json().items;
     expect(await sentAt("beta")).toContainEqual(
@@ -52,5 +58,34 @@ describe("announcements across agencies", () => {
       email: false,
     });
     expect(reach.statusCode).toBe(409);
+  });
+
+  it("can't add another agency's people to an announcement already sent", async () => {
+    const optionsAt = async (name: string): Promise<{ id: string }[]> =>
+      (await call("GET", "/api/announcements/recipients?audience=team", host(name))).json().items;
+    const [ours, theirs] = await Promise.all([optionsAt("acme"), optionsAt("beta")]);
+    const text = { title: "Ours only", body: "Inside news", eventDate: null };
+    const { id } = (
+      await call("POST", "/api/announcements", host("acme"), {
+        ...text,
+        audience: "team",
+        everyone: false,
+        recipientIds: [ours[0]!.id],
+        email: false,
+      })
+    ).json();
+    const url = `/api/announcements/sent/${id}`;
+    const added = await call("PATCH", url, host("acme"), {
+      ...text,
+      version: 1,
+      recipients: { everyone: false, recipientIds: [ours[0]!.id, theirs[0]!.id] },
+    });
+    expect(added.statusCode).toBe(400);
+    expect(added.json().error.code).toBe("recipient_unavailable");
+    const { people, version } = (await call("GET", url, host("acme"))).json();
+    expect({ ids: people.map((p: { id: string }) => p.id), version }).toEqual({
+      ids: [ours[0]!.id],
+      version: 1,
+    });
   });
 });

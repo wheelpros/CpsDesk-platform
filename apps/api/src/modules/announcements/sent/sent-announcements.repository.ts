@@ -1,11 +1,13 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { PAGE_SIZE, type EditAnnouncement } from "@cpsdesk/contracts";
+import { PAGE_SIZE } from "@cpsdesk/contracts";
 import {
   and,
+  announcementRecipients,
   announcements,
   count,
   desc,
   eq,
+  inArray,
   notifications,
   recordAudit,
   sql,
@@ -19,6 +21,7 @@ import { notFound } from "../../../core/http/not-found";
 import { offsetOf } from "../../../core/http/paging";
 import type { AnnouncementManager } from "../announcement-manager";
 import type { AnnouncementRow } from "../announcements.repository";
+import type { RecipientChange } from "../audience/recipient-changes";
 
 export interface ChangedAnnouncement {
   row: AnnouncementRow;
@@ -26,6 +29,9 @@ export interface ChangedAnnouncement {
   readerIds: string[];
   replacedImageKey: string | null;
 }
+
+/** What it says or shows. A change here marks it as edited; a change of people doesn't. */
+type Content = Partial<Pick<AnnouncementRow, "title" | "body" | "eventDate" | "imageKey">>;
 
 const managedBy = (viewer: AnnouncementManager) =>
   viewer.director ? undefined : eq(announcements.sentByUserId, viewer.id);
@@ -67,22 +73,22 @@ export class SentAnnouncementsRepository {
     return row ?? null;
   }
 
-  /** Saving it unchanged isn't an edit: nothing is marked and nobody's list reloads. */
+  /** Held until the enclosing transaction ends, so edits of one announcement take turns. */
+  lock(agencyId: string, viewer: AnnouncementManager, id: string): Promise<AnnouncementRow> {
+    return withTenant(this.db, agencyId, (tx) => locked(tx, viewer, id));
+  }
+
+  /** Saves a new text, new people, or both. Call it with the locked row. */
   edit(
-    agencyId: string,
-    viewer: AnnouncementManager,
-    id: string,
-    input: EditAnnouncement,
+    before: AnnouncementRow,
+    content: Content | null,
+    people: RecipientChange,
     actor: Actor,
   ): Promise<ChangedAnnouncement> {
-    return withTenant(this.db, agencyId, async (tx) => {
-      const before = await locked(tx, viewer, id);
-      const isSame =
-        before.title === input.title &&
-        before.body === input.body &&
-        before.eventDate === input.eventDate;
-      if (isSame) return { row: before, readerIds: [], replacedImageKey: null };
-      return change(tx, actor, before, input);
+    return withTenant(this.db, before.agencyId, async (tx) => {
+      const lostIds = await movePeople(tx, before, people);
+      const changed = await change(tx, actor, before, content, people);
+      return { ...changed, readerIds: [...changed.readerIds, ...lostIds] };
     });
   }
 
@@ -134,34 +140,79 @@ async function locked(tx: TenantTx, viewer: AnnouncementManager, id: string) {
   return row;
 }
 
+/** Whoever is removed loses their notice, and with it the announcement. Answers who they are. */
+async function movePeople(
+  tx: TenantTx,
+  { agencyId, id }: AnnouncementRow,
+  { added, removed }: RecipientChange,
+): Promise<string[]> {
+  const lostIds = removed.map((person) => person.userId);
+  if (lostIds.length > 0) {
+    await tx
+      .delete(announcementRecipients)
+      .where(
+        and(
+          eq(announcementRecipients.announcementId, id),
+          inArray(announcementRecipients.userId, lostIds),
+        ),
+      );
+    await tx
+      .delete(notifications)
+      .where(and(noticesOf(id), inArray(notifications.userId, lostIds)));
+  }
+  if (added.length > 0) {
+    await tx
+      .insert(announcementRecipients)
+      .values(added.map(({ user }) => ({ agencyId, announcementId: id, userId: user.id })));
+  }
+  return lostIds;
+}
+
+const NO_CHANGE = { added: [], removed: [] };
+
 async function change(
   tx: TenantTx,
   actor: Actor,
   before: AnnouncementRow,
-  values: Partial<EditAnnouncement & Pick<AnnouncementRow, "imageKey">>,
+  content: Content | null,
+  people: Pick<RecipientChange, "added" | "removed"> & { everyone?: boolean } = NO_CHANGE,
 ): Promise<ChangedAnnouncement> {
+  const { added, removed, everyone } = people;
   const [row] = await tx
     .update(announcements)
-    .set({ ...values, editedAt: new Date() })
+    .set({
+      ...content,
+      ...(content && { editedAt: new Date() }),
+      everyone,
+      recipientCount: Math.max(0, before.recipientCount + added.length - removed.length),
+      version: before.version + 1,
+    })
     .where(eq(announcements.id, before.id))
     .returning();
-  const shown = JSON.stringify({ title: row!.title, edited: 1 });
-  const notices = await tx
-    .update(notifications)
-    .set({ params: sql`${notifications.params} || ${shown}::jsonb` })
-    .where(noticesOf(before.id))
-    .returning({ userId: notifications.userId });
+  const readerIds = content ? await markEdited(tx, row!) : [];
   await recordAudit(tx, before.agencyId, actor, {
     action: "announcement.updated",
     targetType: "announcement",
     targetId: before.id,
     before: { title: before.title, eventDate: before.eventDate },
-    after: { title: row!.title, eventDate: row!.eventDate },
+    after: {
+      title: row!.title,
+      eventDate: row!.eventDate,
+      ...(added.length > 0 && { recipientsAdded: added.length }),
+      ...(removed.length > 0 && { recipientsRemoved: removed.length }),
+    },
   });
   const isReplaced = before.imageKey !== row!.imageKey;
-  return {
-    row: row!,
-    readerIds: readersOf(notices),
-    replacedImageKey: isReplaced ? before.imageKey : null,
-  };
+  return { row: row!, readerIds, replacedImageKey: isReplaced ? before.imageKey : null };
+}
+
+/** The notices people already have show the new title. Answers whose they are. */
+async function markEdited(tx: TenantTx, row: AnnouncementRow): Promise<string[]> {
+  const shown = JSON.stringify({ title: row.title, edited: 1 });
+  const notices = await tx
+    .update(notifications)
+    .set({ params: sql`${notifications.params} || ${shown}::jsonb` })
+    .where(noticesOf(row.id))
+    .returning({ userId: notifications.userId });
+  return readersOf(notices);
 }

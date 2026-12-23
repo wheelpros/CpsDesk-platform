@@ -645,6 +645,13 @@
       "when": 1798045560738,
       "tag": "0091_meeting_requests_without_time",
       "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1798051234482,
+      "tag": "0092_announcement_recipients",
+      "breakpoints": true
     }
   ]
 }

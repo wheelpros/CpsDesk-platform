@@ -26,4 +26,5 @@ export const toManaged = (row: AnnouncementRow): ManagedAnnouncement => ({
   ...toAnnouncement(row),
   recipients: row.recipientCount,
   emailed: row.emailed,
+  version: row.version,
 });

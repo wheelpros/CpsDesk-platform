@@ -145,6 +145,22 @@ it("corrects, then deletes a sent announcement, naming it and what is lost", asy
   await apply(send, "edit_announcement", { id, ...text });
   expect(await sent()).toMatchObject({ ...text, recipients: 1, editedAt: expect.any(String) });
 
+  const everyone = { everyone: true, recipientIds: [] };
+  const wider = await prepare(send, "edit_announcement", { id, ...text, recipients: everyone });
+  expect(wider.summary).toContain("people removed = 0");
+  expect(wider.summary).toMatch(/people added = [1-9]/);
+  expect(await confirm(send, wider)).toHaveProperty("result.structuredContent.id", id);
+  const only = { everyone: false, recipientIds: [own.reviewer] };
+  const { summary: narrower } = await prepare(send, "edit_announcement", {
+    id,
+    ...text,
+    recipients: only,
+  });
+  expect(narrower).toMatch(/people removed = [1-9]/);
+  expect(narrower).toContain("people added = 0");
+  await apply(send, "edit_announcement", { id, ...text, recipients: only });
+  expect(await sent()).toMatchObject({ recipients: 1 });
+
   const stale = await prepare(send, "delete_announcement", { id });
   expect(stale.summary).toContain('id = "Closing at noon" (');
   expect(stale.summary).toContain("recipients = 1");

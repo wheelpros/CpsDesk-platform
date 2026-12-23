@@ -49,6 +49,7 @@ export * from "./messages/messages";
 export * from "./messages/message-settings";
 export * from "./notifications/notifications";
 export * from "./notifications/notification-preferences";
+export * from "./notifications/announcement-recipients";
 export * from "./notifications/announcements";
 
 export * from "./inquiries/inquiries";

@@ -62,7 +62,7 @@ export const sharedInputs = {
   send_announcement: sendAnnouncementSchema
     .strict()
     .refine((input) => !input.everyone || !input.recipientIds.length),
-  edit_announcement: editAnnouncementSchema.extend({ id }).strict(),
+  edit_announcement: editAnnouncementSchema.omit({ version: true }).extend({ id }).strict(),
   delete_announcement: target,
   propose_meeting: meeting.extend({ attendee: attendee.options[0] }),
   add_meeting: meeting,

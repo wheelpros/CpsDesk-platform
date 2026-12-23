@@ -7,6 +7,7 @@ import {
   type AnnouncementRecipientOptions,
   type AnnouncementRecipientsQuery,
   type AnnouncementSent,
+  type OpenedAnnouncement,
   type SendAnnouncement,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
@@ -51,7 +52,7 @@ export class AnnouncementsController {
     @CurrentAgency() agency: AgencyRow,
     @CurrentSession() session: ActiveSession,
     @Param("id") id: string,
-  ): Promise<Announcement> {
+  ): Promise<OpenedAnnouncement> {
     return this.announcements.one(agency.id, session.user, id);
   }
 

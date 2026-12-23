@@ -4,23 +4,28 @@ import type {
   AnnouncementAudience,
   AnnouncementRecipientOptions,
   AnnouncementSent,
+  OpenedAnnouncement,
   SendAnnouncement,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../core/http/not-found";
+import { PermissionService } from "../../core/permissions/permission.service";
 import { StorageService } from "../../core/storage/storage.service";
 import { toStoredImage } from "../../core/storage/image/stored-image";
 import { NotificationReaders } from "../notifications/notification-readers";
 import { managerOf, manages, type AnnouncementManager } from "./announcement-manager";
 import { toAnnouncement } from "./announcement-view";
 import { AnnouncementsRepository, type AnnouncementRow } from "./announcements.repository";
+import { AnnouncementAudienceRepository } from "./audience/announcement-audience.repository";
 import { AnnouncementNotifier } from "./notify/announcement-notifier";
 
 @Injectable()
 export class AnnouncementsService {
   constructor(
     private readonly announcements: AnnouncementsRepository,
+    private readonly audience: AnnouncementAudienceRepository,
+    private readonly permissions: PermissionService,
     private readonly notifier: AnnouncementNotifier,
     private readonly readers: NotificationReaders,
     private readonly storage: StorageService,
@@ -31,11 +36,8 @@ export class AnnouncementsService {
     sender: UserRow,
     audience: AnnouncementAudience,
   ): Promise<AnnouncementRecipientOptions> {
-    const items =
-      audience === "team"
-        ? await this.announcements.staffOptions(agencyId, sender.id)
-        : await this.announcements.clientOptions(agencyId);
-    return { items };
+    const members = await this.audience.members(agencyId, { audience, senderId: sender.id });
+    return { items: members.map(({ id, name }) => ({ id, name })) };
   }
 
   /** Saves it, then reaches everyone it is for. Nobody left to reach is refused before saving. */
@@ -47,14 +49,22 @@ export class AnnouncementsService {
   ): Promise<AnnouncementSent> {
     const to = await this.recipientsOf(agency.id, sender, input);
     if (to.length === 0) throw new ConflictException("Nobody to send this to");
-    const row = await this.announcements.create(agency.id, input, sender, actor);
-    const recipients = await this.notifier.sent(agency, row, to);
-    await this.announcements.saveReach(agency.id, row.id, recipients);
-    return { id: row.id, recipients };
+    const people = to.map((member) => member.user);
+    return this.announcements.atomically(agency.id, async () => {
+      const ids = people.map((person) => person.id);
+      const row = await this.announcements.create(agency.id, input, ids, sender, actor);
+      const recipients = await this.notifier.sent(agency, row, people);
+      await this.announcements.saveReach(agency.id, row.id, recipients);
+      return { id: row.id, recipients };
+    });
   }
 
-  async one(agencyId: string, viewer: UserRow, id: string): Promise<Announcement> {
-    return toAnnouncement(await this.readable(agencyId, viewer, id));
+  async one(agencyId: string, viewer: UserRow, id: string): Promise<OpenedAnnouncement> {
+    const row = await this.readable(agencyId, viewer, id);
+    const canManage =
+      manages(managerOf(viewer), row.sentByUserId) &&
+      (await this.permissions.can(agencyId, viewer, "announcements.send"));
+    return { ...toAnnouncement(row), canManage };
   }
 
   /** The sender adds the picture straight after sending. Later it is changed by editing. */
@@ -88,11 +98,9 @@ export class AnnouncementsService {
     return bytes;
   }
 
-  async recipientsOf(agencyId: string, sender: UserRow, input: SendAnnouncement) {
-    const chosen = input.everyone ? null : input.recipientIds;
-    return input.audience === "team"
-      ? this.announcements.team(agencyId, sender.id, chosen)
-      : this.announcements.clientOwners(agencyId, chosen);
+  recipientsOf(agencyId: string, sender: UserRow, input: SendAnnouncement) {
+    const ids = input.everyone ? undefined : input.recipientIds;
+    return this.audience.members(agencyId, { ...input, senderId: sender.id }, ids);
   }
 
   /** Who may manage it, or was sent it; anyone else gets the same 404 as for nothing. */

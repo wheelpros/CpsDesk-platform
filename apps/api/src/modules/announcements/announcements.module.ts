@@ -3,6 +3,8 @@ import { NotificationsModule } from "../notifications/notifications.module";
 import { AnnouncementsController } from "./announcements.controller";
 import { AnnouncementsRepository } from "./announcements.repository";
 import { AnnouncementsService } from "./announcements.service";
+import { AnnouncementAudienceRepository } from "./audience/announcement-audience.repository";
+import { RecipientChanges } from "./audience/recipient-changes";
 import { AnnouncementNotifier } from "./notify/announcement-notifier";
 import { SentAnnouncementsController } from "./sent/sent-announcements.controller";
 import { SentAnnouncementsRepository } from "./sent/sent-announcements.repository";
@@ -17,6 +19,8 @@ import { SentAnnouncementsService } from "./sent/sent-announcements.service";
   providers: [
     AnnouncementsRepository,
     AnnouncementsService,
+    AnnouncementAudienceRepository,
+    RecipientChanges,
     AnnouncementNotifier,
     SentAnnouncementsRepository,
     SentAnnouncementsService,
