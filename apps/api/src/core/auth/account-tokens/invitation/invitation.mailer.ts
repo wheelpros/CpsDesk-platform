@@ -2,13 +2,15 @@ import { Inject, Injectable } from "@nestjs/common";
 import type { Locale } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../../config";
+import { hashToken } from "../../tokens";
 import { agencyNameIn } from "../agency-name";
 import { invitationEmail } from "./invitation.email";
 import { MailService } from "../../../mail/mail.service";
 
 export interface InvitationLetter {
   to: { email: string; name: string; locale: Locale | null };
-  inviter: string;
+  /** Null when the platform itself invites an agency's first Director. */
+  inviter: string | null;
   token: string;
   days: number;
 }
@@ -32,6 +34,7 @@ export class InvitationMailer {
         url: webUrlOf(this.config, agency.subdomain, `/accept-invitation#token=${letter.token}`),
         days: letter.days,
       }),
+      { agencyId: agency.id, tokenHash: hashToken(letter.token) },
     );
   }
 }

@@ -1,5 +1,7 @@
 import type { ClientPerson } from "@cpsdesk/contracts";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ResetTwoStepDialog } from "@/features/auth/two-step/reset-two-step-dialog";
 import { isolate } from "@/shared/lib/bidi";
 import { useFormatDate } from "@/shared/lib/time/dates";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
@@ -9,15 +11,18 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogTitle,
   DialogTrigger,
 } from "@/shared/ui/dialog";
+import { CLIENTS } from "../../clients-queries";
 import { DetailField } from "../../detail-field";
 
 /** Pending teammates only have an email. Their placeholder username isn't a full name. */
 export function StakeholderProfile({ person }: { person: ClientPerson }) {
   const { t } = useTranslation();
   const formatDate = useFormatDate();
+  const [isResetting, setIsResetting] = useState(false);
   const active = person.status === "active";
   const hasName = active || person.isOwner;
   const title = hasName ? person.name : person.email;
@@ -74,6 +79,20 @@ export function StakeholderProfile({ person }: { person: ClientPerson }) {
             </DetailField>
           )}
         </dl>
+        {person.canResetTwoStep && (
+          <DialogFooter>
+            <Button variant="secondary" onClick={() => setIsResetting(true)}>
+              {t("twoStep.reset.action")}
+            </Button>
+          </DialogFooter>
+        )}
+        {isResetting && (
+          <ResetTwoStepDialog
+            person={person}
+            refreshes={CLIENTS}
+            onClose={() => setIsResetting(false)}
+          />
+        )}
       </DialogContent>
     </Dialog>
   );

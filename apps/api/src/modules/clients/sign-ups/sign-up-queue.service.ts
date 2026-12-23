@@ -6,7 +6,9 @@ import type {
   SignUpRequestDetail,
   SignUpRequestPage,
 } from "@cpsdesk/contracts";
-import type { Actor } from "@cpsdesk/db";
+import type { Actor, AgencyRow } from "@cpsdesk/db";
+import { CLIENT_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/invitation-lifetimes";
+import { InvitationMailer } from "../../../core/auth/account-tokens/invitation/invitation.mailer";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
@@ -23,6 +25,7 @@ export class SignUpQueueService {
   constructor(
     private readonly requests: SignUpQueueRepository,
     private readonly permissions: PermissionService,
+    private readonly mailer: InvitationMailer,
   ) {}
 
   async page(agencyId: string, viewer: UserRow, query: PageQuery): Promise<SignUpRequestPage> {
@@ -38,13 +41,26 @@ export class SignUpQueueService {
     return { ...toContract(found.request), companyTaken: found.companyTaken };
   }
 
-  async approve(agencyId: string, id: string, actor: Actor): Promise<ApprovedSignUp> {
+  /** Approving emails the owner a link to choose a password, which proves the address is theirs. */
+  async approve(
+    agency: AgencyRow,
+    approver: UserRow,
+    id: string,
+    actor: Actor,
+  ): Promise<ApprovedSignUp> {
     if (!isUuid(id)) throw notFound();
-    const outcome = await this.requests.approve(agencyId, id, actor);
+    const outcome = await this.requests.approve(agency.id, id, actor);
     if (outcome.kind === "gone") throw notFound();
     if (outcome.kind === "email_taken") {
       throw new ConflictException("This email already has an account here");
     }
+    const { email, name, locale } = outcome.request;
+    this.mailer.send(agency, {
+      to: { email, name, locale },
+      inviter: approver.name,
+      token: outcome.token,
+      days: CLIENT_INVITATION_DAYS,
+    });
     return { clientId: outcome.clientId };
   }
 

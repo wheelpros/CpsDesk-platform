@@ -14,6 +14,12 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
+import { cancelLinks } from "../account-tokens/issue-account-token.repository";
+import {
+  forgetDevices,
+  rememberDevice,
+  type DeviceStanding,
+} from "../devices/known-devices.repository";
 
 export type SessionRow = typeof sessions.$inferSelect;
 export type UserRow = typeof users.$inferSelect;
@@ -21,6 +27,7 @@ export type UserRow = typeof users.$inferSelect;
 export interface NewSession {
   userId: string;
   tokenHash: string;
+  deviceHash: string;
   expiresAt: Date;
   userAgent: string | null;
 }
@@ -36,6 +43,16 @@ export class SessionsRepository {
         .select()
         .from(users)
         .where(sql`lower(${users.email}) = ${email.toLowerCase()}`),
+    );
+    return rows[0] ?? null;
+  }
+
+  async findActiveUser(agencyId: string, userId: string): Promise<UserRow | null> {
+    const rows = await withTenant(this.db, agencyId, (tx) =>
+      tx
+        .select()
+        .from(users)
+        .where(and(eq(users.id, userId), eq(users.status, "active"))),
     );
     return rows[0] ?? null;
   }
@@ -56,20 +73,35 @@ export class SessionsRepository {
     return account !== undefined;
   }
 
-  async create(agencyId: string, session: NewSession, actor: Actor): Promise<SessionRow> {
+  async recordFailedSignIn(agencyId: string, userId: string, actor: Actor): Promise<void> {
+    await withTenant(this.db, agencyId, (tx) =>
+      recordAudit(tx, agencyId, actor, {
+        action: "auth.sign_in_failed",
+        targetType: "user",
+        targetId: userId,
+      }),
+    );
+  }
+
+  /** Opens the session, and says whether the person had used this browser before. */
+  async create(agencyId: string, session: NewSession, actor: Actor): Promise<DeviceStanding> {
     return withTenant(this.db, agencyId, async (tx) => {
       await tx.update(users).set({ lastSignInAt: new Date() }).where(eq(users.id, session.userId));
       const [row] = await tx
         .insert(sessions)
         .values({ agencyId, ...session, ipAddress: actor.ipAddress })
         .returning();
+      const device = await rememberDevice(tx, agencyId, {
+        userId: session.userId,
+        tokenHash: session.deviceHash,
+      });
       await recordAudit(
         tx,
         agencyId,
         { ...actor, userId: session.userId },
         { action: "auth.signed_in", targetType: "session", targetId: row!.id },
       );
-      return row!;
+      return device;
     });
   }
 
@@ -112,7 +144,7 @@ export class SessionsRepository {
   /** Sets a new password and ends every other session of that person, in one transaction. */
   async changePassword(
     agencyId: string,
-    change: { userId: string; passwordHash: string; keepSessionId: string },
+    change: { userId: string; passwordHash: string; keep: SessionRow },
     actor: Actor,
   ): Promise<void> {
     await withTenant(this.db, agencyId, async (tx) => {
@@ -127,9 +159,11 @@ export class SessionsRepository {
           and(
             eq(sessions.userId, change.userId),
             isNull(sessions.revokedAt),
-            ne(sessions.id, change.keepSessionId),
+            ne(sessions.id, change.keep.id),
           ),
         );
+      await cancelLinks(tx, change.userId);
+      await forgetDevices(tx, change.userId, change.keep.deviceHash);
       await recordAudit(tx, agencyId, actor, {
         action: "auth.password_changed",
         targetType: "user",

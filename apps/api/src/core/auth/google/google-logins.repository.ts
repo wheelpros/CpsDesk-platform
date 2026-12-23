@@ -1,7 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { and, eq, gt, isNull, oauthLogins, sql, users, withTenant, type Db } from "@cpsdesk/db";
+import { and, eq, gt, isNull, oauthLogins, users, withTenant, type Db } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
-import type { UserRow } from "../sessions/sessions.repository";
+import { cancelLinks } from "../account-tokens/issue-account-token.repository";
 
 export type GoogleLoginRow = typeof oauthLogins.$inferSelect;
 
@@ -15,7 +15,7 @@ export interface NewGoogleLogin {
   expiresAt: Date;
 }
 
-/** oauth_logins, plus the user lookup and linking Google sign-in needs. One agency per call. */
+/** oauth_logins, plus the linking Google sign-in needs. One agency per call. */
 @Injectable()
 export class GoogleLoginsRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
@@ -44,16 +44,6 @@ export class GoogleLoginsRepository {
     return rows[0] ?? null;
   }
 
-  async findUserByEmail(agencyId: string, email: string): Promise<UserRow | null> {
-    const rows = await withTenant(this.db, agencyId, (tx) =>
-      tx
-        .select()
-        .from(users)
-        .where(sql`lower(${users.email}) = ${email.toLowerCase()}`),
-    );
-    return rows[0] ?? null;
-  }
-
   /** Records who Google said it was and the one-time code that brings them back. */
   async approve(
     agencyId: string,
@@ -61,6 +51,8 @@ export class GoogleLoginsRepository {
     approval: { userId: string; googleSubject: string; handoffHash: string },
   ): Promise<void> {
     await withTenant(this.db, agencyId, async (tx) => {
+      // Signing in with Google joins the agency too, so an invitation has done its work.
+      await cancelLinks(tx, approval.userId, "invite");
       await tx
         .update(users)
         .set({ googleSubject: approval.googleSubject })

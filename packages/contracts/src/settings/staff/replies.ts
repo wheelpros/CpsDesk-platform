@@ -17,6 +17,8 @@ export const staffAbilitiesSchema = z.object({
   manager: z.boolean(),
   active: z.boolean(),
   permissions: z.boolean(),
+  /** The Director's, for someone who lost their phone and recovery codes. */
+  resetTwoStep: z.boolean(),
 });
 export type StaffAbilities = z.infer<typeof staffAbilitiesSchema>;
 
@@ -26,6 +28,8 @@ export const staffMemberSchema = z.object({
   email: z.string(),
   role: staffRoleSchema,
   status: staffStatusSchema,
+  /** Their invitation email hasn't gone out. */
+  emailFailed: z.boolean(),
   department: namedSchema.nullable(),
   reportsTo: namedSchema.nullable(),
   photoUrl: z.string().nullable(),

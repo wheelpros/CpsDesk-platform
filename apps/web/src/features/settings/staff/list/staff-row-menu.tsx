@@ -1,8 +1,17 @@
 import type { StaffMember } from "@cpsdesk/contracts";
 import { Link } from "@tanstack/react-router";
-import { EllipsisVertical, KeyRound, MailPlus, Pencil, UserCheck, UserX } from "lucide-react";
+import {
+  EllipsisVertical,
+  KeyRound,
+  MailPlus,
+  Pencil,
+  RotateCcwKey,
+  UserCheck,
+  UserX,
+} from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ResetTwoStepDialog } from "@/features/auth/two-step/reset-two-step-dialog";
 import { useCan } from "@/features/auth/use-session";
 import { Button } from "@/shared/ui/button";
 import {
@@ -12,6 +21,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
+import { STAFF_KEY } from "../staff-api";
 import { SetActiveDialog } from "./set-active-dialog";
 import { StaffDialog } from "../form/staff-dialog";
 import { useResendInvitation } from "./use-resend-invitation";
@@ -20,11 +30,11 @@ import { useResendInvitation } from "./use-resend-invitation";
 export function StaffRowMenu({ person }: { person: StaffMember }) {
   const { t } = useTranslation();
   const managesPermissions = useCan()("permissions.manage");
-  const [open, setOpen] = useState<"edit" | "active" | null>(null);
+  const [open, setOpen] = useState<"edit" | "active" | "reset" | null>(null);
   const resend = useResendInvitation(person);
   const { can } = person;
   const showPermissions = can.permissions && managesPermissions;
-  if (!can.edit && !can.active && !showPermissions) return null;
+  if (!can.edit && !can.active && !can.resetTwoStep && !showPermissions) return null;
 
   return (
     <>
@@ -63,6 +73,12 @@ export function StaffRowMenu({ person }: { person: StaffMember }) {
               {t("settings.staff.resend")}
             </DropdownMenuItem>
           )}
+          {can.resetTwoStep && (
+            <DropdownMenuItem onSelect={() => setOpen("reset")}>
+              <RotateCcwKey aria-hidden />
+              {t("twoStep.reset.action")}
+            </DropdownMenuItem>
+          )}
           {can.active && (
             <>
               <DropdownMenuSeparator />
@@ -83,6 +99,9 @@ export function StaffRowMenu({ person }: { person: StaffMember }) {
         </DropdownMenuContent>
       </DropdownMenu>
       {open === "edit" && <StaffDialog person={person} onClose={() => setOpen(null)} />}
+      {open === "reset" && (
+        <ResetTwoStepDialog person={person} refreshes={STAFF_KEY} onClose={() => setOpen(null)} />
+      )}
       {open === "active" && <SetActiveDialog person={person} onClose={() => setOpen(null)} />}
     </>
   );

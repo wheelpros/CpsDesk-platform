@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link, Navigate, useSearch } from "@tanstack/react-router";
+import { Link, Navigate, useNavigate, useSearch } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { ArrowRight, Lock, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -14,8 +14,9 @@ import { FormStatus, PlainAuthLayout, switchLinkClass } from "../layout/auth-lay
 import { plainField, plainForm, plainSubmit } from "../plain-form";
 import { emailField } from "../fields";
 import { GoogleSignIn } from "./google-button";
-import { isConsentRedirect, safeRedirect } from "./safe-redirect";
-import { useCurrentUser, useSignIn } from "../use-session";
+import { safeRedirect } from "@cpsdesk/contracts";
+import { isConsentRedirect } from "./consent-redirect";
+import { needsCode, useCurrentUser, useSignIn } from "../use-session";
 
 const signInForm = z.object({
   email: emailField,
@@ -28,6 +29,7 @@ export function SignInPage() {
   const { user } = useCurrentUser();
   const { redirect, error, notice } = useSearch({ from: "/sign-in" });
   const signIn = useSignIn();
+  const navigate = useNavigate();
   const form = useForm<SignInForm>({
     resolver: zodResolver(signInForm),
     // Errors appear when a field is left, and clear on the first keystroke that follows.
@@ -41,7 +43,13 @@ export function SignInPage() {
   const resumeConsent = isConsentRedirect(target);
   if (user) return <Navigate to={target} reloadDocument={resumeConsent} replace />;
 
-  const submit = form.handleSubmit((values) => signIn.mutate(values));
+  const submit = form.handleSubmit((values) =>
+    signIn.mutate(values, {
+      onSuccess: (reply) => {
+        if (needsCode(reply)) void navigate({ to: "/two-step", search: { redirect } });
+      },
+    }),
+  );
   const failure = signIn.error
     ? signInFailureKey(signIn.error)
     : error === "google" && "auth.googleFailed";
@@ -49,8 +57,6 @@ export function SignInPage() {
   return (
     <PlainAuthLayout
       title={t("auth.logIn")}
-      introAction={t("auth.logIn")}
-      formFirst={resumeConsent || Boolean(failure || notice)}
       switchPrompt={
         <>
           {t("auth.newToPlatform")}{" "}
@@ -85,7 +91,7 @@ export function SignInPage() {
         </FormField>
         <FormField
           label={t("auth.password")}
-          aside={<ForgotPasswordLink />}
+          aside={<ForgotPasswordLink typedEmail={() => form.getValues("email")} />}
           error={errors.password && t(errors.password.message!)}
         >
           {({ id, describedBy, isInvalid }) => (

@@ -15,47 +15,38 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
+import { forgetDevices } from "../devices/known-devices.repository";
+import {
+  cancelLinks,
+  issueAccountToken,
+  type NewAccountToken,
+} from "./issue-account-token.repository";
 import type { UserRow } from "../sessions/sessions.repository";
 
 export type AccountTokenRow = typeof accountTokens.$inferSelect;
 export type TokenPurpose = AccountTokenRow["purpose"];
-
-export interface NewAccountToken {
-  userId: string;
-  purpose: TokenPurpose;
-  tokenHash: string;
-  expiresAt: Date;
-  createdBy: string | null;
-}
 
 /** account_tokens, and the password writes that spend them. Scoped to one agency. */
 @Injectable()
 export class AccountTokensRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
-  /** Replaces any unused token of the same purpose, so only the newest link works. */
-  async issue(agencyId: string, token: NewAccountToken, actor: Actor, action: AuditAction) {
-    await withTenant(this.db, agencyId, async (tx) => {
-      await tx
-        .update(accountTokens)
-        .set({ usedAt: new Date() })
-        .where(
-          and(
-            eq(accountTokens.userId, token.userId),
-            eq(accountTokens.purpose, token.purpose),
-            isNull(accountTokens.usedAt),
-          ),
-        );
-      const [row] = await tx
-        .insert(accountTokens)
-        .values({ agencyId, ...token })
-        .returning();
+  /** Issues a link and records why. Returns its secret for the email. */
+  async issue(
+    agencyId: string,
+    link: NewAccountToken,
+    actor: Actor,
+    action: AuditAction,
+  ): Promise<string> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const token = await issueAccountToken(tx, agencyId, link);
       await recordAudit(tx, agencyId, actor, {
         action,
         targetType: "user",
-        targetId: token.userId,
-        after: { expiresAt: row!.expiresAt.toISOString() },
+        targetId: link.userId,
+        after: { expiresAt: link.expiresAt.toISOString() },
       });
+      return token;
     });
   }
 
@@ -97,7 +88,7 @@ export class AccountTokensRepository {
    * session the person had. Returns null when the token was already spent,
    * so two tabs racing can't both use it.
    */
-  async setPasswordWithToken(
+  async redeem(
     agencyId: string,
     change: { tokenHash: string; purpose: TokenPurpose; passwordHash: string; name?: string },
     actor: Actor,
@@ -126,6 +117,8 @@ export class AccountTokensRepository {
         .update(sessions)
         .set({ revokedAt: new Date() })
         .where(and(eq(sessions.userId, found.user.id), isNull(sessions.revokedAt)));
+      await cancelLinks(tx, found.user.id);
+      await forgetDevices(tx, found.user.id);
       await recordAudit(
         tx,
         agencyId,

@@ -1,13 +1,11 @@
 import { Injectable } from "@nestjs/common";
 import type { Actor } from "@cpsdesk/db";
+import type { DeviceStanding } from "../devices/known-devices.repository";
 import { SessionsRepository, type SessionRow, type UserRow } from "./sessions.repository";
 import { hashToken, newToken } from "../tokens";
+import type { Browser } from "./browser-sessions";
+import { ABSOLUTE_TIMEOUT_MS, IDLE_TIMEOUT_MS } from "./session-lifetimes";
 
-const HOUR_MS = 60 * 60 * 1000;
-/** Signed out after this long without a request. */
-const IDLE_TIMEOUT_MS = 12 * HOUR_MS;
-/** Signed out after this long no matter what. */
-const ABSOLUTE_TIMEOUT_MS = 7 * 24 * HOUR_MS;
 /** last_seen_at is written at most this often, to keep reads cheap. */
 const TOUCH_INTERVAL_MS = 5 * 60 * 1000;
 
@@ -16,25 +14,39 @@ export interface ActiveSession {
   user: UserRow;
 }
 
+/** The secrets for the browser's cookies. Only their hashes are stored. */
+export interface StartedSession {
+  token: string;
+  expiresAt: Date;
+  deviceToken: string;
+  device: DeviceStanding;
+}
+
 @Injectable()
 export class SessionService {
   constructor(private readonly sessions: SessionsRepository) {}
 
-  /** Starts a session and returns the token for the cookie. Only its hash is stored. */
   async start(
     agencyId: string,
     userId: string,
-    userAgent: string | null,
+    browser: Browser,
     actor: Actor,
-  ): Promise<{ token: string; expiresAt: Date }> {
+  ): Promise<StartedSession> {
     const token = newToken();
+    const deviceToken = browser.deviceToken ?? newToken();
     const expiresAt = new Date(Date.now() + ABSOLUTE_TIMEOUT_MS);
-    await this.sessions.create(
+    const device = await this.sessions.create(
       agencyId,
-      { userId, tokenHash: hashToken(token), expiresAt, userAgent },
+      {
+        userId,
+        tokenHash: hashToken(token),
+        deviceHash: hashToken(deviceToken),
+        expiresAt,
+        userAgent: browser.userAgent,
+      },
       actor,
     );
-    return { token, expiresAt };
+    return { token, expiresAt, deviceToken, device };
   }
 
   /**

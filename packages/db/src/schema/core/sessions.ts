@@ -25,6 +25,8 @@ export const sessions = pgTable(
       .references(() => agencies.id, { onDelete: "restrict" }),
     userId: uuid("user_id").notNull(),
     tokenHash: text("token_hash").notNull(),
+    // The browser it was opened in (known_devices.token_hash); null before those were kept.
+    deviceHash: text("device_hash"),
     createdAt: createdAt(),
     lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),

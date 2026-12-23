@@ -77,6 +77,8 @@ export const accountTokens = pgTable(
     createdAt: createdAt(),
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
     usedAt: timestamp("used_at", { withTimezone: true }),
+    // Set while its email hasn't gone out; cleared when a later try gets through.
+    undeliveredAt: timestamp("undelivered_at", { withTimezone: true }),
   },
   (t) => [
     index("account_tokens_agency_id_idx").on(t.agencyId),
@@ -96,7 +98,8 @@ export const accountTokens = pgTable(
 /**
  * Someone asking for a client account from the sign-in page, as the original
  * portal's Register tab did. Nothing can sign in with it: staff approve it
- * (clients.approve) into a client account and a person, or decline it.
+ * (clients.approve) into a client account whose owner is emailed an invitation,
+ * or decline it. The address is unproven until that link is used.
  */
 export const signUpRequests = pgTable(
   "sign_up_requests",
@@ -109,8 +112,6 @@ export const signUpRequests = pgTable(
     email: text("email").notNull(),
     companyName: text("company_name").notNull(),
     locale: text("locale", { enum: LOCALES }).notNull(),
-    // argon2id, so approval can turn it into the person's password without asking again.
-    passwordHash: text("password_hash").notNull(),
     status: text("status", { enum: ["pending", "approved", "declined"] })
       .notNull()
       .default("pending"),

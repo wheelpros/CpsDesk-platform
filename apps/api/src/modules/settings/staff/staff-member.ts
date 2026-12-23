@@ -1,5 +1,9 @@
 import type { StaffAbilities, StaffMember, StaffRoleName } from "@cpsdesk/contracts";
-import { staffActionRefusal, type StaffMember as RuleMember } from "@cpsdesk/permissions";
+import {
+  DIRECTOR_ROLE,
+  staffActionRefusal,
+  type StaffMember as RuleMember,
+} from "@cpsdesk/permissions";
 import { photoUrlOf } from "../../photos/photo-url";
 import type { StaffRow } from "./staff-list.repository";
 
@@ -11,15 +15,19 @@ export function toStaffMember(row: StaffRow, viewer: RuleMember, target: RuleMem
     email: row.email,
     role: row.role as StaffRoleName,
     status: row.status,
+    emailFailed: row.emailFailed,
     department: row.departmentId ? { id: row.departmentId, name: row.departmentName! } : null,
     reportsTo: row.managerId ? { id: row.managerId, name: row.managerName! } : null,
     photoUrl: photoUrlOf(row.id, row.photoSha256),
     lastSignInAt: row.lastSignInAt?.toISOString() ?? null,
-    can: abilitiesOf(viewer, target),
+    can: {
+      ...abilitiesOf(viewer, target),
+      resetTwoStep: row.hasTwoStep && viewer.role === DIRECTOR_ROLE && viewer.id !== row.id,
+    },
   };
 }
 
-function abilitiesOf(viewer: RuleMember, target: RuleMember): StaffAbilities {
+function abilitiesOf(viewer: RuleMember, target: RuleMember): Omit<StaffAbilities, "resetTwoStep"> {
   const may = (action: Parameters<typeof staffActionRefusal>[2]) =>
     staffActionRefusal(viewer, target, action) === null;
   return {

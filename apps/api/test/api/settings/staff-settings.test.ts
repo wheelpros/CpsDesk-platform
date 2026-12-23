@@ -68,6 +68,7 @@ describe("Settings > Staff", () => {
       manager: true,
       active: true,
       permissions: true,
+      resetTwoStep: false,
     });
   });
 

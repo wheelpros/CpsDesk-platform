@@ -2,6 +2,11 @@ import { LOCALES, type Locale } from "@cpsdesk/contracts";
 import { describe, expect, it } from "vitest";
 import { invitationEmail } from "../../../../src/core/auth/account-tokens/invitation/invitation.email";
 import { passwordResetEmail } from "../../../../src/core/auth/account-tokens/password-reset/password-reset.email";
+import {
+  SECURITY_COPY,
+  type SecurityEvent,
+} from "../../../../src/core/auth/security-emails/security-email.copy";
+import { securityEmail } from "../../../../src/core/auth/security-emails/security.email";
 import type { OutgoingMail } from "../../../../src/core/mail/mailer";
 import { announcementEmail } from "../../../../src/modules/announcements/notify/announcement.email";
 import { formEmail } from "../../../../src/modules/forms/notify/form.email";
@@ -17,6 +22,7 @@ import { unreadDigestEmail } from "../../../../src/modules/messages/digest/unrea
 
 const brand = { name: "Acme", color: null };
 const url = "https://acme.cpsdesk.test/open";
+const SECURITY_EVENTS = Object.keys(SECURITY_COPY.en.events) as SecurityEvent[];
 const FORM_EVENTS = Object.keys(FORM_COPY.en) as FormEvent[];
 const MEETING_EVENTS = Object.keys(MEETING_COPY.en.events) as MeetingEvent[];
 
@@ -32,6 +38,22 @@ const EMAILS: Record<string, (locale: Locale) => OutgoingMail> = {
     }),
   passwordReset: (locale) =>
     passwordResetEmail({ locale, brand, to: { email: "a@b.test", name: "Sam" }, url, minutes: 30 }),
+  ...Object.fromEntries(
+    SECURITY_EVENTS.map((event) => [
+      `security.${event}`,
+      (locale: Locale) =>
+        securityEmail({
+          event,
+          locale,
+          brand,
+          to: { email: "a@b.test", name: "Sam" },
+          at: new Date("2026-12-10T09:00:00Z"),
+          timeZone: "Europe/Paris",
+          browser: { browser: "Chrome", system: "Windows" },
+          url,
+        }),
+    ]),
+  ),
   announcement: (locale) =>
     announcementEmail({
       locale,

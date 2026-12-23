@@ -11,9 +11,14 @@ export type SignIn = z.infer<typeof signInSchema>;
 /** Long enough to resist guessing; no composition rules (NIST SP 800-63B). */
 export const PASSWORD_MIN_LENGTH = 12;
 
+/** Spaces are welcome, also at the ends, and never trimmed. Nothing but spaces is too easy to guess. */
+export const PASSWORD_NOT_BLANK = /\S/;
+
+const newPasswordSchema = z.string().min(PASSWORD_MIN_LENGTH).max(200).regex(PASSWORD_NOT_BLANK);
+
 export const changePasswordSchema = z.object({
   currentPassword: z.string().min(1).max(200),
-  newPassword: z.string().min(PASSWORD_MIN_LENGTH).max(200),
+  newPassword: newPasswordSchema,
 });
 export type ChangePassword = z.infer<typeof changePasswordSchema>;
 
@@ -32,7 +37,7 @@ export type CheckAccountToken = z.infer<typeof checkAccountTokenSchema>;
 
 export const completePasswordResetSchema = z.object({
   token: accountTokenSchema,
-  password: z.string().min(PASSWORD_MIN_LENGTH).max(200),
+  password: newPasswordSchema,
 });
 export type CompletePasswordReset = z.infer<typeof completePasswordResetSchema>;
 
@@ -45,16 +50,15 @@ export type SendInvitation = z.infer<typeof sendInvitationSchema>;
 export const acceptInvitationSchema = z.object({
   token: accountTokenSchema,
   name: z.string().trim().min(1).max(150),
-  password: z.string().min(PASSWORD_MIN_LENGTH).max(200),
+  password: newPasswordSchema,
 });
 export type AcceptInvitation = z.infer<typeof acceptInvitationSchema>;
 
-/** A request for a client account from the sign-in page. Staff approve it before anyone can sign in. */
+/** A request for a client account from the sign-in page. Approval emails a link to choose a password. */
 export const signUpSchema = z.object({
   name: z.string().trim().min(1).max(150),
   email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
   company: z.string().trim().min(1).max(150),
-  password: z.string().min(PASSWORD_MIN_LENGTH).max(200),
   locale: localeSchema,
 });
 export type SignUp = z.infer<typeof signUpSchema>;

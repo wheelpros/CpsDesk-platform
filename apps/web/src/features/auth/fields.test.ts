@@ -15,6 +15,12 @@ describe("newPasswordForm", () => {
     expect(problems("short", "short")).toEqual(["password: auth.passwordTooShort"]);
   });
 
+  it("keeps spaces inside and at the ends, but refuses nothing but spaces", () => {
+    expect(problems(" my blue house 42 ", " my blue house 42 ")).toEqual([]);
+    const spaces = " ".repeat(12);
+    expect(problems(spaces, spaces)).toEqual(["password: auth.passwordOnlySpaces"]);
+  });
+
   it("catches a confirmation that differs", () => {
     expect(problems("correct horse battery", "correct horse battery!")).toEqual([
       "confirm: auth.passwordsDiffer",

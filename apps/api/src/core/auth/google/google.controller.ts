@@ -1,37 +1,26 @@
 import { Controller, Get, Inject, NotFoundException, Query, Req, Res } from "@nestjs/common";
 import { RouteConfig } from "@nestjs/platform-fastify";
+import { safeRedirect } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
-import type { FastifyReply, FastifyRequest } from "fastify";
+import type { FastifyReply } from "fastify";
 import { APP_CONFIG, googleConfig, type AppConfig } from "../../../config";
 import { CurrentActor } from "../../audit/current-actor";
 import type { ApiRequest } from "../../http/api-request";
 import { CurrentAgency, NoTenant } from "../../tenancy/tenant.guard";
 import { Public } from "../auth.guard";
-import {
-  hostCookieName,
-  sessionCookieName,
-  sessionCookieOptions,
-} from "../sessions/session-cookie";
+import { BrowserSessions } from "../sessions/browser-sessions";
+import { hostCookieName, sessionCookieOptions } from "../sessions/session-cookie";
+import { SIGN_IN_RATE_LIMIT } from "../sign-in-rate-limit";
 import { GoogleSignInService } from "./google-sign-in.service";
 
 const ATTEMPT_SECONDS = 10 * 60;
-
-const SIGN_IN_RATE_LIMIT = {
-  rateLimit: {
-    max: (request: FastifyRequest) => request.server.signInAttemptLimit,
-    timeWindow: "15 minutes",
-  },
-};
-
-/** In-app paths only, so the round trip through Google can't end on another site. */
-const safeRedirectPath = (path: unknown) =>
-  typeof path === "string" && /^\/(?![/\\])/.test(path) ? path : "/";
 
 @Controller("auth/google")
 @Public()
 export class GoogleController {
   constructor(
     private readonly google: GoogleSignInService,
+    private readonly browsers: BrowserSessions,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
@@ -48,7 +37,7 @@ export class GoogleController {
     const { url, browserToken } = await this.google.start(
       agency,
       returnOrigin,
-      safeRedirectPath(redirect),
+      safeRedirect(redirect),
     );
     reply.setCookie(this.browserCookie(), browserToken, {
       ...sessionCookieOptions(this.config),
@@ -84,22 +73,25 @@ export class GoogleController {
     @CurrentActor() actor: Actor,
   ) {
     this.requireEnabled();
-    const userAgent = request.headers["user-agent"]?.slice(0, 500) ?? null;
     const browserToken = request.cookies?.[this.browserCookie()];
     const signedIn =
       typeof code === "string"
-        ? await this.google.finish(agency, code, browserToken, userAgent, actor)
+        ? await this.google.finish(
+            agency,
+            code,
+            browserToken,
+            this.browsers.browserOf(request),
+            actor,
+          )
         : null;
 
     reply.clearCookie(this.browserCookie(), sessionCookieOptions(this.config));
     if (!signedIn) return reply.redirect("/sign-in?error=google", 302);
 
-    reply.setCookie(
-      sessionCookieName(this.config),
-      signedIn.token,
-      sessionCookieOptions(this.config, signedIn.expiresAt),
-    );
-    return reply.redirect(safeRedirectPath(signedIn.redirectPath), 302);
+    const target = safeRedirect(signedIn.redirectPath);
+    const { kind } = signedIn.admission;
+    this.browsers.admit(reply, signedIn.admission);
+    return reply.redirect(kind === "signed_in" ? target : twoStepUrl(target), 302);
   }
 
   private requireEnabled() {
@@ -111,3 +103,6 @@ export class GoogleController {
     return hostCookieName(this.config, "cps_google");
   }
 }
+
+const twoStepUrl = (target: string) =>
+  target === "/" ? "/two-step" : `/two-step?redirect=${encodeURIComponent(target)}`;

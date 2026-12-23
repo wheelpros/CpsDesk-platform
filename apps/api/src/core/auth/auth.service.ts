@@ -1,8 +1,10 @@
-import { Injectable, UnauthorizedException } from "@nestjs/common";
+import { Injectable, Logger, UnauthorizedException } from "@nestjs/common";
 import type { ChangePassword, CurrentUser, SignIn } from "@cpsdesk/contracts";
 import { PermissionService } from "../permissions/permission.service";
 import { hashPassword, verifyPassword } from "./password";
-import type { Actor } from "@cpsdesk/db";
+import type { Actor, AgencyRow } from "@cpsdesk/db";
+import { SecurityMailer } from "./security-emails/security-mailer";
+import type { Browser } from "./sessions/browser-sessions";
 import { SessionService, type ActiveSession } from "./sessions/session.service";
 import { SessionsRepository, type UserRow } from "./sessions/sessions.repository";
 
@@ -11,25 +13,35 @@ const WRONG_CREDENTIALS = "That email and password don't match an account here";
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(
     private readonly sessions: SessionService,
     private readonly accounts: SessionsRepository,
     private readonly permissions: PermissionService,
+    private readonly security: SecurityMailer,
   ) {}
 
-  async signIn(agencyId: string, input: SignIn, userAgent: string | null, actor: Actor) {
-    const user = await this.accounts.findUserByEmail(agencyId, input.email);
+  /** Whose email and password these are. SignInGate decides what comes next. */
+  async authenticate(agency: AgencyRow, input: SignIn, actor: Actor): Promise<UserRow> {
+    const user = await this.accounts.findUserByEmail(agency.id, input.email);
     const isMatch = await verifyPassword(user?.passwordHash ?? null, input.password);
     if (!user || !isMatch || user.status !== "active") {
+      // Counted by alerts. Who it was stays out of the logs and in the change history.
+      this.logger.warn({ event: "sign_in_failed", agency: agency.subdomain });
+      if (user) await this.accounts.recordFailedSignIn(agency.id, user.id, actor);
       throw new UnauthorizedException(WRONG_CREDENTIALS);
     }
-    return this.startSession(agencyId, user, userAgent, actor);
+    return user;
   }
 
-  /** For a person who has just proved who they are, by password or by an emailed link. */
-  async startSession(agencyId: string, user: UserRow, userAgent: string | null, actor: Actor) {
-    const { token, expiresAt } = await this.sessions.start(agencyId, user.id, userAgent, actor);
-    return { user: await this.toCurrentUser(agencyId, user), token, expiresAt };
+  /** For a person SignInGate lets in, or a demo visitor switching accounts. */
+  async startSession(agency: AgencyRow, user: UserRow, browser: Browser, actor: Actor) {
+    const session = await this.sessions.start(agency.id, user.id, browser, actor);
+    if (session.device === "new") {
+      this.security.send(agency, user, "newDevice", browser.userAgent);
+    }
+    return { user: await this.toCurrentUser(agency.id, user), session };
   }
 
   signOut(agencyId: string, sessionId: string, actor: Actor): Promise<void> {
@@ -38,9 +50,10 @@ export class AuthService {
 
   /** A new password ends every other session, so a stolen one stops working. */
   async changePassword(
-    agencyId: string,
+    agency: AgencyRow,
     auth: ActiveSession,
     input: ChangePassword,
+    browser: Browser,
     actor: Actor,
   ): Promise<void> {
     if (!(await verifyPassword(auth.user.passwordHash, input.currentPassword))) {
@@ -48,10 +61,11 @@ export class AuthService {
     }
     const passwordHash = await hashPassword(input.newPassword);
     await this.accounts.changePassword(
-      agencyId,
-      { userId: auth.user.id, passwordHash, keepSessionId: auth.session.id },
+      agency.id,
+      { userId: auth.user.id, passwordHash, keep: auth.session },
       actor,
     );
+    this.security.send(agency, auth.user, "passwordChanged", browser.userAgent);
   }
 
   async toCurrentUser(agencyId: string, user: UserRow): Promise<CurrentUser> {

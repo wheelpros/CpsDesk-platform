@@ -25,6 +25,25 @@
       "wrongCurrent": "Ce n'est pas votre mot de passe actuel. Vérifiez-le et réessayez.",
       "saved": "Mot de passe modifié.",
       "demo": "Désactivé sur le site de démonstration, car ses comptes sont partagés."
+    },
+    "devices": {
+      "title": "Appareils connectés",
+      "hint": "Là où votre compte est ouvert en ce moment. Déconnecter un appareil déconnecte aussi les applications que vous y avez approuvées.",
+      "name": "{{browser}} sur {{system}}",
+      "unknown": "Navigateur inconnu",
+      "current": "Cet appareil",
+      "dates": "Connecté le {{signedIn}}, dernière utilisation le {{lastSeen}}",
+      "apps_one": "{{count}} application connectée a été approuvée ici",
+      "apps_many": "{{count}} applications connectées ont été approuvées ici",
+      "apps_other": "{{count}} applications connectées ont été approuvées ici",
+      "signOut": "Déconnecter",
+      "signOutNamed": "Déconnecter {{device}}",
+      "confirmTitle": "Déconnecter {{device}} ?",
+      "confirmBody": "Il faudra se reconnecter sur cet appareil.",
+      "confirmApps_one": "Il faudra se reconnecter sur cet appareil, et {{count}} application approuvée depuis celui-ci sera déconnectée.",
+      "confirmApps_many": "Il faudra se reconnecter sur cet appareil, et {{count}} applications approuvées depuis celui-ci seront déconnectées.",
+      "confirmApps_other": "Il faudra se reconnecter sur cet appareil, et {{count}} applications approuvées depuis celui-ci seront déconnectées.",
+      "signedOut": "{{device}} a été déconnecté."
     }
   }
 }

@@ -4,6 +4,13 @@
       "auth": {
         "signed_in": "<who>{{who}}</who> signed in",
         "signed_out": "<who>{{who}}</who> signed out",
+        "sign_in_failed": "<who>{{who}}</who> tried to sign in as <what>{{what}}</what> with the wrong password",
+        "device_signed_out": "<who>{{who}}</who> signed one of their devices out",
+        "two_step_set_up": "<who>{{who}}</who> set up two-step sign-in",
+        "two_step_reset": "<who>{{who}}</who> reset someone’s two-step sign-in",
+        "two_step_failed": "<who>{{who}}</who> entered a wrong two-step code",
+        "recovery_code_used": "<who>{{who}}</who> used a recovery code",
+        "recovery_codes_renewed": "<who>{{who}}</who> made new recovery codes",
         "password_changed": "<who>{{who}}</who> changed their password",
         "password_reset_requested": "<who>{{who}}</who> asked for a password reset for <what>{{what}}</what>",
         "password_reset": "<who>{{who}}</who> set a new password",

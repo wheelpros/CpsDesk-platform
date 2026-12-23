@@ -1,7 +1,6 @@
 import { StaffChanges } from "./staff/staff.changes";
 import { PermissionChanges } from "./permissions/permissions.changes";
 import { Module } from "@nestjs/common";
-import { InvitationMailer } from "../../core/auth/account-tokens/invitation/invitation.mailer";
 import { AgencyModule } from "../agency/agency.module";
 import { StaffMembersRepository } from "./access/staff-members.repository";
 import { BrandingController } from "./branding/branding.controller";
@@ -66,7 +65,6 @@ import { TimeZoneService } from "./time-zone/time-zone.service";
     StaffChoices,
     StaffWritesRepository,
     StaffMembersRepository,
-    InvitationMailer,
     PermissionsSettingsService,
     PermissionChoicesRepository,
     DepartmentsService,

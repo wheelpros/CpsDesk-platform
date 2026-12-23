@@ -25,6 +25,25 @@
       "wrongCurrent": "Questa non è la tua password attuale. Controllala e riprova.",
       "saved": "Password modificata.",
       "demo": "Disattivato sul sito demo, perché gli account sono condivisi."
+    },
+    "devices": {
+      "title": "Dispositivi connessi",
+      "hint": "Dove il tuo account è aperto adesso. Disconnettendo un dispositivo si scollegano anche le app che hai approvato da lì.",
+      "name": "{{browser}} su {{system}}",
+      "unknown": "Browser sconosciuto",
+      "current": "Questo dispositivo",
+      "dates": "Accesso il {{signedIn}}, ultimo utilizzo il {{lastSeen}}",
+      "apps_one": "Qui è stata approvata {{count}} app collegata",
+      "apps_many": "Qui sono state approvate {{count}} app collegate",
+      "apps_other": "Qui sono state approvate {{count}} app collegate",
+      "signOut": "Disconnetti",
+      "signOutNamed": "Disconnetti {{device}}",
+      "confirmTitle": "Disconnettere {{device}}?",
+      "confirmBody": "Su quel dispositivo bisognerà accedere di nuovo.",
+      "confirmApps_one": "Su quel dispositivo bisognerà accedere di nuovo e {{count}} app collegata da lì verrà scollegata.",
+      "confirmApps_many": "Su quel dispositivo bisognerà accedere di nuovo e {{count}} app collegate da lì verranno scollegate.",
+      "confirmApps_other": "Su quel dispositivo bisognerà accedere di nuovo e {{count}} app collegate da lì verranno scollegate.",
+      "signedOut": "{{device}} è stato disconnesso."
     }
   }
 }

@@ -159,11 +159,14 @@ describe("changing the password", () => {
     expect(res.statusCode).toBe(401);
   });
 
-  it("refuses short new passwords", async () => {
+  it.each([
+    ["short", "short"],
+    ["only spaces", " ".repeat(12)],
+  ])("refuses a new password that is %s", async (_, newPassword) => {
     const cookie = await signIn(testApp.app, "acme");
     const res = await request("POST", "/api/auth/password", "acme", {
       cookie,
-      payload: { currentPassword: "demo-password-1", newPassword: "short" },
+      payload: { currentPassword: "demo-password-1", newPassword },
     });
     expect(res.statusCode).toBe(400);
   });
@@ -196,17 +199,17 @@ describe("changing the password", () => {
 });
 
 describe("sign-in rate limit", () => {
-  it("stops guessing after 10 tries from one address", async () => {
-    const attempt = () =>
+  it("stops guessing after 10 tries from one address, whichever accounts they aim at", async () => {
+    const attempt = (n: number) =>
       testApp.app.inject({
         method: "POST",
         url: "/api/auth/sign-in",
         headers: { host: hostOf("beta"), origin: originOf("beta") },
-        payload: { email: staffEmailOf("beta"), password: "guess" },
+        payload: { email: `guess-${n}@beta.test`, password: "guess" },
         remoteAddress: "10.9.9.9",
       });
     const statuses: number[] = [];
-    for (let i = 0; i < 11; i++) statuses.push((await attempt()).statusCode);
+    for (let i = 0; i < 11; i++) statuses.push((await attempt(i)).statusCode);
     expect(statuses.slice(0, 10).every((s) => s === 401)).toBe(true);
     expect(statuses[10]).toBe(429);
   });

@@ -4,7 +4,6 @@ import {
   Get,
   HttpCode,
   HttpStatus,
-  Inject,
   Post,
   Req,
   Res,
@@ -19,9 +18,9 @@ import {
   type ChangePassword,
   type CurrentUser,
   type SignIn,
+  type SignInReply,
 } from "@cpsdesk/contracts";
 import type { FastifyReply } from "fastify";
-import { APP_CONFIG, type AppConfig } from "../../config";
 import type { ApiRequest } from "../http/api-request";
 import { ZodPipe } from "../http/zod.pipe";
 import { CurrentAgency } from "../tenancy/tenant.guard";
@@ -29,34 +28,39 @@ import { CurrentSession, Public } from "./auth.guard";
 import { AuthService } from "./auth.service";
 import { SIGN_IN_RATE_LIMIT } from "./sign-in-rate-limit";
 import type { ActiveSession } from "./sessions/session.service";
-import { sessionCookieName, sessionCookieOptions } from "./sessions/session-cookie";
+import { BrowserSessions } from "./sessions/browser-sessions";
+import { SignInGate } from "./two-step/sign-in-gate";
+import { SignInThrottle } from "./throttle/sign-in-throttle";
 
 @Controller("auth")
 export class AuthController {
   constructor(
     private readonly auth: AuthService,
-    @Inject(APP_CONFIG) private readonly config: AppConfig,
+    private readonly gate: SignInGate,
+    private readonly browsers: BrowserSessions,
+    private readonly throttle: SignInThrottle,
   ) {}
 
   @Post("sign-in")
   @Public()
   @HttpCode(HttpStatus.OK)
-  @RouteConfig(SIGN_IN_RATE_LIMIT)
   async signIn(
     @CurrentAgency() agency: AgencyRow,
     @Body(new ZodPipe(signInSchema)) input: SignIn,
     @Req() request: ApiRequest,
     @Res({ passthrough: true }) reply: FastifyReply,
     @CurrentActor() actor: Actor,
-  ): Promise<CurrentUser> {
-    const userAgent = request.headers["user-agent"]?.slice(0, 500) ?? null;
-    const { user, token, expiresAt } = await this.auth.signIn(agency.id, input, userAgent, actor);
-    reply.setCookie(
-      sessionCookieName(this.config),
-      token,
-      sessionCookieOptions(this.config, expiresAt),
+  ): Promise<SignInReply> {
+    const browser = this.browsers.browserOf(request);
+    const who = {
+      step: "password" as const,
+      email: input.email,
+      deviceToken: browser.deviceToken,
+    };
+    const user = await this.throttle.attempt(request, agency, who, () =>
+      this.auth.authenticate(agency, input, actor),
     );
-    return user;
+    return this.browsers.admit(reply, await this.gate.admit(agency, user, browser, actor));
   }
 
   @Post("sign-out")
@@ -70,7 +74,7 @@ export class AuthController {
     if (request.agency && request.auth) {
       await this.auth.signOut(request.agency.id, request.auth.session.id, actor);
     }
-    reply.clearCookie(sessionCookieName(this.config), sessionCookieOptions(this.config));
+    this.browsers.close(reply);
   }
 
   @Get("me")
@@ -87,8 +91,9 @@ export class AuthController {
     @CurrentAgency() agency: AgencyRow,
     @CurrentSession() auth: ActiveSession,
     @Body(new ZodPipe(changePasswordSchema)) input: ChangePassword,
+    @Req() request: ApiRequest,
     @CurrentActor() actor: Actor,
   ): Promise<void> {
-    return this.auth.changePassword(agency.id, auth, input, actor);
+    return this.auth.changePassword(agency, auth, input, this.browsers.browserOf(request), actor);
   }
 }

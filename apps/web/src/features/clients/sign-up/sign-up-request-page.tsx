@@ -131,7 +131,11 @@ function Decision({ request }: { request: SignUpRequestDetail }) {
         title={t(asking === "approve" ? "signUpRequest.approveTitle" : "signUpRequest.rejectTitle")}
         description={t(
           asking === "approve" ? "signUpRequest.approveBody" : "signUpRequest.rejectBody",
-          { company: request.company, name: request.name, email: request.email },
+          {
+            company: isolate(request.company),
+            name: isolate(request.name),
+            email: isolate(request.email),
+          },
         )}
         confirmLabel={t(asking === "approve" ? "signUpRequest.approve" : "signUpRequest.reject")}
         cancelLabel={t("shared.cancel")}

@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { ClientMember, ClientPage, ClientProfile, PageQuery } from "@cpsdesk/contracts";
+import { DIRECTOR_ROLE } from "@cpsdesk/permissions";
 import type { UserRow } from "../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../core/http/not-found";
 import { pageFrom } from "../../core/http/paging";
@@ -34,7 +35,7 @@ export class ClientsService {
     const note = keepsNotes
       ? await this.details.noteOf(agencyId, record.account.id, viewer.id)
       : null;
-    return toProfile(record, note);
+    return toProfile(record, note, viewer.role === DIRECTOR_ROLE);
   }
 
   /** Who staff can meet or ask at a client. */
@@ -74,6 +75,7 @@ export class ClientsService {
 function toProfile(
   { account, logoSha256, owner, people }: ClientRecord,
   note: string | null,
+  isDirector: boolean,
 ): ClientProfile {
   const isOwner = (id: string) => id === owner?.user.id;
   const ordered = [...people].sort(
@@ -95,7 +97,7 @@ function toProfile(
       email: owner.user.email,
       photoUrl: photoUrlOf(owner.user.id, owner.photoSha256),
     },
-    people: ordered.map(({ user, status, photoSha256 }) => ({
+    people: ordered.map(({ user, status, emailFailed, hasTwoStep, photoSha256 }) => ({
       id: user.id,
       name: user.name,
       email: user.email,
@@ -103,6 +105,8 @@ function toProfile(
       isOwner: isOwner(user.id),
       photoUrl: photoUrlOf(user.id, photoSha256),
       status,
+      emailFailed,
+      canResetTwoStep: isDirector && hasTwoStep,
       joinedAt: user.createdAt.toISOString(),
     })),
     note,

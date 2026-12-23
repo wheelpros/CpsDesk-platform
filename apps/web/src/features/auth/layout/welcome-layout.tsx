@@ -43,7 +43,7 @@ export function WelcomeLayout({
           <CopyrightLine />
         </div>
       </main>
-      <LoginSlideshow className="max-[900px]:hidden min-[901px]:sticky min-[901px]:top-0 min-[901px]:col-start-1 min-[901px]:row-start-1" />
+      <LoginSlideshow />
     </div>
   );
 }

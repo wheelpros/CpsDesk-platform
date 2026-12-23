@@ -4,8 +4,10 @@ import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../../config";
 import { MailService } from "../../../mail/mail.service";
 import { hashPassword } from "../../password";
+import { SecurityMailer } from "../../security-emails/security-mailer";
+import type { Browser } from "../../sessions/browser-sessions";
 import { SessionsRepository } from "../../sessions/sessions.repository";
-import { hashToken, newToken } from "../../tokens";
+import { hashToken } from "../../tokens";
 import { AccountTokensRepository } from "../account-tokens.repository";
 import { agencyNameIn } from "../agency-name";
 import { passwordResetEmail } from "./password-reset.email";
@@ -22,6 +24,7 @@ export class PasswordResetService {
     private readonly tokens: AccountTokensRepository,
     private readonly accounts: SessionsRepository,
     private readonly mail: MailService,
+    private readonly security: SecurityMailer,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
@@ -35,13 +38,11 @@ export class PasswordResetService {
     const last = await this.tokens.lastIssuedAt(agency.id, user.id, "password_reset");
     if (last && Date.now() - last.getTime() < RESEND_AFTER_MS) return;
 
-    const token = newToken();
-    await this.tokens.issue(
+    const token = await this.tokens.issue(
       agency.id,
       {
         userId: user.id,
         purpose: "password_reset",
-        tokenHash: hashToken(token),
         expiresAt: new Date(Date.now() + LINK_MINUTES * 60 * 1000),
         createdBy: null,
       },
@@ -66,9 +67,14 @@ export class PasswordResetService {
   }
 
   /** Sets the new password and signs the person out everywhere, so a thief's session ends too. */
-  async complete(agencyId: string, input: CompletePasswordReset, actor: Actor): Promise<void> {
-    const user = await this.tokens.setPasswordWithToken(
-      agencyId,
+  async complete(
+    agency: AgencyRow,
+    input: CompletePasswordReset,
+    browser: Browser,
+    actor: Actor,
+  ): Promise<void> {
+    const user = await this.tokens.redeem(
+      agency.id,
       {
         tokenHash: hashToken(input.token),
         purpose: "password_reset",
@@ -78,5 +84,6 @@ export class PasswordResetService {
       "auth.password_reset",
     );
     if (!user) throw new GoneException(LINK_GONE);
+    this.security.send(agency, user, "passwordChanged", browser.userAgent);
   }
 }

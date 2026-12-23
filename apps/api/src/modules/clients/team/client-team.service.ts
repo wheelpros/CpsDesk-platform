@@ -117,12 +117,13 @@ function toContract(snapshot: TeamSnapshot, viewer: UserRow): MyTeam {
         photoUrl: photoUrlOf(user.id, photoSha256),
         joinedAt: user.createdAt.toISOString(),
       })),
-    invites: waiting.map(({ user, status, sentAt }) => ({
+    invites: waiting.map(({ user, status, emailFailed, sentAt }) => ({
       id: user.id,
       email: user.email,
       jobTitle: user.jobTitle,
       sentAt: (sentAt ?? user.createdAt).toISOString(),
       expired: status === "expired",
+      emailFailed,
     })),
     seatsUsed: snapshot.seatsUsed,
     seatLimit: CLIENT_TEAMMATE_LIMIT,

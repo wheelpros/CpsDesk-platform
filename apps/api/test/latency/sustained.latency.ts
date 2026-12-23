@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import type { ChildProcess } from "node:child_process";
 import { afterAll, beforeAll, expect, it } from "vitest";
@@ -40,6 +41,7 @@ beforeAll(async () => {
     DATABASE_URL: config.DATABASE_URL,
     REDIS_URL: config.REDIS_URL,
     BASE_DOMAIN: config.BASE_DOMAIN,
+    TWO_STEP_SECRET: randomBytes(32).toString("base64"),
     MCP_PILOT: "true",
     MCP_COOKIE_SECRET: config.MCP_COOKIE_SECRET,
     WEB_URL_TEMPLATE: config.WEB_URL_TEMPLATE,

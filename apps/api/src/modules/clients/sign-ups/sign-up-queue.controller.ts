@@ -44,10 +44,11 @@ export class SignUpQueueController {
   @HttpCode(HttpStatus.OK)
   approve(
     @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
     @Param("id") id: string,
     @CurrentActor() actor: Actor,
   ): Promise<ApprovedSignUp> {
-    return this.queue.approve(agency.id, id, actor);
+    return this.queue.approve(agency, session.user, id, actor);
   }
 
   @Post(":id/reject")

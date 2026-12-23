@@ -25,6 +25,25 @@
       "wrongCurrent": "Esa no es tu contraseña actual. Compruébala e inténtalo de nuevo.",
       "saved": "Contraseña cambiada.",
       "demo": "Desactivado en el sitio de demostración, porque sus cuentas son compartidas."
+    },
+    "devices": {
+      "title": "Dispositivos con sesión iniciada",
+      "hint": "Dónde está abierta tu cuenta ahora. Al cerrar la sesión en un dispositivo también se desconectan las aplicaciones que aprobaste desde él.",
+      "name": "{{browser}} en {{system}}",
+      "unknown": "Navegador desconocido",
+      "current": "Este dispositivo",
+      "dates": "Sesión iniciada el {{signedIn}}, último uso el {{lastSeen}}",
+      "apps_one": "Aquí se aprobó {{count}} aplicación conectada",
+      "apps_many": "Aquí se aprobaron {{count}} aplicaciones conectadas",
+      "apps_other": "Aquí se aprobaron {{count}} aplicaciones conectadas",
+      "signOut": "Cerrar sesión",
+      "signOutNamed": "Cerrar sesión en {{device}}",
+      "confirmTitle": "¿Cerrar sesión en {{device}}?",
+      "confirmBody": "Habrá que volver a iniciar sesión en ese dispositivo.",
+      "confirmApps_one": "Habrá que volver a iniciar sesión en ese dispositivo y se desconectará {{count}} aplicación conectada desde él.",
+      "confirmApps_many": "Habrá que volver a iniciar sesión en ese dispositivo y se desconectarán {{count}} aplicaciones conectadas desde él.",
+      "confirmApps_other": "Habrá que volver a iniciar sesión en ese dispositivo y se desconectarán {{count}} aplicaciones conectadas desde él.",
+      "signedOut": "Sesión cerrada en {{device}}."
     }
   }
 }

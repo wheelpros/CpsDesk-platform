@@ -17,6 +17,8 @@ import {
   type Db,
   type TenantTx,
 } from "@cpsdesk/db";
+import { hasTwoStepSql } from "../../core/auth/two-step/two-step-set-up.sql";
+import { invitationUndeliveredSql } from "../../core/auth/account-tokens/invitation/invitation-delivery.repository";
 import { DB } from "../../core/database/database.module";
 import { containsPattern, offsetOf, type PageRequest } from "../../core/http/paging";
 import { visibleTo, type ClientScope } from "./client-scope";
@@ -36,6 +38,8 @@ export interface ClientListRow {
 export interface ClientPersonRow {
   user: ClientUserRow;
   status: PersonStatus;
+  emailFailed: boolean;
+  hasTwoStep: boolean;
   photoSha256: string | null;
 }
 
@@ -142,7 +146,13 @@ export async function seatsTaken(tx: TenantTx, accountId: string): Promise<numbe
 
 export async function peopleOf(tx: TenantTx, accountId: string): Promise<ClientPersonRow[]> {
   return tx
-    .select({ user: users, status: personStatus, photoSha256: userPhotos.sha256 })
+    .select({
+      user: users,
+      status: personStatus,
+      emailFailed: invitationUndeliveredSql,
+      hasTwoStep: hasTwoStepSql,
+      photoSha256: userPhotos.sha256,
+    })
     .from(users)
     .leftJoin(userPhotos, eq(userPhotos.userId, users.id))
     .where(eq(users.clientAccountId, accountId))

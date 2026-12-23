@@ -4,6 +4,13 @@
       "auth": {
         "signed_in": "<who>{{who}}</who> ha effettuato l’accesso",
         "signed_out": "<who>{{who}}</who> è uscito",
+        "sign_in_failed": "<who>{{who}}</who> ha provato ad accedere come <what>{{what}}</what> con una password errata",
+        "device_signed_out": "<who>{{who}}</who> ha disconnesso uno dei propri dispositivi",
+        "two_step_set_up": "<who>{{who}}</who> ha configurato la verifica in due passaggi",
+        "two_step_reset": "<who>{{who}}</who> ha reimpostato la verifica in due passaggi di una persona",
+        "two_step_failed": "<who>{{who}}</who> ha inserito un codice di verifica errato",
+        "recovery_code_used": "<who>{{who}}</who> ha usato un codice di recupero",
+        "recovery_codes_renewed": "<who>{{who}}</who> ha creato nuovi codici di recupero",
         "password_changed": "<who>{{who}}</who> ha cambiato la propria password",
         "password_reset_requested": "<who>{{who}}</who> ha chiesto di reimpostare la password di <what>{{what}}</what>",
         "password_reset": "<who>{{who}}</who> ha impostato una nuova password",

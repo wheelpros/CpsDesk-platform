@@ -59,6 +59,8 @@
     "languageNamed": "Idioma: {{name}}"
   },
   "shared": {
+    "emailNotDelivered": "Correo no entregado",
+    "tryAgain": "Intentar de nuevo",
     "cancel": "Cancelar",
     "close": "Cerrar",
     "save": "Guardar",

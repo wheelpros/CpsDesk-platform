@@ -51,6 +51,31 @@ test.describe("a client's own profile, in English", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Profile" })).toBeVisible();
   });
 
+  test("lists where they are signed in, and signs another device out", async ({
+    page,
+    browser,
+  }) => {
+    const elsewhere = await browser.newContext({
+      userAgent: "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+    });
+    const other = await elsewhere.newPage();
+    await signInAsClient(other, "acme", "client@acme.test", "Dashboard");
+    await page.reload();
+    const devices = page.getByRole("region", { name: "Signed-in devices" });
+    await expect(devices.getByText("This device")).toBeVisible();
+    await expectNoViolations(page);
+    await devices
+      .getByRole("button", { name: /Sign out .*Firefox on Linux/ })
+      .first()
+      .click();
+    const confirm = page.getByRole("alertdialog");
+    await confirm.getByRole("button", { name: "Sign out" }).click();
+    await expect(page.getByText(/^Signed out .*Firefox on Linux/)).toBeVisible();
+    await other.reload();
+    await expect(other.getByRole("button", { name: "Log In" })).toBeVisible();
+    await elsewhere.close();
+  });
+
   test("changes the photo on the photo itself, and can take back a removal", async ({ page }) => {
     const file = await pngFile(page);
     const photo = page.getByRole("main").locator("[data-slot=image-field] img");

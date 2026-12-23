@@ -47,8 +47,10 @@ test("forgot password, the emailed link, a new password, and signing in with it"
   const asked = new Date(Date.now() - 1000);
 
   await page.goto(agencyUrl(subdomain, "/sign-in"));
-  await page.getByRole("link", { name: text.forgot }).click();
   await page.getByLabel(text.email).fill(email);
+  await page.getByRole("link", { name: text.forgot }).click();
+  await expect(page).toHaveURL(/\/forgot-password$/);
+  await expect(page.getByLabel(text.email)).toHaveValue(email);
   await page.getByRole("button", { name: text.send }).click();
   await expect(page.getByRole("status")).toContainText(email);
 

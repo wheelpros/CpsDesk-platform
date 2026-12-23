@@ -4,6 +4,7 @@ import { useFormatDate } from "@/shared/lib/time/dates";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
 import { Badge } from "@/shared/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
+import { UndeliveredBadge } from "@/shared/ui/undelivered-badge";
 import { StakeholderProfile } from "./stakeholder-profile";
 
 /** The client's own teammates and invitations, with the owner first. */
@@ -45,6 +46,7 @@ function PersonRow({ person }: { person: ClientPerson }) {
             <span className="text-ink-muted">{t("clientProfile.people.invited")}</span>
           )}
           {person.isOwner && <Badge size="sm">{t("clientProfile.people.owner")}</Badge>}
+          {person.emailFailed && <UndeliveredBadge />}
         </p>
         <p className="text-start text-xs break-all text-ink-muted">
           {person.jobTitle && (

@@ -21,7 +21,10 @@ import { S3_ACCESS_KEY, S3_SECRET_KEY, startSeaweedFs } from "./seaweedfs";
 /** Keeps every email the API sends, so a test can read the link inside. */
 class RecordingMailer implements Mailer {
   readonly sent: OutgoingMail[] = [];
+  /** Set to act as a mail server that is down. */
+  isDown = false;
   async send(mail: OutgoingMail): Promise<void> {
+    if (this.isDown) throw new Error("connect ECONNREFUSED");
     this.sent.push(mail);
   }
   /** The last email to an address. */
@@ -63,6 +66,7 @@ export async function startTestApp(
     google?: IdentityProvider;
     s3?: boolean;
     demo?: boolean;
+    twoStep?: boolean;
   } = {},
 ): Promise<TestApp> {
   const database = await startTestDatabase();
@@ -100,6 +104,7 @@ export async function startTestApp(
     LOG_LEVEL: (process.env.TEST_LOG_LEVEL as AppConfig["LOG_LEVEL"]) ?? "silent",
     TRUST_PROXY: false,
     DEMO_MODE: options.demo ?? false,
+    TWO_STEP_SECRET: options.twoStep ? newToken() : undefined,
     WEB_URL_TEMPLATE: "https://{subdomain}.cpsdesk.test",
     SMTP_HOST: "127.0.0.1",
     SMTP_PORT: 1025,

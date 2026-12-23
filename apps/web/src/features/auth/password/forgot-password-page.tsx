@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { isolate } from "@/shared/lib/bidi";
 import { useMutation } from "@tanstack/react-query";
+import { useLocation } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -18,12 +19,13 @@ type ForgotForm = z.infer<typeof forgotForm>;
 
 export function ForgotPasswordPage() {
   const { t } = useTranslation();
+  const typedEmail = useLocation({ select: (location) => location.state.email });
   const send = useMutation({ mutationFn: authApi.requestPasswordReset });
   const form = useForm<ForgotForm>({
     resolver: zodResolver(forgotForm),
     mode: "onBlur",
     reValidateMode: "onBlur",
-    defaultValues: { email: "" },
+    defaultValues: { email: typedEmail ?? "" },
   });
   const { errors } = form.formState;
   const submit = form.handleSubmit((values) => send.mutate(values));

@@ -1,12 +1,6 @@
-// The plain `test`: these check the slideshow step that the shared fixture skips.
-import { expect, test, type Page } from "@playwright/test";
-import { slideshowIntro } from "../support/fixtures";
+import { expect, test, type Page } from "../support/fixtures";
 import { expectNoViolations } from "../support/accessibility";
-import { agencyUrl, browseLikeAgencyVisitors } from "../support/environment";
-
-test.beforeEach(async ({ context }) => {
-  await browseLikeAgencyVisitors(context);
-});
+import { agencyUrl } from "../support/environment";
 
 const slideshow = (page: Page) => page.getByRole("region", { name: /Highlights|لمحات/ });
 
@@ -52,34 +46,20 @@ test.describe("on a desktop", () => {
 });
 
 test.describe("on a phone", () => {
-  test.skip(({ isMobile }) => !isMobile, "a desktop shows the form straight away");
+  test.skip(({ isMobile }) => !isMobile, "a desktop shows both side by side");
 
-  test("the slideshow comes first, the button opens the form and the arrow goes back", async ({
-    page,
-  }) => {
+  test("the form shows straight away, without the slideshow or its images", async ({ page }) => {
+    const images: string[] = [];
+    page.on("request", (request) => {
+      if (request.resourceType() === "image") images.push(request.url());
+    });
     await page.goto(agencyUrl("acme", "/sign-in"));
-    await expect(slideshow(page)).toBeVisible();
-    await expect(page.getByLabel("Email")).toBeHidden();
-    await expectNoViolations(page);
-
-    await slideshowIntro(page).click();
     await expect(page.getByLabel("Email")).toBeVisible();
     await expect(slideshow(page)).toBeHidden();
+    expect(images.filter((url) => url.includes("slide"))).toEqual([]);
     await expectNoViolations(page);
 
-    // Switching to Register keeps the form open.
     await page.getByRole("link", { name: "Register" }).click();
     await expect(page.getByLabel("Full Name")).toBeVisible();
-
-    await page.getByRole("button", { name: "Back to the slideshow" }).click();
-    await expect(slideshow(page)).toBeVisible();
-    await expect(page.getByLabel("Full Name")).toBeHidden();
-    await expect(slideshowIntro(page)).toHaveText("Register");
-  });
-
-  test("an error skips the slideshow so it can be read", async ({ page }) => {
-    await page.goto(agencyUrl("acme", "/sign-in?error=google"));
-    await expect(page.getByRole("alert")).toBeVisible();
-    await expect(slideshow(page)).toBeHidden();
   });
 });

@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { defineConfig, devices } from "@playwright/test";
 
 /*
@@ -8,6 +9,12 @@ import { defineConfig, devices } from "@playwright/test";
  */
 // Another port lets a second copy of the app run beside a dev server already on 5173.
 const WEB_PORT = Number(process.env.E2E_WEB_PORT ?? 5173);
+// The same app and database again with two-step sign-in on, for e2e/two-step only.
+const TWO_STEP_API_PORT = Number(process.env.E2E_TWO_STEP_API_PORT ?? 3110);
+const TWO_STEP_WEB_PORT = WEB_PORT + 10;
+
+// The suite signs in, and loads pages, far more often than a person would.
+const API_LIMITS = { SIGN_IN_ATTEMPTS_PER_15_MIN: "1000", RATE_LIMIT_PER_MINUTE: "10000" };
 
 export default defineConfig({
   testDir: "e2e",
@@ -33,8 +40,26 @@ export default defineConfig({
       command: "node ../api/dist/main.js",
       url: process.env.E2E_API_HEALTH ?? "http://127.0.0.1:3100/api/health",
       reuseExistingServer: !process.env.CI,
-      // The suite signs in, and loads pages, far more often than a person would.
-      env: { SIGN_IN_ATTEMPTS_PER_15_MIN: "1000", RATE_LIMIT_PER_MINUTE: "10000" },
+      env: API_LIMITS,
+    },
+    {
+      command: "node ../api/dist/main.js",
+      url: `http://127.0.0.1:${TWO_STEP_API_PORT}/api/health`,
+      reuseExistingServer: !process.env.CI,
+      env: {
+        ...API_LIMITS,
+        API_PORT: String(TWO_STEP_API_PORT),
+        TWO_STEP_SECRET: randomBytes(32).toString("base64"),
+      },
+    },
+    {
+      command: `vite --port ${TWO_STEP_WEB_PORT} --strictPort`,
+      url: `http://localhost:${TWO_STEP_WEB_PORT}`,
+      reuseExistingServer: !process.env.CI,
+      env: {
+        API_TARGET: `http://127.0.0.1:${TWO_STEP_API_PORT}`,
+        VITE_CACHE_DIR: "node_modules/.vite-two-step",
+      },
     },
     {
       command: `vite --port ${WEB_PORT} --strictPort`,

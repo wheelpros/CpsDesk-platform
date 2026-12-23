@@ -1,5 +1,4 @@
-import { ArrowLeft } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { AgencyLogo } from "@/shared/agency/agency-logo";
 import { CornerPreferences } from "@/shared/preferences/preferences";
@@ -60,12 +59,10 @@ export function AuthLayout({
 }
 
 interface PlainAuthLayoutProps {
-  /** Read out by screen readers only: the original page shows the tabs instead of a heading. Leave it out when the content brings its own. */
-  title?: string;
-  /** The phone's button that opens the form from the slideshow: "Log In" or "Register". */
-  introAction: string;
-  /** Skip the phone's slideshow, for a visit that arrives with something to say, such as an error. */
-  formFirst?: boolean;
+  /** Read out by screen readers only: the original page shows the tabs instead of a heading. */
+  title: string;
+  /** The content brings its own visible heading, so the title only names the browser tab. */
+  hasOwnHeading?: boolean;
   children: ReactNode;
   /** "New to the platform? Sign Up" under the form. */
   switchPrompt?: ReactNode;
@@ -73,63 +70,30 @@ interface PlainAuthLayoutProps {
   status?: ReactNode;
 }
 
-// Outlives the page, so switching between Log In and Register on a phone keeps the form open.
-let formOpenedThisVisit = false;
-
 /**
  * The original Log In / Register page: the form straight on a plain light page
- * at 560px, with the slideshow beside it. On a phone the slideshow comes first,
- * full screen, and the form waits behind a button.
+ * at 560px, with the slideshow beside it. A phone has room for the form only.
  */
 export function PlainAuthLayout({
   title,
-  introAction,
-  formFirst = false,
+  hasOwnHeading = false,
   children,
   switchPrompt,
   status,
 }: PlainAuthLayoutProps) {
-  const { t } = useTranslation();
-  usePageTitle(title ?? introAction);
-  const [formOpen, setFormOpen] = useState(formFirst || formOpenedThisVisit);
-  const openForm = useMoveFocus<HTMLElement>(formOpen);
-  const intro = useMoveFocus<HTMLButtonElement>(!formOpen);
-
-  const showForm = (open: boolean) => {
-    formOpenedThisVisit = open;
-    setFormOpen(open);
-  };
-
+  usePageTitle(title);
   return (
     <div className="relative bg-canvas-plain min-[901px]:grid min-[901px]:grid-cols-2">
       <header className="absolute end-0 top-0 z-30 p-4">
         <CornerPreferences />
       </header>
-      {formOpen && (
-        <button
-          type="button"
-          aria-label={t("loginSlides.back")}
-          onClick={() => showForm(false)}
-          className="fixed start-3.5 top-3.5 z-30 flex size-10 items-center justify-center rounded-nav text-brand hover:bg-tab-track min-[901px]:hidden"
-        >
-          <ArrowLeft aria-hidden className="size-5 rtl:rotate-180" />
-        </button>
-      )}
-      <main
-        id="auth-form"
-        ref={openForm}
-        tabIndex={-1}
-        className={cn(
-          "flex min-h-dvh items-center justify-center px-5 py-10 outline-none min-[901px]:col-start-2",
-          !formOpen && "max-[900px]:hidden",
-        )}
-      >
+      <main className="flex min-h-dvh items-center justify-center px-5 py-10 min-[901px]:col-start-2">
         <div className="w-full max-w-130 py-8.5 min-[901px]:max-w-140">
           <div className="mb-6.5 flex justify-center">
             <AgencyLogo />
           </div>
           <AuthTabs />
-          {title && <h1 className="sr-only">{title}</h1>}
+          {!hasOwnHeading && <h1 className="sr-only">{title}</h1>}
           {children}
           {switchPrompt && (
             <p className="mt-6.5 text-center text-sm text-ink-muted">{switchPrompt}</p>
@@ -138,36 +102,9 @@ export function PlainAuthLayout({
           <CopyrightLine />
         </div>
       </main>
-      <LoginSlideshow
-        className={cn(
-          "min-[901px]:sticky min-[901px]:top-0 min-[901px]:col-start-1 min-[901px]:row-start-1",
-          formOpen && "max-[900px]:hidden",
-        )}
-      />
-      {!formOpen && (
-        <button
-          ref={intro}
-          type="button"
-          aria-controls="auth-form"
-          onClick={() => showForm(true)}
-          className="fixed inset-x-6 bottom-8.5 z-30 flex h-14 items-center justify-center rounded-lg bg-surface text-base font-bold text-ink min-[901px]:hidden"
-        >
-          {introAction}
-        </button>
-      )}
+      <LoginSlideshow />
     </div>
   );
-}
-
-/** Focuses the element when `active` turns true, but not on arrival: where a phone visitor lands after opening or closing the form. */
-function useMoveFocus<T extends HTMLElement>(active: boolean) {
-  const ref = useRef<T>(null);
-  const wasActive = useRef(active);
-  useEffect(() => {
-    if (active && !wasActive.current) ref.current?.focus();
-    wasActive.current = active;
-  }, [active]);
-  return ref;
 }
 
 /** The underlined link in the switch prompt, such as "Sign Up". */

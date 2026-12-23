@@ -89,7 +89,6 @@ describe("clients", () => {
         name: "Huda Ali",
         email: "huda@desert-rose.test",
         company: "Desert Rose",
-        password: "a-long-enough-passphrase",
         locale: "en",
       },
       remoteAddress: freshAddress(),

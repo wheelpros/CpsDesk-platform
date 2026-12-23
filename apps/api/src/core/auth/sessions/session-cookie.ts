@@ -11,6 +11,13 @@ export const hostCookieName = (config: Pick<AppConfig, "NODE_ENV">, name: string
 
 export const sessionCookieName = (config: AppConfig) => hostCookieName(config, "cps_session");
 
+/** Says whose sign-in waits for its two-step code. It opens nothing else. */
+export const pendingCookieName = (config: AppConfig) => hostCookieName(config, "cps_pending");
+
+/** Names the browser, not the person: it opens nothing, and outlives signing out. */
+export const deviceCookieName = (config: AppConfig) => hostCookieName(config, "cps_device");
+export const DEVICE_COOKIE_MS = 365 * 24 * 60 * 60 * 1000;
+
 export function sessionCookieOptions(config: AppConfig, expiresAt?: Date): CookieSerializeOptions {
   return {
     httpOnly: true,
