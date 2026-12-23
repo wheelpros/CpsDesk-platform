@@ -1,6 +1,8 @@
 import {
   announcementRecipientOptionsSchema,
   announcementSchema,
+  managedAnnouncementDetailSchema,
+  openedAnnouncementSchema,
   announcementSentSchema,
   managedAnnouncementSchema,
   sentAnnouncementsPageSchema,
@@ -10,6 +12,8 @@ import {
   type AnnouncementSent,
   type EditAnnouncement,
   type ManagedAnnouncement,
+  type ManagedAnnouncementDetail,
+  type OpenedAnnouncement,
   type SendAnnouncement,
   type SentAnnouncementsPage,
 } from "@cpsdesk/contracts";
@@ -32,9 +36,12 @@ export const announcementsApi = {
     request(announcementSentSchema, "/announcements", send("POST", input)),
   attachImage: (id: string, file: File): Promise<Announcement> =>
     request(announcementSchema, `/announcements/${id}/image`, putImage(file)),
-  one: (id: string): Promise<Announcement> => request(announcementSchema, `/announcements/${id}`),
+  one: (id: string): Promise<OpenedAnnouncement> =>
+    request(openedAnnouncementSchema, `/announcements/${id}`),
   sent: (page: number): Promise<SentAnnouncementsPage> =>
     request(sentAnnouncementsPageSchema, `${SENT}?page=${page}`),
+  managed: (id: string): Promise<ManagedAnnouncementDetail> =>
+    request(managedAnnouncementDetailSchema, `${SENT}/${id}`),
   edit: (id: string, input: EditAnnouncement): Promise<ManagedAnnouncement> =>
     request(managedAnnouncementSchema, `${SENT}/${id}`, send("PATCH", input)),
   replaceImage: (id: string, file: File): Promise<ManagedAnnouncement> =>
@@ -58,6 +65,13 @@ export const announcementQuery = (id: string) =>
   queryOptions({
     queryKey: [...ANNOUNCEMENTS, "one", id],
     queryFn: () => announcementsApi.one(id),
+  });
+
+/** With who has it, for whoever may manage it. */
+export const managedAnnouncementQuery = (id: string) =>
+  queryOptions({
+    queryKey: [...ANNOUNCEMENTS, "managed", id],
+    queryFn: () => announcementsApi.managed(id),
   });
 
 export const sentAnnouncementsQuery = (page: number) =>

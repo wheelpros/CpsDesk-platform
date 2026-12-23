@@ -9,8 +9,8 @@ import {
 export const COMPOSE_STEPS = ["audience", "message", "review"] as const;
 export type ComposeStep = (typeof COMPOSE_STEPS)[number];
 
-/** What it says, the part that can still be changed after sending. */
-export type AnnouncementMessage = EditAnnouncement;
+/** What it says. */
+export type AnnouncementMessage = Pick<EditAnnouncement, "title" | "body" | "eventDate">;
 
 export interface AnnouncementDraft extends AnnouncementMessage {
   audience: AnnouncementAudience;

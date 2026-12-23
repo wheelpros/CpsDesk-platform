@@ -2,11 +2,16 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "@/shared/lib/cn";
+import { useReturnFocus } from "./use-return-focus";
 
 /*
  * shadcn/ui Dialog, restyled with the app's tokens. Centred on every screen
  * size; the close button sits at the end, so it moves to the left in Arabic.
  */
+
+/** Turns a dialog into a sheet along the bottom of the screen, on phones only. */
+export const PHONE_SHEET =
+  "max-tablet:start-0 max-tablet:top-auto max-tablet:bottom-0 max-tablet:w-full max-tablet:max-w-none max-tablet:translate-y-0 max-tablet:rounded-b-none max-tablet:ltr:translate-x-0 max-tablet:rtl:translate-x-0";
 
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
@@ -30,6 +35,7 @@ interface DialogContentProps extends ComponentProps<typeof DialogPrimitive.Conte
 }
 
 export function DialogContent({ className, children, closeLabel, ...props }: DialogContentProps) {
+  const focus = useReturnFocus(props);
   return (
     <DialogPrimitive.Portal>
       <DialogOverlay />
@@ -40,6 +46,7 @@ export function DialogContent({ className, children, closeLabel, ...props }: Dia
           className,
         )}
         {...props}
+        {...focus}
       >
         {children}
         {closeLabel && (

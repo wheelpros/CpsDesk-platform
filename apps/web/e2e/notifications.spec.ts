@@ -1,5 +1,7 @@
 import ar from "../src/locales/ar/index";
 import en from "../src/locales/en/index";
+import { expectNoViolations } from "./support/accessibility";
+import { chooseAction, chooseFromMore } from "./support/actions";
 import { agencyUrl, directorOf } from "./support/environment";
 import { expectFits, isPhone, signIn, unique } from "./support/forms";
 import { expect, test, type Page } from "./support/fixtures";
@@ -15,6 +17,11 @@ for (const { name, subdomain, m } of LANGUAGES) {
   const n = m.notifications;
   const c = m.announcements.compose;
   const clientOwner = `client@${subdomain}.test`;
+
+  const actionsFor = (page: Page, title: string) =>
+    page.getByRole("button", {
+      name: m.announcements.sent.actionsFor.replace("{{title}}", title),
+    });
 
   async function announce(page: Page, title: string) {
     await signIn(page, subdomain, directorOf(subdomain));
@@ -68,19 +75,17 @@ for (const { name, subdomain, m } of LANGUAGES) {
 
     test("a sent announcement is corrected, then deleted from everyone's list", async ({
       page,
-    }) => {
+    }, info) => {
       test.slow();
       const s = m.announcements.sent;
       const title = unique("Closed early");
       const corrected = `${title} at noon`;
       await announce(page, title);
       await page.getByRole("tab", { name: n.tabs.sent }).click();
-      const openMenu = (about: string) =>
-        page.getByRole("button", { name: s.actionsFor.replace("{{title}}", about) }).click();
       await expectFits(page);
 
-      await openMenu(title);
-      await page.getByRole("menuitem", { name: s.edit.action }).click();
+      await actionsFor(page, title).click();
+      await chooseAction(page, info, s.edit.action);
       const editing = page.getByRole("dialog");
       await expect(editing.getByText(s.noRecall)).toBeVisible();
       await editing.getByLabel(c.title, { exact: true }).fill(corrected);
@@ -89,8 +94,8 @@ for (const { name, subdomain, m } of LANGUAGES) {
       await expect(editing).toBeHidden();
       await expect(page.getByRole("link", { name: corrected })).toBeVisible();
 
-      await openMenu(corrected);
-      await page.getByRole("menuitem", { name: s.delete.action }).click();
+      await actionsFor(page, corrected).click();
+      await chooseAction(page, info, s.delete.action);
       const removing = page.getByRole("alertdialog");
       await expect(removing.getByText(s.noRecall)).toBeVisible();
       await removing.getByRole("textbox").fill("DELETE");
@@ -101,6 +106,48 @@ for (const { name, subdomain, m } of LANGUAGES) {
       await page.goto(agencyUrl(subdomain, "/notifications"));
       await expect(page.getByRole("tab", { name: n.tabs.sent })).toHaveCount(0);
       await expect(page.getByRole("link", { name: new RegExp(title) })).toHaveCount(0);
+    });
+
+    test("whoever sent it changes who has it, from the announcement itself", async ({
+      page,
+    }, info) => {
+      test.slow();
+      const s = m.announcements.sent;
+      const people = s.edit.people;
+      const title = unique("New price list");
+      await announce(page, title);
+      await page.getByRole("tab", { name: n.tabs.sent }).click();
+      await page.getByRole("link", { name: title }).click();
+      const detail = page.getByRole("dialog");
+      await expect(
+        detail.getByRole("heading", { name: m.announcements.detail.sentTo }),
+      ).toBeVisible();
+      await expectNoViolations(page);
+      await expectFits(page);
+
+      await detail.getByRole("button", { name: s.edit.action, exact: true }).click();
+      const editing = page.getByRole("dialog", { name: s.edit.title });
+      await expect(editing.getByText(people.same)).toBeVisible();
+      await editing.getByRole("radio", { name: c.chosen }).check();
+      const chosen = editing.getByRole("button", { name: c.remove.replace("{{name}}", "") });
+      while ((await chosen.count()) > 0) await chosen.first().click();
+      await editing.getByRole("button", { name: s.edit.submit }).click();
+      await expect(editing.getByText(c.errors.pickSomeone)).toBeVisible();
+      await expectNoViolations(page);
+
+      await editing.getByRole("radio", { name: c.everyone }).check();
+      await editing.getByLabel(c.title, { exact: true }).fill(`${title} for 2027`);
+      await editing.getByRole("button", { name: s.edit.submit }).click();
+      await expect(editing).toBeHidden();
+      await expect(detail.getByRole("heading", { name: `${title} for 2027` })).toBeVisible();
+
+      const more = isPhone(info) ? m.shared.moreActions : m.shared.more;
+      await chooseFromMore(detail, info, more, s.delete.action);
+      const removing = page.getByRole("alertdialog");
+      await removing.getByRole("textbox").fill("DELETE");
+      await removing.getByRole("button", { name: s.delete.submit }).click();
+      await expect(detail).toBeHidden();
+      await expect(actionsFor(page, title)).toHaveCount(0);
     });
 
     test("preferences change how a category arrives, and are kept", async ({ page }) => {

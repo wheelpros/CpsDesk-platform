@@ -89,10 +89,13 @@ export function NotificationsPage() {
           <SentAnnouncements />
         </TabsContent>
       )}
-      <AnnouncementDialog
-        id={announcement}
-        onClose={() => void navigate({ search: {}, replace: true })}
-      />
+      {announcement && (
+        <AnnouncementDialog
+          key={announcement}
+          id={announcement}
+          onClose={() => void navigate({ search: {}, replace: true })}
+        />
+      )}
     </Tabs>
   );
 }

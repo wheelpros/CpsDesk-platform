@@ -58,7 +58,9 @@
       "sentBy": "Inviato da",
       "sentOn": "Inviato il",
       "gone": "Questo annuncio non è più disponibile.",
-      "editedOn": "Modificato il"
+      "editedOn": "Modificato il",
+      "sentTo": "Inviato a",
+      "showAll": "Mostra tutti ({{total}})"
     },
     "sent": {
       "label": "Annunci inviati",
@@ -76,6 +78,10 @@
       "edited": "Modificato",
       "actionsFor": "Azioni per {{title}}",
       "noRecall": "Le email e gli avvisi sul telefono già inviati non si possono ritirare.",
+      "recipientCount_one": "{{count}} persona",
+      "recipientCount_other": "{{count}} persone",
+      "recipientCount_many": "{{count}} persone",
+      "incomplete": "In questa lista potrebbero mancare delle persone. L'annuncio è stato inviato prima che si conservassero le liste complete.",
       "empty": {
         "title": "Ancora nessun invio",
         "body": "Gli annunci compaiono qui una volta inviati, così puoi correggerli o eliminarli."
@@ -83,10 +89,22 @@
       "edit": {
         "action": "Modifica",
         "title": "Modifica annuncio",
-        "body": "Chi l'ha ricevuto vede la nuova versione, contrassegnata come modificata. Nessuno riceve un nuovo avviso.",
         "submit": "Salva modifiche",
         "done": "Annuncio aggiornato.",
-        "imageFailed": "Il testo è stato salvato, ma non è stato possibile cambiare l'immagine."
+        "imageFailed": "Il testo è stato salvato, ma non è stato possibile cambiare l'immagine.",
+        "unavailable": "Una delle persone scelte non può più riceverlo. Toglila dalla lista e riprova.",
+        "changed": "Qualcun altro ha modificato questo annuncio. Chiudi questa finestra, riaprila e rifai la modifica.",
+        "people": {
+          "added": "Notifica inviata ora a {{names}}.",
+          "addedEmailed": "Notifica ed email inviate ora a {{names}}.",
+          "removed": "Sparisce dalle notifiche di {{names}}.",
+          "removedEmailed": "Sparisce dalle notifiche di {{names}}, ma l'email ricevuta resta.",
+          "nobodyElse": "Nessun altro riceve un nuovo avviso.",
+          "same": "Chi ce l'ha vede le modifiche. Nessuno riceve un nuovo avviso.",
+          "others_one": "{{count}} altra persona",
+          "others_other": "{{count}} altre persone",
+          "others_many": "{{count}} altre persone"
+        }
       },
       "delete": {
         "action": "Elimina",

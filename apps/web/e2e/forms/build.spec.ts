@@ -1,3 +1,5 @@
+import type { TestInfo } from "@playwright/test";
+import { chooseFromMore } from "../support/actions";
 import { expect, test, type Page } from "../support/fixtures";
 import { agencyUrl } from "../support/environment";
 import {
@@ -7,6 +9,7 @@ import {
   signIn,
   unique,
   fill,
+  isPhone,
   question,
   sendForm,
   type Copy,
@@ -18,6 +21,12 @@ for (const language of LANGUAGES) {
   const fixAlert = (page: Page) =>
     page.getByRole("alert").filter({ hasText: m.builder.fixSteps.split("{{")[0]!.trim() });
   const { manager, openForms, find, card, button } = journeysIn(language);
+
+  /** A phone shows every action in the bar; a desktop keeps this one under More. */
+  const lessCommonAction = (page: Page, info: TestInfo, name: string) =>
+    isPhone(info)
+      ? button(page, name).click()
+      : chooseFromMore(page.getByRole("dialog"), info, shared.more, name);
 
   test.describe(`Forms in ${name}: build`, () => {
     test("a reviewer builds a form step by step and the client gets it", async ({ page }) => {
@@ -109,14 +118,14 @@ for (const language of LANGUAGES) {
       await expect(page.getByLabel(m.builder.name)).toHaveValue("");
     });
 
-    test("a form is deleted once the word is typed", async ({ page }) => {
+    test("a form is deleted once the word is typed", async ({ page }, info) => {
       const title = unique("Old questions");
       await signIn(page, subdomain, manager);
       const form = await sendForm(page, title, [
         { title: null, questions: [question("Still needed?")] },
       ]);
       await page.goto(agencyUrl(subdomain, `/forms?open=${form.id}`));
-      await button(page, m.action.delete).click();
+      await lessCommonAction(page, info, m.action.delete);
       const dialog = page.getByRole("alertdialog", { name: m.delete.title });
       const submit = dialog.getByRole("button", { name: m.delete.submit });
       await expect(submit).toBeDisabled();
@@ -127,14 +136,16 @@ for (const language of LANGUAGES) {
       await expect(page.getByRole("button", { name: title })).toHaveCount(0);
     });
 
-    test("a form is withdrawn and sent again", async ({ page }) => {
+    test("a form is withdrawn and sent again", async ({ page }, info) => {
       const title = unique("Opening hours");
       await signIn(page, subdomain, manager);
       const form = await sendForm(page, title, [
         { title: null, questions: [question("When do you open?")] },
       ]);
       await page.goto(agencyUrl(subdomain, `/forms?open=${form.id}`));
-      await button(page, m.action.withdraw).click();
+      await expectNoViolations(page);
+      await expectFits(page);
+      await lessCommonAction(page, info, m.action.withdraw);
       await expectNoViolations(page);
       await page.getByRole("alertdialog").getByRole("button", { name: m.withdraw.submit }).click();
       await expect(page.getByText(m.toast.withdrawn)).toBeVisible();

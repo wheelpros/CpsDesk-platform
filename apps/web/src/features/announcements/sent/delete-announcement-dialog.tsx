@@ -8,12 +8,18 @@ import { toast } from "@/shared/ui/sonner";
 import { ANNOUNCEMENTS, announcementsApi } from "../announcements-api";
 
 interface DeleteAnnouncementDialogProps {
-  announcement: ManagedAnnouncement;
+  announcement: Pick<ManagedAnnouncement, "id" | "title">;
   onClose: () => void;
+  /** Once it is gone, where that means more than closing this. */
+  onDeleted?: () => void;
 }
 
 /** Permanent, and it leaves everyone's notifications, so it's typed out. */
-export function DeleteAnnouncementDialog({ announcement, onClose }: DeleteAnnouncementDialogProps) {
+export function DeleteAnnouncementDialog({
+  announcement,
+  onClose,
+  onDeleted = onClose,
+}: DeleteAnnouncementDialogProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const title = isolate(announcement.title);
@@ -21,7 +27,7 @@ export function DeleteAnnouncementDialog({ announcement, onClose }: DeleteAnnoun
     mutationFn: () => announcementsApi.delete(announcement.id),
     onSuccess: () => {
       toast.warning(t("announcements.sent.delete.done", { title }));
-      onClose();
+      onDeleted();
     },
     onError: (error) =>
       toast.error(

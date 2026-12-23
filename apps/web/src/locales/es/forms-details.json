@@ -34,7 +34,12 @@
       "edit": "Editar",
       "return": "Devolver",
       "approve": "Aprobar y enviar",
-      "delete": "Eliminar"
+      "delete": "Eliminar",
+      "short": {
+        "approve": "Aprobar",
+        "export": "Exportar",
+        "sendAgain": "Reenviar"
+      }
     },
     "return": {
       "title": "Devolver este formulario",

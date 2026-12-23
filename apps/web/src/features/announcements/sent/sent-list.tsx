@@ -1,6 +1,5 @@
 import type { ManagedAnnouncement } from "@cpsdesk/contracts";
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { useFormatDate } from "@/shared/lib/time/dates";
@@ -14,9 +13,9 @@ interface SentListProps {
 
 const COLUMNS = ["title", "audience", "recipients", "email", "sentBy", "sentOn"] as const;
 
-/** A table on wide screens, one card per announcement on a phone. */
+/** A table on wide screens, two-line rows on a phone. */
 export function SentList({ items }: SentListProps) {
-  return useIsPhone() ? <SentCards items={items} /> : <SentTable items={items} />;
+  return useIsPhone() ? <SentRows items={items} /> : <SentTable items={items} />;
 }
 
 function SentTable({ items }: SentListProps) {
@@ -61,33 +60,39 @@ function SentTable({ items }: SentListProps) {
   );
 }
 
-function SentCards({ items }: SentListProps) {
+/** The rest of what the table shows is in the announcement's own pop-up. */
+function SentRows({ items }: SentListProps) {
   const { t } = useTranslation();
   const formatDate = useFormatDate();
   return (
-    <ul className="grid gap-2.5 px-4 py-4">
+    <ul className="divide-y divide-line">
       {items.map((item) => (
-        <li key={item.id} className="grid gap-3 rounded-xl border border-line p-3.5">
-          <div className="flex items-start justify-between gap-3">
-            <Title item={item} />
-            <SentRowMenu item={item} />
+        <li key={item.id} className="flex items-center gap-2 py-2.5 ps-4.5 pe-2">
+          <div className="grid min-w-0 flex-1 gap-0.5">
+            <TitleLink item={item} />
+            <p className="text-[13px] text-ink-muted">
+              {t("announcements.sent.recipientCount", { count: item.recipients })}
+              {" · "}
+              {formatDate(item.createdAt)}
+              {item.editedAt && <> · {t("announcements.sent.edited")}</>}
+            </p>
           </div>
-          <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-[13px]">
-            <Fact label={t("announcements.sent.columns.audience")}>
-              {t(`announcements.compose.${item.audience}`)}
-            </Fact>
-            <Fact label={t("announcements.sent.columns.recipients")}>{item.recipients}</Fact>
-            <Fact label={t("announcements.sent.columns.email")}>
-              <Emailed item={item} />
-            </Fact>
-            <Fact label={t("announcements.sent.columns.sentOn")}>{formatDate(item.createdAt)}</Fact>
-            <Fact label={t("announcements.sent.columns.sentBy")}>
-              <bdi>{item.sentBy}</bdi>
-            </Fact>
-          </dl>
+          <SentRowMenu item={item} />
         </li>
       ))}
     </ul>
+  );
+}
+
+function TitleLink({ item }: { item: ManagedAnnouncement }) {
+  return (
+    <Link
+      to="/notifications"
+      search={{ announcement: item.id }}
+      className="min-w-0 font-bold [overflow-wrap:anywhere] underline-offset-4 hover:underline focus-visible:underline"
+    >
+      <bdi>{item.title}</bdi>
+    </Link>
   );
 }
 
@@ -95,13 +100,7 @@ function Title({ item }: { item: ManagedAnnouncement }) {
   const { t } = useTranslation();
   return (
     <span className="flex min-w-0 flex-wrap items-center gap-2 text-start">
-      <Link
-        to="/notifications"
-        search={{ announcement: item.id }}
-        className="min-w-0 font-bold break-words underline-offset-4 hover:underline focus-visible:underline"
-      >
-        <bdi>{item.title}</bdi>
-      </Link>
+      <TitleLink item={item} />
       {item.editedAt && (
         <Badge variant="neutral" size="sm">
           {t("announcements.sent.edited")}
@@ -114,13 +113,4 @@ function Title({ item }: { item: ManagedAnnouncement }) {
 function Emailed({ item }: { item: ManagedAnnouncement }) {
   const { t } = useTranslation();
   return t(item.emailed ? "announcements.sent.emailed" : "announcements.sent.notEmailed");
-}
-
-function Fact({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="grid gap-0.5">
-      <dt className="text-xs text-ink-muted">{label}</dt>
-      <dd>{children}</dd>
-    </div>
-  );
 }

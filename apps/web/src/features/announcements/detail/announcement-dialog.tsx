@@ -1,16 +1,16 @@
-import type { Announcement } from "@cpsdesk/contracts";
+import type { Announcement, ManagedAnnouncementDetail } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { dateLocaleOf, useFormatDate } from "@/shared/lib/time/dates";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/ui/dialog";
+import { ActionFooter } from "@/shared/ui/actions/action-footer";
 import { LoadingRows } from "@/shared/ui/loading-rows";
-import { announcementQuery } from "../announcements-api";
+import { SheetDialog } from "@/shared/ui/sheet-dialog";
+import { announcementQuery, managedAnnouncementQuery } from "../announcements-api";
+import { DeleteAnnouncementDialog } from "../sent/delete-announcement-dialog";
+import { EditAnnouncementDialog } from "../sent/edit/edit-announcement-dialog";
+import { useSentActions, type SentTask } from "../sent/use-sent-actions";
+import { SentTo } from "./sent-to";
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -21,7 +21,13 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
-function Details({ announcement }: { announcement: Announcement }) {
+interface DetailsProps {
+  announcement: Announcement;
+  /** What only whoever manages it sees. */
+  managed?: ManagedAnnouncementDetail;
+}
+
+function Details({ announcement, managed }: DetailsProps) {
   const { t, i18n } = useTranslation();
   const formatDate = useFormatDate();
   const at = (instant: string) =>
@@ -30,7 +36,7 @@ function Details({ announcement }: { announcement: Announcement }) {
       timeStyle: "short",
     }).format(new Date(instant));
   return (
-    <>
+    <div className="grid gap-4">
       {announcement.imageUrl && (
         <img
           src={announcement.imageUrl}
@@ -52,42 +58,69 @@ function Details({ announcement }: { announcement: Announcement }) {
         {announcement.editedAt && (
           <Fact label={t("announcements.detail.editedOn")}>{at(announcement.editedAt)}</Fact>
         )}
+        {managed && (
+          <>
+            <Fact label={t("announcements.sent.columns.audience")}>
+              {t(`announcements.compose.${managed.audience}`)}
+            </Fact>
+            <Fact label={t("announcements.sent.columns.email")}>
+              {t(managed.emailed ? "announcements.sent.emailed" : "announcements.sent.notEmailed")}
+            </Fact>
+          </>
+        )}
       </dl>
-    </>
+      {managed && <SentTo announcement={managed} />}
+    </div>
   );
 }
 
 interface AnnouncementDialogProps {
-  id: string | undefined;
+  id: string;
   onClose: () => void;
 }
 
-/** One announcement in full, over the Notifications page. */
+/** One announcement in full, over the Notifications page, with Edit and Delete for whoever manages it. */
 export function AnnouncementDialog({ id, onClose }: AnnouncementDialogProps) {
   const { t } = useTranslation();
-  const announcement = useQuery({ ...announcementQuery(id ?? ""), enabled: Boolean(id) });
-  const data = announcement.data;
+  const [task, setTask] = useState<SentTask | null>(null);
+  const actions = useSentActions(setTask);
+  const { data, isError } = useQuery(announcementQuery(id));
+  const canManage = data?.canManage ?? false;
+  const managed = useQuery({ ...managedAnnouncementQuery(id), enabled: canManage });
+  const back = () => setTask(null);
+
   return (
-    <Dialog open={Boolean(id)} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent closeLabel={t("shared.close")} className="max-w-140">
-        <DialogHeader>
-          <DialogDescription className="text-xs font-bold text-brand">
-            {t("announcements.detail.eyebrow")}
-          </DialogDescription>
-          <DialogTitle>
-            {data ? <bdi>{data.title}</bdi> : t("announcements.detail.eyebrow")}
-          </DialogTitle>
-        </DialogHeader>
+    <>
+      <SheetDialog
+        title={
+          data ? (
+            <bdi className="[overflow-wrap:anywhere]">{data.title}</bdi>
+          ) : (
+            t("announcements.detail.eyebrow")
+          )
+        }
+        description={t("announcements.detail.eyebrow")}
+        onClose={onClose}
+        narrow
+        actions={
+          canManage &&
+          data && <ActionFooter main={actions.edit} more={[actions.delete]} title={data.title} />
+        }
+      >
         {data ? (
-          <Details announcement={data} />
-        ) : announcement.isError ? (
+          <Details announcement={data} managed={managed.data} />
+        ) : isError ? (
           <p role="alert" className="text-ink-muted">
             {t("announcements.detail.gone")}
           </p>
         ) : (
           <LoadingRows rows={4} />
         )}
-      </DialogContent>
-    </Dialog>
+      </SheetDialog>
+      {task === "edit" && <EditAnnouncementDialog id={id} onClose={back} />}
+      {data && task === "delete" && (
+        <DeleteAnnouncementDialog announcement={data} onClose={back} onDeleted={onClose} />
+      )}
+    </>
   );
 }

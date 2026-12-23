@@ -46,7 +46,12 @@
       "edit": "تعديل",
       "return": "إعادة",
       "approve": "قبول وإرسال",
-      "delete": "حذف"
+      "delete": "حذف",
+      "short": {
+        "approve": "قبول",
+        "export": "تصدير",
+        "sendAgain": "إعادة إرسال"
+      }
     },
     "return": {
       "title": "إعادة النموذج",

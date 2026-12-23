@@ -57,7 +57,9 @@
       "sentBy": "Gesendet von",
       "sentOn": "Gesendet am",
       "gone": "Diese Mitteilung ist nicht mehr verfügbar.",
-      "editedOn": "Bearbeitet am"
+      "editedOn": "Bearbeitet am",
+      "sentTo": "Gesendet an",
+      "showAll": "Alle {{total}} anzeigen"
     },
     "sent": {
       "label": "Gesendete Mitteilungen",
@@ -75,6 +77,9 @@
       "edited": "Bearbeitet",
       "actionsFor": "Aktionen für {{title}}",
       "noRecall": "Bereits versendete E-Mails und Push-Nachrichten lassen sich nicht zurückholen.",
+      "recipientCount_one": "{{count}} Person",
+      "recipientCount_other": "{{count}} Personen",
+      "incomplete": "In dieser Liste können Personen fehlen. Die Mitteilung wurde gesendet, bevor vollständige Listen gespeichert wurden.",
       "empty": {
         "title": "Noch nichts gesendet",
         "body": "Gesendete Mitteilungen erscheinen hier, damit Sie sie korrigieren oder löschen können."
@@ -82,10 +87,21 @@
       "edit": {
         "action": "Bearbeiten",
         "title": "Mitteilung bearbeiten",
-        "body": "Alle Empfänger sehen die neue Fassung mit dem Hinweis „Bearbeitet“. Sie werden nicht erneut benachrichtigt.",
         "submit": "Änderungen speichern",
         "done": "Mitteilung aktualisiert.",
-        "imageFailed": "Der Text wurde gespeichert, aber das Bild konnte nicht geändert werden."
+        "imageFailed": "Der Text wurde gespeichert, aber das Bild konnte nicht geändert werden.",
+        "unavailable": "Eine ausgewählte Person kann die Mitteilung nicht mehr erhalten. Entfernen Sie sie aus der Liste und versuchen Sie es erneut.",
+        "changed": "Jemand anderes hat diese Mitteilung geändert. Schließen Sie dieses Fenster, öffnen Sie es erneut und nehmen Sie Ihre Änderung vor.",
+        "people": {
+          "added": "Jetzt benachrichtigt: {{names}}.",
+          "addedEmailed": "Jetzt benachrichtigt, auch per E-Mail: {{names}}.",
+          "removed": "Verschwindet aus den Benachrichtigungen von {{names}}.",
+          "removedEmailed": "Verschwindet aus den Benachrichtigungen von {{names}}, die erhaltene E-Mail bleibt jedoch.",
+          "nobodyElse": "Sonst wird niemand erneut benachrichtigt.",
+          "same": "Alle, die sie haben, sehen die Änderungen. Niemand wird erneut benachrichtigt.",
+          "others_one": "{{count}} weitere Person",
+          "others_other": "{{count}} weitere Personen"
+        }
       },
       "delete": {
         "action": "Löschen",

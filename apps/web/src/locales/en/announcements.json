@@ -57,7 +57,9 @@
       "sentBy": "Sent by",
       "sentOn": "Sent on",
       "gone": "This announcement is no longer available.",
-      "editedOn": "Edited on"
+      "editedOn": "Edited on",
+      "sentTo": "Sent to",
+      "showAll": "Show all {{total}}"
     },
     "sent": {
       "label": "Sent announcements",
@@ -75,6 +77,9 @@
       "edited": "Edited",
       "actionsFor": "Actions for {{title}}",
       "noRecall": "Emails and phone alerts that already went out can't be recalled.",
+      "recipientCount_one": "{{count}} person",
+      "recipientCount_other": "{{count}} people",
+      "incomplete": "This list may be missing people. The announcement was sent before full lists were kept.",
       "empty": {
         "title": "Nothing sent yet",
         "body": "Announcements appear here once sent, so you can correct or delete them."
@@ -82,10 +87,21 @@
       "edit": {
         "action": "Edit",
         "title": "Edit announcement",
-        "body": "Everyone who got it sees the new version, marked as edited. They aren't alerted again.",
         "submit": "Save changes",
         "done": "Announcement updated.",
-        "imageFailed": "The text was saved, but the picture couldn't be changed."
+        "imageFailed": "The text was saved, but the picture couldn't be changed.",
+        "unavailable": "Someone you chose can't receive this any more. Take them off the list and try again.",
+        "changed": "Someone else changed this announcement. Close this window, open it again and make your change.",
+        "people": {
+          "added": "{{names}} will be notified now.",
+          "addedEmailed": "{{names}} will be notified and emailed now.",
+          "removed": "It disappears from the notifications of {{names}}.",
+          "removedEmailed": "It disappears from the notifications of {{names}}, but the email they got stays.",
+          "nobodyElse": "Nobody else is alerted again.",
+          "same": "Everyone who has it sees the changes. Nobody is alerted again.",
+          "others_one": "{{count}} other",
+          "others_other": "{{count}} others"
+        }
       },
       "delete": {
         "action": "Delete",

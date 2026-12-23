@@ -34,7 +34,12 @@
       "edit": "Modifier",
       "return": "Renvoyer à l'auteur",
       "approve": "Approuver et envoyer",
-      "delete": "Supprimer"
+      "delete": "Supprimer",
+      "short": {
+        "approve": "Approuver",
+        "export": "Exporter",
+        "sendAgain": "Renvoyer"
+      }
     },
     "return": {
       "title": "Renvoyer ce formulaire",

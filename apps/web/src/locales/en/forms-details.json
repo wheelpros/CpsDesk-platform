@@ -30,7 +30,12 @@
       "edit": "Edit",
       "return": "Return",
       "approve": "Approve and send",
-      "delete": "Delete"
+      "delete": "Delete",
+      "short": {
+        "approve": "Approve",
+        "export": "Export",
+        "sendAgain": "Resend"
+      }
     },
     "return": {
       "title": "Return this form",

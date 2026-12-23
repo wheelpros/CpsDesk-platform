@@ -63,6 +63,8 @@
     "tryAgain": "Réessayer",
     "cancel": "Annuler",
     "close": "Fermer",
+    "more": "Plus",
+    "moreActions": "Autres actions",
     "save": "Enregistrer",
     "typeToConfirm": "Saisissez {{word}} pour confirmer",
     "leave": "Quitter",

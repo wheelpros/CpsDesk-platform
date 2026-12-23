@@ -22,77 +22,103 @@ interface FormReaderProps {
   onClose: () => void;
 }
 
-/** A form as staff read it, with what they may do about it. */
+/**
+ * A form as staff read it, with what they may do about it. One pop-up stays
+ * open from the first moment: its content arrives in it, and what needs an
+ * answer first opens on top.
+ */
 export function FormReader({ id, onClose }: FormReaderProps) {
   const { t } = useTranslation();
-  const form = useQuery(formQuery(id));
+  const query = useQuery(formQuery(id));
   const [task, setTask] = useState<ReaderTask | null>(null);
-  const back = () => setTask(null);
-
-  if (!form.data) {
-    return (
-      <SheetDialog title={t("forms.reader.title")} onClose={onClose}>
-        {form.isError ? <LoadFailure error={form.error} /> : <Skeleton className="h-60" />}
-      </SheetDialog>
-    );
-  }
-  const dialog = { form: form.data, onClose: back, onDone: onClose };
-  if (task === "return") return <ReturnDialog {...dialog} />;
-  if (task === "withdraw") return <WithdrawDialog {...dialog} />;
-  if (task === "delete") return <DeleteFormDialog {...dialog} />;
-  if (task === "edit") return <EditReleasedDialog {...dialog} />;
-  return <Reader form={form.data} onClose={onClose} onTask={setTask} />;
-}
-
-interface ReaderProps {
-  form: FormDetail;
-  onClose: () => void;
-  onTask: (task: ReaderTask) => void;
-}
-
-function Reader({ form, onClose, onTask }: ReaderProps) {
-  const { t } = useTranslation();
-  const isAnswered = form.status === "completed";
-  const readsAnswers = isAnswered && form.can.readResponse;
-  const response = useQuery({ ...formResponseQuery(form.id), enabled: readsAnswers });
+  const form = query.data;
   return (
-    <SheetDialog
-      title={
-        <span className="flex flex-wrap items-center gap-2.5">
-          <bdi className="min-w-0 [overflow-wrap:anywhere]">{form.title}</bdi>
-          <Badge variant={STATUS_PILL[form.status]}>{t(`forms.status.${form.status}`)}</Badge>
-        </span>
-      }
-      description={<Byline form={form} submittedBy={response.data?.submittedBy} />}
-      onClose={onClose}
-      footer={<ReaderActions form={form} onDone={onClose} onTask={onTask} />}
-    >
-      <div className="grid gap-4" style={clientTint(form.client.id)}>
-        {form.description && (
-          <p className="text-sm whitespace-pre-line text-ink-muted">
-            <bdi>{form.description}</bdi>
-          </p>
-        )}
-        {form.reviewNote && <ReviewNote note={form.reviewNote} />}
-        {isAnswered && !form.can.readResponse && (
-          <p className="rounded-control bg-warn-soft p-3 text-[13px] text-warn">
-            {t("forms.reader.answersClosed")}
-          </p>
-        )}
-        {response.isError && <LoadFailure error={response.error} />}
-        {readsAnswers && response.isPending ? (
-          <Skeleton className="h-48" />
+    <>
+      <SheetDialog
+        title={form ? <ReaderTitle form={form} /> : t("forms.reader.title")}
+        description={form && <Byline form={form} />}
+        onClose={onClose}
+        actions={form && <ReaderActions form={form} onDone={onClose} onTask={setTask} />}
+      >
+        {form ? (
+          <ReaderBody form={form} />
+        ) : query.isError ? (
+          <LoadFailure error={query.error} />
         ) : (
-          <QuestionSheet sections={form.sections} answers={response.data?.answers} />
+          <Skeleton className="h-60" />
         )}
-      </div>
-    </SheetDialog>
+      </SheetDialog>
+      {form && task && (
+        <TaskDialog task={task} form={form} onClose={() => setTask(null)} onDone={onClose} />
+      )}
+    </>
   );
 }
 
-function Byline({ form, submittedBy }: { form: FormDetail; submittedBy?: string }) {
+const TASK_DIALOGS = {
+  return: ReturnDialog,
+  withdraw: WithdrawDialog,
+  delete: DeleteFormDialog,
+  edit: EditReleasedDialog,
+} satisfies Record<ReaderTask, unknown>;
+
+interface TaskDialogProps {
+  task: ReaderTask;
+  form: FormDetail;
+  onClose: () => void;
+  onDone: () => void;
+}
+
+function TaskDialog({ task, ...dialog }: TaskDialogProps) {
+  const Dialog = TASK_DIALOGS[task];
+  return <Dialog {...dialog} />;
+}
+
+const readsAnswers = (form: FormDetail) => form.status === "completed" && form.can.readResponse;
+
+const useAnswers = (form: FormDetail) =>
+  useQuery({ ...formResponseQuery(form.id), enabled: readsAnswers(form) });
+
+function ReaderTitle({ form }: { form: FormDetail }) {
+  const { t } = useTranslation();
+  return (
+    <span className="flex flex-wrap items-center gap-2.5">
+      <bdi className="min-w-0 [overflow-wrap:anywhere]">{form.title}</bdi>
+      <Badge variant={STATUS_PILL[form.status]}>{t(`forms.status.${form.status}`)}</Badge>
+    </span>
+  );
+}
+
+function ReaderBody({ form }: { form: FormDetail }) {
+  const { t } = useTranslation();
+  const response = useAnswers(form);
+  return (
+    <div className="grid gap-4" style={clientTint(form.client.id)}>
+      {form.description && (
+        <p className="text-sm whitespace-pre-line text-ink-muted">
+          <bdi>{form.description}</bdi>
+        </p>
+      )}
+      {form.reviewNote && <ReviewNote note={form.reviewNote} />}
+      {form.status === "completed" && !form.can.readResponse && (
+        <p className="rounded-control bg-warn-soft p-3 text-[13px] text-warn">
+          {t("forms.reader.answersClosed")}
+        </p>
+      )}
+      {response.isError && <LoadFailure error={response.error} />}
+      {readsAnswers(form) && response.isPending ? (
+        <Skeleton className="h-48" />
+      ) : (
+        <QuestionSheet sections={form.sections} answers={response.data?.answers} />
+      )}
+    </div>
+  );
+}
+
+function Byline({ form }: { form: FormDetail }) {
   const { t } = useTranslation();
   const formatDate = useFormatDate();
+  const submittedBy = useAnswers(form).data?.submittedBy;
   return (
     <span className="flex flex-wrap gap-x-1.5">
       <span>

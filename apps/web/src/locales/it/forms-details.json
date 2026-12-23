@@ -34,7 +34,12 @@
       "edit": "Modifica",
       "return": "Restituisci",
       "approve": "Approva e invia",
-      "delete": "Elimina"
+      "delete": "Elimina",
+      "short": {
+        "approve": "Approva",
+        "export": "Esporta",
+        "sendAgain": "Reinvia"
+      }
     },
     "return": {
       "title": "Restituisci questo modulo",

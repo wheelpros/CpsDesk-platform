@@ -30,7 +30,12 @@
       "edit": "Bearbeiten",
       "return": "Zurückgeben",
       "approve": "Freigeben und senden",
-      "delete": "Löschen"
+      "delete": "Löschen",
+      "short": {
+        "approve": "Freigeben",
+        "export": "Exportieren",
+        "sendAgain": "Erneut senden"
+      }
     },
     "return": {
       "title": "Dieses Formular zurückgeben",
