@@ -1,4 +1,5 @@
 import { CORE_SCOPES, WRITE_SCOPES } from "@cpsdesk/contracts";
+import type { Locator } from "@playwright/test";
 import { expect, it } from "vitest";
 import { authorizationRequest } from "../api/support/mcp/oauth/authorization";
 import { issuer } from "../api/support/mcp/oauth/issuer";
@@ -7,8 +8,11 @@ import { checkPage, consentFixture } from "./consent-fixture";
 
 const areas = [...CORE_SCOPES, ...WRITE_SCOPES];
 const openBrowser = consentFixture({ access: areas });
-const rectOf = (selector: string) =>
-  `(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; })()`;
+async function edges(locator: Locator) {
+  const box = await locator.boundingBox();
+  if (!box) throw new Error("Expected a visible element");
+  return { top: box.y, bottom: box.y + box.height };
+}
 
 for (const locale of ["en", "ar"]) {
   for (const phone of [false, true]) {
@@ -27,7 +31,7 @@ for (const locale of ["en", "ar"]) {
         expect(await change.count()).toBe(WRITE_SCOPES.length);
         expect(await change.first().isVisible()).toBe(false);
         if (phone) {
-          const actions = (await page.evaluate(rectOf(".actions"))) as { bottom: number };
+          const actions = await edges(page.locator(".actions"));
           expect(Math.round(actions.bottom)).toBe(780);
         }
 
@@ -38,10 +42,8 @@ for (const locale of ["en", "ar"]) {
         await page.keyboard.press("Space");
         expect(await change.first().isChecked()).toBe(true);
         if (phone) {
-          const focused = (await page.evaluate(rectOf("details input:focus"))) as {
-            bottom: number;
-          };
-          const actions = (await page.evaluate(rectOf(".actions"))) as { top: number };
+          const focused = await edges(page.locator("details input:focus"));
+          const actions = await edges(page.locator(".actions"));
           expect(focused.bottom).toBeLessThanOrEqual(actions.top);
         }
         await checkPage(page, locale);
