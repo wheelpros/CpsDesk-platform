@@ -87,7 +87,8 @@
         "reopened": "<who>{{who}}</who> hat ein Teamformular wieder geöffnet",
         "answered": "<who>{{who}}</who> hat ein Teamformular beantwortet",
         "exported": "<who>{{who}}</who> hat Antworten eines Teamformulars exportiert",
-        "downloaded": "<who>{{who}}</who> hat einen Anhang eines Teamformulars heruntergeladen"
+        "downloaded": "<who>{{who}}</who> hat einen Anhang eines Teamformulars heruntergeladen",
+        "deleted": "<who>{{who}}</who> hat das Teamformular <what>{{what}}</what> gelöscht"
       },
       "form": {
         "created": "<who>{{who}}</who> hat das Formular <what>{{what}}</what> angelegt",
@@ -97,7 +98,8 @@
         "withdrawn": "<who>{{who}}</who> hat das Formular <what>{{what}}</what> zurückgezogen",
         "answered": "<who>{{who}}</who> hat das Formular <what>{{what}}</what> beantwortet",
         "response_exported": "<who>{{who}}</who> hat die Antworten zu <what>{{what}}</what> exportiert",
-        "file_downloaded": "<who>{{who}}</who> hat eine Datei aus <what>{{what}}</what> heruntergeladen"
+        "file_downloaded": "<who>{{who}}</who> hat eine Datei aus <what>{{what}}</what> heruntergeladen",
+        "deleted": "<who>{{who}}</who> hat das Formular <what>{{what}}</what> gelöscht"
       },
       "inquiry": {
         "created": "<who>{{who}}</who> hat das Anfrageformular <what>{{what}}</what> angelegt",

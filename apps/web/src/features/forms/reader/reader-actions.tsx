@@ -1,13 +1,13 @@
 import type { FormDetail } from "@cpsdesk/contracts";
 import { useNavigate } from "@tanstack/react-router";
-import { Copy, Download, Pencil } from "lucide-react";
+import { Copy, Download, Pencil, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { formsApi } from "../forms-api";
 import { useFormAction } from "./use-form-action";
 
 /** What takes a pop-up of its own before it happens. */
-export type ReaderTask = "return" | "withdraw" | "edit";
+export type ReaderTask = "return" | "withdraw" | "delete" | "edit";
 
 interface ReaderActionsProps {
   form: FormDetail;
@@ -45,6 +45,12 @@ export function ReaderActions({ form, onDone, onTask }: ReaderActionsProps) {
         >
           <Copy aria-hidden />
           {t("forms.action.sendAgain")}
+        </Button>
+      )}
+      {can.delete && (
+        <Button variant="secondary" onClick={() => onTask("delete")}>
+          <Trash2 aria-hidden />
+          {t("forms.action.delete")}
         </Button>
       )}
       {can.withdraw && (

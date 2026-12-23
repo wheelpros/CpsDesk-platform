@@ -23,6 +23,9 @@ export const teamApi = {
   create: (input: SendTeamForm) => request(teamFormDetail, path, send("POST", input)),
   state: (id: string, closed: boolean) =>
     request(teamFormDetail, path + "/" + id + "/state", send("PUT", { closed })),
+  delete: (id: string, answered: number) =>
+    request(z.null(), path + "/" + id, send("DELETE", { answered, confirm: "DELETE" })),
+  exportUrl: (id: string) => `/api${path}/${id}/export`,
   results: (id: string, page: number) =>
     request(teamResultsPage, path + "/" + id + "/results?page=" + page),
   async submit(id: string, values: Answers) {

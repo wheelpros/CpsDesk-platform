@@ -58,6 +58,7 @@ describe("withdrawing", () => {
       edit: false,
       review: false,
       withdraw: false,
+      delete: true,
       sendAgain: true,
       readResponse: false,
     });

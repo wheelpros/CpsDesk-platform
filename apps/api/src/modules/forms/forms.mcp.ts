@@ -20,6 +20,8 @@ const viewer = (p: StaffPrincipal, holds: ReadonlySet<Permission>) => ({
   reviews: holds.has("forms.review"),
   readsAllResponses: holds.has("forms.responses"),
   seesAllClients: holds.has("clients.view_all"),
+  // Only for deleting, which no connected app can do.
+  director: false,
 });
 
 @Injectable()

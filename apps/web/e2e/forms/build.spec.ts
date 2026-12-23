@@ -109,6 +109,24 @@ for (const language of LANGUAGES) {
       await expect(page.getByLabel(m.builder.name)).toHaveValue("");
     });
 
+    test("a form is deleted once the word is typed", async ({ page }) => {
+      const title = unique("Old questions");
+      await signIn(page, subdomain, manager);
+      const form = await sendForm(page, title, [
+        { title: null, questions: [question("Still needed?")] },
+      ]);
+      await page.goto(agencyUrl(subdomain, `/forms?open=${form.id}`));
+      await button(page, m.action.delete).click();
+      const dialog = page.getByRole("alertdialog", { name: m.delete.title });
+      const submit = dialog.getByRole("button", { name: m.delete.submit });
+      await expect(submit).toBeDisabled();
+      await expectNoViolations(page);
+      await dialog.getByRole("textbox").fill("DELETE");
+      await submit.click();
+      await expect(dialog).toBeHidden();
+      await expect(page.getByRole("button", { name: title })).toHaveCount(0);
+    });
+
     test("a form is withdrawn and sent again", async ({ page }) => {
       const title = unique("Opening hours");
       await signIn(page, subdomain, manager);

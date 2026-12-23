@@ -161,7 +161,7 @@ async function withQuestions(
       questionCount: questions.length,
       firstQuestions: questions.slice(0, FORM_CARD_QUESTIONS),
       since: form.statusSince.toISOString(),
-      can: actionsOn({ status: form.status, ...facts }, viewer.reviews),
+      can: actionsOn({ status: form.status, ...facts }, viewer),
     };
   });
 }

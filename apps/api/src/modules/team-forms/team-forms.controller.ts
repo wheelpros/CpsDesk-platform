@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   HttpStatus,
@@ -14,10 +15,12 @@ import {
 } from "@nestjs/common";
 import {
   FORM_FILE_MAX_BYTES,
+  deleteTeamFormSchema,
   pageQuerySchema,
   sendTeamFormSchema,
   teamFormState,
   teamSubmission,
+  type DeleteTeamForm,
   type PageQuery,
   type SendTeamForm,
   type TeamSubmission,
@@ -81,6 +84,17 @@ export class TeamFormsController {
     @CurrentActor() actor: Actor,
   ) {
     return this.forms.state(agency.id, session.user, id, input.closed, actor);
+  }
+  @Delete(":id")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  delete(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Param("id") id: string,
+    @Body(new ZodPipe(deleteTeamFormSchema)) { answered }: DeleteTeamForm,
+    @CurrentActor() actor: Actor,
+  ) {
+    return this.forms.delete(agency.id, session.user, id, answered, actor);
   }
   @Post(":id/questions/:questionId/file")
   async upload(

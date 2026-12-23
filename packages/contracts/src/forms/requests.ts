@@ -14,6 +14,7 @@ import {
   FORM_STATUSES,
   FORM_TITLE_MAX_LENGTH,
 } from "./limits";
+import { confirmDeleteSchema } from "../projects/requests";
 import { optionalText } from "../shared/contact-fields";
 import { isUnique, questionInputSchema } from "../shared/questions";
 
@@ -93,6 +94,10 @@ export type UpdateForm = z.infer<typeof updateFormSchema>;
 /** Approving or withdrawing the version the person saw. */
 export const formVersionSchema = z.object({ version });
 export type FormVersion = z.infer<typeof formVersionSchema>;
+
+/** Deleting the version the person saw, so an answer sent meanwhile isn't lost unseen. */
+export const deleteFormSchema = confirmDeleteSchema.extend({ version });
+export type DeleteForm = z.infer<typeof deleteFormSchema>;
 
 export const returnFormSchema = z.object({
   version,

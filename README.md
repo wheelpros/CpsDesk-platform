@@ -107,6 +107,7 @@ Staff with `pages.forms` build forms at `/forms` for clients in their scope, and
 - **One answer per company.** Each person's draft is saved as they type; the first to send wins (409 `form_answered`) and answers can't change afterwards. Files (up to 5 MB, type read from the bytes) are uploaded when the answers are sent, not kept in a draft.
 - **Reading answers** needs the client in scope, authorship, or the Director; other reviewers see the form without them. Export is an `.xlsx` whose cells are all text. Exports and file downloads are audited.
 - **Withdrawing** closes a form for good; "Send again" opens the builder with its questions for any client.
+- **Deleting** removes a form in any status with its questions, drafts, answers and files, after typing DELETE. An unanswered one can be deleted by its author or a reviewer, an answered one only by its author or the Director. The request names the version the person saw, so an answer sent meanwhile answers 409 `form_changed`. Notices about it stay without a link, and Tracking keeps the title, the company and who deleted it.
 - **A deleted staff account** hands its forms to the Director (a trigger in the `forms_rls` migration); merging clients moves their forms.
 
 ## Messages

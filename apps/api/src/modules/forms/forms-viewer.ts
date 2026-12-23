@@ -5,13 +5,15 @@ import { PermissionService } from "../../core/permissions/permission.service";
 /**
  * A staff member with the Forms page. reviews (forms.review) sees every form
  * and decides on it; readsAllResponses (forms.responses) reads every answer;
- * seesAllClients (clients.view_all) may build for any client.
+ * seesAllClients (clients.view_all) may build for any client. The Director may
+ * delete a form together with its answers.
  */
 export interface StaffFormsViewer {
   id: string;
   reviews: boolean;
   readsAllResponses: boolean;
   seesAllClients: boolean;
+  director: boolean;
 }
 
 /** A client person: they see what was released to their company. */
@@ -41,6 +43,7 @@ export class FormsViewerService {
       reviews: holds.has("forms.review"),
       readsAllResponses: holds.has("forms.responses"),
       seesAllClients: holds.has("clients.view_all"),
+      director: user.role === "director",
     };
   }
 

@@ -12,36 +12,51 @@ const ask = (id: string, input: Partial<FormQuestion> = {}): FormQuestion => ({
   ...input,
 });
 
+const writer = { reviews: false, director: false };
+const reviewer = { reviews: true, director: false };
+
 describe("actionsOn", () => {
   const author = { authored: true, inScope: true, responseOpen: false };
 
   it("closes a form for good once it is answered or withdrawn", () => {
     for (const status of FORM_STATUSES) {
       const isOpen = status !== "completed" && status !== "withdrawn";
-      const actions = actionsOn({ ...author, status }, false);
+      const actions = actionsOn({ ...author, status }, writer);
       expect(actions).toMatchObject({ edit: isOpen, withdraw: isOpen, sendAgain: true });
     }
   });
 
   it("lets a reviewer decide outside their clients, but not edit", () => {
     const facts = { authored: false, inScope: false, responseOpen: false };
-    expect(actionsOn({ ...facts, status: "review" }, true)).toMatchObject({
+    expect(actionsOn({ ...facts, status: "review" }, reviewer)).toMatchObject({
       edit: false,
       review: true,
       withdraw: true,
     });
-    expect(actionsOn({ ...facts, status: "with_client" }, true).review).toBe(false);
+    expect(actionsOn({ ...facts, status: "with_client" }, reviewer).review).toBe(false);
   });
 
   it("gives someone who only reads answers nothing else", () => {
     const reader = { authored: false, inScope: true, responseOpen: true, status: "completed" };
-    expect(actionsOn({ ...reader, status: "completed" }, false)).toEqual({
+    expect(actionsOn({ ...reader, status: "completed" }, writer)).toEqual({
       edit: false,
       review: false,
       withdraw: false,
+      delete: false,
       sendAgain: false,
       readResponse: true,
     });
+  });
+
+  it("lets authors and reviewers delete a form, but answers only its author or the Director", () => {
+    const others = { ...author, authored: false };
+    for (const status of FORM_STATUSES) {
+      const isAnswered = status === "completed";
+      expect(actionsOn({ ...author, status }, writer).delete).toBe(true);
+      expect(actionsOn({ ...others, status }, writer).delete).toBe(false);
+      expect(actionsOn({ ...others, status }, reviewer).delete).toBe(!isAnswered);
+      expect(actionsOn({ ...others, status }, { reviews: true, director: true }).delete).toBe(true);
+    }
   });
 });
 

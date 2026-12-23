@@ -44,6 +44,8 @@ export const formsApi = {
     request(nothing, `/forms/${id}/return`, send("POST", { version, note })),
   withdraw: (id: string, version: number) =>
     request(nothing, `/forms/${id}/withdraw`, send("POST", { version })),
+  delete: (id: string, version: number) =>
+    request(nothing, `/forms/${id}`, send("DELETE", { version, confirm: "DELETE" })),
   exportUrl: (id: string) => `/api/forms/${id}/export`,
   ofClient: (clientId: string, query: ClientFormsQuery) =>
     request(clientFormPageSchema, withQuery(`/clients/${clientId}/forms`, query)),

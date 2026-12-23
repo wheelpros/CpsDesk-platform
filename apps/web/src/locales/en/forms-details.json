@@ -29,7 +29,8 @@
       "withdraw": "Withdraw",
       "edit": "Edit",
       "return": "Return",
-      "approve": "Approve and send"
+      "approve": "Approve and send",
+      "delete": "Delete"
     },
     "return": {
       "title": "Return this form",
@@ -48,6 +49,16 @@
       "reviewer": "The client keeps the form and sees your changes.",
       "author": "It leaves the client until a reviewer approves it again.",
       "submit": "Edit form"
+    },
+    "delete": {
+      "title": "Delete this form?",
+      "body": "{{title}} and its questions are removed for good.",
+      "bodyAnswered": "{{title}} is removed for good, with the answers and files from {{names}}.",
+      "exportFirst": "Export the answers first",
+      "submit": "Delete form",
+      "done": "{{title}} was deleted.",
+      "more_one": "{{count}} more person",
+      "more_other": "{{count}} more people"
     }
   }
 }

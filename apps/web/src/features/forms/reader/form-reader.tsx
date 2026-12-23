@@ -9,6 +9,7 @@ import { Skeleton } from "@/shared/ui/skeleton";
 import { STATUS_PILL } from "../common/form-status";
 import { clientTint } from "../common/form-tint";
 import { formQuery, formResponseQuery } from "../forms-queries";
+import { DeleteFormDialog } from "./delete-form-dialog";
 import { EditReleasedDialog } from "./edit-released-dialog";
 import { QuestionSheet } from "./question-sheet";
 import { ReaderActions, type ReaderTask } from "./reader-actions";
@@ -38,6 +39,7 @@ export function FormReader({ id, onClose }: FormReaderProps) {
   const dialog = { form: form.data, onClose: back, onDone: onClose };
   if (task === "return") return <ReturnDialog {...dialog} />;
   if (task === "withdraw") return <WithdrawDialog {...dialog} />;
+  if (task === "delete") return <DeleteFormDialog {...dialog} />;
   if (task === "edit") return <EditReleasedDialog {...dialog} />;
   return <Reader form={form.data} onClose={onClose} onTask={setTask} />;
 }

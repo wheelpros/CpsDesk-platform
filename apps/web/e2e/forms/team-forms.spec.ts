@@ -50,5 +50,12 @@ for (const language of LANGUAGES) {
     await expect(button(page, copy.reopen)).toBeVisible();
     await confirm(copy.reopen);
     await expect(button(page, copy.close)).toBeVisible();
+    await button(page, m.action.delete).click();
+    const dialog = page.getByRole("alertdialog", { name: m.delete.title });
+    await expect(dialog.getByRole("link", { name: m.delete.exportFirst })).toBeVisible();
+    await dialog.getByRole("textbox").fill("DELETE");
+    await dialog.getByRole("button", { name: m.delete.submit }).click();
+    await expect(page.getByRole("heading", { name: copy.title })).toBeVisible();
+    await expect(page.getByRole("link").filter({ hasText: title })).toHaveCount(0);
   });
 }

@@ -17,6 +17,7 @@ const formActionsSchema = z.object({
   edit: z.boolean(),
   review: z.boolean(),
   withdraw: z.boolean(),
+  delete: z.boolean(),
   sendAgain: z.boolean(),
   readResponse: z.boolean(),
 });

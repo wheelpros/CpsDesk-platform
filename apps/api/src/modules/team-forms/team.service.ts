@@ -15,6 +15,7 @@ import { NotificationRecorder } from "../notifications/record/notification-recor
 import { TeamViewers, type TeamViewer } from "./team-viewer";
 import { TeamRepository } from "./team.repository";
 import { SendRepository } from "./send/send.repository";
+import { TeamFormDeletionRepository } from "./send/team-form-deletion.repository";
 
 @Injectable()
 export class TeamFormsService {
@@ -22,6 +23,7 @@ export class TeamFormsService {
     private readonly viewers: TeamViewers,
     private readonly forms: TeamRepository,
     private readonly sends: SendRepository,
+    private readonly deletion: TeamFormDeletionRepository,
     private readonly notices: NotificationRecorder,
     private readonly storage: StorageService,
   ) {}
@@ -73,6 +75,14 @@ export class TeamFormsService {
     );
     await afterCommit(() => this.storage.removeQuietly(unused));
     return this.detail(agencyId, user, id);
+  }
+  /** By its sender or the Director, answered or not. */
+  async delete(agencyId: string, user: UserRow, id: string, answered: number, actor: Actor) {
+    if (!isUuid(id)) throw notFound();
+    const viewer = await this.viewers.of(agencyId, user);
+    const files = await this.deletion.delete(agencyId, viewer, id, answered, actor);
+    await this.storage.removeQuietly(files);
+    await this.notices.targetGone(agencyId, "forms.team", id);
   }
   private async assertMaySend(agency: AgencyRow, user: UserRow, { dueDate }: SendTeamForm) {
     if (!(await this.viewers.of(agency.id, user)).canSend) throw new ForbiddenException();

@@ -50,6 +50,16 @@ export async function sectionsOf(tx: TenantTx, id: string) {
   return sections;
 }
 
+async function namesOfAnswered(tx: TenantTx, formId: string): Promise<string[]> {
+  const people = await tx
+    .select({ name: users.name })
+    .from(recipients)
+    .innerJoin(users, eq(users.id, recipients.userId))
+    .where(and(eq(recipients.formId, formId), isNotNull(recipients.submittedAt)))
+    .orderBy(asc(users.name), asc(users.id));
+  return people.map((person) => person.name);
+}
+
 const mine = (id: string) => and(eq(recipients.formId, forms.id), eq(recipients.userId, id));
 const visible = (v: TeamViewer) =>
   v.readsAll || v.director ? undefined : or(eq(forms.senderId, v.id), isNotNull(recipients.id));
@@ -121,11 +131,13 @@ export class TeamRepository {
       const answers = row.submittedAt
         ? ((await answersFor(tx, id, [viewer.id])).get(viewer.id) ?? [])
         : null;
+      const shown = summary(row, viewer);
       return {
-        ...summary(row, viewer),
+        ...shown,
         description: row.form.description,
         sections: await sectionsOf(tx, id),
         answers,
+        answeredBy: shown.canReadAll ? await namesOfAnswered(tx, id) : null,
       };
     });
   }

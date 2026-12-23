@@ -22,6 +22,7 @@ import { DB } from "../../../core/database/database.module";
 import { notFound } from "../../../core/http/not-found";
 import { staffStatusIs } from "../../settings/staff/staff-status";
 import type { TeamViewer } from "../team-viewer";
+import { lockManaged } from "./managed-form.repository";
 
 async function sentEarlier(tx: TenantTx, senderId: string, idempotencyKey: string) {
   const [form] = await tx
@@ -103,17 +104,7 @@ export class SendRepository {
   }
   state(agencyId: string, viewer: TeamViewer, id: string, closed: boolean, actor: Actor) {
     return withTenant(this.db, agencyId, async (tx) => {
-      const [row] = await tx
-        .select()
-        .from(teamForms)
-        .where(
-          and(
-            eq(teamForms.id, id),
-            viewer.director ? undefined : eq(teamForms.senderId, viewer.id),
-          ),
-        )
-        .for("update");
-      if (!row) throw notFound();
+      const row = await lockManaged(tx, viewer, id);
       if (row.closed === closed) return [];
       await tx.update(teamForms).set({ closed }).where(eq(teamForms.id, id));
       await recordAudit(tx, agencyId, actor, {

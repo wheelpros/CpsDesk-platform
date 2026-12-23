@@ -14,6 +14,7 @@ import { toast } from "@/shared/ui/sonner";
 import { BRAND_TINT } from "../forms/common/form-tint";
 import { QuestionSheet } from "../forms/reader/question-sheet";
 import { AnswerTeamForm } from "./answer/answer-team-form";
+import { DeleteTeamFormButton } from "./delete-team-form-button";
 import { TeamResults } from "./results/team-results";
 import { teamApi, useRefreshTeamForms } from "./team-api";
 
@@ -51,7 +52,12 @@ export function TeamDetail({ id }: { id: string }) {
                 )}
               </p>
             </div>
-            {form.canManage && <StateButton form={form} />}
+            {form.canManage && (
+              <div className="flex flex-wrap gap-2">
+                <StateButton form={form} />
+                <DeleteTeamFormButton form={form} />
+              </div>
+            )}
           </header>
           {form.description && (
             <p className="whitespace-pre-line">

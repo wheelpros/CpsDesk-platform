@@ -27,7 +27,7 @@ export function TeamResults({ form }: { form: TeamFormDetail }) {
           {t("teamForms.results")} · {data.submitted} / {data.total}
         </h2>
         <Button asChild variant="secondary">
-          <a href={`/api/team-forms/${form.id}/export`}>
+          <a href={teamApi.exportUrl(form.id)}>
             <Download aria-hidden />
             {t("teamForms.export")}
           </a>

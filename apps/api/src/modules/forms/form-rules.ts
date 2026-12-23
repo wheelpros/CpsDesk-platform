@@ -1,5 +1,6 @@
 import type { FormActions, FormStatus, FormQuestion, SubmittedAnswer } from "@cpsdesk/contracts";
 import { FORM_TEXT_MAX_LENGTH } from "@cpsdesk/contracts";
+import type { StaffFormsViewer } from "./forms-viewer";
 
 /** Before the client has answered, and not taken back. */
 export const OPEN_STATUSES = ["review", "returned", "with_client"] as const satisfies FormStatus[];
@@ -12,13 +13,20 @@ interface FormFacts {
   responseOpen: boolean;
 }
 
-/** Reading, editing and releasing are separate: a reviewer decides on every form, but edits only for clients in scope. */
-export function actionsOn(form: FormFacts, reviews: boolean): FormActions {
+/**
+ * Reading, editing and releasing are separate: a reviewer decides on every form,
+ * but edits only for clients in scope. Answers are deleted by the author or the Director alone.
+ */
+export function actionsOn(
+  form: FormFacts,
+  { reviews, director }: Pick<StaffFormsViewer, "reviews" | "director">,
+): FormActions {
   const owns = form.authored || reviews;
   return {
     edit: owns && form.inScope && isOpen(form.status),
     review: reviews && form.status === "review",
     withdraw: owns && isOpen(form.status),
+    delete: form.status === "completed" ? form.authored || director : owns,
     sendAgain: owns,
     readResponse: form.responseOpen,
   };

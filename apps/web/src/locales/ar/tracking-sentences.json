@@ -87,7 +87,8 @@
         "reopened": "<who>{{who}}</who> أعاد فتح نموذج فريق",
         "answered": "<who>{{who}}</who> أجاب عن نموذج فريق",
         "exported": "<who>{{who}}</who> صدّر إجابات نموذج فريق",
-        "downloaded": "<who>{{who}}</who> نزّل مرفق نموذج فريق"
+        "downloaded": "<who>{{who}}</who> نزّل مرفق نموذج فريق",
+        "deleted": "حذف <who>{{who}}</who> نموذج الفريق <what>{{what}}</what>"
       },
       "form": {
         "created": "أنشأ <who>{{who}}</who> النموذج <what>{{what}}</what>",
@@ -97,7 +98,8 @@
         "withdrawn": "سحب <who>{{who}}</who> النموذج <what>{{what}}</what>",
         "answered": "أجاب <who>{{who}}</who> على النموذج <what>{{what}}</what>",
         "response_exported": "صدّر <who>{{who}}</who> إجابات <what>{{what}}</what>",
-        "file_downloaded": "نزّل <who>{{who}}</who> ملفًا من <what>{{what}}</what>"
+        "file_downloaded": "نزّل <who>{{who}}</who> ملفًا من <what>{{what}}</what>",
+        "deleted": "حذف <who>{{who}}</who> النموذج <what>{{what}}</what>"
       },
       "inquiry": {
         "created": "أنشأ <who>{{who}}</who> نموذج الاستفسار <what>{{what}}</what>",
