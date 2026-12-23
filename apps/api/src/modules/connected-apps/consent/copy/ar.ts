@@ -1,12 +1,9 @@
 import { clientCopy } from "../client-copy";
 import type { AccessCopy } from "./access-copy.types";
+import { ar as arNames } from "./names/ar";
 
 export const ar: AccessCopy = {
-  actions: "اختر ما يمكن للتطبيق فعله",
-  changes:
-    "يمكن للتطبيق قراءة اسمك وشركتك والصلاحيات المعتمدة. راجع الملخص وأكد كل تغيير في المحادثة. التعليم كمقروء لا يتطلب تأكيدًا.",
-  choose: "اختر ما يمكنه عرضه",
-  limit: "يرى فقط ما يمكنك رؤيته. ألغِ تحديد أي شيء لا تريد مشاركته.",
+  names: arNames,
   areas: {
     ...clientCopy.ar,
     "team_forms:read": "نماذج الفريق وإجاباتك وإجابات الفريق المتاحة لك",

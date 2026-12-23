@@ -1,12 +1,9 @@
 import { clientCopy } from "../client-copy";
 import type { AccessCopy } from "./access-copy.types";
+import { fr as frNames } from "./names/fr";
 
 export const fr: AccessCopy = {
-  actions: "Choisissez les actions autorisées",
-  changes:
-    "L’application lit votre nom, votre entreprise et les accès approuvés. Vérifiez le résumé et confirmez chaque modification dans la conversation. Le marquage comme lu est immédiat.",
-  choose: "Choisissez ce qu’elle peut consulter",
-  limit: "Elle ne voit que ce que vous pouvez voir. Décochez ce que vous ne voulez pas partager.",
+  names: frNames,
   areas: {
     ...clientCopy.fr,
     "team_forms:read":

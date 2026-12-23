@@ -1,9 +1,8 @@
 import type { AccessScope } from "@cpsdesk/contracts";
 
 export interface AccessCopy {
-  changes: string;
-  actions: string;
-  choose: string;
-  limit: string;
+  /** A short name for each area. */
+  names: Record<AccessScope, string>;
+  /** One line on what the app can do in that area. */
   areas: Record<AccessScope, string>;
 }

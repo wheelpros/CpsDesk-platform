@@ -1,13 +1,9 @@
 import { clientCopy } from "../client-copy";
 import type { AccessCopy } from "./access-copy.types";
+import { de as deNames } from "./names/de";
 
 export const de: AccessCopy = {
-  actions: "Zulässige Aktionen auswählen",
-  changes:
-    "Die App liest Namen, Firma und genehmigte Zugriffe. Prüfen Sie die Zusammenfassung und bestätigen Sie jede Änderung im Chat. Lesemarkierungen gelten sofort.",
-  choose: "Wählen Sie, was sie ansehen darf",
-  limit:
-    "Sie sieht nur, was Sie sehen können. Entfernen Sie das Häkchen bei allem, was Sie nicht teilen möchten.",
+  names: deNames,
   areas: {
     ...clientCopy.de,
     "team_forms:read": "Teamformulare, Ihre Antworten und die Teamantworten, die Sie sehen können",
