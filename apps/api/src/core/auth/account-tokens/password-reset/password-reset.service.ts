@@ -73,7 +73,7 @@ export class PasswordResetService {
     browser: Browser,
     actor: Actor,
   ): Promise<void> {
-    const user = await this.tokens.setPasswordWithToken(
+    const user = await this.tokens.redeem(
       agency.id,
       {
         tokenHash: hashToken(input.token),

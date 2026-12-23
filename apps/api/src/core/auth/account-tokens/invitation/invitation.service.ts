@@ -60,7 +60,7 @@ export class InvitationService {
 
   /** Sets the name and first password; the caller signs the person in. */
   async accept(agencyId: string, input: AcceptInvitation, actor: Actor): Promise<UserRow> {
-    const user = await this.tokens.setPasswordWithToken(
+    const user = await this.tokens.redeem(
       agencyId,
       {
         tokenHash: hashToken(input.token),

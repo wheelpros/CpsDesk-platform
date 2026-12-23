@@ -58,7 +58,7 @@ export class AuthController {
       deviceToken: browser.deviceToken,
     };
     const user = await this.throttle.attempt(request, agency, who, () =>
-      this.auth.verifyPassword(agency, input, actor),
+      this.auth.authenticate(agency, input, actor),
     );
     return this.browsers.admit(reply, await this.gate.admit(agency, user, browser, actor));
   }

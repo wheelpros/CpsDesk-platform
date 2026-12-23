@@ -23,7 +23,7 @@ export class AuthService {
   ) {}
 
   /** Whose email and password these are. SignInGate decides what comes next. */
-  async verifyPassword(agency: AgencyRow, input: SignIn, actor: Actor): Promise<UserRow> {
+  async authenticate(agency: AgencyRow, input: SignIn, actor: Actor): Promise<UserRow> {
     const user = await this.accounts.findUserByEmail(agency.id, input.email);
     const isMatch = await verifyPassword(user?.passwordHash ?? null, input.password);
     if (!user || !isMatch || user.status !== "active") {

@@ -88,7 +88,7 @@ export class AccountTokensRepository {
    * session the person had. Returns null when the token was already spent,
    * so two tabs racing can't both use it.
    */
-  async setPasswordWithToken(
+  async redeem(
     agencyId: string,
     change: { tokenHash: string; purpose: TokenPurpose; passwordHash: string; name?: string },
     actor: Actor,
