@@ -5,6 +5,7 @@ import { FilesPage } from "@/features/files/files-page";
 import { ProfilePage } from "@/features/profile/profile-page";
 import { ProjectsPage } from "@/features/projects/list/projects-page";
 import { ComingSoonPage } from "./coming-soon-page";
+import { PageError } from "./page-error";
 import { rootRoute } from "./routes/root-route";
 import { appRoute } from "./routes/app-route";
 import {
@@ -107,6 +108,7 @@ export const router = createRouter({
   routeTree,
   // Set for real by <RouterProvider context>, once the query client exists.
   context: { queryClient: undefined! },
+  defaultErrorComponent: PageError,
 });
 
 declare module "@tanstack/react-router" {

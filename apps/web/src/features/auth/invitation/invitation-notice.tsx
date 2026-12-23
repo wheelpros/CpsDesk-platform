@@ -30,7 +30,7 @@ export function InvitationNotice({ problem, isRetrying, onRetry }: InvitationNot
           aria-busy={isRetrying}
           onClick={onRetry}
         >
-          {t(isRetrying ? "auth.checkingInvitation" : "auth.tryAgain")}
+          {t(isRetrying ? "auth.checkingInvitation" : "shared.tryAgain")}
         </Button>
       ) : (
         <Button asChild size="lg" className={`mt-5 ${plainSubmit}`}>

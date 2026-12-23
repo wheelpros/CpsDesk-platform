@@ -63,6 +63,7 @@
   },
   "shared": {
     "emailNotDelivered": "لم تصل الرسالة",
+    "tryAgain": "حاول مرة أخرى",
     "cancel": "إلغاء",
     "close": "إغلاق",
     "save": "حفظ",

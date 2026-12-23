@@ -60,6 +60,7 @@
   },
   "shared": {
     "emailNotDelivered": "E-mail non remis",
+    "tryAgain": "Réessayer",
     "cancel": "Annuler",
     "close": "Fermer",
     "save": "Enregistrer",

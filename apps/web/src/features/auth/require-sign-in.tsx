@@ -1,5 +1,6 @@
 import { Navigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { SignedInUserContext } from "./signed-in-user";
 import { useCurrentUser } from "./use-session";
 
 /** Renders its children for a signed-in person, and sends everyone else to sign in first. */
@@ -19,5 +20,5 @@ export function RequireSignIn({ children }: { children: React.ReactNode }) {
       <Navigate to="/sign-in" search={{ redirect: here === "/" ? undefined : here }} replace />
     );
   }
-  return children;
+  return <SignedInUserContext.Provider value={user}>{children}</SignedInUserContext.Provider>;
 }
