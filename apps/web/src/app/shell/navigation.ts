@@ -111,7 +111,7 @@ const STAFF_MENU: readonly MenuItem[] = [
     badge: "activityReports",
     showWhileWaiting: true,
   },
-  { to: "/settings", label: "nav.settings", icon: Settings },
+  { to: "/settings", label: "nav.settings", icon: Settings, page: "settings.manage" },
 ];
 
 const CLIENT_MENU: readonly MenuItem[] = [
@@ -195,7 +195,7 @@ export function canOpen(person: MenuPerson, pathname: string, counts: ShellCount
   return Boolean(page && isOpen(person, page, counts));
 }
 
-/** Where to send someone who opened a page they can't: the first one they can. */
+/** Where to send someone who opened a page they can't: the first one they can, or their profile. */
 export function firstPage(person: MenuPerson, counts: ShellCounts = {}): MenuPath {
-  return menuFor(person, counts)[0]?.to ?? "/settings";
+  return menuFor(person, counts)[0]?.to ?? "/profile";
 }

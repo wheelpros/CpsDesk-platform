@@ -36,7 +36,7 @@ export function SettingsSectionPage() {
   const { section } = useParams({ from: "/app/settings/$section" });
   const can = useCan();
   const apps = useConnectedApps();
-  const { kind, role } = useSignedInUser();
+  const { kind } = useSignedInUser();
   // These sections are the agency's: a client's Settings is one page.
   if (kind === "client" || !isSettingsSection(section)) return <Navigate to="/settings" replace />;
   const { key } = SECTIONS[section];
@@ -51,7 +51,7 @@ export function SettingsSectionPage() {
       />
       {waiting ? (
         <LoadingRows />
-      ) : isSectionOpen(section, can, apps.managed, role === "director") ? (
+      ) : isSectionOpen(section, can, apps.managed) ? (
         <Content />
       ) : (
         <LoadFailure status={403} />

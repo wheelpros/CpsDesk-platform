@@ -8,7 +8,7 @@ import { isDirector } from "@cpsdesk/permissions";
 import { apiRequestOf } from "../../../core/http/api-request";
 import { OAuthService } from "../../oauth/oauth.service";
 
-/** The Director themself on the pilot host. A delegated Settings right is not enough. */
+/** The Director themself on the pilot host. No permission stands in for the role. */
 @Injectable()
 export class DirectorGuard implements CanActivate {
   constructor(private readonly oauth: OAuthService) {}

@@ -12,7 +12,7 @@ The release switch, Director policy for the specific app, personal approval and 
 | `permissions:write` | Settings → Roles and permissions, `permissions.manage` | `set_role_permissions`, `set_staff_permissions` |
 | `phase_deletion:write` | Projects, `pages.projects` and permission to edit the visible phase | `delete_phase` |
 
-Only the Director manages staff. `staff.manage` cannot be granted, and older grants are ignored. Permissions management belongs to the Director by default and can be delegated in Settings. A delegate cannot change their own role, manager, access or role permissions, grant a Director-only permission, or act on someone holding a Director-only permission. Nobody can edit the Director here or assign that role.
+Only the Director manages staff, permissions and company settings. `staff.manage`, `permissions.manage` and `settings.manage` cannot be granted to a role or a person, and older grants are ignored, so these choices are offered to the Director alone. Nobody can edit the Director here or assign that role.
 
 Staff and permission approvals record the approving role. A different role requires fresh approval for these choices. Phase deletion uses only the project visibility and editing rights held both at approval and at the time of the call. Granting a person more rights through Settings or a confirmed change does not expand existing approvals.
 
@@ -39,4 +39,4 @@ Invitation delivery and removal of stored phase files start after commit. If the
 
 ## Regression coverage
 
-The API isolation suites `mcp-admin-access`, `mcp-admin-changes` and `mcp-phase-deletion` exercise two replicas, foreign records, delegation, stale confirmations, replay and rollback. The consent browser tests and Connected Apps journeys cover unticked approvals, keyboard use, localization and accessibility.
+The API isolation suites `mcp-admin-access`, `mcp-admin-changes` and `mcp-phase-deletion` exercise two replicas, foreign records, Director-only permissions, stale confirmations, replay and rollback. The consent browser tests and Connected Apps journeys cover unticked approvals, keyboard use, localization and accessibility.

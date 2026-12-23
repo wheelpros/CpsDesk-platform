@@ -23,7 +23,7 @@ interface PersonAreaListProps {
 /** Their permissions under areas that fold shut, each with how many they would hold. */
 export function PersonAreaList({ rows, draft, onDraft, query, folding }: PersonAreaListProps) {
   const { t } = useTranslation();
-  const groups = matchingGroups(groupByArea(rows, { withDirector: true }), query, (permission) =>
+  const groups = matchingGroups(groupByArea(rows), query, (permission) =>
     t(permissionLabel(permission)),
   );
   if (groups.length === 0) {

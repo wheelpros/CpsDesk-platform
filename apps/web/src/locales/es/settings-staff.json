@@ -72,7 +72,6 @@
       "self_manager": "Nadie puede cambiar de quién depende.",
       "self_active": "No puedes desactivarte a ti mismo.",
       "self_permissions": "Nadie puede cambiar sus propios permisos.",
-      "holds_director_permission": "Esta persona tiene uno de los poderes del Director, así que solo el Director puede cambiarla.",
       "director_only_permission": "Solo el Director puede conceder los poderes del Director.",
       "own_role": "No puedes cambiar los permisos de tu propio rol.",
       "reports_to_loop": "Así dependería de alguien que depende de esa persona.",

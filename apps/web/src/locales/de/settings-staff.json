@@ -72,7 +72,6 @@
       "self_manager": "Niemand kann die eigenen Vorgesetzten ändern.",
       "self_active": "Sie können sich nicht selbst deaktivieren.",
       "self_permissions": "Niemand kann die eigenen Berechtigungen ändern.",
-      "holds_director_permission": "Diese Person hat eine Befugnis der Geschäftsführung, daher kann nur die Geschäftsführung sie ändern.",
       "director_only_permission": "Nur die Geschäftsführung kann Befugnisse der Geschäftsführung vergeben.",
       "own_role": "Sie können die Berechtigungen Ihrer eigenen Rolle nicht ändern.",
       "reports_to_loop": "Dann wäre die Person jemandem unterstellt, der ihr selbst unterstellt ist.",

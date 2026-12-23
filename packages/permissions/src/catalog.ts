@@ -42,7 +42,7 @@ interface PermissionDefinition {
   area: PermissionArea;
   /** Roles that hold it until the Director says otherwise. */
   roles: readonly StaffRole[];
-  /** Cannot be given to an entire staff role. */
+  /** The Director holds it alone: no role or person can be given it. */
   directorOnly?: true;
   /** Lifts a record limit, or erases or moves records: Settings asks before granting. */
   risky?: true;
@@ -128,13 +128,9 @@ export function isPermission(value: unknown): value is Permission {
   return typeof value === "string" && Object.hasOwn(PERMISSIONS, value);
 }
 
-export function isDirectorOnly(permission: Permission): boolean {
-  return "directorOnly" in PERMISSIONS[permission];
-}
-
-/** Staff management always requires the Director role, even on older installations. */
+/** Whether a role or person can be given it. Grants stored before a key became the Director's are ignored. */
 export function isAssignable(permission: Permission): boolean {
-  return permission !== "staff.manage";
+  return !("directorOnly" in PERMISSIONS[permission]);
 }
 
 export function isRisky(permission: Permission): boolean {

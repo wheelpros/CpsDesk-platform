@@ -139,12 +139,12 @@ Staff report on their own work at `/activity-reports`: a report of their own (`r
 
 ## Settings
 
-A hub at `/settings` with one page per section (`/settings/<section>`). Only the Director can open Staff or manage staff invitations. The `staff.manage` key ignores legacy grants and cannot be assigned. The Director can still delegate `settings.manage` for General, Branding, Sign-in page and Departments, and `permissions.manage` for Roles & permissions. The permission picker reads active staff names and roles through `/api/settings/permissions/people`. Routes are under `/api/settings`, and every change is recorded for Tracking.
+A hub at `/settings` with one page per section (`/settings/<section>`). Only the Director sees and opens it: `settings.manage`, `staff.manage` and `permissions.manage` cannot be assigned, and grants stored by older versions are ignored. Other staff who open a Settings address go to their first page, or to their profile if they have none. A client company's owner has their own page at the same address. The permission picker reads active staff names and roles through `/api/settings/permissions/people`. Routes are under `/api/settings`, and every change is recorded for Tracking.
 
 - **General**: the portal name (and its Arabic name), legal name, website, support email and WhatsApp, the starting language for new people, and the agency's time zone.
 - **Sign-in page**: up to eight slides (an image up to 10 MB, re-encoded to WebP, with a caption and an optional second line), shown, hidden and reordered. With none, the sign-in page keeps its built-in slides. `GET /api/agency/slides` serves the shown ones to visitors; a ninth answers 409 `slides_full`.
 - **Staff**: invite (a 7-day link by email), edit role, department and manager, resend an invitation, deactivate (which ends the person's sessions) and reactivate. Ten a page, filtered by role, department and status. The rules that keep the Director and each person's own account safe live in `modules/settings/access` and answer with a code the page names (`director.role`, `self.active`, `reports_to_loop` and so on).
-- **Roles & permissions**: a switch per role and permission, saved together, with a confirmation before granting wider access (`isRisky`). One person can be allowed or denied a single permission whatever their role. Only the Director grants the Director's own powers.
+- **Roles & permissions**: a switch per role and permission, saved together, with a confirmation before granting wider access (`isRisky`). One person can be allowed or denied a single permission whatever their role. The Director's own powers are not listed.
 - **Departments**: add, rename, archive and restore. An archived department keeps its people but takes no new ones.
 
 ## Tracking

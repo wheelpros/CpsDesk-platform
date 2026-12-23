@@ -6,11 +6,12 @@ import { confirm, prepare, type Send } from "../support/mcp/changes";
 import { mcpFixture } from "../support/mcp/fixture";
 import { caller, signInAs } from "../support/people";
 import { allowApps, everyApp } from "../support/mcp/policy";
+import { DIRECTOR_KEYS, storeOldGrants } from "../settings/director-grants";
 
 const fixture = mcpFixture(false, true, true, true, true, true, true);
 let send: Send;
 let admin: string;
-let delegate: string;
+let superAdmin: string;
 const staff = { name: "New colleague", role: "admin", departmentId: null, reportsToId: null };
 const invite = { ...staff, email: "person@example.test" };
 const choice = { permission: "team.overview", allowed: true };
@@ -22,7 +23,7 @@ beforeAll(async () => {
   const idOf = async (role: "admin" | "super_admin") =>
     (await call(await signInAs(portal.app, role, "demo"), "GET", "/api/auth/me")).json().id;
   admin = await idOf("admin");
-  delegate = await idOf("super_admin");
+  superAdmin = await idOf("super_admin");
   send = await staffConnection(fixture, [...ADMIN_SCOPES]);
 });
 
@@ -83,49 +84,39 @@ it("protects the Director and rejects ambiguous permission edits and reporting l
   });
 });
 
-it("does not widen old approvals and enforces delegated limits and permission loss", async () => {
-  const { portal, cookie } = fixture();
-  const call = caller(portal.app, "demo");
-  const session = await signInAs(portal.app, "super_admin", "demo");
-  const old = await staffConnection(fixture, ["profile:write"], session);
-  const grant = async (id: string, permissions: string[], allowed: boolean | null) => {
-    const result = await call(cookie, "PUT", "/api/settings/permissions/people/" + id, {
-      changes: permissions.map((permission) => ({ permission, allowed })),
+it("hands the Director's keys to nobody", async () => {
+  for (const permission of DIRECTOR_KEYS) {
+    const handOut = { changes: [{ permission, allowed: true }] };
+    await refused(send, "set_staff_permissions", { id: superAdmin, ...handOut });
+    await refused(send, "set_role_permissions", {
+      changes: [{ permission, allowed: true, role: "admin" }],
     });
-    expect(result.statusCode, result.body).toBe(200);
-  };
-  await refused(send, "set_staff_permissions", {
-    id: delegate,
-    changes: [{ ...choice, permission: "staff.manage" }],
-  });
-  await grant(delegate, ["permissions.manage"], true);
-  const listing = await (await old({ method: "tools/list" })).text();
-  expect(listing).toContain("update_my_profile");
-  expect(listing).not.toContain("add_staff");
-  expect(listing).not.toContain("set_staff_permissions");
-  // Keep a second write area so confirm_change remains available after revocation.
-  const managed = await staffConnection(fixture, ["permissions:write", "profile:write"], session);
-  await refused(managed, "set_role_permissions", { changes: [{ ...choice, role: "super_admin" }] });
-  await refused(managed, "set_staff_permissions", {
-    id: admin,
-    changes: [{ ...choice, permission: "staff.manage" }],
-  });
-  await refused(managed, "set_staff_permissions", { id: delegate, changes });
-  const tools = await (await managed({ method: "tools/list" })).text();
-  for (const name of ["add_staff", "update_staff", "assign_staff_to_manager", "set_staff_active"]) {
-    expect(tools).not.toContain(name);
   }
-  const proof = await prepare(managed, "set_staff_permissions", { id: admin, changes });
-  await grant(admin, ["settings.manage"], true);
-  expect(await confirm(managed, proof)).toHaveProperty("result.isError", true);
-  await grant(admin, ["settings.manage"], null);
-  const pending = await prepare(managed, "set_staff_permissions", { id: admin, changes });
-  await grant(delegate, ["permissions.manage"], null);
-  expect(await confirm(managed, pending)).toHaveProperty("result.isError", true);
-  expect(await (await managed({ method: "tools/list" })).text()).not.toContain(
-    "set_staff_permissions",
+});
+
+it("ignores grants of the Director's keys stored by an older version", async () => {
+  const { portal } = fixture();
+  await storeOldGrants(portal, "demo", superAdmin);
+  const session = await signInAs(portal.app, "super_admin", "demo");
+  const colleague = await staffConnection(fixture, ["profile:write"], session);
+  const listing = await (await colleague({ method: "tools/list" })).text();
+  expect(listing).toContain("update_my_profile");
+  for (const name of ["add_staff", "set_staff_permissions", "set_role_permissions"]) {
+    expect(listing).not.toContain(name);
+  }
+});
+
+it("refuses a confirmed change once the person's permissions moved on", async () => {
+  const { portal, cookie } = fixture();
+  const proof = await prepare(send, "set_staff_permissions", { id: admin, changes });
+  const moved = await caller(portal.app, "demo")(
+    cookie,
+    "PUT",
+    `/api/settings/permissions/people/${admin}`,
+    { changes },
   );
-  expect(portal.mail.lastTo(invite.email)).toBeUndefined();
+  expect(moved.statusCode, moved.body).toBe(200);
+  expect(await confirm(send, proof)).toHaveProperty("result.isError", true);
 });
 
 it("rechecks Director policy before applying a staff invitation", async () => {

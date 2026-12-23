@@ -10,7 +10,6 @@ import type { Actor } from "@cpsdesk/db";
 import {
   decide,
   isAssignable,
-  isDirectorOnly,
   isPermission,
   permissionChangeRefusal,
   PERMISSION_KEYS,
@@ -49,8 +48,8 @@ export class PermissionsSettingsService {
       ...change,
       permission: known(change.permission),
     }));
-    if (changes.some((change) => isDirectorOnly(change.permission))) {
-      throw new BadRequestException("permission: Only one person can be given this, never a role");
+    if (changes.some((change) => !isAssignable(change.permission))) {
+      throw new BadRequestException("permission: Only the Director holds this");
     }
     const acting = await this.actingStaffer(agencyId, actorId);
     for (const role of new Set(changes.map((change) => change.role))) {
@@ -69,7 +68,7 @@ export class PermissionsSettingsService {
     return this.roles(agencyId);
   }
 
-  /** Permission managers only need names and roles for the person picker. */
+  /** The person picker only needs names and roles. */
   async people(agencyId: string): Promise<StaffOption[]> {
     const people = await this.list.activePeople(agencyId);
     return people.filter((person) => person.role !== "director");

@@ -34,7 +34,7 @@ export interface MatrixViewProps extends RoleMatrixProps, MatrixState {
 export function RoleMatrix({ query, folding, ...props }: RoleMatrixProps & MatrixState) {
   const { t } = useTranslation();
   const isPhone = useIsPhone();
-  const areas = groupByArea(props.saved.rows, { withDirector: false });
+  const areas = groupByArea(props.saved.rows);
   const groups = matchingGroups(areas, query, (permission) => t(permissionLabel(permission)));
   const View = isPhone ? RoleList : RoleTable;
 

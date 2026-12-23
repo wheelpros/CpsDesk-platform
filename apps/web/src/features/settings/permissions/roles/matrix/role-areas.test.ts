@@ -26,7 +26,7 @@ const saved = {
     },
   ],
 } as unknown as RolePermissions;
-const groups = groupByArea(saved.rows, { withDirector: false });
+const groups = groupByArea(saved.rows);
 describe("heldIn and hasUnsaved", () => {
   const projects = groups.find((group) => group.area === "projects")!.rows;
 
