@@ -23,6 +23,13 @@ const json = (body: unknown, status = 200) => ({
 export const host = "mcp.cpsdesk.com";
 const form = { host, origin, "content-type": "application/x-www-form-urlencoded" };
 
+/** Where the callback's hand-off page sends the browser. */
+export function handoffTarget(html: string) {
+  const target = html.match(/http-equiv="refresh" content="0;url=([^"]+)"/)?.[1];
+  assert.ok(target, html);
+  return new URL(target.replaceAll("&#38;", "&"));
+}
+
 export type Gateway = Awaited<ReturnType<typeof startGateway>>;
 
 export async function startGateway() {
@@ -128,8 +135,8 @@ export async function startGateway() {
   async function authorize(app: App, company: string) {
     const { verifier, callback, headers } = await redirect(app, company);
     const done = await web.inject({ url: callback.pathname + callback.search, headers });
-    assert.equal(done.statusCode, 302, done.body);
-    const back = new URL(String(done.headers.location));
+    assert.equal(done.statusCode, 200, done.body);
+    const back = handoffTarget(done.body);
     assert.equal(back.origin + back.pathname, clients[app].redirect);
     assert.equal(back.searchParams.get("iss"), origin);
     assert.equal(back.searchParams.get("state"), "original");

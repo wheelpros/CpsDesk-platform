@@ -13,6 +13,8 @@ const bundle = z.object({
     install: z.string(),
     steps: z.string(),
     custom: z.string(),
+    returning: z.string(),
+    returnLink: z.string(),
   }),
 });
 const messages = new Map(
@@ -45,13 +47,38 @@ button:hover{filter:brightness(1.15)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 [role=alert]{color:var(--danger);margin-block:-.6rem 1rem}
 code{overflow-wrap:anywhere}
+a{color:var(--focus);font-weight:650}
 `;
-export function page(language = "", choice?: { ticket: string; app: App; failed?: boolean }) {
-  const langs = language
+function languageOf(header: string) {
+  const langs = header
     .toLowerCase()
     .split(",")
     .map((s) => s.trim().split(/[-;]/)[0]);
-  const lang = langs.map((l) => LOCALES.find((option) => option === l)).find(Boolean) ?? "en";
+  return langs.map((l) => LOCALES.find((option) => option === l)).find(Boolean) ?? "en";
+}
+const attribute = (value: string) => value.replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+function shell(lang: string, title: string, brand: string, body: string, head = "") {
+  return `<!doctype html><html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${head}
+ <title>${title} · CpsDesk</title><link rel="stylesheet" href="/connect.css"></head>
+ <body><main><header><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M22 11a8 8 0 1 0 0 10" stroke="var(--on-brand)" stroke-width="3" stroke-linecap="round"/></svg><bdi>${brand}</bdi></header><h1>${title}</h1>${body}</main></body></html>`;
+}
+/** A page, not a redirect, so the portal's form-action rule doesn't cover the hop to the app. */
+export function handoff(language: string, app: App, url: string) {
+  const lang = languageOf(language);
+  const t = messages.get(lang)!;
+  const name = clients[app].name;
+  const href = attribute(url);
+  return shell(
+    lang,
+    t.returning.replace("{{app}}", name),
+    "CpsDesk · " + name,
+    `<p><a href="${href}">${t.returnLink.replace("{{app}}", name)}</a></p>`,
+    `<meta http-equiv="refresh" content="0;url=${href}">`,
+  );
+}
+export function page(language = "", choice?: { ticket: string; app: App; failed?: boolean }) {
+  const lang = languageOf(language);
   const t = messages.get(lang)!;
   const heading = choice ? t.question : t.install;
   const content = choice
@@ -63,8 +90,10 @@ export function page(language = "", choice?: { ticket: string; app: App; failed?
  ${choice.failed ? '<p role="alert" id="error">' + t.error + "</p>" : ""}
  <button type="submit">${t.continueText}</button></form>`
     : `<p>${t.steps}</p><p>${t.custom}</p><code dir="ltr">${resource}</code>`;
-  return `<!doctype html><html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><head>
- <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>${heading} · CpsDesk</title><link rel="stylesheet" href="/connect.css"></head>
- <body><main><header><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M22 11a8 8 0 1 0 0 10" stroke="var(--on-brand)" stroke-width="3" stroke-linecap="round"/></svg><bdi>CpsDesk${choice ? " · " + clients[choice.app].name : ""}</bdi></header><h1>${heading}</h1>${content}</main></body></html>`;
+  return shell(
+    lang,
+    heading,
+    "CpsDesk" + (choice ? " · " + clients[choice.app].name : ""),
+    content,
+  );
 }

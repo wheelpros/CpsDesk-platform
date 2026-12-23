@@ -15,7 +15,7 @@ import type { Portal } from "../portal/portal.js";
 import type { Registry } from "../companies/registry.repository.js";
 import type { Remote } from "../portal/transport.js";
 import { digest, nonce, type Tickets } from "../connections/vault.js";
-import { page } from "../pages.js";
+import { handoff, page } from "../pages.js";
 import { limits } from "../rate.js";
 
 interface Services {
@@ -152,8 +152,12 @@ export function oauth(
         !(await registry.current(auth.company))
       )
         return invalid(reply);
-      if (!query.code || query.error)
-        return reply.redirect(destination(auth, { error: "access_denied" }));
+      const back = (fields: Record<string, string>) =>
+        reply
+          .header("referrer-policy", "no-referrer")
+          .type("text/html")
+          .send(handoff(req.headers["accept-language"] ?? "", app, destination(auth, fields)));
+      if (!query.code || query.error) return back({ error: "access_denied" });
       const proof = await portal.redeem(
         auth.company.host,
         app,
@@ -162,9 +166,8 @@ export function oauth(
         auth.verifier,
         AbortSignal.timeout(5500),
       );
-      if (!proof) return reply.redirect(destination(auth, { error: "access_denied" }));
-      const code = await tickets.issue("code", { ...auth, proof }, 90);
-      return reply.redirect(destination(auth, { code }));
+      if (!proof) return back({ error: "access_denied" });
+      return back({ code: await tickets.issue("code", { ...auth, proof }, 90) });
     },
   );
   server.post("/oauth/token", { config: { rateLimit: limits.oauth } }, async (req, reply) => {

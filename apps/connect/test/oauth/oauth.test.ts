@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { host } from "../../src/testing/gateway.js";
+import { handoffTarget, host } from "../../src/testing/gateway.js";
 import { fixture } from "../fixture.js";
 import { clients, resource, origin } from "../../src/oauth/profiles.js";
 import { nonce } from "../../src/connections/vault.js";
@@ -75,6 +75,26 @@ it("binds the callback to the issuer, browser, app and one-time state", async ()
       })
     ).statusCode,
   ).toBe(400);
+});
+it("hands a refusal back to the app with a page that leaks nothing in referrers", async () => {
+  const { web, redirect } = context();
+  const { callback, headers } = await redirect("claude", "alpha.example");
+  callback.searchParams.delete("code");
+  callback.searchParams.set("error", "access_denied");
+  const done = await web.inject({
+    url: callback.pathname + callback.search,
+    headers: { ...headers, "accept-language": "ar" },
+  });
+  expect(done.statusCode).toBe(200);
+  expect(done.headers["referrer-policy"]).toBe("no-referrer");
+  expect(done.headers["cache-control"]).toBe("no-store");
+  expect(done.body).toContain('lang="ar" dir="rtl"');
+  expect(done.body).not.toContain("<script");
+  const back = handoffTarget(done.body);
+  expect(back.origin + back.pathname).toBe(clients.claude.redirect);
+  expect(back.searchParams.get("error")).toBe("access_denied");
+  expect(back.searchParams.get("state")).toBe("original");
+  expect(done.body).toContain('<a href="' + back.href.replaceAll("&", "&#38;") + '"');
 });
 it.each(["claude", "chatgpt"] as const)(
   "redeems %s only once with correct PKCE, client and resource",
