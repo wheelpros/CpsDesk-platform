@@ -1,0 +1,2 @@
+ALTER TABLE "phase_assignments" ADD COLUMN "assignment_note" text;--> statement-breakpoint
+ALTER TABLE "phase_assignments" ADD CONSTRAINT "phase_assignments_assignment_note_length" CHECK (char_length("phase_assignments"."assignment_note") <= 2000);

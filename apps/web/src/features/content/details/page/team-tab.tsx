@@ -11,7 +11,8 @@ import { contentApi } from "../../content-api";
 import { OwnNote } from "../own-part/own-note";
 import { OwnStatusSelect } from "../own-part/own-status-select";
 import { useRefreshContent } from "../own-part/use-refresh-content";
-import { WorkStatusPill } from "../own-part/work-status-pill";
+import { AssignmentNote } from "@/shared/team/assignment-note";
+import { ProgressPill } from "@/shared/team/progress-pill";
 import { DetailPanel } from "@/shared/ui/detail-panel";
 
 /** What only the agency sees: who works on it and how far each is, and the team's files. */
@@ -70,15 +71,10 @@ function TeamPeople({ post }: { post: StaffPost }) {
               {mine ? (
                 <OwnStatusSelect postId={post.id} part={person} />
               ) : (
-                <WorkStatusPill status={person.status} />
+                <ProgressPill status={person.status} />
               )}
             </div>
-            {person.assignmentNote && (
-              <p className="whitespace-pre-wrap text-sm">
-                <strong>{t("content.form.assignmentNote")} </strong>
-                <bdi>{person.assignmentNote}</bdi>
-              </p>
-            )}
+            <AssignmentNote note={person.assignmentNote} />
             {mine ? (
               <OwnEstimate
                 part={person}

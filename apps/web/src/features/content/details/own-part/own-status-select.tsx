@@ -7,9 +7,9 @@ import {
 import type { QueryKey } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useOwnStatus } from "@/shared/estimates/use-own-status";
+import { ProgressSelect } from "@/shared/team/progress-select";
 import { contentApi } from "../../content-api";
 import { useRefreshContent } from "./use-refresh-content";
-import { WorkStatusSelect } from "./work-status-select";
 
 interface OwnStatusSelectProps {
   postId: string;
@@ -30,7 +30,7 @@ export function OwnStatusSelect({ postId, part, wide, alsoRefresh }: OwnStatusSe
   });
   return (
     <>
-      <WorkStatusSelect
+      <ProgressSelect
         value={own.status}
         onChange={own.setStatus}
         options={CONTENT_WORK_STATUSES.filter((next) => canSetContentStatus(part, next))}

@@ -25,9 +25,6 @@
       "showImage": "Show {{name}}"
     },
     "work": {
-      "todo": "To do",
-      "in_progress": "In progress",
-      "done": "Done",
       "mine": "My progress",
       "saved": "Your progress was saved.",
       "myNote": "My note on this post",

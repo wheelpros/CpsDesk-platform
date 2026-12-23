@@ -1,0 +1,21 @@
+{
+  "workTeam": {
+    "status": {
+      "todo": "Por hacer",
+      "in_progress": "En curso",
+      "done": "Hecho"
+    },
+    "statusOf": "Progreso de {{name}}",
+    "remove": "Quitar a {{name}}",
+    "assignmentNote": "Nota de la tarea",
+    "assignmentNoteFor": "Nota de la tarea para {{name}}",
+    "nobody": "Todavía no hay nadie trabajando en esto.",
+    "nobodyElse": "No se puede añadir a nadie más.",
+    "add": "Añadir una persona",
+    "search": "Buscar personas",
+    "full": "No se pueden añadir más personas.",
+    "doneCount_one": "{{count}} de {{total}} hecha",
+    "doneCount_many": "{{count}} de {{total}} hechas",
+    "doneCount_other": "{{count}} de {{total}} hechas"
+  }
+}

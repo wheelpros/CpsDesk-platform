@@ -77,6 +77,7 @@ export function presentPhase(
       name: teammate.name,
       role: teammate.role,
       photoUrl: photoUrlOf(teammate.id, teammate.photoSha256),
+      assignmentNote: teammate.assignmentNote,
       workNote: teammate.workNote,
       status: teammate.status,
       requireEstimate: teammate.requireEstimate,

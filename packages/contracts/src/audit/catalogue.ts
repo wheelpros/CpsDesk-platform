@@ -86,6 +86,7 @@ export const AUDIT_ACTIONS = {
   "content.updated": action("content", post),
   "content.deleted": action("content", { title: text, files: count }),
   "content.team_changed": action("content", { added: people, removed: people }),
+  "content.team_status_set": action("content"),
   "content.own_status_changed": action("content", { status: status("work") }),
   "content.own_estimate_changed": action("content", { estimateMinutes: minutes }),
   "content.own_note_changed": action("content"),

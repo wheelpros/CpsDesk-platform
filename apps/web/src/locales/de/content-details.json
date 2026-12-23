@@ -25,9 +25,6 @@
       "showImage": "{{name}} anzeigen"
     },
     "work": {
-      "todo": "Zu erledigen",
-      "in_progress": "In Arbeit",
-      "done": "Erledigt",
       "mine": "Mein Fortschritt",
       "saved": "Ihr Fortschritt wurde gespeichert.",
       "myNote": "Meine Notiz zu diesem Beitrag",

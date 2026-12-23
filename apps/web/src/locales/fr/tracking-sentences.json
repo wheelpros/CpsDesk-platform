@@ -71,6 +71,7 @@
         "updated": "<who>{{who}}</who> a modifié la publication <what>{{what}}</what>",
         "deleted": "<who>{{who}}</who> a supprimé la publication <what>{{what}}</what>",
         "team_changed": "<who>{{who}}</who> a changé l’équipe de <what>{{what}}</what>",
+        "team_status_set": "<who>{{who}}</who> a défini l’avancement de l’équipe sur <what>{{what}}</what>",
         "own_status_changed": "<who>{{who}}</who> a mis à jour son avancement sur <what>{{what}}</what>",
         "own_estimate_changed": "<who>{{who}}</who> a modifié son estimation de temps sur <what>{{what}}</what>",
         "own_note_changed": "<who>{{who}}</who> a mis à jour sa note sur <what>{{what}}</what>",

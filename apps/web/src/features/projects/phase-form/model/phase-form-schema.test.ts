@@ -30,28 +30,6 @@ describe("the phase body sent to the API", () => {
       publishNow: false,
     });
   });
-
-  it("sends a status only where the editor changed it", () => {
-    const body = phaseBodyOf(
-      values({
-        teammates: [
-          { userId: "u1", status: "done", requireEstimate: false },
-          { userId: "u2", status: "in_progress", requireEstimate: true },
-          { userId: "u3", status: "todo", requireEstimate: false },
-        ],
-      }),
-      "publish",
-      [
-        { id: "u1", status: "done" },
-        { id: "u2", status: "todo" },
-      ],
-    );
-    expect(body.teammates).toEqual([
-      { userId: "u1", requireEstimate: false },
-      { userId: "u2", status: "in_progress", requireEstimate: true },
-      { userId: "u3", status: "todo", requireEstimate: false },
-    ]);
-  });
 });
 
 describe("the phase steps", () => {

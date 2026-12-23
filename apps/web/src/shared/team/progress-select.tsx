@@ -1,35 +1,35 @@
-import { CONTENT_WORK_STATUSES, type ContentWorkStatus } from "@cpsdesk/contracts";
+import { ASSIGNMENT_STATUSES, type AssignmentStatus } from "@cpsdesk/contracts";
 import type { Ref } from "react";
 import { useTranslation } from "react-i18next";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 
-interface WorkStatusSelectProps {
-  value: ContentWorkStatus;
-  onChange: (status: ContentWorkStatus) => void;
+interface ProgressSelectProps {
+  value: AssignmentStatus;
+  onChange: (status: AssignmentStatus) => void;
   /** Says whose progress it is, since the select shows only the status. */
   label: string;
   /** Full width on a phone card; a fixed width in a row. */
   wide?: boolean;
   disabled?: boolean;
   triggerRef?: Ref<HTMLButtonElement>;
-  options?: readonly ContentWorkStatus[];
+  options?: readonly AssignmentStatus[];
 }
 
-/** To do, in progress or done: someone's progress on a post. */
-export function WorkStatusSelect({
+/** To do, in progress or done: someone's part of a phase or post. */
+export function ProgressSelect({
   value,
   onChange,
   label,
   wide,
   disabled,
   triggerRef,
-  options = CONTENT_WORK_STATUSES,
-}: WorkStatusSelectProps) {
+  options = ASSIGNMENT_STATUSES,
+}: ProgressSelectProps) {
   const { t } = useTranslation();
   return (
     <Select
       value={value}
-      onValueChange={(next) => onChange(next as ContentWorkStatus)}
+      onValueChange={(next) => onChange(next as AssignmentStatus)}
       disabled={disabled}
     >
       <SelectTrigger
@@ -42,7 +42,7 @@ export function WorkStatusSelect({
       <SelectContent>
         {options.map((status) => (
           <SelectItem key={status} value={status}>
-            {t(`content.work.${status}`)}
+            {t(`workTeam.status.${status}`)}
           </SelectItem>
         ))}
       </SelectContent>

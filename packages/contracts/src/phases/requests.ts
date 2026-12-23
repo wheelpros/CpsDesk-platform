@@ -21,14 +21,16 @@ const phaseLinkSchema = optionalText(PHASE_LINK_MAX_LENGTH).refine(
 );
 
 /**
- * Who is on the phase. Whoever edits the phase may set each person's status;
- * left out, it stays as it is, and so does whether they are asked for an
- * estimate. What each person does is theirs to write
- * (PUT .../my-note), and they set their own status too (PUT .../my-status).
+ * Who is on the phase. Whoever edits the phase may set each person's status and
+ * what is asked of them; anything left out stays as it is. Each person's work
+ * note is theirs to write (PUT .../my-note), and they set their own status too
+ * (PUT .../my-status).
  */
 export const phaseTeammateInputSchema = z.object({
   userId: z.uuid(),
   status: z.enum(ASSIGNMENT_STATUSES).optional(),
+  /** What they are asked to do. Empty clears it. */
+  assignmentNote: z.string().trim().max(WORK_NOTE_MAX_LENGTH).optional(),
   /** Ask them how long it will take before they start. */
   requireEstimate: z.boolean().optional(),
 });

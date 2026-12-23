@@ -27,7 +27,7 @@ export interface PostSaved {
  * file that fails doesn't undo the post, and is named instead.
  */
 export async function savePost(save: PostSave): Promise<PostSaved> {
-  const body = postBodyOf(save.values, save.intent);
+  const body = postBodyOf(save.values, save.intent, save.post?.teammates);
   const id = save.post
     ? (await contentApi.update(save.post.id, { ...body, version: save.post.version })).id
     : (await contentApi.create({ ...body, idempotencyKey: save.idempotencyKey })).id;

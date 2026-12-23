@@ -9,7 +9,7 @@ import { OwnPartRepository } from "./own-part.repository";
 
 const NOT_ON_POST = "You aren't on this post";
 
-/** A teammate's own part of a post: only they set it, nobody sets it for them. */
+/** A teammate's own part of a post: their progress, estimate and work note. */
 @Injectable()
 export class OwnPartService {
   constructor(

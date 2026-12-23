@@ -11,7 +11,7 @@ Use synthetic records in two agencies. Start with the affected role and repeat t
 
 ## A project or assignment disappears
 
-Check agency, staff membership, project visibility, then phase membership. A manager still needs the manager permission. A phase assignee must belong to the project. Reproduce with two assignees and save an editor change after one person updates progress. Verify both histories and the unaffected phase. See [project visibility](../../apps/api/test/api/projects/project-visibility.test.ts) and [phase assignments](../../apps/api/test/api/projects/phase-assignments.test.ts).
+Check agency, staff membership, project visibility, then phase membership. A manager still needs the manager permission. A phase assignee must belong to the project. Whoever may manage the team of a phase or post can set anyone's progress; send a person's status only when the editor changed it. Reproduce with two assignees and save an editor change after one person updates progress. Verify both histories and the unaffected phase. See [project visibility](../../apps/api/test/api/projects/project-visibility.test.ts) and [phase assignments](../../apps/api/test/api/projects/phase-assignments.test.ts).
 
 ## A client reports an unexpected approval
 

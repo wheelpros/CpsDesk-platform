@@ -8,12 +8,12 @@ import {
   CONTENT_TEAMMATE_LIMIT,
   CONTENT_TITLE_MAX_LENGTH,
   CONTENT_TYPES,
-  CONTENT_WORK_NOTE_MAX_LENGTH,
   type ContentStage,
   type StaffPost,
 } from "@cpsdesk/contracts";
 import { z } from "zod";
 import { askOnSaveSchema, dontAsk } from "@/features/approvals/ask-on-save";
+import { teamBodyOf, teamMemberForm, teamMembersOf } from "@/shared/team/team-member";
 
 const webLink = (value: string) => {
   if (!value.trim()) return true;
@@ -41,15 +41,7 @@ export const postForm = z.object({
     .string()
     .max(CONTENT_LINK_MAX_LENGTH, "content.form.tooLong")
     .refine(webLink, "content.form.linkInvalid"),
-  teammates: z
-    .array(
-      z.object({
-        userId: z.string(),
-        assignmentNote: z.string().max(CONTENT_WORK_NOTE_MAX_LENGTH),
-        requireEstimate: z.boolean(),
-      }),
-    )
-    .max(CONTENT_TEAMMATE_LIMIT, "content.form.tooManyPeople"),
+  teammates: z.array(teamMemberForm).max(CONTENT_TEAMMATE_LIMIT, "workTeam.full"),
   priority: z.enum(CONTENT_PRIORITIES),
   dueDate: z.string(),
   notes: z.string().max(CONTENT_NOTES_MAX_LENGTH, "content.form.tooLong"),
@@ -106,11 +98,7 @@ export const postValuesOf = (post: StaffPost): PostFormValues => ({
   shape: post.shape,
   caption: post.caption,
   link: post.link ?? "",
-  teammates: post.teammates.map((person) => ({
-    userId: person.id,
-    assignmentNote: person.assignmentNote ?? "",
-    requireEstimate: person.requireEstimate,
-  })),
+  teammates: teamMembersOf(post.teammates),
   priority: post.priority,
   dueDate: post.dueDate ?? "",
   notes: post.notes ?? "",
@@ -132,7 +120,11 @@ export const stageAfterSave = (values: PostFormValues, intent: SaveIntent): Cont
  * The body the API takes: empty fields are none. A draft carries no date, and
  * publishing without one publishes now.
  */
-export const postBodyOf = (values: PostFormValues, intent: SaveIntent) => {
+export const postBodyOf = (
+  values: PostFormValues,
+  intent: SaveIntent,
+  savedTeam?: StaffPost["teammates"],
+) => {
   const publishing = intent === "publish";
   const date = publishing ? values.date : "";
   return {
@@ -149,6 +141,6 @@ export const postBodyOf = (values: PostFormValues, intent: SaveIntent) => {
     date: date || null,
     time: date && values.time ? values.time : null,
     publishNow: publishing && !date,
-    teammates: values.teammates,
+    teammates: teamBodyOf(values.teammates, savedTeam),
   };
 };

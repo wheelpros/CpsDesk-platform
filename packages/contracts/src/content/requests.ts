@@ -44,12 +44,16 @@ const postFields = z.object({
   date: isoDateSchema.nullable(),
   time: timeSchema.nullable(),
   publishNow: z.boolean(),
-  /** Who works on it. Only assignees change progress. */
+  /**
+   * Who works on it. Whoever manages the post's team may set each person's
+   * progress; left out, it stays as it is. They set their own too
+   * (PUT .../my-status).
+   */
   teammates: z
     .array(
       z.object({
         userId: z.uuid(),
-        status: z.literal("todo").optional(),
+        status: z.enum(CONTENT_WORK_STATUSES).optional(),
         assignmentNote: z.string().trim().max(CONTENT_WORK_NOTE_MAX_LENGTH).optional(),
         requireEstimate: z.boolean().optional(),
       }),

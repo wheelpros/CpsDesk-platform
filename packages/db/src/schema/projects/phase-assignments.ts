@@ -26,6 +26,9 @@ export const phaseAssignments = pgTable(
       .references(() => agencies.id, { onDelete: "restrict" }),
     phaseId: uuid("phase_id").notNull(),
     userId: uuid("user_id").notNull(),
+    /** What the phase's editor asks of them. */
+    assignmentNote: text("assignment_note"),
+    /** What they say they do, in their own words. */
     workNote: text("work_note"),
     status: text("status", { enum: ASSIGNMENT_STATUSES }).notNull().default("todo"),
     /** Whether they must say how long it will take before starting. */
@@ -36,6 +39,10 @@ export const phaseAssignments = pgTable(
   (t) => [
     primaryKey({ columns: [t.agencyId, t.phaseId, t.userId] }),
     index("phase_assignments_user_idx").on(t.agencyId, t.userId),
+    check(
+      "phase_assignments_assignment_note_length",
+      sql`char_length(${t.assignmentNote}) <= 2000`,
+    ),
     check("phase_assignments_work_note_length", sql`char_length(${t.workNote}) <= 2000`),
     check("phase_assignments_status_check", sql`${t.status} in ('todo', 'in_progress', 'done')`),
     check(

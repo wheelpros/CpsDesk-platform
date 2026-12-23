@@ -71,6 +71,7 @@
         "updated": "<who>{{who}}</who> edited the post <what>{{what}}</what>",
         "deleted": "<who>{{who}}</who> deleted the post <what>{{what}}</what>",
         "team_changed": "<who>{{who}}</who> changed the team on <what>{{what}}</what>",
+        "team_status_set": "<who>{{who}}</who> set the team's progress on <what>{{what}}</what>",
         "own_status_changed": "<who>{{who}}</who> updated their progress on <what>{{what}}</what>",
         "own_estimate_changed": "<who>{{who}}</who> changed their time estimate on <what>{{what}}</what>",
         "own_note_changed": "<who>{{who}}</who> updated their note on <what>{{what}}</what>",

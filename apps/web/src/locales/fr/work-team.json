@@ -1,0 +1,21 @@
+{
+  "workTeam": {
+    "status": {
+      "todo": "À faire",
+      "in_progress": "En cours",
+      "done": "Terminé"
+    },
+    "statusOf": "Avancement de {{name}}",
+    "remove": "Retirer {{name}}",
+    "assignmentNote": "Consigne individuelle",
+    "assignmentNoteFor": "Consigne individuelle pour {{name}}",
+    "nobody": "Personne n’y travaille encore.",
+    "nobodyElse": "Personne d’autre ne peut être ajouté.",
+    "add": "Ajouter une personne",
+    "search": "Rechercher des personnes",
+    "full": "Impossible d’ajouter d’autres personnes.",
+    "doneCount_one": "{{count}} sur {{total}} terminée",
+    "doneCount_many": "{{count}} sur {{total}} terminées",
+    "doneCount_other": "{{count}} sur {{total}} terminées"
+  }
+}

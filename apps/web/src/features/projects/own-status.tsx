@@ -2,22 +2,9 @@ import type { AssignmentStatus, EstimatedPart } from "@cpsdesk/contracts";
 import type { QueryKey } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useOwnStatus } from "@/shared/estimates/use-own-status";
-import { Badge } from "@/shared/ui/badge";
-import { AssignmentStatusSelect } from "./assignment-status-select";
+import { ProgressSelect } from "@/shared/team/progress-select";
 import { projectsApi } from "./projects-api";
 import { useRefreshProjects } from "./use-refresh-projects";
-
-const VARIANT = { todo: "neutral", in_progress: "warn", done: "success" } as const;
-
-/** Someone else's progress on a phase: shown, never set by anyone but them. */
-export function StatusPill({ status, size }: { status: AssignmentStatus; size?: "sm" | "md" }) {
-  const { t } = useTranslation();
-  return (
-    <Badge variant={VARIANT[status]} size={size}>
-      {t(`projects.assignment.${status}`)}
-    </Badge>
-  );
-}
 
 interface OwnStatusSelectProps {
   projectId: string;
@@ -46,7 +33,7 @@ export function OwnStatusSelect({
   });
   return (
     <>
-      <AssignmentStatusSelect
+      <ProgressSelect
         value={own.status}
         onChange={own.setStatus}
         triggerRef={own.trigger}

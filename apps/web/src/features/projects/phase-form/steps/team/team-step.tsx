@@ -1,11 +1,16 @@
-import type { PhaseFileKind, PhaseTeamOptions, StaffPhase } from "@cpsdesk/contracts";
+import {
+  PHASE_TEAMMATE_LIMIT,
+  type PhaseFileKind,
+  type PhaseTeamOptions,
+  type StaffPhase,
+} from "@cpsdesk/contracts";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { TeamField } from "@/shared/team/team-field";
 import type { FileChanges } from "@/shared/ui/files/files-field";
 import { FormCard } from "@/shared/ui/form-steps/form-card";
 import { MediaFields } from "../../parts/media-fields";
 import { NotesField } from "./notes/notes-field";
-import { PeopleField } from "./people/people-field";
 import type { PhaseFormValues } from "../../model/phase-form-schema";
 import { PhaseStepHeading } from "../phase-step-heading";
 import { WorkFields } from "./work-fields";
@@ -30,11 +35,12 @@ export function TeamStep({ form, people, phase, files, onFiles, disabled }: Team
           control={form.control}
           name="teammates"
           render={({ field }) => (
-            <PeopleField
+            <TeamField
               people={people}
+              saved={phase?.teammates}
               value={field.value}
               onChange={field.onChange}
-              phase={phase}
+              limit={PHASE_TEAMMATE_LIMIT}
               disabled={disabled}
             />
           )}
