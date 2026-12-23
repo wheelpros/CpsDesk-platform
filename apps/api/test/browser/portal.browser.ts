@@ -103,8 +103,9 @@ describe.runIf(process.env.MCP_LOCAL_PORTAL === "1")("built staff portal", () =>
         url.searchParams.set("client_id", client_id);
         await page.goto(url.href);
         await login(page, locale);
-        expect(await page.locator("h2").innerText()).toBe(client);
-        const domain = page.locator('h2 + p bdi[dir="ltr"]');
+        expect(await page.locator("h1 bdi").innerText()).toBe(client);
+        expect(await page.locator(".app > span > bdi").first().innerText()).toBe(client);
+        const domain = page.locator('.app bdi[dir="ltr"]');
         expect(await domain.innerText()).toBe(new URL(redirect_uri).hostname);
         expect(await domain.isVisible()).toBe(true);
         await checkPage(page, locale);
@@ -195,12 +196,16 @@ describe.runIf(process.env.MCP_LOCAL_PORTAL === "1")("built client portal", () =
         await page.goto(request.url.href);
         await login(page, locale, "client@acme.test");
         const boxes = page.getByRole("checkbox");
-        expect(await boxes.count()).toBe(CLIENT_SCOPES.length);
+        const views = CLIENT_SCOPES.filter((scope) => scope.endsWith(":read"));
+        expect(await boxes.count()).toBe(views.length);
         expect(await page.locator("input:checked").count()).toBe(0);
         await checkPage(page, locale);
         await page.keyboard.press("Tab");
         await page.keyboard.press("Space");
         expect(await boxes.first().isChecked()).toBe(true);
+        await page.locator("summary").focus();
+        await page.keyboard.press("Enter");
+        expect(await boxes.count()).toBe(CLIENT_SCOPES.length);
         await page.locator('button[value="allow"]').click();
         await page.waitForURL((u) => u.origin + u.pathname === request.redirect_uri);
         const response = await exchange(server.fetch, {
