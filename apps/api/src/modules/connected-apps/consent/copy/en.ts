@@ -1,12 +1,9 @@
 import { clientCopy } from "../client-copy";
 import type { AccessCopy } from "./access-copy.types";
+import { en as enNames } from "./names/en";
 
 export const en: AccessCopy = {
-  actions: "Choose what the app can do",
-  changes:
-    "The app can read your name, company and approved access. Confirm each change in chat after checking the summary. Marking items as read needs no confirmation.",
-  choose: "Choose what it can view",
-  limit: "It sees only what you can see. You can untick anything you don't want to share.",
+  names: enNames,
   areas: {
     ...clientCopy.en,
     "team_forms:read": "Team forms, your answers and the team answers you can see",
