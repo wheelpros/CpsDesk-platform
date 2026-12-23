@@ -85,7 +85,7 @@ export function AcceptForm({ token, invitation, accept }: AcceptFormProps) {
       </FormField>
       <FormField
         label={t("auth.createPassword")}
-        hint={<PasswordLengthHint length={password.length} />}
+        hint={<PasswordLengthHint password={password} />}
         error={errors.password && t(errors.password.message!, { count: PASSWORD_MIN_LENGTH })}
       >
         {({ id, describedBy, isInvalid }) => (

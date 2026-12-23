@@ -159,11 +159,14 @@ describe("changing the password", () => {
     expect(res.statusCode).toBe(401);
   });
 
-  it("refuses short new passwords", async () => {
+  it.each([
+    ["short", "short"],
+    ["only spaces", " ".repeat(12)],
+  ])("refuses a new password that is %s", async (_, newPassword) => {
     const cookie = await signIn(testApp.app, "acme");
     const res = await request("POST", "/api/auth/password", "acme", {
       cookie,
-      payload: { currentPassword: "demo-password-1", newPassword: "short" },
+      payload: { currentPassword: "demo-password-1", newPassword },
     });
     expect(res.statusCode).toBe(400);
   });
