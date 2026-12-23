@@ -1,12 +1,9 @@
 import { clientCopy } from "../client-copy";
 import type { AccessCopy } from "./access-copy.types";
+import { it as itNames } from "./names/it";
 
 export const it: AccessCopy = {
-  actions: "Scegli cosa può fare l’app",
-  changes:
-    "L’app legge il tuo nome, l’azienda e gli accessi approvati. Verifica il riepilogo e conferma ogni modifica in chat. Segnare come letto non richiede conferma.",
-  choose: "Scegli cosa può consultare",
-  limit: "Vede solo ciò che puoi vedere tu. Deseleziona ciò che non vuoi condividere.",
+  names: itNames,
   areas: {
     ...clientCopy.it,
     "team_forms:read": "Moduli del team, le tue risposte e quelle del team che puoi vedere",

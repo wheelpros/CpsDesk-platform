@@ -46,13 +46,15 @@ it.each(["en", "ar", "fr", "de", "es", "it"])(
       const page = await context.newPage();
       await page.goto(request.url.href);
       const boxes = page.getByRole("group").getByRole("checkbox");
-      expect(await boxes.count()).toBe(areas.length);
-      for (const box of (await boxes.all()).slice(3)) expect(await box.isChecked()).toBe(false);
-      await checkPage(page, locale);
-
       await page.keyboard.press("Tab");
       await page.keyboard.press("Space");
       expect(await boxes.first().isChecked()).toBe(false);
+
+      await page.locator("summary").focus();
+      await page.keyboard.press("Enter");
+      expect(await boxes.count()).toBe(areas.length);
+      for (const box of (await boxes.all()).slice(3)) expect(await box.isChecked()).toBe(false);
+      await checkPage(page, locale);
       await page.locator('button[value="allow"]').click();
       await page.waitForURL((url) => url.origin + url.pathname === request.redirect_uri);
       const reply = await exchange(server.fetch, {

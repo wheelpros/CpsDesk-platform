@@ -48,8 +48,9 @@ for (const locale of ["en", "ar", "fr", "de", "es", "it"]) {
         expect(consent?.headers()["content-security-policy"]?.split("form-action ")[1]).toBe(
           "'self' " + new URL(redirect_uri).origin,
         );
-        expect(await page.locator("h2").innerText()).toBe(client);
-        const domain = page.locator('h2 + p bdi[dir="ltr"]');
+        expect(await page.locator("h1 bdi").innerText()).toBe(client);
+        expect(await page.locator(".app > span > bdi").first().innerText()).toBe(client);
+        const domain = page.locator('.app bdi[dir="ltr"]');
         expect(await domain.innerText()).toBe(new URL(redirect_uri).hostname);
         expect(await domain.isVisible()).toBe(true);
         await checkPage(page, locale);
