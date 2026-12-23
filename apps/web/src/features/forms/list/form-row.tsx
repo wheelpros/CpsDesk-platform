@@ -12,7 +12,7 @@ export function FormRow({ form, onOpen }: FormRowProps) {
     <button
       type="button"
       onClick={onOpen}
-      className="flex min-h-17 w-full items-center gap-3 px-3.5 py-3 text-start hover:bg-nav-hover tablet:gap-5 tablet:px-4.5"
+      className="flex min-h-17 min-w-0 flex-1 items-center gap-3 px-3.5 py-3 text-start tablet:gap-5 tablet:px-4.5"
     >
       <span className="grid min-w-0 flex-1 gap-0.5">
         <span className="truncate text-[15px] font-bold" title={form.title}>

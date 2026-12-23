@@ -1,31 +1,25 @@
 import type { TeamFormDetail } from "@cpsdesk/contracts";
-import { useQuery, useMutation } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { ArrowLeft, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { errorMessage } from "@/shared/lib/error-message";
 import { useFormatDate } from "@/shared/lib/time/dates";
 import { Button } from "@/shared/ui/button";
-import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { FormCard } from "@/shared/ui/form-steps/form-card";
 import { LoadFailure } from "@/shared/ui/load-failure";
-import { toast } from "@/shared/ui/sonner";
 import { BRAND_TINT } from "../forms/common/form-tint";
 import { QuestionSheet } from "../forms/reader/question-sheet";
 import { AnswerTeamForm } from "./answer/answer-team-form";
-import { DeleteTeamFormButton } from "./delete-team-form-button";
+import { DeleteTeamFormDialog } from "./manage/delete-team-form-dialog";
+import { TeamFormStateDialog } from "./manage/team-form-state-dialog";
 import { TeamResults } from "./results/team-results";
-import { teamApi, useRefreshTeamForms } from "./team-api";
+import { teamFormQuery } from "./team-api";
 
 export function TeamDetail({ id }: { id: string }) {
   const { t } = useTranslation();
   const date = useFormatDate();
-  const {
-    data: form,
-    isPending,
-    error,
-  } = useQuery({ queryKey: ["team-forms", "detail", id], queryFn: () => teamApi.open(id) });
+  const { data: form, isPending, error } = useQuery(teamFormQuery(id));
   return (
     <section className="mx-auto grid max-w-3xl gap-5 wrap-anywhere" style={BRAND_TINT}>
       <Button variant="ghost" className="justify-self-start" asChild>
@@ -52,12 +46,7 @@ export function TeamDetail({ id }: { id: string }) {
                 )}
               </p>
             </div>
-            {form.canManage && (
-              <div className="flex flex-wrap gap-2">
-                <StateButton form={form} />
-                <DeleteTeamFormButton form={form} />
-              </div>
-            )}
+            {form.canManage && <ManageButtons form={form} />}
           </header>
           {form.description && (
             <p className="whitespace-pre-line">
@@ -81,41 +70,28 @@ export function TeamDetail({ id }: { id: string }) {
   );
 }
 
-function StateButton({ form }: { form: TeamFormDetail }) {
+function ManageButtons({ form }: { form: TeamFormDetail }) {
   const { t } = useTranslation();
-  const [confirm, setConfirm] = useState(false);
-  const refresh = useRefreshTeamForms();
-  const state = useMutation({
-    mutationFn: () => teamApi.state(form.id, !form.closed),
-    onSuccess: (changed) => {
-      setConfirm(false);
-      if (changed.closed) toast.warning(t("teamForms.closed"));
-      else toast.success(t("teamForms.open"));
-      void refresh(changed);
-    },
-    onError: (error) => {
-      setConfirm(false);
-      toast.error(errorMessage(error, t));
-      void refresh();
-    },
-  });
-  const label = t(form.closed ? "teamForms.reopen" : "teamForms.close");
+  const navigate = useNavigate();
+  const [task, setTask] = useState<"state" | "delete" | null>(null);
+  const close = () => setTask(null);
   return (
-    <>
-      <Button variant="secondary" onClick={() => setConfirm(true)}>
-        {label}
+    <div className="flex flex-wrap gap-2">
+      <Button variant="secondary" onClick={() => setTask("state")}>
+        {t(form.closed ? "teamForms.reopen" : "teamForms.close")}
       </Button>
-      <ConfirmDialog
-        open={confirm}
-        onOpenChange={setConfirm}
-        title={label}
-        description={t(form.closed ? "teamForms.reopenHint" : "teamForms.closeHint")}
-        confirmLabel={label}
-        cancelLabel={t("shared.cancel")}
-        variant="primary"
-        onConfirm={() => state.mutate()}
-        pending={state.isPending}
-      />
-    </>
+      <Button variant="secondary" onClick={() => setTask("delete")}>
+        <Trash2 aria-hidden />
+        {t("forms.action.delete")}
+      </Button>
+      {task === "state" && <TeamFormStateDialog form={form} onClose={close} />}
+      {task === "delete" && (
+        <DeleteTeamFormDialog
+          form={form}
+          onClose={close}
+          onDeleted={() => navigate({ to: "/forms", search: { team: true } })}
+        />
+      )}
+    </div>
   );
 }

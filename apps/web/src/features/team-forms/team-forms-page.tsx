@@ -12,6 +12,7 @@ import { ListPager } from "@/shared/ui/list-pager";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { PageHeader } from "@/shared/ui/page-header";
 import { useFormatDate } from "@/shared/lib/time/dates";
+import { TeamFormMenu } from "./manage/team-form-menu";
 import { TeamBuilder } from "./send/team-builder";
 import { TeamDetail } from "./team-detail";
 import { teamApi } from "./team-api";
@@ -83,11 +84,11 @@ export function TeamFormsPage({ open }: { open?: string }) {
             )}
             <ul className="divide-y divide-line">
               {list.data.items.map((form) => (
-                <li key={form.id}>
+                <li key={form.id} className="flex items-center hover:bg-nav-hover">
                   <Link
                     to="/forms"
                     search={{ team: true, open: form.id }}
-                    className="flex min-h-20 items-center gap-3 p-4 hover:bg-nav-hover tablet:px-6"
+                    className="flex min-h-20 min-w-0 flex-1 items-center gap-3 p-4 tablet:px-6"
                   >
                     <span className="hidden size-11 shrink-0 place-items-center rounded-control bg-brand-soft tablet:grid">
                       <ClipboardList className="size-5" aria-hidden />
@@ -116,6 +117,11 @@ export function TeamFormsPage({ open }: { open?: string }) {
                     </Badge>
                     <ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden />
                   </Link>
+                  {form.canManage && (
+                    <div className="shrink-0 pe-1.5 tablet:pe-3">
+                      <TeamFormMenu form={form} />
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>

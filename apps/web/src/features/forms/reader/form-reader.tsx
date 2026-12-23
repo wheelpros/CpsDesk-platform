@@ -9,13 +9,11 @@ import { Skeleton } from "@/shared/ui/skeleton";
 import { STATUS_PILL } from "../common/form-status";
 import { clientTint } from "../common/form-tint";
 import { formQuery, formResponseQuery } from "../forms-queries";
-import { DeleteFormDialog } from "./delete-form-dialog";
-import { EditReleasedDialog } from "./edit-released-dialog";
+import { FormTaskDialog } from "./form-task-dialog";
 import { QuestionSheet } from "./question-sheet";
 import { ReaderActions, type ReaderTask } from "./reader-actions";
 import { ReturnDialog } from "./return-dialog";
 import { SheetDialog } from "@/shared/ui/sheet-dialog";
-import { WithdrawDialog } from "./withdraw-dialog";
 
 interface FormReaderProps {
   id: string;
@@ -32,6 +30,7 @@ export function FormReader({ id, onClose }: FormReaderProps) {
   const query = useQuery(formQuery(id));
   const [task, setTask] = useState<ReaderTask | null>(null);
   const form = query.data;
+  const backToForm = () => setTask(null);
   return (
     <>
       <SheetDialog
@@ -48,30 +47,14 @@ export function FormReader({ id, onClose }: FormReaderProps) {
           <Skeleton className="h-60" />
         )}
       </SheetDialog>
-      {form && task && (
-        <TaskDialog task={task} form={form} onClose={() => setTask(null)} onDone={onClose} />
+      {form && task === "return" && (
+        <ReturnDialog form={form} onClose={backToForm} onDone={onClose} />
+      )}
+      {form && task && task !== "return" && (
+        <FormTaskDialog task={task} form={form} onClose={backToForm} onDone={onClose} />
       )}
     </>
   );
-}
-
-const TASK_DIALOGS = {
-  return: ReturnDialog,
-  withdraw: WithdrawDialog,
-  delete: DeleteFormDialog,
-  edit: EditReleasedDialog,
-} satisfies Record<ReaderTask, unknown>;
-
-interface TaskDialogProps {
-  task: ReaderTask;
-  form: FormDetail;
-  onClose: () => void;
-  onDone: () => void;
-}
-
-function TaskDialog({ task, ...dialog }: TaskDialogProps) {
-  const Dialog = TASK_DIALOGS[task];
-  return <Dialog {...dialog} />;
 }
 
 const readsAnswers = (form: FormDetail) => form.status === "completed" && form.can.readResponse;

@@ -8,6 +8,7 @@ import { STATUS_PILL } from "../common/form-status";
 import { clientTint } from "../common/form-tint";
 import { sinceText } from "../common/since";
 import { FormCollection, type ListedForm } from "../list/form-collection";
+import { FormRowMenu } from "../reader/form-row-menu";
 import { FormsTable } from "./forms-table";
 
 interface StaffFormsListProps {
@@ -36,6 +37,7 @@ export function StaffFormsList({ forms, view, onOpen }: StaffFormsListProps) {
     ),
     time: timeOf(form),
     pill: <Badge variant={STATUS_PILL[form.status]}>{t(`forms.status.${form.status}`)}</Badge>,
+    menu: <FormRowMenu form={form} onOpen={() => onOpen(form.id)} />,
   });
   return (
     <FormCollection

@@ -10,13 +10,13 @@ interface ActionFooterProps {
   main?: PopupAction;
   /** The other answer to the same question, such as Return beside Approve. */
   second?: PopupAction;
-  more: readonly PopupAction[];
+  more?: readonly PopupAction[];
   /** What the pop-up is about. */
   title: string;
 }
 
 /** One clear button for the next step, with everything else under More. */
-export function ActionFooter({ main, second, more, title }: ActionFooterProps) {
+export function ActionFooter({ main, second, more = [], title }: ActionFooterProps) {
   const { t } = useTranslation();
   const isPhone = useIsPhone();
   if (!main && !second && more.length === 0) return null;

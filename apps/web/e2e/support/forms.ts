@@ -2,6 +2,7 @@ import ar from "../../src/locales/ar/index";
 import en from "../../src/locales/en/index";
 import { expect, type Page } from "./fixtures";
 import { agencyUrl } from "./environment";
+import { fill } from "./portal";
 export { expectFits, expectNoSideScroll, fill, isPhone, signIn, unique } from "./portal";
 
 export type Copy = typeof en.forms;
@@ -95,9 +96,14 @@ export function journeysIn({ subdomain, m }: (typeof LANGUAGES)[number]) {
       .or(page.getByRole("row"))
       .getByRole("button")
       .filter({ hasText: title });
+  /** Opens the three dots of a form in the list. */
+  const openMenu = (page: Page, title: string) =>
+    page
+      .getByRole("button", { name: fill(m.actionsFor, { title: `\u2068${title}\u2069` }) })
+      .click();
   const button = (page: Page, label: string) =>
     page.getByRole("button", { name: label, exact: true });
   const answer = (page: Page, id: string) => page.goto(agencyUrl(subdomain, `/forms/${id}/answer`));
 
-  return { manager, admin, client, openForms, find, card, button, answer };
+  return { manager, admin, client, openForms, find, card, openMenu, button, answer };
 }

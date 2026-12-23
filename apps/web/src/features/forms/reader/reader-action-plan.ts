@@ -1,7 +1,7 @@
 import type { FormActions, FormStatus } from "@cpsdesk/contracts";
 
-export type ReaderActionKey =
-  "approve" | "return" | "edit" | "export" | "sendAgain" | "withdraw" | "delete";
+export type FormActionKey = "edit" | "export" | "sendAgain" | "withdraw" | "delete";
+export type ReaderActionKey = "approve" | "return" | FormActionKey;
 
 export interface ReaderActionPlan {
   main?: ReaderActionKey;
@@ -12,7 +12,7 @@ export interface ReaderActionPlan {
 }
 
 /** The usual next step for each status, once review is out of the way. */
-const NEXT_STEP: Record<FormStatus, ReaderActionKey> = {
+const NEXT_STEP: Record<FormStatus, FormActionKey> = {
   review: "edit",
   returned: "edit",
   with_client: "edit",
@@ -20,17 +20,23 @@ const NEXT_STEP: Record<FormStatus, ReaderActionKey> = {
   withdrawn: "sendAgain",
 };
 
-/** Which button leads and which wait under More. Deleting never leads. */
-export function readerActionPlan(status: FormStatus, can: FormActions): ReaderActionPlan {
-  const allowed: ReaderActionKey[] = [];
+/** What a form's own menu holds besides opening it, Delete last. Deciding on it needs reading it first. */
+export function menuActions(status: FormStatus, can: FormActions): FormActionKey[] {
+  const allowed: FormActionKey[] = [];
   if (can.edit) allowed.push("edit");
   if (status === "completed" && can.readResponse) allowed.push("export");
   if (can.sendAgain) allowed.push("sendAgain");
   if (can.withdraw) allowed.push("withdraw");
-  const last: ReaderActionKey[] = can.delete ? ["delete"] : [];
-  if (can.review) return { main: "approve", second: "return", more: [...allowed, ...last] };
+  if (can.delete) allowed.push("delete");
+  return allowed;
+}
+
+/** Which button leads and which come after it. Deleting never leads. */
+export function readerActionPlan(status: FormStatus, can: FormActions): ReaderActionPlan {
+  const allowed = menuActions(status, can);
+  if (can.review) return { main: "approve", second: "return", more: allowed };
 
   const next = NEXT_STEP[status];
-  const main = allowed.includes(next) ? next : allowed[0];
-  return { main, more: [...allowed.filter((key) => key !== main), ...last] };
+  const main = allowed.includes(next) ? next : allowed.find((key) => key !== "delete");
+  return { main, more: allowed.filter((key) => key !== main) };
 }

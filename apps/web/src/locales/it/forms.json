@@ -36,7 +36,8 @@
       "form": "Modulo",
       "client": "Cliente",
       "since": "Da",
-      "status": "Stato"
+      "status": "Stato",
+      "actions": "Azioni"
     },
     "status": {
       "review": "In revisione",

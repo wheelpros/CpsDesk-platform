@@ -1,6 +1,7 @@
 import { FORM_CARD_QUESTIONS } from "@cpsdesk/contracts";
 import { Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/shared/lib/cn";
 import { QUESTION_ICON } from "../common/question-types";
 import type { ListedForm } from "./form-collection";
 
@@ -26,7 +27,7 @@ export function FormCard({ form, onOpen }: FormCardProps) {
           <bdi>{form.title}</bdi>
         </span>
         <span className="truncate text-[13px] text-ink-muted">{form.cardNote}</span>
-        <span className="mt-1">{form.pill}</span>
+        <span className={cn("mt-1", form.menu && "pe-10")}>{form.pill}</span>
       </span>
     </button>
   );

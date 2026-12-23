@@ -1,10 +1,16 @@
 import type { FormSummary } from "@cpsdesk/contracts";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { applyLocale } from "@/shared/i18n/i18n";
 import type { CollectionView } from "@/shared/ui/view-switch";
 import { StaffFormsList } from "./staff-forms-list";
+
+vi.mock("@tanstack/react-router", async (original) => ({
+  ...(await original<typeof import("@tanstack/react-router")>()),
+  useNavigate: () => vi.fn(),
+}));
 
 const form = (id: string, status: FormSummary["status"]) =>
   ({
@@ -14,6 +20,8 @@ const form = (id: string, status: FormSummary["status"]) =>
     client: { id: "client", name: "Blue Dune" },
     author: { id: "author", name: "Lina" },
     since: "2026-12-01T10:00:00.000Z",
+    version: 1,
+    can: { delete: true },
     questionCount: 1,
     firstQuestions: [{ type: "text", prompt: "First?" }],
   }) as unknown as FormSummary;
@@ -50,10 +58,16 @@ describe("the staff forms list", () => {
       removeEventListener: vi.fn(),
     }));
     await act(async () =>
-      root.render(<StaffFormsList forms={FORMS} view={view} onOpen={onOpen} />),
+      root.render(
+        <QueryClientProvider client={new QueryClient()}>
+          <StaffFormsList forms={FORMS} view={view} onOpen={onOpen} />
+        </QueryClientProvider>,
+      ),
     );
     return [...container.querySelectorAll("li, tbody tr")].map((item) => item.textContent ?? "");
   };
+
+  const menus = () => container.querySelectorAll('button[aria-label^="Actions for"]');
 
   it.each([
     ["cards", "grid", false],
@@ -74,13 +88,17 @@ describe("the staff forms list", () => {
       items.forEach((text, i) => expect(text).toContain(statuses[i]));
       expect(container.querySelector("h2")).toBeNull();
       expect(container.querySelectorAll("table")).toHaveLength(view === "list" && !phone ? 1 : 0);
+      expect(menus()).toHaveLength(FORMS.length);
+      expect(container.querySelector("button button")).toBeNull();
     },
   );
 
   it("opens a form from the table", async () => {
     const onOpen = vi.fn();
     await show("list", false, onOpen);
-    await act(async () => container.querySelectorAll("button")[1]?.click());
+    await act(async () =>
+      container.querySelectorAll<HTMLElement>("tbody tr:nth-child(2) button")[0]?.click(),
+    );
     expect(onOpen).toHaveBeenCalledWith("b");
   });
 });

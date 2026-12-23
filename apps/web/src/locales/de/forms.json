@@ -33,7 +33,8 @@
       "form": "Formular",
       "client": "Kunde",
       "since": "Seit",
-      "status": "Status"
+      "status": "Status",
+      "actions": "Aktionen"
     },
     "status": {
       "review": "In Prüfung",

@@ -1,11 +1,11 @@
-import type { FormDetail } from "@cpsdesk/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useCan } from "@/features/auth/use-session";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
+import type { ActionableForm } from "./use-form-actions";
 
 interface EditReleasedDialogProps {
-  form: FormDetail;
+  form: ActionableForm;
   onClose: () => void;
 }
 

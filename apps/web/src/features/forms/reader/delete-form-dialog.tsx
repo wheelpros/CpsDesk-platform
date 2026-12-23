@@ -1,4 +1,3 @@
-import type { FormDetail } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
@@ -7,9 +6,10 @@ import { ExportFirst } from "../common/export-first";
 import { formsApi } from "../forms-api";
 import { formResponseQuery } from "../forms-queries";
 import { useFormAction } from "./use-form-action";
+import type { ActionableForm } from "./use-form-actions";
 
 interface DeleteFormDialogProps {
-  form: FormDetail;
+  form: ActionableForm;
   onClose: () => void;
   onDone: () => void;
 }

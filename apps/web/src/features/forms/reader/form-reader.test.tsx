@@ -76,9 +76,9 @@ describe("opening a form", () => {
   it("opens the note to the author on top of the form, not in its place", async () => {
     const [reader] = dialogs();
     await act(async () => arrive(FORM));
-    await vi.waitFor(() => expect(reader?.querySelectorAll("footer button").length).toBe(3));
+    await vi.waitFor(() => expect(reader?.querySelectorAll("footer button").length).toBe(2));
 
-    await act(async () => reader!.querySelectorAll<HTMLElement>("footer button")[1]!.click());
+    await act(async () => reader!.querySelectorAll<HTMLElement>("footer button")[0]!.click());
     expect(dialogs()).toHaveLength(2);
     expect(reader?.isConnected).toBe(true);
   });

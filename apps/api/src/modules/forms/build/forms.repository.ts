@@ -95,7 +95,6 @@ export class FormsRepository {
         ...summary!,
         description: row.form.description,
         reviewNote: row.form.reviewNote,
-        version: row.form.version,
         released: row.form.releasedAt !== null,
         sections: await sectionsOf(tx, id),
       };
@@ -152,6 +151,7 @@ async function withQuestions(
       questionCount: questions.length,
       firstQuestions: questions.slice(0, FORM_CARD_QUESTIONS),
       since: form.statusSince.toISOString(),
+      version: form.version,
       can: actionsOn({ status: form.status, ...facts }, viewer),
     };
   });

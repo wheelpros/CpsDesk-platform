@@ -45,6 +45,7 @@ export const teamFormSummary = z.object({
   canManage: z.boolean(),
   canReadAll: z.boolean(),
 });
+export type TeamFormSummary = z.infer<typeof teamFormSummary>;
 export const teamFormPage = pageOf(teamFormSummary);
 export const teamFormDetail = teamFormSummary.extend({
   description: z.string().nullable(),

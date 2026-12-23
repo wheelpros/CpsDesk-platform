@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Badge } from "@/shared/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { STATUS_PILL } from "../common/form-status";
+import { FormRowMenu } from "../reader/form-row-menu";
 
 interface FormsTableProps {
   forms: readonly FormSummary[];
@@ -21,6 +22,9 @@ export function FormsTable({ forms, timeOf, onOpen }: FormsTableProps) {
             <TableHead>{t("forms.columns.client")}</TableHead>
             <TableHead>{t("forms.columns.since")}</TableHead>
             <TableHead>{t("forms.columns.status")}</TableHead>
+            <TableHead>
+              <span className="sr-only">{t("forms.columns.actions")}</span>
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -44,6 +48,9 @@ export function FormsTable({ forms, timeOf, onOpen }: FormsTableProps) {
               <TableCell className="whitespace-nowrap text-ink-muted">{timeOf(form)}</TableCell>
               <TableCell>
                 <Badge variant={STATUS_PILL[form.status]}>{t(`forms.status.${form.status}`)}</Badge>
+              </TableCell>
+              <TableCell className="text-end">
+                <FormRowMenu form={form} onOpen={() => onOpen(form.id)} />
               </TableCell>
             </TableRow>
           ))}

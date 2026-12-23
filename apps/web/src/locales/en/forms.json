@@ -33,7 +33,8 @@
       "form": "Form",
       "client": "Client",
       "since": "Since",
-      "status": "Status"
+      "status": "Status",
+      "actions": "Actions"
     },
     "status": {
       "review": "In review",

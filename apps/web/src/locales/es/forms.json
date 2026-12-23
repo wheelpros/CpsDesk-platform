@@ -36,7 +36,8 @@
       "form": "Formulario",
       "client": "Cliente",
       "since": "Desde",
-      "status": "Estado"
+      "status": "Estado",
+      "actions": "Acciones"
     },
     "status": {
       "review": "En revisión",

@@ -1,5 +1,6 @@
 {
   "forms": {
+    "actionsFor": "إجراءات {{title}}",
     "fact": {
       "questions_zero": "سؤال",
       "questions_one": "سؤال",
@@ -40,6 +41,8 @@
       "answersClosed": "يمكنك رؤية النموذج دون إجاباته لأنك لست ضمن فريق هذا العميل."
     },
     "action": {
+      "open": "فتح",
+      "review": "مراجعة",
       "export": "تصدير إلى Excel",
       "sendAgain": "إرسال مرة أخرى",
       "withdraw": "سحب",

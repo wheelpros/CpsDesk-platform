@@ -1,14 +1,16 @@
 import { expect, test } from "../support/fixtures";
 import { directorOf, agencyUrl } from "../support/environment";
-import { expectFits, journeysIn, LANGUAGES, signIn, unique } from "../support/forms";
+import { chooseAction } from "../support/actions";
+import { expectNoViolations } from "../support/accessibility";
+import { expectFits, journeysIn, isPhone, LANGUAGES, signIn, unique } from "../support/forms";
 import en from "../../src/locales/en/index";
 import ar from "../../src/locales/ar/index";
 
 for (const language of LANGUAGES) {
   const { m, name, subdomain } = language;
   const copy = (subdomain === "acme" ? en : ar).teamForms;
-  const { button, admin, openForms } = journeysIn(language);
-  test("Team forms in " + name + " · send, answer, review and close", async ({ page }) => {
+  const { button, admin, openForms, openMenu } = journeysIn(language);
+  test("Team forms in " + name + " · send, answer, review and close", async ({ page }, info) => {
     test.setTimeout(120_000);
     const title = unique("Weekly check-in");
     const confirm = async (label: string) => {
@@ -50,7 +52,10 @@ for (const language of LANGUAGES) {
     await expect(button(page, copy.reopen)).toBeVisible();
     await confirm(copy.reopen);
     await expect(button(page, copy.close)).toBeVisible();
-    await button(page, m.action.delete).click();
+    await page.goto(agencyUrl(subdomain, "/forms?team=true"));
+    await openMenu(page, title);
+    if (isPhone(info)) await expectNoViolations(page);
+    await chooseAction(page, info, m.action.delete);
     const dialog = page.getByRole("alertdialog", { name: m.delete.title });
     await expect(dialog.getByRole("link", { name: m.delete.exportFirst })).toBeVisible();
     await dialog.getByRole("textbox").fill("DELETE");

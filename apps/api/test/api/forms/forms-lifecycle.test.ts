@@ -185,8 +185,24 @@ describe("a client's profile", () => {
     expect(responses.items.map((i) => i.id)).not.toContain(waiting.id);
     expect(responses.items.find((item) => item.id === done.id)).toMatchObject({
       submittedBy: "Northwind Owner",
-      canOpen: true,
+      client: { id: done.client.id },
+      can: { delete: true, readResponse: true, edit: false, withdraw: false },
     });
+    expect(responses.items.find((item) => item.id === done.id)?.version).toBe(
+      (await use.detail(director, done.id)).version,
+    );
+  });
+
+  it("offers what the Forms page offers", async () => {
+    const { use, director, reviewer, author } = fixture();
+    const form = await use.create(author.cookie, { title: "Profile actions" });
+    for (const cookie of [director, reviewer.cookie]) {
+      const row = (await profile(cookie)).items.find((item) => item.id === form.id);
+      const { can, version } = await use.detail(cookie, form.id);
+      expect(row).toMatchObject({ can, version });
+      const listed = (await use.list(cookie, "?q=Profile%20actions")).items[0];
+      expect(listed).toMatchObject({ can, version });
+    }
   });
 
   it("follows the profile's own scope, and opening needs Forms", async () => {
@@ -199,7 +215,7 @@ describe("a client's profile", () => {
     await f.grant(outsider.id, "pages.forms", false);
     const page = await profile(outsider.cookie);
     expect(page.items.map((item) => item.id)).toContain(form.id);
-    expect(page.items.every((item) => !item.canOpen)).toBe(true);
+    expect(page.items.every((item) => item.can === null)).toBe(true);
   });
 });
 

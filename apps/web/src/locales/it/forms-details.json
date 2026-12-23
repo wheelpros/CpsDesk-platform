@@ -1,5 +1,6 @@
 {
   "forms": {
+    "actionsFor": "Azioni per {{title}}",
     "fact": {
       "questions_one": "Domanda",
       "questions_many": "Domande",
@@ -28,6 +29,8 @@
       "answersClosed": "Puoi vedere questo modulo ma non le sue risposte, perché non fai parte del team di questo cliente."
     },
     "action": {
+      "open": "Apri",
+      "review": "Rivedi",
       "export": "Esporta in Excel",
       "sendAgain": "Invia di nuovo",
       "withdraw": "Ritira",

@@ -8,7 +8,7 @@ import {
   type TeamFormDetail,
   type SubmittedAnswer,
 } from "@cpsdesk/contracts";
-import { useQueryClient } from "@tanstack/react-query";
+import { queryOptions, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { shellCountsQuery } from "@/app/shell/shell-queries";
 import { request, send } from "@/shared/lib/api";
@@ -50,6 +50,9 @@ export const teamApi = {
     return request(z.null(), path + "/" + id + "/submit", send("POST", { answers }));
   },
 };
+
+export const teamFormQuery = (id: string) =>
+  queryOptions({ queryKey: ["team-forms", "detail", id], queryFn: () => teamApi.open(id) });
 
 export function useRefreshTeamForms() {
   const client = useQueryClient();

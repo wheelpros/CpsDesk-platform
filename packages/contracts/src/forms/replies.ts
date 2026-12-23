@@ -36,6 +36,8 @@ export const formSummarySchema = z.object({
   firstQuestions: z.array(cardQuestionSchema),
   /** When it entered its current status. */
   since: dateSchema,
+  /** Sent back with an action, so nobody decides on a version they haven't seen. */
+  version: z.number().int().positive(),
   can: formActionsSchema,
 });
 export type FormSummary = z.infer<typeof formSummarySchema>;
@@ -74,7 +76,6 @@ export type FormSection = z.infer<typeof formSectionSchema>;
 export const formDetailSchema = formSummarySchema.extend({
   description: z.string().nullable(),
   reviewNote: z.string().nullable(),
-  version: z.number().int().positive(),
   /** The client has been able to see it at some point, so it can't move to another client. */
   released: z.boolean(),
   sections: z.array(formSectionSchema),
@@ -154,11 +155,13 @@ export const clientFormSchema = z.object({
   title: z.string(),
   status: formStatusSchema,
   since: dateSchema,
+  client: namedSchema,
   author: namedSchema,
   /** Null until it is answered. */
   submittedBy: z.string().nullable(),
-  /** The viewer may open the form, and its answers when there are any. */
-  canOpen: z.boolean(),
+  version: z.number().int().positive(),
+  /** Null when the viewer may not open the form. */
+  can: formActionsSchema.nullable(),
 });
 export type ClientForm = z.infer<typeof clientFormSchema>;
 export const clientFormPageSchema = pageOf(clientFormSchema);

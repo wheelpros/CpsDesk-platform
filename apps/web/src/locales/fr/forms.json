@@ -27,7 +27,7 @@
       "show_many": "Afficher {{count}} formulaires"
     },
     "sort": {
-      "review": "À vérifier d'abord",
+      "review": "À relire d'abord",
       "newest": "Plus récents d'abord",
       "oldest": "Plus anciens d'abord",
       "title": "Titre de A à Z"
@@ -36,7 +36,8 @@
       "form": "Formulaire",
       "client": "Client",
       "since": "Depuis",
-      "status": "Statut"
+      "status": "Statut",
+      "actions": "Actions"
     },
     "status": {
       "review": "En relecture",
