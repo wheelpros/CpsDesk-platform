@@ -41,14 +41,9 @@ describe("the three dots of a form in a list", () => {
     vi.unstubAllGlobals();
   });
 
-  async function openMenu(
-    status: FormStatus,
-    granted: Partial<FormActions>,
-    phone = false,
-    onOpen = vi.fn(),
-  ) {
+  async function openMenu(status: FormStatus, granted: Partial<FormActions>, onOpen = vi.fn()) {
     vi.stubGlobal("matchMedia", () => ({
-      matches: phone,
+      matches: false,
       addEventListener: vi.fn(),
       removeEventListener: vi.fn(),
     }));
@@ -70,11 +65,9 @@ describe("the three dots of a form in a list", () => {
     const trigger = container.querySelector("button")!;
     expect(trigger.getAttribute("aria-label")).toContain("Opening hours");
     await act(async () => {
-      if (phone) trigger.click();
-      else trigger.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+      trigger.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     });
-    const items = phone ? '[role="dialog"] :is(a, button)' : '[role="menuitem"]';
-    return [...document.querySelectorAll<HTMLElement>(items)].filter((item) => item.textContent);
+    return [...document.querySelectorAll<HTMLElement>(`[role="menuitem"]`)];
   }
 
   const CASES = [
@@ -133,15 +126,9 @@ describe("the three dots of a form in a list", () => {
     expect(items.map((item) => item.textContent)).toEqual(shown);
   });
 
-  it("holds the same on a phone, in a sheet", async () => {
-    const { status, granted, shown } = CASES[0];
-    const items = await openMenu(status, granted, true);
-    expect(items.map((item) => item.textContent)).toEqual(shown);
-  });
-
   it("opens the form", async () => {
     const onOpen = vi.fn();
-    const [open] = await openMenu("review", OWNS, false, onOpen);
+    const [open] = await openMenu("review", OWNS, onOpen);
     await act(async () => open!.click());
     await vi.waitFor(() => expect(onOpen).toHaveBeenCalledOnce());
   });

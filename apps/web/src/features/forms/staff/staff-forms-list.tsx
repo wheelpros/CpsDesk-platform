@@ -37,7 +37,8 @@ export function StaffFormsList({ forms, view, onOpen }: StaffFormsListProps) {
     ),
     time: timeOf(form),
     pill: <Badge variant={STATUS_PILL[form.status]}>{t(`forms.status.${form.status}`)}</Badge>,
-    menu: <FormRowMenu form={form} onOpen={() => onOpen(form.id)} />,
+    // On a phone the open form's action bar has them all.
+    menu: isPhone ? undefined : <FormRowMenu form={form} onOpen={() => onOpen(form.id)} />,
   });
   return (
     <FormCollection

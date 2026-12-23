@@ -1,5 +1,4 @@
 import type { TestInfo } from "@playwright/test";
-import { chooseAction } from "../support/actions";
 import { expect, test, type Page } from "../support/fixtures";
 import { agencyUrl } from "../support/environment";
 import {
@@ -22,13 +21,17 @@ for (const language of LANGUAGES) {
     page.getByRole("alert").filter({ hasText: m.builder.fixSteps.split("{{")[0]!.trim() });
   const { manager, openForms, find, card, openMenu, button } = journeysIn(language);
 
-  /** Picks an action from the three dots of a form in the list. */
+  /** Picks an action from the form's three dots, or on a phone from the open form's action bar. */
   const chooseFor = async (page: Page, info: TestInfo, title: string, action: string) => {
     await openForms(page);
     await find(page, title);
+    if (isPhone(info)) {
+      await card(page, title).click();
+      await page.getByRole("dialog").getByRole("button", { name: action, exact: true }).click();
+      return;
+    }
     await openMenu(page, title);
-    if (isPhone(info)) await expectNoViolations(page);
-    await chooseAction(page, info, action);
+    await page.getByRole("menuitem", { name: action, exact: true }).click();
   };
 
   test.describe(`Forms in ${name}: build`, () => {

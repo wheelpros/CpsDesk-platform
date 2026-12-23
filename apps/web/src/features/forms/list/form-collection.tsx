@@ -18,7 +18,7 @@ export interface ListedForm {
   /** How long it has been there, or when it was answered. */
   time: string;
   pill: ReactNode;
-  /** The three dots, beside the button that opens the form and never inside it. */
+  /** A card's three dots, beside the button that opens the form and never inside it. */
   menu?: ReactNode;
 }
 
@@ -37,9 +37,8 @@ export function FormCollection({ forms, view, label, onOpen }: FormCollectionPro
         className="divide-y divide-line overflow-hidden rounded-panel border border-line bg-surface"
       >
         {forms.map((form) => (
-          <li key={form.id} className="flex items-center hover:bg-nav-hover">
+          <li key={form.id}>
             <FormRow form={form} onOpen={() => onOpen(form.id)} />
-            {form.menu && <div className="shrink-0 pe-1.5 tablet:pe-3">{form.menu}</div>}
           </li>
         ))}
       </ul>
@@ -53,9 +52,7 @@ export function FormCollection({ forms, view, label, onOpen }: FormCollectionPro
       {forms.map((form) => (
         <li key={form.id} className="relative min-w-0">
           <FormCard form={form} onOpen={() => onOpen(form.id)} />
-          {form.menu && (
-            <div className="absolute end-0 -bottom-1 tablet:bottom-0.5">{form.menu}</div>
-          )}
+          {form.menu && <div className="absolute end-0 bottom-0.5">{form.menu}</div>}
         </li>
       ))}
     </ul>

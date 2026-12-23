@@ -1,7 +1,5 @@
 import { expect, test } from "../support/fixtures";
 import { directorOf, agencyUrl } from "../support/environment";
-import { chooseAction } from "../support/actions";
-import { expectNoViolations } from "../support/accessibility";
 import { expectFits, journeysIn, isPhone, LANGUAGES, signIn, unique } from "../support/forms";
 import en from "../../src/locales/en/index";
 import ar from "../../src/locales/ar/index";
@@ -52,10 +50,13 @@ for (const language of LANGUAGES) {
     await expect(button(page, copy.reopen)).toBeVisible();
     await confirm(copy.reopen);
     await expect(button(page, copy.close)).toBeVisible();
-    await page.goto(agencyUrl(subdomain, "/forms?team=true"));
-    await openMenu(page, title);
-    if (isPhone(info)) await expectNoViolations(page);
-    await chooseAction(page, info, m.action.delete);
+    if (isPhone(info)) {
+      await button(page, m.action.delete).click();
+    } else {
+      await page.goto(agencyUrl(subdomain, "/forms?team=true"));
+      await openMenu(page, title);
+      await page.getByRole("menuitem", { name: m.action.delete, exact: true }).click();
+    }
     const dialog = page.getByRole("alertdialog", { name: m.delete.title });
     await expect(dialog.getByRole("link", { name: m.delete.exportFirst })).toBeVisible();
     await dialog.getByRole("textbox").fill("DELETE");

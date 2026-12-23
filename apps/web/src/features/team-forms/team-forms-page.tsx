@@ -4,6 +4,7 @@ import { ClipboardList, Plus, ChevronRight, Search } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCan } from "@/features/auth/use-session";
+import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
@@ -21,6 +22,7 @@ export function TeamFormsPage({ open }: { open?: string }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const can = useCan();
+  const isPhone = useIsPhone();
   const [creating, setCreating] = useState(false);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
@@ -117,8 +119,8 @@ export function TeamFormsPage({ open }: { open?: string }) {
                     </Badge>
                     <ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden />
                   </Link>
-                  {form.canManage && (
-                    <div className="shrink-0 pe-1.5 tablet:pe-3">
+                  {form.canManage && !isPhone && (
+                    <div className="shrink-0 pe-3">
                       <TeamFormMenu form={form} />
                     </div>
                   )}

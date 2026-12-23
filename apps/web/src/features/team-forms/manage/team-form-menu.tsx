@@ -10,7 +10,7 @@ import { teamApi } from "../team-api";
 import { DeleteTeamFormDialog } from "./delete-team-form-dialog";
 import { TeamFormStateDialog } from "./team-form-state-dialog";
 
-/** For the sender or the Director, who may read every answer too. */
+/** For the sender or the Director, who may read every answer too. On a phone the form's page has these. */
 export function TeamFormMenu({ form }: { form: TeamFormSummary }) {
   const { t } = useTranslation();
   const navigate = useNavigate();

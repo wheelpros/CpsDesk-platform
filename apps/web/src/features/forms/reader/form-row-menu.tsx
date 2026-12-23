@@ -13,7 +13,7 @@ interface FormRowMenuProps {
   onOpen: () => void;
 }
 
-/** Everything the viewer may do with a form from its list. Approving and returning wait inside, to be read first. */
+/** Everything the viewer may do with a form from its list on a desktop. Approving and returning wait inside, to be read first. */
 export function FormRowMenu({ form, onOpen }: FormRowMenuProps) {
   const { t } = useTranslation();
   const [task, setTask] = useState<FormTask | null>(null);

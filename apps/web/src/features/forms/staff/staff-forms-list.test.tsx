@@ -72,6 +72,7 @@ describe("the staff forms list", () => {
   it.each([
     ["cards", "grid", false],
     ["a table", "list", false],
+    ["cards on a phone", "grid", true],
     ["rows on a phone", "list", true],
   ] as const)(
     "shows %s in one list, in the given order, each with its status",
@@ -88,7 +89,7 @@ describe("the staff forms list", () => {
       items.forEach((text, i) => expect(text).toContain(statuses[i]));
       expect(container.querySelector("h2")).toBeNull();
       expect(container.querySelectorAll("table")).toHaveLength(view === "list" && !phone ? 1 : 0);
-      expect(menus()).toHaveLength(FORMS.length);
+      expect(menus()).toHaveLength(phone ? 0 : FORMS.length);
       expect(container.querySelector("button button")).toBeNull();
     },
   );
