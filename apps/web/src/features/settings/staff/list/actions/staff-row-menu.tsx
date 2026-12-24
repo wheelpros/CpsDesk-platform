@@ -1,9 +1,11 @@
 import type { StaffMember } from "@cpsdesk/contracts";
 import { Link } from "@tanstack/react-router";
 import {
+  AtSign,
   EllipsisVertical,
   KeyRound,
   MailPlus,
+  MailX,
   Pencil,
   RotateCcwKey,
   UserCheck,
@@ -11,7 +13,6 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ResetTwoStepDialog } from "@/features/auth/two-step/reset-two-step-dialog";
 import { useCan } from "@/features/auth/use-session";
 import { Button } from "@/shared/ui/button";
 import {
@@ -21,21 +22,21 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
-import { STAFF_KEY } from "../staff-api";
-import { SetActiveDialog } from "./set-active-dialog";
-import { StaffDialog } from "../form/staff-dialog";
+import { StaffRowDialog, type StaffRowAction } from "./staff-row-dialog";
 import { useResendInvitation } from "./use-resend-invitation";
 
 /** Only what this viewer may do to this person; nothing at all for the Director's own row. */
 export function StaffRowMenu({ person }: { person: StaffMember }) {
   const { t } = useTranslation();
   const managesPermissions = useCan()("permissions.manage");
-  const [open, setOpen] = useState<"edit" | "active" | "reset" | null>(null);
+  const [action, setAction] = useState<StaffRowAction | null>(null);
   const resend = useResendInvitation(person);
-  const { can } = person;
+  const { can, status } = person;
   const showPermissions = can.permissions && managesPermissions;
   if (!can.edit && !can.active && !can.resetTwoStep && !showPermissions) return null;
 
+  const isWaiting = status === "invited" || status === "expired";
+  const isDeactivated = status === "deactivated";
   return (
     <>
       <DropdownMenu>
@@ -43,6 +44,7 @@ export function StaffRowMenu({ person }: { person: StaffMember }) {
           <Button
             variant="ghost"
             size="icon-sm"
+            className="max-tablet:size-11"
             aria-label={t("settings.staff.actionsFor", { name: person.name })}
           >
             <EllipsisVertical aria-hidden />
@@ -50,9 +52,15 @@ export function StaffRowMenu({ person }: { person: StaffMember }) {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-48">
           {can.edit && (
-            <DropdownMenuItem onSelect={() => setOpen("edit")}>
+            <DropdownMenuItem onSelect={() => setAction("edit")}>
               <Pencil aria-hidden />
               {t("settings.staff.edit")}
+            </DropdownMenuItem>
+          )}
+          {can.edit && !isDeactivated && (
+            <DropdownMenuItem onSelect={() => setAction("email")}>
+              <AtSign aria-hidden />
+              {t("settings.staff.changeEmail")}
             </DropdownMenuItem>
           )}
           {showPermissions && (
@@ -67,14 +75,14 @@ export function StaffRowMenu({ person }: { person: StaffMember }) {
               </Link>
             </DropdownMenuItem>
           )}
-          {can.edit && person.status === "invited" && (
-            <DropdownMenuItem disabled={resend.isPending} onSelect={() => resend.mutate()}>
+          {can.edit && isWaiting && (
+            <DropdownMenuItem disabled={resend.pending} onSelect={resend.send}>
               <MailPlus aria-hidden />
               {t("settings.staff.resend")}
             </DropdownMenuItem>
           )}
           {can.resetTwoStep && (
-            <DropdownMenuItem onSelect={() => setOpen("reset")}>
+            <DropdownMenuItem onSelect={() => setAction("reset")}>
               <RotateCcwKey aria-hidden />
               {t("twoStep.reset.action")}
             </DropdownMenuItem>
@@ -82,27 +90,21 @@ export function StaffRowMenu({ person }: { person: StaffMember }) {
           {can.active && (
             <>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onSelect={() => setOpen("active")}>
-                {person.status === "deactivated" ? (
-                  <UserCheck aria-hidden />
-                ) : (
-                  <UserX aria-hidden />
-                )}
-                {t(
-                  person.status === "deactivated"
-                    ? "settings.staff.reactivate"
-                    : "settings.staff.deactivate",
-                )}
+              {isWaiting && (
+                <DropdownMenuItem variant="danger" onSelect={() => setAction("cancel")}>
+                  <MailX aria-hidden />
+                  {t("settings.staffChanges.cancelInvitation.action")}
+                </DropdownMenuItem>
+              )}
+              <DropdownMenuItem onSelect={() => setAction("active")}>
+                {isDeactivated ? <UserCheck aria-hidden /> : <UserX aria-hidden />}
+                {t(isDeactivated ? "settings.staff.reactivate" : "settings.staff.deactivate")}
               </DropdownMenuItem>
             </>
           )}
         </DropdownMenuContent>
       </DropdownMenu>
-      {open === "edit" && <StaffDialog person={person} onClose={() => setOpen(null)} />}
-      {open === "reset" && (
-        <ResetTwoStepDialog person={person} refreshes={STAFF_KEY} onClose={() => setOpen(null)} />
-      )}
-      {open === "active" && <SetActiveDialog person={person} onClose={() => setOpen(null)} />}
+      <StaffRowDialog action={action} person={person} onClose={() => setAction(null)} />
     </>
   );
 }

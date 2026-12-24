@@ -18,7 +18,7 @@ interface StaffPickerProps {
   current: Choice | null;
   value: string | null;
   onChange: (value: string | null) => void;
-  disabled?: boolean;
+  hint?: string;
   /** People get their initial; records an icon. */
   people?: boolean;
 }
@@ -35,7 +35,7 @@ export function StaffPicker({
   current,
   value,
   onChange,
-  disabled,
+  hint,
   people,
 }: StaffPickerProps) {
   const listed =
@@ -53,8 +53,8 @@ export function StaffPicker({
   ];
   const picked = listed.find((choice) => choice.id === value);
   return (
-    <FormField label={label}>
-      {({ id }) => (
+    <FormField label={label} hint={hint}>
+      {({ id, describedBy }) => (
         <Combobox
           id={id}
           label={`${label}: ${picked?.name ?? noneLabel}`}
@@ -63,7 +63,7 @@ export function StaffPicker({
           emptyText={empty}
           options={options}
           onSelect={(option) => onChange(option.value === NONE ? null : option.value)}
-          disabled={disabled}
+          describedBy={describedBy}
           className={picked ? "text-ink" : undefined}
         />
       )}

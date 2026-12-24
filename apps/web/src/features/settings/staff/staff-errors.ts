@@ -9,16 +9,17 @@ const KNOWN = new Set([
   "director.manager",
   "director.active",
   "director.permissions",
-  "self.role",
-  "self.manager",
-  "self.active",
-  "self.permissions",
   "director_only_permission",
-  "own_role",
   "reports_to_loop",
   "email_taken",
   "already_joined",
   "staff_deactivated",
+  "staff_changed",
+  "account_manager_conflict",
+  "email_deactivated",
+  "invitation_too_soon",
+  "invitation_in_use",
+  "successor_unavailable",
 ]);
 
 /** Why a staff or permission change was refused, in the reader's language. */

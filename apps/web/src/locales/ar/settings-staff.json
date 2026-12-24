@@ -2,7 +2,6 @@
   "settings": {
     "staff": {
       "title": "الموظفون",
-      "description": "كل من يعمل في البوابة. يصل للأشخاص الجدد بريد لاختيار كلمة المرور.",
       "invite": "دعوة موظف",
       "search": "ابحث بالاسم أو البريد",
       "filters": {
@@ -13,14 +12,20 @@
         "status": "الحالة",
         "allStatuses": "كل الحالات"
       },
-      "status": { "active": "نشط", "invited": "مدعو", "deactivated": "معطّل" },
+      "status": {
+        "active": "نشط",
+        "invited": "مدعو",
+        "deactivated": "معطّل",
+        "expired": "انتهت الدعوة"
+      },
       "columns": {
         "person": "الشخص",
         "role": "الدور",
         "department": "القسم",
         "reportsTo": "يتبع",
         "status": "الحالة",
-        "actions": "الإجراءات"
+        "actions": "الإجراءات",
+        "lastSignIn": "آخر تسجيل دخول"
       },
       "empty": "لا يوجد موظفون بعد. ادعُ فريقك للبدء.",
       "noMatch": "لا أحد يطابق عوامل التصفية هذه.",
@@ -40,7 +45,7 @@
       "inviteTitle": "دعوة موظف",
       "inviteDescription": "يصله بريد فيه رابط لاختيار كلمة المرور. يبقى الرابط صالحًا 7 أيام.",
       "editTitle": "تعديل بيانات الموظف",
-      "editDescription": "بريده الإلكتروني يغيّره بنفسه من ملفه الشخصي.",
+      "editDescription": "لتغيير بريده الإلكتروني استخدم القائمة بجانب اسمه.",
       "send": "إرسال الدعوة",
       "save": "حفظ البيانات",
       "invited": "أُرسلت الدعوة إلى {{email}}.",
@@ -51,16 +56,42 @@
         "email": "بريد العمل",
         "emailHint": "تُرسل الدعوة إلى هذا البريد.",
         "role": "الدور",
-        "ownRole": "لا يستطيع أحد تغيير دوره بنفسه.",
-        "department": "القسم",
+        "department": "القسم (اختياري)",
         "noDepartment": "بلا قسم",
         "searchDepartments": "ابحث في الأقسام",
         "noDepartments": "لا توجد أقسام مطابقة",
-        "reportsTo": "يتبع",
+        "reportsTo": "يتبع (اختياري)",
         "noManager": "لا أحد",
         "searchPeople": "ابحث عن شخص",
-        "noPeople": "لا أحد مطابق"
-      }
+        "noPeople": "لا أحد مطابق",
+        "emailRequired": "أدخل بريده الإلكتروني.",
+        "emailInvalid": "أدخل بريدًا مثل name@company.com.",
+        "chooseRole": "اختر دورًا",
+        "roleRequired": "اختر دوره.",
+        "reportsToHint": "للعلم فقط، ولا يغيّر ما يستطيع أي شخص رؤيته أو فعله.",
+        "optionsFailed": "تعذّر تحميل الأقسام والأشخاص."
+      },
+      "people_zero": "لا أحد",
+      "people_one": "شخص واحد",
+      "people_two": "شخصان",
+      "people_few": "{{count}} أشخاص",
+      "people_many": "{{count}} شخصًا",
+      "people_other": "{{count}} شخص",
+      "peopleTitle": "الأشخاص",
+      "expiresIn_zero": "تنتهي اليوم",
+      "expiresIn_one": "تنتهي خلال يوم واحد",
+      "expiresIn_two": "تنتهي خلال يومين",
+      "expiresIn_few": "تنتهي خلال {{count}} أيام",
+      "expiresIn_many": "تنتهي خلال {{count}} يومًا",
+      "expiresIn_other": "تنتهي خلال {{count}} يوم",
+      "never": "لم يدخل بعد",
+      "changeEmail": "تغيير البريد",
+      "showPeople_zero": "لا أحد لعرضه",
+      "showPeople_one": "عرض شخص واحد",
+      "showPeople_two": "عرض شخصين",
+      "showPeople_few": "عرض {{count}} أشخاص",
+      "showPeople_many": "عرض {{count}} شخصًا",
+      "showPeople_other": "عرض {{count}} شخص"
     },
     "refusals": {
       "director_edit": "لا يغيّر بيانات المدير إلا المدير نفسه من ملفه الشخصي.",
@@ -68,16 +99,17 @@
       "director_manager": "المدير لا يتبع أحدًا.",
       "director_active": "لا يمكن تعطيل المدير.",
       "director_permissions": "يملك المدير كل الصلاحيات ولا يمكن تغييرها.",
-      "self_role": "لا يستطيع أحد تغيير دوره بنفسه.",
-      "self_manager": "لا يستطيع أحد تغيير من يتبعه بنفسه.",
-      "self_active": "لا يمكنك تعطيل نفسك.",
-      "self_permissions": "لا يستطيع أحد تغيير صلاحياته بنفسه.",
       "director_only_permission": "لا يمنح صلاحيات المدير إلا المدير.",
-      "own_role": "لا يمكنك تغيير صلاحيات دورك.",
       "reports_to_loop": "سيجعله ذلك يتبع شخصًا يتبعه هو.",
       "email_taken": "لهذا البريد حساب هنا بالفعل.",
-      "already_joined": "اختار كلمة المرور بالفعل، فلا توجد دعوة لإرسالها.",
-      "staff_deactivated": "هذا الحساب معطّل. أعد تفعيله أولًا، ثم أرسل الدعوة."
+      "already_joined": "انضم بالفعل، فلا توجد دعوة.",
+      "staff_deactivated": "هذا الحساب معطّل. أعد تفعيله أولًا.",
+      "staff_changed": "غيّر شخص آخر بيانات هذا الموظف. أغلق هذه النافذة وافتحها من جديد لترى التغييرات.",
+      "account_manager_conflict": "لبعض عملائه مدير حساب بالفعل. اختر من يبقى لكل عميل.",
+      "email_deactivated": "هذا البريد لموظف عُطّل حسابه. أعد تفعيله بدلًا من ذلك.",
+      "invitation_too_soon": "أُرسلت دعوة للتو. انتظر دقيقة ثم حاول مرة أخرى.",
+      "invitation_in_use": "لديه عمل أو محادثات هنا بالفعل. عطّل حسابه بدلًا من ذلك.",
+      "successor_unavailable": "لا يستطيع هذا الشخص تولي العمل. اختر موظفًا نشطًا سبق أن سجّل الدخول."
     }
   }
 }

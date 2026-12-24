@@ -4,7 +4,7 @@ import {
   type StaffMember,
 } from "@cpsdesk/contracts";
 import { z } from "zod";
-import { emailField } from "@/features/auth/fields";
+import { workEmail } from "./work-email";
 
 export const staffForm = z.object({
   name: z
@@ -12,21 +12,22 @@ export const staffForm = z.object({
     .trim()
     .min(1, "settings.staff.form.nameRequired")
     .max(STAFF_NAME_MAX_LENGTH, "settings.tooLong"),
-  /** Only asked when inviting; a person changes their own email from Profile. */
-  email: z.union([emailField, z.literal("")]),
-  role: z.enum(ASSIGNABLE_STAFF_ROLES),
+  /** Only asked when inviting; afterwards it has a window of its own. */
+  email: z.string(),
+  role: z.enum(ASSIGNABLE_STAFF_ROLES, "settings.staff.form.roleRequired"),
   departmentId: z.string().nullable(),
   reportsToId: z.string().nullable(),
 });
 export type StaffForm = z.infer<typeof staffForm>;
 
-export const inviteForm = staffForm.extend({ email: emailField });
+export const inviteForm = staffForm.extend({ email: workEmail });
 
-export function staffFormValues(person: StaffMember | null): StaffForm {
+/** A new person starts without a role: it decides what they can see, so it is chosen on purpose. */
+export function staffFormValues(person: StaffMember | null): Partial<StaffForm> {
   return {
     name: person?.name ?? "",
     email: "",
-    role: person && person.role !== "director" ? person.role : "account_manager",
+    role: person && person.role !== "director" ? person.role : undefined,
     departmentId: person?.department?.id ?? null,
     reportsToId: person?.reportsTo?.id ?? null,
   };

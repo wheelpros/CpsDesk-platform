@@ -1,0 +1,71 @@
+{
+  "settings": {
+    "staffChanges": {
+      "handOver": {
+        "title": "Ce dont cette personne s'occupe",
+        "nothing": "Aucun client, projet, rapport à relire ni réunion à venir.",
+        "to": "Transférer à (facultatif)",
+        "toHint": "Sans choix, tout reste à son nom.",
+        "nobody": "Personne, tout laisser en l'état",
+        "failed": "Impossible de charger ce dont cette personne s'occupe.",
+        "clients_one": "{{count}} équipe client",
+        "clients_many": "{{count}} équipes client",
+        "clients_other": "{{count}} équipes client",
+        "projects_one": "{{count}} projet géré",
+        "projects_many": "{{count}} projets gérés",
+        "projects_other": "{{count}} projets gérés",
+        "reviews_one": "{{count}} rapport à relire",
+        "reviews_many": "{{count}} rapports à relire",
+        "reviews_other": "{{count}} rapports à relire",
+        "meetings_one": "{{count}} réunion à venir",
+        "meetings_many": "{{count}} réunions à venir",
+        "meetings_other": "{{count}} réunions à venir",
+        "more_one": "et {{count}} autre",
+        "more_many": "et {{count}} autres",
+        "more_other": "et {{count}} autres",
+        "allMove": "Tout est transféré",
+        "noneMove": "Rien n'est transféré",
+        "someMove": "{{moving}} sur {{count}} transférés",
+        "stays": "reste",
+        "clashes": "chevauche une autre réunion",
+        "done": "{{name}} désactivé. {{to}} reprend son travail."
+      },
+      "roleChange": {
+        "title": "Ce que cela change",
+        "failed": "Impossible de charger ce que change le nouveau rôle.",
+        "clients_one": "Reste dans l'équipe de {{count}} client.",
+        "clients_many": "Reste dans les équipes de {{count}} clients.",
+        "clients_other": "Reste dans les équipes de {{count}} clients.",
+        "conflict": "Qui reste l'Account Manager de {{client}} ?",
+        "chooseFirst": "Choisissez qui reste l'Account Manager de chaque client.",
+        "leftWithout": "Désormais sans Account Manager : {{clients}}.",
+        "gains": "Pourra aussi",
+        "loses": "Ne pourra plus",
+        "exceptions_one": "{{count}} autorisation a été définie pour cette personne seule et reste en place.",
+        "exceptions_many": "{{count}} autorisations ont été définies pour cette personne seule et restent en place.",
+        "exceptions_other": "{{count}} autorisations ont été définies pour cette personne seule et restent en place.",
+        "clear": "Effacer ce qui a été défini pour elle seule, afin que le nouveau rôle décide"
+      },
+      "email": {
+        "title": "Modifier l'adresse e-mail de {{name}}",
+        "label": "Nouvelle adresse professionnelle",
+        "same": "C'est déjà son adresse e-mail.",
+        "invitedBody": "Une nouvelle invitation est envoyée à cette adresse et l'ancien lien ne fonctionne plus.",
+        "joinedBody": "Nous envoyons un lien à la nouvelle adresse. D'ici là, la connexion se fait toujours avec <email>{{email}}</email>.",
+        "waiting": "En attente de confirmation de <email>{{email}}</email>",
+        "sendInvitation": "Envoyer l'invitation",
+        "sendLink": "Envoyer le lien",
+        "requested": "Lien envoyé à {{email}}. L'adresse change dès son ouverture.",
+        "withdraw": "Garder l'ancienne adresse",
+        "withdrawn": "L'adresse e-mail de {{name}} reste inchangée."
+      },
+      "cancelInvitation": {
+        "action": "Annuler l'invitation",
+        "title": "Annuler l'invitation de {{name}} ?",
+        "body": "Le lien envoyé ne fonctionne plus et la personne est retirée de l'équipe. Vous pourrez inviter à nouveau la même adresse.",
+        "keep": "La garder",
+        "done": "L'invitation de {{name}} a été annulée."
+      }
+    }
+  }
+}

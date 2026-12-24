@@ -3,6 +3,7 @@ import { z } from "zod";
 import { COMPANY_TABS } from "@/features/company/company-tabs";
 import { SettingsSectionPage } from "@/features/settings/hub/settings-section-page";
 import { SettingsPage } from "@/features/settings/settings-page";
+import { staffSearchSchema } from "@/features/settings/staff/staff-search";
 import { appRoute } from "./app-route";
 
 export const settingsRoute = createRoute({
@@ -16,7 +17,7 @@ export const settingsRoute = createRoute({
 export const settingsSectionRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "/settings/$section",
-  /** Roles & permissions opens on one person when Staff links to them. */
-  validateSearch: z.object({ person: z.uuid().optional().catch(undefined) }),
+  /** The Staff list's filters; and Roles & permissions opens on one person when Staff links to them. */
+  validateSearch: staffSearchSchema.extend({ person: z.uuid().optional().catch(undefined) }),
   component: SettingsSectionPage,
 });
