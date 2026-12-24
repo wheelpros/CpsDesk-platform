@@ -55,7 +55,11 @@ export function presentCard(viewer: ContentViewer, row: CardRow): ContentCard {
     can:
       viewer.kind === "staff"
         ? {
-            edit: canEditPost(viewer, { status: post.status, isOnPost: row.isOnPost }),
+            edit: canEditPost(viewer, {
+              ...post,
+              isOnPost: row.isOnPost,
+              isOnClientTeam: row.isOnClientTeam,
+            }),
             manage: canManagePost(viewer, post),
           }
         : null,
