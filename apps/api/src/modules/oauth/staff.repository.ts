@@ -35,7 +35,7 @@ export class StaffRepository {
   async active(agencyId: string, id: string) {
     const [person] = await withPilotTenant(this.db, agencyId, (tx) =>
       tx
-        .select({ id: users.id, name: users.name, kind: users.kind, role: users.role })
+        .select()
         .from(users)
         .where(and(eq(users.id, id), eq(users.kind, "staff"), eq(users.status, "active"))),
     );

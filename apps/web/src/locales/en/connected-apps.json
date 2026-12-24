@@ -67,7 +67,8 @@
       "my_sending_write": "Send messages to your agency",
       "my_messages_write": "Mark your chats as read",
       "my_notifications_write": "Mark your notifications as read",
-      "my_team_write": "Manage invitations and remove teammates"
+      "my_team_write": "Manage invitations and remove teammates",
+      "team_work_read": "What everyone on the team is working on, and what is overdue"
     },
     "dates": "Connected {{connected}}, expires {{expires}}",
     "stopped": "Connected {{connected}}, stopped working {{expires}}. Connect it again from the app.",

@@ -67,7 +67,8 @@
       "my_sending_write": "Nachrichten an Ihre Agentur senden",
       "my_messages_write": "Ihre Chats als gelesen markieren",
       "my_notifications_write": "Ihre Benachrichtigungen als gelesen markieren",
-      "my_team_write": "Einladungen verwalten und Teammitglieder entfernen"
+      "my_team_write": "Einladungen verwalten und Teammitglieder entfernen",
+      "team_work_read": "Woran das ganze Team arbeitet und was überfällig ist"
     },
     "dates": "Verbunden am {{connected}}, läuft am {{expires}} ab",
     "stopped": "Verbunden am {{connected}}, funktioniert seit {{expires}} nicht mehr. Verbinden Sie die App erneut.",

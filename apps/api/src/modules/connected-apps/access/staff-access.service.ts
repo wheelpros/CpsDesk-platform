@@ -105,6 +105,14 @@ export class StaffAccessService {
     return { kind: "staff" as const, id: connection.userId, holds };
   }
 
+  /** The person as the portal's own services take them, narrowed to what the area may use. */
+  async person(connection: ReadContext, scope: AccessScope) {
+    const { holds } = await this.viewer(connection, scope);
+    const person = await this.staff.active(connection.agencyId, connection.userId);
+    if (!person) throw new ForbiddenException();
+    return { ...person, approvedPermissions: holds };
+  }
+
   private async held({ agencyId, userId }: StaffIdentity) {
     const person = await this.staff.active(agencyId, userId);
     if (!person) throw new ForbiddenException();

@@ -1,3 +1,5 @@
+import { PageReads } from "./page-tools/page-reads";
+import { TeamWorkReads } from "../dashboard/team-work/team-work.mcp";
 import { ClientChanges } from "./client/client-changes";
 import { AccountReads } from "./client/client-reads";
 import { TeamFormsModule } from "../team-forms/team-forms.module";
@@ -130,7 +132,8 @@ import { CallService } from "./transport/call.service";
     PhaseApprovalChanges,
     ReviewChanges,
     AccountChanges,
-
+    PageReads,
+    TeamWorkReads,
     ContentReads,
     FormReads,
     InquiryReads,

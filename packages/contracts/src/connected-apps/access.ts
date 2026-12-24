@@ -60,6 +60,8 @@ export const TEAM_FORM_SCOPES = [
   "team_form_answers:write",
 ] as const;
 export const FORM_DELETION_SCOPES = ["form_deletion:write"] as const;
+/** What the portal's pages can do beyond the areas above, released together. */
+export const PAGE_SCOPES = ["team_work:read"] as const;
 export const CLIENT_SCOPES = [
   "my_overview:read",
   "my_calendar:read",
@@ -91,6 +93,7 @@ export const STAFF_ACCESS = [
   ...IMAGE_SCOPES,
   ...TEAM_FORM_SCOPES,
   ...FORM_DELETION_SCOPES,
+  ...PAGE_SCOPES,
 ] as const;
 export const ACCESS_SCOPES = [...STAFF_ACCESS, ...CLIENT_SCOPES] as const;
 export const accessScope = z.enum(ACCESS_SCOPES);

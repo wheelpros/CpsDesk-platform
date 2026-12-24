@@ -67,7 +67,8 @@
       "my_sending_write": "Envoyer des messages à votre agence",
       "my_messages_write": "Marquer vos discussions comme lues",
       "my_notifications_write": "Marquer vos notifications comme lues",
-      "my_team_write": "Gérer les invitations et retirer des membres"
+      "my_team_write": "Gérer les invitations et retirer des membres",
+      "team_work_read": "Ce sur quoi travaille chaque membre de l’équipe et ce qui est en retard"
     },
     "dates": "Connectée le {{connected}}, expire le {{expires}}",
     "stopped": "Connectée le {{connected}}, ne fonctionne plus depuis le {{expires}}. Reconnectez-la depuis l’application.",

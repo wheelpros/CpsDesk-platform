@@ -67,7 +67,8 @@
       "my_sending_write": "Enviar mensajes a tu agencia",
       "my_messages_write": "Marcar tus chats como leídos",
       "my_notifications_write": "Marcar tus notificaciones como leídas",
-      "my_team_write": "Gestionar invitaciones y quitar miembros del equipo"
+      "my_team_write": "Gestionar invitaciones y quitar miembros del equipo",
+      "team_work_read": "En qué trabaja cada persona del equipo y qué está atrasado"
     },
     "dates": "Conectada el {{connected}}, caduca el {{expires}}",
     "stopped": "Conectada el {{connected}}, dejó de funcionar el {{expires}}. Vuelve a conectarla desde la aplicación.",

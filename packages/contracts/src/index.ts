@@ -45,6 +45,7 @@ export * from "./mcp/reads";
 export * from "./mcp/changes";
 export * from "./mcp/public-inquiries";
 export * from "./mcp/calendar";
+export * from "./mcp/page-tools";
 export * from "./mcp/staff";
 export * from "./content/mcp";
 export * from "./forms/mcp";

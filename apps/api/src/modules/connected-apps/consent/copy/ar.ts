@@ -51,5 +51,6 @@ export const ar: AccessCopy = {
     "projects:read": "المشاريع والمراحل",
     "meetings:read": "الاجتماعات",
     "notifications:read": "إشعاراتك",
+    "team_work:read": "ما يعمل عليه كل فرد في الفريق وما تأخر منه",
   },
 };

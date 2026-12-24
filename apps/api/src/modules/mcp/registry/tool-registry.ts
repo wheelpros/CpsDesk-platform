@@ -1,3 +1,4 @@
+import { PageReads } from "../page-tools/page-reads";
 import { AccountReads } from "../client/client-reads";
 import { ChangeTools } from "../changes/change-tools";
 import { ContentReads } from "../../content/content.mcp";
@@ -61,6 +62,7 @@ export class ToolRegistry {
     notificationReads: NotificationReads,
     announcementReads: AnnouncementReads,
     teamFormReads: TeamFormReads,
+    pageReads: PageReads,
   ) {
     this.staffEnabled = catalog.staffEnabled;
     const staff = [
@@ -78,6 +80,7 @@ export class ToolRegistry {
       ...(catalog.clientsEnabled ? [accounts] : []),
       ...(this.staffEnabled ? staff : []),
       ...(catalog.teamFormsEnabled ? [teamFormReads] : []),
+      ...(catalog.pageToolsEnabled ? [pageReads] : []),
       summaryRead,
       clientReads,
       projectReads,

@@ -22,6 +22,14 @@ const PREREQUISITES = {
     "MCP_CONFIRMED_CHANGES",
     "MCP_SHARED_CHANGES",
   ],
+  // One switch for the rest of the portal's pages. The settings and client account
+  // tools among them also wait for the switch of the group they extend.
+  MCP_PAGE_TOOLS: [
+    "MCP_CORE_READS",
+    "MCP_STAFF_READS",
+    "MCP_CONFIRMED_CHANGES",
+    "MCP_SHARED_CHANGES",
+  ],
   MCP_CLIENT_ACCOUNTS: ["MCP_CORE_READS", "MCP_CONFIRMED_CHANGES", "MCP_SHARED_CHANGES"],
 } as const satisfies Record<string, readonly (keyof AppConfig)[]>;
 

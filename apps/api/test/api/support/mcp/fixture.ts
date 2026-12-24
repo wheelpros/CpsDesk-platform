@@ -21,6 +21,7 @@ export function mcpFixture(
   teamForms = false,
   clientAccounts = false,
   formDeletion = false,
+  pageTools = false,
 ) {
   let portal: TestApp;
   let first: Awaited<ReturnType<typeof replica>>;
@@ -42,6 +43,7 @@ export function mcpFixture(
       teamForms,
       clientAccounts,
       formDeletion,
+      pageTools,
     });
     if (cimd) portal.config.MCP_OAUTH_CIMD = true;
     await allowApps(portal);
@@ -69,4 +71,7 @@ export function mcpFixture(
 
   return () => ({ portal, first, second, cookie, user, tokens });
 }
+/** Everything a staff connection can be given, with the page tools. */
+export const pageToolsFixture = () =>
+  mcpFixture(false, true, true, true, true, true, true, true, true, true, true);
 export type McpFixture = ReturnType<typeof mcpFixture>;

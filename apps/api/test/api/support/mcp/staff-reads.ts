@@ -2,6 +2,7 @@ import { expect } from "vitest";
 import {
   ADMIN_SCOPES,
   FORM_DELETION_SCOPES,
+  PAGE_SCOPES,
   IMAGE_SCOPES,
   READ_SCOPES,
   SHARED_SCOPES,
@@ -28,6 +29,7 @@ export async function staffConnection(
     ...(config.MCP_ADMIN_CHANGES ? ADMIN_SCOPES : []),
     ...(config.MCP_TEAM_FORMS ? TEAM_FORM_SCOPES : []),
     ...(config.MCP_FORM_DELETION ? FORM_DELETION_SCOPES : []),
+    ...(config.MCP_PAGE_TOOLS ? PAGE_SCOPES : []),
     ...(config.MCP_IMAGE_LINKS ? IMAGE_SCOPES : []),
   ];
   await allowApps(portal, everyApp, "demo", [...available]);

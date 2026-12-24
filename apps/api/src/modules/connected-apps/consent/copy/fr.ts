@@ -59,5 +59,6 @@ export const fr: AccessCopy = {
     "projects:read": "Projets et phases",
     "meetings:read": "Réunions",
     "notifications:read": "Vos notifications",
+    "team_work:read": "Ce sur quoi travaille chaque membre de l’équipe et ce qui est en retard",
   },
 };
