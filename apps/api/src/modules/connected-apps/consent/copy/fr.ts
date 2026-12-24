@@ -81,5 +81,7 @@ export const fr: AccessCopy = {
       "Modifier ou supprimer vos messages et mettre des discussions en sourdine ou les réactiver",
     "notification_settings:write":
       "Marquer des notifications comme non lues et choisir celles que vous recevez",
+    "report_requests:write":
+      "Demander des rapports, modifier ou retirer leurs plans, changer les relecteurs, rouvrir des rapports et gérer les modèles",
   },
 };

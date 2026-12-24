@@ -80,7 +80,8 @@
       "files_write": "Create and rename folders, rename and move files, and share them or stop sharing",
       "availability_write": "Change the days and hours people can book you",
       "chat_management_write": "Edit or delete messages you sent, and mute or unmute chats",
-      "notification_settings_write": "Mark notifications as unread and choose which ones reach you"
+      "notification_settings_write": "Mark notifications as unread and choose which ones reach you",
+      "report_requests_write": "Request reports, change or withdraw their plans, change reviewers, reopen reports and manage templates"
     },
     "dates": "Connected {{connected}}, expires {{expires}}",
     "stopped": "Connected {{connected}}, stopped working {{expires}}. Connect it again from the app.",

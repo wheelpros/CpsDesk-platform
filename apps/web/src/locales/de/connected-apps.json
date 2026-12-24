@@ -80,7 +80,8 @@
       "files_write": "Ordner erstellen und umbenennen, Dateien umbenennen, verschieben und teilen oder das Teilen beenden",
       "availability_write": "Tage und Zeiten ändern, zu denen Sie gebucht werden können",
       "chat_management_write": "Eigene Nachrichten bearbeiten oder löschen und Chats stummschalten oder wieder einschalten",
-      "notification_settings_write": "Benachrichtigungen als ungelesen markieren und wählen, welche Sie erhalten"
+      "notification_settings_write": "Benachrichtigungen als ungelesen markieren und wählen, welche Sie erhalten",
+      "report_requests_write": "Berichte anfordern, Pläne ändern oder zurückziehen, Prüfende ändern, Berichte wieder öffnen und Vorlagen verwalten"
     },
     "dates": "Verbunden am {{connected}}, läuft am {{expires}} ab",
     "stopped": "Verbunden am {{connected}}, funktioniert seit {{expires}} nicht mehr. Verbinden Sie die App erneut.",

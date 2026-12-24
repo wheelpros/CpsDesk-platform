@@ -67,5 +67,7 @@ export const en: AccessCopy = {
     "availability:write": "Change the days and hours people can book you",
     "chat_management:write": "Edit or delete messages you sent, and mute or unmute chats",
     "notification_settings:write": "Mark notifications as unread and choose which ones reach you",
+    "report_requests:write":
+      "Request reports, change or withdraw their plans, change reviewers, reopen reports and manage templates",
   },
 };

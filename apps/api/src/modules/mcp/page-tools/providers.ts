@@ -19,6 +19,10 @@ import { MessageSearchReads } from "../../messages/search/message-search.mcp";
 import { ChatManagementChanges } from "../../messages/chat-management.changes";
 import { PreferenceReads } from "../../notifications/preferences/preferences.mcp";
 import { NotificationSettingsChanges } from "../../notifications/notification-settings.changes";
+import { ReportTemplateReads } from "../../reports/templates/report-templates.mcp";
+import { ReportRequestChanges } from "../../reports/plan/requests/requests.changes";
+import { ReviewerChanges } from "../../reports/review/reviewers.changes";
+import { ReportTemplateChanges } from "../../reports/templates/report-templates.changes";
 import { PageChanges } from "./page-changes";
 import { PageReads } from "./page-reads";
 
@@ -29,6 +33,7 @@ const reads = [
   AvailabilityReads,
   MessageSearchReads,
   PreferenceReads,
+  ReportTemplateReads,
 ];
 
 const changes = [
@@ -46,6 +51,9 @@ const changes = [
   AvailabilityChanges,
   ChatManagementChanges,
   NotificationSettingsChanges,
+  ReportRequestChanges,
+  ReviewerChanges,
+  ReportTemplateChanges,
 ];
 
 /** A page adds its tools by listing their class above. */

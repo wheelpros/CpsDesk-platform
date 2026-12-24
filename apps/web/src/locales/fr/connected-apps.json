@@ -80,7 +80,8 @@
       "files_write": "Créer et renommer des dossiers, renommer et déplacer des fichiers, les partager ou cesser de les partager",
       "availability_write": "Modifier les jours et heures où l’on peut réserver avec vous",
       "chat_management_write": "Modifier ou supprimer vos messages et mettre des discussions en sourdine ou les réactiver",
-      "notification_settings_write": "Marquer des notifications comme non lues et choisir celles que vous recevez"
+      "notification_settings_write": "Marquer des notifications comme non lues et choisir celles que vous recevez",
+      "report_requests_write": "Demander des rapports, modifier ou retirer leurs plans, changer les relecteurs, rouvrir des rapports et gérer les modèles"
     },
     "dates": "Connectée le {{connected}}, expire le {{expires}}",
     "stopped": "Connectée le {{connected}}, ne fonctionne plus depuis le {{expires}}. Reconnectez-la depuis l’application.",

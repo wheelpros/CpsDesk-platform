@@ -80,7 +80,8 @@
       "files_write": "Crear y renombrar carpetas, renombrar y mover archivos, y compartirlos o dejar de compartirlos",
       "availability_write": "Cambiar los días y las horas en que pueden reservar contigo",
       "chat_management_write": "Editar o eliminar los mensajes que enviaste y silenciar o reactivar chats",
-      "notification_settings_write": "Marcar notificaciones como no leídas y elegir cuáles recibes"
+      "notification_settings_write": "Marcar notificaciones como no leídas y elegir cuáles recibes",
+      "report_requests_write": "Solicitar informes, cambiar o retirar sus planes, cambiar revisores, reabrir informes y gestionar plantillas"
     },
     "dates": "Conectada el {{connected}}, caduca el {{expires}}",
     "stopped": "Conectada el {{connected}}, dejó de funcionar el {{expires}}. Vuelve a conectarla desde la aplicación.",

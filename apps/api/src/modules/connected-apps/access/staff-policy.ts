@@ -20,6 +20,7 @@ const directorAreas = [
   "reports:read",
   "chat_sending:write",
   "report_reviews:write",
+  "report_requests:write",
   "team_forms:read",
   "team_forms:write",
   "form_deletion:write",
@@ -36,6 +37,8 @@ const roleBoundAreas: ReadonlySet<AccessScope> = new Set([
   "clients:write",
   // The Director reaches every client chat, whoever its account manager is.
   "chat_management:write",
+  // The Director answers for every request and is the one who reopens a report.
+  "report_requests:write",
   // The Director may stop anyone sharing a file with a client.
   "files:write",
 ]);
@@ -68,6 +71,8 @@ function eligible(scope: AccessScope, held: ReadonlySet<Permission>) {
       return held.has("forms.review");
     case "form_deletion:write":
       return held.has("pages.forms") || held.has("team_forms.send");
+    case "report_requests:write":
+      return held.has("reports.create") || held.has("reports.self");
     case "report_reviews:write":
       return held.has("reports.review") || held.has("reports.create");
     case "team_work:read":

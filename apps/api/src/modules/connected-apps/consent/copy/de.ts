@@ -73,5 +73,7 @@ export const de: AccessCopy = {
       "Eigene Nachrichten bearbeiten oder löschen und Chats stummschalten oder wieder einschalten",
     "notification_settings:write":
       "Benachrichtigungen als ungelesen markieren und wählen, welche Sie erhalten",
+    "report_requests:write":
+      "Berichte anfordern, Pläne ändern oder zurückziehen, Prüfende ändern, Berichte wieder öffnen und Vorlagen verwalten",
   },
 };

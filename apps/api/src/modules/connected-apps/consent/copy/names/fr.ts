@@ -78,4 +78,5 @@ export const fr: Record<AccessScope, string> = {
   "availability:write": "Vos disponibilités",
   "chat_management:write": "Vos messages envoyés",
   "notification_settings:write": "Réglages des notifications",
+  "report_requests:write": "Demander des rapports",
 };

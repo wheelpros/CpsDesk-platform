@@ -75,5 +75,7 @@ export const it: AccessCopy = {
     "chat_management:write":
       "Modificare o eliminare i messaggi inviati e silenziare o riattivare le chat",
     "notification_settings:write": "Segnare le notifiche come non lette e scegliere quali ricevere",
+    "report_requests:write":
+      "Richiedere report, cambiarne o ritirarne i piani, cambiare i revisori, riaprire report e gestire i modelli",
   },
 };

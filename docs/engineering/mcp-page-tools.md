@@ -28,6 +28,9 @@ A tool joins an older area only where that area's wording already covers it. Eve
 | Messages | `chat_management:write` | `edit_my_message`, `delete_my_message`, `mute_chat` | Only messages the person sent, within the portal's time limit. Muting is for that person alone. A change of role closes the area until they reconnect. |
 | Notifications | `notifications:read` | `get_notification_preferences` | The person's own choices per category. |
 | Notifications | `notification_settings:write` | `mark_notification_unread`, `set_notification_preferences` | Only the person's own notifications and choices. A browser still has to allow push itself. |
+| Activity reports | `report_requests:write` | `request_activity_report`, `update_requested_report`, `withdraw_requested_report`, `save_report_template`, `delete_report_template` | Need the right to request reports. A plan changes only until the report is sent, and a request is taken back only before any work on it. An own draft can't be withdrawn here, since that deletes it. |
+| Activity reports | `report_requests:write` | `list_report_templates`, `set_report_reviewers` | Also for people who only write their own reports. |
+| Activity reports | `report_requests:write` | `reopen_activity_report` | The Director only. A change of role closes the area until they reconnect. |
 
 ## Left out
 

@@ -28,10 +28,17 @@ export class PeopleChecks {
     return this.reviewers(agencyId, report.author.id, wanted, already);
   }
 
-  async people(agencyId: string, requesterId: string, wanted: readonly string[]): Promise<void> {
+  async people(
+    agencyId: string,
+    requesterId: string,
+    wanted: readonly string[],
+  ): Promise<{ id: string; name: string }[]> {
     const able = await this.staff.peopleFor(agencyId, requesterId);
     if (!wanted.every((id) => able.some((person) => person.id === id))) {
       throw new BadRequestException("Choose people from the list");
     }
+    return able
+      .filter((person) => wanted.includes(person.id))
+      .map(({ id, name }) => ({ id, name }));
   }
 }

@@ -79,6 +79,7 @@ const iconOf: Record<string, Icon> = {
   availability: "calendar",
   chat_management: "chat",
   notification_settings: "bell",
+  report_requests: "chart",
   profile: "person",
 };
 
