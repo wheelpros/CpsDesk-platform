@@ -72,6 +72,10 @@
     "typeToConfirm": "اكتب {{word}} للتأكيد",
     "leave": "مغادرة",
     "stay": "متابعة العمل",
+    "leaveForm": {
+      "title": "المغادرة دون حفظ؟",
+      "body": "ما غيّرته هنا لم يُحفظ بعد."
+    },
     "pager": {
       "showing": "عرض {{from}}–{{to}} من {{total}}",
       "previous": "السابق",

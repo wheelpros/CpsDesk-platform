@@ -68,6 +68,10 @@
     "typeToConfirm": "Type {{word}} to confirm",
     "leave": "Leave",
     "stay": "Keep working",
+    "leaveForm": {
+      "title": "Leave without saving?",
+      "body": "What you changed here isn't saved yet."
+    },
     "pager": {
       "showing": "Showing {{from}}–{{to}} of {{total}}",
       "previous": "Previous",

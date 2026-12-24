@@ -57,6 +57,8 @@ export function InquiryBuilder({ owners, inquiry, step, onStep }: InquiryBuilder
     onStep,
   });
   const save = useSaveInquiry({ form, inquiry, onStep });
+  // Read while rendering: the form tracks changes only for what a render has asked about.
+  const { isDirty } = form.formState;
   const submit = form.handleSubmit((values) => save.mutate(values), openFirstFailed);
   const cancel = () =>
     inquiry
@@ -106,7 +108,7 @@ export function InquiryBuilder({ owners, inquiry, step, onStep }: InquiryBuilder
         pending={save.isPending}
       />
       <LeaveDialog
-        when={() => form.formState.isDirty && !save.hasSaved()}
+        when={() => isDirty && !save.hasSaved()}
         title={t("inquiries.builder.leave.title")}
         body={t("inquiries.builder.leave.body")}
       />

@@ -69,6 +69,10 @@
     "typeToConfirm": "Escribe {{word}} para confirmar",
     "leave": "Salir",
     "stay": "Seguir trabajando",
+    "leaveForm": {
+      "title": "¿Salir sin guardar?",
+      "body": "Lo que has cambiado aún no se ha guardado."
+    },
     "pager": {
       "showing": "Mostrando {{from}}–{{to}} de {{total}}",
       "previous": "Anterior",

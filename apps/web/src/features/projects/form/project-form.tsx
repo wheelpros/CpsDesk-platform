@@ -11,6 +11,8 @@ import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
+import { LeaveDialog } from "@/shared/ui/leave-dialog";
+import { useUnsavedWork } from "@/shared/ui/use-unsaved-work";
 import { toast } from "@/shared/ui/sonner";
 import { ImagePicker, type ImageChange } from "@/shared/ui/image-picker";
 import { PROJECTS } from "../projects-queries";
@@ -40,6 +42,7 @@ export function ProjectForm({ options, project }: ProjectFormProps) {
     reValidateMode: "onBlur",
     defaultValues: project ? valuesOf(project) : emptyProject(today()),
   });
+  const unsaved = useUnsavedWork(form.formState.isDirty || image !== null);
 
   const save = useMutation({
     mutationFn: (values: ProjectFormValues) =>
@@ -48,6 +51,7 @@ export function ProjectForm({ options, project }: ProjectFormProps) {
       const name = isolate(values.title);
       if (imageFailed) toast.error(t("projects.form.imageFailed", { name }));
       else toast.success(t(project ? "projects.form.saved" : "projects.form.created", { name }));
+      unsaved.release();
       await queryClient.invalidateQueries({ queryKey: PROJECTS });
       await navigate({ to: "/projects/$id", params: { id } });
     },
@@ -97,6 +101,7 @@ export function ProjectForm({ options, project }: ProjectFormProps) {
           {t(project ? "projects.form.save" : "projects.form.create")}
         </Button>
       </div>
+      <LeaveDialog when={unsaved.isUnsaved} />
     </form>
   );
 }

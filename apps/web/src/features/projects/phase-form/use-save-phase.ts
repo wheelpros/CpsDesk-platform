@@ -18,10 +18,12 @@ interface SavePhaseOptions {
   phase?: StaffPhase;
   cover: ImageChange;
   files: Record<PhaseFileKind, FileChanges>;
+  /** Called once saved, before the phase's page opens. */
+  onSaved: () => void;
 }
 
 /** Saves the phase, says how it went, then opens it. */
-export function useSavePhase({ projectId, phase, cover, files }: SavePhaseOptions) {
+export function useSavePhase({ projectId, phase, cover, files, onSaved }: SavePhaseOptions) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -42,6 +44,7 @@ export function useSavePhase({ projectId, phase, cover, files }: SavePhaseOption
         const key = askedApproval ? "approvals.savedAndAsked" : "projects.phaseForm.saved";
         toast.success(t(key, { name: isolate(values.title) }));
       }
+      onSaved();
       await queryClient.invalidateQueries({ queryKey: PROJECTS });
       await navigate({
         to: "/projects/$id/phases/$phaseId",

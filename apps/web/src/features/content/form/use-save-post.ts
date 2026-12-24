@@ -14,10 +14,12 @@ import { savePost, type PostSaved } from "./model/save-post";
 interface SavePostOptions {
   post?: StaffPost;
   files: Record<ContentFileKind, FileChanges>;
+  /** Called once saved, before the post's page opens. */
+  onSaved: () => void;
 }
 
 /** Saves the post, says how it went, then opens its page. */
-export function useSavePost({ post, files }: SavePostOptions) {
+export function useSavePost({ post, files, onSaved }: SavePostOptions) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -43,6 +45,7 @@ export function useSavePost({ post, files }: SavePostOptions) {
       savePost({ post, idempotencyKey, values, intent, files }),
     onSuccess: async (saved, { values }) => {
       announce(saved, values.title);
+      onSaved();
       await queryClient.invalidateQueries({ queryKey: CONTENT });
       await navigate({ to: "/content/$id", params: { id: saved.id } });
     },

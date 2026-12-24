@@ -7,10 +7,12 @@ import { useTranslation } from "react-i18next";
 import { ApiRequestError } from "@/shared/lib/api";
 import { errorMessage } from "@/shared/lib/error-message";
 import { formatList } from "@/shared/lib/lists";
-import { noFileChanges, type FileChanges } from "@/shared/ui/files/files-field";
+import { hasFileChanges, noFileChanges, type FileChanges } from "@/shared/ui/files/files-field";
 import { FormAlert } from "@/shared/ui/form-alert";
 import { StepBar } from "@/shared/ui/form-steps/step-bar";
 import { useStepNavigation } from "@/shared/ui/form-steps/use-step-navigation";
+import { LeaveDialog } from "@/shared/ui/leave-dialog";
+import { useUnsavedWork } from "@/shared/ui/use-unsaved-work";
 import { contentTeamOptionsQuery } from "../content-queries";
 import { mayAskApproval } from "./model/may-ask-approval";
 import {
@@ -64,7 +66,8 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
     step,
     onStep,
   });
-  const save = useSavePost({ post, files });
+  const unsaved = useUnsavedWork(form.formState.isDirty || hasFileChanges(files));
+  const save = useSavePost({ post, files, onSaved: unsaved.release });
   const disabled = save.isPending;
   const setFilesOf = (kind: ContentFileKind) => (changes: FileChanges) =>
     setFiles((current) => ({ ...current, [kind]: changes }));
@@ -158,6 +161,7 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
         onSave={(intent) => void saveAs(intent)()}
         disabled={disabled}
       />
+      <LeaveDialog when={unsaved.isUnsaved} />
     </form>
   );
 }

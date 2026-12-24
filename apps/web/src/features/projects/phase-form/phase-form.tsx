@@ -8,6 +8,7 @@ import { errorMessage } from "@/shared/lib/error-message";
 import { formatList } from "@/shared/lib/lists";
 import { FormAlert } from "@/shared/ui/form-alert";
 import { StepBar } from "@/shared/ui/form-steps/step-bar";
+import { LeaveDialog } from "@/shared/ui/leave-dialog";
 import { DeletePhaseDialog } from "../dialogs/delete-phase-dialog";
 import { PhaseFormActions } from "./phase-form-actions";
 import { PHASE_STEPS, type PhaseStep } from "./model/phase-steps";
@@ -35,7 +36,7 @@ export function PhaseForm({ project, people, phase, step, onStep }: PhaseFormPro
   const navigate = useNavigate();
   const today = useAgencyToday();
   const [deleting, setDeleting] = useState(false);
-  const { form, failed, goTo, published, attachments, pending, error, submit, saveAs } =
+  const { form, failed, goTo, published, attachments, unsaved, pending, error, submit, saveAs } =
     usePhaseForm({ projectId: project.id, phase, step, onStep });
   const [date, title] = form.watch(["date", "title"]);
   const publishLabel = t(
@@ -122,9 +123,13 @@ export function PhaseForm({ project, people, phase, step, onStep }: PhaseFormPro
           phase={{ id: phase.id, title: title || phase.title }}
           open={deleting}
           onOpenChange={setDeleting}
-          onDeleted={() => void projectPage()}
+          onDeleted={() => {
+            unsaved.release();
+            void projectPage();
+          }}
         />
       )}
+      <LeaveDialog when={unsaved.isUnsaved} />
     </form>
   );
 }

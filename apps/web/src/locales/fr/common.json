@@ -69,6 +69,10 @@
     "typeToConfirm": "Saisissez {{word}} pour confirmer",
     "leave": "Quitter",
     "stay": "Continuer",
+    "leaveForm": {
+      "title": "Quitter sans enregistrer ?",
+      "body": "Vos modifications ne sont pas encore enregistrées."
+    },
     "pager": {
       "showing": "{{from}}–{{to}} sur {{total}}",
       "previous": "Précédent",

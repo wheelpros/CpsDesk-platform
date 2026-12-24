@@ -2,8 +2,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type { PhaseFileKind, StaffPhase } from "@cpsdesk/contracts";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { noFileChanges, type FileChanges } from "@/shared/ui/files/files-field";
+import { hasFileChanges, noFileChanges, type FileChanges } from "@/shared/ui/files/files-field";
 import { useStepNavigation } from "@/shared/ui/form-steps/use-step-navigation";
+import { useUnsavedWork } from "@/shared/ui/use-unsaved-work";
 import type { ImageChange } from "@/shared/ui/image-picker";
 import {
   emptyPhase,
@@ -44,7 +45,8 @@ export function usePhaseForm({ projectId, phase, step, onStep }: PhaseFormOption
     step,
     onStep,
   });
-  const save = useSavePhase({ projectId, phase, cover, files });
+  const unsaved = useUnsavedWork(form.formState.isDirty || cover !== null || hasFileChanges(files));
+  const save = useSavePhase({ projectId, phase, cover, files, onSaved: unsaved.release });
   const published = Boolean(phase && phase.visibility !== "draft");
   const setFilesOf = (kind: PhaseFileKind) => (changes: FileChanges) =>
     setFiles((current) => ({ ...current, [kind]: changes }));
@@ -60,6 +62,7 @@ export function usePhaseForm({ projectId, phase, step, onStep }: PhaseFormOption
     goTo,
     published,
     attachments: { cover, onCover: setCover, files, onFiles: setFilesOf },
+    unsaved,
     pending: save.isPending,
     error: save.error,
     submit: saveAs(keeps),

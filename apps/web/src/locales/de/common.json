@@ -68,6 +68,10 @@
     "typeToConfirm": "Geben Sie {{word}} zur Bestätigung ein",
     "leave": "Verlassen",
     "stay": "Weiterarbeiten",
+    "leaveForm": {
+      "title": "Ohne Speichern verlassen?",
+      "body": "Ihre Änderungen sind noch nicht gespeichert."
+    },
     "pager": {
       "showing": "{{from}}–{{to}} von {{total}}",
       "previous": "Zurück",
