@@ -223,6 +223,16 @@ A demo site's own database gets the showcase once: a Riyadh studio with five cli
 SEED_PASSWORD=... DEMO_SUBDOMAIN=demo DEMO_NAME=CpsDesk node dist/cli/seed-demo-site.js
 ```
 
+### Session recording
+
+A site can record how people use it with [Microsoft Clarity](https://clarity.microsoft.com). It is off until the web container has `CLARITY_PROJECT_ID`, the ID of a Clarity project of its own: give the demo and production different ones, and leave it unset locally. The variable is read when the container starts, so redeploy or restart the web app after changing it. Only then does the Content-Security-Policy let Clarity's script in.
+
+- **Consent**: Clarity loads only after a signed-in person allows it, once per browser. The account menu changes the answer. Advertising cookies are always refused. The sign-in and invitation pages never start it.
+- **Masking**: the app masks the whole page, whatever mode the Clarity project uses, so text, pictures and typing don't reach Microsoft. Don't add unmask rules in Clarity's settings. Page addresses and section titles are sent, so keep names and other personal details out of both.
+- **Links**: Clarity reports the address of each clicked link even when masked. `features/session-recording/hide-link-targets.ts` keeps emails, phone numbers and file links out of it. The `download` attribute isn't masked either, so leave the file name to the API.
+
+Before setting the ID on a real portal, name Clarity in its privacy policy.
+
 ### Optional directory gateway
 
 [Connect](docs/engineering/mcp-gateway.md) is a separate service in `apps/connect` for Claude and ChatGPT. It uses a dedicated company registry, PostgreSQL database and Redis. Follow the [operations guide](docs/engineering/mcp-gateway-operations.md) to install it. Company servers opt in separately with `MCP_GATEWAY` and the [Connected Apps controls](docs/engineering/mcp-release.md). Local portal development and existing direct connections do not require this service.
