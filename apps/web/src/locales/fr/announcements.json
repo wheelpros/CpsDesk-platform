@@ -95,8 +95,8 @@
         "unavailable": "Une personne choisie ne peut plus recevoir cette annonce. Retirez-la de la liste et réessayez.",
         "changed": "Quelqu'un d'autre a modifié cette annonce. Fermez cette fenêtre, rouvrez-la et refaites votre modification.",
         "people": {
-          "added": "Notification envoyée maintenant à {{names}}.",
-          "addedEmailed": "Notification et e-mail envoyés maintenant à {{names}}.",
+          "added": "Une notification sera envoyée maintenant à {{names}}.",
+          "addedEmailed": "Une notification et un e-mail seront envoyés maintenant à {{names}}.",
           "removed": "Elle disparaît des notifications de {{names}}.",
           "removedEmailed": "Elle disparaît des notifications de {{names}}, mais l'e-mail reçu reste.",
           "nobodyElse": "Personne d'autre n'est alerté à nouveau.",

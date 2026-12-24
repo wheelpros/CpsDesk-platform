@@ -85,7 +85,7 @@
       "recipientCount_one": "شخص واحد",
       "recipientCount_two": "شخصان",
       "recipientCount_few": "{{count}} أشخاص",
-      "recipientCount_many": "{{count}} شخصاً",
+      "recipientCount_many": "{{count}} شخصًا",
       "recipientCount_other": "{{count}} شخص",
       "incomplete": "قد ينقص هذه القائمة بعض الأشخاص، فقد أُرسل الإعلان قبل أن نبدأ حفظ القوائم كاملة.",
       "empty": {
@@ -109,9 +109,9 @@
           "same": "يرى التغييرات كل من لديه الإعلان، ولن يصل تنبيه جديد إلى أحد.",
           "others_zero": "لا أحد غيرهم",
           "others_one": "شخص آخر",
-          "others_two": "شخصان آخران",
+          "others_two": "شخصين آخرين",
           "others_few": "{{count}} أشخاص آخرين",
-          "others_many": "{{count}} شخصاً آخر",
+          "others_many": "{{count}} شخصًا آخر",
           "others_other": "{{count}} شخص آخر"
         }
       },

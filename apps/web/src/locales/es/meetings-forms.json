@@ -3,9 +3,9 @@
     "form": {
       "titleNew": "Nueva cita",
       "titleEdit": "Editar cita",
-      "titleTime": "Fijar una hora",
+      "titleTime": "Fijar hora",
       "description": "Reserva con un cliente o un invitado, o pide a alguien del cliente que confirme un horario.",
-      "timeDescription": "Elige cuándo reunirte. También puedes cambiar los detalles.",
+      "timeDescription": "Elige cuándo será la reunión. También puedes cambiar los detalles.",
       "mode": "Cómo",
       "direct": "Reservar",
       "directHint": "Se añade directamente a ambos calendarios.",

@@ -95,8 +95,8 @@
         "unavailable": "Una delle persone scelte non può più riceverlo. Toglila dalla lista e riprova.",
         "changed": "Qualcun altro ha modificato questo annuncio. Chiudi questa finestra, riaprila e rifai la modifica.",
         "people": {
-          "added": "Notifica inviata ora a {{names}}.",
-          "addedEmailed": "Notifica ed email inviate ora a {{names}}.",
+          "added": "Una notifica verrà inviata ora a {{names}}.",
+          "addedEmailed": "Una notifica e un'email verranno inviate ora a {{names}}.",
           "removed": "Sparisce dalle notifiche di {{names}}.",
           "removedEmailed": "Sparisce dalle notifiche di {{names}}, ma l'email ricevuta resta.",
           "nobodyElse": "Nessun altro riceve un nuovo avviso.",

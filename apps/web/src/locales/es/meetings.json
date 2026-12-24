@@ -16,7 +16,7 @@
       "client": {
         "needs_answer": "Esperando tu respuesta",
         "waiting_on_them": "Esperando a {{agency}}",
-        "waiting_for_time": "Esperando una hora",
+        "waiting_for_time": "Pendiente de fijar hora",
         "confirmed": "Confirmada",
         "declined": "Rechazada",
         "cancelled": "Cancelada",
@@ -71,7 +71,7 @@
     "daysN_other": "{{count}} días",
     "actions": {
       "confirm": "Confirmar",
-      "set_time": "Fijar una hora",
+      "set_time": "Fijar hora",
       "decline": "Rechazar",
       "edit": "Editar",
       "withdraw": "Retirar",

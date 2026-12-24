@@ -93,14 +93,14 @@
         "unavailable": "Eine ausgewählte Person kann die Mitteilung nicht mehr erhalten. Entfernen Sie sie aus der Liste und versuchen Sie es erneut.",
         "changed": "Jemand anderes hat diese Mitteilung geändert. Schließen Sie dieses Fenster, öffnen Sie es erneut und nehmen Sie Ihre Änderung vor.",
         "people": {
-          "added": "Jetzt benachrichtigt: {{names}}.",
-          "addedEmailed": "Jetzt benachrichtigt, auch per E-Mail: {{names}}.",
+          "added": "Eine Benachrichtigung geht jetzt an {{names}}.",
+          "addedEmailed": "Eine Benachrichtigung und eine E-Mail gehen jetzt an {{names}}.",
           "removed": "Verschwindet aus den Benachrichtigungen von {{names}}.",
           "removedEmailed": "Verschwindet aus den Benachrichtigungen von {{names}}, die erhaltene E-Mail bleibt jedoch.",
           "nobodyElse": "Sonst wird niemand erneut benachrichtigt.",
           "same": "Alle, die sie haben, sehen die Änderungen. Niemand wird erneut benachrichtigt.",
-          "others_one": "{{count}} weitere Person",
-          "others_other": "{{count}} weitere Personen"
+          "others_one": "noch {{count}} Person",
+          "others_other": "noch {{count}} Personen"
         }
       },
       "delete": {

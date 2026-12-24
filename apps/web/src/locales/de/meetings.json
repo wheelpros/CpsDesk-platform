@@ -16,7 +16,7 @@
       "client": {
         "needs_answer": "Wartet auf Sie",
         "waiting_on_them": "Wartet auf {{agency}}",
-        "waiting_for_time": "Wartet auf eine Zeit",
+        "waiting_for_time": "Zeit steht noch aus",
         "confirmed": "Bestätigt",
         "declined": "Abgelehnt",
         "cancelled": "Abgesagt",
