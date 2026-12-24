@@ -2,6 +2,7 @@ import type { ClientForm, ClientFormsQuery } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { useFormatDate } from "@/shared/lib/time/dates";
 import { Badge } from "@/shared/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
@@ -11,6 +12,7 @@ import { Skeleton } from "@/shared/ui/skeleton";
 import { STATUS_PILL } from "../common/form-status";
 import { clientFormsQuery } from "../forms-queries";
 import { FormReader } from "../reader/form-reader";
+import { FormRowMenu } from "../reader/form-row-menu";
 
 /** A client profile's Surveys assigned and Responses. */
 export function ClientFormsPanels({ clientId }: { clientId: string }) {
@@ -81,9 +83,9 @@ function FormsPanel({ clientId, kind, onOpen }: FormsPanelProps) {
 }
 
 const LINE =
-  "flex min-h-16 w-full items-center gap-3 px-4 py-3 text-start tablet:gap-5 tablet:px-6";
+  "flex min-h-16 w-full min-w-0 items-center gap-3 px-4 py-3 text-start tablet:gap-5 tablet:px-6";
 
-/** A button only when the viewer may open the form. */
+/** A button only when the viewer may open the form, with a menu beside it on a desktop. */
 function FormLine({ form, onOpen }: { form: ClientForm; onOpen: () => void }) {
   const { t } = useTranslation();
   const formatDate = useFormatDate();
@@ -102,10 +104,15 @@ function FormLine({ form, onOpen }: { form: ClientForm; onOpen: () => void }) {
       <Badge variant={STATUS_PILL[form.status]}>{t(`forms.status.${form.status}`)}</Badge>
     </>
   );
-  if (!form.canOpen) return <div className={LINE}>{content}</div>;
+  const isPhone = useIsPhone();
+  const { can } = form;
+  if (!can) return <div className={LINE}>{content}</div>;
   return (
-    <button type="button" onClick={onOpen} className={`${LINE} hover:bg-nav-hover`}>
-      {content}
-    </button>
+    <div className="flex items-center hover:bg-nav-hover tablet:pe-3">
+      <button type="button" onClick={onOpen} className={LINE}>
+        {content}
+      </button>
+      {!isPhone && <FormRowMenu form={{ ...form, can }} onOpen={onOpen} />}
+    </div>
   );
 }

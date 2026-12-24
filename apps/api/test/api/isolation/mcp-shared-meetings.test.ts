@@ -1,9 +1,12 @@
 import { expect, it, beforeAll } from "vitest";
 import { mcpFixture } from "../support/mcp/fixture";
+import { data } from "../support/mcp/client-accounts";
 import { staffConnection } from "../support/mcp/staff-reads";
 import { apply, prepare, confirm, type Send } from "../support/mcp/changes";
 import { inspectProof } from "../support/mcp/confirmations.repository";
 import { caller } from "../support/people";
+import { signIn } from "../support/test-app";
+import { DEMO_PASSWORD } from "@cpsdesk/db";
 import { withoutAuditInsert } from "../support/mcp/audit-failure.repository";
 import type { Meeting } from "@cpsdesk/contracts";
 
@@ -85,6 +88,43 @@ it("answers an actual client request through the meeting service", async () => {
   expect((await get("meetings/upcoming")).items).not.toContainEqual(
     expect.objectContaining({ id: pending.id }),
   );
+});
+
+it("gives a client's request its time, naming who asked, and lists it until then", async () => {
+  const { portal } = fixture();
+  const client = await signIn(portal.app, "demo", DEMO_PASSWORD, "blue-dune@acme.test");
+  const asClient = caller(portal.app, "demo");
+  const { id } = (
+    await asClient(client, "POST", "/api/my-meetings", { topic: "Spring ideas", notes: "" })
+  ).json();
+  const own = await staffConnection(fixture, ["meetings:read", "meetings:write"]);
+  const waiting = { id, startsAt: null, durationMinutes: null };
+  for (const name of ["list_meetings", "list_pending_approvals"])
+    expect((await data(own, name)).items).toContainEqual(expect.objectContaining(waiting));
+  expect(await data(own, "get_meeting", { id })).toMatchObject({ ...waiting, endsAt: null });
+  expect(
+    await (
+      await own({ name: "respond_to_meeting", args: { id, answer: "confirm", message: null } })
+    ).json(),
+  ).toHaveProperty("result.isError", true);
+
+  const args = {
+    id,
+    mode: "proposal",
+    startsAt: time(63),
+    durationMinutes: 30,
+    timeZone: "Europe/London",
+  };
+  const { requester } = await get("meetings/" + id);
+  const { summary } = await prepare(own, "set_meeting_time", args);
+  expect(summary).toContain('id = "Spring ideas" (');
+  expect(summary).toContain('member = "' + requester.name + '"');
+  expect(await apply(own, "set_meeting_time", args)).toBe(id);
+  expect(await get("meetings/" + id)).toMatchObject({
+    status: "pending",
+    startsAt: args.startsAt,
+    attendee: { member: { id: requester.id } },
+  });
 });
 
 it("rotates one booking link, never exposes its token and does not resend on retry", async () => {

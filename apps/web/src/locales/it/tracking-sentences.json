@@ -71,6 +71,7 @@
         "updated": "<who>{{who}}</who> ha modificato il post <what>{{what}}</what>",
         "deleted": "<who>{{who}}</who> ha eliminato il post <what>{{what}}</what>",
         "team_changed": "<who>{{who}}</who> ha cambiato il team di <what>{{what}}</what>",
+        "team_status_set": "<who>{{who}}</who> ha impostato l’avanzamento del team su <what>{{what}}</what>",
         "own_status_changed": "<who>{{who}}</who> ha aggiornato il proprio avanzamento su <what>{{what}}</what>",
         "own_estimate_changed": "<who>{{who}}</who> ha modificato la propria stima di tempo su <what>{{what}}</what>",
         "own_note_changed": "<who>{{who}}</who> ha aggiornato la propria nota su <what>{{what}}</what>",
@@ -86,7 +87,8 @@
         "reopened": "<who>{{who}}</who> ha riaperto un modulo del team",
         "answered": "<who>{{who}}</who> ha risposto a un modulo del team",
         "exported": "<who>{{who}}</who> ha esportato le risposte a un modulo del team",
-        "downloaded": "<who>{{who}}</who> ha scaricato un allegato di un modulo del team"
+        "downloaded": "<who>{{who}}</who> ha scaricato un allegato di un modulo del team",
+        "deleted": "<who>{{who}}</who> ha eliminato il modulo del team <what>{{what}}</what>"
       },
       "form": {
         "created": "<who>{{who}}</who> ha creato il modulo <what>{{what}}</what>",
@@ -96,7 +98,8 @@
         "withdrawn": "<who>{{who}}</who> ha ritirato il modulo <what>{{what}}</what>",
         "answered": "<who>{{who}}</who> ha compilato il modulo <what>{{what}}</what>",
         "response_exported": "<who>{{who}}</who> ha esportato le risposte di <what>{{what}}</what>",
-        "file_downloaded": "<who>{{who}}</who> ha scaricato un file da <what>{{what}}</what>"
+        "file_downloaded": "<who>{{who}}</who> ha scaricato un file da <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> ha eliminato il modulo <what>{{what}}</what>"
       },
       "inquiry": {
         "created": "<who>{{who}}</who> ha creato il modulo di richiesta <what>{{what}}</what>",
@@ -158,7 +161,9 @@
         "template_deleted": "<who>{{who}}</who> ha eliminato il modello di report <what>{{what}}</what>"
       },
       "announcement": {
-        "sent": "<who>{{who}}</who> ha inviato l’annuncio <what>{{what}}</what>"
+        "sent": "<who>{{who}}</who> ha inviato l’annuncio <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> ha modificato l'annuncio <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> ha eliminato l'annuncio <what>{{what}}</what>"
       },
       "agency": {
         "created": "<who>{{who}}</who> ha aperto il portale",

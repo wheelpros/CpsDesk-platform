@@ -86,7 +86,7 @@ export class CommunicationsChanges {
           requireChange(to.length && (input.everyone || to.length === input.recipientIds.length));
           return {
             state: to
-              .map(({ id, name, email }) => ({ id, name, email }))
+              .map(({ user: { id, name, email } }) => ({ id, name, email }))
               .sort((a, b) => a.id.localeCompare(b.id)),
             apply: async () => (await this.announcements.send(agency, user, input, actor)).id,
           };

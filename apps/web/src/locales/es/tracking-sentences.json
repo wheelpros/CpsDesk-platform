@@ -71,6 +71,7 @@
         "updated": "<who>{{who}}</who> editó la publicación <what>{{what}}</what>",
         "deleted": "<who>{{who}}</who> eliminó la publicación <what>{{what}}</what>",
         "team_changed": "<who>{{who}}</who> cambió el equipo de <what>{{what}}</what>",
+        "team_status_set": "<who>{{who}}</who> fijó el progreso del equipo en <what>{{what}}</what>",
         "own_status_changed": "<who>{{who}}</who> actualizó su progreso en <what>{{what}}</what>",
         "own_estimate_changed": "<who>{{who}}</who> cambió su estimación de tiempo en <what>{{what}}</what>",
         "own_note_changed": "<who>{{who}}</who> actualizó su nota en <what>{{what}}</what>",
@@ -86,7 +87,8 @@
         "reopened": "<who>{{who}}</who> reabrió un formulario interno",
         "answered": "<who>{{who}}</who> respondió a un formulario interno",
         "exported": "<who>{{who}}</who> exportó respuestas de un formulario interno",
-        "downloaded": "<who>{{who}}</who> descargó un archivo de un formulario interno"
+        "downloaded": "<who>{{who}}</who> descargó un archivo de un formulario interno",
+        "deleted": "<who>{{who}}</who> eliminó el formulario interno <what>{{what}}</what>"
       },
       "form": {
         "created": "<who>{{who}}</who> creó el formulario <what>{{what}}</what>",
@@ -96,7 +98,8 @@
         "withdrawn": "<who>{{who}}</who> retiró el formulario <what>{{what}}</what>",
         "answered": "<who>{{who}}</who> respondió el formulario <what>{{what}}</what>",
         "response_exported": "<who>{{who}}</who> exportó las respuestas de <what>{{what}}</what>",
-        "file_downloaded": "<who>{{who}}</who> descargó un archivo de <what>{{what}}</what>"
+        "file_downloaded": "<who>{{who}}</who> descargó un archivo de <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> eliminó el formulario <what>{{what}}</what>"
       },
       "inquiry": {
         "created": "<who>{{who}}</who> creó el formulario de consulta <what>{{what}}</what>",
@@ -158,7 +161,9 @@
         "template_deleted": "<who>{{who}}</who> eliminó la plantilla de informe <what>{{what}}</what>"
       },
       "announcement": {
-        "sent": "<who>{{who}}</who> envió el anuncio <what>{{what}}</what>"
+        "sent": "<who>{{who}}</who> envió el anuncio <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> editó el anuncio <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> eliminó el anuncio <what>{{what}}</what>"
       },
       "agency": {
         "created": "<who>{{who}}</who> abrió el portal",

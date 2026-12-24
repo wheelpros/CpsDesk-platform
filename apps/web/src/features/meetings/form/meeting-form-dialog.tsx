@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { Meeting } from "@cpsdesk/contracts";
+import { hasTime, type Meeting } from "@cpsdesk/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -27,6 +27,7 @@ import {
   type MeetingFormValues,
 } from "./meeting-form-schema";
 import { MemberField } from "../pickers/member-field";
+import { MeetingModeField } from "./meeting-mode-field";
 import { MeetingTimingFields } from "./meeting-timing-fields";
 import { MEETINGS } from "../meetings-queries";
 import { saveMeeting } from "./save-meeting";
@@ -41,14 +42,21 @@ export interface MeetingStart {
 interface MeetingFormDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** The meeting being edited; a new one otherwise. */
+  /** The meeting being edited, or the request being given a time; a new one otherwise. */
   meeting?: Meeting | null;
   /** When a new one starts, if that was chosen already. */
   start?: MeetingStart | null;
 }
 
+const COPY = {
+  new: { title: "meetings.form.titleNew", description: "meetings.form.description" },
+  edit: { title: "meetings.form.titleEdit", description: "meetings.form.description" },
+  time: { title: "meetings.form.titleTime", description: "meetings.form.timeDescription" },
+} as const;
+
 /**
- * Staff book a meeting outright or send it to someone at a client to confirm.
+ * Staff book a meeting outright or send it to someone at a client to confirm,
+ * whether it's their own idea or a client's request waiting for a time.
  * When the time overlaps one of theirs, they're told and can book it anyway.
  */
 export function MeetingFormDialog({
@@ -59,7 +67,7 @@ export function MeetingFormDialog({
 }: MeetingFormDialogProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
-  const editing = meeting !== null;
+  const purpose = !meeting ? "new" : hasTime(meeting) ? "edit" : "time";
   const values = useForm<MeetingFormValues>({
     resolver: zodResolver(meetingForm),
     mode: "onBlur",
@@ -74,7 +82,8 @@ export function MeetingFormDialog({
     mutationFn: ({ input, force }: { input: MeetingFormValues; force: boolean }) =>
       saveMeeting(meeting, input, force),
     onSuccess: (_, { input }) => {
-      const key = editing ? "saved" : input.mode === "direct" ? "booked" : "proposed";
+      const sent = input.mode === "direct" ? "booked" : "proposed";
+      const key = purpose === "edit" ? "saved" : sent;
       toast.success(t(`meetings.toast.${key}`, { topic: isolate(input.topic) }));
       onOpenChange(false);
       void queryClient.invalidateQueries({ queryKey: MEETINGS });
@@ -94,20 +103,26 @@ export function MeetingFormDialog({
     >
       <DialogContent closeLabel={t("shared.close")} className="max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>
-            {t(editing ? "meetings.form.titleEdit" : "meetings.form.titleNew")}
-          </DialogTitle>
-          <DialogDescription>{t("meetings.form.description")}</DialogDescription>
+          <DialogTitle>{t(COPY[purpose].title)}</DialogTitle>
+          <DialogDescription>{t(COPY[purpose].description)}</DialogDescription>
         </DialogHeader>
         <form noValidate className="grid gap-4" onSubmit={submit(false)}>
-          {!editing && <MeetingAttendeeFields values={values} />}
+          {purpose === "new" && <MeetingAttendeeFields values={values} />}
+          {purpose === "time" && (
+            <p className="text-[13px]">
+              <span className="font-bold text-ink-muted">{t("meetings.with")}: </span>
+              <bdi>{meeting?.attendee.name}</bdi>
+            </p>
+          )}
           {meeting?.attendee.kind === "client" && (
             <MemberField
               clientId={meeting.attendee.id}
               picked={values.watch("member")}
               onPick={(member) => values.setValue("member", member)}
+              ownerByDefault={purpose === "time"}
             />
           )}
+          {purpose === "time" && <MeetingModeField values={values} answering />}
           <FormField label={t("meetings.topic")} error={errorOf("topic")}>
             {({ id, describedBy, isInvalid }) => (
               <Input
@@ -147,7 +162,7 @@ export function MeetingFormDialog({
             </Button>
             <Button type="submit" disabled={save.isPending} aria-busy={save.isPending}>
               {t(
-                editing
+                purpose === "edit"
                   ? "meetings.form.save"
                   : values.watch("mode") === "direct"
                     ? "meetings.form.book"

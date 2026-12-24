@@ -1,4 +1,5 @@
 import {
+  hasTime,
   MEETING_NOTES_MAX_LENGTH,
   MEETING_TOPIC_MAX_LENGTH,
   type Meeting,
@@ -68,11 +69,17 @@ export const blankMeeting = (): MeetingFormValues => ({
 
 export function meetingValuesOf(meeting: Meeting): MeetingFormValues {
   const { attendee } = meeting;
-  return {
+  const values = {
     ...blankMeeting(),
     ...(attendee.kind === "client" && { client: attendee, member: attendee.member }),
     topic: meeting.topic,
     notes: meeting.notes ?? "",
+  };
+  if (!hasTime(meeting)) {
+    return { ...values, mode: "proposal", member: values.member ?? meeting.requester };
+  }
+  return {
+    ...values,
     date: dayOf(meeting.startsAt),
     time: clockOf(meeting.startsAt),
     duration: meeting.durationMinutes as Duration,

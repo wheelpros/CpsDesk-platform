@@ -38,6 +38,7 @@ describe("forms across agencies", () => {
       call("POST", `${url}/approve`, host("acme"), { version: form.version }),
       call("POST", `${url}/return`, host("acme"), { version: form.version, note: "no" }),
       call("POST", `${url}/withdraw`, host("acme"), { version: form.version }),
+      call("DELETE", url, host("acme"), { version: form.version, confirm: "DELETE" }),
       call("GET", `${url}/response`, host("acme")),
       call("GET", `${url}/export`, host("acme")),
       call("GET", `${url}/files/${form.id}`, host("acme")),

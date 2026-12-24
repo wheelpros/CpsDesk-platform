@@ -1,4 +1,4 @@
-import { clientChangeAreas } from "@cpsdesk/contracts";
+import { changeAreas, clientChangeAreas } from "@cpsdesk/contracts";
 import { beforeAll, beforeEach, expect, it } from "vitest";
 import { z } from "zod";
 import {
@@ -46,7 +46,7 @@ async function get(path: string) {
   return response.json();
 }
 
-it("discovers all 92 tools, image links included, across bounded pages with no gaps or duplicates", async () => {
+it("discovers all 96 tools, image links included, across bounded pages with no gaps or duplicates", async () => {
   const names: string[] = [];
   let cursor: string | undefined;
   for (let i = 0; i < 5; i++) {
@@ -66,13 +66,17 @@ it("discovers all 92 tools, image links included, across bounded pages with no g
     if (!cursor) break;
   }
   expect(cursor).toBeUndefined();
-  expect(names.length).toBe(92);
+  expect(names.length).toBe(96);
   expect(names.sort()).toEqual(
     [
       "whoami",
       ...Object.keys({ ...coreReadAreas, ...staffReadAreas }),
       ...changeNames.filter(
-        (name) => !(name in adminAreas) && !(name in teamFormAreas) && !(name in clientChangeAreas),
+        (name) =>
+          !(name in adminAreas) &&
+          !(name in teamFormAreas) &&
+          changeAreas[name] !== "form_deletion:write" &&
+          !(name in clientChangeAreas),
       ),
       "confirm_change",
     ].sort(),
@@ -126,6 +130,48 @@ it("sends text only to the selected type of chat and a targeted staff announceme
     body,
     email: false,
   });
+});
+it("corrects, then deletes a sent announcement, naming it and what is lost", async () => {
+  const send = await staffConnection(fixture, ["announcements:write"]);
+  const id = await apply(send, "send_announcement", {
+    audience: "team",
+    everyone: false,
+    recipientIds: [own.reviewer],
+    title: "Closing early",
+    body: "Text",
+    email: false,
+  });
+  const sent = async () =>
+    (await get("announcements/sent")).items.find((item: { id: string }) => item.id === id);
+  const text = { title: "Closing at noon", body: "On Thursday.", eventDate: null };
+  const { summary } = await prepare(send, "edit_announcement", { id, ...text });
+  expect(summary).toContain('id = "Closing early" (');
+  await apply(send, "edit_announcement", { id, ...text });
+  expect(await sent()).toMatchObject({ ...text, recipients: 1, editedAt: expect.any(String) });
+
+  const everyone = { everyone: true, recipientIds: [] };
+  const wider = await prepare(send, "edit_announcement", { id, ...text, recipients: everyone });
+  expect(wider.summary).toContain("people removed = 0");
+  expect(wider.summary).toMatch(/people added = [1-9]/);
+  expect(await confirm(send, wider)).toHaveProperty("result.structuredContent.id", id);
+  const only = { everyone: false, recipientIds: [own.reviewer] };
+  const { summary: narrower } = await prepare(send, "edit_announcement", {
+    id,
+    ...text,
+    recipients: only,
+  });
+  expect(narrower).toMatch(/people removed = [1-9]/);
+  expect(narrower).toContain("people added = 0");
+  await apply(send, "edit_announcement", { id, ...text, recipients: only });
+  expect(await sent()).toMatchObject({ recipients: 1 });
+
+  const stale = await prepare(send, "delete_announcement", { id });
+  expect(stale.summary).toContain('id = "Closing at noon" (');
+  expect(stale.summary).toContain("recipients = 1");
+  await apply(send, "edit_announcement", { id, ...text, body: "On Friday." });
+  expect(await confirm(send, stale)).toHaveProperty("result.isError", true);
+  await apply(send, "delete_announcement", { id });
+  expect(await sent()).toBeUndefined();
 });
 it("checks the intended audience, then publishes the existing draft and keeps its content", async () => {
   const input = { id: own.post, clientId: own.clientId, title: "Campaign" };

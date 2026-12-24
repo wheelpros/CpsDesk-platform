@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Permission } from "@cpsdesk/permissions";
 import {
   canAddPhase,
+  canAskPhaseApproval,
   canEditNotes,
   canDeleteProject,
   canEditPhase,
@@ -48,6 +49,17 @@ describe("project rules", () => {
     expect(canEditPhase(viewer(), { createdBy: "me", status: "draft" })).toBe(true);
     expect(canEditPhase(viewer("tasks.edit_any"), { createdBy: "x", status: "draft" })).toBe(true);
     expect(canEditPhase(viewer("tasks.write"), { createdBy: "x", status: "draft" })).toBe(false);
+  });
+
+  it("need tasks.ask_approval to ask for a phase's approval, as well as the right to edit it", () => {
+    const own = { createdBy: "me", status: "draft" as const };
+    const theirs = { ...own, createdBy: "x" };
+    const everythingElse = viewer("tasks.edit_any", "projects.manage_any", "projects.be_manager");
+    expect(canAskPhaseApproval(viewer(), own)).toBe(false);
+    expect(canAskPhaseApproval(everythingElse, own)).toBe(false);
+    expect(canAskPhaseApproval(viewer("tasks.ask_approval"), theirs)).toBe(false);
+    expect(canAskPhaseApproval(viewer("tasks.ask_approval"), own)).toBe(true);
+    expect(canAskPhaseApproval(viewer("tasks.ask_approval", "tasks.edit_any"), theirs)).toBe(true);
   });
 
   it("show drafts to their author, see_drafts and the acting manager only (W-13)", () => {

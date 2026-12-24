@@ -1,5 +1,6 @@
 {
   "forms": {
+    "actionsFor": "Actions pour {{title}}",
     "fact": {
       "questions_one": "Question",
       "questions_many": "Questions",
@@ -28,12 +29,20 @@
       "answersClosed": "Vous pouvez voir ce formulaire mais pas ses réponses, car vous ne faites pas partie de l'équipe de ce client."
     },
     "action": {
+      "open": "Ouvrir",
+      "review": "Relire",
       "export": "Exporter vers Excel",
       "sendAgain": "Renvoyer",
       "withdraw": "Retirer",
       "edit": "Modifier",
       "return": "Renvoyer à l'auteur",
-      "approve": "Approuver et envoyer"
+      "approve": "Approuver et envoyer",
+      "delete": "Supprimer",
+      "short": {
+        "approve": "Approuver",
+        "export": "Exporter",
+        "sendAgain": "Renvoyer"
+      }
     },
     "return": {
       "title": "Renvoyer ce formulaire",
@@ -52,6 +61,17 @@
       "reviewer": "Le client garde le formulaire et voit vos modifications.",
       "author": "Il est retiré au client jusqu'à ce qu'un relecteur l'approuve à nouveau.",
       "submit": "Modifier le formulaire"
+    },
+    "delete": {
+      "title": "Supprimer ce formulaire ?",
+      "body": "{{title}} et ses questions seront définitivement supprimés.",
+      "bodyAnswered": "{{title}} sera définitivement supprimé, avec les réponses et les fichiers de {{names}}.",
+      "exportFirst": "Exporter d’abord les réponses",
+      "submit": "Supprimer le formulaire",
+      "done": "{{title}} a été supprimé.",
+      "more_one": "{{count}} autre personne",
+      "more_many": "{{count}} autres personnes",
+      "more_other": "{{count}} autres personnes"
     }
   }
 }

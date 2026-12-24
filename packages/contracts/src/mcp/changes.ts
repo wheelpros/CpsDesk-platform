@@ -9,6 +9,7 @@ import {
 } from "../settings/slides/requests";
 import { teamFormInputs } from "../team-forms/mcp";
 import { adminAreas, adminInputs } from "./admin-changes";
+import { formDeletionAreas, formDeletionInputs } from "./form-deletion";
 import { sharedAreas, sharedInputs } from "./shared-changes";
 import { z } from "zod";
 import type { AccessScope } from "../connected-apps/access";
@@ -79,6 +80,7 @@ export const changeAreas = {
   ...adminAreas,
   ...imageAreas,
   ...teamFormAreas,
+  ...formDeletionAreas,
   ...clientChangeAreas,
 };
 export type ChangeName = keyof typeof changeAreas;
@@ -125,6 +127,7 @@ export const changeInputs = {
   remove_teammate: target,
   ...adminInputs,
   ...teamFormInputs,
+  ...formDeletionInputs,
   mark_notifications_read: markNotices,
   mark_chat_read: chat,
   mark_client_chat_read: chat,

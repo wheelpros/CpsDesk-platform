@@ -13,7 +13,6 @@ const KNOWN = new Set([
   "self.manager",
   "self.active",
   "self.permissions",
-  "holds_director_permission",
   "director_only_permission",
   "own_role",
   "reports_to_loop",

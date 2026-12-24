@@ -4,6 +4,16 @@ import { expect, test, type Page } from "../support/fixtures";
 const SESSION = "/api/auth/me";
 const signedOut = { status: 401, json: { error: { code: "unauthorized", message: "Signed out" } } };
 
+/**
+ * The first visit saves the detected time zone and then loads everything again. Coming back in the
+ * middle of that joins the calls already on their way, from before the session ended.
+ */
+async function keepTimeZone(page: Page) {
+  await page.route("**/api/settings/time-zone", (route) =>
+    route.fulfill({ json: { timeZone: "UTC", settled: true } }),
+  );
+}
+
 /** Every call finds the session over, and the page's own data hears of it before the session check. */
 async function endSession(page: Page) {
   await page.route("**/api/**", async (route) => {
@@ -23,6 +33,7 @@ for (const { agency, signIn, tryAgain, dashboard } of AGENCIES) {
     test.use({ storageState: sessionFile(agency) });
 
     test("coming back after the session ended leads to sign-in", async ({ page }) => {
+      await keepTimeZone(page);
       await page.goto(agencyUrl(agency, "/projects"));
       await expect(page.getByRole("main").getByRole("heading").first()).toBeVisible();
       await endSession(page);

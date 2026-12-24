@@ -60,6 +60,7 @@ export async function startTestApp(
     clientAccounts?: boolean;
     adminChanges?: boolean;
     teamForms?: boolean;
+    formDeletion?: boolean;
     pilot?: boolean | "multi";
     redis?: boolean;
     rateLimitPerMinute?: number;
@@ -92,6 +93,7 @@ export async function startTestApp(
     MCP_SHARED_CHANGES: options.shared,
     MCP_ADMIN_CHANGES: options.adminChanges,
     MCP_TEAM_FORMS: options.teamForms,
+    MCP_FORM_DELETION: options.formDeletion,
     MCP_STAFF_READS: options.staffReads,
     DATABASE_URL: database.appUrl,
     REDIS_URL: redis?.getConnectionUrl(),

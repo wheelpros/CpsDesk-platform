@@ -13,13 +13,12 @@ export class ContentPeopleRepository {
 
   /** Clients the viewer may write for: all with clients.view_all, otherwise those whose team they are on. */
   async clientsFor(agencyId: string, viewer: StaffViewer, id?: string) {
-    const scope = viewer.holds.has("clients.view_all")
-      ? undefined
-      : sql`exists (select 1 from client_staff cs
-          where cs.client_account_id = "client_accounts"."id" and cs.user_id = ${viewer.id})`;
+    const isOnTeam = sql<boolean>`exists (select 1 from client_staff cs
+      where cs.client_account_id = "client_accounts"."id" and cs.user_id = ${viewer.id})`;
+    const scope = viewer.holds.has("clients.view_all") ? undefined : isOnTeam;
     return withTenant(this.db, agencyId, (tx) =>
       tx
-        .select({ id: clientAccounts.id, name: clientAccounts.name })
+        .select({ id: clientAccounts.id, name: clientAccounts.name, isOnTeam })
         .from(clientAccounts)
         .where(and(scope, id ? eq(clientAccounts.id, id) : undefined))
         .orderBy(asc(sql`lower(${clientAccounts.name})`), asc(clientAccounts.id)),

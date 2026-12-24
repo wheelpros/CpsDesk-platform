@@ -42,6 +42,15 @@ describe("the push line in every language", () => {
     }
   });
 
+  it.each(LOCALES)("leaves out the time of a request that has none, in %s", (locale) => {
+    const untimed = { ...params, startsAt: undefined } as unknown as typeof params;
+    for (const type of ["meetings.requested", "meetings.declined"] as const) {
+      const line = notificationSentence(type, untimed, locale);
+      expect(line).toContain("Kick-off");
+      expect(line).not.toMatch(/undefined|[,،]\s*$|\s{2}/);
+    }
+  });
+
   it("writes the meeting time in the reader's own format", () => {
     const line = notificationSentence("meetings.booked", params, "de");
     expect(line).toContain("10.12.2026");

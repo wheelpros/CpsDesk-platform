@@ -1,5 +1,6 @@
 import { expect, test } from "../support/fixtures";
 import { agencyUrl } from "../support/environment";
+import type { Page } from "@playwright/test";
 import {
   journeysIn,
   LANGUAGES,
@@ -13,8 +14,22 @@ import {
 import { expectNoViolations } from "../support/accessibility";
 
 for (const language of LANGUAGES) {
-  const { name, subdomain, m, shared } = language;
-  const { manager, client, openForms, find, button, answer } = journeysIn(language);
+  const { name, subdomain, m, shared, filtersLabel } = language;
+  const { manager, client, openForms, find, card, button, answer } = journeysIn(language);
+
+  /** The orders are a drop-down on a desktop and choices behind the filter icon on a phone. */
+  const sortBy = async (page: Page, label: string) => {
+    const dropDown = page.getByRole("combobox", { name: m.filters.sort, exact: true });
+    if (await dropDown.isVisible()) {
+      await dropDown.click();
+      await page.getByRole("option", { name: label, exact: true }).click();
+      return;
+    }
+    await button(page, filtersLabel).click();
+    const filters = page.getByRole("dialog");
+    await filters.getByText(label, { exact: true }).click();
+    await filters.getByRole("button").last().click();
+  };
 
   test.describe(`Forms in ${name}: list`, () => {
     test("the ring and the filters narrow the list, and the list view is remembered", async ({
@@ -27,8 +42,9 @@ for (const language of LANGUAGES) {
       const status = page.getByRole("region", { name: m.summary.title });
       await status.getByRole("button").filter({ hasText: m.heading.with_client }).click();
       await expect(
-        page.getByRole("heading", { level: 2, name: new RegExp(m.heading.with_client) }),
-      ).toBeVisible();
+        status.getByRole("button").filter({ hasText: m.heading.with_client }),
+      ).toHaveAttribute("aria-pressed", "true");
+      await expect(page.getByText(m.status.review, { exact: true })).toHaveCount(0);
       await button(page, shared.view.list).click();
       await expectFits(page);
       await page.reload();
@@ -37,6 +53,28 @@ for (const language of LANGUAGES) {
       await expect(page.getByText(m.empty.noMatch)).toBeVisible();
       await button(page, m.empty.clear).click();
       await find(page, title);
+    });
+
+    test("one list sorts by age and by title", async ({ page }) => {
+      const tag = unique("Order");
+      await signIn(page, subdomain, manager);
+      for (const letter of ["B", "A", "C"]) {
+        await sendForm(page, `${letter} ${tag}`, [{ title: null, questions: [question("Q?")] }]);
+      }
+      await openForms(page);
+      await page.getByRole("searchbox").fill(tag);
+      const expectOrder = async (letters: string[]) => {
+        await expect(card(page, tag)).toHaveText(
+          letters.map((letter) => new RegExp(`${letter} ${tag}`)),
+        );
+      };
+      await sortBy(page, m.sort.newest);
+      await expectOrder(["C", "A", "B"]);
+      await sortBy(page, m.sort.title);
+      await expectOrder(["A", "B", "C"]);
+      await button(page, shared.view.list).click();
+      await expectOrder(["A", "B", "C"]);
+      await expectFits(page);
     });
 
     test("every screen is readable in the dark theme", async ({ page }) => {

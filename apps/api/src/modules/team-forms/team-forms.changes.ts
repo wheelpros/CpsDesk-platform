@@ -63,6 +63,30 @@ export class TeamFormChanges {
         },
       ),
       change(
+        "delete_team_form",
+        "Permanently delete a team form. Its questions, answers and uploaded files are erased for good.",
+        async ({ agency, user, actor, principal }, { id }) => {
+          const viewer = connectedViewer(principal, "form_deletion:write");
+          const form = await this.forms.detailFor(agency.id, viewer, id);
+          requireChange(form.canManage);
+          const { total, submitted } = await this.results.pageFor(agency.id, viewer, id, 1);
+          return {
+            state: submitted,
+            names: { [form.id]: form.title },
+            about: {
+              sender: form.sender,
+              peopleWhoAnswered: submitted,
+              stillWaiting: total - submitted,
+            },
+            apply: async () => {
+              await this.forms.delete(agency.id, user, id, submitted, actor);
+              return id;
+            },
+          };
+        },
+        (holds) => holds.has("team_forms.send"),
+      ),
+      change(
         "answer_team_form",
         "Send your answers to a team form. They can't be changed afterwards.",
         async ({ agency, user, actor }, { id, answers }) => {

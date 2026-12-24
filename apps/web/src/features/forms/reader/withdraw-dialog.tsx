@@ -1,12 +1,12 @@
-import type { FormDetail } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { formsApi } from "../forms-api";
 import { useFormAction } from "./use-form-action";
+import type { ActionableForm } from "./use-form-actions";
 
 interface WithdrawDialogProps {
-  form: FormDetail;
+  form: ActionableForm;
   onClose: () => void;
   onDone: () => void;
 }

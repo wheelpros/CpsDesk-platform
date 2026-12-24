@@ -26,11 +26,6 @@ const day = (offset: number) =>
   new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
 const nextWeek = `from=${day(7)}&to=${day(13)}&duration=30&zone=Europe/London`;
 
-const openSlots = async (): Promise<string[]> =>
-  (await f.call(client, "GET", `/api/my-meetings/open-times?${nextWeek}`))
-    .json()
-    .slots.map((s: { startsAt: string }) => s.startsAt);
-
 interface Meeting {
   id: string;
   topic: string;
@@ -111,87 +106,46 @@ describe("a client's meetings", () => {
     expect(Object.keys(states)).not.toContain("New season offers");
   });
 
-  it("asks for one of the team's open times and tells the team", async () => {
-    const slots = await openSlots();
-    expect(slots.length).toBeGreaterThan(0);
+  it("asks for a meeting without a time, which then waits on the team", async () => {
     const res = await f.call(client, "POST", "/api/my-meetings", {
       topic: "Menu photos",
       notes: "",
-      startsAt: slots[0],
+      // An app left open from before still sends a time; it is not kept.
+      startsAt: `${day(8)}T10:00:00Z`,
       durationMinutes: 30,
       timeZone: "Europe/London",
     });
     expect(res.statusCode).toBe(201);
     await testApp.mailSettled();
-    expect(testApp.mail.lastTo("account-manager@acme.test")?.subject).toBe(
-      "Meeting request: Menu photos",
-    );
-    const staffView = (await upcoming(manager, "/api/meetings/upcoming")).find(
-      (m) => m.id === res.json().id,
-    );
-    expect(staffView?.viewerState).toBe("needs_answer");
-  });
-
-  it("makes staff say so before confirming a request over another of their meetings", async () => {
-    const startsAt = (await openSlots()).at(-1)!;
-    const ask = async (topic: string): Promise<string> =>
-      (
-        await f.call(client, "POST", "/api/my-meetings", {
-          topic,
-          notes: "",
-          startsAt,
-          durationMinutes: 30,
-          timeZone: "Europe/London",
-        })
-      ).json().id;
-    const ids = [await ask("Same time A"), await ask("Same time B")];
-    const confirm = (id: string, force = false) =>
-      f.call(manager, "POST", `/api/meetings/${id}/answer`, {
-        answer: "confirm",
-        message: "",
-        version: 1,
-        force,
-      });
-    const answers = await Promise.all(ids.map((id) => confirm(id)));
-    expect(answers.map((res) => res.statusCode).sort()).toEqual([200, 409]);
-    const refused = answers.findIndex((res) => res.statusCode === 409);
-    expect(answers[refused]!.json().error.code).toBe("meeting_clash");
-    const forced = await confirm(ids[refused]!, true);
-    expect(forced.json()).toMatchObject({ status: "confirmed" });
-  });
-
-  it("refuses a time outside the team's open times", async () => {
-    const res = await f.call(client, "POST", "/api/my-meetings", {
-      topic: "Night call",
-      notes: "",
-      startsAt: `${day(8)}T02:00:00Z`,
-      durationMinutes: 30,
-      timeZone: "Europe/London",
+    const mail = testApp.mail.lastTo("account-manager@acme.test");
+    expect(mail?.subject).toBe("Meeting request: Menu photos");
+    expect(mail?.text).not.toContain("When:");
+    const { id } = res.json();
+    const waiting = { id, startsAt: null, endsAt: null, durationMinutes: null, timeZone: null };
+    const staffView = (await upcoming(manager, "/api/meetings/upcoming")).find((m) => m.id === id);
+    expect(staffView).toMatchObject({
+      ...waiting,
+      viewerState: "needs_answer",
+      actions: ["set_time", "decline"],
     });
-    expect(res.statusCode).toBe(409);
-    expect(res.json().error.code).toBe("slot_taken");
+    const mine = (await upcoming(client)).find((m) => m.id === id);
+    expect(mine).toMatchObject({ ...waiting, viewerState: "waiting_on_them" });
   });
 
   it("lets the client change and then withdraw their own request", async () => {
-    const [first, second] = await openSlots();
     const id = (
-      await f.call(client, "POST", "/api/my-meetings", {
-        topic: "Logo brief",
-        notes: "",
-        startsAt: first,
-        durationMinutes: 30,
-        timeZone: "Europe/London",
-      })
+      await f.call(client, "POST", "/api/my-meetings", { topic: "Logo brief", notes: "" })
     ).json().id;
     const edited = await f.call(client, "PUT", `/api/my-meetings/${id}`, {
       topic: "Logo brief v2",
       notes: "Bring sketches",
-      startsAt: second,
-      durationMinutes: 30,
-      timeZone: "Europe/London",
       version: 1,
     });
-    expect(edited.json()).toMatchObject({ topic: "Logo brief v2", actions: ["edit", "withdraw"] });
+    expect(edited.json()).toMatchObject({
+      topic: "Logo brief v2",
+      startsAt: null,
+      actions: ["edit", "withdraw"],
+    });
     const withdrawn = await f.call(client, "POST", `/api/my-meetings/${id}/withdraw`, {
       reason: "",
       version: 2,

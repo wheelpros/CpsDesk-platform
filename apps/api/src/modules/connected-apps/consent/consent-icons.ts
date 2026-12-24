@@ -64,6 +64,7 @@ const iconOf: Record<string, Icon> = {
   website: "globe",
   permissions: "shield",
   phase_deletion: "trash",
+  form_deletion: "trash",
   content_images: "image",
   branding: "image",
   profile_photo: "image",

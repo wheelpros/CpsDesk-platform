@@ -6,6 +6,7 @@ import { WaitingFormsSource } from "./notify/waiting-forms.source";
 import { ResultsRepository } from "./results/results.repository";
 import { TeamResultsService } from "./results/results.service";
 import { SendRepository } from "./send/send.repository";
+import { TeamFormDeletionRepository } from "./send/team-form-deletion.repository";
 import { TeamViewers } from "./team-viewer";
 import { TeamFormsController } from "./team-forms.controller";
 import { TeamRepository } from "./team.repository";
@@ -19,6 +20,7 @@ import { TeamFormsService } from "./team.service";
     TeamFormsService,
     TeamRepository,
     SendRepository,
+    TeamFormDeletionRepository,
     TeamAnswerService,
     AnswerRepository,
     TeamResultsService,

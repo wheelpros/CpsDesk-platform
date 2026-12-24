@@ -11,9 +11,11 @@ import {
   FORM_QUESTION_TYPES,
   FORM_SECTION_LIMIT,
   FORM_SECTION_TITLE_MAX_LENGTH,
+  FORM_SORTS,
   FORM_STATUSES,
   FORM_TITLE_MAX_LENGTH,
 } from "./limits";
+import { confirmDeleteSchema } from "../projects/requests";
 import { optionalText } from "../shared/contact-fields";
 import { isUnique, questionInputSchema } from "../shared/questions";
 
@@ -27,6 +29,7 @@ export const formsQuerySchema = z.object({
   ...listFields,
   status: z.enum(FORM_STATUSES).optional().catch(undefined),
   client: z.uuid().optional().catch(undefined),
+  sort: z.enum(FORM_SORTS).catch("review"),
 });
 export type FormsQuery = z.infer<typeof formsQuerySchema>;
 
@@ -93,6 +96,10 @@ export type UpdateForm = z.infer<typeof updateFormSchema>;
 /** Approving or withdrawing the version the person saw. */
 export const formVersionSchema = z.object({ version });
 export type FormVersion = z.infer<typeof formVersionSchema>;
+
+/** Deleting the version the person saw, so an answer sent meanwhile isn't lost unseen. */
+export const deleteFormSchema = confirmDeleteSchema.extend({ version });
+export type DeleteForm = z.infer<typeof deleteFormSchema>;
 
 export const returnFormSchema = z.object({
   version,

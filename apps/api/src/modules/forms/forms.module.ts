@@ -6,6 +6,7 @@ import { MyFormsController } from "./answer/my-forms.controller";
 import { MyFormsRepository } from "./answer/my-forms.repository";
 import { MyFormsService } from "./answer/my-forms.service";
 import { SubmissionsRepository } from "./answer/submissions.repository";
+import { FormDeletionRepository } from "./build/form-deletion.repository";
 import { FormWritesRepository } from "./build/form-writes.repository";
 import { FormsController } from "./build/forms.controller";
 import { FormsRepository } from "./build/forms.repository";
@@ -37,6 +38,7 @@ import { FormReviewService } from "./review/form-review.service";
     FormsViewerService,
     FormsRepository,
     FormWritesRepository,
+    FormDeletionRepository,
     FormsService,
     FormReviewService,
     FormResponsesRepository,

@@ -1,0 +1,20 @@
+{
+  "workTeam": {
+    "status": {
+      "todo": "Zu erledigen",
+      "in_progress": "In Arbeit",
+      "done": "Erledigt"
+    },
+    "statusOf": "Fortschritt von {{name}}",
+    "remove": "{{name}} entfernen",
+    "assignmentNote": "Aufgabenhinweis",
+    "assignmentNoteFor": "Aufgabenhinweis für {{name}}",
+    "nobody": "Noch arbeitet niemand daran.",
+    "nobodyElse": "Sonst kann niemand hinzugefügt werden.",
+    "add": "Person hinzufügen",
+    "search": "Personen suchen",
+    "full": "Es können keine weiteren Personen hinzugefügt werden.",
+    "doneCount_one": "{{count}} von {{total}} erledigt",
+    "doneCount_other": "{{count}} von {{total}} erledigt"
+  }
+}

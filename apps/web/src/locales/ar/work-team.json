@@ -1,0 +1,24 @@
+{
+  "workTeam": {
+    "status": {
+      "todo": "للتنفيذ",
+      "in_progress": "قيد التنفيذ",
+      "done": "تم"
+    },
+    "statusOf": "تقدّم {{name}}",
+    "remove": "إزالة {{name}}",
+    "assignmentNote": "تعليمات المهمة",
+    "assignmentNoteFor": "تعليمات المهمة لـ {{name}}",
+    "nobody": "لا أحد يعمل على هذا بعد.",
+    "nobodyElse": "لا يوجد أحد آخر يمكن إضافته.",
+    "add": "أضف شخصًا",
+    "search": "ابحث عن شخص",
+    "full": "لا يمكن إضافة المزيد من الأشخاص.",
+    "doneCount_zero": "لم ينجز أحد بعد من {{total}}",
+    "doneCount_one": "أنجز {{count}} من {{total}}",
+    "doneCount_two": "أنجز {{count}} من {{total}}",
+    "doneCount_few": "أنجز {{count}} من {{total}}",
+    "doneCount_many": "أنجز {{count}} من {{total}}",
+    "doneCount_other": "أنجز {{count}} من {{total}}"
+  }
+}

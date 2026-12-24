@@ -39,6 +39,7 @@ export const ar: Record<AccessScope, string> = {
   "website:write": "موقع الشركة",
   "staff:write": "حسابات الموظفين",
   "permissions:write": "الصلاحيات",
+  "form_deletion:write": "حذف النماذج",
   "phase_deletion:write": "حذف المراحل",
   "content_images:write": "صور المحتوى",
   "branding:write": "الهوية البصرية",

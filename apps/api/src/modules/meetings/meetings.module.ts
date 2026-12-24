@@ -21,6 +21,8 @@ import { MeetingViewerService } from "./view/meeting-viewer";
 import { MeetingsController } from "./staff/meetings.controller";
 import { MeetingsRepository } from "./meetings.repository";
 import { MeetingWritesRepository } from "./meeting-writes.repository";
+import { MeetingAttendeesService } from "./staff/meeting-attendees.service";
+import { MeetingTimeService } from "./staff/meeting-time.service";
 import { MeetingsService } from "./staff/meetings.service";
 import { MeetingNotifier } from "./notify/meeting-notifier";
 import { MeetingRecipientsRepository } from "./notify/meeting-recipients.repository";
@@ -35,6 +37,8 @@ import { MeetingRecipientsRepository } from "./notify/meeting-recipients.reposit
     MeetingNotifier,
     ScheduleService,
     MeetingsService,
+    MeetingAttendeesService,
+    MeetingTimeService,
     AvailabilityService,
     BookingRequestsService,
   ],
@@ -54,6 +58,8 @@ import { MeetingRecipientsRepository } from "./notify/meeting-recipients.reposit
     MeetingsRepository,
     MeetingWritesRepository,
     MeetingsService,
+    MeetingAttendeesService,
+    MeetingTimeService,
     MeetingNotifier,
     MeetingRecipientsRepository,
     ClientHostsService,

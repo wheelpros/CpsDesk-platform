@@ -25,9 +25,6 @@
       "showImage": "Mostra {{name}}"
     },
     "work": {
-      "todo": "Da fare",
-      "in_progress": "In corso",
-      "done": "Fatto",
       "mine": "Il mio avanzamento",
       "saved": "Il tuo avanzamento è stato salvato.",
       "myNote": "La mia nota su questo post",

@@ -1,3 +1,4 @@
+import type { TestInfo } from "@playwright/test";
 import { expect, test, type Page } from "../support/fixtures";
 import { agencyUrl } from "../support/environment";
 import {
@@ -7,6 +8,7 @@ import {
   signIn,
   unique,
   fill,
+  isPhone,
   question,
   sendForm,
   type Copy,
@@ -17,7 +19,20 @@ for (const language of LANGUAGES) {
   const { name, subdomain, m, shared } = language;
   const fixAlert = (page: Page) =>
     page.getByRole("alert").filter({ hasText: m.builder.fixSteps.split("{{")[0]!.trim() });
-  const { manager, openForms, find, card, button } = journeysIn(language);
+  const { manager, openForms, find, card, openMenu, button } = journeysIn(language);
+
+  /** Picks an action from the form's three dots, or on a phone from the open form's action bar. */
+  const chooseFor = async (page: Page, info: TestInfo, title: string, action: string) => {
+    await openForms(page);
+    await find(page, title);
+    if (isPhone(info)) {
+      await card(page, title).click();
+      await page.getByRole("dialog").getByRole("button", { name: action, exact: true }).click();
+      return;
+    }
+    await openMenu(page, title);
+    await page.getByRole("menuitem", { name: action, exact: true }).click();
+  };
 
   test.describe(`Forms in ${name}: build`, () => {
     test("a reviewer builds a form step by step and the client gets it", async ({ page }) => {
@@ -109,20 +124,38 @@ for (const language of LANGUAGES) {
       await expect(page.getByLabel(m.builder.name)).toHaveValue("");
     });
 
-    test("a form is withdrawn and sent again", async ({ page }) => {
+    test("a form is deleted once the word is typed", async ({ page }, info) => {
+      const title = unique("Old questions");
+      await signIn(page, subdomain, manager);
+      await sendForm(page, title, [{ title: null, questions: [question("Still needed?")] }]);
+      await chooseFor(page, info, title, m.action.delete);
+      const dialog = page.getByRole("alertdialog", { name: m.delete.title });
+      const submit = dialog.getByRole("button", { name: m.delete.submit });
+      await expect(submit).toBeDisabled();
+      await expectNoViolations(page);
+      await dialog.getByRole("textbox").fill("DELETE");
+      await submit.click();
+      await expect(dialog).toBeHidden();
+      await expect(page.getByRole("button", { name: title })).toHaveCount(0);
+    });
+
+    test("a form is withdrawn and sent again", async ({ page }, info) => {
       const title = unique("Opening hours");
       await signIn(page, subdomain, manager);
       const form = await sendForm(page, title, [
         { title: null, questions: [question("When do you open?")] },
       ]);
       await page.goto(agencyUrl(subdomain, `/forms?open=${form.id}`));
-      await button(page, m.action.withdraw).click();
+      await expectNoViolations(page);
+      await expectFits(page);
+      await expect(button(page, m.action.withdraw)).toHaveCount(isPhone(info) ? 1 : 0);
+      await chooseFor(page, info, title, m.action.withdraw);
       await expectNoViolations(page);
       await page.getByRole("alertdialog").getByRole("button", { name: m.withdraw.submit }).click();
       await expect(page.getByText(m.toast.withdrawn)).toBeVisible();
 
       await page.goto(agencyUrl(subdomain, `/forms?open=${form.id}`));
-      await button(page, m.action.sendAgain).click();
+      await page.getByRole("dialog").getByRole("button", { name: m.action.sendAgain }).click();
       await expect(page.getByLabel(m.builder.name)).toHaveValue(title);
       await page.getByRole("combobox", { name: m.builder.chooseClient }).click();
       await page.getByRole("option").first().click();

@@ -18,7 +18,23 @@
       "client": "Kunde",
       "allClients": "Alle Kunden",
       "status": "Status",
-      "allStatuses": "Alle Status"
+      "allStatuses": "Alle Status",
+      "sort": "Sortieren",
+      "show_one": "{{count}} Formular anzeigen",
+      "show_other": "{{count}} Formulare anzeigen"
+    },
+    "sort": {
+      "review": "Zu prüfende zuerst",
+      "newest": "Neueste zuerst",
+      "oldest": "Älteste zuerst",
+      "title": "Titel A–Z"
+    },
+    "columns": {
+      "form": "Formular",
+      "client": "Kunde",
+      "since": "Seit",
+      "status": "Status",
+      "actions": "Aktionen"
     },
     "status": {
       "review": "In Prüfung",

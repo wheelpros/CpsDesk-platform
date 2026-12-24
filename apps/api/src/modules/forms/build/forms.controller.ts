@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   HttpStatus,
@@ -11,10 +12,12 @@ import {
 } from "@nestjs/common";
 import {
   createFormSchema,
+  deleteFormSchema,
   formsQuerySchema,
   formVersionSchema,
   updateFormSchema,
   type CreateForm,
+  type DeleteForm,
   type FormClients,
   type FormDetail,
   type FormPage,
@@ -81,6 +84,18 @@ export class FormsController {
     @CurrentActor() actor: Actor,
   ): Promise<FormDetail> {
     return this.forms.update(agency, session.user, id, input, actor);
+  }
+
+  @Delete(":id")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  delete(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Param("id") id: string,
+    @Body(new ZodPipe(deleteFormSchema)) { version }: DeleteForm,
+    @CurrentActor() actor: Actor,
+  ): Promise<void> {
+    return this.forms.delete(agency.id, session.user, id, version, actor);
   }
 
   @Post(":id/withdraw")

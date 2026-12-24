@@ -79,6 +79,8 @@ export const phaseTeammateSchema = z.object({
   name: z.string(),
   role: z.string().nullable(),
   photoUrl: z.string().nullable(),
+  /** What the phase's editor asks of them; workNote is their own. */
+  assignmentNote: z.string().nullable(),
   workNote: z.string().nullable(),
   status: assignmentStatusSchema,
   ...estimateFields,

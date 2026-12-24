@@ -10,17 +10,11 @@ const rows = [
 ];
 
 describe("groupByArea", () => {
-  it("orders rows by area as the catalog does, leaving out unknown keys", () => {
-    expect(groupByArea(rows, { withDirector: true })).toEqual([
+  it("orders rows by area as the catalog does, leaving out unknown keys and the Director's own", () => {
+    expect(groupByArea(rows)).toEqual([
       { area: "dashboard", rows: [{ permission: "pages.dashboard" }] },
       { area: "clients", rows: [{ permission: "clients.delete" }] },
-      { area: "director", rows: [{ permission: "settings.manage" }] },
     ]);
-  });
-
-  it("leaves out the Director's own powers where a role can't hold them", () => {
-    const areas = groupByArea(rows, { withDirector: false }).map((group) => group.area);
-    expect(areas).toEqual(["dashboard", "clients"]);
   });
 });
 

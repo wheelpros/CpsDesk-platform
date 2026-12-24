@@ -16,6 +16,7 @@
       "client": {
         "needs_answer": "Wartet auf Sie",
         "waiting_on_them": "Wartet auf {{agency}}",
+        "waiting_for_time": "Zeit steht noch aus",
         "confirmed": "Bestätigt",
         "declined": "Abgelehnt",
         "cancelled": "Abgesagt",
@@ -51,6 +52,7 @@
     "topic": "Thema",
     "notes": "Notizen",
     "when": "Wann",
+    "noTime": "Keine Zeit festgelegt",
     "duration": "Dauer",
     "date": "Datum",
     "time": "Uhrzeit",
@@ -66,6 +68,7 @@
     "daysN_other": "{{count}} Tage",
     "actions": {
       "confirm": "Bestätigen",
+      "set_time": "Zeit festlegen",
       "decline": "Ablehnen",
       "edit": "Bearbeiten",
       "withdraw": "Zurückziehen",

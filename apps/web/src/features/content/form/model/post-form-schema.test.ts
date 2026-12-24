@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { emptyPost, postBodyOf, postForm, postFormFor, stageAfterSave } from "./post-form-schema";
+import { newMember } from "@/shared/team/team-member";
 import { stepsWithErrors } from "@/shared/ui/form-steps/steps";
 import { POST_STEP_FIELDS, POST_STEPS } from "./post-steps";
 
@@ -74,7 +75,7 @@ describe("stageAfterSave", () => {
 
 describe("steps", () => {
   it("marks the steps holding failed fields, in order", () => {
-    const teammate = { userId: "", assignmentNote: "x".repeat(6000), requireEstimate: false };
+    const teammate = { ...newMember(""), assignmentNote: "x".repeat(6000) };
     const result = postForm.safeParse(
       values({ title: " ", notes: "x".repeat(6000), teammates: [teammate] }),
     );

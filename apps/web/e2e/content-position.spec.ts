@@ -79,21 +79,20 @@ function task(panel: Locator, title: string) {
 
 async function startTask(trigger: Locator, copy: typeof en, requireEstimate = false) {
   const page = trigger.page();
-  const { content, estimates } = copy;
-  const { work } = content;
-  await expect(trigger).toHaveText(work.todo);
+  const { estimates, workTeam } = copy;
+  await expect(trigger).toHaveText(workTeam.status.todo);
   await trigger.click();
   const menu = page.getByRole("listbox");
   await expect(menu).toBeInViewport();
   const refresh = page.waitForResponse("**/api/dashboard/my-work");
-  await page.getByRole("option", { name: work.in_progress, exact: true }).click();
+  await page.getByRole("option", { name: workTeam.status.in_progress, exact: true }).click();
   if (requireEstimate) {
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel(estimates.minutes, { exact: true }).fill("30");
     await dialog.getByRole("button", { name: estimates.start, exact: true }).click();
     await expect(dialog).toHaveCount(0);
   }
-  await expect(page.getByText(work.saved, { exact: true }).last()).toBeVisible();
+  await expect(page.getByText(copy.content.work.saved, { exact: true }).last()).toBeVisible();
   expect((await refresh).ok()).toBe(true);
 }
 
@@ -159,7 +158,7 @@ for (const [agency, copy] of [
         await expect(trigger).not.toBeInViewport();
         await startTask(trigger, copy, requireEstimate);
         await expect(trigger).toBeEnabled();
-        await expect(trigger).toHaveText(copy.content.work.in_progress);
+        await expect(trigger).toHaveText(copy.workTeam.status.in_progress);
         await expect(link).toBeInViewport();
         await expect(trigger).toBeInViewport();
         await expect(trigger).toBeFocused();

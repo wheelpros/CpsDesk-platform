@@ -15,6 +15,13 @@ const PREREQUISITES = {
     "MCP_CONFIRMED_CHANGES",
     "MCP_SHARED_CHANGES",
   ],
+  // Separate from the other changes, so no deployment that has those on starts offering deletion.
+  MCP_FORM_DELETION: [
+    "MCP_CORE_READS",
+    "MCP_STAFF_READS",
+    "MCP_CONFIRMED_CHANGES",
+    "MCP_SHARED_CHANGES",
+  ],
   MCP_CLIENT_ACCOUNTS: ["MCP_CORE_READS", "MCP_CONFIRMED_CHANGES", "MCP_SHARED_CHANGES"],
 } as const satisfies Record<string, readonly (keyof AppConfig)[]>;
 

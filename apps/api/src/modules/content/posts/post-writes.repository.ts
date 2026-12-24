@@ -13,7 +13,8 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
-import { syncTeammates, type WantedTeammate } from "./post-teammates.repository";
+import type { WantedTeammate } from "./post-teammates.repository";
+import { syncTeammates } from "./post-team-writes.repository";
 import type { PostRow } from "./posts.repository";
 
 export type PostValues = Pick<

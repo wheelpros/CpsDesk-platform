@@ -1,7 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { change, requireChange } from "../changes/change";
 import { ClientMeetingsService } from "../../meetings/client/client-meetings.service";
-import { ClientOpenTimesService } from "../../meetings/client/client-open-times.service";
 import { PublicBookingService } from "../../meetings/booking/public-booking.service";
 import { ClientTeamService } from "../../clients/team/client-team.service";
 import { MyFormsService } from "../../forms/answer/my-forms.service";
@@ -17,7 +16,6 @@ import { NotificationsService } from "../../notifications/inbox/notifications.se
 export class ClientChanges {
   constructor(
     private readonly meetings: ClientMeetingsService,
-    private readonly times: ClientOpenTimesService,
     private readonly bookings: PublicBookingService,
     private readonly team: ClientTeamService,
     private readonly forms: MyFormsService,
@@ -33,15 +31,9 @@ export class ClientChanges {
       ...this.communications(),
       change(
         "request_meeting",
-        "Request a meeting with your agency at an open time.",
+        "Ask your agency for a meeting. They set the time and may ask you to confirm it.",
         async ({ agency, user, actor }, input) => {
           requireChange(user.clientAccountId);
-          await this.times.check(
-            agency.id,
-            user.clientAccountId,
-            input.startsAt,
-            input.durationMinutes,
-          );
           return {
             state: user.clientAccountId,
             about: { agency: agency.name },

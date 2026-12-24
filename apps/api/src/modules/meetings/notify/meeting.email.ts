@@ -23,8 +23,8 @@ export interface MeetingEmailInput {
   to: string;
   actor: string;
   topic: string;
-  startsAt: Date;
-  timeZone: string;
+  /** Null for a client's request that has no time yet. */
+  when: { startsAt: Date; timeZone: string } | null;
   message: string | null;
   url: string | null;
   invite: MailAttachment | null;
@@ -34,13 +34,14 @@ export function meetingEmail(input: MeetingEmailInput): OutgoingMail {
   const { events, lines } = MEETING_COPY[input.locale];
   const copy = events[input.event];
   const note = input.event === "cancelled" ? lines.reason : lines.message;
+  const { when } = input;
   const { html, text } = renderEmail({
     locale: input.locale,
     brand: input.brand,
     heading: copy.heading(input.actor),
     paragraphs: [
       `${lines.topic}: ${input.topic}`,
-      `${lines.when}: ${formatWhen(input.startsAt, input.timeZone, input.locale)}`,
+      ...(when ? [`${lines.when}: ${formatWhen(when.startsAt, when.timeZone, input.locale)}`] : []),
       ...(input.message ? [`${note}: ${input.message}`] : []),
     ],
     action: input.url ? { label: lines.open, url: input.url } : undefined,

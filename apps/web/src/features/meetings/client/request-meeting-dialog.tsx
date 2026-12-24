@@ -1,7 +1,6 @@
 import type { Meeting } from "@cpsdesk/contracts";
 import { MEETING_NOTES_MAX_LENGTH, MEETING_TOPIC_MAX_LENGTH } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
-import { today } from "@/shared/calendar/calendar-grid";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,
@@ -14,10 +13,8 @@ import {
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
-import { DurationSelect } from "../pickers/duration-select";
 import { meetingError } from "../meeting-errors";
 import { useMeetingRequest } from "./use-meeting-request";
-import { SlotPicker } from "../pickers/slot-picker";
 
 interface RequestMeetingDialogProps {
   open: boolean;
@@ -27,7 +24,7 @@ interface RequestMeetingDialogProps {
   meeting?: Meeting | null;
 }
 
-/** A client asks for one of the team's open times, or changes a request still waiting. */
+/** A client asks the team to meet, or rewords a request still waiting. The team sets the time. */
 export function RequestMeetingDialog({
   open,
   onOpenChange,
@@ -35,7 +32,7 @@ export function RequestMeetingDialog({
   meeting = null,
 }: RequestMeetingDialogProps) {
   const { t } = useTranslation();
-  const { draft, errors, times, change, changeOpen, submit, pending, error } = useMeetingRequest(
+  const { draft, topicError, change, changeOpen, submit, pending, error } = useMeetingRequest(
     open,
     meeting,
     onOpenChange,
@@ -58,7 +55,7 @@ export function RequestMeetingDialog({
           <DialogDescription>{t("meetings.requestForm.description")}</DialogDescription>
         </DialogHeader>
         <form noValidate className="grid gap-4" onSubmit={submit}>
-          <FormField label={t("meetings.topic")} error={errors.topic}>
+          <FormField label={t("meetings.topic")} error={topicError}>
             {({ id, describedBy, isInvalid }) => (
               <Input
                 id={id}
@@ -71,26 +68,6 @@ export function RequestMeetingDialog({
               />
             )}
           </FormField>
-          <FormField label={t("meetings.duration")}>
-            {({ id }) => (
-              <DurationSelect
-                id={id}
-                value={draft.duration}
-                onChange={(duration) => change("duration", duration)}
-              />
-            )}
-          </FormField>
-          <SlotPicker
-            day={draft.day}
-            onDay={(day) => change("day", day)}
-            min={today()}
-            times={times.data}
-            loading={times.isFetching}
-            value={draft.startsAt}
-            onChange={(startsAt) => change("startsAt", startsAt)}
-            invalid={Boolean(errors.startsAt)}
-          />
-          {errors.startsAt && <p className="-mt-2 text-[13px] text-danger">{errors.startsAt}</p>}
           <FormField label={t("meetings.notes")}>
             {({ id }) => (
               <Textarea

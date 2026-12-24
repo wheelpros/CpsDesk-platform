@@ -9,6 +9,7 @@ import {
   type Principal,
 } from "../src";
 
+const DIRECTOR_KEYS = ["staff.manage", "settings.manage", "permissions.manage"] as const;
 const NO_ROWS: PermissionRows = { role: {}, person: {} };
 const staff = (role: Principal["role"]): Principal => ({ kind: "staff", role });
 
@@ -73,21 +74,16 @@ describe("decide", () => {
   });
 
   it("never hands out a Director-only key through a role row", () => {
-    const rows: PermissionRows = { role: { "staff.manage": true }, person: {} };
-    expect(decide(staff("account_manager"), "staff.manage", rows).allowed).toBe(false);
+    for (const key of DIRECTOR_KEYS) {
+      const rows: PermissionRows = { role: { [key]: true }, person: {} };
+      expect(decide(staff("account_manager"), key, rows).allowed, key).toBe(false);
+    }
   });
 
-  it.each(STAFF_ROLES)("ignores old staff management grants for %s", (role) => {
-    const rows: PermissionRows = { role: {}, person: { "staff.manage": true } };
-    expect(effectivePermissions(staff(role), rows)).not.toContain("staff.manage");
-  });
-
-  it("still delegates other Director powers to a person", () => {
-    const rows: PermissionRows = { role: {}, person: { "settings.manage": true } };
-    expect(decide(staff("account_manager"), "settings.manage", rows)).toEqual({
-      allowed: true,
-      source: "override",
-    });
+  it.each(STAFF_ROLES)("ignores old one-person grants of the Director's keys for %s", (role) => {
+    const person = Object.fromEntries(DIRECTOR_KEYS.map((key) => [key, true]));
+    const held = effectivePermissions(staff(role), { role: {}, person });
+    for (const key of DIRECTOR_KEYS) expect(held).not.toContain(key);
   });
 });
 
@@ -114,5 +110,9 @@ describe("the catalog", () => {
     expect(held("super_admin")).not.toContain("content.publish");
     expect(held("account_manager")).toContain("content.edit");
     expect(held("super_admin")).not.toContain("content.edit");
+    for (const approval of ["content.ask_approval", "tasks.ask_approval"]) {
+      expect(held("super_admin")).toContain(approval);
+      expect(held("account_manager")).toContain(approval);
+    }
   });
 });

@@ -1,5 +1,6 @@
 import {
   ADMIN_SCOPES,
+  FORM_DELETION_SCOPES,
   IMAGE_SCOPES,
   SHARED_SCOPES,
   TEAM_FORM_SCOPES,
@@ -30,6 +31,7 @@ const areas: AccessScope[] = [
   ...SHARED_SCOPES,
   ...ADMIN_SCOPES,
   ...TEAM_FORM_SCOPES,
+  ...FORM_DELETION_SCOPES,
 ];
 
 const openBrowser = consentFixture({ access: areas });

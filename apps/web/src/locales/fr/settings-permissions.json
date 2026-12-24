@@ -74,6 +74,7 @@
           "view_all": "Voir le contenu de tous les clients",
           "create": "Créer du contenu",
           "edit": "Modifier tous les contenus",
+          "ask_approval": "Demander aux clients d'approuver le contenu",
           "publish": "Publier du contenu"
         },
         "projects": {
@@ -86,6 +87,7 @@
         "tasks": {
           "write": "Ajouter et modifier des tâches",
           "edit_any": "Modifier les tâches de tous",
+          "ask_approval": "Demander aux clients d'approuver les phases",
           "see_drafts": "Voir les tâches en brouillon"
         },
         "inquiries": {

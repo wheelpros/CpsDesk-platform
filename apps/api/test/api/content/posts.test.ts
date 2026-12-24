@@ -140,7 +140,7 @@ describe("posts", () => {
     expect(options.people.map((p: { id: string }) => p.id)).not.toContain(outsider.id);
   });
 
-  it("keeps progress with the assignee and requires requested estimates", async () => {
+  it("keeps progress an editor leaves out and requires requested estimates", async () => {
     const id = await create(bed.as.manager, {
       publishNow: true,
       teammates: [{ userId: bed.ids.admin, assignmentNote: "Design", requireEstimate: true }],
@@ -172,7 +172,7 @@ describe("posts", () => {
     const kept = await bed.f.call(bed.as.manager, "PATCH", url, {
       ...body({
         publishNow: true,
-        teammates: [{ userId: bed.ids.admin, status: "todo", assignmentNote: "Review" }],
+        teammates: [{ userId: bed.ids.admin, assignmentNote: "Review" }],
       }),
       version: made.version,
     });

@@ -56,7 +56,60 @@
       "eventDate": "Datum der Veranstaltung",
       "sentBy": "Gesendet von",
       "sentOn": "Gesendet am",
-      "gone": "Diese Mitteilung ist nicht mehr verfügbar."
+      "gone": "Diese Mitteilung ist nicht mehr verfügbar.",
+      "editedOn": "Bearbeitet am",
+      "sentTo": "Gesendet an",
+      "showAll": "Alle {{total}} anzeigen"
+    },
+    "sent": {
+      "label": "Gesendete Mitteilungen",
+      "columns": {
+        "title": "Titel",
+        "audience": "Zielgruppe",
+        "recipients": "Empfänger",
+        "email": "E-Mail",
+        "sentBy": "Gesendet von",
+        "sentOn": "Gesendet am",
+        "actions": "Aktionen"
+      },
+      "emailed": "Per E-Mail gesendet",
+      "notEmailed": "Nicht per E-Mail",
+      "edited": "Bearbeitet",
+      "actionsFor": "Aktionen für {{title}}",
+      "noRecall": "Bereits versendete E-Mails und Push-Nachrichten lassen sich nicht zurückholen.",
+      "recipientCount_one": "{{count}} Person",
+      "recipientCount_other": "{{count}} Personen",
+      "incomplete": "In dieser Liste können Personen fehlen. Die Mitteilung wurde gesendet, bevor vollständige Listen gespeichert wurden.",
+      "empty": {
+        "title": "Noch nichts gesendet",
+        "body": "Gesendete Mitteilungen erscheinen hier, damit Sie sie korrigieren oder löschen können."
+      },
+      "edit": {
+        "action": "Bearbeiten",
+        "title": "Mitteilung bearbeiten",
+        "submit": "Änderungen speichern",
+        "done": "Mitteilung aktualisiert.",
+        "imageFailed": "Der Text wurde gespeichert, aber das Bild konnte nicht geändert werden.",
+        "unavailable": "Eine ausgewählte Person kann die Mitteilung nicht mehr erhalten. Entfernen Sie sie aus der Liste und versuchen Sie es erneut.",
+        "changed": "Jemand anderes hat diese Mitteilung geändert. Schließen Sie dieses Fenster, öffnen Sie es erneut und nehmen Sie Ihre Änderung vor.",
+        "people": {
+          "added": "Eine Benachrichtigung geht jetzt an {{names}}.",
+          "addedEmailed": "Eine Benachrichtigung und eine E-Mail gehen jetzt an {{names}}.",
+          "removed": "Verschwindet aus den Benachrichtigungen von {{names}}.",
+          "removedEmailed": "Verschwindet aus den Benachrichtigungen von {{names}}, die erhaltene E-Mail bleibt jedoch.",
+          "nobodyElse": "Sonst wird niemand erneut benachrichtigt.",
+          "same": "Alle, die sie haben, sehen die Änderungen. Niemand wird erneut benachrichtigt.",
+          "others_one": "noch {{count}} Person",
+          "others_other": "noch {{count}} Personen"
+        }
+      },
+      "delete": {
+        "action": "Löschen",
+        "title": "Diese Mitteilung löschen?",
+        "body": "{{title}} und das Bild werden endgültig gelöscht, ebenso die Benachrichtigung aller Empfänger.",
+        "submit": "Mitteilung löschen",
+        "done": "{{title}} wurde gelöscht."
+      }
     }
   }
 }

@@ -74,6 +74,7 @@
           "view_all": "Ver el contenido de todos los clientes",
           "create": "Crear contenido",
           "edit": "Editar cualquier contenido",
+          "ask_approval": "Pedir a los clientes que aprueben el contenido",
           "publish": "Publicar contenido"
         },
         "projects": {
@@ -86,6 +87,7 @@
         "tasks": {
           "write": "Añadir y editar tareas",
           "edit_any": "Editar tareas de cualquiera",
+          "ask_approval": "Pedir a los clientes que aprueben las fases",
           "see_drafts": "Ver tareas en borrador"
         },
         "inquiries": {

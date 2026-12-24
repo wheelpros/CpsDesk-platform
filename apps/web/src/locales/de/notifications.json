@@ -5,7 +5,8 @@
     "tabs": {
       "label": "Anzeigen",
       "all": "Alle",
-      "unread": "Ungelesen"
+      "unread": "Ungelesen",
+      "sent": "Gesendet"
     },
     "filter": {
       "label": "Kategorie",
@@ -33,7 +34,8 @@
       "markRead": "Als gelesen markieren",
       "markUnread": "Als ungelesen markieren",
       "unread": "Ungelesen",
-      "gone": "Nicht mehr verfügbar"
+      "gone": "Nicht mehr verfügbar",
+      "edited": "Bearbeitet"
     },
     "actions": {
       "readAll": "Alle als gelesen markieren",
@@ -69,8 +71,10 @@
         "moved": "<b>{{actor}}</b> hat <b>{{topic}}</b> auf <t>{{when}}</t> verschoben",
         "confirmed": "<b>{{actor}}</b> hat <b>{{topic}}</b> am <t>{{when}}</t> bestätigt",
         "declined": "<b>{{actor}}</b> hat <b>{{topic}}</b> am <t>{{when}}</t> abgelehnt",
+        "declined_untimed": "<b>{{actor}}</b> hat <b>{{topic}}</b> abgelehnt",
         "cancelled": "<b>{{actor}}</b> hat <b>{{topic}}</b> am <t>{{when}}</t> abgesagt",
         "requested": "<b>{{actor}}</b> bittet um einen Termin: <b>{{topic}}</b>, <t>{{when}}</t>",
+        "requested_untimed": "<b>{{actor}}</b> bittet um einen Termin: <b>{{topic}}</b>",
         "request_changed": "<b>{{actor}}</b> hat die Anfrage geändert: <b>{{topic}}</b>",
         "withdrawn": "<b>{{actor}}</b> hat die Anfrage zurückgezogen: <b>{{topic}}</b>",
         "picked": "<b>{{actor}}</b> hat eine Zeit gebucht: <t>{{when}}</t>",

@@ -15,23 +15,21 @@ export interface PermissionGroup<R> {
 
 /**
  * Rows under their area, in catalog order. Keys this web app doesn't know
- * (a newer API) are left out rather than shown unlabelled.
+ * (a newer API) are left out rather than shown unlabelled, and so are the
+ * Director's own, which nobody can be given.
  */
 export function groupByArea<R extends { permission: string }>(
   rows: readonly R[],
-  { withDirector }: { withDirector: boolean },
 ): PermissionGroup<R>[] {
-  return PERMISSION_AREAS.filter((area) => withDirector || area !== "director")
-    .map((area) => ({
-      area,
-      rows: rows.filter(
-        (row) =>
-          isPermission(row.permission) &&
-          isAssignable(row.permission) &&
-          PERMISSIONS[row.permission].area === area,
-      ),
-    }))
-    .filter((group) => group.rows.length > 0);
+  return PERMISSION_AREAS.map((area) => ({
+    area,
+    rows: rows.filter(
+      (row) =>
+        isPermission(row.permission) &&
+        isAssignable(row.permission) &&
+        PERMISSIONS[row.permission].area === area,
+    ),
+  })).filter((group) => group.rows.length > 0);
 }
 
 /** What the role holds before the Director changes anything. */

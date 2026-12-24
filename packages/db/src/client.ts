@@ -124,6 +124,18 @@ export async function runMigrations(connectionString: string, migrationsFolder: 
   }
 }
 
+/**
+ * Runs the repositories run calls in one transaction, joining the enclosing one
+ * if there is one. Emails and alerts wait until it commits.
+ */
+export async function withTenantUnit<T>(db: Db, agencyId: string, run: () => Promise<T>) {
+  if (changeTransaction(db, agencyId)) return run();
+  const effects: (() => Promise<void>)[] = [];
+  const result = await withTenant(db, agencyId, (tx) => inChange(db, agencyId, tx, effects, run));
+  for (const effect of effects) await effect();
+  return result;
+}
+
 /** Keep portal service writes, Tracking, call history and the receipt atomic. */
 export async function withTenantChange<T>(
   db: Db,

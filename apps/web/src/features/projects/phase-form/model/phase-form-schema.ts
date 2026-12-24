@@ -1,6 +1,5 @@
 import { z } from "zod";
 import {
-  ASSIGNMENT_STATUSES,
   PHASE_LINK_MAX_LENGTH,
   PHASE_NOTES_MAX_LENGTH,
   PHASE_PRIORITIES,
@@ -9,6 +8,7 @@ import {
   type StaffPhase,
 } from "@cpsdesk/contracts";
 import { askOnSaveSchema, dontAsk } from "@/features/approvals/ask-on-save";
+import { teamBodyOf, teamMemberForm, teamMembersOf } from "@/shared/team/team-member";
 import type { SaveIntent } from "./phase-schedule";
 
 const webLink = (value: string) => {
@@ -37,16 +37,7 @@ export const phaseForm = z.object({
   dueDate: z.string(),
   priority: z.enum(PHASE_PRIORITIES),
   notes: z.string().max(PHASE_NOTES_MAX_LENGTH, "projects.form.tooLong"),
-  /** Who is on the phase and how far each one is. What they do is theirs to write. */
-  teammates: z
-    .array(
-      z.object({
-        userId: z.string(),
-        status: z.enum(ASSIGNMENT_STATUSES),
-        requireEstimate: z.boolean(),
-      }),
-    )
-    .max(PHASE_TEAMMATE_LIMIT, "projects.phaseForm.tooManyPeople"),
+  teammates: z.array(teamMemberForm).max(PHASE_TEAMMATE_LIMIT, "workTeam.full"),
   /** Asking the client to approve, sent after the save. */
   ask: askOnSaveSchema,
 });
@@ -74,29 +65,21 @@ export const phaseValuesOf = (phase: StaffPhase): PhaseFormValues => ({
   dueDate: phase.dueDate ?? "",
   priority: phase.priority,
   notes: phase.notes ?? "",
-  teammates: phase.teammates.map(({ id, status, requireEstimate }) => ({
-    userId: id,
-    status,
-    requireEstimate,
-  })),
+  teammates: teamMembersOf(phase.teammates),
   ask: dontAsk(),
 });
 
-type SavedTeammate = Pick<StaffPhase["teammates"][number], "id" | "status">;
-
 /**
  * The body the API takes: empty fields are none. A draft carries no date,
- * and publishing without one publishes now. A status goes only where the
- * editor changed it, so a person's own change made meanwhile isn't undone.
+ * and publishing without one publishes now.
  */
 export const phaseBodyOf = (
   values: PhaseFormValues,
   intent: SaveIntent,
-  saved: readonly SavedTeammate[] = [],
+  savedTeam?: StaffPhase["teammates"],
 ) => {
   const publishing = intent === "publish";
   const date = publishing ? values.date : "";
-  const savedStatus = new Map(saved.map((person) => [person.id, person.status]));
   return {
     title: values.title,
     link: values.link.trim() || null,
@@ -107,8 +90,6 @@ export const phaseBodyOf = (
     priority: values.priority,
     notes: values.notes.trim() || null,
     publishNow: publishing && !date,
-    teammates: values.teammates.map(({ status, ...person }) =>
-      savedStatus.get(person.userId) === status ? person : { ...person, status },
-    ),
+    teammates: teamBodyOf(values.teammates, savedTeam),
   };
 };

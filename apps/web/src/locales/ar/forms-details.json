@@ -1,5 +1,6 @@
 {
   "forms": {
+    "actionsFor": "إجراءات {{title}}",
     "fact": {
       "questions_zero": "سؤال",
       "questions_one": "سؤال",
@@ -40,12 +41,20 @@
       "answersClosed": "يمكنك رؤية النموذج دون إجاباته لأنك لست ضمن فريق هذا العميل."
     },
     "action": {
+      "open": "فتح",
+      "review": "مراجعة",
       "export": "تصدير إلى Excel",
       "sendAgain": "إرسال مرة أخرى",
       "withdraw": "سحب",
       "edit": "تعديل",
       "return": "إعادة",
-      "approve": "قبول وإرسال"
+      "approve": "قبول وإرسال",
+      "delete": "حذف",
+      "short": {
+        "approve": "قبول",
+        "export": "تصدير",
+        "sendAgain": "إعادة إرسال"
+      }
     },
     "return": {
       "title": "إعادة النموذج",
@@ -64,6 +73,20 @@
       "reviewer": "يبقى النموذج لدى العميل ويرى تعديلاتك.",
       "author": "يُخفى عن العميل حتى تتم الموافقة عليه مجددًا.",
       "submit": "تعديل النموذج"
+    },
+    "delete": {
+      "title": "أتحذف هذا النموذج؟",
+      "body": "سيُحذف {{title}} وأسئلته نهائيًا.",
+      "bodyAnswered": "سيُحذف {{title}} نهائيًا مع الإجابات والملفات الواردة من {{names}}.",
+      "exportFirst": "صدّر الإجابات أولًا",
+      "submit": "احذف النموذج",
+      "done": "حُذف {{title}}.",
+      "more_zero": "لا أحد غيرهم",
+      "more_one": "شخص آخر",
+      "more_two": "شخصين آخرين",
+      "more_few": "{{count}} أشخاص آخرين",
+      "more_many": "{{count}} شخصًا آخر",
+      "more_other": "{{count}} شخص آخر"
     }
   }
 }

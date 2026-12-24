@@ -2,19 +2,20 @@ import {
   ANNOUNCEMENT_BODY_MAX_LENGTH,
   ANNOUNCEMENT_TITLE_MAX_LENGTH,
   type AnnouncementAudience,
+  type EditAnnouncement,
   type SendAnnouncement,
 } from "@cpsdesk/contracts";
 
 export const COMPOSE_STEPS = ["audience", "message", "review"] as const;
 export type ComposeStep = (typeof COMPOSE_STEPS)[number];
 
-export interface AnnouncementDraft {
+/** What it says. */
+export type AnnouncementMessage = Pick<EditAnnouncement, "title" | "body" | "eventDate">;
+
+export interface AnnouncementDraft extends AnnouncementMessage {
   audience: AnnouncementAudience;
   everyone: boolean;
   recipientIds: string[];
-  title: string;
-  body: string;
-  eventDate: string | null;
   email: boolean;
   image: File | null;
 }
@@ -38,19 +39,27 @@ function lengthError(value: string, max: number): string | undefined {
   return trimmed.length > max ? "tooLong" : undefined;
 }
 
-/** What stops a step from moving on, as message keys under announcements.compose.errors. The image picker checks the picture itself. */
+/** What is missing from the text. The image picker checks the picture itself. */
+export function messageErrors({ title, body }: AnnouncementMessage): DraftErrors {
+  const errors: DraftErrors = {
+    title: lengthError(title, ANNOUNCEMENT_TITLE_MAX_LENGTH),
+    body: lengthError(body, ANNOUNCEMENT_BODY_MAX_LENGTH),
+  };
+  return Object.fromEntries(Object.entries(errors).filter(([, value]) => value));
+}
+
+export const trimmedMessage = ({ title, body, eventDate }: AnnouncementMessage) => ({
+  title: title.trim(),
+  body: body.trim(),
+  eventDate,
+});
+
+/** What stops a step from moving on, as message keys under announcements.compose.errors. */
 export function stepErrors(draft: AnnouncementDraft, step: ComposeStep): DraftErrors {
   if (step === "audience") {
     return !draft.everyone && draft.recipientIds.length === 0 ? { recipients: "pickSomeone" } : {};
   }
-  if (step === "message") {
-    const errors: DraftErrors = {
-      title: lengthError(draft.title, ANNOUNCEMENT_TITLE_MAX_LENGTH),
-      body: lengthError(draft.body, ANNOUNCEMENT_BODY_MAX_LENGTH),
-    };
-    return Object.fromEntries(Object.entries(errors).filter(([, value]) => value));
-  }
-  return {};
+  return step === "message" ? messageErrors(draft) : {};
 }
 
 export function toRequest(draft: AnnouncementDraft): SendAnnouncement {
@@ -58,9 +67,7 @@ export function toRequest(draft: AnnouncementDraft): SendAnnouncement {
     audience: draft.audience,
     everyone: draft.everyone,
     recipientIds: draft.everyone ? [] : draft.recipientIds,
-    title: draft.title.trim(),
-    body: draft.body.trim(),
-    eventDate: draft.eventDate,
+    ...trimmedMessage(draft),
     email: draft.email,
   };
 }

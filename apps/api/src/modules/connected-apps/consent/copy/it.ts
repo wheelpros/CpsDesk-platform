@@ -12,13 +12,15 @@ export const it: AccessCopy = {
     "staff:write":
       "Invitare e modificare il personale, cambiare responsabili e attivare o disattivare account",
     "permissions:write": "Modificare i permessi dei ruoli e dei singoli membri del personale",
+    "form_deletion:write":
+      "Eliminare definitivamente i moduli dei clienti e del team, con risposte e file",
     "phase_deletion:write":
       "Eliminare definitivamente le fasi dei progetti, i file e le assegnazioni",
     "branding:write": "Modifica il logo dell’agenzia e gestisci le diapositive di accesso",
     "profile_photo:write": "Modifica la tua foto del profilo",
     "content_images:write": "Aggiungi immagini da link alle bozze che puoi modificare",
     "chat_sending:write": "Inviare messaggi al personale e ai clienti",
-    "announcements:write": "Inviare annunci al personale o ai clienti",
+    "announcements:write": "Inviare annunci al personale o ai clienti, modificarli ed eliminarli",
     "meetings:write":
       "Prenotare e annullare riunioni, rispondere agli inviti e gestire i link di prenotazione",
     "publishing:write": "Pubblicare bozze di contenuti per i clienti",

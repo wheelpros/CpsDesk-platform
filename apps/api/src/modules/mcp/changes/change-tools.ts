@@ -7,6 +7,7 @@ import { BrandingChanges } from "../../settings/branding/branding.changes";
 import { PhotoChanges } from "../../photos/photos.changes";
 import { AccessCatalog } from "../../oauth/access-catalog";
 import { CommunicationsChanges } from "../../messages/communications.changes";
+import { SentAnnouncementsChanges } from "../../announcements/sent/sent-announcements.changes";
 import { AppointmentsChanges } from "../../meetings/appointments.changes";
 import { PublicationChanges } from "../../content/publication.changes";
 import { ProjectPhaseChanges } from "../../projects/phases/project-phase.changes";
@@ -40,6 +41,7 @@ const destructive = new Set<Change["name"]>([
   "cancel_meeting",
   "respond_to_meeting",
   "respond_to_my_meeting",
+  "set_meeting_time",
   "resend_booking_request",
   "resend_team_invite",
   "submit_my_form",
@@ -50,6 +52,10 @@ const destructive = new Set<Change["name"]>([
   "withdraw_booking_request",
   "withdraw_phase_approval",
   "delete_phase",
+  "delete_form",
+  "delete_team_form",
+  "edit_announcement",
+  "delete_announcement",
   "remove_login_slide",
   "remove_report_activity",
   "remove_teammate",
@@ -90,6 +96,7 @@ export class ChangeTools {
     messages: MessageChanges,
     notifications: NotificationChanges,
     communications: CommunicationsChanges,
+    sentAnnouncements: SentAnnouncementsChanges,
     appointments: AppointmentsChanges,
     publication: PublicationChanges,
     projectPhase: ProjectPhaseChanges,
@@ -112,6 +119,7 @@ export class ChangeTools {
       messages,
       notifications,
       communications,
+      sentAnnouncements,
       appointments,
       publication,
       projectPhase,

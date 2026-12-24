@@ -1,5 +1,6 @@
 {
   "forms": {
+    "actionsFor": "Azioni per {{title}}",
     "fact": {
       "questions_one": "Domanda",
       "questions_many": "Domande",
@@ -28,12 +29,20 @@
       "answersClosed": "Puoi vedere questo modulo ma non le sue risposte, perché non fai parte del team di questo cliente."
     },
     "action": {
+      "open": "Apri",
+      "review": "Rivedi",
       "export": "Esporta in Excel",
       "sendAgain": "Invia di nuovo",
       "withdraw": "Ritira",
       "edit": "Modifica",
       "return": "Restituisci",
-      "approve": "Approva e invia"
+      "approve": "Approva e invia",
+      "delete": "Elimina",
+      "short": {
+        "approve": "Approva",
+        "export": "Esporta",
+        "sendAgain": "Reinvia"
+      }
     },
     "return": {
       "title": "Restituisci questo modulo",
@@ -52,6 +61,17 @@
       "reviewer": "Il cliente conserva il modulo e vede le tue modifiche.",
       "author": "Il cliente non lo vede più finché un revisore non lo approva di nuovo.",
       "submit": "Modifica modulo"
+    },
+    "delete": {
+      "title": "Eliminare questo modulo?",
+      "body": "{{title}} e le sue domande verranno eliminati definitivamente.",
+      "bodyAnswered": "{{title}} verrà eliminato definitivamente, insieme alle risposte e ai file di {{names}}.",
+      "exportFirst": "Esporta prima le risposte",
+      "submit": "Elimina modulo",
+      "done": "{{title}} è stato eliminato.",
+      "more_one": "{{count}} altra persona",
+      "more_many": "{{count}} altre persone",
+      "more_other": "{{count}} altre persone"
     }
   }
 }

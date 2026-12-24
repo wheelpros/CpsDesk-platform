@@ -26,7 +26,27 @@
       "client": "العميل",
       "allClients": "كل العملاء",
       "status": "الحالة",
-      "allStatuses": "كل الحالات"
+      "allStatuses": "كل الحالات",
+      "sort": "الترتيب",
+      "show_zero": "لا توجد نماذج",
+      "show_one": "عرض نموذج واحد",
+      "show_two": "عرض نموذجين",
+      "show_few": "عرض {{count}} نماذج",
+      "show_many": "عرض {{count}} نموذجًا",
+      "show_other": "عرض {{count}} نموذج"
+    },
+    "sort": {
+      "review": "بانتظار المراجعة أولًا",
+      "newest": "الأحدث أولًا",
+      "oldest": "الأقدم أولًا",
+      "title": "العنوان أ–ي"
+    },
+    "columns": {
+      "form": "النموذج",
+      "client": "العميل",
+      "since": "منذ",
+      "status": "الحالة",
+      "actions": "الإجراءات"
     },
     "status": {
       "review": "قيد المراجعة",

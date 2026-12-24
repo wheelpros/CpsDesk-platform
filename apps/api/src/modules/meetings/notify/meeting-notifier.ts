@@ -126,8 +126,8 @@ export class MeetingNotifier {
       params: {
         topic: meeting.topic,
         actor: actorName,
-        startsAt: meeting.startsAt.toISOString(),
-        timeZone: meeting.timeZone,
+        ...(meeting.startsAt && { startsAt: meeting.startsAt.toISOString() }),
+        ...(meeting.timeZone && { timeZone: meeting.timeZone }),
         ...(note && { note: excerptOf(note) }),
       },
       recipientIds: to.map((recipient) => recipient.userId),
@@ -152,22 +152,24 @@ export class MeetingNotifier {
     note: string | null,
   ) {
     const kind = INVITES[event];
-    const invite = kind
-      ? meetingInvite(
-          {
-            id: meeting.id,
-            agencySubdomain: agency.subdomain,
-            agencyName: agency.name,
-            topic: meeting.topic,
-            notes: meeting.notes,
-            startsAt: meeting.startsAt,
-            durationMinutes: meeting.durationMinutes,
-            version: meeting.version,
-            organizer: host ? { name: host.name, email: host.email } : null,
-          },
-          kind === "cancel",
-        )
-      : null;
+    const { startsAt, durationMinutes, timeZone } = meeting;
+    const invite =
+      kind && startsAt && durationMinutes
+        ? meetingInvite(
+            {
+              id: meeting.id,
+              agencySubdomain: agency.subdomain,
+              agencyName: agency.name,
+              topic: meeting.topic,
+              notes: meeting.notes,
+              startsAt,
+              durationMinutes,
+              version: meeting.version,
+              organizer: host ? { name: host.name, email: host.email } : null,
+            },
+            kind === "cancel",
+          )
+        : null;
     for (const recipient of to) {
       const locale = recipient.locale ?? agency.defaultLocale;
       this.mail.sendInBackground(
@@ -178,8 +180,7 @@ export class MeetingNotifier {
           to: recipient.email,
           actor: actorName,
           topic: meeting.topic,
-          startsAt: meeting.startsAt,
-          timeZone: meeting.timeZone,
+          when: startsAt && timeZone ? { startsAt, timeZone } : null,
           message: note,
           url: recipient.path ? webUrlOf(this.config, agency.subdomain, recipient.path) : null,
           invite,

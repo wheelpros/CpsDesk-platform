@@ -72,7 +72,6 @@
       "self_manager": "Nessuno può cambiare il proprio responsabile.",
       "self_active": "Non puoi disattivare te stesso.",
       "self_permissions": "Nessuno può cambiare i propri permessi.",
-      "holds_director_permission": "Questa persona ha uno dei poteri del Direttore, quindi solo il Direttore può modificarla.",
       "director_only_permission": "Solo il Direttore può concedere i poteri del Direttore.",
       "own_role": "Non puoi cambiare i permessi del tuo ruolo.",
       "reports_to_loop": "Risponderebbe così a qualcuno che risponde a lui.",

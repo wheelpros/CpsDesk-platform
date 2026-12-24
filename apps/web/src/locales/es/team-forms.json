@@ -36,6 +36,9 @@
     "results": "Respuestas",
     "export": "Descargar hoja de cálculo",
     "pending": "Sin respuesta",
-    "file": "Adjuntar archivo"
+    "file": "Adjuntar archivo",
+    "waitingCount_one": "{{count}} espera tu respuesta",
+    "waitingCount_other": "{{count}} esperan tu respuesta",
+    "waitingCount_many": "{{count}} esperan tu respuesta"
   }
 }

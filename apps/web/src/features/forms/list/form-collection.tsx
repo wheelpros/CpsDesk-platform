@@ -18,6 +18,8 @@ export interface ListedForm {
   /** How long it has been there, or when it was answered. */
   time: string;
   pill: ReactNode;
+  /** A card's three dots, beside the button that opens the form and never inside it. */
+  menu?: ReactNode;
 }
 
 interface FormCollectionProps {
@@ -48,8 +50,9 @@ export function FormCollection({ forms, view, label, onOpen }: FormCollectionPro
       className="grid grid-cols-2 gap-x-3 gap-y-4.5 tablet:grid-cols-[repeat(auto-fill,minmax(11.5rem,1fr))] tablet:gap-x-4 tablet:gap-y-5.5"
     >
       {forms.map((form) => (
-        <li key={form.id} className="min-w-0">
+        <li key={form.id} className="relative min-w-0">
           <FormCard form={form} onOpen={() => onOpen(form.id)} />
+          {form.menu && <div className="absolute end-0 bottom-0.5">{form.menu}</div>}
         </li>
       ))}
     </ul>

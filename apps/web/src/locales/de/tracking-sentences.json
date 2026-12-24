@@ -71,6 +71,7 @@
         "updated": "<who>{{who}}</who> hat den Beitrag <what>{{what}}</what> bearbeitet",
         "deleted": "<who>{{who}}</who> hat den Beitrag <what>{{what}}</what> gelöscht",
         "team_changed": "<who>{{who}}</who> hat das Team für <what>{{what}}</what> geändert",
+        "team_status_set": "<who>{{who}}</who> hat den Teamfortschritt für <what>{{what}}</what> festgelegt",
         "own_status_changed": "<who>{{who}}</who> hat den eigenen Fortschritt für <what>{{what}}</what> aktualisiert",
         "own_estimate_changed": "<who>{{who}}</who> hat die eigene Zeitschätzung für <what>{{what}}</what> geändert",
         "own_note_changed": "<who>{{who}}</who> hat die eigene Notiz zu <what>{{what}}</what> aktualisiert",
@@ -86,7 +87,8 @@
         "reopened": "<who>{{who}}</who> hat ein Teamformular wieder geöffnet",
         "answered": "<who>{{who}}</who> hat ein Teamformular beantwortet",
         "exported": "<who>{{who}}</who> hat Antworten eines Teamformulars exportiert",
-        "downloaded": "<who>{{who}}</who> hat einen Anhang eines Teamformulars heruntergeladen"
+        "downloaded": "<who>{{who}}</who> hat einen Anhang eines Teamformulars heruntergeladen",
+        "deleted": "<who>{{who}}</who> hat das Teamformular <what>{{what}}</what> gelöscht"
       },
       "form": {
         "created": "<who>{{who}}</who> hat das Formular <what>{{what}}</what> angelegt",
@@ -96,7 +98,8 @@
         "withdrawn": "<who>{{who}}</who> hat das Formular <what>{{what}}</what> zurückgezogen",
         "answered": "<who>{{who}}</who> hat das Formular <what>{{what}}</what> beantwortet",
         "response_exported": "<who>{{who}}</who> hat die Antworten zu <what>{{what}}</what> exportiert",
-        "file_downloaded": "<who>{{who}}</who> hat eine Datei aus <what>{{what}}</what> heruntergeladen"
+        "file_downloaded": "<who>{{who}}</who> hat eine Datei aus <what>{{what}}</what> heruntergeladen",
+        "deleted": "<who>{{who}}</who> hat das Formular <what>{{what}}</what> gelöscht"
       },
       "inquiry": {
         "created": "<who>{{who}}</who> hat das Anfrageformular <what>{{what}}</what> angelegt",
@@ -158,7 +161,9 @@
         "template_deleted": "<who>{{who}}</who> hat die Berichtsvorlage <what>{{what}}</what> gelöscht"
       },
       "announcement": {
-        "sent": "<who>{{who}}</who> hat die Mitteilung <what>{{what}}</what> gesendet"
+        "sent": "<who>{{who}}</who> hat die Mitteilung <what>{{what}}</what> gesendet",
+        "updated": "<who>{{who}}</who> hat die Mitteilung <what>{{what}}</what> bearbeitet",
+        "deleted": "<who>{{who}}</who> hat die Mitteilung <what>{{what}}</what> gelöscht"
       },
       "agency": {
         "created": "<who>{{who}}</who> hat das Portal eröffnet",

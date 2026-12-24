@@ -3,6 +3,7 @@ import { expectNoViolations } from "../support/accessibility";
 import { agencyUrl, sessionFile } from "../support/environment";
 import ar from "../../src/locales/ar/index";
 import en from "../../src/locales/en/index";
+import { isolate } from "../../src/shared/lib/bidi";
 
 /** A one-pixel PNG. */
 const PIXEL_PNG =
@@ -68,7 +69,9 @@ for (const { lang, subdomain } of [
 ]) {
   const s = strings(lang);
   const form = s.projects!.phaseForm!;
-  const status = s.projects!.assignment!;
+  const { assignment } = s.projects!;
+  const team = (lang === "ar" ? ar : en).workTeam as typeof en.workTeam;
+  const { status } = team;
   const files = s.projects!.files!;
   const steps = (form as unknown as { steps: StepCopy }).steps;
   const pageTabs = (s.projects!.phasePage as unknown as { tabs: Record<string, string> }).tabs;
@@ -153,14 +156,19 @@ for (const { lang, subdomain } of [
         await removePng.click();
         await expect(removePng).toHaveCount(0);
 
-        await page.getByRole("combobox", { name: form.addPeople }).click();
+        await page.getByRole("combobox", { name: team.add }).click();
         await page.getByRole("option", { name: new RegExp(me) }).click();
         const myStatus = page.getByRole("combobox", {
-          name: form.statusOf!.replace("{{name}}", me),
+          name: team.statusOf.replace("{{name}}", isolate(me)),
         });
         await myStatus.click();
         await page.getByRole("option", { name: status.in_progress }).click();
-        await expect(myStatus).toHaveText(status.in_progress!);
+        await expect(myStatus).toHaveText(status.in_progress);
+        await page.getByPlaceholder(team.assignmentNote).fill("Sketch the main pages");
+        await expectApart(
+          page.getByRole("listitem").getByText(me, { exact: true }),
+          page.locator("[data-slot=person-status]"),
+        );
         await expectNoViolations(page);
 
         await page.getByRole("button", { name: form.next, exact: true }).click();
@@ -174,29 +182,15 @@ for (const { lang, subdomain } of [
         await expect(page.getByRole("tab", { name: pageTabs.phase, selected: true })).toBeVisible();
         await page.getByRole("tab", { name: pageTabs.team }).click();
         await expect(page).toHaveURL(/[?&]tab=team/);
-        const myPageStatus = page.getByRole("combobox", { name: status.mine });
-        await expect(myPageStatus).toHaveText(status.in_progress!);
-        await expectNoViolations(page);
-        const phaseUrl = page.url().split("?")[0];
-
-        await page.goto(`${phaseUrl}/edit?step=team`);
-        const people = page.getByRole("region", { name: form.people });
-        await expect(
-          people.getByRole("combobox", { name: form.statusOf!.replace("{{name}}", me) }),
-        ).toHaveText(status.in_progress!);
-
-        const note = people.getByRole("textbox", {
+        const myPageStatus = page.getByRole("combobox", { name: assignment!.mine });
+        await expect(myPageStatus).toHaveText(status.in_progress);
+        await expect(page.getByText("Sketch the main pages", { exact: true })).toBeVisible();
+        const note = page.getByRole("textbox", {
           name: form.workNoteFor!.replace("{{name}}", me),
         });
-        await note.fill("Sketch the main pages");
+        await note.fill("Starting with the home page");
         await note.blur();
         await expect(page.getByText(form.noteSaved!)).toBeVisible();
-
-        const row = people.getByRole("listitem").first();
-        await expectApart(
-          row.getByText(me, { exact: true }),
-          row.locator("[data-slot=person-status]"),
-        );
         await expectNoViolations(page);
       } finally {
         await deleteProject(page, projectId);

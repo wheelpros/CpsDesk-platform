@@ -5,7 +5,8 @@
     "tabs": {
       "label": "Mostrar",
       "all": "Todas",
-      "unread": "Sin leer"
+      "unread": "Sin leer",
+      "sent": "Enviados"
     },
     "filter": {
       "label": "Categoría",
@@ -33,7 +34,8 @@
       "markRead": "Marcar como leída",
       "markUnread": "Marcar como no leída",
       "unread": "Sin leer",
-      "gone": "Ya no está disponible"
+      "gone": "Ya no está disponible",
+      "edited": "Editado"
     },
     "actions": {
       "readAll": "Marcar todas como leídas",
@@ -70,8 +72,10 @@
         "moved": "<b>{{actor}}</b> ha movido <b>{{topic}}</b> al <t>{{when}}</t>",
         "confirmed": "<b>{{actor}}</b> ha confirmado <b>{{topic}}</b> del <t>{{when}}</t>",
         "declined": "<b>{{actor}}</b> ha rechazado <b>{{topic}}</b> del <t>{{when}}</t>",
+        "declined_untimed": "<b>{{actor}}</b> ha rechazado <b>{{topic}}</b>",
         "cancelled": "<b>{{actor}}</b> ha cancelado <b>{{topic}}</b> del <t>{{when}}</t>",
         "requested": "<b>{{actor}}</b> ha pedido una reunión: <b>{{topic}}</b>, <t>{{when}}</t>",
+        "requested_untimed": "<b>{{actor}}</b> ha pedido una reunión: <b>{{topic}}</b>",
         "request_changed": "<b>{{actor}}</b> ha cambiado su solicitud: <b>{{topic}}</b>",
         "withdrawn": "<b>{{actor}}</b> ha retirado su solicitud: <b>{{topic}}</b>",
         "picked": "<b>{{actor}}</b> ha reservado un horario: <t>{{when}}</t>",

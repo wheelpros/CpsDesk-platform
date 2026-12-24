@@ -16,6 +16,7 @@
       "client": {
         "needs_answer": "Attend votre réponse",
         "waiting_on_them": "En attente de {{agency}}",
+        "waiting_for_time": "En attente d'un horaire",
         "confirmed": "Confirmée",
         "declined": "Refusée",
         "cancelled": "Annulée",
@@ -51,6 +52,7 @@
     "topic": "Sujet",
     "notes": "Notes",
     "when": "Quand",
+    "noTime": "Aucun horaire fixé",
     "duration": "Durée",
     "date": "Date",
     "time": "Heure",
@@ -69,6 +71,7 @@
     "daysN_other": "{{count}} jours",
     "actions": {
       "confirm": "Confirmer",
+      "set_time": "Fixer un horaire",
       "decline": "Refuser",
       "edit": "Modifier",
       "withdraw": "Retirer",

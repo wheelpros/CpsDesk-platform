@@ -14,7 +14,6 @@ import {
   cancelMeetingSchema,
   editMeetingRequestSchema,
   meetingsQuerySchema,
-  openTimesQuerySchema,
   requestMeetingSchema,
   type AnswerMeeting,
   type CancelMeeting,
@@ -23,8 +22,6 @@ import {
   type Meeting,
   type MeetingList,
   type MeetingsQuery,
-  type OpenTimes,
-  type OpenTimesQuery,
   type RequestMeeting,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
@@ -55,15 +52,6 @@ export class ClientMeetingsController {
     @CurrentSession() session: ActiveSession,
   ): Promise<MeetingList> {
     return this.meetings.upcoming(agency.id, session.user);
-  }
-
-  @Get("open-times")
-  openTimes(
-    @CurrentAgency() agency: AgencyRow,
-    @CurrentSession() session: ActiveSession,
-    @Query(new ZodPipe(openTimesQuerySchema)) query: OpenTimesQuery,
-  ): Promise<OpenTimes> {
-    return this.meetings.openTimesOf(agency, session.user, query);
   }
 
   @Get("cancelled")

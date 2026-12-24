@@ -2,6 +2,7 @@ import ar from "../../src/locales/ar/index";
 import en from "../../src/locales/en/index";
 import { expect, type Page } from "./fixtures";
 import { agencyUrl } from "./environment";
+import { fill } from "./portal";
 export { expectFits, expectNoSideScroll, fill, isPhone, signIn, unique } from "./portal";
 
 export type Copy = typeof en.forms;
@@ -65,12 +66,14 @@ export const LANGUAGES = [
     subdomain: "acme",
     m: en.forms,
     shared: en.shared,
+    filtersLabel: en.files.filters.label,
   },
   {
     name: "Arabic",
     subdomain: "beta",
     m: ar.forms as unknown as Copy,
     shared: ar.shared,
+    filtersLabel: ar.files.filters.label,
   },
 ] as const;
 
@@ -88,10 +91,19 @@ export function journeysIn({ subdomain, m }: (typeof LANGUAGES)[number]) {
     await expect(card(page, title)).toBeVisible();
   };
   const card = (page: Page, title: string) =>
-    page.getByRole("listitem").getByRole("button").filter({ hasText: title });
+    page
+      .getByRole("listitem")
+      .or(page.getByRole("row"))
+      .getByRole("button")
+      .filter({ hasText: title });
+  /** Opens the three dots of a form in the list. */
+  const openMenu = (page: Page, title: string) =>
+    page
+      .getByRole("button", { name: fill(m.actionsFor, { title: `\u2068${title}\u2069` }) })
+      .click();
   const button = (page: Page, label: string) =>
     page.getByRole("button", { name: label, exact: true });
   const answer = (page: Page, id: string) => page.goto(agencyUrl(subdomain, `/forms/${id}/answer`));
 
-  return { manager, admin, client, openForms, find, card, button, answer };
+  return { manager, admin, client, openForms, find, card, openMenu, button, answer };
 }

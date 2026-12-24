@@ -1,5 +1,6 @@
 {
   "forms": {
+    "actionsFor": "Aktionen für {{title}}",
     "fact": {
       "questions_one": "Frage",
       "questions_other": "Fragen",
@@ -24,12 +25,20 @@
       "answersClosed": "Sie können dieses Formular sehen, aber nicht die Antworten, weil Sie nicht zum Team dieses Kunden gehören."
     },
     "action": {
+      "open": "Öffnen",
+      "review": "Prüfen",
       "export": "Nach Excel exportieren",
       "sendAgain": "Erneut senden",
       "withdraw": "Zurückziehen",
       "edit": "Bearbeiten",
       "return": "Zurückgeben",
-      "approve": "Freigeben und senden"
+      "approve": "Freigeben und senden",
+      "delete": "Löschen",
+      "short": {
+        "approve": "Freigeben",
+        "export": "Exportieren",
+        "sendAgain": "Erneut senden"
+      }
     },
     "return": {
       "title": "Dieses Formular zurückgeben",
@@ -48,6 +57,16 @@
       "reviewer": "Der Kunde behält das Formular und sieht Ihre Änderungen.",
       "author": "Der Kunde sieht es erst wieder, wenn es erneut freigegeben wird.",
       "submit": "Formular bearbeiten"
+    },
+    "delete": {
+      "title": "Dieses Formular löschen?",
+      "body": "{{title}} und seine Fragen werden endgültig gelöscht.",
+      "bodyAnswered": "{{title}} wird endgültig gelöscht, samt den Antworten und Dateien von {{names}}.",
+      "exportFirst": "Antworten zuerst exportieren",
+      "submit": "Formular löschen",
+      "done": "{{title}} wurde gelöscht.",
+      "more_one": "{{count}} weiteren Person",
+      "more_other": "{{count}} weiteren Personen"
     }
   }
 }

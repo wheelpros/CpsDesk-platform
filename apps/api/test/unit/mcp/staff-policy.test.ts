@@ -145,3 +145,16 @@ it("freezes who may read every team form answer and requires the right to send",
     "team_forms:write": ["role.director"],
   });
 });
+
+it("offers form deletion to whoever may delete either kind, within what they held", () => {
+  const allowed = ["form_deletion:write"] as const;
+  expect(offeredAccess(allowed, allowed, holding("pages.projects"))).toEqual([]);
+  for (const key of ["pages.forms", "team_forms.send"] as const)
+    expect(offeredAccess(allowed, allowed, holding(key))).toEqual(allowed);
+  const approved = captureCeiling(allowed, holding("pages.forms"), "admin");
+  const access = liveAccess({ allowed, approved }, all, "director");
+  expect(access.get("form_deletion:write")).toEqual(holding("pages.forms"));
+  expect(captureCeiling(allowed, all, "director")["form_deletion:write"]).toContain(
+    "role.director",
+  );
+});

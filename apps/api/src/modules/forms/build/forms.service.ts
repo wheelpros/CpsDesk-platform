@@ -7,7 +7,7 @@ import type {
   FormsQuery,
   UpdateForm,
 } from "@cpsdesk/contracts";
-import type { Actor, AgencyRow } from "@cpsdesk/db";
+import { afterCommit, type Actor, type AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
@@ -16,6 +16,7 @@ import { formChanged } from "../form-errors";
 import { statusAfterSaving } from "../form-rules";
 import { FormsViewerService, type StaffFormsViewer } from "../forms-viewer";
 import { FormNotifier } from "../notify/form-notifier";
+import { FormDeletionRepository } from "./form-deletion.repository";
 import { FormWritesRepository } from "./form-writes.repository";
 import { FormsRepository } from "./forms.repository";
 
@@ -26,6 +27,7 @@ export class FormsService {
     private readonly viewers: FormsViewerService,
     private readonly forms: FormsRepository,
     private readonly writes: FormWritesRepository,
+    private readonly deletion: FormDeletionRepository,
     private readonly notifier: FormNotifier,
     private readonly storage: StorageService,
   ) {}
@@ -137,6 +139,23 @@ export class FormsService {
     await this.storage.removeQuietly(await this.writes.withdraw(agencyId, id, version, actor));
   }
 
+  /** In any status. Someone who could delete the version they saw is told when it has changed. */
+  async delete(
+    agencyId: string,
+    user: UserRow,
+    id: string,
+    version: number,
+    actor: Actor,
+  ): Promise<void> {
+    const viewer = await this.viewers.staff(agencyId, user);
+    const form = await this.visible(agencyId, viewer, id);
+    if (form.version !== version) throw formChanged();
+    if (!form.can.delete) throw notAllowed();
+    const files = await this.deletion.delete(agencyId, id, version, actor);
+    await afterCommit(() => this.storage.removeQuietly(files));
+    await this.notifier.deleted(agencyId, id);
+  }
+
   /** The form, if the viewer may open it. Otherwise the same 404 as a missing one. */
   async visible(agencyId: string, viewer: StaffFormsViewer, id: string): Promise<FormDetail> {
     const form = isUuid(id) ? await this.forms.find(agencyId, viewer, id) : null;
@@ -149,5 +168,7 @@ export class FormsService {
 function refuseUnless(form: FormDetail, action: "edit" | "withdraw"): void {
   if (form.can[action]) return;
   if (form.status === "completed" || form.status === "withdrawn") throw formChanged();
-  throw new ForbiddenException("You can't do that with this form");
+  throw notAllowed();
 }
+
+const notAllowed = () => new ForbiddenException("You can't do that with this form");

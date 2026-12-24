@@ -104,7 +104,7 @@ async function read(token: string, name: ReadName, args?: object) {
   return result.structuredContent.untrusted_content;
 }
 
-it("offers and executes all 16 approved reads across replicas without exposing internal fields", async () => {
+it("offers and executes all 17 approved reads across replicas without exposing internal fields", async () => {
   const token = await connect();
   expect(await list(token)).toEqual(["whoami", ...readNames].sort());
   expect(await read(token, "get_dashboard")).toMatchObject({
@@ -297,6 +297,23 @@ it("can follow a notification to an announcement only with separate approval", a
     body: notice,
   });
   expect(await read(token, "list_my_notifications")).toEqual(inbox);
+  // Reading what was sent is for the people who send.
+  expect(await list(token)).not.toContain("list_sent_announcements");
+});
+
+it("lists sent announcements for a Director, and never another agency's", async () => {
+  const { items } = await read(await connect(["announcements:read"]), "list_sent_announcements");
+  expect(items).toContainEqual({
+    id: own.announcement,
+    audience: "team",
+    title: "News",
+    sentBy: expect.any(String),
+    createdAt: expect.any(String),
+    editedAt: null,
+    recipients: expect.any(Number),
+    alsoByEmail: false,
+  });
+  expect(JSON.stringify(items)).not.toContain(foreign.announcement);
 });
 
 it("withholds a private reply on activity failure and records the recovered legacy call", async () => {

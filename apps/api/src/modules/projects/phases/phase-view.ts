@@ -3,7 +3,7 @@ import type { FilePurpose } from "@cpsdesk/db";
 import { mayAnswer, presentRounds } from "../../approvals/approval-round";
 import { photoUrlOf } from "../../photos/photo-url";
 import { fileUrlOf } from "../file-url";
-import { canEditNotes, canEditPhase } from "../project-rules";
+import { canAskPhaseApproval, canEditNotes, canEditPhase } from "../project-rules";
 import type { ProjectViewer } from "../project-viewer";
 import type { ProjectRecord } from "../projects.repository";
 import type { PhaseRecord, StoredFileRow } from "./phases.repository";
@@ -77,6 +77,7 @@ export function presentPhase(
       name: teammate.name,
       role: teammate.role,
       photoUrl: photoUrlOf(teammate.id, teammate.photoSha256),
+      assignmentNote: teammate.assignmentNote,
       workNote: teammate.workNote,
       status: teammate.status,
       requireEstimate: teammate.requireEstimate,
@@ -89,7 +90,7 @@ export function presentPhase(
       delete: mayEdit,
       setOwnStatus: record.teammates.some((teammate) => teammate.id === viewer.id),
       editNotes: canEditNotes(viewer, phase),
-      askApproval: mayEdit,
+      askApproval: canAskPhaseApproval(viewer, phase),
     },
     position: record.position,
     version: phase.version,

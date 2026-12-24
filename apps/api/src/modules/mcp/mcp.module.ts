@@ -55,6 +55,7 @@ import { MeetingReads } from "../meetings/schedule/meetings.mcp";
 import { AppointmentReads } from "../meetings/schedule/appointments.mcp";
 import { NotificationReads } from "../notifications/inbox/notifications.mcp";
 import { AnnouncementReads } from "../announcements/announcements.mcp";
+import { SentAnnouncementsChanges } from "../announcements/sent/sent-announcements.changes";
 import { DashboardModule } from "../dashboard/dashboard.module";
 import { ClientsModule } from "../clients/clients.module";
 import { ProjectsModule } from "../projects/projects.module";
@@ -122,6 +123,7 @@ import { CallService } from "./transport/call.service";
     MessageChanges,
     NotificationChanges,
     CommunicationsChanges,
+    SentAnnouncementsChanges,
     AppointmentsChanges,
     PublicationChanges,
     ProjectPhaseChanges,

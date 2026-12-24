@@ -7,7 +7,7 @@ const rows = [
   { permission: "projects.create" },
   { permission: "clients.edit" },
 ];
-const groups = groupByArea(rows, { withDirector: false });
+const groups = groupByArea(rows);
 const labels: Record<string, string> = {
   "pages.projects": "Open Projects",
   "projects.create": "Create projects",

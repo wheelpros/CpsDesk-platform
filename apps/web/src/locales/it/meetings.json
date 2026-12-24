@@ -16,6 +16,7 @@
       "client": {
         "needs_answer": "In attesa della tua risposta",
         "waiting_on_them": "In attesa di {{agency}}",
+        "waiting_for_time": "In attesa di un orario",
         "confirmed": "Confermata",
         "declined": "Rifiutata",
         "cancelled": "Annullata",
@@ -51,6 +52,7 @@
     "topic": "Argomento",
     "notes": "Note",
     "when": "Quando",
+    "noTime": "Nessun orario impostato",
     "duration": "Durata",
     "date": "Data",
     "time": "Ora",
@@ -69,6 +71,7 @@
     "daysN_other": "{{count}} giorni",
     "actions": {
       "confirm": "Conferma",
+      "set_time": "Imposta un orario",
       "decline": "Rifiuta",
       "edit": "Modifica",
       "withdraw": "Ritira",

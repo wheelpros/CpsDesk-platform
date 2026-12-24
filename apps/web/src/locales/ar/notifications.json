@@ -5,7 +5,8 @@
     "tabs": {
       "label": "عرض",
       "all": "الكل",
-      "unread": "غير المقروءة"
+      "unread": "غير المقروءة",
+      "sent": "المُرسلة"
     },
     "filter": {
       "label": "الفئة",
@@ -33,7 +34,8 @@
       "markRead": "تعليم كمقروء",
       "markUnread": "تعليم كغير مقروء",
       "unread": "غير مقروء",
-      "gone": "لم يعد متاحاً"
+      "gone": "لم يعد متاحاً",
+      "edited": "مُعدَّل"
     },
     "actions": {
       "readAll": "تعليم الكل كمقروء",
@@ -73,8 +75,10 @@
         "moved": "نقل <b>{{actor}}</b> اجتماع <b>{{topic}}</b> إلى <t>{{when}}</t>",
         "confirmed": "أكّد <b>{{actor}}</b> اجتماع <b>{{topic}}</b> في <t>{{when}}</t>",
         "declined": "اعتذر <b>{{actor}}</b> عن اجتماع <b>{{topic}}</b> في <t>{{when}}</t>",
+        "declined_untimed": "اعتذر <b>{{actor}}</b> عن اجتماع <b>{{topic}}</b>",
         "cancelled": "ألغى <b>{{actor}}</b> اجتماع <b>{{topic}}</b> في <t>{{when}}</t>",
         "requested": "طلب <b>{{actor}}</b> اجتماعًا: <b>{{topic}}</b>، <t>{{when}}</t>",
+        "requested_untimed": "طلب <b>{{actor}}</b> اجتماعًا: <b>{{topic}}</b>",
         "request_changed": "عدّل <b>{{actor}}</b> طلب الاجتماع: <b>{{topic}}</b>",
         "withdrawn": "سحب <b>{{actor}}</b> طلب الاجتماع: <b>{{topic}}</b>",
         "picked": "حجز <b>{{actor}}</b> موعدًا: <t>{{when}}</t>",

@@ -5,7 +5,8 @@
     "tabs": {
       "label": "Afficher",
       "all": "Toutes",
-      "unread": "Non lues"
+      "unread": "Non lues",
+      "sent": "Envoyées"
     },
     "filter": {
       "label": "Catégorie",
@@ -33,7 +34,8 @@
       "markRead": "Marquer comme lue",
       "markUnread": "Marquer comme non lue",
       "unread": "Non lue",
-      "gone": "N'est plus disponible"
+      "gone": "N'est plus disponible",
+      "edited": "Modifiée"
     },
     "actions": {
       "readAll": "Tout marquer comme lu",
@@ -70,8 +72,10 @@
         "moved": "<b>{{actor}}</b> a déplacé <b>{{topic}}</b> au <t>{{when}}</t>",
         "confirmed": "<b>{{actor}}</b> a confirmé <b>{{topic}}</b> du <t>{{when}}</t>",
         "declined": "<b>{{actor}}</b> a refusé <b>{{topic}}</b> du <t>{{when}}</t>",
+        "declined_untimed": "<b>{{actor}}</b> a refusé <b>{{topic}}</b>",
         "cancelled": "<b>{{actor}}</b> a annulé <b>{{topic}}</b> du <t>{{when}}</t>",
         "requested": "<b>{{actor}}</b> demande une réunion : <b>{{topic}}</b>, <t>{{when}}</t>",
+        "requested_untimed": "<b>{{actor}}</b> demande une réunion : <b>{{topic}}</b>",
         "request_changed": "<b>{{actor}}</b> a modifié sa demande : <b>{{topic}}</b>",
         "withdrawn": "<b>{{actor}}</b> a retiré sa demande : <b>{{topic}}</b>",
         "picked": "<b>{{actor}}</b> a réservé un créneau : <t>{{when}}</t>",

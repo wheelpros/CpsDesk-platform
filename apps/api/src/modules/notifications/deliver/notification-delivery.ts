@@ -43,6 +43,14 @@ export class NotificationDelivery {
     );
   }
 
+  /** As above, for notices that changed: the lists reload without a sound or a push. */
+  refreshInBackground(agencyId: string, userIds: string[]) {
+    if (userIds.length === 0) return;
+    this.changed(agencyId, userIds, false).catch((error: unknown) =>
+      this.logger.warn({ err: error }, "Open tabs could not be refreshed"),
+    );
+  }
+
   /** Tells each person's open tabs their new unread count. */
   async changed(agencyId: string, userIds: string[], arrived: boolean): Promise<void> {
     const counts = await this.people.unreadCounts(agencyId, userIds);

@@ -3,6 +3,7 @@ import { change, requireChange, type ChangeContext } from "../mcp/changes/change
 import { FormNotifier } from "./notify/form-notifier";
 import { FormReviewService } from "./review/form-review.service";
 import { FormsService } from "./build/forms.service";
+import { connectedViewer } from "./forms-viewer";
 
 @Injectable()
 export class FormChanges {
@@ -43,6 +44,30 @@ export class FormChanges {
             },
           };
         },
+      ),
+      change(
+        "delete_form",
+        "Permanently delete a client form. Its questions, answers and uploaded files are erased for good.",
+        async ({ agency, user, actor, principal, holds }, { id }) => {
+          const viewer = connectedViewer(principal, holds, "form_deletion:write");
+          const form = await this.forms.visible(agency.id, viewer, id);
+          requireChange(form.can.delete);
+          return {
+            state: form,
+            names: { [form.id]: form.title },
+            about: {
+              client: form.client.name,
+              author: form.author.name,
+              // The whole company answers once.
+              peopleWhoAnswered: form.status === "completed" ? 1 : 0,
+            },
+            apply: async () => {
+              await this.forms.delete(agency.id, user, id, form.version, actor);
+              return id;
+            },
+          };
+        },
+        (holds) => holds.has("pages.forms"),
       ),
       change(
         "create_form_draft",

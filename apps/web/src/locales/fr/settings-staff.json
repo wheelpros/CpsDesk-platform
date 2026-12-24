@@ -72,7 +72,6 @@
       "self_manager": "Personne ne peut changer son propre responsable.",
       "self_active": "Vous ne pouvez pas vous désactiver vous-même.",
       "self_permissions": "Personne ne peut changer ses propres autorisations.",
-      "holds_director_permission": "Cette personne détient un des pouvoirs du directeur : seul le directeur peut la modifier.",
       "director_only_permission": "Seul le directeur peut accorder les pouvoirs du directeur.",
       "own_role": "Vous ne pouvez pas modifier les autorisations de votre propre rôle.",
       "reports_to_loop": "Cette personne dépendrait alors de quelqu'un qui dépend d'elle.",

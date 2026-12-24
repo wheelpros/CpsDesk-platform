@@ -21,16 +21,22 @@ it("reads bounded company data, requests and answers meetings and picks by recip
     duration: 30,
     zone: timeZone,
   });
-  const { startsAt } = slots.parse(calendar.openTimes).items[0]!;
-  const request = await apply(send, "request_meeting", {
-    startsAt,
+  expect(slots.parse(calendar.openTimes).items.length).toBeGreaterThan(0);
+  const timed = {
+    topic: "Budget",
+    startsAt: date(20) + "T10:00:00Z",
     durationMinutes: 30,
     timeZone,
-    topic: "Budget",
-  });
+  };
+  expect(await (await send({ name: "request_meeting", args: timed })).json()).not.toHaveProperty(
+    "result.structuredContent",
+  );
+  const request = await apply(send, "request_meeting", { topic: "Budget" });
   expect(await data(send, "get_my_meeting", { id: request })).toMatchObject({
     topic: "Budget",
     status: "pending",
+    startsAt: null,
+    actions: ["edit", "withdraw"],
   });
   const attendee = { kind: "client", clientAccountId: clientId };
   const proposal = await call(cookie, "POST", "/api/meetings", {

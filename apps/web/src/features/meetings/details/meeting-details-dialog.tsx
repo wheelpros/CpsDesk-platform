@@ -1,7 +1,6 @@
 import { calledOffOf, type Meeting, type MeetingAction } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
-import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,
@@ -15,7 +14,7 @@ import { CalledOffBanner } from "./called-off-banner";
 import { attendeeLabel, memberOf } from "./meeting-labels";
 import { MeetingBadge } from "./meeting-badge";
 import { browserZone } from "@/shared/lib/time/time-zones";
-import { whenOf } from "../meeting-time";
+import { useMeetingWhen } from "../use-meeting-when";
 import type { MeetingSide } from "../meetings-api";
 
 interface MeetingDetailsDialogProps {
@@ -25,7 +24,19 @@ interface MeetingDetailsDialogProps {
   onAction: (action: MeetingAction, meeting: Meeting) => void;
 }
 
-const BUTTON_ORDER: MeetingAction[] = ["withdraw", "cancel", "edit", "decline", "confirm"];
+const BUTTON_ORDER: MeetingAction[] = [
+  "withdraw",
+  "cancel",
+  "edit",
+  "decline",
+  "set_time",
+  "confirm",
+];
+const BUTTON_VARIANT: Partial<Record<MeetingAction, "primary" | "secondary">> = {
+  confirm: "primary",
+  set_time: "primary",
+  edit: "secondary",
+};
 
 /** One meeting in full, as a pop-up, with whatever the reader may do with it. */
 export function MeetingDetailsDialog({
@@ -34,8 +45,8 @@ export function MeetingDetailsDialog({
   onClose,
   onAction,
 }: MeetingDetailsDialogProps) {
-  const { t, i18n } = useTranslation();
-  const locale = dateLocaleOf(i18n.language);
+  const { t } = useTranslation();
+  const whenIs = useMeetingWhen();
   const calledOff = meeting && calledOffOf(meeting);
   const member = meeting && memberOf(meeting.attendee);
   return (
@@ -46,9 +57,7 @@ export function MeetingDetailsDialog({
             <DialogTitle>
               <bdi>{meeting.topic}</bdi>
             </DialogTitle>
-            <DialogDescription>
-              {whenOf(meeting.startsAt, meeting.endsAt, locale)}
-            </DialogDescription>
+            <DialogDescription>{whenIs(meeting)}</DialogDescription>
           </DialogHeader>
           {calledOff && <CalledOffBanner calledOff={calledOff} />}
           <dl className="grid gap-3 text-[13px] tablet:grid-cols-[8rem_1fr]">
@@ -77,15 +86,19 @@ export function MeetingDetailsDialog({
                 <bdi>{meeting.host?.name ?? t("meetings.hostNone")}</bdi>
               </Fact>
             )}
-            <Fact label={t("meetings.duration")}>
-              {t("meetings.minutes", { count: meeting.durationMinutes })}
-            </Fact>
+            {meeting.durationMinutes && (
+              <Fact label={t("meetings.duration")}>
+                {t("meetings.minutes", { count: meeting.durationMinutes })}
+              </Fact>
+            )}
             <Fact label={t("meetings.time")}>
               <span className="flex flex-wrap items-center gap-2">
                 <MeetingBadge meeting={meeting} side={side} />
-                <span className="text-ink-muted">
-                  {t("meetings.timesIn", { zone: isolate(browserZone()) })}
-                </span>
+                {meeting.startsAt && (
+                  <span className="text-ink-muted">
+                    {t("meetings.timesIn", { zone: isolate(browserZone()) })}
+                  </span>
+                )}
               </span>
             </Fact>
             {meeting.notes && (
@@ -109,9 +122,7 @@ export function MeetingDetailsDialog({
               {BUTTON_ORDER.filter((action) => meeting.actions.includes(action)).map((action) => (
                 <Button
                   key={action}
-                  variant={
-                    action === "confirm" ? "primary" : action === "edit" ? "secondary" : "ghost"
-                  }
+                  variant={BUTTON_VARIANT[action] ?? "ghost"}
                   className={
                     action === "cancel" || action === "withdraw" || action === "decline"
                       ? "text-danger"

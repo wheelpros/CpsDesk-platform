@@ -42,6 +42,11 @@ export function canEditPhase(viewer: StaffViewer, phase: PhaseAuthorship): boole
   return viewer.holds.has("tasks.edit_any") || phase.createdBy === viewer.id;
 }
 
+/** Asking the client to approve a phase, and taking that back: tasks.ask_approval, on a phase one may edit. */
+export function canAskPhaseApproval(viewer: StaffViewer, phase: PhaseAuthorship): boolean {
+  return viewer.holds.has("tasks.ask_approval") && canEditPhase(viewer, phase);
+}
+
 /**
  * The phase's notes: the Director (who holds everything), whoever made the
  * phase, and staff who may add or edit phases.

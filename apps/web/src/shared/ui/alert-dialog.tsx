@@ -2,6 +2,7 @@ import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
 import type { ComponentProps } from "react";
 import { cn } from "@/shared/lib/cn";
 import { buttonVariants } from "./button";
+import { useReturnFocus } from "./use-return-focus";
 
 /*
  * shadcn/ui AlertDialog, restyled with the app's tokens: the confirmation
@@ -15,6 +16,7 @@ export function AlertDialogContent({
   className,
   ...props
 }: ComponentProps<typeof AlertDialogPrimitive.Content>) {
+  const focus = useReturnFocus(props);
   return (
     <AlertDialogPrimitive.Portal>
       <AlertDialogPrimitive.Overlay className="sheet-overlay fixed inset-0 z-50 bg-scrim" />
@@ -25,6 +27,7 @@ export function AlertDialogContent({
           className,
         )}
         {...props}
+        {...focus}
       />
     </AlertDialogPrimitive.Portal>
   );

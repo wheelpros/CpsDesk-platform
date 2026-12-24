@@ -28,9 +28,10 @@ export const ar: Sentences = {
   "meetings.handed_over": (p, w) =>
     `حوّل ${iso(p.actor)} اجتماع ${iso(p.topic)} في ${w} إلى شخص آخر من فريقك`,
   "meetings.confirmed": (p, w) => `أكّد ${iso(p.actor)} اجتماع ${iso(p.topic)} في ${w}`,
-  "meetings.declined": (p, w) => `اعتذر ${iso(p.actor)} عن اجتماع ${iso(p.topic)} في ${w}`,
+  "meetings.declined": (p, w) =>
+    `اعتذر ${iso(p.actor)} عن اجتماع ${iso(p.topic)}${w && ` في ${w}`}`,
   "meetings.cancelled": (p, w) => `ألغى ${iso(p.actor)} اجتماع ${iso(p.topic)} في ${w}`,
-  "meetings.requested": (p, w) => `طلب ${iso(p.actor)} اجتماعًا: ${iso(p.topic)}، ${w}`,
+  "meetings.requested": (p, w) => `طلب ${iso(p.actor)} اجتماعًا: ${iso(p.topic)}${w && `، ${w}`}`,
   "meetings.request_changed": (p) => `عدّل ${iso(p.actor)} طلب الاجتماع: ${iso(p.topic)}`,
   "meetings.withdrawn": (p) => `سحب ${iso(p.actor)} طلب الاجتماع: ${iso(p.topic)}`,
   "meetings.picked": (p, w) => `حجز ${iso(p.actor)} موعدًا: ${w}`,

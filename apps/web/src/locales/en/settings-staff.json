@@ -72,7 +72,6 @@
       "self_manager": "Nobody can change who they report to.",
       "self_active": "You can't deactivate yourself.",
       "self_permissions": "Nobody can change their own permissions.",
-      "holds_director_permission": "This person holds one of the Director's powers, so only the Director can change them.",
       "director_only_permission": "Only the Director can hand out the Director's powers.",
       "own_role": "You can't change the permissions of your own role.",
       "reports_to_loop": "That would make them report to someone who reports to them.",

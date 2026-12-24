@@ -99,6 +99,11 @@ export class FormNotifier {
     await this.send(agency, { event: "answered", formId, title: found.title, path, to, actor: by });
   }
 
+  /** Earlier notices about it stay, without a link. */
+  deleted(agencyId: string, formId: string): Promise<void> {
+    return this.notifications.targetGone(agencyId, "forms.released", formId);
+  }
+
   private async send(agency: AgencyRow, notice: FormNotice): Promise<void> {
     const people = new Map(
       notice.to.flatMap((person) => (person ? [[person.id, person] as const] : [])),

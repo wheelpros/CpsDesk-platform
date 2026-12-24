@@ -47,9 +47,9 @@ describe("default menu per role", () => {
   });
 
   it.each([
-    ["account_manager", 12, true],
-    ["super_admin", 11, false],
-    ["admin", 9, false],
+    ["account_manager", 11, true],
+    ["super_admin", 10, false],
+    ["admin", 8, false],
   ] as const)("gives %s %i pages", (role, count, worksLeads) => {
     const menu = paths(staff(role));
     expect(menu).toHaveLength(count);
@@ -111,7 +111,7 @@ describe("overrides", () => {
     expect(paths(staff("account_manager", { "pages.messages": false }))).not.toContain("/messages");
   });
 
-  it("keeps Settings for every staff member", () => {
+  it("sends staff with no pages left to their profile", () => {
     const nothing = staff("admin", {
       "pages.dashboard": false,
       "pages.forms": false,
@@ -122,8 +122,18 @@ describe("overrides", () => {
       "pages.notifications": false,
       "pages.daily_reports": false,
     });
-    expect(paths(nothing)).toEqual(["/settings"]);
-    expect(firstPage(nothing)).toBe("/settings");
+    expect(paths(nothing)).toEqual([]);
+    expect(firstPage(nothing)).toBe("/profile");
+    expect(canOpen(nothing, "/profile")).toBe(true);
+  });
+
+  it("keeps Settings for the Director, whatever was granted before", () => {
+    const granted = staff("super_admin", { "settings.manage": true, "permissions.manage": true });
+    expect(paths(granted)).not.toContain("/settings");
+    expect(canOpen(granted, "/settings")).toBe(false);
+    expect(canOpen(granted, "/settings/permissions")).toBe(false);
+    expect(canOpen(granted, "/connected-apps")).toBe(true);
+    expect(canOpen(staff("director"), "/settings/permissions")).toBe(true);
   });
 
   it("shows Activity Reports while a report waits, even with the page switched off", () => {

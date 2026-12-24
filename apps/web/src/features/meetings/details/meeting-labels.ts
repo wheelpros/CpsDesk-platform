@@ -1,4 +1,9 @@
-import type { Meeting, MeetingAttendee, MeetingViewerState } from "@cpsdesk/contracts";
+import {
+  hasTime,
+  type Meeting,
+  type MeetingAttendee,
+  type MeetingViewerState,
+} from "@cpsdesk/contracts";
 import type { TFunction } from "i18next";
 import { isolate } from "@/shared/lib/bidi";
 import type { MeetingSide } from "../meetings-api";
@@ -15,6 +20,9 @@ export function stateLabel(
   agency: string,
 ): string {
   if (side === "client") {
+    if (meeting.viewerState === "waiting_on_them" && !hasTime(meeting)) {
+      return t("meetings.state.client.waiting_for_time");
+    }
     const asked = meeting.requestedBy === "staff" ? memberOf(meeting.attendee) : null;
     if (meeting.viewerState === "waiting_on_them" && meeting.requestedBy === "staff" && !asked) {
       return t("meetings.state.client.waiting_on_owner");

@@ -71,6 +71,7 @@
         "updated": "<who>{{who}}</who> edited the post <what>{{what}}</what>",
         "deleted": "<who>{{who}}</who> deleted the post <what>{{what}}</what>",
         "team_changed": "<who>{{who}}</who> changed the team on <what>{{what}}</what>",
+        "team_status_set": "<who>{{who}}</who> set the team's progress on <what>{{what}}</what>",
         "own_status_changed": "<who>{{who}}</who> updated their progress on <what>{{what}}</what>",
         "own_estimate_changed": "<who>{{who}}</who> changed their time estimate on <what>{{what}}</what>",
         "own_note_changed": "<who>{{who}}</who> updated their note on <what>{{what}}</what>",
@@ -86,7 +87,8 @@
         "reopened": "<who>{{who}}</who> reopened a team form",
         "answered": "<who>{{who}}</who> answered a team form",
         "exported": "<who>{{who}}</who> exported team form responses",
-        "downloaded": "<who>{{who}}</who> downloaded a team form attachment"
+        "downloaded": "<who>{{who}}</who> downloaded a team form attachment",
+        "deleted": "<who>{{who}}</who> deleted the team form <what>{{what}}</what>"
       },
       "form": {
         "created": "<who>{{who}}</who> created the form <what>{{what}}</what>",
@@ -96,7 +98,8 @@
         "withdrawn": "<who>{{who}}</who> withdrew the form <what>{{what}}</what>",
         "answered": "<who>{{who}}</who> answered the form <what>{{what}}</what>",
         "response_exported": "<who>{{who}}</who> exported the answers to <what>{{what}}</what>",
-        "file_downloaded": "<who>{{who}}</who> downloaded a file from <what>{{what}}</what>"
+        "file_downloaded": "<who>{{who}}</who> downloaded a file from <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> deleted the form <what>{{what}}</what>"
       },
       "inquiry": {
         "created": "<who>{{who}}</who> created the inquiry form <what>{{what}}</what>",
@@ -158,7 +161,9 @@
         "template_deleted": "<who>{{who}}</who> deleted the report template <what>{{what}}</what>"
       },
       "announcement": {
-        "sent": "<who>{{who}}</who> sent the announcement <what>{{what}}</what>"
+        "sent": "<who>{{who}}</who> sent the announcement <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> edited the announcement <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> deleted the announcement <what>{{what}}</what>"
       },
       "agency": {
         "created": "<who>{{who}}</who> opened the portal",

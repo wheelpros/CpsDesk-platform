@@ -54,6 +54,7 @@ it("hides foreign, missing and malformed forms on every route, including uploads
       call("GET", url + "/files/" + other, host),
       call("POST", url + "/questions/" + other + "/file", host),
       call("PUT", url + "/state", host, { closed: true }),
+      call("DELETE", url, host, { answered: 0, confirm: "DELETE" }),
       call("POST", url + "/submit", host, { answers: [] }),
     ]);
     for (const res of results) expect(res.statusCode, res.body).toBe(404);

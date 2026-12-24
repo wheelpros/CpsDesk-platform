@@ -20,7 +20,7 @@ import type { PostTeammateRow } from "../post-teammates.repository";
 type OwnChange =
   { status: PostTeammateRow["status"]; estimateMinutes?: number } | { workNote: string | null };
 
-/** What a teammate changes about their own part of a post: nobody sets it for them. */
+/** What a teammate changes about their own part of a post. */
 @Injectable()
 export class OwnPartRepository {
   constructor(@Inject(DB) private readonly db: Db) {}

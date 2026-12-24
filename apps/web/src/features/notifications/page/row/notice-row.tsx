@@ -25,6 +25,7 @@ function Meta({ item }: { item: NotificationItem }) {
       <span>{t(`notifications.categories.${item.category}`)}</span>
       <span aria-hidden className="size-1 rounded-full bg-ink-faint" />
       <time dateTime={item.createdAt}>{noticeTime(item.createdAt, i18n.language)}</time>
+      {Boolean(item.params.edited) && <span>{t("notifications.row.edited")}</span>}
       {item.gone && (
         <span className="inline-flex items-center gap-1 text-warn">
           <CircleAlert className="size-3.5" aria-hidden />

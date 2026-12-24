@@ -3,7 +3,7 @@ import { isSettingsSection, sectionsFor } from "./settings-sections";
 
 describe("sectionsFor", () => {
   it("gives the Director every section, in hub order", () => {
-    expect(sectionsFor(() => true, false, true)).toEqual([
+    expect(sectionsFor(() => true)).toEqual([
       "general",
       "branding",
       "sign-in",
@@ -13,8 +13,7 @@ describe("sectionsFor", () => {
     ]);
   });
 
-  it("gives someone granted one key only the sections it opens", () => {
-    expect(sectionsFor((key) => key === "staff.manage")).toEqual([]);
+  it("opens each section with its own key, and nothing without one", () => {
     expect(sectionsFor((key) => key === "permissions.manage")).toEqual(["permissions"]);
     expect(sectionsFor(() => false)).toEqual([]);
   });

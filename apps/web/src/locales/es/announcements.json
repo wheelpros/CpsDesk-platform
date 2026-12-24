@@ -57,7 +57,62 @@
       "eventDate": "Fecha del evento",
       "sentBy": "Enviado por",
       "sentOn": "Enviado el",
-      "gone": "Este anuncio ya no está disponible."
+      "gone": "Este anuncio ya no está disponible.",
+      "editedOn": "Editado el",
+      "sentTo": "Enviado a",
+      "showAll": "Ver los {{total}}"
+    },
+    "sent": {
+      "label": "Anuncios enviados",
+      "columns": {
+        "title": "Título",
+        "audience": "Público",
+        "recipients": "Destinatarios",
+        "email": "Correo",
+        "sentBy": "Enviado por",
+        "sentOn": "Enviado el",
+        "actions": "Acciones"
+      },
+      "emailed": "Enviado por correo",
+      "notEmailed": "No enviado por correo",
+      "edited": "Editado",
+      "actionsFor": "Acciones de {{title}}",
+      "noRecall": "Los correos y avisos en el teléfono que ya se enviaron no se pueden retirar.",
+      "recipientCount_one": "{{count}} persona",
+      "recipientCount_other": "{{count}} personas",
+      "recipientCount_many": "{{count}} personas",
+      "incomplete": "Puede que falten personas en esta lista. El anuncio se envió antes de que se guardaran las listas completas.",
+      "empty": {
+        "title": "Aún no se ha enviado nada",
+        "body": "Los anuncios aparecen aquí una vez enviados, para que puedas corregirlos o eliminarlos."
+      },
+      "edit": {
+        "action": "Editar",
+        "title": "Editar anuncio",
+        "submit": "Guardar cambios",
+        "done": "Anuncio actualizado.",
+        "imageFailed": "El texto se ha guardado, pero no se ha podido cambiar la imagen.",
+        "unavailable": "Alguna de las personas elegidas ya no puede recibirlo. Quítala de la lista e inténtalo de nuevo.",
+        "changed": "Otra persona ha cambiado este anuncio. Cierra esta ventana, ábrela de nuevo y haz tu cambio.",
+        "people": {
+          "added": "Se avisará ahora a {{names}}.",
+          "addedEmailed": "Se avisará ahora a {{names}}, también por correo.",
+          "removed": "Desaparece de las notificaciones de {{names}}.",
+          "removedEmailed": "Desaparece de las notificaciones de {{names}}, pero el correo que recibieron se queda.",
+          "nobodyElse": "No se avisa otra vez a nadie más.",
+          "same": "Quienes lo tienen ven los cambios. No se avisa otra vez a nadie.",
+          "others_one": "{{count}} persona más",
+          "others_other": "{{count}} personas más",
+          "others_many": "{{count}} personas más"
+        }
+      },
+      "delete": {
+        "action": "Eliminar",
+        "title": "¿Eliminar este anuncio?",
+        "body": "{{title}} y su imagen se eliminarán para siempre, junto con la notificación que recibió cada persona.",
+        "submit": "Eliminar anuncio",
+        "done": "Se ha eliminado {{title}}."
+      }
     }
   }
 }

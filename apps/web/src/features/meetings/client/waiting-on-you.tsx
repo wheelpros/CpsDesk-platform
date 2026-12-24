@@ -1,10 +1,9 @@
 import type { Meeting, MeetingAction } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { useAgencyName } from "@/shared/agency/agency-context";
-import { dateLocaleOf } from "@/shared/lib/time/dates";
 import { Button } from "@/shared/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
-import { whenOf } from "../meeting-time";
+import { useMeetingWhen } from "../use-meeting-when";
 
 interface WaitingOnYouProps {
   meetings: readonly Meeting[];
@@ -14,10 +13,10 @@ interface WaitingOnYouProps {
 
 /** What the team asked the client's owner to confirm, as cards with the answer buttons on them. */
 export function WaitingOnYou({ meetings, onOpen, onAction }: WaitingOnYouProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const whenIs = useMeetingWhen();
   const agency = useAgencyName();
   if (meetings.length === 0) return null;
-  const locale = dateLocaleOf(i18n.language);
   return (
     <Card aria-labelledby="waiting-on-you-title" className="mb-5.5">
       <CardHeader>
@@ -36,9 +35,7 @@ export function WaitingOnYou({ meetings, onOpen, onAction }: WaitingOnYouProps) 
               <span className="font-bold">
                 <bdi>{meeting.topic}</bdi>
               </span>
-              <span className="text-xs text-ink-muted">
-                {whenOf(meeting.startsAt, meeting.endsAt, locale)}
-              </span>
+              <span className="text-xs text-ink-muted">{whenIs(meeting)}</span>
               {meeting.host && (
                 <span className="text-xs text-ink-muted">
                   {t("meetings.with")} <bdi>{meeting.host.name}</bdi>

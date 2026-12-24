@@ -3,9 +3,11 @@ import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { EstimateLine } from "@/shared/estimates/estimate-line";
 import { OwnEstimate } from "@/shared/estimates/own-estimate";
+import { AssignmentNote } from "@/shared/team/assignment-note";
+import { ProgressPill } from "@/shared/team/progress-pill";
 import { Avatar, AvatarFallback, AvatarImage, initialOf } from "@/shared/ui/avatar";
 import { OwnNote } from "../own-note";
-import { OwnStatusSelect, StatusPill } from "../own-status";
+import { OwnStatusSelect } from "../own-status";
 import { projectsApi } from "../projects-api";
 import { useRefreshProjects } from "../use-refresh-projects";
 
@@ -19,7 +21,7 @@ export function TeamPeople({ phase }: { phase: StaffPhase }) {
   return (
     <div className="grid gap-3">
       <p className="text-xs font-bold text-ink-muted tabular-nums">
-        {t("projects.phaseForm.doneCount", { count: done, total: phase.teammates.length })}
+        {t("workTeam.doneCount", { count: done, total: phase.teammates.length })}
       </p>
       <ul className="grid gap-2">
         {phase.teammates.map((person) => (
@@ -53,9 +55,10 @@ function TeammateRow({ phase, person }: { phase: StaffPhase; person: PhaseTeamma
         {mine ? (
           <OwnStatusSelect projectId={phase.projectId} phaseId={phase.id} part={person} />
         ) : (
-          <StatusPill status={person.status} size="sm" />
+          <ProgressPill status={person.status} />
         )}
       </div>
+      <AssignmentNote note={person.assignmentNote} />
       {mine ? (
         <OwnEstimate
           part={person}

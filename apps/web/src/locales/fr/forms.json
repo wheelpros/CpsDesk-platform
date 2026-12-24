@@ -20,7 +20,24 @@
       "client": "Client",
       "allClients": "Tous les clients",
       "status": "Statut",
-      "allStatuses": "Tous les statuts"
+      "allStatuses": "Tous les statuts",
+      "sort": "Trier",
+      "show_one": "Afficher {{count}} formulaire",
+      "show_other": "Afficher {{count}} formulaires",
+      "show_many": "Afficher {{count}} formulaires"
+    },
+    "sort": {
+      "review": "À relire d'abord",
+      "newest": "Plus récents d'abord",
+      "oldest": "Plus anciens d'abord",
+      "title": "Titre de A à Z"
+    },
+    "columns": {
+      "form": "Formulaire",
+      "client": "Client",
+      "since": "Depuis",
+      "status": "Statut",
+      "actions": "Actions"
     },
     "status": {
       "review": "En relecture",

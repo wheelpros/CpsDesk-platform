@@ -71,6 +71,7 @@
         "updated": "<who>{{who}}</who> a modifié la publication <what>{{what}}</what>",
         "deleted": "<who>{{who}}</who> a supprimé la publication <what>{{what}}</what>",
         "team_changed": "<who>{{who}}</who> a changé l’équipe de <what>{{what}}</what>",
+        "team_status_set": "<who>{{who}}</who> a défini l’avancement de l’équipe sur <what>{{what}}</what>",
         "own_status_changed": "<who>{{who}}</who> a mis à jour son avancement sur <what>{{what}}</what>",
         "own_estimate_changed": "<who>{{who}}</who> a modifié son estimation de temps sur <what>{{what}}</what>",
         "own_note_changed": "<who>{{who}}</who> a mis à jour sa note sur <what>{{what}}</what>",
@@ -86,7 +87,8 @@
         "reopened": "<who>{{who}}</who> a rouvert un formulaire interne",
         "answered": "<who>{{who}}</who> a répondu à un formulaire interne",
         "exported": "<who>{{who}}</who> a exporté les réponses à un formulaire interne",
-        "downloaded": "<who>{{who}}</who> a téléchargé une pièce jointe d’un formulaire interne"
+        "downloaded": "<who>{{who}}</who> a téléchargé une pièce jointe d’un formulaire interne",
+        "deleted": "<who>{{who}}</who> a supprimé le formulaire interne <what>{{what}}</what>"
       },
       "form": {
         "created": "<who>{{who}}</who> a créé le formulaire <what>{{what}}</what>",
@@ -96,7 +98,8 @@
         "withdrawn": "<who>{{who}}</who> a retiré le formulaire <what>{{what}}</what>",
         "answered": "<who>{{who}}</who> a répondu au formulaire <what>{{what}}</what>",
         "response_exported": "<who>{{who}}</who> a exporté les réponses à <what>{{what}}</what>",
-        "file_downloaded": "<who>{{who}}</who> a téléchargé un fichier de <what>{{what}}</what>"
+        "file_downloaded": "<who>{{who}}</who> a téléchargé un fichier de <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> a supprimé le formulaire <what>{{what}}</what>"
       },
       "inquiry": {
         "created": "<who>{{who}}</who> a créé le formulaire de demande <what>{{what}}</what>",
@@ -158,7 +161,9 @@
         "template_deleted": "<who>{{who}}</who> a supprimé le modèle de rapport <what>{{what}}</what>"
       },
       "announcement": {
-        "sent": "<who>{{who}}</who> a envoyé l’annonce <what>{{what}}</what>"
+        "sent": "<who>{{who}}</who> a envoyé l’annonce <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> a modifié l'annonce <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> a supprimé l'annonce <what>{{what}}</what>"
       },
       "agency": {
         "created": "<who>{{who}}</who> a ouvert le portail",

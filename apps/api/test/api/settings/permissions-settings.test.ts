@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { caller, signInAs } from "../support/people";
 import { signIn, startTestApp, type TestApp } from "../support/test-app";
+import { DIRECTOR_KEYS } from "./director-grants";
 import { demoStaffIds } from "./settings-calls";
 
 let testApp: TestApp;
@@ -50,7 +51,7 @@ describe("Settings > Roles & permissions, by role", () => {
   });
 
   it("refuses unknown keys and giving a Director-only key to a role", async () => {
-    for (const permission of ["nope.never", "settings.manage", "staff.manage"]) {
+    for (const permission of ["nope.never", ...DIRECTOR_KEYS]) {
       const res = await call(director, "PUT", "/api/settings/permissions/roles", {
         changes: [{ role: "admin", permission, allowed: true }],
       });
@@ -84,28 +85,23 @@ describe("Settings > Roles & permissions, one person", () => {
     expect(after.source).toBe("default");
   });
 
-  it("lets only the Director hand out a Director-only key, and nobody change their own", async () => {
-    await call(director, "PUT", `/api/settings/permissions/people/${ids.super_admin}`, {
-      changes: [{ permission: "permissions.manage", allowed: true }],
-    });
-    const delegate = await signInAs(testApp.app, "super_admin");
-    const people = await call(delegate, "GET", "/api/settings/permissions/people");
-    expect(people.statusCode).toBe(200);
+  it("lists staff to choose from, without the Director", async () => {
+    const people = await call(director, "GET", "/api/settings/permissions/people");
     expect(people.json()).toContainEqual({ id: ids.admin, name: "Lina Admin", role: "admin" });
     expect(people.json()).not.toContainEqual(expect.objectContaining({ role: "director" }));
-    expect((await call(delegate, "GET", "/api/settings/staff/options")).statusCode).toBe(403);
-    const handOut = await call(delegate, "PUT", `/api/settings/permissions/people/${ids.admin}`, {
-      changes: [{ permission: "staff.manage", allowed: true }],
+  });
+
+  it.each(DIRECTOR_KEYS)("neither offers %s nor lets the Director hand it out", async (key) => {
+    const url = `/api/settings/permissions/people/${ids.admin}`;
+    const handOut = await call(director, "PUT", url, {
+      changes: [{ permission: key, allowed: true }],
     });
+    expect(handOut.statusCode).toBe(403);
     expect(handOut.json().error.code).toBe("director_only_permission");
-    const own = await call(delegate, "PUT", `/api/settings/permissions/people/${ids.super_admin}`, {
-      changes: [{ permission: "clients.delete", allowed: true }],
-    });
-    expect(own.json().error.code).toBe("self.permissions");
-    const ownRole = await call(delegate, "PUT", "/api/settings/permissions/roles", {
-      changes: [{ role: "super_admin", permission: "clients.delete", allowed: true }],
-    });
-    expect(ownRole.json().error.code).toBe("own_role");
+    for (const path of [url, "/api/settings/permissions/roles"]) {
+      const { rows } = (await call(director, "GET", path)).json();
+      expect(rows).not.toContainEqual(expect.objectContaining({ permission: key }));
+    }
   });
 
   it("answers the same 404 for a client, a stranger and a malformed id", async () => {

@@ -1,6 +1,7 @@
 import { beforeAll, expect, it } from "vitest";
 import {
   ADMIN_SCOPES,
+  FORM_DELETION_SCOPES,
   STAFF_ACCESS,
   TEAM_FORM_SCOPES,
   changeAreas,
@@ -41,9 +42,9 @@ async function lookup(search = "dina") {
   ).json().items;
 }
 
-it("paginates all 99 approved tools within the discovery budget", async () => {
-  const team: readonly AccessScope[] = TEAM_FORM_SCOPES;
-  const released = STAFF_ACCESS.filter((scope) => !team.includes(scope));
+it("paginates all 103 approved tools within the discovery budget", async () => {
+  const apart: readonly AccessScope[] = [...TEAM_FORM_SCOPES, ...FORM_DELETION_SCOPES];
+  const released = STAFF_ACCESS.filter((scope) => !apart.includes(scope));
   const all = await staffConnection(fixture, released);
   const names: string[] = [];
   const destructive: string[] = [];
@@ -69,7 +70,7 @@ it("paginates all 99 approved tools within the discovery budget", async () => {
     if (!cursor) break;
   }
   expect(cursor).toBeUndefined();
-  expect(names).toHaveLength(99);
+  expect(names).toHaveLength(103);
   expect(destructive).toEqual(
     expect.arrayContaining([
       "respond_to_meeting",
@@ -87,7 +88,7 @@ it("paginates all 99 approved tools within the discovery budget", async () => {
   );
   expect(destructive).not.toContain("add_staff");
   const expected = Object.entries({ ...readAreas, ...changeAreas })
-    .filter(([, scope]) => !team.includes(scope) && !isClientScope(scope))
+    .filter(([, scope]) => !apart.includes(scope) && !isClientScope(scope))
     .map(([name]) => name);
   expect(names.sort()).toEqual(["whoami", ...expected, "confirm_change"].sort());
 });

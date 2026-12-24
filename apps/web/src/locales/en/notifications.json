@@ -5,7 +5,8 @@
     "tabs": {
       "label": "Show",
       "all": "All",
-      "unread": "Unread"
+      "unread": "Unread",
+      "sent": "Sent"
     },
     "filter": {
       "label": "Category",
@@ -33,7 +34,8 @@
       "markRead": "Mark as read",
       "markUnread": "Mark as unread",
       "unread": "Unread",
-      "gone": "No longer available"
+      "gone": "No longer available",
+      "edited": "Edited"
     },
     "actions": {
       "readAll": "Mark all as read",
@@ -69,8 +71,10 @@
         "moved": "<b>{{actor}}</b> moved <b>{{topic}}</b> to <t>{{when}}</t>",
         "confirmed": "<b>{{actor}}</b> confirmed <b>{{topic}}</b> on <t>{{when}}</t>",
         "declined": "<b>{{actor}}</b> declined <b>{{topic}}</b> on <t>{{when}}</t>",
+        "declined_untimed": "<b>{{actor}}</b> declined <b>{{topic}}</b>",
         "cancelled": "<b>{{actor}}</b> cancelled <b>{{topic}}</b> on <t>{{when}}</t>",
         "requested": "<b>{{actor}}</b> asked for a meeting: <b>{{topic}}</b>, <t>{{when}}</t>",
+        "requested_untimed": "<b>{{actor}}</b> asked for a meeting: <b>{{topic}}</b>",
         "request_changed": "<b>{{actor}}</b> changed their request: <b>{{topic}}</b>",
         "withdrawn": "<b>{{actor}}</b> withdrew their request: <b>{{topic}}</b>",
         "picked": "<b>{{actor}}</b> booked a time: <t>{{when}}</t>",

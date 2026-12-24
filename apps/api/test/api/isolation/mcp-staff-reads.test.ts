@@ -3,6 +3,7 @@ import { beforeAll, expect, it } from "vitest";
 import { z } from "zod";
 import { contentWarning, coreReadAreas, staffReadAreas } from "@cpsdesk/contracts";
 import { mcpFixture } from "../support/mcp/fixture";
+import { discoveredTools } from "../support/mcp/discovery";
 import { staffConnection } from "../support/mcp/staff-reads";
 import { hidden, message, staffRecords, type Records } from "../support/mcp/staff-records";
 
@@ -47,20 +48,10 @@ function inputs() {
   return args;
 }
 
-it("offers all 44 read-only tools on a fully approved connection", async () => {
-  const send = await staffConnection(fixture);
-  const res = await send({ method: "tools/list" });
-  expect(res.status).toBe(200);
-  const { result } = z
-    .object({
-      result: z.object({
-        tools: z.array(
-          z.object({ name: z.string(), annotations: z.object({ readOnlyHint: z.literal(true) }) }),
-        ),
-      }),
-    })
-    .parse(await res.json());
-  expect(result.tools.map((t) => t.name).sort()).toEqual(
+it("offers all 45 read-only tools on a fully approved connection", async () => {
+  const tools = await discoveredTools(await staffConnection(fixture));
+  expect(tools.every((tool) => tool.annotations.readOnlyHint)).toBe(true);
+  expect(tools.map((tool) => tool.name).sort()).toEqual(
     ["whoami", ...Object.keys({ ...coreReadAreas, ...staffReadAreas })].sort(),
   );
 });

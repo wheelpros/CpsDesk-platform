@@ -57,7 +57,62 @@
       "eventDate": "Date de l'événement",
       "sentBy": "Envoyée par",
       "sentOn": "Envoyée le",
-      "gone": "Cette annonce n'est plus disponible."
+      "gone": "Cette annonce n'est plus disponible.",
+      "editedOn": "Modifiée le",
+      "sentTo": "Envoyée à",
+      "showAll": "Tout afficher ({{total}})"
+    },
+    "sent": {
+      "label": "Annonces envoyées",
+      "columns": {
+        "title": "Titre",
+        "audience": "Public",
+        "recipients": "Destinataires",
+        "email": "E-mail",
+        "sentBy": "Envoyée par",
+        "sentOn": "Envoyée le",
+        "actions": "Actions"
+      },
+      "emailed": "Envoyée par e-mail",
+      "notEmailed": "Pas d'e-mail",
+      "edited": "Modifiée",
+      "actionsFor": "Actions pour {{title}}",
+      "noRecall": "Les e-mails et alertes sur téléphone déjà envoyés ne peuvent pas être rappelés.",
+      "recipientCount_one": "{{count}} personne",
+      "recipientCount_other": "{{count}} personnes",
+      "recipientCount_many": "{{count}} personnes",
+      "incomplete": "Il peut manquer des personnes dans cette liste. L'annonce a été envoyée avant la conservation des listes complètes.",
+      "empty": {
+        "title": "Rien d'envoyé pour l'instant",
+        "body": "Les annonces apparaissent ici une fois envoyées, pour que vous puissiez les corriger ou les supprimer."
+      },
+      "edit": {
+        "action": "Modifier",
+        "title": "Modifier l'annonce",
+        "submit": "Enregistrer les modifications",
+        "done": "Annonce mise à jour.",
+        "imageFailed": "Le texte a été enregistré, mais l'image n'a pas pu être modifiée.",
+        "unavailable": "Une personne choisie ne peut plus recevoir cette annonce. Retirez-la de la liste et réessayez.",
+        "changed": "Quelqu'un d'autre a modifié cette annonce. Fermez cette fenêtre, rouvrez-la et refaites votre modification.",
+        "people": {
+          "added": "Une notification sera envoyée maintenant à {{names}}.",
+          "addedEmailed": "Une notification et un e-mail seront envoyés maintenant à {{names}}.",
+          "removed": "Elle disparaît des notifications de {{names}}.",
+          "removedEmailed": "Elle disparaît des notifications de {{names}}, mais l'e-mail reçu reste.",
+          "nobodyElse": "Personne d'autre n'est alerté à nouveau.",
+          "same": "Les personnes qui l'ont voient les changements. Personne n'est alerté à nouveau.",
+          "others_one": "{{count}} autre",
+          "others_other": "{{count}} autres",
+          "others_many": "{{count}} autres"
+        }
+      },
+      "delete": {
+        "action": "Supprimer",
+        "title": "Supprimer cette annonce ?",
+        "body": "{{title}} et son image seront définitivement supprimées, ainsi que la notification reçue par chaque personne.",
+        "submit": "Supprimer l'annonce",
+        "done": "{{title}} a été supprimée."
+      }
     }
   }
 }

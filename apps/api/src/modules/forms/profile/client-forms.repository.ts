@@ -2,6 +2,7 @@ import { Inject, Injectable } from "@nestjs/common";
 import { PAGE_SIZE, type ClientForm } from "@cpsdesk/contracts";
 import {
   and,
+  clientAccounts,
   count,
   desc,
   eq,
@@ -11,10 +12,12 @@ import {
   users,
   withTenant,
   type Db,
+  type SQL,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
-import { listedFor } from "../form-scope";
+import { actionsOn } from "../form-rules";
+import { authoredBy, clientInScope, listedFor, responseOpenTo } from "../form-scope";
 import type { StaffFormsViewer } from "../forms-viewer";
 
 export interface ClientFormsFilter {
@@ -45,11 +48,14 @@ export class ClientFormsRepository {
           title: forms.title,
           status: forms.status,
           since: forms.statusSince,
+          version: forms.version,
+          client: { id: clientAccounts.id, name: clientAccounts.name },
           author: { id: users.id, name: users.name },
           submittedBy: formResponses.submittedByName,
-          canOpen: viewer ? listedFor(viewer) : sql<boolean>`false`,
+          facts: factsFor(viewer),
         })
         .from(forms)
+        .innerJoin(clientAccounts, eq(clientAccounts.id, forms.clientAccountId))
         .innerJoin(users, eq(users.id, forms.authorUserId))
         .leftJoin(formResponses, eq(formResponses.formId, forms.id))
         .where(where)
@@ -58,9 +64,25 @@ export class ClientFormsRepository {
         .offset(offsetOf(filter.page));
       const [total] = await tx.select({ n: count() }).from(forms).where(where);
       return {
-        items: rows.map((row) => ({ ...row, since: row.since.toISOString() })),
+        items: rows.map(({ facts, ...row }) => ({
+          ...row,
+          since: row.since.toISOString(),
+          can: viewer && facts.listed ? actionsOn({ status: row.status, ...facts }, viewer) : null,
+        })),
         total: total!.n,
       };
     });
   }
+}
+
+/** What the viewer's actions depend on. Nothing holds for someone without Forms. */
+function factsFor(viewer: StaffFormsViewer | null) {
+  const when = (fact: (viewer: StaffFormsViewer) => SQL<boolean>) =>
+    viewer ? fact(viewer) : sql<boolean>`false`;
+  return {
+    listed: when(listedFor),
+    authored: when(authoredBy),
+    inScope: when(clientInScope),
+    responseOpen: when(responseOpenTo),
+  };
 }

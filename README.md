@@ -107,6 +107,7 @@ Staff with `pages.forms` build forms at `/forms` for clients in their scope, and
 - **One answer per company.** Each person's draft is saved as they type; the first to send wins (409 `form_answered`) and answers can't change afterwards. Files (up to 5 MB, type read from the bytes) are uploaded when the answers are sent, not kept in a draft.
 - **Reading answers** needs the client in scope, authorship, or the Director; other reviewers see the form without them. Export is an `.xlsx` whose cells are all text. Exports and file downloads are audited.
 - **Withdrawing** closes a form for good; "Send again" opens the builder with its questions for any client.
+- **Deleting** removes a form in any status with its questions, drafts, answers and files, after typing DELETE. An unanswered one can be deleted by its author or a reviewer, an answered one only by its author or the Director. The request names the version the person saw, so an answer sent meanwhile answers 409 `form_changed`. Notices about it stay without a link, and Tracking keeps the title, the company and who deleted it.
 - **A deleted staff account** hands its forms to the Director (a trigger in the `forms_rls` migration); merging clients moves their forms.
 
 ## Messages
@@ -125,7 +126,7 @@ Everything that needs a person, at `/notifications`, reached from its menu item 
 - **What is stored** is the kind of event, what it points at and the few values its sentence needs, so each person reads it in their own language and the link follows the target. Repeated answers to one form merge into one unread row. A deleted target leaves its notices in place, marked as no longer available. Modules record notices through `NotificationRecorder.notify` once their change has committed.
 - **Reading**: All and Unread tabs, a category filter, notices grouped by day, ten a page. Opening one reads it; the row menu marks it read or unread, and Mark all as read keeps to the chosen category. Nothing is deleted by hand: a daily job removes read notices after 90 days and all of them after a year.
 - **Delivery**: the menu badge updates live on the shared stream, with a short sound in the visible tab (on by default). Browser push goes to people who are away and want that category by push (on by default for forms, calendar and leads); it opens `/notifications?open=<id>`, which reads the notice and goes on to its page. Emails stay where the portal already sent them (forms, calendar, files, leads and announcements), and each can be turned off per category under Preferences.
-- **Announcements**: people with `announcements.send` (the Director, unless granted) write one to the team or to client companies, everyone or picked by name, with an optional date, picture (sent straight after, up to 3 MB) and email. Each recipient gets a notice that opens it in full.
+- **Announcements**: people with `announcements.send` (the Director, unless granted) write one to the team or to client companies, everyone or picked by name, with an optional date, picture (sent straight after, up to 3 MB) and email. Each recipient gets a notice that opens it in full. The Sent tab lists what they sent, or everyone's for the Director, with how many people it reached. Editing changes the title, message, date and picture, never who got it: existing notices take the new title and are marked as edited, with no new alert. Deleting removes the announcement, its picture and every recipient's notice, so unread counts drop. Emails and phone alerts already sent can't be recalled.
 
 ## Activity reports
 
@@ -139,12 +140,12 @@ Staff report on their own work at `/activity-reports`: a report of their own (`r
 
 ## Settings
 
-A hub at `/settings` with one page per section (`/settings/<section>`). Only the Director can open Staff or manage staff invitations. The `staff.manage` key ignores legacy grants and cannot be assigned. The Director can still delegate `settings.manage` for General, Branding, Sign-in page and Departments, and `permissions.manage` for Roles & permissions. The permission picker reads active staff names and roles through `/api/settings/permissions/people`. Routes are under `/api/settings`, and every change is recorded for Tracking.
+A hub at `/settings` with one page per section (`/settings/<section>`). Only the Director sees and opens it: `settings.manage`, `staff.manage` and `permissions.manage` cannot be assigned, and grants stored by older versions are ignored. Other staff who open a Settings address go to their first page, or to their profile if they have none. A client company's owner has their own page at the same address. The permission picker reads active staff names and roles through `/api/settings/permissions/people`. Routes are under `/api/settings`, and every change is recorded for Tracking.
 
 - **General**: the portal name (and its Arabic name), legal name, website, support email and WhatsApp, the starting language for new people, and the agency's time zone.
 - **Sign-in page**: up to eight slides (an image up to 10 MB, re-encoded to WebP, with a caption and an optional second line), shown, hidden and reordered. With none, the sign-in page keeps its built-in slides. `GET /api/agency/slides` serves the shown ones to visitors; a ninth answers 409 `slides_full`.
 - **Staff**: invite (a 7-day link by email), edit role, department and manager, resend an invitation, deactivate (which ends the person's sessions) and reactivate. Ten a page, filtered by role, department and status. The rules that keep the Director and each person's own account safe live in `modules/settings/access` and answer with a code the page names (`director.role`, `self.active`, `reports_to_loop` and so on).
-- **Roles & permissions**: a switch per role and permission, saved together, with a confirmation before granting wider access (`isRisky`). One person can be allowed or denied a single permission whatever their role. Only the Director grants the Director's own powers.
+- **Roles & permissions**: a switch per role and permission, saved together, with a confirmation before granting wider access (`isRisky`). One person can be allowed or denied a single permission whatever their role. The Director's own powers are not listed.
 - **Departments**: add, rename, archive and restore. An archived department keeps its people but takes no new ones.
 
 ## Tracking

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { createFormSchema, formSectionSchema, formAnswerSchema, submitFormSchema } from "../forms";
-import { idempotencyKeySchema } from "../projects/requests";
+import { confirmDeleteSchema, idempotencyKeySchema } from "../projects/requests";
 import { pageOf } from "../shared/paging";
 import { staffRoleSchema, staffOptionSchema } from "../settings/staff/replies";
 
@@ -28,6 +28,11 @@ export const teamAudienceOptions = z.object({ items: z.array(staffOptionSchema) 
 export const teamSubmission = submitFormSchema.pick({ answers: true }).strict();
 export type TeamSubmission = z.infer<typeof teamSubmission>;
 export const teamFormState = z.strictObject({ closed: z.boolean() });
+/** Names how many had answered when the person looked, so a later answer isn't lost unseen. */
+export const deleteTeamFormSchema = confirmDeleteSchema.extend({
+  answered: z.number().int().nonnegative(),
+});
+export type DeleteTeamForm = z.infer<typeof deleteTeamFormSchema>;
 export const teamFormSummary = z.object({
   id: z.uuid(),
   title: z.string(),
@@ -40,11 +45,14 @@ export const teamFormSummary = z.object({
   canManage: z.boolean(),
   canReadAll: z.boolean(),
 });
+export type TeamFormSummary = z.infer<typeof teamFormSummary>;
 export const teamFormPage = pageOf(teamFormSummary);
 export const teamFormDetail = teamFormSummary.extend({
   description: z.string().nullable(),
   sections: z.array(formSectionSchema),
   answers: z.array(formAnswerSchema).nullable(),
+  /** Names of everyone who has answered. Null for someone who can't read all answers. */
+  answeredBy: z.array(z.string()).nullable(),
 });
 export type TeamFormDetail = z.infer<typeof teamFormDetail>;
 export const teamResultsPage = pageOf(

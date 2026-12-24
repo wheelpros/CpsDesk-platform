@@ -7,6 +7,7 @@ import {
   LOCALES,
   SHARED_SCOPES,
   STAFF_SCOPES,
+  FORM_DELETION_SCOPES,
   TEAM_FORM_SCOPES,
   WRITE_SCOPES,
   type AccessScope,
@@ -38,6 +39,7 @@ describe("groupAreas", () => {
       ADMIN_SCOPES,
       IMAGE_SCOPES,
       TEAM_FORM_SCOPES,
+      FORM_DELETION_SCOPES,
       CLIENT_SCOPES,
     ])
       expect(ticked(group)).toEqual([]);

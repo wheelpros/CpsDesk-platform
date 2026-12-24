@@ -14,13 +14,11 @@ import { pageFrom, pageOfItems } from "../../core/http/paging";
 import { readTool } from "../mcp/registry/read-tool";
 import type { StaffPrincipal } from "../mcp/access/principal";
 import { FormsService } from "./build/forms.service";
+import { connectedViewer } from "./forms-viewer";
 import { FormResponsesService } from "./responses/form-responses.service";
-const viewer = (p: StaffPrincipal, holds: ReadonlySet<Permission>) => ({
-  id: p.userId,
-  reviews: holds.has("forms.review"),
-  readsAllResponses: holds.has("forms.responses"),
-  seesAllClients: holds.has("clients.view_all"),
-});
+
+const viewer = (p: StaffPrincipal, holds: ReadonlySet<Permission>) =>
+  connectedViewer(p, holds, "forms:read");
 
 @Injectable()
 export class FormReads {
@@ -91,7 +89,7 @@ export class FormReads {
     const { items, total } = await this.forms.listFor(
       p.agencyId,
       viewer(p, holds),
-      { client, page, status, q },
+      { client, page, status, q, sort: "review" },
       answers,
     );
     return pageFrom(items, total, page);

@@ -1,5 +1,6 @@
 {
   "forms": {
+    "actionsFor": "Acciones para {{title}}",
     "fact": {
       "questions_one": "Pregunta",
       "questions_many": "Preguntas",
@@ -28,12 +29,20 @@
       "answersClosed": "Puedes ver este formulario pero no sus respuestas, porque no estás en el equipo de este cliente."
     },
     "action": {
+      "open": "Abrir",
+      "review": "Revisar",
       "export": "Exportar a Excel",
       "sendAgain": "Enviar de nuevo",
       "withdraw": "Retirar",
       "edit": "Editar",
       "return": "Devolver",
-      "approve": "Aprobar y enviar"
+      "approve": "Aprobar y enviar",
+      "delete": "Eliminar",
+      "short": {
+        "approve": "Aprobar",
+        "export": "Exportar",
+        "sendAgain": "Reenviar"
+      }
     },
     "return": {
       "title": "Devolver este formulario",
@@ -52,6 +61,17 @@
       "reviewer": "El cliente conserva el formulario y ve tus cambios.",
       "author": "El cliente deja de verlo hasta que un revisor lo vuelva a aprobar.",
       "submit": "Editar formulario"
+    },
+    "delete": {
+      "title": "¿Eliminar este formulario?",
+      "body": "{{title}} y sus preguntas se eliminarán para siempre.",
+      "bodyAnswered": "{{title}} se eliminará para siempre, junto con las respuestas y los archivos de {{names}}.",
+      "exportFirst": "Exportar antes las respuestas",
+      "submit": "Eliminar formulario",
+      "done": "Se ha eliminado {{title}}.",
+      "more_one": "{{count}} persona más",
+      "more_many": "{{count}} personas más",
+      "more_other": "{{count}} personas más"
     }
   }
 }

@@ -1,24 +1,26 @@
-import type { StaffPost } from "@cpsdesk/contracts";
+import type { ContentOptions, StaffPost } from "@cpsdesk/contracts";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AskOnSaveCard } from "@/features/approvals/ask-on-save-card";
 import { Card } from "@/shared/ui/card";
 import { StageBadge } from "../../../content-labels";
+import { mayAskApproval } from "../../model/may-ask-approval";
 import type { PostFormValues } from "../../model/post-form-schema";
 import { StepHeading } from "../step-heading";
 import { ScheduleFields } from "./schedule-fields";
 
 interface PublishStepProps {
   form: UseFormReturn<PostFormValues>;
-  canPublish: boolean;
+  options: ContentOptions;
   post?: StaffPost;
 }
 
 /** Step three: when the client sees it (publishers only), and whether to ask them first. */
-export function PublishStep({ form, canPublish, post }: PublishStepProps) {
+export function PublishStep({ form, options, post }: PublishStepProps) {
   const { t } = useTranslation();
+  const canPublish = options.can.publish;
   const clientId = form.watch("clientId");
-  const canAsk = canPublish || !post || post.can.askApproval;
+  const canAsk = mayAskApproval(options, post, clientId);
   return (
     <div className="grid gap-4.5">
       <StepHeading step="publish" />
@@ -35,7 +37,7 @@ export function PublishStep({ form, canPublish, post }: PublishStepProps) {
           </p>
         )}
       </Card>
-      {clientId && canAsk && (
+      {canAsk && (
         <Controller
           control={form.control}
           name="ask"

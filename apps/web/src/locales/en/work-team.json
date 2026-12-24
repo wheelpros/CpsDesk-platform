@@ -1,0 +1,20 @@
+{
+  "workTeam": {
+    "status": {
+      "todo": "To do",
+      "in_progress": "In progress",
+      "done": "Done"
+    },
+    "statusOf": "Progress of {{name}}",
+    "remove": "Remove {{name}}",
+    "assignmentNote": "Assignment note",
+    "assignmentNoteFor": "Assignment note for {{name}}",
+    "nobody": "Nobody is on this yet.",
+    "nobodyElse": "Nobody else can be added.",
+    "add": "Add a person",
+    "search": "Search people",
+    "full": "No more people can be added.",
+    "doneCount_one": "{{count}} of {{total}} done",
+    "doneCount_other": "{{count}} of {{total}} done"
+  }
+}

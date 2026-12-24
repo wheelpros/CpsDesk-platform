@@ -2,7 +2,6 @@ import { Megaphone, Settings2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ComposeDialog } from "@/features/announcements/compose/compose-dialog";
-import { useCan } from "@/features/auth/use-session";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { HEADER_TABS } from "@/shared/ui/header-tabs";
@@ -10,12 +9,17 @@ import { PageHeader } from "@/shared/ui/page-header";
 import { TabsList, TabsTrigger } from "@/shared/ui/tabs";
 import { PreferencesDialog } from "../preferences/preferences-dialog";
 
-/** Title, the All/Unread tabs, Preferences and, for those who may, New announcement. */
-export function NotificationsHeader({ unread }: { unread: number }) {
+interface NotificationsHeaderProps {
+  unread: number;
+  /** Whether they send announcements, and so get the Sent tab and New announcement. */
+  announces: boolean;
+}
+
+/** Title, the tabs, Preferences and, for those who may, New announcement. */
+export function NotificationsHeader({ unread, announces }: NotificationsHeaderProps) {
   const { t } = useTranslation();
   const [preferences, setPreferences] = useState(false);
   const [composing, setComposing] = useState(false);
-  const announces = useCan()("announcements.send");
   return (
     <>
       <PageHeader
@@ -33,6 +37,7 @@ export function NotificationsHeader({ unread }: { unread: number }) {
                   </Badge>
                 )}
               </TabsTrigger>
+              {announces && <TabsTrigger value="sent">{t("notifications.tabs.sent")}</TabsTrigger>}
             </TabsList>
             <Button
               variant="secondary"

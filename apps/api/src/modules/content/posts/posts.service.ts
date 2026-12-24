@@ -16,7 +16,13 @@ import { pageFrom } from "../../../core/http/paging";
 import { StorageService } from "../../../core/storage/storage.service";
 import { teamAccess } from "../../notifications/record/newcomers";
 import { ContentPeopleRepository } from "../content-people.repository";
-import { canCreate, canEditPost, canManagePost, canPublish } from "../content-rules";
+import {
+  canAskApproval,
+  canCreate,
+  canEditPost,
+  canManagePost,
+  canPublish,
+} from "../content-rules";
 import { AssignmentNotifier } from "../notify/assignment-notifier";
 import { ContentViewerService, type ContentViewer } from "../content-viewer";
 import { PostChecks } from "./post-checks";
@@ -57,7 +63,13 @@ export class PostsService {
   async options(agencyId: string, user: UserRow): Promise<ContentOptions> {
     const viewer = await this.viewers.staff(agencyId, user);
     const clients = await this.people.clientsFor(agencyId, viewer);
-    return { clients, can: { create: canCreate(viewer), publish: canPublish(viewer) } };
+    return {
+      clients: clients.map(({ id, name, isOnTeam }) => {
+        const ownPost = { clientAccountId: id, isOnPost: true, isOnClientTeam: isOnTeam };
+        return { id, name, canAskApproval: canAskApproval(viewer, ownPost) };
+      }),
+      can: { create: canCreate(viewer), publish: canPublish(viewer) },
+    };
   }
 
   async teamOptions(

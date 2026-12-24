@@ -88,6 +88,30 @@ describe("teammates (W-02)", () => {
   });
 });
 
+describe("each person's assignment note", () => {
+  it("is the editor's to set, keep and clear, apart from the person's own note", async () => {
+    const { f, manager, superAdmin, ids, base, addPhase, getPhase, editPhase } = fixture();
+    const userId = ids.superAdmin;
+    const id = await addPhase(manager, {
+      teammates: [{ userId, assignmentNote: "  Draw the hero  " }],
+    });
+    await f.call(superAdmin, "PUT", `${base()}/${id}/my-note`, { workNote: "On it" });
+    const person = async () => (await getPhase(superAdmin, id)).json().teammates[0];
+    expect(await person()).toMatchObject({ assignmentNote: "Draw the hero", workNote: "On it" });
+
+    await editPhase(manager, id, { teammates: [{ userId }] });
+    expect(await person()).toMatchObject({ assignmentNote: "Draw the hero", workNote: "On it" });
+
+    await editPhase(manager, id, { teammates: [{ userId, assignmentNote: "" }] });
+    expect(await person()).toMatchObject({ assignmentNote: null, workNote: "On it" });
+
+    const tooLong = await editPhase(manager, id, {
+      teammates: [{ userId, assignmentNote: "x".repeat(2001) }],
+    });
+    expect(tooLong.statusCode).toBe(400);
+  });
+});
+
 describe("each person's own note", () => {
   it("is written by that person only, and an editor's save keeps it", async () => {
     const { f, manager, superAdmin, ids, base, addPhase, getPhase, editPhase } = fixture();

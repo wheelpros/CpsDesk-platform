@@ -16,6 +16,7 @@
       "client": {
         "needs_answer": "بانتظارك",
         "waiting_on_them": "بانتظار {{agency}}",
+        "waiting_for_time": "بانتظار تحديد موعد",
         "confirmed": "مؤكَّد",
         "declined": "معتذَر عنه",
         "cancelled": "ملغى",
@@ -51,6 +52,7 @@
     "topic": "الموضوع",
     "notes": "ملاحظات",
     "when": "الموعد",
+    "noTime": "لم يُحدَّد موعد",
     "duration": "المدة",
     "date": "التاريخ",
     "time": "الوقت",
@@ -78,6 +80,7 @@
     "daysN_other": "{{count}} يوم",
     "actions": {
       "confirm": "تأكيد",
+      "set_time": "تحديد موعد",
       "decline": "اعتذار",
       "edit": "تعديل",
       "withdraw": "سحب الطلب",

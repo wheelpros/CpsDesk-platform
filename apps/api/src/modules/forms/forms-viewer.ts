@@ -1,17 +1,21 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
 import type { UserRow } from "../../core/auth/sessions/sessions.repository";
+import type { Permission } from "@cpsdesk/permissions";
 import { PermissionService } from "../../core/permissions/permission.service";
+import type { StaffPrincipal } from "../mcp/access/principal";
 
 /**
  * A staff member with the Forms page. reviews (forms.review) sees every form
  * and decides on it; readsAllResponses (forms.responses) reads every answer;
- * seesAllClients (clients.view_all) may build for any client.
+ * seesAllClients (clients.view_all) may build for any client. The Director may
+ * delete a form together with its answers.
  */
 export interface StaffFormsViewer {
   id: string;
   reviews: boolean;
   readsAllResponses: boolean;
   seesAllClients: boolean;
+  director: boolean;
 }
 
 /** A client person: they see what was released to their company. */
@@ -19,6 +23,21 @@ export interface ClientFormsViewer {
   id: string;
   name: string;
   clientAccountId: string;
+}
+
+/** Through a connected app: what the area holds, and Director reach only where it was approved. */
+export function connectedViewer(
+  { userId, directorFor }: StaffPrincipal,
+  holds: ReadonlySet<Permission>,
+  area: "forms:read" | "form_deletion:write",
+): StaffFormsViewer {
+  return {
+    id: userId,
+    reviews: holds.has("forms.review"),
+    readsAllResponses: holds.has("forms.responses"),
+    seesAllClients: holds.has("clients.view_all"),
+    director: area === "form_deletion:write" && !!directorFor?.(area),
+  };
 }
 
 /** Who is asking, decided once per request. */
@@ -41,6 +60,7 @@ export class FormsViewerService {
       reviews: holds.has("forms.review"),
       readsAllResponses: holds.has("forms.responses"),
       seesAllClients: holds.has("clients.view_all"),
+      director: user.role === "director",
     };
   }
 
