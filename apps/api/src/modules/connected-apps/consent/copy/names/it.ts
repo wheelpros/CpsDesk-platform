@@ -72,4 +72,5 @@ export const it: Record<AccessScope, string> = {
   "work_notes:write": "Note di lavoro",
   "content_management:write": "Programmazione e approvazioni",
   "form_withdrawal:write": "Ritirare moduli",
+  "leads:write": "Seguire i potenziali clienti",
 };

@@ -66,5 +66,7 @@ export const it: AccessCopy = {
     "content_management:write":
       "Programmare post, modificare quelli programmati e pubblicati e chiedere l’approvazione dei clienti",
     "form_withdrawal:write": "Ritirare moduli inviati in revisione o già disponibili per i clienti",
+    "leads:write":
+      "Cambiarne lo stato, aggiungere note, segnarli come letti e trasformarli in clienti",
   },
 };

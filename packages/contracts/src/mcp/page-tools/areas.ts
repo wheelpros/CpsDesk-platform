@@ -3,6 +3,7 @@ import { contentChanges } from "./content";
 import { dashboardReads } from "./dashboard";
 import { projectChanges } from "./projects";
 import { formChanges } from "./forms";
+import { inquiryChanges } from "./inquiries";
 
 /** The tools behind `MCP_PAGE_TOOLS`, by page. Some join an area that already existed. */
 export const pageReadAreas = { ...dashboardReads, ...clientReads } as const;
@@ -11,6 +12,7 @@ export const pageChangeAreas = {
   ...projectChanges,
   ...contentChanges,
   ...formChanges,
+  ...inquiryChanges,
 } as const;
 
 /** Whether a tool waits for `MCP_PAGE_TOOLS`, whatever area it is in. */

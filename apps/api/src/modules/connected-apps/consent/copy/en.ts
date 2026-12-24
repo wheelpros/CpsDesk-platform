@@ -60,5 +60,6 @@ export const en: AccessCopy = {
     "content_management:write":
       "Schedule posts, edit scheduled and published ones, and ask clients to approve them",
     "form_withdrawal:write": "Take back forms already sent for review or released to clients",
+    "leads:write": "Set lead status, add notes, mark leads as read and turn leads into clients",
   },
 };

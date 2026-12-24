@@ -63,5 +63,7 @@ export const de: AccessCopy = {
       "Beiträge planen, geplante und veröffentlichte bearbeiten und Kunden um Freigabe bitten",
     "form_withdrawal:write":
       "Zur Prüfung gesendete oder für Kunden freigegebene Formulare zurückziehen",
+    "leads:write":
+      "Status setzen, Notizen hinzufügen, als gelesen markieren und Interessenten zu Kunden machen",
   },
 };

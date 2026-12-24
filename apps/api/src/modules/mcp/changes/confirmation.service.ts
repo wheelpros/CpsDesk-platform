@@ -177,7 +177,7 @@ export class ConfirmationService {
         requireChange(Boolean(image) === Boolean(plan.image));
         const id = await plan.apply({ image, onRollback: (cleanup) => cleanups.push(cleanup) });
         const receipt = changeReceipt.parse({ status: "applied", tool: tool.name, id });
-        await this.confirmations.track(tx, p.agencyId, actor, id, changeAreas[tool.name]);
+        await this.confirmations.track(tx, p.agencyId, actor, id, tool.name);
         if (previous) await this.confirmations.finish(tx, key, receipt);
         await this.history.record(p.agencyId, {
           principal: p,

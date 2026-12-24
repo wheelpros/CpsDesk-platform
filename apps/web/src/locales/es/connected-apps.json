@@ -74,7 +74,8 @@
       "project_details_write": "Crear proyectos y editar sus detalles",
       "work_notes_write": "Escribir tu nota en las fases y publicaciones en las que trabajas",
       "content_management_write": "Programar publicaciones, editar las programadas y publicadas y pedir la aprobación de los clientes",
-      "form_withdrawal_write": "Retirar formularios enviados a revisión o ya disponibles para los clientes"
+      "form_withdrawal_write": "Retirar formularios enviados a revisión o ya disponibles para los clientes",
+      "leads_write": "Cambiar su estado, añadir notas, marcarlos como leídos y convertirlos en clientes"
     },
     "dates": "Conectada el {{connected}}, caduca el {{expires}}",
     "stopped": "Conectada el {{connected}}, dejó de funcionar el {{expires}}. Vuelve a conectarla desde la aplicación.",

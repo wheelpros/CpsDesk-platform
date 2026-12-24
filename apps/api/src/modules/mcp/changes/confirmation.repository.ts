@@ -20,7 +20,7 @@ import { DB } from "../../../core/database/database.module";
 import { hashToken } from "../../../core/auth/tokens";
 import { withPilotTenant } from "../../oauth/pilot-tenant.repository";
 import type { StaffPrincipal } from "../access/principal";
-import type { AccessScope, ChangeName } from "@cpsdesk/contracts";
+import { changeAreas, type AuditAction, type ChangeName } from "@cpsdesk/contracts";
 
 type Owner = StaffPrincipal | { agencyId: string; visitorHash: string };
 type Proposal = {
@@ -31,6 +31,12 @@ type Proposal = {
   details: unknown;
 };
 type Proof = { code: string; summary: string };
+
+/** Page changes whose own service keeps no record in Tracking. */
+const UNRECORDED: Partial<Record<ChangeName, AuditAction>> = {
+  add_lead_note: "connected_app.change_saved",
+  mark_inquiry_read: "connected_app.marked_read",
+};
 
 @Injectable()
 export class ConfirmationRepository {
@@ -128,9 +134,11 @@ export class ConfirmationRepository {
     agencyId: string,
     actor: Actor,
     id: string | undefined,
-    scope: AccessScope,
+    name: ChangeName,
   ) {
-    switch (scope) {
+    const unrecorded = UNRECORDED[name];
+    if (unrecorded) return recordAudit(tx, agencyId, actor, { action: unrecorded, targetId: id });
+    switch (changeAreas[name]) {
       case "my_notifications:write":
       case "my_messages:write":
       case "notifications:write":

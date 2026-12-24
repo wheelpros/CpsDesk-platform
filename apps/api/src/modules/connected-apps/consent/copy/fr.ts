@@ -71,5 +71,7 @@ export const fr: AccessCopy = {
       "Planifier des publications, modifier celles planifiées ou publiées et demander la validation des clients",
     "form_withdrawal:write":
       "Retirer des formulaires envoyés en relecture ou déjà disponibles pour les clients",
+    "leads:write":
+      "Changer leur statut, ajouter des notes, les marquer comme lus et en faire des clients",
   },
 };

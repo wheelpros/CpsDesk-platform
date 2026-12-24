@@ -9,6 +9,8 @@ import { PostNoteChanges } from "../../content/posts/own-part/own-note.changes";
 import { PhaseNoteChanges } from "../../projects/phases/own-part/own-note.changes";
 import { ProjectDetailChanges } from "../../projects/projects.changes";
 import { FormWithdrawalChanges } from "../../forms/build/form-withdrawal.changes";
+import { LeadChanges } from "../../inquiries/leads/leads.changes";
+import { InquiryListChanges } from "../../inquiries/manage/inquiry-list.changes";
 import { PageChanges } from "./page-changes";
 import { PageReads } from "./page-reads";
 
@@ -23,6 +25,8 @@ const changes = [
   PostApprovalChanges,
   PostNoteChanges,
   FormWithdrawalChanges,
+  LeadChanges,
+  InquiryListChanges,
 ];
 
 /** A page adds its tools by listing their class above. */

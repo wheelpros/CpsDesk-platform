@@ -65,5 +65,7 @@ export const es: AccessCopy = {
       "Programar publicaciones, editar las programadas y publicadas y pedir la aprobación de los clientes",
     "form_withdrawal:write":
       "Retirar formularios enviados a revisión o ya disponibles para los clientes",
+    "leads:write":
+      "Cambiar su estado, añadir notas, marcarlos como leídos y convertirlos en clientes",
   },
 };

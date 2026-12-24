@@ -18,6 +18,8 @@ A tool joins an older area only where that area's wording already covers it. Eve
 | Content | `content_management:write` | `schedule_post`, `update_published_post`, `ask_post_approval`, `withdraw_post_approval` | Scheduling and editing a published post need the right to publish. Asking the client needs the right to ask, and the summary names who is asked. A live post can't be scheduled again. |
 | Content | `work_notes:write` | `set_my_post_note` | Only the person's own note on a post they are assigned to. |
 | Forms | `form_withdrawal:write` | `withdraw_form` | The author or a reviewer, before the client has answered. The client's saved draft goes with it. |
+| Inquiries | `leads:write` | `set_lead_status`, `add_lead_note`, `make_lead_client`, `mark_inquiry_read` | People who manage inquiries work every lead, others only those of the inquiries they own. `make_lead_client` also needs the right to add clients. |
+| Inquiries | `inquiries:write` | `duplicate_inquiry` | The copy is closed, so the older area already covers it. |
 
 ## Left out
 

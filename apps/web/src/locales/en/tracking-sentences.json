@@ -205,6 +205,7 @@
       "connected_app": {
         "message_sent": "<who>{{who}}</who> sent a chat message",
         "marked_read": "<who>{{who}}</who> marked items as read",
+        "change_saved": "<who>{{who}}</who> saved a change through a connected app",
         "client_registered": "<who>{{who}}</who> registered an OAuth client",
         "client_suspended": "<who>{{who}}</who> suspended an OAuth client",
         "client_revoked": "<who>{{who}}</who> revoked an OAuth client",

@@ -74,6 +74,7 @@ const iconOf: Record<string, Icon> = {
   work_notes: "note",
   content_management: "calendar",
   form_withdrawal: "form",
+  leads: "inbox",
   profile: "person",
 };
 

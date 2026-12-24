@@ -72,4 +72,5 @@ export const AREA_LABEL = {
   "work_notes:write": "connectedApps.areas.work_notes_write",
   "content_management:write": "connectedApps.areas.content_management_write",
   "form_withdrawal:write": "connectedApps.areas.form_withdrawal_write",
+  "leads:write": "connectedApps.areas.leads_write",
 } as const satisfies Record<AccessScope, string>;
