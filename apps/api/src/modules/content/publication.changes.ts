@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { change, requireChange } from "../mcp/changes/change";
+import { postInputOf } from "./posts/post-input";
 import { PostsService } from "./posts/posts.service";
 
 @Injectable()
@@ -19,36 +20,11 @@ export class PublicationChanges {
               post.title === title &&
               (post.client?.id ?? null) === clientId,
           );
-          const { type, shape, platform, caption, link, priority, dueDate, notes, version } = post;
+          const input = { ...postInputOf(post), date: null, time: null, publishNow: true };
           return {
             state: post,
             names: { [post.id]: post.title },
-            apply: async () =>
-              (
-                await this.posts.update(
-                  agency.id,
-                  user,
-                  id,
-                  {
-                    title,
-                    clientId,
-                    type,
-                    shape,
-                    platform,
-                    caption,
-                    link,
-                    priority,
-                    dueDate,
-                    notes,
-                    version,
-                    date: null,
-                    time: null,
-                    publishNow: true,
-                    teammates: post.teammates.map((t) => ({ userId: t.id })),
-                  },
-                  actor,
-                )
-              ).id,
+            apply: async () => (await this.posts.update(agency.id, user, id, input, actor)).id,
           };
         },
       ),

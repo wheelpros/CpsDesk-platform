@@ -72,7 +72,8 @@
       "sign_ups_read": "Personen, die Kunde werden möchten, mit Name, E-Mail und Firma",
       "clients_write": "Kunden hinzufügen und bearbeiten, Registrierungsanfragen beantworten, zuständige Mitarbeitende ändern und Personen entfernen",
       "project_details_write": "Projekte erstellen und ihre Details bearbeiten",
-      "work_notes_write": "Eigene Notiz zu Phasen und Beiträgen schreiben, an denen Sie arbeiten"
+      "work_notes_write": "Eigene Notiz zu Phasen und Beiträgen schreiben, an denen Sie arbeiten",
+      "content_management_write": "Beiträge planen, geplante und veröffentlichte bearbeiten und Kunden um Freigabe bitten"
     },
     "dates": "Verbunden am {{connected}}, läuft am {{expires}} ab",
     "stopped": "Verbunden am {{connected}}, funktioniert seit {{expires}} nicht mehr. Verbinden Sie die App erneut.",

@@ -70,4 +70,5 @@ export const es: Record<AccessScope, string> = {
   "clients:write": "Gestionar clientes",
   "project_details:write": "Detalles de proyectos",
   "work_notes:write": "Notas de trabajo",
+  "content_management:write": "Programación y aprobaciones",
 };

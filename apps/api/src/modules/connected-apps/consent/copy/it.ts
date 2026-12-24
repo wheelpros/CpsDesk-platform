@@ -63,5 +63,7 @@ export const it: AccessCopy = {
       "Aggiungere e modificare clienti, rispondere alle richieste di registrazione, cambiare il personale assegnato e rimuovere le loro persone",
     "project_details:write": "Creare progetti e modificarne i dettagli",
     "work_notes:write": "Scrivere la tua nota sulle fasi e sui post a cui lavori",
+    "content_management:write":
+      "Programmare post, modificare quelli programmati e pubblicati e chiedere l’approvazione dei clienti",
   },
 };

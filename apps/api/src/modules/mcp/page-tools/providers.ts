@@ -1,19 +1,42 @@
+import type { Provider } from "@nestjs/common";
 import { ClientRecordChanges } from "../../clients/clients.changes";
 import { SignUpChanges } from "../../clients/sign-ups/sign-ups.changes";
 import { SignUpReads } from "../../clients/sign-ups/sign-ups.mcp";
 import { TeamWorkReads } from "../../dashboard/team-work/team-work.mcp";
+import { PostApprovalChanges } from "../../content/approval/approval.changes";
+import { ContentManagementChanges } from "../../content/content-management.changes";
+import { PostNoteChanges } from "../../content/posts/own-part/own-note.changes";
 import { PhaseNoteChanges } from "../../projects/phases/own-part/own-note.changes";
 import { ProjectDetailChanges } from "../../projects/projects.changes";
 import { PageChanges } from "./page-changes";
 import { PageReads } from "./page-reads";
 
-export const pageToolProviders = [
-  PageReads,
-  PageChanges,
-  TeamWorkReads,
-  SignUpReads,
+const reads = [TeamWorkReads, SignUpReads];
+
+const changes = [
   ClientRecordChanges,
   SignUpChanges,
   ProjectDetailChanges,
   PhaseNoteChanges,
+  ContentManagementChanges,
+  PostApprovalChanges,
+  PostNoteChanges,
+];
+
+/** A page adds its tools by listing their class above. */
+export const pageToolProviders: Provider[] = [
+  ...reads,
+  ...changes,
+  {
+    provide: PageReads,
+    inject: reads,
+    useFactory: (...pages: ConstructorParameters<typeof PageReads>[0][number][]) =>
+      new PageReads(pages),
+  },
+  {
+    provide: PageChanges,
+    inject: changes,
+    useFactory: (...pages: ConstructorParameters<typeof PageChanges>[0][number][]) =>
+      new PageChanges(pages),
+  },
 ];

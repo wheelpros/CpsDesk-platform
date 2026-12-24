@@ -72,7 +72,8 @@
       "sign_ups_read": "People asking to become clients, with their names, emails and companies",
       "clients_write": "Add and edit clients, answer sign-up requests, change their staff and remove their people",
       "project_details_write": "Create projects and edit their details",
-      "work_notes_write": "Write your own note on the phases and posts you work on"
+      "work_notes_write": "Write your own note on the phases and posts you work on",
+      "content_management_write": "Schedule posts, edit scheduled and published ones, and ask clients to approve them"
     },
     "dates": "Connected {{connected}}, expires {{expires}}",
     "stopped": "Connected {{connected}}, stopped working {{expires}}. Connect it again from the app.",

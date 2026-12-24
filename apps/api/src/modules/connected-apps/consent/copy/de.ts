@@ -59,5 +59,7 @@ export const de: AccessCopy = {
       "Kunden hinzufügen und bearbeiten, Registrierungsanfragen beantworten, zuständige Mitarbeitende ändern und Personen entfernen",
     "project_details:write": "Projekte erstellen und ihre Details bearbeiten",
     "work_notes:write": "Eigene Notiz zu Phasen und Beiträgen schreiben, an denen Sie arbeiten",
+    "content_management:write":
+      "Beiträge planen, geplante und veröffentlichte bearbeiten und Kunden um Freigabe bitten",
   },
 };

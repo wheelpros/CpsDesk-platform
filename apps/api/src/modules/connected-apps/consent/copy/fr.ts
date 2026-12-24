@@ -67,5 +67,7 @@ export const fr: AccessCopy = {
     "project_details:write": "Créer des projets et modifier leurs détails",
     "work_notes:write":
       "Écrire votre note sur les phases et publications auxquelles vous participez",
+    "content_management:write":
+      "Planifier des publications, modifier celles planifiées ou publiées et demander la validation des clients",
   },
 };

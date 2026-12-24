@@ -72,7 +72,8 @@
       "sign_ups_read": "Les personnes qui demandent à devenir clientes, avec leur nom, e-mail et entreprise",
       "clients_write": "Ajouter et modifier des clients, répondre aux demandes d’inscription, changer le personnel affecté et retirer leurs membres",
       "project_details_write": "Créer des projets et modifier leurs détails",
-      "work_notes_write": "Écrire votre note sur les phases et publications auxquelles vous participez"
+      "work_notes_write": "Écrire votre note sur les phases et publications auxquelles vous participez",
+      "content_management_write": "Planifier des publications, modifier celles planifiées ou publiées et demander la validation des clients"
     },
     "dates": "Connectée le {{connected}}, expire le {{expires}}",
     "stopped": "Connectée le {{connected}}, ne fonctionne plus depuis le {{expires}}. Reconnectez-la depuis l’application.",

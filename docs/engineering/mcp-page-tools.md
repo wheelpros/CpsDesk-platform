@@ -15,6 +15,8 @@ A tool joins an older area only where that area's wording already covers it. Eve
 | Clients | `clients:write` | `create_client`, `update_client`, `assign_client_staff`, `remove_client_staff`, `remove_client_person`, `approve_sign_up_request`, `reject_sign_up_request` | Each tool is listed only with the page's own permission. `update_client` changes only the details given and shows the current ones. A new account manager replaces the current one, and the summary names who leaves. The owner of a client can't be removed. A change of role closes the area until they reconnect. |
 | Projects | `project_details:write` | `create_project`, `update_project` | `create_project` needs the right to create projects; `update_project` works on projects the person may edit and changes only the details given. |
 | Projects | `work_notes:write` | `set_my_phase_note` | Only the person's own note on a phase they are assigned to. |
+| Content | `content_management:write` | `schedule_post`, `update_published_post`, `ask_post_approval`, `withdraw_post_approval` | Scheduling and editing a published post need the right to publish. Asking the client needs the right to ask, and the summary names who is asked. A live post can't be scheduled again. |
+| Content | `work_notes:write` | `set_my_post_note` | Only the person's own note on a post they are assigned to. |
 
 ## Left out
 

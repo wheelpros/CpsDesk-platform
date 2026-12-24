@@ -70,6 +70,8 @@ function eligible(scope: AccessScope, held: ReadonlySet<Permission>) {
       return held.has("pages.dashboard");
     case "sign_ups:read":
       return held.has("clients.approve") || held.has("clients.view_all");
+    case "content_management:write":
+      return held.has("content.publish") || held.has("content.ask_approval");
     case "work_notes:write":
       return held.has("pages.projects") || held.has("pages.content");
     default:
