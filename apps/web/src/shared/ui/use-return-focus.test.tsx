@@ -46,3 +46,34 @@ it.each(Object.entries(POPUPS))("%s gives focus back to what opened it", async (
   await vi.waitFor(() => expect(document.activeElement).toBe(opener));
   await act(async () => root.unmount());
 });
+
+it("goes back to a menu's button, since the menu itself is gone", async () => {
+  opener.id = "row-menu";
+  const menu = document.createElement("div");
+  menu.innerHTML =
+    '<div role="menu" aria-labelledby="row-menu"><button role="menuitem">Edit</button></div>';
+  document.body.append(menu);
+  menu.querySelector("button")!.focus();
+
+  const root = createRoot(document.createElement("div"));
+  await act(async () => root.render(POPUPS["a pop-up"]));
+  menu.remove();
+  await act(async () => root.render(null));
+  await vi.waitFor(() => expect(document.activeElement).toBe(opener));
+  await act(async () => root.unmount());
+});
+
+it("goes to the page when what opened it was removed meanwhile", async () => {
+  const main = document.createElement("main");
+  main.id = "main-content";
+  main.tabIndex = -1;
+  document.body.append(main);
+
+  const root = createRoot(document.createElement("div"));
+  await act(async () => root.render(POPUPS["a confirmation"]));
+  opener.remove();
+  await act(async () => root.render(null));
+  await vi.waitFor(() => expect(document.activeElement).toBe(main));
+  await act(async () => root.unmount());
+  main.remove();
+});

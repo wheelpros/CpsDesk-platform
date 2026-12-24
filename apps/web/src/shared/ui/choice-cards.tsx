@@ -10,7 +10,8 @@ interface Choice<T extends string> {
 
 interface ChoiceCardsProps<T extends string> {
   legend: string;
-  value: T;
+  /** null while nothing is chosen yet. */
+  value: T | null;
   onChange: (value: T) => void;
   choices: readonly Choice<T>[];
   /** Stacked instead of side by side, for longer choices. */
