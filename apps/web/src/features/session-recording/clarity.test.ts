@@ -17,11 +17,9 @@ it("loads the site's project once, with the whole page masked", () => {
   expect(document.documentElement.getAttribute("data-clarity-mask")).toBe("true");
 });
 
-it("agrees to analytics and never to advertising", () => {
+it("never reports a consent nobody gave", () => {
   startClarity("abc123");
-  expect(window.clarity?.q).toEqual([
-    ["consentv2", { ad_Storage: "denied", analytics_Storage: "granted" }],
-  ]);
+  expect(window.clarity?.q ?? []).toEqual([]);
 });
 
 it("keeps the address of a clicked link from Clarity, and the link working", () => {

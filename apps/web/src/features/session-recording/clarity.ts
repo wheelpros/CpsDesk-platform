@@ -24,10 +24,11 @@ function queueCalls(): Clarity {
 }
 
 /**
- * Loads Microsoft Clarity, once, for someone who agreed. The whole page is
- * masked, over whatever the Clarity project is set to, so names, messages and
- * files never leave the portal. Clarity's own snippet is an inline script,
- * which the Content-Security-Policy refuses.
+ * Loads Microsoft Clarity, once. The whole page is masked, over whatever the
+ * Clarity project is set to, so names, messages and files never leave the
+ * portal. Nobody is asked, so no consent is reported: Clarity then records
+ * without cookies where it requires consent (EEA, UK, Switzerland). Its
+ * own snippet is an inline script, which the Content-Security-Policy refuses.
  */
 export function startClarity(projectId: string) {
   if (window.clarity) return;
@@ -35,17 +36,9 @@ export function startClarity(projectId: string) {
   hideLinkTargets();
 
   window.clarity = queueCalls();
-  window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
 
   const script = document.createElement("script");
   script.async = true;
   script.src = `${SCRIPT_ORIGIN}/tag/${projectId}`;
   document.head.append(script);
-}
-
-/** Withdraws consent, which deletes Clarity's cookies, and reloads the page without its script. */
-export function stopClarity() {
-  if (!window.clarity) return;
-  window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
-  window.location.reload();
 }

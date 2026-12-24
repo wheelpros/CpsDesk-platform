@@ -10,7 +10,7 @@
 
 	# Session recording is off unless the site has its own Microsoft Clarity project. Only then
 	# may its script load. Its tag also asks for an image that sets Microsoft's advertising
-	# cookie, whatever the person agreed to, so img-src leaves Clarity out.
+	# cookie, so img-src leaves Clarity out.
 	map "{$CLARITY_PROJECT_ID}" {clarity_project} {clarity_origins} {
 		~^([a-z0-9]+)$ "${1}" " https://*.clarity.ms"
 		default "" ""
