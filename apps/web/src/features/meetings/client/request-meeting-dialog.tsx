@@ -13,6 +13,7 @@ import {
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
+import { useCloseGuard } from "@/shared/ui/use-close-guard";
 import { meetingError } from "../meeting-errors";
 import { useMeetingRequest } from "./use-meeting-request";
 
@@ -32,14 +33,12 @@ export function RequestMeetingDialog({
   meeting = null,
 }: RequestMeetingDialogProps) {
   const { t } = useTranslation();
-  const { draft, topicError, change, changeOpen, submit, pending, error } = useMeetingRequest(
-    open,
-    meeting,
-    onOpenChange,
-  );
+  const { draft, isChanged, topicError, change, changeOpen, submit, pending, error } =
+    useMeetingRequest(open, meeting, onOpenChange);
+  const guard = useCloseGuard({ changed: isChanged, close: () => changeOpen(false) });
 
   return (
-    <Dialog open={open} onOpenChange={changeOpen}>
+    <Dialog open={open} onOpenChange={(next) => (next ? changeOpen(true) : guard.requestClose())}>
       <DialogContent
         closeLabel={t("shared.close")}
         className="max-h-[90dvh] overflow-y-auto"
@@ -86,7 +85,7 @@ export function RequestMeetingDialog({
             </p>
           )}
           <DialogFooter>
-            <Button type="button" variant="secondary" onClick={() => changeOpen(false)}>
+            <Button type="button" variant="secondary" onClick={guard.requestClose}>
               {t("shared.cancel")}
             </Button>
             <Button type="submit" disabled={pending} aria-busy={pending}>
@@ -94,6 +93,7 @@ export function RequestMeetingDialog({
             </Button>
           </DialogFooter>
         </form>
+        {guard.question}
       </DialogContent>
     </Dialog>
   );

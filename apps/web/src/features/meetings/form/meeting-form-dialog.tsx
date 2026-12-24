@@ -18,6 +18,7 @@ import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
+import { useCloseGuard } from "@/shared/ui/use-close-guard";
 import { MeetingAttendeeFields } from "./meeting-attendee-fields";
 import { isClash, meetingError } from "../meeting-errors";
 import {
@@ -90,17 +91,16 @@ export function MeetingFormDialog({
     },
   });
 
+  const close = () => {
+    onOpenChange(false);
+    save.reset();
+  };
+  const guard = useCloseGuard({ changed: values.formState.isDirty, close });
   const errorOf = useFormError(values);
   const submit = (force: boolean) => values.handleSubmit((input) => save.mutate({ input, force }));
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        onOpenChange(next);
-        if (!next) save.reset();
-      }}
-    >
+    <Dialog open={open} onOpenChange={(next) => (next ? onOpenChange(true) : guard.requestClose())}>
       <DialogContent closeLabel={t("shared.close")} className="max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{t(COPY[purpose].title)}</DialogTitle>
@@ -157,7 +157,7 @@ export function MeetingFormDialog({
             </div>
           )}
           <DialogFooter>
-            <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="secondary" onClick={guard.requestClose}>
               {t("shared.cancel")}
             </Button>
             <Button type="submit" disabled={save.isPending} aria-busy={save.isPending}>
@@ -171,6 +171,7 @@ export function MeetingFormDialog({
             </Button>
           </DialogFooter>
         </form>
+        {guard.question}
       </DialogContent>
     </Dialog>
   );

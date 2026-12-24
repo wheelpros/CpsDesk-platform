@@ -16,6 +16,7 @@ import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { toast } from "@/shared/ui/sonner";
 import { Textarea } from "@/shared/ui/textarea";
+import { useCloseGuard } from "@/shared/ui/use-close-guard";
 import { meetingError } from "../meeting-errors";
 import { staffMeetingsApi } from "../meetings-api";
 import { bookingRequestsQuery, MEETINGS } from "../meetings-queries";
@@ -79,6 +80,11 @@ export function BookingLinkDialog({
       onOpenChange(false);
     },
   });
+  const close = () => {
+    onOpenChange(false);
+    send.reset();
+  };
+  const guard = useCloseGuard({ changed: draft !== blankDraft, close });
   const errorOf = (key: keyof BookingLinkDraft) => (errors[key] ? t(errors[key]) : undefined);
 
   function submit(event: React.FormEvent) {
@@ -89,13 +95,7 @@ export function BookingLinkDialog({
   }
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(next) => {
-        onOpenChange(next);
-        if (!next) send.reset();
-      }}
-    >
+    <Dialog open={open} onOpenChange={(next) => (next ? onOpenChange(true) : guard.requestClose())}>
       <DialogContent closeLabel={t("shared.close")} className="max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{t("meetings.link.title")}</DialogTitle>
@@ -135,7 +135,7 @@ export function BookingLinkDialog({
             </p>
           )}
           <DialogFooter>
-            <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="secondary" onClick={guard.requestClose}>
               {t("shared.cancel")}
             </Button>
             <Button type="submit" disabled={send.isPending} aria-busy={send.isPending}>
@@ -143,6 +143,7 @@ export function BookingLinkDialog({
             </Button>
           </DialogFooter>
         </form>
+        {guard.question}
       </DialogContent>
     </Dialog>
   );

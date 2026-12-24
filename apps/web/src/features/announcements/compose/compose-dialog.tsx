@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/ui/dialog";
+import { useCloseGuard } from "@/shared/ui/use-close-guard";
 import {
   COMPOSE_STEPS,
   EMPTY_DRAFT,
@@ -41,6 +42,7 @@ export function ComposeDialog({ open, onOpenChange }: ComposeDialogProps) {
     setErrors({});
   };
   const sending = useSendAnnouncement(close);
+  const guard = useCloseGuard({ changed: draft !== EMPTY_DRAFT, close });
   const at = COMPOSE_STEPS.indexOf(step);
   const change = (next: Partial<AnnouncementDraft>) =>
     setDraft((current) => ({ ...current, ...next }));
@@ -60,7 +62,7 @@ export function ComposeDialog({ open, onOpenChange }: ComposeDialogProps) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={(next) => (next ? onOpenChange(true) : close())}>
+    <Dialog open={open} onOpenChange={(next) => (next ? onOpenChange(true) : guard.requestClose())}>
       <DialogContent closeLabel={t("shared.close")} className="max-w-140">
         <DialogHeader>
           <DialogTitle>{t("announcements.compose.heading")}</DialogTitle>
@@ -86,6 +88,7 @@ export function ComposeDialog({ open, onOpenChange }: ComposeDialogProps) {
             </Button>
           )}
         </DialogFooter>
+        {guard.question}
       </DialogContent>
     </Dialog>
   );

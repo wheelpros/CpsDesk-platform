@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { formatList } from "@/shared/lib/lists";
 import { FormAlert } from "@/shared/ui/form-alert";
 import { useCan, useSignedInUser } from "@/features/auth/use-session";
-import { Button } from "@/shared/ui/button";
 import { PageHeader } from "@/shared/ui/page-header";
 import { BRAND_TINT, clientTint } from "../common/form-tint";
 import { LeaveDialog } from "@/shared/ui/leave-dialog";
@@ -19,6 +18,7 @@ import { QuestionsStep } from "./questions/questions-step";
 import { StepNav } from "./steps/step-nav";
 import { BuilderSteps, nameOf } from "./steps/builder-steps";
 import { useBuilder } from "./use-builder";
+import { RestoredNote } from "./draft/restored-note";
 import { useKeepDraft } from "./draft/use-keep-draft";
 import { useSendForm } from "./use-send-form";
 
@@ -125,17 +125,5 @@ function BuilderWork({ clients, origin, start, editing, slot, onStartOver }: Bui
       </section>
       <LeaveDialog when={isDirty} title={t("forms.leave.title")} body={t("forms.leave.body")} />
     </BuilderContext>
-  );
-}
-
-function RestoredNote({ onStartOver }: { onStartOver: () => void }) {
-  const { t } = useTranslation();
-  return (
-    <div className="mb-4 flex w-full flex-wrap items-center justify-between gap-2 rounded-control bg-brand-soft py-2 ps-3.5 pe-2 text-[13px]">
-      <p role="status">{t("forms.builder.restored")}</p>
-      <Button variant="ghost" size="sm" className="h-11 tablet:h-8" onClick={onStartOver}>
-        {t("forms.builder.startOver")}
-      </Button>
-    </div>
   );
 }
