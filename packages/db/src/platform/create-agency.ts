@@ -82,6 +82,7 @@ async function findPrepared(tx: TenantTx, input: NewAgency): Promise<PreparedAge
       email: users.email,
       passwordHash: users.passwordHash,
       googleSubject: users.googleSubject,
+      lastSignInAt: users.lastSignInAt,
     })
     .from(users)
     .where(and(eq(users.agencyId, agency.id), eq(users.role, "director")));

@@ -216,9 +216,12 @@ export class PublicBookingService {
   }
 }
 
-/** Open until its last day has passed even in UTC-12, the last zone to leave a day. */
-function stateOf({ request }: Recipient): PublicBooking["state"] {
+/**
+ * Open until its last day has passed even in UTC-12, the last zone to leave a
+ * day, and while the person it books time with still works here.
+ */
+function stateOf({ request, hostStatus }: Recipient): PublicBooking["state"] {
   if (request.status === "picked") return "picked";
-  if (request.status !== "open") return "closed";
+  if (request.status !== "open" || hostStatus !== "active") return "closed";
   return request.windowTo < todayIn("Etc/GMT+12", new Date()) ? "closed" : "open";
 }

@@ -13,6 +13,9 @@ export const de: Sentences = {
   "meetings.moved": (p, w) => `${iso(p.actor)} hat ${iso(p.topic)} auf ${w} verschoben`,
   "meetings.handed_over": (p, w) =>
     `${iso(p.actor)} hat ${iso(p.topic)} am ${w} an jemand anderen aus Ihrem Team übergeben`,
+  "meetings.new_host": (p, w) => `${iso(p.actor)} übernimmt ${iso(p.topic)} am ${w}`,
+  "meetings.host_assigned": (p, w) =>
+    `${iso(p.actor)} hat Ihnen ${iso(p.topic)} am ${w} übertragen`,
   "meetings.confirmed": (p, w) => `${iso(p.actor)} hat ${iso(p.topic)} am ${w} bestätigt`,
   "meetings.declined": (p, w) => `${iso(p.actor)} hat ${iso(p.topic)}${w && ` am ${w}`} abgelehnt`,
   "meetings.cancelled": (p, w) => `${iso(p.actor)} hat ${iso(p.topic)} am ${w} abgesagt`,

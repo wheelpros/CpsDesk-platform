@@ -19,8 +19,8 @@ Staff and permission approvals record the approving role. A different role requi
 ## What to review
 
 - **Invite staff.** Supply the name, email, assignable role, department and manager. Use `null` for no department or manager. Check the email before confirming. Only the normal invitation email carries the account setup link. The tool accepts no password.
-- **Edit staff.** Supply the staff ID and the complete new name, role, department and manager. Email and photo remain in Profile. To change just the manager, use `assign_staff_to_manager` with `id` and `reportsToId`. A null manager clears the assignment. A reporting cycle is refused.
-- **Account status.** Check the named person and current status. Deactivation ends open sessions. Reactivation does not reopen those sessions.
+- **Edit staff.** Supply the staff ID and the complete new name, role, department and manager. An email is corrected in Settings > Staff, and the photo stays in Profile. To change just the manager, use `assign_staff_to_manager` with `id` and `reportsToId`. A null manager clears the assignment. A reporting cycle is refused. A role that would give a client a second Account Manager is refused too: Settings asks which of the two stays.
+- **Account status.** Check the named person and current status. Deactivation ends open sessions and leaves what they hold in their name; handing it to a colleague is a choice Settings offers. Reactivation does not reopen those sessions.
 - **Permissions.** Each entry in `changes` identifies a permission and an `allowed` choice. For role changes include the role on each entry. For a personal change include the person's ID once. A null choice restores the role default or removes a personal override. Each entry shows the name Settings uses, what the choice was and what it will be. Duplicate choices and unknown keys are refused. Split a large batch if its complete summary exceeds the confirmation limit.
 - **Delete a phase.** Supply `projectId` and the phase `id`. The summary names the project and phase and lists the files and assigned people. This is permanent. Creating or editing phases does not grant deletion.
 

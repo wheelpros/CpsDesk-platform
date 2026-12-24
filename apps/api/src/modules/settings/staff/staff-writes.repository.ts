@@ -1,29 +1,26 @@
 import { Inject, Injectable } from "@nestjs/common";
-import type { AssignableStaffRole, InviteStaff, UpdateStaff } from "@cpsdesk/contracts";
+import type { AssignableStaffRole, InviteStaff, StaffFields } from "@cpsdesk/contracts";
 import {
-  and,
   departments,
   eq,
-  isNull,
   isUniqueViolation,
-  joinedSql,
-  not,
   recordAudit,
-  sessions,
+  sql,
   users,
   withTenant,
+  withTenantUnit,
   type Actor,
   type Db,
   type TenantTx,
 } from "@cpsdesk/db";
 import { STAFF_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/invitation-lifetimes";
 import { issueInvitation } from "../../../core/auth/account-tokens/invitation/issue-invitation.repository";
-import { cancelLinks } from "../../../core/auth/account-tokens/issue-account-token.repository";
-import { forgetDevices } from "../../../core/auth/devices/known-devices.repository";
 import { DB } from "../../../core/database/database.module";
+import { managersAbove } from "./managers-above.repository";
 
 export type InviteOutcome =
   { kind: "invited"; id: string; token: string } | { kind: "email_taken" };
+export type UpdateOutcome = "saved" | "stale" | "loop";
 
 interface Editable {
   name: string;
@@ -63,74 +60,46 @@ export class StaffWritesRepository {
     }
   }
 
-  async update(agencyId: string, id: string, input: UpdateStaff, actor: Actor): Promise<void> {
-    await withTenant(this.db, agencyId, async (tx) => {
+  /** What run writes in every module is saved together, or not at all. */
+  atomically<T>(agencyId: string, run: () => Promise<T>): Promise<T> {
+    return withTenantUnit(this.db, agencyId, run);
+  }
+
+  /** Only over the version the form was opened on, and never into a reporting loop. */
+  async update(
+    agencyId: string,
+    id: string,
+    input: StaffFields,
+    version: number,
+    actor: Actor,
+  ): Promise<UpdateOutcome> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      // Before the row, so two people's managers changing at once are checked one after the other.
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`reports_to:${agencyId}`}, 0))`,
+      );
       const [before] = await tx.select(editable).from(users).where(eq(users.id, id)).for("update");
-      await tx.update(users).set(staffColumns(input)).where(eq(users.id, id));
-      const [after] = await tx.select(editable).from(users).where(eq(users.id, id));
+      if (!before || before.version !== version) return "stale";
+      const columns = staffColumns(input);
+      const { reportsTo } = columns;
+      if (reportsTo && reportsTo !== before.reportsTo) {
+        if ((await managersAbove(tx, reportsTo)).concat(reportsTo).includes(id)) return "loop";
+      }
+      const changes = await changesFor(tx, before, columns);
+      if (!changes) return "saved";
+      await tx
+        .update(users)
+        .set({ ...columns, version: version + 1 })
+        .where(eq(users.id, id));
       await recordAudit(tx, agencyId, actor, {
         action: "staff.updated",
         targetType: "user",
         targetId: id,
-        ...(await changesFor(tx, before!, after!)),
+        ...changes,
       });
+      return "saved";
     });
   }
-
-  async setActive(agencyId: string, id: string, active: boolean, actor: Actor): Promise<void> {
-    await withTenant(this.db, agencyId, async (tx) => {
-      await tx
-        .update(users)
-        .set({ status: active ? "active" : "deactivated" })
-        .where(eq(users.id, id));
-      if (!active) await endAccess(tx, id);
-      await recordAudit(tx, agencyId, actor, {
-        action: active ? "staff.reactivated" : "staff.deactivated",
-        targetType: "user",
-        targetId: id,
-      });
-    });
-  }
-
-  /**
-   * A fresh link; the old one stops working. Null when they have already
-   * signed up or are deactivated. The row is locked, so a deactivation at the
-   * same moment can't leave a working link behind.
-   */
-  async reissueInvitation(agencyId: string, id: string, actor: Actor): Promise<string | null> {
-    return withTenant(this.db, agencyId, async (tx) => {
-      const [pending] = await tx
-        .select({ id: users.id })
-        .from(users)
-        .where(and(eq(users.id, id), eq(users.status, "active"), not(joinedSql(users))))
-        .for("update");
-      if (!pending) return null;
-      const token = await issueInvitation(tx, agencyId, {
-        userId: id,
-        createdBy: actor.userId,
-        days: STAFF_INVITATION_DAYS,
-      });
-      await recordAudit(tx, agencyId, actor, {
-        action: "staff.invite_resent",
-        targetType: "user",
-        targetId: id,
-      });
-      return token;
-    });
-  }
-}
-
-/**
- * Open sessions end now, not on their next request. Links already emailed and
- * trusted browsers must not work again if the person is reactivated later.
- */
-async function endAccess(tx: TenantTx, userId: string): Promise<void> {
-  await tx
-    .update(sessions)
-    .set({ revokedAt: new Date() })
-    .where(and(eq(sessions.userId, userId), isNull(sessions.revokedAt)));
-  await cancelLinks(tx, userId);
-  await forgetDevices(tx, userId);
 }
 
 const editable = {
@@ -138,9 +107,10 @@ const editable = {
   role: users.role,
   departmentId: users.departmentId,
   reportsTo: users.reportsTo,
+  version: users.version,
 };
 
-function staffColumns(input: UpdateStaff) {
+function staffColumns(input: StaffFields) {
   return {
     name: input.name,
     role: input.role satisfies AssignableStaffRole,
@@ -149,7 +119,7 @@ function staffColumns(input: UpdateStaff) {
   };
 }
 
-/** Only what moved; the department goes in by name, so Tracking reads it after a rename. */
+/** Only what moved, or null; the department goes in by name, so Tracking reads it after a rename. */
 async function changesFor(tx: TenantTx, before: Editable, after: Editable) {
   const shown = async (row: Editable) => ({
     name: row.name,
@@ -159,6 +129,7 @@ async function changesFor(tx: TenantTx, before: Editable, after: Editable) {
   });
   const [was, now] = [await shown(before), await shown(after)];
   const keys = (Object.keys(was) as (keyof typeof was)[]).filter((key) => was[key] !== now[key]);
+  if (!keys.length) return null;
   const pick = (row: typeof was) => Object.fromEntries(keys.map((key) => [key, row[key]]));
   return { before: pick(was), after: pick(now) };
 }

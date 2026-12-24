@@ -7,6 +7,8 @@ import { ReportStaffRepository } from "../people/report-staff.repository";
 type ReportNotice = Extract<NotificationType, `reports.${string}`>;
 type Person = { id: string; name: string };
 type Reported = Pick<ActivityReport, "id" | "title">;
+type InReview = Reported &
+  Pick<ActivityReport, "stage"> & { author: Pick<ActivityReport["author"], "id" | "name"> };
 
 /** Tells people about a report once the change to it has committed. */
 @Injectable()
@@ -43,7 +45,7 @@ export class ReportNotifier {
   }
 
   /** Reviewers who joined a report that already waits hear of it as if it were just sent. */
-  async reviewersJoined(agencyId: string, report: ActivityReport, joined: string[]) {
+  async reviewersJoined(agencyId: string, report: InReview, joined: string[]) {
     if (report.stage !== "review" || !joined.length) return;
     await this.notifications.notify(agencyId, {
       type: "reports.sent",

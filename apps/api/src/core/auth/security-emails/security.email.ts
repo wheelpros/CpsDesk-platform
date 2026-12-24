@@ -16,6 +16,8 @@ export function securityEmail(input: {
 }): OutgoingMail {
   const copy = SECURITY_COPY[input.locale];
   const event = copy.events[input.event];
+  // Told to the old address, which can't reset anything any more.
+  const canReset = input.event !== "emailChanged";
   const { html, text } = renderEmail({
     locale: input.locale,
     brand: input.brand,
@@ -27,8 +29,7 @@ export function securityEmail(input: {
       ...(input.browser ? [`${copy.browser}: ${browserName(input.browser, input.locale)}`] : []),
       event.notYou,
     ],
-    action: { label: copy.action, url: input.url },
-    footnote: copy.footnote,
+    ...(canReset && { action: { label: copy.action, url: input.url }, footnote: copy.footnote }),
   });
   return {
     fromName: input.brand.name,

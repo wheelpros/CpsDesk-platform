@@ -15,6 +15,7 @@ interface Listed {
   email: string;
   role: string;
   status: string;
+  version: number;
   can: Record<string, boolean>;
 }
 
@@ -108,17 +109,20 @@ describe("Settings > Staff", () => {
   });
 
   it("changes a role, department and manager, never into a reporting loop", async () => {
-    const edit = (id: string, change: object) =>
+    const versionOf = async (id: string) =>
+      (await staff()).items.find((person) => person.id === id)!.version;
+    const edit = async (id: string, change: object) =>
       call(director, "PUT", `/api/settings/staff/${id}`, {
+        version: await versionOf(id),
         name: "Lina Admin",
         role: "admin",
         departmentId: null,
         reportsToId: null,
         ...change,
       });
-    const moved = await edit(ids.admin!, { role: "account_manager", reportsToId: ids.super_admin });
+    const moved = await edit(ids.admin!, { role: "super_admin", reportsToId: ids.super_admin });
     expect(moved.json()).toMatchObject({
-      role: "account_manager",
+      role: "super_admin",
       reportsTo: { id: ids.super_admin },
     });
 
@@ -165,7 +169,8 @@ describe("Settings > Staff", () => {
       expect(me.permissions).not.toContain("staff.manage");
       expect((await call(manager, "GET", "/api/settings/staff")).statusCode).toBe(403);
       expect((await call(manager, "GET", "/api/settings/staff/options")).statusCode).toBe(403);
-      expect((await call(manager, "POST", "/api/invitations", {})).statusCode).toBe(403);
+      const invitation = `/api/settings/staff/${ids.admin}/invitation`;
+      expect((await call(manager, "POST", invitation, {})).statusCode).toBe(403);
       const off = await call(manager, "PUT", `/api/settings/staff/${ids.admin}/active`, {
         active: false,
       });

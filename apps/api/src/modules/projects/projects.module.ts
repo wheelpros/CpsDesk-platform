@@ -11,6 +11,8 @@ import { PhaseTeamService } from "./phases/phase-team.service";
 import { ClientScheduleController } from "./schedule/client-schedule.controller";
 import { ClientScheduleRepository } from "./schedule/client-schedule.repository";
 import { ClientScheduleService } from "./schedule/client-schedule.service";
+import { ProjectWorkRepository } from "./handover/project-work.repository";
+import { ProjectWork } from "./handover/project-work.service";
 import { ProjectChoicesService } from "./project-choices.service";
 import { ProjectPeopleRepository } from "./project-people.repository";
 import { ProjectViewerService } from "./project-viewer";
@@ -51,8 +53,11 @@ import { PhaseApprovalNotifier } from "./notify/phase-approval-notifier";
     OwnAssignmentService,
     PhaseApprovalService,
     ProjectBriefService,
+    ProjectWork,
   ],
   providers: [
+    ProjectWork,
+    ProjectWorkRepository,
     ProjectNotifier,
     PhaseNoticeRepository,
     PhaseApprovalNotifier,

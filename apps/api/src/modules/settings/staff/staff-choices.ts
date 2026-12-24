@@ -1,5 +1,5 @@
 import { BadRequestException, Injectable } from "@nestjs/common";
-import type { UpdateStaff } from "@cpsdesk/contracts";
+import type { StaffFields } from "@cpsdesk/contracts";
 import { StaffListRepository } from "./staff-list.repository";
 
 /** The person being edited, as they are now; null when inviting someone new. */
@@ -11,6 +11,12 @@ export interface CurrentPlacement {
   departmentName: string | null;
 }
 
+export const reportsToLoop = () =>
+  new BadRequestException({
+    code: "reports_to_loop",
+    message: "reportsToId: They can't report to someone who reports to them",
+  });
+
 /**
  * The department must be open (or the one they already have), and the
  * manager an active colleague who doesn't already work under them.
@@ -19,7 +25,7 @@ export interface CurrentPlacement {
 export class StaffChoices {
   constructor(private readonly list: StaffListRepository) {}
 
-  async assertValid(agencyId: string, current: CurrentPlacement | null, input: UpdateStaff) {
+  async assertValid(agencyId: string, current: CurrentPlacement | null, input: StaffFields) {
     const { people, departments } = await this.list.options(agencyId);
     const { departmentId, reportsToId } = input;
     const department = departments.find((d) => d.id === departmentId);
@@ -38,10 +44,7 @@ export class StaffChoices {
       throw new BadRequestException("reportsToId: Choose an active staff member");
     }
     if (current && (await this.wouldLoop(agencyId, current.id, reportsToId))) {
-      throw new BadRequestException({
-        code: "reports_to_loop",
-        message: "reportsToId: They can't report to someone who reports to them",
-      });
+      throw reportsToLoop();
     }
     return placement;
   }

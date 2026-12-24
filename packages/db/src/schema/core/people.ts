@@ -3,6 +3,7 @@ import {
   check,
   foreignKey,
   index,
+  integer,
   pgTable,
   text,
   timestamp,
@@ -55,6 +56,8 @@ export const users = pgTable(
     jobTitle: text("job_title"),
     // Staff only: the department their reports and changes are grouped under.
     departmentId: uuid("department_id"),
+    // Moves on with every change to their details, so an outdated staff form can't undo one.
+    version: integer("version").notNull().default(1),
     createdAt: createdAt(),
   },
   // Typed, because users and client_accounts refer to each other and TypeScript needs a place to stop.

@@ -40,7 +40,13 @@ beforeAll(async () => {
 describe("settings across agencies", () => {
   it("never changes or shows another agency's slide, department or staff member", async () => {
     const { slideId, departmentId, adminId } = beta;
-    const staffEdit = { name: "Taken", role: "admin", departmentId: null, reportsToId: null };
+    const staffEdit = {
+      name: "Taken",
+      role: "admin",
+      departmentId: null,
+      reportsToId: null,
+      version: 1,
+    };
     for (const [method, path, payload] of [
       ["PUT", `/api/settings/slides/${slideId}`, { title: "Taken", subtitle: null, hidden: true }],
       ["DELETE", `/api/settings/slides/${slideId}`, undefined],
@@ -50,6 +56,11 @@ describe("settings across agencies", () => {
       ["PUT", `/api/settings/staff/${adminId}`, staffEdit],
       ["PUT", `/api/settings/staff/${adminId}/active`, { active: false }],
       ["POST", `/api/settings/staff/${adminId}/invitation`, undefined],
+      ["DELETE", `/api/settings/staff/${adminId}/invitation`, undefined],
+      ["PUT", `/api/settings/staff/${adminId}/email`, { email: "taken@acme.test" }],
+      ["DELETE", `/api/settings/staff/${adminId}/email`, undefined],
+      ["GET", `/api/settings/staff/${adminId}/holdings`, undefined],
+      ["GET", `/api/settings/staff/${adminId}/role-change?role=super_admin`, undefined],
       ["GET", `/api/settings/permissions/people/${adminId}`, undefined],
       [
         "PUT",
@@ -83,7 +94,13 @@ describe("settings across agencies", () => {
   it("refuses a department or manager from another agency on a staff member", async () => {
     const acmeStaff = (await call("GET", "/api/settings/staff", host("acme"))).json().items;
     const acmeAdmin = acmeStaff.find((person: { role: string }) => person.role === "admin").id;
-    const base = { name: "Acme Admin", role: "admin", departmentId: null, reportsToId: null };
+    const base = {
+      name: "Acme Admin",
+      role: "admin",
+      departmentId: null,
+      reportsToId: null,
+      version: 1,
+    };
     for (const change of [{ departmentId: beta.departmentId }, { reportsToId: beta.adminId }]) {
       const res = await call("PUT", `/api/settings/staff/${acmeAdmin}`, host("acme"), {
         ...base,
@@ -91,5 +108,33 @@ describe("settings across agencies", () => {
       });
       expect(res.statusCode, JSON.stringify(change)).toBe(400);
     }
+  });
+
+  it("never hands work to another agency's staff, or offers them", async () => {
+    const acmeStaff = (await call("GET", "/api/settings/staff", host("acme"))).json().items;
+    const acmeAdmin = acmeStaff.find((person: { role: string }) => person.role === "admin").id;
+    const url = `/api/settings/staff/${acmeAdmin}`;
+    const holdings = await call("GET", `${url}/holdings`, host("acme"));
+    expect(holdings.statusCode).toBe(200);
+    expect(holdings.body).not.toContain(beta.adminId);
+    const toBeta = await call("GET", `${url}/holdings?to=${beta.adminId}`, host("acme"));
+    expect(toBeta.statusCode).toBe(400);
+    const off = { active: false, handOverToId: beta.adminId };
+    expect((await call("PUT", `${url}/active`, host("acme"), off)).statusCode).toBe(400);
+  });
+
+  it("confirms an email change only on the address of its own agency", async () => {
+    const { testApp } = agencies;
+    const changed = await call("PUT", `/api/settings/staff/${beta.adminId}/email`, host("beta"), {
+      email: "renamed-admin@beta.test",
+    });
+    expect(changed.statusCode, changed.body).toBe(200);
+    await testApp.mailSettled();
+    const [, token] = /#token=([\w-]{43})/.exec(
+      testApp.mail.lastTo("renamed-admin@beta.test")!.text,
+    )!;
+    const path = "/api/auth/email-change/check";
+    expect((await call("POST", path, host("acme"), { token })).statusCode).toBe(410);
+    expect((await call("POST", path, host("beta"), { token })).statusCode).toBe(200);
   });
 });

@@ -67,6 +67,9 @@ export const NOTIFICATION_KINDS = {
   "meetings.proposed": meetingKind(),
   "meetings.moved": meetingKind(),
   "meetings.handed_over": meetingKind(),
+  /** The client hears who leads it now; the new host, that it is theirs. */
+  "meetings.new_host": meetingKind(),
+  "meetings.host_assigned": meetingKind(),
   "meetings.confirmed": meetingKind(),
   "meetings.declined": meetingKind(),
   "meetings.cancelled": meetingKind(),

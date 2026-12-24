@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { invitationToken } from "../support/invitation-link";
 import { hostOf as host, startTestApp, type TestApp } from "../support/test-app";
 import { appCode, browserOn, setUpApp } from "../support/two-step";
 import { twoAgencies } from "../support/two-agencies";
@@ -28,11 +29,8 @@ describe("one-time links across agencies", () => {
 
 describe("invitations across agencies", () => {
   it("won't open or accept one agency's invitation on another agency's host", async () => {
-    await call("POST", "/api/invitations", host("beta"), { email: "new-hire@beta.test" });
-    await agencies.testApp.mailSettled();
-    const token = /#token=([\w-]{43})/.exec(
-      agencies.testApp.mail.lastTo("new-hire@beta.test")!.text,
-    )![1];
+    const { testApp, cookies } = agencies;
+    const token = await invitationToken(testApp, cookies.beta!, "beta", "new-hire@beta.test");
     const accept = { token, name: "Intruder", password: "a-brand-new-passphrase" };
     expect((await call("POST", "/api/invitations/check", host("acme"), { token })).statusCode).toBe(
       410,

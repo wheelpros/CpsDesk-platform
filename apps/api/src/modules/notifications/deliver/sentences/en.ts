@@ -13,6 +13,8 @@ export const en: Sentences = {
   "meetings.moved": (p, w) => `${iso(p.actor)} moved ${iso(p.topic)} to ${w}`,
   "meetings.handed_over": (p, w) =>
     `${iso(p.actor)} handed ${iso(p.topic)} on ${w} to someone else on your team`,
+  "meetings.new_host": (p, w) => `${iso(p.actor)} will now lead ${iso(p.topic)} on ${w}`,
+  "meetings.host_assigned": (p, w) => `${iso(p.actor)} asked you to lead ${iso(p.topic)} on ${w}`,
   "meetings.confirmed": (p, w) => `${iso(p.actor)} confirmed ${iso(p.topic)} on ${w}`,
   "meetings.declined": (p, w) => `${iso(p.actor)} declined ${iso(p.topic)}${w && ` on ${w}`}`,
   "meetings.cancelled": (p, w) => `${iso(p.actor)} cancelled ${iso(p.topic)} on ${w}`,

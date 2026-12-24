@@ -11,6 +11,7 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { joinedThroughGoogle } from "../support/google-only";
+import { invitationToken } from "../support/invitation-link";
 import { agencyIdOf } from "../support/people";
 import {
   freshAddress,
@@ -46,13 +47,22 @@ const post = (subdomain: string, url: string, payload: object, cookie?: string) 
     remoteAddress: freshAddress(),
   });
 
-const invite = (subdomain: string, email: string, cookie = directors[subdomain]) =>
-  post(subdomain, "/api/invitations", { email }, cookie);
+async function staffIdOf(subdomain: string, email: string): Promise<string> {
+  const people = await asOwner(subdomain, (tx) =>
+    tx.select({ id: users.id }).from(users).where(eq(users.email, email)),
+  );
+  return people[0]!.id;
+}
+
+const invite = (subdomain: string, id: string, cookie = directors[subdomain]) =>
+  post(subdomain, `/api/settings/staff/${id}/invitation`, {}, cookie);
 
 async function tokenFor(subdomain: string, email: string): Promise<string> {
-  expect((await invite(subdomain, email)).statusCode).toBe(202);
-  await testApp.mailSettled();
-  return /#token=([\w-]{43})/.exec(testApp.mail.lastTo(email)!.text)![1]!;
+  // An earlier test's invitation would still be inside its one-minute wait.
+  await asOwner(subdomain, (tx) =>
+    tx.update(accountTokens).set({ createdAt: sql`now() - interval '2 minutes'` }),
+  );
+  return invitationToken(testApp, directors[subdomain]!, subdomain, email);
 }
 
 async function asOwner<T>(subdomain: string, work: Parameters<typeof withTenant<T>>[2]) {
@@ -75,24 +85,27 @@ describe("sending an invitation", () => {
 
   it("is for the Director only, for now", async () => {
     const admin = await signIn(testApp.app, "acme", undefined, demoEmail("super_admin", "acme"));
-    expect((await invite("acme", inviteeEmail("acme"), admin)).statusCode).toBe(403);
-    expect((await invite("acme", inviteeEmail("acme"), "")).statusCode).toBe(401);
+    const id = await staffIdOf("acme", inviteeEmail("acme"));
+    expect((await invite("acme", id, admin)).statusCode).toBe(403);
+    expect((await invite("acme", id, "")).statusCode).toBe(401);
   });
 
   it("refuses someone who already has a password", async () => {
-    const res = await invite("acme", demoEmail("admin", "acme"));
+    const res = await invite("acme", await staffIdOf("acme", demoEmail("admin", "acme")));
     expect(res.statusCode).toBe(409);
   });
 
   it("refuses someone who already joined through Google", async () => {
     const email = demoEmail("account_manager", "acme");
     await joinedThroughGoogle(owner.db, await agencyIdOf(testApp.app, "acme"), email);
-    expect((await invite("acme", email)).statusCode).toBe(409);
+    expect((await invite("acme", await staffIdOf("acme", email))).statusCode).toBe(409);
   });
 
   it("can't reach another agency's people", async () => {
-    expect((await invite("acme", inviteeEmail("beta"))).statusCode).toBe(404);
-    expect((await invite("acme", "nobody@acme.test")).statusCode).toBe(404);
+    const theirs = await staffIdOf("beta", inviteeEmail("beta"));
+    for (const id of [theirs, crypto.randomUUID(), "nobody"]) {
+      expect((await invite("acme", id)).statusCode, id).toBe(404);
+    }
   });
 });
 

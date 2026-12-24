@@ -1,7 +1,7 @@
 import type { Locale } from "@cpsdesk/contracts";
 import { TWO_STEP_COPY, type TwoStepEvent } from "./two-step-email.copy";
 
-export type SecurityEvent = "newDevice" | "passwordChanged" | TwoStepEvent;
+export type SecurityEvent = "newDevice" | "passwordChanged" | "emailChanged" | TwoStepEvent;
 
 export interface EventCopy {
   subject: string;
@@ -42,6 +42,11 @@ export const SECURITY_COPY: Record<Locale, SecurityCopy> = {
         notYou:
           "If this was you, there is nothing to do. If not, reset your password now and tell your agency.",
       },
+      emailChanged: {
+        subject: "Your account has a new email",
+        body: "The email of your account was changed. You sign in with the new address from now on, and this one stops working.",
+        notYou: "If you didn't expect this, tell your agency now.",
+      },
       ...TWO_STEP_COPY.en,
     },
   },
@@ -65,6 +70,11 @@ export const SECURITY_COPY: Record<Locale, SecurityCopy> = {
         body: "تم تغيير كلمة مرور حسابك للتو.",
         notYou:
           "إذا كنت أنت فلا داعي لفعل شيء. وإن لم تكن أنت فأعد تعيين كلمة المرور الآن وأخبر وكالتك.",
+      },
+      emailChanged: {
+        subject: "لحسابك بريد إلكتروني جديد",
+        body: "تم تغيير بريد حسابك. ستسجّل الدخول بالعنوان الجديد من الآن فصاعدًا، ولن يعمل هذا العنوان بعد ذلك.",
+        notYou: "إذا لم تكن تتوقع ذلك فأخبر وكالتك الآن.",
       },
       ...TWO_STEP_COPY.ar,
     },
@@ -90,6 +100,11 @@ export const SECURITY_COPY: Record<Locale, SecurityCopy> = {
         notYou:
           "Si c'était vous, vous n'avez rien à faire. Sinon, réinitialisez votre mot de passe maintenant et prévenez votre agence.",
       },
+      emailChanged: {
+        subject: "Votre compte a une nouvelle adresse e-mail",
+        body: "L'adresse e-mail de votre compte a été modifiée. Vous vous connectez désormais avec la nouvelle adresse, et celle-ci ne fonctionne plus.",
+        notYou: "Si vous ne vous y attendiez pas, prévenez votre agence maintenant.",
+      },
       ...TWO_STEP_COPY.fr,
     },
   },
@@ -113,6 +128,11 @@ export const SECURITY_COPY: Record<Locale, SecurityCopy> = {
         body: "Das Passwort für Ihr Konto wurde soeben geändert.",
         notYou:
           "Waren Sie das, müssen Sie nichts tun. Falls nicht, setzen Sie Ihr Passwort jetzt zurück und informieren Sie Ihre Agentur.",
+      },
+      emailChanged: {
+        subject: "Ihr Konto hat eine neue E-Mail-Adresse",
+        body: "Die E-Mail-Adresse Ihres Kontos wurde geändert. Sie melden sich ab jetzt mit der neuen Adresse an, diese hier funktioniert nicht mehr.",
+        notYou: "Wenn Sie das nicht erwartet haben, informieren Sie jetzt Ihre Agentur.",
       },
       ...TWO_STEP_COPY.de,
     },
@@ -138,6 +158,11 @@ export const SECURITY_COPY: Record<Locale, SecurityCopy> = {
         notYou:
           "Si has sido tú, no tienes que hacer nada. Si no, restablece tu contraseña ahora y avisa a tu agencia.",
       },
+      emailChanged: {
+        subject: "Tu cuenta tiene un correo nuevo",
+        body: "Se ha cambiado el correo de tu cuenta. A partir de ahora inicias sesión con la nueva dirección y esta deja de funcionar.",
+        notYou: "Si no lo esperabas, avisa ahora a tu agencia.",
+      },
       ...TWO_STEP_COPY.es,
     },
   },
@@ -161,6 +186,11 @@ export const SECURITY_COPY: Record<Locale, SecurityCopy> = {
         body: "La password del tuo account è appena stata cambiata.",
         notYou:
           "Se sei stato tu, non devi fare nulla. In caso contrario, reimposta subito la password e avvisa la tua agenzia.",
+      },
+      emailChanged: {
+        subject: "Il tuo account ha una nuova email",
+        body: "L'email del tuo account è stata cambiata. D'ora in poi accedi con il nuovo indirizzo e questo non funziona più.",
+        notYou: "Se non te lo aspettavi, avvisa subito la tua agenzia.",
       },
       ...TWO_STEP_COPY.it,
     },

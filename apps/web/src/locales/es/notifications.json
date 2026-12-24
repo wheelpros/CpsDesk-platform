@@ -79,7 +79,9 @@
         "request_changed": "<b>{{actor}}</b> ha cambiado su solicitud: <b>{{topic}}</b>",
         "withdrawn": "<b>{{actor}}</b> ha retirado su solicitud: <b>{{topic}}</b>",
         "picked": "<b>{{actor}}</b> ha reservado un horario: <t>{{when}}</t>",
-        "handed_over": "<b>{{actor}}</b> ha pasado <b>{{topic}}</b> del <t>{{when}}</t> a otra persona de tu equipo"
+        "handed_over": "<b>{{actor}}</b> ha pasado <b>{{topic}}</b> del <t>{{when}}</t> a otra persona de tu equipo",
+        "new_host": "<b>{{actor}}</b> llevará ahora <b>{{topic}}</b> el <t>{{when}}</t>",
+        "host_assigned": "<b>{{actor}}</b> te ha pedido que lleves <b>{{topic}}</b> el <t>{{when}}</t>"
       },
       "content": {
         "awaiting_approval": "<b>{{title}}</b> está esperando tu aprobación",
