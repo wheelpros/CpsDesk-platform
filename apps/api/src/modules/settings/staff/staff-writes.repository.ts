@@ -18,6 +18,8 @@ import {
 } from "@cpsdesk/db";
 import { STAFF_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/invitation-lifetimes";
 import { issueInvitation } from "../../../core/auth/account-tokens/invitation/issue-invitation.repository";
+import { cancelLinks } from "../../../core/auth/account-tokens/issue-account-token.repository";
+import { forgetDevices } from "../../../core/auth/devices/known-devices.repository";
 import { DB } from "../../../core/database/database.module";
 
 export type InviteOutcome =
@@ -81,13 +83,7 @@ export class StaffWritesRepository {
         .update(users)
         .set({ status: active ? "active" : "deactivated" })
         .where(eq(users.id, id));
-      // Their open sessions end now, not on their next request.
-      if (!active) {
-        await tx
-          .update(sessions)
-          .set({ revokedAt: new Date() })
-          .where(and(eq(sessions.userId, id), isNull(sessions.revokedAt)));
-      }
+      if (!active) await endAccess(tx, id);
       await recordAudit(tx, agencyId, actor, {
         action: active ? "staff.reactivated" : "staff.deactivated",
         targetType: "user",
@@ -96,13 +92,18 @@ export class StaffWritesRepository {
     });
   }
 
-  /** A fresh link; the old one stops working. Null when they have already signed up. */
+  /**
+   * A fresh link; the old one stops working. Null when they have already
+   * signed up or are deactivated. The row is locked, so a deactivation at the
+   * same moment can't leave a working link behind.
+   */
   async reissueInvitation(agencyId: string, id: string, actor: Actor): Promise<string | null> {
     return withTenant(this.db, agencyId, async (tx) => {
       const [pending] = await tx
         .select({ id: users.id })
         .from(users)
-        .where(and(eq(users.id, id), not(joinedSql(users))));
+        .where(and(eq(users.id, id), eq(users.status, "active"), not(joinedSql(users))))
+        .for("update");
       if (!pending) return null;
       const token = await issueInvitation(tx, agencyId, {
         userId: id,
@@ -117,6 +118,19 @@ export class StaffWritesRepository {
       return token;
     });
   }
+}
+
+/**
+ * Open sessions end now, not on their next request. Links already emailed and
+ * trusted browsers must not work again if the person is reactivated later.
+ */
+async function endAccess(tx: TenantTx, userId: string): Promise<void> {
+  await tx
+    .update(sessions)
+    .set({ revokedAt: new Date() })
+    .where(and(eq(sessions.userId, userId), isNull(sessions.revokedAt)));
+  await cancelLinks(tx, userId);
+  await forgetDevices(tx, userId);
 }
 
 const editable = {

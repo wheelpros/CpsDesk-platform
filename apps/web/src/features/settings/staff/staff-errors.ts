@@ -18,6 +18,7 @@ const KNOWN = new Set([
   "reports_to_loop",
   "email_taken",
   "already_joined",
+  "staff_deactivated",
 ]);
 
 /** Why a staff or permission change was refused, in the reader's language. */

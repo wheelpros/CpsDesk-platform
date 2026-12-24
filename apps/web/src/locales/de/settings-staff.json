@@ -76,7 +76,8 @@
       "own_role": "Sie können die Berechtigungen Ihrer eigenen Rolle nicht ändern.",
       "reports_to_loop": "Dann wäre die Person jemandem unterstellt, der ihr selbst unterstellt ist.",
       "email_taken": "Für diese E-Mail-Adresse gibt es hier bereits ein Konto.",
-      "already_joined": "Die Person hat ihr Passwort bereits gewählt, es gibt keine Einladung zu senden."
+      "already_joined": "Die Person hat ihr Passwort bereits gewählt, es gibt keine Einladung zu senden.",
+      "staff_deactivated": "Dieses Konto ist deaktiviert. Reaktivieren Sie es zuerst und senden Sie dann die Einladung."
     }
   }
 }

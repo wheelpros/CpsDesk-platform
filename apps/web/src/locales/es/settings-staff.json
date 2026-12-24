@@ -76,7 +76,8 @@
       "own_role": "No puedes cambiar los permisos de tu propio rol.",
       "reports_to_loop": "Así dependería de alguien que depende de esa persona.",
       "email_taken": "Este correo ya tiene una cuenta aquí.",
-      "already_joined": "Ya eligió su contraseña, así que no hay invitación que enviar."
+      "already_joined": "Ya eligió su contraseña, así que no hay invitación que enviar.",
+      "staff_deactivated": "Esta cuenta está desactivada. Reactívala primero y después envía la invitación."
     }
   }
 }

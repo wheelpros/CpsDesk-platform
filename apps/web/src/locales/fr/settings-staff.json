@@ -76,7 +76,8 @@
       "own_role": "Vous ne pouvez pas modifier les autorisations de votre propre rôle.",
       "reports_to_loop": "Cette personne dépendrait alors de quelqu'un qui dépend d'elle.",
       "email_taken": "Cette adresse e-mail a déjà un compte ici.",
-      "already_joined": "Cette personne a déjà choisi son mot de passe : il n'y a pas d'invitation à envoyer."
+      "already_joined": "Cette personne a déjà choisi son mot de passe : il n'y a pas d'invitation à envoyer.",
+      "staff_deactivated": "Ce compte est désactivé. Réactivez-le d'abord, puis envoyez l'invitation."
     }
   }
 }

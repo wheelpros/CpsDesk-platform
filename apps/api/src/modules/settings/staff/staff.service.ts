@@ -138,6 +138,11 @@ export class StaffService {
   ): Promise<void> {
     const { viewer, target, row } = await this.pair(agency.id, inviter.id, id);
     this.assertMay(viewer, target, "edit");
+    if (row.status === "deactivated")
+      throw new ConflictException({
+        code: "staff_deactivated",
+        message: "Reactivate them before sending an invitation",
+      });
     const token = await this.writes.reissueInvitation(agency.id, id, actor);
     if (!token)
       throw new ConflictException({

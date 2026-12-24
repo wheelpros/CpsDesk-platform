@@ -76,7 +76,8 @@
       "own_role": "Non puoi cambiare i permessi del tuo ruolo.",
       "reports_to_loop": "Risponderebbe così a qualcuno che risponde a lui.",
       "email_taken": "Questa email ha già un account qui.",
-      "already_joined": "Ha già scelto la password, quindi non c'è un invito da inviare."
+      "already_joined": "Ha già scelto la password, quindi non c'è un invito da inviare.",
+      "staff_deactivated": "Questo account è disattivato. Riattivalo prima, poi invia l'invito."
     }
   }
 }

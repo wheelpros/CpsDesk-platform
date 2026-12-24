@@ -76,7 +76,8 @@
       "own_role": "You can't change the permissions of your own role.",
       "reports_to_loop": "That would make them report to someone who reports to them.",
       "email_taken": "This email already has an account here.",
-      "already_joined": "They've already set their password, so there's no invitation to send."
+      "already_joined": "They've already set their password, so there's no invitation to send.",
+      "staff_deactivated": "They're deactivated. Reactivate them first, then send the invitation."
     }
   }
 }
