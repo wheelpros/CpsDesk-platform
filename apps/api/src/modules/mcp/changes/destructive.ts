@@ -7,6 +7,8 @@ export const destructive: ReadonlySet<string> = new Set<ChangeName>([
   "remove_client_staff",
   "reject_sign_up_request",
   "update_client",
+  "withdraw_form",
+
   "update_project",
   "update_published_post",
   "schedule_post",

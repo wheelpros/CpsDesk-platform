@@ -73,7 +73,8 @@
       "clients_write": "Aggiungere e modificare clienti, rispondere alle richieste di registrazione, cambiare il personale assegnato e rimuovere le loro persone",
       "project_details_write": "Creare progetti e modificarne i dettagli",
       "work_notes_write": "Scrivere la tua nota sulle fasi e sui post a cui lavori",
-      "content_management_write": "Programmare post, modificare quelli programmati e pubblicati e chiedere l’approvazione dei clienti"
+      "content_management_write": "Programmare post, modificare quelli programmati e pubblicati e chiedere l’approvazione dei clienti",
+      "form_withdrawal_write": "Ritirare moduli inviati in revisione o già disponibili per i clienti"
     },
     "dates": "Collegata il {{connected}}, scade il {{expires}}",
     "stopped": "Collegata il {{connected}}, non funziona più dal {{expires}}. Ricollegala dall’app.",

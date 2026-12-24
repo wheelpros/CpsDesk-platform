@@ -8,6 +8,7 @@ import { ContentManagementChanges } from "../../content/content-management.chang
 import { PostNoteChanges } from "../../content/posts/own-part/own-note.changes";
 import { PhaseNoteChanges } from "../../projects/phases/own-part/own-note.changes";
 import { ProjectDetailChanges } from "../../projects/projects.changes";
+import { FormWithdrawalChanges } from "../../forms/build/form-withdrawal.changes";
 import { PageChanges } from "./page-changes";
 import { PageReads } from "./page-reads";
 
@@ -21,6 +22,7 @@ const changes = [
   ContentManagementChanges,
   PostApprovalChanges,
   PostNoteChanges,
+  FormWithdrawalChanges,
 ];
 
 /** A page adds its tools by listing their class above. */

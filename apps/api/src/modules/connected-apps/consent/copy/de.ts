@@ -61,5 +61,7 @@ export const de: AccessCopy = {
     "work_notes:write": "Eigene Notiz zu Phasen und Beiträgen schreiben, an denen Sie arbeiten",
     "content_management:write":
       "Beiträge planen, geplante und veröffentlichte bearbeiten und Kunden um Freigabe bitten",
+    "form_withdrawal:write":
+      "Zur Prüfung gesendete oder für Kunden freigegebene Formulare zurückziehen",
   },
 };

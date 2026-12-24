@@ -63,5 +63,7 @@ export const es: AccessCopy = {
     "work_notes:write": "Escribir tu nota en las fases y publicaciones en las que trabajas",
     "content_management:write":
       "Programar publicaciones, editar las programadas y publicadas y pedir la aprobación de los clientes",
+    "form_withdrawal:write":
+      "Retirar formularios enviados a revisión o ya disponibles para los clientes",
   },
 };

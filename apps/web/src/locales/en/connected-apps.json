@@ -73,7 +73,8 @@
       "clients_write": "Add and edit clients, answer sign-up requests, change their staff and remove their people",
       "project_details_write": "Create projects and edit their details",
       "work_notes_write": "Write your own note on the phases and posts you work on",
-      "content_management_write": "Schedule posts, edit scheduled and published ones, and ask clients to approve them"
+      "content_management_write": "Schedule posts, edit scheduled and published ones, and ask clients to approve them",
+      "form_withdrawal_write": "Take back forms already sent for review or released to clients"
     },
     "dates": "Connected {{connected}}, expires {{expires}}",
     "stopped": "Connected {{connected}}, stopped working {{expires}}. Connect it again from the app.",

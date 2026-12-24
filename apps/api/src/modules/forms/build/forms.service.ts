@@ -136,7 +136,8 @@ export class FormsService {
   ): Promise<void> {
     const viewer = await this.viewers.staff(agencyId, user);
     refuseUnless(await this.visible(agencyId, viewer, id), "withdraw");
-    await this.storage.removeQuietly(await this.writes.withdraw(agencyId, id, version, actor));
+    const files = await this.writes.withdraw(agencyId, id, version, actor);
+    await afterCommit(() => this.storage.removeQuietly(files));
   }
 
   /** In any status. Someone who could delete the version they saw is told when it has changed. */

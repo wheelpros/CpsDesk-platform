@@ -68,6 +68,7 @@ export const PAGE_SCOPES = [
   "project_details:write",
   "work_notes:write",
   "content_management:write",
+  "form_withdrawal:write",
 ] as const;
 export const CLIENT_SCOPES = [
   "my_overview:read",

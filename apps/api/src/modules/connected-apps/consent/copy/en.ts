@@ -59,5 +59,6 @@ export const en: AccessCopy = {
     "work_notes:write": "Write your own note on the phases and posts you work on",
     "content_management:write":
       "Schedule posts, edit scheduled and published ones, and ask clients to approve them",
+    "form_withdrawal:write": "Take back forms already sent for review or released to clients",
   },
 };

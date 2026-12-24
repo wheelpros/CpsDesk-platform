@@ -73,7 +73,8 @@
       "clients_write": "Ajouter et modifier des clients, répondre aux demandes d’inscription, changer le personnel affecté et retirer leurs membres",
       "project_details_write": "Créer des projets et modifier leurs détails",
       "work_notes_write": "Écrire votre note sur les phases et publications auxquelles vous participez",
-      "content_management_write": "Planifier des publications, modifier celles planifiées ou publiées et demander la validation des clients"
+      "content_management_write": "Planifier des publications, modifier celles planifiées ou publiées et demander la validation des clients",
+      "form_withdrawal_write": "Retirer des formulaires envoyés en relecture ou déjà disponibles pour les clients"
     },
     "dates": "Connectée le {{connected}}, expire le {{expires}}",
     "stopped": "Connectée le {{connected}}, ne fonctionne plus depuis le {{expires}}. Reconnectez-la depuis l’application.",

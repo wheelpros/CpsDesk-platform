@@ -69,5 +69,7 @@ export const fr: AccessCopy = {
       "Écrire votre note sur les phases et publications auxquelles vous participez",
     "content_management:write":
       "Planifier des publications, modifier celles planifiées ou publiées et demander la validation des clients",
+    "form_withdrawal:write":
+      "Retirer des formulaires envoyés en relecture ou déjà disponibles pour les clients",
   },
 };

@@ -61,6 +61,10 @@ export const rules: Record<Exclude<AccessScope, ClientScope>, AccessRule> = {
     required: "pages.content",
     optional: ["content.publish", "content.ask_approval", "content.view_all", "clients.view_all"],
   },
+  "form_withdrawal:write": {
+    required: "pages.forms",
+    optional: ["forms.review", "clients.view_all"],
+  },
   // Notes belong to whoever is on the phase or the post, so either page will do.
   "work_notes:write": {
     required: null,
