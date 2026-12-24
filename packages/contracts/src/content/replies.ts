@@ -136,7 +136,11 @@ export type ClientPost = z.infer<typeof clientPostSchema>;
 export const postSchema = z.discriminatedUnion("view", [staffPostSchema, clientPostSchema]);
 export type Post = z.infer<typeof postSchema>;
 
-export const createdPostSchema = z.object({ id: z.uuid() });
+export const createdPostSchema = z.object({
+  id: z.uuid(),
+  /** False when an earlier try with the same key had already made it, as it was sent then. */
+  isNew: z.boolean(),
+});
 export type CreatedPost = z.infer<typeof createdPostSchema>;
 
 /** On a client's profile: what the client sees, and what waits for their answer. */

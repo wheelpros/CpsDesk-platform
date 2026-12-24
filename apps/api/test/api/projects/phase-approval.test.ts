@@ -1,6 +1,7 @@
 import { phaseSchema } from "@cpsdesk/contracts";
 import { beforeAll, describe, expect, it } from "vitest";
 import { newestNotice } from "../notifications/notices";
+import { answerApproval } from "../support/answer-approval";
 import { clientPerson } from "../support/client-person";
 import { multipartFile } from "../support/multipart";
 import { signInAs } from "../support/people";
@@ -20,8 +21,27 @@ const approval = (id: string) => `${fixture().base()}/${id}/approval`;
 const ask = (id: string, memberId: string | null = null, cookie = fixture().manager) =>
   fixture().f.call(cookie, "POST", approval(id), { note: "Thoughts?", memberId });
 const answer = (cookie: string, id: string, body: object = approved) =>
-  fixture().f.call(cookie, "POST", `${approval(id)}/answer`, body);
+  answerApproval(fixture().f, cookie, `${fixture().base()}/${id}`, body);
 const member = () => clientPerson(fixture().f, fixture().testApp);
+
+const upload = (id: string, kind: string) => {
+  const { payload, contentType } = multipartFile("file", {
+    name: "a.pdf",
+    type: "application/pdf",
+    content: Buffer.from("%PDF-1.7 a"),
+  });
+  return fixture().testApp.app.inject({
+    method: "POST",
+    url: `${fixture().base()}/${id}/files?kind=${kind}`,
+    payload,
+    headers: {
+      host: hostOf("acme"),
+      origin: originOf("acme"),
+      cookie: fixture().manager,
+      "content-type": contentType,
+    },
+  });
+};
 
 async function askedDraft(memberId: string | null = null) {
   const id = await fixture().addPhase(fixture().manager, draft);
@@ -147,29 +167,30 @@ describe("a phase changed after it was approved", () => {
   });
 
   it("counts as edited when a file they see is added, not a team one", async () => {
-    const { testApp, manager, base, getPhase } = fixture();
+    const { manager, getPhase } = fixture();
     const id = await approvedDraft();
-    const upload = (kind: string) => {
-      const { payload, contentType } = multipartFile("file", {
-        name: "a.pdf",
-        type: "application/pdf",
-        content: Buffer.from("%PDF-1.7 a"),
-      });
-      return testApp.app.inject({
-        method: "POST",
-        url: `${base()}/${id}/files?kind=${kind}`,
-        payload,
-        headers: {
-          host: hostOf("acme"),
-          origin: originOf("acme"),
-          cookie: manager,
-          "content-type": contentType,
-        },
-      });
-    };
-    expect((await upload("team")).statusCode).toBe(201);
+    expect((await upload(id, "team")).statusCode).toBe(201);
     expect((await getPhase(manager, id)).json().approval).toBe("approved");
-    expect((await upload("client")).statusCode).toBe(201);
+    expect((await upload(id, "client")).statusCode).toBe(201);
     expect((await getPhase(manager, id)).json().approval).toBe("edited");
+  });
+});
+
+describe("a phase changed while the client is being asked", () => {
+  const revisionOf = async (id: string) =>
+    (await fixture().getPhase(owner, id)).json().rounds[0].revision;
+
+  it("stays open under a new revision when the words or a file they see change", async () => {
+    const { manager, editPhase } = fixture();
+    const { id } = await askedDraft();
+    await editPhase(manager, id, { ...draft, notes: "Only for the team" });
+    await upload(id, "team");
+    expect(await revisionOf(id)).toBe(1);
+
+    await editPhase(manager, id, { ...draft, title: "New title" });
+    expect(await revisionOf(id)).toBe(2);
+    await upload(id, "client");
+    expect(await revisionOf(id)).toBe(3);
+    expect((await answer(owner, id)).json().approval).toBe("approved");
   });
 });

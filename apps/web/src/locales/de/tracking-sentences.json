@@ -77,6 +77,7 @@
         "own_note_changed": "<who>{{who}}</who> hat die eigene Notiz zu <what>{{what}}</what> aktualisiert",
         "file_added": "<who>{{who}}</who> hat eine Datei zu <what>{{what}}</what> hinzugefügt",
         "file_removed": "<who>{{who}}</who> hat eine Datei aus <what>{{what}}</what> entfernt",
+        "client_notified": "<who>{{who}}</who> hat den Kunden über <what>{{what}}</what> informiert",
         "approval_asked": "<who>{{who}}</who> hat den Kunden um Freigabe von <what>{{what}}</what> gebeten",
         "approval_withdrawn": "<who>{{who}}</who> hat die Freigabeanfrage für <what>{{what}}</what> zurückgezogen",
         "approval_answered": "<who>{{who}}</who> hat die Freigabeanfrage für <what>{{what}}</what> beantwortet"

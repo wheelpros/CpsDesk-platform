@@ -55,6 +55,8 @@ export const projectPhases = pgTable(
     // Claimed once, in the transaction that first makes the phase live for the client.
     clientNotifiedAt: timestamp("client_notified_at", { withTimezone: true }),
     idempotencyKey: text("idempotency_key"),
+    // The form that saved last, so its own retry isn't taken for someone else's change.
+    lastSaveKey: text("last_save_key"),
     version: integer("version").notNull().default(1),
     createdAt: createdAt(),
     updatedAt: updatedAt(),

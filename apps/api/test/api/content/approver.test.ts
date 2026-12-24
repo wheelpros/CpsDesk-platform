@@ -2,6 +2,7 @@ import { postSchema } from "@cpsdesk/contracts";
 import { contentApprovalRounds, eq, withTenant } from "@cpsdesk/db";
 import { describe, expect, it } from "vitest";
 import { newestNotice } from "../notifications/notices";
+import { answerApproval } from "../support/answer-approval";
 import { clientPerson } from "../support/client-person";
 import { contentTestbed, createPost, getPost } from "./content-testbed";
 
@@ -9,11 +10,14 @@ const bed = contentTestbed();
 const member = (options?: { joined: boolean }) => clientPerson(bed.f, bed.testApp, options);
 const approved = { answer: "approved", comment: null };
 
+const approve = (cookie: string, id: string) =>
+  answerApproval(bed.f, cookie, `/api/content/${id}`, approved);
+
 async function askedOf(memberId: string | null) {
   const id = await createPost(bed, bed.as.manager);
   const url = `/api/content/${id}/approval`;
   const asked = await bed.f.call(bed.as.manager, "POST", url, { note: null, memberId });
-  return { id, asked, answer: `${url}/answer` };
+  return { id, asked };
 }
 
 const toAnswer = async (cookie: string): Promise<string[]> => {
@@ -24,7 +28,7 @@ const toAnswer = async (cookie: string): Promise<string[]> => {
 describe("choosing who approves a post", () => {
   it("tells only that person, and only they can answer", async () => {
     const chosen = await member();
-    const { id, asked, answer } = await askedOf(chosen.id);
+    const { id, asked } = await askedOf(chosen.id);
     expect(asked.statusCode, asked.body).toBe(201);
     expect(asked.json().waitingFor).toBe(chosen.name);
     const type = "content.awaiting_approval";
@@ -37,8 +41,8 @@ describe("choosing who approves a post", () => {
     expect(await toAnswer(bed.as.client)).not.toContain(id);
     expect(await toAnswer(chosen.cookie)).toContain(id);
 
-    expect((await bed.f.call(bed.as.client, "POST", answer, approved)).statusCode).toBe(403);
-    const answered = await bed.f.call(chosen.cookie, "POST", answer, approved);
+    expect((await approve(bed.as.client, id)).statusCode).toBe(403);
+    const answered = await approve(chosen.cookie, id);
     expect(answered.json()).toMatchObject({
       approval: "approved",
       waitingFor: null,
@@ -48,9 +52,9 @@ describe("choosing who approves a post", () => {
 
   it("asks the owner when nobody is chosen", async () => {
     const other = await member();
-    const { id, answer } = await askedOf(null);
+    const { id } = await askedOf(null);
     expect((await getPost(bed, other.cookie, id)).json().can.answer).toBe(false);
-    expect((await bed.f.call(bed.as.client, "POST", answer, approved)).statusCode).toBe(201);
+    expect((await approve(bed.as.client, id)).statusCode).toBe(201);
   });
 
   it("won't ask someone who isn't on the client's team, or hasn't joined", async () => {
@@ -62,25 +66,25 @@ describe("choosing who approves a post", () => {
 
   it("passes to the owner, who is told, when that person leaves the team", async () => {
     const leaver = await member();
-    const { id, answer } = await askedOf(leaver.id);
+    const { id } = await askedOf(leaver.id);
     const url = `/api/clients/${bed.f.northwind}/people/${leaver.id}`;
     expect((await bed.f.call(bed.as.director, "DELETE", url)).statusCode).toBe(204);
     expect(await newestNotice(bed, bed.as.client, "content.awaiting_approval")).toMatchObject({
       target: { id },
     });
-    expect((await bed.f.call(bed.as.client, "POST", answer, approved)).statusCode).toBe(201);
+    expect((await approve(bed.as.client, id)).statusCode).toBe(201);
   });
 
   it("lets anyone at the client answer an ask from before people were chosen", async () => {
     const other = await member();
-    const { id, answer } = await askedOf(null);
+    const { id } = await askedOf(null);
     await withTenant(bed.f.owner.db, bed.f.acmeId, (tx) =>
       tx
         .update(contentApprovalRounds)
         .set({ askedUserId: null })
         .where(eq(contentApprovalRounds.postId, id)),
     );
-    expect((await bed.f.call(other.cookie, "POST", answer, approved)).statusCode).toBe(201);
+    expect((await approve(other.cookie, id)).statusCode).toBe(201);
   });
 
   it("lists a client's people for staff on their team without the Clients page, never for clients", async () => {

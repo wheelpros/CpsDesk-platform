@@ -37,6 +37,9 @@ export const contentApprovalRounds = pgTable(
     postVersion: integer("post_version").notNull(),
     snapshot: jsonb("snapshot").$type<ContentSnapshot>().notNull(),
     askedAt: timestamp("asked_at", { withTimezone: true }).notNull().defaultNow(),
+    // Goes up each time what the client reviews changes while the ask is open.
+    revision: integer("revision").notNull().default(1),
+    revisedAt: timestamp("revised_at", { withTimezone: true }),
     outcome: text("outcome", { enum: APPROVAL_OUTCOMES }),
     answeredBy: uuid("answered_by"),
     comment: text("comment"),

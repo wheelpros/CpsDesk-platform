@@ -92,6 +92,7 @@ export const AUDIT_ACTIONS = {
   "content.own_note_changed": action("content"),
   "content.file_added": action("content", fileName),
   "content.file_removed": action("content", fileName),
+  "content.client_notified": action("content"),
   "content.approval_asked": action("content"),
   "content.approval_withdrawn": action("content"),
   "content.approval_answered": action("content", { answer: status("approval") }),

@@ -22,6 +22,7 @@ export const en: Sentences = {
   "meetings.withdrawn": (p) => `${iso(p.actor)} withdrew their request: ${iso(p.topic)}`,
   "meetings.picked": (p, w) => `${iso(p.actor)} booked a time: ${w}`,
   "content.awaiting_approval": (p) => `${iso(p.title)} is waiting for your approval`,
+  "content.published": (p) => `${iso(p.title)} is ready to view`,
   "content.approved": (p) => `${iso(p.actor)} approved ${iso(p.title)}`,
   "content.changes_requested": (p) => `${iso(p.actor)} asked for changes to ${iso(p.title)}`,
   "content.assigned": (p) => `${iso(p.actor)} added you to the post ${iso(p.title)}`,

@@ -76,6 +76,7 @@ export const NOTIFICATION_KINDS = {
   "meetings.picked": meetingKind(),
 
   "content.awaiting_approval": kind("content", "post", titled),
+  "content.published": kind("content", "post", titled),
   "content.approved": kind("content", "post", byActor),
   "content.changes_requested": kind("content", "post", byActor),
   "content.assigned": kind("content", "post", byActor),

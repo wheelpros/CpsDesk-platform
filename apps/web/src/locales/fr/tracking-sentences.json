@@ -77,6 +77,7 @@
         "own_note_changed": "<who>{{who}}</who> a mis à jour sa note sur <what>{{what}}</what>",
         "file_added": "<who>{{who}}</who> a ajouté un fichier à <what>{{what}}</what>",
         "file_removed": "<who>{{who}}</who> a retiré un fichier de <what>{{what}}</what>",
+        "client_notified": "<who>{{who}}</who> a informé le client de <what>{{what}}</what>",
         "approval_asked": "<who>{{who}}</who> a demandé au client d’approuver <what>{{what}}</what>",
         "approval_withdrawn": "<who>{{who}}</who> a retiré la demande d’approbation de <what>{{what}}</what>",
         "approval_answered": "<who>{{who}}</who> a répondu à la demande d’approbation de <what>{{what}}</what>"

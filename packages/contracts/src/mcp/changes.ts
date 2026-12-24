@@ -92,7 +92,7 @@ export const confirmInput = z.strictObject({
 const id = z.uuid();
 const chat = markChatSchema.pick({ seq: true }).extend({ id }).strict();
 const draft = createPostSchema
-  .omit({ publishNow: true, date: true, time: true, idempotencyKey: true })
+  .omit({ publishNow: true, keepDraft: true, date: true, time: true, idempotencyKey: true })
   .strict();
 const item = { reportId: id, activityId: id };
 const markNotices = readAllSchema

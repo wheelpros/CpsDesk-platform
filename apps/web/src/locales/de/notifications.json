@@ -82,6 +82,7 @@
       },
       "content": {
         "awaiting_approval": "<b>{{title}}</b> wartet auf Ihre Freigabe",
+        "published": "<b>{{title}}</b> ist bereit zum Ansehen",
         "approved": "<b>{{actor}}</b> hat <b>{{title}}</b> freigegeben",
         "changes_requested": "<b>{{actor}}</b> bittet um Änderungen an <b>{{title}}</b>",
         "assigned": "<b>{{actor}}</b> hat Sie dem Beitrag <b>{{title}}</b> zugeteilt"

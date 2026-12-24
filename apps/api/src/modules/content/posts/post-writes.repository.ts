@@ -10,6 +10,10 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
+import { isStale, type SaveBase } from "../../../core/database/save-base";
+import { reviewedPartChanged } from "../../approvals/approval-flow.repository";
+import { postApprovalStore } from "../approval/post-approval-store.repository";
+import { claimPostNotice, isPostLive } from "../going-live/post-notice.repository";
 import type { WantedTeammate } from "./post-teammates.repository";
 import { isClientLocked } from "./post-client-lock.repository";
 import { syncTeammates } from "./post-team-writes.repository";
@@ -32,16 +36,19 @@ export type PostValues = Pick<
   | "status"
 >;
 
-export type PostUpdateOutcome = "updated" | "stale" | "client_locked" | "gone";
+/** "announced": saved, and this save made it live for its client for the first time. */
+export type PostUpdateOutcome = "updated" | "announced" | "stale" | "client_locked" | "gone";
 
 /** What the client approved: once any of it changes, the approval no longer covers the post. */
+const REVIEWED = ["title", "caption", "link", "platform", "type", "shape"] as const;
 const reviewedChanged = (before: PostRow, after: PostValues) =>
-  before.title !== after.title || before.caption !== after.caption || before.link !== after.link;
+  REVIEWED.some((field) => before[field] !== after[field]);
 
 /** "isNew" is false when an earlier try with the same key already made the post. */
 export interface CreatedPostRow {
   id: string;
   isNew: boolean;
+  announced: boolean;
 }
 
 /** Changes to posts and their teams. Every query runs inside the agency's transaction. */
@@ -59,7 +66,13 @@ export class PostWritesRepository {
     return withTenant(this.db, agencyId, async (tx) => {
       const [made] = await tx
         .insert(contentPosts)
-        .values({ agencyId, ...values, createdBy: actor.userId, idempotencyKey })
+        .values({
+          agencyId,
+          ...values,
+          createdBy: actor.userId,
+          idempotencyKey,
+          lastSaveKey: idempotencyKey,
+        })
         .onConflictDoNothing()
         .returning({ id: contentPosts.id });
       if (!made) {
@@ -72,7 +85,7 @@ export class PostWritesRepository {
               eq(contentPosts.idempotencyKey, idempotencyKey!),
             ),
           );
-        return { id: earlier!.id, isNew: false };
+        return { id: earlier!.id, isNew: false, announced: false };
       }
       await syncTeammates(tx, agencyId, made.id, teammates, actor);
       await recordAudit(tx, agencyId, actor, {
@@ -81,7 +94,8 @@ export class PostWritesRepository {
         targetId: made.id,
         after: { title: values.title, client: values.clientAccountId, status: values.status },
       });
-      return { id: made.id, isNew: true };
+      const announced = await claimPostNotice(tx, agencyId, made.id, actor);
+      return { id: made.id, isNew: true, announced };
     });
   }
 
@@ -89,7 +103,7 @@ export class PostWritesRepository {
   async update(
     agencyId: string,
     postId: string,
-    version: number,
+    base: SaveBase,
     values: PostValues,
     teammates: readonly WantedTeammate[] | null,
     actor: Actor,
@@ -101,18 +115,23 @@ export class PostWritesRepository {
         .where(eq(contentPosts.id, postId))
         .for("update");
       if (!before) return "gone";
-      if (before.version !== version) return "stale";
+      if (isStale(before, base)) return "stale";
       if (before.clientAccountId !== values.clientAccountId && (await isClientLocked(tx, postId))) {
         return "client_locked";
       }
-      const approval =
-        before.approval === "approved" && reviewedChanged(before, values)
-          ? "edited"
-          : before.approval;
+      const wasLive = await isPostLive(tx, postId);
       await tx
         .update(contentPosts)
-        .set({ ...values, approval, version: before.version + 1, updatedAt: new Date() })
+        .set({
+          ...values,
+          version: before.version + 1,
+          lastSaveKey: base.saveKey ?? null,
+          updatedAt: new Date(),
+        })
         .where(eq(contentPosts.id, postId));
+      if (reviewedChanged(before, values)) {
+        await reviewedPartChanged(tx, postApprovalStore, postId);
+      }
       if (teammates) await syncTeammates(tx, agencyId, postId, teammates, actor);
       await recordAudit(tx, agencyId, actor, {
         action: "content.updated",
@@ -121,7 +140,8 @@ export class PostWritesRepository {
         before: { title: before.title, status: before.status, date: before.date },
         after: { title: values.title, status: values.status, date: values.date },
       });
-      return "updated";
+      const announced = !wasLive && (await claimPostNotice(tx, agencyId, postId, actor));
+      return announced ? "announced" : "updated";
     });
   }
 

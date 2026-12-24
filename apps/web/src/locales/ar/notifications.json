@@ -86,6 +86,7 @@
       },
       "content": {
         "awaiting_approval": "<b>{{title}}</b> بانتظار موافقتك",
+        "published": "<b>{{title}}</b> جاهز للعرض",
         "approved": "وافق <b>{{actor}}</b> على <b>{{title}}</b>",
         "changes_requested": "طلب <b>{{actor}}</b> تعديلات على <b>{{title}}</b>",
         "assigned": "أضافك <b>{{actor}}</b> إلى المنشور <b>{{title}}</b>"

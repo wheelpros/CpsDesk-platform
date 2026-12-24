@@ -80,6 +80,8 @@ describe("phases across agencies", () => {
     teammates: [],
   };
 
+  const seen = { roundId: "00000000-0000-4000-8000-000000000000", revision: 1 };
+
   async function betaPhase() {
     const [betaClient] = await clientsOf("beta");
     const project = await call("POST", "/api/projects", host("beta"), {
@@ -113,7 +115,7 @@ describe("phases across agencies", () => {
       ["PUT", `${one}/my-note`, { workNote: "From another agency" }],
       ["POST", `${one}/approval`, { note: null }],
       ["DELETE", `${one}/approval`, undefined],
-      ["POST", `${one}/approval/answer`, { answer: "approved", comment: null }],
+      ["POST", `${one}/approval/answer`, { answer: "approved", comment: null, ...seen }],
       ["DELETE", one, { confirm: "DELETE" }],
     ] as const) {
       expect((await call(method, url, host("acme"), payload)).statusCode, `${method} ${url}`).toBe(

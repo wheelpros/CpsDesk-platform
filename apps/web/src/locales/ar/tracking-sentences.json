@@ -77,6 +77,7 @@
         "own_note_changed": "حدّث <who>{{who}}</who> ملاحظته على <what>{{what}}</what>",
         "file_added": "أضاف <who>{{who}}</who> ملفًا إلى <what>{{what}}</what>",
         "file_removed": "أزال <who>{{who}}</who> ملفًا من <what>{{what}}</what>",
+        "client_notified": "أبلغ <who>{{who}}</who> العميل بـ <what>{{what}}</what>",
         "approval_asked": "طلب <who>{{who}}</who> موافقة العميل على <what>{{what}}</what>",
         "approval_withdrawn": "سحب <who>{{who}}</who> طلب الموافقة على <what>{{what}}</what>",
         "approval_answered": "ردّ <who>{{who}}</who> على طلب الموافقة على <what>{{what}}</what>"

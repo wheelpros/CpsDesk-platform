@@ -8,13 +8,14 @@ import {
   eq,
   inArray,
   recordAudit,
-  sql,
   withTenant,
   type Actor,
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import type { PutResult } from "../../../core/storage/storage.service";
+import { reviewedPartChanged } from "../../approvals/approval-flow.repository";
+import { postApprovalStore } from "../approval/post-approval-store.repository";
 import { postScope } from "../content-scope";
 import type { ContentViewer } from "../content-viewer";
 import type { ContentFileRow } from "../posts/posts.repository";
@@ -28,9 +29,8 @@ export interface NewContentFile extends PutResult {
 
 export type AddOutcome = "added" | "full" | "gone";
 
-/** Pictures the client reviewed: changing them means the approval no longer covers the post. */
-const markEdited = sql`case when "content_posts"."approval" = 'approved' then 'edited'
-  else "content_posts"."approval" end`;
+/** What the client reviews besides the words. */
+const isReviewed = (purpose: ContentFileRow["purpose"]) => purpose === "image";
 
 /** content_files rows. The post is locked first, so two uploads can't both take the last place. */
 @Injectable()
@@ -66,11 +66,8 @@ export class ContentFilesRepository {
           createdBy: actor.userId,
         })
         .returning({ id: contentFiles.id });
-      if (file.purpose === "image") {
-        await tx
-          .update(contentPosts)
-          .set({ approval: markEdited })
-          .where(eq(contentPosts.id, file.postId));
+      if (isReviewed(file.purpose)) {
+        await reviewedPartChanged(tx, postApprovalStore, file.postId);
       }
       await recordAudit(tx, agencyId, actor, {
         action: "content.file_added",
@@ -95,12 +92,7 @@ export class ContentFilesRepository {
         .where(and(eq(contentFiles.id, fileId), eq(contentFiles.postId, postId)))
         .returning();
       if (!removed) return null;
-      if (removed.purpose === "image") {
-        await tx
-          .update(contentPosts)
-          .set({ approval: markEdited })
-          .where(eq(contentPosts.id, postId));
-      }
+      if (isReviewed(removed.purpose)) await reviewedPartChanged(tx, postApprovalStore, postId);
       await recordAudit(tx, agencyId, actor, {
         action: "content.file_removed",
         targetType: "content_post",

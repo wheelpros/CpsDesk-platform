@@ -36,6 +36,7 @@ export const ar: Sentences = {
   "meetings.withdrawn": (p) => `سحب ${iso(p.actor)} طلب الاجتماع: ${iso(p.topic)}`,
   "meetings.picked": (p, w) => `حجز ${iso(p.actor)} موعدًا: ${w}`,
   "content.awaiting_approval": (p) => `${iso(p.title)} بانتظار موافقتك`,
+  "content.published": (p) => `${iso(p.title)} جاهز للعرض`,
   "content.approved": (p) => `وافق ${iso(p.actor)} على ${iso(p.title)}`,
   "content.changes_requested": (p) => `طلب ${iso(p.actor)} تعديلات على ${iso(p.title)}`,
   "content.assigned": (p) => `أضافك ${iso(p.actor)} إلى المنشور ${iso(p.title)}`,

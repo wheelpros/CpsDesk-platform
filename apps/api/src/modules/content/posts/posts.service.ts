@@ -23,6 +23,7 @@ import {
   canManagePost,
   canPublish,
 } from "../content-rules";
+import { PostGoingLiveService } from "../going-live/post-going-live.service";
 import { AssignmentNotifier } from "../notify/assignment-notifier";
 import { ContentViewerService, type ContentViewer } from "../content-viewer";
 import { PostChecks } from "./post-checks";
@@ -50,6 +51,7 @@ export class PostsService {
     private readonly storage: StorageService,
     private readonly checks: PostChecks,
     private readonly assignments: AssignmentNotifier,
+    private readonly goingLive: PostGoingLiveService,
   ) {}
 
   async page(agencyId: string, user: UserRow, query: ContentListQuery): Promise<ContentPage> {
@@ -113,7 +115,7 @@ export class PostsService {
     if (!canCreate(viewer)) throw new ForbiddenException("You can't create posts");
     const values = await this.checks.valuesFor(agencyId, viewer, input);
     const teammates = await this.checks.checkTeam(agencyId, input.clientId, input.teammates, []);
-    const { id, isNew } = await this.writes.create(
+    const { id, isNew, announced } = await this.writes.create(
       agencyId,
       values,
       teammates,
@@ -129,7 +131,8 @@ export class PostsService {
         user,
       );
     }
-    return { id };
+    await this.goingLive.saved(agencyId, id, announced);
+    return { id, isNew };
   }
 
   async update(
@@ -148,14 +151,7 @@ export class PostsService {
     const teammates = canManagePost(viewer, facts)
       ? await this.checks.checkTeam(agencyId, input.clientId, input.teammates, already)
       : null;
-    const outcome = await this.writes.update(
-      agencyId,
-      postId,
-      input.version,
-      values,
-      teammates,
-      actor,
-    );
+    const outcome = await this.writes.update(agencyId, postId, input, values, teammates, actor);
     if (outcome === "gone") throw notFound();
     if (outcome === "stale") throw new ConflictException(STALE_POST);
     if (outcome === "client_locked") throw clientLocked();
@@ -172,6 +168,7 @@ export class PostsService {
       },
       user,
     );
+    await this.goingLive.saved(agencyId, postId, outcome === "announced");
     return this.get(agencyId, user, postId);
   }
 

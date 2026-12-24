@@ -83,6 +83,7 @@
       },
       "content": {
         "awaiting_approval": "<b>{{title}}</b> attende la tua approvazione",
+        "published": "<b>{{title}}</b> è pronto da vedere",
         "approved": "<b>{{actor}}</b> ha approvato <b>{{title}}</b>",
         "changes_requested": "<b>{{actor}}</b> ha chiesto modifiche a <b>{{title}}</b>",
         "assigned": "<b>{{actor}}</b> ti ha aggiunto al post <b>{{title}}</b>"
