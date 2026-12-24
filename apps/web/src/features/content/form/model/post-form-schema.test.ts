@@ -1,12 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  emptyPost,
-  postBodyOf,
-  postForm,
-  postFormFor,
-  PUBLIC_POST,
-  stageAfterSave,
-} from "./post-form-schema";
+import { emptyPost, postBodyOf, postForm, postFormFor, PUBLIC_POST } from "./post-form-schema";
+import { scheduleBody } from "@/features/work-form/model/schedule";
 import { newMember } from "@/shared/team/team-member";
 import { stepsWithErrors } from "@/shared/ui/form-steps/steps";
 import { POST_STEP_FIELDS, POST_STEPS } from "./post-steps";
@@ -20,32 +14,20 @@ const values = (overrides: Partial<ReturnType<typeof emptyPost>> = {}) => ({
 
 describe("postBodyOf", () => {
   it("sends empty fields as none and a public post without a client", () => {
-    const body = postBodyOf(values({ clientId: PUBLIC_POST, link: "  ", notes: " " }), "draft");
+    const unplanned = scheduleBody({ date: "", time: "" }, "draft");
+    const body = postBodyOf(values({ clientId: PUBLIC_POST, link: "  ", notes: " " }), unplanned);
     expect(body).toMatchObject({ clientId: null, link: null, notes: null, platform: null });
   });
 
-  it("publishes now without a date, and schedules with one", () => {
-    expect(postBodyOf(values({ time: "10:00" }), "publish")).toMatchObject({
-      publishNow: true,
-      date: null,
-      time: null,
-    });
-    expect(postBodyOf(values({ date: "2027-01-05", time: "09:30" }), "publish")).toMatchObject({
-      publishNow: false,
-      date: "2027-01-05",
-      time: "09:30",
-    });
-  });
-
-  it("keeps a draft without a date, whatever was picked", () => {
-    const body = postBodyOf(values({ date: "2027-01-05", time: "09:30" }), "draft");
-    expect(body).toMatchObject({ publishNow: false, date: null, time: null });
+  it("sends the schedule it is given, not the picked one", () => {
+    const planned = scheduleBody({ date: "2027-01-05", time: "09:30" }, "draft");
+    expect(postBodyOf(values(), planned)).toMatchObject(planned);
   });
 });
 
 describe("postFormFor", () => {
   const messages = (canPublish: boolean, overrides: Partial<ReturnType<typeof emptyPost>>) => {
-    const result = postFormFor(canPublish).safeParse(values(overrides));
+    const result = postFormFor({ canPublish, today: "2026-12-24" }).safeParse(values(overrides));
     if (result.success) return {};
     return Object.fromEntries(result.error.issues.map((issue) => [issue.path[0], issue.message]));
   };
@@ -62,7 +44,7 @@ describe("postFormFor", () => {
   });
 
   it("needs the time of a scheduled post", () => {
-    expect(messages(true, { date: "2027-01-05" })).toEqual({ time: "content.form.timeRequired" });
+    expect(messages(true, { date: "2027-01-05" })).toEqual({ time: "workForm.timeRequired" });
     expect(messages(true, { date: "2027-01-05", time: "09:30" })).toEqual({});
   });
 
@@ -70,16 +52,8 @@ describe("postFormFor", () => {
     const words = "a".repeat(5000);
     expect(messages(true, { caption: `<p><strong>${words}</strong></p>` })).toEqual({});
     expect(messages(true, { caption: `<p>${words}b</p>` })).toEqual({
-      caption: "content.form.tooLong",
+      caption: "shared.tooLong",
     });
-  });
-});
-
-describe("stageAfterSave", () => {
-  it("follows the button pressed and the date", () => {
-    expect(stageAfterSave(values(), "publish")).toBe("live");
-    expect(stageAfterSave(values({ date: "2027-01-05" }), "publish")).toBe("scheduled");
-    expect(stageAfterSave(values({ date: "2027-01-05" }), "draft")).toBe("draft");
   });
 });
 

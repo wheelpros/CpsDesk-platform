@@ -4,8 +4,10 @@ import {
   CONTENT_TYPES,
   type ContentOptions,
 } from "@cpsdesk/contracts";
-import { Controller, type UseFormReturn } from "react-hook-form";
+import { Controller, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { TitleField } from "@/features/work-form/fields/title-field";
+import { useErrorOf } from "@/shared/hooks/use-error-of";
 import { cn } from "@/shared/lib/cn";
 import { Combobox } from "@/shared/ui/combobox";
 import { FormField } from "@/shared/ui/form-field";
@@ -16,7 +18,6 @@ import { PUBLIC_POST, type PostFormValues } from "../../model/post-form-schema";
 const PLATFORMS = ["Instagram", "Facebook", "TikTok", "LinkedIn", "X", "YouTube", "Snapchat"];
 
 interface PostDetailsFieldsProps {
-  form: UseFormReturn<PostFormValues>;
   options: ContentOptions;
   /** A client was asked about the post or sees it, so it stays with them. */
   clientLocked: boolean;
@@ -26,29 +27,15 @@ interface PostDetailsFieldsProps {
 
 /** Who the post is for, its title, type and platform. */
 export function PostDetailsFields(props: PostDetailsFieldsProps) {
-  const { form, disabled } = props;
+  const { disabled } = props;
   const { t } = useTranslation();
-  const { errors } = form.formState;
-  const errorOf = (name: "title" | "platform") => errors[name] && t(errors[name].message!);
-  const field = (name: "title" | "platform") =>
-    form.register(name, { onChange: () => form.clearErrors(name) });
+  const form = useFormContext<PostFormValues>();
+  const errorOf = useErrorOf(form);
 
   return (
     <div className="grid gap-4.5 tablet:grid-cols-2">
       <ClientField {...props} />
-      <FormField label={t("content.form.title")} error={errorOf("title")}>
-        {({ id, describedBy, isInvalid }) => (
-          <Input
-            id={id}
-            dir="auto"
-            maxLength={CONTENT_TITLE_MAX_LENGTH}
-            aria-required
-            aria-describedby={describedBy}
-            aria-invalid={isInvalid || undefined}
-            {...field("title")}
-          />
-        )}
-      </FormField>
+      <TitleField label={t("content.form.title")} maxLength={CONTENT_TITLE_MAX_LENGTH} />
       <Controller
         control={form.control}
         name="type"
@@ -80,7 +67,7 @@ export function PostDetailsFields(props: PostDetailsFieldsProps) {
             list="content-platforms"
             aria-describedby={describedBy}
             aria-invalid={isInvalid || undefined}
-            {...field("platform")}
+            {...form.register("platform", { onChange: () => form.clearErrors("platform") })}
           />
         )}
       </FormField>
@@ -95,8 +82,9 @@ export function PostDetailsFields(props: PostDetailsFieldsProps) {
 
 /** The client picker. Publishers may also choose a public post, which every client sees. */
 function ClientField(props: PostDetailsFieldsProps) {
-  const { form, options, clientLocked, onClient, disabled } = props;
+  const { options, clientLocked, onClient, disabled } = props;
   const { t } = useTranslation();
+  const form = useFormContext<PostFormValues>();
   const clientId = form.watch("clientId");
   const error = form.formState.errors.clientId?.message;
   const chosen =

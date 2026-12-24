@@ -6,21 +6,13 @@
       "editTitle": "Modifier la demande",
       "editSubtitle": "Les changements apparaissent immédiatement sur le formulaire.",
       "backToInquiry": "Retour à la demande",
-      "back": "Retour",
-      "next": "Suivant",
       "create": "Créer la demande",
       "save": "Enregistrer les modifications",
       "created": "{{name}} est prête à être partagée.",
       "saved": "{{name}} a été enregistrée.",
       "stale": "Quelqu'un d'autre a modifié cette demande pendant que vous l'éditiez. Rechargez pour voir ses changements, puis refaites les vôtres.",
-      "fixSteps": "Vérifiez {{steps}} avant d'enregistrer.",
-      "leave": {
-        "title": "Quitter sans enregistrer ?",
-        "body": "Vos modifications de cette demande seront perdues."
-      },
       "steps": {
         "label": "Étapes de la demande",
-        "needsFix": "à corriger",
         "details": {
           "title": "Informations",
           "audience": "Les visiteurs voient",

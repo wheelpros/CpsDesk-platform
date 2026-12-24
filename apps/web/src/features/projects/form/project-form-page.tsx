@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
+import { TO_EDIT } from "@/shared/lib/to-edit";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { projectFormOptionsQuery, projectQuery } from "../projects-queries";
 import { ProjectForm } from "./project-form";
@@ -45,11 +46,15 @@ export function EditProjectPage() {
 function FormLoader({ projectId }: { projectId?: string }) {
   const user = useSignedInUser();
   const options = useQuery({ ...projectFormOptionsQuery, enabled: user.kind === "staff" });
-  const project = useQuery({ ...projectQuery(projectId ?? ""), enabled: Boolean(projectId) });
+  const project = useQuery({
+    ...projectQuery(projectId ?? ""),
+    ...TO_EDIT,
+    enabled: Boolean(projectId),
+  });
   if (user.kind !== "staff") return <LoadFailure status={403} />;
   const failed = options.error ?? (projectId ? project.error : null);
   if (failed) return <LoadFailure error={failed} />;
-  if (!options.data || (projectId && !project.data)) {
+  if (!options.data || (projectId && !project.isFetchedAfterMount)) {
     return <Skeleton className="h-96 rounded-panel" />;
   }
   const existing = project.data?.view === "staff" ? project.data : undefined;

@@ -1,7 +1,10 @@
 import type { ActivityReport, ReportOptions } from "@cpsdesk/contracts";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Send } from "lucide-react";
 import { FormProvider, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/shared/ui/button";
+import { SteppedForm } from "@/shared/ui/form-steps/stepped-form";
 import { useStepNavigation } from "@/shared/ui/form-steps/use-step-navigation";
 import { ActivityList } from "../../activities/editor/activity-list";
 import { LoadTemplate } from "../../activities/editor/load-template";
@@ -10,7 +13,6 @@ import { usePersonName } from "../../people/use-person-name";
 import { CancelLink } from "../common/cancel-link";
 import { ReportStepHeading } from "../common/report-step-heading";
 import { REQUEST_STEPS, type RequestStep } from "../common/report-steps";
-import { SteppedForm } from "../common/stepped-form";
 import { RequestDetailsStep } from "./request-details-step";
 import { RequestPreviewStep } from "./request-preview-step";
 import {
@@ -56,15 +58,20 @@ export function RequestForm({ options, report, step, onStep }: RequestFormProps)
   return (
     <FormProvider {...form}>
       <SteppedForm
-        steps={REQUEST_STEPS}
+        label={t("reports.form.steps.label")}
+        steps={REQUEST_STEPS.map((id) => ({ id, title: t(`reports.form.steps.${id}.title`) }))}
         step={step}
         failed={failed}
         onStep={goTo}
         onSubmit={() => void form.handleSubmit((values) => save(values), openFirstFailed)()}
-        submitLabel={t(report ? "reports.form.saveChanges" : "reports.form.sendRequest")}
         cancel={<CancelLink reportId={report?.id} tab="team" />}
+        finish={
+          <Button key="submit" type="submit" disabled={isPending} aria-busy={isPending}>
+            <Send aria-hidden className="rtl:-scale-x-100" />
+            {t(report ? "reports.form.saveChanges" : "reports.form.sendRequest")}
+          </Button>
+        }
         problem={problem}
-        pending={isPending}
         unsaved={() => isDirty && !hasSaved()}
       >
         <div hidden={step !== "details"}>

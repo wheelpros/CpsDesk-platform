@@ -14,26 +14,21 @@ for (const { agency, copy } of [
     const { leaveForm, leave, stay, cancel } = copy.shared;
     const inquiry = copy.inquiries.builder;
 
-    for (const { path, field, back, title } of [
+    for (const { path, field, back } of [
       {
         path: "/content/new",
         field: copy.content.form.title,
         back: copy.content.backToContent,
-        title: leaveForm.title,
       },
       {
         path: "/projects/new",
         field: copy.projects.form.title,
         back: copy.projects.backToList,
-        title: leaveForm.title,
       },
-      { path: "/inquiries/new", field: inquiry.title, back: cancel, title: inquiry.leave.title },
+      { path: "/inquiries/new", field: inquiry.title, back: cancel },
     ]) {
       test(`${path} asks only once something was typed`, async ({ page }) => {
-        const leaving = () =>
-          back === cancel
-            ? page.getByRole("button", { name: back, exact: true }).click()
-            : page.getByRole("link", { name: back }).click();
+        const leaving = () => page.getByRole("link", { name: back, exact: true }).click();
         const input = page.getByLabel(field, { exact: true });
 
         await page.goto(agencyUrl(agency, path));
@@ -45,7 +40,7 @@ for (const { agency, copy } of [
         await page.goto(agencyUrl(agency, path));
         await input.fill("Half written");
         await leaving();
-        const dialog = page.getByRole("alertdialog", { name: title });
+        const dialog = page.getByRole("alertdialog", { name: leaveForm.title });
         await expect(dialog).toBeVisible();
         await expectNoViolations(page);
         await dialog.getByRole("button", { name: stay }).click();

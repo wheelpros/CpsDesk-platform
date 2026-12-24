@@ -1,0 +1,28 @@
+{
+  "workForm": {
+    "link": "Link",
+    "linkInvalid": "Enter a web address starting with http:// or https://",
+    "priority": "Priority",
+    "dueDate": "Due date",
+    "notes": "Notes for the team",
+    "noNotes": "No notes yet.",
+    "when": "When it goes out",
+    "date": "Publish date",
+    "time": "Time",
+    "timeRequired": "Pick the time it goes out.",
+    "pastDate": "Pick today or a later day.",
+    "saveDraft": "Save draft",
+    "saveChanges": "Save changes",
+    "saveAndAsk": "Save and ask",
+    "unpublish": {
+      "action": "Unpublish",
+      "title": "Unpublish this?",
+      "body": "It goes back to a draft and the client no longer sees it. Everything in it stays, and its date stays as the planned one."
+    },
+    "saved": "{{name}} was saved.",
+    "filesFailed": "It was saved, but these files weren't updated: {{names}}. Try them again.",
+    "heldBack": "It was saved but not published, because these files weren't updated: {{names}}. Fix them, then publish.",
+    "publishFailed": "It was saved, but it couldn't be published. Open it and try publishing again.",
+    "stale": "Someone else changed this while you were editing. Reload the page to see their changes."
+  }
+}

@@ -119,6 +119,12 @@
       "undo": "Undo",
       "save": "Save changes",
       "saved": "Changes saved."
+    },
+    "steps": {
+      "needsFix": "Needs a fix",
+      "fix": "Fix the marked fields in: {{steps}}.",
+      "back": "Back",
+      "next": "Next"
     }
   },
   "demo": {

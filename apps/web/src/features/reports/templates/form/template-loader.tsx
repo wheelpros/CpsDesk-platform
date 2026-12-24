@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { Skeleton } from "@/shared/ui/skeleton";
-import { reportOptionsQuery, reportTemplatesQuery, TO_EDIT } from "../../reports-queries";
+import { TO_EDIT } from "@/shared/lib/to-edit";
+import { reportOptionsQuery, reportTemplatesQuery } from "../../reports-queries";
 import { TemplateForm } from "./template-form";
 
 /** The form once the viewer's rights, and the template being edited, are in. */

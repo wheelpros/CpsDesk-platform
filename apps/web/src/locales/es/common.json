@@ -120,6 +120,12 @@
       "undo": "Deshacer",
       "save": "Guardar cambios",
       "saved": "Cambios guardados."
+    },
+    "steps": {
+      "needsFix": "Hay que corregirlo",
+      "fix": "Corrige los campos marcados en: {{steps}}.",
+      "back": "Atrás",
+      "next": "Siguiente"
     }
   },
   "demo": {

@@ -17,6 +17,7 @@ const LANGUAGES = [
     subdomain: "acme",
     client: "Northwind Trading",
     m: en.content,
+    form: en.workForm,
     team: en.workTeam,
     files: en.projects.files,
     estimates: en.estimates,
@@ -28,6 +29,7 @@ const LANGUAGES = [
     subdomain: "beta",
     client: "مطاعم الواحة",
     m: ar.content as unknown as Copy,
+    form: ar.workForm as unknown as typeof en.workForm,
     team: ar.workTeam as unknown as typeof en.workTeam,
     files: ar.projects.files as unknown as typeof en.projects.files,
     estimates: ar.estimates as unknown as typeof en.estimates,
@@ -56,7 +58,7 @@ async function expectNoSideScroll(page: Page) {
 }
 
 for (const language of LANGUAGES) {
-  const { name, subdomain, client, m, team, files, estimates, approvals, shared } = language;
+  const { name, subdomain, client, m, form, team, files, estimates, approvals, shared } = language;
   test.describe(`Content in ${name}`, () => {
     test("an assignee enters minutes before starting work", async ({ page }) => {
       test.slow();
@@ -66,13 +68,13 @@ for (const language of LANGUAGES) {
       await page.getByRole("combobox", { name: m.form.client }).click();
       await page.getByRole("option", { name: m.form.publicClient }).click();
       await page.getByLabel(m.form.title, { exact: true }).fill(title);
-      await page.getByRole("button", { name: m.form.next }).click();
+      await page.getByRole("button", { name: shared.steps.next }).click();
       await page.getByRole("combobox", { name: team.add }).click();
       await page
         .getByRole("option", { name: subdomain === "acme" ? /Acme Director/ : /مدير بيتا/ })
         .click();
       await page.getByLabel(estimates.require).check();
-      await page.getByRole("button", { name: m.form.saveDraft, exact: true }).click();
+      await page.getByRole("button", { name: form.saveDraft, exact: true }).click();
       await page.getByRole("tab", { name: m.details.tabs.team }).click();
       await page.getByRole("combobox", { name: m.work.mine }).click();
       await page.getByRole("option", { name: team.status.in_progress }).click();
@@ -118,37 +120,37 @@ for (const language of LANGUAGES) {
       await expectNoSideScroll(page);
 
       // Next checks the step first: without a title it stays here and says why.
-      await page.getByRole("button", { name: m.form.next }).click();
+      await page.getByRole("button", { name: shared.steps.next }).click();
       await expect(page.getByText(m.form.titleRequired)).toBeVisible();
       await expect(page.getByText(m.form.clientRequired)).toBeVisible();
       await expect(page.getByRole("heading", { level: 2, name: m.steps.team.title })).toBeHidden();
 
       // Saving does the same, and names the step to fix.
-      await page.getByRole("button", { name: m.form.saveDraft, exact: true }).click();
+      await page.getByRole("button", { name: form.saveDraft, exact: true }).click();
       await expect(
-        page.getByRole("alert").filter({ hasText: m.form.fixSteps.split("{{")[0]!.trim() }),
+        page.getByRole("alert").filter({ hasText: shared.steps.fix.split("{{")[0]!.trim() }),
       ).toBeVisible();
       await expect(page.getByText(m.form.titleRequired)).toBeVisible();
 
-      const link = page.getByLabel(m.form.link, { exact: true });
+      const link = page.getByLabel(form.link, { exact: true });
       await link.fill("not a link");
       await link.blur();
-      await expect(page.getByText(m.form.linkInvalid)).toBeVisible();
+      await expect(page.getByText(form.linkInvalid)).toBeVisible();
       await link.fill("https://example.com/launch");
 
       await page.getByRole("combobox", { name: m.form.client }).click();
       await page.getByRole("option", { name: client }).click();
       await page.getByLabel(m.form.title, { exact: true }).fill(title);
       await expect(page.getByText(m.form.titleRequired)).toBeHidden();
-      await page.getByLabel(m.form.notes, { exact: true }).fill(teamNote);
 
-      await page.getByRole("button", { name: m.form.next }).click();
+      await page.getByRole("button", { name: shared.steps.next }).click();
       await expect(page.getByRole("heading", { level: 2, name: m.steps.team.title })).toBeVisible();
       // The author adds someone from the client's team and requests an estimate.
       await page.getByRole("combobox", { name: team.add }).click();
       await page.getByRole("option").first().click();
       await page.getByPlaceholder(team.assignmentNote).fill("Review artwork");
       await page.getByLabel(estimates.require).check();
+      await page.getByLabel(form.notes, { exact: true }).fill(teamNote);
       // The team's own images sit beside its files, as on the post step.
       await page
         .getByLabel(files.addImages, { exact: true })
@@ -163,10 +165,12 @@ for (const language of LANGUAGES) {
       ).toBeVisible();
       await expectNoViolations(page);
 
-      await page.getByRole("button", { name: m.form.next }).click();
+      await page.getByRole("button", { name: shared.steps.next }).click();
       await page.getByRole("switch", { name: approvals.askOnSave }).click();
       await expectNoViolations(page);
-      await page.getByRole("button", { name: m.form.saveDraft, exact: true }).click();
+      // One or the other: a post sent for approval isn't published by the same save.
+      await expect(page.getByRole("button", { name: m.form.publish, exact: true })).toHaveCount(0);
+      await page.getByRole("button", { name: form.saveAndAsk, exact: true }).click();
 
       // Saving opens the post's own page: the post first, the team behind its tab.
       await expect(page).toHaveURL(/\/content\/[0-9a-f-]{36}$/);

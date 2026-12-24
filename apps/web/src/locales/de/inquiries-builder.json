@@ -6,21 +6,13 @@
       "editTitle": "Anfrage bearbeiten",
       "editSubtitle": "Änderungen erscheinen sofort im Formular.",
       "backToInquiry": "Zurück zur Anfrage",
-      "back": "Zurück",
-      "next": "Weiter",
       "create": "Anfrage erstellen",
       "save": "Änderungen speichern",
       "created": "{{name}} ist bereit zum Teilen.",
       "saved": "{{name}} wurde gespeichert.",
       "stale": "Jemand anderes hat diese Anfrage geändert, während Sie sie bearbeitet haben. Laden Sie neu, um die Änderungen zu sehen, und nehmen Sie Ihre dann erneut vor.",
-      "fixSteps": "Prüfen Sie {{steps}} vor dem Speichern.",
-      "leave": {
-        "title": "Ohne Speichern verlassen?",
-        "body": "Ihre Änderungen an dieser Anfrage gehen verloren."
-      },
       "steps": {
         "label": "Schritte der Anfrage",
-        "needsFix": "muss korrigiert werden",
         "details": {
           "title": "Angaben",
           "audience": "Besucher sehen",

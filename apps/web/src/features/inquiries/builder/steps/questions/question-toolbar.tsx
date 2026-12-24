@@ -52,9 +52,7 @@ export function QuestionToolbar(props: QuestionToolbarProps) {
             kind: t(`inquiries.builder.questions.types.${type}`),
           })}
           {required && <span>· {t("inquiries.builder.questions.required")}</span>}
-          {needsFix && (
-            <span className="text-danger">· {t("inquiries.builder.steps.needsFix")}</span>
-          )}
+          {needsFix && <span className="text-danger">· {t("shared.steps.needsFix")}</span>}
         </span>
         {!open && (
           <span className="truncate ps-6 text-sm text-ink">

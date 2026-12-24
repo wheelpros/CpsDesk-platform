@@ -1,7 +1,7 @@
 {
   "content": {
     "form": {
-      "newTitle": "Neue Aufgabe",
+      "newTitle": "Neuer Beitrag",
       "newSubtitle": "Drei kurze Schritte: der Beitrag, das Team, dann die Veröffentlichung.",
       "editTitle": "Beitrag bearbeiten",
       "editSubtitle": "Ändern Sie den Beitrag, sein Team oder wann er erscheint.",
@@ -11,54 +11,37 @@
       "publicHint": "Alle Kunden sehen ihn",
       "title": "Titel",
       "titleRequired": "Geben Sie dem Beitrag einen Titel.",
-      "tooLong": "Das ist zu lang.",
       "type": "Typ",
       "platform": "Plattform",
       "shape": "Format",
       "caption": "Bildunterschrift",
-      "link": "Link",
-      "linkInvalid": "Geben Sie eine Webadresse ein, die mit http:// oder https:// beginnt",
       "images": "Bilder",
       "imagesHint": "Bis zu 4. Das erste ist das Titelbild.",
       "clientFiles": "Dateien",
       "clientFilesHint": "Der Kunde kann diese öffnen und herunterladen.",
       "files": "Dateien",
       "people": "Personen an diesem Beitrag",
-      "priority": "Priorität",
-      "dueDate": "Fälligkeitsdatum",
-      "notes": "Notizen für das Team",
-      "teamFiles": "Teamdateien",
-      "when": "Wann er erscheint",
-      "date": "Veröffentlichungsdatum",
-      "time": "Uhrzeit",
       "publisherSchedules": "Die Kundenbetreuung plant und veröffentlicht Beiträge. Speichern Sie ihn als Entwurf, sie übernimmt dann.",
-      "back": "Zurück",
-      "next": "Weiter",
-      "saveChanges": "Änderungen speichern",
-      "saved": "{{name}} wurde gespeichert.",
-      "filesFailed": "Der Beitrag wurde gespeichert, diese Dateien jedoch nicht: {{names}}. Versuchen Sie, sie erneut hinzuzufügen.",
-      "fixSteps": "Korrigieren Sie die markierten Felder in: {{steps}}.",
-      "stale": "Jemand hat diesen Beitrag geändert, während Sie ihn bearbeitet haben. Laden Sie ihn neu, um die Änderungen zu sehen.",
       "clientRequired": "Wählen Sie den Kunden, für den dieser Beitrag ist.",
       "clientLocked": "Der Kunde kann nicht geändert werden: Er wurde um Freigabe dieses Beitrags gebeten oder sieht ihn bereits.",
       "clientLockedError": "Der Kunde kann nicht mehr geändert werden: Ein Kunde wurde um Freigabe dieses Beitrags gebeten oder sieht ihn bereits. Laden Sie ihn neu, um fortzufahren.",
-      "timeRequired": "Wählen Sie die Uhrzeit, zu der der Beitrag erscheint.",
-      "saveDraft": "Entwurf speichern",
       "publish": "Beitrag veröffentlichen",
-      "schedule": "Beitrag planen"
+      "schedule": "Beitrag planen",
+      "backToPost": "Zurück zum Beitrag",
+      "teammatesRemoved_one": "{{names}} wurde vom Beitrag entfernt: nicht im Team dieses Kunden.",
+      "teammatesRemoved_other": "{{names}} wurden vom Beitrag entfernt: nicht im Team dieses Kunden."
     },
     "steps": {
       "label": "Schritte des Beitrags",
-      "needsFix": "Muss korrigiert werden",
       "post": {
         "title": "Beitrag",
         "audience": "Das sieht der Kunde",
-        "hint": "Für wen er ist, alles, was der Kunde sehen wird, und das Briefing für Ihr Team."
+        "hint": "Für wen er ist und alles, was der Kunde sehen wird."
       },
       "team": {
         "title": "Team",
         "audience": "Nur das Team",
-        "hint": "Wer daran arbeitet und die Dateien des Teams. Der Kunde sieht diesen Schritt nie."
+        "hint": "Wer daran arbeitet, wie weit sie sind und was sie brauchen. Der Kunde sieht diesen Schritt nie."
       },
       "publish": {
         "title": "Veröffentlichen",

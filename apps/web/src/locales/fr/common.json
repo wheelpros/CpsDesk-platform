@@ -120,6 +120,12 @@
       "undo": "Annuler",
       "save": "Enregistrer les modifications",
       "saved": "Modifications enregistrées."
+    },
+    "steps": {
+      "needsFix": "À corriger",
+      "fix": "Corrigez les champs signalés dans : {{steps}}.",
+      "back": "Retour",
+      "next": "Suivant"
     }
   },
   "demo": {

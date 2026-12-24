@@ -1,20 +1,17 @@
-import { useNavigate } from "@tanstack/react-router";
 import type { PhaseTeamOptions, StaffPhase, StaffProject } from "@cpsdesk/contracts";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import { FormProvider } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useAgencyToday } from "@/shared/agency/agency-context";
-import { ApiRequestError } from "@/shared/lib/api";
-import { errorMessage } from "@/shared/lib/error-message";
-import { formatList } from "@/shared/lib/lists";
-import { FormAlert } from "@/shared/ui/form-alert";
-import { StepBar } from "@/shared/ui/form-steps/step-bar";
-import { LeaveDialog } from "@/shared/ui/leave-dialog";
+import { PublishStep } from "@/features/work-form/publish-step";
+import { FinishButtons, KeepButton } from "@/features/work-form/save-buttons";
+import { workProblem } from "@/features/work-form/work-problem";
+import { buttonVariants } from "@/shared/ui/button";
+import { SteppedForm } from "@/shared/ui/form-steps/stepped-form";
 import { DeletePhaseDialog } from "../dialogs/delete-phase-dialog";
-import { PhaseFormActions } from "./phase-form-actions";
+import { VisibilityBadge } from "../project-labels";
 import { PHASE_STEPS, type PhaseStep } from "./model/phase-steps";
-import { publishLabelOf, visibilityAfterSave } from "./model/phase-schedule";
 import { DetailsStep } from "./steps/details/details-step";
-import { PublishStep } from "./steps/publish/publish-step";
 import { TeamStep } from "./steps/team/team-step";
 import { usePhaseForm } from "./use-phase-form";
 
@@ -26,97 +23,91 @@ interface PhaseFormProps {
   onStep: (step: PhaseStep) => void;
 }
 
-/**
- * Add or edit a phase in three steps on one form: what the client sees, the
- * team's part, then publishing. Every step can be saved from; a failed field
- * marks its step and opens it.
- */
+/** Add or edit a phase in three steps: what the client sees, the team's part, then publishing. */
 export function PhaseForm({ project, people, phase, step, onStep }: PhaseFormProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
-  const today = useAgencyToday();
   const [deleting, setDeleting] = useState(false);
-  const { form, failed, goTo, published, attachments, unsaved, pending, error, submit, saveAs } =
-    usePhaseForm({ projectId: project.id, phase, step, onStep });
-  const [date, title] = form.watch(["date", "title"]);
-  const publishLabel = t(
-    publishLabelOf(phase?.visibility === "published", visibilityAfterSave(date, "publish", today)),
-  );
-  const projectPage = () => navigate({ to: "/projects/$id", params: { id: project.id } });
-  const cancel = () =>
-    phase
-      ? navigate({
-          to: "/projects/$id/phases/$phaseId",
-          params: { id: project.id, phaseId: phase.id },
-        })
-      : projectPage();
+  const { form, cover, onCover, files, onFiles, ...work } = usePhaseForm({
+    projectId: project.id,
+    phase,
+    step,
+    onStep,
+  });
+  const title = form.watch("title");
+  const canAsk = phase ? phase.can.askApproval : project.can.askNewPhaseApproval;
 
   return (
-    <form noValidate onSubmit={submit} className="grid gap-5 pb-24 tablet:pb-0">
-      <StepBar
+    <FormProvider {...form}>
+      <SteppedForm
         label={t("projects.phaseForm.steps.label")}
         steps={PHASE_STEPS.map((id) => ({
           id,
           title: t(`projects.phaseForm.steps.${id}.title`),
           caption: t(`projects.phaseForm.steps.${id}.audience`),
         }))}
-        current={step}
-        failed={failed}
-        needsFixLabel={t("projects.phaseForm.steps.needsFix")}
-        onStep={goTo}
-      />
-      {failed.length > 0 && (
-        <FormAlert>
-          {t("projects.phaseForm.fixSteps", {
-            steps: formatList(
-              failed.map((s) => t(`projects.phaseForm.steps.${s}.title`)),
-              i18n.language,
-            ),
-          })}
-        </FormAlert>
-      )}
-
-      <div hidden={step !== "details"}>
-        <DetailsStep form={form} phase={phase} {...attachments} disabled={pending} />
-      </div>
-      <div hidden={step !== "team"}>
-        <TeamStep
-          form={form}
-          people={people}
-          phase={phase}
-          files={attachments.files}
-          onFiles={attachments.onFiles}
-          disabled={pending}
-        />
-      </div>
-      <div hidden={step !== "publish"}>
-        <PublishStep
-          form={form}
-          clientId={project.client.id}
-          phase={phase}
-          canAsk={phase ? phase.can.askApproval : project.can.askNewPhaseApproval}
-          onDelete={() => setDeleting(true)}
-        />
-      </div>
-
-      {error && (
-        <FormAlert>
-          {error instanceof ApiRequestError && error.status === 409
-            ? t("projects.phaseForm.stale")
-            : errorMessage(error, t, { 403: "errors.noAccess" })}
-        </FormAlert>
-      )}
-
-      <PhaseFormActions
         step={step}
-        onStep={goTo}
-        onCancel={() => void cancel()}
-        published={published}
-        publishLabel={publishLabel}
-        onSave={saveAs}
-        pending={pending}
-      />
-
+        failed={work.failed}
+        onStep={work.goTo}
+        onSubmit={work.keep}
+        cancel={<CancelLink projectId={project.id} phaseId={phase?.id} />}
+        aside={
+          <KeepButton
+            isPublished={work.before !== "draft"}
+            isAsking={work.isAsking}
+            pending={work.pending}
+          />
+        }
+        finish={
+          <FinishButtons
+            before={work.before}
+            after={work.after}
+            isAsking={work.isAsking}
+            canPublish
+            labels={{
+              publish: t("projects.phaseForm.publish"),
+              schedule: t("projects.phaseForm.schedule"),
+            }}
+            onSave={work.saveAs}
+            pending={work.pending}
+          />
+        }
+        problem={workProblem(work.error, t)}
+        unsaved={work.unsaved.isUnsaved}
+      >
+        <div hidden={step !== "details"}>
+          <DetailsStep
+            phase={phase}
+            cover={cover}
+            onCover={onCover}
+            files={files}
+            onFiles={onFiles}
+            disabled={work.pending}
+          />
+        </div>
+        <div hidden={step !== "team"}>
+          <TeamStep
+            people={people}
+            phase={phase}
+            files={files}
+            onFiles={onFiles}
+            disabled={work.pending}
+          />
+        </div>
+        <div hidden={step !== "publish"}>
+          <PublishStep
+            copy="projects.phaseForm.steps.publish"
+            badge={<VisibilityBadge visibility={phase?.visibility ?? "draft"} />}
+            askClientId={canAsk ? project.client.id : null}
+            approval={phase?.approval ?? null}
+            onDelete={
+              phase?.can.delete
+                ? { label: t("projects.phases.delete"), open: () => setDeleting(true) }
+                : undefined
+            }
+          />
+        </div>
+      </SteppedForm>
       {phase && (
         <DeletePhaseDialog
           projectId={project.id}
@@ -124,12 +115,30 @@ export function PhaseForm({ project, people, phase, step, onStep }: PhaseFormPro
           open={deleting}
           onOpenChange={setDeleting}
           onDeleted={() => {
-            unsaved.release();
-            void projectPage();
+            work.unsaved.release();
+            void navigate({ to: "/projects/$id", params: { id: project.id } });
           }}
         />
       )}
-      <LeaveDialog when={unsaved.isUnsaved} />
-    </form>
+    </FormProvider>
+  );
+}
+
+/** Back to the phase, or to the project when the phase isn't saved yet. */
+function CancelLink({ projectId, phaseId }: { projectId: string; phaseId?: string }) {
+  const { t } = useTranslation();
+  const className = buttonVariants({ variant: "ghost" });
+  return phaseId ? (
+    <Link
+      to="/projects/$id/phases/$phaseId"
+      params={{ id: projectId, phaseId }}
+      className={className}
+    >
+      {t("shared.cancel")}
+    </Link>
+  ) : (
+    <Link to="/projects/$id" params={{ id: projectId }} className={className}>
+      {t("shared.cancel")}
+    </Link>
   );
 }

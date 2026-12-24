@@ -1,7 +1,7 @@
 {
   "content": {
     "form": {
-      "newTitle": "Nuova attività",
+      "newTitle": "Nuovo post",
       "newSubtitle": "Tre brevi passaggi: il post, il team, poi la pubblicazione.",
       "editTitle": "Modifica post",
       "editSubtitle": "Cambia il post, il suo team o quando esce.",
@@ -11,54 +11,38 @@
       "publicHint": "Tutti i clienti lo vedono",
       "title": "Titolo",
       "titleRequired": "Dai un titolo al post.",
-      "tooLong": "È troppo lungo.",
       "type": "Tipo",
       "platform": "Piattaforma",
       "shape": "Formato",
       "caption": "Didascalia",
-      "link": "Link",
-      "linkInvalid": "Inserisci un indirizzo web che inizi con http:// o https://",
       "images": "Immagini",
       "imagesHint": "Fino a 4. La prima è la copertina.",
       "clientFiles": "File",
       "clientFilesHint": "Il cliente può aprirli e scaricarli.",
       "files": "File",
       "people": "Persone su questo post",
-      "priority": "Priorità",
-      "dueDate": "Scadenza",
-      "notes": "Note per il team",
-      "teamFiles": "File del team",
-      "when": "Quando esce",
-      "date": "Data di pubblicazione",
-      "time": "Ora",
       "publisherSchedules": "Un account manager programma e pubblica i post. Salvalo come bozza e se ne occuperà lui.",
-      "back": "Indietro",
-      "next": "Avanti",
-      "saveChanges": "Salva modifiche",
-      "saved": "{{name}} è stato salvato.",
-      "filesFailed": "Il post è stato salvato, ma questi file no: {{names}}. Prova ad aggiungerli di nuovo.",
-      "fixSteps": "Correggi i campi segnalati in: {{steps}}.",
-      "stale": "Qualcuno ha modificato questo post mentre lo stavi modificando. Ricaricalo per vedere le modifiche.",
       "clientRequired": "Scegli il cliente di questo post.",
       "clientLocked": "Il cliente non può essere cambiato: gli è stato chiesto di approvare questo post o può già vederlo.",
       "clientLockedError": "Il cliente non può più essere cambiato: a un cliente è stato chiesto di approvare questo post o può già vederlo. Ricaricalo per continuare.",
-      "timeRequired": "Scegli l'ora in cui esce il post.",
-      "saveDraft": "Salva bozza",
       "publish": "Pubblica post",
-      "schedule": "Programma post"
+      "schedule": "Programma post",
+      "backToPost": "Torna al post",
+      "teammatesRemoved_one": "{{names}} non è più sul post: non fa parte del team di questo cliente.",
+      "teammatesRemoved_many": "{{names}} non sono più sul post: non fanno parte del team di questo cliente.",
+      "teammatesRemoved_other": "{{names}} non sono più sul post: non fanno parte del team di questo cliente."
     },
     "steps": {
       "label": "Passaggi del post",
-      "needsFix": "Da correggere",
       "post": {
         "title": "Post",
         "audience": "Il cliente vede questo",
-        "hint": "Per chi è, tutto ciò che il cliente vedrà e il brief per il tuo team."
+        "hint": "Per chi è e tutto ciò che il cliente vedrà."
       },
       "team": {
         "title": "Team",
         "audience": "Solo il team",
-        "hint": "Chi ci lavora e i file del team. Il cliente non vede mai questo passaggio."
+        "hint": "Chi ci lavora, a che punto è e cosa gli serve. Il cliente non vede mai questo passaggio."
       },
       "publish": {
         "title": "Pubblicazione",
