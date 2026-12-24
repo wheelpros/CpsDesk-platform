@@ -16,6 +16,7 @@ import { useUnsavedWork } from "@/shared/ui/use-unsaved-work";
 import { contentTeamOptionsQuery } from "../content-queries";
 import { mayAskApproval } from "./model/may-ask-approval";
 import {
+  clientIdOf,
   emptyPost,
   postFormFor,
   postValuesOf,
@@ -57,7 +58,7 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
     defaultValues: post ? postValuesOf(post) : emptyPost(),
   });
   const clientId = form.watch("clientId");
-  const team = useQuery(contentTeamOptionsQuery(clientId || null));
+  const team = useQuery(contentTeamOptionsQuery(clientIdOf(clientId)));
   const canPublish = options.can.publish;
   const { failed, goTo, openFirstFailed } = useStepNavigation({
     form,
@@ -77,7 +78,7 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
     form.setValue("clientId", next, { shouldDirty: true });
     if (!mayAskApproval(options, post, next)) form.setValue("ask.wanted", false);
     form.setValue("ask.approver", null);
-    const pool = await queryClient.ensureQueryData(contentTeamOptionsQuery(next || null));
+    const pool = await queryClient.ensureQueryData(contentTeamOptionsQuery(clientIdOf(next)));
     const kept = form
       .getValues("teammates")
       .filter((person) => pool.people.some((option) => option.id === person.userId));
@@ -145,9 +146,12 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
 
       {save.isError && (
         <FormAlert>
-          {save.error instanceof ApiRequestError && save.error.status === 409
-            ? t("content.form.stale")
-            : errorMessage(save.error, t, { 403: "errors.noAccess" })}
+          {save.error instanceof ApiRequestError && save.error.code === "client_locked"
+            ? t("content.form.clientLockedError")
+            : errorMessage(save.error, t, {
+                403: "errors.noAccess",
+                409: "content.form.stale",
+              })}
         </FormAlert>
       )}
 

@@ -24,6 +24,8 @@ for (const { name, subdomain, m, files } of AGENCIES) {
       const caption = unique("Words of the post");
       await signIn(page, subdomain, `director@${subdomain}.test`);
       await page.goto(agencyUrl(subdomain, "/content/new"));
+      await page.getByRole("combobox", { name: m.form.client }).click();
+      await page.getByRole("option", { name: m.form.publicClient }).click();
       await page.getByLabel(m.form.title, { exact: true }).fill(unique("Shaped"));
       await page.getByRole("button", { name: m.shape[shape], exact: true }).click();
       await page

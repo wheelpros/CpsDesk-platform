@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { emptyPost, postBodyOf, postForm, postFormFor, stageAfterSave } from "./post-form-schema";
+import {
+  emptyPost,
+  postBodyOf,
+  postForm,
+  postFormFor,
+  PUBLIC_POST,
+  stageAfterSave,
+} from "./post-form-schema";
 import { newMember } from "@/shared/team/team-member";
 import { stepsWithErrors } from "@/shared/ui/form-steps/steps";
 import { POST_STEP_FIELDS, POST_STEPS } from "./post-steps";
@@ -12,8 +19,8 @@ const values = (overrides: Partial<ReturnType<typeof emptyPost>> = {}) => ({
 });
 
 describe("postBodyOf", () => {
-  it("sends empty fields as none and a blank client as a public post", () => {
-    const body = postBodyOf(values({ clientId: "", link: "  ", notes: " " }), "draft");
+  it("sends empty fields as none and a public post without a client", () => {
+    const body = postBodyOf(values({ clientId: PUBLIC_POST, link: "  ", notes: " " }), "draft");
     expect(body).toMatchObject({ clientId: null, link: null, notes: null, platform: null });
   });
 
@@ -43,12 +50,15 @@ describe("postFormFor", () => {
     return Object.fromEntries(result.error.issues.map((issue) => [issue.path[0], issue.message]));
   };
 
-  it("needs a title, and a client from someone who can't publish", () => {
+  it("needs a title and a client, with public as a publisher's own choice", () => {
     expect(messages(false, { title: " ", clientId: "" })).toEqual({
       title: "content.form.titleRequired",
       clientId: "content.form.clientRequired",
     });
-    expect(messages(true, { clientId: "" })).toEqual({});
+    const missing = { clientId: "content.form.clientRequired" };
+    expect(messages(true, { clientId: "" })).toEqual(missing);
+    expect(messages(false, { clientId: PUBLIC_POST })).toEqual(missing);
+    expect(messages(true, { clientId: PUBLIC_POST })).toEqual({});
   });
 
   it("needs the time of a scheduled post", () => {

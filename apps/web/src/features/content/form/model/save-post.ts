@@ -2,7 +2,7 @@ import type { ContentFileKind, StaffPost } from "@cpsdesk/contracts";
 import { askAfterSave } from "@/features/approvals/ask-on-save";
 import type { FileChanges } from "@/shared/ui/files/files-field";
 import { contentApi } from "../../content-api";
-import { postBodyOf, type PostFormValues, type SaveIntent } from "./post-form-schema";
+import { clientIdOf, postBodyOf, type PostFormValues, type SaveIntent } from "./post-form-schema";
 
 export interface PostSave {
   /** The post being edited; none for a new one. */
@@ -42,7 +42,7 @@ export async function savePost(save: PostSave): Promise<PostSaved> {
     }
   }
 
-  const askedApproval = save.values.clientId
+  const askedApproval = clientIdOf(save.values.clientId)
     ? await askAfterSave(save.values.ask, (ask) => contentApi.askApproval(id, ask))
     : null;
   return { id, failedFiles, askedApproval };

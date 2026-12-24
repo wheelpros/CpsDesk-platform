@@ -40,6 +40,8 @@
       "fixSteps": "Correggi i campi segnalati in: {{steps}}.",
       "stale": "Qualcuno ha modificato questo post mentre lo stavi modificando. Ricaricalo per vedere le modifiche.",
       "clientRequired": "Scegli il cliente di questo post.",
+      "clientLocked": "Il cliente non può essere cambiato: gli è stato chiesto di approvare questo post o può già vederlo.",
+      "clientLockedError": "Il cliente non può più essere cambiato: a un cliente è stato chiesto di approvare questo post o può già vederlo. Ricaricalo per continuare.",
       "timeRequired": "Scegli l'ora in cui esce il post.",
       "saveDraft": "Salva bozza",
       "publish": "Pubblica post",

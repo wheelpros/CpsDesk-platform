@@ -40,6 +40,8 @@
       "fixSteps": "Corrige los campos marcados en: {{steps}}.",
       "stale": "Alguien ha cambiado esta publicación mientras la editabas. Recárgala para ver sus cambios.",
       "clientRequired": "Elige el cliente de esta publicación.",
+      "clientLocked": "No se puede cambiar el cliente: se le pidió aprobar esta publicación o ya puede verla.",
+      "clientLockedError": "Ya no se puede cambiar el cliente: se pidió a un cliente que aprobara esta publicación o ya puede verla. Recárgala para continuar.",
       "timeRequired": "Elige la hora a la que sale la publicación.",
       "saveDraft": "Guardar borrador",
       "publish": "Publicar",

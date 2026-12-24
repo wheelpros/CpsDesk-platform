@@ -63,6 +63,8 @@ for (const language of LANGUAGES) {
       const title = unique("Estimate");
       await signIn(page, subdomain, `director@${subdomain}.test`);
       await page.goto(agencyUrl(subdomain, "/content/new"));
+      await page.getByRole("combobox", { name: m.form.client }).click();
+      await page.getByRole("option", { name: m.form.publicClient }).click();
       await page.getByLabel(m.form.title, { exact: true }).fill(title);
       await page.getByRole("button", { name: m.form.next }).click();
       await page.getByRole("combobox", { name: team.add }).click();
@@ -118,6 +120,7 @@ for (const language of LANGUAGES) {
       // Next checks the step first: without a title it stays here and says why.
       await page.getByRole("button", { name: m.form.next }).click();
       await expect(page.getByText(m.form.titleRequired)).toBeVisible();
+      await expect(page.getByText(m.form.clientRequired)).toBeVisible();
       await expect(page.getByRole("heading", { level: 2, name: m.steps.team.title })).toBeHidden();
 
       // Saving does the same, and names the step to fix.
@@ -196,6 +199,12 @@ for (const language of LANGUAGES) {
       await expectNoSideScroll(page);
       await view.click();
       await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+
+      // The client was asked, so the post stays with them.
+      await page.goto(agencyUrl(subdomain, `${postUrl}/edit`));
+      await expect(page.getByRole("combobox", { name: m.form.client })).toBeDisabled();
+      await expect(page.getByText(m.form.clientLocked)).toBeVisible();
+      await expectNoViolations(page);
 
       // The client sees the post and their review, never the team's part or its tabs.
       await signIn(page, subdomain, `client@${subdomain}.test`);

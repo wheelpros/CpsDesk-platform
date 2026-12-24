@@ -34,6 +34,7 @@ export function PostStep(props: PostStepProps) {
         <PostDetailsFields
           form={form}
           options={props.options}
+          clientLocked={props.post?.clientLocked ?? false}
           onClient={props.onClient}
           disabled={disabled}
         />

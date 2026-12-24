@@ -40,6 +40,8 @@
       "fixSteps": "Fix the marked fields in: {{steps}}.",
       "stale": "Someone changed this post while you were editing. Reload it to see their changes.",
       "clientRequired": "Choose the client this post is for.",
+      "clientLocked": "The client can't change: they were asked to approve this post, or can see it now.",
+      "clientLockedError": "The client can't change any more: a client was asked to approve this post, or can see it now. Reload it to continue.",
       "timeRequired": "Pick the time the post goes out.",
       "saveDraft": "Save draft",
       "publish": "Publish post",

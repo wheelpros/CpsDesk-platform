@@ -40,6 +40,8 @@
       "fixSteps": "Corrigez les champs signalés dans : {{steps}}.",
       "stale": "Quelqu'un a modifié cette publication pendant que vous l'éditiez. Rechargez-la pour voir ses changements.",
       "clientRequired": "Choisissez le client concerné par cette publication.",
+      "clientLocked": "Le client ne peut pas être changé : il a été invité à approuver cette publication ou la voit déjà.",
+      "clientLockedError": "Le client ne peut plus être changé : un client a été invité à approuver cette publication ou la voit déjà. Rechargez-la pour continuer.",
       "timeRequired": "Choisissez l'heure de sortie de la publication.",
       "saveDraft": "Enregistrer le brouillon",
       "publish": "Publier",

@@ -40,6 +40,8 @@
       "fixSteps": "Korrigieren Sie die markierten Felder in: {{steps}}.",
       "stale": "Jemand hat diesen Beitrag geändert, während Sie ihn bearbeitet haben. Laden Sie ihn neu, um die Änderungen zu sehen.",
       "clientRequired": "Wählen Sie den Kunden, für den dieser Beitrag ist.",
+      "clientLocked": "Der Kunde kann nicht geändert werden: Er wurde um Freigabe dieses Beitrags gebeten oder sieht ihn bereits.",
+      "clientLockedError": "Der Kunde kann nicht mehr geändert werden: Ein Kunde wurde um Freigabe dieses Beitrags gebeten oder sieht ihn bereits. Laden Sie ihn neu, um fortzufahren.",
       "timeRequired": "Wählen Sie die Uhrzeit, zu der der Beitrag erscheint.",
       "saveDraft": "Entwurf speichern",
       "publish": "Beitrag veröffentlichen",

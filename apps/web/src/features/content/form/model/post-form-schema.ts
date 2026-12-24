@@ -24,10 +24,16 @@ const webLink = (value: string) => {
   }
 };
 
+/** The client field's value for a post every client sees. An empty field is no choice yet. */
+export const PUBLIC_POST = "public";
+
+/** The chosen client; none for a public post, or while nothing is chosen. */
+export const clientIdOf = (choice: string) => (choice === PUBLIC_POST ? null : choice || null);
+
 /* The rules the API checks, with the reader's own messages. */
 export const postForm = z.object({
-  /** Empty is a public post, which every client sees. */
-  clientId: z.string(),
+  /** A client's id, or PUBLIC_POST. */
+  clientId: z.string().min(1, "content.form.clientRequired"),
   title: z
     .string()
     .trim()
@@ -57,14 +63,16 @@ const captionLength = (html: string) =>
   [...(new DOMParser().parseFromString(html, "text/html").body.textContent ?? "").trim()].length;
 
 /**
- * The rules that depend on who is writing: only publishers may leave the client
- * empty (a public post) or schedule, and a schedule needs both its day and time.
+ * The rules that depend on who is writing: only publishers may make a public
+ * post or schedule, and a schedule needs both its day and time.
  */
 export const postFormFor = (canPublish: boolean) =>
   postForm.superRefine((values, context) => {
     const fail = (path: keyof PostFormValues, message: string) =>
       context.addIssue({ code: "custom", path: [path], message });
-    if (!canPublish && !values.clientId) fail("clientId", "content.form.clientRequired");
+    if (!canPublish && values.clientId === PUBLIC_POST) {
+      fail("clientId", "content.form.clientRequired");
+    }
     if (canPublish && values.date && !values.time) {
       fail("time", "content.form.timeRequired");
     }
@@ -91,7 +99,7 @@ export const emptyPost = (): PostFormValues => ({
 });
 
 export const postValuesOf = (post: StaffPost): PostFormValues => ({
-  clientId: post.client?.id ?? "",
+  clientId: post.client?.id ?? PUBLIC_POST,
   title: post.title,
   type: post.type,
   platform: post.platform ?? "",
@@ -129,7 +137,7 @@ export const postBodyOf = (
   const date = publishing ? values.date : "";
   return {
     title: values.title,
-    clientId: values.clientId || null,
+    clientId: clientIdOf(values.clientId),
     platform: values.platform.trim() || null,
     type: values.type,
     shape: values.shape,
