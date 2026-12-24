@@ -68,5 +68,8 @@ export const it: AccessCopy = {
     "form_withdrawal:write": "Ritirare moduli inviati in revisione o già disponibili per i clienti",
     "leads:write":
       "Cambiarne lo stato, aggiungere note, segnarli come letti e trasformarli in clienti",
+    "files:read": "Nomi e dettagli di file e cartelle, mai il loro contenuto",
+    "files:write":
+      "Creare e rinominare cartelle, rinominare e spostare file, condividerli o smettere di condividerli",
   },
 };

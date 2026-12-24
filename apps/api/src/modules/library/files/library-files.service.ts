@@ -99,9 +99,17 @@ export class LibraryFilesService {
     input: UpdateFile,
     actor: Actor,
   ): Promise<LibraryFile> {
+    const { viewer, record, change } = await this.prepareUpdate(agencyId, user, id, input);
+    await this.writes.update(agencyId, record.file, change, actor);
+    return toLibraryFile(await this.own(agencyId, viewer, id), viewer);
+  }
+
+  /** The new name and folder a save would keep, once both are allowed. */
+  async prepareUpdate(agencyId: string, user: UserRow, id: string, input: UpdateFile) {
     const viewer = await this.viewers.librarian(agencyId, user);
-    const { file } = await this.own(agencyId, viewer, id);
-    if (input.folderId !== undefined) await this.checkFolder(agencyId, viewer, input.folderId);
+    const record = await this.own(agencyId, viewer, id);
+    const { file } = record;
+    const folder = await this.checkFolder(agencyId, viewer, input.folderId ?? null);
     const name = input.name === undefined ? undefined : cleanFileName(input.name, file.name);
     // The extension says what the file is, and the bytes settled that at upload.
     if (name !== undefined && extensionOf(name) !== extensionOf(file.name)) {
@@ -111,8 +119,7 @@ export class LibraryFilesService {
       ...(name !== undefined && { name }),
       ...(input.folderId !== undefined && { folderId: input.folderId }),
     };
-    await this.writes.update(agencyId, file, change, actor);
-    return toLibraryFile(await this.own(agencyId, viewer, id), viewer);
+    return { viewer, record, folder, change };
   }
 
   async remove(agencyId: string, user: UserRow, id: string, actor: Actor): Promise<void> {
@@ -129,6 +136,9 @@ export class LibraryFilesService {
   }
 
   private async checkFolder(agencyId: string, viewer: StaffLibraryViewer, id: string | null) {
-    if (id && !(await this.files.ownsFolder(agencyId, viewer.id, id))) throw notFound();
+    if (!id) return null;
+    const folder = await this.files.ownFolder(agencyId, viewer.id, id);
+    if (!folder) throw notFound();
+    return folder;
   }
 }

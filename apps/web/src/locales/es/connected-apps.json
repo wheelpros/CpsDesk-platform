@@ -75,7 +75,9 @@
       "work_notes_write": "Escribir tu nota en las fases y publicaciones en las que trabajas",
       "content_management_write": "Programar publicaciones, editar las programadas y publicadas y pedir la aprobación de los clientes",
       "form_withdrawal_write": "Retirar formularios enviados a revisión o ya disponibles para los clientes",
-      "leads_write": "Cambiar su estado, añadir notas, marcarlos como leídos y convertirlos en clientes"
+      "leads_write": "Cambiar su estado, añadir notas, marcarlos como leídos y convertirlos en clientes",
+      "files_read": "Nombres y detalles de archivos y carpetas, nunca su contenido",
+      "files_write": "Crear y renombrar carpetas, renombrar y mover archivos, y compartirlos o dejar de compartirlos"
     },
     "dates": "Conectada el {{connected}}, caduca el {{expires}}",
     "stopped": "Conectada el {{connected}}, dejó de funcionar el {{expires}}. Vuelve a conectarla desde la aplicación.",
@@ -172,7 +174,8 @@
           "myContent": "Publicaciones",
           "myMessages": "Mensajes",
           "myUpdates": "Anuncios y notificaciones",
-          "myTeam": "Equipo de la empresa"
+          "myTeam": "Equipo de la empresa",
+          "files": "Archivos"
         }
       }
     },

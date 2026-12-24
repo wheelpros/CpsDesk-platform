@@ -75,7 +75,9 @@
       "work_notes_write": "Eigene Notiz zu Phasen und Beiträgen schreiben, an denen Sie arbeiten",
       "content_management_write": "Beiträge planen, geplante und veröffentlichte bearbeiten und Kunden um Freigabe bitten",
       "form_withdrawal_write": "Zur Prüfung gesendete oder für Kunden freigegebene Formulare zurückziehen",
-      "leads_write": "Status setzen, Notizen hinzufügen, als gelesen markieren und Interessenten zu Kunden machen"
+      "leads_write": "Status setzen, Notizen hinzufügen, als gelesen markieren und Interessenten zu Kunden machen",
+      "files_read": "Namen und Details von Dateien und Ordnern, nie deren Inhalt",
+      "files_write": "Ordner erstellen und umbenennen, Dateien umbenennen, verschieben und teilen oder das Teilen beenden"
     },
     "dates": "Verbunden am {{connected}}, läuft am {{expires}} ab",
     "stopped": "Verbunden am {{connected}}, funktioniert seit {{expires}} nicht mehr. Verbinden Sie die App erneut.",
@@ -170,7 +172,8 @@
           "myContent": "Beiträge",
           "myMessages": "Nachrichten",
           "myUpdates": "Ankündigungen und Benachrichtigungen",
-          "myTeam": "Firmenteam"
+          "myTeam": "Firmenteam",
+          "files": "Dateien"
         }
       }
     },

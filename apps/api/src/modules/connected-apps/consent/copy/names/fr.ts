@@ -73,4 +73,6 @@ export const fr: Record<AccessScope, string> = {
   "content_management:write": "Planification et validations",
   "form_withdrawal:write": "Retirer des formulaires",
   "leads:write": "Suivre les prospects",
+  "files:read": "Fichiers",
+  "files:write": "Organiser les fichiers",
 };

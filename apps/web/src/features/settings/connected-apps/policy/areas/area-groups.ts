@@ -13,6 +13,7 @@ export const GROUPS = [
   "forms",
   "teamForms",
   "inquiries",
+  "files",
   "reports",
   "messages",
   "updates",
@@ -102,6 +103,8 @@ const GROUP_OF = {
   "content_management:write": "content",
   "form_withdrawal:write": "forms",
   "leads:write": "inquiries",
+  "files:read": "files",
+  "files:write": "files",
 } as const satisfies Record<AccessScope, AreaGroup>;
 
 export type Audience = "staff" | "client";

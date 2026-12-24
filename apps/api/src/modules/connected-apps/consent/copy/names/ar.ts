@@ -73,4 +73,6 @@ export const ar: Record<AccessScope, string> = {
   "content_management:write": "الجدولة والموافقات",
   "form_withdrawal:write": "سحب النماذج",
   "leads:write": "متابعة العملاء المحتملين",
+  "files:read": "الملفات",
+  "files:write": "تنظيم الملفات",
 };

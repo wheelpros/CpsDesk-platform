@@ -65,5 +65,8 @@ export const de: AccessCopy = {
       "Zur Prüfung gesendete oder für Kunden freigegebene Formulare zurückziehen",
     "leads:write":
       "Status setzen, Notizen hinzufügen, als gelesen markieren und Interessenten zu Kunden machen",
+    "files:read": "Namen und Details von Dateien und Ordnern, nie deren Inhalt",
+    "files:write":
+      "Ordner erstellen und umbenennen, Dateien umbenennen, verschieben und teilen oder das Teilen beenden",
   },
 };

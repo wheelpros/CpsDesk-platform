@@ -75,7 +75,9 @@
       "work_notes_write": "Scrivere la tua nota sulle fasi e sui post a cui lavori",
       "content_management_write": "Programmare post, modificare quelli programmati e pubblicati e chiedere l’approvazione dei clienti",
       "form_withdrawal_write": "Ritirare moduli inviati in revisione o già disponibili per i clienti",
-      "leads_write": "Cambiarne lo stato, aggiungere note, segnarli come letti e trasformarli in clienti"
+      "leads_write": "Cambiarne lo stato, aggiungere note, segnarli come letti e trasformarli in clienti",
+      "files_read": "Nomi e dettagli di file e cartelle, mai il loro contenuto",
+      "files_write": "Creare e rinominare cartelle, rinominare e spostare file, condividerli o smettere di condividerli"
     },
     "dates": "Collegata il {{connected}}, scade il {{expires}}",
     "stopped": "Collegata il {{connected}}, non funziona più dal {{expires}}. Ricollegala dall’app.",
@@ -172,7 +174,8 @@
           "myContent": "Post",
           "myMessages": "Messaggi",
           "myUpdates": "Annunci e notifiche",
-          "myTeam": "Team aziendale"
+          "myTeam": "Team aziendale",
+          "files": "File"
         }
       }
     },

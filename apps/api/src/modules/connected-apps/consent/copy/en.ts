@@ -61,5 +61,8 @@ export const en: AccessCopy = {
       "Schedule posts, edit scheduled and published ones, and ask clients to approve them",
     "form_withdrawal:write": "Take back forms already sent for review or released to clients",
     "leads:write": "Set lead status, add notes, mark leads as read and turn leads into clients",
+    "files:read": "Names and details of files and folders, never their contents",
+    "files:write":
+      "Create and rename folders, rename and move files, and share them or stop sharing",
   },
 };

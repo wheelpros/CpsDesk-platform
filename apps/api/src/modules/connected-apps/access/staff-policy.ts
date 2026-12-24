@@ -34,6 +34,8 @@ const roleBoundAreas: ReadonlySet<AccessScope> = new Set([
   "permissions:write",
   "team_work:read",
   "clients:write",
+  // The Director may stop anyone sharing a file with a client.
+  "files:write",
 ]);
 const roleBound = (scope: AccessScope) => roleBoundAreas.has(scope);
 

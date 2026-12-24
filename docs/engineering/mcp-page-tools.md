@@ -20,9 +20,12 @@ A tool joins an older area only where that area's wording already covers it. Eve
 | Forms | `form_withdrawal:write` | `withdraw_form` | The author or a reviewer, before the client has answered. The client's saved draft goes with it. |
 | Inquiries | `leads:write` | `set_lead_status`, `add_lead_note`, `make_lead_client`, `mark_inquiry_read` | People who manage inquiries work every lead, others only those of the inquiries they own. `make_lead_client` also needs the right to add clients. |
 | Inquiries | `inquiries:write` | `duplicate_inquiry` | The copy is closed, so the older area already covers it. |
+| Files | `files:read` | `list_files`, `list_file_folders` | Names, types, sizes and who sees each file. Never its content, a preview or a download link. |
+| Files | `files:write` | `create_file_folder`, `rename_file_folder`, `update_file`, `share_files`, `stop_sharing_file`, `set_file_team_access` | Only the person's own files, except that the Director may stop any file being shared with a client. The email to a client goes out after the change is saved. A change of role closes the area until they reconnect. |
 
 ## Left out
 
 - **Dashboard calendar.** Only clients have one, and `my_calendar` already reads it. Staff read their own schedule with `list_meetings` and a project's dates with `get_project`.
+- **File contents**, previews, uploads and downloads.
 - **Permanent deletion** of a client, project, post, file, folder, lead or inquiry stays in the portal.
 - **Passwords, two-step sign-in, signed-in devices, account ownership, connected app settings and exports** stay in the portal.

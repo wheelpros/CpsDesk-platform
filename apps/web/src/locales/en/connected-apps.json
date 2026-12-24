@@ -75,7 +75,9 @@
       "work_notes_write": "Write your own note on the phases and posts you work on",
       "content_management_write": "Schedule posts, edit scheduled and published ones, and ask clients to approve them",
       "form_withdrawal_write": "Take back forms already sent for review or released to clients",
-      "leads_write": "Set lead status, add notes, mark leads as read and turn leads into clients"
+      "leads_write": "Set lead status, add notes, mark leads as read and turn leads into clients",
+      "files_read": "Names and details of files and folders, never their contents",
+      "files_write": "Create and rename folders, rename and move files, and share them or stop sharing"
     },
     "dates": "Connected {{connected}}, expires {{expires}}",
     "stopped": "Connected {{connected}}, stopped working {{expires}}. Connect it again from the app.",
@@ -170,7 +172,8 @@
           "myContent": "Posts",
           "myMessages": "Messages",
           "myUpdates": "Announcements and notifications",
-          "myTeam": "Company team"
+          "myTeam": "Company team",
+          "files": "Files"
         }
       }
     },

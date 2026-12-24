@@ -11,10 +11,12 @@ import { ProjectDetailChanges } from "../../projects/projects.changes";
 import { FormWithdrawalChanges } from "../../forms/build/form-withdrawal.changes";
 import { LeadChanges } from "../../inquiries/leads/leads.changes";
 import { InquiryListChanges } from "../../inquiries/manage/inquiry-list.changes";
+import { LibraryReads } from "../../library/library.mcp";
+import { LibraryChanges } from "../../library/library.changes";
 import { PageChanges } from "./page-changes";
 import { PageReads } from "./page-reads";
 
-const reads = [TeamWorkReads, SignUpReads];
+const reads = [TeamWorkReads, SignUpReads, LibraryReads];
 
 const changes = [
   ClientRecordChanges,
@@ -27,6 +29,7 @@ const changes = [
   FormWithdrawalChanges,
   LeadChanges,
   InquiryListChanges,
+  LibraryChanges,
 ];
 
 /** A page adds its tools by listing their class above. */

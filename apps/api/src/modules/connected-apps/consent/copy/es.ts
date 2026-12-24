@@ -67,5 +67,8 @@ export const es: AccessCopy = {
       "Retirar formularios enviados a revisión o ya disponibles para los clientes",
     "leads:write":
       "Cambiar su estado, añadir notas, marcarlos como leídos y convertirlos en clientes",
+    "files:read": "Nombres y detalles de archivos y carpetas, nunca su contenido",
+    "files:write":
+      "Crear y renombrar carpetas, renombrar y mover archivos, y compartirlos o dejar de compartirlos",
   },
 };

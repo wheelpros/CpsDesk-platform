@@ -31,6 +31,7 @@ import { RecordNamesRepository } from "./changes/record-names.repository";
 import { ConfirmationService } from "./changes/confirmation.service";
 import { ContentModule } from "../content/content.module";
 import { FormsModule } from "../forms/forms.module";
+import { LibraryModule } from "../library/library.module";
 import { InquiriesModule } from "../inquiries/inquiries.module";
 import { ReportsModule } from "../reports/reports.module";
 import { MessagesModule } from "../messages/messages.module";
@@ -84,6 +85,7 @@ import { CallService } from "./transport/call.service";
     ContentModule,
     FormsModule,
     InquiriesModule,
+    LibraryModule,
     ReportsModule,
     MessagesModule,
     AuditModule,

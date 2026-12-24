@@ -1,5 +1,5 @@
 import { ForbiddenException, Injectable } from "@nestjs/common";
-import type { FileAudience, LibraryFile, ShareFiles } from "@cpsdesk/contracts";
+import type { FileAudience, LibraryFile, ShareFiles, TeamAudience } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
@@ -8,9 +8,11 @@ import { toLibraryFile } from "../files/library-file-view";
 import { LibraryFilesService } from "../files/library-files.service";
 import { LibraryViewerService } from "../library-viewer";
 import { ShareNotifier } from "../notify/share-notifier";
-import { LibraryAudienceRepository } from "./library-audience.repository";
+import { LibraryAudienceRepository, type NewShare } from "./library-audience.repository";
 import { LibraryPeopleService } from "./library-people.service";
 import { LibraryFileWritesRepository } from "../files/library-file-writes.repository";
+
+const idsOf = (rows: readonly { id: string }[]) => rows.map((row) => row.id);
 
 /** Changing who sees a file. Only its owner does, except that the Director may stop any client share. */
 @Injectable()
@@ -36,17 +38,10 @@ export class LibraryAudienceService {
     input: FileAudience,
     actor: Actor,
   ): Promise<LibraryFile> {
-    const viewer = await this.viewers.librarian(agency.id, user);
-    const { file, clients, people } = await this.library.own(agency.id, viewer, id);
+    const { viewer, file, clients } = await this.prepareTeam(agency.id, user, id, input.team);
     const shared = new Set(clients.map((client) => client.id));
     const chosen = new Set(input.clientIds);
     const added = [...chosen].filter((clientId) => !shared.has(clientId));
-    const kept = new Set(people.map((person) => person.id));
-    await this.people.check(
-      agency.id,
-      viewer,
-      input.team.userIds.filter((userId) => !kept.has(userId)),
-    );
     await this.people.checkClients(agency.id, viewer, added);
 
     await this.writes.setTeam(agency.id, file, input.team, actor);
@@ -64,28 +59,44 @@ export class LibraryAudienceService {
 
   /** Several files at once, with one email per client person for all of them. */
   async share(agency: AgencyRow, user: UserRow, input: ShareFiles, actor: Actor): Promise<void> {
-    const viewer = await this.viewers.librarian(agency.id, user);
-    const fileIds = [...new Set(input.fileIds)];
-    const owned = await this.audience.ownedAmong(agency.id, viewer, fileIds);
-    if (owned.length !== fileIds.length) throw notFound();
-    await this.people.checkClients(agency.id, viewer, input.clientIds);
-    await this.shareAndTell(agency, fileIds, [...new Set(input.clientIds)], actor);
+    const { files, clients } = await this.prepareShare(agency.id, user, input);
+    await this.shareAndTell(agency, idsOf(files), idsOf(clients), actor);
   }
 
-  async stop(
-    agency: AgencyRow,
-    user: UserRow,
-    share: { fileId: string; clientAccountId: string },
-    actor: Actor,
-  ): Promise<void> {
+  async stop(agency: AgencyRow, user: UserRow, share: NewShare, actor: Actor): Promise<void> {
+    await this.prepareStop(agency.id, user, share);
+    if (!(await this.audience.stop(agency.id, share, actor))) throw notFound();
+  }
+
+  /** The file, once the person may stop this client opening it. */
+  async prepareStop(agencyId: string, user: UserRow, share: NewShare) {
     if (!isUuid(share.fileId) || !isUuid(share.clientAccountId)) throw notFound();
-    const viewer = await this.viewers.staff(agency.id, user);
-    const file = await this.files.findOpenable(agency.id, viewer, share.fileId);
-    if (!file) throw notFound();
+    const viewer = await this.viewers.staff(agencyId, user);
+    const file = await this.files.findOpenable(agencyId, viewer, share.fileId);
+    if (!file || !(await this.audience.isShared(agencyId, share))) throw notFound();
     if (file.ownerUserId !== viewer.id && !viewer.isDirector) {
       throw new ForbiddenException("Only whoever shared this file can stop sharing it");
     }
-    if (!(await this.audience.stop(agency.id, share, actor))) throw notFound();
+    return file;
+  }
+
+  /** The person's own file, once everyone newly chosen may see it. */
+  async prepareTeam(agencyId: string, user: UserRow, id: string, team: TeamAudience) {
+    const viewer = await this.viewers.librarian(agencyId, user);
+    const record = await this.library.own(agencyId, viewer, id);
+    const kept = record.people.filter((person) => team.userIds.includes(person.id));
+    const newcomers = team.userIds.filter((userId) => !kept.some(({ id }) => id === userId));
+    const joining = await this.people.check(agencyId, viewer, newcomers);
+    return { ...record, viewer, chosen: [...kept, ...joining] };
+  }
+
+  /** The files and clients, once the person owns every one and reaches every other. */
+  async prepareShare(agencyId: string, user: UserRow, input: ShareFiles) {
+    const viewer = await this.viewers.librarian(agencyId, user);
+    const fileIds = [...new Set(input.fileIds)];
+    const files = await this.audience.ownedAmong(agencyId, viewer, fileIds);
+    if (files.length !== fileIds.length) throw notFound();
+    return { files, clients: await this.people.checkClients(agencyId, viewer, input.clientIds) };
   }
 
   private async shareAndTell(
