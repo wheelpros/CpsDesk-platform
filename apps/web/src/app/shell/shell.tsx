@@ -5,6 +5,8 @@ import { useSignedInUser } from "@/features/auth/use-session";
 import { DemoSwitcher } from "@/features/demo/demo-switcher";
 import { useMessagesStream } from "@/features/messages/live/use-messages-stream";
 import { useNotificationsStream } from "@/features/notifications/live/use-notifications-stream";
+import { RecordingQuestion } from "@/features/session-recording/recording-question";
+import { useRecordWhenAllowed } from "@/features/session-recording/use-session-recording";
 import { useDetectTimeZone } from "@/features/settings/general/time-zone/use-detect-time-zone";
 import { useAgency } from "@/shared/agency/agency-context";
 import { usePageTitle } from "@/shared/hooks/use-page-title";
@@ -29,6 +31,7 @@ export function Shell() {
   usePageTitle(t(pageAt(user, pathname)?.label ?? "nav.main"));
   useSessionRefresh();
   useDetectTimeZone();
+  useRecordWhenAllowed();
   useMessagesStream(canOpen(user, "/messages", counts));
   useNotificationsStream(canOpen(user, "/notifications", counts));
   // Permissions change while a page is open (the session refreshes): leave a page that closed.
@@ -57,6 +60,7 @@ export function Shell() {
               tabIndex={-1}
               className="scroll-mt-14.5 px-4 py-5 focus-visible:-outline-offset-2 tablet:px-4.5 tablet:py-6 wide:p-8.75"
             >
+              <RecordingQuestion />
               {demo && <DemoSwitcher />}
               <Outlet />
             </main>

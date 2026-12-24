@@ -4,6 +4,7 @@ import type { ComponentProps } from "react";
 import { useTranslation } from "react-i18next";
 import { useSignOut } from "@/features/auth/use-session";
 import { useConnectedApps } from "@/features/connected-apps/use-connected-apps";
+import { RecordingMenuItem } from "@/features/session-recording/recording-menu-item";
 import { MenuPreferences } from "@/shared/preferences/preferences";
 import {
   DropdownMenuContent,
@@ -27,6 +28,7 @@ export function AccountMenuContent(props: AccountMenuContentProps) {
   return (
     <DropdownMenuContent {...props}>
       <MenuPreferences />
+      <RecordingMenuItem />
       <DropdownMenuSeparator />
       <PageItem page={ACCOUNT_PROFILE} />
       {apps.open && <PageItem page={CONNECTED_APPS} />}
