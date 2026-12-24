@@ -1,14 +1,8 @@
 {
   "sessionRecording": {
-    "question": "Dürfen wir aufzeichnen, wie Sie das Portal nutzen?",
-    "explanation": "So erkennen wir, was schwer zu bedienen ist. Microsoft Clarity zeichnet die geöffneten Seiten, Ihre Klicks und das Scrollen auf und setzt Cookies. Alle Texte und Bilder werden ausgeblendet, ebenso Ihre Eingaben.",
+    "title": "Wir zeichnen auf, wie das Portal genutzt wird",
+    "text": "Microsoft Clarity zeigt uns, was schwer zu bedienen ist. Es zeichnet die geöffneten Seiten, Ihre Klicks und das Scrollen auf und kann Cookies verwenden. Texte, Bilder und Ihre Eingaben werden ausgeblendet.",
     "privacy": "Datenschutzerklärung von Microsoft",
-    "allow": "Aufzeichnung erlauben",
-    "decline": "Nein, danke",
-    "menu": "Sitzungsaufzeichnung",
-    "saved": {
-      "allowed": "Die Aufzeichnung ist eingeschaltet. Sie können sie im Kontomenü ausschalten.",
-      "declined": "Die Aufzeichnung bleibt ausgeschaltet. Sie können das im Kontomenü ändern."
-    }
+    "close": "Verstanden"
   }
 }

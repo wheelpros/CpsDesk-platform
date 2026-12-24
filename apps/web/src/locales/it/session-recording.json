@@ -1,14 +1,8 @@
 {
   "sessionRecording": {
-    "question": "Possiamo registrare come usi il portale?",
-    "explanation": "Ci aiuta a capire che cosa è difficile da usare. Microsoft Clarity registra le pagine che apri, i clic e lo scorrimento, e usa i cookie. Tutti i testi e le immagini sono nascosti, così come ciò che scrivi.",
+    "title": "Registriamo come viene usato il portale",
+    "text": "Microsoft Clarity ci mostra che cosa è difficile da usare. Registra le pagine che apri, i clic e lo scorrimento, e può usare i cookie. I testi, le immagini e ciò che scrivi sono nascosti.",
     "privacy": "Informativa sulla privacy di Microsoft",
-    "allow": "Consenti la registrazione",
-    "decline": "No, grazie",
-    "menu": "Registrazione delle sessioni",
-    "saved": {
-      "allowed": "La registrazione è attiva. Puoi disattivarla dal menu dell'account.",
-      "declined": "La registrazione resta disattivata. Puoi cambiare questa scelta dal menu dell'account."
-    }
+    "close": "Ho capito"
   }
 }
