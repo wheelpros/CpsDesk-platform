@@ -1,4 +1,4 @@
-import { clientChangeAreas } from "@cpsdesk/contracts";
+import { changeAreas, clientChangeAreas } from "@cpsdesk/contracts";
 import { beforeAll, beforeEach, expect, it } from "vitest";
 import { z } from "zod";
 import {
@@ -72,7 +72,11 @@ it("discovers all 96 tools, image links included, across bounded pages with no g
       "whoami",
       ...Object.keys({ ...coreReadAreas, ...staffReadAreas }),
       ...changeNames.filter(
-        (name) => !(name in adminAreas) && !(name in teamFormAreas) && !(name in clientChangeAreas),
+        (name) =>
+          !(name in adminAreas) &&
+          !(name in teamFormAreas) &&
+          changeAreas[name] !== "form_deletion:write" &&
+          !(name in clientChangeAreas),
       ),
       "confirm_change",
     ].sort(),
