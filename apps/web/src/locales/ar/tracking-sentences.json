@@ -16,7 +16,8 @@
         "password_reset": "عيّن <who>{{who}}</who> كلمة مرور جديدة",
         "invitation_sent": "أرسل <who>{{who}}</who> دعوة إلى <what>{{what}}</what>",
         "invitation_accepted": "قبل <who>{{who}}</who> الدعوة",
-        "sign_up_requested": "طلب <who>{{who}}</who> التسجيل باسم <what>{{what}}</what>"
+        "sign_up_requested": "طلب <who>{{who}}</who> التسجيل باسم <what>{{what}}</what>",
+        "email_confirmed": "أكّد <who>{{who}}</who> بريدًا جديدًا"
       },
       "profile": {
         "updated": "حدّث <who>{{who}}</who> ملفه الشخصي",
@@ -191,7 +192,11 @@
         "invite_resent": "أعاد <who>{{who}}</who> إرسال الدعوة إلى <what>{{what}}</what>",
         "updated": "عدّل <who>{{who}}</who> بيانات الموظف <what>{{what}}</what>",
         "deactivated": "عطّل <who>{{who}}</who> حساب <what>{{what}}</what>",
-        "reactivated": "أعاد <who>{{who}}</who> تفعيل حساب <what>{{what}}</what>"
+        "reactivated": "أعاد <who>{{who}}</who> تفعيل حساب <what>{{what}}</what>",
+        "invite_cancelled": "ألغى <who>{{who}}</who> دعوة الموظف <what>{{what}}</what>",
+        "email_changed": "صحّح <who>{{who}}</who> بريد <what>{{what}}</what>",
+        "email_change_requested": "طلب <who>{{who}}</who> من <what>{{what}}</what> تأكيد بريد جديد",
+        "email_change_cancelled": "تراجع <who>{{who}}</who> عن البريد الجديد لـ <what>{{what}}</what>"
       },
       "permissions": {
         "role_changed": "غيّر <who>{{who}}</who> صلاحيات الأدوار",

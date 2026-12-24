@@ -39,6 +39,8 @@ export function formatChange(
       return (value as (string | null)[])
         .map((name) => name ?? t("tracking.removed"))
         .join(language.startsWith("ar") ? "، " : ", ");
+    case "permission":
+      return t(`tracking.permission.${String(value)}`);
     case "status":
       return t(`tracking.status.${kind.of}.${String(value)}`, { defaultValue: String(value) });
     default:

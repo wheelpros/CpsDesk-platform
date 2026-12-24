@@ -1,6 +1,16 @@
 import type { AuditArea } from "./areas";
 import { fileName, form, meeting, phase, post, project, report } from "./record-fields";
-import { count, date, minutes, people, person, status, text, type AuditFieldKind } from "./fields";
+import {
+  count,
+  date,
+  minutes,
+  people,
+  permissions,
+  person,
+  status,
+  text,
+  type AuditFieldKind,
+} from "./fields";
 
 export interface AuditActionKind {
   area: AuditArea;
@@ -31,6 +41,7 @@ export const AUDIT_ACTIONS = {
   "auth.password_reset": action("account"),
   "auth.invitation_sent": action("account"),
   "auth.invitation_accepted": action("account"),
+  "auth.email_confirmed": action("account", { email: text }),
   "auth.sign_up_requested": action("clients", { name: text, email: text, company: text }),
   "profile.updated": action("account"),
   "profile.photo_changed": action("account"),
@@ -223,10 +234,19 @@ export const AUDIT_ACTIONS = {
     department: text,
     reportsTo: person,
   }),
-  "staff.deactivated": action("settings"),
+  "staff.deactivated": action("settings", { handedOverTo: person }),
   "staff.reactivated": action("settings"),
-  "permissions.role_changed": action("settings", { changes: count }),
-  "permissions.person_changed": action("settings", { changes: count }),
+  "staff.invite_cancelled": action("settings", { name: text, email: text }),
+  "staff.email_changed": action("settings", { email: text }),
+  "staff.email_change_requested": action("settings", { email: text }),
+  "staff.email_change_cancelled": action("settings"),
+  // The count is all that changes made before each permission was named kept.
+  "permissions.role_changed": action("settings", {
+    role: status("role"),
+    permissions,
+    changes: count,
+  }),
+  "permissions.person_changed": action("settings", { permissions, changes: count }),
   "department.created": action("settings", { name: text }),
   "department.renamed": action("settings", { name: text }),
   "department.archived": action("settings"),

@@ -16,7 +16,8 @@
         "password_reset": "<who>{{who}}</who> a défini un nouveau mot de passe",
         "invitation_sent": "<who>{{who}}</who> a envoyé une invitation à <what>{{what}}</what>",
         "invitation_accepted": "<who>{{who}}</who> a accepté son invitation",
-        "sign_up_requested": "<who>{{who}}</who> a demandé à s’inscrire en tant que <what>{{what}}</what>"
+        "sign_up_requested": "<who>{{who}}</who> a demandé à s’inscrire en tant que <what>{{what}}</what>",
+        "email_confirmed": "<who>{{who}}</who> a confirmé une nouvelle adresse e-mail"
       },
       "profile": {
         "updated": "<who>{{who}}</who> a mis à jour son profil",
@@ -191,7 +192,11 @@
         "invite_resent": "<who>{{who}}</who> a renvoyé son invitation à <what>{{what}}</what>",
         "updated": "<who>{{who}}</who> a modifié les informations de <what>{{what}}</what>",
         "deactivated": "<who>{{who}}</who> a désactivé <what>{{what}}</what>",
-        "reactivated": "<who>{{who}}</who> a réactivé <what>{{what}}</what>"
+        "reactivated": "<who>{{who}}</who> a réactivé <what>{{what}}</what>",
+        "invite_cancelled": "<who>{{who}}</who> a annulé l'invitation de <what>{{what}}</what>",
+        "email_changed": "<who>{{who}}</who> a corrigé l'adresse e-mail de <what>{{what}}</what>",
+        "email_change_requested": "<who>{{who}}</who> a demandé à <what>{{what}}</what> de confirmer une nouvelle adresse e-mail",
+        "email_change_cancelled": "<who>{{who}}</who> a retiré la nouvelle adresse e-mail de <what>{{what}}</what>"
       },
       "permissions": {
         "role_changed": "<who>{{who}}</who> a modifié les autorisations des rôles",

@@ -27,3 +27,9 @@ describe("a changed value, as the reader sees it", () => {
     expect(formatChange({ kind: "people" }, ["سارة", "عمر"], t, "ar")).toBe("سارة، عمر");
   });
 });
+
+it("says a permission's choice in words", () => {
+  expect(formatChange({ kind: "permission" }, "inherited", t, "en")).toBe(
+    "tracking.permission.inherited",
+  );
+});

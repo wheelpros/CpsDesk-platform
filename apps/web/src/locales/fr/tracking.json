@@ -104,7 +104,8 @@
       "application": "Application",
       "disconnected": "Connexions fermées",
       "eventDate": "Date de l'événement",
-      "recipients": "Destinataires"
+      "recipients": "Destinataires",
+      "handedOverTo": "Travail transféré à"
     },
     "status": {
       "project": {
@@ -191,6 +192,11 @@
     "noMatch": {
       "title": "Aucune modification ne correspond à ces filtres",
       "body": "Essayez une période plus large ou effacez un filtre."
+    },
+    "permission": {
+      "allowed": "Autorisé",
+      "denied": "Non autorisé",
+      "inherited": "Par défaut"
     }
   }
 }

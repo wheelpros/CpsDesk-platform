@@ -120,6 +120,13 @@ export class PermissionsSettingsService {
     return this.person(agencyId, userId);
   }
 
+  /** Drops their own exceptions, so their role alone decides. */
+  async clearPerson(agencyId: string, userId: string, actor: Actor): Promise<void> {
+    const own = await this.choices.personChoices(agencyId, userId);
+    const cleared = own.map(({ permission }) => ({ permission, allowed: null }));
+    await this.choices.savePersonChoices(agencyId, userId, cleared, actor);
+  }
+
   private async actingStaffer(agencyId: string, actorId: string): Promise<Staffer> {
     const acting = await this.staff.find(agencyId, actorId);
     if (!acting) throw notFound();

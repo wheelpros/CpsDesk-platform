@@ -16,7 +16,8 @@
         "password_reset": "<who>{{who}}</who> ha impostato una nuova password",
         "invitation_sent": "<who>{{who}}</who> ha inviato un invito a <what>{{what}}</what>",
         "invitation_accepted": "<who>{{who}}</who> ha accettato l’invito",
-        "sign_up_requested": "<who>{{who}}</who> ha chiesto di registrarsi come <what>{{what}}</what>"
+        "sign_up_requested": "<who>{{who}}</who> ha chiesto di registrarsi come <what>{{what}}</what>",
+        "email_confirmed": "<who>{{who}}</who> ha confermato una nuova email"
       },
       "profile": {
         "updated": "<who>{{who}}</who> ha aggiornato il proprio profilo",
@@ -191,7 +192,11 @@
         "invite_resent": "<who>{{who}}</who> ha inviato di nuovo l'invito a <what>{{what}}</what>",
         "updated": "<who>{{who}}</who> ha modificato i dati di <what>{{what}}</what>",
         "deactivated": "<who>{{who}}</who> ha disattivato <what>{{what}}</what>",
-        "reactivated": "<who>{{who}}</who> ha riattivato <what>{{what}}</what>"
+        "reactivated": "<who>{{who}}</who> ha riattivato <what>{{what}}</what>",
+        "invite_cancelled": "<who>{{who}}</who> ha annullato l'invito di <what>{{what}}</what>",
+        "email_changed": "<who>{{who}}</who> ha corretto l'email di <what>{{what}}</what>",
+        "email_change_requested": "<who>{{who}}</who> ha chiesto a <what>{{what}}</what> di confermare una nuova email",
+        "email_change_cancelled": "<who>{{who}}</who> ha ritirato la nuova email di <what>{{what}}</what>"
       },
       "permissions": {
         "role_changed": "<who>{{who}}</who> ha cambiato i permessi dei ruoli",
