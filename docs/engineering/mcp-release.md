@@ -53,7 +53,7 @@ Set the same values on every API replica. A switch only makes an area available.
 
 ## Tests with Claude and ChatGPT
 
-On claude.ai, add a custom connector with `https://<agency>.<base-domain>/api/mcp`. On ChatGPT, add it as a connector in developer mode. Sign in as the Director, approve, then for each switch:
+On claude.ai, add a custom connector with `https://mcp.cpsdesk.com/mcp`. On ChatGPT, add it as a connector in developer mode. Where the gateway is off, use `https://<agency>.<base-domain>/api/mcp`. Sign in as the Director, approve, then for each switch:
 
 - **Reading:** ask for a list and one record. Check another agency's ID and a malformed ID get the same refusal.
 - **Changes:** ask for a change. The app must show the whole summary and ask before calling `confirm_change`. Confirm once, then repeat the confirmation and check nothing happens twice.

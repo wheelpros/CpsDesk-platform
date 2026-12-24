@@ -20,7 +20,7 @@ sequenceDiagram
   Portal-->>App: Response streamed through gateway
 ```
 
-The two OAuth legs have different issuers, resources, states, verifiers and tokens. The gateway offers identity, core reads and personal changes. It narrows the request to the portal's advertised scopes. The Director's policy, personal approval and current role can reduce it further. A company portal with the gateway on accepts these connections only. The portal's own `/api/mcp` endpoint and OAuth discovery stay up because the gateway calls them.
+The two OAuth legs have different issuers, resources, states, verifiers and tokens. The gateway offers identity and every area a portal can release, taken from the shared contracts. It narrows each request to the scopes that portal advertises and refuses a grant wider than the request, so switching an area on stays each portal's own decision. A connection keeps the areas it was approved with: refreshing never adds one. Deploy the gateway again when a release adds an area, or apps can't ask for it. The Director's policy, personal approval and current role can reduce it further. A company portal with the gateway on accepts these connections only. The portal's own `/api/mcp` endpoint and OAuth discovery stay up because the gateway calls them.
 
 See [security](mcp-gateway-security.md), [enrollment](mcp-gateway-operations.md), [company setup](mcp-release.md), [registration constraints](mcp-registration.md) and the [directory review checklist](mcp-directory-submission.md).
 

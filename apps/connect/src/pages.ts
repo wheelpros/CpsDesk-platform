@@ -47,6 +47,7 @@ button:hover{filter:brightness(1.15)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 [role=alert]{color:var(--danger);margin-block:-.6rem 1rem}
 code{overflow-wrap:anywhere}
+code+p{margin-block-start:1.5rem}
 a{color:var(--focus);font-weight:650}
 `;
 function languageOf(header: string) {
@@ -89,7 +90,7 @@ export function page(language = "", choice?: { ticket: string; app: App; failed?
  <input id="company" dir="ltr" name="company" type="text" inputmode="url" placeholder="portal.example.com" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="253" required aria-describedby="hint${choice.failed ? " error" : ""}">
  ${choice.failed ? '<p role="alert" id="error">' + t.error + "</p>" : ""}
  <button type="submit">${t.continueText}</button></form>`
-    : `<p>${t.steps}</p><p>${t.custom}</p><code dir="ltr">${resource}</code>`;
+    : `<p>${t.custom}</p><code dir="ltr">${resource}</code><p>${t.steps}</p>`;
   return shell(
     lang,
     heading,

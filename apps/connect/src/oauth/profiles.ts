@@ -1,11 +1,15 @@
-import { CORE_SCOPES, WRITE_SCOPES } from "@cpsdesk/contracts";
+import { ACCESS_SCOPES, IDENTITY_SCOPE } from "@cpsdesk/contracts";
 import { z } from "zod";
 import { appName, type App } from "../connections/connection.repository.js";
 import { readJson, type Remote } from "../portal/transport.js";
 
 export const origin = "https://mcp.cpsdesk.com";
 export const resource = origin + "/mcp";
-export const scopes = ["whoami", ...CORE_SCOPES, ...WRITE_SCOPES];
+/**
+ * Every area any portal can release. Each portal advertises its own, and the
+ * request is cut down to those before the person gets there.
+ */
+export const scopes: readonly string[] = [IDENTITY_SCOPE, ...ACCESS_SCOPES];
 export const clients = {
   claude: {
     name: "Claude",

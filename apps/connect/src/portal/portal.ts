@@ -38,7 +38,7 @@ export class Portal {
     const scope = scopes
       .filter((s) => requested.includes(s) && meta.scopes_supported.includes(s))
       .join(" ");
-    if (!scope.includes("whoami")) throw Error("Identity unavailable");
+    if (!scope.split(" ").includes("whoami")) throw Error("Identity unavailable");
     const profile = documentFor(app);
     return {
       scope,
