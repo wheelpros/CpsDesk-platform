@@ -17,6 +17,7 @@ describe("connection management inputs", () => {
     { ...policy, applications: [{ id: "cpsdesk-claude", access: ["work:read", "work:read"] }] },
     { ...policy, agencyId: "3f0b8f5e-8b1a-4f57-9f1c-1f3f5f7f9f11" },
     { ...policy, capabilities: ["search_clients"] },
+    { ...policy, applications: [{ ...policy.applications[0], methods: "both" }] },
     { ...policy, revision: -1 },
   ])("refuses %o", (input) => {
     expect(connectionPolicyUpdate.safeParse(input).success).toBe(false);

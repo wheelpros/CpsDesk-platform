@@ -1,16 +1,17 @@
 import type { ClientMetadata, Configuration } from "oidc-provider" with {
   "resolution-mode": "import",
 };
-import { registry } from "../clients";
 import { clientAuth, grantTypes, lifetimeSeconds, providerRoutes, resumeCookie } from "../policy";
 
-// whoami and the areas are resource scopes. The provider rejects them as issuer scopes.
-export function providerMetadata(client: {
+interface ProviderClient {
   clientId: string;
   name: string;
   redirectUris: readonly string[];
   refresh: boolean;
-}): ClientMetadata {
+}
+
+// whoami and the areas are resource scopes. The provider rejects them as issuer scopes.
+export function providerMetadata(client: ProviderClient): ClientMetadata {
   return {
     client_id: client.clientId,
     client_name: client.name,
@@ -21,10 +22,10 @@ export function providerMetadata(client: {
   };
 }
 
-export function providerConfig(secret: string): Configuration {
+export function providerConfig(secret: string, clients: readonly ProviderClient[]): Configuration {
   const cookie = { secure: true, httpOnly: true, signed: true, sameSite: "lax" as const };
   return {
-    clients: registry.clients.map(providerMetadata),
+    clients: clients.map(providerMetadata),
     responseTypes: ["code"],
     cookies: {
       keys: [secret],

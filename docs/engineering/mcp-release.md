@@ -1,6 +1,6 @@
 # Connected apps release guide
 
-Every area ships switched off. Check the current per-company configuration before a rollout. A direct identity pilot can remain available independently of the directory gateway. This guide covers what each switch offers, the order to turn them on, how to test with Claude and ChatGPT, and how to withdraw them.
+Every area ships switched off. Check the current per-company configuration before a rollout. A portal accepts connections through the shared gateway or directly, never both. This guide covers what each switch offers, the order to turn them on, how to test with Claude and ChatGPT, and how to withdraw them.
 
 Each agency runs its own server, so each one is updated and switched on separately. Every deployment, database update and switch needs the owner's approval.
 
@@ -8,7 +8,7 @@ Each agency runs its own server, so each one is updated and switched on separate
 
 | Switch | Adds | Migrations | Guide |
 | --- | --- | --- | --- |
-| `MCP_GATEWAY` | Directory connections for ChatGPT and Claude, subject to each platform’s permissions | 0077 | [gateway](mcp-gateway.md) |
+| `MCP_GATEWAY` | Connections through the shared gateway for ChatGPT and Claude, in place of direct ones | 0077 | [gateway](mcp-gateway.md) |
 | `MCP_PILOT` | Sign-in, approval, `whoami` and Connected apps | Up to 0066 | [registration](mcp-registration.md) |
 | `MCP_CORE_READS` | 17 reading tools: dashboard, clients, projects, meetings, notifications, announcements | None | [core reads](mcp-core-reads.md) |
 | `MCP_STAFF_READS` | 28 reading tools, 7 prompts and 3 attachable records | None | [staff reads](mcp-staff-reads.md) |
@@ -76,14 +76,20 @@ Use demo accounts and designated test recipients, since messages, invitations an
 - A team form with a required file, and any file upload, must be completed in the portal.
 - Real-client tests so far cover `whoami` only: ChatGPT on 15 December 2026 and Claude on 19 December 2026.
 
-## Company opt-in for the shared directory
+## Company opt-in for the shared gateway
 
-Apply migration 0077 first. Keep `MCP_GATEWAY=false` unless the operator has approved directory access. The gateway requires `MCP_PILOT`, an enrolled agency in `MCP_AGENCIES`, `MCP_OAUTH_CIMD` and `MCP_GATEWAY` on each API replica.
+Apply migration 0077 first. Keep `MCP_GATEWAY=false` unless the operator has approved gateway access. The gateway requires `MCP_PILOT`, an enrolled agency in `MCP_AGENCIES`, `MCP_OAUTH_CIMD` and `MCP_GATEWAY` on each API replica. Set the same value on all of them.
 
-In **Settings → App access → Allowed apps**, a Director sees one switch for **ChatGPT** and one for **Claude**. With directory access available, enabling a new platform allows both direct and directory connections. Choose areas once for that platform and save. Each connection still needs personal consent. The release switches, the person’s permissions and what the app requests can further restrict access.
+**Turning `MCP_GATEWAY` on ends direct connections.** The portal refuses direct clients at sign-in, code exchange, token refresh and every call, and leaves their connections out of the lists and counts. People reconnect once by adding `https://mcp.cpsdesk.com/mcp` to Claude or ChatGPT. Tell them before the change.
 
-Existing approvals stay in place when the gateway becomes available. If only one method was allowed or the areas differed, select **Use both methods** for that platform, review its areas and save. A single existing approval supplies the initial areas, and its areas can also be changed on their own without allowing the other method. If both methods had different permissions, only the common areas start selected. Saving unrelated settings leaves those earlier approvals intact.
+In **Settings → App access → Allowed apps**, a Director sees one switch for **ChatGPT** and one for **Claude**. Both start off, even where direct connections were approved before, and nobody can connect until the Director turns one on, chooses its areas and saves. That save stores gateway approvals only and permanently ends the leftover direct connections. Each connection still needs personal consent. The release switches, the person’s permissions and what the app requests can further restrict access.
 
-Turning a platform off and saving blocks both methods and ends its connections. To end the current connections while allowing fresh approvals, filter by platform and use **Disconnect** in the connection actions. Each row identifies its method so you can also disconnect a single connection.
+Turning a platform off and saving ends its connections. To end the current connections while allowing fresh approvals, filter by platform and use **Disconnect** in the connection actions, or disconnect a single row.
 
-To pause only directory access, turn off `MCP_GATEWAY` and restart every API replica. This blocks discovery of the gateway clients and use of their tokens, while direct connections keep working. Turning it back on may restore unexpired grants. For permanent directory withdrawal, disable the [enrollment](mcp-gateway-operations.md) and disconnect any remaining directory grants individually. Verify a direct login, a blocked gateway call and a denied token refresh.
+To withdraw the gateway, turn off `MCP_GATEWAY` and restart every API replica. This blocks discovery of the gateway clients and use of their tokens, and the portal accepts direct clients again:
+
+- If the Director saved while the gateway was on, the direct approvals are gone. Both platforms show as off until the Director turns them on.
+- If nothing was saved, the earlier direct approvals and unexpired connections work again.
+- Gateway approvals stay dormant. Turning the switch back on may restore unexpired connections. For permanent withdrawal, disable the [enrollment](mcp-gateway-operations.md) and turn each platform off before the switch.
+
+Verify a direct login, a blocked gateway call and a denied token refresh.

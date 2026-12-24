@@ -3,10 +3,11 @@ import {
   approvedRegistration,
   storedClient,
 } from "../../../src/modules/oauth/registrations/registration";
+import { registry } from "../../../src/modules/oauth/clients";
 import { providerConfig } from "../../../src/modules/oauth/provider/provider-config";
 
 const id = "test-id";
-const payload = { ...providerConfig("fixture").clients![0]!, client_id: id };
+const payload = { ...providerConfig("fixture", registry.clients).clients![0]!, client_id: id };
 
 it.each([
   { client_secret: "private" },

@@ -12,12 +12,11 @@ import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
 import { snapshot } from "../../oauth/cimd/document";
 import { OAuthService } from "../../oauth/oauth.service";
-import { isGateway } from "../../oauth/profiles/hosted";
 import { registry } from "../../oauth/clients";
 import { AccessCatalog } from "../../oauth/access-catalog";
 import { toConnection } from "../grants/connection-view";
 import { OverviewRepository } from "./overview.repository";
-import { methodIds, platformChoice, platforms } from "./platforms";
+import { activeId, platformChoice, platforms } from "./platforms";
 import { PolicyChangesRepository } from "./policy-changes.repository";
 
 const stale = () => new ConflictException("These settings changed. Reload and try again");
@@ -31,11 +30,8 @@ export class DirectorService {
     private readonly catalog: AccessCatalog,
   ) {}
 
-  private visible(id: string) {
-    return !isGateway(id) || this.oauth.gatewayEnabled;
-  }
-
   async policy(agencyId: string): Promise<ConnectionPolicy> {
+    const { gatewayEnabled } = this.oauth;
     const { revision, staffEnabled, clientsEnabled, selected, applications, people } =
       await this.views.overview(agencyId);
     const connections = new Map(applications.map((app) => [app.id, app.connections]));
@@ -45,13 +41,13 @@ export class DirectorService {
       ...(this.catalog.clientsEnabled && { clientsEnabled }),
       available: [...this.catalog.released],
       applications: platforms.map(({ id, name }) => {
-        const choice = platformChoice(id, selected, this.oauth.gatewayEnabled);
+        const choice = platformChoice(id, selected, gatewayEnabled);
         return {
           id,
           name,
           ...choice,
           access: this.catalog.within(choice.access),
-          connections: methodIds(id).reduce((total, key) => total + (connections.get(key) ?? 0), 0),
+          connections: connections.get(activeId(id, gatewayEnabled)) ?? 0,
         };
       }),
       people,
@@ -61,21 +57,24 @@ export class DirectorService {
 
   // No network lookup, cache refresh, registration writes or exposure of provider metadata.
   async registrationStatus(agencyId: string): Promise<RegistrationStatus> {
-    const profiles = registry.profiles.filter((p) => this.visible(p.applicationId));
+    const active = platforms.map(({ id }) => ({
+      id,
+      profile: registry.profile(activeId(id, this.oauth.gatewayEnabled))!,
+    }));
     const rows = await this.views.hostedRegistrations(
       agencyId,
-      profiles.map((p) => p.documentId),
+      active.map(({ profile }) => profile.documentId),
     );
     const byDocument = new Map(rows.map((row) => [row.clientId, row]));
     return {
       enabled: this.oauth.cimdEnabled,
-      applications: profiles.map(({ applicationId, documentId }) => {
-        const row = byDocument.get(documentId);
-        if (!row) return { applicationId, status: "unregistered" };
-        if (row.applicationId !== applicationId) return { applicationId, status: "invalid" };
+      applications: active.map(({ id, profile }) => {
+        const row = byDocument.get(profile.documentId);
+        if (!row) return { applicationId: id, status: "unregistered" };
         if (row.status === "revoked" || row.status === "suspended")
-          return { applicationId, status: row.status };
-        return { applicationId, status: snapshot(row) ? "active" : "invalid" };
+          return { applicationId: id, status: row.status };
+        // A snapshot also checks that the registration belongs to this application.
+        return { applicationId: id, status: snapshot(row) ? "active" : "invalid" };
       }),
     };
   }
@@ -83,15 +82,13 @@ export class DirectorService {
   async save(agencyId: string, update: ConnectionPolicyUpdate, actor: Actor) {
     if (update.clientsEnabled && !this.catalog.clientsEnabled)
       throw new BadRequestException("Client access unavailable");
-    for (const { id, access, methods } of update.applications) {
+    for (const { id, access } of update.applications) {
       if (!platforms.some((app) => app.id === id))
         throw new BadRequestException("applications: Unknown application");
-      if (methods === "preserve" && access.length)
-        throw new BadRequestException("applications: Cannot edit separate approvals");
       if (this.catalog.within(access).length !== access.length)
         throw new BadRequestException("applications: Unknown access");
     }
-    const saved = await this.changes.save(agencyId, update, actor, this.oauth.gatewayEnabled);
+    const saved = await this.changes.save(agencyId, update, actor);
     if (saved === "stale") throw stale();
     return { policy: await this.policy(agencyId), ...saved };
   }

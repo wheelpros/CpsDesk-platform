@@ -1,83 +1,68 @@
 import { expect, it } from "vitest";
-import type { AllowedApplication, ConnectionPolicyUpdate } from "@cpsdesk/contracts";
+import type { AllowedApplication } from "@cpsdesk/contracts";
 import {
-  methodIds,
+  activeId,
+  applicationIds,
   platformChoice,
   platforms,
   resolveApplications,
 } from "../../../src/modules/connected-apps/director/platforms";
+import { acceptedPolicy } from "../../../src/modules/connected-apps/policy/stored-policy";
 import { registry } from "../../../src/modules/oauth/clients";
-import { selectedApplications } from "../../../src/modules/connected-apps/policy/stored-policy";
 
 const id = "cpsdesk-claude";
 const direct: AllowedApplication = { id, access: ["clients:read", "projects:read"] };
-const directory: AllowedApplication = { id: "gateway-claude", access: ["projects:read"] };
-const preserve: ConnectionPolicyUpdate["applications"][number] = {
-  id,
-  methods: "preserve",
-  access: [],
-};
+const gateway: AllowedApplication = { id: "gateway-claude", access: ["projects:read"] };
 
 it("covers each registered identity once and keeps unknown IDs isolated", () => {
-  expect(platforms.flatMap((app) => methodIds(app.id)).sort()).toEqual(
+  expect(platforms.flatMap((app) => applicationIds(app.id)).sort()).toEqual(
     registry.applications.map((app) => app.id).sort(),
   );
-  expect(methodIds("other")).toEqual(["other"]);
+  expect(applicationIds("other")).toEqual(["other"]);
+  for (const enabled of [true, false]) expect(activeId("other", enabled)).toBe("other");
 });
 
-it("keeps directory-only and differing permissions intact until explicitly shared", () => {
-  for (const existing of [[directory], [direct, directory]]) {
-    const choice = platformChoice(id, existing, true);
-    expect(choice.allowed).toBe(true);
-    expect(choice.directory?.mode).toBe(existing.length === 1 ? "directoryOnly" : "different");
-    expect(choice.access).toEqual(["projects:read"]);
-    expect(resolveApplications([preserve], existing, true)).toEqual(existing);
-    expect(
-      resolveApplications([{ id, methods: "both", access: choice.access }], existing, true),
-    ).toEqual([{ id, access: ["projects:read"] }, directory]);
-    expect(resolveApplications([], existing, true)).toEqual([]);
+it("gives each platform the same plain name on both of its applications", () => {
+  for (const { id, name } of platforms)
+    expect(applicationIds(id).map(registry.applicationName)).toEqual([name, name]);
+});
+
+it("reads only the approval people connect through", () => {
+  const both = [direct, gateway];
+  expect(platformChoice(id, both, true)).toEqual({ allowed: true, access: gateway.access });
+  expect(platformChoice(id, both, false)).toEqual({ allowed: true, access: direct.access });
+  expect(platformChoice(id, [direct], true)).toEqual({ allowed: false, access: [] });
+  expect(platformChoice(id, [gateway], false)).toEqual({ allowed: false, access: [] });
+});
+
+it("accepts one application of each platform for every audience", () => {
+  const row = {
+    revision: 1,
+    staffEnabled: true,
+    applications: { version: 3, clientsEnabled: true, applications: [direct, gateway] },
+  };
+  for (const audience of ["staff", "client", "all"] as const) {
+    expect(acceptedPolicy(row, true, audience).allowed).toEqual([gateway.id]);
+    expect(acceptedPolicy(row, false, audience).allowed).toEqual([direct.id]);
   }
 });
 
-it("edits the one approved method without approving the other", () => {
-  const single = { id, methods: "single" as const, access: direct.access };
-  expect(resolveApplications([{ ...single, access: [] }], [direct], true)).toEqual([
-    { id, access: [] },
-  ]);
-  expect(resolveApplications([single], [directory], true)).toEqual([
-    { id: directory.id, access: direct.access },
-  ]);
-  for (const existing of [[], [direct, directory]])
-    expect(resolveApplications([single], existing, true)).toBeUndefined();
-  expect(resolveApplications([single], [direct], false)).toBeUndefined();
-});
-
-it("treats equivalent grants as shared regardless of order and rejects invented approvals", () => {
-  const same = [direct, { ...directory, access: direct.access.toReversed() }];
-  expect(platformChoice(id, same, true).directory?.mode).toBe("shared");
-  for (const existing of [same, []]) {
-    expect(resolveApplications([preserve], existing, true)).toBeUndefined();
+it("stores only gateway approvals while the gateway is on", () => {
+  for (const previous of [[], [direct], [gateway], [direct, gateway]]) {
+    expect(resolveApplications([direct], previous, true)).toEqual([
+      { id: gateway.id, access: direct.access },
+    ]);
+    expect(resolveApplications([], previous, true)).toEqual([]);
   }
 });
 
-it("does not widen dormant grants while routing is off and still withdraws access", () => {
-  expect(platformChoice(id, [directory], false)).toEqual({ allowed: false, access: [] });
+it("does not widen dormant approvals while the gateway is off and still withdraws access", () => {
   expect(resolveApplications([direct], [], false)).toEqual([direct]);
-  expect(resolveApplications([], [directory], false)).toEqual([directory]);
-  expect(resolveApplications([direct], [direct, directory], false)).toEqual([direct, directory]);
-  expect(resolveApplications([{ id, access: [] }], [direct, directory], false)).toEqual([
+  expect(resolveApplications([], [gateway], false)).toEqual([gateway]);
+  expect(resolveApplications([direct], [direct, gateway], false)).toEqual([direct, gateway]);
+  expect(resolveApplications([{ id, access: [] }], [direct, gateway], false)).toEqual([
     { id, access: [] },
-    { id: directory.id, access: [] },
+    { id: gateway.id, access: [] },
   ]);
-  expect(resolveApplications([], [direct, directory], false)).toEqual([]);
-});
-
-it("rejects form-only fields in stored OAuth approvals", () => {
-  expect(
-    selectedApplications({
-      revision: 1,
-      staffEnabled: true,
-      applications: { version: 2, applications: [{ ...direct, methods: "both" }] },
-    }),
-  ).toEqual([]);
+  expect(resolveApplications([], [direct, gateway], false)).toEqual([]);
 });

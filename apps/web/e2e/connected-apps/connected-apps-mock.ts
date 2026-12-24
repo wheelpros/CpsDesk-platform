@@ -15,13 +15,14 @@ const connection = (n: number, applicationName: string) => ({
   expiresAt: "2099-12-31T09:00:00.000Z",
 });
 
-type Choice = { id: string; access: string[]; methods?: "both" | "single" | "preserve" };
+type Choice = { id: string; access: string[] };
 const platformId = (id: string) => id.replace(/^gateway-/, "cpsdesk-");
 
 export async function mockConnectedApps(
   page: Page,
   options: {
-    directory?: boolean;
+    /** Connections come through the shared gateway, and Claude is not approved for it yet. */
+    gateway?: boolean;
     stale?: boolean;
     empty?: boolean;
     personName?: string;
@@ -35,22 +36,15 @@ export async function mockConnectedApps(
   };
   const sent: { method: string; path: string; body: unknown }[] = [];
   let rows = options.empty ? [] : [connection(1, "Claude"), connection(2, "ChatGPT")];
-  if (options.directory && !options.empty) {
-    rows.push({ ...connection(3, "ChatGPT via CpsDesk"), applicationId: "gateway-chatgpt" });
-  }
+  if (options.gateway) rows = [{ ...connection(1, "ChatGPT"), applicationId: "gateway-chatgpt" }];
   let revision = 1;
   let clientsEnabled = options.clientAccess;
   let staffEnabled = true;
-  let allowed: Choice[] = ["cpsdesk-claude", "cpsdesk-chatgpt"].map((id) => ({ id, access: [] }));
+  let allowed: Choice[] = ["cpsdesk-claude", "cpsdesk-chatgpt"]
+    .filter((id) => !options.gateway || id === "cpsdesk-chatgpt")
+    .map((id) => ({ id, access: [] }));
   const chosen = (id: string) => allowed.find((app) => app.id === id);
 
-  const directory = (name: string) => {
-    if (!options.directory) return;
-    const key = name.toLowerCase();
-    const choice = chosen("cpsdesk-" + key);
-    const legacy = name === "Claude" && choice && choice.methods !== "both";
-    return { id: "gateway-" + key, mode: legacy ? "directOnly" : "shared" };
-  };
   const list = () => ({ total: rows.length, page: 1, pageSize: 10 });
   const policy = () => ({
     revision,
@@ -62,7 +56,6 @@ export async function mockConnectedApps(
       name,
       access: chosen(`cpsdesk-${name.toLowerCase()}`)?.access ?? [],
       allowed: !!chosen(`cpsdesk-${name.toLowerCase()}`),
-      directory: directory(name),
       connections: rows.filter(
         (row) => platformId(row.applicationId) === "cpsdesk-" + name.toLowerCase(),
       ).length,
@@ -79,14 +72,8 @@ export async function mockConnectedApps(
         json: {
           enabled: true,
           applications: [
-            { applicationId: "cpsdesk-chatgpt", status: "active" },
+            { applicationId: "cpsdesk-chatgpt", status: options.gateway ? "invalid" : "active" },
             { applicationId: "cpsdesk-claude", status: "suspended" },
-            ...(options.directory
-              ? [
-                  { applicationId: "gateway-claude", status: "unregistered" },
-                  { applicationId: "gateway-chatgpt", status: "invalid" },
-                ]
-              : []),
           ],
         },
       });
