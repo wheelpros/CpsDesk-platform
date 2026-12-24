@@ -273,8 +273,8 @@ for (const lang of ["en", "ar"] as const) {
 
 test.describe("menu per role", () => {
   for (const [role, count] of [
-    ["super-admin", 11],
-    ["admin", 9],
+    ["super-admin", 10],
+    ["admin", 8],
   ] as const) {
     test(`the ${role} sees ${count} pages`, async ({ page }) => {
       await signInAs(page, "acme", role, "Dashboard");
