@@ -48,11 +48,13 @@ export const mineScope = isAuthor;
 export const reportScope = (viewer: ReportViewer) =>
   sql<boolean>`(${isAuthor(viewer.id)} or ${teamScope(viewer)})`;
 
-/** Sent and waiting for this viewer: a chosen reviewer, or the Director once no reviewer is left. */
+/** Sent and waiting for this viewer: a chosen reviewer, or the Director once no active reviewer is left. */
 export function awaitsReviewBy(viewer: ReportViewer): SQL<boolean> {
   if (!mayReview(viewer)) return sql<boolean>`false`;
   const nobodyLeft = viewer.isDirector
-    ? sql`not exists (select 1 from report_reviewers rr where rr.report_id = "activity_reports"."id")`
+    ? sql`not exists (select 1 from report_reviewers rr
+        join users reviewer on reviewer.id = rr.user_id
+        where rr.report_id = "activity_reports"."id" and reviewer.status = 'active')`
     : sql`false`;
   return sql<boolean>`("activity_reports"."status" = 'sent' and not ${isAuthor(viewer.id)}
     and (${isReviewer(viewer.id)} or ${nobodyLeft}))`;

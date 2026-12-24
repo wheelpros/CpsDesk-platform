@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { ActivityReport, NotificationType } from "@cpsdesk/contracts";
+import { DIRECTOR_ROLE } from "@cpsdesk/permissions";
 import { NotificationRecorder } from "../../notifications/record/notification-recorder";
 import { ReportStaffRepository } from "../people/report-staff.repository";
 
@@ -29,11 +30,16 @@ export class ReportNotifier {
     await this.notifications.targetGone(agencyId, "reports.withdrawn", report.id);
   }
 
-  /** The reviewers, or the Director when none is left. */
+  /** The active reviewers, or the Director when none is left. */
   async sent(agencyId: string, report: ActivityReport, by: Person) {
-    const reviewerIds = report.reviewers.map((reviewer) => reviewer.id);
-    const recipients = reviewerIds.length ? reviewerIds : await this.directorOf(agencyId);
-    await this.tell(agencyId, "reports.sent", report, recipients, by);
+    const staff = await this.staff.active(agencyId);
+    const chosen = new Set(report.reviewers.map((reviewer) => reviewer.id));
+    const reviewers = staff.filter((person) => chosen.has(person.id));
+    const recipients = reviewers.length
+      ? reviewers
+      : staff.filter((person) => person.role === DIRECTOR_ROLE);
+    const recipientIds = recipients.map((person) => person.id);
+    await this.tell(agencyId, "reports.sent", report, recipientIds, by);
   }
 
   /** Reviewers who joined a report that already waits hear of it as if it were just sent. */
@@ -61,11 +67,6 @@ export class ReportNotifier {
       recipientIds: [authorId],
       actorUserId: null,
     });
-  }
-
-  private async directorOf(agencyId: string): Promise<string[]> {
-    const staff = await this.staff.active(agencyId);
-    return staff.filter((person) => person.role === "director").map((person) => person.id);
   }
 
   private async tell(
