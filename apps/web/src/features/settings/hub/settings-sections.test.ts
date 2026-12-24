@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSettingsSection, sectionsFor } from "./settings-sections";
+import { isSettingsSection, sectionsFor, sectionTitleKey } from "./settings-sections";
 
 describe("sectionsFor", () => {
   it("gives the Director every section, in hub order", () => {
@@ -24,6 +24,15 @@ describe("connected apps", () => {
     expect(sectionsFor(() => true)).not.toContain("connected-apps");
     expect(sectionsFor(() => true, true).at(-1)).toBe("connected-apps");
     expect(sectionsFor(() => false, true)).toEqual(["connected-apps"]);
+  });
+});
+
+describe("sectionTitleKey", () => {
+  it("names each section's page, and nothing outside them", () => {
+    expect(sectionTitleKey("/settings/sign-in")).toBe("settings.sections.signIn.title");
+    expect(sectionTitleKey("/settings/staff/")).toBe("settings.sections.staff.title");
+    expect(sectionTitleKey("/settings")).toBeUndefined();
+    expect(sectionTitleKey("/settings/security")).toBeUndefined();
   });
 });
 

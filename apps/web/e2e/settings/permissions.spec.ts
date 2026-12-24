@@ -29,6 +29,15 @@ for (const lang of LANGUAGES) {
       await toggle.click();
       await expect(page.getByText(m.unsaved)).toBeVisible();
       await expectNoViolations(page);
+
+      // Neither the other tab nor another page drops the change without asking.
+      const question = page.getByRole("alertdialog");
+      await page.getByRole("tab", { name: m.byPerson }).click();
+      await question.getByRole("button", { name: m.stay }).click();
+      await page.getByRole("link", { name: m.backToSettings }).click();
+      await question.getByRole("button", { name: m.stay }).click();
+      await expect(page.getByText(m.unsaved)).toBeVisible();
+
       await page.getByRole("button", { name: m.discard }).click();
       await expect(toggle).toHaveAttribute("aria-checked", before!);
     });
