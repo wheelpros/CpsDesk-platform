@@ -1,6 +1,7 @@
 import { createRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { AcceptInvitationPage } from "@/features/auth/invitation/accept-invitation-page";
+import { ConfirmEmailPage } from "@/features/auth/email-change/confirm-email-page";
 import { ForgotPasswordPage } from "@/features/auth/password/forgot-password-page";
 import { ResetPasswordPage } from "@/features/auth/password/reset-password-page";
 import { SignInPage } from "@/features/auth/sign-in/sign-in-page";
@@ -49,6 +50,13 @@ export const acceptInvitationRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/accept-invitation",
   component: AcceptInvitationPage,
+});
+
+/** From the email a Director's correction sends to a colleague's new address. */
+export const confirmEmailRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/confirm-email",
+  component: ConfirmEmailPage,
 });
 
 /** The emailed booking link: no sign-in, the token in the address's fragment. */

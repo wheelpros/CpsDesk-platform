@@ -15,6 +15,7 @@ import {
   forgotPasswordRoute,
   resetPasswordRoute,
   acceptInvitationRoute,
+  confirmEmailRoute,
   bookRoute,
 } from "./routes/public-routes";
 import { signUpRequestRoute, clientProfileRoute } from "./routes/client-routes";
@@ -58,6 +59,7 @@ const routeTree = rootRoute.addChildren([
   forgotPasswordRoute,
   resetPasswordRoute,
   acceptInvitationRoute,
+  confirmEmailRoute,
   bookRoute,
   publicInquiryRoute,
   appRoute.addChildren([

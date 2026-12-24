@@ -1,28 +1,12 @@
 import { expectNoViolations } from "../support/accessibility";
 import { agencyUrl, sessionFile } from "../support/environment";
-import { expect, test, type Page } from "../support/fixtures";
-import { uniqueName } from "./settings-pages";
+import { expect, test } from "../support/fixtures";
+import { api, inviteStaff, uniqueName } from "./settings-pages";
 
 const PAGES = [
   { lang: "en", subdomain: "acme", clientEmail: "client@acme", team: "Team", badge: "Deactivated" },
   { lang: "ar", subdomain: "beta", clientEmail: "client@beta", team: "الفريق", badge: "معطّل" },
 ] as const;
-
-/** Calls the API as the signed-in Director, from the agency's own origin. */
-async function api<T>(page: Page, method: string, path: string, body?: object): Promise<T> {
-  const reply = await page.evaluate(
-    async ([method, path, body]) => {
-      const res = await fetch(`/api${path}`, {
-        method: method!,
-        ...(body && { headers: { "content-type": "application/json" }, body }),
-      });
-      return { ok: res.ok, text: await res.text() };
-    },
-    [method, path, body ? JSON.stringify(body) : null],
-  );
-  expect(reply.ok, `${method} ${path}: ${reply.text}`).toBe(true);
-  return JSON.parse(reply.text) as T;
-}
 
 for (const { lang, subdomain, clientEmail, team, badge } of PAGES) {
   test.describe(`a deactivated teammate, ${lang}`, () => {
@@ -37,13 +21,7 @@ for (const { lang, subdomain, clientEmail, team, badge } of PAGES) {
         `/clients?search=${clientEmail}`,
       );
       const clientId = clients.items[0]!.id;
-      const { id } = await api<{ id: string }>(page, "POST", "/settings/staff", {
-        name,
-        email: `${name.split(" ").join("-").toLowerCase()}@${subdomain}.test`,
-        role: "admin",
-        departmentId: null,
-        reportsToId: null,
-      });
+      const { id } = await inviteStaff(page, subdomain, name);
       await api(page, "POST", `/clients/${clientId}/staff`, { userId: id });
 
       await page.goto(agencyUrl(subdomain, `/clients/${clientId}`));
