@@ -2,6 +2,7 @@ import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { ClientStaffMember, ClientStaffTeam } from "@cpsdesk/contracts";
 import { isolate } from "@/shared/lib/bidi";
+import { Badge } from "@/shared/ui/badge";
 import { Combobox } from "@/shared/ui/combobox";
 
 export type TeamColumnData = ClientStaffTeam["columns"][number];
@@ -41,6 +42,11 @@ export function TeamColumn({ column, onAdd, onRemove }: TeamColumnProps) {
               data-fixed={column.editable ? undefined : ""}
             >
               <bdi>{member.name}</bdi>
+              {!member.active && (
+                <Badge variant="warn" size="sm">
+                  {t("clientProfile.team.deactivated")}
+                </Badge>
+              )}
               {column.editable && (
                 <button
                   type="button"

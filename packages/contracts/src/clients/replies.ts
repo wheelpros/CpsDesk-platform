@@ -81,6 +81,8 @@ export const clientStaffMemberSchema = z.object({
   id: z.uuid(),
   name: z.string(),
   role: teamRoleSchema,
+  /** False once deactivated: still on the team, but they can't sign in or be told anything. */
+  active: z.boolean(),
   addedAt: z.iso.datetime(),
 });
 export type ClientStaffMember = z.infer<typeof clientStaffMemberSchema>;
