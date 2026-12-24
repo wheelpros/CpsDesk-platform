@@ -1,0 +1,45 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { setTimeout as wait } from "node:timers/promises";
+
+/*
+ * Starts a built web image with and without a Microsoft Clarity project and
+ * checks what it allows: node scripts/check-web-image.mjs <image>
+ */
+const CLARITY = "https://*.clarity.ms";
+const CASES = [
+  { setting: "", project: "" },
+  { setting: "abc123test", project: "abc123test" },
+  // A mistyped ID can't add sources of its own to the policy.
+  { setting: "abc; script-src *", project: "" },
+];
+
+const image = process.argv[2];
+assert.ok(image, "Name the image to check.");
+
+const docker = (...args) => execFileSync("docker", args, { encoding: "utf8" }).trim();
+
+async function answerOf(origin) {
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const response = await fetch(`${origin}/clarity-project-id`).catch(() => null);
+    if (response) return response;
+    await wait(250);
+  }
+  throw new Error("The web image didn't start.");
+}
+
+for (const { setting, project } of CASES) {
+  const env = `CLARITY_PROJECT_ID=${setting}`;
+  const container = docker("run", "-d", "--rm", "-p", "127.0.0.1::8080", "-e", env, image);
+  try {
+    const response = await answerOf(`http://${docker("port", container, "8080/tcp")}`);
+    const policy = response.headers.get("content-security-policy") ?? "";
+    assert.equal(await response.text(), project);
+    assert.match(policy, /script-src 'self'/);
+    assert.equal(policy.includes(CLARITY), project !== "");
+    assert.ok(!policy.includes("script-src *"));
+  } finally {
+    docker("stop", container);
+  }
+  console.log(`${env}: ok`);
+}
