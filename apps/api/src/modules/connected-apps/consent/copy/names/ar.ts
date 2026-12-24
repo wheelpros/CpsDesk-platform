@@ -66,4 +66,6 @@ export const ar: Record<AccessScope, string> = {
   "my_notifications:write": "الإشعارات",
   "my_team:write": "دعوات الفريق",
   "team_work:read": "مهام الفريق",
+  "sign_ups:read": "طلبات التسجيل",
+  "clients:write": "إدارة العملاء",
 };

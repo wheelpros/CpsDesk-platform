@@ -68,7 +68,9 @@
       "my_messages_write": "Marcar tus chats como leídos",
       "my_notifications_write": "Marcar tus notificaciones como leídas",
       "my_team_write": "Gestionar invitaciones y quitar miembros del equipo",
-      "team_work_read": "En qué trabaja cada persona del equipo y qué está atrasado"
+      "team_work_read": "En qué trabaja cada persona del equipo y qué está atrasado",
+      "sign_ups_read": "Personas que piden ser clientes, con su nombre, correo y empresa",
+      "clients_write": "Añadir y editar clientes, responder solicitudes de registro, cambiar su personal asignado y quitar a sus personas"
     },
     "dates": "Conectada el {{connected}}, caduca el {{expires}}",
     "stopped": "Conectada el {{connected}}, dejó de funcionar el {{expires}}. Vuelve a conectarla desde la aplicación.",

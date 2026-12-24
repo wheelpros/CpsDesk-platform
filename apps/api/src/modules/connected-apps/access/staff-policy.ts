@@ -33,6 +33,7 @@ const roleBoundAreas: ReadonlySet<AccessScope> = new Set([
   "staff:write",
   "permissions:write",
   "team_work:read",
+  "clients:write",
 ]);
 const roleBound = (scope: AccessScope) => roleBoundAreas.has(scope);
 
@@ -67,6 +68,8 @@ function eligible(scope: AccessScope, held: ReadonlySet<Permission>) {
       return held.has("reports.review") || held.has("reports.create");
     case "team_work:read":
       return held.has("pages.dashboard");
+    case "sign_ups:read":
+      return held.has("clients.approve") || held.has("clients.view_all");
     default:
       return true;
   }

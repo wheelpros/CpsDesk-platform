@@ -95,6 +95,8 @@ const GROUP_OF = {
   "my_team:read": "myTeam",
   "my_team:write": "myTeam",
   "team_work:read": "overview",
+  "sign_ups:read": "clients",
+  "clients:write": "clients",
 } as const satisfies Record<AccessScope, AreaGroup>;
 
 export type Audience = "staff" | "client";

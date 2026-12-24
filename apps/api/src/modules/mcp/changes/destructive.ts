@@ -2,6 +2,11 @@ import type { ChangeName } from "@cpsdesk/contracts";
 
 // Classify the effect being proposed. Preparation itself cannot apply it.
 export const destructive: ReadonlySet<string> = new Set<ChangeName>([
+  "assign_client_staff",
+  "remove_client_person",
+  "remove_client_staff",
+  "reject_sign_up_request",
+  "update_client",
   "cancel_meeting",
   "respond_to_meeting",
   "respond_to_my_meeting",

@@ -38,6 +38,15 @@ export const rules: Record<Exclude<AccessScope, ClientScope>, AccessRule> = {
       "reports.view_all",
     ],
   },
+  // Who decides on sign-ups sees them, and so does anyone who sees every client.
+  "sign_ups:read": {
+    required: "clients.details",
+    optional: ["clients.approve", "clients.view_all"],
+  },
+  "clients:write": {
+    required: "clients.details",
+    optional: ["clients.edit", "clients.approve", "clients.view_all"],
+  },
   "staff:write": { required: "staff.manage", optional: [] },
   "permissions:write": { required: "permissions.manage", optional: [] },
   "phase_deletion:write": {

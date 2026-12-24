@@ -66,4 +66,6 @@ export const fr: Record<AccessScope, string> = {
   "my_notifications:write": "Notifications",
   "my_team:write": "Invitations de l’équipe",
   "team_work:read": "Tâches de l’équipe",
+  "sign_ups:read": "Demandes d’inscription",
+  "clients:write": "Gérer les clients",
 };

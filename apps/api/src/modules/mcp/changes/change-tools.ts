@@ -16,6 +16,7 @@ import { ReviewChanges } from "../../reports/review.changes";
 import { AccountChanges } from "../../profile/account.changes";
 import { HttpException, Injectable } from "@nestjs/common";
 import {
+  PAGE_SCOPES,
   SHARED_SCOPES,
   changeAreas,
   changeInputs,
@@ -33,6 +34,7 @@ import { MessageChanges } from "../../messages/messages.changes";
 import { NotificationChanges } from "../../notifications/inbox/notifications.changes";
 import { logFailure } from "../registry/log-failure";
 import type { StaffTool } from "../registry/staff-tool";
+import { PageChanges } from "../page-tools/page-changes";
 import { destructive } from "./destructive";
 import { ConfirmationService, UnknownChange, StaleChange } from "./confirmation.service";
 import type { Change } from "./change";
@@ -75,6 +77,7 @@ export class ChangeTools {
     staff: StaffChanges,
     permissions: PermissionChanges,
     teamForms: TeamFormChanges,
+    pages: PageChanges,
   ) {
     this.changes = [
       clients,
@@ -98,6 +101,7 @@ export class ChangeTools {
       staff,
       permissions,
       teamForms,
+      ...(catalog.pageToolsEnabled ? [pages] : []),
     ].flatMap((module) => module.tools());
   }
   tools() {
@@ -142,7 +146,7 @@ export class ChangeTools {
                   (!!p.clientAccountId ||
                     p.access.has("staff:write") ||
                     p.access.has("team_forms:write") ||
-                    SHARED_SCOPES.some((scope) => p.access.has(scope)))),
+                    [...SHARED_SCOPES, ...PAGE_SCOPES].some((scope) => p.access.has(scope)))),
             },
           },
           async (args, ctx) => {

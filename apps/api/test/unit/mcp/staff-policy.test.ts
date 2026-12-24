@@ -23,6 +23,7 @@ it("offers only what was asked for, is allowed and the person can open", () => {
     "profile_photo:write",
     "team_forms:read",
     "team_form_answers:write",
+    "clients:write",
   ]);
   expect(offeredAccess(ACCESS_SCOPES, ["projects:read"], held)).toEqual(["projects:read"]);
   expect(offeredAccess(["clients:read"], ACCESS_SCOPES, held)).toEqual(["clients:read"]);

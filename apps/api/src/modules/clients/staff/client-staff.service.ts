@@ -39,10 +39,7 @@ export class ClientStaffService {
     userId: string,
     actor: Actor,
   ): Promise<ClientStaffTeam> {
-    const { account } = await this.clients.visible(agencyId, viewer, clientId);
-    const role = await this.staff.activeStaffRole(agencyId, userId);
-    if (!isTeamRole(role)) throw notFound();
-    this.assertManages(viewer, role);
+    const { account, role } = await this.prepareAdd(agencyId, viewer, clientId, userId);
     const isNew = await this.staff.add(
       agencyId,
       account.id,
@@ -60,14 +57,31 @@ export class ClientStaffService {
     userId: string,
     actor: Actor,
   ): Promise<ClientStaffTeam> {
-    const { account } = await this.clients.visible(agencyId, viewer, clientId);
-    const member = isUuid(userId)
-      ? (await this.staff.team(agencyId, account.id)).find((m) => m.id === userId)
-      : undefined;
-    if (!member) throw notFound();
-    this.assertManages(viewer, member.role);
+    const { account } = await this.prepareRemove(agencyId, viewer, clientId, userId);
     await this.staff.remove(agencyId, account.id, userId, actor);
     return this.teamOf(agencyId, viewer, account.id);
+  }
+
+  /** Who would join, and who they would replace, if the viewer may make the change. */
+  async prepareAdd(agencyId: string, viewer: UserRow, clientId: string, userId: string) {
+    const { account } = await this.clients.visible(agencyId, viewer, clientId);
+    const role = isUuid(userId) ? await this.staff.activeStaffRole(agencyId, userId) : null;
+    if (!isTeamRole(role)) throw notFound();
+    this.assertManages(viewer, role);
+    const team = await this.staff.team(agencyId, account.id);
+    const replaced = isSoleTeamRole(role)
+      ? team.filter((member) => member.role === role && member.id !== userId)
+      : [];
+    return { account, role, replaced, isMember: team.some((member) => member.id === userId) };
+  }
+
+  async prepareRemove(agencyId: string, viewer: UserRow, clientId: string, userId: string) {
+    const { account } = await this.clients.visible(agencyId, viewer, clientId);
+    const team = await this.staff.team(agencyId, account.id);
+    const member = team.find((staff) => staff.id === userId);
+    if (!member) throw notFound();
+    this.assertManages(viewer, member.role);
+    return { account, member };
   }
 
   private async tellNewcomer(

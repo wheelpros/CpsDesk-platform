@@ -68,7 +68,9 @@
       "my_messages_write": "Segnare le tue chat come lette",
       "my_notifications_write": "Segnare le tue notifiche come lette",
       "my_team_write": "Gestire gli inviti e rimuovere membri del team",
-      "team_work_read": "A cosa lavora ogni persona del team e cosa è in ritardo"
+      "team_work_read": "A cosa lavora ogni persona del team e cosa è in ritardo",
+      "sign_ups_read": "Persone che chiedono di diventare clienti, con nome, email e azienda",
+      "clients_write": "Aggiungere e modificare clienti, rispondere alle richieste di registrazione, cambiare il personale assegnato e rimuovere le loro persone"
     },
     "dates": "Collegata il {{connected}}, scade il {{expires}}",
     "stopped": "Collegata il {{connected}}, non funziona più dal {{expires}}. Ricollegala dall’app.",

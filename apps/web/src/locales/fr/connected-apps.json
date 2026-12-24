@@ -68,7 +68,9 @@
       "my_messages_write": "Marquer vos discussions comme lues",
       "my_notifications_write": "Marquer vos notifications comme lues",
       "my_team_write": "Gérer les invitations et retirer des membres",
-      "team_work_read": "Ce sur quoi travaille chaque membre de l’équipe et ce qui est en retard"
+      "team_work_read": "Ce sur quoi travaille chaque membre de l’équipe et ce qui est en retard",
+      "sign_ups_read": "Les personnes qui demandent à devenir clientes, avec leur nom, e-mail et entreprise",
+      "clients_write": "Ajouter et modifier des clients, répondre aux demandes d’inscription, changer le personnel affecté et retirer leurs membres"
     },
     "dates": "Connectée le {{connected}}, expire le {{expires}}",
     "stopped": "Connectée le {{connected}}, ne fonctionne plus depuis le {{expires}}. Reconnectez-la depuis l’application.",

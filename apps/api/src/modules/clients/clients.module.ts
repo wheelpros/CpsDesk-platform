@@ -60,6 +60,9 @@ import { ClientTeamService } from "./team/client-team.service";
     ClientsService,
     ClientTeamService,
     ClientInvitesService,
+    ClientStaffService,
+    ClientAccountsService,
+    SignUpQueueService,
   ],
 })
 export class ClientsModule {}
