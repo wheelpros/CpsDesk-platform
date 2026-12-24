@@ -86,6 +86,7 @@ it("requires each area's permission independently from the dashboard", () => {
     "profile_photo:write",
     "team_forms:read",
     "team_form_answers:write",
+    "notification_settings:write",
   ]);
 });
 

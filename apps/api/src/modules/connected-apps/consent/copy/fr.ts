@@ -79,5 +79,7 @@ export const fr: AccessCopy = {
     "availability:write": "Modifier les jours et heures où l’on peut réserver avec vous",
     "chat_management:write":
       "Modifier ou supprimer vos messages et mettre des discussions en sourdine ou les réactiver",
+    "notification_settings:write":
+      "Marquer des notifications comme non lues et choisir celles que vous recevez",
   },
 };

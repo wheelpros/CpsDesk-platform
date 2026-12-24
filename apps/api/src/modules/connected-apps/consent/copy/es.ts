@@ -73,5 +73,6 @@ export const es: AccessCopy = {
     "availability:write": "Cambiar los días y las horas en que pueden reservar contigo",
     "chat_management:write":
       "Editar o eliminar los mensajes que enviaste y silenciar o reactivar chats",
+    "notification_settings:write": "Marcar notificaciones como no leídas y elegir cuáles recibes",
   },
 };

@@ -26,6 +26,8 @@ A tool joins an older area only where that area's wording already covers it. Eve
 | Calendar | `availability:write` | `set_my_availability` | Only the person's own hours and days off. Booked meetings stay as they are. |
 | Messages | `messages:read` | `search_messages` | Searches only the chats the older area already lists. |
 | Messages | `chat_management:write` | `edit_my_message`, `delete_my_message`, `mute_chat` | Only messages the person sent, within the portal's time limit. Muting is for that person alone. A change of role closes the area until they reconnect. |
+| Notifications | `notifications:read` | `get_notification_preferences` | The person's own choices per category. |
+| Notifications | `notification_settings:write` | `mark_notification_unread`, `set_notification_preferences` | Only the person's own notifications and choices. A browser still has to allow push itself. |
 
 ## Left out
 

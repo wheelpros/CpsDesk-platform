@@ -71,5 +71,7 @@ export const de: AccessCopy = {
     "availability:write": "Tage und Zeiten ändern, zu denen Sie gebucht werden können",
     "chat_management:write":
       "Eigene Nachrichten bearbeiten oder löschen und Chats stummschalten oder wieder einschalten",
+    "notification_settings:write":
+      "Benachrichtigungen als ungelesen markieren und wählen, welche Sie erhalten",
   },
 };

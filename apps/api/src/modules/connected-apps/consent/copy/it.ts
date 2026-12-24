@@ -74,5 +74,6 @@ export const it: AccessCopy = {
     "availability:write": "Cambiare i giorni e gli orari in cui possono prenotarti",
     "chat_management:write":
       "Modificare o eliminare i messaggi inviati e silenziare o riattivare le chat",
+    "notification_settings:write": "Segnare le notifiche come non lette e scegliere quali ricevere",
   },
 };

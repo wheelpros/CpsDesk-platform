@@ -76,6 +76,7 @@ export const rules: Record<Exclude<AccessScope, ClientScope>, AccessRule> = {
   },
   "availability:write": { required: "calendar.use", optional: [] },
   "chat_management:write": { required: "pages.messages", optional: [] },
+  "notification_settings:write": { required: "pages.notifications", optional: [] },
   // Notes belong to whoever is on the phase or the post, so either page will do.
   "work_notes:write": {
     required: null,

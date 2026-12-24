@@ -66,5 +66,6 @@ export const en: AccessCopy = {
       "Create and rename folders, rename and move files, and share them or stop sharing",
     "availability:write": "Change the days and hours people can book you",
     "chat_management:write": "Edit or delete messages you sent, and mute or unmute chats",
+    "notification_settings:write": "Mark notifications as unread and choose which ones reach you",
   },
 };

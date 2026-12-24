@@ -107,6 +107,7 @@ const GROUP_OF = {
   "files:write": "files",
   "availability:write": "messages",
   "chat_management:write": "messages",
+  "notification_settings:write": "updates",
 } as const satisfies Record<AccessScope, AreaGroup>;
 
 export type Audience = "staff" | "client";

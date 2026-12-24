@@ -79,7 +79,8 @@
       "files_read": "Noms et détails des fichiers et dossiers, jamais leur contenu",
       "files_write": "Créer et renommer des dossiers, renommer et déplacer des fichiers, les partager ou cesser de les partager",
       "availability_write": "Modifier les jours et heures où l’on peut réserver avec vous",
-      "chat_management_write": "Modifier ou supprimer vos messages et mettre des discussions en sourdine ou les réactiver"
+      "chat_management_write": "Modifier ou supprimer vos messages et mettre des discussions en sourdine ou les réactiver",
+      "notification_settings_write": "Marquer des notifications comme non lues et choisir celles que vous recevez"
     },
     "dates": "Connectée le {{connected}}, expire le {{expires}}",
     "stopped": "Connectée le {{connected}}, ne fonctionne plus depuis le {{expires}}. Reconnectez-la depuis l’application.",

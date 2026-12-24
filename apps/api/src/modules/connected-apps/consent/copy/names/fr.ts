@@ -77,4 +77,5 @@ export const fr: Record<AccessScope, string> = {
   "files:write": "Organiser les fichiers",
   "availability:write": "Vos disponibilités",
   "chat_management:write": "Vos messages envoyés",
+  "notification_settings:write": "Réglages des notifications",
 };

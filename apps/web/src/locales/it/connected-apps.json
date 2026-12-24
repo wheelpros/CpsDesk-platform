@@ -79,7 +79,8 @@
       "files_read": "Nomi e dettagli di file e cartelle, mai il loro contenuto",
       "files_write": "Creare e rinominare cartelle, rinominare e spostare file, condividerli o smettere di condividerli",
       "availability_write": "Cambiare i giorni e gli orari in cui possono prenotarti",
-      "chat_management_write": "Modificare o eliminare i messaggi inviati e silenziare o riattivare le chat"
+      "chat_management_write": "Modificare o eliminare i messaggi inviati e silenziare o riattivare le chat",
+      "notification_settings_write": "Segnare le notifiche come non lette e scegliere quali ricevere"
     },
     "dates": "Collegata il {{connected}}, scade il {{expires}}",
     "stopped": "Collegata il {{connected}}, non funziona più dal {{expires}}. Ricollegala dall’app.",
