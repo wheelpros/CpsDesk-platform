@@ -34,6 +34,7 @@ export function browserOn({ app }: TestApp, subdomain = "acme") {
     jar,
     get,
     post,
+    emailOf: (person: DemoPerson) => demoEmail(person, subdomain),
     signIn: (person: DemoPerson, password = DEMO_PASSWORD) =>
       post("/api/auth/sign-in", { email: demoEmail(person, subdomain), password }),
     isSignedIn: async () => (await get("/api/auth/me")).statusCode === 200,
@@ -61,6 +62,25 @@ export async function setUpApp(browser: TestBrowser, person: DemoPerson, trustDe
   });
   if (done.statusCode !== 200) throw new Error(`setup failed: ${done.statusCode} ${done.body}`);
   return { key, recoveryCodes: done.json().recoveryCodes as string[] };
+}
+
+/** Signs in and sets up codes by email. */
+export async function setUpEmail(
+  testApp: TestApp,
+  browser: TestBrowser,
+  person: DemoPerson,
+  trustDevice = false,
+) {
+  await browser.signIn(person);
+  const sent = await browser.post("/api/auth/two-step/email");
+  if (sent.statusCode !== 202) throw new Error(`no code: ${sent.statusCode} ${sent.body}`);
+  const code = await emailedCode(testApp, browser.emailOf(person));
+  const done = await browser.post("/api/auth/two-step/setup", {
+    method: "email",
+    code,
+    trustDevice,
+  });
+  if (done.statusCode !== 200) throw new Error(`setup failed: ${done.statusCode} ${done.body}`);
 }
 
 export async function emailedCode(testApp: TestApp, email: string): Promise<string> {

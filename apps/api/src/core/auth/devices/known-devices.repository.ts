@@ -92,6 +92,11 @@ export async function rememberDevice(
     : "new";
 }
 
+/** Every browser asks the person for a two-step code again. */
+export async function endDeviceTrust(tx: TenantTx, userId: string): Promise<void> {
+  await tx.update(knownDevices).set({ trustedUntil: null }).where(eq(knownDevices.userId, userId));
+}
+
 /**
  * After a password change nothing but the browser that made it is still known.
  * None skips the two-step code any more, and a sign-in that got the old
@@ -103,7 +108,7 @@ export async function forgetDevices(
   keepTokenHash?: string | null,
 ): Promise<void> {
   await tx.delete(pendingSignIns).where(eq(pendingSignIns.userId, userId));
-  await tx.update(knownDevices).set({ trustedUntil: null }).where(eq(knownDevices.userId, userId));
+  await endDeviceTrust(tx, userId);
   await tx
     .update(knownDevices)
     .set({ forgottenAt: new Date() })

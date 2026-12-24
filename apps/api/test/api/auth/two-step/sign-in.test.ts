@@ -46,7 +46,7 @@ describe("signing in with two steps, as staff", () => {
     expect((await browser.get("/api/auth/two-step")).json()).toEqual({
       step: "setup",
       method: null,
-      choices: ["app"],
+      choices: ["app", "email"],
       email: demoEmail("admin", "acme"),
     });
   });
@@ -85,14 +85,6 @@ describe("signing in with two steps, as staff", () => {
     await testApp.mailSettled();
     const mail = testApp.mail.sent.filter((m) => m.to === demoEmail("admin", "acme"));
     expect(mail.map((m) => m.subject)).toContain("Two-step sign-in was set up");
-  });
-
-  it("staff can't choose email", async () => {
-    const browser = browserOn(testApp);
-    await browser.signIn("super_admin");
-    expect((await browser.post("/api/auth/two-step/email")).statusCode).toBe(409);
-    const byEmail = { method: "email", code: "123456", trustDevice: false };
-    expect((await browser.post("/api/auth/two-step/setup", byEmail)).statusCode).toBe(409);
   });
 
   it("a recovery code works once, however it is typed", async () => {

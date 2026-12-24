@@ -4,6 +4,7 @@ import {
   count,
   emailCodes,
   eq,
+  inArray,
   isNull,
   lt,
   or,
@@ -17,18 +18,27 @@ import {
   type Db,
   type TenantTx,
 } from "@cpsdesk/db";
+import type { TwoStepMethod } from "@cpsdesk/contracts";
 import { DB } from "../../database/database.module";
-import { forgetDevices } from "../devices/known-devices.repository";
+import { endDeviceTrust, forgetDevices } from "../devices/known-devices.repository";
 import type { UserRow } from "../sessions/sessions.repository";
 
 export type TwoStepSettings = typeof twoStepSettings.$inferSelect;
 
 export interface NewTwoStep {
   userId: string;
-  method: TwoStepSettings["method"];
+  method: TwoStepMethod;
   sealedSecret: string | null;
   lastUsedStep: number | null;
   recoveryHashes: string[];
+}
+
+/** What new settings may take the place of. */
+export interface Replacing {
+  /** None on a first set-up. Settings with any other method stay as they are. */
+  methods: readonly TwoStepMethod[];
+  /** Whether browsers trusted under the old settings ask for a code again. */
+  endsTrust: boolean;
 }
 
 /** two_step_settings and recovery_codes. Scoped to one agency. */
@@ -51,25 +61,31 @@ export class TwoStepSettingsRepository {
   }
 
   /**
-   * Turns two-step sign-in on, or swaps the phone or method when `replaces` is
-   * set. False when someone else set it up first, in another browser.
+   * Turns two-step sign-in on, or swaps the phone or method. False when
+   * someone else set it up first, in another browser.
    */
   async save(
     agencyId: string,
     { recoveryHashes, ...settings }: NewTwoStep,
-    replaces: boolean,
+    replacing: Replacing,
     actor: Actor,
   ): Promise<boolean> {
     return withTenant(this.db, agencyId, async (tx) => {
-      if (replaces) {
-        await tx.delete(twoStepSettings).where(eq(twoStepSettings.userId, settings.userId));
-      }
+      await tx
+        .delete(twoStepSettings)
+        .where(
+          and(
+            eq(twoStepSettings.userId, settings.userId),
+            inArray(twoStepSettings.method, [...replacing.methods]),
+          ),
+        );
       const saved = await tx
         .insert(twoStepSettings)
         .values({ agencyId, ...settings })
         .onConflictDoNothing()
         .returning({ id: twoStepSettings.id });
       if (!saved.length) return false;
+      if (replacing.endsTrust) await endDeviceTrust(tx, settings.userId);
       await replaceRecoveryCodes(tx, agencyId, settings.userId, recoveryHashes);
       await recordAudit(tx, agencyId, actor, {
         action: "auth.two_step_set_up",

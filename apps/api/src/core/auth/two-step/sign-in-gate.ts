@@ -11,6 +11,7 @@ import { TwoStepCodesService } from "./codes/two-step-codes.service";
 import type { TwoStepVault } from "./codes/two-step-vault";
 import { TWO_STEP_VAULT } from "./codes/two-step-vault.provider";
 import { PendingSignInsRepository } from "./pending/pending-sign-ins.repository";
+import { acceptedSettings } from "./two-step-methods";
 import { TwoStepSettingsRepository } from "./two-step-settings.repository";
 
 const PENDING_MS = 15 * 60_000;
@@ -48,8 +49,8 @@ export class SignInGate {
   ): Promise<Admission> {
     if (await this.needsCode(user, browser)) {
       const pending = await this.hold(user, false);
-      const settings = await this.settings.find(agency.id, user.id);
-      if (settings?.method === "email") await this.codes.email(agency, user);
+      const accepted = acceptedSettings(user, await this.settings.find(agency.id, user.id));
+      if (accepted?.method === "email") await this.codes.email(agency, user);
       return { kind: "code_needed", pending };
     }
     const started = await this.auth.startSession(agency, user, browser, actor);
@@ -65,8 +66,9 @@ export class SignInGate {
     if (!this.vault) return false;
     if (!deviceToken) return true;
     const isTrusted = await this.devices.isTrusted(user.agencyId, user.id, hashToken(deviceToken));
-    // A trusted browser still sets it up, such as after the Director's reset.
-    return !isTrusted || !(await this.settings.find(user.agencyId, user.id));
+    if (!isTrusted) return true;
+    // A trusted browser still sets it up, such as after the Director's reset or on becoming the Director.
+    return !acceptedSettings(user, await this.settings.find(user.agencyId, user.id));
   }
 
   private async hold(user: UserRow, isReplacing: boolean): Promise<PendingSignIn> {

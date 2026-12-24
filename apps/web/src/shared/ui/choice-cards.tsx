@@ -1,10 +1,13 @@
 import { useId } from "react";
 import { cn } from "@/shared/lib/cn";
+import { Badge } from "./badge";
 
 interface Choice<T extends string> {
   value: T;
   label: string;
   hint?: string;
+  /** A word beside the label, such as "Recommended". */
+  tag?: string;
   disabled?: boolean;
 }
 
@@ -48,7 +51,14 @@ export function ChoiceCards<T extends string>({
               className="mt-0.5 accent-brand"
             />
             <span className="grid gap-0.5">
-              <span className="text-[13px] font-bold">{choice.label}</span>
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-bold">
+                {choice.label}
+                {choice.tag && (
+                  <Badge variant="success" size="sm">
+                    {choice.tag}
+                  </Badge>
+                )}
+              </span>
               {choice.hint && (
                 <span className="text-xs text-ink-muted group-has-checked:text-ink">
                   {choice.hint}

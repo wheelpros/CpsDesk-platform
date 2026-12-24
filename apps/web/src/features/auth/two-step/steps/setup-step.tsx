@@ -50,6 +50,7 @@ export function SetupStep({ state, onDone }: SetupStepProps) {
           choices={state.choices.map((value) => ({
             value,
             label: t(`twoStep.method.${value}`),
+            tag: value === "app" ? t("twoStep.recommended") : undefined,
             hint: t(`twoStep.method.${value}Hint`, { email: isolate(state.email) }),
           }))}
         />

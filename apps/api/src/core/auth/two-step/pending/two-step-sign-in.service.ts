@@ -1,10 +1,10 @@
 import { ConflictException, GoneException, Injectable } from "@nestjs/common";
 import {
   TRUSTED_DEVICE_DAYS,
+  TWO_STEP_METHODS,
   type CurrentUser,
   type SetUpTwoStep,
   type TwoStepApp,
-  type TwoStepMethod,
   type TwoStepState,
   type VerifyTwoStep,
 } from "@cpsdesk/contracts";
@@ -20,7 +20,12 @@ import { hashToken } from "../../tokens";
 import { toBase32 } from "../codes/base32";
 import { matchingStep, newTotpSecret, totpUri } from "../codes/totp";
 import { ownerOf, TwoStepCodesService, wrongCode } from "../codes/two-step-codes.service";
-import { TwoStepSettingsRepository, type TwoStepSettings } from "../two-step-settings.repository";
+import { acceptedSettings, methodsFor } from "../two-step-methods";
+import {
+  TwoStepSettingsRepository,
+  type Replacing,
+  type TwoStepSettings,
+} from "../two-step-settings.repository";
 import { PendingSignInsRepository, type PendingRow } from "./pending-sign-ins.repository";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -66,8 +71,8 @@ export class TwoStepSignInService {
     const { user, settings } = waiting;
     return {
       step: isSettingUp(waiting) ? "setup" : "verify",
-      method: settings?.method ?? null,
-      choices: choicesOf(user),
+      method: acceptedSettings(user, settings)?.method ?? null,
+      choices: methodsFor(user),
       email: user.email,
     };
   }
@@ -86,9 +91,10 @@ export class TwoStepSignInService {
     };
   }
 
-  async emailCode({ agency, user, pending, settings }: Waiting): Promise<void> {
-    const method = pending.isReplacing || !settings ? null : settings.method;
-    if (method === "app" || !choicesOf(user).includes("email")) throw notOffered();
+  async emailCode(waiting: Waiting): Promise<void> {
+    const { agency, user, settings } = waiting;
+    const method = isSettingUp(waiting) ? null : settings?.method;
+    if (method === "app" || !methodsFor(user).includes("email")) throw notOffered();
     await this.codes.email(agency, user);
   }
 
@@ -98,8 +104,8 @@ export class TwoStepSignInService {
     from: From,
   ): Promise<Finished & { recoveryCodes: string[] }> {
     assertSettingUp(waiting);
-    const { agency, user, pending } = waiting;
-    if (!choicesOf(user).includes(input.method)) throw notOffered();
+    const { agency, user } = waiting;
+    if (!methodsFor(user).includes(input.method)) throw notOffered();
 
     const actor = { ...from.actor, userId: user.id };
     const proof = await this.proofOf(waiting, input, actor);
@@ -107,7 +113,7 @@ export class TwoStepSignInService {
     const isSaved = await this.settings.save(
       agency.id,
       { userId: user.id, method: input.method, recoveryHashes: recovery.hashes, ...proof },
-      pending.isReplacing,
+      replacingOf(waiting),
       actor,
     );
     if (!isSaved) throw signInAgain();
@@ -162,11 +168,18 @@ export class TwoStepSignInService {
   }
 }
 
-/** Staff see every client's work, so theirs can't rest on an inbox alone. */
-const choicesOf = (user: UserRow): TwoStepMethod[] =>
-  user.kind === "staff" ? ["app"] : ["app", "email"];
+const isSettingUp = ({ user, pending, settings }: Waiting) =>
+  pending.isReplacing || !acceptedSettings(user, settings);
 
-const isSettingUp = ({ pending, settings }: Waiting) => pending.isReplacing || !settings;
+/** Settings the person's role no longer allows go, with the trust browsers got from them. */
+function replacingOf({ user, pending, settings }: Waiting): Replacing {
+  const outdated = acceptedSettings(user, settings) ? null : settings;
+  const own = outdated ? [outdated.method] : [];
+  return {
+    methods: pending.isReplacing ? TWO_STEP_METHODS : own,
+    endsTrust: outdated !== null,
+  };
+}
 
 function assertSettingUp(waiting: Waiting) {
   if (!isSettingUp(waiting)) throw notOffered();
