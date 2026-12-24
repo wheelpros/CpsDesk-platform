@@ -27,6 +27,7 @@ export const permissionNames: Readonly<Record<Permission, string>> = {
   "projects.be_manager": "Be a project manager",
   "tasks.write": "Add and edit tasks",
   "tasks.edit_any": "Edit anyone's tasks",
+  "tasks.ask_approval": "Ask clients to approve phases",
   "tasks.see_drafts": "See draft tasks",
   "inquiries.read": "Open Inquiries",
   "inquiries.write": "Create and manage inquiry forms",

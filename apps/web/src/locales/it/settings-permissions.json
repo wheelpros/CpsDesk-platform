@@ -87,6 +87,7 @@
         "tasks": {
           "write": "Aggiungere e modificare attività",
           "edit_any": "Modificare le attività di chiunque",
+          "ask_approval": "Chiedere ai clienti di approvare le fasi",
           "see_drafts": "Vedere le attività in bozza"
         },
         "inquiries": {

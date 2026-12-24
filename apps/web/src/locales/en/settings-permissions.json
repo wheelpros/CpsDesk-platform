@@ -86,6 +86,7 @@
         "tasks": {
           "write": "Add and edit tasks",
           "edit_any": "Edit anyone's tasks",
+          "ask_approval": "Ask clients to approve phases",
           "see_drafts": "See draft tasks"
         },
         "inquiries": {

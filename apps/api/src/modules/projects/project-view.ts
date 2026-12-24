@@ -1,6 +1,11 @@
 import type { Project, ProjectStaffMember, StaffProject } from "@cpsdesk/contracts";
 import { fileUrlOf } from "./file-url";
-import { canAddPhase, canDeleteProject, canEditProject } from "./project-rules";
+import {
+  canAddPhase,
+  canAskPhaseApproval,
+  canDeleteProject,
+  canEditProject,
+} from "./project-rules";
 import type { ProjectViewer } from "./project-viewer";
 import type { ProjectRecord } from "./projects.repository";
 
@@ -59,6 +64,7 @@ export function presentProject(
       edit: canEditProject(viewer, project),
       delete: canDeleteProject(viewer, project),
       addPhase: canAddPhase(viewer, record.isMember),
+      askNewPhaseApproval: canAskPhaseApproval(viewer, { createdBy: viewer.id, status: "draft" }),
     },
     version: project.version,
   };

@@ -44,6 +44,7 @@ const rules: Record<Exclude<AccessScope, ClientScope>, AccessRule> = {
       "tasks.see_drafts",
       "tasks.write",
       "tasks.edit_any",
+      "tasks.ask_approval",
     ],
   },
   "form_review:write": { required: "pages.forms", optional: ["forms.review", "clients.view_all"] },

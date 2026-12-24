@@ -87,6 +87,7 @@
         "tasks": {
           "write": "Añadir y editar tareas",
           "edit_any": "Editar tareas de cualquiera",
+          "ask_approval": "Pedir a los clientes que aprueben las fases",
           "see_drafts": "Ver tareas en borrador"
         },
         "inquiries": {

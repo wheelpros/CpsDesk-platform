@@ -86,6 +86,7 @@
         "tasks": {
           "write": "Aufgaben hinzufügen und bearbeiten",
           "edit_any": "Aufgaben aller bearbeiten",
+          "ask_approval": "Kunden um Freigabe von Phasen bitten",
           "see_drafts": "Aufgabenentwürfe sehen"
         },
         "inquiries": {

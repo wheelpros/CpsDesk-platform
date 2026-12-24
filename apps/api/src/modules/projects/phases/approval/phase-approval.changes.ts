@@ -1,14 +1,15 @@
 import { Injectable } from "@nestjs/common";
+import type { Permission } from "@cpsdesk/permissions";
 import { ClientsService } from "../../../clients/clients.service";
 import { change, requireChange, type ChangeContext } from "../../../mcp/changes/change";
-import { PhasesService } from "../phases.service";
 import { PhaseApprovalService } from "./phase-approval.service";
+
+const mayAsk = (holds: ReadonlySet<Permission>) => holds.has("tasks.ask_approval");
 
 /** Sending a phase to the client for approval, and taking that back, through a connected app. */
 @Injectable()
 export class PhaseApprovalChanges {
   constructor(
-    private readonly phases: PhasesService,
     private readonly clients: ClientsService,
     private readonly approvals: PhaseApprovalService,
   ) {}
@@ -33,6 +34,7 @@ export class PhaseApprovalChanges {
             },
           };
         },
+        mayAsk,
       ),
       change(
         "withdraw_phase_approval",
@@ -50,12 +52,13 @@ export class PhaseApprovalChanges {
             },
           };
         },
+        mayAsk,
       ),
     ];
   }
 
   private async phase({ agency, user }: ChangeContext, projectId: string, id: string) {
-    const { project, record } = await this.phases.editable(agency.id, user, projectId, id);
+    const { project, record } = await this.approvals.askable(agency.id, user, projectId, id);
     const { phase, rounds } = record;
     return {
       clientId: project.project.clientAccountId,

@@ -6,14 +6,15 @@ import { ALREADY_ANSWERED, notTheOneAsked, settle } from "../../../approvals/app
 import { mayAnswer } from "../../../approvals/approval-round";
 import { ClientsService } from "../../../clients/clients.service";
 import { PhaseApprovalNotifier } from "../../notify/phase-approval-notifier";
+import { canAskPhaseApproval } from "../../project-rules";
 import { ProjectViewerService } from "../../project-viewer";
 import { PhasesService } from "../phases.service";
 import { PhaseApprovalRepository } from "./phase-approval.repository";
 
 /**
- * A client's approval of a phase, asked for by whoever may edit it. It is
- * tracked beside the phase's status and never moves it: an approved draft
- * still has to be published.
+ * A client's approval of a phase, asked for by whoever may edit it and holds
+ * tasks.ask_approval. It is tracked beside the phase's status and never moves
+ * it: an approved draft still has to be published.
  */
 @Injectable()
 export class PhaseApprovalService {
@@ -25,6 +26,15 @@ export class PhaseApprovalService {
     private readonly notifier: PhaseApprovalNotifier,
   ) {}
 
+  /** The phase, if the viewer may ask for its approval and take an ask back. */
+  async askable(agencyId: string, user: UserRow, projectId: string, phaseId: string) {
+    const found = await this.phases.editable(agencyId, user, projectId, phaseId);
+    if (!canAskPhaseApproval(found.viewer, found.record.phase)) {
+      throw new ForbiddenException("You can't ask for approval on this phase");
+    }
+    return found;
+  }
+
   async ask(
     agencyId: string,
     user: UserRow,
@@ -33,7 +43,7 @@ export class PhaseApprovalService {
     { note, memberId }: AskApproval,
     actor: Actor,
   ): Promise<Phase> {
-    const { project } = await this.phases.editable(agencyId, user, projectId, phaseId);
+    const { project } = await this.askable(agencyId, user, projectId, phaseId);
     const { clientAccountId } = project.project;
     const askedUserId = await this.clients.approver(agencyId, clientAccountId, memberId);
     settle(
@@ -51,7 +61,7 @@ export class PhaseApprovalService {
     phaseId: string,
     actor: Actor,
   ): Promise<Phase> {
-    await this.phases.editable(agencyId, user, projectId, phaseId);
+    await this.askable(agencyId, user, projectId, phaseId);
     settle(
       await this.approvals.withdraw(agencyId, phaseId, actor),
       "This phase isn't waiting for the client",

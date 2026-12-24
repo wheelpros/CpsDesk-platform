@@ -14,11 +14,15 @@ interface PublishStepProps {
   form: UseFormReturn<PhaseFormValues>;
   clientId: string;
   phase?: StaffPhase;
+  canAsk: boolean;
   onDelete: () => void;
 }
 
-/** Step three: when the client sees the phase, and whether to ask them first. A saved phase can be deleted from here. */
-export function PublishStep({ form, clientId, phase, onDelete }: PublishStepProps) {
+/**
+ * Step three: when the client sees the phase and, for those who may, whether
+ * to ask them first. A saved phase can be deleted from here.
+ */
+export function PublishStep({ form, clientId, phase, canAsk, onDelete }: PublishStepProps) {
   const { t } = useTranslation();
   return (
     <div className="grid gap-4.5">
@@ -30,18 +34,20 @@ export function PublishStep({ form, clientId, phase, onDelete }: PublishStepProp
       >
         <ScheduleFields form={form} />
       </FormCard>
-      <Controller
-        control={form.control}
-        name="ask"
-        render={({ field }) => (
-          <AskOnSaveCard
-            clientId={clientId}
-            approval={phase?.approval ?? null}
-            value={field.value}
-            onChange={field.onChange}
-          />
-        )}
-      />
+      {canAsk && (
+        <Controller
+          control={form.control}
+          name="ask"
+          render={({ field }) => (
+            <AskOnSaveCard
+              clientId={clientId}
+              approval={phase?.approval ?? null}
+              value={field.value}
+              onChange={field.onChange}
+            />
+          )}
+        />
+      )}
       {phase?.can.delete && (
         <div>
           <Button type="button" variant="ghost" className="text-danger" onClick={onDelete}>

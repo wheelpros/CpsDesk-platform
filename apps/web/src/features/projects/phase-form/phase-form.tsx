@@ -93,6 +93,7 @@ export function PhaseForm({ project, people, phase, step, onStep }: PhaseFormPro
           form={form}
           clientId={project.client.id}
           phase={phase}
+          canAsk={phase ? phase.can.askApproval : project.can.askNewPhaseApproval}
           onDelete={() => setDeleting(true)}
         />
       </div>

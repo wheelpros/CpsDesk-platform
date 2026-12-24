@@ -96,7 +96,13 @@ export const staffProjectSchema = z.object({
   }),
   /** Everyone's time on the phases the viewer sees. */
   estimate: estimateTotalSchema,
-  can: z.object({ edit: z.boolean(), delete: z.boolean(), addPhase: z.boolean() }),
+  can: z.object({
+    edit: z.boolean(),
+    delete: z.boolean(),
+    addPhase: z.boolean(),
+    /** Whether the viewer may ask the client to approve a phase they add here. */
+    askNewPhaseApproval: z.boolean(),
+  }),
   version: z.number().int().positive(),
 });
 export type StaffProject = z.infer<typeof staffProjectSchema>;
