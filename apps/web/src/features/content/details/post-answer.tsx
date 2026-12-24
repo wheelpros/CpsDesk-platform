@@ -11,6 +11,7 @@ export function PostAnswer({ post }: { post: ClientPost }) {
     <ClientAnswer
       canAnswer={post.can.answer}
       waitingFor={post.waitingFor}
+      rounds={post.rounds}
       onAnswer={(answer) => contentApi.answer(post.id, answer)}
       onChanged={() => queryClient.invalidateQueries({ queryKey: CONTENT })}
     />

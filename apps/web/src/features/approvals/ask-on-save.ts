@@ -12,13 +12,8 @@ export type AskOnSave = z.infer<typeof askOnSaveSchema>;
 
 export const dontAsk = (): AskOnSave => ({ wanted: false, approver: null, note: "" });
 
-/** Asks when it was ticked: whether that worked, or null when it wasn't ticked. */
-export async function askAfterSave(
-  { wanted, approver, note }: AskOnSave,
-  ask: (body: AskApproval) => Promise<unknown>,
-): Promise<boolean | null> {
-  if (!wanted) return null;
-  return ask({ note: note.trim() || null, memberId: approver?.id ?? null })
-    .then(() => true)
-    .catch(() => false);
-}
+/** The ask as the API takes it: the person chosen, or the client's owner when nobody was. */
+export const askBodyOf = ({ approver, note }: AskOnSave): AskApproval => ({
+  note: note.trim() || null,
+  memberId: approver?.id ?? null,
+});

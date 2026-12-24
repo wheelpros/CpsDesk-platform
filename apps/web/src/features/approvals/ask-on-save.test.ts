@@ -1,24 +1,13 @@
-import { describe, expect, it, vi } from "vitest";
-import { askAfterSave, dontAsk } from "./ask-on-save";
+import { describe, expect, it } from "vitest";
+import { askBodyOf, dontAsk } from "./ask-on-save";
 
 describe("asking the client once something is saved", () => {
-  it("asks only when it was ticked", async () => {
-    const ask = vi.fn(async () => {});
-    expect(await askAfterSave(dontAsk(), ask)).toBeNull();
-    expect(ask).not.toHaveBeenCalled();
-  });
-
-  it("asks the person chosen, or the owner when nobody was", async () => {
-    const ask = vi.fn(async () => {});
+  it("asks the person chosen, or the owner when nobody was", () => {
     const approver = { id: "p1", name: "Nora" };
-    expect(await askAfterSave({ wanted: true, approver, note: " Look " }, ask)).toBe(true);
-    expect(ask).toHaveBeenLastCalledWith({ note: "Look", memberId: "p1" });
-    await askAfterSave({ ...dontAsk(), wanted: true }, ask);
-    expect(ask).toHaveBeenLastCalledWith({ note: null, memberId: null });
-  });
-
-  it("says so when the ask failed, without undoing the save", async () => {
-    const ask = () => Promise.reject(new Error("offline"));
-    expect(await askAfterSave({ ...dontAsk(), wanted: true }, ask)).toBe(false);
+    expect(askBodyOf({ wanted: true, approver, note: " Look " })).toEqual({
+      note: "Look",
+      memberId: "p1",
+    });
+    expect(askBodyOf({ ...dontAsk(), wanted: true })).toEqual({ note: null, memberId: null });
   });
 });
