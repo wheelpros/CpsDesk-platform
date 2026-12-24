@@ -61,7 +61,13 @@ export const TEAM_FORM_SCOPES = [
 ] as const;
 export const FORM_DELETION_SCOPES = ["form_deletion:write"] as const;
 /** What the portal's pages can do beyond the areas above, released together. */
-export const PAGE_SCOPES = ["team_work:read", "sign_ups:read", "clients:write"] as const;
+export const PAGE_SCOPES = [
+  "team_work:read",
+  "sign_ups:read",
+  "clients:write",
+  "project_details:write",
+  "work_notes:write",
+] as const;
 export const CLIENT_SCOPES = [
   "my_overview:read",
   "my_calendar:read",

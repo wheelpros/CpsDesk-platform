@@ -61,5 +61,7 @@ export const it: AccessCopy = {
     "sign_ups:read": "Persone che chiedono di diventare clienti, con nome, email e azienda",
     "clients:write":
       "Aggiungere e modificare clienti, rispondere alle richieste di registrazione, cambiare il personale assegnato e rimuovere le loro persone",
+    "project_details:write": "Creare progetti e modificarne i dettagli",
+    "work_notes:write": "Scrivere la tua nota sulle fasi e sui post a cui lavori",
   },
 };

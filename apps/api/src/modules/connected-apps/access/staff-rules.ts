@@ -47,6 +47,28 @@ export const rules: Record<Exclude<AccessScope, ClientScope>, AccessRule> = {
     required: "clients.details",
     optional: ["clients.edit", "clients.approve", "clients.view_all"],
   },
+  "project_details:write": {
+    required: "pages.projects",
+    optional: [
+      "projects.create",
+      "projects.manage_any",
+      "projects.be_manager",
+      "projects.view_all",
+      "clients.view_all",
+    ],
+  },
+  // Notes belong to whoever is on the phase or the post, so either page will do.
+  "work_notes:write": {
+    required: null,
+    optional: [
+      "pages.projects",
+      "projects.view_all",
+      "projects.be_manager",
+      "tasks.see_drafts",
+      "pages.content",
+      "content.view_all",
+    ],
+  },
   "staff:write": { required: "staff.manage", optional: [] },
   "permissions:write": { required: "permissions.manage", optional: [] },
   "phase_deletion:write": {

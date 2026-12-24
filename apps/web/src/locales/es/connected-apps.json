@@ -70,7 +70,9 @@
       "my_team_write": "Gestionar invitaciones y quitar miembros del equipo",
       "team_work_read": "En qué trabaja cada persona del equipo y qué está atrasado",
       "sign_ups_read": "Personas que piden ser clientes, con su nombre, correo y empresa",
-      "clients_write": "Añadir y editar clientes, responder solicitudes de registro, cambiar su personal asignado y quitar a sus personas"
+      "clients_write": "Añadir y editar clientes, responder solicitudes de registro, cambiar su personal asignado y quitar a sus personas",
+      "project_details_write": "Crear proyectos y editar sus detalles",
+      "work_notes_write": "Escribir tu nota en las fases y publicaciones en las que trabajas"
     },
     "dates": "Conectada el {{connected}}, caduca el {{expires}}",
     "stopped": "Conectada el {{connected}}, dejó de funcionar el {{expires}}. Vuelve a conectarla desde la aplicación.",

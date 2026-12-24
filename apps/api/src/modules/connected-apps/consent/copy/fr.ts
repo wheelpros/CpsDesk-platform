@@ -64,5 +64,8 @@ export const fr: AccessCopy = {
       "Les personnes qui demandent à devenir clientes, avec leur nom, e-mail et entreprise",
     "clients:write":
       "Ajouter et modifier des clients, répondre aux demandes d’inscription, changer le personnel affecté et retirer leurs membres",
+    "project_details:write": "Créer des projets et modifier leurs détails",
+    "work_notes:write":
+      "Écrire votre note sur les phases et publications auxquelles vous participez",
   },
 };

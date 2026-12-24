@@ -70,6 +70,8 @@ const iconOf: Record<string, Icon> = {
   profile_photo: "image",
   team_work: "people",
   sign_ups: "people",
+  project_details: "folder",
+  work_notes: "note",
   profile: "person",
 };
 
