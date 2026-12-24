@@ -75,4 +75,5 @@ export const es: Record<AccessScope, string> = {
   "leads:write": "Seguimiento de clientes potenciales",
   "files:read": "Archivos",
   "files:write": "Organizar archivos",
+  "availability:write": "Tu disponibilidad",
 };

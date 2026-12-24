@@ -6,6 +6,7 @@ import { projectChangeInputs } from "./projects";
 import { formChangeInputs } from "./forms";
 import { inquiryChangeInputs } from "./inquiries";
 import { fileChangeInputs } from "./files";
+import { calendarChangeInputs } from "./calendar";
 
 export const pageChangeInputs = {
   ...clientChangeInputs,
@@ -14,4 +15,5 @@ export const pageChangeInputs = {
   ...formChangeInputs,
   ...inquiryChangeInputs,
   ...fileChangeInputs,
+  ...calendarChangeInputs,
 } satisfies Record<keyof typeof pageChangeAreas, z.ZodObject>;

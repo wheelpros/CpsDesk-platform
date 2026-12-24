@@ -75,4 +75,5 @@ export const en: Record<AccessScope, string> = {
   "leads:write": "Follow up leads",
   "files:read": "Files",
   "files:write": "Organise files",
+  "availability:write": "Your availability",
 };

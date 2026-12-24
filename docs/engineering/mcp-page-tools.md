@@ -22,6 +22,8 @@ A tool joins an older area only where that area's wording already covers it. Eve
 | Inquiries | `inquiries:write` | `duplicate_inquiry` | The copy is closed, so the older area already covers it. |
 | Files | `files:read` | `list_files`, `list_file_folders` | Names, types, sizes and who sees each file. Never its content, a preview or a download link. |
 | Files | `files:write` | `create_file_folder`, `rename_file_folder`, `update_file`, `share_files`, `stop_sharing_file`, `set_file_team_access` | Only the person's own files, except that the Director may stop any file being shared with a client. The email to a client goes out after the change is saved. A change of role closes the area until they reconnect. |
+| Calendar | `meetings:read` | `get_my_availability` | The person's own hours, which the older area's schedule already reflects. |
+| Calendar | `availability:write` | `set_my_availability` | Only the person's own hours and days off. Booked meetings stay as they are. |
 
 ## Left out
 

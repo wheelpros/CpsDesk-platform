@@ -64,5 +64,6 @@ export const en: AccessCopy = {
     "files:read": "Names and details of files and folders, never their contents",
     "files:write":
       "Create and rename folders, rename and move files, and share them or stop sharing",
+    "availability:write": "Change the days and hours people can book you",
   },
 };

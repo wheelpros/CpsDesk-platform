@@ -74,6 +74,7 @@ export const rules: Record<Exclude<AccessScope, ClientScope>, AccessRule> = {
     required: "pages.files",
     optional: ["clients.details", "clients.view_all"],
   },
+  "availability:write": { required: "calendar.use", optional: [] },
   // Notes belong to whoever is on the phase or the post, so either page will do.
   "work_notes:write": {
     required: null,

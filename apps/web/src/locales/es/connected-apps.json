@@ -77,7 +77,8 @@
       "form_withdrawal_write": "Retirar formularios enviados a revisión o ya disponibles para los clientes",
       "leads_write": "Cambiar su estado, añadir notas, marcarlos como leídos y convertirlos en clientes",
       "files_read": "Nombres y detalles de archivos y carpetas, nunca su contenido",
-      "files_write": "Crear y renombrar carpetas, renombrar y mover archivos, y compartirlos o dejar de compartirlos"
+      "files_write": "Crear y renombrar carpetas, renombrar y mover archivos, y compartirlos o dejar de compartirlos",
+      "availability_write": "Cambiar los días y las horas en que pueden reservar contigo"
     },
     "dates": "Conectada el {{connected}}, caduca el {{expires}}",
     "stopped": "Conectada el {{connected}}, dejó de funcionar el {{expires}}. Vuelve a conectarla desde la aplicación.",

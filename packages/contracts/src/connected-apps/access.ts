@@ -72,6 +72,7 @@ export const PAGE_SCOPES = [
   "leads:write",
   "files:read",
   "files:write",
+  "availability:write",
 ] as const;
 export const CLIENT_SCOPES = [
   "my_overview:read",

@@ -75,4 +75,5 @@ export const ar: Record<AccessScope, string> = {
   "leads:write": "متابعة العملاء المحتملين",
   "files:read": "الملفات",
   "files:write": "تنظيم الملفات",
+  "availability:write": "أوقات توفرك",
 };

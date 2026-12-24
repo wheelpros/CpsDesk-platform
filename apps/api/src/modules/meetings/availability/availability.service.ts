@@ -9,8 +9,10 @@ import { OpenTimesService } from "./open-times.service";
 
 const NINE_TO_FIVE: [string, string][] = [["09:00", "17:00"]];
 
+type HoursAgency = Pick<AgencyRow, "id" | "timeZone" | "defaultLocale">;
+
 /** What someone who hasn't saved their hours starts from: their agency's working week. */
-function startingHours(agency: AgencyRow): Omit<Availability, "saved"> {
+function startingHours(agency: HoursAgency): Omit<Availability, "saved"> {
   const gulf = agency.defaultLocale === "ar";
   const workday = (open: boolean) => (open ? NINE_TO_FIVE : []);
   const weekly: WeeklyHours = {
@@ -42,7 +44,7 @@ export class AvailabilityService {
     private readonly openTimes: OpenTimesService,
   ) {}
 
-  async mine(agency: AgencyRow, user: UserRow): Promise<Availability> {
+  async mine(agency: HoursAgency, user: UserRow): Promise<Availability> {
     const viewer = await this.viewers.booker(agency.id, user);
     const found = await this.availability.of(agency.id, viewer.id);
     if (!found) return { ...startingHours(agency), saved: false };

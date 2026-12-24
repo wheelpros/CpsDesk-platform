@@ -68,5 +68,6 @@ export const de: AccessCopy = {
     "files:read": "Namen und Details von Dateien und Ordnern, nie deren Inhalt",
     "files:write":
       "Ordner erstellen und umbenennen, Dateien umbenennen, verschieben und teilen oder das Teilen beenden",
+    "availability:write": "Tage und Zeiten ändern, zu denen Sie gebucht werden können",
   },
 };

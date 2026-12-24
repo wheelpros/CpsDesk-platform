@@ -70,5 +70,6 @@ export const es: AccessCopy = {
     "files:read": "Nombres y detalles de archivos y carpetas, nunca su contenido",
     "files:write":
       "Crear y renombrar carpetas, renombrar y mover archivos, y compartirlos o dejar de compartirlos",
+    "availability:write": "Cambiar los días y las horas en que pueden reservar contigo",
   },
 };

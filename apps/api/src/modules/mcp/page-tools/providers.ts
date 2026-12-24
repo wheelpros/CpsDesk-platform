@@ -13,10 +13,12 @@ import { LeadChanges } from "../../inquiries/leads/leads.changes";
 import { InquiryListChanges } from "../../inquiries/manage/inquiry-list.changes";
 import { LibraryReads } from "../../library/library.mcp";
 import { LibraryChanges } from "../../library/library.changes";
+import { AvailabilityReads } from "../../meetings/availability/availability.mcp";
+import { AvailabilityChanges } from "../../meetings/availability/availability.changes";
 import { PageChanges } from "./page-changes";
 import { PageReads } from "./page-reads";
 
-const reads = [TeamWorkReads, SignUpReads, LibraryReads];
+const reads = [TeamWorkReads, SignUpReads, LibraryReads, AvailabilityReads];
 
 const changes = [
   ClientRecordChanges,
@@ -30,6 +32,7 @@ const changes = [
   LeadChanges,
   InquiryListChanges,
   LibraryChanges,
+  AvailabilityChanges,
 ];
 
 /** A page adds its tools by listing their class above. */

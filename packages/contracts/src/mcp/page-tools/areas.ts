@@ -5,9 +5,15 @@ import { projectChanges } from "./projects";
 import { formChanges } from "./forms";
 import { inquiryChanges } from "./inquiries";
 import { fileChanges, fileReads } from "./files";
+import { calendarChanges, calendarReads } from "./calendar";
 
 /** The tools behind `MCP_PAGE_TOOLS`, by page. Some join an area that already existed. */
-export const pageReadAreas = { ...dashboardReads, ...clientReads, ...fileReads } as const;
+export const pageReadAreas = {
+  ...dashboardReads,
+  ...clientReads,
+  ...fileReads,
+  ...calendarReads,
+} as const;
 export const pageChangeAreas = {
   ...clientChanges,
   ...projectChanges,
@@ -15,6 +21,7 @@ export const pageChangeAreas = {
   ...formChanges,
   ...inquiryChanges,
   ...fileChanges,
+  ...calendarChanges,
 } as const;
 
 /** Whether a tool waits for `MCP_PAGE_TOOLS`, whatever area it is in. */
