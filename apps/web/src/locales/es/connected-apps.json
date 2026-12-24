@@ -78,7 +78,8 @@
       "leads_write": "Cambiar su estado, añadir notas, marcarlos como leídos y convertirlos en clientes",
       "files_read": "Nombres y detalles de archivos y carpetas, nunca su contenido",
       "files_write": "Crear y renombrar carpetas, renombrar y mover archivos, y compartirlos o dejar de compartirlos",
-      "availability_write": "Cambiar los días y las horas en que pueden reservar contigo"
+      "availability_write": "Cambiar los días y las horas en que pueden reservar contigo",
+      "chat_management_write": "Editar o eliminar los mensajes que enviaste y silenciar o reactivar chats"
     },
     "dates": "Conectada el {{connected}}, caduca el {{expires}}",
     "stopped": "Conectada el {{connected}}, dejó de funcionar el {{expires}}. Vuelve a conectarla desde la aplicación.",

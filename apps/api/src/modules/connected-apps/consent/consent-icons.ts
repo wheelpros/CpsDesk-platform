@@ -77,6 +77,7 @@ const iconOf: Record<string, Icon> = {
   leads: "inbox",
   files: "folder",
   availability: "calendar",
+  chat_management: "chat",
   profile: "person",
 };
 

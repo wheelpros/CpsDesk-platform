@@ -24,6 +24,8 @@ A tool joins an older area only where that area's wording already covers it. Eve
 | Files | `files:write` | `create_file_folder`, `rename_file_folder`, `update_file`, `share_files`, `stop_sharing_file`, `set_file_team_access` | Only the person's own files, except that the Director may stop any file being shared with a client. The email to a client goes out after the change is saved. A change of role closes the area until they reconnect. |
 | Calendar | `meetings:read` | `get_my_availability` | The person's own hours, which the older area's schedule already reflects. |
 | Calendar | `availability:write` | `set_my_availability` | Only the person's own hours and days off. Booked meetings stay as they are. |
+| Messages | `messages:read` | `search_messages` | Searches only the chats the older area already lists. |
+| Messages | `chat_management:write` | `edit_my_message`, `delete_my_message`, `mute_chat` | Only messages the person sent, within the portal's time limit. Muting is for that person alone. A change of role closes the area until they reconnect. |
 
 ## Left out
 

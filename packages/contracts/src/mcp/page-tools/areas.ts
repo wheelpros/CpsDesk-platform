@@ -6,6 +6,7 @@ import { formChanges } from "./forms";
 import { inquiryChanges } from "./inquiries";
 import { fileChanges, fileReads } from "./files";
 import { calendarChanges, calendarReads } from "./calendar";
+import { messageChanges, messageReads } from "./messages";
 
 /** The tools behind `MCP_PAGE_TOOLS`, by page. Some join an area that already existed. */
 export const pageReadAreas = {
@@ -13,6 +14,7 @@ export const pageReadAreas = {
   ...clientReads,
   ...fileReads,
   ...calendarReads,
+  ...messageReads,
 } as const;
 export const pageChangeAreas = {
   ...clientChanges,
@@ -22,6 +24,7 @@ export const pageChangeAreas = {
   ...inquiryChanges,
   ...fileChanges,
   ...calendarChanges,
+  ...messageChanges,
 } as const;
 
 /** Whether a tool waits for `MCP_PAGE_TOOLS`, whatever area it is in. */

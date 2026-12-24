@@ -35,6 +35,9 @@ type Proof = { code: string; summary: string };
 /** Page changes whose own service keeps no record in Tracking. */
 const UNRECORDED: Partial<Record<ChangeName, AuditAction>> = {
   add_lead_note: "connected_app.change_saved",
+  edit_my_message: "connected_app.change_saved",
+  delete_my_message: "connected_app.change_saved",
+  mute_chat: "connected_app.change_saved",
   mark_inquiry_read: "connected_app.marked_read",
 };
 

@@ -77,5 +77,7 @@ export const fr: AccessCopy = {
     "files:write":
       "Créer et renommer des dossiers, renommer et déplacer des fichiers, les partager ou cesser de les partager",
     "availability:write": "Modifier les jours et heures où l’on peut réserver avec vous",
+    "chat_management:write":
+      "Modifier ou supprimer vos messages et mettre des discussions en sourdine ou les réactiver",
   },
 };

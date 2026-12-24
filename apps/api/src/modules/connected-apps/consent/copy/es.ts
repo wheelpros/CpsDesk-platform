@@ -71,5 +71,7 @@ export const es: AccessCopy = {
     "files:write":
       "Crear y renombrar carpetas, renombrar y mover archivos, y compartirlos o dejar de compartirlos",
     "availability:write": "Cambiar los días y las horas en que pueden reservar contigo",
+    "chat_management:write":
+      "Editar o eliminar los mensajes que enviaste y silenciar o reactivar chats",
   },
 };

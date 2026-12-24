@@ -34,6 +34,8 @@ const roleBoundAreas: ReadonlySet<AccessScope> = new Set([
   "permissions:write",
   "team_work:read",
   "clients:write",
+  // The Director reaches every client chat, whoever its account manager is.
+  "chat_management:write",
   // The Director may stop anyone sharing a file with a client.
   "files:write",
 ]);

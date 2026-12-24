@@ -76,4 +76,5 @@ export const ar: Record<AccessScope, string> = {
   "files:read": "الملفات",
   "files:write": "تنظيم الملفات",
   "availability:write": "أوقات توفرك",
+  "chat_management:write": "رسائلك المرسلة",
 };
