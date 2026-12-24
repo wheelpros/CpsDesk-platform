@@ -23,6 +23,10 @@ import { ReportTemplateReads } from "../../reports/templates/report-templates.mc
 import { ReportRequestChanges } from "../../reports/plan/requests/requests.changes";
 import { ReviewerChanges } from "../../reports/review/reviewers.changes";
 import { ReportTemplateChanges } from "../../reports/templates/report-templates.changes";
+import { StaffReads } from "../../settings/staff/staff.mcp";
+import { StaffInvitationChanges } from "../../settings/staff/invitations.changes";
+import { CompanyChanges } from "../../settings/company/company.changes";
+import { DepartmentChanges } from "../../settings/departments/departments.changes";
 import { PageChanges } from "./page-changes";
 import { PageReads } from "./page-reads";
 
@@ -34,6 +38,7 @@ const reads = [
   MessageSearchReads,
   PreferenceReads,
   ReportTemplateReads,
+  StaffReads,
 ];
 
 const changes = [
@@ -54,6 +59,9 @@ const changes = [
   ReportRequestChanges,
   ReviewerChanges,
   ReportTemplateChanges,
+  StaffInvitationChanges,
+  CompanyChanges,
+  DepartmentChanges,
 ];
 
 /** A page adds its tools by listing their class above. */

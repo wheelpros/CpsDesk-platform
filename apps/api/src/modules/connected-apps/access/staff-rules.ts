@@ -81,6 +81,8 @@ export const rules: Record<Exclude<AccessScope, ClientScope>, AccessRule> = {
     required: "pages.daily_reports",
     optional: ["reports.create", "reports.self", "reports.review", "reports.view_all"],
   },
+  "staff:read": { required: "staff.manage", optional: [] },
+  "company:write": { required: "settings.manage", optional: [] },
   // Notes belong to whoever is on the phase or the post, so either page will do.
   "work_notes:write": {
     required: null,

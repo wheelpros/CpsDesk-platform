@@ -31,6 +31,10 @@ A tool joins an older area only where that area's wording already covers it. Eve
 | Activity reports | `report_requests:write` | `request_activity_report`, `update_requested_report`, `withdraw_requested_report`, `save_report_template`, `delete_report_template` | Need the right to request reports. A plan changes only until the report is sent, and a request is taken back only before any work on it. An own draft can't be withdrawn here, since that deletes it. |
 | Activity reports | `report_requests:write` | `list_report_templates`, `set_report_reviewers` | Also for people who only write their own reports. |
 | Activity reports | `report_requests:write` | `reopen_activity_report` | The Director only. A change of role closes the area until they reconnect. |
+| Settings | `staff:read` | `list_staff` | For people who manage staff. Shows no sign-in times or two-step details. |
+| Settings | `settings:read` | `list_departments` | Part of the company settings the older area already covers. |
+| Settings | `staff:write` | `resend_staff_invitation` | The older area already covers inviting staff. |
+| Settings | `company:write` | `update_company_details`, `set_time_zone`, `set_brand_color`, `remove_logo`, `save_department`, `set_department_archived` | For people who manage settings. Details left out stay as they are. Departments are archived, never deleted. |
 
 ## Left out
 

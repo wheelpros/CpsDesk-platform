@@ -6,3 +6,4 @@ export * from "./calendar";
 export * from "./messages";
 export * from "./notifications";
 export * from "./reports";
+export * from "./settings";

@@ -79,4 +79,6 @@ export const it: Record<AccessScope, string> = {
   "chat_management:write": "I tuoi messaggi inviati",
   "notification_settings:write": "Impostazioni delle notifiche",
   "report_requests:write": "Richiedere report",
+  "staff:read": "Elenco del personale",
+  "company:write": "Configurare l’azienda",
 };

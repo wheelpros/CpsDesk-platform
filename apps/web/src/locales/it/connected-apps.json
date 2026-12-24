@@ -81,7 +81,9 @@
       "availability_write": "Cambiare i giorni e gli orari in cui possono prenotarti",
       "chat_management_write": "Modificare o eliminare i messaggi inviati e silenziare o riattivare le chat",
       "notification_settings_write": "Segnare le notifiche come non lette e scegliere quali ricevere",
-      "report_requests_write": "Richiedere report, cambiarne o ritirarne i piani, cambiare i revisori, riaprire report e gestire i modelli"
+      "report_requests_write": "Richiedere report, cambiarne o ritirarne i piani, cambiare i revisori, riaprire report e gestire i modelli",
+      "staff_read": "Nomi, email, ruoli, reparti, responsabili e stato degli account del personale",
+      "company_write": "Modificare dati aziendali, fuso orario, colore del marchio e reparti, e rimuovere loghi"
     },
     "dates": "Collegata il {{connected}}, scade il {{expires}}",
     "stopped": "Collegata il {{connected}}, non funziona più dal {{expires}}. Ricollegala dall’app.",

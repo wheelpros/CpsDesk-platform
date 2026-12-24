@@ -77,5 +77,8 @@ export const it: AccessCopy = {
     "notification_settings:write": "Segnare le notifiche come non lette e scegliere quali ricevere",
     "report_requests:write":
       "Richiedere report, cambiarne o ritirarne i piani, cambiare i revisori, riaprire report e gestire i modelli",
+    "staff:read": "Nomi, email, ruoli, reparti, responsabili e stato degli account del personale",
+    "company:write":
+      "Modificare dati aziendali, fuso orario, colore del marchio e reparti, e rimuovere loghi",
   },
 };

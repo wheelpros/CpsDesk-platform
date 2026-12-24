@@ -79,4 +79,6 @@ export const AREA_LABEL = {
   "chat_management:write": "connectedApps.areas.chat_management_write",
   "notification_settings:write": "connectedApps.areas.notification_settings_write",
   "report_requests:write": "connectedApps.areas.report_requests_write",
+  "staff:read": "connectedApps.areas.staff_read",
+  "company:write": "connectedApps.areas.company_write",
 } as const satisfies Record<AccessScope, string>;

@@ -23,7 +23,7 @@ export class TimeZoneService {
   }
 
   /** Every date rule runs in the database, so a zone only the browser knows would break them. */
-  private async assertKnown(agencyId: string, timeZone: string) {
+  async assertKnown(agencyId: string, timeZone: string) {
     if (!(await this.zones.isKnown(agencyId, timeZone))) {
       throw new BadRequestException("timeZone: Choose a time zone from the list");
     }

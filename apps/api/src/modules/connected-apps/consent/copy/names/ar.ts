@@ -79,4 +79,6 @@ export const ar: Record<AccessScope, string> = {
   "chat_management:write": "رسائلك المرسلة",
   "notification_settings:write": "إعدادات الإشعارات",
   "report_requests:write": "طلب التقارير",
+  "staff:read": "قائمة الموظفين",
+  "company:write": "إعداد الشركة",
 };

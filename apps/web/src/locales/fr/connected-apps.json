@@ -81,7 +81,9 @@
       "availability_write": "Modifier les jours et heures où l’on peut réserver avec vous",
       "chat_management_write": "Modifier ou supprimer vos messages et mettre des discussions en sourdine ou les réactiver",
       "notification_settings_write": "Marquer des notifications comme non lues et choisir celles que vous recevez",
-      "report_requests_write": "Demander des rapports, modifier ou retirer leurs plans, changer les relecteurs, rouvrir des rapports et gérer les modèles"
+      "report_requests_write": "Demander des rapports, modifier ou retirer leurs plans, changer les relecteurs, rouvrir des rapports et gérer les modèles",
+      "staff_read": "Noms, e-mails, rôles, services, responsables et état des comptes du personnel",
+      "company_write": "Modifier les informations de l’entreprise, le fuseau horaire, la couleur de marque et les services, et retirer des logos"
     },
     "dates": "Connectée le {{connected}}, expire le {{expires}}",
     "stopped": "Connectée le {{connected}}, ne fonctionne plus depuis le {{expires}}. Reconnectez-la depuis l’application.",

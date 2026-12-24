@@ -69,5 +69,8 @@ export const en: AccessCopy = {
     "notification_settings:write": "Mark notifications as unread and choose which ones reach you",
     "report_requests:write":
       "Request reports, change or withdraw their plans, change reviewers, reopen reports and manage templates",
+    "staff:read": "Staff names, emails, roles, departments, managers and account status",
+    "company:write":
+      "Change company details, time zone, brand colour and departments, and remove logos",
   },
 };

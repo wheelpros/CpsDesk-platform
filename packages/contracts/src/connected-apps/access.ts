@@ -76,6 +76,8 @@ export const PAGE_SCOPES = [
   "chat_management:write",
   "notification_settings:write",
   "report_requests:write",
+  "staff:read",
+  "company:write",
 ] as const;
 export const CLIENT_SCOPES = [
   "my_overview:read",

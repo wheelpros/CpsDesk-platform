@@ -76,5 +76,9 @@ export const es: AccessCopy = {
     "notification_settings:write": "Marcar notificaciones como no leídas y elegir cuáles recibes",
     "report_requests:write":
       "Solicitar informes, cambiar o retirar sus planes, cambiar revisores, reabrir informes y gestionar plantillas",
+    "staff:read":
+      "Nombres, correos, roles, departamentos, responsables y estado de las cuentas del personal",
+    "company:write":
+      "Cambiar los datos de la empresa, la zona horaria, el color de marca y los departamentos, y quitar logotipos",
   },
 };

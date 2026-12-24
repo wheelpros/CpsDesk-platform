@@ -75,5 +75,9 @@ export const de: AccessCopy = {
       "Benachrichtigungen als ungelesen markieren und wählen, welche Sie erhalten",
     "report_requests:write":
       "Berichte anfordern, Pläne ändern oder zurückziehen, Prüfende ändern, Berichte wieder öffnen und Vorlagen verwalten",
+    "staff:read":
+      "Namen, E-Mails, Rollen, Abteilungen, Vorgesetzte und Kontostatus der Mitarbeitenden",
+    "company:write":
+      "Firmendaten, Zeitzone, Markenfarbe und Abteilungen ändern und Logos entfernen",
   },
 };

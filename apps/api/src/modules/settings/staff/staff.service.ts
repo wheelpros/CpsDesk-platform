@@ -17,7 +17,7 @@ import { isUuid, notFound } from "../../../core/http/not-found";
 import { staffRefusal } from "../access/staff-refusal";
 import { StaffMembersRepository, type Staffer } from "../access/staff-members.repository";
 import { StaffChoices } from "./staff-choices";
-import { StaffListRepository } from "./staff-list.repository";
+import { StaffListRepository, type StaffRow } from "./staff-list.repository";
 import { toStaffMember } from "./staff-member";
 import { StaffWritesRepository } from "./staff-writes.repository";
 
@@ -130,14 +130,19 @@ export class StaffService {
     return this.member(agencyId, viewer, id);
   }
 
+  async prepareResend(agencyId: string, viewerId: string, id: string): Promise<StaffRow> {
+    const { viewer, target, row } = await this.pair(agencyId, viewerId, id);
+    this.assertMay(viewer, target, "edit");
+    return row;
+  }
+
   async resendInvitation(
     agency: AgencyRow,
     inviter: UserRow,
     id: string,
     actor: Actor,
   ): Promise<void> {
-    const { viewer, target, row } = await this.pair(agency.id, inviter.id, id);
-    this.assertMay(viewer, target, "edit");
+    const row = await this.prepareResend(agency.id, inviter.id, id);
     const token = await this.writes.reissueInvitation(agency.id, id, actor);
     if (!token)
       throw new ConflictException({

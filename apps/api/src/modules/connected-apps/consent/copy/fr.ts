@@ -83,5 +83,8 @@ export const fr: AccessCopy = {
       "Marquer des notifications comme non lues et choisir celles que vous recevez",
     "report_requests:write":
       "Demander des rapports, modifier ou retirer leurs plans, changer les relecteurs, rouvrir des rapports et gérer les modèles",
+    "staff:read": "Noms, e-mails, rôles, services, responsables et état des comptes du personnel",
+    "company:write":
+      "Modifier les informations de l’entreprise, le fuseau horaire, la couleur de marque et les services, et retirer des logos",
   },
 };

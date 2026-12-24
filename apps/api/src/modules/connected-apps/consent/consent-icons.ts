@@ -80,6 +80,7 @@ const iconOf: Record<string, Icon> = {
   chat_management: "chat",
   notification_settings: "bell",
   report_requests: "chart",
+  company: "gear",
   profile: "person",
 };
 
