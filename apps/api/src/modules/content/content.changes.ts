@@ -98,6 +98,7 @@ export class ContentChanges {
           const { agency, user, actor } = ctx;
           const post = await this.posts.get(agency.id, user, id);
           requireChange(post.view === "staff" && !post.published && post.can.edit);
+          requireChange(!post.clientLocked || fields.clientId === (post.client?.id ?? null));
           if (imageUrl) requireChange(post.images.length < CONTENT_IMAGE_LIMIT);
           const input = { ...fields, ...unpublished, version: post.version };
           const already = post.teammates.map((t) => t.id);

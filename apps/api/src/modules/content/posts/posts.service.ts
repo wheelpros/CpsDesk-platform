@@ -33,6 +33,12 @@ import { PostsRepository, type PostRecord } from "./posts.repository";
 
 export const STALE_POST = "Someone else changed this post. Reload to see their changes.";
 
+const clientLocked = () =>
+  new ConflictException({
+    code: "client_locked",
+    message: "The client can't change: a client was asked to approve this post or can see it now.",
+  });
+
 /** Content posts: the page, one post, and staff's changes to them. */
 @Injectable()
 export class PostsService {
@@ -152,6 +158,7 @@ export class PostsService {
     );
     if (outcome === "gone") throw notFound();
     if (outcome === "stale") throw new ConflictException(STALE_POST);
+    if (outcome === "client_locked") throw clientLocked();
     const { createdBy } = record.post;
     await this.assignments.assigned(
       agencyId,

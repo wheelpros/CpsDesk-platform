@@ -1,19 +1,17 @@
 import { Inject, Injectable } from "@nestjs/common";
 import {
   and,
-  contentApprovalRounds,
   contentFiles,
   contentPosts,
   eq,
-  isNull,
   recordAudit,
   withTenant,
   type Actor,
   type Db,
-  type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import type { WantedTeammate } from "./post-teammates.repository";
+import { isClientLocked } from "./post-client-lock.repository";
 import { syncTeammates } from "./post-team-writes.repository";
 import type { PostRow } from "./posts.repository";
 
@@ -34,18 +32,11 @@ export type PostValues = Pick<
   | "status"
 >;
 
-export type PostUpdateOutcome = "updated" | "stale" | "gone";
+export type PostUpdateOutcome = "updated" | "stale" | "client_locked" | "gone";
 
 /** What the client approved: once any of it changes, the approval no longer covers the post. */
 const reviewedChanged = (before: PostRow, after: PostValues) =>
   before.title !== after.title || before.caption !== after.caption || before.link !== after.link;
-
-/** The person asked was at the old client, so nobody at the new one could answer. */
-const askAnyone = (tx: TenantTx, postId: string) =>
-  tx
-    .update(contentApprovalRounds)
-    .set({ askedUserId: null })
-    .where(and(eq(contentApprovalRounds.postId, postId), isNull(contentApprovalRounds.outcome)));
 
 /** "isNew" is false when an earlier try with the same key already made the post. */
 export interface CreatedPostRow {
@@ -111,6 +102,9 @@ export class PostWritesRepository {
         .for("update");
       if (!before) return "gone";
       if (before.version !== version) return "stale";
+      if (before.clientAccountId !== values.clientAccountId && (await isClientLocked(tx, postId))) {
+        return "client_locked";
+      }
       const approval =
         before.approval === "approved" && reviewedChanged(before, values)
           ? "edited"
@@ -119,7 +113,6 @@ export class PostWritesRepository {
         .update(contentPosts)
         .set({ ...values, approval, version: before.version + 1, updatedAt: new Date() })
         .where(eq(contentPosts.id, postId));
-      if (before.clientAccountId !== values.clientAccountId) await askAnyone(tx, postId);
       if (teammates) await syncTeammates(tx, agencyId, postId, teammates, actor);
       await recordAudit(tx, agencyId, actor, {
         action: "content.updated",

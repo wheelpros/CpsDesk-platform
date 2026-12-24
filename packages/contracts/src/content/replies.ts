@@ -108,6 +108,8 @@ export const staffPostSchema = z.object({
   /** Published or scheduled, rather than a draft, whatever its approval. */
   published: z.boolean(),
   author: z.string().nullable(),
+  /** A client was asked to approve it, or its client sees it now: it stays with that client. */
+  clientLocked: z.boolean(),
   teamFiles: z.array(storedFileSchema),
   teamImages: z.array(storedFileSchema),
   teammates: z.array(contentTeammateSchema),
