@@ -5,6 +5,7 @@ import { useSignedInUser } from "@/features/auth/use-session";
 import { DemoSwitcher } from "@/features/demo/demo-switcher";
 import { useMessagesStream } from "@/features/messages/live/use-messages-stream";
 import { useNotificationsStream } from "@/features/notifications/live/use-notifications-stream";
+import { RecordingNotice } from "@/features/session-recording/recording-notice";
 import { useSessionRecording } from "@/features/session-recording/use-session-recording";
 import { useDetectTimeZone } from "@/features/settings/general/time-zone/use-detect-time-zone";
 import { useAgency } from "@/shared/agency/agency-context";
@@ -49,6 +50,7 @@ export function Shell() {
         >
           {t("shell.skipToContent")}
         </a>
+        <RecordingNotice />
         <div className="flex min-h-dvh">
           <AppSidebar />
           <div className="min-w-0 flex-1">
