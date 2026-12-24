@@ -9,14 +9,15 @@
 	encode zstd gzip
 
 	# Session recording is off unless the site has its own Microsoft Clarity project. Only then
-	# may its script load. Clarity also calls c.bing.com for advertising cookies: left refused.
+	# may its script load. Its tag also asks for an image that sets Microsoft's advertising
+	# cookie, whatever the person agreed to, so img-src leaves Clarity out.
 	map "{$CLARITY_PROJECT_ID}" {clarity_project} {clarity_origins} {
 		~^([a-z0-9]+)$ "${1}" " https://*.clarity.ms"
 		default "" ""
 	}
 
 	header {
-		Content-Security-Policy "default-src 'self'; script-src 'self'{clarity_origins}; style-src 'self'; img-src 'self' data:{clarity_origins}; font-src 'self'; connect-src 'self'{clarity_origins}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		Content-Security-Policy "default-src 'self'; script-src 'self'{clarity_origins}; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'{clarity_origins}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin

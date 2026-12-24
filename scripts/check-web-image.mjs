@@ -17,6 +17,12 @@ const CASES = [
 const image = process.argv[2];
 assert.ok(image, "Name the image to check.");
 
+const sources = (policy, directive) =>
+  policy
+    .split("; ")
+    .find((rule) => rule.startsWith(`${directive} `))
+    ?.split(" ") ?? [];
+
 const docker = (...args) => execFileSync("docker", args, { encoding: "utf8" }).trim();
 
 async function answerOf(origin) {
@@ -35,8 +41,11 @@ for (const { setting, project } of CASES) {
     const response = await answerOf(`http://${docker("port", container, "8080/tcp")}`);
     const policy = response.headers.get("content-security-policy") ?? "";
     assert.equal(await response.text(), project);
-    assert.match(policy, /script-src 'self'/);
-    assert.equal(policy.includes(CLARITY), project !== "");
+    assert.ok(sources(policy, "script-src").includes("'self'"));
+    assert.equal(sources(policy, "script-src").includes(CLARITY), project !== "");
+    assert.equal(sources(policy, "connect-src").includes(CLARITY), project !== "");
+    // Clarity's image sets an advertising cookie, so it stays blocked everywhere.
+    assert.ok(!sources(policy, "img-src").includes(CLARITY));
     assert.ok(!policy.includes("script-src *"));
   } finally {
     docker("stop", container);
