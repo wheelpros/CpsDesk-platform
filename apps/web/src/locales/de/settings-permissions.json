@@ -73,6 +73,7 @@
           "view_all": "Inhalte aller Kunden sehen",
           "create": "Inhalte erstellen",
           "edit": "Alle Inhalte bearbeiten",
+          "ask_approval": "Kunden um Freigabe von Inhalten bitten",
           "publish": "Inhalte veröffentlichen"
         },
         "projects": {

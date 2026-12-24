@@ -55,7 +55,12 @@ export type ContentPage = z.infer<typeof contentPageSchema>;
 
 /** What the Content page and the post form need to know up front. */
 export const contentOptionsSchema = z.object({
-  clients: z.array(clientRefSchema),
+  clients: z.array(
+    clientRefSchema.extend({
+      /** Whether the viewer may ask this client to approve a post of their own. */
+      canAskApproval: z.boolean(),
+    }),
+  ),
   can: z.object({ create: z.boolean(), publish: z.boolean() }),
 });
 export type ContentOptions = z.infer<typeof contentOptionsSchema>;

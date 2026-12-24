@@ -74,6 +74,7 @@
           "view_all": "Voir le contenu de tous les clients",
           "create": "Créer du contenu",
           "edit": "Modifier tous les contenus",
+          "ask_approval": "Demander aux clients d'approuver le contenu",
           "publish": "Publier du contenu"
         },
         "projects": {

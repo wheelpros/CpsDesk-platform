@@ -12,6 +12,7 @@ import { FormAlert } from "@/shared/ui/form-alert";
 import { StepBar } from "@/shared/ui/form-steps/step-bar";
 import { useStepNavigation } from "@/shared/ui/form-steps/use-step-navigation";
 import { contentTeamOptionsQuery } from "../content-queries";
+import { mayAskApproval } from "./model/may-ask-approval";
 import {
   emptyPost,
   postFormFor,
@@ -71,7 +72,7 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
   /** A new client brings a new team: people who aren't on it come off the post. */
   const changeClient = async (next: string) => {
     form.setValue("clientId", next, { shouldDirty: true });
-    if (!next) form.setValue("ask.wanted", false);
+    if (!mayAskApproval(options, post, next)) form.setValue("ask.wanted", false);
     form.setValue("ask.approver", null);
     const pool = await queryClient.ensureQueryData(contentTeamOptionsQuery(next || null));
     const kept = form
@@ -136,7 +137,7 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
         />
       </div>
       <div hidden={step !== "publish"}>
-        <PublishStep form={form} canPublish={canPublish} post={post} />
+        <PublishStep form={form} options={options} post={post} />
       </div>
 
       {save.isError && (

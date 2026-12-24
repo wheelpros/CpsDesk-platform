@@ -18,6 +18,7 @@ export const permissionNames: Readonly<Record<Permission, string>> = {
   "content.view_all": "See every client's content",
   "content.create": "Create content",
   "content.edit": "Edit any content",
+  "content.ask_approval": "Ask clients to approve content",
   "content.publish": "Publish content",
   "projects.view_all": "See every project",
   "projects.create": "Create projects",

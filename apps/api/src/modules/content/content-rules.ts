@@ -52,8 +52,15 @@ export function canAnswer(
   return mayAnswer(viewer.id, rounds);
 }
 
-/** Only a client's post goes for approval: asked by a publisher, or by someone on the post and the client's team. */
-export function canAskApproval(viewer: StaffViewer, post: PostFacts): boolean {
-  if (!post.clientAccountId) return false;
+/**
+ * Asking a client to approve their post, and taking that back. It needs
+ * content.ask_approval, and then a publisher or someone on both the post and
+ * the client's team.
+ */
+export function canAskApproval(
+  viewer: Pick<StaffViewer, "holds">,
+  post: Pick<PostFacts, "clientAccountId" | "isOnPost" | "isOnClientTeam">,
+): boolean {
+  if (!post.clientAccountId || !viewer.holds.has("content.ask_approval")) return false;
   return canPublish(viewer) || (post.isOnPost && post.isOnClientTeam);
 }

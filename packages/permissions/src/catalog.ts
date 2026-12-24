@@ -64,6 +64,7 @@ export const PERMISSIONS = {
   "content.view_all": { area: "content", roles: ["account_manager"], risky: true },
   "content.create": { area: "content", roles: ["super_admin", "account_manager"] },
   "content.edit": { area: "content", roles: ["account_manager"] },
+  "content.ask_approval": { area: "content", roles: ["super_admin", "account_manager"] },
   "content.publish": { area: "content", roles: ["account_manager"] },
 
   "pages.projects": { area: "projects", roles: ALL_STAFF },

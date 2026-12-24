@@ -73,6 +73,7 @@
           "view_all": "See every client's content",
           "create": "Create content",
           "edit": "Edit any content",
+          "ask_approval": "Ask clients to approve content",
           "publish": "Publish content"
         },
         "projects": {
