@@ -83,7 +83,11 @@
       "notification_settings_write": "Marquer des notifications comme non lues et choisir celles que vous recevez",
       "report_requests_write": "Demander des rapports, modifier ou retirer leurs plans, changer les relecteurs, rouvrir des rapports et gérer les modèles",
       "staff_read": "Noms, e-mails, rôles, services, responsables et état des comptes du personnel",
-      "company_write": "Modifier les informations de l’entreprise, le fuseau horaire, la couleur de marque et les services, et retirer des logos"
+      "company_write": "Modifier les informations de l’entreprise, le fuseau horaire, la couleur de marque et les services, et retirer des logos",
+      "my_files_read": "Noms des fichiers partagés avec votre entreprise, jamais leur contenu",
+      "my_approvals_write": "Valider les publications et phases de projet qui vous sont envoyées ou demander des modifications",
+      "my_meeting_changes_write": "Modifier ou retirer vos demandes de réunion et annuler des réunions",
+      "my_company_write": "Modifier le nom, les coordonnées et la description de votre entreprise"
     },
     "dates": "Connectée le {{connected}}, expire le {{expires}}",
     "stopped": "Connectée le {{connected}}, ne fonctionne plus depuis le {{expires}}. Reconnectez-la depuis l’application.",

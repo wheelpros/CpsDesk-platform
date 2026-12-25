@@ -81,4 +81,8 @@ export const it: Record<AccessScope, string> = {
   "report_requests:write": "Richiedere report",
   "staff:read": "Elenco del personale",
   "company:write": "Configurare l’azienda",
+  "my_files:read": "File",
+  "my_approvals:write": "Approvazioni",
+  "my_meeting_changes:write": "Modificare le riunioni",
+  "my_company:write": "Dati aziendali",
 };

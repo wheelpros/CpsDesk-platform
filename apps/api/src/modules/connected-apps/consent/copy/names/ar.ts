@@ -81,4 +81,8 @@ export const ar: Record<AccessScope, string> = {
   "report_requests:write": "طلب التقارير",
   "staff:read": "قائمة الموظفين",
   "company:write": "إعداد الشركة",
+  "my_files:read": "الملفات",
+  "my_approvals:write": "الموافقات",
+  "my_meeting_changes:write": "تغيير الاجتماعات",
+  "my_company:write": "بيانات الشركة",
 };

@@ -18,11 +18,11 @@ Each agency runs its own server, so each one is updated and switched on separate
 | `MCP_ADMIN_CHANGES` | 7 tools for staff, permissions and deleting a phase | None | [admin changes](mcp-admin-changes.md) |
 | `MCP_TEAM_FORMS` | 5 team form tools and 2 prompts | 0069 to 0071 | [team forms](mcp-team-forms.md) |
 | `MCP_FORM_DELETION` | 2 tools for deleting client and team forms | None | [deleting forms](mcp-form-deletion.md) |
-| `MCP_PAGE_TOOLS` | The rest of what the portal's pages can do: 58 tools | None | [page tools](mcp-page-tools.md) |
+| `MCP_PAGE_TOOLS` | The rest of what the portal's pages can do: 69 tools | None | [page tools](mcp-page-tools.md) |
 | `MCP_CLIENT_ACCOUNTS` | 13 reading tools, 11 changes and 2 prompts for clients | None | [client accounts](mcp-client-accounts.md) |
 | `MCP_PUBLIC_INQUIRIES` | A public endpoint for answering an inquiry form, with 1 prompt | 0072 | [public inquiries](mcp-public-inquiries.md) |
 
-The team forms page itself is part of the portal and is always on. With every staff switch on, a fully approved Director discovers 168 tools across pages of `tools/list`.
+The team forms page itself is part of the portal and is always on. With every staff switch on, a fully approved Director discovers 179 tools across pages of `tools/list`.
 
 ## Switches and what they build on
 

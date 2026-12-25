@@ -83,7 +83,11 @@
       "notification_settings_write": "Mark notifications as unread and choose which ones reach you",
       "report_requests_write": "Request reports, change or withdraw their plans, change reviewers, reopen reports and manage templates",
       "staff_read": "Staff names, emails, roles, departments, managers and account status",
-      "company_write": "Change company details, time zone, brand colour and departments, and remove logos"
+      "company_write": "Change company details, time zone, brand colour and departments, and remove logos",
+      "my_files_read": "Names of the files shared with your company, never their contents",
+      "my_approvals_write": "Approve posts and project phases sent to you, or ask for changes",
+      "my_meeting_changes_write": "Change or withdraw your meeting requests and cancel meetings",
+      "my_company_write": "Edit your company’s name, contact details and description"
     },
     "dates": "Connected {{connected}}, expires {{expires}}",
     "stopped": "Connected {{connected}}, stopped working {{expires}}. Connect it again from the app.",

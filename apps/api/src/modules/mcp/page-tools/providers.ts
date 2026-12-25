@@ -27,6 +27,13 @@ import { StaffReads } from "../../settings/staff/staff.mcp";
 import { StaffInvitationChanges } from "../../settings/staff/invitations.changes";
 import { CompanyChanges } from "../../settings/company/company.changes";
 import { DepartmentChanges } from "../../settings/departments/departments.changes";
+import { ClientPostReads } from "../../content/posts/client-posts.mcp";
+import { ClientPhaseReads } from "../../projects/phases/client-phases.mcp";
+import { SharedFileReads } from "../../library/client/shared-files.mcp";
+import { ClientApprovalChanges } from "../client/client-approvals.changes";
+import { ClientMeetingChanges } from "../../meetings/client/client-meetings.changes";
+import { FormDraftChanges } from "../../forms/answer/form-draft.changes";
+import { MyCompanyChanges } from "../../profile/company/my-company.changes";
 import { PageChanges } from "./page-changes";
 import { PageReads } from "./page-reads";
 
@@ -39,6 +46,9 @@ const reads = [
   PreferenceReads,
   ReportTemplateReads,
   StaffReads,
+  ClientPostReads,
+  ClientPhaseReads,
+  SharedFileReads,
 ];
 
 const changes = [
@@ -62,6 +72,10 @@ const changes = [
   StaffInvitationChanges,
   CompanyChanges,
   DepartmentChanges,
+  ClientApprovalChanges,
+  ClientMeetingChanges,
+  FormDraftChanges,
+  MyCompanyChanges,
 ];
 
 /** A page adds its tools by listing their class above. */

@@ -1,5 +1,6 @@
 import { pageToolProviders } from "./page-tools/providers";
 import { ClientChanges } from "./client/client-changes";
+import { ClientPersonService } from "./client/client-person";
 import { AccountReads } from "./client/client-reads";
 import { TeamFormsModule } from "../team-forms/team-forms.module";
 import { TeamFormReads } from "../team-forms/team-forms.mcp";
@@ -104,6 +105,7 @@ import { CallService } from "./transport/call.service";
   providers: [
     ClientChanges,
     AccountReads,
+    ClientPersonService,
     ImageLinks,
     TeamFormReads,
     TeamFormChanges,

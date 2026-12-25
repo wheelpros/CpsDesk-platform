@@ -35,6 +35,13 @@ A tool joins an older area only where that area's wording already covers it. Eve
 | Settings | `settings:read` | `list_departments` | Part of the company settings the older area already covers. |
 | Settings | `staff:write` | `resend_staff_invitation` | The older area already covers inviting staff. |
 | Settings | `company:write` | `update_company_details`, `set_time_zone`, `set_brand_color`, `remove_logo`, `save_department`, `set_department_archived` | For people who manage settings. Details left out stay as they are. Departments are archived, never deleted. |
+| Client accounts | `my_content:read` | `get_my_post` | A post the company already sees in `my_content`, with its caption and what was asked. |
+| Client accounts | `my_projects:read` | `list_my_project_phases`, `get_my_phase` | Only phases that are live or were sent for approval. |
+| Client accounts | `my_approvals:write` | `answer_post_approval`, `answer_phase_approval` | Only the person who was asked. Asking for changes needs a comment. |
+| Client accounts | `my_files:read` | `list_my_files` | Names, types and sizes. Never a file's content or a link. |
+| Client accounts | `my_meeting_changes:write` | `update_my_meeting_request`, `withdraw_my_meeting_request`, `cancel_my_meeting` | As on the page: a request changes only until it is answered. |
+| Client accounts | `my_forms:write` | `save_my_form_draft` | Saves without sending. The older area already covers sending the answers. |
+| Client accounts | `my_company:write` | `update_my_company` | The account's owner only. |
 
 ## Left out
 

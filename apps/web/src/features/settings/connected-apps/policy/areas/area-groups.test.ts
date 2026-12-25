@@ -1,4 +1,4 @@
-import { ACCESS_SCOPES, CLIENT_SCOPES, STAFF_ACCESS } from "@cpsdesk/contracts";
+import { ACCESS_SCOPES, CLIENT_ACCESS, STAFF_ACCESS } from "@cpsdesk/contracts";
 import { describe, expect, it } from "vitest";
 import { groupAreas, isChange, isSensitive } from "./area-groups";
 
@@ -7,7 +7,7 @@ describe("groupAreas", () => {
     const staff = groupAreas(ACCESS_SCOPES, "staff").flatMap(({ areas }) => areas);
     const clients = groupAreas(ACCESS_SCOPES, "client").flatMap(({ areas }) => areas);
     expect(staff.toSorted()).toEqual([...STAFF_ACCESS].toSorted());
-    expect(clients.toSorted()).toEqual([...CLIENT_SCOPES].toSorted());
+    expect(clients.toSorted()).toEqual([...CLIENT_ACCESS].toSorted());
     expect(groupAreas(ACCESS_SCOPES, "staff").every(({ group }) => !group.startsWith("my"))).toBe(
       true,
     );

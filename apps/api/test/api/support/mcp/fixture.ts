@@ -72,15 +72,17 @@ export function mcpFixture(
 
   return () => ({ portal, first, second, cookie, user, tokens });
 }
-/**
- * Everything a connection can be given, with the page tools. One test tries many
- * tools, so the calls a minute allows are left to the capacity tests.
- */
-export function pageToolsFixture() {
+/** One test tries many tools, so the calls a minute allows are left to the capacity tests. */
+export function unlimitedCalls() {
   beforeAll(() => {
     const permit = { allowed: true as const, release: () => Promise.resolve() };
     vi.spyOn(CallBudget.prototype, "take").mockResolvedValue(permit);
   });
+}
+
+/** Everything a connection can be given, with the page tools. */
+export function pageToolsFixture() {
+  unlimitedCalls();
   return mcpFixture(false, true, true, true, true, true, true, true, true, true, true);
 }
 export type McpFixture = ReturnType<typeof mcpFixture>;

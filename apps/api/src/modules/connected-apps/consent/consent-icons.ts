@@ -81,6 +81,8 @@ const iconOf: Record<string, Icon> = {
   notification_settings: "bell",
   report_requests: "chart",
   company: "gear",
+  approvals: "form",
+  meeting_changes: "calendar",
   profile: "person",
 };
 

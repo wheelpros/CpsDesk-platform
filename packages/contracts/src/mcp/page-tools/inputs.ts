@@ -11,6 +11,7 @@ import { messageChangeInputs } from "./messages";
 import { notificationChangeInputs } from "./notifications";
 import { reportChangeInputs } from "./reports";
 import { settingsChangeInputs } from "./settings";
+import { accountPageChangeInputs } from "./client-accounts";
 
 export const pageChangeInputs = {
   ...clientChangeInputs,
@@ -24,4 +25,5 @@ export const pageChangeInputs = {
   ...notificationChangeInputs,
   ...reportChangeInputs,
   ...settingsChangeInputs,
+  ...accountPageChangeInputs,
 } satisfies Record<keyof typeof pageChangeAreas, z.ZodObject>;

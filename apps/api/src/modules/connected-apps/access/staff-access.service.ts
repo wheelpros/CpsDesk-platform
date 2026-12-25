@@ -29,6 +29,7 @@ const ownerOnly = new Set<AccessScope>([
   "my_announcements:read",
   "my_responses:write",
   "my_bookings:read",
+  "my_company:write",
 ]);
 const closed: LiveAccess = new Map();
 

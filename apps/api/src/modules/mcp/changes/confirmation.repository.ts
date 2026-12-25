@@ -40,6 +40,7 @@ const UNRECORDED: Partial<Record<ChangeName, AuditAction>> = {
   mute_chat: "connected_app.change_saved",
   mark_notification_unread: "connected_app.change_saved",
   set_notification_preferences: "connected_app.change_saved",
+  save_my_form_draft: "connected_app.change_saved",
   mark_inquiry_read: "connected_app.marked_read",
 };
 

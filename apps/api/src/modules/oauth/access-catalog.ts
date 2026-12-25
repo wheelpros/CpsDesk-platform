@@ -9,6 +9,7 @@ import {
   WRITE_SCOPES,
   SHARED_SCOPES,
   CLIENT_SCOPES,
+  CLIENT_PAGE_SCOPES,
   ADMIN_SCOPES,
   accessScope,
   type AccessScope,
@@ -58,6 +59,7 @@ export class AccessCatalog {
       ...(switchedOn(this.config, "MCP_FORM_DELETION") ? FORM_DELETION_SCOPES : []),
       ...(this.pageToolsEnabled ? PAGE_SCOPES : []),
       ...(this.clientsEnabled ? CLIENT_SCOPES : []),
+      ...(this.clientsEnabled && this.pageToolsEnabled ? CLIENT_PAGE_SCOPES : []),
     ];
   }
 
