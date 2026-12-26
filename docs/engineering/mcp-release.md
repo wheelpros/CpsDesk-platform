@@ -22,7 +22,7 @@ Each agency runs its own server, so each one is updated and switched on separate
 | `MCP_CLIENT_ACCOUNTS` | 13 reading tools, 11 changes and 2 prompts for clients | None | [client accounts](mcp-client-accounts.md) |
 | `MCP_PUBLIC_INQUIRIES` | A public endpoint for answering an inquiry form, with 1 prompt | 0072 | [public inquiries](mcp-public-inquiries.md) |
 
-The team forms page itself is part of the portal and is always on. With every staff switch on, a fully approved Director discovers 179 tools across pages of `tools/list`.
+The team forms page itself is part of the portal and is always on. With every staff switch on, a fully approved Director discovers 168 tools across pages of `tools/list`.
 
 ## Switches and what they build on
 

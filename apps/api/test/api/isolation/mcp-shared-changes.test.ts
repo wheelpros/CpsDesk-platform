@@ -9,6 +9,7 @@ import {
   WRITE_SCOPES,
   changeNames,
   coreReadAreas,
+  isPageTool,
   staffReadAreas,
   teamFormAreas,
 } from "@cpsdesk/contracts";
@@ -75,6 +76,7 @@ it("discovers all 96 tools, image links included, across bounded pages with no g
         (name) =>
           !(name in adminAreas) &&
           !(name in teamFormAreas) &&
+          !isPageTool(name) &&
           changeAreas[name] !== "form_deletion:write" &&
           !(name in clientChangeAreas),
       ),
