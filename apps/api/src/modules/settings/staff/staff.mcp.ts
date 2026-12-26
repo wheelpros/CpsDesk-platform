@@ -22,7 +22,7 @@ export class StaffReads {
     return [
       readTool(
         "list_staff",
-        "List staff with their email, role, department, manager and whether they are active, invited or deactivated.",
+        "List staff with their email, role, department, manager and whether they are active, invited, deactivated or their invitation has expired.",
         staffListInput,
         staffListOutput,
         async (p, query) => {

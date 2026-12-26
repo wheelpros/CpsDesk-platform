@@ -101,6 +101,28 @@ it("edits a published post only, keeping its date, and starts again when it move
   expect(await open(live)).toMatchObject({ stage: "live", date: null, notes: null });
 });
 
+it("schedules a draft at the very time it was planned for", async () => {
+  const id = await newPost({ ...TIME, keepDraft: true });
+  expect(await open(id)).toMatchObject({ ...TIME, published: false });
+  await apply(director, "schedule_post", { id, ...TIME });
+  expect(await open(id)).toMatchObject({ ...TIME, stage: "scheduled" });
+});
+
+it("never turns a published post back into a draft", async () => {
+  const id = await newPost(TIME);
+  await refused(director, "update_published_post", { id, title: "New", keepDraft: true });
+  await refused(director, "update_published_post", { id, title: "New", saveKey: randomUUID() });
+  expect(await open(id)).toMatchObject({ title: "Behind the scenes", stage: "scheduled" });
+});
+
+it("keeps a post with its client once they were asked, before anything is confirmed", async () => {
+  const id = await newPost(TIME);
+  await apply(director, "ask_post_approval", { id, note: null, memberId: null });
+  await refused(director, "update_published_post", { id, clientId: null });
+  await apply(director, "update_published_post", { id, clientId: own.clientId, title: "Same" });
+  expect(await open(id)).toMatchObject({ title: "Same", client: { id: own.clientId } });
+});
+
 it("asks a named client person for approval and takes it back", async () => {
   const id = await newPost();
   const ask = { id, note: "Is this right?", memberId: own.memberId };

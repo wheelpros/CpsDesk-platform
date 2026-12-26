@@ -34,7 +34,13 @@ export const staffListInput = z.strictObject({
   status: staffStatusSchema.optional(),
 });
 export const staffListOutput = readPageOf(
-  staffMemberSchema.omit({ photoUrl: true, lastSignInAt: true, can: true }),
+  staffMemberSchema.omit({
+    version: true,
+    pendingEmail: true,
+    photoUrl: true,
+    lastSignInAt: true,
+    can: true,
+  }),
 );
 export const departmentsInput = z.strictObject({ page: readPage });
 export const departmentsOutput = readPageOf(departmentSchema);

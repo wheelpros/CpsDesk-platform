@@ -17,7 +17,14 @@ const { date, time } = updatePostSchema.shape;
 export const contentChangeInputs = {
   schedule_post: target.extend({ date: date.unwrap(), time: time.unwrap() }),
   update_published_post: updatePostSchema
-    .omit({ version: true, publishNow: true, date: true, time: true })
+    .omit({
+      version: true,
+      saveKey: true,
+      publishNow: true,
+      keepDraft: true,
+      date: true,
+      time: true,
+    })
     .partial()
     .extend({ id: recordId })
     .strict(),

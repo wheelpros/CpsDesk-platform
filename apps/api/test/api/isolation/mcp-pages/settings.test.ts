@@ -4,6 +4,7 @@ import { departmentsOutput, staffListOutput } from "@cpsdesk/contracts";
 import { apply, confirm, prepare, type Send } from "../../support/mcp/changes";
 import { discoveredTools } from "../../support/mcp/discovery";
 import { pageToolsFixture } from "../../support/mcp/fixture";
+import { ageInvitation } from "../../support/mcp/invitation-age.repository";
 import { STALE, read, refused } from "../../support/mcp/page-tools";
 import { staffConnection } from "../../support/mcp/staff-reads";
 import { caller, signInAs } from "../../support/people";
@@ -47,7 +48,9 @@ it("needs its own approval, except where an older area already covers it", async
 it("lists this agency's staff and departments only, without private details", async () => {
   const page = await read(director, "list_staff");
   expect(staffListOutput.parse(page).total).toBeGreaterThan(1);
-  expect(JSON.stringify(page)).not.toMatch(/photoUrl|lastSignIn|TwoStep|beta\.test/i);
+  expect(JSON.stringify(page)).not.toMatch(
+    /photoUrl|lastSignIn|TwoStep|version|pendingEmail|beta\.test/i,
+  );
   expect(JSON.stringify(await departments())).not.toContain("Beta only");
   for (const departmentId of [foreign.department, randomUUID(), "bad"])
     expect(await staff({ departmentId })).toMatchObject({ total: 0, items: [] });
@@ -70,6 +73,7 @@ it("refuses foreign, missing, malformed and joined records alike", async () => {
 
 it("sends an invited person one new link, after the change", async () => {
   const { id, email } = await invite();
+  await ageInvitation(fixture().portal, id, 2);
   const letters = () => fixture().portal.mail.sent.filter((mail) => mail.to === email).length;
   const before = letters();
   const proof = await prepare(director, "resend_staff_invitation", { id });
@@ -78,6 +82,16 @@ it("sends an invited person one new link, after the change", async () => {
   const receipt = await confirm(director, proof);
   expect(await confirm(director, proof)).toEqual(receipt);
   expect(letters()).toBe(before + 1);
+});
+
+it("sends a new link to someone whose invitation has expired", async () => {
+  const { id, email } = await invite();
+  await ageInvitation(fixture().portal, id, 365 * 24 * 60);
+  expect((await staff({ status: "expired" })).items).toContainEqual(
+    expect.objectContaining({ id }),
+  );
+  await apply(director, "resend_staff_invitation", { id });
+  expect((await staff({ status: "invited", search: email })).items).toMatchObject([{ id }]);
 });
 
 it("adds, renames and archives a department", async () => {

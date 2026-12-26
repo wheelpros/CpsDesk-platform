@@ -21,7 +21,8 @@ export class ContentManagementChanges {
         async (ctx, { id, date, time }) => {
           const post = await this.publishable(ctx, id);
           requireChange(post.stage !== "live");
-          requireChange(post.date !== date || post.time !== time);
+          // A draft may already hold the time it is planned for.
+          requireChange(!post.published || post.date !== date || post.time !== time);
           const { client, date: currentDate, time: currentTime } = post;
           return {
             state: post,
@@ -41,6 +42,8 @@ export class ContentManagementChanges {
           const given = Object.entries(changes).filter(([, value]) => value !== undefined);
           requireChange(given.length);
           const current = postInputOf(post);
+          const { clientId = current.clientId } = changes;
+          requireChange(!post.clientLocked || clientId === current.clientId);
           const input: UpdatePost = { ...current, ...Object.fromEntries(given) };
           await this.posts.prepareUpdate(ctx.agency.id, ctx.user, id, input);
           const { title, caption, platform, link, notes, dueDate } = current;

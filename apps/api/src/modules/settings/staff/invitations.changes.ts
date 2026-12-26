@@ -10,10 +10,10 @@ export class StaffInvitationChanges {
     return [
       change(
         "resend_staff_invitation",
-        "Email an invited staff member a new link. The earlier link stops working.",
+        "Email a new link to a staff member whose invitation is waiting or has expired. The earlier link stops working.",
         async ({ agency, user, actor }, { id }) => {
           const person = await this.invitations.prepareResend(agency.id, user.id, id);
-          requireChange(person.status === "invited");
+          requireChange(person.status === "invited" || person.status === "expired");
           return {
             state: person,
             names: { [id]: person.name },

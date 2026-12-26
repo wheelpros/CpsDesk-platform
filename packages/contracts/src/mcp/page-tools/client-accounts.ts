@@ -7,7 +7,7 @@ import { sharedFileSchema } from "../../library/replies";
 import { cancelMeetingSchema, requestMeetingSchema } from "../../meetings/requests";
 import { clientPhaseCardSchema, clientPhaseSchema } from "../../phases/replies";
 import { updateMyCompanySchema } from "../../profile/requests";
-import { APPROVAL_TEXT_MAX_LENGTH, answerApprovalSchema } from "../../shared/approvals";
+import { APPROVAL_TEXT_MAX_LENGTH } from "../../shared/approvals";
 import { readPage, readPageOf, recordId } from "../paging";
 
 export const accountPageReads = {
@@ -60,9 +60,6 @@ const answer = {
     .default(null)
     .describe("Required for changes_requested: what to change."),
 };
-/** Asking for changes needs a comment, which one flat schema can only describe. */
-export const isWholeAnswer = (input: { answer: string; comment: string | null }) =>
-  answerApprovalSchema.safeParse(input).success;
 
 const { reason } = cancelMeetingSchema.shape;
 export const accountPageChangeInputs = {

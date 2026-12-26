@@ -17,7 +17,7 @@ let own: Records;
 let foreign: Records;
 let projectId: string;
 
-const staff = (method: "GET" | "POST" | "PUT", url: string, body?: object) =>
+const staff = (method: "GET" | "POST" | "PUT" | "PATCH", url: string, body?: object) =>
   fixture().call(fixture().cookie, method, "/api/" + url, body);
 const mine = async (url: string) =>
   (await fixture().call(fixture().owner, "GET", "/api/" + url)).json();
@@ -108,6 +108,35 @@ it("answers a post once, after showing what was asked", async () => {
     approval: "changes_requested",
   });
   expect(await confirm(owner, stale)).toHaveProperty("result.isError", true);
+});
+
+it("counts an answer only for the version the client was shown", async () => {
+  const post = {
+    title: "Teaser",
+    clientId: own.clientId,
+    platform: null,
+    type: "videos",
+    shape: "story",
+    caption: "First words",
+    link: null,
+    priority: "low",
+    dueDate: null,
+    notes: null,
+    date: null,
+    time: null,
+    publishNow: false,
+    teammates: [],
+  };
+  const id = await made("content", post);
+  const asked = await staff("POST", `content/${id}/approval`, { note: null });
+  expect(asked.statusCode, asked.body).toBeLessThan(300);
+  const shown = await prepare(owner, "answer_post_approval", { id, ...APPROVED });
+  const { version } = asked.json();
+  const edited = await staff("PATCH", "content/" + id, { ...post, caption: "Second", version });
+  expect(edited.statusCode, edited.body).toBe(200);
+  expect(await confirm(owner, shown)).toMatchObject({ result: { content: [{ text: STALE }] } });
+  await apply(owner, "answer_post_approval", { id, ...APPROVED });
+  expect((await staff("GET", "content/" + id)).json()).toMatchObject({ approval: "approved" });
 });
 
 it("answers a phase, by whoever was asked", async () => {
