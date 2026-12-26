@@ -9,7 +9,7 @@ export const sizeOf = (bytes: number, t: T) =>
     ? t("projects.files.sizeKb", { size: Math.max(1, Math.round(bytes / 1024)) })
     : t("projects.files.sizeMb", { size: (bytes / 1024 / 1024).toFixed(1) });
 
-/** Documents to download. The API checks again who may open each one. */
+/** Documents to download. The API checks again who may open each one, and names the saved file. */
 export function FileList({ files, empty }: { files: readonly StoredFile[]; empty: string }) {
   const { t } = useTranslation();
   if (!files.length) return <p className="text-[13px] text-ink-muted">{empty}</p>;
@@ -19,7 +19,7 @@ export function FileList({ files, empty }: { files: readonly StoredFile[]; empty
         <li key={file.id}>
           <a
             href={file.url}
-            download={file.name}
+            download
             className="flex items-center gap-2.5 rounded-lg border border-line px-3 py-2 text-[13px] hover:bg-nav-hover"
             aria-label={t("projects.files.download", { name: file.name })}
           >
