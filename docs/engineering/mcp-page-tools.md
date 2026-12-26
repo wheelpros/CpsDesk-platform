@@ -15,7 +15,7 @@ A tool joins an older area only where that area's wording already covers it. Eve
 | Clients | `clients:write` | `create_client`, `update_client`, `assign_client_staff`, `remove_client_staff`, `remove_client_person`, `approve_sign_up_request`, `reject_sign_up_request` | Each tool is listed only with the page's own permission. `update_client` changes only the details given and shows the current ones. A new account manager replaces the current one, and the summary names who leaves. The owner of a client can't be removed. A change of role closes the area until they reconnect. |
 | Projects | `project_details:write` | `create_project`, `update_project` | `create_project` needs the right to create projects; `update_project` works on projects the person may edit and changes only the details given. |
 | Projects | `work_notes:write` | `set_my_phase_note` | Only the person's own note on a phase they are assigned to. |
-| Content | `content_management:write` | `schedule_post`, `update_published_post`, `ask_post_approval`, `withdraw_post_approval` | Scheduling and editing a published post need the right to publish. Asking the client needs the right to ask, and the summary names who is asked. A live post can't be scheduled again. |
+| Content | `content_management:write` | `schedule_post`, `update_published_post`, `ask_post_approval`, `withdraw_post_approval` | Scheduling and editing a published post need the right to publish. Asking the client needs the right to ask, and the summary names who is asked. A live post can't be scheduled again. A post its client was asked about, or can see, stays with that client. Unpublishing stays in the portal. |
 | Content | `work_notes:write` | `set_my_post_note` | Only the person's own note on a post they are assigned to. |
 | Forms | `form_withdrawal:write` | `withdraw_form` | The author or a reviewer, before the client has answered. The client's saved draft goes with it. |
 | Inquiries | `leads:write` | `set_lead_status`, `add_lead_note`, `make_lead_client`, `mark_inquiry_read` | People who manage inquiries work every lead, others only those of the inquiries they own. `make_lead_client` also needs the right to add clients. |
@@ -31,13 +31,13 @@ A tool joins an older area only where that area's wording already covers it. Eve
 | Activity reports | `report_requests:write` | `request_activity_report`, `update_requested_report`, `withdraw_requested_report`, `save_report_template`, `delete_report_template` | Need the right to request reports. A plan changes only until the report is sent, and a request is taken back only before any work on it. An own draft can't be withdrawn here, since that deletes it. |
 | Activity reports | `report_requests:write` | `list_report_templates`, `set_report_reviewers` | Also for people who only write their own reports. |
 | Activity reports | `report_requests:write` | `reopen_activity_report` | The Director only. A change of role closes the area until they reconnect. |
-| Settings | `staff:read` | `list_staff` | For people who manage staff. Shows no sign-in times or two-step details. |
+| Settings | `staff:read` | `list_staff` | For people who manage staff. Shows no sign-in times, two-step details or unconfirmed email. |
 | Settings | `settings:read` | `list_departments` | Part of the company settings the older area already covers. |
-| Settings | `staff:write` | `resend_staff_invitation` | The older area already covers inviting staff. |
+| Settings | `staff:write` | `resend_staff_invitation` | For an invitation that is waiting or has expired. The older area already covers inviting staff. |
 | Settings | `company:write` | `update_company_details`, `set_time_zone`, `set_brand_color`, `remove_logo`, `save_department`, `set_department_archived` | For people who manage settings. Details left out stay as they are. Departments are archived, never deleted. |
 | Client accounts | `my_content:read` | `get_my_post` | A post the company already sees in `my_content`, with its caption and what was asked. |
 | Client accounts | `my_projects:read` | `list_my_project_phases`, `get_my_phase` | Only phases that are live or were sent for approval. |
-| Client accounts | `my_approvals:write` | `answer_post_approval`, `answer_phase_approval` | Only the person who was asked. Asking for changes needs a comment. |
+| Client accounts | `my_approvals:write` | `answer_post_approval`, `answer_phase_approval` | Only the person who was asked, and only for the version they were shown. Asking for changes needs a comment. |
 | Client accounts | `my_files:read` | `list_my_files` | Names, types and sizes. Never a file's content or a link. |
 | Client accounts | `my_meeting_changes:write` | `update_my_meeting_request`, `withdraw_my_meeting_request`, `cancel_my_meeting` | As on the page: a request changes only until it is answered. |
 | Client accounts | `my_forms:write` | `save_my_form_draft` | Saves without sending. The older area already covers sending the answers. |

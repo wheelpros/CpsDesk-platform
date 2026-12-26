@@ -1,4 +1,4 @@
-import { ACCESS_SCOPES, CLIENT_SCOPES, STAFF_ACCESS } from "@cpsdesk/contracts";
+import { ACCESS_SCOPES, isClientScope, STAFF_ACCESS } from "@cpsdesk/contracts";
 import { agencyUrl, sessionFile } from "../support/environment";
 import { expect, test } from "../support/fixtures";
 import { expectNoViolations } from "../support/accessibility";
@@ -19,7 +19,7 @@ for (const locale of ["en", "ar"] as const) {
       const enable = page.getByRole("switch", {
         name: en ? "Clients can connect apps" : "يمكن للعملاء ربط التطبيقات",
       });
-      const clientAreas = summary(locale, "client", CLIENT_SCOPES.length);
+      const clientAreas = summary(locale, "client", ACCESS_SCOPES.filter(isClientScope).length);
       await expect(enable).not.toBeChecked();
       await expect(
         page.getByText(summary(locale, "staff", STAFF_ACCESS.length)).first(),
