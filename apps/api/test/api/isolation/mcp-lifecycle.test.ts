@@ -139,9 +139,13 @@ it("reads a changed staff identity without increasing the consent ceiling", asyn
   const call = caller(portal.app, "demo");
   const { id } = (await call(admin, "GET", "/api/auth/me")).json() as { id: string };
   const pair = await tokens(admin);
+  const staff = (await call(cookie, "GET", "/api/settings/staff")).json() as {
+    items: { id: string; version: number }[];
+  };
   const update = await call(cookie, "PUT", "/api/settings/staff/" + id, {
+    version: staff.items.find((person) => person.id === id)!.version,
     name: "Changed Staff",
-    role: "account_manager",
+    role: "super_admin",
     departmentId: null,
     reportsToId: null,
   });
