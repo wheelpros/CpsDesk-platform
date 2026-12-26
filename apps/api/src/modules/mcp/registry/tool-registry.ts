@@ -80,7 +80,6 @@ export class ToolRegistry {
       ...(catalog.clientsEnabled ? [accounts] : []),
       ...(this.staffEnabled ? staff : []),
       ...(catalog.teamFormsEnabled ? [teamFormReads] : []),
-      ...(catalog.pageToolsEnabled ? [pageReads] : []),
       summaryRead,
       clientReads,
       projectReads,
@@ -90,10 +89,11 @@ export class ToolRegistry {
       announcementReads,
     ];
     const reads = catalog.released.length ? modules.flatMap((module) => module.tools()) : [];
-    const writes = catalog.changesEnabled
-      ? changes.tools().filter((t) => !t.access || catalog.released.includes(t.access))
-      : [];
-    this.tools = checkTools([whoamiTool, ...reads, ...writes], catalog.released);
+    const isOffered = ({ access }: StaffTool) => !access || catalog.released.includes(access);
+    // Some pages extend client accounts, which may be off.
+    const pages = catalog.pageToolsEnabled ? pageReads.tools().filter(isOffered) : [];
+    const writes = catalog.changesEnabled ? changes.tools().filter(isOffered) : [];
+    this.tools = checkTools([whoamiTool, ...reads, ...pages, ...writes], catalog.released);
   }
 
   for(principal: StaffPrincipal) {
