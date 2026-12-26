@@ -18,6 +18,14 @@ export const fr: MeetingCopy = {
       subject: (t) => `Réunion confiée à quelqu'un d'autre : ${t}`,
       heading: (a) => `${a} rencontrera désormais une autre personne de votre équipe`,
     },
+    host_assigned: {
+      subject: (t) => `Vous menez désormais une réunion : ${t}`,
+      heading: (a) => `${a} vous a demandé de mener cette réunion`,
+    },
+    new_host: {
+      subject: (t) => `Votre réunion change d'interlocuteur : ${t}`,
+      heading: (a) => `${a} mènera désormais votre réunion`,
+    },
     confirmed: {
       subject: (t) => `Réunion confirmée : ${t}`,
       heading: (a) => `${a} a confirmé la réunion`,

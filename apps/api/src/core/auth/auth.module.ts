@@ -1,5 +1,8 @@
 import { Global, Module, type DynamicModule } from "@nestjs/common";
 import { AccountTokensRepository } from "./account-tokens/account-tokens.repository";
+import { EmailChangeController } from "./account-tokens/email-change/email-change.controller";
+import { EmailChangeRepository } from "./account-tokens/email-change/email-change.repository";
+import { EmailChangeService } from "./account-tokens/email-change/email-change.service";
 import { InvitationController } from "./account-tokens/invitation/invitation.controller";
 import { InvitationDeliveryRepository } from "./account-tokens/invitation/invitation-delivery.repository";
 import { InvitationMailer } from "./account-tokens/invitation/invitation.mailer";
@@ -35,6 +38,7 @@ export class AuthModule {
         SignedInDevicesController,
         PasswordResetController,
         InvitationController,
+        EmailChangeController,
       ],
       providers: [
         AuthService,
@@ -53,8 +57,11 @@ export class AuthModule {
         InvitationMailer,
         InvitationDeliveryRepository,
         InvitationService,
+        EmailChangeService,
+        EmailChangeRepository,
       ],
       exports: [
+        EmailChangeService,
         InvitationMailer,
         AuthService,
         SessionService,

@@ -15,6 +15,14 @@ export const en: MeetingCopy = {
       subject: (t) => `Meeting handed over: ${t}`,
       heading: (a) => `${a} is now meeting someone else on your team`,
     },
+    host_assigned: {
+      subject: (t) => `You now lead a meeting: ${t}`,
+      heading: (a) => `${a} asked you to lead this meeting`,
+    },
+    new_host: {
+      subject: (t) => `Someone new leads your meeting: ${t}`,
+      heading: (a) => `${a} will now lead your meeting`,
+    },
     confirmed: {
       subject: (t) => `Meeting confirmed: ${t}`,
       heading: (a) => `${a} confirmed the meeting`,

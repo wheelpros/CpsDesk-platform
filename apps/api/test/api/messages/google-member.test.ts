@@ -25,7 +25,7 @@ const joinedWith = (googleSubject: string | null) =>
   withTenant(people.owner.db, people.acmeId, (tx) =>
     tx
       .update(users)
-      .set({ passwordHash: null, googleSubject })
+      .set({ passwordHash: null, googleSubject, lastSignInAt: null })
       .where(eq(users.id, people.ids.teammate!)),
   );
 

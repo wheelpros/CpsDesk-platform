@@ -12,6 +12,14 @@ export const ar: MeetingCopy = {
       subject: (t) => `انتقل الاجتماع إلى زميل لك: ${t}`,
       heading: (a) => `حوّل ${a} الاجتماع إلى شخص آخر من فريقك`,
     },
+    host_assigned: {
+      subject: (t) => `أصبحت تدير اجتماعًا: ${t}`,
+      heading: (a) => `طلب ${a} منك إدارة هذا الاجتماع`,
+    },
+    new_host: {
+      subject: (t) => `شخص جديد سيتولى اجتماعك: ${t}`,
+      heading: (a) => `سيتولى ${a} اجتماعك من الآن`,
+    },
     confirmed: { subject: (t) => `تم تأكيد الاجتماع: ${t}`, heading: (a) => `أكّد ${a} الاجتماع` },
     declined: {
       subject: (t) => `تم الاعتذار عن الاجتماع: ${t}`,

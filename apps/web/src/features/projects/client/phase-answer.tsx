@@ -12,6 +12,7 @@ export function PhaseAnswer({ phase }: { phase: ClientPhase }) {
       <ClientAnswer
         canAnswer={phase.can.answer}
         waitingFor={phase.waitingFor}
+        rounds={phase.rounds}
         onAnswer={(answer) => projectsApi.answer(phase.projectId, phase.id, answer)}
         onChanged={refresh}
       />

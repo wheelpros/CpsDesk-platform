@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { optionalText } from "../shared/contact-fields";
 import { estimateMinutesSchema } from "../shared/estimates";
-import { idempotencyKeySchema, isoDateSchema } from "../projects/requests";
+import { idempotencyKeySchema, isoDateSchema, saveKeySchema } from "../projects/requests";
 import {
   CONTENT_CAPTION_HTML_MAX_LENGTH,
   CONTENT_FILE_KINDS,
@@ -44,6 +44,8 @@ const postFields = z.object({
   date: isoDateSchema.nullable(),
   time: timeSchema.nullable(),
   publishNow: z.boolean(),
+  /** Keeps it a draft whatever else is sent; its date is then only the one planned. */
+  keepDraft: z.boolean().optional(),
   /**
    * Who works on it. Whoever manages the post's team may set each person's
    * progress; left out, it stays as it is. They set their own too
@@ -65,7 +67,10 @@ export const createPostSchema = postFields.extend({ idempotencyKey: idempotencyK
 export type CreatePost = z.infer<typeof createPostSchema>;
 export type CreatePostInput = z.input<typeof createPostSchema>;
 
-export const updatePostSchema = postFields.extend({ version: z.number().int().positive() });
+export const updatePostSchema = postFields.extend({
+  version: z.number().int().positive(),
+  saveKey: saveKeySchema,
+});
 export type UpdatePost = z.infer<typeof updatePostSchema>;
 export type UpdatePostInput = z.input<typeof updatePostSchema>;
 

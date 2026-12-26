@@ -46,11 +46,11 @@ export function ClientPhaseDetail({ phase }: { phase: ClientPhase }) {
         )}
         <dl className="grid gap-3 text-[13px] tablet:grid-cols-2">
           <div className="grid gap-0.5">
-            <dt className="text-xs text-ink-muted">{t("projects.phaseForm.date")}</dt>
+            <dt className="text-xs text-ink-muted">{t("workForm.date")}</dt>
             <dd className="font-bold">{phase.date ? formatDate(phase.date) : "—"}</dd>
           </div>
           <div className="grid gap-0.5">
-            <dt className="text-xs text-ink-muted">{t("projects.phaseForm.link")}</dt>
+            <dt className="text-xs text-ink-muted">{t("workForm.link")}</dt>
             <dd className="font-bold">
               {phase.link ? (
                 <a

@@ -6,21 +6,13 @@
       "editTitle": "Modifica richiesta",
       "editSubtitle": "Le modifiche compaiono subito sul modulo.",
       "backToInquiry": "Torna alla richiesta",
-      "back": "Indietro",
-      "next": "Avanti",
       "create": "Crea richiesta",
       "save": "Salva modifiche",
       "created": "{{name}} è pronta per essere condivisa.",
       "saved": "{{name}} è stata salvata.",
       "stale": "Qualcun altro ha modificato questa richiesta mentre la stavi modificando. Ricarica per vedere le modifiche, poi rifai le tue.",
-      "fixSteps": "Controlla {{steps}} prima di salvare.",
-      "leave": {
-        "title": "Uscire senza salvare?",
-        "body": "Le modifiche a questa richiesta andranno perse."
-      },
       "steps": {
         "label": "Passaggi della richiesta",
-        "needsFix": "da correggere",
         "details": {
           "title": "Dettagli",
           "audience": "I visitatori vedono",

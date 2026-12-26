@@ -62,10 +62,7 @@ export class ApprovalService {
     if (record.post.approval === "pending" && !canAnswer(viewer, record.post, record.rounds)) {
       throw notTheOneAsked();
     }
-    settle(
-      await this.approvals.answer(agencyId, postId, viewer.clientAccountId, input, actor),
-      ALREADY_ANSWERED,
-    );
+    settle(await this.approvals.answer(agencyId, postId, input, actor), ALREADY_ANSWERED);
     await this.notifier.answered(agencyId, postId, input.answer, user);
     return this.posts.get(agencyId, user, postId);
   }

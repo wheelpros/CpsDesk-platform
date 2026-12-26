@@ -1,5 +1,5 @@
 import { ConflictException, GoneException, Injectable, NotFoundException } from "@nestjs/common";
-import type { AcceptInvitation, Invitation, SendInvitation } from "@cpsdesk/contracts";
+import type { AcceptInvitation, Invitation } from "@cpsdesk/contracts";
 import { hasJoined, type Actor, type AgencyRow } from "@cpsdesk/db";
 import { hashPassword } from "../../password";
 import { SessionsRepository, type UserRow } from "../../sessions/sessions.repository";
@@ -28,7 +28,7 @@ export class InvitationService {
    * Sends a fresh link; any earlier one stops working. No inviter means the
    * platform itself, inviting the first Director of a new agency.
    */
-  async send(agency: AgencyRow, input: SendInvitation, inviter: UserRow | null, actor: Actor) {
+  async send(agency: AgencyRow, input: { email: string }, inviter: UserRow | null, actor: Actor) {
     const user = await this.accounts.findUserByEmail(agency.id, input.email);
     if (!user || user.status !== "active") throw new NotFoundException("Not found");
     if (hasJoined(user))

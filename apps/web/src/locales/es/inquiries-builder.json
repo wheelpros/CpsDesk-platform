@@ -6,21 +6,13 @@
       "editTitle": "Editar consulta",
       "editSubtitle": "Los cambios aparecen en el formulario al instante.",
       "backToInquiry": "Volver a la consulta",
-      "back": "Atrás",
-      "next": "Siguiente",
       "create": "Crear consulta",
       "save": "Guardar cambios",
       "created": "{{name}} está lista para compartir.",
       "saved": "Se ha guardado {{name}}.",
       "stale": "Otra persona ha cambiado esta consulta mientras la editabas. Recarga para ver sus cambios y vuelve a hacer los tuyos.",
-      "fixSteps": "Revisa {{steps}} antes de guardar.",
-      "leave": {
-        "title": "¿Salir sin guardar?",
-        "body": "Se perderán tus cambios en esta consulta."
-      },
       "steps": {
         "label": "Pasos de la consulta",
-        "needsFix": "hay que corregirlo",
         "details": {
           "title": "Datos",
           "audience": "Los visitantes ven",

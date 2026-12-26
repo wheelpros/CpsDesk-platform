@@ -7,7 +7,6 @@
       "editPlanSubtitle": "Modifica il piano. La persona verrà avvisata.",
       "steps": {
         "label": "Passaggi del report",
-        "needsFix": "Da correggere",
         "details": {
           "title": "Dettagli",
           "own": "Come si chiama il report e chi lo revisiona.",
@@ -27,9 +26,6 @@
           "request": "Dai un'occhiata, poi invia."
         }
       },
-      "fixSteps": "Correggi prima questi passaggi: {{steps}}.",
-      "back": "Indietro",
-      "next": "Avanti",
       "saveDraft": "Salva bozza",
       "sendForReview": "Invia in revisione",
       "sendRequest": "Invia richiesta",
@@ -57,10 +53,6 @@
       "sendFailed": "Il report è stato salvato come bozza, ma non è stato inviato. Aprilo e riprova.",
       "stale": "Questo report è cambiato mentre lo modificavi. Ricaricalo per vedere le novità.",
       "activityStarted": "È iniziato il lavoro su un'attività che hai modificato o rimosso. Ricarica il report e lasciala com'era.",
-      "leave": {
-        "title": "Uscire senza salvare?",
-        "body": "Ciò che hai scritto non è ancora salvato."
-      },
       "requested_one": "Richiesta inviata a {{count}} persona",
       "requested_other": "Richiesta inviata a {{count}} persone",
       "requested_many": "Richiesta inviata a {{count}} persone",

@@ -82,10 +82,13 @@
         "request_changed": "عدّل <b>{{actor}}</b> طلب الاجتماع: <b>{{topic}}</b>",
         "withdrawn": "سحب <b>{{actor}}</b> طلب الاجتماع: <b>{{topic}}</b>",
         "picked": "حجز <b>{{actor}}</b> موعدًا: <t>{{when}}</t>",
-        "handed_over": "حوّل <b>{{actor}}</b> اجتماع <b>{{topic}}</b> في <t>{{when}}</t> إلى شخص آخر من فريقك"
+        "handed_over": "حوّل <b>{{actor}}</b> اجتماع <b>{{topic}}</b> في <t>{{when}}</t> إلى شخص آخر من فريقك",
+        "new_host": "سيتولى <b>{{actor}}</b> اجتماع <b>{{topic}}</b> في <t>{{when}}</t>",
+        "host_assigned": "طلب <b>{{actor}}</b> منك إدارة اجتماع <b>{{topic}}</b> في <t>{{when}}</t>"
       },
       "content": {
         "awaiting_approval": "<b>{{title}}</b> بانتظار موافقتك",
+        "published": "<b>{{title}}</b> جاهز للعرض",
         "approved": "وافق <b>{{actor}}</b> على <b>{{title}}</b>",
         "changes_requested": "طلب <b>{{actor}}</b> تعديلات على <b>{{title}}</b>",
         "assigned": "أضافك <b>{{actor}}</b> إلى المنشور <b>{{title}}</b>"

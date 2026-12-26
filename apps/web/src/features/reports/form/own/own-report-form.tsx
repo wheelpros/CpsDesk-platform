@@ -1,8 +1,10 @@
 import type { ActivityReport, ReportOptions } from "@cpsdesk/contracts";
+import { Send } from "lucide-react";
 import { useState } from "react";
 import { FormProvider } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
+import { SteppedForm } from "@/shared/ui/form-steps/stepped-form";
 import { ActivityList } from "../../activities/editor/activity-list";
 import { BringUnfinished } from "../../activities/editor/bring-unfinished";
 import { LoadTemplate } from "../../activities/editor/load-template";
@@ -11,7 +13,6 @@ import { withSaved } from "../../people/choices";
 import { CancelLink } from "../common/cancel-link";
 import { ReportStepHeading } from "../common/report-step-heading";
 import { OWN_STEPS, type OwnStep } from "../common/report-steps";
-import { SteppedForm } from "../common/stepped-form";
 import { OwnDayStep } from "./own-day-step";
 import { OwnDetailsStep } from "./own-details-step";
 import { useOwnReportForm } from "./use-own-report-form";
@@ -29,30 +30,39 @@ export function OwnReportForm({ options, report, step, onStep }: OwnReportFormPr
   const { t } = useTranslation();
   const { form, files, isPending, ...own } = useOwnReportForm({ report, step, onStep });
   const [sending, setSending] = useState(false);
+  const saveDraft = (
+    <Button
+      type="button"
+      variant="secondary"
+      onClick={own.saveDraft}
+      disabled={isPending}
+      aria-busy={isPending}
+    >
+      {t("reports.form.saveDraft")}
+    </Button>
+  );
 
   return (
     <FormProvider {...form}>
       <SteppedForm
-        steps={OWN_STEPS}
+        label={t("reports.form.steps.label")}
+        steps={OWN_STEPS.map((id) => ({ id, title: t(`reports.form.steps.${id}.title`) }))}
         step={step}
         failed={own.failed}
         onStep={own.goTo}
         onSubmit={() => own.whenComplete(() => setSending(true))}
-        submitLabel={t("reports.form.sendForReview")}
         cancel={<CancelLink reportId={report?.id} tab="mine" />}
-        aside={
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={own.saveDraft}
-            disabled={isPending}
-            aria-busy={isPending}
-          >
-            {t("reports.form.saveDraft")}
-          </Button>
+        aside={saveDraft}
+        finish={
+          <>
+            {saveDraft}
+            <Button key="submit" type="submit" disabled={isPending} aria-busy={isPending}>
+              <Send aria-hidden className="rtl:-scale-x-100" />
+              {t("reports.form.sendForReview")}
+            </Button>
+          </>
         }
         problem={own.problem}
-        pending={isPending}
         unsaved={own.unsaved}
       >
         <div hidden={step !== "details"}>

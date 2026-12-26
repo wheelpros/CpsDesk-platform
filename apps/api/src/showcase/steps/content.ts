@@ -63,6 +63,9 @@ const posts = (): DemoPost[] => [
   },
 ];
 
+/** What the client answers: the ask and the version they have open. */
+type ClientPost = { rounds: [{ id: string; revision: number }] };
+
 const SIZES = { square: [1080, 1080], portrait: [1080, 1350], landscape: [1200, 675] } as const;
 
 /** Posts at every stage: a draft, one with its client, one scheduled and one live. */
@@ -77,7 +80,11 @@ export async function seedContent(ctx: ShowcaseContext): Promise<void> {
     }
     if (post.stage === "live") {
       const owner = await ctx.as(ownerEmailOf(post.company));
+      const { rounds } = await owner.get<ClientPost>(`/api/content/${id}`);
+      const [{ id: roundId, revision }] = rounds;
       await owner.write("POST", `/api/content/${id}/approval/answer`, {
+        roundId,
+        revision,
         answer: "approved",
         comment: c.approvedComment.ar,
       });

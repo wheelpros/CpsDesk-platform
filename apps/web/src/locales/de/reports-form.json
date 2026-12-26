@@ -7,7 +7,6 @@
       "editPlanSubtitle": "Ändern Sie den Plan. Die Person wird informiert.",
       "steps": {
         "label": "Schritte des Berichts",
-        "needsFix": "Muss korrigiert werden",
         "details": {
           "title": "Details",
           "own": "Wie der Bericht heißt und wer ihn prüft.",
@@ -27,9 +26,6 @@
           "request": "Sehen Sie es durch und senden Sie es."
         }
       },
-      "fixSteps": "Korrigieren Sie zuerst diese Schritte: {{steps}}.",
-      "back": "Zurück",
-      "next": "Weiter",
       "saveDraft": "Entwurf speichern",
       "sendForReview": "Zur Prüfung senden",
       "sendRequest": "Anfrage senden",
@@ -57,10 +53,6 @@
       "sendFailed": "Der Bericht wurde als Entwurf gespeichert, aber nicht gesendet. Öffnen Sie ihn und versuchen Sie es erneut.",
       "stale": "Dieser Bericht wurde geändert, während Sie ihn bearbeitet haben. Laden Sie ihn neu.",
       "activityStarted": "An einer Aktivität, die Sie geändert oder entfernt haben, wird bereits gearbeitet. Laden Sie den Bericht neu und lassen Sie sie unverändert.",
-      "leave": {
-        "title": "Ohne Speichern verlassen?",
-        "body": "Ihre Eingaben sind noch nicht gespeichert."
-      },
       "requested_one": "Anfrage an {{count}} Person gesendet",
       "requested_other": "Anfrage an {{count}} Personen gesendet",
       "backToReport": "Zurück zum Bericht"

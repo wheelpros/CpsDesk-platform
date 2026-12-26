@@ -22,6 +22,11 @@ export function ApprovalRounds({ rounds: all }: { rounds: readonly ApprovalRound
               date: formatDate(round.askedAt.slice(0, 10)),
             })}
           </span>
+          {round.revisedAt && (
+            <span className="text-ink-muted">
+              {t("approvals.updatedOn", { date: formatDate(round.revisedAt.slice(0, 10)) })}
+            </span>
+          )}
           {round.note && (
             <p className="whitespace-pre-line">
               <bdi>{round.note}</bdi>

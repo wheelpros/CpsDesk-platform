@@ -10,9 +10,9 @@ import { expect, test, type Page } from "../support/fixtures";
 const PROJECT = "abc123test";
 
 /** Counts the times the page asked Clarity for its script. */
-async function withClarityProject(page: Page) {
+async function withClarityProject(page: Page, answer = PROJECT) {
   const loads: string[] = [];
-  await page.route("**/clarity-project-id", (route) => route.fulfill({ body: PROJECT }));
+  await page.route("**/clarity-project", (route) => route.fulfill({ body: answer }));
   await page.route("https://*.clarity.ms/**", (route) => {
     loads.push(route.request().url());
     return route.fulfill({ contentType: "text/javascript", body: "" });
@@ -38,6 +38,13 @@ for (const { subdomain, title, close } of NOTICES) {
       await expect(masked(page)).toHaveCount(1);
     });
 
+    test("shows the text on a site with sample data", async ({ page }) => {
+      await withClarityProject(page, `${PROJECT} show-text`);
+      await page.goto(agencyUrl(subdomain));
+      await expect(page.locator('html[data-clarity-unmask="true"]')).toHaveCount(1);
+      await expect(masked(page)).toHaveCount(0);
+    });
+
     test("says so in the corner where lines end, until it is closed", async ({ page }) => {
       await withClarityProject(page);
       await page.goto(agencyUrl(subdomain));
@@ -60,7 +67,7 @@ for (const { subdomain, title, close } of NOTICES) {
     });
 
     test("stays off on a site without a Clarity project", async ({ page }) => {
-      const answered = page.waitForResponse("**/clarity-project-id");
+      const answered = page.waitForResponse("**/clarity-project");
       await page.goto(agencyUrl(subdomain));
       await answered;
       await expect(page.getByRole("main")).toBeVisible();

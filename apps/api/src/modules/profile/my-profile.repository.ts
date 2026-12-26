@@ -4,6 +4,7 @@ import {
   clientAccounts,
   eq,
   recordAudit,
+  sql,
   userPhotos,
   users,
   withTenant,
@@ -50,6 +51,7 @@ export class MyProfileRepository {
         .set({
           name: input.name,
           jobTitle: input.jobTitle,
+          version: sql`${users.version} + 1`,
         })
         .where(eq(users.id, userId));
       await recordAudit(tx, agencyId, actor, {

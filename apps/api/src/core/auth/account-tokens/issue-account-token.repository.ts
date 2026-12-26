@@ -2,7 +2,8 @@ import { accountTokens, and, eq, isNull, type TenantTx } from "@cpsdesk/db";
 import { hashToken, newToken } from "../tokens";
 
 type AccountToken = typeof accountTokens.$inferSelect;
-export type NewAccountToken = Pick<AccountToken, "userId" | "purpose" | "createdBy" | "expiresAt">;
+export type NewAccountToken = Pick<AccountToken, "userId" | "purpose" | "createdBy" | "expiresAt"> &
+  Partial<Pick<AccountToken, "newEmail">>;
 
 /**
  * Issues a one-time link inside the caller's transaction. Any unused link of
@@ -20,13 +21,13 @@ export async function issueAccountToken(
   return token;
 }
 
-/** Stops a person's unused links from working: one kind, or all of them. */
+/** Stops a person's unused links from working: one kind, or all of them. Answers whether any was. */
 export async function cancelLinks(
   tx: TenantTx,
   userId: string,
   purpose?: AccountToken["purpose"],
-): Promise<void> {
-  await tx
+): Promise<boolean> {
+  const cancelled = await tx
     .update(accountTokens)
     .set({ usedAt: new Date() })
     .where(
@@ -35,5 +36,7 @@ export async function cancelLinks(
         purpose && eq(accountTokens.purpose, purpose),
         isNull(accountTokens.usedAt),
       ),
-    );
+    )
+    .returning({ id: accountTokens.id });
+  return cancelled.length > 0;
 }

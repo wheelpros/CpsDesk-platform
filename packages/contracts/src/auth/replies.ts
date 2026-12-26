@@ -24,3 +24,7 @@ export const invitationSchema = z.object({
   invitedBy: z.string().nullable(),
 });
 export type Invitation = z.infer<typeof invitationSchema>;
+
+/** Whose email a confirmation link changes, and to what. */
+export const emailChangeSchema = z.object({ name: z.string(), email: z.string() });
+export type EmailChange = z.infer<typeof emailChangeSchema>;

@@ -1,11 +1,13 @@
 import {
   currentUserSchema,
+  emailChangeSchema,
   invitationSchema,
   signInReplySchema,
   type AcceptInvitation,
   type ChangePassword,
   type CompletePasswordReset,
   type CurrentUser,
+  type EmailChange,
   type Invitation,
   type RequestPasswordReset,
   type SignIn,
@@ -36,5 +38,9 @@ export const authApi = {
     request(invitationSchema, "/invitations/check", send("POST", { token })),
   acceptInvitation: (input: AcceptInvitation): Promise<SignInReply> =>
     request(signInReplySchema, "/invitations/accept", send("POST", input)),
+  checkEmailChange: (token: string): Promise<EmailChange> =>
+    request(emailChangeSchema, "/auth/email-change/check", send("POST", { token })),
+  confirmEmailChange: (token: string): Promise<null> =>
+    request(nothing, "/auth/email-change/confirm", send("POST", { token })),
   signUp: (input: SignUp): Promise<null> => request(nothing, "/sign-up", send("POST", input)),
 };

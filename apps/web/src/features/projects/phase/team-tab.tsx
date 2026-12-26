@@ -30,12 +30,12 @@ export function TeamTab({ phase }: { phase: StaffPhase }) {
       <DetailPanel id="phase-brief" title={t("projects.phasePage.brief")} className="self-start">
         <div className="grid gap-4 text-[13px]">
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
-            <DetailFact label={t("projects.phaseForm.priority")}>
+            <DetailFact label={t("workForm.priority")}>
               {t(`projects.priority.${phase.priority}`)}
             </DetailFact>
           </dl>
           <div className="grid gap-1">
-            <span className="text-xs text-ink-muted">{t("projects.phaseForm.notes")}</span>
+            <span className="text-xs text-ink-muted">{t("workForm.notes")}</span>
             {phase.notes ? (
               <PhaseNotes notes={phase.notes} />
             ) : (

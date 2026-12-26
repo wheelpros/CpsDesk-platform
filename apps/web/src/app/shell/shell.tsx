@@ -7,6 +7,7 @@ import { useMessagesStream } from "@/features/messages/live/use-messages-stream"
 import { useNotificationsStream } from "@/features/notifications/live/use-notifications-stream";
 import { RecordingNotice } from "@/features/session-recording/recording-notice";
 import { useSessionRecording } from "@/features/session-recording/use-session-recording";
+import { sectionTitleKey } from "@/features/settings/hub/settings-sections";
 import { useDetectTimeZone } from "@/features/settings/general/time-zone/use-detect-time-zone";
 import { useAgency } from "@/shared/agency/agency-context";
 import { usePageTitle } from "@/shared/hooks/use-page-title";
@@ -28,7 +29,7 @@ export function Shell() {
   const { demo } = useAgency();
   const { pathname } = useLocation();
   const counts = useShellCounts();
-  usePageTitle(t(pageAt(user, pathname)?.label ?? "nav.main"));
+  usePageTitle(t(sectionTitleKey(pathname) ?? pageAt(user, pathname)?.label ?? "nav.main"));
   useSessionRefresh();
   useDetectTimeZone();
   useSessionRecording();

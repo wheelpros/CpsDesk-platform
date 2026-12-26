@@ -168,7 +168,12 @@ export class BookingRequestsRepository {
   forRecipient(agencyId: string, accountId: string, userId: string, offset: number, id?: string) {
     return withTenant(this.db, agencyId, (tx) =>
       tx
-        .select({ request: bookingRequests, link: bookingRequestLinks, hostName: users.name })
+        .select({
+          request: bookingRequests,
+          link: bookingRequestLinks,
+          hostName: users.name,
+          hostStatus: users.status,
+        })
         .from(bookingRequests)
         .innerJoin(
           bookingRequestLinks,
@@ -198,6 +203,7 @@ export class BookingRequestsRepository {
           link: bookingRequestLinks,
           request: bookingRequests,
           hostName: users.name,
+          hostStatus: users.status,
           meetingStartsAt: meetings.startsAt,
           attendeeName: sql<string | null>`coalesce(${bookingRequests.guestName},
             (select u.name from users u where u.id = ${bookingRequestLinks.userId}))`,

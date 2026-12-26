@@ -2,7 +2,6 @@
   "settings": {
     "staff": {
       "title": "Équipe",
-      "description": "Toutes les personnes qui travaillent dans le portail. Les nouveaux venus reçoivent un e-mail pour choisir leur mot de passe.",
       "invite": "Inviter un collaborateur",
       "search": "Rechercher un nom ou un e-mail",
       "filters": {
@@ -13,14 +12,20 @@
         "status": "Statut",
         "allStatuses": "Tous les statuts"
       },
-      "status": { "active": "Actif", "invited": "Invité", "deactivated": "Désactivé" },
+      "status": {
+        "active": "Actif",
+        "invited": "Invité",
+        "deactivated": "Désactivé",
+        "expired": "Expirée"
+      },
       "columns": {
         "person": "Personne",
         "role": "Rôle",
         "department": "Service",
         "reportsTo": "Responsable",
         "status": "Statut",
-        "actions": "Actions"
+        "actions": "Actions",
+        "lastSignIn": "Dernière connexion"
       },
       "empty": "Aucun collaborateur pour l'instant. Invitez votre équipe pour commencer.",
       "noMatch": "Personne ne correspond à ces filtres.",
@@ -40,7 +45,7 @@
       "inviteTitle": "Inviter un collaborateur",
       "inviteDescription": "La personne reçoit un e-mail avec un lien pour choisir son mot de passe. Le lien reste valable 7 jours.",
       "editTitle": "Modifier un collaborateur",
-      "editDescription": "Son adresse e-mail se modifie depuis son propre profil.",
+      "editDescription": "Pour modifier son adresse e-mail, utilisez le menu à côté de son nom.",
       "send": "Envoyer l'invitation",
       "save": "Enregistrer les informations",
       "invited": "Invitation envoyée à {{email}}.",
@@ -51,16 +56,34 @@
         "email": "E-mail professionnel",
         "emailHint": "L'invitation est envoyée à cette adresse.",
         "role": "Rôle",
-        "ownRole": "Personne ne peut changer son propre rôle.",
-        "department": "Service",
+        "department": "Service (facultatif)",
         "noDepartment": "Aucun service",
         "searchDepartments": "Rechercher un service",
         "noDepartments": "Aucun service ne correspond",
-        "reportsTo": "Responsable",
+        "reportsTo": "Responsable (facultatif)",
         "noManager": "Personne",
         "searchPeople": "Rechercher une personne",
-        "noPeople": "Personne ne correspond"
-      }
+        "noPeople": "Personne ne correspond",
+        "emailRequired": "Saisissez son adresse e-mail.",
+        "emailInvalid": "Saisissez une adresse comme nom@entreprise.com.",
+        "chooseRole": "Choisir un rôle",
+        "roleRequired": "Choisissez son rôle.",
+        "reportsToHint": "À titre indicatif. Cela ne change pas ce que chacun peut voir ou faire.",
+        "optionsFailed": "Impossible de charger les services et les personnes."
+      },
+      "people_zero": "Personne",
+      "people_one": "{{count}} personne",
+      "people_many": "{{count}} personnes",
+      "people_other": "{{count}} personnes",
+      "peopleTitle": "Personnes",
+      "expiresIn_one": "Expire dans {{count}} jour",
+      "expiresIn_many": "Expire dans {{count}} jours",
+      "expiresIn_other": "Expire dans {{count}} jours",
+      "never": "Jamais",
+      "changeEmail": "Modifier l'e-mail",
+      "showPeople_one": "Afficher {{count}} personne",
+      "showPeople_many": "Afficher {{count}} personnes",
+      "showPeople_other": "Afficher {{count}} personnes"
     },
     "refusals": {
       "director_edit": "Seul le directeur peut modifier ses informations, depuis son profil.",
@@ -68,15 +91,17 @@
       "director_manager": "Le directeur ne dépend de personne.",
       "director_active": "Le directeur ne peut pas être désactivé.",
       "director_permissions": "Le directeur détient toutes les autorisations ; elles ne peuvent pas être modifiées.",
-      "self_role": "Personne ne peut changer son propre rôle.",
-      "self_manager": "Personne ne peut changer son propre responsable.",
-      "self_active": "Vous ne pouvez pas vous désactiver vous-même.",
-      "self_permissions": "Personne ne peut changer ses propres autorisations.",
       "director_only_permission": "Seul le directeur peut accorder les pouvoirs du directeur.",
-      "own_role": "Vous ne pouvez pas modifier les autorisations de votre propre rôle.",
       "reports_to_loop": "Cette personne dépendrait alors de quelqu'un qui dépend d'elle.",
       "email_taken": "Cette adresse e-mail a déjà un compte ici.",
-      "already_joined": "Cette personne a déjà choisi son mot de passe : il n'y a pas d'invitation à envoyer."
+      "already_joined": "Cette personne a déjà rejoint l'équipe : il n'y a pas d'invitation.",
+      "staff_deactivated": "Ce compte est désactivé. Réactivez-le d'abord.",
+      "staff_changed": "Quelqu'un d'autre a modifié cette personne. Fermez cette fenêtre et rouvrez-la pour voir les changements.",
+      "account_manager_conflict": "Certains de ses clients ont déjà un Account Manager. Choisissez qui reste pour chacun.",
+      "email_deactivated": "Cette adresse appartient à une personne désactivée. Réactivez plutôt son compte.",
+      "invitation_too_soon": "Une invitation vient d'être envoyée. Attendez une minute, puis réessayez.",
+      "invitation_in_use": "Cette personne a déjà du travail ou des conversations ici. Désactivez-la plutôt.",
+      "successor_unavailable": "Cette personne ne peut pas prendre le relais. Choisissez une personne active qui s'est déjà connectée."
     }
   }
 }

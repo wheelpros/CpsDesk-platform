@@ -1,0 +1,64 @@
+{
+  "settings": {
+    "staffChanges": {
+      "handOver": {
+        "title": "Zuständigkeiten",
+        "nothing": "Keine Kunden, Projekte, zu prüfenden Berichte oder anstehenden Termine.",
+        "to": "Übergeben an (optional)",
+        "toHint": "Ohne Auswahl bleibt alles unter dem bisherigen Namen.",
+        "nobody": "Niemand, alles bleibt wie es ist",
+        "failed": "Die Zuständigkeiten konnten nicht geladen werden.",
+        "clients_one": "{{count}} Kundenteam",
+        "clients_other": "{{count}} Kundenteams",
+        "projects_one": "{{count}} geleitetes Projekt",
+        "projects_other": "{{count}} geleitete Projekte",
+        "reviews_one": "{{count}} Bericht zu prüfen",
+        "reviews_other": "{{count}} Berichte zu prüfen",
+        "meetings_one": "{{count}} anstehender Termin",
+        "meetings_other": "{{count}} anstehende Termine",
+        "more_one": "und {{count}} weiteres",
+        "more_other": "und {{count}} weitere",
+        "allMove": "Alles geht über",
+        "noneMove": "Nichts geht über",
+        "someMove": "{{moving}} von {{count}} gehen über",
+        "stays": "bleibt",
+        "clashes": "überschneidet sich mit einem anderen Termin",
+        "done": "{{name}} deaktiviert. {{to}} übernimmt die Arbeit."
+      },
+      "roleChange": {
+        "title": "Was sich dadurch ändert",
+        "failed": "Die Auswirkungen der neuen Rolle konnten nicht geladen werden.",
+        "clients_one": "Die Person bleibt im Team von {{count}} Kunden.",
+        "clients_other": "Die Person bleibt in den Teams von {{count}} Kunden.",
+        "conflict": "Wer bleibt Account Manager von {{client}}?",
+        "chooseFirst": "Wählen Sie für jeden Kunden, wer Account Manager bleibt.",
+        "leftWithout": "Künftig ohne Account Manager: {{clients}}.",
+        "gains": "Künftig zusätzlich möglich",
+        "loses": "Künftig nicht mehr möglich",
+        "exceptions_one": "{{count}} Berechtigung wurde nur für diese Person festgelegt und bleibt bestehen.",
+        "exceptions_other": "{{count}} Berechtigungen wurden nur für diese Person festgelegt und bleiben bestehen.",
+        "clear": "Persönliche Ausnahmen löschen, damit die neue Rolle entscheidet"
+      },
+      "email": {
+        "title": "E-Mail-Adresse von {{name}} ändern",
+        "label": "Neue geschäftliche E-Mail-Adresse",
+        "same": "Das ist bereits die aktuelle E-Mail-Adresse.",
+        "invitedBody": "Eine neue Einladung geht an diese Adresse, und der bisherige Link funktioniert nicht mehr.",
+        "joinedBody": "Wir senden einen Link an die neue Adresse. Bis er geöffnet wird, gilt für die Anmeldung weiter <email>{{email}}</email>.",
+        "waiting": "Bestätigung von <email>{{email}}</email> steht aus",
+        "sendInvitation": "Einladung senden",
+        "sendLink": "Link senden",
+        "requested": "Link an {{email}} gesendet. Die Adresse ändert sich, sobald er geöffnet wird.",
+        "withdraw": "Alte Adresse behalten",
+        "withdrawn": "Die E-Mail-Adresse von {{name}} bleibt unverändert."
+      },
+      "cancelInvitation": {
+        "action": "Einladung zurückziehen",
+        "title": "Einladung von {{name}} zurückziehen?",
+        "body": "Der gesendete Link funktioniert nicht mehr und die Person wird aus dem Team entfernt. Sie können dieselbe Adresse erneut einladen.",
+        "keep": "Behalten",
+        "done": "Die Einladung von {{name}} wurde zurückgezogen."
+      }
+    }
+  }
+}

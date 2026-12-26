@@ -27,6 +27,9 @@ export const ar: Sentences = {
   "meetings.moved": (p, w) => `نقل ${iso(p.actor)} اجتماع ${iso(p.topic)} إلى ${w}`,
   "meetings.handed_over": (p, w) =>
     `حوّل ${iso(p.actor)} اجتماع ${iso(p.topic)} في ${w} إلى شخص آخر من فريقك`,
+  "meetings.new_host": (p, w) => `سيتولى ${iso(p.actor)} اجتماع ${iso(p.topic)} في ${w}`,
+  "meetings.host_assigned": (p, w) =>
+    `طلب ${iso(p.actor)} منك إدارة اجتماع ${iso(p.topic)} في ${w}`,
   "meetings.confirmed": (p, w) => `أكّد ${iso(p.actor)} اجتماع ${iso(p.topic)} في ${w}`,
   "meetings.declined": (p, w) =>
     `اعتذر ${iso(p.actor)} عن اجتماع ${iso(p.topic)}${w && ` في ${w}`}`,
@@ -36,6 +39,7 @@ export const ar: Sentences = {
   "meetings.withdrawn": (p) => `سحب ${iso(p.actor)} طلب الاجتماع: ${iso(p.topic)}`,
   "meetings.picked": (p, w) => `حجز ${iso(p.actor)} موعدًا: ${w}`,
   "content.awaiting_approval": (p) => `${iso(p.title)} بانتظار موافقتك`,
+  "content.published": (p) => `${iso(p.title)} جاهز للعرض`,
   "content.approved": (p) => `وافق ${iso(p.actor)} على ${iso(p.title)}`,
   "content.changes_requested": (p) => `طلب ${iso(p.actor)} تعديلات على ${iso(p.title)}`,
   "content.assigned": (p) => `أضافك ${iso(p.actor)} إلى المنشور ${iso(p.title)}`,

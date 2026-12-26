@@ -1,0 +1,64 @@
+{
+  "settings": {
+    "staffChanges": {
+      "handOver": {
+        "title": "What they hold",
+        "nothing": "They hold no clients, projects, reports to review or upcoming meetings.",
+        "to": "Hand over to (optional)",
+        "toHint": "Without someone, everything stays in their name.",
+        "nobody": "No one, leave it as it is",
+        "failed": "What they hold couldn't be loaded.",
+        "clients_one": "{{count}} client team",
+        "clients_other": "{{count}} client teams",
+        "projects_one": "{{count}} project they manage",
+        "projects_other": "{{count}} projects they manage",
+        "reviews_one": "{{count}} report to review",
+        "reviews_other": "{{count}} reports to review",
+        "meetings_one": "{{count}} upcoming meeting",
+        "meetings_other": "{{count}} upcoming meetings",
+        "more_one": "and {{count}} more",
+        "more_other": "and {{count}} more",
+        "allMove": "All move",
+        "noneMove": "None move",
+        "someMove": "{{moving}} of {{count}} move",
+        "stays": "stays",
+        "clashes": "overlaps another meeting",
+        "done": "{{name}} deactivated. {{to}} takes over their work."
+      },
+      "roleChange": {
+        "title": "What this changes",
+        "failed": "What the new role changes couldn't be loaded.",
+        "clients_one": "They stay on {{count}} client's team.",
+        "clients_other": "They stay on the teams of {{count}} clients.",
+        "conflict": "Who stays the Account Manager of {{client}}?",
+        "chooseFirst": "Choose who stays the Account Manager of each client.",
+        "leftWithout": "Without an Account Manager from now on: {{clients}}.",
+        "gains": "They will also be able to",
+        "loses": "They will no longer be able to",
+        "exceptions_one": "{{count}} permission was set for them alone and stays as it is.",
+        "exceptions_other": "{{count}} permissions were set for them alone and stay as they are.",
+        "clear": "Clear what was set for them alone, so the new role decides"
+      },
+      "email": {
+        "title": "Change the email of {{name}}",
+        "label": "New work email",
+        "same": "This is already their email.",
+        "invitedBody": "A new invitation goes to this address, and the link sent before stops working.",
+        "joinedBody": "We send a link to the new address. They keep signing in with <email>{{email}}</email> until they open it.",
+        "waiting": "Waiting for <email>{{email}}</email> to be confirmed",
+        "sendInvitation": "Send invitation",
+        "sendLink": "Send link",
+        "requested": "Link sent to {{email}}. The email changes once they open it.",
+        "withdraw": "Keep the old email",
+        "withdrawn": "The email of {{name}} stays as it is."
+      },
+      "cancelInvitation": {
+        "action": "Cancel invitation",
+        "title": "Cancel the invitation of {{name}}?",
+        "body": "The link we sent stops working and they are removed from Staff. You can invite the same email again.",
+        "keep": "Keep it",
+        "done": "The invitation of {{name}} was cancelled."
+      }
+    }
+  }
+}

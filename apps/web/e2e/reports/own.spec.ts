@@ -76,7 +76,11 @@ for (const language of LANGUAGES) {
       await expect(page.getByRole("link", { name: template })).toBeVisible();
       await expectFits(page);
 
+      // A new request always opens on its first step, whatever the address says.
       await open(page, "/request?step=activities");
+      await field(page, m.form.title).fill(unique("From a template"));
+      await pickPerson(page, m.form.addPerson, "admin");
+      await next(page);
       await button(page, m.activity.loadTemplate).click();
       await page.getByRole("menuitem").filter({ hasText: template }).click();
       await expect(page.getByText("Call new leads")).toBeVisible();

@@ -5,8 +5,9 @@ import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 interface LeaveDialogProps {
   /** Asked at the moment of leaving. */
   when: () => boolean;
-  title: string;
-  body: string;
+  /** Without words of its own, the dialog says the changes aren't saved. */
+  title?: string;
+  body?: string;
 }
 
 /** Asks before leaving unfinished work, inside the app or by closing the tab. */
@@ -24,8 +25,8 @@ export function LeaveDialog({ when, title, body }: LeaveDialogProps) {
       open
       onOpenChange={(open) => !open && blocker.reset()}
       variant="primary"
-      title={title}
-      description={body}
+      title={title ?? t("shared.leaveForm.title")}
+      description={body ?? t("shared.leaveForm.body")}
       confirmLabel={t("shared.leave")}
       cancelLabel={t("shared.stay")}
       onConfirm={blocker.proceed}

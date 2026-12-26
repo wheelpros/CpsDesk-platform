@@ -5,6 +5,7 @@ import { estimateMinutesSchema } from "../shared/estimates";
 import {
   ASSIGNMENT_STATUSES,
   PHASE_DESCRIPTION_HTML_MAX_LENGTH,
+  PHASE_FILE_KINDS,
   PHASE_LINK_MAX_LENGTH,
   PHASE_NOTES_MAX_LENGTH,
   PHASE_PRIORITIES,
@@ -12,7 +13,7 @@ import {
   PHASE_TITLE_MAX_LENGTH,
   WORK_NOTE_MAX_LENGTH,
 } from "./limits";
-import { idempotencyKeySchema, isoDateSchema } from "../projects/requests";
+import { idempotencyKeySchema, isoDateSchema, saveKeySchema } from "../projects/requests";
 
 /** Empty is none; anything else must be a web address. */
 const phaseLinkSchema = optionalText(PHASE_LINK_MAX_LENGTH).refine(
@@ -51,9 +52,11 @@ const phaseFields = z.object({
   notes: optionalText(PHASE_NOTES_MAX_LENGTH),
   /**
    * A date or this switch publishes the phase; neither keeps it a draft. A
-   * date still to come holds it back from the client until then.
+   * date and time still to come hold it back from the client until then.
    */
   publishNow: z.boolean(),
+  /** Keeps it a draft whatever else is sent; its date is then only the one planned. */
+  keepDraft: z.boolean().optional(),
   teammates: z.array(phaseTeammateInputSchema).max(PHASE_TEAMMATE_LIMIT),
 });
 
@@ -61,7 +64,10 @@ export const createPhaseSchema = phaseFields.extend({ idempotencyKey: idempotenc
 export type CreatePhase = z.infer<typeof createPhaseSchema>;
 export type CreatePhaseInput = z.input<typeof createPhaseSchema>;
 
-export const updatePhaseSchema = phaseFields.extend({ version: z.number().int().positive() });
+export const updatePhaseSchema = phaseFields.extend({
+  version: z.number().int().positive(),
+  saveKey: saveKeySchema,
+});
 export type UpdatePhase = z.infer<typeof updatePhaseSchema>;
 export type UpdatePhaseInput = z.input<typeof updatePhaseSchema>;
 
@@ -103,6 +109,6 @@ export type ScheduleQuery = z.infer<typeof scheduleQuerySchema>;
 
 /** ?kind= on a phase's uploads: which of its file lists the file joins. */
 export const phaseFileQuerySchema = z.object({
-  kind: z.enum(["team", "client", "gallery", "client_images"]),
+  kind: z.enum(PHASE_FILE_KINDS),
 });
 export type PhaseFileKind = z.infer<typeof phaseFileQuerySchema>["kind"];

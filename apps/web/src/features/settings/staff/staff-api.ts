@@ -1,13 +1,19 @@
 import {
   createdStaffSchema,
   staffFormOptionsSchema,
+  staffHoldingsSchema,
   staffMemberSchema,
   staffPageSchema,
+  staffRoleChangeSchema,
+  type AssignableStaffRole,
   type CreatedStaff,
   type InviteStaff,
+  type SetStaffActive,
   type StaffFormOptions,
+  type StaffHoldings,
   type StaffMember,
   type StaffPage,
+  type StaffRoleChange,
   type StaffRoleName,
   type StaffStatus,
   type UpdateStaff,
@@ -35,10 +41,20 @@ export const staffApi = {
     request(createdStaffSchema, STAFF, send("POST", input)),
   update: (id: string, input: UpdateStaff): Promise<StaffMember> =>
     request(staffMemberSchema, `${STAFF}/${id}`, send("PUT", input)),
-  setActive: (id: string, active: boolean): Promise<StaffMember> =>
-    request(staffMemberSchema, `${STAFF}/${id}/active`, send("PUT", { active })),
+  roleChange: (id: string, role: AssignableStaffRole): Promise<StaffRoleChange> =>
+    request(staffRoleChangeSchema, withParams(`${STAFF}/${id}/role-change`, { role })),
+  holdings: (id: string, to?: string): Promise<StaffHoldings> =>
+    request(staffHoldingsSchema, withParams(`${STAFF}/${id}/holdings`, { to })),
+  setActive: (id: string, input: SetStaffActive): Promise<StaffMember> =>
+    request(staffMemberSchema, `${STAFF}/${id}/active`, send("PUT", input)),
   resendInvitation: (id: string): Promise<null> =>
     request(nothing, `${STAFF}/${id}/invitation`, send("POST")),
+  cancelInvitation: (id: string): Promise<null> =>
+    request(nothing, `${STAFF}/${id}/invitation`, send("DELETE")),
+  changeEmail: (id: string, email: string): Promise<StaffMember> =>
+    request(staffMemberSchema, `${STAFF}/${id}/email`, send("PUT", { email })),
+  cancelEmailChange: (id: string): Promise<StaffMember> =>
+    request(staffMemberSchema, `${STAFF}/${id}/email`, send("DELETE")),
 };
 
 /** Every staff list and choice; any change to a person refreshes them all. */
@@ -55,3 +71,24 @@ export const staffOptionsQuery = queryOptions({
   queryKey: [...STAFF_KEY, "options"],
   queryFn: staffApi.options,
 });
+
+/*
+ * Read just before a decision, so never from the cache. They sit outside
+ * STAFF_KEY: the change they lead to must not load them again.
+ */
+const fresh = { staleTime: 0, gcTime: 0 };
+
+export const staffHoldingsQuery = (id: string, to?: string) =>
+  queryOptions({
+    queryKey: ["settings", "staff-holdings", id, to],
+    queryFn: () => staffApi.holdings(id, to),
+    placeholderData: keepPreviousData,
+    ...fresh,
+  });
+
+export const staffRoleChangeQuery = (id: string, role: AssignableStaffRole) =>
+  queryOptions({
+    queryKey: ["settings", "staff-role-change", id, role],
+    queryFn: () => staffApi.roleChange(id, role),
+    ...fresh,
+  });

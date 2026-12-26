@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
 import { Combobox } from "@/shared/ui/combobox";
 import { EmptyState } from "@/shared/ui/empty-state";
+import { LoadFailure } from "@/shared/ui/load-failure";
 import { permissionPeopleQuery } from "../permissions-api";
 import { PermissionSearch } from "../areas/permission-search";
 import { useAreaFolding } from "../areas/use-area-folding";
@@ -13,15 +14,18 @@ import { PersonPermissionsForm } from "./person-permissions-form";
 
 interface PersonPermissionsProps {
   personId: string | undefined;
-  onChoose: (id: string | undefined) => void;
+  onChoose: (id: string) => void;
+  onUnsaved: (unsaved: boolean) => void;
 }
 
 /** Pick someone, then allow or deny single permissions for them alone. */
-export function PersonPermissions({ personId, onChoose }: PersonPermissionsProps) {
+export function PersonPermissions({ personId, onChoose, onUnsaved }: PersonPermissionsProps) {
   const { t } = useTranslation();
-  const { data: people = [] } = useQuery(permissionPeopleQuery);
+  const staff = useQuery(permissionPeopleQuery);
+  const people = staff.data ?? [];
   const chosen = people.find((person) => person.id === personId);
   const [query, setQuery] = useState("");
+  const choose = t("settings.permissions.choosePerson");
   const folding = useAreaFolding(PERMISSION_AREAS, query.trim() !== "");
   return (
     <Card aria-labelledby="settings-person-permissions">
@@ -42,9 +46,10 @@ export function PersonPermissions({ personId, onChoose }: PersonPermissionsProps
         )}
       </CardHeader>
       <div className="border-b border-line px-4 py-4 tablet:px-6">
+        {staff.isError && <LoadFailure error={staff.error} onRetry={() => void staff.refetch()} />}
         <Combobox
-          label={t("settings.permissions.choosePerson")}
-          placeholder={chosen?.name ?? t("settings.permissions.choosePerson")}
+          label={chosen ? `${choose}: ${chosen.name}` : choose}
+          placeholder={chosen?.name ?? choose}
           searchPlaceholder={t("settings.staff.form.searchPeople")}
           emptyText={t("settings.staff.form.noPeople")}
           options={people.map((person) => ({
@@ -57,7 +62,13 @@ export function PersonPermissions({ personId, onChoose }: PersonPermissionsProps
         />
       </div>
       {personId ? (
-        <PersonPermissionsForm key={personId} personId={personId} query={query} folding={folding} />
+        <PersonPermissionsForm
+          key={personId}
+          personId={personId}
+          query={query}
+          folding={folding}
+          onUnsaved={onUnsaved}
+        />
       ) : (
         <EmptyState
           icon={UserRound}

@@ -20,7 +20,7 @@
     "withdrawn": "Die Bitte um Freigabe wurde zurückgenommen.",
     "notAsked": "Der Kunde wurde noch nicht um Freigabe gebeten.",
     "askOnSave": "Kunden um Freigabe bitten",
-    "askOnSaveHint": "Die Anfrage geht nach dem Speichern raus. Eine Freigabe allein veröffentlicht nichts.",
+    "askOnSaveHint": "Der Kunde wird nach dem Speichern gefragt. Veröffentlicht wird erst, wenn Sie es tun.",
     "askFailed": "Gespeichert, aber der Kunde konnte nicht um Freigabe gebeten werden. Versuchen Sie es im Tab Freigabe erneut.",
     "savedAndAsked": "{{name}} wurde gespeichert und dem Kunden zur Freigabe gesendet.",
     "history": "Freigabeverlauf",
@@ -42,7 +42,10 @@
       "requestChanges": "Änderungen erbitten",
       "approved": "Danke, Ihre Freigabe ist eingegangen.",
       "changesSent": "Ihre Änderungswünsche wurden an das Team gesendet.",
-      "alreadyAnswered": "Diese Anfrage wurde bereits beantwortet."
-    }
+      "alreadyAnswered": "Diese Anfrage wurde bereits beantwortet.",
+      "revised": "Das Team hat dies geändert, bevor Ihre Antwort ankam. Sehen Sie sich die neue Version an und antworten Sie dann.",
+      "updated": "Vom Team am {{date}} aktualisiert. Dies ist die neueste Version."
+    },
+    "updatedOn": "Aktualisiert am {{date}}"
   }
 }

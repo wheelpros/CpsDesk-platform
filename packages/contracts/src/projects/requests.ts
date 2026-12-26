@@ -24,6 +24,11 @@ export type ProjectListQuery = z.infer<typeof projectListQuerySchema>;
 
 /** A retried create sends the same key and gets the first project back, not a second one. */
 export const idempotencyKeySchema = z.uuid().optional();
+/**
+ * Every save from one open form sends the same key, so trying again after a
+ * lost reply isn't refused as someone else's change.
+ */
+export const saveKeySchema = z.uuid().optional();
 
 const projectFields = z.object({
   clientId: z.uuid(),

@@ -65,6 +65,7 @@
         "admin": "administrateur"
       },
       "none": "Pas encore de {{role}}",
+      "deactivated": "Désactivé",
       "add": "Ajouter un {{role}}…",
       "change": "Changer de {{role}}…",
       "search": "Rechercher dans l'équipe",

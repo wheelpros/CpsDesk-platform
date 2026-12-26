@@ -3,7 +3,7 @@ export * from "./client";
 export * from "./audit-log";
 export { hasJoined, joinedSql } from "./joined";
 export { rolesSql } from "./roles";
-export { isUniqueViolation } from "./unique-violation";
+export { isForeignKeyViolation, isUniqueViolation } from "./constraint-violations";
 export { seedDemo, DEMO_PASSWORD } from "./seed/seed";
 export { seedDemoSite, type DemoSite } from "./seed/seed-demo-site";
 export { resetDemoSite } from "./seed/reset-demo-site";

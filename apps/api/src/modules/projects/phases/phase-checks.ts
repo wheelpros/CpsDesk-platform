@@ -7,7 +7,7 @@ import {
 import { sanitizeRichText } from "../../../core/html/rich-text";
 import type { PhaseValues } from "./phase-writes.repository";
 
-/** What a create or update stores: the description cleaned, and published once it has a date. */
+/** What a create or update stores: the description cleaned, and published once it has a date, unless it stays a draft. */
 export function phaseValuesOf(input: CreatePhase | UpdatePhase): PhaseValues {
   const description = sanitizeRichText(input.description);
   if (description.textLength > PHASE_DESCRIPTION_TEXT_MAX_LENGTH) {
@@ -24,6 +24,6 @@ export function phaseValuesOf(input: CreatePhase | UpdatePhase): PhaseValues {
     dueDate: input.dueDate,
     priority: input.priority,
     notes: input.notes,
-    status: input.publishNow || input.date ? "published" : "draft",
+    status: !input.keepDraft && (input.publishNow || input.date) ? "published" : "draft",
   };
 }

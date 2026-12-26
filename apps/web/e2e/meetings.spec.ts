@@ -111,7 +111,13 @@ for (const { name, subdomain, m, nav, cal, shared } of LANGUAGES) {
       await expect(topic).toHaveValue("Review");
       await expect(send).toBeEnabled();
 
+      // Cancel asks before it drops what was typed.
+      const question = page.getByRole("alertdialog", { name: shared.leaveForm.title });
       await dialog.getByRole("button", { name: shared.cancel }).click();
+      await question.getByRole("button", { name: shared.stay }).click();
+      await expect(topic).toHaveValue("Review");
+      await dialog.getByRole("button", { name: shared.cancel }).click();
+      await question.getByRole("button", { name: shared.leave, exact: true }).click();
       await expect(dialog).toBeHidden();
       await expect(opener).toBeFocused();
       await opener.click();

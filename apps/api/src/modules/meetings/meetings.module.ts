@@ -26,6 +26,8 @@ import { MeetingTimeService } from "./staff/meeting-time.service";
 import { MeetingsService } from "./staff/meetings.service";
 import { MeetingNotifier } from "./notify/meeting-notifier";
 import { MeetingRecipientsRepository } from "./notify/meeting-recipients.repository";
+import { MeetingWorkRepository } from "./handover/meeting-work.repository";
+import { MeetingWork } from "./handover/meeting-work.service";
 
 /** Calendar and meetings: staff appointments, client requests and booking links. */
 @Module({
@@ -41,6 +43,7 @@ import { MeetingRecipientsRepository } from "./notify/meeting-recipients.reposit
     MeetingTimeService,
     AvailabilityService,
     BookingRequestsService,
+    MeetingWork,
   ],
   // Fixed paths before /meetings/:id.
   controllers: [
@@ -52,6 +55,8 @@ import { MeetingRecipientsRepository } from "./notify/meeting-recipients.reposit
     ClientProfileMeetingsController,
   ],
   providers: [
+    MeetingWork,
+    MeetingWorkRepository,
     ScheduleService,
     ScheduleRepository,
     MeetingViewerService,

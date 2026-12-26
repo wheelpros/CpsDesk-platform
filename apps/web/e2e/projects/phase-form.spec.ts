@@ -73,6 +73,7 @@ for (const { lang, subdomain } of [
   const team = (lang === "ar" ? ar : en).workTeam as typeof en.workTeam;
   const { status } = team;
   const files = s.projects!.files!;
+  const { workForm, shared } = (lang === "ar" ? ar : en) as unknown as typeof en;
   const steps = (form as unknown as { steps: StepCopy }).steps;
   const pageTabs = (s.projects!.phasePage as unknown as { tabs: Record<string, string> }).tabs;
 
@@ -94,7 +95,7 @@ for (const { lang, subdomain } of [
         await expectNoViolations(page);
 
         // Next checks the step first: without a title it stays here and says why.
-        await page.getByRole("button", { name: form.next, exact: true }).click();
+        await page.getByRole("button", { name: shared.steps.next, exact: true }).click();
         await expect(page.getByText(form.titleRequired!)).toBeVisible();
         await expect(stepHeading("team")).toBeHidden();
         const title = page.getByLabel(form.title!, { exact: true });
@@ -137,11 +138,11 @@ for (const { lang, subdomain } of [
         await expect(removeMockup).toHaveCount(0);
 
         await title.fill(`Wireframes ${tag}`);
-        await page.getByRole("button", { name: form.next, exact: true }).click();
+        await page.getByRole("button", { name: shared.steps.next, exact: true }).click();
         await expect(stepHeading("team")).toBeVisible();
-        await page.getByRole("button", { name: form.back, exact: true }).click();
+        await page.getByRole("button", { name: shared.steps.back, exact: true }).click();
         await expect(title).toHaveValue(`Wireframes ${tag}`);
-        await page.getByRole("button", { name: form.next, exact: true }).click();
+        await page.getByRole("button", { name: shared.steps.next, exact: true }).click();
         await expect(stepHeading("team")).toBeVisible();
 
         await page.getByLabel(files.addGalleryImages!).setInputFiles({
@@ -171,9 +172,9 @@ for (const { lang, subdomain } of [
         );
         await expectNoViolations(page);
 
-        await page.getByRole("button", { name: form.next, exact: true }).click();
+        await page.getByRole("button", { name: shared.steps.next, exact: true }).click();
         await expect(stepHeading("publish")).toBeVisible();
-        await expect(page.getByText(form.date!, { exact: true })).toBeVisible();
+        await expect(page.getByText(workForm.date, { exact: true })).toBeVisible();
         await page.getByRole("button", { name: form.publish, exact: true }).click();
         await expect(
           page.getByRole("heading", { level: 1, name: `Wireframes ${tag}` }),

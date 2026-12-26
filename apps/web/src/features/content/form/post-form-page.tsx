@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { TO_EDIT } from "@/shared/lib/to-edit";
+import { useFreshSteps } from "@/shared/ui/form-steps/use-fresh-steps";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
@@ -12,8 +14,11 @@ export function NewPostPage() {
   const { t } = useTranslation();
   const { step = "post" } = useSearch({ from: "/app/content/new" });
   const navigate = useNavigate();
-  const onStep = (next: PostStep) =>
-    void navigate({ to: "/content/new", search: { step: next }, replace: true });
+  const steps = useFreshSteps<PostStep>(
+    "post",
+    step,
+    (next) => void navigate({ to: "/content/new", search: { step: next }, replace: true }),
+  );
   return (
     <section>
       <PageHeader
@@ -21,7 +26,7 @@ export function NewPostPage() {
         description={t("content.form.newSubtitle")}
         back={{ to: "/content", label: t("content.backToContent") }}
       />
-      <FormLoader step={step} onStep={onStep} />
+      <FormLoader {...steps} />
     </section>
   );
 }
@@ -43,7 +48,7 @@ export function EditPostPage() {
       <PageHeader
         title={t("content.form.editTitle")}
         description={t("content.form.editSubtitle")}
-        back={{ to: "/content", label: t("content.backToContent") }}
+        back={{ to: "/content/$id", params: { id }, label: t("content.form.backToPost") }}
       />
       <FormLoader postId={id} step={step} onStep={onStep} />
     </section>
@@ -59,10 +64,12 @@ interface FormLoaderProps {
 /** The form only once its options and post are in; a refusal shows instead. */
 function FormLoader({ postId, step, onStep }: FormLoaderProps) {
   const options = useQuery(contentOptionsQuery);
-  const post = useQuery({ ...postQuery(postId ?? ""), enabled: Boolean(postId) });
+  const post = useQuery({ ...postQuery(postId ?? ""), ...TO_EDIT, enabled: Boolean(postId) });
   const failed = options.error ?? (postId ? post.error : null);
   if (failed) return <LoadFailure error={failed} />;
-  if (!options.data || (postId && !post.data)) return <Skeleton className="h-96 rounded-panel" />;
+  if (!options.data || (postId && !post.isFetchedAfterMount)) {
+    return <Skeleton className="h-96 rounded-panel" />;
+  }
   const existing = post.data?.view === "staff" ? post.data : undefined;
   const allowed = postId ? existing?.can.edit : options.data.can.create;
   if (!allowed) return <LoadFailure status={403} />;

@@ -32,7 +32,7 @@ export function FactsStrip({ post }: { post: Post }) {
         )}
       </FactTile>
       {post.view === "staff" ? (
-        <FactTile label={t("content.form.dueDate")}>
+        <FactTile label={t("workForm.dueDate")}>
           {post.dueDate ? formatDate(post.dueDate) : "—"}
         </FactTile>
       ) : (

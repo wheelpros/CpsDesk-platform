@@ -7,7 +7,7 @@
  *   - UNIQUE (agency_id, id), so child tables can reference (agency_id, id)
  *     and a row can never point at another agency's row
  */
-export { agencyToday, currentAgency } from "./core/tenancy";
+export { agencyMoment, agencyToday, currentAgency } from "./core/tenancy";
 export * from "./core/agencies";
 export { LOCALES, type DbLocale } from "./core/locales";
 export * from "./core/departments";

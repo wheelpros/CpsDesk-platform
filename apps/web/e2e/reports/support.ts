@@ -17,7 +17,7 @@ export const LANGUAGES = [
 ] as const;
 
 /** The steps every report journey shares, in one language. */
-export function journeysIn({ subdomain, m }: (typeof LANGUAGES)[number]) {
+export function journeysIn({ subdomain, m, shared }: (typeof LANGUAGES)[number]) {
   const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
   /** By role, which leaves out the fields of closed activities. */
   const field = (page: Page, name: string) => page.getByRole("textbox", { name, exact: true });
@@ -28,7 +28,7 @@ export function journeysIn({ subdomain, m }: (typeof LANGUAGES)[number]) {
     button,
     field,
     activity,
-    next: (page: Page) => button(page, m.form.next).click(),
+    next: (page: Page) => button(page, shared.steps.next).click(),
     open: (page: Page, path = "") => page.goto(agencyUrl(subdomain, `/activity-reports${path}`)),
     /** Picks the demo person whose role this is, by the name the agency knows them by. */
     async pickPerson(page: Page, picker: string, role: string) {

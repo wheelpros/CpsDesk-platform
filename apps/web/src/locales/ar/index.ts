@@ -9,6 +9,7 @@ import profile from "./profile.json" with { type: "json" };
 import companySettings from "./company-settings.json" with { type: "json" };
 import settings from "./settings.json" with { type: "json" };
 import settingsStaff from "./settings-staff.json" with { type: "json" };
+import settingsStaffChanges from "./settings-staff-changes.json" with { type: "json" };
 import settingsPermissions from "./settings-permissions.json" with { type: "json" };
 import connectedApps from "./connected-apps.json" with { type: "json" };
 import gateway from "./gateway.json" with { type: "json" };
@@ -16,6 +17,7 @@ import dashboard from "./dashboard.json" with { type: "json" };
 import estimates from "./estimates.json" with { type: "json" };
 import workTeam from "./work-team.json" with { type: "json" };
 import approvals from "./approvals.json" with { type: "json" };
+import workForm from "./work-form.json" with { type: "json" };
 import projects from "./projects.json" with { type: "json" };
 import projectsForm from "./projects-form.json" with { type: "json" };
 import projectsPhases from "./projects-phases.json" with { type: "json" };
@@ -57,6 +59,7 @@ export default mergeAreas(
   companySettings,
   settings,
   settingsStaff,
+  settingsStaffChanges,
   settingsPermissions,
   connectedApps,
   gateway,
@@ -64,6 +67,7 @@ export default mergeAreas(
   estimates,
   workTeam,
   approvals,
+  workForm,
   projects,
   projectsForm,
   projectsPhases,

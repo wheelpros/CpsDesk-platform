@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
 import { useTranslation } from "react-i18next";
 import type { Agency } from "@cpsdesk/contracts";
-import { todayIn } from "@/shared/lib/time/today-in";
+import { nowIn, todayIn } from "@/shared/lib/time/today-in";
 
 /** The host's agency, cached for the whole visit; Settings refreshes it after a change. */
 export const AGENCY_KEY = ["agency"] as const;
@@ -20,6 +20,12 @@ export function useAgency(): Agency {
 /** The calendar day it is now where the agency is, the one its projects follow. */
 export function useAgencyToday(): string {
   return todayIn(useAgency().timeZone);
+}
+
+/** Reads the date and time where the agency is, at the moment it is called: YYYY-MM-DDTHH:mm. */
+export function useAgencyClock(): () => string {
+  const { timeZone } = useAgency();
+  return () => nowIn(timeZone);
 }
 
 /** The agency's name in the language on screen. */

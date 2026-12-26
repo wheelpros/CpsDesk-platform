@@ -20,6 +20,7 @@ import { canAddPhase, canEditNotes, canEditPhase } from "../project-rules";
 import { ProjectViewerService, type ProjectViewer } from "../project-viewer";
 import { ProjectsService } from "../projects.service";
 import type { ProjectRecord } from "../projects.repository";
+import { PhaseGoingLiveService } from "./going-live/phase-going-live.service";
 import { clientPhaseRow, staffPhaseRow } from "./phase-list-view";
 import { PhaseTeamService } from "./phase-team.service";
 import { presentPhase } from "./phase-view";
@@ -43,6 +44,7 @@ export class PhasesService {
     private readonly team: PhaseTeamService,
     private readonly storage: StorageService,
     private readonly notifier: ProjectNotifier,
+    private readonly goingLive: PhaseGoingLiveService,
   ) {}
 
   async page(
@@ -123,8 +125,8 @@ export class PhasesService {
       const phase = { id, title: values.title, project };
       await this.notifier.phaseAssigned(agencyId, phase, { before: null, after }, user);
     }
-    if (announced) await this.notifier.phaseLive(agencyId, id);
-    return { id };
+    await this.goingLive.saved(agencyId, id, announced);
+    return { id, isNew };
   }
 
   async update(
@@ -143,14 +145,7 @@ export class PhasesService {
       input,
     );
     const values = phaseValuesOf(input);
-    const outcome = await this.writes.update(
-      agencyId,
-      phaseId,
-      input.version,
-      values,
-      teammates,
-      actor,
-    );
+    const outcome = await this.writes.update(agencyId, phaseId, input, values, teammates, actor);
     if (outcome === "gone") throw notFound();
     if (outcome === "stale") throw new ConflictException(STALE_PHASE);
     const { createdBy } = record.phase;
@@ -164,7 +159,7 @@ export class PhasesService {
       },
       user,
     );
-    if (outcome === "announced") await this.notifier.phaseLive(agencyId, phaseId);
+    await this.goingLive.saved(agencyId, phaseId, outcome === "announced");
     return this.get(agencyId, user, projectId, phaseId);
   }
 

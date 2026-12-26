@@ -67,6 +67,9 @@ export const NOTIFICATION_KINDS = {
   "meetings.proposed": meetingKind(),
   "meetings.moved": meetingKind(),
   "meetings.handed_over": meetingKind(),
+  /** The client hears who leads it now; the new host, that it is theirs. */
+  "meetings.new_host": meetingKind(),
+  "meetings.host_assigned": meetingKind(),
   "meetings.confirmed": meetingKind(),
   "meetings.declined": meetingKind(),
   "meetings.cancelled": meetingKind(),
@@ -76,6 +79,7 @@ export const NOTIFICATION_KINDS = {
   "meetings.picked": meetingKind(),
 
   "content.awaiting_approval": kind("content", "post", titled),
+  "content.published": kind("content", "post", titled),
   "content.approved": kind("content", "post", byActor),
   "content.changes_requested": kind("content", "post", byActor),
   "content.assigned": kind("content", "post", byActor),

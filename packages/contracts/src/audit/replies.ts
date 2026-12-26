@@ -4,7 +4,9 @@ import { AUDIT_AREAS } from "./areas";
 import { AUDIT_STATUS_SETS } from "./fields";
 
 const fieldKindSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.enum(["text", "date", "datetime", "count", "minutes", "percent"]) }),
+  z.object({
+    kind: z.enum(["text", "date", "datetime", "count", "minutes", "percent", "permission"]),
+  }),
   z.object({ kind: z.enum(["person", "people"]) }),
   z.object({ kind: z.literal("status"), of: z.enum(AUDIT_STATUS_SETS) }),
 ]);

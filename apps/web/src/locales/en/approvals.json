@@ -20,7 +20,7 @@
     "withdrawn": "The ask for approval was taken back.",
     "notAsked": "The client hasn't been asked for approval yet.",
     "askOnSave": "Ask the client to approve it",
-    "askOnSaveHint": "They're asked once it's saved. Approving doesn't publish it.",
+    "askOnSaveHint": "They're asked once it's saved. Nothing is published until you publish it.",
     "askFailed": "It was saved, but the client couldn't be asked to approve it. Try again from the approval tab.",
     "savedAndAsked": "{{name}} was saved and sent to the client for approval.",
     "history": "Approval history",
@@ -42,7 +42,10 @@
       "requestChanges": "Request changes",
       "approved": "Thanks, your approval was sent.",
       "changesSent": "Your changes were sent to the team.",
-      "alreadyAnswered": "This was already answered."
-    }
+      "alreadyAnswered": "This was already answered.",
+      "revised": "The team changed this before your answer arrived. Look at the new version, then answer.",
+      "updated": "The team updated this on {{date}}. This is the latest version."
+    },
+    "updatedOn": "Updated on {{date}}"
   }
 }

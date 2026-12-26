@@ -1,0 +1,28 @@
+{
+  "workForm": {
+    "link": "Link",
+    "linkInvalid": "Inserisci un indirizzo web che inizi con http:// o https://",
+    "priority": "Priorità",
+    "dueDate": "Scadenza",
+    "notes": "Note per il team",
+    "noNotes": "Ancora nessuna nota.",
+    "when": "Quando esce",
+    "date": "Data di pubblicazione",
+    "time": "Ora",
+    "timeRequired": "Scegli l'ora di pubblicazione.",
+    "pastDate": "Scegli oggi o un giorno successivo.",
+    "saveDraft": "Salva bozza",
+    "saveChanges": "Salva modifiche",
+    "saveAndAsk": "Salva e chiedi",
+    "unpublish": {
+      "action": "Ritira",
+      "title": "Ritirare la pubblicazione?",
+      "body": "Torna in bozza e il cliente non lo vede più. Tutto il contenuto resta, e la data rimane quella prevista."
+    },
+    "saved": "Salvataggio completato: {{name}}.",
+    "filesFailed": "Salvato, ma questi file non sono stati aggiornati: {{names}}. Riprova.",
+    "heldBack": "Salvato ma non pubblicato, perché questi file non sono stati aggiornati: {{names}}. Sistemali, poi pubblica.",
+    "publishFailed": "Salvato, ma non è stato possibile pubblicare. Aprilo e riprova a pubblicare.",
+    "stale": "Qualcun altro ha modificato questo elemento mentre lo stavi modificando. Ricarica la pagina per vedere le modifiche."
+  }
+}

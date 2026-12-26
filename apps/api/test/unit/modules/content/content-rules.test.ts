@@ -14,7 +14,12 @@ const viewer = (...holds: Permission[]): StaffViewer => ({
   id: "me",
   holds: new Set(["pages.content", ...holds]),
 });
-const post = (status: "draft" | "published", isOnPost = false) => ({ status, isOnPost });
+const post = (status: "draft" | "published", isOnPost = false) => ({
+  status,
+  isOnPost,
+  clientAccountId: "client" as string | null,
+  isOnClientTeam: true,
+});
 
 describe("editing a post", () => {
   it("opens drafts to the people on them and to holders of content.edit", () => {
@@ -26,6 +31,14 @@ describe("editing a post", () => {
   it("keeps scheduled and live posts for publishers", () => {
     expect(canEditPost(viewer("content.edit"), post("published", true))).toBe(false);
     expect(canEditPost(viewer("content.publish"), post("published"))).toBe(true);
+  });
+
+  it("is closed to whoever can't reach the post's client, even its author or a publisher", () => {
+    const elsewhere = { ...post("draft", true), isOnClientTeam: false };
+    expect(canEditPost(viewer("content.edit"), elsewhere)).toBe(false);
+    expect(canEditPost(viewer("content.publish"), elsewhere)).toBe(false);
+    expect(canEditPost(viewer("clients.view_all"), elsewhere)).toBe(true);
+    expect(canEditPost(viewer(), { ...elsewhere, clientAccountId: null })).toBe(true);
   });
 });
 

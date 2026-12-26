@@ -29,7 +29,7 @@ export function FactsStrip({ phase }: { phase: StaffPhase }) {
       <FactTile label={t("projects.phasePage.facts.progress")}>
         <DoneBadge done={phase.isComplete} />
       </FactTile>
-      <FactTile label={t("projects.phaseForm.date")}>
+      <FactTile label={t("workForm.date")}>
         {phase.date ? (
           <span className="tabular-nums">
             {formatDate(phase.date)}
@@ -44,7 +44,7 @@ export function FactsStrip({ phase }: { phase: StaffPhase }) {
           t("projects.phases.noDate")
         )}
       </FactTile>
-      <FactTile label={t("projects.phaseForm.dueDate")}>
+      <FactTile label={t("workForm.dueDate")}>
         {phase.dueDate ? formatDate(phase.dueDate) : "—"}
       </FactTile>
       {estimates.hasEstimates && (

@@ -56,11 +56,7 @@ export function TemplateForm({ template }: { template?: ReportTemplate }) {
             {t("reports.templates.save")}
           </Button>
         </FormBar>
-        <LeaveDialog
-          when={() => isDirty && !hasSaved()}
-          title={t("reports.form.leave.title")}
-          body={t("reports.form.leave.body")}
-        />
+        <LeaveDialog when={() => isDirty && !hasSaved()} />
       </form>
     </FormProvider>
   );

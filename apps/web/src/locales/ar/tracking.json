@@ -107,7 +107,8 @@
       "application": "التطبيق",
       "disconnected": "الاتصالات المنتهية",
       "eventDate": "تاريخ الحدث",
-      "recipients": "المستلمون"
+      "recipients": "المستلمون",
+      "handedOverTo": "سُلّم العمل إلى"
     },
     "status": {
       "project": {
@@ -200,6 +201,11 @@
     "noMatch": {
       "title": "لا توجد تغييرات تطابق عوامل التصفية",
       "body": "جرّب مدة أطول، أو امسح أحد عوامل التصفية."
+    },
+    "permission": {
+      "allowed": "مسموح",
+      "denied": "غير مسموح",
+      "inherited": "الافتراضي"
     }
   }
 }

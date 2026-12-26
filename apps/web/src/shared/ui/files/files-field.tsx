@@ -12,6 +12,9 @@ export interface FileChanges {
 
 export const noFileChanges = (): FileChanges => ({ add: [], remove: [] });
 
+export const hasFileChanges = (files: Record<string, FileChanges>) =>
+  Object.values(files).some(({ add, remove }) => add.length > 0 || remove.length > 0);
+
 type FilesFieldProps = Pick<
   UploadTilesProps,
   "uploadLabel" | "hint" | "accepts" | "limit" | "disabled"

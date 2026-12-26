@@ -10,6 +10,7 @@ export const PHASE_TEAMMATE_LIMIT = 30;
 
 /** Each of a phase's file lists: documents and pictures, for the team and for the client. */
 export const PHASE_FILE_LIMIT = 5;
+export const PHASE_FILE_KINDS = ["team", "client", "gallery", "client_images"] as const;
 
 export const PHASE_PRIORITIES = ["low", "medium", "high"] as const;
 export const ASSIGNMENT_STATUSES = ["todo", "in_progress", "done"] as const;

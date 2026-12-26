@@ -63,8 +63,10 @@ export function useMeetingRequest(
     save.mutate({ topic, notes: draft.notes.trim() || null });
   }
 
+  const saved = draftOf(meeting);
   return {
     draft,
+    isChanged: draft.topic !== saved.topic || draft.notes !== saved.notes,
     topicError,
     change,
     changeOpen,

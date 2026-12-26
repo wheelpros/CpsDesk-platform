@@ -15,6 +15,8 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import type { PutResult } from "../../../core/storage/storage.service";
+import { reviewedPartChanged } from "../../approvals/approval-flow.repository";
+import { phaseApprovalStore } from "../phases/approval/phase-approval-store.repository";
 import { phaseScope, projectScope } from "../project-scope";
 import type { ProjectViewer } from "../project-viewer";
 import { CLIENT_FILE_PURPOSES } from "./project-file-purposes";
@@ -162,10 +164,7 @@ async function markEdited(
   { phaseId, purpose }: { phaseId: string | null; purpose: FilePurpose },
 ) {
   if (!phaseId || !CLIENT_FILE_PURPOSES.includes(purpose)) return;
-  await tx
-    .update(projectPhases)
-    .set({ approval: "edited" })
-    .where(and(eq(projectPhases.id, phaseId), eq(projectPhases.approval, "approved")));
+  await reviewedPartChanged(tx, phaseApprovalStore, phaseId);
 }
 
 async function lockOwner(tx: TenantTx, file: NewFile): Promise<boolean> {

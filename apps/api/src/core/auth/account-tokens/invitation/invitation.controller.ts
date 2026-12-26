@@ -3,11 +3,9 @@ import { RouteConfig } from "@nestjs/platform-fastify";
 import {
   acceptInvitationSchema,
   checkAccountTokenSchema,
-  sendInvitationSchema,
   type AcceptInvitation,
   type CheckAccountToken,
   type Invitation,
-  type SendInvitation,
   type SignInReply,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
@@ -15,10 +13,8 @@ import type { FastifyReply } from "fastify";
 import { CurrentActor } from "../../../audit/current-actor";
 import type { ApiRequest } from "../../../http/api-request";
 import { ZodPipe } from "../../../http/zod.pipe";
-import { RequirePermission } from "../../../permissions/permission.guard";
 import { CurrentAgency } from "../../../tenancy/tenant.guard";
-import { CurrentSession, Public } from "../../auth.guard";
-import type { ActiveSession } from "../../sessions/session.service";
+import { Public } from "../../auth.guard";
 import { BrowserSessions } from "../../sessions/browser-sessions";
 import { SIGN_IN_RATE_LIMIT } from "../../sign-in-rate-limit";
 import { SignInGate } from "../../two-step/sign-in-gate";
@@ -31,19 +27,6 @@ export class InvitationController {
     private readonly gate: SignInGate,
     private readonly browsers: BrowserSessions,
   ) {}
-
-  /** Staff only for now; inviting clients joins it with the people screens. */
-  @Post()
-  @RequirePermission("staff.manage")
-  @HttpCode(HttpStatus.ACCEPTED)
-  async send(
-    @CurrentAgency() agency: AgencyRow,
-    @CurrentSession() session: ActiveSession,
-    @Body(new ZodPipe(sendInvitationSchema)) input: SendInvitation,
-    @CurrentActor() actor: Actor,
-  ): Promise<void> {
-    await this.invitations.send(agency, input, session.user, actor);
-  }
 
   @Post("check")
   @Public()

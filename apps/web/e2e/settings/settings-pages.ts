@@ -10,6 +10,38 @@ export async function openSection(page: Page, m: Copy, tile: string) {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(tile);
 }
 
+/** Calls the API as the signed-in Director, from the agency's own origin. */
+export async function api<T>(page: Page, method: string, path: string, body?: object): Promise<T> {
+  const reply = await page.evaluate(
+    async ([method, path, body]) => {
+      const res = await fetch(`/api${path}`, {
+        method: method!,
+        ...(body && { headers: { "content-type": "application/json" }, body }),
+      });
+      return { ok: res.ok, text: await res.text() };
+    },
+    [method, path, body ? JSON.stringify(body) : null],
+  );
+  expect(reply.ok, `${method} ${path}: ${reply.text}`).toBe(true);
+  return (reply.text ? JSON.parse(reply.text) : null) as T;
+}
+
+export const emailFor = (name: string, subdomain: string) =>
+  `${name.split(" ").join("-").toLowerCase()}@${subdomain}.test`;
+
+/** Adds an invited Admin of a test's own, through the API. */
+export async function inviteStaff(page: Page, subdomain: string, name: string) {
+  const email = emailFor(name, subdomain);
+  const { id } = await api<{ id: string }>(page, "POST", "/settings/staff", {
+    name,
+    email,
+    role: "admin",
+    departmentId: null,
+    reportsToId: null,
+  });
+  return { id, name, email };
+}
+
 /** A unique word per run and project, so parallel runs never share a record. */
 export const uniqueName = (prefix: string, project: string) =>
   `${prefix} ${project} ${Date.now().toString(36)}`;

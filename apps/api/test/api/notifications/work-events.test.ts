@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { contentTestbed, createPost } from "../content/content-testbed";
+import { answerApproval } from "../support/answer-approval";
 import { projectBody } from "../support/project-fixtures";
 import { newestNotice } from "./notices";
 import { freshAddress, hostOf, originOf } from "../support/test-app";
@@ -17,7 +18,7 @@ describe("content approval", () => {
       target: { id },
     });
 
-    await bed.f.call(bed.as.client, "POST", `/api/content/${id}/approval/answer`, {
+    await answerApproval(bed.f, bed.as.client, `/api/content/${id}`, {
       answer: "approved",
       comment: null,
     });

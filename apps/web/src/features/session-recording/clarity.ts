@@ -1,3 +1,4 @@
+import type { ClarityProject } from "./clarity-project";
 import { hideLinkTargets } from "./hide-link-targets";
 
 type ClarityCall = [command: string, ...args: unknown[]];
@@ -26,19 +27,22 @@ function queueCalls(): Clarity {
 /**
  * Loads Microsoft Clarity, once. The whole page is masked, over whatever the
  * Clarity project is set to, so names, messages and files never leave the
- * portal. Nobody is asked, so no consent is reported: Clarity then records
- * without cookies where it requires consent (EEA, UK, Switzerland). Its
- * own snippet is an inline script, which the Content-Security-Policy refuses.
+ * portal. A site with sample data can show its text instead; Clarity still
+ * masks every form field, and the rich text editor masks itself. Nobody is
+ * asked, so no consent is reported: Clarity then records without cookies where
+ * it requires consent (EEA, UK, Switzerland). Its own snippet is an inline
+ * script, which the Content-Security-Policy refuses.
  */
-export function startClarity(projectId: string) {
+export function startClarity({ id, showsText }: ClarityProject) {
   if (window.clarity) return;
-  document.documentElement.setAttribute("data-clarity-mask", "true");
+  const privacy = showsText ? "data-clarity-unmask" : "data-clarity-mask";
+  document.documentElement.setAttribute(privacy, "true");
   hideLinkTargets();
 
   window.clarity = queueCalls();
 
   const script = document.createElement("script");
   script.async = true;
-  script.src = `${SCRIPT_ORIGIN}/tag/${projectId}`;
+  script.src = `${SCRIPT_ORIGIN}/tag/${id}`;
   document.head.append(script);
 }

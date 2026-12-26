@@ -1,0 +1,28 @@
+{
+  "workForm": {
+    "link": "Lien",
+    "linkInvalid": "Saisissez une adresse web commençant par http:// ou https://",
+    "priority": "Priorité",
+    "dueDate": "Échéance",
+    "notes": "Notes pour l'équipe",
+    "noNotes": "Pas encore de notes.",
+    "when": "Date de sortie",
+    "date": "Date de publication",
+    "time": "Heure",
+    "timeRequired": "Choisissez l'heure de publication.",
+    "pastDate": "Choisissez aujourd'hui ou un jour suivant.",
+    "saveDraft": "Enregistrer le brouillon",
+    "saveChanges": "Enregistrer les modifications",
+    "saveAndAsk": "Enregistrer et demander",
+    "unpublish": {
+      "action": "Dépublier",
+      "title": "Dépublier ?",
+      "body": "Il redevient un brouillon et le client ne le voit plus. Tout son contenu est conservé et sa date reste celle prévue."
+    },
+    "saved": "{{name}} a été enregistrée.",
+    "filesFailed": "Enregistré, mais ces fichiers n'ont pas été mis à jour : {{names}}. Réessayez.",
+    "heldBack": "Enregistré sans être publié, car ces fichiers n'ont pas été mis à jour : {{names}}. Corrigez-les, puis publiez.",
+    "publishFailed": "Enregistré, mais la publication a échoué. Ouvrez-le et réessayez de publier.",
+    "stale": "Quelqu'un d'autre a modifié ceci pendant que vous l'éditiez. Rechargez la page pour voir ses changements."
+  }
+}

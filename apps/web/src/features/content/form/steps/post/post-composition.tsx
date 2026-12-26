@@ -1,6 +1,14 @@
-import { CONTENT_IMAGE_LIMIT, CONTENT_SHAPES, type StoredFile } from "@cpsdesk/contracts";
-import { Controller, type UseFormReturn } from "react-hook-form";
+import {
+  CONTENT_CAPTION_TEXT_MAX_LENGTH,
+  CONTENT_IMAGE_LIMIT,
+  CONTENT_LINK_MAX_LENGTH,
+  CONTENT_SHAPES,
+  type StoredFile,
+} from "@cpsdesk/contracts";
+import { Controller, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { LinkField } from "@/features/work-form/fields/link-field";
+import { RichTextField } from "@/features/work-form/fields/rich-text-field";
 import { FilesBlock } from "@/shared/ui/files/files-block";
 import { FilesField, type FileChanges } from "@/shared/ui/files/files-field";
 import { Segmented } from "@/shared/ui/segmented";
@@ -8,10 +16,8 @@ import { SHAPE_TILES } from "../../../shape/shape-classes";
 import { ShapeFrame } from "../../../shape/shape-frame";
 import { ShapeLayout } from "../../../shape/shape-layout";
 import type { PostFormValues } from "../../model/post-form-schema";
-import { PostWordsFields } from "./post-words-fields";
 
 interface PostCompositionProps {
-  form: UseFormReturn<PostFormValues>;
   saved: readonly StoredFile[];
   images: FileChanges;
   onImages: (changes: FileChanges) => void;
@@ -19,8 +25,9 @@ interface PostCompositionProps {
 }
 
 /** The post's shape, with its images and words laid out the way that shape will show them. */
-export function PostComposition({ form, saved, images, onImages, disabled }: PostCompositionProps) {
+export function PostComposition({ saved, images, onImages, disabled }: PostCompositionProps) {
   const { t } = useTranslation();
+  const form = useFormContext<PostFormValues>();
   const shape = form.watch("shape");
   return (
     <>
@@ -58,7 +65,16 @@ export function PostComposition({ form, saved, images, onImages, disabled }: Pos
             </FilesBlock>
           </div>
         }
-        words={<PostWordsFields form={form} />}
+        words={
+          <>
+            <RichTextField<PostFormValues>
+              name="caption"
+              label={t("content.form.caption")}
+              maxText={CONTENT_CAPTION_TEXT_MAX_LENGTH}
+            />
+            <LinkField maxLength={CONTENT_LINK_MAX_LENGTH} />
+          </>
+        }
       />
     </>
   );

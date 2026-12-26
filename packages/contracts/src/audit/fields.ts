@@ -13,6 +13,10 @@ export const AUDIT_STATUS_SETS = [
 ] as const;
 export type AuditStatusSet = (typeof AUDIT_STATUS_SETS)[number];
 
+/** What was stored for a permission; "inherited" leaves it to the role, or to the default. */
+export const PERMISSION_CHOICES = ["allowed", "denied", "inherited"] as const;
+export type PermissionChoiceName = (typeof PERMISSION_CHOICES)[number];
+
 /**
  * How Tracking shows one before/after value. People arrive as user ids and
  * leave the API as names.
@@ -26,6 +30,8 @@ export type AuditFieldKind =
   | { kind: "percent" }
   | { kind: "person" }
   | { kind: "people" }
+  /** Each permission that changed; Tracking shows one line for each. */
+  | { kind: "permissions" }
   | { kind: "status"; of: AuditStatusSet };
 
 export const text = { kind: "text" } as const;
@@ -36,4 +42,5 @@ export const minutes = { kind: "minutes" } as const;
 export const percent = { kind: "percent" } as const;
 export const person = { kind: "person" } as const;
 export const people = { kind: "people" } as const;
+export const permissions = { kind: "permissions" } as const;
 export const status = (of: AuditStatusSet) => ({ kind: "status", of }) as const;

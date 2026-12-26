@@ -8,6 +8,7 @@ export * from "./slides/requests";
 export * from "./slides/replies";
 export * from "./staff/requests";
 export * from "./staff/replies";
+export * from "./staff/handover";
 export * from "./permissions/requests";
 export * from "./permissions/replies";
 export * from "./departments/requests";

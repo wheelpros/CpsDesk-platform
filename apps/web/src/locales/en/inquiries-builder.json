@@ -6,21 +6,13 @@
       "editTitle": "Edit inquiry",
       "editSubtitle": "Changes show on the form straight away.",
       "backToInquiry": "Back to inquiry",
-      "back": "Back",
-      "next": "Next",
       "create": "Create inquiry",
       "save": "Save changes",
       "created": "{{name}} is ready to share.",
       "saved": "{{name}} was saved.",
       "stale": "Someone else changed this inquiry while you were editing. Reload to see their changes, then make yours again.",
-      "fixSteps": "Check {{steps}} before saving.",
-      "leave": {
-        "title": "Leave without saving?",
-        "body": "Your changes to this inquiry will be lost."
-      },
       "steps": {
         "label": "Inquiry steps",
-        "needsFix": "needs a fix",
         "details": {
           "title": "Details",
           "audience": "Visitors see",

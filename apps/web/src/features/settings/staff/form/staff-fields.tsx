@@ -1,24 +1,25 @@
-import {
-  ASSIGNABLE_STAFF_ROLES,
-  type AssignableStaffRole,
-  type StaffMember,
-} from "@cpsdesk/contracts";
+import type { StaffMember } from "@cpsdesk/contracts";
 import { useQuery } from "@tanstack/react-query";
+import type { ReactNode } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { staffOptionsQuery } from "../staff-api";
+import { RetryNotice } from "../retry-notice";
+import { RoleField } from "./role-field";
 import type { StaffForm } from "./staff-form-schema";
 import { StaffPicker } from "./staff-picker";
 
 interface StaffFieldsProps {
   form: UseFormReturn<StaffForm>;
+  /** null while inviting someone new. */
   person: StaffMember | null;
+  /** What a newly picked role would do, right under the role. */
+  roleChange?: ReactNode;
 }
 
-export function StaffFields({ form, person }: StaffFieldsProps) {
+export function StaffFields({ form, person, roleChange }: StaffFieldsProps) {
   const { t } = useTranslation();
   const options = useQuery(staffOptionsQuery);
   const { errors } = form.formState;
@@ -34,6 +35,7 @@ export function StaffFields({ form, person }: StaffFieldsProps) {
             id={id}
             dir="auto"
             autoComplete="off"
+            aria-required
             aria-describedby={describedBy}
             aria-invalid={isInvalid || undefined}
             {...form.register("name", { onChange: () => form.clearErrors("name") })}
@@ -52,6 +54,7 @@ export function StaffFields({ form, person }: StaffFieldsProps) {
               type="email"
               dir="ltr"
               autoComplete="off"
+              aria-required
               aria-describedby={describedBy}
               aria-invalid={isInvalid || undefined}
               {...form.register("email", { onChange: () => form.clearErrors("email") })}
@@ -59,35 +62,11 @@ export function StaffFields({ form, person }: StaffFieldsProps) {
           )}
         </FormField>
       )}
-      <FormField
-        label={t("settings.staff.form.role")}
-        hint={person && !person.can.role ? t("settings.staff.form.ownRole") : undefined}
-      >
-        {({ id, describedBy }) => (
-          <Controller
-            control={form.control}
-            name="role"
-            render={({ field }) => (
-              <Select
-                value={field.value}
-                onValueChange={(value) => field.onChange(value as AssignableStaffRole)}
-                disabled={Boolean(person && !person.can.role)}
-              >
-                <SelectTrigger id={id} aria-describedby={describedBy}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {ASSIGNABLE_STAFF_ROLES.map((role) => (
-                    <SelectItem key={role} value={role}>
-                      {t(`roles.${role}`)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
-          />
-        )}
-      </FormField>
+      <RoleField form={form} person={person} />
+      {roleChange}
+      {options.isError && (
+        <RetryNotice message={t("settings.staff.form.optionsFailed")} query={options} />
+      )}
       <Controller
         control={form.control}
         name="departmentId"
@@ -111,6 +90,7 @@ export function StaffFields({ form, person }: StaffFieldsProps) {
         render={({ field }) => (
           <StaffPicker
             label={t("settings.staff.form.reportsTo")}
+            hint={t("settings.staff.form.reportsToHint")}
             noneLabel={t("settings.staff.form.noManager")}
             search={t("settings.staff.form.searchPeople")}
             empty={t("settings.staff.form.noPeople")}
@@ -118,7 +98,6 @@ export function StaffFields({ form, person }: StaffFieldsProps) {
             current={person?.reportsTo ?? null}
             value={field.value}
             onChange={field.onChange}
-            disabled={Boolean(person && !person.can.manager)}
             people
           />
         )}

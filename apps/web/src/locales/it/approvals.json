@@ -20,7 +20,7 @@
     "withdrawn": "La richiesta di approvazione è stata ritirata.",
     "notAsked": "L'approvazione del cliente non è ancora stata chiesta.",
     "askOnSave": "Chiedi l'approvazione del cliente",
-    "askOnSaveHint": "La richiesta parte al salvataggio. L'approvazione non pubblica nulla.",
+    "askOnSaveHint": "Viene chiesto dopo il salvataggio. Nulla è pubblicato finché non pubblichi tu.",
     "askFailed": "Salvato, ma non è stato possibile chiedere l'approvazione al cliente. Riprova dalla scheda Approvazione.",
     "savedAndAsked": "{{name}}: salvataggio completato e invio al cliente per l'approvazione.",
     "history": "Cronologia approvazioni",
@@ -42,7 +42,10 @@
       "requestChanges": "Richiedi modifiche",
       "approved": "Grazie, la tua approvazione è stata inviata.",
       "changesSent": "Le tue modifiche sono state inviate al team.",
-      "alreadyAnswered": "Questa richiesta ha già ricevuto una risposta."
-    }
+      "alreadyAnswered": "Questa richiesta ha già ricevuto una risposta.",
+      "revised": "Il team ha modificato questo contenuto prima che arrivasse la tua risposta. Guarda la nuova versione, poi rispondi.",
+      "updated": "Aggiornato dal team il {{date}}. Questa è l'ultima versione."
+    },
+    "updatedOn": "Aggiornato il {{date}}"
   }
 }

@@ -20,7 +20,7 @@
     "withdrawn": "Se ha retirado la solicitud de aprobación.",
     "notAsked": "Aún no se ha pedido la aprobación del cliente.",
     "askOnSave": "Pedir la aprobación del cliente",
-    "askOnSaveHint": "Se le pide al guardar. Aprobar no publica nada.",
+    "askOnSaveHint": "Se le pregunta al guardar. Nada se publica hasta que lo publiques tú.",
     "askFailed": "Se ha guardado, pero no se ha podido pedir la aprobación del cliente. Inténtalo de nuevo desde la pestaña de aprobación.",
     "savedAndAsked": "Se ha guardado {{name}} y se ha enviado al cliente para su aprobación.",
     "history": "Historial de aprobación",
@@ -42,7 +42,10 @@
       "requestChanges": "Solicitar cambios",
       "approved": "Gracias, hemos enviado tu aprobación.",
       "changesSent": "Tus cambios se han enviado al equipo.",
-      "alreadyAnswered": "Esta solicitud ya tiene respuesta."
-    }
+      "alreadyAnswered": "Esta solicitud ya tiene respuesta.",
+      "revised": "El equipo ha cambiado esto antes de que llegara tu respuesta. Mira la nueva versión y responde después.",
+      "updated": "El equipo lo actualizó el {{date}}. Esta es la última versión."
+    },
+    "updatedOn": "Actualizado el {{date}}"
   }
 }

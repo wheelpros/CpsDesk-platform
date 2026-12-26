@@ -43,6 +43,14 @@ export function isSettingsSection(value: string): value is SettingsSection {
   return (SETTINGS_SECTIONS as readonly string[]).includes(value);
 }
 
+/** The browser tab's title for a section's own page. */
+export function sectionTitleKey(pathname: string): string | undefined {
+  const [, section] = /^\/settings\/([^/]+)\/?$/.exec(pathname) ?? [];
+  return section && isSettingsSection(section)
+    ? `settings.sections.${SECTIONS[section].key}.title`
+    : undefined;
+}
+
 /**
  * Whether this person may open a section. Connected apps is the Director's
  * alone and exists only on the pilot site, so no permission opens it.

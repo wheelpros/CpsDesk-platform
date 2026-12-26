@@ -68,6 +68,10 @@
     "typeToConfirm": "Geben Sie {{word}} zur Bestätigung ein",
     "leave": "Verlassen",
     "stay": "Weiterarbeiten",
+    "leaveForm": {
+      "title": "Ohne Speichern verlassen?",
+      "body": "Ihre Änderungen sind noch nicht gespeichert."
+    },
     "pager": {
       "showing": "{{from}}–{{to}} von {{total}}",
       "previous": "Zurück",
@@ -115,6 +119,12 @@
       "undo": "Rückgängig",
       "save": "Änderungen speichern",
       "saved": "Änderungen gespeichert."
+    },
+    "steps": {
+      "needsFix": "Muss korrigiert werden",
+      "fix": "Korrigieren Sie die markierten Felder in: {{steps}}.",
+      "back": "Zurück",
+      "next": "Weiter"
     }
   },
   "demo": {

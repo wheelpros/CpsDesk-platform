@@ -1,4 +1,4 @@
-import { isUniqueViolation } from "../unique-violation";
+import { isUniqueViolation } from "../constraint-violations";
 
 export class AgencyExistsError extends Error {
   constructor(subdomain: string) {

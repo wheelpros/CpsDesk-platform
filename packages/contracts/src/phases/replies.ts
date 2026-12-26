@@ -161,7 +161,11 @@ export type Phase = z.infer<typeof phaseSchema>;
 export const phaseTeamOptionsSchema = z.object({ people: z.array(projectStaffMemberSchema) });
 export type PhaseTeamOptions = z.infer<typeof phaseTeamOptionsSchema>;
 
-export const createdPhaseSchema = z.object({ id: z.uuid() });
+export const createdPhaseSchema = z.object({
+  id: z.uuid(),
+  /** False when an earlier try with the same key had already made it, as it was sent then. */
+  isNew: z.boolean(),
+});
 export type CreatedPhase = z.infer<typeof createdPhaseSchema>;
 
 /** A dated phase on a client's profile calendar and Daily Schedule. */

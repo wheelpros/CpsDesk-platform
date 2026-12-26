@@ -1,5 +1,5 @@
 import type { ContentStage } from "@cpsdesk/contracts";
-import { currentAgency, sql, type SQL } from "@cpsdesk/db";
+import { agencyMoment, sql, type SQL } from "@cpsdesk/db";
 import type { ContentViewer } from "./content-viewer";
 
 /*
@@ -8,21 +8,21 @@ import type { ContentViewer } from "./content-viewer";
  * would bind to the subquery's own table.
  */
 
-const agencyZone = sql`(select a.time_zone from agencies a where a.id = ${currentAgency})`;
-
 /** The moment a dated post goes out, in the agency's time zone. */
-const goesOutAt = sql`(("content_posts"."date" + coalesce("content_posts"."time", time '00:00'))
-  at time zone ${agencyZone})`;
+export const postGoesLiveAt = agencyMoment(
+  sql`"content_posts"."date"`,
+  sql`"content_posts"."time"`,
+);
 
 /** Published, and its date and time (if any) have come. */
 export const postIsLive = sql<boolean>`("content_posts"."status" = 'published'
-  and ("content_posts"."date" is null or ${goesOutAt} <= now()))`;
+  and ("content_posts"."date" is null or ${postGoesLiveAt} <= now()))`;
 
 /** A post waiting for its client's answer shows as such whatever its status. */
 export const postStage = sql<ContentStage>`case
   when "content_posts"."approval" = 'pending' then 'awaiting'
   when "content_posts"."status" = 'draft' then 'draft'
-  when "content_posts"."date" is not null and ${goesOutAt} > now() then 'scheduled'
+  when "content_posts"."date" is not null and ${postGoesLiveAt} > now() then 'scheduled'
   else 'live' end`;
 
 export const isOnPost = (userId: string) => sql<boolean>`("content_posts"."created_by" = ${userId}

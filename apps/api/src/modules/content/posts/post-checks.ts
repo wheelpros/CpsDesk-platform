@@ -23,11 +23,12 @@ export class PostChecks {
     viewer: StaffViewer,
     input: CreatePost | UpdatePost,
   ): Promise<PostValues> {
-    const publishes = input.publishNow || input.date !== null;
+    const publishes = !input.keepDraft && (input.publishNow || input.date !== null);
+    const publishesNow = publishes && input.publishNow;
     if (publishes && !canPublish(viewer)) {
       throw new ForbiddenException("Only someone who can publish schedules or publishes posts");
     }
-    if (!input.publishNow && input.date && !input.time) {
+    if (publishes && !publishesNow && !input.time) {
       throw new BadRequestException("time: a scheduled post needs its time");
     }
     if (input.clientId === null && !canPublish(viewer)) {
@@ -51,8 +52,8 @@ export class PostChecks {
       priority: input.priority,
       dueDate: input.dueDate,
       notes: input.notes,
-      date: input.publishNow ? null : input.date,
-      time: input.publishNow || !input.date ? null : input.time,
+      date: publishesNow ? null : input.date,
+      time: publishesNow || !input.date ? null : input.time,
       status: publishes ? "published" : "draft",
     };
   }

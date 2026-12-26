@@ -4,15 +4,14 @@ import {
   accountTokens,
   and,
   eq,
-  gt,
   isNull,
   recordAudit,
   sessions,
+  sql,
   users,
   withTenant,
   type Actor,
   type Db,
-  type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../database/database.module";
 import { forgetDevices } from "../devices/known-devices.repository";
@@ -21,6 +20,7 @@ import {
   issueAccountToken,
   type NewAccountToken,
 } from "./issue-account-token.repository";
+import { liveToken, spendToken } from "./spend-token.repository";
 import type { UserRow } from "../sessions/sessions.repository";
 
 export type AccountTokenRow = typeof accountTokens.$inferSelect;
@@ -44,7 +44,10 @@ export class AccountTokensRepository {
         action,
         targetType: "user",
         targetId: link.userId,
-        after: { expiresAt: link.expiresAt.toISOString() },
+        after: {
+          expiresAt: link.expiresAt.toISOString(),
+          ...(link.newEmail && { email: link.newEmail }),
+        },
       });
       return token;
     });
@@ -95,21 +98,15 @@ export class AccountTokensRepository {
     action: AuditAction,
   ): Promise<UserRow | null> {
     return withTenant(this.db, agencyId, async (tx) => {
-      const [found] = await liveToken(tx, change.tokenHash, change.purpose);
+      const found = await spendToken(tx, change.tokenHash, change.purpose);
       if (!found) return null;
-      const spent = await tx
-        .update(accountTokens)
-        .set({ usedAt: new Date() })
-        .where(and(eq(accountTokens.id, found.token.id), isNull(accountTokens.usedAt)))
-        .returning({ id: accountTokens.id });
-      if (!spent.length) return null;
 
       const [user] = await tx
         .update(users)
         .set({
           passwordHash: change.passwordHash,
           passwordChangedAt: new Date(),
-          ...(change.name && { name: change.name }),
+          ...(change.name && { name: change.name, version: sql`${users.version} + 1` }),
         })
         .where(eq(users.id, found.user.id))
         .returning();
@@ -132,24 +129,4 @@ export class AccountTokensRepository {
       return user!;
     });
   }
-}
-
-function liveToken(tx: TenantTx, tokenHash: string, purpose: AccountTokenRow["purpose"]) {
-  return tx
-    .select({ token: accountTokens, user: users })
-    .from(accountTokens)
-    .innerJoin(
-      users,
-      and(eq(users.agencyId, accountTokens.agencyId), eq(users.id, accountTokens.userId)),
-    )
-    .where(
-      and(
-        eq(accountTokens.tokenHash, tokenHash),
-        eq(accountTokens.purpose, purpose),
-        isNull(accountTokens.usedAt),
-        gt(accountTokens.expiresAt, new Date()),
-        eq(users.status, "active"),
-      ),
-    )
-    .for("update", { of: accountTokens });
 }

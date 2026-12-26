@@ -10,6 +10,7 @@ import { meetingInvite } from "./meeting-invite";
 import { meetingEmail, type MeetingEvent } from "./meeting.email";
 import {
   clientRecipients,
+  hostRecipient,
   isSamePerson,
   teamRecipients,
   type Recipient,
@@ -21,6 +22,7 @@ const INVITES: Partial<Record<MeetingEvent, "request" | "cancel">> = {
   booked: "request",
   moved: "request",
   handed_over: "cancel",
+  host_assigned: "request",
   confirmed: "request",
   picked: "request",
   cancelled: "cancel",
@@ -94,6 +96,23 @@ export class MeetingNotifier {
     await this.send(agency, found, "handed_over", without(before, now), null);
   }
 
+  /** Someone else hosts it from now on: the client hears who, and the new host that it is theirs. */
+  async hostChanged(agency: AgencyRow, meetingId: string, actorUserId: string) {
+    const found = await this.people.peopleOf(agency.id, meetingId, actorUserId);
+    if (!found?.host) return;
+    const { host } = found;
+    await this.send(
+      agency,
+      { ...found, actor: host },
+      "new_host",
+      clientRecipients(found, actorUserId),
+      null,
+    );
+    if (host.id !== actorUserId) {
+      await this.send(agency, found, "host_assigned", [hostRecipient(found.meeting, host)], null);
+    }
+  }
+
   /** Something the client side did, told to the team. */
   async toTeam(
     agency: AgencyRow,
@@ -151,7 +170,9 @@ export class MeetingNotifier {
     actorName: string,
     note: string | null,
   ) {
-    const kind = INVITES[event];
+    // One nobody has agreed to yet isn't in the client's calendar either.
+    const isUnsettled = event === "host_assigned" && meeting.status !== "confirmed";
+    const kind = isUnsettled ? undefined : INVITES[event];
     const { startsAt, durationMinutes, timeZone } = meeting;
     const invite =
       kind && startsAt && durationMinutes

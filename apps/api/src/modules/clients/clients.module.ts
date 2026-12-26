@@ -11,6 +11,11 @@ import { ClientScopeService } from "./client-scope";
 import { ClientStaffController } from "./staff/client-staff.controller";
 import { ClientStaffRepository } from "./staff/client-staff.repository";
 import { ClientStaffService } from "./staff/client-staff.service";
+import { ClientTeamNotifier } from "./staff/client-team.notifier";
+import { ClientWorkRepository } from "./handover/client-work.repository";
+import { ClientWork } from "./handover/client-work.service";
+import { ClientManagersRepository } from "./managers/client-managers.repository";
+import { ClientManagers } from "./managers/client-managers.service";
 import { CompanyDirectoryRepository } from "./directory/company-directory.repository";
 import { CompanyDirectoryService } from "./directory/company-directory.service";
 import { ClientsController } from "./clients.controller";
@@ -45,6 +50,11 @@ import { ClientTeamService } from "./team/client-team.service";
     ClientInvitesRepository,
     ClientStaffService,
     ClientStaffRepository,
+    ClientTeamNotifier,
+    ClientWork,
+    ClientWorkRepository,
+    ClientManagers,
+    ClientManagersRepository,
     ClientAccountsService,
     ClientAccountsRepository,
     SignUpQueueService,
@@ -63,6 +73,8 @@ import { ClientTeamService } from "./team/client-team.service";
     ClientStaffService,
     ClientAccountsService,
     SignUpQueueService,
+    ClientWork,
+    ClientManagers,
   ],
 })
 export class ClientsModule {}

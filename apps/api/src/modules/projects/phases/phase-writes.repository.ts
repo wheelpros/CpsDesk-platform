@@ -10,6 +10,9 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
+import { reviewedPartChanged } from "../../approvals/approval-flow.repository";
+import { phaseApprovalStore } from "./approval/phase-approval-store.repository";
+import { isStale, type SaveBase } from "../../../core/database/save-base";
 import { claimClientNotice } from "./client-notice.repository";
 import { recomputeCompletion } from "./phase-completion.repository";
 import { addTeammates, syncTeammates } from "./phase-team-writes.repository";
@@ -60,7 +63,14 @@ export class PhaseWritesRepository {
     return withTenant(this.db, agencyId, async (tx) => {
       const [made] = await tx
         .insert(projectPhases)
-        .values({ agencyId, projectId, ...values, createdBy: actor.userId, idempotencyKey })
+        .values({
+          agencyId,
+          projectId,
+          ...values,
+          createdBy: actor.userId,
+          idempotencyKey,
+          lastSaveKey: idempotencyKey,
+        })
         .onConflictDoNothing()
         .returning({ id: projectPhases.id });
       if (!made) {
@@ -92,7 +102,7 @@ export class PhaseWritesRepository {
   async update(
     agencyId: string,
     phaseId: string,
-    version: number,
+    base: SaveBase,
     values: PhaseValues,
     teammates: readonly TeammateValues[],
     actor: Actor,
@@ -104,15 +114,19 @@ export class PhaseWritesRepository {
         .where(eq(projectPhases.id, phaseId))
         .for("update");
       if (!before) return "gone";
-      if (before.version !== version) return "stale";
-      const approval =
-        before.approval === "approved" && reviewedChanged(before, values)
-          ? "edited"
-          : before.approval;
+      if (isStale(before, base)) return "stale";
       await tx
         .update(projectPhases)
-        .set({ ...values, approval, version: before.version + 1, updatedAt: new Date() })
+        .set({
+          ...values,
+          version: before.version + 1,
+          lastSaveKey: base.saveKey ?? null,
+          updatedAt: new Date(),
+        })
         .where(eq(projectPhases.id, phaseId));
+      if (reviewedChanged(before, values)) {
+        await reviewedPartChanged(tx, phaseApprovalStore, phaseId);
+      }
       await syncTeammates(tx, agencyId, phaseId, teammates, actor);
       await recomputeCompletion(tx, phaseId);
       await recordAudit(tx, agencyId, actor, {

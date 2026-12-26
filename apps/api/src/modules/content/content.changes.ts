@@ -24,7 +24,14 @@ function picture(imageUrl?: string) {
   return { url: imageUrl, limit: CONTENT_IMAGE_MAX_BYTES, convert: toStoredImage };
 }
 
-const unpublished = { publishNow: false, date: null, time: null };
+const unplanned = { date: null, time: null };
+/** A draft whatever its date: a connected app never schedules through these tools. */
+const draftOf = ({ date, time }: Pick<CreatePost, "date" | "time">) => ({
+  date,
+  time,
+  publishNow: false,
+  keepDraft: true,
+});
 @Injectable()
 export class ContentChanges {
   constructor(
@@ -78,7 +85,7 @@ export class ContentChanges {
         "create_content_draft",
         "Create a content draft without scheduling or publishing.",
         async (ctx, { imageUrl, ...fields }) => {
-          const input = { ...fields, ...unpublished, idempotencyKey: ctx.key };
+          const input = { ...fields, ...draftOf(unplanned), idempotencyKey: ctx.key };
           const state = await this.check(ctx, input, []);
           return {
             state,
@@ -98,8 +105,9 @@ export class ContentChanges {
           const { agency, user, actor } = ctx;
           const post = await this.posts.get(agency.id, user, id);
           requireChange(post.view === "staff" && !post.published && post.can.edit);
+          requireChange(!post.clientLocked || fields.clientId === (post.client?.id ?? null));
           if (imageUrl) requireChange(post.images.length < CONTENT_IMAGE_LIMIT);
-          const input = { ...fields, ...unpublished, version: post.version };
+          const input = { ...fields, ...draftOf(post), version: post.version };
           const already = post.teammates.map((t) => t.id);
           if (!post.can.manage) requireChange(!input.teammates.length);
           const state = await this.check(ctx, input, already);

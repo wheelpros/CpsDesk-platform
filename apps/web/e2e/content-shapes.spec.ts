@@ -9,8 +9,20 @@ import { expectFits, isPhone, signIn, unique } from "./support/portal";
 type Copy = typeof en.content;
 
 const AGENCIES = [
-  { name: "English", subdomain: "acme", m: en.content, files: en.projects.files },
-  { name: "Arabic", subdomain: "beta", m: ar.content as Copy, files: ar.projects.files },
+  {
+    name: "English",
+    subdomain: "acme",
+    m: en.content,
+    form: en.workForm,
+    files: en.projects.files,
+  },
+  {
+    name: "Arabic",
+    subdomain: "beta",
+    m: ar.content as Copy,
+    form: ar.workForm,
+    files: ar.projects.files,
+  },
 ] as const;
 
 const SHAPES = [
@@ -18,12 +30,14 @@ const SHAPES = [
   { shape: "landscape", ratio: 16 / 9, beside: false },
 ] as const;
 
-for (const { name, subdomain, m, files } of AGENCIES) {
+for (const { name, subdomain, m, form, files } of AGENCIES) {
   for (const { shape, ratio, beside } of SHAPES) {
     test(`a ${shape} post in ${name} is laid out by its shape`, async ({ page }, info) => {
       const caption = unique("Words of the post");
       await signIn(page, subdomain, `director@${subdomain}.test`);
       await page.goto(agencyUrl(subdomain, "/content/new"));
+      await page.getByRole("combobox", { name: m.form.client }).click();
+      await page.getByRole("option", { name: m.form.publicClient }).click();
       await page.getByLabel(m.form.title, { exact: true }).fill(unique("Shaped"));
       await page.getByRole("button", { name: m.shape[shape], exact: true }).click();
       await page
@@ -32,7 +46,7 @@ for (const { name, subdomain, m, files } of AGENCIES) {
         .setInputFiles(await pngFile(page));
       await page.getByRole("textbox", { name: m.form.caption }).fill(caption);
       await expectFits(page);
-      await page.getByRole("button", { name: m.form.saveDraft, exact: true }).click();
+      await page.getByRole("button", { name: form.saveDraft, exact: true }).click();
 
       await expect(page).toHaveURL(/\/content\/[0-9a-f-]{36}$/);
       const post = page.getByRole("region", { name: m.details.tabs.post, exact: true });

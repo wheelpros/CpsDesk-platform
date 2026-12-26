@@ -16,6 +16,12 @@
 		default "" ""
 	}
 
+	# Recordings hide all text. Only a site with sample data may show it.
+	map "{$CLARITY_SHOW_TEXT}" {clarity_text} {
+		"true" " show-text"
+		default ""
+	}
+
 	header {
 		Content-Security-Policy "default-src 'self'; script-src 'self'{clarity_origins}; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'{clarity_origins}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 		Strict-Transport-Security "max-age=31536000"
@@ -29,10 +35,10 @@
 	header @assets Cache-Control "public, max-age=31536000, immutable"
 	header /index.html Cache-Control "no-cache"
 
-	handle /clarity-project-id {
+	handle /clarity-project {
 		header Cache-Control "no-cache"
 		header Content-Type "text/plain; charset=utf-8"
-		respond "{clarity_project}"
+		respond "{clarity_project}{clarity_text}"
 	}
 
 	handle {

@@ -5,12 +5,14 @@ import type { ProjectFormOptions, StaffProject } from "@cpsdesk/contracts";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { today } from "@/shared/calendar/calendar-grid";
+import { useAgencyToday } from "@/shared/agency/agency-context";
 import { ApiRequestError } from "@/shared/lib/api";
 import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
+import { LeaveDialog } from "@/shared/ui/leave-dialog";
+import { useUnsavedWork } from "@/shared/ui/use-unsaved-work";
 import { toast } from "@/shared/ui/sonner";
 import { ImagePicker, type ImageChange } from "@/shared/ui/image-picker";
 import { PROJECTS } from "../projects-queries";
@@ -30,6 +32,7 @@ interface ProjectFormProps {
 export function ProjectForm({ options, project }: ProjectFormProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const today = useAgencyToday();
   const queryClient = useQueryClient();
   // One key per open form: a retry after a lost answer finds the first project.
   const [idempotencyKey] = useState(() => crypto.randomUUID());
@@ -38,8 +41,9 @@ export function ProjectForm({ options, project }: ProjectFormProps) {
     resolver: zodResolver(projectForm),
     mode: "onBlur",
     reValidateMode: "onBlur",
-    defaultValues: project ? valuesOf(project) : emptyProject(today()),
+    defaultValues: project ? valuesOf(project) : emptyProject(today),
   });
+  const unsaved = useUnsavedWork(form.formState.isDirty || image !== null);
 
   const save = useMutation({
     mutationFn: (values: ProjectFormValues) =>
@@ -48,6 +52,7 @@ export function ProjectForm({ options, project }: ProjectFormProps) {
       const name = isolate(values.title);
       if (imageFailed) toast.error(t("projects.form.imageFailed", { name }));
       else toast.success(t(project ? "projects.form.saved" : "projects.form.created", { name }));
+      unsaved.release();
       await queryClient.invalidateQueries({ queryKey: PROJECTS });
       await navigate({ to: "/projects/$id", params: { id } });
     },
@@ -97,6 +102,7 @@ export function ProjectForm({ options, project }: ProjectFormProps) {
           {t(project ? "projects.form.save" : "projects.form.create")}
         </Button>
       </div>
+      <LeaveDialog when={unsaved.isUnsaved} />
     </form>
   );
 }

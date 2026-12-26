@@ -46,13 +46,18 @@ export async function teamRecipients(
   answerersForTeam: () => Promise<UserRow[]>,
 ): Promise<Recipient[]> {
   const { meeting, host, requester } = found;
-  const path = `/appointments?meeting=${meeting.id}`;
+  const path = teamPath(meeting);
   const named = unique([host, requester?.kind === "staff" ? requester : null]);
   const answerers = named.length ? named : await answerersForTeam();
   return answerers
     .filter((p) => p.id !== actorUserId && p.status === "active")
     .map((p) => person(p, path));
 }
+
+export const hostRecipient = (meeting: { id: string }, host: UserRow): Recipient =>
+  person(host, teamPath(meeting));
+
+const teamPath = (meeting: { id: string }) => `/appointments?meeting=${meeting.id}`;
 
 function person(user: UserRow, path: string): Recipient {
   return { userId: user.id, email: user.email, name: user.name, locale: user.locale, path };

@@ -2,8 +2,9 @@ import type { StaffMember } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
-import { StaffPerson, StaffStatusBadge } from "./staff-person";
-import { StaffRowMenu } from "./staff-row-menu";
+import { StaffRowMenu } from "./actions/staff-row-menu";
+import { StaffPerson } from "./staff-person";
+import { LastSignIn, StaffStatus } from "./staff-status";
 
 /** A table on wide screens; on a phone one card per person. */
 export function StaffList({ people }: { people: readonly StaffMember[] }) {
@@ -21,6 +22,7 @@ function StaffTable({ people }: { people: readonly StaffMember[] }) {
           <TableHead>{t("settings.staff.columns.department")}</TableHead>
           <TableHead>{t("settings.staff.columns.reportsTo")}</TableHead>
           <TableHead>{t("settings.staff.columns.status")}</TableHead>
+          <TableHead>{t("settings.staff.columns.lastSignIn")}</TableHead>
           <TableHead>
             <span className="sr-only">{t("settings.staff.columns.actions")}</span>
           </TableHead>
@@ -36,7 +38,10 @@ function StaffTable({ people }: { people: readonly StaffMember[] }) {
             <TableCell>{person.department ? <bdi>{person.department.name}</bdi> : "—"}</TableCell>
             <TableCell>{person.reportsTo ? <bdi>{person.reportsTo.name}</bdi> : "—"}</TableCell>
             <TableCell>
-              <StaffStatusBadge person={person} />
+              <StaffStatus person={person} />
+            </TableCell>
+            <TableCell>
+              <LastSignIn person={person} />
             </TableCell>
             <TableCell className="text-end">
               <StaffRowMenu person={person} />
@@ -61,13 +66,16 @@ function StaffCards({ people }: { people: readonly StaffMember[] }) {
           <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-[13px]">
             <Fact label={t("settings.staff.columns.role")}>{t(`roles.${person.role}`)}</Fact>
             <Fact label={t("settings.staff.columns.status")}>
-              <StaffStatusBadge person={person} />
+              <StaffStatus person={person} />
             </Fact>
             <Fact label={t("settings.staff.columns.department")}>
               {person.department ? <bdi>{person.department.name}</bdi> : "—"}
             </Fact>
             <Fact label={t("settings.staff.columns.reportsTo")}>
               {person.reportsTo ? <bdi>{person.reportsTo.name}</bdi> : "—"}
+            </Fact>
+            <Fact label={t("settings.staff.columns.lastSignIn")}>
+              <LastSignIn person={person} />
             </Fact>
           </dl>
         </li>

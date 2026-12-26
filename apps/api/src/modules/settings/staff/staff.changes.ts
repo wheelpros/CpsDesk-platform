@@ -1,8 +1,10 @@
 import { Injectable } from "@nestjs/common";
-import type { UpdateStaff } from "@cpsdesk/contracts";
+import type { StaffFields } from "@cpsdesk/contracts";
 import { change, requireChange, type ChangeContext } from "../../mcp/changes/change";
 import type { RecordNames } from "../../mcp/changes/record-names";
 import { PermissionsSettingsService } from "../permissions/permissions-settings.service";
+import { StaffLeaving } from "./handover/staff-leaving.service";
+import { StaffPeople } from "./staff-people.service";
 import { StaffService } from "./staff.service";
 import type { StaffRow } from "./staff-list.repository";
 
@@ -16,7 +18,7 @@ function current(row: StaffRow) {
   };
 }
 
-type Placement = Pick<UpdateStaff, "departmentId" | "reportsToId">;
+type Placement = Pick<StaffFields, "departmentId" | "reportsToId">;
 
 function placementNames(
   { departmentId, reportsToId }: Placement,
@@ -32,12 +34,14 @@ function placementNames(
 export class StaffChanges {
   constructor(
     private readonly staff: StaffService,
+    private readonly people: StaffPeople,
+    private readonly leaving: StaffLeaving,
     private readonly permissions: PermissionsSettingsService,
   ) {}
 
   // Bind role defaults to invitations and transfers without exposing permissions
   // to a connection approved only for staff.
-  private async defaults(agencyId: string, role: UpdateStaff["role"]) {
+  private async defaults(agencyId: string, role: StaffFields["role"]) {
     const { rows } = await this.permissions.roles(agencyId);
     return rows.map((row) => [row.permission, row[role]]);
   }
@@ -70,14 +74,22 @@ export class StaffChanges {
         "set_staff_active",
         "Activate or deactivate a staff account. Deactivation ends open sessions.",
         async ({ agency, user, actor }, { id, active }) => {
-          const { row, target } = await this.staff.prepareActive(agency.id, user.id, id);
+          const { row, target } = await this.people.allowed(agency.id, user.id, id, "active");
           requireChange(active === (row.status === "deactivated"));
           return {
             state: [row, target, await this.permissions.person(agency.id, id)],
             names: { [id]: row.name },
             about: { status: row.status },
             apply: async () =>
-              (await this.staff.setActive(agency.id, user.id, id, active, actor)).id,
+              (
+                await this.leaving.setActive(
+                  agency,
+                  user,
+                  id,
+                  { active, handOverToId: null },
+                  actor,
+                )
+              ).id,
           };
         },
       ),
@@ -87,7 +99,7 @@ export class StaffChanges {
   private async update(
     { agency, user, actor }: ChangeContext,
     id: string,
-    fields: UpdateStaff | Pick<UpdateStaff, "reportsToId">,
+    fields: StaffFields | Pick<StaffFields, "reportsToId">,
   ) {
     const { row, target, input, placement } = await this.staff.prepareUpdate(
       agency.id,

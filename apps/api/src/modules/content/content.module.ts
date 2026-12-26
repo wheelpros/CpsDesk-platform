@@ -7,6 +7,9 @@ import { ApprovalRecipientsRepository } from "./notify/approval-recipients.repos
 import { ApprovalController } from "./approval/approval.controller";
 import { ApprovalRepository } from "./approval/approval.repository";
 import { ApprovalService } from "./approval/approval.service";
+import { PostGoingLiveRepository } from "./going-live/post-going-live.repository";
+import { PostGoingLiveService } from "./going-live/post-going-live.service";
+import { PublishedNotifier } from "./notify/published-notifier";
 import { ContentPeopleRepository } from "./content-people.repository";
 import { ContentViewerService } from "./content-viewer";
 import { ContentFilesController } from "./files/content-files.controller";
@@ -45,6 +48,9 @@ import { ClientContentService } from "./profile/client-content.service";
     PostChecks,
     PostsRepository,
     PostWritesRepository,
+    PostGoingLiveService,
+    PostGoingLiveRepository,
+    PublishedNotifier,
     OwnPartService,
     OwnPartRepository,
     OwnEstimateRepository,

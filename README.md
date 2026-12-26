@@ -144,7 +144,7 @@ A hub at `/settings` with one page per section (`/settings/<section>`). Only the
 
 - **General**: the portal name (and its Arabic name), legal name, website, support email and WhatsApp, the starting language for new people, and the agency's time zone.
 - **Sign-in page**: up to eight slides (an image up to 10 MB, re-encoded to WebP, with a caption and an optional second line), shown, hidden and reordered. With none, the sign-in page keeps its built-in slides. `GET /api/agency/slides` serves the shown ones to visitors; a ninth answers 409 `slides_full`.
-- **Staff**: invite (a 7-day link by email), edit role, department and manager, resend an invitation, deactivate (which ends the person's sessions) and reactivate. Ten a page, filtered by role, department and status. The rules that keep the Director and each person's own account safe live in `modules/settings/access` and answer with a code the page names (`director.role`, `self.active`, `reports_to_loop` and so on).
+- **Staff**: invite (a 7-day link by email), edit role, department and manager, resend an invitation, deactivate (which ends the person's sessions, cancels their unused email links and forgets their trusted browsers) and reactivate. Ten a page, filtered by role, department and status. The rules that keep the Director and each person's own account safe live in `modules/settings/access` and answer with a code the page names (`director.role`, `self.active`, `reports_to_loop` and so on).
 - **Roles & permissions**: a switch per role and permission, saved together, with a confirmation before granting wider access (`isRisky`). One person can be allowed or denied a single permission whatever their role. The Director's own powers are not listed.
 - **Departments**: add, rename, archive and restore. An archived department keeps its people but takes no new ones.
 
@@ -228,10 +228,10 @@ SEED_PASSWORD=... DEMO_SUBDOMAIN=demo DEMO_NAME=CpsDesk node dist/cli/seed-demo-
 A site can record how people use it with [Microsoft Clarity](https://clarity.microsoft.com). It is off until the web container has `CLARITY_PROJECT_ID`, the ID of a Clarity project of its own: give the demo and production different ones, and leave it unset locally. The variable is read when the container starts, so redeploy or restart the web app after changing it. Only then does the Content-Security-Policy let Clarity's script in.
 
 - **Consent**: everyone who signs in is recorded, without a question or a switch. A small notice in the corner says so until it is closed, once per browser. The app tells Clarity nothing about consent, so in the EEA, the UK and Switzerland Clarity sets no cookies and counts each page load as its own visit. Its advertising cookie is blocked everywhere. The sign-in and invitation pages never start it.
-- **Masking**: the app masks the whole page, whatever mode the Clarity project uses, so text, pictures and typing don't reach Microsoft. Don't add unmask rules in Clarity's settings. Page addresses and section titles are sent, so keep names and other personal details out of both.
+- **Masking**: the app masks the whole page, whatever mode the Clarity project uses, so text, pictures and typing don't reach Microsoft. A site with sample data only, like the demo, can set `CLARITY_SHOW_TEXT=true` on the web container to show its text in recordings; what is typed into fields stays hidden, but shows once it is saved and appears on a page. Never set it on a site with real clients. Don't add unmask rules in Clarity's settings. Page addresses and section titles are sent, so keep names and other personal details out of both.
 - **Links**: Clarity reports the address of each clicked link even when masked. `features/session-recording/hide-link-targets.ts` keeps emails, phone numbers and file links out of it. The `download` attribute isn't masked either, so leave the file name to the API.
 
-Before setting the ID on a real portal, name Clarity in its privacy policy, as Microsoft advises, and link the notice to that policy (`PRIVACY_URL` in `recording-notice.tsx`; until then it opens Microsoft's own statement).
+Before setting the ID on a real portal, name Clarity and its cookies in its privacy policy, as Microsoft advises, and link the notice in the corner to that policy: the notice only gives the purpose.
 
 ### Optional directory gateway
 

@@ -1,0 +1,71 @@
+{
+  "settings": {
+    "staffChanges": {
+      "handOver": {
+        "title": "Di cosa si occupa",
+        "nothing": "Nessun cliente, progetto, report da revisionare o riunione in programma.",
+        "to": "Passa a (facoltativo)",
+        "toHint": "Senza una scelta, tutto resta a suo nome.",
+        "nobody": "Nessuno, lascia tutto com'è",
+        "failed": "Impossibile caricare ciò di cui si occupa.",
+        "clients_one": "{{count}} team cliente",
+        "clients_many": "{{count}} team clienti",
+        "clients_other": "{{count}} team clienti",
+        "projects_one": "{{count}} progetto gestito",
+        "projects_many": "{{count}} progetti gestiti",
+        "projects_other": "{{count}} progetti gestiti",
+        "reviews_one": "{{count}} report da revisionare",
+        "reviews_many": "{{count}} report da revisionare",
+        "reviews_other": "{{count}} report da revisionare",
+        "meetings_one": "{{count}} riunione in programma",
+        "meetings_many": "{{count}} riunioni in programma",
+        "meetings_other": "{{count}} riunioni in programma",
+        "more_one": "e {{count}} altro",
+        "more_many": "e altri {{count}}",
+        "more_other": "e altri {{count}}",
+        "allMove": "Passa tutto",
+        "noneMove": "Non passa nulla",
+        "someMove": "Passano {{moving}} su {{count}}",
+        "stays": "resta",
+        "clashes": "si sovrappone a un'altra riunione",
+        "done": "{{name}} disattivato. {{to}} prende in carico il suo lavoro."
+      },
+      "roleChange": {
+        "title": "Cosa cambia",
+        "failed": "Impossibile caricare cosa cambia con il nuovo ruolo.",
+        "clients_one": "Resta nel team di {{count}} cliente.",
+        "clients_many": "Resta nei team di {{count}} clienti.",
+        "clients_other": "Resta nei team di {{count}} clienti.",
+        "conflict": "Chi resta Account Manager di {{client}}?",
+        "chooseFirst": "Scegli chi resta Account Manager di ogni cliente.",
+        "leftWithout": "D'ora in poi senza Account Manager: {{clients}}.",
+        "gains": "Potrà anche",
+        "loses": "Non potrà più",
+        "exceptions_one": "{{count}} permesso è stato impostato solo per questa persona e resta com'è.",
+        "exceptions_many": "{{count}} permessi sono stati impostati solo per questa persona e restano come sono.",
+        "exceptions_other": "{{count}} permessi sono stati impostati solo per questa persona e restano come sono.",
+        "clear": "Cancella ciò che è impostato solo per lei, così decide il nuovo ruolo"
+      },
+      "email": {
+        "title": "Cambia l'email di {{name}}",
+        "label": "Nuova email di lavoro",
+        "same": "Questa è già la sua email.",
+        "invitedBody": "Un nuovo invito va a questo indirizzo e il link inviato prima smette di funzionare.",
+        "joinedBody": "Inviamo un link al nuovo indirizzo. Finché non lo apre, continua ad accedere con <email>{{email}}</email>.",
+        "waiting": "In attesa della conferma di <email>{{email}}</email>",
+        "sendInvitation": "Invia invito",
+        "sendLink": "Invia link",
+        "requested": "Link inviato a {{email}}. L'email cambia quando lo apre.",
+        "withdraw": "Mantieni la vecchia email",
+        "withdrawn": "L'email di {{name}} resta com'è."
+      },
+      "cancelInvitation": {
+        "action": "Annulla invito",
+        "title": "Annullare l'invito di {{name}}?",
+        "body": "Il link inviato smette di funzionare e la persona viene rimossa dallo staff. Puoi invitare di nuovo la stessa email.",
+        "keep": "Mantieni",
+        "done": "L'invito di {{name}} è stato annullato."
+      }
+    }
+  }
+}
