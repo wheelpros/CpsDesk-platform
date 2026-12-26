@@ -77,3 +77,25 @@ it("goes to the page when what opened it was removed meanwhile", async () => {
   await act(async () => root.unmount());
   main.remove();
 });
+
+it("leaves focus with the window's opener when its question closes with it", async () => {
+  const main = document.createElement("main");
+  main.id = "main-content";
+  main.tabIndex = -1;
+  document.body.append(main);
+
+  const window = (asking: boolean) => (
+    <SheetDialog title="Edit" onClose={close}>
+      <button>Cancel</button>
+      {asking && POPUPS["a confirmation"]}
+    </SheetDialog>
+  );
+  const root = createRoot(document.createElement("div"));
+  await act(async () => root.render(window(false)));
+  await act(async () => root.render(window(true)));
+  await act(async () => root.render(null));
+  await act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
+  expect(document.activeElement).toBe(opener);
+  await act(async () => root.unmount());
+  main.remove();
+});

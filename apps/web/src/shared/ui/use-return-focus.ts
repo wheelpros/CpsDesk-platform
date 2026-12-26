@@ -12,6 +12,17 @@ function openerOf(focused: Element | null): Element | null {
 }
 
 /**
+ * The page, unless something already has focus: a question that closes together
+ * with its window runs last, after the window has handed focus to its own opener.
+ */
+function pageUnlessFocused(): Element | null {
+  const { activeElement, body } = document;
+  return activeElement && activeElement !== body
+    ? activeElement
+    : document.getElementById("main-content");
+}
+
+/**
  * Radix hands focus back only to a dialog's own trigger. Most of ours are
  * opened from state, so this returns it to whatever was focused before, or to
  * the page itself once that is gone, such as the button of a deleted row.
@@ -26,9 +37,7 @@ export function useReturnFocus({ onOpenAutoFocus, onCloseAutoFocus }: FocusHandl
     onCloseAutoFocus: (event: Event) => {
       onCloseAutoFocus?.(event);
       if (event.defaultPrevented) return;
-      const target = opener.current?.isConnected
-        ? opener.current
-        : document.getElementById("main-content");
+      const target = opener.current?.isConnected ? opener.current : pageUnlessFocused();
       if (!(target instanceof HTMLElement)) return;
       event.preventDefault();
       target.focus();
