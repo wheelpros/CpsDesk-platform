@@ -16,7 +16,8 @@
         "password_reset": "<who>{{who}}</who> hat ein neues Passwort festgelegt",
         "invitation_sent": "<who>{{who}}</who> hat eine Einladung an <what>{{what}}</what> gesendet",
         "invitation_accepted": "<who>{{who}}</who> hat die Einladung angenommen",
-        "sign_up_requested": "<who>{{who}}</who> möchte sich als <what>{{what}}</what> registrieren"
+        "sign_up_requested": "<who>{{who}}</who> möchte sich als <what>{{what}}</what> registrieren",
+        "email_confirmed": "<who>{{who}}</who> hat eine neue E-Mail-Adresse bestätigt"
       },
       "profile": {
         "updated": "<who>{{who}}</who> hat das eigene Profil aktualisiert",
@@ -77,6 +78,7 @@
         "own_note_changed": "<who>{{who}}</who> hat die eigene Notiz zu <what>{{what}}</what> aktualisiert",
         "file_added": "<who>{{who}}</who> hat eine Datei zu <what>{{what}}</what> hinzugefügt",
         "file_removed": "<who>{{who}}</who> hat eine Datei aus <what>{{what}}</what> entfernt",
+        "client_notified": "<who>{{who}}</who> hat den Kunden über <what>{{what}}</what> informiert",
         "approval_asked": "<who>{{who}}</who> hat den Kunden um Freigabe von <what>{{what}}</what> gebeten",
         "approval_withdrawn": "<who>{{who}}</who> hat die Freigabeanfrage für <what>{{what}}</what> zurückgezogen",
         "approval_answered": "<who>{{who}}</who> hat die Freigabeanfrage für <what>{{what}}</what> beantwortet"
@@ -190,7 +192,11 @@
         "invite_resent": "<who>{{who}}</who> hat die Einladung an <what>{{what}}</what> erneut gesendet",
         "updated": "<who>{{who}}</who> hat die Daten von <what>{{what}}</what> bearbeitet",
         "deactivated": "<who>{{who}}</who> hat <what>{{what}}</what> deaktiviert",
-        "reactivated": "<who>{{who}}</who> hat <what>{{what}}</what> reaktiviert"
+        "reactivated": "<who>{{who}}</who> hat <what>{{what}}</what> reaktiviert",
+        "invite_cancelled": "<who>{{who}}</who> hat die Einladung von <what>{{what}}</what> zurückgezogen",
+        "email_changed": "<who>{{who}}</who> hat die E-Mail-Adresse von <what>{{what}}</what> korrigiert",
+        "email_change_requested": "<who>{{who}}</who> hat <what>{{what}}</what> gebeten, eine neue E-Mail-Adresse zu bestätigen",
+        "email_change_cancelled": "<who>{{who}}</who> hat die neue E-Mail-Adresse von <what>{{what}}</what> zurückgezogen"
       },
       "permissions": {
         "role_changed": "<who>{{who}}</who> hat Rollenberechtigungen geändert",

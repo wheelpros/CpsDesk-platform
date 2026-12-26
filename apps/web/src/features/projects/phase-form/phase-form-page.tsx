@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { TO_EDIT } from "@/shared/lib/to-edit";
+import { useFreshSteps } from "@/shared/ui/form-steps/use-fresh-steps";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { LoadFailure } from "@/shared/ui/load-failure";
@@ -13,13 +15,17 @@ export function NewPhasePage() {
   const { id } = useParams({ from: "/app/projects/$id/phases/new" });
   const { step = "details" } = useSearch({ from: "/app/projects/$id/phases/new" });
   const navigate = useNavigate();
-  const onStep = (next: PhaseStep) =>
-    void navigate({
-      to: "/projects/$id/phases/new",
-      params: { id },
-      search: { step: next },
-      replace: true,
-    });
+  const steps = useFreshSteps<PhaseStep>(
+    "details",
+    step,
+    (next) =>
+      void navigate({
+        to: "/projects/$id/phases/new",
+        params: { id },
+        search: { step: next },
+        replace: true,
+      }),
+  );
   return (
     <section>
       <PageHeader
@@ -27,7 +33,7 @@ export function NewPhasePage() {
         description={t("projects.phaseForm.newSubtitle")}
         back={{ to: "/projects/$id", params: { id }, label: t("projects.backToProject") }}
       />
-      <FormLoader projectId={id} step={step} onStep={onStep} />
+      <FormLoader projectId={id} {...steps} />
     </section>
   );
 }
@@ -71,10 +77,14 @@ interface FormLoaderProps {
 function FormLoader({ projectId, phaseId, step, onStep }: FormLoaderProps) {
   const project = useQuery(projectQuery(projectId));
   const team = useQuery(teamOptionsQuery(projectId));
-  const phase = useQuery({ ...phaseQuery(projectId, phaseId ?? ""), enabled: Boolean(phaseId) });
+  const phase = useQuery({
+    ...phaseQuery(projectId, phaseId ?? ""),
+    ...TO_EDIT,
+    enabled: Boolean(phaseId),
+  });
   const failed = project.error ?? team.error ?? (phaseId ? phase.error : null);
   if (failed) return <LoadFailure error={failed} />;
-  if (!project.data || !team.data || (phaseId && !phase.data)) {
+  if (!project.data || !team.data || (phaseId && !phase.isFetchedAfterMount)) {
     return <Skeleton className="h-96 rounded-panel" />;
   }
   if (project.data.view !== "staff") return <LoadFailure status={403} />;

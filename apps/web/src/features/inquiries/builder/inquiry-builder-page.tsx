@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useCan } from "@/features/auth/use-session";
+import { TO_EDIT } from "@/shared/lib/to-edit";
+import { useFreshSteps } from "@/shared/ui/form-steps/use-fresh-steps";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
@@ -14,8 +16,11 @@ export function NewInquiryPage() {
   const { t } = useTranslation();
   const { step = "details" } = useSearch({ from: "/app/inquiries/new" });
   const navigate = useNavigate();
-  const onStep = (next: InquiryStep) =>
-    void navigate({ to: "/inquiries/new", search: { step: next }, replace: true });
+  const steps = useFreshSteps<InquiryStep>(
+    "details",
+    step,
+    (next) => void navigate({ to: "/inquiries/new", search: { step: next }, replace: true }),
+  );
   return (
     <section>
       <PageHeader
@@ -23,7 +28,7 @@ export function NewInquiryPage() {
         description={t("inquiries.builder.newSubtitle")}
         back={{ to: "/inquiries", label: t("inquiries.back") }}
       />
-      <BuilderLoader step={step} onStep={onStep} />
+      <BuilderLoader {...steps} />
     </section>
   );
 }
@@ -62,11 +67,15 @@ interface BuilderLoaderProps {
 function BuilderLoader({ inquiryId, step, onStep }: BuilderLoaderProps) {
   const manages = useCan()("inquiries.write");
   const owners = useQuery({ ...inquiryOwnersQuery, enabled: manages });
-  const inquiry = useQuery({ ...inquiryQuery(inquiryId ?? ""), enabled: Boolean(inquiryId) });
+  const inquiry = useQuery({
+    ...inquiryQuery(inquiryId ?? ""),
+    ...TO_EDIT,
+    enabled: Boolean(inquiryId),
+  });
   if (!manages) return <LoadFailure status={403} />;
   const failed = owners.error ?? (inquiryId ? inquiry.error : null);
   if (failed) return <LoadFailure error={failed} />;
-  if (!owners.data || (inquiryId && !inquiry.data)) {
+  if (!owners.data || (inquiryId && !inquiry.isFetchedAfterMount)) {
     return <Skeleton className="h-96 rounded-panel" />;
   }
   const existing: InquiryDetail | undefined = inquiry.data;

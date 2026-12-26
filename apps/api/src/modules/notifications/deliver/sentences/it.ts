@@ -13,6 +13,9 @@ export const it: Sentences = {
   "meetings.moved": (p, w) => `${iso(p.actor)} ha spostato ${iso(p.topic)} a ${w}`,
   "meetings.handed_over": (p, w) =>
     `${iso(p.actor)} ha passato ${iso(p.topic)} del ${w} a un'altra persona del tuo team`,
+  "meetings.new_host": (p, w) => `${iso(p.actor)} condurrà ora ${iso(p.topic)} il ${w}`,
+  "meetings.host_assigned": (p, w) =>
+    `${iso(p.actor)} ti ha chiesto di condurre ${iso(p.topic)} il ${w}`,
   "meetings.confirmed": (p, w) => `${iso(p.actor)} ha confermato ${iso(p.topic)} il ${w}`,
   "meetings.declined": (p, w) => `${iso(p.actor)} ha rifiutato ${iso(p.topic)}${w && ` il ${w}`}`,
   "meetings.cancelled": (p, w) => `${iso(p.actor)} ha annullato ${iso(p.topic)} il ${w}`,
@@ -22,6 +25,7 @@ export const it: Sentences = {
   "meetings.withdrawn": (p) => `${iso(p.actor)} ha ritirato la richiesta: ${iso(p.topic)}`,
   "meetings.picked": (p, w) => `${iso(p.actor)} ha prenotato un orario: ${w}`,
   "content.awaiting_approval": (p) => `${iso(p.title)} attende la tua approvazione`,
+  "content.published": (p) => `${iso(p.title)} è pronto da vedere`,
   "content.approved": (p) => `${iso(p.actor)} ha approvato ${iso(p.title)}`,
   "content.changes_requested": (p) => `${iso(p.actor)} ha chiesto modifiche a ${iso(p.title)}`,
   "content.assigned": (p) => `${iso(p.actor)} ti ha aggiunto al post ${iso(p.title)}`,

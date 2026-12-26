@@ -1,7 +1,7 @@
 {
   "content": {
     "form": {
-      "newTitle": "Nouvelle tâche",
+      "newTitle": "Nouvelle publication",
       "newSubtitle": "Trois courtes étapes : la publication, l'équipe, puis la publication en ligne.",
       "editTitle": "Modifier la publication",
       "editSubtitle": "Modifiez la publication, son équipe ou sa date de sortie.",
@@ -11,52 +11,38 @@
       "publicHint": "Tous les clients la voient",
       "title": "Titre",
       "titleRequired": "Donnez un titre à la publication.",
-      "tooLong": "C'est trop long.",
       "type": "Type",
       "platform": "Plateforme",
       "shape": "Format",
       "caption": "Légende",
-      "link": "Lien",
-      "linkInvalid": "Saisissez une adresse web commençant par http:// ou https://",
       "images": "Images",
       "imagesHint": "Jusqu'à 4. La première sert de couverture.",
       "clientFiles": "Fichiers",
       "clientFilesHint": "Le client peut les ouvrir et les télécharger.",
       "files": "Fichiers",
       "people": "Personnes sur cette publication",
-      "priority": "Priorité",
-      "dueDate": "Échéance",
-      "notes": "Notes pour l'équipe",
-      "teamFiles": "Fichiers de l'équipe",
-      "when": "Date de sortie",
-      "date": "Date de publication",
-      "time": "Heure",
       "publisherSchedules": "Un chargé de compte programme et publie les publications. Enregistrez-la comme brouillon et il prendra le relais.",
-      "back": "Retour",
-      "next": "Suivant",
-      "saveChanges": "Enregistrer les modifications",
-      "saved": "{{name}} a été enregistrée.",
-      "filesFailed": "La publication a été enregistrée, mais pas ces fichiers : {{names}}. Essayez de les ajouter à nouveau.",
-      "fixSteps": "Corrigez les champs signalés dans : {{steps}}.",
-      "stale": "Quelqu'un a modifié cette publication pendant que vous l'éditiez. Rechargez-la pour voir ses changements.",
       "clientRequired": "Choisissez le client concerné par cette publication.",
-      "timeRequired": "Choisissez l'heure de sortie de la publication.",
-      "saveDraft": "Enregistrer le brouillon",
+      "clientLocked": "Le client ne peut pas être changé : il a été invité à approuver cette publication ou la voit déjà.",
+      "clientLockedError": "Le client ne peut plus être changé : un client a été invité à approuver cette publication ou la voit déjà. Rechargez-la pour continuer.",
       "publish": "Publier",
-      "schedule": "Programmer"
+      "schedule": "Programmer",
+      "backToPost": "Retour à la publication",
+      "teammatesRemoved_one": "{{names}} ne fait plus partie de la publication : cette personne n'est pas dans l'équipe de ce client.",
+      "teammatesRemoved_many": "{{names}} ne font plus partie de la publication : ces personnes ne sont pas dans l'équipe de ce client.",
+      "teammatesRemoved_other": "{{names}} ne font plus partie de la publication : ces personnes ne sont pas dans l'équipe de ce client."
     },
     "steps": {
       "label": "Étapes de la publication",
-      "needsFix": "À corriger",
       "post": {
         "title": "Publication",
         "audience": "Le client voit ceci",
-        "hint": "À qui elle s'adresse, tout ce que le client verra et le brief pour votre équipe."
+        "hint": "À qui elle s'adresse et tout ce que le client verra."
       },
       "team": {
         "title": "Équipe",
         "audience": "Équipe uniquement",
-        "hint": "Qui y travaille et les fichiers de l'équipe. Le client ne voit jamais cette étape."
+        "hint": "Qui y travaille, où ils en sont et ce dont ils ont besoin. Le client ne voit jamais cette étape."
       },
       "publish": {
         "title": "Mise en ligne",

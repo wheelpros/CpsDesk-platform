@@ -1,3 +1,5 @@
+import { ReviewWorkRepository } from "./handover/review-work.repository";
+import { ReviewWork } from "./handover/review-work.service";
 import { Module } from "@nestjs/common";
 import { NotificationsModule } from "../notifications/notifications.module";
 import { ReportViewerService } from "./access/report-viewer";
@@ -55,6 +57,8 @@ import { WorkService } from "./work/work.service";
     ReportController,
   ],
   providers: [
+    ReviewWork,
+    ReviewWorkRepository,
     ReportViewerService,
     PeopleChecks,
     ReportStaffService,
@@ -92,6 +96,7 @@ import { WorkService } from "./work/work.service";
     ReportReader,
     ReportStaffService,
     WaitingReportsSource,
+    ReviewWork,
   ],
 })
 export class ReportsModule {}

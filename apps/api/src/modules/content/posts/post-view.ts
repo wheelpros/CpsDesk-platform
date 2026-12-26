@@ -55,7 +55,11 @@ export function presentCard(viewer: ContentViewer, row: CardRow): ContentCard {
     can:
       viewer.kind === "staff"
         ? {
-            edit: canEditPost(viewer, { status: post.status, isOnPost: row.isOnPost }),
+            edit: canEditPost(viewer, {
+              ...post,
+              isOnPost: row.isOnPost,
+              isOnClientTeam: row.isOnClientTeam,
+            }),
             manage: canManagePost(viewer, post),
           }
         : null,
@@ -98,6 +102,7 @@ export function presentPost(viewer: ContentViewer, record: PostRecord): Post {
     notes: post.notes,
     published: post.status === "published",
     author: record.author,
+    clientLocked: record.clientLocked,
     teamFiles: filesOf(record, "team"),
     teamImages: filesOf(record, "team_image"),
     teammates: record.teammates.map((mate) => ({

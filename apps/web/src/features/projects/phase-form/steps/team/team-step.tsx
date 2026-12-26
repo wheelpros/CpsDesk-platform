@@ -1,22 +1,20 @@
 import {
+  PHASE_FILE_LIMIT,
+  PHASE_NOTES_MAX_LENGTH,
   PHASE_TEAMMATE_LIMIT,
   type PhaseFileKind,
   type PhaseTeamOptions,
   type StaffPhase,
 } from "@cpsdesk/contracts";
-import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { TeamField } from "@/shared/team/team-field";
+import { BriefFields } from "@/features/work-form/fields/brief-fields";
+import { TeamMembersField } from "@/features/work-form/fields/team-members-field";
+import { MediaFields } from "@/features/work-form/media-fields";
+import { WorkStepHeading } from "@/features/work-form/work-step-heading";
 import type { FileChanges } from "@/shared/ui/files/files-field";
 import { FormCard } from "@/shared/ui/form-steps/form-card";
-import { MediaFields } from "../../parts/media-fields";
-import { NotesField } from "./notes/notes-field";
-import type { PhaseFormValues } from "../../model/phase-form-schema";
-import { PhaseStepHeading } from "../phase-step-heading";
-import { WorkFields } from "./work-fields";
 
 interface TeamStepProps {
-  form: UseFormReturn<PhaseFormValues>;
   people: PhaseTeamOptions["people"];
   phase?: StaffPhase;
   files: Record<PhaseFileKind, FileChanges>;
@@ -25,30 +23,26 @@ interface TeamStepProps {
 }
 
 /** Step two, the agency's own: who works on it and how far they are, the brief and working files. */
-export function TeamStep({ form, people, phase, files, onFiles, disabled }: TeamStepProps) {
+export function TeamStep({ people, phase, files, onFiles, disabled }: TeamStepProps) {
   const { t } = useTranslation();
+  const canEditNotes = !phase || phase.can.editNotes;
   return (
     <div className="grid gap-4.5">
-      <PhaseStepHeading step="team" />
+      <WorkStepHeading audience="team" copy="projects.phaseForm.steps.team" />
       <FormCard id="phase-people" title={t("projects.phaseForm.people")}>
-        <Controller
-          control={form.control}
-          name="teammates"
-          render={({ field }) => (
-            <TeamField
-              people={people}
-              saved={phase?.teammates}
-              value={field.value}
-              onChange={field.onChange}
-              limit={PHASE_TEAMMATE_LIMIT}
-              disabled={disabled}
-            />
-          )}
+        <TeamMembersField
+          people={people}
+          saved={phase?.teammates}
+          limit={PHASE_TEAMMATE_LIMIT}
+          disabled={disabled}
         />
       </FormCard>
       <FormCard>
-        <WorkFields form={form} />
-        <NotesField form={form} editable={!phase || phase.can.editNotes} />
+        <BriefFields
+          notesMaxLength={PHASE_NOTES_MAX_LENGTH}
+          notesLocked={canEditNotes ? undefined : t("projects.phaseForm.notesWho")}
+          disabled={disabled}
+        />
       </FormCard>
       <FormCard>
         <MediaFields
@@ -66,6 +60,7 @@ export function TeamStep({ form, people, phase, files, onFiles, disabled }: Team
             changes: files.team,
             onChange: onFiles("team"),
           }}
+          limit={PHASE_FILE_LIMIT}
           disabled={disabled}
         />
       </FormCard>

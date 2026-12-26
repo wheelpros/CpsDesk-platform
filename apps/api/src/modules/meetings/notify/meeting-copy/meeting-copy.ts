@@ -3,6 +3,8 @@ export type MeetingEvent =
   | "proposed"
   | "moved"
   | "handed_over"
+  | "new_host"
+  | "host_assigned"
   | "confirmed"
   | "declined"
   | "cancelled"

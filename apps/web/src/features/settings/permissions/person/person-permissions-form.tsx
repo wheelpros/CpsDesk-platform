@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useReportUnsaved } from "@/shared/hooks/use-report-unsaved";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { toast } from "@/shared/ui/sonner";
@@ -18,14 +19,22 @@ interface PersonPermissionsFormProps {
   personId: string;
   query: string;
   folding: AreaFolding;
+  onUnsaved: (unsaved: boolean) => void;
 }
 
-export function PersonPermissionsForm({ personId, query, folding }: PersonPermissionsFormProps) {
+export function PersonPermissionsForm({
+  personId,
+  query,
+  folding,
+  onUnsaved,
+}: PersonPermissionsFormProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const person = useQuery(personPermissionsQuery(personId));
   const [draft, setDraft] = useState<PersonDraft>({});
   const [confirming, setConfirming] = useState(false);
+  const count = Object.keys(draft).length;
+  useReportUnsaved(count > 0, onUnsaved);
   const save = useMutation({
     mutationFn: () => permissionsApi.savePerson(personId, personChanges(draft)),
     onSuccess: (next) => {
@@ -38,7 +47,8 @@ export function PersonPermissionsForm({ personId, query, folding }: PersonPermis
   });
 
   if (person.isPending) return <LoadingRows rows={6} />;
-  if (person.isError) return <LoadFailure error={person.error} />;
+  if (person.isError)
+    return <LoadFailure error={person.error} onRetry={() => void person.refetch()} />;
 
   const rows = person.data.rows;
   const risky = riskyGrants(
@@ -61,7 +71,7 @@ export function PersonPermissionsForm({ personId, query, folding }: PersonPermis
         folding={folding}
       />
       <SaveBar
-        count={Object.keys(draft).length}
+        count={count}
         pending={save.isPending}
         onSave={submit}
         onDiscard={() => {

@@ -2,7 +2,6 @@
   "settings": {
     "staff": {
       "title": "Equipo",
-      "description": "Todas las personas que trabajan en el portal. Las nuevas reciben un correo para elegir su contraseña.",
       "invite": "Invitar personal",
       "search": "Buscar nombres o correos",
       "filters": {
@@ -13,14 +12,20 @@
         "status": "Estado",
         "allStatuses": "Todos los estados"
       },
-      "status": { "active": "Activo", "invited": "Invitado", "deactivated": "Desactivado" },
+      "status": {
+        "active": "Activo",
+        "invited": "Invitado",
+        "deactivated": "Desactivado",
+        "expired": "Caducada"
+      },
       "columns": {
         "person": "Persona",
         "role": "Rol",
         "department": "Departamento",
         "reportsTo": "Responsable",
         "status": "Estado",
-        "actions": "Acciones"
+        "actions": "Acciones",
+        "lastSignIn": "Último acceso"
       },
       "empty": "Aún no hay personal. Invita a tu equipo para empezar.",
       "noMatch": "Nadie coincide con estos filtros.",
@@ -40,7 +45,7 @@
       "inviteTitle": "Invitar personal",
       "inviteDescription": "Recibe un correo con un enlace para elegir su contraseña. El enlace dura 7 días.",
       "editTitle": "Editar datos del personal",
-      "editDescription": "Su correo lo cambia cada persona desde su perfil.",
+      "editDescription": "Para cambiar su correo, usa el menú junto a su nombre.",
       "send": "Enviar invitación",
       "save": "Guardar datos",
       "invited": "Invitación enviada a {{email}}.",
@@ -51,16 +56,34 @@
         "email": "Correo de trabajo",
         "emailHint": "La invitación llega a esta dirección.",
         "role": "Rol",
-        "ownRole": "Nadie puede cambiar su propio rol.",
-        "department": "Departamento",
+        "department": "Departamento (opcional)",
         "noDepartment": "Sin departamento",
         "searchDepartments": "Buscar departamentos",
         "noDepartments": "Ningún departamento coincide",
-        "reportsTo": "Responsable",
+        "reportsTo": "Responsable (opcional)",
         "noManager": "Nadie",
         "searchPeople": "Buscar personas",
-        "noPeople": "Nadie coincide"
-      }
+        "noPeople": "Nadie coincide",
+        "emailRequired": "Introduce su correo.",
+        "emailInvalid": "Introduce un correo como nombre@empresa.com.",
+        "chooseRole": "Elige un rol",
+        "roleRequired": "Elige su rol.",
+        "reportsToHint": "Solo como referencia. No cambia lo que nadie puede ver o hacer.",
+        "optionsFailed": "No se pudieron cargar los departamentos y las personas."
+      },
+      "people_zero": "Nadie",
+      "people_one": "{{count}} persona",
+      "people_many": "{{count}} personas",
+      "people_other": "{{count}} personas",
+      "peopleTitle": "Personas",
+      "expiresIn_one": "Caduca en {{count}} día",
+      "expiresIn_many": "Caduca en {{count}} días",
+      "expiresIn_other": "Caduca en {{count}} días",
+      "never": "Nunca",
+      "changeEmail": "Cambiar correo",
+      "showPeople_one": "Mostrar {{count}} persona",
+      "showPeople_many": "Mostrar {{count}} personas",
+      "showPeople_other": "Mostrar {{count}} personas"
     },
     "refusals": {
       "director_edit": "Solo el Director puede cambiar sus propios datos, desde su perfil.",
@@ -68,15 +91,17 @@
       "director_manager": "El Director no depende de nadie.",
       "director_active": "El Director no se puede desactivar.",
       "director_permissions": "El Director tiene todos los permisos; no se pueden cambiar.",
-      "self_role": "Nadie puede cambiar su propio rol.",
-      "self_manager": "Nadie puede cambiar de quién depende.",
-      "self_active": "No puedes desactivarte a ti mismo.",
-      "self_permissions": "Nadie puede cambiar sus propios permisos.",
       "director_only_permission": "Solo el Director puede conceder los poderes del Director.",
-      "own_role": "No puedes cambiar los permisos de tu propio rol.",
       "reports_to_loop": "Así dependería de alguien que depende de esa persona.",
       "email_taken": "Este correo ya tiene una cuenta aquí.",
-      "already_joined": "Ya eligió su contraseña, así que no hay invitación que enviar."
+      "already_joined": "Ya se ha unido, así que no hay invitación.",
+      "staff_deactivated": "Esta cuenta está desactivada. Reactívala primero.",
+      "staff_changed": "Otra persona ha cambiado estos datos. Cierra esta ventana y vuelve a abrirla para ver los cambios.",
+      "account_manager_conflict": "Algunos de sus clientes ya tienen Account Manager. Elige quién sigue en cada uno.",
+      "email_deactivated": "Este correo es de alguien desactivado. Reactiva su cuenta en su lugar.",
+      "invitation_too_soon": "Se acaba de enviar una invitación. Espera un minuto e inténtalo de nuevo.",
+      "invitation_in_use": "Ya tiene trabajo o conversaciones aquí. Desactiva su cuenta en su lugar.",
+      "successor_unavailable": "Esta persona no puede encargarse. Elige a alguien activo que ya haya iniciado sesión."
     }
   }
 }

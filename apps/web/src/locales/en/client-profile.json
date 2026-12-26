@@ -65,6 +65,7 @@
         "admin": "admin"
       },
       "none": "No {{role}} yet",
+      "deactivated": "Deactivated",
       "add": "Add {{role}}…",
       "change": "Change {{role}}…",
       "search": "Search staff",

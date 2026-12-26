@@ -18,6 +18,14 @@ export const de: MeetingCopy = {
       subject: (t) => `Termin übergeben: ${t}`,
       heading: (a) => `${a} trifft jetzt jemand anderen aus Ihrem Team`,
     },
+    host_assigned: {
+      subject: (t) => `Sie leiten jetzt einen Termin: ${t}`,
+      heading: (a) => `${a} hat Ihnen diesen Termin übertragen`,
+    },
+    new_host: {
+      subject: (t) => `Neue Ansprechperson für Ihren Termin: ${t}`,
+      heading: (a) => `${a} übernimmt Ihren Termin`,
+    },
     confirmed: {
       subject: (t) => `Termin bestätigt: ${t}`,
       heading: (a) => `${a} hat den Termin bestätigt`,

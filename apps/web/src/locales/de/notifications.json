@@ -78,10 +78,13 @@
         "request_changed": "<b>{{actor}}</b> hat die Anfrage geändert: <b>{{topic}}</b>",
         "withdrawn": "<b>{{actor}}</b> hat die Anfrage zurückgezogen: <b>{{topic}}</b>",
         "picked": "<b>{{actor}}</b> hat eine Zeit gebucht: <t>{{when}}</t>",
-        "handed_over": "<b>{{actor}}</b> hat <b>{{topic}}</b> am <t>{{when}}</t> an jemand anderen aus Ihrem Team übergeben"
+        "handed_over": "<b>{{actor}}</b> hat <b>{{topic}}</b> am <t>{{when}}</t> an jemand anderen aus Ihrem Team übergeben",
+        "new_host": "<b>{{actor}}</b> übernimmt <b>{{topic}}</b> am <t>{{when}}</t>",
+        "host_assigned": "<b>{{actor}}</b> hat Ihnen <b>{{topic}}</b> am <t>{{when}}</t> übertragen"
       },
       "content": {
         "awaiting_approval": "<b>{{title}}</b> wartet auf Ihre Freigabe",
+        "published": "<b>{{title}}</b> ist bereit zum Ansehen",
         "approved": "<b>{{actor}}</b> hat <b>{{title}}</b> freigegeben",
         "changes_requested": "<b>{{actor}}</b> bittet um Änderungen an <b>{{title}}</b>",
         "assigned": "<b>{{actor}}</b> hat Sie dem Beitrag <b>{{title}}</b> zugeteilt"

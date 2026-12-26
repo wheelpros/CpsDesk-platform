@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { PAGE_SIZE, type StaffQuery, type StaffStatus } from "@cpsdesk/contracts";
+import { PAGE_SIZE, type Locale, type StaffQuery, type StaffStatus } from "@cpsdesk/contracts";
 import {
   alias,
   and,
@@ -22,7 +22,13 @@ import { invitationUndeliveredSql } from "../../../core/auth/account-tokens/invi
 import { hasTwoStepSql } from "../../../core/auth/two-step/two-step-set-up.sql";
 import { DB } from "../../../core/database/database.module";
 import { containsPattern, offsetOf, pageFrom, type Page } from "../../../core/http/paging";
-import { staffStatusIs, staffStatusSql } from "./staff-status";
+import { managersAbove } from "./managers-above.repository";
+import {
+  newestInvitationExpiry,
+  pendingEmail,
+  staffStatusIs,
+  staffStatusSql,
+} from "./staff-status";
 
 const manager = alias(users, "manager");
 
@@ -40,6 +46,10 @@ const listed = {
   managerName: manager.name,
   photoSha256: userPhotos.sha256,
   lastSignInAt: users.lastSignInAt,
+  version: users.version,
+  locale: users.locale,
+  invitationExpiresAt: newestInvitationExpiry,
+  pendingEmail,
 };
 
 export interface StaffRow {
@@ -56,6 +66,12 @@ export interface StaffRow {
   managerName: string | null;
   photoSha256: string | null;
   lastSignInAt: Date | null;
+  version: number;
+  locale: Locale | null;
+  /** When their newest invitation link stops, or stopped; null once they joined. */
+  invitationExpiresAt: Date | null;
+  /** The address waiting to be confirmed. */
+  pendingEmail: string | null;
 }
 
 /** The agency's staff as Settings lists them: the Director first, then by name. */
@@ -68,7 +84,7 @@ export class StaffListRepository {
     return withTenant(this.db, agencyId, async (tx) => {
       const rows = await selectStaff(tx)
         .where(where)
-        .orderBy(sql`${users.role} = 'director' desc`, asc(users.name))
+        .orderBy(sql`${users.role} = 'director' desc`, asc(users.name), asc(users.id))
         .limit(PAGE_SIZE)
         .offset(offsetOf(query.page));
       const [{ total }] = (await tx.select({ total: count() }).from(users).where(where)) as [
@@ -78,15 +94,16 @@ export class StaffListRepository {
     });
   }
 
-  async emailTaken(agencyId: string, email: string) {
-    const [match] = await withTenant(this.db, agencyId, (tx) =>
+  /** Whoever in the agency has this address, staff or client. */
+  async holderOf(agencyId: string, email: string) {
+    const [holder] = await withTenant(this.db, agencyId, (tx) =>
       tx
-        .select({ id: users.id })
+        .select({ kind: users.kind, status: users.status })
         .from(users)
         .where(sql`lower(${users.email}) = lower(${email})`)
         .limit(1),
     );
-    return !!match;
+    return holder ?? null;
   }
 
   async find(agencyId: string, id: string): Promise<StaffRow | null> {
@@ -112,19 +129,8 @@ export class StaffListRepository {
     }));
   }
 
-  /** Who a person works under, then who that one does, up to the top. */
-  async managersAbove(agencyId: string, id: string): Promise<string[]> {
-    const { rows } = await withTenant(this.db, agencyId, (tx) =>
-      tx.execute<{ id: string }>(sql`
-        with recursive chain(id, depth) as (
-          select reports_to, 1 from users where id = ${id}
-          union all
-          select u.reports_to, c.depth + 1 from users u join chain c on u.id = c.id
-          where c.id is not null and c.depth < 100
-        )
-        select id from chain where id is not null`),
-    );
-    return rows.map((row) => row.id);
+  managersAbove(agencyId: string, id: string): Promise<string[]> {
+    return withTenant(this.db, agencyId, (tx) => managersAbove(tx, id));
   }
 }
 

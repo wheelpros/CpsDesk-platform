@@ -45,19 +45,23 @@ export function RichTextEditor({
   const counterId = useId();
   // The selection a link goes on, kept while the address is typed elsewhere.
   const saved = useRef<Range | null>(null);
+  // What the browser made of the HTML so far: leaving the field untouched isn't a change.
+  const known = useRef("");
 
   // The starting HTML goes in once; after that the editor owns its content.
   useEffect(() => {
     if (!editor.current) return;
     editor.current.innerHTML = value;
+    known.current = editor.current.innerHTML;
     setLength(textLength(editor.current));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function changed() {
-    if (!editor.current) return;
+    if (!editor.current || editor.current.innerHTML === known.current) return;
+    known.current = editor.current.innerHTML;
     setLength(textLength(editor.current));
-    onChange(editor.current.innerHTML);
+    onChange(known.current);
   }
 
   function remember() {

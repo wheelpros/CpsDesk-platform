@@ -55,11 +55,11 @@ export const oauthLogins = pgTable(
   ],
 );
 
-export const ACCOUNT_TOKEN_PURPOSES = ["password_reset", "invite"] as const;
+export const ACCOUNT_TOKEN_PURPOSES = ["password_reset", "invite", "email_change"] as const;
 
 /**
- * One-time links sent by email: a password reset, or an invitation to set a
- * first password. Only the SHA-256 of the token is stored, and a token works
+ * One-time links sent by email: a password reset, an invitation to set a first
+ * password, or proof that a corrected address reaches its person. Only the SHA-256 of the token is stored, and a token works
  * once, until it expires.
  */
 export const accountTokens = pgTable(
@@ -72,6 +72,8 @@ export const accountTokens = pgTable(
     userId: uuid("user_id").notNull(),
     purpose: text("purpose", { enum: ACCOUNT_TOKEN_PURPOSES }).notNull(),
     tokenHash: text("token_hash").notNull(),
+    // The address an email change waits to have confirmed.
+    newEmail: text("new_email"),
     // Who sent an invitation; null for a reset the person asked for themselves.
     createdBy: uuid("created_by"),
     createdAt: createdAt(),
@@ -85,7 +87,14 @@ export const accountTokens = pgTable(
     index("account_tokens_user_idx").on(t.agencyId, t.userId, t.purpose),
     uniqueIndex("account_tokens_token_hash_key").on(t.tokenHash),
     unique("account_tokens_agency_id_id_key").on(t.agencyId, t.id),
-    check("account_tokens_purpose_check", sql`${t.purpose} in ('password_reset', 'invite')`),
+    check(
+      "account_tokens_purpose_check",
+      sql`${t.purpose} in ('password_reset', 'invite', 'email_change')`,
+    ),
+    check(
+      "account_tokens_new_email_check",
+      sql`(${t.purpose} = 'email_change') = (${t.newEmail} is not null)`,
+    ),
     foreignKey({
       name: "account_tokens_user_fk",
       columns: [t.agencyId, t.userId],

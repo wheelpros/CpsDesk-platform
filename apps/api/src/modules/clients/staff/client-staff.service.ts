@@ -11,7 +11,7 @@ import {
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { ClientStaffRepository } from "./client-staff.repository";
-import { NotificationRecorder } from "../../notifications/record/notification-recorder";
+import { ClientTeamNotifier } from "./client-team.notifier";
 import { ClientsService } from "../clients.service";
 
 /*
@@ -24,7 +24,7 @@ export class ClientStaffService {
   constructor(
     private readonly clients: ClientsService,
     private readonly staff: ClientStaffRepository,
-    private readonly notifications: NotificationRecorder,
+    private readonly notifier: ClientTeamNotifier,
   ) {}
 
   async team(agencyId: string, viewer: UserRow, clientId: string): Promise<ClientStaffTeam> {
@@ -49,7 +49,7 @@ export class ClientStaffService {
       { userId, role, replacing: isSoleTeamRole(role) },
       actor,
     );
-    if (isNew) await this.tellNewcomer(agencyId, account, { userId, role }, viewer);
+    if (isNew) await this.notifier.joined(agencyId, account, { userId, role }, viewer);
     return this.teamOf(agencyId, viewer, account.id);
   }
 
@@ -68,28 +68,6 @@ export class ClientStaffService {
     this.assertManages(viewer, member.role);
     await this.staff.remove(agencyId, account.id, userId, actor);
     return this.teamOf(agencyId, viewer, account.id);
-  }
-
-  private async tellNewcomer(
-    agencyId: string,
-    client: { id: string; name: string },
-    newcomer: { userId: string; role: (typeof TEAM_ROLES)[number] },
-    by: UserRow,
-  ) {
-    const notice = { targetId: client.id, recipientIds: [newcomer.userId], actorUserId: by.id };
-    if (newcomer.role === "account_manager") {
-      await this.notifications.notify(agencyId, {
-        ...notice,
-        type: "clients.manager_assigned",
-        params: { client: client.name },
-      });
-      return;
-    }
-    await this.notifications.notify(agencyId, {
-      ...notice,
-      type: "clients.team_added",
-      params: { client: client.name, actor: by.name },
-    });
   }
 
   private assertManages(viewer: UserRow, role: (typeof TEAM_ROLES)[number]) {

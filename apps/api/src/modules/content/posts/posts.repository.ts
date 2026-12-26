@@ -21,6 +21,7 @@ import { isOnClientTeam, isOnPost, postScope, postStage } from "../content-scope
 import type { ContentViewer } from "../content-viewer";
 import { CARD_ORDER, cardsWhere, filtersOf, toCard } from "./post-cards.repository";
 import type { RoundRow } from "../../approvals/approval-round";
+import { isClientLocked } from "./post-client-lock.repository";
 import { roundsOf } from "./post-rounds.repository";
 import { teammatesOf, type PostTeammateRow } from "./post-teammates.repository";
 
@@ -34,6 +35,7 @@ export interface PostRecord {
   author: string | null;
   isOnPost: boolean;
   isOnClientTeam: boolean;
+  clientLocked: boolean;
   files: ContentFileRow[];
   teammates: PostTeammateRow[];
   rounds: RoundRow[];
@@ -93,6 +95,7 @@ export class PostsRepository {
       if (!found) return null;
       return {
         ...found,
+        clientLocked: await isClientLocked(tx, id),
         files: await tx
           .select()
           .from(contentFiles)

@@ -85,6 +85,39 @@ describe("Settings > Roles & permissions, one person", () => {
     expect(after.source).toBe("default");
   });
 
+  it("names each permission in Tracking, and records nothing when nothing changed", async () => {
+    const save = (url: string, change: object) =>
+      call(director, "PUT", `/api/settings/permissions/${url}`, { changes: [change] });
+    const newest = async () =>
+      (await call(director, "GET", "/api/audit-events?page=1")).json().items[0] as {
+        id: string;
+        action: string;
+        changes: unknown[];
+      };
+    const person = `people/${ids.admin}`;
+    await save(person, { permission: "projects.view_all", allowed: true });
+    const recorded = await newest();
+    expect(recorded.action).toBe("permissions.person_changed");
+    expect(recorded.changes).toContainEqual({
+      field: "projects.view_all",
+      kind: { kind: "permission" },
+      before: "inherited",
+      after: "allowed",
+    });
+    await save(person, { permission: "projects.view_all", allowed: true });
+    expect((await newest()).id).toBe(recorded.id);
+    await save(person, { permission: "projects.view_all", allowed: null });
+
+    await save("roles", { role: "admin", permission: "announcements.send", allowed: true });
+    expect((await newest()).changes).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ field: "role", after: "admin" }),
+        expect.objectContaining({ field: "announcements.send", after: "allowed" }),
+      ]),
+    );
+    await save("roles", { role: "admin", permission: "announcements.send", allowed: null });
+  });
+
   it("lists staff to choose from, without the Director", async () => {
     const people = await call(director, "GET", "/api/settings/permissions/people");
     expect(people.json()).toContainEqual({ id: ids.admin, name: "Lina Admin", role: "admin" });

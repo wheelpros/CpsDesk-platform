@@ -6,12 +6,15 @@ import {
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSignedInUser } from "@/features/auth/use-session";
 import { useAgencyToday } from "@/shared/agency/agency-context";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Button } from "@/shared/ui/button";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { DatePicker } from "@/shared/ui/date-picker";
 import { FormCard } from "@/shared/ui/form-steps/form-card";
+import { LeaveDialog } from "@/shared/ui/leave-dialog";
+import { useCloseGuard } from "@/shared/ui/use-close-guard";
 import { Input } from "@/shared/ui/input";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { PageHeader } from "@/shared/ui/page-header";
@@ -20,26 +23,56 @@ import { Textarea } from "@/shared/ui/textarea";
 import { BuilderContext } from "../../forms/builder/builder-context";
 import { CheckedField } from "../../forms/builder/checks/checked-field";
 import { fieldKey, fieldId } from "../../forms/builder/checks/checks";
-import { blankDraft, toInput } from "../../forms/builder/draft/draft";
+import { blankDraft, toInput, type FormDraft } from "../../forms/builder/draft/draft";
+import { loadDraft, type DraftSlot } from "../../forms/builder/draft/draft-storage";
+import { RestoredNote } from "../../forms/builder/draft/restored-note";
+import { useKeepDraft } from "../../forms/builder/draft/use-keep-draft";
 import { QuestionsStep } from "../../forms/builder/questions/questions-step";
 import { useBuilder } from "../../forms/builder/use-builder";
 import { BRAND_TINT } from "../../forms/common/form-tint";
 import { teamApi, useRefreshTeamForms } from "../team-api";
 import { AudiencePicker, recipients } from "./audience";
 
-export function TeamBuilder({
-  onBack,
-  onSent,
-}: {
+interface TeamBuilderProps {
   onBack: () => void;
   onSent: (id: string) => void;
-}) {
+}
+
+/** Writing a form for the team. Unsent questions wait in this browser until it is opened again. */
+export function TeamBuilder(props: TeamBuilderProps) {
+  const user = useSignedInUser();
+  const [slot] = useState<DraftSlot>({ userId: user.id, what: "team", version: null });
+  const [origin] = useState(blankDraft);
+  const [restored, setRestored] = useState(() => loadDraft(slot));
+  return (
+    <BuilderWork
+      key={restored ? "restored" : "blank"}
+      {...props}
+      slot={slot}
+      origin={origin}
+      start={restored ?? origin}
+      onStartOver={restored ? () => setRestored(null) : undefined}
+    />
+  );
+}
+
+interface BuilderWorkProps extends TeamBuilderProps {
+  slot: DraftSlot;
+  origin: FormDraft;
+  start: FormDraft;
+  /** Given when unsent work was brought back. */
+  onStartOver?: () => void;
+}
+
+function BuilderWork({ onBack, onSent, slot, origin, start, onStartOver }: BuilderWorkProps) {
   const { t } = useTranslation();
   const today = useAgencyToday();
-  const [initial] = useState(blankDraft);
   const [idempotencyKey] = useState(() => crypto.randomUUID());
-  const builder = useBuilder(initial, "team");
+  const builder = useBuilder(start, "team");
   const { draft, update } = builder;
+  const { isDirty, release } = useKeepDraft(slot, origin, draft);
+  const leaving = { title: t("forms.leave.title"), body: t("forms.leave.body") };
+  const guard = useCloseGuard({ changed: isDirty(), close: onBack, ...leaving });
   const [audience, setAudience] = useState<SendTeamForm["audience"]>({
     everyone: false,
     userIds: [],
@@ -54,6 +87,7 @@ export function TeamBuilder({
     mutationFn: () =>
       teamApi.create({ ...toInput(draft), audience, dueDate: date || null, idempotencyKey }),
     onSuccess: (form) => {
+      release();
       toast.success(t("teamForms.sent"));
       void refresh(form);
       onSent(form.id);
@@ -69,11 +103,12 @@ export function TeamBuilder({
         <PageHeader
           title={t("teamForms.new")}
           actions={
-            <Button variant="secondary" onClick={onBack}>
+            <Button variant="secondary" onClick={guard.requestClose}>
               {t("shared.cancel")}
             </Button>
           }
         />
+        {onStartOver && <RestoredNote onStartOver={onStartOver} />}
         <div className="grid gap-6">
           <FormCard>
             <label className="font-bold" htmlFor={fieldId(fieldKey.title)}>
@@ -151,6 +186,8 @@ export function TeamBuilder({
             ))}
           </p>
         </ConfirmDialog>
+        {guard.question}
+        <LeaveDialog when={isDirty} {...leaving} />
       </div>
     </BuilderContext.Provider>
   );

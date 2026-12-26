@@ -7,7 +7,6 @@
       "editPlanSubtitle": "Cambia el plan. Se avisará a la persona.",
       "steps": {
         "label": "Pasos del informe",
-        "needsFix": "Hay que corregirlo",
         "details": {
           "title": "Detalles",
           "own": "Cómo se llama el informe y quién lo revisa.",
@@ -27,9 +26,6 @@
           "request": "Échale un vistazo y envíalo."
         }
       },
-      "fixSteps": "Corrige antes estos pasos: {{steps}}.",
-      "back": "Atrás",
-      "next": "Siguiente",
       "saveDraft": "Guardar borrador",
       "sendForReview": "Enviar a revisión",
       "sendRequest": "Enviar petición",
@@ -57,10 +53,6 @@
       "sendFailed": "El informe se ha guardado como borrador, pero no se ha enviado. Ábrelo e inténtalo de nuevo.",
       "stale": "Este informe ha cambiado mientras lo editabas. Recárgalo para ver las novedades.",
       "activityStarted": "Ya se ha empezado a trabajar en una actividad que has cambiado o quitado. Recarga el informe y déjala como estaba.",
-      "leave": {
-        "title": "¿Salir sin guardar?",
-        "body": "Lo que has escrito aún no se ha guardado."
-      },
       "requested_one": "Petición enviada a {{count}} persona",
       "requested_other": "Petición enviada a {{count}} personas",
       "requested_many": "Petición enviada a {{count}} personas",

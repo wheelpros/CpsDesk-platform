@@ -4,47 +4,38 @@ import {
   CONTENT_TYPES,
   type ContentOptions,
 } from "@cpsdesk/contracts";
-import { Controller, type UseFormReturn } from "react-hook-form";
+import { Controller, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { TitleField } from "@/features/work-form/fields/title-field";
+import { useErrorOf } from "@/shared/hooks/use-error-of";
+import { cn } from "@/shared/lib/cn";
 import { Combobox } from "@/shared/ui/combobox";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
-import type { PostFormValues } from "../../model/post-form-schema";
+import { PUBLIC_POST, type PostFormValues } from "../../model/post-form-schema";
 
 const PLATFORMS = ["Instagram", "Facebook", "TikTok", "LinkedIn", "X", "YouTube", "Snapchat"];
 
 interface PostDetailsFieldsProps {
-  form: UseFormReturn<PostFormValues>;
   options: ContentOptions;
+  /** A client was asked about the post or sees it, so it stays with them. */
+  clientLocked: boolean;
   onClient: (clientId: string) => void;
   disabled: boolean;
 }
 
 /** Who the post is for, its title, type and platform. */
-export function PostDetailsFields({ form, options, onClient, disabled }: PostDetailsFieldsProps) {
+export function PostDetailsFields(props: PostDetailsFieldsProps) {
+  const { disabled } = props;
   const { t } = useTranslation();
-  const { errors } = form.formState;
-  const errorOf = (name: "title" | "platform") => errors[name] && t(errors[name].message!);
-  const field = (name: "title" | "platform") =>
-    form.register(name, { onChange: () => form.clearErrors(name) });
+  const form = useFormContext<PostFormValues>();
+  const errorOf = useErrorOf(form);
 
   return (
     <div className="grid gap-4.5 tablet:grid-cols-2">
-      <ClientField form={form} options={options} onClient={onClient} disabled={disabled} />
-      <FormField label={t("content.form.title")} error={errorOf("title")}>
-        {({ id, describedBy, isInvalid }) => (
-          <Input
-            id={id}
-            dir="auto"
-            maxLength={CONTENT_TITLE_MAX_LENGTH}
-            aria-required
-            aria-describedby={describedBy}
-            aria-invalid={isInvalid || undefined}
-            {...field("title")}
-          />
-        )}
-      </FormField>
+      <ClientField {...props} />
+      <TitleField label={t("content.form.title")} maxLength={CONTENT_TITLE_MAX_LENGTH} />
       <Controller
         control={form.control}
         name="type"
@@ -76,7 +67,7 @@ export function PostDetailsFields({ form, options, onClient, disabled }: PostDet
             list="content-platforms"
             aria-describedby={describedBy}
             aria-invalid={isInvalid || undefined}
-            {...field("platform")}
+            {...form.register("platform", { onChange: () => form.clearErrors("platform") })}
           />
         )}
       </FormField>
@@ -90,21 +81,34 @@ export function PostDetailsFields({ form, options, onClient, disabled }: PostDet
 }
 
 /** The client picker. Publishers may also choose a public post, which every client sees. */
-function ClientField({ form, options, onClient, disabled }: PostDetailsFieldsProps) {
+function ClientField(props: PostDetailsFieldsProps) {
+  const { options, clientLocked, onClient, disabled } = props;
   const { t } = useTranslation();
+  const form = useFormContext<PostFormValues>();
   const clientId = form.watch("clientId");
   const error = form.formState.errors.clientId?.message;
-  const chosen = clientId
-    ? options.clients.find((client) => client.id === clientId)?.name
-    : t("content.form.publicClient");
+  const chosen =
+    clientId === PUBLIC_POST
+      ? t("content.form.publicClient")
+      : options.clients.find((client) => client.id === clientId)?.name;
   const choices = [
     ...(options.can.publish
-      ? [{ value: "", label: t("content.form.publicClient"), hint: t("content.form.publicHint") }]
+      ? [
+          {
+            value: PUBLIC_POST,
+            label: t("content.form.publicClient"),
+            hint: t("content.form.publicHint"),
+          },
+        ]
       : []),
     ...options.clients.map((client) => ({ value: client.id, label: client.name })),
   ];
   return (
-    <FormField label={t("content.form.client")} error={error && t(error)}>
+    <FormField
+      label={t("content.form.client")}
+      error={error && t(error)}
+      hint={clientLocked ? t("content.form.clientLocked") : undefined}
+    >
       {({ id, describedBy, isInvalid }) => (
         <Combobox
           id={id}
@@ -117,11 +121,11 @@ function ClientField({ form, options, onClient, disabled }: PostDetailsFieldsPro
             form.clearErrors("clientId");
             onClient(option.value);
           }}
-          disabled={disabled}
+          disabled={disabled || clientLocked}
           describedBy={describedBy}
           invalid={isInvalid}
-          required={!options.can.publish}
-          className="w-full font-bold"
+          required
+          className={cn("w-full", chosen && "font-bold text-ink")}
         />
       )}
     </FormField>

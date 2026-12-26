@@ -27,7 +27,7 @@ type Team = {
     role: string;
     editable: boolean;
     single: boolean;
-    members: { id: string; name: string }[];
+    members: { id: string; name: string; active: boolean }[];
     candidates: { id: string; name: string }[];
   }[];
 };
@@ -176,6 +176,19 @@ describe("a client's staff team", () => {
       const res = await call(director, "POST", `/api/clients/${northwind}/staff`, { userId });
       expect(res.statusCode).toBe(404);
     }
+  });
+
+  it("marks a member who was deactivated, and still lets them be taken off", async () => {
+    const leaver = await staffMember("admin", "Dina Leaver");
+    await call(director, "POST", `/api/clients/${northwind}/staff`, { userId: leaver.id });
+    const memberOf = (team: Team) => column(team, "admin").members.find((m) => m.id === leaver.id);
+    expect(memberOf(await teamOf(director))).toMatchObject({ active: true });
+
+    await call(director, "PUT", `/api/settings/staff/${leaver.id}/active`, { active: false });
+    expect(memberOf(await teamOf(director))).toMatchObject({ active: false });
+    const removed = await call(director, "DELETE", `/api/clients/${northwind}/staff/${leaver.id}`);
+    expect(removed.statusCode).toBe(200);
+    expect(memberOf(removed.json())).toBeUndefined();
   });
 
   it("answers 404 for a member who isn't on the team, or a client off the viewer's teams", async () => {

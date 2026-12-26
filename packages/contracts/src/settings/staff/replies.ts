@@ -28,8 +28,14 @@ export const staffMemberSchema = z.object({
   email: z.string(),
   role: staffRoleSchema,
   status: staffStatusSchema,
+  /** Send it back when saving. */
+  version: z.int().positive(),
   /** Their invitation email hasn't gone out. */
   emailFailed: z.boolean(),
+  /** When the link they were sent stops working; null once they have joined. */
+  invitationExpiresAt: z.iso.datetime({ offset: true }).nullable(),
+  /** The corrected address they still have to confirm. */
+  pendingEmail: z.string().nullable(),
   department: namedSchema.nullable(),
   reportsTo: namedSchema.nullable(),
   photoUrl: z.string().nullable(),

@@ -108,6 +108,8 @@ export const staffPostSchema = z.object({
   /** Published or scheduled, rather than a draft, whatever its approval. */
   published: z.boolean(),
   author: z.string().nullable(),
+  /** A client was asked to approve it, or its client sees it now: it stays with that client. */
+  clientLocked: z.boolean(),
   teamFiles: z.array(storedFileSchema),
   teamImages: z.array(storedFileSchema),
   teammates: z.array(contentTeammateSchema),
@@ -134,7 +136,11 @@ export type ClientPost = z.infer<typeof clientPostSchema>;
 export const postSchema = z.discriminatedUnion("view", [staffPostSchema, clientPostSchema]);
 export type Post = z.infer<typeof postSchema>;
 
-export const createdPostSchema = z.object({ id: z.uuid() });
+export const createdPostSchema = z.object({
+  id: z.uuid(),
+  /** False when an earlier try with the same key had already made it, as it was sent then. */
+  isNew: z.boolean(),
+});
 export type CreatedPost = z.infer<typeof createdPostSchema>;
 
 /** On a client's profile: what the client sees, and what waits for their answer. */

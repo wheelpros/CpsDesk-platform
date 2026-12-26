@@ -32,15 +32,5 @@ export const reportTemplatesQuery = queryOptions({
   queryFn: reportsApi.templates,
 });
 
-/**
- * For a record opened in a form: fetched anew as the form opens, then left
- * alone, so the version it saves against is the one its fields show.
- */
-export const TO_EDIT = {
-  refetchOnMount: "always",
-  refetchOnWindowFocus: false,
-  refetchOnReconnect: false,
-} as const;
-
 /** Changes to one open report run one after another, so the last answer holds all of them. */
 export const changesTo = (id: string) => ({ scope: { id: `report-${id}` } });

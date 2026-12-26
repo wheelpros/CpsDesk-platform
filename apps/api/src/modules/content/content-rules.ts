@@ -24,11 +24,21 @@ export const canPublish = (viewer: Pick<StaffViewer, "holds">) =>
 export const canCreate = (viewer: Pick<StaffViewer, "holds">) =>
   viewer.holds.has("content.create") || canPublish(viewer);
 
+/**
+ * Saving a post names its client, so whoever can't reach that client can't
+ * save: it takes clients.view_all or a place on the client's team.
+ */
+const reachesClient = (
+  viewer: Pick<StaffViewer, "holds">,
+  post: Pick<PostFacts, "clientAccountId" | "isOnClientTeam">,
+) => !post.clientAccountId || post.isOnClientTeam || viewer.holds.has("clients.view_all");
+
 /** Drafts: whoever is on them, and holders of content.edit. Once scheduled or live, only publishers. */
 export function canEditPost(
   viewer: StaffViewer,
-  post: Pick<PostFacts, "status" | "isOnPost">,
+  post: Pick<PostFacts, "status" | "isOnPost" | "clientAccountId" | "isOnClientTeam">,
 ): boolean {
+  if (!reachesClient(viewer, post)) return false;
   if (canPublish(viewer)) return true;
   return post.status === "draft" && (viewer.holds.has("content.edit") || post.isOnPost);
 }

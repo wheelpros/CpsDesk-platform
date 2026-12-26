@@ -22,6 +22,7 @@ async function expectChangeAndReset(
   subdomain: string,
   before: AuditPage,
   target: { type: "agency" | "user"; id: string },
+  permission: string,
 ) {
   const me = await agencies.call("GET", "/api/auth/me", hostOf(subdomain));
   const director = currentUserSchema.parse(me.json());
@@ -37,10 +38,15 @@ async function expectChangeAndReset(
       via: "browser",
       target,
     });
-    expect(event.changes).toEqual([
-      { field: "changes", kind: { kind: "count" }, before: null, after: 1 },
-    ]);
   }
+  const kind = { kind: "permission" };
+  const changes = added.flatMap((event) => event.changes);
+  expect(changes.filter((change) => change.field === permission)).toEqual(
+    expect.arrayContaining([
+      { field: permission, kind, before: "inherited", after: "allowed" },
+      { field: permission, kind, before: "allowed", after: "inherited" },
+    ]),
+  );
 }
 
 async function adminOf(subdomain: string) {
@@ -93,14 +99,16 @@ describe("Directors' permission choices across agencies", () => {
     await expectAdmins(false, true);
     await setRole("beta", null);
     await expectAdmins(false, false);
-    await expectChangeAndReset("acme", acmeHistory, {
-      type: "agency",
+    const acmeSite = {
+      type: "agency" as const,
       id: await agencyIdOf(agencies.testApp.app, "acme"),
-    });
-    await expectChangeAndReset("beta", betaHistory, {
-      type: "agency",
+    };
+    const betaSite = {
+      type: "agency" as const,
       id: await agencyIdOf(agencies.testApp.app, "beta"),
-    });
+    };
+    await expectChangeAndReset("acme", acmeHistory, acmeSite, permission);
+    await expectChangeAndReset("beta", betaHistory, betaSite, permission);
   });
 
   it("keeps an individual override and reset with the selected staff member", async () => {
@@ -136,7 +144,7 @@ describe("Directors' permission choices across agencies", () => {
     await setOverride(null);
     expect((await beta()).permissions).not.toContain(permission);
     expect((await acme()).permissions).not.toContain(permission);
-    await expectChangeAndReset("beta", betaHistory, { type: "user", id: personId });
+    await expectChangeAndReset("beta", betaHistory, { type: "user", id: personId }, permission);
     expect(await settingsHistory("acme")).toEqual(acmeHistory);
   });
 });

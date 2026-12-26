@@ -21,12 +21,23 @@ export function changesOf(action: string, before: unknown, after: unknown): Audi
   return Object.entries(AUDIT_ACTIONS[action].fields)
     .filter(([field]) => (was && field in was) || (is && field in is))
     .filter(([field]) => !(was && is) || !same(was[field], is[field]))
-    .map(([field, kind]) => ({
-      field,
-      kind,
-      before: was?.[field] ?? null,
-      after: is?.[field] ?? null,
-    }));
+    .flatMap(([field, kind]): AuditChange[] =>
+      kind.kind === "permissions"
+        ? permissionChanges(was?.[field], is?.[field])
+        : [{ field, kind, before: was?.[field] ?? null, after: is?.[field] ?? null }],
+    );
+}
+
+/** A line for each permission: what was chosen for it before, and since. */
+function permissionChanges(before: unknown, after: unknown): AuditChange[] {
+  const was = asValues(before) ?? {};
+  const is = asValues(after) ?? {};
+  return [...new Set([...Object.keys(was), ...Object.keys(is)])].map((permission) => ({
+    field: permission,
+    kind: { kind: "permission" },
+    before: was[permission] ?? null,
+    after: is[permission] ?? null,
+  }));
 }
 
 /** Every user id a page of changes mentions, to look their names up once. */

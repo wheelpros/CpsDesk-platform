@@ -8,16 +8,22 @@ import { expect, test, type Page } from "./support/fixtures";
 type Copy = typeof en.inquiries;
 
 const LANGUAGES = [
-  { name: "English", subdomain: "acme", m: en.inquiries },
-  { name: "Arabic", subdomain: "beta", m: ar.inquiries as unknown as Copy },
+  { name: "English", subdomain: "acme", m: en.inquiries, shared: en.shared },
+  {
+    name: "Arabic",
+    subdomain: "beta",
+    m: ar.inquiries as unknown as Copy,
+    shared: ar.shared as unknown as typeof en.shared,
+  },
 ] as const;
 
 /** A person takes longer than the server's minimum to fill a form in; so does this test. */
 const READING_TIME_MS = 3200;
 
-for (const { name, subdomain, m } of LANGUAGES) {
+for (const { name, subdomain, m, shared } of LANGUAGES) {
   const b = m.builder;
-  const next = (page: Page) => page.getByRole("button", { name: b.next, exact: true }).click();
+  const next = (page: Page) =>
+    page.getByRole("button", { name: shared.steps.next, exact: true }).click();
   const field = (page: Page, label: string) => page.getByLabel(label, { exact: true });
 
   test.describe(`Inquiries in ${name}`, () => {

@@ -1,11 +1,14 @@
 import { Injectable } from "@nestjs/common";
 import type { ActivityReport, NotificationType } from "@cpsdesk/contracts";
+import { DIRECTOR_ROLE } from "@cpsdesk/permissions";
 import { NotificationRecorder } from "../../notifications/record/notification-recorder";
 import { ReportStaffRepository } from "../people/report-staff.repository";
 
 type ReportNotice = Extract<NotificationType, `reports.${string}`>;
 type Person = { id: string; name: string };
 type Reported = Pick<ActivityReport, "id" | "title">;
+type InReview = Reported &
+  Pick<ActivityReport, "stage"> & { author: Pick<ActivityReport["author"], "id" | "name"> };
 
 /** Tells people about a report once the change to it has committed. */
 @Injectable()
@@ -29,15 +32,20 @@ export class ReportNotifier {
     await this.notifications.targetGone(agencyId, "reports.withdrawn", report.id);
   }
 
-  /** The reviewers, or the Director when none is left. */
+  /** The active reviewers, or the Director when none is left. */
   async sent(agencyId: string, report: ActivityReport, by: Person) {
-    const reviewerIds = report.reviewers.map((reviewer) => reviewer.id);
-    const recipients = reviewerIds.length ? reviewerIds : await this.directorOf(agencyId);
-    await this.tell(agencyId, "reports.sent", report, recipients, by);
+    const staff = await this.staff.active(agencyId);
+    const chosen = new Set(report.reviewers.map((reviewer) => reviewer.id));
+    const reviewers = staff.filter((person) => chosen.has(person.id));
+    const recipients = reviewers.length
+      ? reviewers
+      : staff.filter((person) => person.role === DIRECTOR_ROLE);
+    const recipientIds = recipients.map((person) => person.id);
+    await this.tell(agencyId, "reports.sent", report, recipientIds, by);
   }
 
   /** Reviewers who joined a report that already waits hear of it as if it were just sent. */
-  async reviewersJoined(agencyId: string, report: ActivityReport, joined: string[]) {
+  async reviewersJoined(agencyId: string, report: InReview, joined: string[]) {
     if (report.stage !== "review" || !joined.length) return;
     await this.notifications.notify(agencyId, {
       type: "reports.sent",
@@ -61,11 +69,6 @@ export class ReportNotifier {
       recipientIds: [authorId],
       actorUserId: null,
     });
-  }
-
-  private async directorOf(agencyId: string): Promise<string[]> {
-    const staff = await this.staff.active(agencyId);
-    return staff.filter((person) => person.role === "director").map((person) => person.id);
   }
 
   private async tell(

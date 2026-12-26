@@ -3,7 +3,7 @@ import type { AccessScope } from "../connected-apps/access";
 import {
   inviteStaffSchema,
   setStaffActiveSchema,
-  updateStaffSchema,
+  staffFieldsSchema,
 } from "../settings/staff/requests";
 import {
   personPermissionChangesSchema,
@@ -27,8 +27,8 @@ const roles = rolePermissionChangesSchema.shape.changes;
 const people = personPermissionChangesSchema.shape.changes;
 export const adminInputs = {
   add_staff: inviteStaffSchema.extend(placement).strict(),
-  update_staff: updateStaffSchema.extend({ id, ...placement }).strict(),
-  set_staff_active: setStaffActiveSchema.extend({ id }).strict(),
+  update_staff: staffFieldsSchema.extend({ id, ...placement }).strict(),
+  set_staff_active: setStaffActiveSchema.pick({ active: true }).extend({ id }).strict(),
   assign_staff_to_manager: z.strictObject({ id, reportsToId: placement.reportsToId }),
   set_role_permissions: z.strictObject({
     changes: z.array(roles.element.strict()).min(1).max(200),

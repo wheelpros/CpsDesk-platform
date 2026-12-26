@@ -7,7 +7,6 @@
       "editPlanSubtitle": "Modifiez le plan. La personne en sera informée.",
       "steps": {
         "label": "Étapes du rapport",
-        "needsFix": "À corriger",
         "details": {
           "title": "Détails",
           "own": "Le nom du rapport et qui le relit.",
@@ -27,9 +26,6 @@
           "request": "Vérifiez, puis envoyez."
         }
       },
-      "fixSteps": "Corrigez d'abord ces étapes : {{steps}}.",
-      "back": "Retour",
-      "next": "Suivant",
       "saveDraft": "Enregistrer le brouillon",
       "sendForReview": "Envoyer en relecture",
       "sendRequest": "Envoyer la demande",
@@ -57,10 +53,6 @@
       "sendFailed": "Le rapport est enregistré comme brouillon, mais n'a pas été envoyé. Ouvrez-le et réessayez.",
       "stale": "Ce rapport a changé pendant que vous l'éditiez. Rechargez-le pour voir les nouveautés.",
       "activityStarted": "Le travail a commencé sur une activité que vous avez modifiée ou retirée. Rechargez le rapport et laissez-la telle quelle.",
-      "leave": {
-        "title": "Quitter sans enregistrer ?",
-        "body": "Ce que vous avez écrit n'est pas encore enregistré."
-      },
       "requested_one": "Demande envoyée à {{count}} personne",
       "requested_other": "Demande envoyée à {{count}} personnes",
       "requested_many": "Demande envoyée à {{count}} personnes",

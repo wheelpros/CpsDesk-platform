@@ -16,7 +16,7 @@ export function PostBrief({ post }: { post: StaffPost }) {
     >
       <div className="grid gap-4 text-[13px]">
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
-          <DetailFact label={t("content.form.priority")}>
+          <DetailFact label={t("workForm.priority")}>
             {t(`content.priority.${post.priority}`)}
           </DetailFact>
           <DetailFact label={t("content.details.author")}>
@@ -33,7 +33,7 @@ export function PostBrief({ post }: { post: StaffPost }) {
           )}
         </dl>
         <div className="grid gap-1">
-          <span className="text-xs text-ink-muted">{t("content.form.notes")}</span>
+          <span className="text-xs text-ink-muted">{t("workForm.notes")}</span>
           <p className="whitespace-pre-line">
             {post.notes ? <bdi>{post.notes}</bdi> : t("content.details.noNotes")}
           </p>

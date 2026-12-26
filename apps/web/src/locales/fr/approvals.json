@@ -20,7 +20,7 @@
     "withdrawn": "La demande d'approbation a été retirée.",
     "notAsked": "L'approbation du client n'a pas encore été demandée.",
     "askOnSave": "Demander l'approbation du client",
-    "askOnSaveHint": "La demande part à l'enregistrement. L'approbation ne publie rien.",
+    "askOnSaveHint": "La demande part après l'enregistrement. Rien n'est publié tant que vous ne publiez pas.",
     "askFailed": "L'enregistrement est fait, mais l'approbation n'a pas pu être demandée au client. Réessayez depuis l'onglet Approbation.",
     "savedAndAsked": "{{name}} : enregistrement effectué et envoi au client pour approbation.",
     "history": "Historique des approbations",
@@ -42,7 +42,10 @@
       "requestChanges": "Demander des modifications",
       "approved": "Merci, votre approbation a été envoyée.",
       "changesSent": "Vos modifications ont été envoyées à l'équipe.",
-      "alreadyAnswered": "Cette demande a déjà reçu une réponse."
-    }
+      "alreadyAnswered": "Cette demande a déjà reçu une réponse.",
+      "revised": "L'équipe a modifié ceci avant l'arrivée de votre réponse. Regardez la nouvelle version, puis répondez.",
+      "updated": "Mis à jour par l'équipe le {{date}}. Ceci est la dernière version."
+    },
+    "updatedOn": "Mis à jour le {{date}}"
   }
 }

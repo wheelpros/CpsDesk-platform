@@ -2,7 +2,6 @@
   "settings": {
     "staff": {
       "title": "Mitarbeitende",
-      "description": "Alle, die im Portal arbeiten. Neue Personen erhalten eine E-Mail, um ein Passwort zu wählen.",
       "invite": "Mitarbeitende einladen",
       "search": "Namen oder E-Mails durchsuchen",
       "filters": {
@@ -13,14 +12,20 @@
         "status": "Status",
         "allStatuses": "Alle Status"
       },
-      "status": { "active": "Aktiv", "invited": "Eingeladen", "deactivated": "Deaktiviert" },
+      "status": {
+        "active": "Aktiv",
+        "invited": "Eingeladen",
+        "deactivated": "Deaktiviert",
+        "expired": "Abgelaufen"
+      },
       "columns": {
         "person": "Person",
         "role": "Rolle",
         "department": "Abteilung",
         "reportsTo": "Vorgesetzt",
         "status": "Status",
-        "actions": "Aktionen"
+        "actions": "Aktionen",
+        "lastSignIn": "Letzte Anmeldung"
       },
       "empty": "Noch keine Mitarbeitenden. Laden Sie Ihr Team ein, um loszulegen.",
       "noMatch": "Niemand passt zu diesen Filtern.",
@@ -40,7 +45,7 @@
       "inviteTitle": "Mitarbeitende einladen",
       "inviteDescription": "Die Person erhält eine E-Mail mit einem Link, um ihr Passwort zu wählen. Der Link gilt 7 Tage.",
       "editTitle": "Mitarbeiterdaten bearbeiten",
-      "editDescription": "Die E-Mail-Adresse ändert die Person selbst in ihrem Profil.",
+      "editDescription": "Die E-Mail-Adresse ändern Sie über das Menü neben dem Namen.",
       "send": "Einladung senden",
       "save": "Daten speichern",
       "invited": "Einladung an {{email}} gesendet.",
@@ -51,16 +56,31 @@
         "email": "Geschäftliche E-Mail",
         "emailHint": "Die Einladung geht an diese Adresse.",
         "role": "Rolle",
-        "ownRole": "Niemand kann die eigene Rolle ändern.",
-        "department": "Abteilung",
+        "department": "Abteilung (optional)",
         "noDepartment": "Keine Abteilung",
         "searchDepartments": "Abteilungen durchsuchen",
         "noDepartments": "Keine passenden Abteilungen",
-        "reportsTo": "Vorgesetzt",
+        "reportsTo": "Vorgesetzt (optional)",
         "noManager": "Niemand",
         "searchPeople": "Personen durchsuchen",
-        "noPeople": "Niemand passt"
-      }
+        "noPeople": "Niemand passt",
+        "emailRequired": "Geben Sie die E-Mail-Adresse der Person ein.",
+        "emailInvalid": "Geben Sie eine E-Mail-Adresse wie name@firma.de ein.",
+        "chooseRole": "Rolle auswählen",
+        "roleRequired": "Wählen Sie eine Rolle.",
+        "reportsToHint": "Nur zur Information. Es ändert nicht, was jemand sehen oder tun kann.",
+        "optionsFailed": "Abteilungen und Personen konnten nicht geladen werden."
+      },
+      "people_zero": "Niemand",
+      "people_one": "{{count}} Person",
+      "people_other": "{{count}} Personen",
+      "peopleTitle": "Personen",
+      "expiresIn_one": "Läuft in {{count}} Tag ab",
+      "expiresIn_other": "Läuft in {{count}} Tagen ab",
+      "never": "Noch nie",
+      "changeEmail": "E-Mail-Adresse ändern",
+      "showPeople_one": "{{count}} Person anzeigen",
+      "showPeople_other": "{{count}} Personen anzeigen"
     },
     "refusals": {
       "director_edit": "Die Daten der Geschäftsführung kann nur die Geschäftsführung selbst im Profil ändern.",
@@ -68,15 +88,17 @@
       "director_manager": "Die Geschäftsführung hat keine Vorgesetzten.",
       "director_active": "Die Geschäftsführung kann nicht deaktiviert werden.",
       "director_permissions": "Die Geschäftsführung hat alle Berechtigungen; das lässt sich nicht ändern.",
-      "self_role": "Niemand kann die eigene Rolle ändern.",
-      "self_manager": "Niemand kann die eigenen Vorgesetzten ändern.",
-      "self_active": "Sie können sich nicht selbst deaktivieren.",
-      "self_permissions": "Niemand kann die eigenen Berechtigungen ändern.",
       "director_only_permission": "Nur die Geschäftsführung kann Befugnisse der Geschäftsführung vergeben.",
-      "own_role": "Sie können die Berechtigungen Ihrer eigenen Rolle nicht ändern.",
       "reports_to_loop": "Dann wäre die Person jemandem unterstellt, der ihr selbst unterstellt ist.",
       "email_taken": "Für diese E-Mail-Adresse gibt es hier bereits ein Konto.",
-      "already_joined": "Die Person hat ihr Passwort bereits gewählt, es gibt keine Einladung zu senden."
+      "already_joined": "Die Person ist bereits dabei, es gibt keine Einladung.",
+      "staff_deactivated": "Dieses Konto ist deaktiviert. Reaktivieren Sie es zuerst.",
+      "staff_changed": "Jemand anderes hat diese Person geändert. Schließen Sie das Fenster und öffnen Sie es erneut, um die Änderungen zu sehen.",
+      "account_manager_conflict": "Einige der Kunden haben bereits einen Account Manager. Wählen Sie jeweils, wer bleibt.",
+      "email_deactivated": "Diese E-Mail-Adresse gehört zu einem deaktivierten Konto. Reaktivieren Sie es stattdessen.",
+      "invitation_too_soon": "Gerade wurde eine Einladung gesendet. Warten Sie eine Minute und versuchen Sie es erneut.",
+      "invitation_in_use": "Die Person hat hier bereits Arbeit oder Unterhaltungen. Deaktivieren Sie sie stattdessen.",
+      "successor_unavailable": "Diese Person kann nicht übernehmen. Wählen Sie eine aktive Person, die sich schon angemeldet hat."
     }
   }
 }

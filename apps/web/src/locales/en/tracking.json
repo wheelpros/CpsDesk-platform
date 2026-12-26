@@ -103,7 +103,8 @@
       "application": "App",
       "disconnected": "Connections ended",
       "eventDate": "Event date",
-      "recipients": "Recipients"
+      "recipients": "Recipients",
+      "handedOverTo": "Work handed to"
     },
     "status": {
       "project": {
@@ -188,6 +189,11 @@
     "noMatch": {
       "title": "No changes match these filters",
       "body": "Try a wider date range, or clear a filter."
+    },
+    "permission": {
+      "allowed": "Allowed",
+      "denied": "Not allowed",
+      "inherited": "Default"
     }
   }
 }

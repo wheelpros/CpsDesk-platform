@@ -2,7 +2,6 @@
   "settings": {
     "staff": {
       "title": "Staff",
-      "description": "Everyone who works in the portal. New people get an email to choose a password.",
       "invite": "Invite staff",
       "search": "Search names or emails",
       "filters": {
@@ -13,14 +12,20 @@
         "status": "Status",
         "allStatuses": "All statuses"
       },
-      "status": { "active": "Active", "invited": "Invited", "deactivated": "Deactivated" },
+      "status": {
+        "active": "Active",
+        "invited": "Invited",
+        "deactivated": "Deactivated",
+        "expired": "Expired"
+      },
       "columns": {
         "person": "Person",
         "role": "Role",
         "department": "Department",
         "reportsTo": "Reports to",
         "status": "Status",
-        "actions": "Actions"
+        "actions": "Actions",
+        "lastSignIn": "Last sign-in"
       },
       "empty": "No staff yet. Invite your team to get started.",
       "noMatch": "No one matches these filters.",
@@ -40,7 +45,7 @@
       "inviteTitle": "Invite staff",
       "inviteDescription": "They get an email with a link to choose their password. The link lasts 7 days.",
       "editTitle": "Edit staff details",
-      "editDescription": "Their email is theirs to change, from their profile.",
+      "editDescription": "To change their email, use the menu beside their name.",
       "send": "Send invitation",
       "save": "Save details",
       "invited": "Invitation sent to {{email}}.",
@@ -51,16 +56,31 @@
         "email": "Work email",
         "emailHint": "The invitation goes here.",
         "role": "Role",
-        "ownRole": "Nobody can change their own role.",
-        "department": "Department",
+        "department": "Department (optional)",
         "noDepartment": "No department",
         "searchDepartments": "Search departments",
         "noDepartments": "No departments match",
-        "reportsTo": "Reports to",
+        "reportsTo": "Reports to (optional)",
         "noManager": "No one",
         "searchPeople": "Search people",
-        "noPeople": "No one matches"
-      }
+        "noPeople": "No one matches",
+        "emailRequired": "Enter their email.",
+        "emailInvalid": "Enter an email like name@company.com.",
+        "chooseRole": "Choose a role",
+        "roleRequired": "Choose their role.",
+        "reportsToHint": "For reference only. It doesn't change what anyone can see or do.",
+        "optionsFailed": "Departments and people couldn't be loaded."
+      },
+      "people_zero": "No one",
+      "people_one": "{{count}} person",
+      "people_other": "{{count}} people",
+      "peopleTitle": "People",
+      "expiresIn_one": "Expires in {{count}} day",
+      "expiresIn_other": "Expires in {{count}} days",
+      "never": "Never",
+      "changeEmail": "Change email",
+      "showPeople_one": "Show {{count}} person",
+      "showPeople_other": "Show {{count}} people"
     },
     "refusals": {
       "director_edit": "The Director's details can only be changed by the Director, from their profile.",
@@ -68,15 +88,17 @@
       "director_manager": "The Director doesn't report to anyone.",
       "director_active": "The Director can't be deactivated.",
       "director_permissions": "The Director holds every permission; it can't be changed.",
-      "self_role": "Nobody can change their own role.",
-      "self_manager": "Nobody can change who they report to.",
-      "self_active": "You can't deactivate yourself.",
-      "self_permissions": "Nobody can change their own permissions.",
       "director_only_permission": "Only the Director can hand out the Director's powers.",
-      "own_role": "You can't change the permissions of your own role.",
       "reports_to_loop": "That would make them report to someone who reports to them.",
       "email_taken": "This email already has an account here.",
-      "already_joined": "They've already set their password, so there's no invitation to send."
+      "already_joined": "They've already joined, so there's no invitation.",
+      "staff_deactivated": "They're deactivated. Reactivate them first.",
+      "staff_changed": "Someone else changed this person. Close this window and open it again to see the changes.",
+      "account_manager_conflict": "Some of their clients already have an Account Manager. Choose who stays on each.",
+      "email_deactivated": "This email belongs to someone who was deactivated. Reactivate them instead.",
+      "invitation_too_soon": "An invitation was just sent. Wait a minute, then try again.",
+      "invitation_in_use": "They already have work or conversations here. Deactivate them instead.",
+      "successor_unavailable": "This person can't take over. Choose someone active who has signed in."
     }
   }
 }

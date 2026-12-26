@@ -10,7 +10,7 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { containsPattern } from "../../../core/http/paging";
-import { isOnPost, postStage, waitsFor } from "../content-scope";
+import { isOnClientTeam, isOnPost, postStage, waitsFor } from "../content-scope";
 
 type PostRow = typeof contentPosts.$inferSelect;
 
@@ -24,6 +24,8 @@ export interface CardRow {
   team: number;
   /** The viewer wrote the post or is on it. */
   isOnPost: boolean;
+  /** The viewer is on the client's team. */
+  isOnClientTeam: boolean;
 }
 
 export const CARD_ORDER: Record<ContentListQuery["sort"], SQL[]> = {
@@ -74,6 +76,7 @@ export function cardsWhere(tx: TenantTx, viewerId: string, where: SQL | undefine
       done: doneCount,
       team: teamCount,
       isOnPost: isOnPost(viewerId),
+      isOnClientTeam: isOnClientTeam(viewerId),
     })
     .from(contentPosts)
     .leftJoin(clientAccounts, eq(clientAccounts.id, contentPosts.clientAccountId))
@@ -91,6 +94,7 @@ export function toCard(row: {
   done: number;
   team: number;
   isOnPost: boolean;
+  isOnClientTeam: boolean;
 }): CardRow {
   return {
     post: row.post,
@@ -101,5 +105,6 @@ export function toCard(row: {
     done: row.done,
     team: row.team,
     isOnPost: row.isOnPost,
+    isOnClientTeam: row.isOnClientTeam,
   };
 }

@@ -139,7 +139,8 @@ it("preserves unrelated staff fields and refuses stale status proposals", async 
   await apply(send, "set_staff_active", { id, active: false });
   expect((await lookup("editor"))[0].status).toBe("deactivated");
   await apply(send, "set_staff_active", { id, active: true });
-  expect((await lookup("editor"))[0].status).toBe("invited");
+  // They never joined, and no invitation link of theirs works.
+  expect((await lookup("editor"))[0].status).toBe("expired");
 });
 
 it("shows all role and person permission differences, including resets and stale edits", async () => {

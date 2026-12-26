@@ -22,6 +22,7 @@ export interface StaffOnTeam {
   id: string;
   name: string;
   role: TeamRole;
+  active: boolean;
   addedAt: Date;
 }
 
@@ -39,7 +40,13 @@ export class ClientStaffRepository {
   async team(agencyId: string, accountId: string): Promise<StaffOnTeam[]> {
     const rows = await withTenant(this.db, agencyId, (tx) =>
       tx
-        .select({ id: users.id, name: users.name, role: users.role, addedAt: clientStaff.addedAt })
+        .select({
+          id: users.id,
+          name: users.name,
+          role: users.role,
+          active: sql<boolean>`${users.status} = 'active'`,
+          addedAt: clientStaff.addedAt,
+        })
         .from(clientStaff)
         .innerJoin(users, eq(users.id, clientStaff.userId))
         .where(eq(clientStaff.clientAccountId, accountId))

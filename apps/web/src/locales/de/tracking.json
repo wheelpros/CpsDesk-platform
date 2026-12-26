@@ -103,7 +103,8 @@
       "application": "App",
       "disconnected": "Getrennte Verbindungen",
       "eventDate": "Datum der Veranstaltung",
-      "recipients": "Empfänger"
+      "recipients": "Empfänger",
+      "handedOverTo": "Arbeit übergeben an"
     },
     "status": {
       "project": {
@@ -188,6 +189,11 @@
     "noMatch": {
       "title": "Keine Änderungen passen zu diesen Filtern",
       "body": "Wählen Sie einen größeren Zeitraum oder löschen Sie einen Filter."
+    },
+    "permission": {
+      "allowed": "Erlaubt",
+      "denied": "Nicht erlaubt",
+      "inherited": "Standard"
     }
   }
 }

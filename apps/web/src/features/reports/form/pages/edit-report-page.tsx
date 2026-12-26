@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { TO_EDIT } from "@/shared/lib/to-edit";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Skeleton } from "@/shared/ui/skeleton";
-import { reportOptionsQuery, reportQuery, TO_EDIT } from "../../reports-queries";
+import { reportOptionsQuery, reportQuery } from "../../reports-queries";
 import { OWN_STEPS, REQUEST_STEPS, stepIn, type ReportFormStep } from "../common/report-steps";
 import { OwnReportForm } from "../own/own-report-form";
 import { RequestForm } from "../request/request-form";

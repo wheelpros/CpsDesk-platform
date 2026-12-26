@@ -1,5 +1,5 @@
 import type { PhaseVisibility, ProjectBucket } from "@cpsdesk/contracts";
-import { agencyToday, sql, type SQL } from "@cpsdesk/db";
+import { agencyMoment, agencyToday, sql, type SQL } from "@cpsdesk/db";
 import type { ProjectViewer, StaffViewer } from "./project-viewer";
 
 /*
@@ -41,14 +41,20 @@ export const projectBucket = sql<ProjectBucket>`case
   when "projects"."start_date" > ${agencyToday} then 'upcoming'
   else 'active' end`;
 
+/** The moment a dated phase goes out: its time, or the start of its day. */
+export const phaseGoesLiveAt = agencyMoment(
+  sql`"project_phases"."date"`,
+  sql`"project_phases"."time"`,
+);
+
 export const phaseVisibility = sql<PhaseVisibility>`case
   when "project_phases"."status" = 'draft' then 'draft'
-  when "project_phases"."date" > ${agencyToday} then 'scheduled'
+  when "project_phases"."date" is not null and ${phaseGoesLiveAt} > now() then 'scheduled'
   else 'published' end`;
 
-/** A phase the client sees: published, and its date (if it has one) has come. */
+/** A phase the client sees: published, and its date and time (if any) have come. */
 export const phaseIsLive = sql<boolean>`("project_phases"."status" = 'published'
-  and ("project_phases"."date" is null or "project_phases"."date" <= ${agencyToday}))`;
+  and ("project_phases"."date" is null or ${phaseGoesLiveAt} <= now()))`;
 
 /**
  * The phases a viewer may see in a project they can open. Clients: live ones,

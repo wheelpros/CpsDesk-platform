@@ -69,6 +69,10 @@
     "typeToConfirm": "Scrivi {{word}} per confermare",
     "leave": "Esci",
     "stay": "Continua a lavorare",
+    "leaveForm": {
+      "title": "Uscire senza salvare?",
+      "body": "Le modifiche non sono ancora salvate."
+    },
     "pager": {
       "showing": "{{from}}–{{to}} di {{total}}",
       "previous": "Precedente",
@@ -116,6 +120,12 @@
       "undo": "Annulla",
       "save": "Salva modifiche",
       "saved": "Modifiche salvate."
+    },
+    "steps": {
+      "needsFix": "Da correggere",
+      "fix": "Correggi i campi segnalati in: {{steps}}.",
+      "back": "Indietro",
+      "next": "Avanti"
     }
   },
   "demo": {

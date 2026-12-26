@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { stepsWithErrors } from "@/shared/ui/form-steps/steps";
-import { emptyPhase, phaseBodyOf, phaseForm } from "./phase-form-schema";
+import { emptyPhase, phaseForm, phaseFormFor } from "./phase-form-schema";
 import { PHASE_STEP_FIELDS, PHASE_STEPS } from "./phase-steps";
 
 const values = (overrides: Partial<ReturnType<typeof emptyPhase>> = {}) => ({
@@ -9,26 +9,24 @@ const values = (overrides: Partial<ReturnType<typeof emptyPhase>> = {}) => ({
   ...overrides,
 });
 
-describe("the phase body sent to the API", () => {
-  it("publishes now without a date, and on its date with one", () => {
-    expect(phaseBodyOf(values(), "publish")).toMatchObject({
-      date: null,
-      time: null,
-      publishNow: true,
-    });
-    expect(phaseBodyOf(values({ date: "2026-12-03", time: "09:30" }), "publish")).toMatchObject({
-      date: "2026-12-03",
-      time: "09:30",
-      publishNow: false,
+describe("the phase's own rules", () => {
+  const messages = (overrides: Partial<ReturnType<typeof emptyPhase>>) => {
+    const result = phaseFormFor({ today: "2026-11-23" }).safeParse(values(overrides));
+    if (result.success) return {};
+    return Object.fromEntries(result.error.issues.map((issue) => [issue.path[0], issue.message]));
+  };
+
+  it("says when the description is too long, by its text", () => {
+    const words = "a".repeat(2000);
+    expect(messages({ description: `<p><strong>${words}</strong></p>` })).toEqual({});
+    expect(messages({ description: `<p>${words}b</p>` })).toEqual({
+      description: "shared.tooLong",
     });
   });
 
-  it("keeps a draft without a date, whatever was picked", () => {
-    expect(phaseBodyOf(values({ date: "2026-12-03", time: "09:30" }), "draft")).toMatchObject({
-      date: null,
-      time: null,
-      publishNow: false,
-    });
+  it("needs a time once a date is picked", () => {
+    expect(messages({ date: "2026-12-03" })).toEqual({ time: "workForm.timeRequired" });
+    expect(messages({ date: "2026-12-03", time: "09:30" })).toEqual({});
   });
 });
 

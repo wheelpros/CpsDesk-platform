@@ -7,7 +7,6 @@
       "editPlanSubtitle": "Change the plan. The person is told about it.",
       "steps": {
         "label": "Report steps",
-        "needsFix": "Needs a fix",
         "details": {
           "title": "Details",
           "own": "What the report is called, and who reviews it.",
@@ -27,9 +26,6 @@
           "request": "Look it over, then send it."
         }
       },
-      "fixSteps": "Fix these steps first: {{steps}}.",
-      "back": "Back",
-      "next": "Next",
       "saveDraft": "Save draft",
       "sendForReview": "Send for review",
       "sendRequest": "Send request",
@@ -57,10 +53,6 @@
       "sendFailed": "The report was saved as a draft, but it wasn't sent. Open it and try again.",
       "stale": "This report changed while you were editing. Reload it to see what is new.",
       "activityStarted": "Work has started on an activity you changed or removed. Reload the report and keep that activity as it was.",
-      "leave": {
-        "title": "Leave without saving?",
-        "body": "What you wrote here isn't saved yet."
-      },
       "requested_one": "Request sent to {{count}} person",
       "requested_other": "Request sent to {{count}} people",
       "backToReport": "Back to the report"

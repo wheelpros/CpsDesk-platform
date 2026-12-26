@@ -1,0 +1,28 @@
+{
+  "workForm": {
+    "link": "Link",
+    "linkInvalid": "Geben Sie eine Webadresse ein, die mit http:// oder https:// beginnt",
+    "priority": "Priorität",
+    "dueDate": "Fälligkeitsdatum",
+    "notes": "Notizen für das Team",
+    "noNotes": "Noch keine Notizen.",
+    "when": "Wann er erscheint",
+    "date": "Veröffentlichungsdatum",
+    "time": "Uhrzeit",
+    "timeRequired": "Wählen Sie die Uhrzeit der Veröffentlichung.",
+    "pastDate": "Wählen Sie heute oder einen späteren Tag.",
+    "saveDraft": "Entwurf speichern",
+    "saveChanges": "Änderungen speichern",
+    "saveAndAsk": "Speichern und anfragen",
+    "unpublish": {
+      "action": "Zurückziehen",
+      "title": "Veröffentlichung zurückziehen?",
+      "body": "Es wird wieder zum Entwurf, und der Kunde sieht es nicht mehr. Alles darin bleibt erhalten, das Datum bleibt als geplantes Datum stehen."
+    },
+    "saved": "{{name}} wurde gespeichert.",
+    "filesFailed": "Gespeichert, aber diese Dateien wurden nicht aktualisiert: {{names}}. Versuchen Sie es noch einmal.",
+    "heldBack": "Gespeichert, aber nicht veröffentlicht, weil diese Dateien nicht aktualisiert wurden: {{names}}. Beheben Sie das und veröffentlichen Sie dann.",
+    "publishFailed": "Gespeichert, konnte aber nicht veröffentlicht werden. Öffnen Sie es und versuchen Sie es noch einmal.",
+    "stale": "Jemand anderes hat dies geändert, während Sie es bearbeitet haben. Laden Sie die Seite neu, um die Änderungen zu sehen."
+  }
+}

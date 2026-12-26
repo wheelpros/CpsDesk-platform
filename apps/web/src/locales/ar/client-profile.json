@@ -65,6 +65,7 @@
         "admin": "مسؤول"
       },
       "none": "لا يوجد {{role}} بعد",
+      "deactivated": "معطّل",
       "add": "إضافة {{role}}…",
       "change": "تغيير {{role}}…",
       "search": "ابحث عن موظف",

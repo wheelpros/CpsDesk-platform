@@ -43,18 +43,12 @@ test("an invited person sets their name and password from the email and lands si
   await browseLikeAgencyVisitors(director);
   const directorPage = await director.newPage();
   await directorPage.goto(agencyUrl(text.subdomain, "/"));
-  const status = await directorPage.evaluate(
-    async (to) =>
-      (
-        await fetch("/api/invitations", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ email: to }),
-        })
-      ).status,
-    email,
-  );
-  expect(status).toBe(202);
+  const status = await directorPage.evaluate(async (to) => {
+    const found = await fetch(`/api/settings/staff?search=${encodeURIComponent(to)}`);
+    const [invitee] = (await found.json()).items;
+    return (await fetch(`/api/settings/staff/${invitee.id}/invitation`, { method: "POST" })).status;
+  }, email);
+  expect(status).toBe(204);
   await director.close();
 
   const invitee = await browser.newContext({ ...testInfo.project.use, storageState: undefined });

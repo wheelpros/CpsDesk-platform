@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
+import { answerApproval } from "../support/answer-approval";
 import { contentTestbed, createPost, getPost, postBody } from "./content-testbed";
 
 const bed = contentTestbed();
 const create = (cookie: string, overrides: Record<string, unknown> = {}) =>
   createPost(bed, cookie, overrides);
 const get = (cookie: string, id: string) => getPost(bed, cookie, id);
+const answer = (id: string, body: object) =>
+  answerApproval(bed.f, bed.as.client, `/api/content/${id}`, body);
 const body = (overrides: Record<string, unknown> = {}) => postBody(bed, overrides);
 
 describe("client approval", () => {
@@ -22,25 +25,14 @@ describe("client approval", () => {
 
     const seen = (await get(bed.as.client, id)).json();
     expect(seen).toMatchObject({ view: "client", can: { answer: true } });
-    const answer = `/api/content/${id}/approval/answer`;
-    expect(
-      (
-        await bed.f.call(bed.as.client, "POST", answer, {
-          answer: "changes_requested",
-          comment: "",
-        })
-      ).statusCode,
-    ).toBe(400);
-    const changes = await bed.f.call(bed.as.client, "POST", answer, {
+    expect((await answer(id, { answer: "changes_requested", comment: "" })).statusCode).toBe(400);
+    const changes = await answer(id, {
       answer: "changes_requested",
       comment: "Shorter please",
     });
     expect(changes.statusCode, changes.body).toBe(201);
     expect(changes.json().approval).toBe("changes_requested");
-    expect(
-      (await bed.f.call(bed.as.client, "POST", answer, { answer: "approved", comment: null }))
-        .statusCode,
-    ).toBe(409);
+    expect((await answer(id, { answer: "approved", comment: null })).statusCode).toBe(409);
     expect(changes.json().rounds[0]).toMatchObject({
       outcome: "changes_requested",
       comment: "Shorter please",
@@ -60,10 +52,7 @@ describe("client approval", () => {
   it("marks an approved post edited when what the client saw changes, and never publishes it", async () => {
     const id = await create(bed.as.manager);
     await bed.f.call(bed.as.manager, "POST", `/api/content/${id}/approval`, { note: null });
-    const approved = await bed.f.call(bed.as.client, "POST", `/api/content/${id}/approval/answer`, {
-      answer: "approved",
-      comment: null,
-    });
+    const approved = await answer(id, { answer: "approved", comment: null });
     expect(approved.json()).toMatchObject({ approval: "approved", stage: "draft" });
     const post = (await get(bed.as.manager, id)).json();
     const edited = await bed.f.call(bed.as.manager, "PATCH", `/api/content/${id}`, {

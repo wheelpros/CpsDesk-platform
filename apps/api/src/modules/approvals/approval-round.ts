@@ -7,6 +7,8 @@ export interface RoundRow {
     id: string;
     note: string | null;
     askedAt: Date;
+    revision: number;
+    revisedAt: Date | null;
     askedUserId: string | null;
     outcome: ApprovalRound["outcome"];
     comment: string | null;
@@ -37,6 +39,8 @@ export const presentRounds = (rounds: readonly RoundRow[]) => ({
     askedBy,
     note: round.note,
     askedAt: round.askedAt.toISOString(),
+    revision: round.revision,
+    revisedAt: round.revisedAt?.toISOString() ?? null,
     outcome: round.outcome,
     answeredBy,
     comment: round.comment,

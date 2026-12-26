@@ -2,7 +2,7 @@ import { UserPlus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
-import { StaffDialog } from "./staff-dialog";
+import { InviteStaffDialog } from "./invite-staff-dialog";
 
 export function InviteStaffButton() {
   const { t } = useTranslation();
@@ -13,7 +13,7 @@ export function InviteStaffButton() {
         <UserPlus aria-hidden />
         {t("settings.staff.invite")}
       </Button>
-      {open && <StaffDialog person={null} onClose={() => setOpen(false)} />}
+      {open && <InviteStaffDialog onClose={() => setOpen(false)} />}
     </>
   );
 }

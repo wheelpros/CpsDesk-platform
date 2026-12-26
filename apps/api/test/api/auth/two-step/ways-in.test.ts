@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { demoEmail } from "@cpsdesk/db";
 import { resetTwoStepCommand } from "../../../../src/cli/agencies/reset-two-step";
 import { codeFor, fakeGoogle } from "../../support/fake-google";
+import { invitationToken } from "../../support/invitation-link";
 import { platformAccess } from "../../support/platform-access";
 import { freshAddress, hostOf, startTestApp, type TestApp } from "../../support/test-app";
 import { appCode, browserOn, setUpApp, type TestBrowser } from "../../support/two-step";
@@ -63,9 +64,8 @@ describe("signing in with Google", () => {
 
 describe("accepting an invitation", () => {
   it("has the new person set two-step sign-in up before they get in", async () => {
-    await director.post("/api/invitations", { email: "new-hire@acme.test" });
-    await testApp.mailSettled();
-    const token = /#token=([\w-]{43})/.exec(testApp.mail.lastTo("new-hire@acme.test")!.text)![1];
+    const cookie = [...director.jar].map(([name, value]) => `${name}=${value}`).join("; ");
+    const token = await invitationToken(testApp, cookie, "acme", "new-hire@acme.test");
     const browser = browserOn(testApp);
     const joined = await browser.post("/api/invitations/accept", {
       token,

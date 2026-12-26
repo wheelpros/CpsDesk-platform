@@ -16,7 +16,8 @@
         "password_reset": "<who>{{who}}</who> set a new password",
         "invitation_sent": "<who>{{who}}</who> sent an invitation to <what>{{what}}</what>",
         "invitation_accepted": "<who>{{who}}</who> accepted their invitation",
-        "sign_up_requested": "<who>{{who}}</who> asked to sign up as <what>{{what}}</what>"
+        "sign_up_requested": "<who>{{who}}</who> asked to sign up as <what>{{what}}</what>",
+        "email_confirmed": "<who>{{who}}</who> confirmed a new email"
       },
       "profile": {
         "updated": "<who>{{who}}</who> updated their profile",
@@ -77,6 +78,7 @@
         "own_note_changed": "<who>{{who}}</who> updated their note on <what>{{what}}</what>",
         "file_added": "<who>{{who}}</who> added a file to <what>{{what}}</what>",
         "file_removed": "<who>{{who}}</who> removed a file from <what>{{what}}</what>",
+        "client_notified": "<who>{{who}}</who> told the client about <what>{{what}}</what>",
         "approval_asked": "<who>{{who}}</who> asked the client to approve <what>{{what}}</what>",
         "approval_withdrawn": "<who>{{who}}</who> withdrew the approval request for <what>{{what}}</what>",
         "approval_answered": "<who>{{who}}</who> answered the approval request for <what>{{what}}</what>"
@@ -190,7 +192,11 @@
         "invite_resent": "<who>{{who}}</who> sent <what>{{what}}</what> their invitation again",
         "updated": "<who>{{who}}</who> edited the staff details of <what>{{what}}</what>",
         "deactivated": "<who>{{who}}</who> deactivated <what>{{what}}</what>",
-        "reactivated": "<who>{{who}}</who> reactivated <what>{{what}}</what>"
+        "reactivated": "<who>{{who}}</who> reactivated <what>{{what}}</what>",
+        "invite_cancelled": "<who>{{who}}</who> cancelled the staff invitation of <what>{{what}}</what>",
+        "email_changed": "<who>{{who}}</who> corrected the email of <what>{{what}}</what>",
+        "email_change_requested": "<who>{{who}}</who> asked <what>{{what}}</what> to confirm a new email",
+        "email_change_cancelled": "<who>{{who}}</who> withdrew the new email of <what>{{what}}</what>"
       },
       "permissions": {
         "role_changed": "<who>{{who}}</who> changed role permissions",

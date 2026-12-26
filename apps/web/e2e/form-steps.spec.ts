@@ -20,6 +20,7 @@ for (const { agency, locale, copy } of [
     }) => {
       if (isMobile) await page.setViewportSize({ width: 320, height: 720 });
       const { steps, title } = copy.inquiries.builder;
+      const { needsFix } = copy.shared.steps;
       await page.goto(agencyUrl(agency, "/inquiries/new"));
       const nav = page.getByRole("navigation", { name: steps.label });
       await expect(nav).toBeVisible({ timeout: 15000 });
@@ -32,8 +33,8 @@ for (const { agency, locale, copy } of [
       await questions.press("Enter");
       const current = nav.getByRole("button", { name: steps.details.title });
       await expect(current).toHaveAttribute("aria-current", "step");
-      await expect(current.getByText(steps.needsFix)).toBeVisible();
-      await expect(current).toHaveAccessibleName(new RegExp(steps.needsFix));
+      await expect(current.getByText(needsFix)).toBeVisible();
+      await expect(current).toHaveAccessibleName(new RegExp(needsFix));
       await expect(page.getByLabel(title, { exact: true })).toBeFocused();
       await expectNoSideScroll(page);
       await expectNoViolations(page);

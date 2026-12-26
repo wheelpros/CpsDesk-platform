@@ -41,12 +41,6 @@ export const completePasswordResetSchema = z.object({
 });
 export type CompletePasswordReset = z.infer<typeof completePasswordResetSchema>;
 
-/** Send (or send again) the invitation of someone who hasn't set a password yet. */
-export const sendInvitationSchema = z.object({
-  email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
-});
-export type SendInvitation = z.infer<typeof sendInvitationSchema>;
-
 export const acceptInvitationSchema = z.object({
   token: accountTokenSchema,
   name: z.string().trim().min(1).max(150),
