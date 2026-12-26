@@ -108,6 +108,8 @@ export function RichTextEditor({
         aria-labelledby={labelId}
         aria-describedby={[counterId, describedBy].filter(Boolean).join(" ")}
         contentEditable
+        // Session recordings never show typing. Clarity only knows that for form fields.
+        data-clarity-mask="true"
         suppressContentEditableWarning
         dir="auto"
         onInput={changed}
