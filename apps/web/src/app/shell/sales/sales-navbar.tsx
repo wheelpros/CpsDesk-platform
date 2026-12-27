@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
+import { NewDemoButton } from "@/features/sales/demos/create/new-demo-button";
 import { AgencyLogo } from "@/shared/agency/agency-logo";
 import { DropdownMenu, DropdownMenuTrigger } from "@/shared/ui/dropdown-menu";
 import { AccountAvatar } from "../account-menu";
 import { AccountMenuContent } from "../account-menu-content";
 import { useShellCounts } from "../shell-queries";
-import { deskPagesFor, firstDeskPage, type DeskPage } from "./sales-navigation";
+import { deskPagesFor, firstDeskPage, worksAtDesk, type DeskPage } from "./sales-navigation";
 
 /** Logo, pages and account in one floating bar. On a phone the pages take a row of their own. */
 export function SalesNavbar() {
@@ -26,6 +27,7 @@ export function SalesNavbar() {
         ))}
       </nav>
       <div className="flex items-center gap-3.5 max-tablet:ms-auto">
+        {worksAtDesk(user) && <NewDemoButton />}
         <Account name={user.name} />
       </div>
     </header>

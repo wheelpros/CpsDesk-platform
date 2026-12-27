@@ -2,8 +2,9 @@ import type { DemoRequest } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
-import { useReceivedLabel } from "../received";
-import { RequestStatusMark, useCompanyType } from "../request-labels";
+import { useCompanyType } from "../../common/company-type";
+import { useMomentLabel } from "../../common/moment-label";
+import { RequestStatusMark } from "../request-status-mark";
 
 interface RequestsListProps {
   requests: readonly DemoRequest[];
@@ -17,16 +18,16 @@ export function RequestsList(props: RequestsListProps) {
 
 function RequestTable({ requests, onOpen }: RequestsListProps) {
   const { t } = useTranslation();
-  const received = useReceivedLabel();
+  const received = useMomentLabel();
   const companyType = useCompanyType();
   return (
     <Table className="border-y border-line text-sm">
       <TableHeader>
         <TableRow>
-          <TableHead className="ps-0">{t("sales.requests.columns.visitor")}</TableHead>
-          <TableHead>{t("sales.requests.columns.type")}</TableHead>
-          <TableHead>{t("sales.requests.columns.received")}</TableHead>
-          <TableHead>{t("sales.requests.columns.status")}</TableHead>
+          <TableHead className="ps-0">{t("sales.columns.visitor")}</TableHead>
+          <TableHead>{t("sales.columns.type")}</TableHead>
+          <TableHead>{t("sales.columns.received")}</TableHead>
+          <TableHead>{t("sales.columns.status")}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -50,7 +51,7 @@ function RequestTable({ requests, onOpen }: RequestsListProps) {
 }
 
 function RequestCards({ requests, onOpen }: RequestsListProps) {
-  const received = useReceivedLabel();
+  const received = useMomentLabel();
   const companyType = useCompanyType();
   return (
     <ul className="grid gap-2.5 pb-4">

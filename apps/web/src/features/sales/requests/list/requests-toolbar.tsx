@@ -23,7 +23,7 @@ export function RequestsToolbar({ search, set, counts }: RequestsToolbarProps) {
     <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-3">
       <div
         role="group"
-        aria-label={t("sales.requests.columns.status")}
+        aria-label={t("sales.columns.status")}
         className="flex flex-wrap gap-x-6 tablet:gap-x-7"
       >
         <StatusFilter value={undefined} count={all} current={search.status} set={set} />

@@ -1,13 +1,13 @@
 import i18n from "i18next";
 import { beforeAll, describe, expect, it } from "vitest";
 import strings from "../site/sales-strings.json" with { type: "json" };
-import { receivedLabel } from "./received";
+import { momentLabel } from "./moment-label";
 
 const now = new Date(2026, 11, 27, 15, 0);
 const at = (day: number, hour: number) => new Date(2026, 11, day, hour, 5).toISOString();
-const label = (iso: string) => receivedLabel(iso, "en", i18n.t, now);
+const label = (iso: string) => momentLabel(iso, "en", i18n.t, now);
 
-describe("when a request arrived", () => {
+describe("when something happened", () => {
   beforeAll(() => i18n.init({ lng: "en", resources: { en: { translation: strings } } }));
 
   it("gives the time today and yesterday", () => {

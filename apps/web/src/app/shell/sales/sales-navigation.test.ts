@@ -11,8 +11,8 @@ const colleague = person(["pages.projects"]);
 
 describe("the sales desk's pages", () => {
   it("are the Director's", () => {
-    expect(deskPagesFor(director)).toHaveLength(1);
-    expect(openDeskPage(director, "/demo-requests")?.label).toBe("sales.nav.requests");
+    expect(deskPagesFor(director).map(({ to }) => to)).toEqual(["/demo-requests", "/demo-links"]);
+    expect(openDeskPage(director, "/demo-links")?.label).toBe("sales.nav.demos");
     expect(firstDeskPage(director)).toBe("/demo-requests");
   });
 

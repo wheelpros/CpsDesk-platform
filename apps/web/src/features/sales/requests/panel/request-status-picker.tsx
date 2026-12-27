@@ -5,7 +5,7 @@ import {
 } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { toast } from "@/shared/ui/sonner";
-import { RequestStatusMark } from "../request-labels";
+import { RequestStatusMark } from "../request-status-mark";
 import { requestsApi } from "../requests-api";
 import { useRequestChange } from "../use-request-change";
 
@@ -27,7 +27,7 @@ export function RequestStatusPicker({ request, onChange }: RequestStatusPickerPr
   return (
     <div
       role="group"
-      aria-label={t("sales.requests.columns.status")}
+      aria-label={t("sales.columns.status")}
       aria-busy={change.isPending}
       className="flex flex-wrap gap-2"
     >

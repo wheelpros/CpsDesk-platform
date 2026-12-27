@@ -52,7 +52,7 @@ import {
   editTemplateRoute,
 } from "./routes/report-routes";
 import { settingsRoute, settingsSectionRoute } from "./routes/settings-routes";
-import { demoRequestsRoute } from "./routes/sales-routes";
+import { demoLinksRoute, demoRequestsRoute } from "./routes/sales-routes";
 import { trackingRoute } from "./routes/tracking-route";
 
 const routeTree = rootRoute.addChildren([
@@ -85,6 +85,7 @@ const routeTree = rootRoute.addChildren([
     notificationsRoute,
     trackingRoute,
     demoRequestsRoute,
+    demoLinksRoute,
     reportsRoute,
     createReportRoute,
     requestReportRoute,

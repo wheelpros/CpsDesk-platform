@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Button, buttonVariants } from "@/shared/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/shared/ui/sheet";
 import { useCloseGuard } from "@/shared/ui/use-close-guard";
-import { useReceivedLabel } from "../received";
+import { useMomentLabel } from "../../common/moment-label";
 import { DeleteRequestDialog } from "./delete-request-dialog";
 import { RequestFacts } from "./request-facts";
 import { RequestNote } from "./request-note";
@@ -21,7 +21,7 @@ interface RequestPanelProps {
 /** One request over the list: what they wrote, how far the desk is, and a note about it. */
 export function RequestPanel({ request, onChange, onClose }: RequestPanelProps) {
   const { t } = useTranslation();
-  const received = useReceivedLabel();
+  const received = useMomentLabel();
   const [note, setNote] = useState(request.note ?? "");
   const [isDeleting, setDeleting] = useState(false);
   const isNoteChanged = note.trim() !== (request.note ?? "");

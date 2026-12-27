@@ -1,7 +1,7 @@
 import type { DemoRequest } from "@cpsdesk/contracts";
-import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useCompanyType } from "../request-labels";
+import { useCompanyType } from "../../common/company-type";
+import { Fact } from "../../common/fact";
 
 /** What the visitor filled in on the website. */
 export function RequestFacts({ request }: { request: DemoRequest }) {
@@ -19,25 +19,10 @@ export function RequestFacts({ request }: { request: DemoRequest }) {
       <Fact label={t("sales.requests.facts.company")}>
         <bdi>{company}</bdi>
       </Fact>
-      <Fact label={t("sales.requests.columns.type")}>{companyType(request)}</Fact>
+      <Fact label={t("sales.columns.type")}>{companyType(request)}</Fact>
       <Fact label={t("sales.requests.facts.message")} className="col-span-full whitespace-pre-line">
         {message ? <bdi>{message}</bdi> : t("sales.requests.facts.noMessage")}
       </Fact>
     </dl>
-  );
-}
-
-interface FactProps {
-  label: string;
-  className?: string;
-  children: ReactNode;
-}
-
-function Fact({ label, className, children }: FactProps) {
-  return (
-    <div className={className}>
-      <dt className="text-xs text-ink-muted">{label}</dt>
-      <dd className="mt-0.5">{children}</dd>
-    </div>
   );
 }
