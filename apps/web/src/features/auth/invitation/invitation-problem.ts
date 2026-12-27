@@ -18,3 +18,9 @@ export function invitationProblem(error: Error): InvitationProblem {
   if (error.status === 429) return { messageKey: "auth.tooManyAttempts", canRetry: true };
   return { messageKey: "auth.invitationCheckFailed", canRetry: true };
 }
+
+/** Nothing was saved, so anything unexpected asks to try again rather than blaming the link. */
+export function saveFailureKey(error: Error): string {
+  const { messageKey } = invitationProblem(error);
+  return messageKey === "auth.invitationCheckFailed" ? "errors.saveFailed" : messageKey;
+}

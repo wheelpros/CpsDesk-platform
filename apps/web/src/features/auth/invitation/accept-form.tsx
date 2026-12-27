@@ -14,7 +14,7 @@ import { FormStatus } from "../layout/auth-layout";
 import { PasswordLengthHint } from "../password/password-length-hint";
 import { plainField, plainForm, plainSubmit } from "../plain-form";
 import { needsCode, type useAcceptInvitation } from "../use-session";
-import { invitationProblem } from "./invitation-problem";
+import { saveFailureKey } from "./invitation-problem";
 
 const acceptForm = z.object({
   name: z.string().trim().min(1, "auth.nameRequired").max(150, "auth.nameTooLong"),
@@ -112,13 +112,7 @@ export function AcceptForm({ token, invitation, accept }: AcceptFormProps) {
           </>
         )}
       </Button>
-      {accept.isError && <FormStatus kind="error">{t(acceptFailureKey(accept.error))}</FormStatus>}
+      {accept.isError && <FormStatus kind="error">{t(saveFailureKey(accept.error))}</FormStatus>}
     </form>
   );
-}
-
-/** Nothing was saved, so anything unexpected asks to try again rather than blaming the link. */
-function acceptFailureKey(error: Error): string {
-  const { messageKey } = invitationProblem(error);
-  return messageKey === "auth.invitationCheckFailed" ? "errors.saveFailed" : messageKey;
 }

@@ -1,134 +1,32 @@
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { ArrowRight, Building2, Mail, User } from "lucide-react";
-import { Link } from "@tanstack/react-router";
-import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { z } from "zod";
 import type { Locale } from "@cpsdesk/contracts";
-import { ApiRequestError } from "@/shared/lib/api";
-import { Button } from "@/shared/ui/button";
-import { FormField } from "@/shared/ui/form-field";
-import { Input } from "@/shared/ui/input";
-import { FormStatus, PlainAuthLayout, switchLinkClass } from "../layout/auth-layout";
-import { cn } from "@/shared/lib/cn";
-import { plainField, plainForm, plainSubmit } from "../plain-form";
-import { emailField } from "../fields";
-import { RequestSent } from "./request-sent";
 import { authApi } from "@/features/auth/auth-api";
-
-const signUpForm = z.object({
-  name: z.string().trim().min(1, "auth.nameRequired").max(150, "auth.nameTooLong"),
-  email: emailField,
-  company: z.string().trim().min(1, "auth.companyRequired").max(150, "auth.nameTooLong"),
-});
-type SignUpForm = z.infer<typeof signUpForm>;
+import { GoogleSignIn } from "../google/google-sign-in";
+import { FormStatus, PlainAuthLayout } from "../layout/auth-layout";
+import { LogInPrompt } from "./log-in-prompt";
+import { RequestForm, requestFailureKey } from "./request-form";
+import { RequestSent } from "./request-sent";
 
 /** The original portal's Register tab: a client asks for an account, staff approve it. */
 export function SignUpPage() {
   const { t, i18n } = useTranslation();
   const send = useMutation({ mutationFn: authApi.signUp });
-  const form = useForm<SignUpForm>({
-    resolver: zodResolver(signUpForm),
-    mode: "onBlur",
-    reValidateMode: "onBlur",
-    defaultValues: { name: "", email: "", company: "" },
-  });
-  const { errors } = form.formState;
-  const submit = form.handleSubmit((values) =>
-    send.mutate({ ...values, locale: i18n.language as Locale }),
-  );
-
-  const switchPrompt = (
-    <>
-      {t("auth.haveAccount")}{" "}
-      <Link to="/sign-in" className={switchLinkClass}>
-        {t("auth.logIn")}
-      </Link>
-    </>
-  );
-
-  if (send.isSuccess) return <RequestSent name={send.variables.name} switchPrompt={switchPrompt} />;
-
-  const field = (name: keyof SignUpForm) => ({
-    ...form.register(name, { onChange: () => form.clearErrors(name) }),
-  });
-  const errorOf = (name: keyof SignUpForm) => errors[name] && t(errors[name].message!);
+  if (send.isSuccess) return <RequestSent name={send.variables.name} />;
 
   return (
     <PlainAuthLayout
       title={t("auth.signUpTitle")}
-      switchPrompt={switchPrompt}
-      status={send.isError && <FormStatus kind="error">{t(failureKey(send.error))}</FormStatus>}
+      switchPrompt={<LogInPrompt />}
+      status={
+        send.isError && <FormStatus kind="error">{t(requestFailureKey(send.error))}</FormStatus>
+      }
     >
-      <form onSubmit={submit} noValidate className={cn(plainForm, "[&_label]:tracking-[0.4px]")}>
-        <FormField label={t("auth.fullName")} error={errorOf("name")}>
-          {({ id, describedBy, isInvalid }) => (
-            <Input
-              id={id}
-              size="lg"
-              icon={User}
-              className={plainField}
-              autoComplete="name"
-              dir="auto"
-              required
-              aria-describedby={describedBy}
-              aria-invalid={isInvalid || undefined}
-              {...field("name")}
-            />
-          )}
-        </FormField>
-        <FormField label={t("auth.workEmail")} error={errorOf("email")}>
-          {({ id, describedBy, isInvalid }) => (
-            <Input
-              id={id}
-              size="lg"
-              icon={Mail}
-              className={plainField}
-              type="email"
-              autoComplete="email"
-              inputMode="email"
-              dir="ltr"
-              required
-              aria-describedby={describedBy}
-              aria-invalid={isInvalid || undefined}
-              {...field("email")}
-            />
-          )}
-        </FormField>
-        <FormField label={t("auth.companyName")} error={errorOf("company")}>
-          {({ id, describedBy, isInvalid }) => (
-            <Input
-              id={id}
-              size="lg"
-              icon={Building2}
-              className={plainField}
-              autoComplete="organization"
-              dir="auto"
-              required
-              aria-describedby={describedBy}
-              aria-invalid={isInvalid || undefined}
-              {...field("company")}
-            />
-          )}
-        </FormField>
-        <Button type="submit" size="lg" className={plainSubmit} aria-busy={send.isPending}>
-          {send.isPending ? (
-            t("auth.sendingRequest")
-          ) : (
-            <>
-              {t("auth.signUpAction")}
-              <ArrowRight aria-hidden className="size-4 rtl:rotate-180" />
-            </>
-          )}
-        </Button>
-      </form>
+      <RequestForm
+        isSending={send.isPending}
+        onSend={(fields) => send.mutate({ ...fields, locale: i18n.language as Locale })}
+      />
+      <GoogleSignIn />
     </PlainAuthLayout>
   );
-}
-
-function failureKey(error: Error): string {
-  if (!(error instanceof ApiRequestError)) return "errors.network";
-  if (error.status === 429) return "auth.tooManyAttempts";
-  return "errors.saveFailed";
 }

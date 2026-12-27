@@ -11,6 +11,7 @@ import { appRoute } from "./routes/app-route";
 import {
   signInRoute,
   signUpRoute,
+  googleSignUpRoute,
   twoStepRoute,
   forgotPasswordRoute,
   resetPasswordRoute,
@@ -55,6 +56,7 @@ import { trackingRoute } from "./routes/tracking-route";
 const routeTree = rootRoute.addChildren([
   signInRoute,
   signUpRoute,
+  googleSignUpRoute,
   twoStepRoute,
   forgotPasswordRoute,
   resetPasswordRoute,

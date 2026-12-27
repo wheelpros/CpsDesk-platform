@@ -1,6 +1,8 @@
 import {
   currentUserSchema,
   emailChangeSchema,
+  googleNewcomerSchema,
+  googleStartSchema,
   invitationSchema,
   signInReplySchema,
   type AcceptInvitation,
@@ -8,6 +10,9 @@ import {
   type CompletePasswordReset,
   type CurrentUser,
   type EmailChange,
+  type GoogleNewcomer,
+  type GoogleSignUp,
+  type GoogleStart,
   type Invitation,
   type RequestPasswordReset,
   type SignIn,
@@ -38,9 +43,14 @@ export const authApi = {
     request(invitationSchema, "/invitations/check", send("POST", { token })),
   acceptInvitation: (input: AcceptInvitation): Promise<SignInReply> =>
     request(signInReplySchema, "/invitations/accept", send("POST", input)),
+  startInvitedGoogle: (token: string): Promise<GoogleStart> =>
+    request(googleStartSchema, "/auth/google/start-invited", send("POST", { token })),
   checkEmailChange: (token: string): Promise<EmailChange> =>
     request(emailChangeSchema, "/auth/email-change/check", send("POST", { token })),
   confirmEmailChange: (token: string): Promise<null> =>
     request(nothing, "/auth/email-change/confirm", send("POST", { token })),
   signUp: (input: SignUp): Promise<null> => request(nothing, "/sign-up", send("POST", input)),
+  googleNewcomer: (): Promise<GoogleNewcomer> => request(googleNewcomerSchema, "/sign-up/google"),
+  googleSignUp: (input: GoogleSignUp): Promise<null> =>
+    request(nothing, "/sign-up/google", send("POST", input)),
 };
