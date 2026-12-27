@@ -1,6 +1,7 @@
 import type { DemoBusinessType } from "../../schema";
 import type { BusinessType } from "./business-types";
 import { marketingAgency } from "./marketing-agency";
+import { creativeStudio } from "./creative-studio";
 import { sampleSetOf, type SampleSet } from "./sample-set";
 import { inquiryTexts } from "./shared/inquiry-texts";
 import { announcements, approvals, meetingTexts, workNotes } from "./shared/office-texts";
@@ -11,6 +12,7 @@ import { textsIn } from "./texts-in";
 /** The demo of each type of company. */
 export const sampleSets: Record<BusinessType, SampleSet> = {
   marketing_agency: sampleSetOf(marketingAgency),
+  creative_studio: sampleSetOf(creativeStudio),
 };
 
 export function sampleFor(type: DemoBusinessType): SampleSet {

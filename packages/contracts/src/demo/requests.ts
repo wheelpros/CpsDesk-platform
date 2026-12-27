@@ -6,7 +6,7 @@ export const switchDemoAccountSchema = z.object({ userId: z.uuid() });
 export type SwitchDemoAccount = z.infer<typeof switchDemoAccountSchema>;
 
 /** The kinds of company a private demo can be about. */
-export const DEMO_BUSINESS_TYPES = ["marketing_agency"] as const;
+export const DEMO_BUSINESS_TYPES = ["marketing_agency", "creative_studio"] as const;
 export type DemoBusinessType = (typeof DEMO_BUSINESS_TYPES)[number];
 
 export const DEMO_DAYS_MAX = 90;
