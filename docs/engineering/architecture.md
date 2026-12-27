@@ -20,3 +20,5 @@ For changes crossing module, security or persistence boundaries record context, 
 ## Directory connections
 
 The [directory gateway](decisions/0008-directory-gateway.md) has its own database and Redis. Its [company registry](mcp-gateway-operations.md) maps a hostname to a gateway enrollment. That ID has no standing inside a portal. TenantGuard on the destination still resolves the portal agency from its own host, and its OAuth grant and permission checks are authoritative.
+
+The [shared Google sign-in](decisions/0009-shared-google-sign-in.md) in `apps/login` holds the Google client for every portal and stores nothing. It tells a portal who signed in with Google. The portal decides whether that person has an account.
