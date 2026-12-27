@@ -4,5 +4,6 @@ import type { DemoBusinessType } from "../../schema";
 export const BUSINESS_TYPES = [
   "marketing_agency",
   "creative_studio",
+  "consultancy",
 ] as const satisfies readonly DemoBusinessType[];
 export type BusinessType = (typeof BUSINESS_TYPES)[number];
