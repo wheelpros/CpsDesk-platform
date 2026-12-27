@@ -133,6 +133,14 @@ describe("answering a request with a demo", () => {
     expect((await answer(id)).statusCode).toBe(201);
   });
 
+  it("can make another when the first went without the desk hearing of it", async () => {
+    const { id } = await requestFrom("Unheard");
+    const { link } = (await answer(id)).json<SentDemo>();
+    desk.demoSite.links.delete(link.id);
+    expect((await desk.ask("DELETE", `${DEMOS}/${link.id}`)).statusCode).toBe(204);
+    expect((await answer(id)).statusCode).toBe(201);
+  });
+
   it("leaves the request as it was when the demo can't be made", async () => {
     const { id } = await requestFrom("Unlucky");
     desk.demoSite.refuse(503);

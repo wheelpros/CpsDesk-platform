@@ -1,4 +1,4 @@
-import { ConflictException, Inject, Injectable, Logger } from "@nestjs/common";
+import { ConflictException, Inject, Injectable, Logger, NotFoundException } from "@nestjs/common";
 import {
   apiErrorSchema,
   demoLinkListSchema,
@@ -43,8 +43,15 @@ export class DemoSiteClient {
     return this.ask(demoLinkSchema, "POST", `/${id}/stop`);
   }
 
-  async remove(id: string): Promise<void> {
-    await this.ask(z.null(), "DELETE", `/${id}`);
+  /** False when there was nothing left to delete. */
+  async remove(id: string): Promise<boolean> {
+    try {
+      await this.ask(z.null(), "DELETE", `/${id}`);
+      return true;
+    } catch (error) {
+      if (error instanceof NotFoundException) return false;
+      throw error;
+    }
   }
 
   private async ask<T>(

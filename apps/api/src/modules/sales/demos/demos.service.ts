@@ -68,9 +68,11 @@ export class DemosService {
     return link;
   }
 
+  /** A demo the site already deleted still counts while a request points at it: its answer got lost last time. */
   async remove(agencyId: string, id: string, actor: Actor): Promise<void> {
     requireId(id);
-    await this.site.remove(id);
+    const removed = await this.site.remove(id);
+    if (!removed && !(await this.demos.hasRequestFor(agencyId, id))) throw notFound();
     await this.demos.forget(agencyId, id, actor);
   }
 

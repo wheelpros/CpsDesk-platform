@@ -76,6 +76,14 @@ export class DemosRepository {
     );
   }
 
+  hasRequestFor(agencyId: string, id: string): Promise<boolean> {
+    return withTenant(
+      this.db,
+      agencyId,
+      async (tx) => (await tx.$count(demoRequests, eq(demoRequests.demoLinkId, id))) > 0,
+    );
+  }
+
   /** The request stays, ready for another demo. */
   async forget(agencyId: string, id: string, actor: Actor): Promise<void> {
     await withTenant(this.db, agencyId, async (tx) => {
