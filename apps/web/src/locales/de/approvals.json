@@ -20,7 +20,11 @@
     "withdrawn": "Die Bitte um Freigabe wurde zurückgenommen.",
     "notAsked": "Der Kunde wurde noch nicht um Freigabe gebeten.",
     "askOnSave": "Kunden um Freigabe bitten",
-    "askOnSaveHint": "Der Kunde wird nach dem Speichern gefragt. Veröffentlicht wird erst, wenn Sie es tun.",
+    "askOnSaveHint": {
+      "draft": "Der Kunde wird nach dem Speichern gefragt. Veröffentlicht wird erst, wenn Sie es tun.",
+      "scheduled": "Der Kunde wird nach dem Speichern gefragt. Veröffentlicht wird trotzdem zum geplanten Termin, auch ohne Antwort.",
+      "live": "Der Kunde wird nach dem Speichern gefragt. Für ihn bleibt alles sichtbar, während er entscheidet."
+    },
     "askFailed": "Gespeichert, aber der Kunde konnte nicht um Freigabe gebeten werden. Versuchen Sie es im Tab Freigabe erneut.",
     "savedAndAsked": "{{name}} wurde gespeichert und dem Kunden zur Freigabe gesendet.",
     "history": "Freigabeverlauf",

@@ -20,7 +20,11 @@
     "withdrawn": "La demande d'approbation a été retirée.",
     "notAsked": "L'approbation du client n'a pas encore été demandée.",
     "askOnSave": "Demander l'approbation du client",
-    "askOnSaveHint": "La demande part après l'enregistrement. Rien n'est publié tant que vous ne publiez pas.",
+    "askOnSaveHint": {
+      "draft": "La demande part après l'enregistrement. Rien n'est publié tant que vous ne publiez pas.",
+      "scheduled": "La demande part après l'enregistrement. La publication a lieu à la date prévue, même sans réponse.",
+      "live": "La demande part après l'enregistrement. Le client continue de le voir pendant qu'il décide."
+    },
     "askFailed": "L'enregistrement est fait, mais l'approbation n'a pas pu être demandée au client. Réessayez depuis l'onglet Approbation.",
     "savedAndAsked": "{{name}} : enregistrement effectué et envoi au client pour approbation.",
     "history": "Historique des approbations",

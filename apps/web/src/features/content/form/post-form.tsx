@@ -108,6 +108,7 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
             publishedByOthers={canPublish ? undefined : t("content.form.publisherSchedules")}
             askClientId={mayAskApproval(options, post, clientId) ? clientId : null}
             approval={post?.approval ?? null}
+            standing={work.before}
             onDelete={
               post?.can.manage
                 ? { label: t("content.delete.action"), open: () => setDeleting(true) }
