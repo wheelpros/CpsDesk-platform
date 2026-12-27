@@ -56,3 +56,7 @@ export const signUpSchema = z.object({
   locale: localeSchema,
 });
 export type SignUp = z.infer<typeof signUpSchema>;
+
+/** The same request after Google confirmed the email, which the server remembers. */
+export const googleSignUpSchema = signUpSchema.omit({ email: true });
+export type GoogleSignUp = z.infer<typeof googleSignUpSchema>;

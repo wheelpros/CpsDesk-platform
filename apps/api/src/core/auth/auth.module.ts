@@ -13,6 +13,7 @@ import { AuthController } from "./auth.controller";
 import { AuthService } from "./auth.service";
 import type { IdentityProvider } from "./google/google-identity";
 import { GoogleModule } from "./google/google.module";
+import { GoogleNewcomersRepository } from "./google/google-newcomers.repository";
 import { KnownDevicesRepository } from "./devices/known-devices.repository";
 import { SignedInDevicesController } from "./devices/signed-in-devices.controller";
 import { SignedInDevicesRepository } from "./devices/signed-in-devices.repository";
@@ -57,12 +58,15 @@ export class AuthModule {
         InvitationMailer,
         InvitationDeliveryRepository,
         InvitationService,
+        GoogleNewcomersRepository,
         EmailChangeService,
         EmailChangeRepository,
       ],
       exports: [
         EmailChangeService,
         InvitationMailer,
+        InvitationService,
+        GoogleNewcomersRepository,
         AuthService,
         SessionService,
         SessionsRepository,

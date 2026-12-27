@@ -1,30 +1,36 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+import { Link, useSearch } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useAgencyName } from "@/shared/agency/agency-context";
 import { authApi } from "@/features/auth/auth-api";
-import { switchLinkClass } from "../layout/auth-layout";
+import { isolate } from "@/shared/lib/bidi";
+import { FormStatus, switchLinkClass } from "../layout/auth-layout";
 import { WelcomeLayout } from "../layout/welcome-layout";
 import { useAcceptInvitation } from "../use-session";
 import { useLinkToken } from "../use-link-token";
 import { AcceptForm } from "./accept-form";
 import { InvitationNotice } from "./invitation-notice";
 import { INCOMPLETE_LINK, invitationProblem } from "./invitation-problem";
+import { JoinWithGoogle } from "./join-with-google";
+import { keptInvitation } from "./kept-invitation";
 
 /** The original portal's "Join your team" page, for staff and clients alike. */
 export function AcceptInvitationPage() {
-  const token = useLinkToken();
+  const { error } = useSearch({ from: "/accept-invitation" });
+  const cameFromGoogle = error === "google";
+  const linkToken = useLinkToken();
+  const token = linkToken ?? (cameFromGoogle ? keptInvitation.read() : null);
   if (!token)
     return (
       <InvitationLayout>
         <InvitationNotice problem={INCOMPLETE_LINK} />
       </InvitationLayout>
     );
-  return <Invited token={token} />;
+  return <Invited token={token} googleRefused={cameFromGoogle} />;
 }
 
-function Invited({ token }: { token: string }) {
+function Invited({ token, googleRefused }: { token: string; googleRefused: boolean }) {
   const { t } = useTranslation();
   const agencyName = useAgencyName();
   const accept = useAcceptInvitation();
@@ -57,7 +63,7 @@ function Invited({ token }: { token: string }) {
       </InvitationLayout>
     );
 
-  const { invitedBy } = invitation.data;
+  const { invitedBy, email } = invitation.data;
   return (
     <InvitationLayout
       lede={
@@ -74,7 +80,15 @@ function Invited({ token }: { token: string }) {
         </>
       }
     >
+      {googleRefused && (
+        <div className="mb-6">
+          <FormStatus kind="error">
+            {t("auth.invitationGoogleRefused", { email: isolate(email) })}
+          </FormStatus>
+        </div>
+      )}
       <AcceptForm token={token} invitation={invitation.data} accept={accept} />
+      <JoinWithGoogle token={token} />
     </InvitationLayout>
   );
 }

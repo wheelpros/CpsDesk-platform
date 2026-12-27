@@ -1,7 +1,7 @@
 import { Inject, Injectable } from "@nestjs/common";
 import type { Agency, AgencyBrand, MovedAgency } from "@cpsdesk/contracts";
 import type { AgencyRow } from "@cpsdesk/db";
-import { APP_CONFIG, googleConfig, webUrlOf, type AppConfig } from "../../config";
+import { APP_CONFIG, offersGoogle, webUrlOf, type AppConfig } from "../../config";
 import { agencySubdomainFromHost } from "../../core/tenancy/host";
 import { AgencyRepository, type LogoRow, type LogoVariant } from "./agency.repository";
 import { logoUrl } from "./logo-url";
@@ -23,7 +23,7 @@ export class AgencyService {
       nameAr: agency.nameAr,
       defaultLocale: agency.defaultLocale,
       timeZone: agency.timeZone,
-      signInMethods: googleConfig(this.config) ? ["password", "google"] : ["password"],
+      signInMethods: offersGoogle(this.config) ? ["password", "google"] : ["password"],
       brand: await this.brand(agency),
       legalName: contact.legalName,
       websiteUrl: contact.websiteUrl,

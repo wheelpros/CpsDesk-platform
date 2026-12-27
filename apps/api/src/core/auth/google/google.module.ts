@@ -1,9 +1,15 @@
 import { Module, type DynamicModule } from "@nestjs/common";
-import { APP_CONFIG, googleConfig, type AppConfig } from "../../../config";
+import {
+  APP_CONFIG,
+  directGoogleConfig,
+  sharedGoogleConfig,
+  type AppConfig,
+} from "../../../config";
 import { GoogleController } from "./google.controller";
 import { GoogleLoginsRepository } from "./google-logins.repository";
 import { GoogleSignInService } from "./google-sign-in.service";
-import { GoogleOidcProvider, IDENTITY_PROVIDER, type IdentityProvider } from "./google-identity";
+import { DirectGoogleProvider, IDENTITY_PROVIDER, type IdentityProvider } from "./google-identity";
+import { SharedGoogleProvider } from "./shared-google-provider";
 import { TwoStepModule } from "../two-step/two-step.module";
 
 /** A provider that refuses everything, for when Google sign-in isn't configured. */
@@ -13,6 +19,13 @@ const disabledProvider: IdentityProvider = {
   },
   exchange: () => Promise.reject(new Error("Google sign-in is not configured")),
 };
+
+function providerFor(config: AppConfig): IdentityProvider {
+  const shared = sharedGoogleConfig(config);
+  if (shared) return new SharedGoogleProvider(shared);
+  const direct = directGoogleConfig(config);
+  return direct ? new DirectGoogleProvider(direct) : disabledProvider;
+}
 
 @Module({})
 export class GoogleModule {
@@ -30,10 +43,7 @@ export class GoogleModule {
           : {
               provide: IDENTITY_PROVIDER,
               inject: [APP_CONFIG],
-              useFactory: (config: AppConfig): IdentityProvider => {
-                const google = googleConfig(config);
-                return google ? new GoogleOidcProvider(google) : disabledProvider;
-              },
+              useFactory: providerFor,
             },
       ],
     };

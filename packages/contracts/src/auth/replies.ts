@@ -28,3 +28,16 @@ export type Invitation = z.infer<typeof invitationSchema>;
 /** Whose email a confirmation link changes, and to what. */
 export const emailChangeSchema = z.object({ name: z.string(), email: z.string() });
 export type EmailChange = z.infer<typeof emailChangeSchema>;
+
+/** Where a browser goes to continue with Google. */
+export const googleStartSchema = z.object({ url: z.url() });
+export type GoogleStart = z.infer<typeof googleStartSchema>;
+
+/** Someone Google vouched for who has no account here yet, on the page that asks for one. */
+export const googleNewcomerSchema = z.object({
+  email: z.string(),
+  name: z.string().nullable(),
+  /** Their earlier request still waits for the team. */
+  isWaiting: z.boolean(),
+});
+export type GoogleNewcomer = z.infer<typeof googleNewcomerSchema>;

@@ -4,7 +4,7 @@ import { withTenant, type Db } from "../client";
 import { inviteeEmail, type DemoAgency } from "./data/demo-agencies";
 import { agencyIdOf } from "./agency-id";
 
-/** The invitee starts every run without a password, so the invitation can be accepted again. */
+/** The invitee starts every run as if they had never signed in, so the invitation can be accepted again. */
 export async function seedInvitee(db: Db, demo: DemoAgency) {
   const agencyId = await agencyIdOf(db, demo.subdomain);
   await withTenant(db, agencyId, async (tx) => {
@@ -14,6 +14,8 @@ export async function seedInvitee(db: Db, demo: DemoAgency) {
       name: demo.invitee.name,
       passwordHash: null,
       passwordChangedAt: null,
+      googleSubject: null,
+      lastSignInAt: null,
     };
     const email = inviteeEmail(demo.subdomain);
     const updated = await tx

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { identityFromIdToken, pkceChallenge } from "../../../src/core/auth/google/google-identity";
+import { identityFromIdToken, pkceChallenge } from "../src";
 
 const NOW = Date.UTC(2026, 10, 22);
 const CLIENT = "client-123";
@@ -15,6 +15,7 @@ const valid = {
   email: "Person@Example.com",
   email_verified: true,
   nonce: "n",
+  name: " Pat Person ",
 };
 
 describe("identityFromIdToken", () => {
@@ -24,7 +25,17 @@ describe("identityFromIdToken", () => {
       email: "person@example.com",
       emailVerified: true,
       nonce: "n",
+      name: "Pat Person",
     });
+  });
+
+  it.each([
+    ["missing", undefined, null],
+    ["blank", "  ", null],
+    ["not text", 7, null],
+    ["very long", "n".repeat(400), "n".repeat(150)],
+  ])("copes with a name that is %s", (_, name, expected) => {
+    expect(identityFromIdToken(token({ ...valid, name }), CLIENT, NOW).name).toBe(expected);
   });
 
   it.each([

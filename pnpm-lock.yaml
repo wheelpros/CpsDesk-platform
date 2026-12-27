@@ -233,6 +233,9 @@ importers:
       '@cpsdesk/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@cpsdesk/google-identity':
+        specifier: workspace:*
+        version: link:../../packages/google-identity
       '@cpsdesk/permissions':
         specifier: workspace:*
         version: link:../../packages/permissions
@@ -330,6 +333,9 @@ importers:
       '@cpsdesk/connect':
         specifier: workspace:*
         version: link:../connect
+      '@cpsdesk/login':
+        specifier: workspace:*
+        version: link:../login
       '@modelcontextprotocol/client':
         specifier: 2.5.0
         version: 2.5.0
@@ -418,6 +424,40 @@ importers:
       '@types/pg':
         specifier: ^8.15.5
         version: 8.23.1
+      tsx:
+        specifier: ^4.20.5
+        version: 4.23.15
+      typescript:
+        specifier: ^5.9.2
+        version: 5.9.3
+      vitest:
+        specifier: ^5.1.1
+        version: 5.1.1(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(jsdom@31.3.0(@napi-rs/canvas@1.2.0))(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+
+  apps/login:
+    dependencies:
+      '@cpsdesk/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@cpsdesk/google-identity':
+        specifier: workspace:*
+        version: link:../../packages/google-identity
+      '@fastify/rate-limit':
+        specifier: ^11.3.0
+        version: 11.3.0
+      fastify:
+        specifier: ^5.6.0
+        version: 5.12.8
+      zod:
+        specifier: ^4.1.5
+        version: 4.6.7
+    devDependencies:
+      '@cpsdesk/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@types/node':
+        specifier: ^22.18.0
+        version: 22.20.5
       tsx:
         specifier: ^4.20.5
         version: 4.23.15
@@ -642,6 +682,24 @@ importers:
       tsx:
         specifier: ^4.20.5
         version: 4.23.15
+      typescript:
+        specifier: ^5.9.2
+        version: 5.9.3
+      vitest:
+        specifier: ^5.1.1
+        version: 5.1.1(@opentelemetry/api@1.9.1)(@types/node@22.20.5)(jsdom@31.3.0(@napi-rs/canvas@1.2.0))(vite@7.3.8(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/google-identity:
+    devDependencies:
+      '@cpsdesk/config':
+        specifier: workspace:*
+        version: link:../config
+      '@types/node':
+        specifier: ^22.18.0
+        version: 22.20.5
+      tsup:
+        specifier: ^8.5.0
+        version: 8.5.1(@swc/core@1.16.22)(jiti@2.7.0)(postcss@8.5.33)(supports-color@8.1.1)(tsx@4.23.15)(typescript@5.9.3)(yaml@2.9.1)
       typescript:
         specifier: ^5.9.2
         version: 5.9.3

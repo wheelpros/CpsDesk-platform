@@ -1,3 +1,5 @@
+import type { GoogleClientConfig } from "@cpsdesk/google-identity";
+import { signInPortalId } from "@cpsdesk/contracts";
 import { z } from "zod";
 import { trustedProxiesSchema } from "./core/http/trusted-proxies";
 import type { VapidKeys } from "./core/push/push-sender";
@@ -84,7 +86,11 @@ const envSchema = z
     LOG_LEVEL: z
       .enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"])
       .default("info"),
-    // Sign in with Google: all three, or none to turn it off.
+    // Sign in with Google through the shared service (apps/login): all three, or none.
+    GOOGLE_SHARED_URL: optional(z.url({ protocol: /^https?$/ })),
+    GOOGLE_SHARED_PORTAL: optional(signInPortalId),
+    GOOGLE_SHARED_KEY: optional(z.string().regex(/^[\w-]{43}$/)),
+    // Or with a Google client of this server's own: all three, or none.
     GOOGLE_CLIENT_ID: optional(z.string()),
     GOOGLE_CLIENT_SECRET: optional(z.string()),
     GOOGLE_REDIRECT_URI: optional(z.url()),
@@ -155,18 +161,43 @@ const envSchema = z
   .refine((env) => !env.GOOGLE_CLIENT_ID || (env.GOOGLE_CLIENT_SECRET && env.GOOGLE_REDIRECT_URI), {
     message: "GOOGLE_CLIENT_ID needs GOOGLE_CLIENT_SECRET and GOOGLE_REDIRECT_URI",
     path: ["GOOGLE_CLIENT_ID"],
+  })
+  .refine(
+    ({ GOOGLE_SHARED_URL, GOOGLE_SHARED_PORTAL, GOOGLE_SHARED_KEY }) => {
+      const set = [GOOGLE_SHARED_URL, GOOGLE_SHARED_PORTAL, GOOGLE_SHARED_KEY].filter(Boolean);
+      return set.length === 0 || set.length === 3;
+    },
+    {
+      message: "set GOOGLE_SHARED_URL, GOOGLE_SHARED_PORTAL and GOOGLE_SHARED_KEY together",
+      path: ["GOOGLE_SHARED_URL"],
+    },
+  )
+  .refine((env) => !env.GOOGLE_SHARED_URL || !env.GOOGLE_CLIENT_ID, {
+    message: "choose GOOGLE_SHARED_* or GOOGLE_CLIENT_ID, not both",
+    path: ["GOOGLE_SHARED_URL"],
+  })
+  .refine((env) => env.NODE_ENV !== "production" || !env.GOOGLE_SHARED_URL?.startsWith("http:"), {
+    message: "must use https in production",
+    path: ["GOOGLE_SHARED_URL"],
   });
 
 export type AppConfig = z.infer<typeof envSchema>;
 
-export interface GoogleConfig {
-  clientId: string;
-  clientSecret: string;
-  redirectUri: string;
+export interface SharedGoogleConfig {
+  url: string;
+  portal: string;
+  key: string;
 }
 
-/** Google sign-in settings when configured, otherwise null. */
-export function googleConfig(config: AppConfig): GoogleConfig | null {
+/** The shared sign-in service when this server uses it, otherwise null. */
+export function sharedGoogleConfig(config: AppConfig): SharedGoogleConfig | null {
+  const { GOOGLE_SHARED_URL, GOOGLE_SHARED_PORTAL, GOOGLE_SHARED_KEY } = config;
+  if (!GOOGLE_SHARED_URL || !GOOGLE_SHARED_PORTAL || !GOOGLE_SHARED_KEY) return null;
+  return { url: GOOGLE_SHARED_URL, portal: GOOGLE_SHARED_PORTAL, key: GOOGLE_SHARED_KEY };
+}
+
+/** This server's own Google client when it has one, otherwise null. */
+export function directGoogleConfig(config: AppConfig): GoogleClientConfig | null {
   const { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI } = config;
   if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET || !GOOGLE_REDIRECT_URI) return null;
   return {
@@ -175,6 +206,10 @@ export function googleConfig(config: AppConfig): GoogleConfig | null {
     redirectUri: GOOGLE_REDIRECT_URI,
   };
 }
+
+/** Whether people can sign in with Google here, by either route. */
+export const offersGoogle = (config: AppConfig): boolean =>
+  Boolean(sharedGoogleConfig(config) ?? directGoogleConfig(config));
 
 /** The VAPID keys for browser push when configured, otherwise null. */
 export function pushKeys(config: AppConfig): VapidKeys | null {

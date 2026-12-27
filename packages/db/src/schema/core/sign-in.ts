@@ -19,7 +19,8 @@ import { users } from "./people";
  * One "Sign in with Google" attempt, from leaving the agency's page to
  * coming back to it. Every secret is stored as a SHA-256 only. The browser
  * binding is a cookie on the agency's host, so a code handed back can only
- * finish in the browser that started.
+ * finish in the browser that started. A newcomer's row then waits, under a new
+ * browser secret, for the rest of their sign-up request.
  */
 export const oauthLogins = pgTable(
   "oauth_logins",
@@ -35,7 +36,12 @@ export const oauthLogins = pgTable(
     nonce: text("nonce").notNull(),
     returnOrigin: text("return_origin").notNull(),
     redirectPath: text("redirect_path").notNull(),
+    // Set when it began on an invitation page: only this person may finish it.
+    invitedUserId: uuid("invited_user_id"),
+    // Who Google said it was: someone with an account here, or a newcomer who may ask for one.
     userId: uuid("user_id"),
+    newcomerEmail: text("newcomer_email"),
+    newcomerName: text("newcomer_name"),
     handoffHash: text("handoff_hash"),
     createdAt: createdAt(),
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
@@ -51,6 +57,12 @@ export const oauthLogins = pgTable(
       columns: [t.agencyId, t.userId],
       foreignColumns: [users.agencyId, users.id],
     }).onDelete("cascade"),
+    foreignKey({
+      name: "oauth_logins_invited_user_fk",
+      columns: [t.agencyId, t.invitedUserId],
+      foreignColumns: [users.agencyId, users.id],
+    }).onDelete("cascade"),
+    check("oauth_logins_one_person_check", sql`${t.userId} is null or ${t.newcomerEmail} is null`),
     tenantPolicy(() => t.agencyId),
   ],
 );

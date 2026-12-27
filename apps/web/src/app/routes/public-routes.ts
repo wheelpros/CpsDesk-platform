@@ -5,6 +5,7 @@ import { ConfirmEmailPage } from "@/features/auth/email-change/confirm-email-pag
 import { ForgotPasswordPage } from "@/features/auth/password/forgot-password-page";
 import { ResetPasswordPage } from "@/features/auth/password/reset-password-page";
 import { SignInPage } from "@/features/auth/sign-in/sign-in-page";
+import { GoogleSignUpPage } from "@/features/auth/sign-up/google-sign-up-page";
 import { SignUpPage } from "@/features/auth/sign-up/sign-up-page";
 import { TwoStepPage } from "@/features/auth/two-step/two-step-page";
 import { BookPage } from "@/features/meetings/book/book-page";
@@ -34,6 +35,13 @@ export const signUpRoute = createRoute({
   component: SignUpPage,
 });
 
+/** Where Google brings back someone who has no account here yet. */
+export const googleSignUpRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/sign-up/google",
+  component: GoogleSignUpPage,
+});
+
 export const forgotPasswordRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/forgot-password",
@@ -49,6 +57,7 @@ export const resetPasswordRoute = createRoute({
 export const acceptInvitationRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/accept-invitation",
+  validateSearch: z.object({ error: z.string().optional() }),
   component: AcceptInvitationPage,
 });
 

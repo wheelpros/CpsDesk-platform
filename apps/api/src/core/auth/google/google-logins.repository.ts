@@ -12,6 +12,7 @@ export interface NewGoogleLogin {
   nonce: string;
   returnOrigin: string;
   redirectPath: string;
+  invitedUserId: string | null;
   expiresAt: Date;
 }
 
@@ -35,7 +36,7 @@ export class GoogleLoginsRepository {
         .where(
           and(
             eq(oauthLogins.stateHash, stateHash),
-            isNull(oauthLogins.userId),
+            isNull(oauthLogins.handoffHash),
             isNull(oauthLogins.usedAt),
             gt(oauthLogins.expiresAt, new Date()),
           ),
@@ -62,6 +63,17 @@ export class GoogleLoginsRepository {
         .set({ userId: approval.userId, handoffHash: approval.handoffHash })
         .where(eq(oauthLogins.id, loginId));
     });
+  }
+
+  /** Records someone without an account, and the one-time code that brings them back to ask for one. */
+  async approveNewcomer(
+    agencyId: string,
+    loginId: string,
+    newcomer: { newcomerEmail: string; newcomerName: string | null; handoffHash: string },
+  ): Promise<void> {
+    await withTenant(this.db, agencyId, (tx) =>
+      tx.update(oauthLogins).set(newcomer).where(eq(oauthLogins.id, loginId)),
+    );
   }
 
   /**

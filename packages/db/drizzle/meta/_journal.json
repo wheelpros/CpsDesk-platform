@@ -666,6 +666,13 @@
       "when": 1798119090990,
       "tag": "0094_staff_versions_and_email_changes",
       "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "7",
+      "when": 1798377456155,
+      "tag": "0095_google_sign_up",
+      "breakpoints": true
     }
   ]
 }

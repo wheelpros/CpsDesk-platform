@@ -1,5 +1,14 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { recordAudit, signUpRequests, withTenant, type Actor, type Db } from "@cpsdesk/db";
+import {
+  and,
+  eq,
+  recordAudit,
+  signUpRequests,
+  sql,
+  withTenant,
+  type Actor,
+  type Db,
+} from "@cpsdesk/db";
 import { DB } from "../../core/database/database.module";
 
 export type NewSignUpRequest = Omit<
@@ -36,5 +45,20 @@ export class SignUpRepository {
       });
       return row.id;
     });
+  }
+
+  async hasPending(agencyId: string, email: string): Promise<boolean> {
+    const rows = await withTenant(this.db, agencyId, (tx) =>
+      tx
+        .select({ id: signUpRequests.id })
+        .from(signUpRequests)
+        .where(
+          and(
+            eq(signUpRequests.status, "pending"),
+            sql`lower(${signUpRequests.email}) = ${email.toLowerCase()}`,
+          ),
+        ),
+    );
+    return rows.length > 0;
   }
 }

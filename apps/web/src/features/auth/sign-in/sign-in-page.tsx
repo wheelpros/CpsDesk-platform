@@ -13,7 +13,7 @@ import { ForgotPasswordLink } from "../layout/auth-links";
 import { FormStatus, PlainAuthLayout, switchLinkClass } from "../layout/auth-layout";
 import { plainField, plainForm, plainSubmit } from "../plain-form";
 import { emailField } from "../fields";
-import { GoogleSignIn } from "./google-button";
+import { GoogleSignIn } from "../google/google-sign-in";
 import { safeRedirect } from "@cpsdesk/contracts";
 import { isConsentRedirect } from "./consent-redirect";
 import { needsCode, useCurrentUser, useSignIn } from "../use-session";

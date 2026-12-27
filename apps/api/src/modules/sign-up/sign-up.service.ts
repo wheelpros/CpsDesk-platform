@@ -27,6 +27,11 @@ export class SignUpService {
     return evenAnswer(this.record(agencyId, input, actor));
   }
 
+  /** Only for someone who proved the address is theirs: it tells whether it has asked before. */
+  isWaiting(agencyId: string, email: string): Promise<boolean> {
+    return this.requests.hasPending(agencyId, email);
+  }
+
   private async record(agencyId: string, input: SignUp, actor: Actor): Promise<void> {
     if (await this.accounts.findUserByEmail(agencyId, input.email)) return;
     const id = await this.requests.addPending(
