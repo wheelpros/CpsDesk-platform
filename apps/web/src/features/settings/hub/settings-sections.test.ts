@@ -22,8 +22,17 @@ describe("sectionsFor", () => {
 describe("connected apps", () => {
   it("appears only for the Director on the pilot site, whatever the permissions", () => {
     expect(sectionsFor(() => true)).not.toContain("connected-apps");
-    expect(sectionsFor(() => true, true).at(-1)).toBe("connected-apps");
-    expect(sectionsFor(() => false, true)).toEqual(["connected-apps"]);
+    expect(sectionsFor(() => true, { managesApps: true }).at(-1)).toBe("connected-apps");
+    expect(sectionsFor(() => false, { managesApps: true })).toEqual(["connected-apps"]);
+  });
+});
+
+describe("demo links", () => {
+  it("appears only on the main demo, for whoever runs its settings", () => {
+    const offers = { givesDemoLinks: true };
+    expect(sectionsFor(() => true)).not.toContain("demo-links");
+    expect(sectionsFor(() => true, offers).at(-1)).toBe("demo-links");
+    expect(sectionsFor((key) => key !== "settings.manage", offers)).not.toContain("demo-links");
   });
 });
 

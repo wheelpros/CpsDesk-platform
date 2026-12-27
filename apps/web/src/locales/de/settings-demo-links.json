@@ -1,0 +1,89 @@
+{
+  "settings": {
+    "demoLinks": {
+      "listTitle": "Demo-Links",
+      "inUse": "{{active}} von {{limit}} Demos in Gebrauch",
+      "emptyTitle": "Noch keine Demo-Links",
+      "emptyBody": "Erstellen Sie einen Link und senden Sie ihn selbst. Der Besucher erhält eine private Demo mit Beispieldaten.",
+      "new": "Neuer Demo-Link",
+      "one": "Demo-Link",
+      "actionsFor": "Aktionen für {{company}}",
+      "openUntil": "Kann bis {{date}} geöffnet werden",
+      "failedHelp": "Löschen Sie ihn und erstellen Sie einen neuen.",
+      "notUsed": "Noch nicht",
+      "columns": {
+        "visitor": "Besucher",
+        "type": "Art des Unternehmens",
+        "status": "Status",
+        "lastUsed": "Zuletzt genutzt",
+        "actions": "Aktionen"
+      },
+      "states": {
+        "preparing": "In Vorbereitung",
+        "failed": "Fehlgeschlagen",
+        "not_opened": "Nicht geöffnet",
+        "active": "Aktiv",
+        "ended": "Beendet",
+        "stopped": "Gestoppt"
+      },
+      "types": {
+        "marketing_agency": "Digital- und Marketingagentur",
+        "creative_studio": "Kreativstudio",
+        "consultancy": "Unternehmensberatung",
+        "accounting": "Steuer- und Buchhaltungsbüro",
+        "law_firm": "Anwaltskanzlei",
+        "architecture": "Architektur- und Ingenieurbüro"
+      },
+      "form": {
+        "description": "Die Demo ist in unter dreißig Sekunden bereit. Sie kopieren den Link und senden ihn selbst.",
+        "visitorName": "Name des Besuchers",
+        "company": "Unternehmen",
+        "companyHelp": "Erscheint als Name des Portals",
+        "email": "E-Mail",
+        "emailHelp": "Für Ihre Unterlagen, kein Versand",
+        "type": "Art des Unternehmens",
+        "chooseType": "Wählen Sie die passendste",
+        "days": "Tage",
+        "daysHint": "Gezählt ab dem Moment, in dem der Besucher die Demo öffnet.",
+        "submit": "Link erstellen"
+      },
+      "made": {
+        "title": "Der Link ist bereit",
+        "body": "Kopieren Sie ihn jetzt und senden Sie ihn dem Besucher. Aus Sicherheitsgründen wird er nicht noch einmal angezeigt.",
+        "label": "Persönlicher Link",
+        "copy": "Link kopieren",
+        "copied": "Link kopiert.",
+        "copyFailed": "Der Link konnte nicht kopiert werden. Markieren und kopieren Sie ihn selbst.",
+        "leaveTitle": "Ohne Kopieren schließen?",
+        "leaveBody": "Der Link wird nicht noch einmal angezeigt. Ohne ihn müssten Sie einen neuen erstellen."
+      },
+      "extend": {
+        "action": "Verlängern",
+        "more": "Die Tage kommen zur verbleibenden Zeit hinzu. Derselbe Link funktioniert weiter.",
+        "again": "Die Demo öffnet sich für diese Tage wieder, mit allem, was der Besucher getan hat. Derselbe Link funktioniert.",
+        "days": "Zusätzliche Tage",
+        "done": "Demo verlängert."
+      },
+      "stop": {
+        "action": "Stoppen",
+        "title": "Diese Demo stoppen?",
+        "body": "Der Besucher wird sofort abgemeldet und der Link funktioniert nicht mehr. Solange die Demo aufbewahrt wird, können Sie sie später verlängern.",
+        "done": "Demo gestoppt."
+      },
+      "remove": {
+        "action": "Löschen",
+        "title": "Diese Demo löschen?",
+        "body": "Die Demo und ihr gesamter Inhalt werden endgültig gelöscht, und der Besucher verschwindet aus Ihrer Liste.",
+        "done": "Demo gelöscht."
+      },
+      "errors": {
+        "full": "Alle Demos sind in Gebrauch. Stoppen oder löschen Sie zuerst eine.",
+        "gone": "Diese Demo wird nicht mehr aufbewahrt. Erstellen Sie einen neuen Link.",
+        "visitorName": "Geben Sie den Namen des Besuchers ein.",
+        "company": "Geben Sie den Namen des Unternehmens ein.",
+        "type": "Wählen Sie die Art des Unternehmens.",
+        "days": "Geben Sie eine ganze Zahl von 1 bis {{longest}} ein."
+      }
+    }
+  }
+}

@@ -2,14 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useCan } from "@/features/auth/use-session";
-import { useConnectedApps } from "@/features/connected-apps/use-connected-apps";
 import { PageHeader } from "@/shared/ui/page-header";
 import { SECTIONS, sectionsFor, type SettingsSection } from "./settings-sections";
+import { useSiteOffers } from "./use-site-offers";
 
 /** Settings as a hub: one tile per section the viewer may open. */
 export function SettingsHub() {
   const { t } = useTranslation();
-  const sections = sectionsFor(useCan(), useConnectedApps().managed);
+  const sections = sectionsFor(useCan(), useSiteOffers());
   return (
     <section>
       <PageHeader title={t("nav.settings")} description={t("settings.subtitle")} />

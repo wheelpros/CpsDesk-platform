@@ -6,7 +6,7 @@ import { useNow } from "@/shared/calendar/use-now";
 import { Button } from "@/shared/ui/button";
 import { demoAllowanceQuery } from "../demo-api";
 import { pageAllowance } from "./page-allowance";
-import { timeLeft } from "./time-left";
+import { timeLeft } from "../time-left";
 
 /** The time left, what can still be done on this page, and the way to reach us. */
 export function PrivateDemoStatus({ copy }: { copy: NonNullable<Agency["demoCopy"]> }) {

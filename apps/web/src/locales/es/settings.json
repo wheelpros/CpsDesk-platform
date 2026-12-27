@@ -31,6 +31,10 @@
       "connectedApps": {
         "title": "Acceso de aplicaciones",
         "description": "Qué aplicaciones pueden conectar el equipo y los clientes, y quién las usa."
+      },
+      "demoLinks": {
+        "title": "Enlaces de demo",
+        "description": "Da a cada visitante su propia demo, por tiempo limitado."
       }
     },
     "company": {

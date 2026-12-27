@@ -31,6 +31,10 @@
       "connectedApps": {
         "title": "App access",
         "description": "Which apps staff and clients can connect, and who has connected them."
+      },
+      "demoLinks": {
+        "title": "Demo links",
+        "description": "Give each visitor a demo of their own, for a limited time."
       }
     },
     "company": {
