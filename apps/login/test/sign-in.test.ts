@@ -21,7 +21,7 @@ const queryFor = (portal: string, attempt: Attempt) => ({
 /** Through Google and back, ending with where the browser lands. */
 async function throughGoogle(portal: PortalName, attempt: Attempt) {
   const out = await service.get("/authorize", queryFor(portal, attempt));
-  const answer = service.google.approve(new URL(out.headers.location as string));
+  const answer = service.google.approve(new URL(out.headers.location as string), person);
   const back = await service.get("/callback", answer);
   return new URL(back.headers.location as string);
 }
@@ -78,7 +78,7 @@ describe("keeping portals apart", () => {
   it("refuses it after the portal in the state is changed too", async () => {
     const attempt = newAttempt();
     const out = await service.get("/authorize", queryFor("alpha", attempt));
-    const { state, code } = service.google.approve(new URL(out.headers.location as string));
+    const { state, code } = service.google.approve(new URL(out.headers.location as string), person);
     const back = await service.get("/callback", { state: state.replace("alpha.", "beta."), code });
     expect(new URL(back.headers.location as string).host).toBe("portal.beta.example");
     const answer = await service.redeem("beta", code, attempt.verifier, keys.beta);

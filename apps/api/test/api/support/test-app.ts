@@ -8,7 +8,7 @@ import { newToken } from "../../../src/core/auth/tokens";
 import { demoAgencies, createDb, DEMO_PASSWORD, demoEmail, seedDemo } from "@cpsdesk/db";
 import { startTestDatabase, type TestDatabase } from "@cpsdesk/db/testing";
 import { createApp } from "../../../src/app";
-import type { AppConfig } from "../../../src/config";
+import type { AppConfig, SharedGoogleConfig } from "../../../src/config";
 import type { IdentityProvider } from "../../../src/core/auth/google/google-identity";
 import { MailService } from "../../../src/core/mail/mail.service";
 import type { Mailer, OutgoingMail } from "../../../src/core/mail/mailer";
@@ -66,6 +66,8 @@ export async function startTestApp(
     redis?: boolean;
     rateLimitPerMinute?: number;
     google?: IdentityProvider;
+    /** Signs in with Google through a running shared sign-in service instead. */
+    sharedGoogle?: SharedGoogleConfig;
     s3?: boolean;
     demo?: boolean;
     twoStep?: boolean;
@@ -119,6 +121,11 @@ export async function startTestApp(
     S3_ACCESS_KEY,
     S3_SECRET_KEY,
     S3_BUCKET: "cpsdesk-test",
+    ...(options.sharedGoogle && {
+      GOOGLE_SHARED_URL: options.sharedGoogle.url,
+      GOOGLE_SHARED_PORTAL: options.sharedGoogle.portal,
+      GOOGLE_SHARED_KEY: options.sharedGoogle.key,
+    }),
     ...(options.google && {
       GOOGLE_CLIENT_ID: "test-client",
       GOOGLE_CLIENT_SECRET: "test-secret",

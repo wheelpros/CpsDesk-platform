@@ -18,8 +18,8 @@ export type GoogleStep =
  * Sign in with Google for people who already have an account in the agency.
  *
  *   start     on the agency's host: remember the attempt, send the browser to Google
- *   callback  on the one host registered with Google: check Google's answer, find
- *             the person, hand back a one-time code to the agency's host
+ *   callback  on the one host Google or the shared service returns to: check the answer,
+ *             find the person, hand back a one-time code to the agency's host
  *   finish    on the agency's host: same browser, code unused, then a session or the two-step page
  *
  * The agency rides along in the OAuth state ("acme.<random>"), so the shared

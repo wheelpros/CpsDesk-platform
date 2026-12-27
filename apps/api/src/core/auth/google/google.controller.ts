@@ -3,7 +3,7 @@ import { RouteConfig } from "@nestjs/platform-fastify";
 import { safeRedirect } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { FastifyReply } from "fastify";
-import { APP_CONFIG, googleConfig, type AppConfig } from "../../../config";
+import { APP_CONFIG, offersGoogle, type AppConfig } from "../../../config";
 import { CurrentActor } from "../../audit/current-actor";
 import type { ApiRequest } from "../../http/api-request";
 import { CurrentAgency, NoTenant } from "../../tenancy/tenant.guard";
@@ -46,7 +46,7 @@ export class GoogleController {
     return reply.redirect(url.toString(), 302);
   }
 
-  /** The one address registered with Google, shared by every agency. */
+  /** Where Google, or the shared sign-in service, sends people back: one address per server. */
   @Get("callback")
   @NoTenant()
   @RouteConfig(SIGN_IN_RATE_LIMIT)
@@ -95,7 +95,7 @@ export class GoogleController {
   }
 
   private requireEnabled() {
-    if (!googleConfig(this.config)) throw new NotFoundException("Not found");
+    if (!offersGoogle(this.config)) throw new NotFoundException("Not found");
   }
 
   /** Ties the round trip through Google to the browser that started it. */

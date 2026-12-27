@@ -333,6 +333,9 @@ importers:
       '@cpsdesk/connect':
         specifier: workspace:*
         version: link:../connect
+      '@cpsdesk/login':
+        specifier: workspace:*
+        version: link:../login
       '@modelcontextprotocol/client':
         specifier: 2.5.0
         version: 2.5.0
