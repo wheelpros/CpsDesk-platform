@@ -54,7 +54,7 @@
         "name": "Nome completo",
         "nameRequired": "Inserisci il nome.",
         "email": "Email di lavoro",
-        "emailHint": "L'invito arriva a questo indirizzo.",
+        "emailHint": "L'invito arriva a questo indirizzo",
         "role": "Ruolo",
         "department": "Reparto (facoltativo)",
         "noDepartment": "Nessun reparto",

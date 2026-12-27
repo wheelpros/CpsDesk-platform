@@ -29,6 +29,7 @@ interface MultiComboboxProps {
   /** Chosen values that may not be taken off, such as someone already working on it. */
   disabled?: boolean;
   id?: string;
+  describedBy?: string;
 }
 
 /**
@@ -46,6 +47,7 @@ export function MultiCombobox({
   removeLabel,
   disabled,
   id,
+  describedBy,
 }: MultiComboboxProps) {
   const [open, setOpen] = useState(false);
   const chosen = new Set(value);
@@ -68,6 +70,7 @@ export function MultiCombobox({
             role="combobox"
             aria-label={label}
             aria-expanded={open}
+            aria-describedby={describedBy}
             disabled={disabled}
             className="w-full justify-between font-normal text-ink-muted"
           >

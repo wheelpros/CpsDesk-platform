@@ -28,15 +28,16 @@ export function QuestionsStep({ form, leadCount }: QuestionsStepProps) {
       <FormCard>
         <FormField
           label={t("inquiries.builder.thankYou")}
-          hint={t("inquiries.builder.thankYouHint")}
+          help={t("inquiries.builder.thankYouHint")}
           error={errorOf("thankYou")}
         >
-          {({ id, describedBy, isInvalid }) => (
+          {({ id, describedBy, placeholder, isInvalid }) => (
             <Textarea
               id={id}
               dir="auto"
               rows={3}
               maxLength={INQUIRY_THANK_YOU_MAX_LENGTH}
+              placeholder={placeholder}
               aria-describedby={describedBy}
               aria-invalid={isInvalid || undefined}
               {...form.register("thankYou", { onChange: () => form.clearErrors("thankYou") })}

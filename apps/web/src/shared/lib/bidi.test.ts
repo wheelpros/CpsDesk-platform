@@ -16,6 +16,14 @@ describe("placeholderFor", () => {
     expect(placeholderFor("auto", undefined)).toBe(" ");
   });
 
+  it("isolates Arabic help in an always-Latin field", () => {
+    expect(placeholderFor("ltr", "مع رمز الدولة، مثل +966")).toBe(
+      isolate("مع رمز الدولة، مثل +966"),
+    );
+    expect(placeholderFor("ltr", "https://")).toBe("https://");
+    expect(placeholderFor("auto", "اختياري")).toBe("اختياري");
+  });
+
   it("leaves other fields alone", () => {
     expect(placeholderFor("ltr", undefined)).toBeUndefined();
     expect(placeholderFor(undefined, undefined)).toBeUndefined();

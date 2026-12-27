@@ -57,14 +57,15 @@ export function InviteClientFields({ form }: { form: UseFormReturn<InviteClientF
       <FormField
         label={t("clients.invite.ownerEmail")}
         error={errorOf("ownerEmail")}
-        hint={t("clients.invite.emailHint")}
+        help={t("clients.invite.emailHint")}
       >
-        {({ id, describedBy, isInvalid }) => (
+        {({ id, describedBy, placeholder, isInvalid }) => (
           <Input
             id={id}
             type="email"
             dir="ltr"
             autoComplete="email"
+            placeholder={placeholder}
             aria-describedby={describedBy}
             aria-invalid={isInvalid || undefined}
             {...field("ownerEmail")}

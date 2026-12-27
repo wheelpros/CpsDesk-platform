@@ -41,7 +41,7 @@
       "company": "Nombre de la empresa",
       "ownerName": "Nombre del titular",
       "ownerEmail": "Correo del titular",
-      "emailHint": "Iniciará sesión con esta dirección.",
+      "emailHint": "Iniciará sesión con esta dirección",
       "send": "Enviar invitación",
       "sent": "Invitación enviada a {{email}}.",
       "companyRequired": "Introduce el nombre de la empresa.",

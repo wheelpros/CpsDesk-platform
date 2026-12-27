@@ -2,6 +2,7 @@ import ar from "../src/locales/ar/index";
 import en from "../src/locales/en/index";
 import { expectNoViolations } from "./support/accessibility";
 import { agencyUrl, browseLikeAgencyVisitors, directorOf } from "./support/environment";
+import { expectHelpInside } from "./support/field-help";
 import { expectFits, fill, signIn, unique } from "./support/forms";
 import { expect, test, type Page } from "./support/fixtures";
 
@@ -40,6 +41,8 @@ for (const { name, subdomain, m, shared } of LANGUAGES) {
 
       // Details: moving on with no title marks the step and says what is missing.
       await expectFits(page);
+      await expectHelpInside(field(page, b.intro), b.introHint);
+      await expectHelpInside(field(page, b.slug), b.slugHint);
       await next(page);
       await expect(page.getByText(b.errors.title)).toBeVisible();
       await field(page, b.title).fill(title);
@@ -48,6 +51,7 @@ for (const { name, subdomain, m, shared } of LANGUAGES) {
 
       // Questions: contact needs an email or a phone, and a checklist needs filled choices.
       await expect(page.getByRole("heading", { name: b.steps.questions.title })).toBeVisible();
+      await expectHelpInside(field(page, b.thankYou), b.thankYouHint);
       const offButtons = page.getByRole("button", { name: b.contact.rules.off });
       await offButtons.first().click();
       await offButtons.last().click();
@@ -66,6 +70,8 @@ for (const { name, subdomain, m, shared } of LANGUAGES) {
       await next(page);
 
       // Settings: someone follows the leads up.
+      await expectHelpInside(field(page, b.reference), b.referenceHint);
+      await expectHelpInside(field(page, b.closesOn), b.closesOnHint);
       await page.getByRole("combobox", { name: b.owner }).click();
       await page.getByRole("option").first().click();
       await expectFits(page);

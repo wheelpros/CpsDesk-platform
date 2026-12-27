@@ -54,7 +54,7 @@
         "name": "Nombre completo",
         "nameRequired": "Escribe su nombre.",
         "email": "Correo de trabajo",
-        "emailHint": "La invitación llega a esta dirección.",
+        "emailHint": "La invitación llega a esta dirección",
         "role": "Rol",
         "department": "Departamento (opcional)",
         "noDepartment": "Sin departamento",

@@ -86,15 +86,16 @@ export function SlideDialog({ slide, onClose, onSaved }: SlideDialogProps) {
           </FormField>
           <FormField
             label={t("settings.slides.subtitleField")}
-            hint={t("settings.slides.subtitleHint")}
+            help={t("settings.slides.subtitleHint")}
           >
-            {({ id, describedBy }) => (
+            {({ id, describedBy, placeholder }) => (
               <Input
                 id={id}
                 dir="auto"
                 value={values.subtitle}
                 maxLength={SLIDE_SUBTITLE_MAX_LENGTH}
                 onChange={(event) => set.subtitle(event.target.value)}
+                placeholder={placeholder}
                 aria-describedby={describedBy}
               />
             )}

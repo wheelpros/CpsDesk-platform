@@ -5,6 +5,8 @@ import type { Choice } from "./choices";
 interface PersonPickerProps {
   id?: string;
   label: string;
+  /** The trigger's text while there is someone left to add; the label otherwise. */
+  placeholder?: string;
   choices: readonly Choice[];
   chosen: readonly string[];
   limit: number;
@@ -16,7 +18,18 @@ interface PersonPickerProps {
 
 /** Adds one person at a time, from those not chosen yet. */
 export function PersonPicker(props: PersonPickerProps) {
-  const { id, label, choices, chosen, limit, onAdd, describedBy, invalid, className } = props;
+  const {
+    id,
+    label,
+    placeholder = label,
+    choices,
+    chosen,
+    limit,
+    onAdd,
+    describedBy,
+    invalid,
+    className,
+  } = props;
   const { t } = useTranslation();
   const left = choices.filter((choice) => !chosen.includes(choice.id));
   return (
@@ -27,7 +40,7 @@ export function PersonPicker(props: PersonPickerProps) {
         label: person.name,
         hint: person.role ? t(`roles.${person.role}`) : undefined,
       }))}
-      placeholder={left.length ? label : t("reports.form.everyoneAdded")}
+      placeholder={left.length ? placeholder : t("reports.form.everyoneAdded")}
       label={label}
       searchPlaceholder={t("reports.filters.searchPeople")}
       emptyText={t("reports.filters.noPeople")}

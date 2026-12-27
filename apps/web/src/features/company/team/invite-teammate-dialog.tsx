@@ -93,14 +93,15 @@ export function InviteTeammateDialog({ disabled }: { disabled: boolean }) {
           </FormField>
           <FormField
             label={t("clientProfile.people.jobTitle")}
-            hint={t("clientProfile.people.jobTitleHint")}
+            help={t("clientProfile.people.jobTitleHint")}
             error={jobTitleError && t(jobTitleError.message!)}
           >
-            {({ id, describedBy, isInvalid }) => (
+            {({ id, describedBy, placeholder, isInvalid }) => (
               <Input
                 id={id}
                 dir="auto"
                 autoComplete="off"
+                placeholder={placeholder}
                 aria-describedby={describedBy}
                 aria-invalid={isInvalid || undefined}
                 {...form.register("jobTitle", { onChange: () => form.clearErrors("jobTitle") })}

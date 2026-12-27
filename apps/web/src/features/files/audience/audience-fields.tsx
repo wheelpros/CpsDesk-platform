@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { ChoiceCards } from "@/shared/ui/choice-cards";
+import { FormField } from "@/shared/ui/form-field";
 import { MultiCombobox } from "@/shared/ui/multi-combobox";
 import { audienceOptionsQuery } from "../files-queries";
 import type { AudienceDraft } from "./audience-draft";
@@ -27,7 +28,6 @@ function withCurrent<T extends LibraryName>(
 export function AudienceFields({ value, onChange, current }: AudienceFieldsProps) {
   const { t } = useTranslation();
   const peopleId = useId();
-  const clientsId = useId();
   const options = useQuery(audienceOptionsQuery);
   const people = withCurrent(options.data?.people ?? [], current?.people ?? []);
   const clients = withCurrent(options.data?.clients ?? [], current?.clients ?? []);
@@ -76,23 +76,22 @@ export function AudienceFields({ value, onChange, current }: AudienceFieldsProps
         )}
         <p className="text-xs text-ink-muted">{t("files.audience.teamNote")}</p>
       </div>
-      <div className="grid gap-1.5">
-        <label htmlFor={clientsId} className="text-[13px] font-bold">
-          {t("files.audience.clients")}
-        </label>
-        <MultiCombobox
-          id={clientsId}
-          label={t("files.audience.clients")}
-          placeholder={t("files.audience.chooseClients")}
-          searchPlaceholder={t("files.audience.searchClients")}
-          emptyText={t("files.audience.noClients")}
-          removeLabel={(name) => t("files.audience.remove", { name })}
-          options={clients.map((client) => ({ value: client.id, label: client.name }))}
-          value={value.clientIds}
-          onChange={(clientIds) => onChange({ ...value, clientIds })}
-        />
-        <p className="text-xs text-ink-muted">{t("files.audience.clientsNote")}</p>
-      </div>
+      <FormField label={t("files.audience.clients")} help={t("files.audience.clientsNote")}>
+        {({ id, describedBy, placeholder }) => (
+          <MultiCombobox
+            id={id}
+            describedBy={describedBy}
+            label={t("files.audience.clients")}
+            placeholder={placeholder!}
+            searchPlaceholder={t("files.audience.searchClients")}
+            emptyText={t("files.audience.noClients")}
+            removeLabel={(name) => t("files.audience.remove", { name })}
+            options={clients.map((client) => ({ value: client.id, label: client.name }))}
+            value={value.clientIds}
+            onChange={(clientIds) => onChange({ ...value, clientIds })}
+          />
+        )}
+      </FormField>
     </div>
   );
 }

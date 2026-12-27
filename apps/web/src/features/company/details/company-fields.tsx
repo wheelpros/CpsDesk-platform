@@ -67,13 +67,14 @@ export function CompanyFields({
       <FormField
         label={t("clientProfile.details.whatsapp")}
         error={errorOf("whatsapp")}
-        hint={t("clientProfile.edit.whatsappHint")}
+        help={t("clientProfile.edit.whatsappHint")}
       >
-        {({ id, describedBy, isInvalid }) => (
+        {({ id, describedBy, placeholder, isInvalid }) => (
           <Input
             id={id}
             type="tel"
             dir="ltr"
+            placeholder={placeholder}
             aria-describedby={describedBy}
             aria-invalid={isInvalid || undefined}
             {...field("whatsapp")}
@@ -84,13 +85,14 @@ export function CompanyFields({
         <FormField
           label={t("clientProfile.details.website")}
           error={errorOf("website")}
-          hint={t("clientProfile.edit.websiteHint")}
+          help={t("clientProfile.edit.websiteHint")}
         >
-          {({ id, describedBy, isInvalid }) => (
+          {({ id, describedBy, placeholder, isInvalid }) => (
             <Input
               id={id}
               dir="ltr"
               inputMode="url"
+              placeholder={placeholder}
               aria-describedby={describedBy}
               aria-invalid={isInvalid || undefined}
               {...field("website")}

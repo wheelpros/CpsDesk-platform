@@ -46,10 +46,10 @@
         "defaultLocale": "Starting language"
       },
       "hints": {
-        "nameAr": "Leave empty to use the portal name.",
-        "legalName": "For the copyright line, if it differs from the portal name.",
-        "supportEmail": "Where clients can write for help.",
-        "supportWhatsapp": "Start with the country code, like +44.",
+        "nameAr": "Leave empty to use the portal name",
+        "legalName": "For the copyright line, if different",
+        "supportEmail": "Where clients can write for help",
+        "supportWhatsapp": "Start with the country code, like +44",
         "defaultLocale": "New people start in it until they choose their own."
       },
       "nameRequired": "Give the portal a name.",
@@ -144,7 +144,7 @@
       "titleField": "Caption",
       "titleRequired": "Write a caption.",
       "subtitleField": "Second line",
-      "subtitleHint": "Optional.",
+      "subtitleHint": "Optional",
       "show": "Show on the sign-in page",
       "showHint": "A hidden slide keeps its place for later.",
       "addConfirm": "Add slide",

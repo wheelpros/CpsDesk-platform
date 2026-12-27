@@ -19,10 +19,10 @@ export function ReviewersField({ choices, value, onChange, error }: ReviewersFie
   return (
     <FormField
       label={t("reports.form.reviewers")}
-      hint={t("reports.form.reviewersHint")}
+      help={t("reports.form.reviewersHint")}
       error={error}
     >
-      {({ id, describedBy, isInvalid }) => (
+      {({ id, describedBy, placeholder, isInvalid }) => (
         <div className="grid gap-3">
           {chosen.length > 0 ? (
             <PersonRows
@@ -37,13 +37,14 @@ export function ReviewersField({ choices, value, onChange, error }: ReviewersFie
           <PersonPicker
             id={id}
             label={t("reports.form.addReviewer")}
+            placeholder={placeholder}
             choices={choices}
             chosen={value}
             limit={REPORT_REVIEWER_LIMIT}
             onAdd={(added) => onChange([...value, added])}
             describedBy={describedBy}
             invalid={isInvalid}
-            className="tablet:w-72"
+            className="tablet:w-80"
           />
         </div>
       )}

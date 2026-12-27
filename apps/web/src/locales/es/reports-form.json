@@ -35,7 +35,7 @@
       "titleRequired": "Ponle un título al informe.",
       "optional": "Opcional",
       "reviewers": "Revisores",
-      "reviewersHint": "Cualquiera de ellos puede terminar la revisión.",
+      "reviewersHint": "Añadir revisores (basta con uno)",
       "noReviewers": "Aún no has elegido revisor.",
       "addReviewer": "Añadir un revisor",
       "reviewersRequired": "Elige al menos un revisor.",

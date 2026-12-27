@@ -46,15 +46,16 @@ export function StaffFields({ form, person, roleChange }: StaffFieldsProps) {
         <FormField
           label={t("settings.staff.form.email")}
           error={errorOf("email")}
-          hint={t("settings.staff.form.emailHint")}
+          help={t("settings.staff.form.emailHint")}
         >
-          {({ id, describedBy, isInvalid }) => (
+          {({ id, describedBy, placeholder, isInvalid }) => (
             <Input
               id={id}
               type="email"
               dir="ltr"
               autoComplete="off"
               aria-required
+              placeholder={placeholder}
               aria-describedby={describedBy}
               aria-invalid={isInvalid || undefined}
               {...form.register("email", { onChange: () => form.clearErrors("email") })}

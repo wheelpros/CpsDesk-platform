@@ -41,7 +41,7 @@
       "company": "Name des Unternehmens",
       "ownerName": "Name des Inhabers",
       "ownerEmail": "E-Mail des Inhabers",
-      "emailHint": "Mit dieser Adresse wird sich die Person anmelden.",
+      "emailHint": "Damit meldet sich die Person an",
       "send": "Einladung senden",
       "sent": "Einladung an {{email}} gesendet.",
       "companyRequired": "Geben Sie den Namen des Unternehmens ein.",

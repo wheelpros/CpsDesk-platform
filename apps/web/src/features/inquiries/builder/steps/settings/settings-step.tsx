@@ -29,14 +29,15 @@ export function SettingsStep({ form, owners, savedClosesOn }: SettingsStepProps)
         <OwnerField form={form} owners={owners} />
         <FormField
           label={t("inquiries.builder.reference")}
-          hint={t("inquiries.builder.referenceHint")}
+          help={t("inquiries.builder.referenceHint")}
           error={errorOf("reference")}
         >
-          {({ id, describedBy, isInvalid }) => (
+          {({ id, describedBy, placeholder, isInvalid }) => (
             <Input
               id={id}
               dir="auto"
               maxLength={INQUIRY_REFERENCE_MAX_LENGTH}
+              placeholder={placeholder}
               aria-describedby={describedBy}
               aria-invalid={isInvalid || undefined}
               {...form.register("reference", { onChange: () => form.clearErrors("reference") })}

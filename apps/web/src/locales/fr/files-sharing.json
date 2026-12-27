@@ -13,10 +13,9 @@
       "noPeople": "Personne trouvé.",
       "teamNote": "Ils peuvent prévisualiser et télécharger. Vous seul pouvez renommer, partager ou supprimer.",
       "clients": "Clients",
-      "chooseClients": "Choisir des clients",
       "searchClients": "Rechercher des clients",
       "noClients": "Aucun client trouvé.",
-      "clientsNote": "Toute l'équipe du client le voit et reçoit un e-mail.",
+      "clientsNote": "Choisir des clients (équipe avisée)",
       "remove": "Retirer {{name}}"
     },
     "share": {

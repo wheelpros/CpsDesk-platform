@@ -54,7 +54,7 @@
         "name": "Full name",
         "nameRequired": "Enter their name.",
         "email": "Work email",
-        "emailHint": "The invitation goes here.",
+        "emailHint": "The invitation goes here",
         "role": "Role",
         "department": "Department (optional)",
         "noDepartment": "No department",

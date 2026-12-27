@@ -54,7 +54,36 @@ function tokensByKey(tree: Tree): Map<string, string[]> {
   return new Map([...byKey].map(([key, tokens]) => [key, [...tokens].sort()]));
 }
 
+/** Help shown inside a one-line field, which can't wrap on a phone. */
+const FIELD_HELP = [
+  "announcements.compose.pickDate",
+  "clientProfile.edit.websiteHint",
+  "clientProfile.edit.whatsappHint",
+  "clientProfile.people.jobTitleHint",
+  "clients.invite.emailHint",
+  "files.audience.clientsNote",
+  "inquiries.answer.optional",
+  "inquiries.builder.closesOnHint",
+  "inquiries.builder.referenceHint",
+  "inquiries.builder.slugHint",
+  "projects.form.membersHint",
+  "reports.form.reviewersHint",
+  "settings.company.hints.legalName",
+  "settings.company.hints.nameAr",
+  "settings.company.hints.supportEmail",
+  "settings.company.hints.supportWhatsapp",
+  "settings.slides.subtitleHint",
+  "settings.staff.form.emailHint",
+];
+const FIELD_HELP_MAX_LENGTH = 40;
+
 describe("locale files", () => {
+  it.each(LOCALES)("keep the help inside fields short enough for a phone in %s", (lang) => {
+    const texts = new Map(entriesOf(MERGED[lang]!));
+    const lengths = FIELD_HELP.map((key) => [key, texts.get(key)?.length ?? Infinity] as const);
+    expect(lengths.filter(([, length]) => length > FIELD_HELP_MAX_LENGTH)).toEqual([]);
+  });
+
   it.each(TRANSLATIONS)("come in the same files in %s as in English", (lang) => {
     expect(filesIn(lang)).toEqual(filesIn("en"));
   });

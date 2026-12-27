@@ -1,4 +1,5 @@
 import { directorOf } from "../support/environment";
+import { expectHelpInside } from "../support/field-help";
 import { expectFits, PNG, signIn, unique } from "../support/forms";
 import { expect, test } from "../support/fixtures";
 import { journeysIn, LANGUAGES } from "./support";
@@ -20,6 +21,10 @@ for (const language of LANGUAGES) {
       await expect(page.getByText(m.form.titleRequired)).toBeVisible();
       await expect(page.getByText(m.form.reviewersRequired)).toHaveCount(0);
       await field(page, m.form.title).fill(title);
+      await expectHelpInside(
+        page.getByRole("combobox", { name: m.form.addReviewer }),
+        m.form.reviewersHint,
+      );
       await pickPerson(page, m.form.addReviewer, "director");
       await expectFits(page);
       await next(page);
