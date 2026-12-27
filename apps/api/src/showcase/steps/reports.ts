@@ -1,9 +1,9 @@
-import { showcaseCopy } from "@cpsdesk/db";
+import { sharedSampleTexts, type SampleTask } from "@cpsdesk/db";
 import type { Visitor } from "../showcase-api";
-import { staffEmail, type ShowcaseContext } from "../showcase-context";
+import type { ShowcaseContext } from "../showcase-context";
 import { daysFromToday } from "./notes";
 
-const { reports: r } = showcaseCopy;
+const { reports: r } = sharedSampleTexts;
 const AT = "/api/activity-reports";
 
 interface OpenedReport {
@@ -12,11 +12,11 @@ interface OpenedReport {
   version: number;
 }
 
-const done = (title: string, outcome: string) => ({
-  title,
+const done = ({ task, outcome }: SampleTask) => ({
+  title: task.ar,
   details: null,
   status: "done",
-  outcome,
+  outcome: outcome.ar,
 });
 
 const answers = (overrides: Record<string, string | null> = {}) => ({
@@ -33,39 +33,34 @@ const answers = (overrides: Record<string, string | null> = {}) => ({
  */
 export async function seedReports(ctx: ShowcaseContext): Promise<void> {
   const director = await ctx.director();
-  const reviewerIds = [await ctx.userId(staffEmail("director"))];
-  const sara = await ctx.as(staffEmail("account_manager"));
-  const omar = await ctx.as(staffEmail("super_admin"));
+  const { daily, checks } = ctx.sample.texts.reports;
+  const reviewerIds = [await ctx.userId(ctx.staffEmail("director"))];
+  const sara = await ctx.as(ctx.staffEmail("account_manager"));
+  const omar = await ctx.as(ctx.staffEmail("super_admin"));
 
   const saras = await sendOwn(sara, {
-    title: r.saraTitle.ar,
+    title: daily.title.ar,
     reviewerIds,
-    activities: [
-      done(r.sendDrafts.ar, r.sendDraftsOutcome.ar),
-      done(r.lumenReport.ar, r.lumenReportOutcome.ar),
-    ],
-    endOfDay: answers({ outstanding: r.saraOutstanding.ar, priorities: r.saraPriorities.ar }),
+    activities: daily.tasks.map(done),
+    endOfDay: answers({ outstanding: daily.outstanding.ar, priorities: daily.priorities.ar }),
   });
-  await review(director, saras, () => ({ result: "approved" }), r.saraReviewNote.ar);
+  await review(director, saras, () => ({ result: "approved" }), r.reviewNote.ar);
 
   const omars = await sendOwn(omar, {
-    title: r.omarTitle.ar,
+    title: checks.title.ar,
     reviewerIds,
-    activities: [
-      done(r.testListings.ar, r.testListingsOutcome.ar),
-      done(r.contactEmails.ar, r.contactEmailsOutcome.ar),
-    ],
-    endOfDay: answers({ challenges: r.omarChallenge.ar, challengePriority: "medium" }),
+    activities: checks.tasks.map(done),
+    endOfDay: answers({ challenges: checks.challenge.ar, challengePriority: "medium" }),
   });
   await review(director, omars, (index) =>
-    index === 0 ? { result: "approved" } : { result: "changes", feedback: r.omarFeedback.ar },
+    index === 0 ? { result: "approved" } : { result: "changes", feedback: checks.feedback.ar },
   );
 
   const { ids } = await director.write<{ ids: string[] }>("POST", `${AT}/requests`, {
     title: r.weeklyTitle.ar,
     personIds: [
-      await ctx.userId(staffEmail("account_manager")),
-      await ctx.userId(staffEmail("super_admin")),
+      await ctx.userId(ctx.staffEmail("account_manager")),
+      await ctx.userId(ctx.staffEmail("super_admin")),
     ],
     dueDate: daysFromToday(2),
     activities: [r.updateProjects.ar, r.waitingPosts.ar, r.nextWeekRisks.ar].map((title) => ({
@@ -73,7 +68,11 @@ export async function seedReports(ctx: ShowcaseContext): Promise<void> {
       details: null,
     })),
   });
-  const sarasCopy = await copyOf(director, ids, await ctx.userId(staffEmail("account_manager")));
+  const sarasCopy = await copyOf(
+    director,
+    ids,
+    await ctx.userId(ctx.staffEmail("account_manager")),
+  );
   const [first, second] = (await sara.get<OpenedReport>(`${AT}/${sarasCopy}`)).activities;
   await sara.write("PUT", `${AT}/${sarasCopy}/activities/${first!.id}`, {
     status: "done",

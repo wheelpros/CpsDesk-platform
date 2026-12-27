@@ -1,13 +1,8 @@
 import { and, eq, isNull, notExists, sql } from "drizzle-orm";
 import { clientAccounts, clientStaff, signUpRequests, users } from "../schema";
 import { withTenant, type Db, type TenantTx } from "../client";
-import {
-  demoEmail,
-  type DemoClientPerson,
-  type DemoClient,
-  type DemoAgency,
-} from "./data/demo-agencies";
-import { agencyIdOf } from "./agency-id";
+import { demoEmail, type DemoClientPerson } from "./data/demo-agencies";
+import type { AgencySample } from "./fill-agency";
 
 const byEmail = (email: string) => sql`lower(${users.email}) = ${email.toLowerCase()}`;
 
@@ -16,10 +11,14 @@ const byEmail = (email: string) => sql`lower(${users.email}) = ${email.toLowerCa
  * People are matched by email, so an older local database and every
  * Playwright run start from the same picture.
  */
-export async function seedClients(db: Db, demo: DemoAgency, passwordHash: string) {
-  const agencyId = await agencyIdOf(db, demo.subdomain);
+export async function seedClients(
+  db: Db,
+  agencyId: string,
+  { cast, mailDomain }: AgencySample,
+  passwordHash: string,
+) {
   await withTenant(db, agencyId, async (tx) => {
-    for (const client of demo.clients as DemoClient[]) {
+    for (const client of cast.clients) {
       const accountId = await demoAccountId(tx, agencyId, client.name);
       for (const person of [client.owner, ...client.teammates]) {
         await placePerson(tx, agencyId, accountId, person, passwordHash);
@@ -43,7 +42,7 @@ export async function seedClients(db: Db, demo: DemoAgency, passwordHash: string
         const [member] = await tx
           .select({ id: users.id })
           .from(users)
-          .where(byEmail(demoEmail(role, demo.subdomain)));
+          .where(byEmail(demoEmail(role, mailDomain)));
         await tx
           .insert(clientStaff)
           .values({ agencyId, clientAccountId: accountId, userId: member!.id })
@@ -70,10 +69,10 @@ export async function seedClients(db: Db, demo: DemoAgency, passwordHash: string
       .insert(signUpRequests)
       .values({
         agencyId,
-        name: demo.signUp.name,
-        email: demo.signUp.email,
-        companyName: demo.signUp.company,
-        locale: demo.defaultLocale,
+        name: cast.signUp.name,
+        email: cast.signUp.email,
+        companyName: cast.signUp.company,
+        locale: cast.defaultLocale,
       })
       .onConflictDoNothing();
   });

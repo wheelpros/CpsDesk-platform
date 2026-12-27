@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createDb, seedDemoSite } from "@cpsdesk/db";
+import { createDb, sampleSets, seedDemoSite } from "@cpsdesk/db";
 import { seedShowcase } from "../../../src/showcase/seed-showcase";
 import { hostOf, startTestApp, type TestApp } from "../support/test-app";
 
@@ -19,7 +19,11 @@ beforeAll(async () => {
   const owner = createDb(testApp.database.ownerUrl, 1);
   await seedDemoSite(owner.db, { subdomain: SITE, name: "CpsDesk", password: PASSWORD });
   await owner.pool.end();
-  await seedShowcase(testApp.app, hostOf(SITE), PASSWORD);
+  await seedShowcase(testApp.app, {
+    host: hostOf(SITE),
+    password: PASSWORD,
+    sample: sampleSets.marketing_agency,
+  });
   director = await signIn("director@demo.test");
 }, 300_000);
 

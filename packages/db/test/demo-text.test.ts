@@ -5,13 +5,13 @@ import { demoMeetings } from "../src/seed/data/demo-meetings";
 import { demoProjects } from "../src/seed/data/demo-projects";
 import { demoTranslations } from "../src/seed/data/translations";
 import { demoTextIn } from "../src/seed/demo-text";
-import { showcaseAgency } from "../src/seed/showcase/agency";
-import { showcaseTexts } from "../src/seed/showcase/texts";
+import { sampleSets, showcaseTexts } from "../src/seed/showcase";
 import { LOCALES } from "../src/schema";
 
 /** Every sample value a visitor reads: names, companies, titles, notes. */
 function seededValues(): string[] {
-  const agencies = [...demoAgencies, showcaseAgency].flatMap((agency) => [
+  const samples = Object.values(sampleSets);
+  const agencies = [...demoAgencies, ...samples.map((sample) => sample.cast)].flatMap((agency) => [
     ...agency.people.map((person) => person.name),
     ...agency.clients.flatMap((client) => [
       client.name,
@@ -23,7 +23,10 @@ function seededValues(): string[] {
     agency.signUp.company,
     agency.invitee.name,
   ]);
-  const projects = Object.values(demoProjects).flatMap((list) =>
+  const projects = [
+    ...Object.values(demoProjects),
+    ...samples.map((sample) => sample.projects),
+  ].flatMap((list) =>
     list.flatMap((project) => [
       project.title,
       project.description,
@@ -34,8 +37,14 @@ function seededValues(): string[] {
       ]),
     ]),
   );
-  const meetings = Object.values(demoMeetings).flatMap((m) => [...m.topics, m.requestNote]);
-  const dashboard = Object.values(directorPhases).flatMap((phase) => [phase.title, phase.note]);
+  const meetings = [
+    ...Object.values(demoMeetings),
+    ...samples.map((sample) => sample.meetings),
+  ].flatMap((m) => [...m.topics, m.requestNote]);
+  const dashboard = [
+    ...Object.values(directorPhases),
+    ...samples.map((sample) => sample.directorPhase),
+  ].flatMap((phase) => [phase.title, phase.note]);
   return [...agencies, ...projects, ...meetings, ...dashboard];
 }
 

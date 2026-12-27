@@ -1,4 +1,5 @@
 import type { NestFastifyApplication } from "@nestjs/platform-fastify";
+import type { SampleSet } from "@cpsdesk/db";
 import { ShowcaseApi } from "./showcase-api";
 import { ShowcaseContext } from "./showcase-context";
 import { seedContent } from "./steps/content";
@@ -25,17 +26,23 @@ const STEPS = [
   ["report plans and templates", seedReportPlans],
 ] as const;
 
+/** The demo agency to fill: where it answers, its people's password and whose work it shows. */
+export interface ShowcaseSite {
+  host: string;
+  password: string;
+  sample: SampleSet;
+}
+
 /**
  * Fills the rest of a freshly seeded demo site through its own API: what
  * people would add by hand, from photos to chats, in the agency's language.
  */
 export async function seedShowcase(
   app: NestFastifyApplication,
-  host: string,
-  password: string,
+  site: ShowcaseSite,
   log: (line: string) => void = () => {},
 ): Promise<void> {
-  const ctx = new ShowcaseContext(new ShowcaseApi(app, host), password);
+  const ctx = new ShowcaseContext(new ShowcaseApi(app, site.host), site.password, site.sample);
   for (const [name, step] of STEPS) {
     log(`Adding ${name}…`);
     await step(ctx);

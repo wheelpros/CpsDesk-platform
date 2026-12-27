@@ -10,7 +10,9 @@ import {
   users,
 } from "../schema";
 import { withTenant, type Db, type TenantTx } from "../client";
-import { demoProjects, type DemoProject, type DemoRole } from "./data/demo-projects";
+import { demoEmail } from "./data/demo-agencies";
+import type { DemoProject, DemoRole } from "./data/demo-projects";
+import type { AgencySample } from "./fill-agency";
 
 const dayFrom = (days: number) => {
   const date = new Date();
@@ -19,17 +21,20 @@ const dayFrom = (days: number) => {
 };
 
 /**
- * Demo projects for each agency, dated around today so the calendars show
+ * Demo projects, dated around today so the calendars show
  * something. A project already there (by client and title) is left alone.
  */
-export async function seedProjects(db: Db, agencyId: string, subdomain: string) {
-  const demos = demoProjects[subdomain] ?? [];
+export async function seedProjects(
+  db: Db,
+  agencyId: string,
+  { projects: demos, mailDomain }: AgencySample,
+) {
   await withTenant(db, agencyId, async (tx) => {
-    for (const demo of demos) await seedProject(tx, agencyId, subdomain, demo);
+    for (const demo of demos) await seedProject(tx, agencyId, mailDomain, demo);
   });
 }
 
-async function seedProject(tx: TenantTx, agencyId: string, subdomain: string, demo: DemoProject) {
+async function seedProject(tx: TenantTx, agencyId: string, mailDomain: string, demo: DemoProject) {
   const [client] = await tx
     .select({ id: clientAccounts.id })
     .from(clientAccounts)
@@ -42,7 +47,7 @@ async function seedProject(tx: TenantTx, agencyId: string, subdomain: string, de
   if (existing) return;
 
   const staffId = async (role: DemoRole) => {
-    const email = `${role.replaceAll("_", "-")}@${subdomain}.test`;
+    const email = demoEmail(role, mailDomain);
     const [row] = await tx
       .select({ id: users.id })
       .from(users)

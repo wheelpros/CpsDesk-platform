@@ -10,6 +10,8 @@ import pg from "pg";
 import { rolesSql } from "./roles";
 import { runMigrations } from "./client";
 
+export { agencyRows } from "./testing/agency-rows";
+
 const OWNER_PASSWORD = "owner_test";
 const APP_PASSWORD = "app_test";
 const DATABASE = "cpsdesk_test";

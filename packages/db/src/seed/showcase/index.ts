@@ -1,0 +1,30 @@
+import type { BusinessType } from "./business-types";
+import { marketingAgency } from "./marketing-agency";
+import { sampleSetOf, type SampleSet } from "./sample-set";
+import { inquiryTexts } from "./shared/inquiry-texts";
+import { announcements, approvals, meetingTexts, workNotes } from "./shared/office-texts";
+import { people } from "./shared/people";
+import { reportTexts } from "./shared/report-texts";
+import { textsIn } from "./texts-in";
+
+/** The demo of each type of company. */
+export const sampleSets: Record<BusinessType, SampleSet> = {
+  marketing_agency: sampleSetOf(marketingAgency),
+};
+
+/** What every type says the same way. */
+export const sharedSampleTexts = {
+  people,
+  announcements,
+  approvals,
+  meetings: meetingTexts,
+  workNotes,
+  inquiry: inquiryTexts,
+  reports: reportTexts,
+};
+
+/** Every value a demo stores, in each portal language. */
+export const showcaseTexts = [
+  ...textsIn(sharedSampleTexts),
+  ...Object.values(sampleSets).flatMap((sample) => textsIn(sample.texts)),
+];

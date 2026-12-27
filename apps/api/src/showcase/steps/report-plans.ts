@@ -1,7 +1,7 @@
-import { showcaseCopy } from "@cpsdesk/db";
-import { staffEmail, type ShowcaseContext } from "../showcase-context";
+import { sharedSampleTexts } from "@cpsdesk/db";
+import type { ShowcaseContext } from "../showcase-context";
 
-const { reports: r } = showcaseCopy;
+const { reports: r } = sharedSampleTexts;
 const AT = "/api/activity-reports";
 
 const planned = (title: string) => ({ title, details: null });
@@ -12,12 +12,13 @@ const planned = (title: string) => ({ title, details: null });
  */
 export async function seedReportPlans(ctx: ShowcaseContext): Promise<void> {
   const director = await ctx.director();
+  const { budgetsOutcome, hiring } = ctx.sample.texts.reports;
   const { id } = await director.write<{ id: string }>("POST", AT, {
     title: r.monthlyTitle.ar,
-    reviewerIds: [await ctx.userId(staffEmail("super_admin"))],
+    reviewerIds: [await ctx.userId(ctx.staffEmail("super_admin"))],
     activities: [
-      { ...planned(r.agreeBudgets.ar), status: "done", outcome: r.agreeBudgetsOutcome.ar },
-      { ...planned(r.hireDesigner.ar), status: "done", outcome: r.hireDesignerOutcome.ar },
+      { ...planned(r.agreeBudgets.ar), status: "done", outcome: budgetsOutcome.ar },
+      { ...planned(hiring.task.ar), status: "done", outcome: hiring.outcome.ar },
       { ...planned(r.planLeave.ar), status: "in_progress", outcome: null },
     ],
     endOfDay: { outstanding: null, priorities: null, challenges: null, challengePriority: null },

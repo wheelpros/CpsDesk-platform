@@ -7,15 +7,19 @@ import {
   users,
 } from "../schema";
 import { withTenant, type Db } from "../client";
-import { directorPhases } from "./data/demo-dashboard";
+import { demoEmail } from "./data/demo-agencies";
+import type { AgencySample } from "./fill-agency";
 
 /**
  * Puts the Director on one seeded phase. Runs after seedProjects and on
  * databases seeded before it existed; leaves the Director's status alone once
  * they are on it.
  */
-export async function seedDashboard(db: Db, agencyId: string, subdomain: string) {
-  const demo = directorPhases[subdomain];
+export async function seedDashboard(
+  db: Db,
+  agencyId: string,
+  { directorPhase: demo, mailDomain }: AgencySample,
+) {
   if (!demo) return;
   await withTenant(db, agencyId, async (tx) => {
     const [phase] = await tx
@@ -28,7 +32,7 @@ export async function seedDashboard(db: Db, agencyId: string, subdomain: string)
       .where(
         and(
           eq(users.role, "director"),
-          sql`lower(${users.email}) = ${`director@${subdomain}.test`}`,
+          sql`lower(${users.email}) = ${demoEmail("director", mailDomain)}`,
         ),
       );
     if (!phase || !director) return;

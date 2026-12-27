@@ -1,7 +1,7 @@
 import type { DemoText } from "../../demo-text-type";
 
 /**
- * The showcase's people, with a name that belongs to each language, so an
+ * Every sample company's people, with a name that belongs to each language, so an
  * English reader meets English names and a French reader French ones.
  * Emails stay as they are: they are how the demo signs in.
  */
@@ -46,7 +46,7 @@ export const people = {
     es: "Nadia Castillo",
     it: "Nadia Marino",
   },
-  oasisOwner: {
+  firstOwner: {
     ar: "فيصل الدوسري",
     en: "Frank Wilson",
     fr: "François Petit",
@@ -54,7 +54,7 @@ export const people = {
     es: "Fernando Ruiz",
     it: "Fabio Romano",
   },
-  oasisTeammate: {
+  firstTeammate: {
     ar: "ريم الشمري",
     en: "Rachel Evans",
     fr: "Romane Lefèvre",
@@ -62,7 +62,7 @@ export const people = {
     es: "Rocío Molina",
     it: "Rita Galli",
   },
-  lumenOwner: {
+  secondOwner: {
     ar: "نورة السبيعي",
     en: "Nora Collins",
     fr: "Noémie Fournier",
@@ -70,7 +70,7 @@ export const people = {
     es: "Nuria Delgado",
     it: "Noemi Ricci",
   },
-  cedarOwner: {
+  thirdOwner: {
     ar: "ماجد الغامدي",
     en: "Matthew Turner",
     fr: "Mathieu Garnier",
@@ -78,7 +78,7 @@ export const people = {
     es: "Manuel Vega",
     it: "Marco Esposito",
   },
-  cedarTeammate: {
+  thirdTeammate: {
     ar: "هيا المطيري",
     en: "Hannah Price",
     fr: "Hélène Bonnet",
@@ -86,7 +86,7 @@ export const people = {
     es: "Helena Prieto",
     it: "Elena Moretti",
   },
-  nileOwner: {
+  fourthOwner: {
     ar: "مريم عبد الله",
     en: "Megan Ward",
     fr: "Marion Chevalier",
@@ -94,7 +94,7 @@ export const people = {
     es: "Marta Iglesias",
     it: "Martina Lombardi",
   },
-  falconOwner: {
+  fifthOwner: {
     ar: "طارق الشهري",
     en: "Thomas Reed",
     fr: "Thibault Mercier",
@@ -109,5 +109,29 @@ export const people = {
     de: "Heike Vogel",
     es: "Inés Fuentes",
     it: "Ilaria Costa",
+  },
+  leadOne: {
+    ar: "عبد الرحمن الفهد",
+    en: "Adam Foster",
+    fr: "Antoine Rousseau",
+    de: "Andreas Lang",
+    es: "Alberto Medina",
+    it: "Andrea Fontana",
+  },
+  leadTwo: {
+    ar: "جود المالكي",
+    en: "Jade Morgan",
+    fr: "Juliette Fabre",
+    de: "Julia Neumann",
+    es: "Julia Serrano",
+    it: "Giulia Rinaldi",
+  },
+  leadThree: {
+    ar: "سلمان العنزي",
+    en: "Samuel Hart",
+    fr: "Simon Perrin",
+    de: "Sebastian Roth",
+    es: "Sergio Cano",
+    it: "Stefano Gatti",
   },
 } satisfies Record<string, DemoText>;

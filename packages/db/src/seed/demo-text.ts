@@ -1,7 +1,7 @@
 import type { DbLocale } from "../schema";
 import { demoTranslations } from "./data/translations";
 import type { DemoText } from "./demo-text-type";
-import { showcaseTexts } from "./showcase/texts";
+import { showcaseTexts } from "./showcase";
 
 const byAnyForm = new Map<string, DemoText>(
   [...demoTranslations, ...showcaseTexts].flatMap((entry) =>

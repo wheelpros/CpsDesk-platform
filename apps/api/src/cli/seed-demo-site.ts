@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { createDb, resetDemoSite, seedDemoSite } from "@cpsdesk/db";
+import { createDb, resetDemoSite, sampleSets, seedDemoSite } from "@cpsdesk/db";
 import { createApp } from "../app";
 import { loadConfig } from "../config";
 import { seedShowcase } from "../showcase/seed-showcase";
@@ -43,7 +43,9 @@ async function main() {
 
   const app = await createApp(config, { mailer: new SilentMailer() });
   try {
-    await seedShowcase(app, `${site.subdomain}.${config.BASE_DOMAIN}`, password, console.log);
+    const host = `${site.subdomain}.${config.BASE_DOMAIN}`;
+    const { marketing_agency: sample } = sampleSets;
+    await seedShowcase(app, { host, password, sample }, console.log);
   } finally {
     await app.close();
   }

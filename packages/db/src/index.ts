@@ -9,9 +9,10 @@ export { seedDemoSite, type DemoSite } from "./seed/seed-demo-site";
 export { resetDemoSite } from "./seed/reset-demo-site";
 export { demoAgencies, demoEmail, inviteeEmail } from "./seed/data/demo-agencies";
 export { demoTextIn } from "./seed/demo-text";
-export { showcaseCopy } from "./seed/showcase/texts";
-export { showcaseAgency } from "./seed/showcase/agency";
-export { showcaseProjects } from "./seed/showcase/projects";
+export { BUSINESS_TYPES, type BusinessType } from "./seed/showcase/business-types";
+export { sampleSets, sharedSampleTexts } from "./seed/showcase";
+export type { SampleSet } from "./seed/showcase/sample-set";
+export type { SampleArt, SampleFile, SamplePost, SampleTask } from "./seed/showcase/sample-texts";
 export type { DemoText } from "./seed/demo-text-type";
 // Query helpers come from here, so the app and the schema share one drizzle-orm.
 export {

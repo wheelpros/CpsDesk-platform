@@ -1,11 +1,11 @@
-import { showcaseCopy } from "@cpsdesk/db";
+import { sharedSampleTexts, type SamplePost, type SampleSet } from "@cpsdesk/db";
 import { coverSvg } from "../images/artwork";
 import { jpeg } from "../images/render";
 import type { Visitor } from "../showcase-api";
-import { ownerEmailOf, type ShowcaseContext } from "../showcase-context";
+import type { ShowcaseContext } from "../showcase-context";
 import { daysFromToday } from "./notes";
 
-const { companies, content: c } = showcaseCopy;
+const { approvals } = sharedSampleTexts;
 
 type Stage = "draft" | "awaiting" | "live" | "scheduled";
 
@@ -13,51 +13,49 @@ interface DemoPost {
   company: string;
   title: string;
   caption: string;
+  platform: string;
   type: "social" | "photos" | "articles" | "events";
   shape: "square" | "portrait" | "landscape";
-  platform: string;
   images: number;
   stage: Stage;
 }
 
-const posts = (): DemoPost[] => [
+const written = ({ title, caption, platform }: SamplePost) => ({
+  title: title.ar,
+  caption: caption.ar,
+  platform,
+});
+
+const postsIn = ({ clients, posts }: SampleSet["texts"]): DemoPost[] => [
   {
-    company: companies.oasis.ar,
-    title: c.iftar.ar,
-    caption: c.iftarCaption.ar,
+    company: clients.first.name.ar,
+    ...written(posts.live),
     type: "social",
     shape: "square",
-    platform: "Instagram",
     images: 1,
     stage: "live",
   },
   {
-    company: companies.nile.ar,
-    title: c.summerLooks.ar,
-    caption: c.summerLooksCaption.ar,
+    company: clients.fourth.name.ar,
+    ...written(posts.awaiting),
     type: "photos",
     shape: "portrait",
-    platform: "Instagram",
     images: 3,
     stage: "awaiting",
   },
   {
-    company: companies.lumen.ar,
-    title: c.smileTips.ar,
-    caption: c.smileTipsCaption.ar,
+    company: clients.second.name.ar,
+    ...written(posts.draft),
     type: "articles",
     shape: "landscape",
-    platform: "LinkedIn",
     images: 1,
     stage: "draft",
   },
   {
-    company: companies.cedar.ar,
-    title: c.villaOpening.ar,
-    caption: c.villaOpeningCaption.ar,
+    company: clients.third.name.ar,
+    ...written(posts.scheduled),
     type: "events",
     shape: "landscape",
-    platform: "Snapchat",
     images: 1,
     stage: "scheduled",
   },
@@ -71,22 +69,22 @@ const SIZES = { square: [1080, 1080], portrait: [1080, 1350], landscape: [1200, 
 /** Posts at every stage: a draft, one with its client, one scheduled and one live. */
 export async function seedContent(ctx: ShowcaseContext): Promise<void> {
   const director = await ctx.director();
-  for (const post of posts()) {
+  for (const post of postsIn(ctx.sample.texts)) {
     const fields = await fieldsOf(ctx, post);
     const { id } = await director.write<{ id: string }>("POST", "/api/content", fields);
     await addImages(director, id, post);
     if (post.stage === "awaiting" || post.stage === "live") {
-      await director.write("POST", `/api/content/${id}/approval`, { note: c.askNote.ar });
+      await director.write("POST", `/api/content/${id}/approval`, { note: approvals.ask.ar });
     }
     if (post.stage === "live") {
-      const owner = await ctx.as(ownerEmailOf(post.company));
+      const owner = await ctx.as(ctx.ownerEmailOf(post.company));
       const { rounds } = await owner.get<ClientPost>(`/api/content/${id}`);
       const [{ id: roundId, revision }] = rounds;
       await owner.write("POST", `/api/content/${id}/approval/answer`, {
         roundId,
         revision,
         answer: "approved",
-        comment: c.approvedComment.ar,
+        comment: approvals.approved.ar,
       });
       const { version } = await director.get<{ version: number }>(`/api/content/${id}`);
       await director.write("PATCH", `/api/content/${id}`, { ...fields, publishNow: true, version });

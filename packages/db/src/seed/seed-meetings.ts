@@ -1,7 +1,8 @@
 import { and, eq, sql } from "drizzle-orm";
 import { clientAccounts, meetings, staffAvailability, users } from "../schema";
 import { withTenant, type Db, type TenantTx } from "../client";
-import { demoMeetings } from "./data/demo-meetings";
+import { demoEmail } from "./data/demo-agencies";
+import type { AgencySample } from "./fill-agency";
 
 /** A day from today at a whole UTC hour, so the demo stays in the near future whenever it runs. */
 function daysFromNow(days: number, hourUtc: number): Date {
@@ -20,14 +21,12 @@ function daysFromNow(days: number, hourUtc: number): Date {
 export async function seedMeetings(
   db: Db,
   agencyId: string,
-  subdomain: string,
-  clientNames: readonly string[],
+  { meetings: demo, mailDomain, cast }: AgencySample,
 ) {
-  const demo = demoMeetings[subdomain];
   if (!demo) return;
   const { zone, week: hours, topics } = demo;
   await withTenant(db, agencyId, async (tx) => {
-    const manager = await staffByEmail(tx, `account-manager@${subdomain}.test`);
+    const manager = await staffByEmail(tx, demoEmail("account_manager", mailDomain));
     if (!manager) return;
     await tx
       .insert(staffAvailability)
@@ -37,7 +36,10 @@ export async function seedMeetings(
     const [existing] = await tx.select({ n: sql<number>`count(*)::int` }).from(meetings);
     if ((existing?.n ?? 0) > 0) return;
 
-    const [first, second] = await accountsInListedOrder(tx, clientNames);
+    const [first, second] = await accountsInListedOrder(
+      tx,
+      cast.clients.map((client) => client.name),
+    );
     if (!first?.owner) return;
     const base = { agencyId, timeZone: zone, durationMinutes: 30 };
     await tx.insert(meetings).values([

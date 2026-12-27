@@ -1,7 +1,4 @@
-import { showcaseCopy } from "@cpsdesk/db";
-import { ownerEmailOf, type ShowcaseContext } from "../showcase-context";
-
-const { companies, forms: f } = showcaseCopy;
+import type { ShowcaseContext } from "../showcase-context";
 
 interface SavedForm {
   id: string;
@@ -18,40 +15,51 @@ const question = (prompt: string, options: string[] = []) => ({
   single: false,
 });
 
-const briefFor = async (ctx: ShowcaseContext, company: string) => ({
-  clientId: await ctx.clientId(company),
-  title: f.briefTitle.ar,
-  description: f.briefAbout.ar,
-  sections: [
-    {
-      title: null,
-      questions: [
-        question(f.audience.ar),
-        question(f.goals.ar, [f.goalBookings.ar, f.goalBrand.ar, f.goalInfo.ar]),
-        question(f.competitors.ar),
-      ],
-    },
-  ],
-});
+async function briefFor(ctx: ShowcaseContext, company: string) {
+  const { title, about, opening, choice, closing } = ctx.sample.texts.brief;
+  return {
+    clientId: await ctx.clientId(company),
+    title: title.ar,
+    description: about.ar,
+    sections: [
+      {
+        title: null,
+        questions: [
+          question(opening.question.ar),
+          question(
+            choice.question.ar,
+            choice.options.map((option) => option.ar),
+          ),
+          question(closing.question.ar),
+        ],
+      },
+    ],
+  };
+}
 
-/** The website brief: Lumen has answered it, Cedar still has it to do. */
+/** The brief: the second client has answered it, the third still has it to do. */
 export async function seedForms(ctx: ShowcaseContext): Promise<void> {
   const manager = await ctx.director();
+  const { clients, brief } = ctx.sample.texts;
+  const answering = clients.second.name.ar;
   const answered = await manager.write<SavedForm>(
     "POST",
     "/api/forms",
-    await briefFor(ctx, companies.lumen.ar),
+    await briefFor(ctx, answering),
   );
-  await manager.write("POST", "/api/forms", await briefFor(ctx, companies.cedar.ar));
+  await manager.write("POST", "/api/forms", await briefFor(ctx, clients.third.name.ar));
 
-  const [audience, goals, competitors] = answered.sections[0]!.questions.map((q) => q.id);
-  const owner = await ctx.as(ownerEmailOf(companies.lumen.ar));
+  const [opening, choice, closing] = answered.sections[0]!.questions.map((q) => q.id);
+  const owner = await ctx.as(ctx.ownerEmailOf(answering));
   await owner.write("POST", `/api/me/forms/${answered.id}/submit`, {
     version: answered.version,
     answers: [
-      { questionId: audience, value: { text: f.audienceAnswer.ar } },
-      { questionId: goals, value: { choices: [f.goalBookings.ar, f.goalBrand.ar] } },
-      { questionId: competitors, value: { text: f.competitorsAnswer.ar } },
+      { questionId: opening, value: { text: brief.opening.answer.ar } },
+      {
+        questionId: choice,
+        value: { choices: brief.choice.options.slice(0, 2).map((option) => option.ar) },
+      },
+      { questionId: closing, value: { text: brief.closing.answer.ar } },
     ],
   });
 }
