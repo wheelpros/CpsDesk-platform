@@ -3,7 +3,7 @@ import { APP_CONFIG, googleConfig, type AppConfig } from "../../../config";
 import { GoogleController } from "./google.controller";
 import { GoogleLoginsRepository } from "./google-logins.repository";
 import { GoogleSignInService } from "./google-sign-in.service";
-import { GoogleOidcProvider, IDENTITY_PROVIDER, type IdentityProvider } from "./google-identity";
+import { DirectGoogleProvider, IDENTITY_PROVIDER, type IdentityProvider } from "./google-identity";
 import { TwoStepModule } from "../two-step/two-step.module";
 
 /** A provider that refuses everything, for when Google sign-in isn't configured. */
@@ -32,7 +32,7 @@ export class GoogleModule {
               inject: [APP_CONFIG],
               useFactory: (config: AppConfig): IdentityProvider => {
                 const google = googleConfig(config);
-                return google ? new GoogleOidcProvider(google) : disabledProvider;
+                return google ? new DirectGoogleProvider(google) : disabledProvider;
               },
             },
       ],

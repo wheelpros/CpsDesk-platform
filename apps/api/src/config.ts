@@ -1,3 +1,4 @@
+import type { GoogleClientConfig } from "@cpsdesk/google-identity";
 import { z } from "zod";
 import { trustedProxiesSchema } from "./core/http/trusted-proxies";
 import type { VapidKeys } from "./core/push/push-sender";
@@ -159,14 +160,8 @@ const envSchema = z
 
 export type AppConfig = z.infer<typeof envSchema>;
 
-export interface GoogleConfig {
-  clientId: string;
-  clientSecret: string;
-  redirectUri: string;
-}
-
 /** Google sign-in settings when configured, otherwise null. */
-export function googleConfig(config: AppConfig): GoogleConfig | null {
+export function googleConfig(config: AppConfig): GoogleClientConfig | null {
   const { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI } = config;
   if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET || !GOOGLE_REDIRECT_URI) return null;
   return {
