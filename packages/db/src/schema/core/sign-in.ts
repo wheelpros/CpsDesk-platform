@@ -67,12 +67,18 @@ export const oauthLogins = pgTable(
   ],
 );
 
-export const ACCOUNT_TOKEN_PURPOSES = ["password_reset", "invite", "email_change"] as const;
+export const ACCOUNT_TOKEN_PURPOSES = [
+  "password_reset",
+  "invite",
+  "email_change",
+  "demo_entry",
+] as const;
 
 /**
  * One-time links sent by email: a password reset, an invitation to set a first
- * password, or proof that a corrected address reaches its person. Only the SHA-256 of the token is stored, and a token works
- * once, until it expires.
+ * password, or proof that a corrected address reaches its person. A demo_entry
+ * isn't emailed: it carries a visitor from their link to their own demo. Only
+ * the SHA-256 of the token is stored, and a token works once, until it expires.
  */
 export const accountTokens = pgTable(
   "account_tokens",
@@ -101,7 +107,7 @@ export const accountTokens = pgTable(
     unique("account_tokens_agency_id_id_key").on(t.agencyId, t.id),
     check(
       "account_tokens_purpose_check",
-      sql`${t.purpose} in ('password_reset', 'invite', 'email_change')`,
+      sql`${t.purpose} in ('password_reset', 'invite', 'email_change', 'demo_entry')`,
     ),
     check(
       "account_tokens_new_email_check",

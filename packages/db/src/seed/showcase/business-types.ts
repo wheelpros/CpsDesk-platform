@@ -1,3 +1,5 @@
-/** The kinds of company a demo can be filled for. Matches DEMO_BUSINESS_TYPES in @cpsdesk/contracts. */
-export const BUSINESS_TYPES = ["marketing_agency"] as const;
+import type { DemoBusinessType } from "../../schema";
+
+/** The kinds of company that have sample data. */
+export const BUSINESS_TYPES = ["marketing_agency"] as const satisfies readonly DemoBusinessType[];
 export type BusinessType = (typeof BUSINESS_TYPES)[number];
