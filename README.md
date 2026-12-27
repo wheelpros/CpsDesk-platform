@@ -231,7 +231,7 @@ A site can record how people use it with [Microsoft Clarity](https://clarity.mic
 - **Masking**: the app masks the whole page, whatever mode the Clarity project uses, so text, pictures and typing don't reach Microsoft. A site with sample data only, like the demo, can set `CLARITY_SHOW_TEXT=true` on the web container to show its text in recordings; what is typed into fields stays hidden, but shows once it is saved and appears on a page. Never set it on a site with real clients. Don't add unmask rules in Clarity's settings. Page addresses and section titles are sent, so keep names and other personal details out of both.
 - **Links**: Clarity reports the address of each clicked link even when masked. `features/session-recording/hide-link-targets.ts` keeps emails, phone numbers and file links out of it. The `download` attribute isn't masked either, so leave the file name to the API.
 
-Before setting the ID on a real portal, name Clarity and its cookies in its privacy policy, as Microsoft advises, and link the notice in the corner to that policy: the notice only gives the purpose.
+Before setting the ID on a real portal, name Clarity and its cookies in its privacy policy, as Microsoft advises, since the notice in the corner only gives the purpose and links there (`PRIVACY_URL` in `recording-notice.tsx`).
 
 ### Optional directory gateway
 

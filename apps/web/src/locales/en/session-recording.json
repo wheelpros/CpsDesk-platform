@@ -2,6 +2,7 @@
   "sessionRecording": {
     "title": "We record how the portal is used",
     "text": "This helps us find what is hard to use and improve it. We don't record what you type into fields.",
+    "privacy": "Privacy policy",
     "close": "Got it"
   }
 }

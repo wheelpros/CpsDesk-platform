@@ -21,13 +21,23 @@ async function withClarityProject(page: Page, answer = PROJECT) {
 }
 
 const NOTICES = [
-  { subdomain: "acme", title: "We record how the portal is used", close: "Got it" },
-  { subdomain: "beta", title: "نسجّل طريقة استخدام البوابة", close: "حسنًا" },
+  {
+    subdomain: "acme",
+    title: "We record how the portal is used",
+    privacy: "Privacy policy",
+    close: "Got it",
+  },
+  {
+    subdomain: "beta",
+    title: "نسجّل طريقة استخدام البوابة",
+    privacy: "سياسة الخصوصية",
+    close: "حسنًا",
+  },
 ];
 
 const masked = (page: Page) => page.locator('html[data-clarity-mask="true"]');
 
-for (const { subdomain, title, close } of NOTICES) {
+for (const { subdomain, title, privacy, close } of NOTICES) {
   test.describe(`session recording (${subdomain})`, () => {
     test.use({ storageState: sessionFile(subdomain) });
 
@@ -57,6 +67,10 @@ for (const { subdomain, title, close } of NOTICES) {
       expect(endGap).toBeLessThan(40);
       expect(box.y).toBeGreaterThan(height / 3);
       expect(box.y + box.height).toBeLessThanOrEqual(height);
+      await expect(notice.getByRole("link", { name: privacy })).toHaveAttribute(
+        "href",
+        "https://cpsdesk.com/privacy/#portal-recordings",
+      );
       await expectNoViolations(page);
 
       await notice.getByRole("button", { name: close }).click();
