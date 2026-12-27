@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createDb, sampleSets, seedDemoSite } from "@cpsdesk/db";
 import { seedShowcase } from "../../../src/showcase/seed-showcase";
 import { hostOf, startTestApp, type TestApp } from "../support/test-app";
+import { ARABIC, PAGES } from "./support/pages";
 
 /*
  * The demo site's showcase, seeded beside the test agencies under its own
@@ -9,7 +10,6 @@ import { hostOf, startTestApp, type TestApp } from "../support/test-app";
  */
 const PASSWORD = "a-showcase-password";
 const SITE = "showroom";
-const ARABIC = /[؀-ۿ]/;
 
 let testApp: TestApp;
 let director: string;
@@ -50,25 +50,6 @@ const read = async (url: string, language: string, cookie = director) => {
   expect(res.statusCode, `${url}: ${res.body}`).toBe(200);
   return res.json();
 };
-
-const PAGES = [
-  "/api/clients",
-  "/api/projects",
-  "/api/content",
-  "/api/messages/chats",
-  "/api/library/files",
-  "/api/inquiries/leads",
-  "/api/forms",
-  "/api/meetings/upcoming",
-  "/api/notifications",
-  "/api/audit-events",
-  "/api/dashboard/my-work",
-  "/api/activity-reports/team",
-  "/api/activity-reports/options",
-  "/api/activity-reports/mine",
-  "/api/activity-reports/templates",
-  "/api/demo/accounts",
-];
 
 describe("the demo site's showcase", () => {
   it("fills every page", async () => {
