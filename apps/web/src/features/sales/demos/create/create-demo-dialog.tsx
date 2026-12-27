@@ -44,6 +44,7 @@ export function CreateDemoDialog({ request, onMade, onClose }: CreateDemoDialogP
       error={create.isError && demoError(create.error, t, "sales.requests.gone")}
       onSubmit={form.handleSubmit((values) => create.mutate(values))}
       onClose={onClose}
+      className="max-w-160"
     >
       <DemoFields form={form} />
     </FormDialog>

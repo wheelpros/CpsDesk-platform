@@ -46,7 +46,7 @@ export function MadeLinkDialog({ made: { link, url }, answers, onClose }: MadeLi
   return (
     <>
       <Dialog open onOpenChange={(open) => !open && requestClose()}>
-        <DialogContent closeLabel={t("shared.close")}>
+        <DialogContent closeLabel={t("shared.close")} className="max-w-160">
           <DialogHeader>
             <DialogTitle>{t("sales.demos.made.title")}</DialogTitle>
             <DialogDescription>

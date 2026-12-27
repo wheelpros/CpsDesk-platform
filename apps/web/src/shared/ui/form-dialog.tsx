@@ -24,6 +24,8 @@ interface FormDialogProps {
   error?: string | false;
   onSubmit: FormEventHandler<HTMLFormElement>;
   onClose: () => void;
+  /** A wider window, for a form with fields side by side. */
+  className?: string;
   children: ReactNode;
 }
 
@@ -38,6 +40,7 @@ export function FormDialog({
   error,
   onSubmit,
   onClose,
+  className,
   children,
 }: FormDialogProps) {
   const { t } = useTranslation();
@@ -45,7 +48,7 @@ export function FormDialog({
   return (
     <>
       <Dialog open onOpenChange={(open) => !open && requestClose()}>
-        <DialogContent closeLabel={t("shared.close")}>
+        <DialogContent closeLabel={t("shared.close")} className={className}>
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>
             <DialogDescription>{description}</DialogDescription>
