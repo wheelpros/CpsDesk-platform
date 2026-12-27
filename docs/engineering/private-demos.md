@@ -1,15 +1,15 @@
 # Private demos
 
-The main demo's Director gives each visitor a link to a demo of their own. [Decision 0010](decisions/0010-private-demos.md) explains the design. It exists only where `DEMO_MODE` and `DEMO_LINKS` are both on, never on a real portal.
+The [sales desk](sales-desk.md) gives each visitor a link to a demo of their own. [Decision 0010](decisions/0010-private-demos.md) explains the design. It exists only where `DEMO_MODE` and `DEMO_LINKS` are both on, never on a real portal.
 
 | Step | Where | What happens |
 |---|---|---|
-| 1 | Settings, Demo links | The Director names the visitor, the company, its type and the days. The link is shown once |
+| 1 | Sales desk, **Create demo** | The salesperson checks the visitor's name, company, its type and the days. The link is shown once |
 | 2 | Demo keeper | Makes the copy, usually in under half a minute |
 | 3 | `/try/<code>` on the main demo | Welcomes the visitor. Their days start when they press **Open my demo** |
 | 4 | `/demo` on the copy's address | Spends the one-minute pass and signs them in as the Director |
 | 5 | The copy | Shows the time left and what can still be added and deleted on each page |
-| 6 | Demo keeper | Deletes the copy some days after it ends. The visitor stays on the list until the Director deletes them |
+| 6 | Demo keeper | Deletes the copy some days after it ends. The visitor stays on the list until the salesperson deletes them |
 
 A link nobody opens ends by itself. While a copy is kept, **Give more time** opens it again with everything the visitor did.
 
@@ -20,10 +20,10 @@ On the API and the keeper, with the same values on both:
 | Variable | Default | Meaning |
 |---|---|---|
 | `DEMO_MODE`, `DEMO_LINKS` | `false` | Both `true` turn private demos on |
-| `DEMO_SUBDOMAIN` | `demo` | The main demo's first label. Its Director gives the links, and it takes no sign-ups |
+| `DEMO_SUBDOMAIN` | `demo` | The main demo's first label. The links start with its address, and it takes no sign-ups |
+| `DEMO_DESK_KEY_HASH` | none | The hash of the [sales desk's key](sales-desk.md#keys). Without it, nobody can make a link |
 | `DEMO_CONTACT_URL` | `https://cpsdesk.com/contact/` | Where **Talk to us** leads |
 | `DEMO_LINKS_LIMIT` | 20 | Demos open at once |
-| `DEMO_LINK_DAYS` | 7 | Days offered in the form, counted from the first opening |
 | `DEMO_LINK_UNOPENED_DAYS` | 14 | How long a link waits to be opened |
 | `DEMO_COPY_KEPT_DAYS` | 7 | How long an ended copy is kept |
 | `DEMO_COPY_ADDITIONS`, `DEMO_COPY_DELETIONS` | 5, 2 | What a visitor can add and delete on each page |
@@ -65,10 +65,11 @@ Each step needs the owner's approval.
 1. Merge and deploy to the demo with `DEMO_LINKS` still off. Check that the migrations ran.
 2. The owner creates the DNS token and pastes it into the proxy's settings. Issue the wildcard certificate, first against staging.
 3. Add the routes for the copies, then one `*` record to the server. Check that `demo`, `demo-files` and `coolify` still answer as before.
-4. Give every account on the main demo a new password that only the owner has, and end their sessions. They share one password today, and any of them can switch to the Director, who sees visitors' names and emails, so changing the Director's alone protects nothing. The demo's data stays: the owner chose that on 27 December 2026. No command does this yet, so it is a reviewed database change, limited to the main demo's agency.
-5. Create the keeper in Coolify, with the variables above.
-6. Set `DEMO_LINKS=true` on the API and the keeper, and restart both. Sign-up on the main demo closes.
-7. Make a link, open it on a phone, add something, stop it and delete it. Check that the keeper logs `demo_copy_removed`.
+4. Create the keeper in Coolify, with the variables above.
+5. Set `DEMO_LINKS=true` on the API and the keeper, and restart both. Sign-up on the main demo closes.
+6. [Set up the sales desk](sales-desk.md#going-live). Make a link there, open it on a phone, add something, stop it and delete it. Check that the keeper logs `demo_copy_removed`.
+
+The main demo keeps its data, accounts and password. No page on it shows a visitor's name, so nobody who signs in there learns who else has a demo.
 
 To turn it off, delete every link, wait for the keeper to remove the copies, and set `DEMO_LINKS=false`.
 
@@ -76,16 +77,17 @@ To turn it off, delete every link, wait for the keeper to remove the copies, and
 
 - **Starting the main demo over:** `DEMO_RESET=yes` refuses while any copy exists. Delete the links first.
 - **A new route** in the API is refused in copies. Add it to `approved-actions.ts` or `refused-actions.ts` in `apps/api/src/modules/demo/limits/`; a test fails until it is in one of them.
-- **A new type of company** is a folder of texts in `packages/db/src/seed/showcase/`, in the shape of `sample-texts.ts`. Add it to `DEMO_BUSINESS_TYPES` in the schema and in the contracts, to `sampleSets`, and to `settings-demo-links.json` in all six languages. Invent every name, and check that no real company uses it.
+- **A new type of company** is a folder of texts in `packages/db/src/seed/showcase/`, in the shape of `sample-texts.ts`. Add it to `DEMO_BUSINESS_TYPES` in the schema and in the contracts, to `sampleSets`, and to `apps/web/src/features/sales/site/sales-strings.json`. Invent every name, and check that no real company uses it.
 
 ## On your own machine
 
-Copies need the keeper running beside `pnpm dev`. Put this in `.env`, where `acme` from `pnpm db:seed` plays the main demo:
+Copies need the keeper running beside `pnpm dev`, and a [sales desk](sales-desk.md#on-your-own-machine) to ask for them. Put this in `.env`, where `acme` from `pnpm db:seed` plays the main demo:
 
 ```sh
 DEMO_MODE=true
 DEMO_LINKS=true
 DEMO_SUBDOMAIN=acme
+DEMO_DESK_KEY_HASH=<the hash that server-key.js prints>
 ```
 
 Then build the API and run `node apps/api/dist/cli/demo-keeper.js` with `API_PORT=3121`, because the API has its own port. The browser tests start all of this themselves: the demo site's ports are in `apps/web/playwright.config.ts`, and `E2E_DEMO_API_PORT` moves them.

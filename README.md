@@ -225,7 +225,11 @@ SEED_PASSWORD=... DEMO_SUBDOMAIN=demo DEMO_NAME=CpsDesk node dist/cli/seed-demo-
 
 #### Private demos
 
-With `DEMO_LINKS=true` as well, the demo's Director gives each visitor a link to a demo of their own, from Settings, Demo links. It is filled for their kind of company, ends after a week and has [limits](docs/engineering/decisions/0010-private-demos.md) on what can be added and deleted. A process of its own, the demo keeper, makes and deletes these copies. See the [setup guide](docs/engineering/private-demos.md).
+With `DEMO_LINKS=true` as well, each visitor can get a link to a demo of their own, made on the sales desk. It is filled for their kind of company, ends after a week and has [limits](docs/engineering/decisions/0010-private-demos.md) on what can be added and deleted. A process of its own, the demo keeper, makes and deletes these copies. See the [setup guide](docs/engineering/private-demos.md).
+
+#### Sales desk
+
+`SALES_DESK=true` turns a server of its own into the place where demo requests from the website arrive and are answered with a private demo. It has two pages, Demo requests and Demo links, in English only. Of the portal's own pages only the profile stays, for passwords and two-step sign-in. It talks to the demo site with a key and never runs on a demo. See the [setup guide](docs/engineering/sales-desk.md).
 
 ### Session recording
 

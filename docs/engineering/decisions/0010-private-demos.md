@@ -2,7 +2,7 @@
 
 ## Decision
 
-A visitor gets a personal link from the main demo's Director. It opens a copy of the demo made for them, filled with sample data for their kind of company, at an address of its own such as `demo-x7k2m9qa.cpsdesk.com`. The copy ends after a few days and is deleted.
+A visitor gets a personal link from the [sales desk](0011-sales-desk.md). It opens a copy of the demo made for them, filled with sample data for their kind of company, at an address of its own such as `demo-x7k2m9qa.cpsdesk.com`. The copy ends after a few days and is deleted.
 
 A copy is an ordinary agency in the demo's database. The rules that keep agencies apart already keep visitors apart: the address decides the agency, every query runs inside it, and row-level security refuses the rest. Several visitors at once need nothing more. The alternative was a "visitor" inside the one demo agency, which would have needed a second kind of separation in every module.
 
@@ -15,7 +15,7 @@ The link's code is 128 random bits. Only its hash is stored, so the address is s
 ## Consequences
 
 - Whoever has the link can enter, colleagues included. That is wanted. Stopping the demo signs everyone out at once.
-- Visitors' names, companies and email addresses are personal data. They live in `demo_links`, only the Director can read them, and deleting a link deletes them. Session recordings of the demo mask them.
+- Visitors' names and companies are personal data. They live in `demo_links`, no page of the demo site lists them, only the sales desk's server can read them there, and deleting a link deletes them. How to reach a visitor is kept on the sales desk alone. Session recordings of the demo mask them.
 - Copies send no email, connect no AI apps and store no uploads, so a visitor can't use one to reach anyone else.
 - The keeper holds the owner's login. Give its variables the same care as the database's own password, and never add them to the API.
 - New sample text needs all six languages, and no two entries may share a wording with different translations. `demo-text.test.ts` checks both.
