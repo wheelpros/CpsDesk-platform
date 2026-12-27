@@ -1,5 +1,5 @@
 import type { MadeDemoLink } from "@cpsdesk/contracts";
-import { Copy } from "lucide-react";
+import { CircleCheck, Copy } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
@@ -19,11 +19,13 @@ import { useCloseGuard } from "@/shared/ui/use-close-guard";
 
 interface MadeLinkDialogProps {
   made: MadeDemoLink;
+  /** It was made for a request, which changed with it. */
+  answers: boolean;
   onClose: () => void;
 }
 
 /** The only time the link is on screen: neither server keeps a copy of it. */
-export function MadeLinkDialog({ made: { link, url }, onClose }: MadeLinkDialogProps) {
+export function MadeLinkDialog({ made: { link, url }, answers, onClose }: MadeLinkDialogProps) {
   const { t } = useTranslation();
   const [isCopied, setCopied] = useState(false);
   const { requestClose, question } = useCloseGuard({
@@ -63,6 +65,12 @@ export function MadeLinkDialog({ made: { link, url }, onClose }: MadeLinkDialogP
               />
             )}
           </FormField>
+          {answers && (
+            <p className="flex items-center gap-2 text-sm text-ink-muted">
+              <CircleCheck aria-hidden className="size-4.5 shrink-0 text-success" />
+              {t("sales.demos.made.requestMarked")}
+            </p>
+          )}
           <DialogFooter>
             <Button type="button" variant="secondary" onClick={requestClose}>
               {t("shared.close")}

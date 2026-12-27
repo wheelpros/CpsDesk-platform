@@ -95,6 +95,7 @@ export const REFUSED: readonly string[] = [
   "POST /api/sales/intake",
   "POST /api/sales/requests/:id/status",
   "PUT /api/sales/requests/:id/note",
+  "POST /api/sales/requests/:id/demo",
   "DELETE /api/sales/requests/:id",
   "POST /api/sales/demos",
   "POST /api/sales/demos/:id/extend",

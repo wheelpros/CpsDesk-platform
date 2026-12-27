@@ -9,7 +9,8 @@ import type {
 import type { Actor } from "@cpsdesk/db";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
-import { DemoRequestsRepository, type DemoRequestRow } from "./requests.repository";
+import { toDemoRequest, type DemoRequestRow } from "./request-row";
+import { DemoRequestsRepository } from "./requests.repository";
 
 /** Who asked to see the demo, and how far the desk is with each of them. */
 @Injectable()
@@ -54,8 +55,3 @@ function found(row: DemoRequestRow | null): DemoRequest {
   if (!row) throw notFound();
   return toDemoRequest(row);
 }
-
-const toDemoRequest = ({ agencyId: _, receivedAt, ...row }: DemoRequestRow): DemoRequest => ({
-  ...row,
-  receivedAt: receivedAt.toISOString(),
-});

@@ -6,19 +6,16 @@ import { Input } from "@/shared/ui/input";
 
 interface DaysFieldProps {
   label: string;
-  hint?: string;
+  /** A line elsewhere in the form that explains the days. */
+  noteId?: string;
   error?: FieldError;
   field: UseFormRegisterReturn;
 }
 
-export function DaysField({ label, hint, error, field }: DaysFieldProps) {
+export function DaysField({ label, noteId, error, field }: DaysFieldProps) {
   const { t } = useTranslation();
   return (
-    <FormField
-      label={label}
-      hint={hint}
-      error={error && t(error.message!, { longest: DEMO_DAYS_MAX })}
-    >
+    <FormField label={label} error={error && t(error.message!, { longest: DEMO_DAYS_MAX })}>
       {({ id, describedBy, isInvalid }) => (
         <Input
           id={id}
@@ -28,7 +25,7 @@ export function DaysField({ label, hint, error, field }: DaysFieldProps) {
           min={1}
           max={DEMO_DAYS_MAX}
           aria-required
-          aria-describedby={describedBy}
+          aria-describedby={[describedBy, noteId].filter(Boolean).join(" ") || undefined}
           aria-invalid={isInvalid || undefined}
           {...field}
         />

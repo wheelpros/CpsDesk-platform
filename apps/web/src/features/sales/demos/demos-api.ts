@@ -1,8 +1,9 @@
 import {
   demoLinkListSchema,
   demoLinkSchema,
-  madeDemoLinkSchema,
+  sentDemoSchema,
   type CreateDemo,
+  type DemoLinkList,
   type ExtendDemoLink,
 } from "@cpsdesk/contracts";
 import { keepPreviousData, queryOptions } from "@tanstack/react-query";
@@ -15,7 +16,10 @@ const DEMOS = "/sales/demos";
 
 export const demosApi = {
   page: (page: number) => request(demoLinkListSchema, withParams(DEMOS, { page })),
-  create: (input: CreateDemo) => request(madeDemoLinkSchema, DEMOS, send("POST", input)),
+  of: (ids: string[]) => request(demoLinkListSchema, withParams(DEMOS, { ids: ids.join(",") })),
+  create: (input: CreateDemo) => request(sentDemoSchema, DEMOS, send("POST", input)),
+  createFor: (requestId: string, input: CreateDemo) =>
+    request(sentDemoSchema, `/sales/requests/${requestId}/demo`, send("POST", input)),
   extend: (id: string, input: ExtendDemoLink) =>
     request(demoLinkSchema, `${DEMOS}/${id}/extend`, send("POST", input)),
   stop: (id: string) => request(demoLinkSchema, `${DEMOS}/${id}/stop`, send("POST")),
@@ -25,11 +29,22 @@ export const demosApi = {
 const ASK_AGAIN_MS = 5_000;
 
 /** Asks again while a demo is being made, so its row turns ready by itself. */
+const whilePreparing = ({ state }: { state: { data?: DemoLinkList } }) =>
+  state.data?.items.some((demo) => demo.state === "preparing") ? ASK_AGAIN_MS : false;
+
 export const demosQuery = (page: number) =>
   queryOptions({
     queryKey: [DESK_KEY, "demos", page],
     queryFn: () => demosApi.page(page),
     placeholderData: keepPreviousData,
-    refetchInterval: ({ state }) =>
-      state.data?.items.some((demo) => demo.state === "preparing") ? ASK_AGAIN_MS : false,
+    refetchInterval: whilePreparing,
+  });
+
+/** The demos with these ids, a page of them at most. */
+export const demosOfQuery = (ids: string[]) =>
+  queryOptions({
+    queryKey: [DESK_KEY, "demos-of", ids],
+    queryFn: () => demosApi.of(ids),
+    placeholderData: keepPreviousData,
+    refetchInterval: whilePreparing,
   });

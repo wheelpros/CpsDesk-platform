@@ -1,4 +1,4 @@
-import type { DemoLinkList, MadeDemoLink } from "@cpsdesk/contracts";
+import type { DemoLinkList, SentDemo } from "@cpsdesk/contracts";
 import { demoEmail } from "@cpsdesk/db";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { hostOf, originOf, signIn } from "../support/test-app";
@@ -28,7 +28,7 @@ afterAll(async () => {
 const make = async (company = visitor.company) => {
   const answer = await desk.ask("POST", DEMOS, { ...visitor, company });
   expect(answer.statusCode).toBe(201);
-  return answer.json<MadeDemoLink>();
+  return answer.json<SentDemo>();
 };
 const list = async (query = "") => (await desk.ask("GET", `${DEMOS}${query}`)).json<DemoLinkList>();
 const requestOf = async (company: string) => (await desk.list(`?search=${company}`)).items[0];
@@ -80,6 +80,68 @@ describe("the desk's demos", () => {
     const cookie = await signIn(desk.app, DESK, undefined, demoEmail("super_admin", DESK));
     const headers = { host: hostOf(DESK), origin: originOf(DESK), cookie };
     expect((await desk.app.inject({ url: DEMOS, headers })).statusCode).toBe(403);
+  });
+});
+
+describe("answering a request with a demo", () => {
+  const typed = {
+    visitorName: "Layla H.",
+    company: "Haddad & Sons",
+    email: "office@haddad.example",
+    businessType: "law_firm",
+    days: 14,
+  };
+  const requestFrom = async (name: string) => {
+    await desk.send({ name, company: "Haddad Legal", email: "layla@haddad.example" });
+    return (await desk.list(`?search=${name}`)).items[0]!;
+  };
+  const answer = (id: string) => desk.ask("POST", `/api/sales/requests/${id}/demo`, typed);
+
+  it("marks it as sent, with the details as they were checked", async () => {
+    const { id } = await requestFrom("Layla");
+    const reply = await answer(id);
+    expect(reply.statusCode).toBe(201);
+    const { link, url, request } = reply.json<SentDemo>();
+    expect(url).toMatch(/\/try\//);
+    expect(link).toMatchObject({ visitorName: "Layla H.", days: 14 });
+    expect(request).toMatchObject({
+      id,
+      name: "Layla H.",
+      company: "Haddad & Sons",
+      email: "office@haddad.example",
+      businessType: "law_firm",
+      status: "demo_sent",
+      demoLinkId: link.id,
+    });
+    const events = await desk.trail("demo_link");
+    expect(events.at(-1)).toMatchObject({ action: "demo_link.created", targetId: link.id });
+  });
+
+  it("makes one demo, even when it is asked for twice at once", async () => {
+    const { id } = await requestFrom("Twice");
+    const before = desk.demoSite.links.size;
+    const answers = await Promise.all([answer(id), answer(id)]);
+    expect(answers.map(({ statusCode }) => statusCode).sort()).toEqual([201, 409]);
+    expect(desk.demoSite.links.size).toBe(before + 1);
+    expect((await answer(id)).json()).toMatchObject({ error: { code: "demo_already_sent" } });
+  });
+
+  it("can make another once the first is deleted", async () => {
+    const { id } = await requestFrom("Again");
+    const { link } = (await answer(id)).json<SentDemo>();
+    await desk.ask("DELETE", `${DEMOS}/${link.id}`);
+    expect((await answer(id)).statusCode).toBe(201);
+  });
+
+  it("leaves the request as it was when the demo can't be made", async () => {
+    const { id } = await requestFrom("Unlucky");
+    desk.demoSite.refuse(503);
+    expect((await answer(id)).statusCode).toBe(409);
+    expect((await desk.list("?search=Unlucky")).items[0]).toMatchObject({
+      status: "new",
+      demoLinkId: null,
+      company: "Haddad Legal",
+    });
   });
 });
 

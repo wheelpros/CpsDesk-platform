@@ -9,6 +9,7 @@ import { ListPager } from "@/shared/ui/list-pager";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { DeskTitle } from "../common/desk-title";
+import { CreateDemo } from "../demos/create/create-demo";
 import { RequestsList } from "./list/requests-list";
 import { RequestsToolbar } from "./list/requests-toolbar";
 import { RequestPanel } from "./panel/request-panel";
@@ -20,6 +21,7 @@ export function RequestsPage() {
   const { t } = useTranslation();
   const { search, set, setPage } = useRequestsSearch();
   const [open, setOpen] = useState<DemoRequest>();
+  const [answering, setAnswering] = useState<DemoRequest>();
   const requests = useQuery(requestsQuery(search));
   const { data } = requests;
   const isEmpty = data?.total === 0;
@@ -52,7 +54,9 @@ export function RequestsPage() {
             body={t("sales.requests.emptyBody")}
           />
         )}
-        {data && data.items.length > 0 && <RequestsList requests={data.items} onOpen={setOpen} />}
+        {data && data.items.length > 0 && (
+          <RequestsList requests={data.items} onOpen={setOpen} onCreate={setAnswering} />
+        )}
       </div>
       {data && (
         <ListPager
@@ -63,6 +67,7 @@ export function RequestsPage() {
           label={t("sales.nav.requests")}
         />
       )}
+      {answering && <CreateDemo request={answering} onClose={() => setAnswering(undefined)} />}
       {open && (
         <RequestPanel request={open} onChange={setOpen} onClose={() => setOpen(undefined)} />
       )}

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { madeDemoLinkSchema } from "../demo/replies";
 import { DEMO_BUSINESS_TYPES } from "../demo/requests";
 import { pageOf } from "../shared/paging";
 import { DEMO_REQUEST_STATUSES } from "./requests";
@@ -24,3 +25,7 @@ export const demoRequestPageSchema = pageOf(demoRequestSchema).extend({
   counts: z.record(z.enum(DEMO_REQUEST_STATUSES), z.number().int().nonnegative()),
 });
 export type DemoRequestPage = z.infer<typeof demoRequestPageSchema>;
+
+/** A demo just made, and the request it answers, now marked as sent. */
+export const sentDemoSchema = madeDemoLinkSchema.extend({ request: demoRequestSchema });
+export type SentDemo = z.infer<typeof sentDemoSchema>;

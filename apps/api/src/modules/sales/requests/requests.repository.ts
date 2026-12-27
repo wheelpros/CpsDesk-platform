@@ -23,8 +23,7 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { containsPattern, offsetOf } from "../../../core/http/paging";
-
-export type DemoRequestRow = typeof demoRequests.$inferSelect;
+import type { DemoRequestRow } from "./request-row";
 
 /** demo_requests of the sales desk. Every query runs inside its transaction. */
 @Injectable()

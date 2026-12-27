@@ -1,4 +1,5 @@
 import { DEMO_BUSINESS_TYPES } from "@cpsdesk/contracts";
+import { useId } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { FormField } from "@/shared/ui/form-field";
@@ -12,18 +13,26 @@ type Form = UseFormReturn<DemoForm>;
 /** Who the demo is for, what it is about and how long it lasts. */
 export function DemoFields({ form }: { form: Form }) {
   const { t } = useTranslation();
+  const daysNote = useId();
   return (
     <>
-      <TextField form={form} name="visitorName" />
-      <TextField form={form} name="company" help={t("sales.demos.form.companyHelp")} />
+      <div className="grid gap-4 tablet:grid-cols-2">
+        <TextField form={form} name="visitorName" />
+        <TextField form={form} name="company" help={t("sales.demos.form.companyHelp")} />
+      </div>
       <TextField form={form} name="email" help={t("sales.demos.form.emailHelp")} />
-      <TypeField form={form} />
-      <DaysField
-        label={t("sales.demos.form.days")}
-        hint={t("sales.demos.form.daysHint")}
-        error={form.formState.errors.days}
-        field={form.register("days", { valueAsNumber: true })}
-      />
+      <div className="grid gap-4 tablet:grid-cols-[1.6fr_1fr]">
+        <TypeField form={form} />
+        <DaysField
+          label={t("sales.demos.form.days")}
+          noteId={daysNote}
+          error={form.formState.errors.days}
+          field={form.register("days", { valueAsNumber: true })}
+        />
+      </div>
+      <p id={daysNote} className="-mt-2 text-[13px] text-ink-muted">
+        {t("sales.demos.form.daysNote")}
+      </p>
     </>
   );
 }

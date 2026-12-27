@@ -14,7 +14,8 @@
       "received": "Received",
       "status": "Status",
       "lastUsed": "Last used",
-      "actions": "Actions"
+      "actions": "Actions",
+      "nextStep": "Next step"
     },
     "types": {
       "marketing_agency": "Digital and marketing agency",
@@ -62,7 +63,9 @@
         "title": "Delete this request?",
         "body": "The details of {{name}} and your note are deleted for good. A demo already made for them stays.",
         "done": "Request deleted."
-      }
+      },
+      "createDemo": "Create demo",
+      "seeDemo": "See demo link"
     },
     "demos": {
       "new": "New demo link",
@@ -83,8 +86,9 @@
         "stopped": "Stopped"
       },
       "form": {
+        "fromRequest": "Filled in from the request. Check it, then create the link.",
         "byHand": "For someone who did not use the form. They join your demo requests too.",
-        "visitorName": "Name",
+        "visitorName": "Visitor's name",
         "company": "Company",
         "companyHelp": "Shown as the portal's name",
         "email": "Email",
@@ -92,8 +96,8 @@
         "type": "Sample data for",
         "chooseType": "Choose the closest one",
         "days": "Days",
-        "daysHint": "The days count from the moment the visitor opens the demo.",
-        "submit": "Create link"
+        "submit": "Create link",
+        "daysNote": "The days count from the moment the visitor opens the demo."
       },
       "made": {
         "title": "The link is ready",
@@ -103,7 +107,8 @@
         "copied": "Link copied.",
         "copyFailed": "The link couldn't be copied. Select it and copy it yourself.",
         "leaveTitle": "Close without copying?",
-        "leaveBody": "The link isn't shown again. Without it you'd have to create a new one."
+        "leaveBody": "The link isn't shown again. Without it you'd have to create a new one.",
+        "requestMarked": "The request is now marked as Demo sent."
       },
       "extend": {
         "action": "Give more time",
@@ -131,8 +136,10 @@
         "visitorName": "Enter the visitor's name.",
         "company": "Enter the company's name.",
         "type": "Choose the type of company.",
-        "days": "Enter a whole number from 1 to {{longest}}."
-      }
+        "days": "Enter a whole number from 1 to {{longest}}.",
+        "alreadySent": "This request already has a demo. Close this window to see it."
+      },
+      "summary": "{{state}}, {{left}}"
     }
   }
 }

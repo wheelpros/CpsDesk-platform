@@ -1,8 +1,10 @@
 import { Inject, Injectable } from "@nestjs/common";
 import type { AuditAction, CreateDemo, DemoLink } from "@cpsdesk/contracts";
 import {
+  and,
   demoRequests,
   eq,
+  isNull,
   recordAudit,
   withTenant,
   type Actor,
@@ -10,6 +12,7 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
+import type { DemoRequestRow } from "../requests/request-row";
 
 type LinkRef = Pick<DemoLink, "id"> & { company: string | null };
 
@@ -18,24 +21,46 @@ type LinkRef = Pick<DemoLink, "id"> & { company: string | null };
 export class DemosRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
-  /** Someone who didn't use the form joins the requests too, so their details have one home. */
-  async addWithRequest(
+  findRequest(agencyId: string, id: string): Promise<DemoRequestRow | null> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [row] = await tx.select().from(demoRequests).where(eq(demoRequests.id, id));
+      return row ?? null;
+    });
+  }
+
+  addRequest(
     agencyId: string,
-    { visitorName: name, company, email, businessType }: CreateDemo,
+    visitor: CreateDemo,
     link: DemoLink,
     actor: Actor,
-  ): Promise<void> {
-    await withTenant(this.db, agencyId, async (tx) => {
-      await tx.insert(demoRequests).values({
-        agencyId,
-        name,
-        company,
-        email,
-        businessType,
-        status: "demo_sent",
-        demoLinkId: link.id,
-      });
+  ): Promise<DemoRequestRow> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [row] = await tx
+        .insert(demoRequests)
+        .values({ agencyId, ...sent(visitor, link) })
+        .returning();
       await recordDemo(tx, agencyId, actor, "demo_link.created", link, { days: link.days });
+      return row!;
+    });
+  }
+
+  /** Null when the request has gone, or got a demo in the meantime. */
+  answerRequest(
+    agencyId: string,
+    id: string,
+    visitor: CreateDemo,
+    link: DemoLink,
+    actor: Actor,
+  ): Promise<DemoRequestRow | null> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [row] = await tx
+        .update(demoRequests)
+        .set(sent(visitor, link))
+        .where(and(eq(demoRequests.id, id), isNull(demoRequests.demoLinkId)))
+        .returning();
+      if (!row) return null;
+      await recordDemo(tx, agencyId, actor, "demo_link.created", link, { days: link.days });
+      return row;
     });
   }
 
@@ -64,6 +89,16 @@ export class DemosRepository {
     });
   }
 }
+
+/** A request once its demo is made, with the visitor's details as they were typed for it. */
+const sent = ({ visitorName: name, company, email, businessType }: CreateDemo, link: DemoLink) => ({
+  name,
+  company,
+  email,
+  businessType,
+  status: "demo_sent" as const,
+  demoLinkId: link.id,
+});
 
 /** The link lives in the demo site's database, so its company is given here rather than looked up. */
 const recordDemo = (

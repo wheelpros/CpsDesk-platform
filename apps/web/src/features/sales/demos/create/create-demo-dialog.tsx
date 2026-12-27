@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { DEMO_DAYS_USUAL, type MadeDemoLink } from "@cpsdesk/contracts";
+import { DEMO_DAYS_USUAL, type DemoRequest, type SentDemo } from "@cpsdesk/contracts";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { FormDialog } from "@/shared/ui/form-dialog";
@@ -10,27 +10,38 @@ import { DemoFields } from "./demo-fields";
 import { demoForm, type DemoForm } from "./demo-form";
 
 interface CreateDemoDialogProps {
-  onMade: (made: MadeDemoLink) => void;
+  /** The one it answers; none for someone who didn't use the website's form. */
+  request?: DemoRequest;
+  onMade: (made: SentDemo) => void;
   onClose: () => void;
 }
 
-export function CreateDemoDialog({ onMade, onClose }: CreateDemoDialogProps) {
+export function CreateDemoDialog({ request, onMade, onClose }: CreateDemoDialogProps) {
   const { t } = useTranslation();
   const form = useForm<DemoForm>({
     resolver: zodResolver(demoForm),
     mode: "onBlur",
     reValidateMode: "onBlur",
-    defaultValues: { visitorName: "", company: "", email: "", days: DEMO_DAYS_USUAL },
+    defaultValues: {
+      visitorName: request?.name ?? "",
+      company: request?.company ?? "",
+      email: request?.email ?? "",
+      businessType: request?.businessType ?? undefined,
+      days: DEMO_DAYS_USUAL,
+    },
   });
-  const create = useDemoChange(demosApi.create, onMade);
+  const create = useDemoChange(
+    (demo: DemoForm) => (request ? demosApi.createFor(request.id, demo) : demosApi.create(demo)),
+    onMade,
+  );
   return (
     <FormDialog
-      title={t("sales.demos.new")}
-      description={t("sales.demos.form.byHand")}
+      title={t(request ? "sales.requests.createDemo" : "sales.demos.new")}
+      description={t(request ? "sales.demos.form.fromRequest" : "sales.demos.form.byHand")}
       submitLabel={t("sales.demos.form.submit")}
       changed={form.formState.isDirty}
       pending={create.isPending}
-      error={create.isError && demoError(create.error, t)}
+      error={create.isError && demoError(create.error, t, "sales.requests.gone")}
       onSubmit={form.handleSubmit((values) => create.mutate(values))}
       onClose={onClose}
     >

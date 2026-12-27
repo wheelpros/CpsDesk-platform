@@ -16,10 +16,18 @@ afterAll(async () => {
   await Promise.all([desk?.close(), portal?.close()]);
 });
 
+const demo = {
+  visitorName: "Mine",
+  company: "Mine",
+  email: "mine@beta.example",
+  businessType: "law_firm",
+  days: 7,
+};
 const CHANGES = (id: string) =>
   [
     ["POST", `/api/sales/requests/${id}/status`, { status: "closed" }],
     ["PUT", `/api/sales/requests/${id}/note`, { note: "mine now" }],
+    ["POST", `/api/sales/requests/${id}/demo`, demo],
     ["DELETE", `/api/sales/requests/${id}`, undefined],
   ] as const;
 
@@ -30,6 +38,7 @@ describe("demo requests across agencies", () => {
     for (const [method, url, payload] of CHANGES(requestId))
       expect((await desk.ask(method, url, payload, "beta")).statusCode, url).toBe(404);
     expect((await desk.list()).items[0]).toMatchObject({ status: "new", note: null });
+    expect(desk.demoSite.links.size).toBe(0);
   });
 
   it("answers another's id, an unknown one and a malformed one alike", async () => {

@@ -26,13 +26,28 @@ export function DemoStatus({ demo }: { demo: DemoLink }) {
   );
 }
 
-function useDetail({ state, endsAt }: DemoLink): string | undefined {
+/** The same in a few words, under the request it was made for. */
+export function DemoSummary({ demo }: { demo: DemoLink }) {
+  const { t } = useTranslation();
+  const left = useTimeLeft(demo);
+  const state = t(`sales.demos.states.${demo.state}`);
+  return demo.state === "active" ? t("sales.demos.summary", { state, left }) : state;
+}
+
+function useTimeLeft({ endsAt }: DemoLink): string {
+  const { t } = useTranslation();
+  const { unit, count } = timeLeft(endsAt, useNow());
+  return t(unit === "days" ? "demo.daysLeft" : "demo.hoursLeft", { count });
+}
+
+function useDetail(demo: DemoLink): string | undefined {
   const { t } = useTranslation();
   const formatDate = useFormatDate();
-  const { unit, count } = timeLeft(endsAt, useNow());
+  const left = useTimeLeft(demo);
+  const { state, endsAt } = demo;
   switch (state) {
     case "active":
-      return t(unit === "days" ? "demo.daysLeft" : "demo.hoursLeft", { count });
+      return left;
     case "not_opened":
       return t("sales.demos.openUntil", { date: formatDate(endsAt) });
     case "ended":

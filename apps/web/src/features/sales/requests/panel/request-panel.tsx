@@ -6,6 +6,8 @@ import { Button, buttonVariants } from "@/shared/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/shared/ui/sheet";
 import { useCloseGuard } from "@/shared/ui/use-close-guard";
 import { useMomentLabel } from "../../common/moment-label";
+import { CreateDemo } from "../../demos/create/create-demo";
+import { NextStep } from "../next-step";
 import { DeleteRequestDialog } from "./delete-request-dialog";
 import { RequestFacts } from "./request-facts";
 import { RequestNote } from "./request-note";
@@ -24,6 +26,7 @@ export function RequestPanel({ request, onChange, onClose }: RequestPanelProps) 
   const received = useMomentLabel();
   const [note, setNote] = useState(request.note ?? "");
   const [isDeleting, setDeleting] = useState(false);
+  const [isAnswering, setAnswering] = useState(false);
   const isNoteChanged = note.trim() !== (request.note ?? "");
   const { requestClose, question } = useCloseGuard({ changed: isNoteChanged, close: onClose });
 
@@ -66,6 +69,7 @@ export function RequestPanel({ request, onChange, onClose }: RequestPanelProps) 
           />
         </div>
         <footer className="flex flex-wrap items-center gap-2.5 px-5 pb-5 tablet:px-7 tablet:pb-7">
+          <NextStep request={request} onCreate={() => setAnswering(true)} />
           <a href={`mailto:${request.email}`} className={buttonVariants({ variant: "secondary" })}>
             <Mail aria-hidden />
             {t("sales.requests.write")}
@@ -75,6 +79,9 @@ export function RequestPanel({ request, onChange, onClose }: RequestPanelProps) 
           </Button>
         </footer>
         {question}
+        {isAnswering && (
+          <CreateDemo request={request} onSent={onChange} onClose={() => setAnswering(false)} />
+        )}
         {isDeleting && (
           <DeleteRequestDialog
             request={request}

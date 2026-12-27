@@ -18,7 +18,7 @@ import {
   type DemoLinkList,
   type DemoLinksQuery,
   type ExtendDemoLink,
-  type MadeDemoLink,
+  type SentDemo,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { CurrentActor } from "../../../core/audit/current-actor";
@@ -45,7 +45,7 @@ export class DemosController {
     @CurrentAgency() agency: AgencyRow,
     @Body(new ZodPipe(createDemoSchema)) input: CreateDemo,
     @CurrentActor() actor: Actor,
-  ): Promise<MadeDemoLink> {
+  ): Promise<SentDemo> {
     return this.demos.create(agency.id, input, actor);
   }
 

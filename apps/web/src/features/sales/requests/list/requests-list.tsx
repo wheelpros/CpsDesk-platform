@@ -4,11 +4,14 @@ import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { useCompanyType } from "../../common/company-type";
 import { useMomentLabel } from "../../common/moment-label";
-import { RequestStatusMark } from "../request-status-mark";
+import { NextStep } from "../next-step";
+import { RequestStanding } from "./request-standing";
+import { useDemosOf } from "./use-demos-of";
 
 interface RequestsListProps {
   requests: readonly DemoRequest[];
   onOpen: (request: DemoRequest) => void;
+  onCreate: (request: DemoRequest) => void;
 }
 
 /** A table on wide screens; on a phone one card per request. */
@@ -16,10 +19,11 @@ export function RequestsList(props: RequestsListProps) {
   return useIsPhone() ? <RequestCards {...props} /> : <RequestTable {...props} />;
 }
 
-function RequestTable({ requests, onOpen }: RequestsListProps) {
+function RequestTable({ requests, onOpen, onCreate }: RequestsListProps) {
   const { t } = useTranslation();
   const received = useMomentLabel();
   const companyType = useCompanyType();
+  const demos = useDemosOf(requests);
   return (
     <Table className="border-y border-line text-sm">
       <TableHeader>
@@ -28,6 +32,7 @@ function RequestTable({ requests, onOpen }: RequestsListProps) {
           <TableHead>{t("sales.columns.type")}</TableHead>
           <TableHead>{t("sales.columns.received")}</TableHead>
           <TableHead>{t("sales.columns.status")}</TableHead>
+          <TableHead className="pe-0 text-end">{t("sales.columns.nextStep")}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -41,7 +46,10 @@ function RequestTable({ requests, onOpen }: RequestsListProps) {
               {received(request.receivedAt)}
             </TableCell>
             <TableCell>
-              <RequestStatusMark status={request.status} />
+              <RequestStanding request={request} demo={demos.get(request.demoLinkId ?? "")} />
+            </TableCell>
+            <TableCell className="pe-0 text-end whitespace-nowrap">
+              <NextStep request={request} onCreate={() => onCreate(request)} />
             </TableCell>
           </TableRow>
         ))}
@@ -50,21 +58,23 @@ function RequestTable({ requests, onOpen }: RequestsListProps) {
   );
 }
 
-function RequestCards({ requests, onOpen }: RequestsListProps) {
+function RequestCards({ requests, onOpen, onCreate }: RequestsListProps) {
   const received = useMomentLabel();
   const companyType = useCompanyType();
+  const demos = useDemosOf(requests);
   return (
     <ul className="grid gap-2.5 pb-4">
       {requests.map((request) => (
         <li key={request.id} className="grid gap-3 rounded-xl border border-line p-3.5 text-[13px]">
           <div className="flex items-start justify-between gap-3">
             <Visitor request={request} onOpen={onOpen} />
-            <RequestStatusMark status={request.status} />
+            <RequestStanding request={request} demo={demos.get(request.demoLinkId ?? "")} />
           </div>
           <p className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-ink-muted">
             <span>{companyType(request)}</span>
             <span className="tabular-nums">{received(request.receivedAt)}</span>
           </p>
+          <NextStep request={request} onCreate={() => onCreate(request)} />
         </li>
       ))}
     </ul>
