@@ -1,4 +1,4 @@
-import { api } from "../settings/settings-pages";
+import type { Browser } from "@playwright/test";
 import { expect, test, type Page } from "../support/fixtures";
 import { expectFits, fill } from "../support/portal";
 import { deleteLink, demoUrl, directorPage, LANGUAGES, makeLink, stopLink } from "./demo-site";
@@ -9,11 +9,19 @@ const COPY_READY_MS = 90_000;
 const heading = (page: Page) => page.getByRole("heading", { level: 1 });
 const at = (page: Page, path: string) => new URL(path, page.url()).href;
 
+/** A browser that has never been here. */
+const anotherDevice = async (browser: Browser, use: object): Promise<Page> =>
+  (await browser.newContext(use)).newPage();
+
 for (const { language, locale, text } of LANGUAGES) {
   test.describe(`a private demo in ${language}`, () => {
     test.use({ locale });
 
-    test("opens from its link, says what is left of it, and ends when it is stopped", async ({
+    /*
+     * No tab here loads more than four pages: the dev server sends each one as
+     * some 1500 files, and Chromium stalls a tab that has asked for too many.
+     */
+    test("opens from its link on any device, says what is left of it, and ends when it is stopped", async ({
       page,
       browser,
       contextOptions,
@@ -43,27 +51,28 @@ for (const { language, locale, text } of LANGUAGES) {
       await page.goto(at(page, "/settings/departments"));
       await expect(page.getByText(text.lookOnly)).toBeVisible();
 
-      await api(page, "POST", "/auth/sign-out");
-      await page.goto(at(page, "/"));
-      await expect(heading(page)).toHaveText(text.door.title);
-      await expectFits(page);
-
-      await page.goto(url);
-      await page.getByRole("button", { name: text.welcome.open }).click();
-      await expect(page.getByRole("link", { name: text.talkToUs })).toBeVisible();
+      const colleague = await anotherDevice(browser, contextOptions);
+      await colleague.goto(at(page, "/"));
+      await expect(heading(colleague)).toHaveText(text.door.title);
+      await expectFits(colleague);
+      await colleague.goto(url);
+      await colleague.getByRole("button", { name: text.welcome.open }).click();
+      await expect(colleague.getByRole("link", { name: text.talkToUs })).toBeVisible();
 
       await stopLink(director, link);
-      await page.reload();
-      await expect(heading(page)).toHaveText(text.ended.title);
-      await page.goto(url);
-      await expect(heading(page)).toHaveText(text.ended.title);
-      await expect(page.getByRole("link", { name: text.ended.ask })).toBeVisible();
-      await expectFits(page);
+      await colleague.reload();
+      await expect(heading(colleague)).toHaveText(text.ended.title);
+
+      const later = await anotherDevice(browser, contextOptions);
+      await later.goto(url);
+      await expect(heading(later)).toHaveText(text.ended.title);
+      await expect(later.getByRole("link", { name: text.ended.ask })).toBeVisible();
+      await expectFits(later);
 
       await deleteLink(director, link);
-      await page.reload();
-      await expect(heading(page)).toHaveText(text.welcome.notFound);
-      await expectFits(page);
+      await later.reload();
+      await expect(heading(later)).toHaveText(text.welcome.notFound);
+      await expectFits(later);
     });
 
     test("is the demo site's only way in: nobody can ask for an account", async ({ page }) => {
