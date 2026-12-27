@@ -12,6 +12,7 @@ export const DEMO_BUSINESS_TYPES = [
   "consultancy",
   "accounting",
   "law_firm",
+  "architecture",
 ] as const;
 export type DemoBusinessType = (typeof DEMO_BUSINESS_TYPES)[number];
 

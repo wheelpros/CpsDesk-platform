@@ -5,6 +5,7 @@ import { creativeStudio } from "./creative-studio";
 import { consultancy } from "./consultancy";
 import { accounting } from "./accounting";
 import { lawFirm } from "./law-firm";
+import { architecture } from "./architecture";
 import { sampleSetOf, type SampleSet } from "./sample-set";
 import { inquiryTexts } from "./shared/inquiry-texts";
 import { announcements, approvals, meetingTexts, workNotes } from "./shared/office-texts";
@@ -19,6 +20,7 @@ export const sampleSets: Record<BusinessType, SampleSet> = {
   consultancy: sampleSetOf(consultancy),
   accounting: sampleSetOf(accounting),
   law_firm: sampleSetOf(lawFirm),
+  architecture: sampleSetOf(architecture),
 };
 
 export function sampleFor(type: DemoBusinessType): SampleSet {
