@@ -15,7 +15,8 @@ const callbackQuery = z.object({
   code: z.string().min(1).max(2048).optional(),
 });
 
-const bearerKey = (header: string | undefined) => /^Bearer ([\w-]{43})$/.exec(header ?? "")?.[1];
+/** Without a usable header this is empty, which matches no portal. */
+const bearerKey = (header = "") => /^Bearer ([\w-]{43})$/.exec(header)?.[1] ?? "";
 
 export function signInRoutes(
   app: FastifyInstance,
@@ -39,8 +40,7 @@ export function signInRoutes(
 
   app.post("/token", { config: PORTAL_LIMIT }, async (request, reply) => {
     const body = sharedSignInTokenRequest.parse(request.body);
-    const key = bearerKey(request.headers.authorization);
-    const portal = key ? portals.authenticate(body.portal, key) : null;
+    const portal = portals.authenticate(body.portal, bearerKey(request.headers.authorization));
     if (!portal) return reply.code(401).send({ error: "unauthorized" });
 
     const answered = (outcome: string) => report({ step: "token", portal: portal.id, outcome });
