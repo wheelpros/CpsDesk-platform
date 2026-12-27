@@ -11,7 +11,7 @@ import {
   nextLinkToMake,
   onlyOneKeeper,
   removeDemoCopy,
-  sampleFor,
+  sampleSets,
   syncDemoCopies,
   type Db,
   type DemoLinkWork,
@@ -83,7 +83,7 @@ export class DemoKeeper {
   }
 
   private async fill(link: DemoLinkWork): Promise<void> {
-    const sample = sampleFor(link.businessType);
+    const sample = sampleSets[link.businessType];
     // Used by the filling alone and kept nowhere: a copy is only entered through its link.
     const password = newToken();
     await makeDemoCopy(this.db, link, sample, password);

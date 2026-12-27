@@ -3,19 +3,16 @@ import type { Db } from "../client";
 import { agencies } from "../schema";
 import { fillDemo } from "./fill/fill-demo";
 import { sampleSets } from "./showcase";
-import type { BusinessType } from "./showcase/business-types";
 
 export interface DemoSite {
   /** The first label of the site's address: "demo" for demo.cpsdesk.com. */
   subdomain: string;
   name: string;
   password: string;
-  /** Whose work it shows; a marketing agency's unless told otherwise. */
-  type?: BusinessType;
 }
 
 /**
- * A public demo site: one type of company's sample work under the site's own
+ * A public demo site: a marketing agency's sample work under the site's own
  * address and name. Its people keep their @demo.test emails. Run as cps_owner;
  * it refuses an address that is taken and touches no other agency.
  */
@@ -26,7 +23,7 @@ export async function seedDemoSite(db: Db, site: DemoSite): Promise<void> {
     .where(eq(agencies.subdomain, site.subdomain));
   if (taken.length) throw new Error(`The agency "${site.subdomain}" already exists.`);
 
-  const sample = sampleSets[site.type ?? "marketing_agency"];
+  const sample = sampleSets.marketing_agency;
   const [agency] = await db
     .insert(agencies)
     .values({
