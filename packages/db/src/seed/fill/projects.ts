@@ -8,10 +8,10 @@ import {
   projectPhases,
   projects,
   users,
-} from "../schema";
-import { withTenant, type Db, type TenantTx } from "../client";
-import { demoEmail } from "./data/demo-agencies";
-import type { DemoProject, DemoRole } from "./data/demo-projects";
+} from "../../schema";
+import { withTenant, type Db, type TenantTx } from "../../client";
+import { demoEmail } from "../data/demo-agencies";
+import type { DemoProject, DemoRole } from "../data/demo-projects";
 import type { AgencySample } from "./fill-agency";
 
 const dayFrom = (days: number) => {

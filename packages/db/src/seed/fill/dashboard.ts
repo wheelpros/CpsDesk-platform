@@ -5,9 +5,9 @@ import {
   phaseTeammates,
   projectPhases,
   users,
-} from "../schema";
-import { withTenant, type Db } from "../client";
-import { demoEmail } from "./data/demo-agencies";
+} from "../../schema";
+import { withTenant, type Db } from "../../client";
+import { demoEmail } from "../data/demo-agencies";
 import type { AgencySample } from "./fill-agency";
 
 /**

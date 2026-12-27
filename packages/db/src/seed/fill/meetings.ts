@@ -1,7 +1,7 @@
 import { and, eq, sql } from "drizzle-orm";
-import { clientAccounts, meetings, staffAvailability, users } from "../schema";
-import { withTenant, type Db, type TenantTx } from "../client";
-import { demoEmail } from "./data/demo-agencies";
+import { clientAccounts, meetings, staffAvailability, users } from "../../schema";
+import { withTenant, type Db, type TenantTx } from "../../client";
+import { demoEmail } from "../data/demo-agencies";
 import type { AgencySample } from "./fill-agency";
 
 /** A day from today at a whole UTC hour, so the demo stays in the near future whenever it runs. */

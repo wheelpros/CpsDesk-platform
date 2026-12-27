@@ -6,7 +6,7 @@ import { demoAgencies, type DemoAgency } from "./data/demo-agencies";
 import { directorPhases } from "./data/demo-dashboard";
 import { demoMeetings } from "./data/demo-meetings";
 import { demoProjects } from "./data/demo-projects";
-import { fillAgency, seedStaff, type AgencySample } from "./fill-agency";
+import { fillAgency, seedStaff, type AgencySample } from "./fill/fill-agency";
 
 /** Development and test only. Never used outside a seeded local or test database. */
 export const DEMO_PASSWORD = "demo-password-1";

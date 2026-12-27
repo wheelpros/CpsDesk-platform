@@ -1,6 +1,6 @@
 import type { DemoMeetings } from "../data/demo-meetings";
 import type { DirectorPhase } from "../data/demo-dashboard";
-import type { AgencySample } from "../fill-agency";
+import type { AgencySample } from "../fill/fill-agency";
 import { castOf } from "./build/cast";
 import { meetingsOf } from "./build/meetings";
 import { projectsOf } from "./build/projects";

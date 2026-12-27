@@ -1,15 +1,15 @@
-import { users } from "../schema";
-import { withTenant, type Db } from "../client";
-import { demoEmail, type DemoCast } from "./data/demo-agencies";
-import type { DirectorPhase } from "./data/demo-dashboard";
-import type { DemoMeetings } from "./data/demo-meetings";
-import type { DemoProject } from "./data/demo-projects";
-import { seedBranding } from "./seed-branding";
-import { seedClients } from "./seed-clients";
-import { seedDashboard } from "./seed-dashboard";
-import { seedInvitee } from "./seed-invitee";
-import { seedMeetings } from "./seed-meetings";
-import { seedProjects } from "./seed-projects";
+import { users } from "../../schema";
+import { withTenant, type Db } from "../../client";
+import { demoEmail, type DemoCast } from "../data/demo-agencies";
+import type { DirectorPhase } from "../data/demo-dashboard";
+import type { DemoMeetings } from "../data/demo-meetings";
+import type { DemoProject } from "../data/demo-projects";
+import { seedBranding } from "./branding";
+import { seedClients } from "./clients";
+import { seedDashboard } from "./dashboard";
+import { seedInvitee } from "./invitee";
+import { seedMeetings } from "./meetings";
+import { seedProjects } from "./projects";
 
 /** What one demo agency holds, wherever its address is. */
 export interface AgencySample {

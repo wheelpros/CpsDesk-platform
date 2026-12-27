@@ -2,7 +2,7 @@ import { hash } from "@node-rs/argon2";
 import { eq } from "drizzle-orm";
 import type { Db } from "../client";
 import { agencies } from "../schema";
-import { fillAgency, seedStaff } from "./fill-agency";
+import { fillAgency, seedStaff } from "./fill/fill-agency";
 import { sampleSets } from "./showcase";
 import type { BusinessType } from "./showcase/business-types";
 

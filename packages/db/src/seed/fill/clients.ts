@@ -1,7 +1,7 @@
 import { and, eq, isNull, notExists, sql } from "drizzle-orm";
-import { clientAccounts, clientStaff, signUpRequests, users } from "../schema";
-import { withTenant, type Db, type TenantTx } from "../client";
-import { demoEmail, type DemoClientPerson } from "./data/demo-agencies";
+import { clientAccounts, clientStaff, signUpRequests, users } from "../../schema";
+import { withTenant, type Db, type TenantTx } from "../../client";
+import { demoEmail, type DemoClientPerson } from "../data/demo-agencies";
 import type { AgencySample } from "./fill-agency";
 
 const byEmail = (email: string) => sql`lower(${users.email}) = ${email.toLowerCase()}`;

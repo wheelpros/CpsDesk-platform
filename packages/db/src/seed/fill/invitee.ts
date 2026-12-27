@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
-import { users } from "../schema";
-import { withTenant, type Db } from "../client";
-import { inviteeEmail } from "./data/demo-agencies";
+import { users } from "../../schema";
+import { withTenant, type Db } from "../../client";
+import { inviteeEmail } from "../data/demo-agencies";
 import type { AgencySample } from "./fill-agency";
 
 /** The invitee starts every run as if they had never signed in, so the invitation can be accepted again. */
