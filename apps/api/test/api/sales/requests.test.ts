@@ -1,5 +1,5 @@
 import type { DemoRequest } from "@cpsdesk/contracts";
-import { auditEvents, createDb, demoEmail, withTenant } from "@cpsdesk/db";
+import { demoEmail } from "@cpsdesk/db";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { newToken } from "../../../src/core/auth/tokens";
 import { hostOf, originOf, signIn } from "../support/test-app";
@@ -16,13 +16,7 @@ afterAll(async () => {
 });
 
 const newest = async () => (await desk.list()).items[0]!;
-const trail = async () => {
-  const { db, pool } = createDb(desk.database.ownerUrl, 1);
-  const { id } = (await desk.ask("GET", "/api/agency")).json<{ id: string }>();
-  const events = await withTenant(db, id, (tx) => tx.select().from(auditEvents));
-  await pool.end();
-  return events.filter((event) => event.targetType === "demo_request");
-};
+const trail = () => desk.trail("demo_request");
 
 describe("taking requests from the website", () => {
   it("stores what the visitor sent, as a new request", async () => {

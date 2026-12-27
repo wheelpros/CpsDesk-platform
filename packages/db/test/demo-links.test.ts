@@ -13,7 +13,6 @@ const linkFor = (agencyId: string, copySubdomain = "demo-x7k2m9qa") => ({
   codeHash: `hash of ${copySubdomain}`,
   visitorName: "Lina Haddad",
   company: "Haddad Studio",
-  email: "lina@haddad.example",
   businessType: "marketing_agency" as const,
   days: 7,
   copySubdomain,

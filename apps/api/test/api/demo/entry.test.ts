@@ -1,11 +1,10 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { MadeDemoLink } from "@cpsdesk/contracts";
-import { hostOf, originOf, signIn } from "../support/test-app";
+import { hostOf, originOf } from "../support/test-app";
 import { daysFromNow, sessionIn, startDemoSite, type DemoSite } from "./support/demo-site";
 
 const MAIN = "acme";
 let site: DemoSite;
-let director: string;
 let first: Visit;
 let second: Visit;
 
@@ -16,15 +15,11 @@ interface Visit {
 }
 
 async function makeVisit(company: string): Promise<Visit> {
-  const made = await site.ask(MAIN, "POST", "/api/demo/links", {
-    cookie: director,
-    payload: {
-      visitorName: "Lina Haddad",
-      company,
-      email: "lina@haddad.example",
-      businessType: "marketing_agency",
-      days: 7,
-    },
+  const made = await site.desk("POST", "", {
+    visitorName: "Lina Haddad",
+    company,
+    businessType: "marketing_agency",
+    days: 7,
   });
   const { link, url } = made.json<MadeDemoLink>();
   const row = (await site.allLinks()).find((each) => each.id === link.id)!;
@@ -38,7 +33,7 @@ const open = (code: string, subdomain = MAIN) =>
 const enter = (subdomain: string, pass: string) =>
   site.ask(subdomain, "POST", "/api/demo/entry/enter", { payload: { pass } });
 const manage = (id: string, action: string, payload = {}) =>
-  site.ask(MAIN, "POST", `/api/demo/links/${id}/${action}`, { cookie: director, payload });
+  site.desk("POST", `/${id}/${action}`, payload);
 const me = (subdomain: string, cookie: string) =>
   site.ask(subdomain, "GET", "/api/auth/me", { cookie });
 
@@ -53,7 +48,6 @@ const goIn = async (visit: Visit) => sessionIn(await enter(visit.copy, await pas
 
 beforeAll(async () => {
   site = await startDemoSite();
-  director = await signIn(site.app, MAIN);
   first = await makeVisit("Haddad Studio");
   expect((await look(first.code)).json()).toMatchObject({ state: "preparing" });
   expect((await open(first.code)).json()).toMatchObject({ error: { code: "demo_preparing" } });
@@ -197,7 +191,7 @@ describe("the end of a demo", () => {
   });
 
   it("makes a deleted link as good as invented", async () => {
-    await site.ask(MAIN, "DELETE", `/api/demo/links/${first.id}`, { cookie: director });
+    await site.desk("DELETE", `/${first.id}`);
     expect((await look(first.code)).statusCode).toBe(404);
     expect((await open(first.code)).statusCode).toBe(404);
   });

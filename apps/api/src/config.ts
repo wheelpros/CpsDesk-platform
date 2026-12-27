@@ -134,6 +134,14 @@ const envSchema = z
     message: "SALES_DESK can't be a demo site: it holds real people's details",
     path: ["SALES_DESK"],
   })
+  .refine((env) => !env.SALES_DESK || (env.DEMO_SITE_URL && env.DEMO_SITE_KEY), {
+    message: "SALES_DESK needs DEMO_SITE_URL and DEMO_SITE_KEY",
+    path: ["DEMO_SITE_URL"],
+  })
+  .refine((env) => env.NODE_ENV !== "production" || !env.DEMO_SITE_URL?.startsWith("http:"), {
+    message: "must use https in production",
+    path: ["DEMO_SITE_URL"],
+  })
   .refine((env) => !env.DEMO_LINKS || env.DEMO_MODE, {
     message: "DEMO_LINKS needs DEMO_MODE: private demos belong to a demo site",
     path: ["DEMO_LINKS"],

@@ -10,7 +10,6 @@ import companySettings from "./company-settings.json" with { type: "json" };
 import settings from "./settings.json" with { type: "json" };
 import settingsStaff from "./settings-staff.json" with { type: "json" };
 import settingsStaffChanges from "./settings-staff-changes.json" with { type: "json" };
-import settingsDemoLinks from "./settings-demo-links.json" with { type: "json" };
 import settingsPermissions from "./settings-permissions.json" with { type: "json" };
 import connectedApps from "./connected-apps.json" with { type: "json" };
 import gateway from "./gateway.json" with { type: "json" };
@@ -63,7 +62,6 @@ export default mergeAreas(
   settingsStaff,
   settingsStaffChanges,
   settingsPermissions,
-  settingsDemoLinks,
   connectedApps,
   gateway,
   dashboard,

@@ -1,6 +1,6 @@
-/* What the demo site's account switcher, its Demo links page and its visitors send. */
+/* What the demo site is sent by its account switcher, its visitors and the sales desk. */
 import { z } from "zod";
-import { emailSchema } from "../shared/contact-fields";
+import { PAGE_SIZE, pageQuerySchema } from "../shared/paging";
 
 export const switchDemoAccountSchema = z.object({ userId: z.uuid() });
 export type SwitchDemoAccount = z.infer<typeof switchDemoAccountSchema>;
@@ -17,17 +17,31 @@ export const DEMO_BUSINESS_TYPES = [
 export type DemoBusinessType = (typeof DEMO_BUSINESS_TYPES)[number];
 
 export const DEMO_DAYS_MAX = 90;
+/** What the form starts with. */
+export const DEMO_DAYS_USUAL = 7;
 const demoDaysSchema = z.number().int().min(1).max(DEMO_DAYS_MAX);
 
-/** Who a personal demo link is for, and how long their demo lasts once they open it. */
+/**
+ * Who a personal demo link is for, and how long their demo lasts once they open
+ * it. The demo site is told no more about them than its welcome page shows.
+ */
 export const createDemoLinkSchema = z.object({
   visitorName: z.string().trim().min(1).max(120),
   company: z.string().trim().min(1).max(80),
-  email: emailSchema,
   businessType: z.enum(DEMO_BUSINESS_TYPES),
   days: demoDaysSchema,
 });
 export type CreateDemoLink = z.infer<typeof createDemoLinkSchema>;
+
+/** ?page= on the links, or ?ids=a,b for the ones a page already knows of. */
+export const demoLinksQuerySchema = pageQuerySchema.pick({ page: true }).extend({
+  ids: z
+    .string()
+    .transform((ids) => ids.split(","))
+    .pipe(z.array(z.uuid()).max(PAGE_SIZE))
+    .optional(),
+});
+export type DemoLinksQuery = z.infer<typeof demoLinksQuerySchema>;
 
 export const extendDemoLinkSchema = z.object({ days: demoDaysSchema });
 export type ExtendDemoLink = z.infer<typeof extendDemoLinkSchema>;

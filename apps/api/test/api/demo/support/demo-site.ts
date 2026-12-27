@@ -54,7 +54,7 @@ export interface DemoSite extends TestApp {
   /** cps_owner, as the keeper connects. */
   owner: Db;
   mainId: string;
-  /** Adds a link as the Director's page would, and returns its code. */
+  /** Adds a link as the sales desk would, and returns its code. */
   addLink: (subdomain: string, values?: Partial<LinkRow>) => Promise<string>;
   linkOf: (subdomain: string) => Promise<LinkRow | undefined>;
   allLinks: () => Promise<LinkRow[]>;
@@ -65,6 +65,8 @@ export interface DemoSite extends TestApp {
   agePasses: (subdomain: string) => Promise<void>;
   /** Signs a visitor into the copy the way their link does. */
   visit: (code: string) => Promise<string>;
+  /** What the sales desk's server sends about the links, with its key unless told otherwise. */
+  desk: (method: Method, path?: string, payload?: object, key?: string) => Promise<Answer>;
   /** A request as the portal at that address would send it. */
   ask: (subdomain: string, method: Method, url: string, sent?: Sent) => Promise<Answer>;
 }
@@ -73,7 +75,8 @@ const OPEN_URL = "/api/demo/entry/open";
 const ENTER_URL = "/api/demo/entry/enter";
 
 export async function startDemoSite(): Promise<DemoSite> {
-  const testApp = await startTestApp({ demoLinks: true });
+  const deskKey = newToken();
+  const testApp = await startTestApp({ demoLinks: { DEMO_DESK_KEY_HASH: hashToken(deskKey) } });
   const config = keeperConfig(testApp.config);
   const keeperApp = await createKeeperApp(config, {
     mailer: testApp.mail,
@@ -89,6 +92,14 @@ export async function startDemoSite(): Promise<DemoSite> {
     owner,
     mainId,
     ask: (...request) => inject(testApp.app, ...request),
+    desk: (method, path = "", payload, key = deskKey) =>
+      testApp.app.inject({
+        method,
+        url: `/api/demo/links${path}`,
+        payload,
+        remoteAddress: freshAddress(),
+        headers: { host: hostOf(config.DEMO_SUBDOMAIN), authorization: `Bearer ${key}` },
+      }),
     visit: async (code) => {
       const opened = await inject(testApp.app, config.DEMO_SUBDOMAIN, "POST", OPEN_URL, {
         payload: { code },
@@ -109,7 +120,6 @@ export async function startDemoSite(): Promise<DemoSite> {
           codeHash: hashToken(code),
           visitorName: "Lina Haddad",
           company: "Haddad Studio",
-          email: "lina@haddad.example",
           businessType: "marketing_agency",
           days: 7,
           copySubdomain,

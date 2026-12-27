@@ -1,6 +1,6 @@
 /* What the website sends the sales desk, and what the desk's own pages do with it. */
 import { z } from "zod";
-import { DEMO_BUSINESS_TYPES } from "../demo/requests";
+import { createDemoLinkSchema, DEMO_BUSINESS_TYPES } from "../demo/requests";
 import { emailSchema, optionalText, phoneSchema } from "../shared/contact-fields";
 import { pageQuerySchema } from "../shared/paging";
 
@@ -32,3 +32,7 @@ export type DemoRequestStatusChange = z.infer<typeof demoRequestStatusSchema>;
 
 export const demoRequestNoteSchema = z.object({ note: optionalText(DEMO_REQUEST_TEXT_MAX) });
 export type DemoRequestNote = z.infer<typeof demoRequestNoteSchema>;
+
+/** A demo for someone, with the address its link is sent to. That address stays on the desk. */
+export const createDemoSchema = createDemoLinkSchema.extend({ email: emailSchema });
+export type CreateDemo = z.infer<typeof createDemoSchema>;

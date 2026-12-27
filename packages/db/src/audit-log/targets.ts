@@ -7,7 +7,6 @@ import {
   bookingRequests,
   clientAccounts,
   contentPosts,
-  demoLinks,
   demoRequests,
   departments,
   forms,
@@ -89,7 +88,6 @@ const LOOKUPS: Record<string, Lookup> = {
   sign_up_request: fromTable(signUpRequests, signUpRequests.id, signUpRequests.companyName),
   user: fromTable(users, users.id, users.name, users.clientAccountId),
   department: fromTable(departments, departments.id, departments.name),
-  demo_link: fromTable(demoLinks, demoLinks.id, demoLinks.company),
   demo_request: fromTable(demoRequests, demoRequests.id, demoRequests.company),
   login_slide: fromTable(loginSlides, loginSlides.id, loginSlides.title),
 };

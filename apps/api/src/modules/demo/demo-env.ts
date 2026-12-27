@@ -16,8 +16,15 @@ const text = <T extends z.ZodType>(schema: T) =>
 export const demoEnv = {
   // Anyone signed in may switch to any account in the agency, to show each role's view.
   DEMO_MODE: flag,
-  // The main demo's Director can also give visitors links to demos of their own.
+  // Visitors can also get links to demos of their own, which the sales desk makes.
   DEMO_LINKS: flag,
+  // The SHA-256 of the key the sales desk runs them with. Without it, nobody can.
+  DEMO_DESK_KEY_HASH: text(
+    z
+      .string()
+      .regex(/^[0-9a-f]{64}$/)
+      .optional(),
+  ),
   DEMO_SUBDOMAIN: text(
     z
       .string()
@@ -28,8 +35,6 @@ export const demoEnv = {
   DEMO_CONTACT_URL: text(z.url({ protocol: /^https$/ }).default("https://cpsdesk.com/contact/")),
   // Demos that can be open at once.
   DEMO_LINKS_LIMIT: number(1, 200, 20),
-  // How long a demo lasts from its first opening, unless the Director picks otherwise.
-  DEMO_LINK_DAYS: number(1, 90, 7),
   // How long a link waits for its first opening.
   DEMO_LINK_UNOPENED_DAYS: number(1, 90, 14),
   // How long an ended demo is kept, in case the visitor gets more time.

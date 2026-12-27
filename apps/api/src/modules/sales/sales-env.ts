@@ -12,4 +12,7 @@ export const salesEnv = {
     .transform((value) => value === "true"),
   // The SHA-256 of the key the website sends requests with. Without it, none are taken.
   DEMO_REQUESTS_KEY_HASH: optional(z.string().regex(/^[0-9a-f]{64}$/)),
+  // The demo site the desk makes demos on, and the key that site knows the hash of.
+  DEMO_SITE_URL: optional(z.url({ protocol: /^https?$/ })),
+  DEMO_SITE_KEY: optional(z.string().regex(/^[\w-]{43}$/)),
 };

@@ -45,6 +45,8 @@ describe("demo requests across agencies", () => {
     const headers = { host: hostOf("acme"), origin: originOf("acme"), cookie };
     const list = await portal.app.inject({ url: "/api/sales/requests", headers });
     expect(list.statusCode).toBe(404);
+    const demos = await portal.app.inject({ url: "/api/sales/demos", headers });
+    expect(demos.statusCode).toBe(404);
     const intake = await portal.app.inject({
       method: "POST",
       url: "/api/sales/intake",

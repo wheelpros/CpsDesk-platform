@@ -1,7 +1,7 @@
 import type { Browser } from "@playwright/test";
 import { expect, test, type Page } from "../support/fixtures";
 import { expectFits, fill } from "../support/portal";
-import { deleteLink, demoUrl, directorPage, LANGUAGES, makeLink, stopLink } from "./demo-site";
+import { deleteLink, demoUrl, LANGUAGES, makeLink, stopLink } from "./demo-site";
 
 /** A copy is filled through the real API, which takes a slow machine a while. */
 const COPY_READY_MS = 90_000;
@@ -25,10 +25,10 @@ for (const { language, locale, text } of LANGUAGES) {
       page,
       browser,
       contextOptions,
+      request,
     }) => {
       test.setTimeout(COPY_READY_MS * 2);
-      const director = await directorPage(browser, contextOptions);
-      const { link, url } = await makeLink(director);
+      const { link, url } = await makeLink(request);
 
       await page.goto(url);
       await expect(heading(page)).toHaveText(text.welcome.title);
@@ -59,7 +59,7 @@ for (const { language, locale, text } of LANGUAGES) {
       await colleague.getByRole("button", { name: text.welcome.open }).click();
       await expect(colleague.getByRole("link", { name: text.talkToUs })).toBeVisible();
 
-      await stopLink(director, link);
+      await stopLink(request, link);
       await colleague.reload();
       await expect(heading(colleague)).toHaveText(text.ended.title);
 
@@ -69,7 +69,7 @@ for (const { language, locale, text } of LANGUAGES) {
       await expect(later.getByRole("link", { name: text.ended.ask })).toBeVisible();
       await expectFits(later);
 
-      await deleteLink(director, link);
+      await deleteLink(request, link);
       await later.reload();
       await expect(heading(later)).toHaveText(text.welcome.notFound);
       await expectFits(later);

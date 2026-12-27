@@ -1,73 +1,78 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, Post, Query } from "@nestjs/common";
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  Post,
+  Query,
+  UseGuards,
+} from "@nestjs/common";
 import {
   createDemoLinkSchema,
+  demoLinksQuerySchema,
   extendDemoLinkSchema,
-  pageQuerySchema,
   type CreateDemoLink,
   type DemoLink,
   type DemoLinkList,
+  type DemoLinksQuery,
   type ExtendDemoLink,
   type MadeDemoLink,
-  type PageQuery,
 } from "@cpsdesk/contracts";
-import type { Actor, AgencyRow } from "@cpsdesk/db";
-import { CurrentActor } from "../../../core/audit/current-actor";
+import type { AgencyRow } from "@cpsdesk/db";
+import { ProtocolRoute } from "../../../core/http/protocol-route";
 import { ZodPipe } from "../../../core/http/zod.pipe";
-import { RequirePermission } from "../../../core/permissions/permission.guard";
 import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
 import { DemoLinksService } from "./links.service";
+import { SalesDeskKeyGuard } from "./sales-desk-key.guard";
 
-/** Settings > Demo links. Only on the main demo; a 404 everywhere else. */
+/** Server to server: the sales desk runs the private demos from its own pages. No session opens these. */
 @Controller("demo/links")
-@RequirePermission("settings.manage")
+@UseGuards(SalesDeskKeyGuard)
 export class DemoLinksController {
   constructor(private readonly links: DemoLinksService) {}
 
   @Get()
+  @ProtocolRoute()
   list(
     @CurrentAgency() agency: AgencyRow,
-    @Query(new ZodPipe(pageQuerySchema)) { page }: PageQuery,
+    @Query(new ZodPipe(demoLinksQuerySchema)) query: DemoLinksQuery,
   ): Promise<DemoLinkList> {
-    return this.links.list(agency, page);
+    return this.links.list(agency.id, query);
   }
 
   @Post()
+  @ProtocolRoute()
   create(
     @CurrentAgency() agency: AgencyRow,
     @Body(new ZodPipe(createDemoLinkSchema)) input: CreateDemoLink,
-    @CurrentActor() actor: Actor,
   ): Promise<MadeDemoLink> {
-    return this.links.create(agency, input, actor);
+    return this.links.create(agency, input);
   }
 
   @Post(":id/extend")
+  @ProtocolRoute()
   @HttpCode(200)
   extend(
     @CurrentAgency() agency: AgencyRow,
     @Param("id") id: string,
     @Body(new ZodPipe(extendDemoLinkSchema)) { days }: ExtendDemoLink,
-    @CurrentActor() actor: Actor,
   ): Promise<DemoLink> {
-    return this.links.extend(agency, id, days, actor);
+    return this.links.extend(agency.id, id, days);
   }
 
   @Post(":id/stop")
+  @ProtocolRoute()
   @HttpCode(200)
-  stop(
-    @CurrentAgency() agency: AgencyRow,
-    @Param("id") id: string,
-    @CurrentActor() actor: Actor,
-  ): Promise<DemoLink> {
-    return this.links.stop(agency, id, actor);
+  stop(@CurrentAgency() agency: AgencyRow, @Param("id") id: string): Promise<DemoLink> {
+    return this.links.stop(agency.id, id);
   }
 
   @Delete(":id")
+  @ProtocolRoute()
   @HttpCode(204)
-  remove(
-    @CurrentAgency() agency: AgencyRow,
-    @Param("id") id: string,
-    @CurrentActor() actor: Actor,
-  ): Promise<void> {
-    return this.links.remove(agency, id, actor);
+  remove(@CurrentAgency() agency: AgencyRow, @Param("id") id: string): Promise<void> {
+    return this.links.remove(agency.id, id);
   }
 }

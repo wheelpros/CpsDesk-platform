@@ -1,7 +1,9 @@
 import type { DemoRequestPage, NewDemoRequest } from "@cpsdesk/contracts";
+import { agencyBySubdomain, auditEvents, createDb, eq, withTenant } from "@cpsdesk/db";
 import { hashToken, newToken } from "../../../../src/core/auth/tokens";
 import type { AppConfig } from "../../../../src/config";
 import { freshAddress, hostOf, originOf, signIn, startTestApp } from "../../support/test-app";
+import { startDemoSiteDouble } from "./demo-site-double";
 
 type Method = "GET" | "POST" | "PUT" | "DELETE";
 
@@ -22,8 +24,14 @@ export type SalesDesk = Awaited<ReturnType<typeof startSalesDesk>>;
 /** A running sales desk, with the ways its pages and the website's server talk to it. */
 export async function startSalesDesk(settings: Partial<AppConfig> = {}) {
   const requestsKey = newToken();
+  const demoSite = await startDemoSiteDouble();
   const testApp = await startTestApp({
-    salesDesk: { DEMO_REQUESTS_KEY_HASH: hashToken(requestsKey), ...settings },
+    salesDesk: {
+      DEMO_REQUESTS_KEY_HASH: hashToken(requestsKey),
+      DEMO_SITE_URL: demoSite.url,
+      DEMO_SITE_KEY: demoSite.key,
+      ...settings,
+    },
   });
   const cookies = {
     [DESK]: await signIn(testApp.app, DESK),
@@ -45,7 +53,22 @@ export async function startSalesDesk(settings: Partial<AppConfig> = {}) {
   return {
     ...testApp,
     requestsKey,
+    demoSite,
     ask,
+    /** What the desk's trail says about one kind of thing, oldest first. */
+    trail: async (targetType: string) => {
+      const { db, pool } = createDb(testApp.database.ownerUrl, 1);
+      const { id } = (await agencyBySubdomain(db, DESK))!;
+      const events = await withTenant(db, id, (tx) =>
+        tx
+          .select()
+          .from(auditEvents)
+          .where(eq(auditEvents.targetType, targetType))
+          .orderBy(auditEvents.createdAt),
+      );
+      await pool.end();
+      return events;
+    },
     /** Hands over a form as the website's server does. */
     send: (request: object = visitor, headers: Record<string, string> = {}) =>
       testApp.app.inject({
@@ -57,5 +80,9 @@ export async function startSalesDesk(settings: Partial<AppConfig> = {}) {
       }),
     list: async (query = "") =>
       (await ask("GET", `/api/sales/requests${query}`)).json<DemoRequestPage>(),
+    close: async () => {
+      await testApp.close();
+      await demoSite.close();
+    },
   };
 }

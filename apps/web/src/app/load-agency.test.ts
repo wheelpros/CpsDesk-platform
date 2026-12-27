@@ -58,7 +58,6 @@ it("dresses the sales desk alone in the website's look", async () => {
     support: { email: null, whatsapp: null },
     demo: false,
     signUpOpen: false,
-    givesDemoLinks: false,
     demoCopy: null,
   };
   const { dataset } = document.documentElement;

@@ -4,8 +4,8 @@ import type { DemoRequestPage, NewDemoRequest } from "@cpsdesk/contracts";
 import strings from "../../src/features/sales/site/sales-strings.json" with { type: "json" };
 import { api } from "../settings/settings-pages";
 import { agencyUrl } from "../support/environment";
-import { expect, type Page } from "../support/fixtures";
-import { serverKey } from "../support/server-keys";
+import type { Page } from "../support/fixtures";
+import { callServer } from "../support/server-to-server";
 
 /** The agency that plays the sales desk; see playwright.config.ts. */
 export const DESK = "acme";
@@ -32,15 +32,7 @@ export async function sendRequest(
     message: "Can our clients follow their cases online?",
     ...values,
   };
-  const { port } = new URL(salesUrl());
-  const answer = await request.post(`http://localhost:${port}/api/sales/intake`, {
-    headers: {
-      host: new URL(salesUrl()).host,
-      authorization: `Bearer ${serverKey("requests")}`,
-    },
-    data: visitor,
-  });
-  expect(answer.status(), await answer.text()).toBe(204);
+  await callServer(request, "requests", "POST", salesUrl("/api/sales/intake"), visitor);
   return visitor;
 }
 

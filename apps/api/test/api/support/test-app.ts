@@ -74,8 +74,8 @@ export async function startTestApp(
     sharedGoogle?: SharedGoogleConfig;
     s3?: boolean;
     demo?: boolean;
-    /** A demo site whose Director, in the first agency, gives out private demos. */
-    demoLinks?: boolean;
+    /** A demo site that makes private demos under the first agency, with the settings it needs. */
+    demoLinks?: Partial<AppConfig>;
     twoStep?: boolean;
     /** The sales desk instead of a portal, with the settings it needs. */
     salesDesk?: Partial<AppConfig>;
@@ -118,8 +118,12 @@ export async function startTestApp(
     LOG_LEVEL: (process.env.TEST_LOG_LEVEL as AppConfig["LOG_LEVEL"]) ?? "silent",
     TRUST_PROXY: false,
     ...siteDefaults,
-    DEMO_MODE: options.demo ?? options.demoLinks ?? false,
-    ...(options.demoLinks && { DEMO_LINKS: true, DEMO_SUBDOMAIN: demoAgencies[0]!.subdomain }),
+    DEMO_MODE: options.demo ?? Boolean(options.demoLinks),
+    ...(options.demoLinks && {
+      DEMO_LINKS: true,
+      DEMO_SUBDOMAIN: demoAgencies[0]!.subdomain,
+      ...options.demoLinks,
+    }),
     ...(options.salesDesk && { SALES_DESK: true, ...options.salesDesk }),
     TWO_STEP_SECRET: options.twoStep ? newToken() : undefined,
     WEB_URL_TEMPLATE: "https://{subdomain}.cpsdesk.test",

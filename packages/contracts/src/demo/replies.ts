@@ -31,7 +31,6 @@ export const demoLinkSchema = z.object({
   id: z.uuid(),
   visitorName: z.string(),
   company: z.string(),
-  email: z.string(),
   businessType: z.enum(DEMO_BUSINESS_TYPES),
   state: z.enum(DEMO_LINK_STATES),
   days: z.number().int(),
@@ -47,8 +46,6 @@ export const demoLinkListSchema = pageOf(demoLinkSchema).extend({
   /** Demos that can be open at once, and how many are. */
   limit: z.number().int(),
   active: z.number().int(),
-  /** The length the form starts with. */
-  usualDays: z.number().int(),
 });
 export type DemoLinkList = z.infer<typeof demoLinkListSchema>;
 

@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import type { AuditAction, CreateDemoLink } from "@cpsdesk/contracts";
+import { PAGE_SIZE, type CreateDemoLink, type DemoLinksQuery } from "@cpsdesk/contracts";
 import {
   and,
   count,
@@ -7,11 +7,10 @@ import {
   desc,
   eq,
   gt,
+  inArray,
   isNull,
-  recordAudit,
   sql,
   withTenant,
-  type Actor,
   type Db,
   type TenantTx,
 } from "@cpsdesk/db";
@@ -35,35 +34,35 @@ const open = and(
 export class DemoLinksRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
-  page(agencyId: string, page: number, size: number) {
+  page(agencyId: string, { page, ids }: DemoLinksQuery) {
+    const wanted = and(listed, ids && inArray(demoLinks.id, ids));
     return withTenant(this.db, agencyId, async (tx) => ({
       rows: await tx
         .select()
         .from(demoLinks)
-        .where(listed)
+        .where(wanted)
         .orderBy(desc(demoLinks.createdAt), desc(demoLinks.id))
-        .limit(size)
+        .limit(PAGE_SIZE)
         .offset(offsetOf(page)),
-      total: await countOf(tx, listed),
+      total: await countOf(tx, wanted),
       active: await countOf(tx, open),
     }));
   }
 
   /** The new link, or "full" when as many demos are open as may be at once. */
-  create(agencyId: string, link: NewLink, limit: number, actor: Actor) {
+  create(agencyId: string, link: NewLink, limit: number) {
     return withTenant(this.db, agencyId, async (tx): Promise<DemoLinkRow | "full"> => {
       if (await isFull(tx, agencyId, limit)) return "full";
       const [row] = await tx
         .insert(demoLinks)
         .values({ agencyId, ...link })
         .returning();
-      await audit(tx, actor, "demo_link.created", row!, { days: link.days });
       return row!;
     });
   }
 
   /** Adds days from its end, or from now once that has passed or it was stopped. */
-  extend(agencyId: string, id: string, days: number, limit: number, actor: Actor) {
+  extend(agencyId: string, id: string, days: number, limit: number) {
     return withTenant(
       this.db,
       agencyId,
@@ -79,7 +78,6 @@ export class DemoLinksRepository {
           .set({ endsAt: sql`${from} + make_interval(days => ${days})`, stoppedAt: null })
           .where(eq(demoLinks.id, id))
           .returning();
-        await audit(tx, actor, "demo_link.extended", row!, { days });
         return row!;
       },
     );
@@ -95,29 +93,26 @@ export class DemoLinksRepository {
     });
   }
 
-  async markStopped(agencyId: string, id: string, actor: Actor): Promise<DemoLinkRow | null> {
-    return this.mark(agencyId, id, { stoppedAt: new Date() }, "demo_link.stopped", actor);
+  markStopped(agencyId: string, id: string): Promise<DemoLinkRow | null> {
+    return this.mark(agencyId, id, { stoppedAt: new Date() });
   }
 
   /** Off the list. The keeper deletes the copy, then the link itself. */
-  async markDeleted(agencyId: string, id: string, actor: Actor): Promise<DemoLinkRow | null> {
-    return this.mark(agencyId, id, { deleteRequestedAt: new Date() }, "demo_link.deleted", actor);
+  markDeleted(agencyId: string, id: string): Promise<DemoLinkRow | null> {
+    return this.mark(agencyId, id, { deleteRequestedAt: new Date() });
   }
 
   private mark(
     agencyId: string,
     id: string,
     set: Partial<Pick<DemoLinkRow, "stoppedAt" | "deleteRequestedAt">>,
-    action: AuditAction,
-    actor: Actor,
-  ) {
+  ): Promise<DemoLinkRow | null> {
     return withTenant(this.db, agencyId, async (tx) => {
       const [row] = await tx
         .update(demoLinks)
         .set(set)
         .where(and(eq(demoLinks.id, id), listed))
         .returning();
-      if (row) await audit(tx, actor, action, row);
       return row ?? null;
     });
   }
@@ -144,12 +139,3 @@ async function lockLink(tx: TenantTx, id: string): Promise<DemoLinkRow | null> {
     .for("update");
   return row ?? null;
 }
-
-/** The trail names the company, not the visitor: it outlives a deleted link. */
-const audit = (
-  tx: TenantTx,
-  actor: Actor,
-  action: AuditAction,
-  { id, agencyId }: DemoLinkRow,
-  after?: { days: number },
-) => recordAudit(tx, agencyId, actor, { action, targetType: "demo_link", targetId: id, after });
