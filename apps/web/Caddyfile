@@ -22,8 +22,9 @@
 		default ""
 	}
 
-	# A private demo's link holds its code, so no request may repeat the address.
-	map {path} {referrer_policy} {
+	# A private demo's link holds its code, so no request may repeat the address. The headers are
+	# written last, when {path} is already /index.html, so this goes by the address asked for.
+	map {http.request.orig_uri.path} {referrer_policy} {
 		~^/(try|demo)(/|$) "no-referrer"
 		default "strict-origin-when-cross-origin"
 	}
