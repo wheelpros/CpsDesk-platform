@@ -35,9 +35,15 @@ export class AuthService {
     return user;
   }
 
-  /** For a person SignInGate lets in, or a demo visitor switching accounts. */
-  async startSession(agency: AgencyRow, user: UserRow, browser: Browser, actor: Actor) {
-    const session = await this.sessions.start(agency.id, user.id, browser, actor);
+  /** For a person SignInGate lets in, or a demo visitor, whose sessions end with their demo. */
+  async startSession(
+    agency: AgencyRow,
+    user: UserRow,
+    browser: Browser,
+    actor: Actor,
+    endsBy?: Date,
+  ) {
+    const session = await this.sessions.start(agency.id, user.id, browser, actor, endsBy);
     if (session.device === "new") {
       this.security.send(agency, user, "newDevice", browser.userAgent);
     }

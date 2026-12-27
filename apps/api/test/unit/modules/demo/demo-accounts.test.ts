@@ -4,8 +4,9 @@ import type { AgencyRow } from "@cpsdesk/db";
 import type { AppConfig } from "../../../../src/config";
 import type { AuthService } from "../../../../src/core/auth/auth.service";
 import type { ActiveSession } from "../../../../src/core/auth/sessions/session.service";
-import type { DemoRepository } from "../../../../src/modules/demo/demo.repository";
-import { DemoService } from "../../../../src/modules/demo/demo.service";
+import type { DemoAccountsRepository } from "../../../../src/modules/demo/accounts/accounts.repository";
+import type { DemoCopiesRepository } from "../../../../src/modules/demo/copies/copies.repository";
+import { DemoAccountsService } from "../../../../src/modules/demo/accounts/accounts.service";
 
 const untouchable = new Proxy(
   {},
@@ -16,10 +17,11 @@ const untouchable = new Proxy(
   },
 );
 
-describe("DemoService outside demo mode", () => {
-  const service = new DemoService(
-    untouchable as DemoRepository,
+describe("DemoAccountsService outside demo mode", () => {
+  const service = new DemoAccountsService(
+    untouchable as DemoAccountsRepository,
     untouchable as AuthService,
+    untouchable as DemoCopiesRepository,
     { DEMO_MODE: false } as AppConfig,
   );
   const actor = { userId: null, via: "browser" as const, ipAddress: null, requestId: null };

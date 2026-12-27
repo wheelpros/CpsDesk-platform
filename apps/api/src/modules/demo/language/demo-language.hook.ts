@@ -1,6 +1,6 @@
 import type { NestFastifyApplication } from "@nestjs/platform-fastify";
 import type { FastifyReply, FastifyRequest } from "fastify";
-import type { AppConfig } from "../../config";
+import type { AppConfig } from "../../../config";
 import { demoLanguageOf, inDemoLanguage } from "./demo-language";
 
 /**

@@ -227,6 +227,11 @@ export const AUDIT_ACTIONS = {
   "login_slide.removed": action("settings", { title: text }),
   "login_slide.reordered": action("settings"),
 
+  "demo_link.created": action("settings", { days: count }),
+  "demo_link.extended": action("settings", { days: count }),
+  "demo_link.stopped": action("settings"),
+  "demo_link.deleted": action("settings"),
+
   "staff.invited": action("settings", { name: text, email: text, role: status("role") }),
   "staff.invite_resent": action("settings"),
   "staff.updated": action("settings", {

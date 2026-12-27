@@ -105,7 +105,8 @@
       "disconnected": "Collegamenti chiusi",
       "eventDate": "Data dell'evento",
       "recipients": "Destinatari",
-      "handedOverTo": "Lavoro passato a"
+      "handedOverTo": "Lavoro passato a",
+      "days": "Giorni"
     },
     "status": {
       "project": {

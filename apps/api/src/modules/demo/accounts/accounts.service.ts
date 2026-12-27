@@ -1,12 +1,14 @@
 import { Inject, Injectable, NotFoundException } from "@nestjs/common";
 import type { DemoAccount } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
-import { APP_CONFIG, type AppConfig } from "../../config";
-import { AuthService } from "../../core/auth/auth.service";
-import type { Browser } from "../../core/auth/sessions/browser-sessions";
-import type { ActiveSession } from "../../core/auth/sessions/session.service";
-import type { UserRow } from "../../core/auth/sessions/sessions.repository";
-import { DemoRepository } from "./demo.repository";
+import { APP_CONFIG, type AppConfig } from "../../../config";
+import { AuthService } from "../../../core/auth/auth.service";
+import type { Browser } from "../../../core/auth/sessions/browser-sessions";
+import type { ActiveSession } from "../../../core/auth/sessions/session.service";
+import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
+import { DemoCopiesRepository } from "../copies/copies.repository";
+import { mayBeCopy } from "../demo-site";
+import { DemoAccountsRepository } from "./accounts.repository";
 
 const STAFF_ORDER = ["director", "super_admin", "admin", "account_manager"];
 
@@ -15,10 +17,11 @@ const STAFF_ORDER = ["director", "super_admin", "admin", "account_manager"];
  * agency, so a visitor can see each role's view. Everywhere else it doesn't exist.
  */
 @Injectable()
-export class DemoService {
+export class DemoAccountsService {
   constructor(
-    private readonly accounts: DemoRepository,
+    private readonly accounts: DemoAccountsRepository,
     private readonly auth: AuthService,
+    private readonly copies: DemoCopiesRepository,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
@@ -39,7 +42,8 @@ export class DemoService {
     this.requireDemo();
     const target = await this.accounts.findActive(agency.id, userId);
     if (!target) throw new NotFoundException("Not found");
-    const started = await this.auth.startSession(agency, target, browser, actor);
+    const copy = mayBeCopy(this.config, agency) ? await this.copies.find(agency.id) : null;
+    const started = await this.auth.startSession(agency, target, browser, actor, copy?.endsAt);
     await this.auth.signOut(agency.id, current.session.id, actor);
     return started;
   }

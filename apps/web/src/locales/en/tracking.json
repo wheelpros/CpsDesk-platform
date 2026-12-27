@@ -104,7 +104,8 @@
       "disconnected": "Connections ended",
       "eventDate": "Event date",
       "recipients": "Recipients",
-      "handedOverTo": "Work handed to"
+      "handedOverTo": "Work handed to",
+      "days": "Days"
     },
     "status": {
       "project": {

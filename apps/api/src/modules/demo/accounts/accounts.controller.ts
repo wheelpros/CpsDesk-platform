@@ -7,20 +7,20 @@ import {
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { FastifyReply } from "fastify";
-import { CurrentActor } from "../../core/audit/current-actor";
-import { CurrentSession } from "../../core/auth/auth.guard";
-import type { ActiveSession } from "../../core/auth/sessions/session.service";
-import { BrowserSessions } from "../../core/auth/sessions/browser-sessions";
-import type { ApiRequest } from "../../core/http/api-request";
-import { ZodPipe } from "../../core/http/zod.pipe";
-import { CurrentAgency } from "../../core/tenancy/tenant.guard";
-import { DemoService } from "./demo.service";
+import { CurrentActor } from "../../../core/audit/current-actor";
+import { CurrentSession } from "../../../core/auth/auth.guard";
+import type { ActiveSession } from "../../../core/auth/sessions/session.service";
+import { BrowserSessions } from "../../../core/auth/sessions/browser-sessions";
+import type { ApiRequest } from "../../../core/http/api-request";
+import { ZodPipe } from "../../../core/http/zod.pipe";
+import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
+import { DemoAccountsService } from "./accounts.service";
 
 /** The demo site's account switcher. A 404 unless DEMO_MODE is on. */
 @Controller("demo/accounts")
-export class DemoController {
+export class DemoAccountsController {
   constructor(
-    private readonly demo: DemoService,
+    private readonly demo: DemoAccountsService,
     private readonly browsers: BrowserSessions,
   ) {}
 

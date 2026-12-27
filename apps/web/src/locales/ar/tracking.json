@@ -108,7 +108,8 @@
       "disconnected": "الاتصالات المنتهية",
       "eventDate": "تاريخ الحدث",
       "recipients": "المستلمون",
-      "handedOverTo": "سُلّم العمل إلى"
+      "handedOverTo": "سُلّم العمل إلى",
+      "days": "الأيام"
     },
     "status": {
       "project": {

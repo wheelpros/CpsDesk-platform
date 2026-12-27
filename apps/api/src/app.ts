@@ -10,7 +10,7 @@ import { AppModule, type AppOptions } from "./app.module";
 import type { AppConfig } from "./config";
 import { registerSecurity } from "./core/http/security";
 import { assignRequestId } from "./core/logging/request-id";
-import { registerDemoLanguage } from "./modules/demo/demo-language.hook";
+import { registerDemoLanguage } from "./modules/demo/language/demo-language.hook";
 import { ineffectiveSwitches } from "./modules/oauth/mcp-switches";
 
 const BODY_LIMIT_BYTES = 1_000_000;

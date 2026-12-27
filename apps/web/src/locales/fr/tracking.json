@@ -105,7 +105,8 @@
       "disconnected": "Connexions fermées",
       "eventDate": "Date de l'événement",
       "recipients": "Destinataires",
-      "handedOverTo": "Travail transféré à"
+      "handedOverTo": "Travail transféré à",
+      "days": "Jours"
     },
     "status": {
       "project": {
