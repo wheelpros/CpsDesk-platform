@@ -37,7 +37,7 @@ export function GoogleSignUpPage() {
     <PlainAuthLayout title={t("auth.googleSignUpTitle")} switchPrompt={<LogInPrompt />}>
       {newcomer.isPending ? (
         <p role="status" className="text-center text-sm text-ink-muted">
-          {t("shared.loading")}
+          {t("loading")}
         </p>
       ) : isExpired(newcomer.error) ? (
         <>
