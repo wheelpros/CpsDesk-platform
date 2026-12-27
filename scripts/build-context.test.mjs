@@ -17,6 +17,7 @@ test("the shared Docker context excludes local credentials, sessions and backups
     "apps/api/src/main.ts",
     "apps/connect/sql/001_registry.sql",
     "apps/connect/src/main.ts",
+    "apps/login/src/main.ts",
   ];
   const omit = [
     ".env",
@@ -25,6 +26,7 @@ test("the shared Docker context excludes local credentials, sessions and backups
     "apps/api/.env",
     "apps/connect/.env",
     "apps/connect/.env.production",
+    "apps/login/.env",
     ".npmrc",
     "apps/web/e2e/.auth/account.json",
     "local/key.pem",
