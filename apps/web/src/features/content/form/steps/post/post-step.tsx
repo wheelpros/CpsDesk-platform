@@ -1,16 +1,19 @@
 import {
-  CONTENT_FILE_LIMIT,
+  CONTENT_CAPTION_TEXT_MAX_LENGTH,
+  CONTENT_LINK_MAX_LENGTH,
   type ContentFileKind,
   type ContentOptions,
   type StaffPost,
 } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
+import { LinkField } from "@/features/work-form/fields/link-field";
+import { RichTextField } from "@/features/work-form/fields/rich-text-field";
 import { WorkStepHeading } from "@/features/work-form/work-step-heading";
-import { FilesBlock } from "@/shared/ui/files/files-block";
-import { FilesField, type FileChanges } from "@/shared/ui/files/files-field";
+import type { FileChanges } from "@/shared/ui/files/files-field";
 import { FormCard } from "@/shared/ui/form-steps/form-card";
-import { PostComposition } from "./post-composition";
+import type { PostFormValues } from "../../model/post-form-schema";
 import { PostDetailsFields } from "./post-details-fields";
+import { PostMediaFields } from "./post-media-fields";
 
 interface PostStepProps {
   options: ContentOptions;
@@ -21,7 +24,7 @@ interface PostStepProps {
   disabled: boolean;
 }
 
-/** Step one: who it is for, and its pictures, words and files as the client will see them. */
+/** Step one: who it is for, its words, then its pictures and files as the client will see them. */
 export function PostStep(props: PostStepProps) {
   const { options, post, files, onFiles, onClient, disabled } = props;
   const { t } = useTranslation();
@@ -37,26 +40,15 @@ export function PostStep(props: PostStepProps) {
         />
       </FormCard>
       <FormCard>
-        <PostComposition
-          saved={post?.images ?? []}
-          images={files.image}
-          onImages={onFiles("image")}
-          disabled={disabled}
+        <RichTextField<PostFormValues>
+          name="caption"
+          label={t("content.form.caption")}
+          maxText={CONTENT_CAPTION_TEXT_MAX_LENGTH}
         />
+        <LinkField maxLength={CONTENT_LINK_MAX_LENGTH} />
       </FormCard>
       <FormCard>
-        <FilesBlock title={t("content.form.clientFiles")} hint={t("content.form.clientFilesHint")}>
-          <FilesField
-            uploadLabel={t("projects.files.addClientFiles")}
-            hint={t("projects.files.documentHint")}
-            accepts="documents"
-            limit={CONTENT_FILE_LIMIT}
-            existing={post?.clientFiles ?? []}
-            changes={files.client}
-            onChange={onFiles("client")}
-            disabled={disabled}
-          />
-        </FilesBlock>
+        <PostMediaFields post={post} files={files} onFiles={onFiles} disabled={disabled} />
       </FormCard>
     </div>
   );
