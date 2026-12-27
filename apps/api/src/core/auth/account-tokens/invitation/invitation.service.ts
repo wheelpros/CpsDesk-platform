@@ -50,12 +50,15 @@ export class InvitationService {
   }
 
   async details(agencyId: string, token: string): Promise<Invitation> {
-    const found = await this.tokens.findLive(agencyId, hashToken(token), "invite");
-    if (!found) throw new GoneException(LINK_GONE);
+    const found = await this.live(agencyId, token);
     const invitedBy = found.token.createdBy
       ? await this.tokens.nameOf(agencyId, found.token.createdBy)
       : null;
     return { email: found.user.email, name: found.user.name, invitedBy };
+  }
+
+  async invitedUserId(agencyId: string, token: string): Promise<string> {
+    return (await this.live(agencyId, token)).user.id;
   }
 
   /** Sets the name and first password; the caller signs the person in. */
@@ -73,5 +76,11 @@ export class InvitationService {
     );
     if (!user) throw new GoneException(LINK_GONE);
     return user;
+  }
+
+  private async live(agencyId: string, token: string) {
+    const found = await this.tokens.findLive(agencyId, hashToken(token), "invite");
+    if (!found) throw new GoneException(LINK_GONE);
+    return found;
   }
 }

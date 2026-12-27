@@ -26,6 +26,7 @@ const director = {
   subject: "google-director-acme",
   email: demoEmail("director", "acme"),
   emailVerified: true,
+  name: "Dina Director",
 };
 
 /** Opens an address of the portal, whatever host the redirect named. */
@@ -90,11 +91,18 @@ describe("signing in through the shared Google service", () => {
     expect(me.json().email).toBe(director.email);
   });
 
-  it("still turns away someone without an account here", async () => {
-    const { toService } = await pressGoogle();
+  it("passes on the name and email of someone who can only ask for an account", async () => {
+    const { toService, cookie } = await pressGoogle();
     const back = await agreeAtGoogle(toService, { ...director, email: "stranger@gmail.com" });
     const callback = await openPortal(back.href);
-    expect(callback.headers.location).toBe(`http://${hostOf("acme")}/sign-in?error=google`);
+    const done = await openPortal(callback.headers.location as string, cookie);
+    expect(done.headers.location).toBe("/sign-up/google");
+    const waiting = done.cookies.find(({ name }) => name === "cps_google_newcomer")!;
+    const newcomer = await openPortal(
+      "/api/sign-up/google",
+      `cps_google_newcomer=${waiting.value}`,
+    );
+    expect(newcomer.json()).toMatchObject({ email: "stranger@gmail.com", name: "Dina Director" });
   });
 
   // Someone running another portal starts an attempt here, then has a victim agree to it over there.

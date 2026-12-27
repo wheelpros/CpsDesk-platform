@@ -123,9 +123,8 @@ describe("signing in with Google", () => {
   });
 
   it.each([
-    ["an email with no account here", { email: "stranger@gmail.com" }],
-    ["another agency's person", { email: demoEmail("director", "beta") }],
     ["an unverified email", { email: demoEmail("admin", "acme"), emailVerified: false }],
+    ["an unverified newcomer", { email: "stranger@gmail.com", emailVerified: false }],
     ["a replayed nonce", { email: demoEmail("admin", "acme"), nonce: "not-the-nonce" }],
   ])("turns away %s, back to the sign-in page", async (_, identity) => {
     const { back } = await signInWithGoogle("acme", { subject: "google-x", ...identity });

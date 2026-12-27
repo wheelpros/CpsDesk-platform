@@ -1,16 +1,37 @@
-import { Controller, Get, Inject, NotFoundException, Query, Req, Res } from "@nestjs/common";
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Inject,
+  NotFoundException,
+  Post,
+  Query,
+  Req,
+  Res,
+} from "@nestjs/common";
 import { RouteConfig } from "@nestjs/platform-fastify";
-import { safeRedirect } from "@cpsdesk/contracts";
+import {
+  checkAccountTokenSchema,
+  safeRedirect,
+  type CheckAccountToken,
+  type GoogleStart,
+} from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { FastifyReply } from "fastify";
 import { APP_CONFIG, offersGoogle, type AppConfig } from "../../../config";
 import { CurrentActor } from "../../audit/current-actor";
 import type { ApiRequest } from "../../http/api-request";
+import { ZodPipe } from "../../http/zod.pipe";
 import { CurrentAgency, NoTenant } from "../../tenancy/tenant.guard";
 import { Public } from "../auth.guard";
 import { BrowserSessions } from "../sessions/browser-sessions";
-import { hostCookieName, sessionCookieOptions } from "../sessions/session-cookie";
+import { sessionCookieOptions } from "../sessions/session-cookie";
 import { SIGN_IN_RATE_LIMIT } from "../sign-in-rate-limit";
+import { InvitationService } from "../account-tokens/invitation/invitation.service";
+import { googleCookieName, newcomerCookieName } from "./google-cookies";
+import { NEWCOMER_SECONDS } from "./google-newcomers.repository";
 import { GoogleSignInService } from "./google-sign-in.service";
 
 const ATTEMPT_SECONDS = 10 * 60;
@@ -20,6 +41,7 @@ const ATTEMPT_SECONDS = 10 * 60;
 export class GoogleController {
   constructor(
     private readonly google: GoogleSignInService,
+    private readonly invitations: InvitationService,
     private readonly browsers: BrowserSessions,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
@@ -33,17 +55,33 @@ export class GoogleController {
     @Res() reply: FastifyReply,
   ) {
     this.requireEnabled();
-    const returnOrigin = `${request.protocol}://${request.host}`;
-    const { url, browserToken } = await this.google.start(
-      agency,
-      returnOrigin,
-      safeRedirect(redirect),
-    );
-    reply.setCookie(this.browserCookie(), browserToken, {
-      ...sessionCookieOptions(this.config),
-      maxAge: ATTEMPT_SECONDS,
+    const { url, browserToken } = await this.google.start(agency, originOf(request), {
+      redirectPath: safeRedirect(redirect),
     });
+    this.remember(reply, googleCookieName(this.config), browserToken, ATTEMPT_SECONDS);
     return reply.redirect(url.toString(), 302);
+  }
+
+  /**
+   * From an invitation page: only the invited person's Google account can finish.
+   * The link's secret comes in the body, so no address or log holds it.
+   */
+  @Post("start-invited")
+  @RouteConfig(SIGN_IN_RATE_LIMIT)
+  @HttpCode(HttpStatus.OK)
+  async startInvited(
+    @CurrentAgency() agency: AgencyRow,
+    @Body(new ZodPipe(checkAccountTokenSchema)) input: CheckAccountToken,
+    @Req() request: ApiRequest,
+    @Res({ passthrough: true }) reply: FastifyReply,
+  ): Promise<GoogleStart> {
+    this.requireEnabled();
+    const invitedUserId = await this.invitations.invitedUserId(agency.id, input.token);
+    const { url, browserToken } = await this.google.start(agency, originOf(request), {
+      invitedUserId,
+    });
+    this.remember(reply, googleCookieName(this.config), browserToken, ATTEMPT_SECONDS);
+    return { url: url.toString() };
   }
 
   /** Where Google, or the shared sign-in service, sends people back: one address per server. */
@@ -73,8 +111,9 @@ export class GoogleController {
     @CurrentActor() actor: Actor,
   ) {
     this.requireEnabled();
-    const browserToken = request.cookies?.[this.browserCookie()];
-    const signedIn =
+    const cookie = googleCookieName(this.config);
+    const browserToken = request.cookies?.[cookie];
+    const arrival =
       typeof code === "string"
         ? await this.google.finish(
             agency,
@@ -85,12 +124,16 @@ export class GoogleController {
           )
         : null;
 
-    reply.clearCookie(this.browserCookie(), sessionCookieOptions(this.config));
-    if (!signedIn) return reply.redirect("/sign-in?error=google", 302);
+    reply.clearCookie(cookie, sessionCookieOptions(this.config));
+    if (!arrival) return reply.redirect("/sign-in?error=google", 302);
+    if (arrival.kind === "newcomer") {
+      this.remember(reply, newcomerCookieName(this.config), arrival.token, NEWCOMER_SECONDS);
+      return reply.redirect("/sign-up/google", 302);
+    }
 
-    const target = safeRedirect(signedIn.redirectPath);
-    const { kind } = signedIn.admission;
-    this.browsers.admit(reply, signedIn.admission);
+    const target = safeRedirect(arrival.redirectPath);
+    const { kind } = arrival.admission;
+    this.browsers.admit(reply, arrival.admission);
     return reply.redirect(kind === "signed_in" ? target : twoStepUrl(target), 302);
   }
 
@@ -98,11 +141,12 @@ export class GoogleController {
     if (!offersGoogle(this.config)) throw new NotFoundException("Not found");
   }
 
-  /** Ties the round trip through Google to the browser that started it. */
-  private browserCookie() {
-    return hostCookieName(this.config, "cps_google");
+  private remember(reply: FastifyReply, cookie: string, secret: string, maxAge: number) {
+    reply.setCookie(cookie, secret, { ...sessionCookieOptions(this.config), maxAge });
   }
 }
+
+const originOf = (request: ApiRequest) => `${request.protocol}://${request.host}`;
 
 const twoStepUrl = (target: string) =>
   target === "/" ? "/two-step" : `/two-step?redirect=${encodeURIComponent(target)}`;
