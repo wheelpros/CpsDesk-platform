@@ -46,7 +46,7 @@ describe("an email the mail server doesn't take", () => {
   it("is tried again later, and reported once it gets through", async () => {
     const send = vi.fn().mockRejectedValueOnce(refused({ code: "ECONNREFUSED" }));
     const { jobs, service, outcomes } = serviceWith(send.mockResolvedValue(undefined));
-    service.sendInBackground(mail, link);
+    service.sendInBackground(link.agencyId, mail, link);
     await vi.waitFor(() => expect(jobs.delays).toEqual([30_000]));
     await jobs.runAll();
     expect(send).toHaveBeenCalledTimes(2);
@@ -56,7 +56,7 @@ describe("an email the mail server doesn't take", () => {
   it("is given up after the last retry, each one waiting longer", async () => {
     const send = vi.fn().mockRejectedValue(refused({ code: "ETIMEDOUT" }));
     const { jobs, service } = serviceWith(send);
-    service.sendInBackground(mail);
+    service.sendInBackground(link.agencyId, mail);
     await vi.waitFor(() => expect(jobs.delays).toHaveLength(1));
     await jobs.runAll();
     expect(send).toHaveBeenCalledTimes(5);
@@ -66,7 +66,7 @@ describe("an email the mail server doesn't take", () => {
   it("is not tried again when the server refused it for good", async () => {
     const send = vi.fn().mockRejectedValue(refused({ code: "EENVELOPE", responseCode: 550 }));
     const { jobs, service, outcomes } = serviceWith(send);
-    service.sendInBackground(mail, link);
+    service.sendInBackground(link.agencyId, mail, link);
     await vi.waitFor(() => expect(outcomes).toEqual([false]));
     await service.settled();
     expect(jobs.delays).toEqual([]);
@@ -75,7 +75,7 @@ describe("an email the mail server doesn't take", () => {
   it("is tried again when only our own login was refused", async () => {
     const send = vi.fn().mockRejectedValue(refused({ code: "EAUTH", responseCode: 535 }));
     const { jobs, service } = serviceWith(send);
-    service.sendInBackground(mail);
+    service.sendInBackground(link.agencyId, mail);
     await vi.waitFor(() => expect(jobs.delays).toHaveLength(1));
   });
 });

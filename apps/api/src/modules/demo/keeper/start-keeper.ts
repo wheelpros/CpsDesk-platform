@@ -17,6 +17,8 @@ export function keeperConfig(config: AppConfig): AppConfig {
   if (!config.DEMO_LINKS) throw new Error("DEMO_LINKS is off: this site gives out no demos.");
   return {
     ...config,
+    // A visitor's limits aren't for the one who fills the copy.
+    DEMO_LINKS: false,
     REDIS_URL: undefined,
     MCP_PILOT: false,
     // It signs in and writes far faster than a person.

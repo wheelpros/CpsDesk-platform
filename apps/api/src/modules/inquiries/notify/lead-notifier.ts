@@ -39,6 +39,7 @@ export class LeadNotifier {
     const locale = owner.locale ?? agency.defaultLocale;
     const path = `/inquiries/${lead.inquiry.id}?lead=${lead.id}`;
     this.mail.sendInBackground(
+      agency.id,
       leadEmail({
         locale,
         brand: { name: agencyNameIn(agency, locale), color: agency.brandColor },

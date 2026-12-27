@@ -17,6 +17,13 @@ export const agencyBrandSchema = z.object({
 });
 export type AgencyBrand = z.infer<typeof agencyBrandSchema>;
 
+/** Until when a visitor's copy of the demo answers, and where to ask for more. */
+const demoCopySchema = z.object({
+  endsAt: z.iso.datetime(),
+  ended: z.boolean(),
+  contactUrl: z.url(),
+});
+
 /** The agency the current host name belongs to: what the shell needs to brand itself. */
 export const agencySchema = z.object({
   id: z.uuid(),
@@ -35,6 +42,12 @@ export const agencySchema = z.object({
   support: z.object({ email: z.string().nullable(), whatsapp: z.string().nullable() }),
   /** A demo site, where signed-in people can switch accounts to see each role. */
   demo: z.boolean(),
+  /** Whether someone new can ask for a client account here. */
+  signUpOpen: z.boolean(),
+  /** The demo whose Director gives visitors personal links. */
+  givesDemoLinks: z.boolean(),
+  /** Set on a visitor's own copy of the demo only. */
+  demoCopy: demoCopySchema.nullable(),
 });
 export type Agency = z.infer<typeof agencySchema>;
 

@@ -2,6 +2,7 @@ import {
   accountTokens,
   agencyBySubdomain,
   createDb,
+  demoCopies,
   demoLinks,
   eq,
   sql,
@@ -20,11 +21,13 @@ const DAY = 86_400_000;
 export const daysFromNow = (days: number) => new Date(Date.now() + days * DAY);
 
 type LinkRow = typeof demoLinks.$inferSelect;
+type CopyRow = typeof demoCopies.$inferSelect;
 type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 type Answer = Awaited<ReturnType<typeof inject>>;
 interface Sent {
   cookie?: string;
-  payload?: object;
+  payload?: object | string;
+  headers?: Record<string, string>;
 }
 
 const inject = (
@@ -32,14 +35,14 @@ const inject = (
   subdomain: string,
   method: Method,
   url: string,
-  { cookie = "", payload }: Sent = {},
+  { cookie = "", payload, headers }: Sent = {},
 ) =>
   app.inject({
     method,
     url,
     payload,
     remoteAddress: freshAddress(),
-    headers: { host: hostOf(subdomain), origin: originOf(subdomain), cookie },
+    headers: { host: hostOf(subdomain), origin: originOf(subdomain), cookie, ...headers },
   });
 
 export const sessionIn = (answer: Answer) =>
@@ -56,12 +59,18 @@ export interface DemoSite extends TestApp {
   linkOf: (subdomain: string) => Promise<LinkRow | undefined>;
   allLinks: () => Promise<LinkRow[]>;
   changeLink: (subdomain: string, values: Partial<LinkRow>) => Promise<void>;
+  changeCopy: (subdomain: string, values: Partial<CopyRow>) => Promise<void>;
   idOf: (subdomain: string) => Promise<string>;
   /** Makes every pass into a copy a minute older than it is. */
   agePasses: (subdomain: string) => Promise<void>;
+  /** Signs a visitor into the copy the way their link does. */
+  visit: (code: string) => Promise<string>;
   /** A request as the portal at that address would send it. */
   ask: (subdomain: string, method: Method, url: string, sent?: Sent) => Promise<Answer>;
 }
+
+const OPEN_URL = "/api/demo/entry/open";
+const ENTER_URL = "/api/demo/entry/enter";
 
 export async function startDemoSite(): Promise<DemoSite> {
   const testApp = await startTestApp({ demoLinks: true });
@@ -81,6 +90,16 @@ export async function startDemoSite(): Promise<DemoSite> {
     owner,
     mainId,
     ask: (...request) => inject(testApp.app, ...request),
+    visit: async (code) => {
+      const opened = await inject(testApp.app, config.DEMO_SUBDOMAIN, "POST", OPEN_URL, {
+        payload: { code },
+      });
+      const { hostname, hash } = new URL(opened.json<{ url: string }>().url);
+      const entered = await inject(testApp.app, hostname.split(".")[0]!, "POST", ENTER_URL, {
+        payload: { pass: hash.slice(1) },
+      });
+      return sessionIn(entered);
+    },
     keeper: new DemoKeeper(owner, keeperApp, config),
     addLink: async (copySubdomain, values) => {
       const code = newToken();
@@ -110,6 +129,9 @@ export async function startDemoSite(): Promise<DemoSite> {
       }),
     allLinks: () => inMain((tx) => tx.select().from(demoLinks)),
     idOf,
+    changeCopy: async (subdomain, values) => {
+      await withTenant(owner, await idOf(subdomain), (tx) => tx.update(demoCopies).set(values));
+    },
     agePasses: async (subdomain) => {
       await withTenant(owner, await idOf(subdomain), (tx) =>
         tx

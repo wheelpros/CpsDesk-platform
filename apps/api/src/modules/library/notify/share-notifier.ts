@@ -33,6 +33,7 @@ export class ShareNotifier {
     for (const person of await this.preferences.wantingEmail(agency.id, people, "files")) {
       const locale = person.locale ?? agency.defaultLocale;
       this.mail.sendInBackground(
+        agency.id,
         shareEmail({
           locale,
           brand: { name: agencyNameIn(agency, locale), color: agency.brandColor },

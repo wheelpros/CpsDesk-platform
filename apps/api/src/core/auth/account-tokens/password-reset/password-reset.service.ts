@@ -50,6 +50,7 @@ export class PasswordResetService {
       "auth.password_reset_requested",
     );
     this.mail.sendInBackground(
+      agency.id,
       passwordResetEmail({
         locale: user.locale ?? agency.defaultLocale,
         brand: { name: agencyNameIn(agency, user.locale), color: agency.brandColor },

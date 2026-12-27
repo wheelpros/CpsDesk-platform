@@ -23,7 +23,7 @@ export class EmailCodeMailer {
       code,
       closing: [copy.footnote(minutes), copy.notYou],
     });
-    this.mail.sendInBackground({
+    this.mail.sendInBackground(agency.id, {
       fromName: brand.name,
       to: user.email,
       subject: copy.subject,

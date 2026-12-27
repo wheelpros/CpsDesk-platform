@@ -1,8 +1,10 @@
-import { Injectable, Logger } from "@nestjs/common";
+import { Inject, Injectable, Logger } from "@nestjs/common";
 import type { SignUp } from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
+import { APP_CONFIG, takesSignUps, type AppConfig } from "../../config";
 import { evenAnswer } from "../../core/auth/even-answer";
 import { SessionsRepository } from "../../core/auth/sessions/sessions.repository";
+import { notFound } from "../../core/http/not-found";
 import { AudienceService } from "../notifications/audience/audience.service";
 import { NotificationRecorder } from "../notifications/record/notification-recorder";
 import { SignUpRepository } from "./sign-up.repository";
@@ -16,6 +18,7 @@ export class SignUpService {
     private readonly accounts: SessionsRepository,
     private readonly audience: AudienceService,
     private readonly notifications: NotificationRecorder,
+    @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
   /**
@@ -24,6 +27,7 @@ export class SignUpService {
    * can't be used to find out who is a client here.
    */
   request(agencyId: string, input: SignUp, actor: Actor): Promise<void> {
+    if (!takesSignUps(this.config)) throw notFound();
     return evenAnswer(this.record(agencyId, input, actor));
   }
 

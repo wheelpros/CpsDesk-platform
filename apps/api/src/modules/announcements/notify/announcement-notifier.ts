@@ -41,6 +41,7 @@ export class AnnouncementNotifier {
     for (const person of emailed) {
       const locale = person.locale ?? agency.defaultLocale;
       this.mail.sendInBackground(
+        agency.id,
         announcementEmail({
           locale,
           brand: { name: agencyNameIn(agency, locale), color: agency.brandColor },

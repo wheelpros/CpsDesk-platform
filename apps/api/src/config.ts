@@ -208,6 +208,9 @@ export function directGoogleConfig(config: AppConfig): GoogleClientConfig | null
   };
 }
 
+/** A demo site with personal links shows the demo to invited visitors only. */
+export const takesSignUps = (config: AppConfig): boolean => !config.DEMO_LINKS;
+
 /** Whether people can sign in with Google here, by either route. */
 export const offersGoogle = (config: AppConfig): boolean =>
   Boolean(sharedGoogleConfig(config) ?? directGoogleConfig(config));

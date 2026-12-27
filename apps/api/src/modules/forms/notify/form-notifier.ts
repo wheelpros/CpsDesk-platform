@@ -123,6 +123,7 @@ export class FormNotifier {
   private email(agency: AgencyRow, notice: FormNotice, person: UserRow): void {
     const locale = person.locale ?? agency.defaultLocale;
     this.mail.sendInBackground(
+      agency.id,
       formEmail({
         event: notice.event,
         locale,

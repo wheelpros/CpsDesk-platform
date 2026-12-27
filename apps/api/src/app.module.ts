@@ -1,6 +1,6 @@
 import { McpModule } from "./modules/mcp/mcp.module";
 import { Module, type DynamicModule } from "@nestjs/common";
-import { APP_FILTER, APP_GUARD } from "@nestjs/core";
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from "@nestjs/core";
 import { APP_CONFIG, type AppConfig } from "./config";
 import { AuthGuard } from "./core/auth/auth.guard";
 import { AuthModule } from "./core/auth/auth.module";
@@ -42,7 +42,10 @@ import { SettingsModule } from "./modules/settings/settings.module";
 import { ShellModule } from "./modules/shell/shell.module";
 import { SignUpModule } from "./modules/sign-up/sign-up.module";
 import { HealthModule } from "./modules/health/health.module";
+import { DemoCopiesModule } from "./modules/demo/copies/copies.module";
 import { DemoModule } from "./modules/demo/demo.module";
+import { DemoCopyGuard } from "./modules/demo/limits/demo-copy.guard";
+import { DemoCountsInterceptor } from "./modules/demo/limits/demo-counts.interceptor";
 
 /** Stand-ins for outside services: for tests, and for filling a demo in silence. */
 export interface AppOptions {
@@ -90,16 +93,20 @@ export class AppModule {
         ReportsModule,
         SettingsModule,
         HealthModule,
+        DemoCopiesModule,
         DemoModule,
         ...(config.MCP_PILOT ? [McpModule.register(config.MCP_PUBLIC_INQUIRIES)] : []),
       ],
       providers: [
         { provide: APP_CONFIG, useValue: config },
-        // Order matters: agency from host, then same-origin writes, then the session, then the permission.
+        // Order matters: agency from host, then same-origin writes, then the session, then the
+        // permission, then the limits of a visitor's demo.
         { provide: APP_GUARD, useClass: TenantGuard },
         { provide: APP_GUARD, useClass: OriginGuard },
         { provide: APP_GUARD, useClass: AuthGuard },
         { provide: APP_GUARD, useClass: PermissionGuard },
+        { provide: APP_GUARD, useClass: DemoCopyGuard },
+        { provide: APP_INTERCEPTOR, useClass: DemoCountsInterceptor },
         { provide: APP_FILTER, useClass: ApiErrorFilter },
       ],
       exports: [APP_CONFIG],

@@ -114,6 +114,7 @@ export class BookingRequestsService {
   ) {
     const locale = recipient.locale ?? agency.defaultLocale;
     this.mail.sendInBackground(
+      agency.id,
       bookingLinkEmail({
         locale,
         brand: { name: agencyNameIn(agency, locale), color: agency.brandColor },

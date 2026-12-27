@@ -194,6 +194,7 @@ export class MeetingNotifier {
     for (const recipient of to) {
       const locale = recipient.locale ?? agency.defaultLocale;
       this.mail.sendInBackground(
+        agency.id,
         meetingEmail({
           event,
           locale,

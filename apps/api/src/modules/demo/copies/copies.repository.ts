@@ -2,6 +2,8 @@ import { Inject, Injectable } from "@nestjs/common";
 import { demoCopies, eq, isNull, sessions, withTenant, type Db } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 
+const TOUCH_EVERY_MS = 5 * 60 * 1000;
+
 export type DemoCopyRow = typeof demoCopies.$inferSelect;
 
 /** A visitor's copy, seen from inside it. The id always comes from the host or from the copy's own link. */
@@ -15,6 +17,15 @@ export class DemoCopiesRepository {
       const rows = await tx.select().from(demoCopies).where(eq(demoCopies.agencyId, copyId));
       return rows[0] ?? null;
     });
+  }
+
+  /** Notes that the copy is in use, at most every few minutes: it runs on every request. */
+  async touch({ agencyId, lastUsedAt }: DemoCopyRow): Promise<void> {
+    const now = new Date();
+    if (lastUsedAt && now.getTime() - lastUsedAt.getTime() < TOUCH_EVERY_MS) return;
+    await withTenant(this.db, agencyId, (tx) =>
+      tx.update(demoCopies).set({ lastUsedAt: now }).where(eq(demoCopies.agencyId, agencyId)),
+    );
   }
 
   async setEnd(copyId: string, endsAt: Date): Promise<void> {

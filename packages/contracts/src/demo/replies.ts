@@ -71,3 +71,31 @@ export type DemoInvitation = z.infer<typeof demoInvitationSchema>;
 /** The demo's own address, with a pass that works once and for a minute. */
 export const demoDoorSchema = z.object({ url: z.url() });
 export type DemoDoor = z.infer<typeof demoDoorSchema>;
+
+/**
+ * What a visitor's additions and deletions are counted by: a page each, and
+ * apart from it the phases of a project, the lines of a report and the notes
+ * on an inquiry.
+ */
+export const DEMO_COUNTERS = [
+  "activities",
+  "announcements",
+  "clients",
+  "content",
+  "forms",
+  "inquiries",
+  "meetings",
+  "messages",
+  "notes",
+  "phases",
+  "projects",
+  "reports",
+] as const;
+export type DemoCounter = (typeof DEMO_COUNTERS)[number];
+
+/** How many items a visitor can still add and delete, by counter. */
+export const demoAllowanceSchema = z.record(
+  z.enum(DEMO_COUNTERS),
+  z.object({ additions: z.number().int(), deletions: z.number().int() }),
+);
+export type DemoAllowance = z.infer<typeof demoAllowanceSchema>;

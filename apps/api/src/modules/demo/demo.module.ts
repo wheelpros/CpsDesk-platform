@@ -2,24 +2,37 @@ import { Module } from "@nestjs/common";
 import { DemoAccountsController } from "./accounts/accounts.controller";
 import { DemoAccountsRepository } from "./accounts/accounts.repository";
 import { DemoAccountsService } from "./accounts/accounts.service";
-import { DemoCopiesRepository } from "./copies/copies.repository";
+import { DemoCopiesModule } from "./copies/copies.module";
+import { HoldCopyMail } from "./copies/hold-copy-mail";
 import { DemoEntryController } from "./entry/entry.controller";
 import { DemoEntryRepository } from "./entry/entry.repository";
 import { DemoEntryService } from "./entry/entry.service";
+import { DemoAllowanceController } from "./limits/allowance.controller";
+import { DemoCountsRepository } from "./limits/demo-counts.repository";
+import { DemoCountsService } from "./limits/demo-counts.service";
 import { DemoLinksController } from "./links/links.controller";
 import { DemoLinksRepository } from "./links/links.repository";
 import { DemoLinksService } from "./links/links.service";
 
 @Module({
-  controllers: [DemoAccountsController, DemoEntryController, DemoLinksController],
+  imports: [DemoCopiesModule],
+  controllers: [
+    DemoAccountsController,
+    DemoAllowanceController,
+    DemoEntryController,
+    DemoLinksController,
+  ],
   providers: [
     DemoAccountsRepository,
     DemoAccountsService,
-    DemoCopiesRepository,
+    DemoCountsRepository,
+    DemoCountsService,
     DemoEntryRepository,
     DemoEntryService,
     DemoLinksRepository,
     DemoLinksService,
+    HoldCopyMail,
   ],
+  exports: [DemoCountsService],
 })
 export class DemoModule {}

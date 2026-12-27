@@ -7,6 +7,7 @@ import type { Browser } from "../../../core/auth/sessions/browser-sessions";
 import { notFound } from "../../../core/http/not-found";
 import { DemoCopiesRepository } from "../copies/copies.repository";
 import { isMainDemo, mayBeCopy } from "../demo-site";
+import { demoEnded } from "../limits/demo-errors";
 import { stateOf, type DemoLinkRow } from "../links/link-state";
 import { DemoEntryRepository } from "./entry.repository";
 
@@ -77,8 +78,6 @@ function invitationStateOf(link: DemoLinkRow): DemoInvitation["state"] {
 
 const stillPreparing = () =>
   new ConflictException({ code: "demo_preparing", message: "This demo is still being prepared" });
-
-const demoEnded = () => new GoneException({ code: "demo_ended", message: "This demo has ended" });
 
 const passUsed = () =>
   new GoneException({

@@ -20,6 +20,8 @@ interface Delivery {
   failures: number;
 }
 
+export type MailHold = (agencyId: string) => Promise<boolean>;
+
 export type DeliveryListener = (link: CarriedLink, isDelivered: boolean) => Promise<void>;
 
 /**
@@ -35,6 +37,7 @@ export class MailService implements OnModuleInit {
   private readonly logger = new Logger(MailService.name);
   private readonly pending = new Set<Promise<void>>();
   private readonly listeners: DeliveryListener[] = [];
+  private isHeld: MailHold = async () => false;
 
   constructor(
     @Inject(MAILER) private readonly mailer: Mailer,
@@ -51,20 +54,31 @@ export class MailService implements OnModuleInit {
     this.listeners.push(listener);
   }
 
-  sendInBackground(mail: OutgoingMail, link: CarriedLink | null = null): void {
-    afterCommit(async () => this.dispatch({ mail, link, failures: 0 })).catch(() =>
+  /** Keeps the mail of the agencies it picks from ever leaving. */
+  holdFor(isHeld: MailHold): void {
+    this.isHeld = isHeld;
+  }
+
+  sendInBackground(agencyId: string, mail: OutgoingMail, link: CarriedLink | null = null): void {
+    afterCommit(async () => this.dispatch(agencyId, { mail, link, failures: 0 })).catch(() =>
       this.logger.error("Email could not be queued"),
     );
   }
 
-  private dispatch(delivery: Delivery) {
-    const sending = this.attempt(delivery)
+  private dispatch(agencyId: string, delivery: Delivery) {
+    const sending = this.firstTry(agencyId, delivery)
       // Not the error itself: a database error quotes its parameters, such as the link's hash.
       .catch((error: Error) =>
         this.logger.error({ event: "email_handling_failed", error: error.name }),
       )
       .finally(() => this.pending.delete(sending));
     this.pending.add(sending);
+  }
+
+  /** Mail that is held counts as delivered, so the page that asked for it looks as it would anywhere. */
+  private async firstTry(agencyId: string, delivery: Delivery): Promise<void> {
+    if (!(await this.isHeld(agencyId))) return this.attempt(delivery);
+    if (delivery.link) await this.tellListeners(delivery.link, true);
   }
 
   private async attempt(delivery: Delivery): Promise<void> {

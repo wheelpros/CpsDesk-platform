@@ -20,7 +20,7 @@ import {
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { FastifyReply } from "fastify";
-import { APP_CONFIG, offersGoogle, type AppConfig } from "../../../config";
+import { APP_CONFIG, offersGoogle, takesSignUps, type AppConfig } from "../../../config";
 import { CurrentActor } from "../../audit/current-actor";
 import type { ApiRequest } from "../../http/api-request";
 import { ZodPipe } from "../../http/zod.pipe";
@@ -125,7 +125,8 @@ export class GoogleController {
         : null;
 
     reply.clearCookie(cookie, sessionCookieOptions(this.config));
-    if (!arrival) return reply.redirect("/sign-in?error=google", 302);
+    const isRefused = arrival?.kind === "newcomer" && !takesSignUps(this.config);
+    if (!arrival || isRefused) return reply.redirect("/sign-in?error=google", 302);
     if (arrival.kind === "newcomer") {
       this.remember(reply, newcomerCookieName(this.config), arrival.token, NEWCOMER_SECONDS);
       return reply.redirect("/sign-up/google", 302);
