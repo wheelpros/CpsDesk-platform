@@ -6,5 +6,6 @@ export const BUSINESS_TYPES = [
   "creative_studio",
   "consultancy",
   "accounting",
+  "law_firm",
 ] as const satisfies readonly DemoBusinessType[];
 export type BusinessType = (typeof BUSINESS_TYPES)[number];
