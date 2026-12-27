@@ -59,9 +59,9 @@ It answers 204 when the request is stored, 400 when a field is wrong and 401 whe
 Each step needs the owner's approval, and the owner pastes the secrets. Do the demo's own [going-live steps](private-demos.md#going-live) first.
 
 1. Check that the server has memory to spare for one more API, web app, Postgres and Redis.
-2. In Coolify, create the `sales` environment with those four, from the same repository and branch as production. Route `/api` to the API, as on any portal.
+2. In Coolify, create the `sales` environment with those four. Build from `main`, like the demo, because the two talk to each other, but deploy by hand. Route `/api` to the API and keep its paths, as on any portal.
 3. Point `sales.cpsdesk.com` at the server and wait for its certificate.
-4. Set the variables above on the sales API. Run the migrations with the owner's database login, given to that one command.
+4. In the database, make the two roles in `docker/postgres/init/00-roles.sh`. Set the variables above on the sales API, for running only and not for the build. The migration command runs after each deploy and carries the owner's database login itself: `DATABASE_OWNER_URL=... node node_modules/@cpsdesk/db/dist/cli/migrate.js`.
 5. Open the site and its Director. The invitation arrives by email:
 
    ```sh

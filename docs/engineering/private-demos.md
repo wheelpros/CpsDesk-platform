@@ -51,19 +51,14 @@ Copies answer at `demo-` and eight letters or digits. Every new address needs a 
 HostRegexp(`^demo-[2-9a-hjkmnp-z]{8}\.cpsdesk\.com$`)
 ```
 
-A wildcard certificate needs a DNS challenge, and the proxy needs a token to answer it. The `cpsdesk.com` zone is at Hostinger, so choose one way before going live:
-
-- **Hostinger's own token.** Provider `hostinger`, variable `HOSTINGER_API_TOKEN`. Nothing moves. Traefik must include lego 4.27 or later, so check its version first. Look at what else the token can do in the account before using it.
-- **Move the zone to Cloudflare.** Its token can be limited to DNS in this one zone. The website and mail records move too, so follow the warnings in the routing guide.
-
-Neither has been tried for copies. Try either against the staging authority first.
+A wildcard certificate needs a DNS challenge, and the proxy needs a token to answer it. The `cpsdesk.com` zone is at Cloudflare, so use a Cloudflare token limited to that zone, as the [routing guide](multi-tenancy/infrastructure.md#2-wildcard-certificate) describes. It hasn't been tried for copies, so issue against the staging authority first.
 
 ## Going live
 
 Each step needs the owner's approval.
 
 1. Merge and deploy to the demo with `DEMO_LINKS` still off. Check that the migrations ran.
-2. The owner creates the DNS token and pastes it into the proxy's settings. Issue the wildcard certificate, first against staging.
+2. The owner creates the Cloudflare token and pastes it into the proxy's settings. Issue the wildcard certificate, first against staging. The proxy restarts for this, so every site on the server stops answering for a few seconds.
 3. Add the routes for the copies, then one `*` record to the server. Check that `demo`, `demo-files` and `coolify` still answer as before.
 4. Create the keeper in Coolify, with the variables above.
 5. Set `DEMO_LINKS=true` on the API and the keeper, and restart both. Sign-up on the main demo closes.
