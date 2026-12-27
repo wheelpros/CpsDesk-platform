@@ -48,4 +48,14 @@ describe("file storage on S3", () => {
     expect(await storage.read(a.key)).toBeNull();
     expect(await storage.read(b.key)).toBeNull();
   });
+
+  it("erases every file of one agency and none of another's", async () => {
+    const other = crypto.randomUUID();
+    const mine = await storage.put(agencyId, "photos", Buffer.from("mine"), "text/plain");
+    const theirs = await storage.put(other, "photos", Buffer.from("theirs"), "text/plain");
+    await storage.removeAgency(agencyId);
+    expect(await storage.read(mine.key)).toBeNull();
+    expect(await storage.read(theirs.key)).toEqual(Buffer.from("theirs"));
+    await expect(storage.removeAgency("")).rejects.toThrow(/invalid agency id/);
+  });
 });

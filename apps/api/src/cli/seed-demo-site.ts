@@ -29,7 +29,7 @@ async function main() {
   if (!config.DEMO_MODE) throw new Error("DEMO_MODE is off: this is not a demo site.");
 
   const site = {
-    subdomain: process.env.DEMO_SUBDOMAIN || "demo",
+    subdomain: config.DEMO_SUBDOMAIN,
     name: process.env.DEMO_NAME || "CpsDesk",
     password,
   };

@@ -4,7 +4,9 @@
  */
 import type { NestFastifyApplication } from "@nestjs/platform-fastify";
 import { RedisContainer, type StartedRedisContainer } from "@testcontainers/redis";
+import { z } from "zod";
 import { newToken } from "../../../src/core/auth/tokens";
+import { demoEnv } from "../../../src/modules/demo/demo-env";
 import { demoAgencies, createDb, DEMO_PASSWORD, demoEmail, seedDemo } from "@cpsdesk/db";
 import { startTestDatabase, type TestDatabase } from "@cpsdesk/db/testing";
 import { createApp } from "../../../src/app";
@@ -34,6 +36,7 @@ class RecordingMailer implements Mailer {
 }
 
 const BASE_DOMAIN = "cpsdesk.test";
+const demoDefaults = z.object(demoEnv).parse({});
 export const hostOf = (subdomain: string) => `${subdomain}.${BASE_DOMAIN}`;
 
 export interface TestApp {
@@ -70,6 +73,8 @@ export async function startTestApp(
     sharedGoogle?: SharedGoogleConfig;
     s3?: boolean;
     demo?: boolean;
+    /** A demo site whose Director, in the first agency, gives out private demos. */
+    demoLinks?: boolean;
     twoStep?: boolean;
   } = {},
 ): Promise<TestApp> {
@@ -109,7 +114,9 @@ export async function startTestApp(
     SIGN_IN_ATTEMPTS_PER_15_MIN: 10,
     LOG_LEVEL: (process.env.TEST_LOG_LEVEL as AppConfig["LOG_LEVEL"]) ?? "silent",
     TRUST_PROXY: false,
-    DEMO_MODE: options.demo ?? false,
+    ...demoDefaults,
+    DEMO_MODE: options.demo ?? options.demoLinks ?? false,
+    ...(options.demoLinks && { DEMO_LINKS: true, DEMO_SUBDOMAIN: demoAgencies[0]!.subdomain }),
     TWO_STEP_SECRET: options.twoStep ? newToken() : undefined,
     WEB_URL_TEMPLATE: "https://{subdomain}.cpsdesk.test",
     SMTP_HOST: "127.0.0.1",

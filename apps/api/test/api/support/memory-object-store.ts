@@ -30,4 +30,8 @@ export class MemoryObjectStore implements ObjectStore {
   async remove(keys: readonly string[]): Promise<void> {
     for (const key of keys) this.objects.delete(key);
   }
+
+  async removeFolder(folder: string): Promise<void> {
+    await this.remove([...this.objects.keys()].filter((key) => key.startsWith(folder)));
+  }
 }

@@ -12,6 +12,7 @@ import { OriginGuard } from "./core/http/origin.guard";
 import { DatabaseModule } from "./core/database/database.module";
 import { loggingModule } from "./core/logging/logging.module";
 import { MailModule } from "./core/mail/mail.module";
+import type { DelayedJobs } from "./core/jobs/delayed-jobs";
 import { JobsModule } from "./core/jobs/jobs.module";
 import { PushModule } from "./core/push/push.module";
 import type { PushSender } from "./core/push/push-sender";
@@ -43,12 +44,13 @@ import { SignUpModule } from "./modules/sign-up/sign-up.module";
 import { HealthModule } from "./modules/health/health.module";
 import { DemoModule } from "./modules/demo/demo.module";
 
-/** Seams for tests: stand-ins for outside services. */
+/** Stand-ins for outside services: for tests, and for filling a demo in silence. */
 export interface AppOptions {
   identityProvider?: IdentityProvider;
   mailer?: Mailer;
   objectStore?: ObjectStore;
   pushSender?: PushSender;
+  delayedJobs?: DelayedJobs;
 }
 
 @Module({})
@@ -66,7 +68,7 @@ export class AppModule {
         AuthModule.register(options.identityProvider),
         PermissionsModule,
         RealtimeModule,
-        JobsModule,
+        JobsModule.register(options.delayedJobs),
         AgencyModule,
         ClientsModule,
         PhotosModule,

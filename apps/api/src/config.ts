@@ -3,6 +3,7 @@ import { signInPortalId } from "@cpsdesk/contracts";
 import { z } from "zod";
 import { trustedProxiesSchema } from "./core/http/trusted-proxies";
 import type { VapidKeys } from "./core/push/push-sender";
+import { demoEnv } from "./modules/demo/demo-env";
 
 /** Unset and empty both mean "not configured". */
 const optional = <T extends z.ZodType>(schema: T) =>
@@ -125,11 +126,11 @@ const envSchema = z
       z.string().regex(/^(mailto:|https:\/\/)/, "must be a mailto: or https: address"),
     ),
     TRUST_PROXY: trustedProxiesSchema,
-    // Demo sites only: anyone signed in may switch to any account in the agency, to show each role's view.
-    DEMO_MODE: z
-      .enum(["true", "false"])
-      .default("false")
-      .transform((v) => v === "true"),
+    ...demoEnv,
+  })
+  .refine((env) => !env.DEMO_LINKS || env.DEMO_MODE, {
+    message: "DEMO_LINKS needs DEMO_MODE: private demos belong to a demo site",
+    path: ["DEMO_LINKS"],
   })
   .refine(
     (env) => !env.MCP_PILOT || (env.REDIS_URL && (env.MCP_COOKIE_SECRET?.trim().length ?? 0) >= 32),

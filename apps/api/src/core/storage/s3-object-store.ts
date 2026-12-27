@@ -6,6 +6,7 @@ import {
   DeleteObjectsCommand,
   GetObjectCommand,
   HeadBucketCommand,
+  ListObjectsV2Command,
   NoSuchKey,
   PutObjectCommand,
   S3Client,
@@ -93,6 +94,18 @@ export class S3ObjectStore implements ObjectStore {
           Delete: { Objects: batch.map((Key) => ({ Key })), Quiet: true },
         }),
       );
+    }
+  }
+
+  /** Asks again until the folder is empty: a list holds at most a thousand keys. */
+  async removeFolder(folder: string): Promise<void> {
+    for (;;) {
+      const list = await this.client.send(
+        new ListObjectsV2Command({ Bucket: this.bucket, Prefix: folder }),
+      );
+      const keys = (list.Contents ?? []).flatMap((object) => object.Key ?? []);
+      if (!keys.length) return;
+      await this.remove(keys);
     }
   }
 

@@ -1,8 +1,7 @@
-import { hash } from "@node-rs/argon2";
 import { eq } from "drizzle-orm";
 import type { Db } from "../client";
 import { agencies } from "../schema";
-import { fillAgency, seedStaff } from "./fill/fill-agency";
+import { fillDemo } from "./fill/fill-demo";
 import { sampleSets } from "./showcase";
 import type { BusinessType } from "./showcase/business-types";
 
@@ -38,7 +37,5 @@ export async function seedDemoSite(db: Db, site: DemoSite): Promise<void> {
       timeZone: sample.cast.timeZone,
     })
     .returning({ id: agencies.id });
-  const passwordHash = await hash(site.password);
-  await seedStaff(db, agency!.id, sample, passwordHash);
-  await fillAgency(db, agency!.id, sample, passwordHash);
+  await fillDemo(db, agency!.id, sample, site.password);
 }

@@ -1,3 +1,4 @@
+import type { DemoBusinessType } from "../../schema";
 import type { BusinessType } from "./business-types";
 import { marketingAgency } from "./marketing-agency";
 import { sampleSetOf, type SampleSet } from "./sample-set";
@@ -11,6 +12,12 @@ import { textsIn } from "./texts-in";
 export const sampleSets: Record<BusinessType, SampleSet> = {
   marketing_agency: sampleSetOf(marketingAgency),
 };
+
+export function sampleFor(type: DemoBusinessType): SampleSet {
+  const sample: SampleSet | undefined = sampleSets[type as BusinessType];
+  if (!sample) throw new Error(`There is no sample data for ${type} yet.`);
+  return sample;
+}
 
 /** What every type says the same way. */
 export const sharedSampleTexts = {
