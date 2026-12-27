@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { MadeDemoLink } from "@cpsdesk/contracts";
-import { signIn } from "../support/test-app";
+import { hostOf, originOf, signIn } from "../support/test-app";
 import { daysFromNow, sessionIn, startDemoSite, type DemoSite } from "./support/demo-site";
 
 const MAIN = "acme";
@@ -76,6 +76,21 @@ describe("a visitor's link", () => {
       endsAt: null,
     });
     expect(await site.linkOf(first.copy)).toMatchObject({ openedAt: null });
+  });
+
+  it("can be looked at as often as the page asks, from one address", async () => {
+    const answers = await Promise.all(
+      Array.from({ length: 100 }, () =>
+        site.app.inject({
+          method: "POST",
+          url: "/api/demo/entry/look",
+          payload: { code: first.code },
+          remoteAddress: "10.3.0.1",
+          headers: { host: hostOf(MAIN), origin: originOf(MAIN) },
+        }),
+      ),
+    );
+    expect(answers.every((answer) => answer.statusCode === 200)).toBe(true);
   });
 
   it("starts the days on its first opening alone, and lets the visitor in as the Director", async () => {

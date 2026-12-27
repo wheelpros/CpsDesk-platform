@@ -10,11 +10,9 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import type { NestFastifyApplication } from "@nestjs/platform-fastify";
-import { createApp } from "../../../../src/app";
 import { hashToken, newToken } from "../../../../src/core/auth/tokens";
 import { DemoKeeper } from "../../../../src/modules/demo/keeper/demo-keeper";
-import { IdleJobs } from "../../../../src/modules/demo/keeper/idle-jobs";
-import { keeperConfig } from "../../../../src/modules/demo/keeper/start-keeper";
+import { createKeeperApp, keeperConfig } from "../../../../src/modules/demo/keeper/keeper-app";
 import { freshAddress, hostOf, originOf, startTestApp, type TestApp } from "../../support/test-app";
 
 const DAY = 86_400_000;
@@ -51,6 +49,8 @@ export const sessionIn = (answer: Answer) =>
 /** A demo site with its keeper, which works when told to rather than on its own. */
 export interface DemoSite extends TestApp {
   keeper: DemoKeeper;
+  /** What the keeper fills copies through. */
+  keeperApp: NestFastifyApplication;
   /** cps_owner, as the keeper connects. */
   owner: Db;
   mainId: string;
@@ -75,10 +75,9 @@ const ENTER_URL = "/api/demo/entry/enter";
 export async function startDemoSite(): Promise<DemoSite> {
   const testApp = await startTestApp({ demoLinks: true });
   const config = keeperConfig(testApp.config);
-  const keeperApp: NestFastifyApplication = await createApp(config, {
+  const keeperApp = await createKeeperApp(config, {
     mailer: testApp.mail,
     objectStore: testApp.store,
-    delayedJobs: new IdleJobs(),
   });
   const { db: owner, pool } = createDb(testApp.database.ownerUrl, 3);
   const idOf = async (subdomain: string) => (await agencyBySubdomain(owner, subdomain))!.id;
@@ -101,6 +100,7 @@ export async function startDemoSite(): Promise<DemoSite> {
       return sessionIn(entered);
     },
     keeper: new DemoKeeper(owner, keeperApp, config),
+    keeperApp,
     addLink: async (copySubdomain, values) => {
       const code = newToken();
       await inMain((tx) =>

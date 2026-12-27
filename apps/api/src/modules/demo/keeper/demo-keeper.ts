@@ -22,6 +22,8 @@ import { StorageService } from "../../../core/storage/storage.service";
 import { seedShowcase } from "../../../showcase/seed-showcase";
 
 const SYNC_EVERY_MS = 60_000;
+/** A moment without memory or storage shouldn't cost a visitor their demo. */
+const TRIES = 3;
 
 /**
  * Makes the visitors' copies of the demo and deletes them again. It holds the
@@ -31,6 +33,7 @@ const SYNC_EVERY_MS = 60_000;
 export class DemoKeeper {
   private readonly logger = new Logger(DemoKeeper.name);
   private syncedAt = 0;
+  private readonly failures = new Map<string, number>();
 
   /** `app` fills the copies through the same rules a person's work passes. */
   constructor(
@@ -69,17 +72,27 @@ export class DemoKeeper {
     }
   }
 
+  /** It stays the oldest waiting link until it is made or given up on, so a retry is the next round. */
   private async make(link: DemoLinkWork): Promise<void> {
-    // Left half-made by a restart.
-    if (link.copyAgencyId) await this.removeCopy(link.copyAgencyId);
     try {
+      // Left half-made by a restart or an earlier try.
+      if (link.copyAgencyId) await this.removeCopy(link.copyAgencyId);
       await this.fill(link);
       await markLinkReady(this.db, link);
+      this.failures.delete(link.id);
       this.logger.log({ event: "demo_copy_made", linkId: link.id }, "Made a demo copy");
     } catch (error) {
-      this.logger.error({ err: error, linkId: link.id }, "Could not make a demo copy");
-      await markLinkFailed(this.db, link);
+      await this.countFailure(link, error);
     }
+  }
+
+  private async countFailure(link: DemoLinkWork, error: unknown): Promise<void> {
+    const failures = (this.failures.get(link.id) ?? 0) + 1;
+    this.logger.error({ err: error, linkId: link.id, failures }, "Could not make a demo copy");
+    this.failures.set(link.id, failures);
+    if (failures < TRIES) return;
+    await markLinkFailed(this.db, link);
+    this.failures.delete(link.id);
   }
 
   private async fill(link: DemoLinkWork): Promise<void> {

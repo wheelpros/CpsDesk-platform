@@ -29,9 +29,9 @@ export class DemoEntryController {
     private readonly browsers: BrowserSessions,
   ) {}
 
+  /** No limit of its own: the page asks again and again while the copy is being made. */
   @Post("look")
   @HttpCode(200)
-  @RouteConfig(DEMO_ENTRY_RATE_LIMIT)
   look(
     @CurrentAgency() agency: AgencyRow,
     @Body(new ZodPipe(demoCodeSchema)) { code }: DemoCode,

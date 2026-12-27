@@ -1,7 +1,8 @@
 import { agencyRows } from "@cpsdesk/db/testing";
+import { Logger } from "@nestjs/common";
+import { Logger as PinoLogger } from "nestjs-pino";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { StorageService } from "../../../src/core/storage/storage.service";
-import { keeperConfig } from "../../../src/modules/demo/keeper/start-keeper";
+import { keeperConfig } from "../../../src/modules/demo/keeper/keeper-app";
 import type { MemoryObjectStore } from "../support/memory-object-store";
 import { daysFromNow, startDemoSite, type DemoSite } from "./support/demo-site";
 
@@ -11,6 +12,10 @@ let mainBefore: Record<string, string>;
 
 const filesOf = (agencyId: string) =>
   [...(site.store as MemoryObjectStore).objects.keys()].filter((key) => key.includes(agencyId));
+const storeIsDown = () =>
+  vi
+    .spyOn(site.store as MemoryObjectStore, "put")
+    .mockRejectedValue(new Error("the store is down"));
 /** The main demo's rows, apart from its links, which the keeper does write to. */
 const mainRows = async () => {
   const rows = await agencyRows(site.owner, site.mainId);
@@ -68,27 +73,36 @@ describe("the demo keeper", () => {
     expect(await site.linkOf(COPY)).toBeUndefined();
   });
 
-  it("marks a copy it couldn't make as failed and leaves nothing of it", async () => {
-    const removed: string[] = [];
-    await site.addLink("demo-unlucky0", { businessType: "marketing_agency" });
-    const put = vi
-      .spyOn(site.store as MemoryObjectStore, "put")
-      .mockRejectedValue(new Error("the store is down"));
-    vi.spyOn(StorageService.prototype, "removeAgency").mockImplementationOnce(async (id) => {
-      removed.push(id);
-    });
+  it("tries again after a moment's trouble, and leaves nothing of the first try", async () => {
+    await site.addLink("demo-second00");
+    const put = storeIsDown();
     await site.keeper.work();
     put.mockRestore();
-    expect(await site.linkOf("demo-unlucky0")).toMatchObject({
-      readyAt: null,
-      failedAt: expect.any(Date),
-    });
+    const halfMade = await site.linkOf("demo-second00");
+    expect(halfMade).toMatchObject({ readyAt: null, failedAt: null });
+
+    await site.keeper.work();
+    const made = await site.linkOf("demo-second00");
+    expect(made).toMatchObject({ readyAt: expect.any(Date), failedAt: null });
+    expect(made!.copyAgencyId).not.toBe(halfMade!.copyAgencyId);
+    expect(await agencyRows(site.owner, halfMade!.copyAgencyId!)).toEqual({});
+  }, 120_000);
+
+  it("gives up on a copy after three tries and leaves nothing of it", async () => {
+    await site.addLink("demo-unlucky0");
+    const put = storeIsDown();
+    await site.keeper.work();
+    await site.keeper.work();
+    expect(await site.linkOf("demo-unlucky0")).toMatchObject({ failedAt: null });
+    await site.keeper.work();
+    put.mockRestore();
+    const failed = await site.linkOf("demo-unlucky0");
+    expect(failed).toMatchObject({ readyAt: null, failedAt: expect.any(Date) });
 
     await site.keeper.work();
     expect(await site.linkOf("demo-unlucky0")).toMatchObject({ copyAgencyId: null });
-    expect(removed).toHaveLength(1);
-    expect(await agencyRows(site.owner, removed[0]!)).toEqual({});
-  });
+    expect(await agencyRows(site.owner, failed!.copyAgencyId!)).toEqual({});
+  }, 120_000);
 });
 
 it("won't delete an agency that isn't a copy, whatever a link says", async () => {
@@ -101,6 +115,12 @@ it("won't delete an agency that isn't a copy, whatever a link says", async () =>
   await site.keeper.work();
   expect(await mainRows()).toEqual(before);
   expect(await site.linkOf("demo-wrong000")).toMatchObject({ copyAgencyId: site.mainId });
+});
+
+it("prints what it logs, though its API never listens", () => {
+  const printed = vi.spyOn(site.keeperApp.get(PinoLogger), "log");
+  new Logger("DemoKeeper").log("Looking after the private demos");
+  expect(printed).toHaveBeenCalledWith("Looking after the private demos", "DemoKeeper");
 });
 
 it("only starts where private demos are switched on", () => {
