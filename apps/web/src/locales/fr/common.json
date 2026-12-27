@@ -128,14 +128,6 @@
       "next": "Suivant"
     }
   },
-  "demo": {
-    "viewingAs": "Démo · vue en tant que",
-    "switchLabel": "Changer de compte de démo",
-    "search": "Rechercher des personnes…",
-    "empty": "Personne trouvé.",
-    "loadFailed": "Les comptes n'ont pas pu être chargés. Réessayez.",
-    "switched": "Vous voyez maintenant le portail en tant que {{name}} ({{role}})."
-  },
   "push": {
     "blocked": "Les notifications sont bloquées pour ce site. Autorisez-les d'abord dans les paramètres du site de votre navigateur.",
     "on": "Les notifications du navigateur sont activées.",

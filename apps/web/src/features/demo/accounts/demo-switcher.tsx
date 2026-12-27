@@ -8,7 +8,7 @@ import { isolate } from "@/shared/lib/bidi";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Combobox, type ComboboxOption } from "@/shared/ui/combobox";
 import { toast } from "@/shared/ui/sonner";
-import { demoAccountsQuery, demoApi } from "./demo-api";
+import { demoAccountsQuery, demoApi } from "../demo-api";
 import { useReloadOnLanguageChange } from "./use-reload-on-language-change";
 import { viewAs } from "./view-as";
 
@@ -43,7 +43,7 @@ function useSwitchAccount() {
   });
 }
 
-/** Demo sites only: a bar above every page to view the app as any account. */
+/** Demo sites only: views the app as any account. */
 export function DemoSwitcher() {
   const { t } = useTranslation();
   const user = useSignedInUser();
@@ -55,7 +55,7 @@ export function DemoSwitcher() {
     .map((account) => toOption(account, t));
 
   return (
-    <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-panel border border-line bg-brand-soft px-4 py-2.5 text-sm text-ink">
+    <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2 tablet:w-auto">
       <span className="font-bold">{t("demo.viewingAs")}</span>
       <Combobox
         className="w-full tablet:w-72"

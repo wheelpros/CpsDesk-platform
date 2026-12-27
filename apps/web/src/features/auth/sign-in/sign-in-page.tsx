@@ -4,6 +4,8 @@ import { useForm } from "react-hook-form";
 import { ArrowRight, Lock, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
+import { DemoDoor } from "@/features/demo/visitor/demo-closed";
+import { useAgency } from "@/shared/agency/agency-context";
 import { ApiRequestError } from "@/shared/lib/api";
 import { Button } from "@/shared/ui/button";
 import { FormField } from "@/shared/ui/form-field";
@@ -22,15 +24,21 @@ const signInForm = z.object({
   email: emailField,
   password: z.string().min(1, "auth.passwordRequired"),
 });
-type SignInForm = z.infer<typeof signInForm>;
+type SignInValues = z.infer<typeof signInForm>;
 
 export function SignInPage() {
+  const { demoCopy } = useAgency();
+  return demoCopy ? <DemoDoor contactUrl={demoCopy.contactUrl} /> : <SignInForm />;
+}
+
+function SignInForm() {
   const { t } = useTranslation();
+  const { signUpOpen } = useAgency();
   const { user } = useCurrentUser();
   const { redirect, error, notice } = useSearch({ from: "/sign-in" });
   const signIn = useSignIn();
   const navigate = useNavigate();
-  const form = useForm<SignInForm>({
+  const form = useForm<SignInValues>({
     resolver: zodResolver(signInForm),
     // Errors appear when a field is left, and clear on the first keystroke that follows.
     mode: "onBlur",
@@ -58,12 +66,14 @@ export function SignInPage() {
     <PlainAuthLayout
       title={t("auth.logIn")}
       switchPrompt={
-        <>
-          {t("auth.newToPlatform")}{" "}
-          <Link to="/sign-up" className={switchLinkClass}>
-            {t("auth.signUpLink")}
-          </Link>
-        </>
+        signUpOpen && (
+          <>
+            {t("auth.newToPlatform")}{" "}
+            <Link to="/sign-up" className={switchLinkClass}>
+              {t("auth.signUpLink")}
+            </Link>
+          </>
+        )
       }
       status={failure && <FormStatus kind="error">{t(failure)}</FormStatus>}
     >

@@ -209,7 +209,7 @@ describe("after the end", () => {
       name: "Haddad Studio",
       signInMethods: [],
       givesDemoLinks: false,
-      demoCopy: { ended: true, contactUrl: "https://cpsdesk.com/contact" },
+      demoCopy: { ended: true, contactUrl: "https://cpsdesk.com/contact/" },
     });
   });
 });

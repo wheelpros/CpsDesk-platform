@@ -25,7 +25,7 @@ export const demoEnv = {
       .default("demo"),
   ),
   // Where a visitor's "Talk to us" leads.
-  DEMO_CONTACT_URL: text(z.url({ protocol: /^https$/ }).default("https://cpsdesk.com/contact")),
+  DEMO_CONTACT_URL: text(z.url({ protocol: /^https$/ }).default("https://cpsdesk.com/contact/")),
   // Demos that can be open at once.
   DEMO_LINKS_LIMIT: number(1, 200, 20),
   // How long a demo lasts from its first opening, unless the Director picks otherwise.

@@ -12,9 +12,21 @@ const WEB_PORT = Number(process.env.E2E_WEB_PORT ?? 5173);
 // The same app and database again with two-step sign-in on, for e2e/two-step only.
 const TWO_STEP_API_PORT = Number(process.env.E2E_TWO_STEP_API_PORT ?? 3110);
 const TWO_STEP_WEB_PORT = WEB_PORT + 10;
+// And again as a demo site that gives out private demos, with its keeper, for e2e/demo only.
+const DEMO_API_PORT = Number(process.env.E2E_DEMO_API_PORT ?? 3120);
+const DEMO_KEEPER_PORT = DEMO_API_PORT + 1;
+const DEMO_WEB_PORT = WEB_PORT + 20;
 
 // The suite signs in, and loads pages, far more often than a person would.
 const API_LIMITS = { SIGN_IN_ATTEMPTS_PER_15_MIN: "1000", RATE_LIMIT_PER_MINUTE: "10000" };
+
+const DEMO_SITE = {
+  ...API_LIMITS,
+  DEMO_MODE: "true",
+  DEMO_LINKS: "true",
+  DEMO_SUBDOMAIN: "acme",
+  WEB_URL_TEMPLATE: `http://{subdomain}.cpsdesk.localhost:${DEMO_WEB_PORT}`,
+};
 
 export default defineConfig({
   testDir: "e2e",
@@ -59,6 +71,27 @@ export default defineConfig({
       env: {
         API_TARGET: `http://127.0.0.1:${TWO_STEP_API_PORT}`,
         VITE_CACHE_DIR: "node_modules/.vite-two-step",
+      },
+    },
+    {
+      command: "node ../api/dist/main.js",
+      url: `http://127.0.0.1:${DEMO_API_PORT}/api/health`,
+      reuseExistingServer: !process.env.CI,
+      env: { ...DEMO_SITE, API_PORT: String(DEMO_API_PORT) },
+    },
+    {
+      command: "node ../api/dist/cli/demo-keeper.js",
+      url: `http://127.0.0.1:${DEMO_KEEPER_PORT}`,
+      reuseExistingServer: !process.env.CI,
+      env: { ...DEMO_SITE, API_PORT: String(DEMO_KEEPER_PORT) },
+    },
+    {
+      command: `vite --port ${DEMO_WEB_PORT} --strictPort`,
+      url: `http://localhost:${DEMO_WEB_PORT}`,
+      reuseExistingServer: !process.env.CI,
+      env: {
+        API_TARGET: `http://127.0.0.1:${DEMO_API_PORT}`,
+        VITE_CACHE_DIR: "node_modules/.vite-demo",
       },
     },
     {

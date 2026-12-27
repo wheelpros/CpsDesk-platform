@@ -48,6 +48,7 @@ import reports from "./reports.json" with { type: "json" };
 import reportsForm from "./reports-form.json" with { type: "json" };
 import reportsDetails from "./reports-details.json" with { type: "json" };
 import sessionRecording from "./session-recording.json" with { type: "json" };
+import demo from "./demo.json" with { type: "json" };
 
 export default mergeAreas(
   common,
@@ -98,4 +99,5 @@ export default mergeAreas(
   reportsForm,
   reportsDetails,
   sessionRecording,
+  demo,
 );
