@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
+import { FormDialog } from "@/shared/ui/form-dialog";
 import { toast } from "@/shared/ui/sonner";
 import { staffApi } from "../staff-api";
 import { staffErrorMessage } from "../staff-errors";
@@ -11,7 +12,6 @@ import { useStaffChange } from "../use-staff-change";
 import { RoleChangePanel } from "./role-change/role-change-panel";
 import { useRoleChange } from "./role-change/use-role-change";
 import { StaffFields } from "./staff-fields";
-import { StaffFormDialog } from "./staff-form-dialog";
 import { staffForm, staffFormValues, type StaffForm } from "./staff-form-schema";
 
 interface EditStaffDialogProps {
@@ -47,7 +47,7 @@ export function EditStaffDialog({ person: latest, onClose }: EditStaffDialogProp
     );
   });
   return (
-    <StaffFormDialog
+    <FormDialog
       title={t("settings.staff.editTitle")}
       description={t("settings.staff.editDescription")}
       submitLabel={t("settings.staff.save")}
@@ -63,6 +63,6 @@ export function EditStaffDialog({ person: latest, onClose }: EditStaffDialogProp
         person={person}
         roleChange={roleChange.active && <RoleChangePanel person={person} change={roleChange} />}
       />
-    </StaffFormDialog>
+    </FormDialog>
   );
 }

@@ -1,7 +1,7 @@
 import type { FormEventHandler, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/shared/ui/button";
-import { FormAlert } from "@/shared/ui/form-alert";
+import { Button } from "./button";
+import { FormAlert } from "./form-alert";
 import {
   Dialog,
   DialogContent,
@@ -9,10 +9,10 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/shared/ui/dialog";
-import { useCloseGuard } from "@/shared/ui/use-close-guard";
+} from "./dialog";
+import { useCloseGuard } from "./use-close-guard";
 
-interface StaffFormDialogProps {
+interface FormDialogProps {
   title: string;
   description: ReactNode;
   submitLabel: string;
@@ -27,8 +27,8 @@ interface StaffFormDialogProps {
   children: ReactNode;
 }
 
-/** The window every form about a staff member sits in. */
-export function StaffFormDialog({
+/** The window a short form sits in. Closing it asks first when something was typed. */
+export function FormDialog({
   title,
   description,
   submitLabel,
@@ -39,7 +39,7 @@ export function StaffFormDialog({
   onSubmit,
   onClose,
   children,
-}: StaffFormDialogProps) {
+}: FormDialogProps) {
   const { t } = useTranslation();
   const { requestClose, question } = useCloseGuard({ changed, close: onClose });
   return (

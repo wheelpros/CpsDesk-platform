@@ -2,12 +2,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { isolate } from "@/shared/lib/bidi";
+import { FormDialog } from "@/shared/ui/form-dialog";
 import { toast } from "@/shared/ui/sonner";
 import { staffApi } from "../staff-api";
 import { staffErrorMessage } from "../staff-errors";
 import { useStaffChange } from "../use-staff-change";
 import { StaffFields } from "./staff-fields";
-import { StaffFormDialog } from "./staff-form-dialog";
 import { inviteForm, staffFormValues, type StaffForm } from "./staff-form-schema";
 import { emailRefusal } from "./work-email";
 
@@ -33,7 +33,7 @@ export function InviteStaffDialog({ onClose }: { onClose: () => void }) {
     }),
   );
   return (
-    <StaffFormDialog
+    <FormDialog
       title={t("settings.staff.inviteTitle")}
       description={t("settings.staff.inviteDescription")}
       submitLabel={t("settings.staff.send")}
@@ -44,6 +44,6 @@ export function InviteStaffDialog({ onClose }: { onClose: () => void }) {
       onClose={onClose}
     >
       <StaffFields form={form} person={null} />
-    </StaffFormDialog>
+    </FormDialog>
   );
 }
