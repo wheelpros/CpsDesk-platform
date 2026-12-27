@@ -21,6 +21,7 @@ const fakeGoogle: IdentityProvider = {
     subject: "google-invitee",
     email: invitee,
     emailVerified: true,
+    name: null,
     nonce,
   }),
 };

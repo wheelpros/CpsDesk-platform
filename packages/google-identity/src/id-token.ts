@@ -3,8 +3,12 @@ export interface GoogleIdentity {
   subject: string;
   email: string;
   emailVerified: boolean;
+  /** As the person wrote it at Google; null when Google sends none. */
+  name: string | null;
   nonce: string | undefined;
 }
+
+const NAME_MAX_LENGTH = 150;
 
 const ISSUERS = new Set(["https://accounts.google.com", "accounts.google.com"]);
 
@@ -33,6 +37,10 @@ export function identityFromIdToken(
     subject: claims.sub,
     email: claims.email.toLowerCase(),
     emailVerified: claims.email_verified === true,
+    name: nameFrom(claims.name),
     nonce: typeof claims.nonce === "string" ? claims.nonce : undefined,
   };
 }
+
+const nameFrom = (claim: unknown): string | null =>
+  typeof claim === "string" ? claim.trim().slice(0, NAME_MAX_LENGTH) || null : null;

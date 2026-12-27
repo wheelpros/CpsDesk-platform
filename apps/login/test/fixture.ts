@@ -7,7 +7,12 @@ export const HOST = "login.example";
 export const keys = { alpha: newPortalKey(), beta: newPortalKey() };
 export type PortalName = keyof typeof keys;
 
-export const person = { subject: "1234", email: "person@example.com", emailVerified: true };
+export const person = {
+  subject: "1234",
+  email: "person@example.com",
+  emailVerified: true,
+  name: "Pat Person",
+};
 
 export function startService() {
   const google = new FakeGoogle();
