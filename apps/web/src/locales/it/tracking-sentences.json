@@ -221,6 +221,10 @@
         "disconnected": "<who>{{who}}</who> ha scollegato <what>{{what}}</what>",
         "bulk_disconnected": "<who>{{who}}</who> ha scollegato più app insieme"
       },
+      "demo_request": {
+        "status_changed": "<who>{{who}}</who> ha cambiato lo stato della richiesta di demo di <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> ha eliminato la richiesta di demo di <what>{{what}}</what>"
+      },
       "demo_link": {
         "created": "<who>{{who}}</who> ha creato un link demo per <what>{{what}}</what>",
         "extended": "<who>{{who}}</who> ha prolungato la demo di <what>{{what}}</what>",

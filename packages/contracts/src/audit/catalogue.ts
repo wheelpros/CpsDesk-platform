@@ -227,6 +227,8 @@ export const AUDIT_ACTIONS = {
   "login_slide.removed": action("settings", { title: text }),
   "login_slide.reordered": action("settings"),
 
+  "demo_request.status_changed": action("inquiries"),
+  "demo_request.deleted": action("inquiries"),
   "demo_link.created": action("settings", { days: count }),
   "demo_link.extended": action("settings", { days: count }),
   "demo_link.stopped": action("settings"),

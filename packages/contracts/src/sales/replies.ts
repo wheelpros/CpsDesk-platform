@@ -1,0 +1,26 @@
+import { z } from "zod";
+import { DEMO_BUSINESS_TYPES } from "../demo/requests";
+import { pageOf } from "../shared/paging";
+import { DEMO_REQUEST_STATUSES } from "./requests";
+
+export const demoRequestSchema = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  company: z.string(),
+  email: z.string(),
+  phone: z.string().nullable(),
+  businessType: z.enum(DEMO_BUSINESS_TYPES).nullable(),
+  message: z.string().nullable(),
+  status: z.enum(DEMO_REQUEST_STATUSES),
+  note: z.string().nullable(),
+  /** The demo made for them, while there is one. */
+  demoLinkId: z.uuid().nullable(),
+  receivedAt: z.iso.datetime(),
+});
+export type DemoRequest = z.infer<typeof demoRequestSchema>;
+
+export const demoRequestPageSchema = pageOf(demoRequestSchema).extend({
+  /** How many the search finds in each status, whichever one is on screen. */
+  counts: z.record(z.enum(DEMO_REQUEST_STATUSES), z.number().int().nonnegative()),
+});
+export type DemoRequestPage = z.infer<typeof demoRequestPageSchema>;

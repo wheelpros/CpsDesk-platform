@@ -4,6 +4,7 @@ import { z } from "zod";
 import { trustedProxiesSchema } from "./core/http/trusted-proxies";
 import type { VapidKeys } from "./core/push/push-sender";
 import { demoEnv } from "./modules/demo/demo-env";
+import { salesEnv } from "./modules/sales/sales-env";
 
 /** Unset and empty both mean "not configured". */
 const optional = <T extends z.ZodType>(schema: T) =>
@@ -127,6 +128,11 @@ const envSchema = z
     ),
     TRUST_PROXY: trustedProxiesSchema,
     ...demoEnv,
+    ...salesEnv,
+  })
+  .refine((env) => !env.SALES_DESK || !env.DEMO_MODE, {
+    message: "SALES_DESK can't be a demo site: it holds real people's details",
+    path: ["SALES_DESK"],
   })
   .refine((env) => !env.DEMO_LINKS || env.DEMO_MODE, {
     message: "DEMO_LINKS needs DEMO_MODE: private demos belong to a demo site",
@@ -208,8 +214,9 @@ export function directGoogleConfig(config: AppConfig): GoogleClientConfig | null
   };
 }
 
-/** A demo site with personal links shows the demo to invited visitors only. */
-export const takesSignUps = (config: AppConfig): boolean => !config.DEMO_LINKS;
+/** A demo site with personal links is for invited visitors only, and the sales desk for its own people. */
+export const takesSignUps = (config: AppConfig): boolean =>
+  !config.DEMO_LINKS && !config.SALES_DESK;
 
 /** Whether people can sign in with Google here, by either route. */
 export const offersGoogle = (config: AppConfig): boolean =>

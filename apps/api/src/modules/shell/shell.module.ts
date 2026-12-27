@@ -10,11 +10,20 @@ import { UnreadMessagesSource } from "../messages/chats/unread-messages.source";
 import { WaitingReportsSource } from "../reports/access/waiting-reports.source";
 import { ReportsModule } from "../reports/reports.module";
 import { SHELL_COUNT_SOURCES, type ShellCountSource } from "./shell-counts";
+import { NewDemoRequestsSource } from "../sales/requests/new-requests.source";
+import { SalesModule } from "../sales/sales.module";
 import { ShellController } from "./shell.controller";
 import { ShellService } from "./shell.service";
 
 @Module({
-  imports: [TeamFormsModule, MessagesModule, InquiriesModule, NotificationsModule, ReportsModule],
+  imports: [
+    TeamFormsModule,
+    MessagesModule,
+    InquiriesModule,
+    NotificationsModule,
+    ReportsModule,
+    SalesModule,
+  ],
   controllers: [ShellController],
   providers: [
     ShellService,
@@ -27,6 +36,7 @@ import { ShellService } from "./shell.service";
         UnreadNotificationsSource,
         WaitingReportsSource,
         WaitingFormsSource,
+        NewDemoRequestsSource,
       ],
       useFactory: (...sources: ShellCountSource[]) => sources,
     },

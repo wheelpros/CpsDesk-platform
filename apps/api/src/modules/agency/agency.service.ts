@@ -36,6 +36,7 @@ export class AgencyService {
       demo: this.config.DEMO_MODE,
       signUpOpen: takesSignUps(this.config),
       givesDemoLinks: isMainDemo(this.config, agency),
+      salesDesk: this.config.SALES_DESK,
       demoCopy,
     };
   }

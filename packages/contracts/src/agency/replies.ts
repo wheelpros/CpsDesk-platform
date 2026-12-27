@@ -46,6 +46,8 @@ export const agencySchema = z.object({
   signUpOpen: z.boolean(),
   /** The demo whose Director gives visitors personal links. */
   givesDemoLinks: z.boolean(),
+  /** The desk that follows demo requests up, instead of an agency's portal. */
+  salesDesk: z.boolean(),
   /** Set on a visitor's own copy of the demo only. */
   demoCopy: demoCopySchema.nullable(),
 });

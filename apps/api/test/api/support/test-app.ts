@@ -7,6 +7,7 @@ import { RedisContainer, type StartedRedisContainer } from "@testcontainers/redi
 import { z } from "zod";
 import { newToken } from "../../../src/core/auth/tokens";
 import { demoEnv } from "../../../src/modules/demo/demo-env";
+import { salesEnv } from "../../../src/modules/sales/sales-env";
 import { demoAgencies, createDb, DEMO_PASSWORD, demoEmail, seedDemo } from "@cpsdesk/db";
 import { startTestDatabase, type TestDatabase } from "@cpsdesk/db/testing";
 import { createApp } from "../../../src/app";
@@ -36,7 +37,7 @@ class RecordingMailer implements Mailer {
 }
 
 const BASE_DOMAIN = "cpsdesk.test";
-const demoDefaults = z.object(demoEnv).parse({});
+const siteDefaults = z.object({ ...demoEnv, ...salesEnv }).parse({});
 export const hostOf = (subdomain: string) => `${subdomain}.${BASE_DOMAIN}`;
 
 export interface TestApp {
@@ -76,6 +77,8 @@ export async function startTestApp(
     /** A demo site whose Director, in the first agency, gives out private demos. */
     demoLinks?: boolean;
     twoStep?: boolean;
+    /** The sales desk instead of a portal, with the settings it needs. */
+    salesDesk?: Partial<AppConfig>;
   } = {},
 ): Promise<TestApp> {
   const database = await startTestDatabase();
@@ -114,9 +117,10 @@ export async function startTestApp(
     SIGN_IN_ATTEMPTS_PER_15_MIN: 10,
     LOG_LEVEL: (process.env.TEST_LOG_LEVEL as AppConfig["LOG_LEVEL"]) ?? "silent",
     TRUST_PROXY: false,
-    ...demoDefaults,
+    ...siteDefaults,
     DEMO_MODE: options.demo ?? options.demoLinks ?? false,
     ...(options.demoLinks && { DEMO_LINKS: true, DEMO_SUBDOMAIN: demoAgencies[0]!.subdomain }),
+    ...(options.salesDesk && { SALES_DESK: true, ...options.salesDesk }),
     TWO_STEP_SECRET: options.twoStep ? newToken() : undefined,
     WEB_URL_TEMPLATE: "https://{subdomain}.cpsdesk.test",
     SMTP_HOST: "127.0.0.1",

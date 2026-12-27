@@ -90,6 +90,12 @@ export const REFUSED: readonly string[] = [
   "POST /api/demo/links/:id/extend",
   "POST /api/demo/links/:id/stop",
 
+  // The sales desk, which is a server of its own.
+  "POST /api/sales/intake",
+  "POST /api/sales/requests/:id/status",
+  "PUT /api/sales/requests/:id/note",
+  "DELETE /api/sales/requests/:id",
+
   // Anything that reaches outside the copy.
   "GET /api/.well-known/oauth-authorization-server",
   "GET /api/.well-known/oauth-protected-resource",
