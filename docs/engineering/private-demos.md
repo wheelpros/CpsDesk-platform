@@ -65,7 +65,7 @@ Each step needs the owner's approval.
 1. Merge and deploy to the demo with `DEMO_LINKS` still off. Check that the migrations ran.
 2. The owner creates the DNS token and pastes it into the proxy's settings. Issue the wildcard certificate, first against staging.
 3. Add the routes for the copies, then one `*` record to the server. Check that `demo`, `demo-files` and `coolify` still answer as before.
-4. Start the main demo over with a new `SEED_PASSWORD` that only the owner has. All sample accounts share that password, and any of them can switch to the Director, who sees visitors' names and emails. Changing the Director's password alone protects nothing. This deletes what was added to the main demo, so ask first.
+4. Give every account on the main demo a new password that only the owner has, and end their sessions. They share one password today, and any of them can switch to the Director, who sees visitors' names and emails, so changing the Director's alone protects nothing. The demo's data stays: the owner chose that on 27 December 2026. No command does this yet, so it is a reviewed database change, limited to the main demo's agency.
 5. Create the keeper in Coolify, with the variables above.
 6. Set `DEMO_LINKS=true` on the API and the keeper, and restart both. Sign-up on the main demo closes.
 7. Make a link, open it on a phone, add something, stop it and delete it. Check that the keeper logs `demo_copy_removed`.
