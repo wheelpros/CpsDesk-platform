@@ -70,12 +70,13 @@ export function ProjectPeopleFields({ form, options, project }: ProjectPeopleFie
         control={form.control}
         name="memberIds"
         render={({ field: chosen }) => (
-          <FormField label={t("projects.form.members")} hint={t("projects.form.membersHint")}>
-            {({ id }) => (
+          <FormField label={t("projects.form.members")} help={t("projects.form.membersHint")}>
+            {({ id, describedBy, placeholder }) => (
               <MultiCombobox
                 id={id}
                 label={t("projects.form.members")}
-                placeholder={t("projects.form.addMembers")}
+                placeholder={placeholder!}
+                describedBy={describedBy}
                 searchPlaceholder={t("projects.form.searchPeople")}
                 emptyText={t("projects.form.noPeople")}
                 removeLabel={(name) => t("projects.form.removeNamed", { name })}

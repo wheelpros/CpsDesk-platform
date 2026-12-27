@@ -5,7 +5,7 @@ import type {
   RequestReports,
   UpdatePlan,
 } from "@cpsdesk/contracts";
-import type { Actor, AgencyRow } from "@cpsdesk/db";
+import { afterCommit, type Actor, type AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../../core/auth/sessions/sessions.repository";
 import { canEdit, canRequest, isOwnReport, type ReportFacts } from "../../access/report-rules";
 import { ReportViewerService, type ReportViewer } from "../../access/report-viewer";
@@ -35,20 +35,30 @@ export class RequestsService {
     private readonly reminders: DueReminderService,
   ) {}
 
+  /** Whether this person may ask these people for a report by that day. */
+  async prepareRequest(
+    agency: AgencyRow,
+    user: UserRow,
+    input: Pick<RequestReports, "dueDate" | "personIds">,
+  ) {
+    const viewer = await this.viewers.of(agency.id, user);
+    requireRight(canRequest(viewer));
+    checkDueDate(agency, input.dueDate);
+    const people = await this.checks.people(agency.id, viewer.id, input.personIds);
+    return { viewer, people };
+  }
+
   async create(
     agency: AgencyRow,
     user: UserRow,
     input: RequestReports,
     actor: Actor,
   ): Promise<RequestedReports> {
-    const viewer = await this.viewers.of(agency.id, user);
-    requireRight(canRequest(viewer));
-    checkDueDate(agency, input.dueDate);
-    await this.checks.people(agency.id, viewer.id, input.personIds);
+    const { viewer } = await this.prepareRequest(agency, user, input);
     const { ids, made } = await this.requests.create(agency.id, viewer.id, input, actor);
     for (const { id, authorId } of made) {
       await this.notifier.requested(agency.id, { id, title: input.title }, authorId, viewer);
-      await this.reminders.schedule(agency, id, input.dueDate);
+      await afterCommit(() => this.reminders.schedule(agency, id, input.dueDate));
     }
     return { ids };
   }
@@ -68,7 +78,7 @@ export class RequestsService {
     });
     const changed = await this.reader.open(agency.id, viewer, reportId);
     await this.notifier.planChanged(agency.id, changed, viewer);
-    await this.reminders.schedule(agency, reportId, input.dueDate);
+    await afterCommit(() => this.reminders.schedule(agency, reportId, input.dueDate));
     return changed;
   }
 }

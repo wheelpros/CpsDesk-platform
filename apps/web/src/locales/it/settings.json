@@ -46,10 +46,10 @@
         "defaultLocale": "Lingua iniziale"
       },
       "hints": {
-        "nameAr": "Lascia vuoto per usare il nome del portale.",
-        "legalName": "Per la riga del copyright, se diversa dal nome del portale.",
-        "supportEmail": "Dove i clienti possono scrivere per chiedere aiuto.",
-        "supportWhatsapp": "Inizia con il prefisso internazionale, come +39.",
+        "nameAr": "Vuoto: si usa il nome del portale",
+        "legalName": "Per il copyright, se diverso",
+        "supportEmail": "Dove i clienti chiedono aiuto",
+        "supportWhatsapp": "Con il prefisso del paese, come +39",
         "defaultLocale": "Le nuove persone partono in questa lingua finché non scelgono la propria."
       },
       "nameRequired": "Dai un nome al portale.",
@@ -144,7 +144,7 @@
       "titleField": "Didascalia",
       "titleRequired": "Scrivi una didascalia.",
       "subtitleField": "Seconda riga",
-      "subtitleHint": "Facoltativa.",
+      "subtitleHint": "Facoltativo",
       "show": "Mostra nella pagina di accesso",
       "showHint": "Una slide nascosta mantiene il suo posto per dopo.",
       "addConfirm": "Aggiungi slide",

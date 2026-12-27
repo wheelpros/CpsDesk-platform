@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { Actor } from "@cpsdesk/db";
+import { afterCommit, type Actor } from "@cpsdesk/db";
 import type { UserRow } from "../../../../core/auth/sessions/sessions.repository";
 import { StorageService } from "../../../../core/storage/storage.service";
 import { canWithdraw, isOwnReport } from "../../access/report-rules";
@@ -28,7 +28,7 @@ export class WithdrawService {
       check,
       async (tx, report) => ({ report, keys: await withdrawReport(tx, report, actor) }),
     );
-    await this.storage.removeQuietly(keys);
+    await afterCommit(() => this.storage.removeQuietly(keys));
     if (!isOwnReport(report)) {
       await this.notifier.withdrawn(agencyId, report, report.authorUserId, viewer);
     }

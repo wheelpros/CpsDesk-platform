@@ -2,6 +2,7 @@ import { z } from "zod";
 import { type AccessScope } from "../connected-apps/access";
 import { assignmentStatusSchema } from "../phases/replies";
 import { estimateFields } from "../shared/estimates";
+import { pageReadAreas } from "./page-tools/areas";
 import { readPage, readPageOf, recordInput } from "./paging";
 
 export const coreReadAreas = {
@@ -78,6 +79,7 @@ export const readAreas = {
   ...staffReadAreas,
   ...teamFormReadAreas,
   ...clientReadAreas,
+  ...pageReadAreas,
 };
 export type ReadName = keyof typeof readAreas;
 export const readNames = Object.keys(readAreas) as ReadName[];

@@ -44,7 +44,7 @@ export function change<N extends ChangeName>(
   name: N,
   title: string,
   prepare: (context: ChangeContext, args: z.output<(typeof changeInputs)[N]>) => Promise<Plan>,
-  allowed?: (holds: ReadonlySet<Permission>) => boolean,
+  allowed?: (holds: ReadonlySet<Permission>, p: StaffPrincipal) => boolean,
 ): Change {
   return {
     name,
@@ -57,7 +57,7 @@ export function change<N extends ChangeName>(
       name === "mark_notifications_read",
     available: (p) => {
       const held = p.access.get(changeAreas[name]);
-      return !!held && (!allowed || allowed(held));
+      return !!held && (!allowed || allowed(held, p));
     },
     plan: (context, input) =>
       prepare(context, changeInputs[name].parse(input) as z.output<(typeof changeInputs)[N]>),

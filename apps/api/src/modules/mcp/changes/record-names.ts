@@ -11,6 +11,8 @@ const LOOKED_UP = new Set([
   "clientId",
   "clientAccountId",
   "projectId",
+  "managerId",
+  "memberIds",
   "userId",
   "ownerUserId",
   "recipientId",

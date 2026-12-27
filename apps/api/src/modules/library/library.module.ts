@@ -34,6 +34,7 @@ import { LibraryFileWritesRepository } from "./files/library-file-writes.reposit
     SharedFilesController,
     ClientFilesController,
   ],
+  exports: [SharedFilesService, LibraryFilesService, LibraryFoldersService, LibraryAudienceService],
   providers: [
     LibraryViewerService,
     LibraryFilesRepository,

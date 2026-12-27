@@ -57,14 +57,13 @@ export class LibraryAudienceRepository {
     agencyId: string,
     viewer: StaffLibraryViewer,
     fileIds: readonly string[],
-  ): Promise<string[]> {
-    const rows = await withTenant(this.db, agencyId, (tx) =>
+  ): Promise<NamedRow[]> {
+    return withTenant(this.db, agencyId, (tx) =>
       tx
-        .select({ id: libraryFiles.id })
+        .select({ id: libraryFiles.id, name: libraryFiles.name })
         .from(libraryFiles)
         .where(and(inArray(libraryFiles.id, [...fileIds]), ownFile(viewer))),
     );
-    return rows.map((row) => row.id);
   }
 
   /** Adds the shares that weren't there; returns only those, so nobody is told twice. */
@@ -89,6 +88,21 @@ export class LibraryAudienceRepository {
       }
       return added;
     });
+  }
+
+  async isShared(agencyId: string, share: NewShare): Promise<boolean> {
+    const [row] = await withTenant(this.db, agencyId, (tx) =>
+      tx
+        .select({ fileId: libraryShares.fileId })
+        .from(libraryShares)
+        .where(
+          and(
+            eq(libraryShares.fileId, share.fileId),
+            eq(libraryShares.clientAccountId, share.clientAccountId),
+          ),
+        ),
+    );
+    return Boolean(row);
   }
 
   /** Whether there was a share to stop. */

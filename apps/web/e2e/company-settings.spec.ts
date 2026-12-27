@@ -1,7 +1,9 @@
+import ar from "../src/locales/ar/index";
 import { expect, test } from "./support/fixtures";
 import { expectNoViolations } from "./support/accessibility";
 import { pngFile, signInAsClient, widthOf } from "./support/client-pages";
 import { agencyUrl } from "./support/environment";
+import { expectHelpInside } from "./support/field-help";
 
 /*
  * The desktop and phone runs share one company, so nothing here renames it or
@@ -70,6 +72,7 @@ test.describe("a company's owner, in Settings", () => {
     await page.getByRole("button", { name: "Invite teammate" }).click();
     const dialog = page.getByRole("dialog", { name: "Invite a teammate" });
     await dialog.getByLabel("Their work email").fill(email);
+    await expectHelpInside(dialog.getByLabel("Role"), "Such as Marketing manager (optional)");
     await dialog.getByLabel("Role").fill("Head of design");
     await expectNoViolations(page);
     await dialog.getByRole("button", { name: "Send invite" }).click();
@@ -104,6 +107,11 @@ test("a company's Settings in Arabic read right to left", async ({ page }) => {
   await page.goto(agencyUrl("beta", "/settings"));
   await expect(page.getByRole("heading", { level: 1, name: "الإعدادات" })).toBeVisible();
   await expect(page.getByRole("region", { name: "بيانات الشركة" })).toBeVisible();
+  await page.getByLabel(ar.clientProfile.details.whatsapp).fill("");
+  await expectHelpInside(
+    page.getByLabel(ar.clientProfile.details.whatsapp),
+    ar.clientProfile.edit.whatsappHint,
+  );
   await page.getByRole("button", { name: "توضيح الاسم القانوني" }).click();
   await expect(page.getByRole("tooltip")).toHaveText("كما يظهر في السجل التجاري للشركة.");
   await page.keyboard.press("Escape");

@@ -13,10 +13,9 @@
       "noPeople": "Niemand gefunden.",
       "teamNote": "Sie können die Datei ansehen und herunterladen. Nur Sie können umbenennen, teilen oder löschen.",
       "clients": "Kunden",
-      "chooseClients": "Kunden auswählen",
       "searchClients": "Kunden suchen",
       "noClients": "Keine Kunden gefunden.",
-      "clientsNote": "Das ganze Kundenteam sieht es und erhält eine E-Mail.",
+      "clientsNote": "Kunden wählen (Mail ans Team)",
       "remove": "{{name}} entfernen"
     },
     "share": {

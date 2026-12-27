@@ -35,7 +35,7 @@
       "titleRequired": "Geben Sie dem Bericht einen Titel.",
       "optional": "Optional",
       "reviewers": "Prüfer",
-      "reviewersHint": "Jede dieser Personen kann die Prüfung abschließen.",
+      "reviewersHint": "Prüfer hinzufügen (einer genügt)",
       "noReviewers": "Noch kein Prüfer ausgewählt.",
       "addReviewer": "Prüfer hinzufügen",
       "reviewersRequired": "Wählen Sie mindestens einen Prüfer.",

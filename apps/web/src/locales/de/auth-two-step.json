@@ -40,6 +40,7 @@
     "download": "Herunterladen",
     "fileHeading": "Wiederherstellungscodes für {{agency}}",
     "saved": "Ich habe sie gespeichert",
+    "recommended": "Empfohlen",
     "method": {
       "app": "Authentifizierungs-App",
       "appHint": "Die sicherste Wahl. Funktioniert ohne Internet.",

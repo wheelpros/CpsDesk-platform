@@ -20,15 +20,15 @@ sequenceDiagram
   Portal-->>App: Response streamed through gateway
 ```
 
-The two OAuth legs have different issuers, resources, states, verifiers and tokens. The gateway offers identity, core reads and personal changes. It narrows the request to the portal's advertised scopes. The Director's policy, personal approval and current role can reduce it further. Existing direct integrations remain available.
+The two OAuth legs have different issuers, resources, states, verifiers and tokens. The gateway offers identity and every area a portal can release, taken from the shared contracts. It narrows each request to the scopes that portal advertises and refuses a grant wider than the request, so switching an area on stays each portal's own decision. A connection keeps the areas it was approved with: refreshing never adds one. Deploy the gateway again when a release adds an area, or apps can't ask for it. The Director's policy, personal approval and current role can reduce it further. A company portal with the gateway on accepts these connections only. The portal's own `/api/mcp` endpoint and OAuth discovery stay up because the gateway calls them.
 
 See [security](mcp-gateway-security.md), [enrollment](mcp-gateway-operations.md), [company setup](mcp-release.md), [registration constraints](mcp-registration.md) and the [directory review checklist](mcp-directory-submission.md).
 
 ## Managing connections
 
-In **Settings → App access**, Directors choose **ChatGPT** and **Claude** independently. Each platform has one switch, one set of allowed areas and a total across both connection methods. For example, one direct ChatGPT connection plus one through the directory counts as two. Filtering by ChatGPT shows both, with the directory connection labelled **ChatGPT via CpsDesk**.
+In **Settings → App access**, Directors choose **ChatGPT** and **Claude** independently. Each platform has one switch, one set of allowed areas and one count of connections. People add `https://mcp.cpsdesk.com/mcp` to the app as a custom connection.
 
-If a company previously approved only one method or set different permissions for each, follow the [steps to combine existing approvals](mcp-release.md#company-opt-in-for-the-shared-directory). Turning off a platform ends both kinds of connections. Each person must reconnect if the platform is enabled again.
+Turning `MCP_GATEWAY` on ends direct connections to that portal. An approval given for them is never carried over, so both platforms show as off until the Director turns them on, and each person then reconnects once through the gateway. See the [company opt-in](mcp-release.md#company-opt-in-for-the-shared-gateway). Turning off a platform ends its connections. Each person must reconnect if it is enabled again.
 
 ## Finding the right portal
 

@@ -24,6 +24,18 @@ async function savedCodes(page: Page, text: Text) {
   return codes.allTextContents();
 }
 
+/** Both ways offered, the app first, chosen and recommended in words a screen reader gets too. */
+async function expectAppRecommended(page: Page, text: Text) {
+  const choices = page.getByRole("radio");
+  await expect(choices).toHaveCount(2);
+  await expect(choices.first()).toBeChecked();
+  await expect(choices.first()).toHaveAccessibleName(
+    new RegExp(`^${text.method.app}\\s*${text.recommended}`),
+  );
+  await expect(choices.last()).toHaveAccessibleName(new RegExp(`^${text.method.email}`));
+  await expect(page.getByText(text.recommended, { exact: true })).toHaveCount(1);
+}
+
 test("staff set up an app, then need its code, a recovery code or a trusted device", async ({
   browser,
   page,
@@ -39,7 +51,7 @@ test("staff set up an app, then need its code, a recovery code or a trusted devi
   await startSignIn(page, subdomain, email, "/sign-in?redirect=/profile");
   await expect(page.getByRole("heading", { name: text.setupTitle })).toBeVisible();
   await expect(page.getByRole("img", { name: text.qrLabel })).toBeVisible();
-  await expect(page.getByRole("radio")).toHaveCount(0);
+  await expectAppRecommended(page, text);
   await expectFits(page);
   const key = await page.getByText(/^([A-Z2-7]{4} ){7}[A-Z2-7]{4}$/).textContent();
 
@@ -129,6 +141,8 @@ test("a client chooses codes by email, and changes to an app on their Profile", 
   await page.getByLabel(text.recoveryCode).fill(recoveryCode!);
   await submit(page, text.continue);
   await expect(page.getByRole("heading", { name: text.setupTitle })).toBeVisible();
+  await expectAppRecommended(page, text);
+  await expectFits(page);
   const key = await page.getByText(/^([A-Z2-7]{4} ){7}[A-Z2-7]{4}$/).textContent();
   await codeField(page).fill(appCode(key!, -1));
   await submit(page, text.turnOn);
@@ -151,6 +165,51 @@ test("a client chooses codes by email, and changes to an app on their Profile", 
     await expect(director.locator("[data-sonner-toast]")).toBeVisible();
     await page.reload();
     await expect(page).toHaveURL(/sign-in/);
+  });
+  await director.context().close();
+});
+
+test("staff choose codes by email, and the Director is only offered the app", async ({
+  browser,
+  page,
+  request,
+}, info) => {
+  test.slow();
+  const { subdomain, text } = caseOf(info.project.name);
+  const email = `admin@${subdomain}.test`;
+  const director = await directorPage(browser, subdomain, info.project.use);
+  await forgetTwoStep(director, subdomain, "/api/settings/staff", email);
+
+  const sent = new Date(Date.now() - 1000);
+  await startSignIn(page, subdomain, email);
+  await expectAppRecommended(page, text);
+  await page.getByRole("radio", { name: text.method.email }).check();
+  await submit(page, text.sendCode);
+  await expect(codeField(page)).toBeVisible();
+  await expectFits(page);
+  const mail = await latestEmailTo(request, email, sent);
+  await codeField(page).fill(/^\d{6}$/m.exec(mail.text)![0]);
+  await submit(page, text.turnOn);
+  const [recoveryCode] = await savedCodes(page, text);
+  await submit(page, text.saved);
+
+  await page.goto(twoStepUrl(subdomain, "/profile"));
+  await expect(page.getByText(text.profile.email)).toBeVisible();
+  await submit(page, text.profile.replace);
+  await submit(page, text.useRecovery);
+  await page.getByLabel(text.recoveryCode).fill(recoveryCode!);
+  await submit(page, text.continue);
+  await expect(page.getByRole("heading", { name: text.setupTitle })).toBeVisible();
+  await expectAppRecommended(page, text);
+
+  await test.step("the Director", async () => {
+    await page.context().clearCookies();
+    await startSignIn(page, subdomain, `director@${subdomain}.test`);
+    await expect(page.getByRole("heading", { name: text.setupTitle })).toBeVisible();
+    await expect(page.getByRole("img", { name: text.qrLabel })).toBeVisible();
+    await expect(page.getByRole("radio")).toHaveCount(0);
+    await expect(page.getByText(text.recommended, { exact: true })).toHaveCount(0);
+    await expectFits(page);
   });
   await director.context().close();
 });

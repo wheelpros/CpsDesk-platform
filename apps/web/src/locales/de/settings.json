@@ -46,10 +46,10 @@
         "defaultLocale": "Startsprache"
       },
       "hints": {
-        "nameAr": "Leer lassen, um den Portalnamen zu verwenden.",
-        "legalName": "Für den Copyright-Hinweis, falls abweichend vom Portalnamen.",
-        "supportEmail": "Wohin Kunden schreiben können, wenn sie Hilfe brauchen.",
-        "supportWhatsapp": "Mit der Ländervorwahl beginnen, etwa +49.",
+        "nameAr": "Leer lassen für den Portalnamen",
+        "legalName": "Für den Copyright-Hinweis, falls anders",
+        "supportEmail": "Wohin Kunden bei Fragen schreiben",
+        "supportWhatsapp": "Mit der Ländervorwahl, etwa +49",
         "defaultLocale": "Neue Personen starten darin, bis sie ihre eigene wählen."
       },
       "nameRequired": "Geben Sie dem Portal einen Namen.",
@@ -144,7 +144,7 @@
       "titleField": "Bildunterschrift",
       "titleRequired": "Schreiben Sie eine Bildunterschrift.",
       "subtitleField": "Zweite Zeile",
-      "subtitleHint": "Optional.",
+      "subtitleHint": "Optional",
       "show": "Auf der Anmeldeseite anzeigen",
       "showHint": "Eine ausgeblendete Folie behält ihren Platz für später.",
       "addConfirm": "Folie hinzufügen",

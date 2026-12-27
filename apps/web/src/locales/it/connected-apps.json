@@ -67,7 +67,27 @@
       "my_sending_write": "Inviare messaggi alla tua agenzia",
       "my_messages_write": "Segnare le tue chat come lette",
       "my_notifications_write": "Segnare le tue notifiche come lette",
-      "my_team_write": "Gestire gli inviti e rimuovere membri del team"
+      "my_team_write": "Gestire gli inviti e rimuovere membri del team",
+      "team_work_read": "A cosa lavora ogni persona del team e cosa è in ritardo",
+      "sign_ups_read": "Persone che chiedono di diventare clienti, con nome, email e azienda",
+      "clients_write": "Aggiungere e modificare clienti, rispondere alle richieste di registrazione, cambiare il personale assegnato e rimuovere le loro persone",
+      "project_details_write": "Creare progetti e modificarne i dettagli",
+      "work_notes_write": "Scrivere la tua nota sulle fasi e sui post a cui lavori",
+      "content_management_write": "Programmare post, modificare quelli programmati e pubblicati e chiedere l’approvazione dei clienti",
+      "form_withdrawal_write": "Ritirare moduli inviati in revisione o già disponibili per i clienti",
+      "leads_write": "Cambiarne lo stato, aggiungere note, segnarli come letti e trasformarli in clienti",
+      "files_read": "Nomi e dettagli di file e cartelle, mai il loro contenuto",
+      "files_write": "Creare e rinominare cartelle, rinominare e spostare file, condividerli o smettere di condividerli",
+      "availability_write": "Cambiare i giorni e gli orari in cui possono prenotarti",
+      "chat_management_write": "Modificare o eliminare i messaggi inviati e silenziare o riattivare le chat",
+      "notification_settings_write": "Segnare le notifiche come non lette e scegliere quali ricevere",
+      "report_requests_write": "Richiedere report, cambiarne o ritirarne i piani, cambiare i revisori, riaprire report e gestire i modelli",
+      "staff_read": "Nomi, email, ruoli, reparti, responsabili e stato degli account del personale",
+      "company_write": "Modificare dati aziendali, fuso orario, colore del marchio e reparti, e rimuovere loghi",
+      "my_files_read": "Nomi dei file condivisi con la tua azienda, mai il loro contenuto",
+      "my_approvals_write": "Approvare i post e le fasi di progetto che ricevi o chiedere modifiche",
+      "my_meeting_changes_write": "Modificare o ritirare le tue richieste di riunione e annullare riunioni",
+      "my_company_write": "Modificare nome, contatti e descrizione della tua azienda"
     },
     "dates": "Collegata il {{connected}}, scade il {{expires}}",
     "stopped": "Collegata il {{connected}}, non funziona più dal {{expires}}. Ricollegala dall’app.",
@@ -83,16 +103,6 @@
     "offTitle": "I collegamenti delle app sono disattivati",
     "offBody": "Il tuo direttore non ha ancora autorizzato nessuna app.",
     "director": {
-      "methods": {
-        "direct": "Diretta",
-        "directory": "Directory",
-        "shared": "Dirette e tramite directory",
-        "directOnly": "Sono consentite solo le connessioni dirette.",
-        "directoryOnly": "Sono consentite solo le connessioni tramite directory.",
-        "different": "Le autorizzazioni sono diverse. Quando le unisci, vengono selezionate inizialmente solo le aree consentite per entrambi i metodi.",
-        "combine": "Usa entrambi i metodi",
-        "combineFor": "Usa entrambi i metodi per {{app}}"
-      },
       "registration": {
         "revoked": "La registrazione automatica è stata revocata. Contatta l’assistenza per una nuova connessione.",
         "invalid": "Impossibile verificare la registrazione. Contatta l’assistenza.",
@@ -174,7 +184,8 @@
           "myContent": "Post",
           "myMessages": "Messaggi",
           "myUpdates": "Annunci e notifiche",
-          "myTeam": "Team aziendale"
+          "myTeam": "Team aziendale",
+          "files": "File"
         }
       }
     },

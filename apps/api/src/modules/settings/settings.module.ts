@@ -56,6 +56,10 @@ import { TimeZoneService } from "./time-zone/time-zone.service";
     DepartmentsController,
   ],
   exports: [
+    StaffService,
+    StaffInvitations,
+    DepartmentsService,
+    TimeZoneService,
     CompanyService,
     PermissionsSettingsService,
     BrandingService,

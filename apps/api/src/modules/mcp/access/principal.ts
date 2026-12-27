@@ -1,3 +1,4 @@
+import type { AgencyRow } from "@cpsdesk/db";
 import type { DirectorArea, LiveAccess } from "../../connected-apps/access/staff-policy";
 
 export interface StaffPrincipal {
@@ -13,6 +14,7 @@ export interface StaffPrincipal {
   confirmationId?: string;
   recorded?: boolean;
   timeZone: string;
+  defaultLocale: AgencyRow["defaultLocale"];
   displayName: string;
   /** Director-only visibility must hold both at approval and on this request. */
   directorFor?: (area: DirectorArea) => boolean;

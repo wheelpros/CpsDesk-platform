@@ -12,6 +12,15 @@ export interface NewClient {
 export type OpenClientOutcome =
   { kind: "opened"; clientId: string; token: string } | { kind: "email_taken" };
 
+/** Whether the address already has an account at the agency, staff or client. */
+export async function emailTaken(tx: TenantTx, email: string): Promise<boolean> {
+  const [taken] = await tx
+    .select({ id: users.id })
+    .from(users)
+    .where(sql`lower(${users.email}) = lower(${email})`);
+  return Boolean(taken);
+}
+
 /**
  * A client account, its owner without a password, and the owner's invitation
  * link, inside the caller's transaction. Only the emailed link sets the first
@@ -22,11 +31,7 @@ export async function openClient(
   agencyId: string,
   { company, owner, invitedBy }: NewClient,
 ): Promise<OpenClientOutcome> {
-  const [taken] = await tx
-    .select({ id: users.id })
-    .from(users)
-    .where(sql`lower(${users.email}) = lower(${owner.email})`);
-  if (taken) return { kind: "email_taken" };
+  if (await emailTaken(tx, owner.email)) return { kind: "email_taken" };
 
   const [account] = await tx
     .insert(clientAccounts)

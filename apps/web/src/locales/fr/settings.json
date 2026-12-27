@@ -46,10 +46,10 @@
         "defaultLocale": "Langue de départ"
       },
       "hints": {
-        "nameAr": "Laissez vide pour utiliser le nom du portail.",
-        "legalName": "Pour la mention de copyright, si elle diffère du nom du portail.",
-        "supportEmail": "L'adresse où les clients peuvent demander de l'aide.",
-        "supportWhatsapp": "Commencez par l'indicatif du pays, comme +33.",
+        "nameAr": "Vide : le nom du portail est utilisé",
+        "legalName": "Pour le copyright, si différent",
+        "supportEmail": "Où les clients demandent de l'aide",
+        "supportWhatsapp": "Avec l'indicatif du pays, comme +33",
         "defaultLocale": "Les nouveaux venus commencent dans cette langue jusqu'à choisir la leur."
       },
       "nameRequired": "Donnez un nom au portail.",
@@ -144,7 +144,7 @@
       "titleField": "Légende",
       "titleRequired": "Rédigez une légende.",
       "subtitleField": "Deuxième ligne",
-      "subtitleHint": "Facultatif.",
+      "subtitleHint": "Facultatif",
       "show": "Afficher sur la page de connexion",
       "showHint": "Une diapositive masquée garde sa place pour plus tard.",
       "addConfirm": "Ajouter la diapositive",

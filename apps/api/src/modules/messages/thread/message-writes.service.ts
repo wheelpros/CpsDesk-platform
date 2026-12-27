@@ -13,6 +13,7 @@ import {
 } from "@cpsdesk/contracts";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
+import { counterpartFor } from "../chats/chat-summary";
 import type { ChatRecord } from "../chats/chats.repository";
 import { MessageEventsService } from "../live/message-events.service";
 import { MessageLinksService } from "../links/message-links.service";
@@ -26,6 +27,7 @@ const READ_ONLY = "This chat is read-only now.";
 const TOO_LATE = `A message can only be changed for ${MESSAGE_EDIT_WINDOW_MINUTES} minutes after it's sent.`;
 
 type MessageIds = { chatId: string; messageId: string };
+type Changeable = { message: MessageRow; counterpart: string };
 type Opened = { record: ChatRecord; context: ThreadContext };
 
 /** Sending, and the sender's own edits and deletes within the window. */
@@ -86,6 +88,17 @@ export class MessageWritesService {
     return this.changed(agencyId, user, opened, await this.writes.delete(agencyId, change));
   }
 
+  /** The person's own message while it can still be changed. */
+  async changeable(agencyId: string, user: UserRow, ids: MessageIds): Promise<Changeable> {
+    const { record, context } = await this.writable(agencyId, user, ids.chatId);
+    const message = await this.ownMessage(agencyId, user, record, ids.messageId);
+    const age = Date.now() - message.createdAt.getTime();
+    if (message.deletedAt || age > MESSAGE_EDIT_WINDOW_MINUTES * 60_000) {
+      throw new ConflictException(TOO_LATE);
+    }
+    return { message, counterpart: counterpartFor(record.parties, context.viewer).name };
+  }
+
   private async writable(agencyId: string, user: UserRow, chatId: string): Promise<Opened> {
     const opened = await this.contexts.open(agencyId, user, chatId);
     if (!opened.context.writable) throw new ForbiddenException(READ_ONLY);
@@ -93,16 +106,26 @@ export class MessageWritesService {
   }
 
   /** Someone else's message, or one that isn't there, is the same 404. */
+  private async ownMessage(
+    agencyId: string,
+    user: UserRow,
+    record: ChatRecord,
+    messageId: string,
+  ): Promise<MessageRow> {
+    const message = isUuid(messageId)
+      ? await this.thread.message(agencyId, record.chat.id, messageId)
+      : null;
+    if (!message || message.senderUserId !== user.id) throw notFound();
+    return message;
+  }
+
   private async ownChange(
     agencyId: string,
     user: UserRow,
     { record }: Opened,
     messageId: string,
   ): Promise<OwnChange> {
-    const message = isUuid(messageId)
-      ? await this.thread.message(agencyId, record.chat.id, messageId)
-      : null;
-    if (!message || message.senderUserId !== user.id) throw notFound();
+    await this.ownMessage(agencyId, user, record, messageId);
     return {
       chatId: record.chat.id,
       messageId,

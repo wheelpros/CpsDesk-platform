@@ -13,6 +13,10 @@ const sensitive = new Set<AccessScope>([
   "forms:read",
   "team_forms:read",
   "reports:read",
+  "staff:read",
+  "files:read",
+  "sign_ups:read",
+  "team_work:read",
 ]);
 /** Changes that happen without a summary to confirm in chat. */
 const immediate = new Set<AccessScope>([

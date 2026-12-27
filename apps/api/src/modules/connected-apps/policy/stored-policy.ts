@@ -5,6 +5,7 @@ import {
   type AllowedApplication,
 } from "@cpsdesk/contracts";
 import { registry } from "../../oauth/clients";
+import { acceptsApplication } from "../../oauth/profiles/hosted";
 import { z } from "zod";
 
 const applications = allowedApplications.refine((apps) =>
@@ -71,5 +72,18 @@ export function currentPolicy(
         ),
       ]),
     ),
+  };
+}
+
+/** The same policy without approvals for applications this deployment refuses to connect. */
+export function acceptedPolicy(
+  row: PolicyRow | undefined,
+  gatewayEnabled: boolean,
+  audience?: Audience,
+): CurrentPolicy {
+  const policy = currentPolicy(row, audience);
+  return {
+    ...policy,
+    allowed: policy.allowed.filter((id) => acceptsApplication(id, gatewayEnabled)),
   };
 }

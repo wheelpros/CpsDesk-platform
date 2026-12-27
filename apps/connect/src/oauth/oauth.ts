@@ -26,6 +26,8 @@ interface Services {
   remote: Remote;
 }
 const text = z.string().min(1).max(2048);
+// Room for every area, which already takes over 1,000 characters.
+const scopeText = z.string().min(1).max(4096);
 const challenge = z.string().regex(/^[\w-]{43}$/);
 const start = z.object({
   client_id: text,
@@ -35,9 +37,9 @@ const start = z.object({
   response_type: z.literal("code"),
   code_challenge_method: z.literal("S256"),
   code_challenge: challenge,
-  scope: text.default("whoami"),
+  scope: scopeText.default("whoami"),
 });
-const request = z.object({ app: appName, state: text, challenge, scope: text });
+const request = z.object({ app: appName, state: text, challenge, scope: scopeText });
 type Authorization = z.infer<typeof request>;
 const company = z.object({ id: z.uuid(), host: text, revision: z.number() });
 const pending = request.extend({ company, verifier: challenge });

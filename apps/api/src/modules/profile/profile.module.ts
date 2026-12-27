@@ -12,7 +12,7 @@ import { MyTeamController } from "./team/my-team.controller";
 @Module({
   imports: [ClientsModule],
   controllers: [MyProfileController, MyCompanyController, MyTeamController],
-  exports: [MyProfileService],
+  exports: [MyProfileService, MyCompanyService],
   providers: [MyProfileService, MyProfileRepository, MyCompanyService, MyCompanyRepository],
 })
 export class ProfileModule {}

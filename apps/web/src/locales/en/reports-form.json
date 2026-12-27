@@ -35,7 +35,7 @@
       "titleRequired": "Give the report a title.",
       "optional": "Optional",
       "reviewers": "Reviewers",
-      "reviewersHint": "Any one of them can finish the review.",
+      "reviewersHint": "Add reviewers (any one can finish)",
       "noReviewers": "No reviewer is chosen yet.",
       "addReviewer": "Add a reviewer",
       "reviewersRequired": "Choose at least one reviewer.",

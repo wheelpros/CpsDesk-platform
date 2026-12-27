@@ -19,14 +19,15 @@ export function ContactFields({ form, asked }: ContactFieldsProps) {
     rule === "optional" ? t("inquiries.answer.optional") : undefined;
   const contact = (name: "email" | "phone", rule: ContactRule) =>
     rule !== "off" && (
-      <FormField label={t(`inquiries.answer.${name}`)} hint={optional(rule)} error={errorOf(name)}>
-        {({ id, describedBy, isInvalid }) => (
+      <FormField label={t(`inquiries.answer.${name}`)} help={optional(rule)} error={errorOf(name)}>
+        {({ id, describedBy, placeholder, isInvalid }) => (
           <Input
             id={id}
             dir="ltr"
             type={name === "email" ? "email" : "tel"}
             autoComplete={name === "email" ? "email" : "tel"}
             aria-required={rule === "required" || undefined}
+            placeholder={placeholder}
             aria-describedby={describedBy}
             aria-invalid={isInvalid || undefined}
             {...form.register(name, { onChange: () => form.clearErrors(name) })}

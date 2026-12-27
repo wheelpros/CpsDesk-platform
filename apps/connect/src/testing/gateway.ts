@@ -34,7 +34,13 @@ export type Gateway = Awaited<ReturnType<typeof startGateway>>;
 
 export async function startGateway() {
   const seen: string[] = [];
-  const state: { override?: Remote; approve?: (destination: URL) => Promise<string> } = {};
+  const state: {
+    override?: Remote;
+    approve?: (destination: URL) => Promise<string>;
+    /** What the scripted portals advertise and grant. */
+    advertised: string[];
+    granted: string;
+  } = { advertised: ["whoami", "work:read"], granted: "whoami" };
   const upstream: Remote = async (url, signal, post) => {
     seen.push(url.href);
     if (state.override) return state.override(url, signal, post);
@@ -54,7 +60,7 @@ export async function startGateway() {
         authorization_endpoint: base + "/api/oauth/authorize",
         token_endpoint: base + "/api/oauth/token",
         client_id_metadata_document_supported: true,
-        scopes_supported: ["whoami", "work:read"],
+        scopes_supported: state.advertised,
       });
     if (url.pathname === "/api/oauth/token") {
       const body = new URLSearchParams(post?.body.toString());
@@ -66,7 +72,7 @@ export async function startGateway() {
         expires_in: 900,
         access_token: "portal-" + url.hostname,
         refresh_token: "refresh-" + url.hostname,
-        scope: "whoami",
+        scope: state.granted,
       });
     }
     if (url.pathname === "/api/oauth/revoke") return json({});

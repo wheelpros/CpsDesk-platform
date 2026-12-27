@@ -21,8 +21,11 @@ import {
   type Db,
   type TenantTx,
 } from "@cpsdesk/db";
+import { APP_CONFIG, type AppConfig } from "../../../config";
 import { DB } from "../../../core/database/database.module";
 import { appName } from "../../oauth/clients";
+import { switchedOn } from "../../oauth/mcp-switches";
+import { acceptsApplication } from "../../oauth/profiles/hosted";
 import { activeGrant, originSession } from "../grants/active-grants";
 import { recordDisconnect, revokeGrants } from "../grants/revoke-grants.repository";
 import { lockedPolicyIn, policyIn } from "../policy/policy.repository";
@@ -32,12 +35,12 @@ import {
   currentPolicy,
   selectedApplications,
 } from "../policy/stored-policy";
-import { methodIds, resolveApplications } from "./platforms";
+import { applicationIds, resolveApplications } from "./platforms";
 
 function targetOf(target: BulkDisconnect) {
   if (target.target === "person") return eq(sessions.userId, target.userId);
   if (target.target === "application")
-    return inArray(grants.applicationId, methodIds(target.applicationId));
+    return inArray(grants.applicationId, applicationIds(target.applicationId));
   return undefined;
 }
 
@@ -49,16 +52,24 @@ function moveRevision(tx: TenantTx, values: Partial<typeof policies.$inferInsert
   });
 }
 
-/** Such as "ChatGPT, Claude (clients:read projects:read)". */
-function described(apps: AllowedApplication[]) {
+/** The approvals in effect, such as "ChatGPT, Claude (clients:read projects:read)". */
+function described(apps: AllowedApplication[], gatewayEnabled: boolean) {
   return apps
+    .filter(({ id }) => acceptsApplication(id, gatewayEnabled))
     .map(({ id, access }) => appName(id) + (access.length ? ` (${access.join(" ")})` : ""))
     .join(", ");
 }
 
 @Injectable()
 export class PolicyChangesRepository {
-  constructor(@Inject(DB) private readonly db: Db) {}
+  constructor(
+    @Inject(DB) private readonly db: Db,
+    @Inject(APP_CONFIG) private readonly config: AppConfig,
+  ) {}
+
+  private get gatewayEnabled() {
+    return switchedOn(this.config, "MCP_GATEWAY");
+  }
 
   /**
    * Saves the Director's choice. Only apps each group could use before and still can
@@ -66,13 +77,13 @@ export class PolicyChangesRepository {
    * app's access keeps its connections, which lose that access from their next call.
    * "stale" when the policy moved since the Director read it.
    */
-  save(agencyId: string, next: ConnectionPolicyUpdate, actor: Actor, gatewayEnabled: boolean) {
+  save(agencyId: string, next: ConnectionPolicyUpdate, actor: Actor) {
+    const { gatewayEnabled } = this;
     return withPilotTenant(this.db, agencyId, async (tx) => {
       const row = await lockedPolicyIn(tx, agencyId);
       if (row.revision !== next.revision) return "stale" as const;
       const previous = selectedApplications(row);
       const applications = resolveApplications(next.applications, previous, gatewayEnabled);
-      if (!applications) return "stale" as const;
       const chosen = applications.map((app) => app.id);
       const kept = (kind: "staff" | "client", enabled = false) =>
         enabled ? currentPolicy(row, kind).allowed.filter((id) => chosen.includes(id)) : [];
@@ -88,6 +99,7 @@ export class PolicyChangesRepository {
             notInArray(grants.applicationId, kept("staff", next.staffEnabled)),
           ),
         ),
+        gatewayEnabled,
       );
       await moveRevision(tx, {
         staffEnabled: next.staffEnabled,
@@ -98,12 +110,12 @@ export class PolicyChangesRepository {
         before: {
           clientAccess: clientsEnabled(row) ? "on" : "off",
           staffAccess: row.staffEnabled ? "on" : "off",
-          applications: described(previous),
+          applications: described(previous, gatewayEnabled),
         },
         after: {
           clientAccess: next.clientsEnabled ? "on" : "off",
           staffAccess: next.staffEnabled ? "on" : "off",
-          applications: described(applications),
+          applications: described(applications, gatewayEnabled),
           disconnected,
         },
       });
@@ -122,7 +134,7 @@ export class PolicyChangesRepository {
       }
       const row = await lockedPolicyIn(tx, agencyId);
       if (row.revision !== target.revision) return "stale" as const;
-      const disconnected = await revokeGrants(tx, targetOf(target));
+      const disconnected = await revokeGrants(tx, targetOf(target), this.gatewayEnabled);
       await moveRevision(tx);
       await recordAudit(tx, agencyId, actor, {
         action: "connected_app.bulk_disconnected",
@@ -138,7 +150,7 @@ export class PolicyChangesRepository {
 
   disconnectOne(agencyId: string, id: string, actor: Actor) {
     return withPilotTenant(this.db, agencyId, async (tx) => {
-      const { allowed } = await policyIn(tx, undefined, "all");
+      const { allowed } = await policyIn(tx, this.config, "all");
       const [grant] = await tx
         .update(grants)
         .set({ revokedAt: sql`now()` })

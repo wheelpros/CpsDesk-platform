@@ -16,7 +16,7 @@ import {
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { containsPattern, offsetOf } from "../../../core/http/paging";
-import { kindCounts, type LibraryFileRow } from "../file-view";
+import { kindCounts, type LibraryFileRow, type NamedRow } from "../file-view";
 import { inLibrary, openableBy, ownFile, sharedByColleague } from "../library-scope";
 import type { LibraryViewer, StaffLibraryViewer } from "../library-viewer";
 import { withAudience, type LibraryFileRecord } from "./file-audience.repository";
@@ -101,13 +101,13 @@ export class LibraryFilesRepository {
     });
   }
 
-  async ownsFolder(agencyId: string, ownerId: string, folderId: string): Promise<boolean> {
+  async ownFolder(agencyId: string, ownerId: string, folderId: string): Promise<NamedRow | null> {
     return withTenant(this.db, agencyId, async (tx) => {
       const [folder] = await tx
-        .select({ id: libraryFolders.id })
+        .select({ id: libraryFolders.id, name: libraryFolders.name })
         .from(libraryFolders)
         .where(and(eq(libraryFolders.id, folderId), eq(libraryFolders.ownerUserId, ownerId)));
-      return Boolean(folder);
+      return folder ?? null;
     });
   }
 }

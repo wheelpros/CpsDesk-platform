@@ -40,6 +40,7 @@
     "download": "Descargar",
     "fileHeading": "Códigos de recuperación de {{agency}}",
     "saved": "Ya los he guardado",
+    "recommended": "Recomendado",
     "method": {
       "app": "Aplicación de autenticación",
       "appHint": "La opción más segura. Funciona sin internet.",

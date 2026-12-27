@@ -15,9 +15,15 @@ export class StaffInvitations {
     private readonly mailer: InvitationMailer,
   ) {}
 
-  async resend(agency: AgencyRow, inviter: UserRow, id: string, actor: Actor): Promise<void> {
-    const { row } = await this.people.allowed(agency.id, inviter.id, id, "edit");
+  /** Who would get the new link, if the viewer may send one. */
+  async prepareResend(agencyId: string, viewerId: string, id: string) {
+    const { row } = await this.people.allowed(agencyId, viewerId, id, "edit");
     if (row.status === "deactivated") throw staffDeactivated();
+    return row;
+  }
+
+  async resend(agency: AgencyRow, inviter: UserRow, id: string, actor: Actor): Promise<void> {
+    const row = await this.prepareResend(agency.id, inviter.id, id);
     const outcome = await this.invitations.reissue(agency.id, id, actor);
     if (outcome.kind === "joined") throw alreadyJoined();
     if (outcome.kind === "too_soon") {

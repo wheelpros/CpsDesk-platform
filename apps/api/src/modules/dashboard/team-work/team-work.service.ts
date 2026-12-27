@@ -22,7 +22,11 @@ export class TeamWorkService {
     private readonly work: TeamWorkRepository,
   ) {}
 
-  async team(agency: AgencyRow, user: UserRow, query: TeamWorkQuery): Promise<TeamWork> {
+  async team(
+    agency: Pick<AgencyRow, "id" | "timeZone">,
+    user: UserRow,
+    query: TeamWorkQuery,
+  ): Promise<TeamWork> {
     if (user.kind !== "staff") throw notFound();
     const viewer = await this.viewers.staff(agency.id, user);
     if (!viewer.holds.has("pages.dashboard") || !viewer.holds.has("team.overview")) {

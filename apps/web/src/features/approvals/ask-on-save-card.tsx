@@ -11,12 +11,15 @@ interface AskOnSaveCardProps {
   clientId: string;
   /** Where approval stands now; one that is already asked for can't be asked again. */
   approval: ApprovalState | null;
+  /** What asking does, and doesn't, hold back. */
+  hint: string;
   value: AskOnSave;
   onChange: (value: AskOnSave) => void;
 }
 
 /** In a form: whether to ask the client to approve once it is saved, whom, and a note to them. */
-export function AskOnSaveCard({ clientId, approval, value, onChange }: AskOnSaveCardProps) {
+export function AskOnSaveCard(props: AskOnSaveCardProps) {
+  const { clientId, approval, hint, value, onChange } = props;
   const { t } = useTranslation();
   return (
     <Card className="grid gap-4 px-4 py-5 tablet:px-6">
@@ -28,7 +31,7 @@ export function AskOnSaveCard({ clientId, approval, value, onChange }: AskOnSave
       ) : (
         <SwitchRow
           label={t("approvals.askOnSave")}
-          hint={t("approvals.askOnSaveHint")}
+          hint={hint}
           checked={value.wanted}
           onChange={(wanted) => onChange({ ...value, wanted })}
         />

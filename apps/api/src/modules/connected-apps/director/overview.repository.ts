@@ -16,19 +16,21 @@ import {
   type Db,
   type TenantTx,
 } from "@cpsdesk/db";
+import { APP_CONFIG, type AppConfig } from "../../../config";
 import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
+import { switchedOn } from "../../oauth/mcp-switches";
 import { activeGrant, originSession } from "../grants/active-grants";
 import { policyIn, policyRowIn } from "../policy/policy.repository";
-import { clientsEnabled, currentPolicy, selectedApplications } from "../policy/stored-policy";
-import { methodIds } from "./platforms";
+import { acceptedPolicy, clientsEnabled, selectedApplications } from "../policy/stored-policy";
+import { activeId } from "./platforms";
 
 const owner = eq(users.id, sessions.userId);
 
 /** The policy as the Director sees it, with who holds a live connection. */
-export async function overviewIn(tx: TenantTx) {
+export async function overviewIn(tx: TenantTx, gatewayEnabled: boolean) {
   const row = await policyRowIn(tx);
-  const live = activeGrant(currentPolicy(row, "all").allowed);
+  const live = activeGrant(acceptedPolicy(row, gatewayEnabled, "all").allowed);
   const applications = await tx
     .select({ id: grants.applicationId, connections: count() })
     .from(grants)
@@ -55,10 +57,17 @@ export async function overviewIn(tx: TenantTx) {
 
 @Injectable()
 export class OverviewRepository {
-  constructor(@Inject(DB) private readonly db: Db) {}
+  constructor(
+    @Inject(DB) private readonly db: Db,
+    @Inject(APP_CONFIG) private readonly config: AppConfig,
+  ) {}
+
+  private get gatewayEnabled() {
+    return switchedOn(this.config, "MCP_GATEWAY");
+  }
 
   overview(agencyId: string) {
-    return withPilotTenant(this.db, agencyId, overviewIn);
+    return withPilotTenant(this.db, agencyId, (tx) => overviewIn(tx, this.gatewayEnabled));
   }
 
   hostedRegistrations(agencyId: string, documentIds: string[]) {
@@ -78,11 +87,13 @@ export class OverviewRepository {
 
   page(agencyId: string, { page, userId, applicationId }: StaffConnectionQuery) {
     return withPilotTenant(this.db, agencyId, async (tx) => {
-      const { allowed, access } = await policyIn(tx, undefined, "all");
+      const { allowed, access } = await policyIn(tx, this.config, "all");
       const where = and(
         activeGrant(allowed),
         userId ? eq(sessions.userId, userId) : undefined,
-        applicationId ? inArray(grants.applicationId, methodIds(applicationId)) : undefined,
+        applicationId
+          ? eq(grants.applicationId, activeId(applicationId, this.gatewayEnabled))
+          : undefined,
       );
       const rows = await tx
         .select({

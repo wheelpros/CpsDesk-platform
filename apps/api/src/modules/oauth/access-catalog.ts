@@ -3,11 +3,13 @@ import {
   CORE_SCOPES,
   FORM_DELETION_SCOPES,
   IMAGE_SCOPES,
+  PAGE_SCOPES,
   TEAM_FORM_SCOPES,
   READ_SCOPES,
   WRITE_SCOPES,
   SHARED_SCOPES,
   CLIENT_SCOPES,
+  CLIENT_PAGE_SCOPES,
   ADMIN_SCOPES,
   accessScope,
   type AccessScope,
@@ -40,6 +42,9 @@ export class AccessCatalog {
   get teamFormsEnabled() {
     return switchedOn(this.config, "MCP_TEAM_FORMS");
   }
+  get pageToolsEnabled() {
+    return switchedOn(this.config, "MCP_PAGE_TOOLS");
+  }
   get released(): readonly AccessScope[] {
     if (!switchedOn(this.config, "MCP_CORE_READS")) return identityOnly;
     const reads = this.staffEnabled ? READ_SCOPES : CORE_SCOPES;
@@ -52,7 +57,9 @@ export class AccessCatalog {
       ...(this.imagesEnabled ? IMAGE_SCOPES : []),
       ...(this.teamFormsEnabled ? TEAM_FORM_SCOPES : []),
       ...(switchedOn(this.config, "MCP_FORM_DELETION") ? FORM_DELETION_SCOPES : []),
+      ...(this.pageToolsEnabled ? PAGE_SCOPES : []),
       ...(this.clientsEnabled ? CLIENT_SCOPES : []),
+      ...(this.clientsEnabled && this.pageToolsEnabled ? CLIENT_PAGE_SCOPES : []),
     ];
   }
 

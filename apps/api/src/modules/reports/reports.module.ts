@@ -88,6 +88,9 @@ import { WorkService } from "./work/work.service";
     DueReminderRepository,
   ],
   exports: [
+    RequestsService,
+    WithdrawService,
+    ReportTemplatesService,
     ReviewService,
     OwnReportsService,
     PeopleChecks,

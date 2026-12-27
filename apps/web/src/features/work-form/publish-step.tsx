@@ -7,6 +7,7 @@ import type { AskOnSave } from "@/features/approvals/ask-on-save";
 import { AskOnSaveCard } from "@/features/approvals/ask-on-save-card";
 import { Button } from "@/shared/ui/button";
 import { FormCard } from "@/shared/ui/form-steps/form-card";
+import type { Standing } from "./model/schedule";
 import { ScheduleFields } from "./fields/schedule-fields";
 import { WorkStepHeading } from "./work-step-heading";
 
@@ -19,13 +20,15 @@ interface PublishStepProps {
   /** The client who may be asked to approve; none when the viewer can't ask. */
   askClientId: string | null;
   approval: ApprovalState | null;
+  /** Where it stands as saved; a new one is a draft. */
+  standing: Standing;
   /** Shown to those who may delete what is saved. */
   onDelete?: { label: string; open: () => void };
 }
 
 /** The last step: when the client sees it, and whether to ask them first. */
 export function PublishStep(props: PublishStepProps) {
-  const { copy, badge, publishedByOthers, askClientId, approval, onDelete } = props;
+  const { copy, badge, publishedByOthers, askClientId, approval, standing, onDelete } = props;
   const { t } = useTranslation();
   const form = useFormContext<{ ask: AskOnSave }>();
   return (
@@ -48,6 +51,7 @@ export function PublishStep(props: PublishStepProps) {
             <AskOnSaveCard
               clientId={askClientId}
               approval={approval}
+              hint={t(`approvals.askOnSaveHint.${standing}`)}
               value={field.value}
               onChange={field.onChange}
             />

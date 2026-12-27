@@ -48,13 +48,14 @@ export function ContactForm({ form, hasJobTitle, onSubmit }: ContactFormProps) {
             <FormField
               label={t("clientProfile.people.jobTitle")}
               error={errorOf("jobTitle")}
-              hint={t("clientProfile.people.jobTitleHint")}
+              help={t("clientProfile.people.jobTitleHint")}
             >
-              {({ id, describedBy, isInvalid }) => (
+              {({ id, describedBy, placeholder, isInvalid }) => (
                 <Input
                   id={id}
                   dir="auto"
                   autoComplete="organization-title"
+                  placeholder={placeholder}
                   aria-describedby={describedBy}
                   aria-invalid={isInvalid || undefined}
                   {...field("jobTitle")}

@@ -16,7 +16,7 @@ import { ChatsService } from "./chats/chats.service";
 import { ChatContactsService } from "./chats/chat-contacts.service";
 import { ThreadService } from "./thread/thread.service";
 
-const viewer = (p: StaffPrincipal) => ({
+export const viewerOf = (p: StaffPrincipal) => ({
   id: p.userId,
   name: p.displayName,
   kind: "staff" as const,
@@ -43,7 +43,7 @@ export class MessageReads {
         "Read staff chat by chat ID. Use before for older messages. Leaves unread marks unchanged.",
         threadInput,
         threadOutput,
-        (p, q) => this.thread.history(p.agencyId, viewer(p), "staff", q.id, q.before),
+        (p, q) => this.thread.history(p.agencyId, viewerOf(p), "staff", q.id, q.before),
       ),
       readTool(
         "list_message_people",
@@ -51,7 +51,7 @@ export class MessageReads {
         pageInput,
         contactsOutput,
         async (p, q) => {
-          const people = await this.contacts.list(p.agencyId, viewer(p));
+          const people = await this.contacts.list(p.agencyId, viewerOf(p));
           return pageOfItems(
             people.filter((person) => person.role !== "client"),
             q.page,
@@ -70,12 +70,13 @@ export class MessageReads {
         "Read by chat ID and memberId (null for removed members). Leaves unread marks unchanged.",
         clientThreadInput,
         clientThreadOutput,
-        (p, q) => this.thread.history(p.agencyId, viewer(p), "client", q.id, q.before, q.memberId),
+        (p, q) =>
+          this.thread.history(p.agencyId, viewerOf(p), "client", q.id, q.before, q.memberId),
       ),
     ];
   }
   private async list(p: StaffPrincipal, page: number, kind: "staff" | "client", memberId?: string) {
-    const { items } = await this.chats.listForViewer(p.agencyId, viewer(p));
+    const { items } = await this.chats.listForViewer(p.agencyId, viewerOf(p));
     return pageOfItems(
       items.filter(
         (chat) => chat.kind === kind && (!memberId || chat.counterpart.userId === memberId),

@@ -1,3 +1,4 @@
+import { PageReads } from "../page-tools/page-reads";
 import { AccountReads } from "../client/client-reads";
 import { ChangeTools } from "../changes/change-tools";
 import { ContentReads } from "../../content/content.mcp";
@@ -61,6 +62,7 @@ export class ToolRegistry {
     notificationReads: NotificationReads,
     announcementReads: AnnouncementReads,
     teamFormReads: TeamFormReads,
+    pageReads: PageReads,
   ) {
     this.staffEnabled = catalog.staffEnabled;
     const staff = [
@@ -87,10 +89,11 @@ export class ToolRegistry {
       announcementReads,
     ];
     const reads = catalog.released.length ? modules.flatMap((module) => module.tools()) : [];
-    const writes = catalog.changesEnabled
-      ? changes.tools().filter((t) => !t.access || catalog.released.includes(t.access))
-      : [];
-    this.tools = checkTools([whoamiTool, ...reads, ...writes], catalog.released);
+    const isOffered = ({ access }: StaffTool) => !access || catalog.released.includes(access);
+    // Some pages extend client accounts, which may be off.
+    const pages = catalog.pageToolsEnabled ? pageReads.tools().filter(isOffered) : [];
+    const writes = catalog.changesEnabled ? changes.tools().filter(isOffered) : [];
+    this.tools = checkTools([whoamiTool, ...reads, ...pages, ...writes], catalog.released);
   }
 
   for(principal: StaffPrincipal) {

@@ -10,6 +10,8 @@ import {
 import { teamFormInputs } from "../team-forms/mcp";
 import { adminAreas, adminInputs } from "./admin-changes";
 import { formDeletionAreas, formDeletionInputs } from "./form-deletion";
+import { pageChangeAreas } from "./page-tools/areas";
+import { pageChangeInputs } from "./page-tools/inputs";
 import { sharedAreas, sharedInputs } from "./shared-changes";
 import { z } from "zod";
 import type { AccessScope } from "../connected-apps/access";
@@ -82,6 +84,7 @@ export const changeAreas = {
   ...teamFormAreas,
   ...formDeletionAreas,
   ...clientChangeAreas,
+  ...pageChangeAreas,
 };
 export type ChangeName = keyof typeof changeAreas;
 export const changeNames = Object.keys(changeAreas) as ChangeName[];
@@ -128,6 +131,7 @@ export const changeInputs = {
   ...adminInputs,
   ...teamFormInputs,
   ...formDeletionInputs,
+  ...pageChangeInputs,
   mark_notifications_read: markNotices,
   mark_chat_read: chat,
   mark_client_chat_read: chat,

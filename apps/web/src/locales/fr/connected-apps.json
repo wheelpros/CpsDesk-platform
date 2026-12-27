@@ -67,7 +67,27 @@
       "my_sending_write": "Envoyer des messages à votre agence",
       "my_messages_write": "Marquer vos discussions comme lues",
       "my_notifications_write": "Marquer vos notifications comme lues",
-      "my_team_write": "Gérer les invitations et retirer des membres"
+      "my_team_write": "Gérer les invitations et retirer des membres",
+      "team_work_read": "Ce sur quoi travaille chaque membre de l’équipe et ce qui est en retard",
+      "sign_ups_read": "Les personnes qui demandent à devenir clientes, avec leur nom, e-mail et entreprise",
+      "clients_write": "Ajouter et modifier des clients, répondre aux demandes d’inscription, changer le personnel affecté et retirer leurs membres",
+      "project_details_write": "Créer des projets et modifier leurs détails",
+      "work_notes_write": "Écrire votre note sur les phases et publications auxquelles vous participez",
+      "content_management_write": "Planifier des publications, modifier celles planifiées ou publiées et demander la validation des clients",
+      "form_withdrawal_write": "Retirer des formulaires envoyés en relecture ou déjà disponibles pour les clients",
+      "leads_write": "Changer leur statut, ajouter des notes, les marquer comme lus et en faire des clients",
+      "files_read": "Noms et détails des fichiers et dossiers, jamais leur contenu",
+      "files_write": "Créer et renommer des dossiers, renommer et déplacer des fichiers, les partager ou cesser de les partager",
+      "availability_write": "Modifier les jours et heures où l’on peut réserver avec vous",
+      "chat_management_write": "Modifier ou supprimer vos messages et mettre des discussions en sourdine ou les réactiver",
+      "notification_settings_write": "Marquer des notifications comme non lues et choisir celles que vous recevez",
+      "report_requests_write": "Demander des rapports, modifier ou retirer leurs plans, changer les relecteurs, rouvrir des rapports et gérer les modèles",
+      "staff_read": "Noms, e-mails, rôles, services, responsables et état des comptes du personnel",
+      "company_write": "Modifier les informations de l’entreprise, le fuseau horaire, la couleur de marque et les services, et retirer des logos",
+      "my_files_read": "Noms des fichiers partagés avec votre entreprise, jamais leur contenu",
+      "my_approvals_write": "Valider les publications et phases de projet qui vous sont envoyées ou demander des modifications",
+      "my_meeting_changes_write": "Modifier ou retirer vos demandes de réunion et annuler des réunions",
+      "my_company_write": "Modifier le nom, les coordonnées et la description de votre entreprise"
     },
     "dates": "Connectée le {{connected}}, expire le {{expires}}",
     "stopped": "Connectée le {{connected}}, ne fonctionne plus depuis le {{expires}}. Reconnectez-la depuis l’application.",
@@ -83,16 +103,6 @@
     "offTitle": "Les connexions d’applications sont désactivées",
     "offBody": "Votre directeur n’a encore autorisé aucune application.",
     "director": {
-      "methods": {
-        "direct": "Accès direct",
-        "directory": "Annuaire",
-        "shared": "En direct et via l’annuaire",
-        "directOnly": "Seules les connexions directes sont autorisées.",
-        "directoryOnly": "Seules les connexions via l’annuaire sont autorisées.",
-        "different": "Les autorisations diffèrent selon la méthode. En les regroupant, seuls les domaines autorisés pour les deux méthodes sont présélectionnés.",
-        "combine": "Utiliser les deux méthodes",
-        "combineFor": "Utiliser les deux méthodes pour {{app}}"
-      },
       "registration": {
         "revoked": "L’enregistrement automatique a été révoqué. Contactez l’assistance pour établir une nouvelle connexion.",
         "invalid": "Impossible de vérifier l’enregistrement. Contactez l’assistance.",
@@ -174,7 +184,8 @@
           "myContent": "Publications",
           "myMessages": "Messages",
           "myUpdates": "Annonces et notifications",
-          "myTeam": "Équipe de l’entreprise"
+          "myTeam": "Équipe de l’entreprise",
+          "files": "Fichiers"
         }
       }
     },

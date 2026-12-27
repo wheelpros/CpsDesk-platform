@@ -46,10 +46,10 @@
         "defaultLocale": "Idioma inicial"
       },
       "hints": {
-        "nameAr": "Déjalo vacío para usar el nombre del portal.",
-        "legalName": "Para la línea de copyright, si es distinta del nombre del portal.",
-        "supportEmail": "Donde los clientes pueden escribir para pedir ayuda.",
-        "supportWhatsapp": "Empieza por el prefijo del país, como +34.",
+        "nameAr": "Vacío: se usa el nombre del portal",
+        "legalName": "Para el copyright, si es distinto",
+        "supportEmail": "Donde los clientes piden ayuda",
+        "supportWhatsapp": "Empieza por el prefijo, como +34",
         "defaultLocale": "Las personas nuevas empiezan en este idioma hasta elegir el suyo."
       },
       "nameRequired": "Ponle un nombre al portal.",
@@ -144,7 +144,7 @@
       "titleField": "Texto",
       "titleRequired": "Escribe un texto.",
       "subtitleField": "Segunda línea",
-      "subtitleHint": "Opcional.",
+      "subtitleHint": "Opcional",
       "show": "Mostrar en la página de acceso",
       "showHint": "Una diapositiva oculta conserva su lugar para más adelante.",
       "addConfirm": "Añadir diapositiva",

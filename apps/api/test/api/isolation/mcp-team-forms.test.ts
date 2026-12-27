@@ -1,14 +1,17 @@
 import { randomUUID } from "node:crypto";
 import { beforeAll, expect, it } from "vitest";
 import {
+  PAGE_SCOPES,
   STAFF_ACCESS,
   TEAM_FORM_SCOPES,
   clientChangeAreas,
   clientReadAreas,
   changeNames,
+  isPageTool,
   readNames,
   teamFormDetail,
   teamFormOutput,
+  type AccessScope,
 } from "@cpsdesk/contracts";
 import { z } from "zod";
 import { mcpFixture } from "../support/mcp/fixture";
@@ -77,7 +80,11 @@ const answersTo = (form: z.infer<typeof teamFormDetail>, text = "The launch") =>
 };
 
 it("discovers every released tool within the size budget, and the two prompts", async () => {
-  const all = await staffConnection(fixture, [...STAFF_ACCESS]);
+  const pages: readonly AccessScope[] = PAGE_SCOPES;
+  const all = await staffConnection(
+    fixture,
+    STAFF_ACCESS.filter((scope) => !pages.includes(scope)),
+  );
   const names: string[] = [];
   let cursor: string | undefined;
   for (let page = 0; page < 8; page++) {
@@ -100,8 +107,8 @@ it("discovers every released tool within the size budget, and the two prompts", 
   expect(names.sort()).toEqual(
     [
       "whoami",
-      ...readNames.filter((name) => !(name in clientReadAreas)),
-      ...changeNames.filter((name) => !(name in clientChangeAreas)),
+      ...readNames.filter((name) => !(name in clientReadAreas) && !isPageTool(name)),
+      ...changeNames.filter((name) => !(name in clientChangeAreas) && !isPageTool(name)),
       "confirm_change",
     ].sort(),
   );

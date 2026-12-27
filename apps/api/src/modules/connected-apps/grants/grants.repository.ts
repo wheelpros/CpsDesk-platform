@@ -98,7 +98,7 @@ export class GrantsRepository {
     return withPilotTenant(this.db, agencyId, async (tx) => {
       const clientGrant = approval.consent.version === 3;
       if (clientGrant && !this.catalog.clientsEnabled) return false;
-      const policy = await policyIn(tx, "share", clientGrant ? "client" : "staff");
+      const policy = await policyIn(tx, this.config, clientGrant ? "client" : "staff", "share");
       const { accountId, client, ...values } = approval;
       if (
         policy.revision !== revision ||
@@ -139,7 +139,7 @@ export class GrantsRepository {
   private async audience(tx: TenantTx, id: string) {
     const person = await activePersonIn(tx, id);
     if (!person || (person.kind === "client" && !this.catalog.clientsEnabled)) return;
-    const policy = await policyIn(tx, undefined, person.kind);
+    const policy = await policyIn(tx, this.config, person.kind);
     const { clientAccountId } = person;
     function consentOf(raw: unknown) {
       const consent = storedConsent.safeParse(raw).data;
@@ -244,7 +244,7 @@ export class GrantsRepository {
 
   page(agencyId: string, userId: string, page: number, kind: "staff" | "client" = "staff") {
     return withPilotTenant(this.db, agencyId, async (tx) => {
-      const { allowed, access } = await policyIn(tx, undefined, kind);
+      const { allowed, access } = await policyIn(tx, this.config, kind);
       const where = activeFor(userId, allowed);
       const rows = await tx
         .select(connectionFields)
@@ -271,7 +271,7 @@ export class GrantsRepository {
     kind: "staff" | "client" = "staff",
   ) {
     return withPilotTenant(this.db, agencyId, async (tx) => {
-      const { allowed } = await policyIn(tx, undefined, kind);
+      const { allowed } = await policyIn(tx, this.config, kind);
       const [changed] = await tx
         .update(grants)
         .set({ revokedAt: sql`now()` })

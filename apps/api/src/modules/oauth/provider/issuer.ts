@@ -28,7 +28,7 @@ export async function createIssuer(redis: Redis, options: IssuerOptions) {
   const { privateKey } = await promisify(generateKeyPair)("rsa", { modulusLength: 2048 });
   const document = options.cimd?.configuration(agencyId);
   const provider = new Provider(issuer, {
-    ...providerConfig(secret),
+    ...providerConfig(secret, options.clients.fixed),
     adapter: await sharedStorage(redis, agencyId, bindings, options.clients),
     jwks: { keys: [{ ...privateKey.export({ format: "jwk" }), kty: "RSA", use: "sig" }] },
     ...(document && { clientAuthMethods: ["none"] as const, fetch: document.fetch }),

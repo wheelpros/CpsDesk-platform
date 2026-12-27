@@ -16,7 +16,7 @@ import {
 import { DB } from "../../../core/database/database.module";
 import { APP_CONFIG, type AppConfig } from "../../../config";
 import { documentProfile, snapshot, type ApprovedDocument } from "../cimd/document";
-import { isGateway } from "../profiles/hosted";
+import { acceptsApplication } from "../profiles/hosted";
 import { registry } from "../clients";
 import { approvedRegistration, isStoredClientId, storedClient } from "./registration";
 
@@ -24,24 +24,35 @@ const system: Actor = { via: "system", userId: null, ipAddress: null, requestId:
 const identity = (agencyId: string, clientId: string) =>
   and(eq(clients.agencyId, agencyId), eq(clients.clientId, clientId));
 
-async function registrationIn(tx: TenantTx, agencyId: string, clientId: string, lock = false) {
+type Switches = Pick<AppConfig, "MCP_PILOT" | "MCP_OAUTH_CIMD" | "MCP_GATEWAY">;
+
+function accepts(config: Switches, applicationId: string) {
+  return acceptsApplication(applicationId, switchedOn(config, "MCP_GATEWAY"));
+}
+
+function fixedClients(config: Switches) {
+  return registry.clients.filter((client) => accepts(config, client.applicationId));
+}
+
+function enabledDocument(config: Switches, id: unknown) {
+  const profile = documentProfile(id);
+  return !!(config.MCP_OAUTH_CIMD && profile && accepts(config, profile.applicationId));
+}
+
+async function registrationIn(
+  tx: TenantTx,
+  agencyId: string,
+  clientId: string,
+  config: Switches,
+  lock = false,
+) {
   // CIMD validation snapshots must never satisfy the provider's client lookup.
   const query = tx
     .select()
     .from(clients)
     .where(and(identity(agencyId, clientId), eq(clients.method, "dcr")));
   const [row] = await (lock ? query.for("share") : query);
-  return row && storedClient(row);
-}
-
-type Switches = Pick<AppConfig, "MCP_PILOT" | "MCP_OAUTH_CIMD" | "MCP_GATEWAY">;
-function enabledDocument(config: Switches, id: unknown) {
-  const profile = documentProfile(id);
-  return !!(
-    config.MCP_OAUTH_CIMD &&
-    profile &&
-    (!isGateway(profile.applicationId) || switchedOn(config, "MCP_GATEWAY"))
-  );
+  if (row && accepts(config, row.applicationId)) return storedClient(row);
 }
 
 export async function resolveClientIn(
@@ -51,7 +62,7 @@ export async function resolveClientIn(
   config: Switches,
   lock = false,
 ) {
-  const fixed = registry.resolveClient(clientId);
+  const fixed = fixedClients(config).find((client) => client.clientId === clientId);
   if (fixed) return fixed;
   if (enabledDocument(config, clientId)) {
     const query = tx
@@ -61,7 +72,7 @@ export async function resolveClientIn(
     const [row] = await (lock ? query.for("share") : query);
     return row && snapshot(row);
   }
-  if (isStoredClientId(clientId)) return registrationIn(tx, agencyId, clientId, lock);
+  if (isStoredClientId(clientId)) return registrationIn(tx, agencyId, clientId, config, lock);
 }
 
 @Injectable()
@@ -70,6 +81,11 @@ export class ClientsRepository {
     @Inject(DB) private readonly db: Db,
     @Inject(APP_CONFIG) private config: AppConfig,
   ) {}
+
+  /** The clients the provider knows without a stored registration. */
+  get fixed() {
+    return fixedClients(this.config);
+  }
 
   allowsDocument(id: unknown) {
     return enabledDocument(this.config, id);
@@ -81,7 +97,7 @@ export class ClientsRepository {
         resolveClientIn(tx, agencyId, id, this.config),
       );
     }
-    return registry.resolveClient(id) ?? this.find(agencyId, id);
+    return this.fixed.find((client) => client.clientId === id) ?? this.find(agencyId, id);
   }
 
   async documentState(agencyId: string, id: string) {
@@ -97,7 +113,9 @@ export class ClientsRepository {
 
   find(agencyId: string, id: unknown) {
     if (!isStoredClientId(id)) return;
-    return withPilotTenant(this.db, agencyId, (tx) => registrationIn(tx, agencyId, id));
+    return withPilotTenant(this.db, agencyId, (tx) =>
+      registrationIn(tx, agencyId, id, this.config),
+    );
   }
 
   async upsert(agencyId: string, id: string, payload: unknown) {

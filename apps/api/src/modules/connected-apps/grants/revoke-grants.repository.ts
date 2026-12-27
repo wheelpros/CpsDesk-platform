@@ -9,19 +9,26 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { appName } from "../../oauth/clients";
+import { acceptsApplication } from "../../oauth/profiles/hosted";
 import { originSession } from "./active-grants";
 
 /** Ends every matching approval and says how many of them still worked. */
-export async function revokeGrants(tx: TenantTx, matching: ReturnType<typeof and>) {
+export async function revokeGrants(
+  tx: TenantTx,
+  matching: ReturnType<typeof and>,
+  gatewayEnabled: boolean,
+) {
   const rows = await tx
     .update(grants)
     .set({ revokedAt: sql`now()` })
     .from(sessions)
     .where(and(originSession, isNull(grants.revokedAt), matching))
     .returning({
+      applicationId: grants.applicationId,
       live: sql<boolean>`${sessions.revokedAt} is null and ${grants.expiresAt} > now()`,
     });
-  return rows.filter((row) => row.live).length;
+  return rows.filter((row) => row.live && acceptsApplication(row.applicationId, gatewayEnabled))
+    .length;
 }
 
 export function recordDisconnect(

@@ -35,7 +35,7 @@
       "titleRequired": "Dai un titolo al report.",
       "optional": "Facoltativo",
       "reviewers": "Revisori",
-      "reviewersHint": "Chiunque di loro può completare la revisione.",
+      "reviewersHint": "Aggiungi revisori (ne basta uno)",
       "noReviewers": "Nessun revisore scelto.",
       "addReviewer": "Aggiungi un revisore",
       "reviewersRequired": "Scegli almeno un revisore.",

@@ -81,6 +81,8 @@ it("keeps company reads isolated through both OAuth legs and the real portal", a
     };
     state.approve = async (url) => {
       const tenant = url.hostname.split(".")[0]!;
+      // The gateway offers every area, and asks only for the ones this portal has switched on.
+      expect(url.searchParams.get("scope")!.split(" ")).toEqual(["whoami", ...full]);
       const cookie = await signIn(portal.app, tenant);
       const result = await authorize(company.fetch, cookie, "allow", {
         issuer: url.origin,

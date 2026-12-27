@@ -187,6 +187,7 @@ export const AUDIT_ACTIONS = {
   "report.withdrawn": action("reports", { title: text, userId: person }),
   "connected_app.message_sent": action("account"),
   "connected_app.marked_read": action("account"),
+  "connected_app.change_saved": action("account"),
   "report.work_saved": action("reports"),
   "report.sent": action("reports"),
   "report.returned": action("reports"),

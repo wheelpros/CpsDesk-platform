@@ -211,6 +211,7 @@
       "connected_app": {
         "message_sent": "أرسل <who>{{who}}</who> رسالة في المحادثة",
         "marked_read": "<who>{{who}}</who> علّم عناصر كمقروءة",
+        "change_saved": "حفظ <who>{{who}}</who> تغييرًا من خلال تطبيق متصل",
         "client_registered": "<who>{{who}}</who> سجّل عميل OAuth",
         "client_suspended": "<who>{{who}}</who> علّق عميل OAuth",
         "client_revoked": "<who>{{who}}</who> ألغى تسجيل عميل OAuth",

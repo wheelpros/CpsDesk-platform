@@ -59,5 +59,32 @@ export const fr: AccessCopy = {
     "projects:read": "Projets et phases",
     "meetings:read": "Réunions",
     "notifications:read": "Vos notifications",
+    "team_work:read": "Ce sur quoi travaille chaque membre de l’équipe et ce qui est en retard",
+    "sign_ups:read":
+      "Les personnes qui demandent à devenir clientes, avec leur nom, e-mail et entreprise",
+    "clients:write":
+      "Ajouter et modifier des clients, répondre aux demandes d’inscription, changer le personnel affecté et retirer leurs membres",
+    "project_details:write": "Créer des projets et modifier leurs détails",
+    "work_notes:write":
+      "Écrire votre note sur les phases et publications auxquelles vous participez",
+    "content_management:write":
+      "Planifier des publications, modifier celles planifiées ou publiées et demander la validation des clients",
+    "form_withdrawal:write":
+      "Retirer des formulaires envoyés en relecture ou déjà disponibles pour les clients",
+    "leads:write":
+      "Changer leur statut, ajouter des notes, les marquer comme lus et en faire des clients",
+    "files:read": "Noms et détails des fichiers et dossiers, jamais leur contenu",
+    "files:write":
+      "Créer et renommer des dossiers, renommer et déplacer des fichiers, les partager ou cesser de les partager",
+    "availability:write": "Modifier les jours et heures où l’on peut réserver avec vous",
+    "chat_management:write":
+      "Modifier ou supprimer vos messages et mettre des discussions en sourdine ou les réactiver",
+    "notification_settings:write":
+      "Marquer des notifications comme non lues et choisir celles que vous recevez",
+    "report_requests:write":
+      "Demander des rapports, modifier ou retirer leurs plans, changer les relecteurs, rouvrir des rapports et gérer les modèles",
+    "staff:read": "Noms, e-mails, rôles, services, responsables et état des comptes du personnel",
+    "company:write":
+      "Modifier les informations de l’entreprise, le fuseau horaire, la couleur de marque et les services, et retirer des logos",
   },
 };

@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { MessageSearchHit } from "@cpsdesk/contracts";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
-import { MessagingViewerService } from "../access/messaging-viewer";
+import { MessagingViewerService, type MessagingViewer } from "../access/messaging-viewer";
 import { counterpartFor } from "../chats/chat-summary";
 import { ChatsService } from "../chats/chats.service";
 import { MessageSearchRepository } from "./message-search.repository";
@@ -17,7 +17,14 @@ export class MessageSearchService {
   ) {}
 
   async search(agencyId: string, user: UserRow, words: string): Promise<MessageSearchHit[]> {
-    const viewer = await this.viewers.of(agencyId, user);
+    return this.searchAs(agencyId, await this.viewers.of(agencyId, user), words);
+  }
+
+  async searchAs(
+    agencyId: string,
+    viewer: MessagingViewer,
+    words: string,
+  ): Promise<MessageSearchHit[]> {
     const listed = new Map(
       (await this.chats.listed(agencyId, viewer)).map((record) => [record.chat.id, record]),
     );

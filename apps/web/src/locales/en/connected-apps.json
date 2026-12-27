@@ -67,7 +67,27 @@
       "my_sending_write": "Send messages to your agency",
       "my_messages_write": "Mark your chats as read",
       "my_notifications_write": "Mark your notifications as read",
-      "my_team_write": "Manage invitations and remove teammates"
+      "my_team_write": "Manage invitations and remove teammates",
+      "team_work_read": "What everyone on the team is working on, and what is overdue",
+      "sign_ups_read": "People asking to become clients, with their names, emails and companies",
+      "clients_write": "Add and edit clients, answer sign-up requests, change their staff and remove their people",
+      "project_details_write": "Create projects and edit their details",
+      "work_notes_write": "Write your own note on the phases and posts you work on",
+      "content_management_write": "Schedule posts, edit scheduled and published ones, and ask clients to approve them",
+      "form_withdrawal_write": "Take back forms already sent for review or released to clients",
+      "leads_write": "Set lead status, add notes, mark leads as read and turn leads into clients",
+      "files_read": "Names and details of files and folders, never their contents",
+      "files_write": "Create and rename folders, rename and move files, and share them or stop sharing",
+      "availability_write": "Change the days and hours people can book you",
+      "chat_management_write": "Edit or delete messages you sent, and mute or unmute chats",
+      "notification_settings_write": "Mark notifications as unread and choose which ones reach you",
+      "report_requests_write": "Request reports, change or withdraw their plans, change reviewers, reopen reports and manage templates",
+      "staff_read": "Staff names, emails, roles, departments, managers and account status",
+      "company_write": "Change company details, time zone, brand colour and departments, and remove logos",
+      "my_files_read": "Names of the files shared with your company, never their contents",
+      "my_approvals_write": "Approve posts and project phases sent to you, or ask for changes",
+      "my_meeting_changes_write": "Change or withdraw your meeting requests and cancel meetings",
+      "my_company_write": "Edit your company’s name, contact details and description"
     },
     "dates": "Connected {{connected}}, expires {{expires}}",
     "stopped": "Connected {{connected}}, stopped working {{expires}}. Connect it again from the app.",
@@ -83,16 +103,6 @@
     "offTitle": "App connections are off",
     "offBody": "Your Director hasn't allowed any app yet.",
     "director": {
-      "methods": {
-        "direct": "Direct",
-        "directory": "Directory",
-        "shared": "Direct and directory",
-        "directOnly": "Only direct connections are allowed.",
-        "directoryOnly": "Only directory connections are allowed.",
-        "different": "Direct and directory permissions differ. Combining them starts with the areas both allow.",
-        "combine": "Use both methods",
-        "combineFor": "Use both methods for {{app}}"
-      },
       "registration": {
         "revoked": "Automatic registration was revoked. Ask support about a new connection.",
         "invalid": "Registration could not be verified. Contact support.",
@@ -172,7 +182,8 @@
           "myContent": "Posts",
           "myMessages": "Messages",
           "myUpdates": "Announcements and notifications",
-          "myTeam": "Company team"
+          "myTeam": "Company team",
+          "files": "Files"
         }
       }
     },

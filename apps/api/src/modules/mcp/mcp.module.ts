@@ -1,4 +1,6 @@
+import { pageToolProviders } from "./page-tools/providers";
 import { ClientChanges } from "./client/client-changes";
+import { ClientPersonService } from "./client/client-person";
 import { AccountReads } from "./client/client-reads";
 import { TeamFormsModule } from "../team-forms/team-forms.module";
 import { TeamFormReads } from "../team-forms/team-forms.mcp";
@@ -30,6 +32,7 @@ import { RecordNamesRepository } from "./changes/record-names.repository";
 import { ConfirmationService } from "./changes/confirmation.service";
 import { ContentModule } from "../content/content.module";
 import { FormsModule } from "../forms/forms.module";
+import { LibraryModule } from "../library/library.module";
 import { InquiriesModule } from "../inquiries/inquiries.module";
 import { ReportsModule } from "../reports/reports.module";
 import { MessagesModule } from "../messages/messages.module";
@@ -83,6 +86,7 @@ import { CallService } from "./transport/call.service";
     ContentModule,
     FormsModule,
     InquiriesModule,
+    LibraryModule,
     ReportsModule,
     MessagesModule,
     AuditModule,
@@ -101,6 +105,7 @@ import { CallService } from "./transport/call.service";
   providers: [
     ClientChanges,
     AccountReads,
+    ClientPersonService,
     ImageLinks,
     TeamFormReads,
     TeamFormChanges,
@@ -130,7 +135,7 @@ import { CallService } from "./transport/call.service";
     PhaseApprovalChanges,
     ReviewChanges,
     AccountChanges,
-
+    ...pageToolProviders,
     ContentReads,
     FormReads,
     InquiryReads,

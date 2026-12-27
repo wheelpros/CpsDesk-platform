@@ -35,14 +35,15 @@ export function CompanyTextField({ form, spec }: FieldProps & { spec: TextFieldS
     <FormField
       label={t(`settings.company.fields.${spec.name}`)}
       error={error && t(error.message!)}
-      hint={spec.hint ? t(`settings.company.hints.${spec.name}`) : undefined}
+      help={spec.hint ? t(`settings.company.hints.${spec.name}`) : undefined}
     >
-      {({ id, describedBy, isInvalid }) => (
+      {({ id, describedBy, placeholder, isInvalid }) => (
         <Input
           id={id}
           dir={spec.dir}
           type={spec.type}
           inputMode={spec.inputMode}
+          placeholder={placeholder}
           aria-describedby={describedBy}
           aria-invalid={isInvalid || undefined}
           {...form.register(spec.name, { onChange: () => form.clearErrors(spec.name) })}

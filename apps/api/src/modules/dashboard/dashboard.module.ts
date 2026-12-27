@@ -12,7 +12,7 @@ import { TeamWorkService } from "./team-work/team-work.service";
 
 /** The dashboard: read-only views over phases, posts, leads and reports. */
 @Module({
-  exports: [ClientCalendarService, MyWorkService],
+  exports: [ClientCalendarService, MyWorkService, TeamWorkService],
   controllers: [MyWorkController, TeamWorkController, ClientCalendarController],
   providers: [
     DashboardViewerService,

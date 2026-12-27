@@ -29,10 +29,10 @@ export function QuestionField({ form, question }: QuestionFieldProps) {
   return (
     <FormField
       label={question.prompt}
-      hint={question.required ? undefined : t("inquiries.answer.optional")}
+      help={question.required ? undefined : t("inquiries.answer.optional")}
       error={errorOf(name)}
     >
-      {({ id, describedBy, isInvalid }) => (
+      {({ id, describedBy, placeholder, isInvalid }) => (
         <Control
           id={id}
           dir="auto"
@@ -40,6 +40,7 @@ export function QuestionField({ form, question }: QuestionFieldProps) {
             question.type === "paragraph" ? INQUIRY_PARAGRAPH_MAX_LENGTH : INQUIRY_TEXT_MAX_LENGTH
           }
           aria-required={question.required || undefined}
+          placeholder={placeholder}
           aria-describedby={describedBy}
           aria-invalid={isInvalid || undefined}
           {...(question.type === "paragraph" && { rows: 4 })}

@@ -6,8 +6,8 @@
     "continueText": "Continuar",
     "error": "No se pudo conectar. Comprueba la dirección o contacta con tu administrador.",
     "install": "Conectar CpsDesk",
-    "steps": "Elige CpsDesk en Claude o ChatGPT y selecciona Conectar. Escribe la dirección del portal de tu empresa, inicia sesión allí y acepta solo los permisos necesarios.",
-    "custom": "Para una conexión personalizada, usa esta dirección del servidor.",
+    "steps": "Después selecciona Conectar, escribe la dirección del portal de tu empresa, inicia sesión allí y acepta solo los permisos necesarios.",
+    "custom": "Añade esta dirección del servidor a Claude o ChatGPT como conexión personalizada.",
     "returning": "Volviendo a {{app}}",
     "returnLink": "Continuar a {{app}}"
   }

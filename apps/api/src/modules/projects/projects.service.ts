@@ -83,18 +83,24 @@ export class ProjectsService {
     };
   }
 
-  async create(
-    agencyId: string,
-    user: UserRow,
-    input: CreateProject,
-    actor: Actor,
-  ): Promise<CreatedProject> {
+  /** Who joins the new project, once the person may create it with these choices. */
+  async prepareCreate(agencyId: string, user: UserRow, input: CreateProject): Promise<string[]> {
     const viewer = await this.viewers.staff(agencyId, user);
     if (!viewer.holds.has("projects.create")) {
       throw new ForbiddenException("You don't have permission to do that");
     }
     const memberIds = uniqueIds(input.memberIds);
     await this.choices.check(agencyId, viewer, input, memberIds, null);
+    return memberIds;
+  }
+
+  async create(
+    agencyId: string,
+    user: UserRow,
+    input: CreateProject,
+    actor: Actor,
+  ): Promise<CreatedProject> {
+    const memberIds = await this.prepareCreate(agencyId, user, input);
     const { id, isNew } = await this.writes.create(
       agencyId,
       projectValuesOf(input),
@@ -120,6 +126,13 @@ export class ProjectsService {
     return presentProject(viewer, record, managerLostRole);
   }
 
+  async prepareUpdate(agencyId: string, user: UserRow, id: string, input: UpdateProject) {
+    const { viewer, record } = await this.editable(agencyId, user, id);
+    const memberIds = uniqueIds(input.memberIds);
+    await this.choices.check(agencyId, viewer, input, memberIds, record);
+    return { record, memberIds };
+  }
+
   async update(
     agencyId: string,
     user: UserRow,
@@ -127,9 +140,7 @@ export class ProjectsService {
     input: UpdateProject,
     actor: Actor,
   ): Promise<Project> {
-    const { viewer, record } = await this.editable(agencyId, user, id);
-    const memberIds = uniqueIds(input.memberIds);
-    await this.choices.check(agencyId, viewer, input, memberIds, record);
+    const { record, memberIds } = await this.prepareUpdate(agencyId, user, id, input);
     const outcome = await this.writes.update(
       agencyId,
       id,

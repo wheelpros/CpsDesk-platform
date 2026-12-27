@@ -67,17 +67,14 @@ export class ApprovalService {
     return this.posts.get(agencyId, user, postId);
   }
 
-  private async askable(
-    agencyId: string,
-    user: UserRow,
-    postId: string,
-  ): Promise<{ clientAccountId: string }> {
+  /** The post and its client, once the person may ask that client about it. */
+  async askable(agencyId: string, user: UserRow, postId: string) {
     const viewer = await this.viewers.staff(agencyId, user);
     const record = await this.posts.visible(agencyId, viewer, postId);
     const { clientAccountId } = record.post;
     if (!clientAccountId || !canAskApproval(viewer, factsOf(record))) {
       throw new ForbiddenException("You can't ask for approval on this post");
     }
-    return { clientAccountId };
+    return { clientAccountId, record };
   }
 }

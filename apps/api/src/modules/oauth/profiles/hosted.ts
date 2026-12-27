@@ -49,6 +49,11 @@ export function isGateway(id: string) {
   return id === "gateway-claude" || id === "gateway-chatgpt";
 }
 
+/** People connect one way: through the shared gateway where it is on, otherwise straight here. */
+export function acceptsApplication(id: string, gatewayEnabled: boolean) {
+  return isGateway(id) === gatewayEnabled;
+}
+
 function activate(id: keyof typeof endpoints, name: string) {
   return Object.freeze({
     id,
@@ -62,8 +67,8 @@ function activate(id: keyof typeof endpoints, name: string) {
 export const hostedProfiles = Object.freeze([
   activate("cpsdesk-chatgpt", "ChatGPT"),
   activate("cpsdesk-claude", "Claude"),
-  activate("gateway-claude", "Claude via CpsDesk"),
-  activate("gateway-chatgpt", "ChatGPT via CpsDesk"),
+  activate("gateway-claude", "Claude"),
+  activate("gateway-chatgpt", "ChatGPT"),
 ] as const);
 
 export function trustedProfile(input: unknown) {

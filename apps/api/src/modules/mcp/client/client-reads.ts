@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { Injectable } from "@nestjs/common";
 import {
   accountOverview,
   accountMeeting,
@@ -40,15 +40,14 @@ import { ThreadService } from "../../messages/thread/thread.service";
 import { MessagingViewerService } from "../../messages/access/messaging-viewer";
 import { NotificationsService } from "../../notifications/inbox/notifications.service";
 import { AnnouncementsService } from "../../announcements/announcements.service";
-import { ConfirmationRepository } from "../changes/confirmation.repository";
-import type { StaffPrincipal } from "../access/principal";
+import { ClientPersonService } from "./client-person";
 import { readTool } from "../registry/read-tool";
 
 const page = pageInput.shape.page;
 @Injectable()
 export class AccountReads {
   constructor(
-    private readonly people: ConfirmationRepository,
+    private readonly people: ClientPersonService,
     private readonly meetings: ClientMeetingsService,
     private readonly times: ClientOpenTimesService,
     private readonly bookings: PublicBookingService,
@@ -64,13 +63,6 @@ export class AccountReads {
     private readonly announcements: AnnouncementsService,
   ) {}
 
-  private async client(p: StaffPrincipal) {
-    if (!p.clientAccountId) throw new NotFoundException();
-    const user = await this.people.person(p.agencyId, p.userId, p.clientAccountId);
-    if (!user?.clientAccountId) throw new NotFoundException();
-    return { ...user, clientAccountId: user.clientAccountId };
-  }
-
   tools() {
     return [
       readTool(
@@ -79,7 +71,7 @@ export class AccountReads {
         workInput,
         accountOverview,
         async (p) => {
-          const user = await this.client(p);
+          const user = await this.people.of(p);
           const [projects, forms, meetings] = await Promise.all([
             this.projects.page(p.agencyId, user, { page: 1 }),
             this.forms.page(p.agencyId, user, { page: 1 }),
@@ -94,7 +86,7 @@ export class AccountReads {
         accountCalendarInput,
         accountCalendar,
         async (p, q) => {
-          const user = await this.client(p);
+          const user = await this.people.of(p);
           const [calendar, meetings] = await Promise.all([
             this.calendar.between(p.agencyId, user, q),
             this.meetings.between(p.agencyId, user, q),
@@ -124,7 +116,7 @@ export class AccountReads {
         async (p, q) =>
           this.bookings.inbox(
             { id: p.agencyId, timeZone: p.timeZone },
-            (await this.client(p)).clientAccountId,
+            (await this.people.of(p)).clientAccountId,
             p.userId,
             q.page,
             q.slotPage,
@@ -136,21 +128,21 @@ export class AccountReads {
         "Read one of your company's meetings.",
         readRecord,
         accountMeeting,
-        async (p, q) => this.meetings.read(p.agencyId, await this.client(p), q.id),
+        async (p, q) => this.meetings.read(p.agencyId, await this.people.of(p), q.id),
       ),
       readTool(
         "my_forms",
         "List company forms and their answer status.",
         myFormsQuerySchema.extend({ page }).strict(),
         myFormPageSchema,
-        async (p, q) => this.forms.page(p.agencyId, await this.client(p), q),
+        async (p, q) => this.forms.page(p.agencyId, await this.people.of(p), q),
       ),
       readTool(
         "get_my_form",
         "Read form questions, your draft and submitted text answers.",
         readRecord,
         accountForm,
-        async (p, q) => this.forms.forConnection(p.agencyId, await this.client(p), q.id),
+        async (p, q) => this.forms.forConnection(p.agencyId, await this.people.of(p), q.id),
       ),
       readTool(
         "my_content",
@@ -161,7 +153,7 @@ export class AccountReads {
           .strict(),
         accountContent,
         async (p, q) => {
-          const result = await this.posts.page(p.agencyId, await this.client(p), {
+          const result = await this.posts.page(p.agencyId, await this.people.of(p), {
             ...q,
             sort: q.sort ?? "newest",
           });
@@ -174,21 +166,21 @@ export class AccountReads {
         "List your company's projects and their progress.",
         projectListQuerySchema.omit({ client: true }).extend({ page }).strict(),
         clientProjectPageSchema,
-        async (p, q) => this.projects.page(p.agencyId, await this.client(p), q),
+        async (p, q) => this.projects.page(p.agencyId, await this.people.of(p), q),
       ),
       readTool(
         "get_my_project",
         "Read a project belonging to your company.",
         readRecord,
         accountProject,
-        async (p, q) => this.projects.get(p.agencyId, await this.client(p), q.id),
+        async (p, q) => this.projects.get(p.agencyId, await this.people.of(p), q.id),
       ),
       readTool(
         "my_team",
         "List company members and pending invitations.",
         workInput,
         accountTeam,
-        async (p) => this.team.team(p.agencyId, await this.client(p)),
+        async (p) => this.team.team(p.agencyId, await this.people.of(p)),
       ),
       readTool(
         "my_messages",
@@ -196,7 +188,7 @@ export class AccountReads {
         accountMessagesInput,
         accountMessages,
         async (p, q) => {
-          const user = await this.client(p);
+          const user = await this.people.of(p);
           if (q.id !== undefined)
             return {
               thread: await this.thread.history(
@@ -226,14 +218,14 @@ export class AccountReads {
         notificationPageSchema.extend({
           items: z.array(notificationSchema.omit({ params: true })),
         }),
-        async (p, q) => this.notifications.page(p.agencyId, await this.client(p), q),
+        async (p, q) => this.notifications.page(p.agencyId, await this.people.of(p), q),
       ),
       readTool(
         "get_my_announcement",
         "Read an announcement sent to you.",
         readRecord,
         announcementSchema.omit({ imageUrl: true }),
-        async (p, q) => this.announcements.one(p.agencyId, await this.client(p), q.id),
+        async (p, q) => this.announcements.one(p.agencyId, await this.people.of(p), q.id),
       ),
     ];
   }

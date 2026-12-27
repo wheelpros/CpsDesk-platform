@@ -6,6 +6,8 @@ import { ClientInvitesRepository } from "./client-invites.repository";
 import { InvitationMailer } from "../../../core/auth/account-tokens/invitation/invitation.mailer";
 import { CLIENT_INVITATION_DAYS } from "../../../core/auth/account-tokens/invitation/invitation-lifetimes";
 
+const TAKEN = "This email already has an account here";
+
 /**
  * Staff adding a client without a sign-up. Gated like approving one
  * (clients.approve): the same people decide who becomes a client.
@@ -17,6 +19,11 @@ export class ClientInvitesService {
     private readonly mailer: InvitationMailer,
   ) {}
 
+  /** Refuses an address that already signs in here, before anything is proposed. */
+  async assertFree(agencyId: string, ownerEmail: string) {
+    if (await this.invites.emailTaken(agencyId, ownerEmail)) throw new ConflictException(TAKEN);
+  }
+
   async invite(
     agency: AgencyRow,
     inviter: UserRow,
@@ -25,7 +32,7 @@ export class ClientInvitesService {
   ): Promise<CreatedClient> {
     const outcome = await this.invites.create(agency.id, input, actor);
     if (outcome.kind === "email_taken") {
-      throw new ConflictException("This email already has an account here");
+      throw new ConflictException(TAKEN);
     }
     this.mailer.send(agency, {
       to: { email: input.ownerEmail, name: input.ownerName, locale: null },

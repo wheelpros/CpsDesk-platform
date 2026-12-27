@@ -54,7 +54,7 @@ export const twoStepStateSchema = z.object({
   step: z.enum(["setup", "verify"]),
   /** Where this person's codes come from; null until it is set up. */
   method: twoStepMethodSchema.nullable(),
-  /** What they may set up: staff use an app, clients choose. */
+  /** What they may set up, the recommended one first. The Director only gets the app. */
   choices: z.array(twoStepMethodSchema),
   email: z.string(),
 });

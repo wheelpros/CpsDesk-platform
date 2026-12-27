@@ -60,6 +60,25 @@ export const TEAM_FORM_SCOPES = [
   "team_form_answers:write",
 ] as const;
 export const FORM_DELETION_SCOPES = ["form_deletion:write"] as const;
+/** What the portal's pages can do beyond the areas above, released together. */
+export const PAGE_SCOPES = [
+  "team_work:read",
+  "sign_ups:read",
+  "clients:write",
+  "project_details:write",
+  "work_notes:write",
+  "content_management:write",
+  "form_withdrawal:write",
+  "leads:write",
+  "files:read",
+  "files:write",
+  "availability:write",
+  "chat_management:write",
+  "notification_settings:write",
+  "report_requests:write",
+  "staff:read",
+  "company:write",
+] as const;
 export const CLIENT_SCOPES = [
   "my_overview:read",
   "my_calendar:read",
@@ -80,9 +99,17 @@ export const CLIENT_SCOPES = [
   "my_notifications:write",
   "my_team:write",
 ] as const;
-export type ClientScope = (typeof CLIENT_SCOPES)[number];
+/** What a client's pages can do beyond the areas above, released with PAGE_SCOPES. */
+export const CLIENT_PAGE_SCOPES = [
+  "my_files:read",
+  "my_approvals:write",
+  "my_meeting_changes:write",
+  "my_company:write",
+] as const;
+export const CLIENT_ACCESS = [...CLIENT_SCOPES, ...CLIENT_PAGE_SCOPES] as const;
+export type ClientScope = (typeof CLIENT_ACCESS)[number];
 export const isClientScope = (scope: string): scope is ClientScope =>
-  CLIENT_SCOPES.some((area) => area === scope);
+  CLIENT_ACCESS.some((area) => area === scope);
 export const STAFF_ACCESS = [
   ...READ_SCOPES,
   ...WRITE_SCOPES,
@@ -91,8 +118,9 @@ export const STAFF_ACCESS = [
   ...IMAGE_SCOPES,
   ...TEAM_FORM_SCOPES,
   ...FORM_DELETION_SCOPES,
+  ...PAGE_SCOPES,
 ] as const;
-export const ACCESS_SCOPES = [...STAFF_ACCESS, ...CLIENT_SCOPES] as const;
+export const ACCESS_SCOPES = [...STAFF_ACCESS, ...CLIENT_ACCESS] as const;
 export const accessScope = z.enum(ACCESS_SCOPES);
 export type AccessScope = z.infer<typeof accessScope>;
 

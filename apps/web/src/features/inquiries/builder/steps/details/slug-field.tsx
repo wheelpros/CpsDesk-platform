@@ -24,10 +24,10 @@ export function SlugField({ form, savedSlug }: SlugFieldProps) {
     <div className="grid gap-2">
       <FormField
         label={t("inquiries.builder.slug")}
-        hint={t("inquiries.builder.slugHint")}
+        help={t("inquiries.builder.slugHint")}
         error={errorOf("slug")}
       >
-        {({ id, describedBy, isInvalid }) => (
+        {({ id, describedBy, placeholder, isInvalid }) => (
           <Input
             id={id}
             dir="ltr"
@@ -35,6 +35,7 @@ export function SlugField({ form, savedSlug }: SlugFieldProps) {
             spellCheck={false}
             maxLength={INQUIRY_SLUG_MAX_LENGTH}
             aria-required
+            placeholder={placeholder}
             aria-describedby={describedBy}
             aria-invalid={isInvalid || undefined}
             {...form.register("slug", { onChange: () => form.clearErrors("slug") })}

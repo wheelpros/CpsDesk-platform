@@ -52,15 +52,16 @@ export function DetailsStep({ form, savedSlug }: DetailsStepProps) {
         </FormField>
         <FormField
           label={t("inquiries.builder.intro")}
-          hint={t("inquiries.builder.introHint")}
+          help={t("inquiries.builder.introHint")}
           error={errorOf("intro")}
         >
-          {({ id, describedBy, isInvalid }) => (
+          {({ id, describedBy, placeholder, isInvalid }) => (
             <Textarea
               id={id}
               dir="auto"
               rows={4}
               maxLength={INQUIRY_INTRO_MAX_LENGTH}
+              placeholder={placeholder}
               aria-describedby={describedBy}
               aria-invalid={isInvalid || undefined}
               {...form.register("intro", { onChange: () => form.clearErrors("intro") })}

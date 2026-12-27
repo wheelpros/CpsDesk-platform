@@ -37,7 +37,7 @@ import { ClientContentService } from "./profile/client-content.service";
     OwnPartController,
     ClientContentController,
   ],
-  exports: [PostChecks, PostsService, OwnPartService, ContentFilesService],
+  exports: [ApprovalService, PostChecks, PostsService, OwnPartService, ContentFilesService],
   providers: [
     ApprovalNotifier,
     AssignmentNotifier,

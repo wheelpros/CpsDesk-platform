@@ -55,5 +55,30 @@ export const es: AccessCopy = {
     "projects:read": "Proyectos y fases",
     "meetings:read": "Reuniones",
     "notifications:read": "Tus notificaciones",
+    "team_work:read": "En qué trabaja cada persona del equipo y qué está atrasado",
+    "sign_ups:read": "Personas que piden ser clientes, con su nombre, correo y empresa",
+    "clients:write":
+      "Añadir y editar clientes, responder solicitudes de registro, cambiar su personal asignado y quitar a sus personas",
+    "project_details:write": "Crear proyectos y editar sus detalles",
+    "work_notes:write": "Escribir tu nota en las fases y publicaciones en las que trabajas",
+    "content_management:write":
+      "Programar publicaciones, editar las programadas y publicadas y pedir la aprobación de los clientes",
+    "form_withdrawal:write":
+      "Retirar formularios enviados a revisión o ya disponibles para los clientes",
+    "leads:write":
+      "Cambiar su estado, añadir notas, marcarlos como leídos y convertirlos en clientes",
+    "files:read": "Nombres y detalles de archivos y carpetas, nunca su contenido",
+    "files:write":
+      "Crear y renombrar carpetas, renombrar y mover archivos, y compartirlos o dejar de compartirlos",
+    "availability:write": "Cambiar los días y las horas en que pueden reservar contigo",
+    "chat_management:write":
+      "Editar o eliminar los mensajes que enviaste y silenciar o reactivar chats",
+    "notification_settings:write": "Marcar notificaciones como no leídas y elegir cuáles recibes",
+    "report_requests:write":
+      "Solicitar informes, cambiar o retirar sus planes, cambiar revisores, reabrir informes y gestionar plantillas",
+    "staff:read":
+      "Nombres, correos, roles, departamentos, responsables y estado de las cuentas del personal",
+    "company:write":
+      "Cambiar los datos de la empresa, la zona horaria, el color de marca y los departamentos, y quitar logotipos",
   },
 };

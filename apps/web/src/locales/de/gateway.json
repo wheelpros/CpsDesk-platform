@@ -6,8 +6,8 @@
     "continueText": "Weiter",
     "error": "Verbindung fehlgeschlagen. Prüfen Sie die Adresse oder wenden Sie sich an die Administration.",
     "install": "CpsDesk verbinden",
-    "steps": "Wählen Sie CpsDesk in Claude oder ChatGPT und dann Verbinden. Geben Sie die Adresse Ihres Firmenportals ein, melden Sie sich dort an und erteilen Sie nur die nötigen Berechtigungen.",
-    "custom": "Für eine eigene Verbindung verwenden Sie diese Serveradresse.",
+    "steps": "Wählen Sie dann Verbinden, geben Sie die Adresse Ihres Firmenportals ein, melden Sie sich dort an und erteilen Sie nur die nötigen Berechtigungen.",
+    "custom": "Fügen Sie diese Serveradresse in Claude oder ChatGPT als eigene Verbindung hinzu.",
     "returning": "Sie werden zu {{app}} zurückgeleitet",
     "returnLink": "Weiter zu {{app}}"
   }

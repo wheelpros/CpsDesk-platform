@@ -103,6 +103,7 @@ it("shares a person's budget across grants without blocking another staff member
     displayName: "Test",
     agency: "Test",
     timeZone: "UTC",
+    defaultLocale: "en",
     access: new Map(),
   };
   for (let n = 0; n < 60; n++) {
@@ -198,6 +199,7 @@ it("reclaims expired leases without letting their owners release a replacement",
     agency: "demo",
     displayName: "Test",
     timeZone: "UTC",
+    defaultLocale: "en",
     access: new Map(),
   };
   const budget = portal.app.get(CallBudget);

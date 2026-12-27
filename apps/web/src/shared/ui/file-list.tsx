@@ -21,12 +21,12 @@ export function FileList({ files, empty }: { files: readonly StoredFile[]; empty
             href={file.url}
             download
             className="flex items-center gap-2.5 rounded-lg border border-line px-3 py-2 text-[13px] hover:bg-nav-hover"
-            aria-label={t("projects.files.download", { name: file.name })}
+            aria-label={`${t("projects.files.download", { name: file.name })} ${sizeOf(file.sizeBytes, t)}`}
           >
             <FileText className="size-4 shrink-0 text-ink-faint" aria-hidden />
             <span className="min-w-0 flex-1 truncate font-bold">
               <bdi>{file.name}</bdi>
-            </span>
+            </span>{" "}
             <span className="text-xs text-ink-muted tabular-nums">{sizeOf(file.sizeBytes, t)}</span>
             <Download className="size-4 shrink-0 text-ink-muted" aria-hidden />
           </a>

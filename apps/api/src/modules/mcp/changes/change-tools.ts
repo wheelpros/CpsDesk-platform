@@ -16,6 +16,7 @@ import { ReviewChanges } from "../../reports/review.changes";
 import { AccountChanges } from "../../profile/account.changes";
 import { HttpException, Injectable } from "@nestjs/common";
 import {
+  PAGE_SCOPES,
   SHARED_SCOPES,
   changeAreas,
   changeInputs,
@@ -33,40 +34,10 @@ import { MessageChanges } from "../../messages/messages.changes";
 import { NotificationChanges } from "../../notifications/inbox/notifications.changes";
 import { logFailure } from "../registry/log-failure";
 import type { StaffTool } from "../registry/staff-tool";
+import { PageChanges } from "../page-tools/page-changes";
+import { destructive } from "./destructive";
 import { ConfirmationService, UnknownChange, StaleChange } from "./confirmation.service";
 import type { Change } from "./change";
-
-// Classify the effect being proposed. Preparation itself cannot apply it.
-const destructive = new Set<Change["name"]>([
-  "cancel_meeting",
-  "respond_to_meeting",
-  "respond_to_my_meeting",
-  "set_meeting_time",
-  "resend_booking_request",
-  "resend_team_invite",
-  "submit_my_form",
-  "update_phase",
-  "update_website_address",
-  "assign_staff_to_manager",
-  "update_staff",
-  "withdraw_booking_request",
-  "withdraw_phase_approval",
-  "delete_phase",
-  "delete_form",
-  "delete_team_form",
-  "edit_announcement",
-  "delete_announcement",
-  "remove_login_slide",
-  "remove_report_activity",
-  "remove_teammate",
-  "revoke_team_invite",
-  "close_team_form",
-  "close_activity_report",
-  "set_staff_active",
-  "set_staff_permissions",
-  "set_role_permissions",
-  "save_my_client_note",
-]);
 
 export const unknownOutcome = "Outcome unknown. Check the record. Do not repeat this change.";
 export const changeFailure = "Unable to complete this request. Check the record before retrying.";
@@ -106,6 +77,7 @@ export class ChangeTools {
     staff: StaffChanges,
     permissions: PermissionChanges,
     teamForms: TeamFormChanges,
+    pages: PageChanges,
   ) {
     this.changes = [
       clients,
@@ -129,6 +101,7 @@ export class ChangeTools {
       staff,
       permissions,
       teamForms,
+      ...(catalog.pageToolsEnabled ? [pages] : []),
     ].flatMap((module) => module.tools());
   }
   tools() {
@@ -173,7 +146,7 @@ export class ChangeTools {
                   (!!p.clientAccountId ||
                     p.access.has("staff:write") ||
                     p.access.has("team_forms:write") ||
-                    SHARED_SCOPES.some((scope) => p.access.has(scope)))),
+                    [...SHARED_SCOPES, ...PAGE_SCOPES].some((scope) => p.access.has(scope)))),
             },
           },
           async (args, ctx) => {

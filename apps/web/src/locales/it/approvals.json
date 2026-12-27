@@ -20,7 +20,11 @@
     "withdrawn": "La richiesta di approvazione è stata ritirata.",
     "notAsked": "L'approvazione del cliente non è ancora stata chiesta.",
     "askOnSave": "Chiedi l'approvazione del cliente",
-    "askOnSaveHint": "Viene chiesto dopo il salvataggio. Nulla è pubblicato finché non pubblichi tu.",
+    "askOnSaveHint": {
+      "draft": "Viene chiesto dopo il salvataggio. Nulla è pubblicato finché non pubblichi tu.",
+      "scheduled": "Viene chiesto dopo il salvataggio. Esce comunque alla data prevista, anche senza risposta.",
+      "live": "Viene chiesto dopo il salvataggio. Il cliente continua a vederlo mentre decide."
+    },
     "askFailed": "Salvato, ma non è stato possibile chiedere l'approvazione al cliente. Riprova dalla scheda Approvazione.",
     "savedAndAsked": "{{name}}: salvataggio completato e invio al cliente per l'approvazione.",
     "history": "Cronologia approvazioni",

@@ -135,13 +135,8 @@ export class PostsService {
     return { id, isNew };
   }
 
-  async update(
-    agencyId: string,
-    user: UserRow,
-    postId: string,
-    input: UpdatePost,
-    actor: Actor,
-  ): Promise<Post> {
+  /** What a save would store, once the person may make it with these choices. */
+  async prepareUpdate(agencyId: string, user: UserRow, postId: string, input: UpdatePost) {
     const viewer = await this.viewers.staff(agencyId, user);
     const record = await this.visible(agencyId, viewer, postId);
     const facts = factsOf(record);
@@ -151,6 +146,18 @@ export class PostsService {
     const teammates = canManagePost(viewer, facts)
       ? await this.checks.checkTeam(agencyId, input.clientId, input.teammates, already)
       : null;
+    return { record, values, already, teammates };
+  }
+
+  async update(
+    agencyId: string,
+    user: UserRow,
+    postId: string,
+    input: UpdatePost,
+    actor: Actor,
+  ): Promise<Post> {
+    const prepared = await this.prepareUpdate(agencyId, user, postId, input);
+    const { record, values, already, teammates } = prepared;
     const outcome = await this.writes.update(agencyId, postId, input, values, teammates, actor);
     if (outcome === "gone") throw notFound();
     if (outcome === "stale") throw new ConflictException(STALE_POST);

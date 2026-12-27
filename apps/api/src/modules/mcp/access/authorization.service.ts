@@ -48,6 +48,7 @@ export class AuthorizationService {
       requestId: req.id,
       agency: agency.name,
       timeZone: agency.timeZone,
+      defaultLocale: agency.defaultLocale,
       displayName: person.name,
       directorFor: (area) =>
         person.role === "director" && !!limits.approved[area]?.includes("role.director"),

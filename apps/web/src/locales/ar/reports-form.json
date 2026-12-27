@@ -35,7 +35,7 @@
       "titleRequired": "اكتب عنوانًا للتقرير.",
       "optional": "اختياري",
       "reviewers": "المراجعون",
-      "reviewersHint": "يمكن لأي منهم إتمام المراجعة.",
+      "reviewersHint": "أضف مراجعين (يكفي واحد للإتمام)",
       "noReviewers": "لم يُختر مراجع بعد.",
       "addReviewer": "أضف مراجعًا",
       "reviewersRequired": "اختر مراجعًا واحدًا على الأقل.",

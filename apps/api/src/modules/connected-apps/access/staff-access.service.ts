@@ -29,6 +29,7 @@ const ownerOnly = new Set<AccessScope>([
   "my_announcements:read",
   "my_responses:write",
   "my_bookings:read",
+  "my_company:write",
 ]);
 const closed: LiveAccess = new Map();
 
@@ -103,6 +104,14 @@ export class StaffAccessService {
     const holds = (await this.forRead(connection)).get(scope);
     if (!holds) throw new ForbiddenException();
     return { kind: "staff" as const, id: connection.userId, holds };
+  }
+
+  /** The person as the portal's own services take them, narrowed to what the area may use. */
+  async person(connection: ReadContext, scope: AccessScope) {
+    const { holds } = await this.viewer(connection, scope);
+    const person = await this.staff.active(connection.agencyId, connection.userId);
+    if (!person) throw new ForbiddenException();
+    return { ...person, approvedPermissions: holds };
   }
 
   private async held({ agencyId, userId }: StaffIdentity) {

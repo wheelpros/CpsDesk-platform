@@ -5,6 +5,7 @@ import {
   READ_SCOPES,
   SHARED_SCOPES,
   FORM_DELETION_SCOPES,
+  PAGE_SCOPES,
   TEAM_FORM_SCOPES,
 } from "@cpsdesk/contracts";
 import { AccessCatalog } from "../../src/modules/oauth/access-catalog";
@@ -167,6 +168,7 @@ it("requires every prerequisite before offering administrative writes and preser
 it.each([
   ["MCP_TEAM_FORMS", TEAM_FORM_SCOPES],
   ["MCP_FORM_DELETION", FORM_DELETION_SCOPES],
+  ["MCP_PAGE_TOOLS", PAGE_SCOPES],
 ] as const)("requires every prerequisite before offering %s", (name, scopes) => {
   expect(loadConfig(env)[name]).toBeFalsy();
   expect(() => loadConfig({ ...env, [name]: "on" })).toThrow();

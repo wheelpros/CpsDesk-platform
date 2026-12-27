@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { STAFF_ACCESS, CLIENT_SCOPES } from "@cpsdesk/contracts";
+import { STAFF_ACCESS, CLIENT_ACCESS } from "@cpsdesk/contracts";
 import { PERMISSION_KEYS } from "@cpsdesk/permissions";
 import { pilotScope } from "../../oauth/policy";
 import { roleMarkers, type AccessCeiling } from "../access/staff-policy";
@@ -19,7 +19,7 @@ const byArea = z.strictObject({
 const clientConsent = z.strictObject({
   version: z.literal(3),
   clientAccountId: z.uuid(),
-  approved: z.partialRecord(z.enum(CLIENT_SCOPES), z.tuple([])),
+  approved: z.partialRecord(z.enum(CLIENT_ACCESS), z.tuple([])),
 });
 export const storedConsent = z.discriminatedUnion("version", [identityOnly, byArea, clientConsent]);
 export type StoredConsent = z.infer<typeof storedConsent>;

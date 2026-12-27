@@ -54,7 +54,7 @@
         "name": "Nom complet",
         "nameRequired": "Saisissez son nom.",
         "email": "E-mail professionnel",
-        "emailHint": "L'invitation est envoyée à cette adresse.",
+        "emailHint": "L'invitation arrive à cette adresse",
         "role": "Rôle",
         "department": "Service (facultatif)",
         "noDepartment": "Aucun service",

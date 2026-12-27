@@ -54,7 +54,7 @@
         "name": "Vollständiger Name",
         "nameRequired": "Geben Sie den Namen ein.",
         "email": "Geschäftliche E-Mail",
-        "emailHint": "Die Einladung geht an diese Adresse.",
+        "emailHint": "Die Einladung geht an diese Adresse",
         "role": "Rolle",
         "department": "Abteilung (optional)",
         "noDepartment": "Keine Abteilung",

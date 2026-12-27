@@ -102,7 +102,7 @@ it("rejects shared document IDs and callbacks across applications", () => {
 });
 
 it("keeps the two existing public clients and their exact callbacks", () => {
-  const configured = providerConfig("test").clients;
+  const configured = providerConfig("test", registry.clients).clients;
   const common = {
     token_endpoint_auth_method: "none",
     grant_types: ["authorization_code", "refresh_token"],

@@ -13,7 +13,7 @@ export function ConnectedAppsSection() {
   if (policy.isError) return <LoadFailure error={policy.error} />;
   return (
     <div className="grid gap-5">
-      {/* A new revision or a gateway switch starts the form from what is now saved. */}
+      {/* A new revision or a changed approval starts the form from what is now saved. */}
       <PolicyCard key={formKey(policy.data)} policy={policy.data} />
       <TeamConnections policy={policy.data} />
     </div>

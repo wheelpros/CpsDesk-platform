@@ -51,5 +51,26 @@ export const en: AccessCopy = {
     "projects:read": "Projects and phases",
     "meetings:read": "Meetings",
     "notifications:read": "Your notifications",
+    "team_work:read": "What everyone on the team is working on, and what is overdue",
+    "sign_ups:read": "People asking to become clients, with their names, emails and companies",
+    "clients:write":
+      "Add and edit clients, answer sign-up requests, change their staff and remove their people",
+    "project_details:write": "Create projects and edit their details",
+    "work_notes:write": "Write your own note on the phases and posts you work on",
+    "content_management:write":
+      "Schedule posts, edit scheduled and published ones, and ask clients to approve them",
+    "form_withdrawal:write": "Take back forms already sent for review or released to clients",
+    "leads:write": "Set lead status, add notes, mark leads as read and turn leads into clients",
+    "files:read": "Names and details of files and folders, never their contents",
+    "files:write":
+      "Create and rename folders, rename and move files, and share them or stop sharing",
+    "availability:write": "Change the days and hours people can book you",
+    "chat_management:write": "Edit or delete messages you sent, and mute or unmute chats",
+    "notification_settings:write": "Mark notifications as unread and choose which ones reach you",
+    "report_requests:write":
+      "Request reports, change or withdraw their plans, change reviewers, reopen reports and manage templates",
+    "staff:read": "Staff names, emails, roles, departments, managers and account status",
+    "company:write":
+      "Change company details, time zone, brand colour and departments, and remove logos",
   },
 };

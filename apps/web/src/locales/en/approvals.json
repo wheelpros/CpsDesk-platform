@@ -20,7 +20,11 @@
     "withdrawn": "The ask for approval was taken back.",
     "notAsked": "The client hasn't been asked for approval yet.",
     "askOnSave": "Ask the client to approve it",
-    "askOnSaveHint": "They're asked once it's saved. Nothing is published until you publish it.",
+    "askOnSaveHint": {
+      "draft": "They're asked once it's saved. Nothing is published until you publish it.",
+      "scheduled": "They're asked once it's saved. It still goes out on its date, even if they haven't answered.",
+      "live": "They're asked once it's saved. It stays visible to the client while they decide."
+    },
     "askFailed": "It was saved, but the client couldn't be asked to approve it. Try again from the approval tab.",
     "savedAndAsked": "{{name}} was saved and sent to the client for approval.",
     "history": "Approval history",

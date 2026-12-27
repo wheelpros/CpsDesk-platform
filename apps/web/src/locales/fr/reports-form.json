@@ -35,7 +35,7 @@
       "titleRequired": "Donnez un titre au rapport.",
       "optional": "Facultatif",
       "reviewers": "Relecteurs",
-      "reviewersHint": "N'importe lequel d'entre eux peut terminer la relecture.",
+      "reviewersHint": "Ajouter des relecteurs (un suffit)",
       "noReviewers": "Aucun relecteur choisi pour l'instant.",
       "addReviewer": "Ajouter un relecteur",
       "reviewersRequired": "Choisissez au moins un relecteur.",

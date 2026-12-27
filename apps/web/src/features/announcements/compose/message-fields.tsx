@@ -50,14 +50,14 @@ export function MessageFields({ message, onChange, errors, picture }: MessageFie
       </FormField>
       <FormField
         label={t("announcements.compose.eventDate")}
-        hint={t("announcements.compose.optional")}
+        help={t("announcements.compose.pickDate")}
       >
-        {({ id, describedBy }) => (
+        {({ id, describedBy, placeholder }) => (
           <DatePicker
             id={id}
             value={message.eventDate ?? ""}
             onChange={(day) => onChange({ eventDate: day || null })}
-            placeholder={t("announcements.compose.pickDate")}
+            placeholder={placeholder!}
             clearLabel={t("announcements.compose.clearDate")}
             describedBy={describedBy}
           />

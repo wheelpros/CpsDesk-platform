@@ -13,10 +13,9 @@
       "noPeople": "Nobody found.",
       "teamNote": "They can preview and download. Only you can rename, share or delete.",
       "clients": "Clients",
-      "chooseClients": "Choose clients",
       "searchClients": "Search clients",
       "noClients": "No clients found.",
-      "clientsNote": "The whole client team sees it and gets one email.",
+      "clientsNote": "Choose clients (emails their team)",
       "remove": "Remove {{name}}"
     },
     "share": {

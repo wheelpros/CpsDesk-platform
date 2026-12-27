@@ -7,17 +7,35 @@ interface FormFieldProps {
   label: string;
   labelHelp?: ReactNode;
   error?: string;
+  /** Stays under the control: what someone needs while typing, or about the value already there. */
   hint?: ReactNode;
+  /** Shown inside the empty control as its placeholder, and always read out with it. */
+  help?: string;
   /** Sits on the label's row, at its end: the "Forgot password?" link. */
   aside?: ReactNode;
-  children: (field: { id: string; describedBy?: string; isInvalid: boolean }) => ReactNode;
+  children: (field: {
+    id: string;
+    describedBy?: string;
+    isInvalid: boolean;
+    placeholder?: string;
+  }) => ReactNode;
 }
 
 /** Label, control and one message slot: an error replaces the hint instead of stacking. */
-export function FormField({ label, labelHelp, error, hint, aside, children }: FormFieldProps) {
+export function FormField({
+  label,
+  labelHelp,
+  error,
+  hint,
+  help,
+  aside,
+  children,
+}: FormFieldProps) {
   const id = useId();
   const messageId = `${id}-message`;
+  const helpId = `${id}-help`;
   const message = error ?? hint;
+  const describedBy = [help && helpId, message && messageId].filter(Boolean).join(" ") || undefined;
   return (
     <div>
       <div
@@ -33,7 +51,12 @@ export function FormField({ label, labelHelp, error, hint, aside, children }: Fo
         {labelHelp}
         {aside}
       </div>
-      {children({ id, describedBy: message ? messageId : undefined, isInvalid: Boolean(error) })}
+      {children({ id, describedBy, isInvalid: Boolean(error), placeholder: help })}
+      {help && (
+        <p id={helpId} hidden>
+          {help}
+        </p>
+      )}
       {message && (
         <p
           id={messageId}

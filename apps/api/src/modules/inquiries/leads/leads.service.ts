@@ -83,6 +83,13 @@ export class LeadsService {
     return this.detailFor(viewer, await this.find(agencyId, id));
   }
 
+  async prepareClient(agencyId: string, user: UserRow, id: string, input: InviteClient) {
+    const target = await this.workable(agencyId, user, id, { notClient: true });
+    if (!target.viewer.makesClients) throw cannot();
+    await this.clients.assertFree(agencyId, input.ownerEmail);
+    return target;
+  }
+
   /** Invites the client the way the Clients page does, then ties the lead to it. */
   async makeClient(
     agency: AgencyRow,
@@ -91,8 +98,7 @@ export class LeadsService {
     input: InviteClient,
     actor: Actor,
   ): Promise<LeadDetail> {
-    const { viewer } = await this.workable(agency.id, user, id, { notClient: true });
-    if (!viewer.makesClients) throw cannot();
+    const { viewer } = await this.prepareClient(agency.id, user, id, input);
     const client = await this.clients.invite(agency, user, input, actor);
     await this.writes.linkClient(agency.id, id, client.id, actor);
     return this.detailFor(viewer, await this.find(agency.id, id));
@@ -112,7 +118,8 @@ export class LeadsService {
     return { fileName: `${data.title}.xlsx`, body } satisfies ExportedLeads;
   }
 
-  private async workable(
+  /** The lead, if the viewer may follow it up. */
+  async workable(
     agencyId: string,
     user: UserRow,
     id: string,

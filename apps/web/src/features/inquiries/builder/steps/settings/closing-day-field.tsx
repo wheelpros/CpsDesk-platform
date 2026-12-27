@@ -24,10 +24,10 @@ export function ClosingDayField({ form, savedClosesOn }: ClosingDayFieldProps) {
       render={({ field }) => (
         <FormField
           label={t("inquiries.builder.closesOn")}
-          hint={t("inquiries.builder.closesOnHint")}
+          help={t("inquiries.builder.closesOnHint")}
           error={errorOf("closesOn")}
         >
-          {({ id, describedBy, isInvalid }) => (
+          {({ id, describedBy, placeholder, isInvalid }) => (
             <DatePicker
               id={id}
               value={field.value}
@@ -36,7 +36,7 @@ export function ClosingDayField({ form, savedClosesOn }: ClosingDayFieldProps) {
                 form.clearErrors("closesOn");
               }}
               min={earliest}
-              placeholder={t("inquiries.builder.noClosingDay")}
+              placeholder={placeholder!}
               clearLabel={t("inquiries.builder.clearClosingDay")}
               describedBy={describedBy}
               invalid={isInvalid}

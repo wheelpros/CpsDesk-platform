@@ -100,6 +100,7 @@ export function PhaseForm({ project, people, phase, step, onStep }: PhaseFormPro
             badge={<VisibilityBadge visibility={phase?.visibility ?? "draft"} />}
             askClientId={canAsk ? project.client.id : null}
             approval={phase?.approval ?? null}
+            standing={work.before}
             onDelete={
               phase?.can.delete
                 ? { label: t("projects.phases.delete"), open: () => setDeleting(true) }
