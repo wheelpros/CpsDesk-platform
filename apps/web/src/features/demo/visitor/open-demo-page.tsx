@@ -33,8 +33,9 @@ export function OpenDemoPage() {
         lede={<p role="status">{t("demo.welcome.loading")}</p>}
       />
     );
-  if (invitation.isError)
-    return <LinkProblem error={invitation.error} onRetry={() => void invitation.refetch()} />;
+  // One check that didn't get through doesn't take the page away; the next one follows shortly.
+  if (invitation.isLoadingError || isUnknown(invitation.error))
+    return <LinkProblem error={invitation.error!} onRetry={() => void invitation.refetch()} />;
   if (invitation.data.state === "ended")
     return <DemoEnded contactUrl={invitation.data.contactUrl} />;
   return <Welcome code={code} invitation={invitation.data} />;
@@ -94,10 +95,12 @@ function openFor({ days, endsAt }: DemoInvitation, t: TFunction, language: strin
     : t("demo.welcome.days", { count: days });
 }
 
+const isUnknown = (error: Error | null): boolean =>
+  error instanceof ApiRequestError && [400, 404].includes(error.status);
+
 function LinkProblem({ error, onRetry }: { error: Error; onRetry: () => void }) {
   const { t } = useTranslation();
-  const isUnknown = error instanceof ApiRequestError && [400, 404].includes(error.status);
-  if (isUnknown)
+  if (isUnknown(error))
     return (
       <WelcomeLayout title={t("demo.welcome.notFound")} lede={t("demo.welcome.notFoundBody")} />
     );
