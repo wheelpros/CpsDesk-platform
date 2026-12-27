@@ -48,7 +48,12 @@ export function PhoneTopBar() {
         >
           <AccountAvatar name={user.name} />
         </DropdownMenuTrigger>
-        <AccountMenuContent side="bottom" align="end" className="min-w-62" />
+        <AccountMenuContent
+          side="bottom"
+          align="end"
+          className="min-w-62"
+          onNavigate={() => setDrawerOpen(false)}
+        />
       </DropdownMenu>
     </header>
   );

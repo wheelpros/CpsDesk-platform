@@ -1,0 +1,63 @@
+{
+  "sales": {
+    "nav": {
+      "requests": "Demo requests"
+    },
+    "types": {
+      "marketing_agency": "Digital and marketing agency",
+      "creative_studio": "Creative studio",
+      "consultancy": "Business consultancy",
+      "accounting": "Accounting practice",
+      "law_firm": "Law firm",
+      "architecture": "Architecture and engineering firm",
+      "other": "Something else"
+    },
+    "requests": {
+      "waiting_zero": "No new requests.",
+      "waiting_one": "1 new request is waiting for you.",
+      "waiting_other": "{{count}} new requests are waiting for you.",
+      "all": "All",
+      "search": "Search name or company",
+      "today": "Today, {{time}}",
+      "yesterday": "Yesterday, {{time}}",
+      "emptyTitle": "No demo requests yet",
+      "emptyBody": "They arrive here when someone asks for a demo on the website.",
+      "noMatch": "No requests here.",
+      "statusSaved": "Status changed.",
+      "gone": "This request was already deleted.",
+      "write": "Write an email",
+      "status": {
+        "new": "New",
+        "contacted": "Contacted",
+        "demo_sent": "Demo sent",
+        "closed": "Closed"
+      },
+      "columns": {
+        "visitor": "Visitor",
+        "type": "Type of company",
+        "received": "Received",
+        "status": "Status"
+      },
+      "facts": {
+        "email": "Email",
+        "phone": "Phone",
+        "noPhone": "Not given",
+        "company": "Company",
+        "message": "Message",
+        "noMessage": "No message."
+      },
+      "note": {
+        "label": "Your note",
+        "help": "Only you see this",
+        "save": "Save note",
+        "saved": "Note saved."
+      },
+      "delete": {
+        "action": "Delete",
+        "title": "Delete this request?",
+        "body": "The details of {{name}} and your note are deleted for good. A demo already made for them stays.",
+        "done": "Request deleted."
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
 import { useId, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
+import { useAgency } from "@/shared/agency/agency-context";
 import { cn } from "@/shared/lib/cn";
 import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/shared/ui/dropdown-menu";
 import { switchTheme, useTheme, type Theme } from "../theme/theme";
@@ -10,7 +11,8 @@ import { CornerLanguage, MenuLanguage } from "./language-menu";
 /*
  * Theme and language, together: as two rows at the top of the account menu in
  * the app, and as two compact switches in the corner of the signed-out pages.
- * A theme pick applies at once; in the menu it leaves the menu open.
+ * A theme pick applies at once; in the menu it leaves the menu open. The sales
+ * desk is in English only, so it offers the theme alone.
  */
 
 const THEME_OPTIONS: { value: Theme; icon: LucideIcon }[] = [
@@ -58,6 +60,7 @@ const indexOfTheme = (theme: Theme) => THEME_OPTIONS.findIndex((option) => optio
 /** The two rows at the top of the account menu. */
 export function MenuPreferences() {
   const { t } = useTranslation();
+  const { salesDesk } = useAgency();
   const theme = useTheme();
   const [picked, pickTheme] = useThemePick();
   const themeLabel = useId();
@@ -85,7 +88,7 @@ export function MenuPreferences() {
           ))}
         </DropdownMenuRadioGroup>
       </div>
-      <MenuLanguage />
+      {!salesDesk && <MenuLanguage />}
     </>
   );
 }
@@ -93,6 +96,7 @@ export function MenuPreferences() {
 /** The same two switches for pages with no account menu (Log In, Register, password pages). */
 export function CornerPreferences({ className }: { className?: string }) {
   const { t } = useTranslation();
+  const { salesDesk } = useAgency();
   const theme = useTheme();
   const [picked, pickTheme] = useThemePick();
 
@@ -114,7 +118,7 @@ export function CornerPreferences({ className }: { className?: string }) {
           </button>
         ))}
       </div>
-      <CornerLanguage />
+      {!salesDesk && <CornerLanguage />}
     </div>
   );
 }

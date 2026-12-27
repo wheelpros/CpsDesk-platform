@@ -1,0 +1,56 @@
+/*
+ * The sales desk looks like the website: white, navy and orange, in its
+ * typefaces. Only that site loads this file (dress-sales-desk.ts). The navy is
+ * the brand colour, painted by applyBrand() like any agency's.
+ */
+@import "@fontsource-variable/montserrat/wght.css";
+@import "@fontsource/poppins/latin-400.css";
+@import "@fontsource/poppins/latin-ext-400.css";
+@import "@fontsource/poppins/latin-500.css";
+@import "@fontsource/poppins/latin-ext-500.css";
+@import "@fontsource/poppins/latin-700.css";
+@import "@fontsource/poppins/latin-ext-700.css";
+
+:root[data-site="sales"] {
+  --font-sans: "Poppins", Arial, "Segoe UI", Tahoma, sans-serif;
+  --heading-font: "Montserrat Variable", Arial, "Segoe UI", Tahoma, sans-serif;
+  --control-radius: 0.5rem;
+  letter-spacing: 0.2px;
+}
+
+:root[data-site="sales"]:not(.dark) {
+  --canvas: #ffffff;
+  --canvas-plain: #ffffff;
+  --ink: #0f172a;
+  --ink-muted: #5b6a80;
+  --ink-faint: #a3afbc;
+  --line: #e1e4e9;
+  --field: #ffffff;
+  --field-line: #8593a3;
+  --nav-hover: #f3f6f9;
+  --accent: #d34f07;
+  --badge: #c24806;
+  --danger: #b42318;
+  --success: #0a7d4b;
+}
+
+:root[data-site="sales"].dark {
+  --accent: #f2813f;
+  --badge: #f2813f;
+}
+
+:root[data-site="sales"] :is(h1, h2, h3, th, label, [data-slot="button"]) {
+  font-family: var(--heading-font);
+}
+
+:root[data-site="sales"] main h1 {
+  color: var(--brand);
+  font-weight: 500;
+}
+
+/* On a phone a dialog can be a sheet along the bottom, which keeps its own corners. */
+@media (min-width: 48.0625rem) {
+  :root[data-site="sales"] :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
+    border-radius: 1.5rem;
+  }
+}

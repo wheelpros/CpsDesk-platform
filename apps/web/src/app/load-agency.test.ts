@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import "@/shared/i18n/i18n";
 import { loadAgency } from "./load-agency";
 
 const replace = vi.fn();
@@ -40,4 +41,34 @@ it("doesn't go looking when the server failed", async () => {
   );
   await expect(loadAgency()).rejects.toMatchObject({ status: 500 });
   expect(replace).not.toHaveBeenCalled();
+});
+
+it("dresses the sales desk alone in the website's look", async () => {
+  const agency = {
+    id: "7f9c2ba4-e88f-427d-a4ae-5d9a1c1f0b11",
+    subdomain: "sales",
+    name: "CpsDesk",
+    nameAr: null,
+    defaultLocale: "en",
+    timeZone: "Europe/London",
+    signInMethods: ["password"],
+    brand: { color: null, logoUrl: null, logoDarkUrl: null },
+    legalName: null,
+    websiteUrl: null,
+    support: { email: null, whatsapp: null },
+    demo: false,
+    signUpOpen: false,
+    givesDemoLinks: false,
+    demoCopy: null,
+  };
+  const { dataset } = document.documentElement;
+
+  serve(() => reply(200, { ...agency, salesDesk: false }), notFound);
+  expect((await loadAgency()).brand.color).toBeNull();
+  expect(dataset.site).toBeUndefined();
+
+  serve(() => reply(200, { ...agency, salesDesk: true }), notFound);
+  expect((await loadAgency()).brand).toMatchObject({ color: "#27496e" });
+  expect(dataset.site).toBe("sales");
+  delete dataset.site;
 });

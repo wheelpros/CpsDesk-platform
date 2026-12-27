@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { defineConfig, devices } from "@playwright/test";
+import { serverKeyHash } from "./e2e/support/server-keys";
 
 /*
  * End-to-end tests against the real API and a migrated, seeded database
@@ -16,6 +17,9 @@ const TWO_STEP_WEB_PORT = WEB_PORT + 10;
 const DEMO_API_PORT = Number(process.env.E2E_DEMO_API_PORT ?? 3120);
 const DEMO_KEEPER_PORT = DEMO_API_PORT + 1;
 const DEMO_WEB_PORT = WEB_PORT + 20;
+// And once more as the sales desk, for e2e/sales only.
+const SALES_API_PORT = Number(process.env.E2E_SALES_API_PORT ?? 3130);
+const SALES_WEB_PORT = WEB_PORT + 30;
 
 // The suite signs in, and loads pages, far more often than a person would.
 const API_LIMITS = { SIGN_IN_ATTEMPTS_PER_15_MIN: "1000", RATE_LIMIT_PER_MINUTE: "10000" };
@@ -26,6 +30,13 @@ const DEMO_SITE = {
   DEMO_LINKS: "true",
   DEMO_SUBDOMAIN: "acme",
   WEB_URL_TEMPLATE: `http://{subdomain}.cpsdesk.localhost:${DEMO_WEB_PORT}`,
+};
+
+const SALES_DESK = {
+  ...API_LIMITS,
+  API_PORT: String(SALES_API_PORT),
+  SALES_DESK: "true",
+  DEMO_REQUESTS_KEY_HASH: serverKeyHash("requests"),
 };
 
 export default defineConfig({
@@ -92,6 +103,21 @@ export default defineConfig({
       env: {
         API_TARGET: `http://127.0.0.1:${DEMO_API_PORT}`,
         VITE_CACHE_DIR: "node_modules/.vite-demo",
+      },
+    },
+    {
+      command: "node ../api/dist/main.js",
+      url: `http://127.0.0.1:${SALES_API_PORT}/api/health`,
+      reuseExistingServer: !process.env.CI,
+      env: SALES_DESK,
+    },
+    {
+      command: `vite --port ${SALES_WEB_PORT} --strictPort`,
+      url: `http://localhost:${SALES_WEB_PORT}`,
+      reuseExistingServer: !process.env.CI,
+      env: {
+        API_TARGET: `http://127.0.0.1:${SALES_API_PORT}`,
+        VITE_CACHE_DIR: "node_modules/.vite-sales",
       },
     },
     {

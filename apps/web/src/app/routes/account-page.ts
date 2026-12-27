@@ -7,7 +7,8 @@ export interface Opening {
   context: RouterContext;
 }
 
-const agencyIn = ({ context }: Opening) => context.queryClient.getQueryData<Agency>(AGENCY_KEY);
+export const agencyIn = ({ context }: Opening) =>
+  context.queryClient.getQueryData<Agency>(AGENCY_KEY);
 
 /** Pages about passwords and invitations. A visitor's demo has neither, so they lead to its door. */
 export const accountPage = {

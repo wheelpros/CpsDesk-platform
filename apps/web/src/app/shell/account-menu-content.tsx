@@ -10,16 +10,18 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
 } from "@/shared/ui/dropdown-menu";
-import { useSidebar } from "@/shared/ui/sidebar";
 import { ACCOUNT_PROFILE, CONNECTED_APPS, type MenuItem } from "./navigation";
 
-type AccountMenuContentProps = Pick<
+interface AccountMenuContentProps extends Pick<
   ComponentProps<typeof DropdownMenuContent>,
   "side" | "align" | "className"
->;
+> {
+  /** Such as closing the drawer the menu sits over. */
+  onNavigate?: () => void;
+}
 
 /** What the account opens: preferences, Profile or Connected apps, and Sign out. */
-export function AccountMenuContent(props: AccountMenuContentProps) {
+export function AccountMenuContent({ onNavigate, ...props }: AccountMenuContentProps) {
   const { t } = useTranslation();
   const apps = useConnectedApps();
   const signOut = useSignOut();
@@ -28,8 +30,8 @@ export function AccountMenuContent(props: AccountMenuContentProps) {
     <DropdownMenuContent {...props}>
       <MenuPreferences />
       <DropdownMenuSeparator />
-      <PageItem page={ACCOUNT_PROFILE} />
-      {apps.open && <PageItem page={CONNECTED_APPS} />}
+      <PageItem page={ACCOUNT_PROFILE} onNavigate={onNavigate} />
+      {apps.open && <PageItem page={CONNECTED_APPS} onNavigate={onNavigate} />}
       <DropdownMenuItem
         variant="danger"
         onSelect={() =>
@@ -45,13 +47,12 @@ export function AccountMenuContent(props: AccountMenuContentProps) {
   );
 }
 
-function PageItem({ page }: { page: MenuItem }) {
+function PageItem({ page, onNavigate }: { page: MenuItem; onNavigate?: () => void }) {
   const { t } = useTranslation();
-  const { setDrawerOpen } = useSidebar();
   return (
     <>
       <DropdownMenuItem asChild>
-        <Link to={page.to} onClick={() => setDrawerOpen(false)}>
+        <Link to={page.to} onClick={onNavigate}>
           <page.icon aria-hidden />
           {t(page.label)}
         </Link>
