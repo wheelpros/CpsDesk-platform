@@ -11,7 +11,7 @@ export function WhoseDemo({ link }: { link: DemoLink }) {
       className="grid gap-0.5 rounded-control bg-brand-soft px-4 py-3 text-sm wrap-anywhere"
     >
       <bdi className="font-bold">{link.company}</bdi>
-      <bdi className="text-ink-muted">{link.visitorName}</bdi>
+      <bdi>{link.visitorName}</bdi>
     </p>
   );
 }
