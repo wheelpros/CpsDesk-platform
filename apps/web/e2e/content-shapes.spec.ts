@@ -39,8 +39,12 @@ const PDF = {
 
 type Files = (typeof AGENCIES)[number]["files"];
 
-/** The words come first, then images in the post's shape with the files beside or under them. */
-async function expectMediaTogether(page: Page, info: TestInfo, files: Files, ratio: number) {
+/** The shape and words come first, then images in the post's shape with the files beside or under them. */
+async function expectFormOrder(
+  page: Page,
+  info: TestInfo,
+  { files, shapeName, ratio }: { files: Files; shapeName: string; ratio: number },
+) {
   const boxOf = async (label: string) =>
     (await page
       .getByLabel(label, { exact: true })
@@ -50,6 +54,8 @@ async function expectMediaTogether(page: Page, info: TestInfo, files: Files, rat
   const images = await boxOf(files.addImages);
   const documents = await boxOf(files.addClientFiles);
   const words = (await page.locator("[contenteditable=true]").first().boundingBox())!;
+  const shape = (await page.getByRole("button", { name: shapeName, exact: true }).boundingBox())!;
+  expect(shape.y + shape.height).toBeLessThan(words.y);
   expect(words.y + words.height).toBeLessThan(images.y);
   if (isPhone(info)) expect(documents.y).toBeGreaterThan(images.y + images.height);
   else expect(documents.y).toBeCloseTo(images.y, 0);
@@ -77,7 +83,7 @@ for (const { name, subdomain, m, form, files } of AGENCIES) {
         .setInputFiles(await pngFile(page));
       await page.getByLabel(files.addClientFiles, { exact: true }).setInputFiles(PDF);
       await page.getByRole("textbox", { name: m.form.caption }).fill(caption);
-      await expectMediaTogether(page, info, files, ratio);
+      await expectFormOrder(page, info, { files, shapeName: m.shape[shape], ratio });
       await page.getByRole("button", { name: form.saveDraft, exact: true }).click();
 
       await expect(page).toHaveURL(/\/content\/[0-9a-f-]{36}$/);
@@ -93,7 +99,7 @@ for (const { name, subdomain, m, form, files } of AGENCIES) {
 
       await page.goto(page.url() + "/edit");
       await expect(page.getByText(PDF.name)).toBeVisible();
-      await expectMediaTogether(page, info, files, ratio);
+      await expectFormOrder(page, info, { files, shapeName: m.shape[shape], ratio });
     });
   }
 }

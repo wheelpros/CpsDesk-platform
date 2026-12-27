@@ -14,6 +14,7 @@ import { FormCard } from "@/shared/ui/form-steps/form-card";
 import type { PostFormValues } from "../../model/post-form-schema";
 import { PostDetailsFields } from "./post-details-fields";
 import { PostMediaFields } from "./post-media-fields";
+import { ShapeField } from "./shape-field";
 
 interface PostStepProps {
   options: ContentOptions;
@@ -24,7 +25,7 @@ interface PostStepProps {
   disabled: boolean;
 }
 
-/** Step one: who it is for, its words, then its pictures and files as the client will see them. */
+/** Step one: who it is for, its shape and words, then its pictures and files as the client will see them. */
 export function PostStep(props: PostStepProps) {
   const { options, post, files, onFiles, onClient, disabled } = props;
   const { t } = useTranslation();
@@ -40,6 +41,7 @@ export function PostStep(props: PostStepProps) {
         />
       </FormCard>
       <FormCard>
+        <ShapeField />
         <RichTextField<PostFormValues>
           name="caption"
           label={t("content.form.caption")}
