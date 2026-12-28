@@ -19,7 +19,6 @@ export const toDemoLink = (link: DemoLinkRow): DemoLink => ({
   id: link.id,
   visitorName: link.visitorName,
   company: link.company,
-  email: link.email,
   businessType: link.businessType as DemoLink["businessType"],
   state: stateOf(link),
   days: link.days,

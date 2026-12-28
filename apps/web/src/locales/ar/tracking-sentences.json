@@ -221,8 +221,13 @@
         "disconnected": "<who>{{who}}</who> قطع اتصال <what>{{what}}</what>",
         "bulk_disconnected": "<who>{{who}}</who> قطع اتصال عدة تطبيقات دفعة واحدة"
       },
+      "demo_request": {
+        "status_changed": "غيّر <who>{{who}}</who> حالة طلب العرض التجريبي لشركة <what>{{what}}</what>",
+        "deleted": "حذف <who>{{who}}</who> طلب العرض التجريبي لشركة <what>{{what}}</what>"
+      },
       "demo_link": {
         "created": "أنشأ <who>{{who}}</who> رابط عرض تجريبي لشركة <what>{{what}}</what>",
+        "emailed": "أرسل <who>{{who}}</who> رابط العرض التجريبي بالبريد الإلكتروني إلى شركة <what>{{what}}</what>",
         "extended": "مدّد <who>{{who}}</who> العرض التجريبي لشركة <what>{{what}}</what>",
         "stopped": "أوقف <who>{{who}}</who> العرض التجريبي لشركة <what>{{what}}</what>",
         "deleted": "حذف <who>{{who}}</who> رابط العرض التجريبي لشركة <what>{{what}}</what>"

@@ -24,6 +24,8 @@ export type MailHold = (agencyId: string) => Promise<boolean>;
 
 export type DeliveryListener = (link: CarriedLink, isDelivered: boolean) => Promise<void>;
 
+const codeOf = (error: unknown) => (error as { code?: unknown } | null)?.code;
+
 /**
  * Sends without holding up the request. Pages that must not reveal whether
  * an address has an account (forgot password) answer in the same time either
@@ -65,6 +67,21 @@ export class MailService implements OnModuleInit {
     );
   }
 
+  /**
+   * For someone who waits to hear whether it went, and has another way if it
+   * didn't: it isn't tried again later. False when the mail server didn't take it.
+   */
+  async sendNow(agencyId: string, mail: OutgoingMail): Promise<boolean> {
+    if (await this.isHeld(agencyId)) return true;
+    try {
+      await this.mailer.send(mail);
+      return true;
+    } catch (error) {
+      this.reportUndelivered(mail, error);
+      return false;
+    }
+  }
+
   private dispatch(agencyId: string, delivery: Delivery) {
     const sending = this.firstTry(agencyId, delivery)
       // Not the error itself: a database error quotes its parameters, such as the link's hash.
@@ -95,20 +112,25 @@ export class MailService implements OnModuleInit {
   }
 
   private async retryLater({ mail, link, failures }: Delivery, error: unknown) {
-    const code = (error as { code?: unknown }).code;
     const delay = isPermanentFailure(error) ? null : retryDelay(failures);
-    if (delay === null || !this.jobs) {
-      this.logger.error(
-        { event: "email_undelivered", subject: mail.subject, code },
-        "Email could not be sent",
-      );
-      return;
-    }
+    if (delay === null || !this.jobs) return this.reportUndelivered(mail, error);
     this.logger.warn(
-      { event: "email_delayed", subject: mail.subject, code, failures: failures + 1 },
+      {
+        event: "email_delayed",
+        subject: mail.subject,
+        code: codeOf(error),
+        failures: failures + 1,
+      },
       "Email will be tried again",
     );
     await this.jobs.schedule(QUEUE, randomUUID(), { mail, link, failures: failures + 1 }, delay);
+  }
+
+  private reportUndelivered({ subject }: OutgoingMail, error: unknown) {
+    this.logger.error(
+      { event: "email_undelivered", subject, code: codeOf(error) },
+      "Email could not be sent",
+    );
   }
 
   /** Waits for mail already handed over; used at shutdown and by tests. */

@@ -38,6 +38,7 @@ import { PhotosModule } from "./modules/photos/photos.module";
 import { ProfileModule } from "./modules/profile/profile.module";
 import { ProjectsModule } from "./modules/projects/projects.module";
 import { ReportsModule } from "./modules/reports/reports.module";
+import { SalesModule } from "./modules/sales/sales.module";
 import { SettingsModule } from "./modules/settings/settings.module";
 import { ShellModule } from "./modules/shell/shell.module";
 import { SignUpModule } from "./modules/sign-up/sign-up.module";
@@ -92,6 +93,7 @@ export class AppModule {
         ShellModule,
         ReportsModule,
         SettingsModule,
+        SalesModule,
         HealthModule,
         DemoCopiesModule,
         DemoModule,

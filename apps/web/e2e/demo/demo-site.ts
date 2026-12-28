@@ -1,11 +1,10 @@
-import type { Browser } from "@playwright/test";
+import type { APIRequestContext } from "@playwright/test";
 import type { CreateDemoLink, DemoLink, MadeDemoLink } from "@cpsdesk/contracts";
 import ar from "../../src/locales/ar/demo.json" with { type: "json" };
 import en from "../../src/locales/en/demo.json" with { type: "json" };
-import { api } from "../settings/settings-pages";
-import { agencyUrl, sessionFile } from "../support/environment";
-import type { Page } from "../support/fixtures";
+import { agencyUrl } from "../support/environment";
 import { unique } from "../support/portal";
+import { callServer } from "../support/server-to-server";
 
 /** The agency that plays the main demo on the demo site; see playwright.config.ts. */
 export const MAIN_DEMO = "acme";
@@ -22,28 +21,22 @@ export function demoUrl(path = "/") {
   return url.href;
 }
 
-/** The main demo's Director, on a page of their own. */
-export async function directorPage(browser: Browser, use: object): Promise<Page> {
-  const context = await browser.newContext({ ...use, storageState: sessionFile(MAIN_DEMO) });
-  const page = await context.newPage();
-  await page.goto(demoUrl());
-  return page;
-}
+/** What the sales desk's server asks of the demo site. */
+const asDesk = <T>(request: APIRequestContext, method: string, path = "", body?: object) =>
+  callServer<T>(request, "demo site", method, demoUrl(`/api/demo/links${path}`), body);
 
-export function makeLink(director: Page, values: Partial<CreateDemoLink> = {}) {
-  return api<MadeDemoLink>(director, "POST", "/demo/links", {
+export const makeLink = (request: APIRequestContext, values: Partial<CreateDemoLink> = {}) =>
+  asDesk<MadeDemoLink>(request, "POST", "", {
     visitorName: "Lina Haddad",
     company: unique("Haddad"),
-    email: "lina@haddad.example",
     businessType: "marketing_agency",
     days: 7,
     ...values,
   });
-}
 
-export const stopLink = (director: Page, { id }: DemoLink) =>
-  api<DemoLink>(director, "POST", `/demo/links/${id}/stop`);
+export const stopLink = (request: APIRequestContext, { id }: DemoLink) =>
+  asDesk<DemoLink>(request, "POST", `/${id}/stop`);
 
 /** Frees its place: only so many demos can be open at once. */
-export const deleteLink = (director: Page, { id }: DemoLink) =>
-  api<null>(director, "DELETE", `/demo/links/${id}`);
+export const deleteLink = (request: APIRequestContext, { id }: DemoLink) =>
+  asDesk<null>(request, "DELETE", `/${id}`);

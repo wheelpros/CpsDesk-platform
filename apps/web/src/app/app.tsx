@@ -1,4 +1,5 @@
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
+import type { Agency, Locale } from "@cpsdesk/contracts";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import { RouterProvider } from "@tanstack/react-router";
 import { useEffect } from "react";
@@ -24,6 +25,10 @@ export function App() {
   );
 }
 
+/** The sales desk is in English only; anywhere else the visitor's own language comes first. */
+const startingLocale = ({ salesDesk, defaultLocale }: Agency): Locale =>
+  salesDesk ? "en" : initialLocale(savedLocale(), navigatorLanguages(), defaultLocale);
+
 /** Nothing renders until the host's agency is known; then the starting language is settled. */
 function AgencyGate() {
   const { t, i18n } = useTranslation();
@@ -31,7 +36,7 @@ function AgencyGate() {
 
   useEffect(() => {
     if (!agency.data) return;
-    void applyLocale(initialLocale(savedLocale(), navigatorLanguages(), agency.data.defaultLocale));
+    void applyLocale(startingLocale(agency.data));
   }, [agency.data]);
 
   useEffect(() => {

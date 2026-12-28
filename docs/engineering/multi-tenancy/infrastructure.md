@@ -4,14 +4,18 @@ Section 1 and the last column of section 4 describe what is live. The rest is th
 
 ## 1. Live addresses
 
-The zone for `cpsdesk.com` is at Hostinger. Every name on our server has its own A record, route and certificate from the HTTP challenge. There is no wildcard.
+The zone for `cpsdesk.com` is at Cloudflare, with every record set to **DNS only**. Every name on our server has its own A record, route and certificate from the HTTP challenge. There is no wildcard.
 
-| Name                  | Value           | Serves                                 |
-| --------------------- | --------------- | -------------------------------------- |
-| `@`                   | `72.61.167.209` | The company website, on another server |
-| `demo`, `demo-files`  | `179.67.214.38` | The demo and its file store            |
-| `<portal>`, `<files>` | `179.67.214.38` | The first agency and its file store    |
-| `coolify`             | `179.67.214.38` | Coolify                                |
+| Name                 | Value           | Serves                                               |
+| -------------------- | --------------- | ---------------------------------------------------- |
+| `@`                  | `72.61.167.209` | The company website, on another server               |
+| `demo`, `demo-files` | `179.67.214.38` | The demo and its file store                          |
+| `sales`              | `179.67.214.38` | The [sales desk](../sales-desk.md)                   |
+| `login`              | `179.67.214.38` | [Shared Google sign-in](../shared-google-sign-in.md) |
+| `mcp`                | `179.67.214.38` | The [gateway for connected apps](../mcp-gateway.md)  |
+| `coolify`            | `179.67.214.38` | Coolify                                              |
+
+The first agency runs on the same server at an address on its own domain.
 
 A new agency needs two records pointing to its own server, one for the portal and one for the file store, and then the environment in section 4. The agency picks both addresses on a domain it owns:
 

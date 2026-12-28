@@ -29,22 +29,15 @@ afterAll(async () => {
 });
 
 describe("private demos across agencies", () => {
-  it("answers the main demo's session about its links only on its own address", async () => {
-    const own = await site.ask(MAIN, "GET", "/api/demo/links", { cookie: director });
-    expect(own.json().total).toBe(1);
-    const crossed = await site.ask(COPY, "GET", "/api/demo/links", { cookie: director });
-    expect(crossed.statusCode).toBe(401);
-  });
-
   it("shows a visitor's demo nothing of the links, and lets it change none", async () => {
-    const list = await site.ask(COPY, "GET", "/api/demo/links", { cookie: visitor });
-    expect(list.statusCode).toBe(404);
     for (const [method, url] of [
+      ["GET", "/api/demo/links"],
       ["POST", `/api/demo/links/${linkId}/extend`],
       ["POST", `/api/demo/links/${linkId}/stop`],
       ["DELETE", `/api/demo/links/${linkId}`],
     ] as const) {
-      const answer = await site.ask(COPY, method, url, { cookie: visitor, payload: { days: 30 } });
+      const payload = method === "GET" ? undefined : { days: 30 };
+      const answer = await site.ask(COPY, method, url, { cookie: visitor, payload });
       expect(answer.json(), url).toMatchObject({ error: { code: "demo_refused" } });
     }
     expect(await site.linkOf("demo-isolated")).toMatchObject({
@@ -55,9 +48,7 @@ describe("private demos across agencies", () => {
 
   it("answers an unknown and a malformed link id alike", async () => {
     for (const id of [crypto.randomUUID(), "not-an-id"]) {
-      const answer = await site.ask(MAIN, "POST", `/api/demo/links/${id}/stop`, {
-        cookie: director,
-      });
+      const answer = await site.desk("POST", `/${id}/stop`);
       expect(answer.statusCode).toBe(404);
       expect(answer.json()).toEqual({ error: { code: "not_found", message: "Not found" } });
     }

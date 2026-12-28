@@ -85,10 +85,23 @@ export const REFUSED: readonly string[] = [
   "DELETE /api/settings/slides/:id",
   "PUT /api/settings/slides/order",
   "PUT /api/settings/time-zone",
+  "GET /api/demo/links",
   "POST /api/demo/links",
   "DELETE /api/demo/links/:id",
   "POST /api/demo/links/:id/extend",
   "POST /api/demo/links/:id/stop",
+
+  // The sales desk, which is a server of its own.
+  "POST /api/sales/intake",
+  "POST /api/sales/requests/:id/status",
+  "PUT /api/sales/requests/:id/note",
+  "POST /api/sales/requests/:id/demo",
+  "DELETE /api/sales/requests/:id",
+  "POST /api/sales/demos",
+  "POST /api/sales/demos/:id/email",
+  "POST /api/sales/demos/:id/extend",
+  "POST /api/sales/demos/:id/stop",
+  "DELETE /api/sales/demos/:id",
 
   // Anything that reaches outside the copy.
   "GET /api/.well-known/oauth-authorization-server",

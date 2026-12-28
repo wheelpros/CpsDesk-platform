@@ -63,4 +63,5 @@ export * from "./reports/report-files";
 export * from "./reports/report-templates";
 export * from "./demo/demo-links";
 export * from "./demo/demo-copies";
+export * from "./sales/demo-requests";
 export * from "./platform/agency-names";

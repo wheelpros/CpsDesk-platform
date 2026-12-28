@@ -66,6 +66,9 @@
   --tick-read: #1769d1;
   --online: #12a150;
   --highlight: #fff3c4;
+  /* Corners of buttons and fields, and the titles' typeface: the sales desk has its own. */
+  --control-radius: 0.75rem;
+  --heading-font: var(--font-sans);
 }
 
 /*
@@ -136,6 +139,7 @@
   --breakpoint-wide: 59.4375rem;
   /* The original portal's stack. Arial and Tahoma both carry Arabic glyphs. */
   --font-sans: Arial, "Segoe UI", Tahoma, sans-serif;
+  --font-heading: var(--heading-font);
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
@@ -185,7 +189,7 @@
   --color-tick-read: var(--tick-read);
   --color-online: var(--online);
   --color-highlight: var(--highlight);
-  --radius-control: 0.75rem;
+  --radius-control: var(--control-radius);
   --radius-nav: 0.625rem;
   --radius-panel: 1rem;
   --radius-card: 1.5rem;

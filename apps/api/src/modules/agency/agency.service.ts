@@ -4,7 +4,7 @@ import type { AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, offersGoogle, takesSignUps, webUrlOf, type AppConfig } from "../../config";
 import { agencySubdomainFromHost } from "../../core/tenancy/host";
 import { DemoCopiesRepository } from "../demo/copies/copies.repository";
-import { isMainDemo, mayBeCopy } from "../demo/demo-site";
+import { mayBeCopy } from "../demo/demo-site";
 import { AgencyRepository, type LogoRow, type LogoVariant } from "./agency.repository";
 import { logoUrl } from "./logo-url";
 
@@ -35,7 +35,7 @@ export class AgencyService {
       support: { email: contact.supportEmail, whatsapp: contact.supportWhatsapp },
       demo: this.config.DEMO_MODE,
       signUpOpen: takesSignUps(this.config),
-      givesDemoLinks: isMainDemo(this.config, agency),
+      salesDesk: this.config.SALES_DESK,
       demoCopy,
     };
   }

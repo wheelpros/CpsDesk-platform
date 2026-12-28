@@ -189,7 +189,7 @@ describe("the world outside a visitor's demo", () => {
     };
     expect((await site.ask(MAIN, "POST", "/api/sign-up", { payload })).statusCode).toBe(404);
     const profile = (await site.ask(MAIN, "GET", "/api/agency")).json<Agency>();
-    expect(profile).toMatchObject({ signUpOpen: false, givesDemoLinks: true, demoCopy: null });
+    expect(profile).toMatchObject({ signUpOpen: false, demoCopy: null });
   });
 });
 
@@ -208,7 +208,6 @@ describe("after the end", () => {
     expect(profile).toMatchObject({
       name: "Haddad Studio",
       signInMethods: [],
-      givesDemoLinks: false,
       demoCopy: { ended: true, contactUrl: "https://cpsdesk.com/contact/" },
     });
   });

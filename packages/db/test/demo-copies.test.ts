@@ -35,7 +35,6 @@ async function addLink(suffix: string, values: LinkValues = {}) {
       codeHash: `hash of ${suffix}`,
       visitorName: "Lina Haddad",
       company: "Haddad Studio",
-      email: "lina@haddad.example",
       businessType: "marketing_agency",
       days: 7,
       copySubdomain: `demo-${suffix}`,

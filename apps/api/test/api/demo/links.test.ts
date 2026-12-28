@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { demoEmail } from "@cpsdesk/db";
-import type { DemoLink, MadeDemoLink } from "@cpsdesk/contracts";
+import type { DemoLink, DemoLinkList, MadeDemoLink } from "@cpsdesk/contracts";
+import { newToken } from "../../../src/core/auth/tokens";
 import { signIn } from "../support/test-app";
 import { daysFromNow, startDemoSite, type DemoSite } from "./support/demo-site";
 
@@ -8,88 +8,86 @@ const MAIN = "acme";
 const visitor = {
   visitorName: "Lina Haddad",
   company: "Haddad Studio",
-  email: "Lina@Haddad.example",
   businessType: "marketing_agency",
   days: 7,
 };
 
 let site: DemoSite;
-let director: string;
 
 beforeAll(async () => {
   site = await startDemoSite();
-  director = await signIn(site.app, MAIN);
 }, 120_000);
 
 afterAll(async () => {
   await site?.close();
 });
 
-const ask = (method: "GET" | "POST" | "DELETE", url: string, payload?: object) =>
-  site.ask(MAIN, method, url, { cookie: director, payload });
 const make = async (company = visitor.company): Promise<MadeDemoLink> => {
-  const answer = await ask("POST", "/api/demo/links", { ...visitor, company });
+  const answer = await site.desk("POST", "", { ...visitor, company });
   expect(answer.statusCode).toBe(201);
   return answer.json();
 };
 const days = (link: DemoLink) => (Date.parse(link.endsAt) - Date.now()) / 86_400_000;
 
-describe("the Director's demo links", () => {
+describe("the sales desk's demo links", () => {
   it("gives out a new link's address once, and keeps only a hash of its code", async () => {
     const { link, url } = await make();
     expect(link).toMatchObject({
       company: "Haddad Studio",
-      email: "lina@haddad.example",
       state: "preparing",
       canExtend: false,
     });
     expect(days(link)).toBeCloseTo(14, 1);
     const [, code] = /^https:\/\/acme\.cpsdesk\.test\/try\/([\w-]{22})$/.exec(url)!;
 
-    const listed = await ask("GET", "/api/demo/links");
-    expect(listed.json()).toMatchObject({ total: 1, active: 1, limit: 20, usualDays: 7 });
+    const listed = await site.desk("GET");
+    expect(listed.json()).toMatchObject({ total: 1, active: 1, limit: 20 });
     expect(listed.body).not.toContain(code);
     expect(JSON.stringify(await site.allLinks())).not.toContain(code);
   });
 
   it("refuses a link without a company, or for longer than 90 days", async () => {
     for (const wrong of [{ company: " " }, { days: 91 }, { businessType: "bakery" }]) {
-      const answer = await ask("POST", "/api/demo/links", { ...visitor, ...wrong });
+      const answer = await site.desk("POST", "", { ...visitor, ...wrong });
       expect(answer.statusCode).toBe(400);
     }
   });
 
-  it("is only for the Director", async () => {
-    const admin = await signIn(site.app, MAIN, undefined, demoEmail("super_admin", MAIN));
-    const answer = await site.ask(MAIN, "GET", "/api/demo/links", { cookie: admin });
-    expect(answer.statusCode).toBe(403);
-    expect((await site.ask(MAIN, "GET", "/api/demo/links")).statusCode).toBe(401);
+  it("lists only the ones asked for, when some are", async () => {
+    const [one, two] = [await make("One"), await make("Two")];
+    await make("Three");
+    const ids = [one, two, { link: { id: crypto.randomUUID() } }].map(({ link }) => link.id);
+    const listed = (await site.desk("GET", `?ids=${ids.join(",")}`)).json<DemoLinkList>();
+    expect(listed.items.map(({ company }) => company).sort()).toEqual(["One", "Two"]);
+    expect(listed).toMatchObject({ total: 2, active: 4 });
+    expect((await site.desk("GET", "?ids=not-an-id")).statusCode).toBe(400);
+  });
+
+  it("takes the desk's key and nothing else, not even the Director's session", async () => {
+    const cookie = await signIn(site.app, MAIN);
+    expect((await site.ask(MAIN, "GET", "/api/demo/links", { cookie })).statusCode).toBe(401);
+    expect((await site.desk("GET", "", undefined, newToken())).statusCode).toBe(401);
+    expect((await site.desk("POST", "", visitor, "")).statusCode).toBe(401);
   });
 
   it("doesn't exist on any other agency's address", async () => {
-    const other = await signIn(site.app, "beta");
-    for (const [method, url] of [
-      ["GET", "/api/demo/links"],
-      ["POST", "/api/demo/links"],
-      ["DELETE", `/api/demo/links/${crypto.randomUUID()}`],
-    ] as const) {
-      const answer = await site.ask("beta", method, url, { cookie: other, payload: visitor });
-      expect(answer.statusCode, url).toBe(404);
-    }
+    const cookie = await signIn(site.app, "beta");
+    expect((await site.ask("beta", "GET", "/api/demo/links", { cookie })).statusCode).toBe(404);
+    const made = await site.ask("beta", "POST", "/api/demo/links", { cookie, payload: visitor });
+    expect(made.statusCode).toBe(404);
   });
 
   it("takes a deleted link off the list at once", async () => {
     const { link } = await make("Soon gone");
-    expect((await ask("DELETE", `/api/demo/links/${link.id}`)).statusCode).toBe(204);
-    expect((await ask("GET", "/api/demo/links")).body).not.toContain("Soon gone");
-    expect((await ask("DELETE", `/api/demo/links/${link.id}`)).statusCode).toBe(404);
-    expect((await ask("DELETE", "/api/demo/links/not-an-id")).statusCode).toBe(404);
+    expect((await site.desk("DELETE", `/${link.id}`)).statusCode).toBe(204);
+    expect((await site.desk("GET")).body).not.toContain("Soon gone");
+    expect((await site.desk("DELETE", `/${link.id}`)).statusCode).toBe(404);
+    expect((await site.desk("DELETE", "/not-an-id")).statusCode).toBe(404);
   });
 });
 
 describe("giving a demo more time", () => {
-  const extend = (id: string, more = 3) =>
-    ask("POST", `/api/demo/links/${id}/extend`, { days: more });
+  const extend = (id: string, more = 3) => site.desk("POST", `/${id}/extend`, { days: more });
   const COPY = "demo-extend00";
   /** The demo agency beta plays the copy: only its id matters here. */
   const linkInState = async (values: Parameters<DemoSite["changeLink"]>[1]) => {
@@ -124,9 +122,9 @@ describe("giving a demo more time", () => {
 });
 
 it("stops at the most demos that can be open at once, even for two made together", async () => {
-  const { active, limit } = (await ask("GET", "/api/demo/links")).json();
+  const { active, limit } = (await site.desk("GET")).json();
   for (let left = limit - active - 1; left > 0; left--) await make(`Company ${left}`);
-  const last = await Promise.all([1, 2].map(() => ask("POST", "/api/demo/links", visitor)));
+  const last = await Promise.all([1, 2].map(() => site.desk("POST", "", visitor)));
   expect(last.map((answer) => answer.statusCode).sort()).toEqual([201, 409]);
   const refused = last.find((answer) => answer.statusCode === 409)!;
   expect(refused.json()).toMatchObject({ error: { code: "demo_links_full" } });

@@ -25,9 +25,10 @@ export const DEMO_BUSINESS_TYPES = [
 export type DemoBusinessType = (typeof DEMO_BUSINESS_TYPES)[number];
 
 /**
- * The personal links the main demo's Director makes for visitors. Each opens
- * the visitor's own copy of the demo, which is an agency of its own. The link
- * decides when the copy ends; demo_copies repeats it for the copy's requests.
+ * The personal links the sales desk makes for visitors, kept under the main
+ * demo. Each opens the visitor's own copy of the demo, which is an agency of
+ * its own. The link decides when the copy ends; demo_copies repeats it for the
+ * copy's requests. How to reach the visitor is known to the sales desk alone.
  */
 export const demoLinks = pgTable(
   "demo_links",
@@ -40,7 +41,6 @@ export const demoLinks = pgTable(
     codeHash: text("code_hash").notNull(),
     visitorName: text("visitor_name").notNull(),
     company: text("company").notNull(),
-    email: text("email").notNull(),
     businessType: text("business_type", { enum: DEMO_BUSINESS_TYPES }).notNull(),
     /** How long the demo lasts, counted from the first opening. */
     days: integer("days").notNull(),
@@ -68,7 +68,6 @@ export const demoLinks = pgTable(
     uniqueIndex("demo_links_copy_agency_id_key").on(t.copyAgencyId),
     check("demo_links_visitor_name_length", sql`char_length(${t.visitorName}) between 1 and 120`),
     check("demo_links_company_length", sql`char_length(${t.company}) between 1 and 80`),
-    check("demo_links_email_length", sql`char_length(${t.email}) between 3 and 254`),
     check("demo_links_days_range", sql`${t.days} between 1 and 90`),
     check(
       "demo_links_business_type_check",

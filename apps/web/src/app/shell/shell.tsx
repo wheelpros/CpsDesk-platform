@@ -17,6 +17,7 @@ import { AppSidebar } from "./app-sidebar";
 import { canOpen, firstPage, pageAt } from "./navigation";
 import { useSessionRefresh, useShellCounts } from "./shell-queries";
 import { PhoneTopBar } from "./phone-top-bar";
+import { SkipLink } from "./skip-link";
 
 /**
  * The signed-in app: the sidebar on the reading side (right in Arabic) and the
@@ -40,17 +41,7 @@ export function Shell() {
   return (
     <SidebarProvider storageKey={`cpsdesk.sidebar-collapsed.${user.id}`}>
       <TooltipProvider>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-control focus:bg-brand focus:px-4 focus:py-3 focus:font-bold focus:text-brand-ink"
-          onClick={(event) => {
-            event.preventDefault();
-            main.current?.focus();
-            main.current?.scrollIntoView({ block: "start" });
-          }}
-        >
-          {t("shell.skipToContent")}
-        </a>
+        <SkipLink main={main} />
         <RecordingNotice />
         <div className="flex min-h-dvh">
           <AppSidebar />

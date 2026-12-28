@@ -1,18 +1,17 @@
 import { ConflictException, Inject, Injectable } from "@nestjs/common";
-import {
-  PAGE_SIZE,
-  type CreateDemoLink,
-  type DemoLink,
-  type DemoLinkList,
-  type MadeDemoLink,
+import type {
+  CreateDemoLink,
+  DemoLink,
+  DemoLinkList,
+  DemoLinksQuery,
+  MadeDemoLink,
 } from "@cpsdesk/contracts";
-import type { Actor, AgencyRow } from "@cpsdesk/db";
+import type { AgencyRow } from "@cpsdesk/db";
 import { APP_CONFIG, webUrlOf, type AppConfig } from "../../../config";
 import { hashToken } from "../../../core/auth/tokens";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
 import { DemoCopiesRepository } from "../copies/copies.repository";
-import { isMainDemo } from "../demo-site";
 import { newCopySubdomain, newLinkCode } from "./link-codes";
 import { toDemoLink } from "./link-state";
 import { DemoLinksRepository } from "./links.repository";
@@ -20,8 +19,8 @@ import { DemoLinksRepository } from "./links.repository";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
- * The main demo's Director gives visitors personal links, each to a copy of
- * the demo made for them. Everywhere else none of this exists.
+ * Personal links for visitors, each to a copy of the demo made for them. The
+ * sales desk asks for them and keeps its own record of who did what.
  */
 @Injectable()
 export class DemoLinksService {
@@ -31,20 +30,17 @@ export class DemoLinksService {
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
-  async list(agency: AgencyRow, page: number): Promise<DemoLinkList> {
-    this.requireMainDemo(agency);
-    const { rows, total, active } = await this.links.page(agency.id, page, PAGE_SIZE);
+  async list(agencyId: string, query: DemoLinksQuery): Promise<DemoLinkList> {
+    const { rows, total, active } = await this.links.page(agencyId, query);
     return {
-      ...pageFrom(rows.map(toDemoLink), total, page),
+      ...pageFrom(rows.map(toDemoLink), total, query.page),
       active,
       limit: this.config.DEMO_LINKS_LIMIT,
-      usualDays: this.config.DEMO_LINK_DAYS,
     };
   }
 
   /** Answers with the address, which is known only now: the database keeps the code's hash. */
-  async create(agency: AgencyRow, input: CreateDemoLink, actor: Actor): Promise<MadeDemoLink> {
-    this.requireMainDemo(agency);
+  async create(agency: AgencyRow, input: CreateDemoLink): Promise<MadeDemoLink> {
     const code = newLinkCode();
     const link = await this.links.create(
       agency.id,
@@ -55,16 +51,14 @@ export class DemoLinksService {
         endsAt: new Date(Date.now() + this.config.DEMO_LINK_UNOPENED_DAYS * DAY_MS),
       },
       this.config.DEMO_LINKS_LIMIT,
-      actor,
     );
     if (link === "full") throw tooMany();
     return { link: toDemoLink(link), url: webUrlOf(this.config, agency.subdomain, `/try/${code}`) };
   }
 
-  async extend(agency: AgencyRow, id: string, days: number, actor: Actor): Promise<DemoLink> {
-    this.requireMainDemo(agency, id);
-    const limit = this.config.DEMO_LINKS_LIMIT;
-    const link = await this.links.extend(agency.id, id, days, limit, actor);
+  async extend(agencyId: string, id: string, days: number): Promise<DemoLink> {
+    requireId(id);
+    const link = await this.links.extend(agencyId, id, days, this.config.DEMO_LINKS_LIMIT);
     if (link === "full") throw tooMany();
     if (link === "gone") throw demoGone();
     if (!link) throw notFound();
@@ -72,30 +66,29 @@ export class DemoLinksService {
     return toDemoLink(link);
   }
 
-  /** The copy first: if anything then fails, the visitor is out and the page still offers Stop. */
-  async stop(agency: AgencyRow, id: string, actor: Actor): Promise<DemoLink> {
-    await this.closeCopy(agency, id);
-    const link = await this.links.markStopped(agency.id, id, actor);
+  /** The copy first: if anything then fails, the visitor is out and the desk still offers Stop. */
+  async stop(agencyId: string, id: string): Promise<DemoLink> {
+    await this.closeCopy(agencyId, id);
+    const link = await this.links.markStopped(agencyId, id);
     if (!link) throw notFound();
     return toDemoLink(link);
   }
 
-  async remove(agency: AgencyRow, id: string, actor: Actor): Promise<void> {
-    await this.closeCopy(agency, id);
-    if (!(await this.links.markDeleted(agency.id, id, actor))) throw notFound();
+  async remove(agencyId: string, id: string): Promise<void> {
+    await this.closeCopy(agencyId, id);
+    if (!(await this.links.markDeleted(agencyId, id))) throw notFound();
   }
 
-  private async closeCopy(agency: AgencyRow, id: string): Promise<void> {
-    this.requireMainDemo(agency, id);
-    const link = await this.links.find(agency.id, id);
+  private async closeCopy(agencyId: string, id: string): Promise<void> {
+    requireId(id);
+    const link = await this.links.find(agencyId, id);
     if (!link) throw notFound();
     if (link.copyAgencyId) await this.copies.endNow(link.copyAgencyId);
   }
+}
 
-  private requireMainDemo(agency: AgencyRow, id?: string) {
-    if (!isMainDemo(this.config, agency)) throw notFound();
-    if (id !== undefined && !isUuid(id)) throw notFound();
-  }
+function requireId(id: string) {
+  if (!isUuid(id)) throw notFound();
 }
 
 const tooMany = () =>
