@@ -17,6 +17,17 @@ import { agencies } from "../core/agencies";
 import { ASSIGNMENT_STATUSES } from "./projects";
 import { projectPhases, phaseTeammates } from "./phases";
 
+/** What a teammate can be asked to fill in on a phase: its words, its link, its cover or one of its file lists. */
+export const PHASE_INPUTS = [
+  "description",
+  "link",
+  "cover",
+  "client_images",
+  "client",
+  "gallery",
+  "team",
+] as const;
+
 /** What one teammate does on a phase, and how far they are. Goes with the teammate. */
 export const phaseAssignments = pgTable(
   "phase_assignments",
@@ -26,6 +37,8 @@ export const phaseAssignments = pgTable(
       .references(() => agencies.id, { onDelete: "restrict" }),
     phaseId: uuid("phase_id").notNull(),
     userId: uuid("user_id").notNull(),
+    /** What they fill in here, and all they may change. */
+    inputs: text("inputs", { enum: PHASE_INPUTS }).array().notNull().default([]),
     /** What the phase's editor asks of them. */
     assignmentNote: text("assignment_note"),
     /** What they say they do, in their own words. */
@@ -45,6 +58,10 @@ export const phaseAssignments = pgTable(
     ),
     check("phase_assignments_work_note_length", sql`char_length(${t.workNote}) <= 2000`),
     check("phase_assignments_status_check", sql`${t.status} in ('todo', 'in_progress', 'done')`),
+    check(
+      "phase_assignments_inputs_check",
+      sql`${t.inputs} <@ array['description', 'link', 'cover', 'client_images', 'client', 'gallery', 'team']`,
+    ),
     check(
       "phase_assignments_estimate_positive",
       sql`${t.estimateMinutes} is null or ${t.estimateMinutes} > 0`,

@@ -37,6 +37,8 @@ export const CONTENT_SHAPES = ["square", "portrait", "story", "landscape"] as co
 export const CONTENT_STATUSES = ["draft", "published"] as const;
 export const CONTENT_PRIORITIES = ["low", "medium", "high"] as const;
 export const CONTENT_WORK_STATUSES = ["todo", "in_progress", "done"] as const;
+/** What a teammate can be asked to fill in on a post: its words, its link, or one of its file lists. */
+export const POST_INPUTS = ["caption", "link", "image", "client", "team_image", "team"] as const;
 
 /**
  * A social post or other piece of content, for one client or (with no
@@ -124,6 +126,8 @@ export const contentTeammates = pgTable(
       .references(() => agencies.id, { onDelete: "restrict" }),
     postId: uuid("post_id").notNull(),
     userId: uuid("user_id").notNull(),
+    /** What they fill in here, and all they may change. */
+    inputs: text("inputs", { enum: POST_INPUTS }).array().notNull().default([]),
     assignmentNote: text("assignment_note"),
     requireEstimate: boolean("require_estimate").notNull().default(false),
     estimateMinutes: integer("estimate_minutes"),
@@ -137,6 +141,10 @@ export const contentTeammates = pgTable(
     index("content_teammates_user_idx").on(t.agencyId, t.userId),
     check("content_teammates_work_note_length", sql`char_length(${t.workNote}) <= 2000`),
     check("content_teammates_status_check", sql`${t.status} in ('todo', 'in_progress', 'done')`),
+    check(
+      "content_teammates_inputs_check",
+      sql`${t.inputs} <@ array['caption', 'link', 'image', 'client', 'team_image', 'team']`,
+    ),
     foreignKey({
       name: "content_teammates_post_fk",
       columns: [t.agencyId, t.postId],

@@ -1,0 +1,4 @@
+ALTER TABLE "phase_assignments" ADD COLUMN "inputs" text[] DEFAULT '{}' NOT NULL;--> statement-breakpoint
+ALTER TABLE "content_teammates" ADD COLUMN "inputs" text[] DEFAULT '{}' NOT NULL;--> statement-breakpoint
+ALTER TABLE "phase_assignments" ADD CONSTRAINT "phase_assignments_inputs_check" CHECK ("phase_assignments"."inputs" <@ array['description', 'link', 'cover', 'client_images', 'client', 'gallery', 'team']);--> statement-breakpoint
+ALTER TABLE "content_teammates" ADD CONSTRAINT "content_teammates_inputs_check" CHECK ("content_teammates"."inputs" <@ array['caption', 'link', 'image', 'client', 'team_image', 'team']);
