@@ -42,6 +42,9 @@ for (const { language, locale, text } of LANGUAGES) {
       await expect(page).toHaveTitle(new RegExp(link.company));
       await expect(page.getByText(fill(text.sevenDaysLeft, { count: 7 }))).toBeVisible();
       await expect(page.getByRole("link", { name: text.talkToUs })).toBeVisible();
+      await expect(page.getByRole("combobox", { name: text.switchLabel })).toContainText(
+        "Lina Haddad",
+      );
       await expectFits(page);
 
       await page.goto(at(page, "/projects"));

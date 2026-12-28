@@ -1,11 +1,9 @@
 {
   "demo": {
     "viewingAs": "Démo · vue en tant que",
-    "switchLabel": "Changer de compte de démo",
-    "search": "Rechercher des personnes…",
-    "empty": "Personne trouvé.",
-    "loadFailed": "Les comptes n'ont pas pu être chargés. Réessayez.",
-    "switched": "Vous voyez maintenant le portail en tant que {{name}} ({{role}}).",
+    "switchLabel": "Changer de rôle de démo",
+    "loadFailed": "Les rôles n'ont pas pu être chargés. Réessayez.",
+    "switched": "Vous voyez maintenant le portail en tant que {{role}}.",
     "refused": "Ce n'est pas disponible dans la démo.",
     "limitReached": "Vous avez atteint la limite de la démo pour cette page.",
     "talkToUs": "Contactez-nous",

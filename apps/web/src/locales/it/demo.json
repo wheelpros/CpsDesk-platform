@@ -1,11 +1,9 @@
 {
   "demo": {
     "viewingAs": "Demo · visualizzi come",
-    "switchLabel": "Cambia account demo",
-    "search": "Cerca persone…",
-    "empty": "Nessuno trovato.",
-    "loadFailed": "Impossibile caricare gli account. Riprova.",
-    "switched": "Ora visualizzi il portale come {{name}} ({{role}}).",
+    "switchLabel": "Cambia ruolo demo",
+    "loadFailed": "Impossibile caricare i ruoli. Riprova.",
+    "switched": "Ora visualizzi il portale come {{role}}.",
     "refused": "Non è disponibile nella demo.",
     "limitReached": "Hai raggiunto il limite della demo per questa pagina.",
     "talkToUs": "Contattaci",

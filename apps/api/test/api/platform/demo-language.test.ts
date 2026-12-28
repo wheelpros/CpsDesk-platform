@@ -64,13 +64,15 @@ describe("demo sample data in the visitor's language", () => {
     expect(await projectTitles("ar")).toEqual(["إطلاق الموقع الجديد"]);
   });
 
-  it("shows the role switcher's people in the reader's language", async () => {
+  it("shows the agency's people in the reader's language", async () => {
     const names = async (language: string) =>
-      (await get("/api/demo/accounts", language)).json().map((a: { name: string }) => a.name);
+      (await get("/api/settings/staff", language))
+        .json()
+        .items.map((a: { name: string }) => a.name);
     expect(await names("en")).toContain("Beta Director");
     expect(await names("en")).not.toContain("مدير بيتا");
-    expect(await names("ar")).toContain("صاحب فالكون");
-    expect(await names("ar")).not.toContain("Falcon Owner");
+    expect(await names("ar")).toContain("مدير بيتا");
+    expect(await names("ar")).not.toContain("Beta Director");
   });
 
   it("names the signed-in person in the reader's language", async () => {

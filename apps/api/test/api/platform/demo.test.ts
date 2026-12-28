@@ -30,18 +30,22 @@ describe("the demo account switcher", () => {
     expect((await call("GET", "/api/agency", "")).json().demo).toBe(true);
   });
 
-  it("lists staff from the Director down, then clients", async () => {
+  it("lists each role once, from the Director down, and names nobody", async () => {
     const accounts = (await call("GET", "/api/demo/accounts", director)).json();
-    expect(accounts[0]).toMatchObject({ kind: "staff", role: "director" });
-    expect(accounts.at(-1)).toMatchObject({ kind: "client", role: null });
-    const kinds = accounts.map((a: { kind: string }) => a.kind);
-    expect(kinds.indexOf("client")).toBe(kinds.lastIndexOf("staff") + 1);
+    const id = expect.any(String);
+    expect(accounts).toEqual([
+      { id, kind: "staff", role: "director", name: null },
+      { id, kind: "staff", role: "super_admin", name: null },
+      { id, kind: "staff", role: "admin", name: null },
+      { id, kind: "staff", role: "account_manager", name: null },
+      { id, kind: "client", role: null, name: null },
+    ]);
   });
 
   it("signs in as the chosen account and ends the old session", async () => {
     const before = await signIn(testApp.app, "acme");
     const accounts = (await call("GET", "/api/demo/accounts", before)).json();
-    const client = accounts.find((a: { email: string }) => a.email === demoEmail("client", "acme"));
+    const client = accounts.find((a: { kind: string }) => a.kind === "client");
 
     const res = await call("POST", "/api/demo/accounts/switch", before, { userId: client.id });
     expect(res.statusCode).toBe(200);

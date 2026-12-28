@@ -1,11 +1,9 @@
 {
   "demo": {
     "viewingAs": "Demo · Ansicht als",
-    "switchLabel": "Demo-Konto wechseln",
-    "search": "Personen suchen…",
-    "empty": "Niemand gefunden.",
-    "loadFailed": "Die Konten konnten nicht geladen werden. Versuchen Sie es erneut.",
-    "switched": "Sie sehen das Portal jetzt als {{name}} ({{role}}).",
+    "switchLabel": "Demo-Rolle wechseln",
+    "loadFailed": "Die Rollen konnten nicht geladen werden. Versuchen Sie es erneut.",
+    "switched": "Sie sehen das Portal jetzt als {{role}}.",
     "refused": "Das ist in der Demo nicht verfügbar.",
     "limitReached": "Sie haben das Limit der Demo für diese Seite erreicht.",
     "talkToUs": "Kontakt aufnehmen",

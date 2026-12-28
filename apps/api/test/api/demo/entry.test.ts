@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { MadeDemoLink } from "@cpsdesk/contracts";
+import type { DemoAccount, MadeDemoLink } from "@cpsdesk/contracts";
 import { hostOf, originOf } from "../support/test-app";
 import { daysFromNow, sessionIn, startDemoSite, type DemoSite } from "./support/demo-site";
 
@@ -109,6 +109,25 @@ describe("a visitor's link", () => {
   it("shows the visitor's company as the agency's name", async () => {
     const agency = await site.ask(first.copy, "GET", "/api/agency");
     expect(agency.json()).toMatchObject({ name: "Haddad Studio", demo: true });
+  });
+
+  it("makes the visitor the Director, the only one the role switch names", async () => {
+    const session = await goIn(first);
+    expect((await me(first.copy, session)).json()).toMatchObject({
+      name: "Lina Haddad",
+      role: "director",
+    });
+    const accounts = await site.ask(first.copy, "GET", "/api/demo/accounts", { cookie: session });
+    const named = accounts
+      .json<DemoAccount[]>()
+      .map(({ kind, role, name }) => [role ?? kind, name]);
+    expect(named).toEqual([
+      ["director", "Lina Haddad"],
+      ["super_admin", null],
+      ["admin", null],
+      ["account_manager", null],
+      ["client", null],
+    ]);
   });
 });
 

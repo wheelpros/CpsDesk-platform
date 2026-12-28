@@ -5,7 +5,7 @@ import { twoAgencies } from "../support/two-agencies";
 const agencies = twoAgencies({ demo: true });
 const { call } = agencies;
 
-const accountsOf = async (subdomain: string): Promise<{ id: string; email: string }[]> =>
+const accountsOf = async (subdomain: string): Promise<{ id: string }[]> =>
   (await call("GET", "/api/demo/accounts", host(subdomain))).json();
 
 describe("demo account switching across agencies", () => {

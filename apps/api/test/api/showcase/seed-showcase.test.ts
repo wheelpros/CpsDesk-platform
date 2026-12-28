@@ -82,7 +82,7 @@ describe("the demo site's showcase", () => {
 
   it("gives people a name of each language", async () => {
     const names = async (language: string) =>
-      JSON.stringify(await read("/api/demo/accounts", language));
+      JSON.stringify(await read("/api/settings/staff", language));
     expect(await names("en")).toContain("James Carter");
     expect(await names("fr")).toContain("Julien Moreau");
     expect(await names("de")).toContain("Jonas Becker");

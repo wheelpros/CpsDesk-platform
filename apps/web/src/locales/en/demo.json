@@ -1,11 +1,9 @@
 {
   "demo": {
     "viewingAs": "Demo · viewing as",
-    "switchLabel": "Switch demo account",
-    "search": "Search people…",
-    "empty": "No one found.",
-    "loadFailed": "Couldn't load the accounts. Try again.",
-    "switched": "You're now viewing as {{name}} ({{role}}).",
+    "switchLabel": "Switch demo role",
+    "loadFailed": "Couldn't load the roles. Try again.",
+    "switched": "You're now viewing as {{role}}.",
     "refused": "This isn't available in the demo.",
     "limitReached": "You've reached the demo's limit for this page.",
     "talkToUs": "Talk to us",
