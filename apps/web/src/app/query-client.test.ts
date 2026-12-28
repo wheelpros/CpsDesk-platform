@@ -1,8 +1,10 @@
-import type { CurrentUser } from "@cpsdesk/contracts";
+import type { CurrentUser, DemoAllowance } from "@cpsdesk/contracts";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { authApi } from "@/features/auth/auth-api";
 import { replaceSession } from "@/features/auth/session-cache";
 import { meQuery } from "@/features/auth/use-session";
+import { demoAllowanceQuery } from "@/features/demo/demo-api";
+import { AGENCY_KEY } from "@/shared/agency/agency-context";
 import { ApiRequestError } from "@/shared/lib/api";
 import { createQueryClient } from "./query-client";
 import { shellCountsQuery } from "./shell/shell-queries";
@@ -127,4 +129,27 @@ describe("temporary overload", () => {
       expect(load).toHaveBeenCalledTimes(2);
     },
   );
+});
+
+describe("a visitor's demo", () => {
+  const ended = new ApiRequestError(410, "demo_ended", "Ended");
+
+  it("asks about its agency again once an answer says it has ended", async () => {
+    const client = signedIn();
+    client.setQueryData(AGENCY_KEY, "open");
+    const failing = { queryKey: ["projects"], queryFn: () => Promise.reject(ended) };
+    await expect(client.fetchQuery(failing)).rejects.toThrow();
+    expect(client.getQueryState(AGENCY_KEY)?.isInvalidated).toBe(true);
+    expect(client.getQueryState([...AGENCY_KEY, "slides"])?.isInvalidated).toBe(false);
+  });
+
+  it("counts again after every change", async () => {
+    const client = signedIn();
+    client.setQueryData(demoAllowanceQuery.queryKey, {} as DemoAllowance);
+    await client
+      .getMutationCache()
+      .build(client, { mutationFn: () => Promise.resolve() })
+      .execute(undefined);
+    expect(client.getQueryState(demoAllowanceQuery.queryKey)?.isInvalidated).toBe(true);
+  });
 });

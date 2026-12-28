@@ -104,7 +104,8 @@
       "disconnected": "Getrennte Verbindungen",
       "eventDate": "Datum der Veranstaltung",
       "recipients": "Empfänger",
-      "handedOverTo": "Arbeit übergeben an"
+      "handedOverTo": "Arbeit übergeben an",
+      "days": "Tage"
     },
     "status": {
       "project": {

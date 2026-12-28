@@ -128,14 +128,6 @@
       "next": "Siguiente"
     }
   },
-  "demo": {
-    "viewingAs": "Demo · viendo como",
-    "switchLabel": "Cambiar cuenta de demo",
-    "search": "Buscar personas…",
-    "empty": "No se ha encontrado a nadie.",
-    "loadFailed": "No se han podido cargar las cuentas. Inténtalo de nuevo.",
-    "switched": "Ahora estás viendo el portal como {{name}} ({{role}})."
-  },
   "push": {
     "blocked": "Las notificaciones están bloqueadas para este sitio. Permítelas primero en los ajustes del sitio del navegador.",
     "on": "Las notificaciones del navegador están activadas.",

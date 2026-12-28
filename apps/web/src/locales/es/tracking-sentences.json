@@ -220,6 +220,12 @@
         "refused": "<who>{{who}}</who> rechazó conectar <what>{{what}}</what>",
         "disconnected": "<who>{{who}}</who> desconectó <what>{{what}}</what>",
         "bulk_disconnected": "<who>{{who}}</who> desconectó varias aplicaciones a la vez"
+      },
+      "demo_link": {
+        "created": "<who>{{who}}</who> creó un enlace de demo para <what>{{what}}</what>",
+        "extended": "<who>{{who}}</who> amplió la demo de <what>{{what}}</what>",
+        "stopped": "<who>{{who}}</who> detuvo la demo de <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> eliminó el enlace de demo de <what>{{what}}</what>"
       }
     }
   }

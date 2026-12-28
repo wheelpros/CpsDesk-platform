@@ -1,0 +1,47 @@
+{
+  "demo": {
+    "viewingAs": "Demo · viendo como",
+    "switchLabel": "Cambiar cuenta de demo",
+    "search": "Buscar personas…",
+    "empty": "No se ha encontrado a nadie.",
+    "loadFailed": "No se han podido cargar las cuentas. Inténtalo de nuevo.",
+    "switched": "Ahora estás viendo el portal como {{name}} ({{role}}).",
+    "refused": "Esto no está disponible en la demo.",
+    "limitReached": "Has llegado al límite de la demo en esta página.",
+    "talkToUs": "Habla con nosotros",
+    "daysLeft_one": "Queda {{count}} día",
+    "daysLeft_many": "Quedan {{count}} días",
+    "daysLeft_other": "Quedan {{count}} días",
+    "hoursLeft_one": "Queda {{count}} hora",
+    "hoursLeft_many": "Quedan {{count}} horas",
+    "hoursLeft_other": "Quedan {{count}} horas",
+    "allowance": "En esta página aún puedes añadir {{additions}} y eliminar {{deletions}}",
+    "lookOnly": "En la demo, esta página es solo para ver",
+    "welcome": {
+      "title": "Tu demo privada",
+      "greeting": "Hola, {{name}}: esta demo se ha preparado para {{company}}.",
+      "own": "Un portal completo con datos de ejemplo, solo para ti y tus compañeros.",
+      "days_one": "Sigue abierta {{count}} día desde el momento en que la abres.",
+      "days_many": "Sigue abierta {{count}} días desde el momento en que la abres.",
+      "days_other": "Sigue abierta {{count}} días desde el momento en que la abres.",
+      "until": "Sigue abierta hasta el {{date}}.",
+      "limits": "Añade, edita y mueve el trabajo. Los ajustes y la subida de archivos son solo para ver.",
+      "open": "Abrir mi demo",
+      "opening": "Abriendo tu demo…",
+      "preparing": "Tu demo se está preparando. Tarda menos de un minuto.",
+      "loading": "Comprobando tu enlace…",
+      "notFound": "Este enlace no funciona",
+      "notFoundBody": "Comprueba que lo has copiado entero o pide uno nuevo a quien te lo envió.",
+      "failed": "No se ha podido abrir tu demo. Inténtalo de nuevo."
+    },
+    "ended": {
+      "title": "Tu demo ha terminado",
+      "body": "Gracias por probarla. Si quieres más tiempo o tienes alguna pregunta, te ayudamos encantados.",
+      "ask": "Pedir más tiempo"
+    },
+    "door": {
+      "title": "Abre tu enlace personal",
+      "body": "Esta demo solo se abre desde el enlace que recibiste. Ábrelo de nuevo para volver a entrar."
+    }
+  }
+}

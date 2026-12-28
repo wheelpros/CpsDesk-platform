@@ -46,6 +46,7 @@ export class EmailChangeService {
     );
     await afterCommit(async () =>
       this.mail.sendInBackground(
+        agency.id,
         emailChangeEmail({
           locale: person.locale ?? agency.defaultLocale,
           brand: { name: agencyNameIn(agency, person.locale), color: agency.brandColor },

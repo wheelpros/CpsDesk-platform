@@ -1,0 +1,44 @@
+{
+  "demo": {
+    "viewingAs": "Demo · viewing as",
+    "switchLabel": "Switch demo account",
+    "search": "Search people…",
+    "empty": "No one found.",
+    "loadFailed": "Couldn't load the accounts. Try again.",
+    "switched": "You're now viewing as {{name}} ({{role}}).",
+    "refused": "This isn't available in the demo.",
+    "limitReached": "You've reached the demo's limit for this page.",
+    "talkToUs": "Talk to us",
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "hoursLeft_one": "{{count}} hour left",
+    "hoursLeft_other": "{{count}} hours left",
+    "allowance": "On this page you can still add {{additions}} and delete {{deletions}}",
+    "lookOnly": "This page is only to look at in the demo",
+    "welcome": {
+      "title": "Your private demo",
+      "greeting": "Hi {{name}}, this demo was prepared for {{company}}.",
+      "own": "A full portal with sample data, for you and your colleagues only.",
+      "days_one": "It stays open for {{count}} day from the moment you open it.",
+      "days_other": "It stays open for {{count}} days from the moment you open it.",
+      "until": "It stays open until {{date}}.",
+      "limits": "Add, edit and move work around. Settings and uploads are only to look at.",
+      "open": "Open my demo",
+      "opening": "Opening your demo…",
+      "preparing": "Your demo is being prepared. This takes less than a minute.",
+      "loading": "Checking your link…",
+      "notFound": "This link doesn't work",
+      "notFoundBody": "Check that you copied all of it, or ask the person who sent it for a new one.",
+      "failed": "Your demo couldn't be opened. Try again."
+    },
+    "ended": {
+      "title": "Your demo has ended",
+      "body": "Thank you for trying it. If you'd like more time or have a question, we're happy to help.",
+      "ask": "Ask for more time"
+    },
+    "door": {
+      "title": "Open your personal link",
+      "body": "This demo opens only from the link you were sent. Open it again to come back in."
+    }
+  }
+}

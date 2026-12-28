@@ -2,6 +2,7 @@ import type { Permission } from "@cpsdesk/permissions";
 import {
   Building2,
   Cable,
+  DoorOpen,
   KeyRound,
   Network,
   Palette,
@@ -18,6 +19,7 @@ export const SETTINGS_SECTIONS = [
   "permissions",
   "departments",
   "connected-apps",
+  "demo-links",
 ] as const;
 export type SettingsSection = (typeof SETTINGS_SECTIONS)[number];
 
@@ -37,6 +39,7 @@ export const SECTIONS: Record<SettingsSection, SectionDefinition> = {
   permissions: { icon: KeyRound, permission: "permissions.manage", key: "permissions" },
   departments: { icon: Network, permission: "settings.manage", key: "departments" },
   "connected-apps": { icon: Cable, permission: "settings.manage", key: "connectedApps" },
+  "demo-links": { icon: DoorOpen, permission: "settings.manage", key: "demoLinks" },
 };
 
 export function isSettingsSection(value: string): value is SettingsSection {
@@ -51,22 +54,31 @@ export function sectionTitleKey(pathname: string): string | undefined {
     : undefined;
 }
 
+/** What a section may need besides a permission, since only some sites have it. */
+export interface SiteOffers {
+  managesApps?: boolean;
+  givesDemoLinks?: boolean;
+}
+
 /**
  * Whether this person may open a section. Connected apps is the Director's
- * alone and exists only on the pilot site, so no permission opens it.
+ * alone and exists only on the pilot site, so no permission opens it. Demo
+ * links exist only on the main demo.
  */
 export function isSectionOpen(
   section: SettingsSection,
   can: (permission: Permission) => boolean,
-  managesApps: boolean,
+  { managesApps = false, givesDemoLinks = false }: SiteOffers = {},
 ) {
-  return section === "connected-apps" ? managesApps : can(SECTIONS[section].permission);
+  if (section === "connected-apps") return managesApps;
+  if (section === "demo-links" && !givesDemoLinks) return false;
+  return can(SECTIONS[section].permission);
 }
 
 /** The sections this person may open, in hub order. */
 export function sectionsFor(
   can: (permission: Permission) => boolean,
-  managesApps = false,
+  offers?: SiteOffers,
 ): SettingsSection[] {
-  return SETTINGS_SECTIONS.filter((section) => isSectionOpen(section, can, managesApps));
+  return SETTINGS_SECTIONS.filter((section) => isSectionOpen(section, can, offers));
 }

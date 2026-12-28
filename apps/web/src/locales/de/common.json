@@ -127,14 +127,6 @@
       "next": "Weiter"
     }
   },
-  "demo": {
-    "viewingAs": "Demo · Ansicht als",
-    "switchLabel": "Demo-Konto wechseln",
-    "search": "Personen suchen…",
-    "empty": "Niemand gefunden.",
-    "loadFailed": "Die Konten konnten nicht geladen werden. Versuchen Sie es erneut.",
-    "switched": "Sie sehen das Portal jetzt als {{name}} ({{role}})."
-  },
   "push": {
     "blocked": "Benachrichtigungen sind für diese Seite blockiert. Erlauben Sie sie zuerst in den Website-Einstellungen Ihres Browsers.",
     "on": "Browser-Benachrichtigungen sind eingeschaltet.",

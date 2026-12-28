@@ -22,10 +22,8 @@ export type DemoClient = {
   team: StaffRoleName[];
 };
 
-export interface DemoAgency {
-  subdomain: string;
-  name: string;
-  nameAr: string;
+/** An agency's people, clients and looks, whatever it is called and wherever its address is. */
+export interface DemoCast {
   defaultLocale: DbLocale;
   timeZone: string;
   brandColor: string | null;
@@ -36,6 +34,12 @@ export interface DemoAgency {
   signUp: { name: string; email: string; company: string };
   /** Invited but not yet signed up: no password until they accept. */
   invitee: { role: StaffRoleName; name: string };
+}
+
+export interface DemoAgency extends DemoCast {
+  subdomain: string;
+  name: string;
+  nameAr: string;
 }
 
 /**

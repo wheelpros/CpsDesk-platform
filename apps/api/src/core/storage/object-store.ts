@@ -12,6 +12,8 @@ export interface ObjectStore {
   /** A link that downloads the object under that name, for a short time. */
   downloadUrl(key: string, fileName: string, seconds: number): Promise<string>;
   remove(keys: readonly string[]): Promise<void>;
+  /** Removes every object whose key starts with this folder, which ends in a slash. */
+  removeFolder(folder: string): Promise<void>;
 }
 
 export const OBJECT_STORE = Symbol("OBJECT_STORE");

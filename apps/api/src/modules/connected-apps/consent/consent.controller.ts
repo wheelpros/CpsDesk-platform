@@ -11,7 +11,7 @@ import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
 import type { ApiRequest } from "../../../core/http/api-request";
 import { ZodPipe } from "../../../core/http/zod.pipe";
 import { ConsentService } from "./consent.service";
-import { demoLanguageOf } from "../../demo/demo-language";
+import { demoLanguageOf } from "../../demo/language/demo-language";
 import { consentPage } from "./consent-page";
 
 @Controller("oauth/connect")

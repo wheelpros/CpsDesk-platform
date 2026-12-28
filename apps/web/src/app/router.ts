@@ -19,6 +19,7 @@ import {
   confirmEmailRoute,
   bookRoute,
 } from "./routes/public-routes";
+import { enterDemoRoute, openDemoRoute } from "./routes/demo-routes";
 import { signUpRequestRoute, clientProfileRoute } from "./routes/client-routes";
 import {
   newProjectRoute,
@@ -64,6 +65,8 @@ const routeTree = rootRoute.addChildren([
   confirmEmailRoute,
   bookRoute,
   publicInquiryRoute,
+  openDemoRoute,
+  enterDemoRoute,
   appRoute.addChildren([
     dashboardRoute,
     page("/clients", ClientsPage),

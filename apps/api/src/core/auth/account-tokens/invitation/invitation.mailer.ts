@@ -25,6 +25,7 @@ export class InvitationMailer {
 
   send(agency: AgencyRow, letter: InvitationLetter): void {
     this.mail.sendInBackground(
+      agency.id,
       invitationEmail({
         locale: letter.to.locale ?? agency.defaultLocale,
         brand: { name: agencyNameIn(agency, letter.to.locale), color: agency.brandColor },

@@ -2,7 +2,7 @@ import { Navigate, Outlet, useLocation } from "@tanstack/react-router";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
-import { DemoSwitcher } from "@/features/demo/demo-switcher";
+import { DemoBar } from "@/features/demo/bar/demo-bar";
 import { useMessagesStream } from "@/features/messages/live/use-messages-stream";
 import { useNotificationsStream } from "@/features/notifications/live/use-notifications-stream";
 import { RecordingNotice } from "@/features/session-recording/recording-notice";
@@ -62,7 +62,7 @@ export function Shell() {
               tabIndex={-1}
               className="scroll-mt-14.5 px-4 py-5 focus-visible:-outline-offset-2 tablet:px-4.5 tablet:py-6 wide:p-8.75"
             >
-              {demo && <DemoSwitcher />}
+              {demo && <DemoBar />}
               <Outlet />
             </main>
           </div>

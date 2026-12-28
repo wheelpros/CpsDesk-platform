@@ -6,8 +6,8 @@ import { z } from "zod";
 import { isolate } from "@/shared/lib/bidi";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
+import { FormDialog } from "@/shared/ui/form-dialog";
 import { toast } from "@/shared/ui/sonner";
-import { StaffFormDialog } from "../../form/staff-form-dialog";
 import { emailRefusal, workEmail } from "../../form/work-email";
 import { staffApi } from "../../staff-api";
 import { staffErrorMessage } from "../../staff-errors";
@@ -60,7 +60,7 @@ export function ChangeEmailDialog({ person, onClose }: ChangeEmailDialogProps) {
   const { errors, isDirty } = form.formState;
 
   return (
-    <StaffFormDialog
+    <FormDialog
       title={t("settings.staffChanges.email.title", { name: isolate(person.name) })}
       description={
         hasJoined ? (
@@ -105,6 +105,6 @@ export function ChangeEmailDialog({ person, onClose }: ChangeEmailDialogProps) {
           />
         )}
       </FormField>
-    </StaffFormDialog>
+    </FormDialog>
   );
 }

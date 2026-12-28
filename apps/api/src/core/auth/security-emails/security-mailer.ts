@@ -21,6 +21,7 @@ export class SecurityMailer {
     // A demo site's accounts are shared, so every visitor would be a stranger to them.
     if (this.config.DEMO_MODE) return;
     this.mail.sendInBackground(
+      agency.id,
       securityEmail({
         event,
         locale: user.locale ?? agency.defaultLocale,

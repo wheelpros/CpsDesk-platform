@@ -1,9 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { showcaseCopy } from "@cpsdesk/db";
+import type { DemoText } from "@cpsdesk/db";
 import type { Visitor } from "../showcase-api";
-import { ownerEmailOf, staffEmail, type ShowcaseContext } from "../showcase-context";
-
-const { companies, messages: m } = showcaseCopy;
+import type { ShowcaseContext } from "../showcase-context";
 
 /** One chat: who opens it, with whom, then the lines in order, each by one side. */
 interface Conversation {
@@ -12,48 +10,31 @@ interface Conversation {
   lines: { from: "opener" | "peer"; body: string }[];
 }
 
-const conversations = (): Conversation[] => [
-  {
-    opener: ownerEmailOf(companies.oasis.ar),
-    peer: staffEmail("account_manager"),
-    lines: [
-      { from: "opener", body: m.oasis1.ar },
-      { from: "peer", body: m.oasis2.ar },
-      { from: "opener", body: m.oasis3.ar },
-      { from: "peer", body: m.oasis4.ar },
-    ],
-  },
-  {
-    opener: ownerEmailOf(companies.lumen.ar),
-    peer: staffEmail("account_manager"),
-    lines: [
-      { from: "peer", body: m.lumen1.ar },
-      { from: "opener", body: m.lumen2.ar },
-      { from: "peer", body: m.lumen3.ar },
-    ],
-  },
-  {
-    opener: ownerEmailOf(companies.nile.ar),
-    peer: staffEmail("account_manager"),
-    lines: [
-      { from: "opener", body: m.nile1.ar },
-      { from: "peer", body: m.nile2.ar },
-    ],
-  },
-  {
-    opener: staffEmail("director"),
-    peer: staffEmail("super_admin"),
-    lines: [
-      { from: "opener", body: m.team1.ar },
-      { from: "peer", body: m.team2.ar },
-      { from: "opener", body: m.team3.ar },
-    ],
-  },
-];
+/** The lines in turns: one side starts and the other answers. */
+const inTurns = (lines: DemoText[], starts: "opener" | "peer"): Conversation["lines"] => {
+  const answers = starts === "opener" ? "peer" : "opener";
+  return lines.map((line, i) => ({ from: i % 2 === 0 ? starts : answers, body: line.ar }));
+};
+
+function conversationsIn(ctx: ShowcaseContext): Conversation[] {
+  const { clients, chats } = ctx.sample.texts;
+  const manager = ctx.staffEmail("account_manager");
+  const ownerOf = (client: { name: DemoText }) => ctx.ownerEmailOf(client.name.ar);
+  return [
+    { opener: ownerOf(clients.first), peer: manager, lines: inTurns(chats.first, "opener") },
+    { opener: ownerOf(clients.second), peer: manager, lines: inTurns(chats.second, "peer") },
+    { opener: ownerOf(clients.fourth), peer: manager, lines: inTurns(chats.fourth, "opener") },
+    {
+      opener: ctx.staffEmail("director"),
+      peer: ctx.staffEmail("super_admin"),
+      lines: inTurns(chats.team, "opener"),
+    },
+  ];
+}
 
 /** A few lived-in chats: clients with their Account Manager, and two colleagues. */
 export async function seedMessages(ctx: ShowcaseContext): Promise<void> {
-  for (const conversation of conversations()) {
+  for (const conversation of conversationsIn(ctx)) {
     const opener = await ctx.as(conversation.opener);
     const peer = await ctx.as(conversation.peer);
     const chat = await opener.write<{ id: string }>("POST", "/api/messages/chats", {

@@ -5,6 +5,7 @@ import type { SpooledUpload } from "./upload/spool-upload";
 import { OBJECT_STORE, type ObjectStore } from "./object-store";
 
 const DOWNLOAD_LINK_SECONDS = 60;
+const UUID = /^[0-9a-f-]{36}$/;
 
 export interface PutResult {
   key: string;
@@ -64,6 +65,12 @@ export class StorageService {
     return this.store.downloadUrl(key, fileName, DOWNLOAD_LINK_SECONDS);
   }
 
+  /** Erases every file an agency has. Only for one that is being deleted: nothing brings them back. */
+  async removeAgency(agencyId: string): Promise<void> {
+    if (!UUID.test(agencyId)) throw new Error("removeAgency: invalid agency id");
+    await this.store.removeFolder(agencyFolder(agencyId));
+  }
+
   /**
    * Removes objects whose rows are already gone, so it runs after the commit.
    * A failure only leaves an unreachable object behind, so it is logged, not thrown.
@@ -76,5 +83,7 @@ export class StorageService {
   }
 }
 
+const agencyFolder = (agencyId: string) => `agencies/${agencyId}/`;
+
 const newKey = (agencyId: string, folder: string) =>
-  `agencies/${agencyId}/${folder}/${randomUUID()}`;
+  `${agencyFolder(agencyId)}${folder}/${randomUUID()}`;

@@ -1,14 +1,7 @@
-import { demoEmail, showcaseAgency } from "@cpsdesk/db";
+import { demoEmail, type SampleSet } from "@cpsdesk/db";
 import type { ShowcaseApi, Visitor } from "./showcase-api";
 
-/** The showcase agency's source subdomain: its people's emails end in @demo.test. */
-const SOURCE = "demo";
-
-export const staffEmail = (role: Parameters<typeof demoEmail>[0]) => demoEmail(role, SOURCE);
-
-/** The email of the company's owner, as the showcase agency seeds it. */
-export const ownerEmailOf = (company: string) =>
-  showcaseAgency.clients.find((client) => client.name === company)!.owner.email;
+type StaffRole = Parameters<typeof demoEmail>[0];
 
 interface Page<T> {
   items: T[];
@@ -25,7 +18,16 @@ export class ShowcaseContext {
   constructor(
     readonly api: ShowcaseApi,
     private readonly password: string,
+    readonly sample: SampleSet,
   ) {}
+
+  staffEmail = (role: StaffRole) => demoEmail(role, this.sample.mailDomain);
+
+  /** The email of the company's owner, as the sample names it. */
+  ownerEmailOf(company: string): string {
+    return found(this.sample.cast.clients, (client) => client.name === company, company).owner
+      .email;
+  }
 
   async as(email: string): Promise<Visitor> {
     const known = this.visitors.get(email);
@@ -35,7 +37,7 @@ export class ShowcaseContext {
     return visitor;
   }
 
-  director = () => this.as(staffEmail("director"));
+  director = () => this.as(this.staffEmail("director"));
 
   userId(email: string): Promise<string> {
     return this.remember(`user:${email}`, async () => {

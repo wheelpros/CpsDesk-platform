@@ -75,6 +75,7 @@ export class UnreadDigestService implements OnModuleInit {
     if (!agency) return;
     const locale = user.locale ?? agency.defaultLocale;
     this.mail.sendInBackground(
+      agency.id,
       unreadDigestEmail({
         locale,
         brand: { name: agencyNameIn(agency, locale), color: agency.brandColor },

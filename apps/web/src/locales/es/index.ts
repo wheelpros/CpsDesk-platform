@@ -10,6 +10,7 @@ import companySettings from "./company-settings.json" with { type: "json" };
 import settings from "./settings.json" with { type: "json" };
 import settingsStaff from "./settings-staff.json" with { type: "json" };
 import settingsStaffChanges from "./settings-staff-changes.json" with { type: "json" };
+import settingsDemoLinks from "./settings-demo-links.json" with { type: "json" };
 import settingsPermissions from "./settings-permissions.json" with { type: "json" };
 import connectedApps from "./connected-apps.json" with { type: "json" };
 import gateway from "./gateway.json" with { type: "json" };
@@ -48,6 +49,7 @@ import reports from "./reports.json" with { type: "json" };
 import reportsForm from "./reports-form.json" with { type: "json" };
 import reportsDetails from "./reports-details.json" with { type: "json" };
 import sessionRecording from "./session-recording.json" with { type: "json" };
+import demo from "./demo.json" with { type: "json" };
 
 export default mergeAreas(
   common,
@@ -61,6 +63,7 @@ export default mergeAreas(
   settingsStaff,
   settingsStaffChanges,
   settingsPermissions,
+  settingsDemoLinks,
   connectedApps,
   gateway,
   dashboard,
@@ -98,4 +101,5 @@ export default mergeAreas(
   reportsForm,
   reportsDetails,
   sessionRecording,
+  demo,
 );

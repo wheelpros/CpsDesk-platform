@@ -1,8 +1,8 @@
 import { eq } from "drizzle-orm";
 import type { Db } from "../client";
 import { agencies } from "../schema";
-import { seedDemo } from "./seed";
-import { showcaseAgency } from "./showcase/agency";
+import { fillDemo } from "./fill/fill-demo";
+import { sampleSets } from "./showcase";
 
 export interface DemoSite {
   /** The first label of the site's address: "demo" for demo.cpsdesk.com. */
@@ -12,9 +12,9 @@ export interface DemoSite {
 }
 
 /**
- * A public demo site: the showcase agency under the site's own address and
- * name. Its people keep their @demo.test emails. Run once, as cps_owner, on a
- * database of its own; it refuses to run twice.
+ * A public demo site: a marketing agency's sample work under the site's own
+ * address and name. Its people keep their @demo.test emails. Run as cps_owner;
+ * it refuses an address that is taken and touches no other agency.
  */
 export async function seedDemoSite(db: Db, site: DemoSite): Promise<void> {
   const taken = await db
@@ -23,9 +23,16 @@ export async function seedDemoSite(db: Db, site: DemoSite): Promise<void> {
     .where(eq(agencies.subdomain, site.subdomain));
   if (taken.length) throw new Error(`The agency "${site.subdomain}" already exists.`);
 
-  await seedDemo(db, site.password, [showcaseAgency]);
-  await db
-    .update(agencies)
-    .set({ subdomain: site.subdomain, name: site.name, nameAr: site.name })
-    .where(eq(agencies.subdomain, showcaseAgency.subdomain));
+  const sample = sampleSets.marketing_agency;
+  const [agency] = await db
+    .insert(agencies)
+    .values({
+      subdomain: site.subdomain,
+      name: site.name,
+      nameAr: site.name,
+      defaultLocale: sample.cast.defaultLocale,
+      timeZone: sample.cast.timeZone,
+    })
+    .returning({ id: agencies.id });
+  await fillDemo(db, agency!.id, sample, site.password);
 }

@@ -31,10 +31,12 @@ export class SessionService {
     userId: string,
     browser: Browser,
     actor: Actor,
+    endsBy?: Date,
   ): Promise<StartedSession> {
     const token = newToken();
     const deviceToken = browser.deviceToken ?? newToken();
-    const expiresAt = new Date(Date.now() + ABSOLUTE_TIMEOUT_MS);
+    const latest = Date.now() + ABSOLUTE_TIMEOUT_MS;
+    const expiresAt = new Date(Math.min(latest, endsBy?.getTime() ?? latest));
     const device = await this.sessions.create(
       agencyId,
       {

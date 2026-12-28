@@ -128,14 +128,6 @@
       "next": "Avanti"
     }
   },
-  "demo": {
-    "viewingAs": "Demo · visualizzi come",
-    "switchLabel": "Cambia account demo",
-    "search": "Cerca persone…",
-    "empty": "Nessuno trovato.",
-    "loadFailed": "Impossibile caricare gli account. Riprova.",
-    "switched": "Ora visualizzi il portale come {{name}} ({{role}})."
-  },
   "push": {
     "blocked": "Le notifiche sono bloccate per questo sito. Consentile prima nelle impostazioni del sito del browser.",
     "on": "Le notifiche del browser sono attive.",

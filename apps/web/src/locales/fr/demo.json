@@ -1,0 +1,47 @@
+{
+  "demo": {
+    "viewingAs": "Démo · vue en tant que",
+    "switchLabel": "Changer de compte de démo",
+    "search": "Rechercher des personnes…",
+    "empty": "Personne trouvé.",
+    "loadFailed": "Les comptes n'ont pas pu être chargés. Réessayez.",
+    "switched": "Vous voyez maintenant le portail en tant que {{name}} ({{role}}).",
+    "refused": "Ce n'est pas disponible dans la démo.",
+    "limitReached": "Vous avez atteint la limite de la démo pour cette page.",
+    "talkToUs": "Contactez-nous",
+    "daysLeft_one": "{{count}} jour restant",
+    "daysLeft_many": "{{count}} jours restants",
+    "daysLeft_other": "{{count}} jours restants",
+    "hoursLeft_one": "{{count}} heure restante",
+    "hoursLeft_many": "{{count}} heures restantes",
+    "hoursLeft_other": "{{count}} heures restantes",
+    "allowance": "Sur cette page, il vous reste {{additions}} ajouts et {{deletions}} suppressions",
+    "lookOnly": "Cette page est en lecture seule dans la démo",
+    "welcome": {
+      "title": "Votre démo privée",
+      "greeting": "Bonjour {{name}}, cette démo a été préparée pour {{company}}.",
+      "own": "Un portail complet avec des données d'exemple, réservé à vous et à vos collègues.",
+      "days_one": "Elle reste ouverte {{count}} jour à partir du moment où vous l'ouvrez.",
+      "days_many": "Elle reste ouverte {{count}} jours à partir du moment où vous l'ouvrez.",
+      "days_other": "Elle reste ouverte {{count}} jours à partir du moment où vous l'ouvrez.",
+      "until": "Elle reste ouverte jusqu'au {{date}}.",
+      "limits": "Ajoutez, modifiez et faites avancer le travail. Les paramètres et l'envoi de fichiers sont en lecture seule.",
+      "open": "Ouvrir ma démo",
+      "opening": "Ouverture de votre démo…",
+      "preparing": "Votre démo est en préparation. Cela prend moins d'une minute.",
+      "loading": "Vérification de votre lien…",
+      "notFound": "Ce lien ne fonctionne pas",
+      "notFoundBody": "Vérifiez que vous l'avez copié en entier, ou demandez-en un nouveau à la personne qui l'a envoyé.",
+      "failed": "Votre démo n'a pas pu être ouverte. Réessayez."
+    },
+    "ended": {
+      "title": "Votre démo est terminée",
+      "body": "Merci de l'avoir essayée. Si vous souhaitez plus de temps ou avez une question, nous vous aiderons avec plaisir.",
+      "ask": "Demander plus de temps"
+    },
+    "door": {
+      "title": "Ouvrez votre lien personnel",
+      "body": "Cette démo s'ouvre uniquement depuis le lien que vous avez reçu. Ouvrez-le à nouveau pour revenir."
+    }
+  }
+}

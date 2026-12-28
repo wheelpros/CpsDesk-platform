@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { demoLanguageOf, inDemoLanguage } from "../../../../src/modules/demo/demo-language";
+import {
+  demoLanguageOf,
+  inDemoLanguage,
+} from "../../../../src/modules/demo/language/demo-language";
 
 describe("demoLanguageOf", () => {
   it("takes the first language asked for", () => {

@@ -9,6 +9,7 @@ import { GoogleSignUpPage } from "@/features/auth/sign-up/google-sign-up-page";
 import { SignUpPage } from "@/features/auth/sign-up/sign-up-page";
 import { TwoStepPage } from "@/features/auth/two-step/two-step-page";
 import { BookPage } from "@/features/meetings/book/book-page";
+import { accountPage, signUpPage } from "./account-page";
 import { rootRoute } from "./root-route";
 
 export const signInRoute = createRoute({
@@ -26,12 +27,14 @@ export const twoStepRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/two-step",
   validateSearch: z.object({ redirect: z.string().optional() }),
+  ...accountPage,
   component: TwoStepPage,
 });
 
 export const signUpRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/sign-up",
+  ...signUpPage,
   component: SignUpPage,
 });
 
@@ -39,18 +42,21 @@ export const signUpRoute = createRoute({
 export const googleSignUpRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/sign-up/google",
+  ...signUpPage,
   component: GoogleSignUpPage,
 });
 
 export const forgotPasswordRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/forgot-password",
+  ...accountPage,
   component: ForgotPasswordPage,
 });
 
 export const resetPasswordRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/reset-password",
+  ...accountPage,
   component: ResetPasswordPage,
 });
 
@@ -58,6 +64,7 @@ export const acceptInvitationRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/accept-invitation",
   validateSearch: z.object({ error: z.string().optional() }),
+  ...accountPage,
   component: AcceptInvitationPage,
 });
 
@@ -65,6 +72,7 @@ export const acceptInvitationRoute = createRoute({
 export const confirmEmailRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/confirm-email",
+  ...accountPage,
   component: ConfirmEmailPage,
 });
 

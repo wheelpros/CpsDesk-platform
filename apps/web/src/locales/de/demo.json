@@ -1,0 +1,44 @@
+{
+  "demo": {
+    "viewingAs": "Demo · Ansicht als",
+    "switchLabel": "Demo-Konto wechseln",
+    "search": "Personen suchen…",
+    "empty": "Niemand gefunden.",
+    "loadFailed": "Die Konten konnten nicht geladen werden. Versuchen Sie es erneut.",
+    "switched": "Sie sehen das Portal jetzt als {{name}} ({{role}}).",
+    "refused": "Das ist in der Demo nicht verfügbar.",
+    "limitReached": "Sie haben das Limit der Demo für diese Seite erreicht.",
+    "talkToUs": "Kontakt aufnehmen",
+    "daysLeft_one": "Noch {{count}} Tag",
+    "daysLeft_other": "Noch {{count}} Tage",
+    "hoursLeft_one": "Noch {{count}} Stunde",
+    "hoursLeft_other": "Noch {{count}} Stunden",
+    "allowance": "Auf dieser Seite noch möglich: {{additions}} hinzufügen, {{deletions}} löschen",
+    "lookOnly": "Diese Seite können Sie in der Demo nur ansehen",
+    "welcome": {
+      "title": "Ihre private Demo",
+      "greeting": "Hallo {{name}}, diese Demo wurde für {{company}} vorbereitet.",
+      "own": "Ein vollständiges Portal mit Beispieldaten, nur für Sie und Ihre Kollegen.",
+      "days_one": "Sie bleibt ab dem Öffnen {{count}} Tag lang verfügbar.",
+      "days_other": "Sie bleibt ab dem Öffnen {{count}} Tage lang verfügbar.",
+      "until": "Sie bleibt bis {{date}} verfügbar.",
+      "limits": "Fügen Sie Arbeit hinzu, bearbeiten und verschieben Sie sie. Einstellungen und Uploads können Sie nur ansehen.",
+      "open": "Meine Demo öffnen",
+      "opening": "Ihre Demo wird geöffnet…",
+      "preparing": "Ihre Demo wird vorbereitet. Das dauert weniger als eine Minute.",
+      "loading": "Ihr Link wird geprüft…",
+      "notFound": "Dieser Link funktioniert nicht",
+      "notFoundBody": "Prüfen Sie, ob Sie ihn vollständig kopiert haben, oder bitten Sie den Absender um einen neuen.",
+      "failed": "Ihre Demo konnte nicht geöffnet werden. Versuchen Sie es erneut."
+    },
+    "ended": {
+      "title": "Ihre Demo ist beendet",
+      "body": "Danke, dass Sie sie ausprobiert haben. Wenn Sie mehr Zeit möchten oder eine Frage haben, helfen wir gern.",
+      "ask": "Mehr Zeit anfragen"
+    },
+    "door": {
+      "title": "Öffnen Sie Ihren persönlichen Link",
+      "body": "Diese Demo öffnet sich nur über den Link, den Sie erhalten haben. Öffnen Sie ihn erneut, um zurückzukehren."
+    }
+  }
+}

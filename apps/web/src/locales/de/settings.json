@@ -31,6 +31,10 @@
       "connectedApps": {
         "title": "App-Zugriff",
         "description": "Welche Apps das Team und Kunden verbinden dürfen und wer sie nutzt."
+      },
+      "demoLinks": {
+        "title": "Demo-Links",
+        "description": "Geben Sie jedem Besucher für begrenzte Zeit eine eigene Demo."
       }
     },
     "company": {

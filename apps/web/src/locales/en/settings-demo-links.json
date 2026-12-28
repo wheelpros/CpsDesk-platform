@@ -1,0 +1,89 @@
+{
+  "settings": {
+    "demoLinks": {
+      "listTitle": "Demo links",
+      "inUse": "{{active}} of {{limit}} demos in use",
+      "emptyTitle": "No demo links yet",
+      "emptyBody": "Create one, send it yourself, and the visitor gets a private demo with sample data.",
+      "new": "New demo link",
+      "one": "Demo link",
+      "actionsFor": "Actions for {{company}}",
+      "openUntil": "Can be opened until {{date}}",
+      "failedHelp": "Delete it and create a new one.",
+      "notUsed": "Not yet",
+      "columns": {
+        "visitor": "Visitor",
+        "type": "Type of company",
+        "status": "Status",
+        "lastUsed": "Last used",
+        "actions": "Actions"
+      },
+      "states": {
+        "preparing": "Being prepared",
+        "failed": "Couldn't be made",
+        "not_opened": "Not opened",
+        "active": "Active",
+        "ended": "Ended",
+        "stopped": "Stopped"
+      },
+      "types": {
+        "marketing_agency": "Digital and marketing agency",
+        "creative_studio": "Creative studio",
+        "consultancy": "Business consultancy",
+        "accounting": "Accounting practice",
+        "law_firm": "Law firm",
+        "architecture": "Architecture and engineering firm"
+      },
+      "form": {
+        "description": "The demo is filled in under half a minute. You copy the link and send it yourself.",
+        "visitorName": "Visitor's name",
+        "company": "Company",
+        "companyHelp": "Shown as the portal's name",
+        "email": "Email",
+        "emailHelp": "For your records, nothing is sent",
+        "type": "Type of company",
+        "chooseType": "Choose the closest one",
+        "days": "Days",
+        "daysHint": "Counted from the moment the visitor opens the demo.",
+        "submit": "Create link"
+      },
+      "made": {
+        "title": "The link is ready",
+        "body": "Copy it now and send it to the visitor. For safety it isn't shown again.",
+        "label": "Personal link",
+        "copy": "Copy link",
+        "copied": "Link copied.",
+        "copyFailed": "The link couldn't be copied. Select it and copy it yourself.",
+        "leaveTitle": "Close without copying?",
+        "leaveBody": "The link isn't shown again. Without it you'd have to create a new one."
+      },
+      "extend": {
+        "action": "Give more time",
+        "more": "The days are added to the time that is left. The same link keeps working.",
+        "again": "The demo opens again for these days, with everything the visitor did. The same link works.",
+        "days": "Days to add",
+        "done": "More time given."
+      },
+      "stop": {
+        "action": "Stop",
+        "title": "Stop this demo?",
+        "body": "The visitor is signed out at once and the link stops working. You can give more time later while the demo is kept.",
+        "done": "Demo stopped."
+      },
+      "remove": {
+        "action": "Delete",
+        "title": "Delete this demo?",
+        "body": "The demo and everything in it are deleted for good, and the visitor leaves your list.",
+        "done": "Demo deleted."
+      },
+      "errors": {
+        "full": "Every demo is in use. Stop or delete one first.",
+        "gone": "This demo is no longer kept. Create a new link instead.",
+        "visitorName": "Enter the visitor's name.",
+        "company": "Enter the company's name.",
+        "type": "Choose the type of company.",
+        "days": "Enter a whole number from 1 to {{longest}}."
+      }
+    }
+  }
+}

@@ -127,14 +127,6 @@
       "next": "Next"
     }
   },
-  "demo": {
-    "viewingAs": "Demo · viewing as",
-    "switchLabel": "Switch demo account",
-    "search": "Search people…",
-    "empty": "No one found.",
-    "loadFailed": "Couldn't load the accounts. Try again.",
-    "switched": "You're now viewing as {{name}} ({{role}})."
-  },
   "push": {
     "blocked": "Notifications are blocked for this site. Allow them in the browser's site settings first.",
     "on": "Browser notifications are on.",

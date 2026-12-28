@@ -1,4 +1,4 @@
-import { showcaseProjects } from "../showcase/projects";
+import { sampleSets } from "../showcase";
 
 export type DemoRole = "director" | "account_manager" | "super_admin" | "admin";
 
@@ -137,5 +137,5 @@ const ARABIC: DemoProject[] = [
 export const demoProjects: Record<string, DemoProject[]> = {
   acme: ENGLISH,
   beta: ARABIC,
-  demo: showcaseProjects,
+  demo: sampleSets.marketing_agency.projects,
 };

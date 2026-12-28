@@ -1,30 +1,31 @@
-import { showcaseCopy } from "@cpsdesk/db";
+import { sharedSampleTexts } from "@cpsdesk/db";
 import type { ShowcaseContext } from "../showcase-context";
 
-const { companies, notes } = showcaseCopy;
+const { announcements } = sharedSampleTexts;
 
 /** The Director's private notes on two clients, and the agency's announcements. */
 export async function seedNotesAndAnnouncements(ctx: ShowcaseContext): Promise<void> {
   const director = await ctx.director();
-  await director.write("PUT", `/api/clients/${await ctx.clientId(companies.oasis.ar)}/note`, {
-    body: notes.oasisNote.ar,
+  const { clients, notes } = ctx.sample.texts;
+  await director.write("PUT", `/api/clients/${await ctx.clientId(clients.first.name.ar)}/note`, {
+    body: notes.first.ar,
   });
-  await director.write("PUT", `/api/clients/${await ctx.clientId(companies.cedar.ar)}/note`, {
-    body: notes.cedarNote.ar,
+  await director.write("PUT", `/api/clients/${await ctx.clientId(clients.third.name.ar)}/note`, {
+    body: notes.third.ar,
   });
 
   await director.write("POST", "/api/announcements", {
     audience: "clients",
     everyone: true,
-    title: notes.portalTitle.ar,
-    body: notes.portalBody.ar,
+    title: announcements.portalTitle.ar,
+    body: announcements.portalBody.ar,
     email: false,
   });
   await director.write("POST", "/api/announcements", {
     audience: "team",
     everyone: true,
-    title: notes.holidayTitle.ar,
-    body: notes.holidayBody.ar,
+    title: announcements.holidayTitle.ar,
+    body: announcements.holidayBody.ar,
     eventDate: daysFromToday(10),
     email: false,
   });

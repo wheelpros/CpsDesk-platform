@@ -22,11 +22,18 @@
 		default ""
 	}
 
+	# A private demo's link holds its code, so no request may repeat the address. The headers are
+	# written last, when {path} is already /index.html, so this goes by the address asked for.
+	map {http.request.orig_uri.path} {referrer_policy} {
+		~^/(try|demo)(/|$) "no-referrer"
+		default "strict-origin-when-cross-origin"
+	}
+
 	header {
 		Content-Security-Policy "default-src 'self'; script-src 'self'{clarity_origins}; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'{clarity_origins}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options nosniff
-		Referrer-Policy strict-origin-when-cross-origin
+		Referrer-Policy "{referrer_policy}"
 		Permissions-Policy "camera=(), microphone=(self), geolocation=()"
 		-Server
 	}
