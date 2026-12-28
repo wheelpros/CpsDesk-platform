@@ -9,6 +9,8 @@
 
 **Show link** opens a demo's personal link at any time. **Send email** sends it to the visitor's address from the sales site's own mail settings, or the salesperson copies it and sends it. If the mail server refuses the email, the window says so. Deleting a demo deletes its link and keeps the request, ready for another one. Deleting a request keeps its demo running, but the link goes with the request.
 
+The industry a visitor is in decides the sample data in their demo: `industries.ts` gives each one the closest of the six sets the demo site has. The demo site is told only the set, which the Demo links page shows as **Sample data**.
+
 Both pages need `settings.manage`, which only the Director has.
 
 ## Settings
@@ -43,14 +45,14 @@ The website's server posts to `https://sales.cpsdesk.com/api/sales/intake`. Neve
 curl -X POST https://sales.cpsdesk.com/api/sales/intake \
   -H "Authorization: Bearer $DEMO_REQUESTS_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"name":"Sara Ahmed","company":"Example Legal","email":"sara@example.com","businessType":"law_firm"}'
+  -d '{"name":"Sara Ahmed","company":"Example Legal","email":"sara@example.com","industry":"law_firm"}'
 ```
 
 | Field | Rule |
 |---|---|
 | `name`, `company`, `email` | Required. A name has up to 120 characters, a company up to 80 |
 | `phone`, `message` | Optional. A message has up to 2,000 characters |
-| `businessType` | Optional: `marketing_agency`, `creative_studio`, `consultancy`, `accounting`, `law_firm` or `architecture`. Leave it out when none fits |
+| `industry` | Optional: a key from `packages/contracts/src/sales/industries.ts`, such as `law_firm`, `restaurants` or `other`. Leave it out when the visitor didn't say |
 
 It answers 204 when the request is stored, 400 when a field is wrong and 401 when the key is. Keeping robots out of the form is the website's part.
 

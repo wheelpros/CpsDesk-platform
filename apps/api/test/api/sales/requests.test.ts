@@ -33,8 +33,8 @@ describe("taking requests from the website", () => {
   it("asks only for a name, a company and an email", async () => {
     const { name, company, email } = visitor;
     expect((await desk.send({ name, company, email })).statusCode).toBe(204);
-    expect(await newest()).toMatchObject({ phone: null, message: null, businessType: null });
-    for (const wrong of [{ name: " " }, { email: "layla" }, { businessType: "bakery" }])
+    expect(await newest()).toMatchObject({ phone: null, message: null, industry: null });
+    for (const wrong of [{ name: " " }, { email: "layla" }, { industry: "wizardry" }])
       expect((await desk.send({ ...visitor, ...wrong })).statusCode).toBe(400);
   });
 

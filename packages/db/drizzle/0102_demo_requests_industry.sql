@@ -1,0 +1,2 @@
+ALTER TABLE "demo_requests" ADD COLUMN "industry" text;--> statement-breakpoint
+ALTER TABLE "demo_requests" ADD CONSTRAINT "demo_requests_industry_length" CHECK (char_length("demo_requests"."industry") between 1 and 40);

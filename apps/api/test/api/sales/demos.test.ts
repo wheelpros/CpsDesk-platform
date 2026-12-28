@@ -9,7 +9,7 @@ const visitor = {
   visitorName: "Omar Saleh",
   company: "Saleh Accounting",
   email: "Omar@Saleh.example",
-  businessType: "accounting",
+  industry: "accounting",
   days: 7,
 };
 
@@ -38,14 +38,26 @@ describe("the desk's demos", () => {
     const { link, url } = await make();
     expect(url).toMatch(/\/try\//);
     expect(JSON.stringify([...desk.demoSite.links.values()])).not.toMatch(/saleh\.example/i);
+    expect(link.businessType).toBe("accounting");
     expect(await list()).toMatchObject({ items: [link], active: 1, limit: 20 });
     expect(await requestOf("Saleh")).toMatchObject({
       name: "Omar Saleh",
       email: "omar@saleh.example",
-      businessType: "accounting",
+      industry: "accounting",
       status: "demo_sent",
       demoLinkId: link.id,
     });
+  });
+
+  it("keeps the industry, and picks the closest sample data for it", async () => {
+    const answer = await desk.ask("POST", DEMOS, {
+      ...visitor,
+      company: "Corner Cafe",
+      industry: "restaurants",
+    });
+    const { link, request } = answer.json<SentDemo>();
+    expect(request.industry).toBe("restaurants");
+    expect(link.businessType).toBe("marketing_agency");
   });
 
   it("lists only the ones a page asks for", async () => {
@@ -103,7 +115,7 @@ describe("answering a request with a demo", () => {
     visitorName: "Layla H.",
     company: "Haddad & Sons",
     email: "office@haddad.example",
-    businessType: "law_firm",
+    industry: "law_firm",
     days: 14,
   };
   const requestFrom = async (name: string) => {
@@ -124,7 +136,7 @@ describe("answering a request with a demo", () => {
       name: "Layla H.",
       company: "Haddad & Sons",
       email: "office@haddad.example",
-      businessType: "law_firm",
+      industry: "law_firm",
       status: "demo_sent",
       demoLinkId: link.id,
     });

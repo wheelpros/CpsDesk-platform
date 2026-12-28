@@ -5,7 +5,7 @@ import { expect, test, type Page } from "../support/fixtures";
 import { expectFits, fill, isPhone, unique } from "../support/portal";
 import { DESK, forgetRequest, m, salesUrl } from "./sales-desk";
 
-const { demos, types } = m;
+const { demos, industries, samples } = m;
 /** A copy is filled through the real API, which takes a slow machine a while. */
 const COPY_READY_MS = 90_000;
 
@@ -43,8 +43,13 @@ test("makes a demo by hand, gives it more time, stops it and deletes it", async 
   await page.getByLabel(demos.form.visitorName, { exact: true }).fill("Lina Haddad");
   await page.getByLabel(demos.form.company, { exact: true }).fill(company);
   await page.getByLabel(demos.form.email).fill(email);
-  await page.getByLabel(demos.form.type).click();
-  await page.getByRole("option", { name: types.marketing_agency }).click();
+  await page.getByRole("combobox", { name: demos.form.industry }).click();
+  await page.getByPlaceholder(demos.form.searchIndustry).fill("rest");
+  await expectFits(page);
+  await page.getByRole("option", { name: industries.restaurants }).click();
+  await expect(dialog(page)).toContainText(
+    fill(demos.form.sample, { sample: samples.marketing_agency }),
+  );
   await page.getByRole("button", { name: demos.form.submit }).click();
 
   const link = page.getByLabel(demos.link.label);

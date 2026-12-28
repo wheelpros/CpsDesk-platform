@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { madeDemoLinkSchema } from "../demo/replies";
-import { DEMO_BUSINESS_TYPES } from "../demo/requests";
 import { pageOf } from "../shared/paging";
+import { INDUSTRIES } from "./industries";
 import { DEMO_REQUEST_STATUSES } from "./requests";
 
 export const demoRequestSchema = z.object({
@@ -10,7 +10,7 @@ export const demoRequestSchema = z.object({
   company: z.string(),
   email: z.string(),
   phone: z.string().nullable(),
-  businessType: z.enum(DEMO_BUSINESS_TYPES).nullable(),
+  industry: z.enum(INDUSTRIES).nullable(),
   message: z.string().nullable(),
   status: z.enum(DEMO_REQUEST_STATUSES),
   note: z.string().nullable(),

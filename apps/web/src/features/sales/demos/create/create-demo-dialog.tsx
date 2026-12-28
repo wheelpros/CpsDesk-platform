@@ -26,7 +26,7 @@ export function CreateDemoDialog({ request, onMade, onClose }: CreateDemoDialogP
       visitorName: request?.name ?? "",
       company: request?.company ?? "",
       email: request?.email ?? "",
-      businessType: request?.businessType ?? undefined,
+      industry: request?.industry ?? undefined,
       days: DEMO_DAYS_USUAL,
     },
   });

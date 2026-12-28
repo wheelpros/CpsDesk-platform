@@ -6,7 +6,7 @@ import { expect, test, type Page } from "../support/fixtures";
 import { expectFits } from "../support/portal";
 import { DESK, forgetRequest, m, salesUrl, sendRequest } from "./sales-desk";
 
-const { demos, requests, types } = m;
+const { demos, industries, requests } = m;
 
 const row = (page: Page, name: string) =>
   page.getByRole("row").or(page.getByRole("listitem")).filter({ hasText: name });
@@ -37,7 +37,7 @@ test("answers a request from the list, with its details filled in", async ({ pag
   await expect(field(page, demos.form.visitorName)).toHaveValue(name);
   await expect(field(page, demos.form.company)).toHaveValue(company);
   await expect(field(page, demos.form.email)).toHaveValue(email);
-  await expect(field(page, demos.form.type)).toHaveText(types.law_firm);
+  await expect(field(page, demos.form.industry)).toHaveText(industries.law_firm);
   await expect(field(page, demos.form.days)).toHaveValue("7");
   await expectFits(page);
   await page.getByRole("button", { name: demos.form.submit }).click();
@@ -57,25 +57,22 @@ test("answers a request from the list, with its details filled in", async ({ pag
   await forget(page, name);
 });
 
-test("answers a request from its panel, once the kind of company is chosen", async ({
-  page,
-  request,
-}) => {
-  const { name } = await sendRequest(request, { businessType: null, message: null, phone: null });
+test("answers a request from its panel, once the industry is chosen", async ({ page, request }) => {
+  const { name } = await sendRequest(request, { industry: null, message: null, phone: null });
   await page.goto(salesUrl(`/demo-requests?q=${encodeURIComponent(name)}`));
   await row(page, name).getByRole("button", { name }).click();
   const panel = page.getByRole("dialog", { name });
-  await expect(panel).toContainText(types.other);
+  await expect(panel).toContainText(m.noIndustry);
   await panel.getByRole("button", { name: requests.createDemo }).click();
   await page.getByRole("button", { name: demos.form.submit }).click();
-  await expect(page.getByText(demos.errors.type)).toBeVisible();
+  await expect(page.getByText(demos.errors.industry)).toBeVisible();
   await expectFits(page);
-  await field(page, demos.form.type).click();
-  await page.getByRole("option", { name: types.consultancy }).click();
+  await field(page, demos.form.industry).click();
+  await page.getByRole("option", { name: industries.consultancy }).click();
   await page.getByRole("button", { name: demos.form.submit }).click();
   await closeLink(page);
 
-  await expect(panel).toContainText(types.consultancy);
+  await expect(panel).toContainText(industries.consultancy);
   await expect(panel.getByRole("button", { name: requests.status.demo_sent })).toHaveAttribute(
     "aria-pressed",
     "true",

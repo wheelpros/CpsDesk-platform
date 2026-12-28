@@ -21,7 +21,7 @@ const demo = {
   visitorName: "Mine",
   company: "Mine",
   email: "mine@beta.example",
-  businessType: "law_firm",
+  industry: "law_firm",
   days: 7,
 };
 const CHANGES = (id: string) =>

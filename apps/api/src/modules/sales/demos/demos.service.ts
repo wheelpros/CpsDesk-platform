@@ -1,12 +1,13 @@
 import { ConflictException, Injectable } from "@nestjs/common";
-import type {
-  CreateDemo,
-  DemoLink,
-  DemoLinkList,
-  DemoLinkState,
-  DemoLinksQuery,
-  SavedDemoLink,
-  SentDemo,
+import {
+  SAMPLE_BY_INDUSTRY,
+  type CreateDemo,
+  type DemoLink,
+  type DemoLinkList,
+  type DemoLinkState,
+  type DemoLinksQuery,
+  type SavedDemoLink,
+  type SentDemo,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { isUuid, notFound } from "../../../core/http/not-found";
@@ -100,7 +101,8 @@ export class DemosService {
     await this.demos.forget(agencyId, id, actor);
   }
 
-  private makeDemo({ visitorName, company, businessType, days }: CreateDemo) {
+  private makeDemo({ visitorName, company, industry, days }: CreateDemo) {
+    const businessType = SAMPLE_BY_INDUSTRY[industry];
     return this.site.create({ visitorName, company, businessType, days });
   }
 }

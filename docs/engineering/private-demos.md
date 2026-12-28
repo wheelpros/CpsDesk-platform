@@ -4,7 +4,7 @@ The [sales desk](sales-desk.md) gives each visitor a link to a demo of their own
 
 | Step | Where | What happens |
 |---|---|---|
-| 1 | Sales desk, **Create demo** | The salesperson checks the visitor's name, company, its type and the days. The link can be copied, emailed and shown again |
+| 1 | Sales desk, **Create demo** | The salesperson checks the visitor's name, company, industry and the days. The link can be copied, emailed and shown again |
 | 2 | Demo keeper | Makes the copy, usually in under half a minute |
 | 3 | `/try/<code>` on the main demo | Welcomes the visitor. Their days start when they press **Open my demo** |
 | 4 | `/demo` on the copy's address | Spends the one-minute pass and signs them in as the Director |
@@ -72,7 +72,7 @@ To turn it off, delete every link, wait for the keeper to remove the copies, and
 
 - **Starting the main demo over:** `DEMO_RESET=yes` refuses while any copy exists. Delete the links first.
 - **A new route** in the API is refused in copies. Add it to `approved-actions.ts` or `refused-actions.ts` in `apps/api/src/modules/demo/limits/`; a test fails until it is in one of them.
-- **A new type of company** is a folder of texts in `packages/db/src/seed/showcase/`, in the shape of `sample-texts.ts`. Add it to `DEMO_BUSINESS_TYPES` in the schema and in the contracts, to `sampleSets`, and to `apps/web/src/features/sales/site/sales-strings.json`. Invent every name, and check that no real company uses it.
+- **A new type of company** is a folder of texts in `packages/db/src/seed/showcase/`, in the shape of `sample-texts.ts`. Add it to `DEMO_BUSINESS_TYPES` in the schema and in the contracts, to `sampleSets`, and to `samples` in `apps/web/src/features/sales/site/sales-strings.json`. Then point the industries it fits at it in `packages/contracts/src/sales/industries.ts`. Invent every name, and check that no real company uses it.
 
 ## On your own machine
 

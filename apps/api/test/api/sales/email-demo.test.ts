@@ -24,7 +24,7 @@ const make = async (visitorName: string) => {
     visitorName,
     company: `${visitorName} & Sons`,
     email: `${visitorName.toLowerCase()}@visitor.example`,
-    businessType: "accounting",
+    industry: "accounting",
     days: 7,
   });
   return answer.json<SentDemo>();

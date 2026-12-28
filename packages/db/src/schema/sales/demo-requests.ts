@@ -2,7 +2,6 @@ import { sql } from "drizzle-orm";
 import { check, index, pgTable, text, timestamp, unique, uuid } from "drizzle-orm/pg-core";
 import { agencies } from "../core/agencies";
 import { tenantPolicy } from "../core/tenancy";
-import { DEMO_BUSINESS_TYPES } from "../demo/demo-links";
 
 export const DEMO_REQUEST_STATUSES = ["new", "contacted", "demo_sent", "closed"] as const;
 
@@ -22,8 +21,8 @@ export const demoRequests = pgTable(
     company: text("company").notNull(),
     email: text("email").notNull(),
     phone: text("phone"),
-    // Null when none of the kinds fits.
-    businessType: text("business_type", { enum: DEMO_BUSINESS_TYPES }),
+    // Null when they didn't say. The contracts list the industries, so adding one needs no migration.
+    industry: text("industry"),
     message: text("message"),
     status: text("status", { enum: DEMO_REQUEST_STATUSES }).notNull().default("new"),
     note: text("note"),
@@ -44,14 +43,11 @@ export const demoRequests = pgTable(
     check("demo_requests_phone_length", sql`char_length(${t.phone}) <= 40`),
     check("demo_requests_message_length", sql`char_length(${t.message}) <= 2000`),
     check("demo_requests_note_length", sql`char_length(${t.note}) <= 2000`),
+    check("demo_requests_industry_length", sql`char_length(${t.industry}) between 1 and 40`),
     check("demo_requests_demo_link_url_length", sql`char_length(${t.demoLinkUrl}) <= 300`),
     check(
       "demo_requests_status_check",
       sql`${t.status} in ('new', 'contacted', 'demo_sent', 'closed')`,
-    ),
-    check(
-      "demo_requests_business_type_check",
-      sql`${t.businessType} in ('marketing_agency', 'creative_studio', 'consultancy', 'accounting', 'law_firm', 'architecture')`,
     ),
     tenantPolicy(() => t.agencyId),
   ],

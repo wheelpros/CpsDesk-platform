@@ -2,7 +2,7 @@ import type { DemoRequest } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
-import { useCompanyType } from "../../common/company-type";
+import { useIndustryName } from "../../common/industry-name";
 import { useMomentLabel } from "../../common/moment-label";
 import { NextStep } from "../next-step";
 import { RequestStanding } from "./request-standing";
@@ -22,14 +22,14 @@ export function RequestsList(props: RequestsListProps) {
 function RequestTable({ requests, onOpen, onCreate }: RequestsListProps) {
   const { t } = useTranslation();
   const received = useMomentLabel();
-  const companyType = useCompanyType();
+  const industryName = useIndustryName();
   const demos = useDemosOf(requests);
   return (
     <Table className="border-y border-line text-sm">
       <TableHeader>
         <TableRow>
           <TableHead className="ps-0">{t("sales.columns.visitor")}</TableHead>
-          <TableHead>{t("sales.columns.type")}</TableHead>
+          <TableHead>{t("sales.columns.industry")}</TableHead>
           <TableHead>{t("sales.columns.received")}</TableHead>
           <TableHead>{t("sales.columns.status")}</TableHead>
           <TableHead className="pe-0 text-end">{t("sales.columns.nextStep")}</TableHead>
@@ -41,7 +41,7 @@ function RequestTable({ requests, onOpen, onCreate }: RequestsListProps) {
             <TableCell className="ps-0">
               <Visitor request={request} onOpen={onOpen} />
             </TableCell>
-            <TableCell>{companyType(request)}</TableCell>
+            <TableCell>{industryName(request)}</TableCell>
             <TableCell className="whitespace-nowrap text-ink-muted tabular-nums">
               {received(request.receivedAt)}
             </TableCell>
@@ -60,7 +60,7 @@ function RequestTable({ requests, onOpen, onCreate }: RequestsListProps) {
 
 function RequestCards({ requests, onOpen, onCreate }: RequestsListProps) {
   const received = useMomentLabel();
-  const companyType = useCompanyType();
+  const industryName = useIndustryName();
   const demos = useDemosOf(requests);
   return (
     <ul className="grid gap-2.5 pb-4">
@@ -71,7 +71,7 @@ function RequestCards({ requests, onOpen, onCreate }: RequestsListProps) {
             <RequestStanding request={request} demo={demos.get(request.demoLinkId ?? "")} />
           </div>
           <p className="flex flex-wrap justify-between gap-x-3 gap-y-1 text-ink-muted">
-            <span>{companyType(request)}</span>
+            <span>{industryName(request)}</span>
             <span className="tabular-nums">{received(request.receivedAt)}</span>
           </p>
           <NextStep request={request} onCreate={() => onCreate(request)} />

@@ -15,7 +15,7 @@ export const visitor = {
   company: "Haddad Legal",
   email: "Layla@Haddad.example",
   phone: "020 7946 0101",
-  businessType: "law_firm",
+  industry: "law_firm",
   message: "Can our clients follow their cases online?",
 } satisfies Partial<NewDemoRequest>;
 

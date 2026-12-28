@@ -6,7 +6,7 @@ const filled = {
   visitorName: "Lina Haddad",
   company: "Haddad Studio",
   email: "lina@haddad.example",
-  businessType: "marketing_agency",
+  industry: "restaurants",
   days: 7,
 };
 const problemWith = (values: object) =>
@@ -22,7 +22,7 @@ describe("the form for a new demo", () => {
     expect(problemWith({ visitorName: " " })).toBe("sales.demos.errors.visitorName");
     expect(problemWith({ company: "" })).toBe("sales.demos.errors.company");
     expect(problemWith({ email: "lina" })).toBe("auth.emailInvalid");
-    expect(problemWith({ businessType: undefined })).toBe("sales.demos.errors.type");
+    expect(problemWith({ industry: undefined })).toBe("sales.demos.errors.industry");
   });
 
   it.each([Number.NaN, 0, 91, 2.5])("refuses %s days", (days) => {

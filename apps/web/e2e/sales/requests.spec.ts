@@ -22,7 +22,7 @@ test("a request arrives, is followed up, noted and deleted", async ({ page, requ
   await page.getByRole("searchbox").fill(name);
   await expect(page).toHaveURL(/q=/);
   await expect(row(page, name)).toContainText(requests.status.new);
-  await expect(row(page, name)).toContainText(m.types.law_firm);
+  await expect(row(page, name)).toContainText(m.industries.law_firm);
   await expectFits(page);
 
   await row(page, name).getByRole("button", { name }).click();

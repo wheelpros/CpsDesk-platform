@@ -28,7 +28,7 @@ export async function sendRequest(
     company: "Haddad Legal",
     email: "layla@haddad.example",
     phone: "020 7946 0101",
-    businessType: "law_firm" as const,
+    industry: "law_firm" as const,
     message: "Can our clients follow their cases online?",
     ...values,
   };

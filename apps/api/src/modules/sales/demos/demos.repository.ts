@@ -104,13 +104,13 @@ export class DemosRepository {
 
 /** A request once its demo is made, with the visitor's details as they were typed for it. */
 const sent = (
-  { visitorName: name, company, email, businessType }: CreateDemo,
+  { visitorName: name, company, email, industry }: CreateDemo,
   { link, url }: MadeDemoLink,
 ) => ({
   name,
   company,
   email,
-  businessType,
+  industry,
   status: "demo_sent" as const,
   demoLinkId: link.id,
   demoLinkUrl: url,

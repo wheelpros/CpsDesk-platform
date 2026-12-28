@@ -1,4 +1,4 @@
-import { DEMO_BUSINESS_TYPES, DEMO_DAYS_MAX } from "@cpsdesk/contracts";
+import { DEMO_DAYS_MAX, INDUSTRIES } from "@cpsdesk/contracts";
 import { z } from "zod";
 import { emailField } from "@/features/auth/fields";
 
@@ -12,7 +12,7 @@ export const demoForm = z.object({
   visitorName: name("sales.demos.errors.visitorName", 120),
   company: name("sales.demos.errors.company", 80),
   email: emailField,
-  businessType: z.enum(DEMO_BUSINESS_TYPES, "sales.demos.errors.type"),
+  industry: z.enum(INDUSTRIES, "sales.demos.errors.industry"),
   days,
 });
 export type DemoForm = z.infer<typeof demoForm>;

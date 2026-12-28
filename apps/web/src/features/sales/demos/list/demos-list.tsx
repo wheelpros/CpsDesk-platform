@@ -2,7 +2,6 @@ import type { DemoLink } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
-import { useCompanyType } from "../../common/company-type";
 import { Fact } from "../../common/fact";
 import { useMomentLabel } from "../../common/moment-label";
 import { DemoStatus } from "../demo-status";
@@ -19,13 +18,12 @@ export function DemosList(props: DemosListProps) {
 
 function DemoTable({ demos }: DemosListProps) {
   const { t } = useTranslation();
-  const companyType = useCompanyType();
   return (
     <Table className="border-y border-line text-sm">
       <TableHeader>
         <TableRow>
           <TableHead className="ps-0">{t("sales.columns.visitor")}</TableHead>
-          <TableHead>{t("sales.columns.type")}</TableHead>
+          <TableHead>{t("sales.columns.sample")}</TableHead>
           <TableHead>{t("sales.columns.status")}</TableHead>
           <TableHead>{t("sales.columns.lastUsed")}</TableHead>
           <TableHead className="pe-0 text-end">{t("sales.columns.actions")}</TableHead>
@@ -37,7 +35,7 @@ function DemoTable({ demos }: DemosListProps) {
             <TableCell className="ps-0">
               <Visitor demo={demo} />
             </TableCell>
-            <TableCell>{companyType(demo)}</TableCell>
+            <TableCell>{t(`sales.samples.${demo.businessType}`)}</TableCell>
             <TableCell>
               <DemoStatus demo={demo} />
             </TableCell>
@@ -56,7 +54,6 @@ function DemoTable({ demos }: DemosListProps) {
 
 function DemoCards({ demos }: DemosListProps) {
   const { t } = useTranslation();
-  const companyType = useCompanyType();
   return (
     <ul className="grid gap-2.5 pb-4">
       {demos.map((demo) => (
@@ -72,8 +69,8 @@ function DemoCards({ demos }: DemosListProps) {
             <Fact label={t("sales.columns.lastUsed")}>
               <LastUsed demo={demo} />
             </Fact>
-            <Fact label={t("sales.columns.type")} className="col-span-full">
-              {companyType(demo)}
+            <Fact label={t("sales.columns.sample")} className="col-span-full">
+              {t(`sales.samples.${demo.businessType}`)}
             </Fact>
           </dl>
         </li>

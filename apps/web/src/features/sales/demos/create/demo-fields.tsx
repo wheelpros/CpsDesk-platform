@@ -1,12 +1,11 @@
-import { DEMO_BUSINESS_TYPES } from "@cpsdesk/contracts";
 import { useId } from "react";
-import { Controller, type UseFormReturn } from "react-hook-form";
+import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { DaysField } from "./days-field";
 import type { DemoForm } from "./demo-form";
+import { IndustryField } from "./industry-field";
 
 type Form = UseFormReturn<DemoForm>;
 
@@ -22,7 +21,7 @@ export function DemoFields({ form }: { form: Form }) {
       </div>
       <TextField form={form} name="email" help={t("sales.demos.form.emailHelp")} />
       <div className="grid gap-4 tablet:grid-cols-[1.6fr_1fr]">
-        <TypeField form={form} />
+        <IndustryField form={form} />
         <DaysField
           label={t("sales.demos.form.days")}
           noteId={daysNote}
@@ -60,47 +59,6 @@ function TextField({ form, name, help }: TextFieldProps) {
           aria-describedby={describedBy}
           aria-invalid={isInvalid || undefined}
           {...form.register(name, { onChange: () => form.clearErrors(name) })}
-        />
-      )}
-    </FormField>
-  );
-}
-
-function TypeField({ form }: { form: Form }) {
-  const { t } = useTranslation();
-  const error = form.formState.errors.businessType;
-  return (
-    <FormField label={t("sales.demos.form.type")} error={error && t(error.message!)}>
-      {({ id, describedBy, isInvalid }) => (
-        <Controller
-          control={form.control}
-          name="businessType"
-          render={({ field }) => (
-            <Select
-              value={field.value ?? ""}
-              onValueChange={(value) => {
-                field.onChange(value);
-                form.clearErrors("businessType");
-              }}
-            >
-              <SelectTrigger
-                id={id}
-                ref={field.ref}
-                aria-required
-                aria-invalid={isInvalid || undefined}
-                aria-describedby={describedBy}
-              >
-                <SelectValue placeholder={t("sales.demos.form.chooseType")} />
-              </SelectTrigger>
-              <SelectContent>
-                {DEMO_BUSINESS_TYPES.map((type) => (
-                  <SelectItem key={type} value={type}>
-                    {t(`sales.types.${type}`)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          )}
         />
       )}
     </FormField>
