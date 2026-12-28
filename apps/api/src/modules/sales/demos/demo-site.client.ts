@@ -31,6 +31,11 @@ export class DemoSiteClient {
     return this.ask(demoLinkListSchema, "GET", `?${query}`);
   }
 
+  async find(id: string): Promise<DemoLink | null> {
+    const { items } = await this.list({ page: 1, ids: [id] });
+    return items[0] ?? null;
+  }
+
   create(link: CreateDemoLink): Promise<MadeDemoLink> {
     return this.ask(madeDemoLinkSchema, "POST", "", link);
   }

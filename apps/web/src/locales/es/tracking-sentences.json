@@ -227,6 +227,7 @@
       },
       "demo_link": {
         "created": "<who>{{who}}</who> creó un enlace de demo para <what>{{what}}</what>",
+        "emailed": "<who>{{who}}</who> envió por correo el enlace de demo a <what>{{what}}</what>",
         "extended": "<who>{{who}}</who> amplió la demo de <what>{{what}}</what>",
         "stopped": "<who>{{who}}</who> detuvo la demo de <what>{{what}}</what>",
         "deleted": "<who>{{who}}</who> eliminó el enlace de demo de <what>{{what}}</what>"

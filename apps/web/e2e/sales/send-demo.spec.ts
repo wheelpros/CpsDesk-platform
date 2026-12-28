@@ -13,10 +13,9 @@ const row = (page: Page, name: string) =>
 const field = (page: Page, label: string) => page.getByLabel(label, { exact: true });
 
 async function closeLink(page: Page) {
-  await expect(page.getByLabel(demos.made.label)).toHaveValue(/\/try\/.+/);
+  await expect(page.getByLabel(demos.link.label)).toHaveValue(/\/try\/.+/);
   await expect(page.getByText(demos.made.requestMarked)).toBeVisible();
   await expectFits(page);
-  await page.getByRole("button", { name: demos.made.copy }).click();
   await page.getByRole("button", { name: en.shared.close }).first().click();
 }
 
@@ -51,9 +50,10 @@ test("answers a request from the list, with its details filled in", async ({ pag
     new RegExp(`${demos.states.preparing}|${demos.states.not_opened}`),
   );
   await expectFits(page);
-  await row(page, name).getByRole("link", { name: requests.seeDemo }).click();
-  await expect(page).toHaveURL(/\/demo-links$/);
-  await expect(row(page, name)).toContainText(company);
+  await row(page, name).getByRole("button", { name: demos.show.action }).click();
+  await expect(page.getByLabel(demos.link.label)).toHaveValue(/\/try\/.+/);
+  await expect(page.getByRole("dialog")).toContainText(email);
+  await expectFits(page);
   await forget(page, name);
 });
 
@@ -80,7 +80,7 @@ test("answers a request from its panel, once the kind of company is chosen", asy
     "aria-pressed",
     "true",
   );
-  await expect(panel.getByRole("link", { name: requests.seeDemo })).toBeVisible();
+  await expect(panel.getByRole("button", { name: demos.show.action })).toBeVisible();
   await expectFits(page);
   await forget(page, name);
 });

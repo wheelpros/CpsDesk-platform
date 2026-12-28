@@ -10,7 +10,7 @@ A separate process, the demo keeper, makes and deletes copies. Creating or delet
 
 A copy refuses every change that isn't on an approved list. A visitor is a stranger with a Director's account, so a new route is closed in copies until someone puts it on the list. `every-action.test.ts` fails until they decide. The owner set the numbers on 27 December 2026: five additions and two deletions on each page, and no uploads.
 
-The link's code is 128 random bits. Only its hash is stored, so the address is shown once, when the link is made. Opening the welcome page starts nothing, because chat apps and email scanners open links too. The button does, and gives the browser a pass that works once, for one minute, on the copy's own address.
+The link's code is 128 random bits. The demo site stores only its hash and gives the address out once, when the link is made. The sales desk keeps it from there ([decision 0011](0011-sales-desk.md)). Opening the welcome page starts nothing, because chat apps and email scanners open links too. The button does, and gives the browser a pass that works once, for one minute, on the copy's own address.
 
 ## Consequences
 

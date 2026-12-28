@@ -12,6 +12,8 @@ describe("why a demo couldn't change", () => {
     expect(demoError(failed(409, "demo_site_down"), t)).toBe("sales.demos.errors.siteDown");
     expect(demoError(failed(409, "demo_already_sent"), t)).toBe("sales.demos.errors.alreadySent");
     expect(demoError(failed(409, "demo_gone"), t)).toBe("sales.demos.errors.gone");
+    expect(demoError(failed(409, "demo_not_open"), t)).toBe("sales.demos.errors.notOpen");
+    expect(demoError(failed(409, "email_not_sent"), t)).toBe("sales.demos.errors.emailNotSent");
     expect(demoError(failed(404, "not_found"), t)).toBe("sales.demos.errors.gone");
   });
 

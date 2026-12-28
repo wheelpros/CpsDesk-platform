@@ -18,6 +18,7 @@ import {
   type DemoLinkList,
   type DemoLinksQuery,
   type ExtendDemoLink,
+  type SavedDemoLink,
   type SentDemo,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
@@ -47,6 +48,21 @@ export class DemosController {
     @CurrentActor() actor: Actor,
   ): Promise<SentDemo> {
     return this.demos.create(agency.id, input, actor);
+  }
+
+  @Get(":id/link")
+  savedLink(@CurrentAgency() agency: AgencyRow, @Param("id") id: string): Promise<SavedDemoLink> {
+    return this.demos.savedLink(agency.id, id);
+  }
+
+  @Post(":id/email")
+  @HttpCode(204)
+  email(
+    @CurrentAgency() agency: AgencyRow,
+    @Param("id") id: string,
+    @CurrentActor() actor: Actor,
+  ): Promise<void> {
+    return this.demos.email(agency, id, actor);
   }
 
   @Post(":id/extend")

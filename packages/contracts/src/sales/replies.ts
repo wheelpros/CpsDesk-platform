@@ -29,3 +29,11 @@ export type DemoRequestPage = z.infer<typeof demoRequestPageSchema>;
 /** A demo just made, and the request it answers, now marked as sent. */
 export const sentDemoSchema = madeDemoLinkSchema.extend({ request: demoRequestSchema });
 export type SentDemo = z.infer<typeof sentDemoSchema>;
+
+/** A demo's personal link as the desk keeps it, and who it is for. */
+export const savedDemoLinkSchema = z.object({
+  url: z.url(),
+  visitorName: z.string(),
+  email: z.string(),
+});
+export type SavedDemoLink = z.infer<typeof savedDemoLinkSchema>;

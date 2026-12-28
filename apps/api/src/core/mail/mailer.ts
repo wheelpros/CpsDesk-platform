@@ -27,6 +27,9 @@ export interface Mailer {
 
 export const MAILER = Symbol("MAILER");
 
+/** The library waits two minutes, longer than a page that waits for the answer can. */
+const CONNECT_TIMEOUT_MS = 20_000;
+
 export class SmtpMailer implements Mailer {
   private readonly transport: Transporter;
 
@@ -36,6 +39,7 @@ export class SmtpMailer implements Mailer {
       port: config.SMTP_PORT,
       secure: config.SMTP_SECURE && config.SMTP_PORT === 465,
       requireTLS: config.SMTP_SECURE && config.SMTP_PORT !== 465,
+      connectionTimeout: CONNECT_TIMEOUT_MS,
       auth: config.SMTP_USER ? { user: config.SMTP_USER, pass: config.SMTP_PASSWORD } : undefined,
     });
   }

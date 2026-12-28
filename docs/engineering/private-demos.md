@@ -4,7 +4,7 @@ The [sales desk](sales-desk.md) gives each visitor a link to a demo of their own
 
 | Step | Where | What happens |
 |---|---|---|
-| 1 | Sales desk, **Create demo** | The salesperson checks the visitor's name, company, its type and the days. The link is shown once |
+| 1 | Sales desk, **Create demo** | The salesperson checks the visitor's name, company, its type and the days. The link can be copied, emailed and shown again |
 | 2 | Demo keeper | Makes the copy, usually in under half a minute |
 | 3 | `/try/<code>` on the main demo | Welcomes the visitor. Their days start when they press **Open my demo** |
 | 4 | `/demo` on the copy's address | Spends the one-minute pass and signs them in as the Director |

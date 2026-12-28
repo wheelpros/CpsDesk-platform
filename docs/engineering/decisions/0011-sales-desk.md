@@ -12,12 +12,14 @@ The demo site still makes and deletes the demos. The sales desk's server asks it
 |---|---|---|
 | Visitor's name and company | Yes | Yes, for the welcome page and the copy |
 | Email, phone, message, notes | Yes | Never sent |
-| Link's code | Shown once, not kept | Its hash |
+| Personal link | Yes, with the request | Its hash |
 | Who made, extended or stopped a demo | Yes, in its audit log | No |
 
 The website sends requests with a second key, from its server. Neither key ever reaches a browser, so nothing had to be opened to other origins.
 
 The desk is in English only, which the owner chose on 27 December 2026. Its texts are in one file in `apps/web/src/features/sales/site/`, so the six-language rule doesn't apply there.
+
+The desk keeps each personal link as it is, so the Director can show it or email it again, which the owner asked for on 28 December 2026. Whoever can read the desk's database can therefore open a visitor's demo. It holds sample data and what the visitor typed, and it ends after its days. The lists never carry a link: a page asks for one demo's link at a time.
 
 ## Consequences
 

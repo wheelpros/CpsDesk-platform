@@ -1,6 +1,7 @@
 import {
   demoLinkListSchema,
   demoLinkSchema,
+  savedDemoLinkSchema,
   sentDemoSchema,
   type CreateDemo,
   type DemoLinkList,
@@ -20,6 +21,8 @@ export const demosApi = {
   create: (input: CreateDemo) => request(sentDemoSchema, DEMOS, send("POST", input)),
   createFor: (requestId: string, input: CreateDemo) =>
     request(sentDemoSchema, `/sales/requests/${requestId}/demo`, send("POST", input)),
+  link: (id: string) => request(savedDemoLinkSchema, `${DEMOS}/${id}/link`),
+  email: (id: string) => request(z.null(), `${DEMOS}/${id}/email`, send("POST")),
   extend: (id: string, input: ExtendDemoLink) =>
     request(demoLinkSchema, `${DEMOS}/${id}/extend`, send("POST", input)),
   stop: (id: string) => request(demoLinkSchema, `${DEMOS}/${id}/stop`, send("POST")),
@@ -39,6 +42,9 @@ export const demosQuery = (page: number) =>
     placeholderData: keepPreviousData,
     refetchInterval: whilePreparing,
   });
+
+export const savedLinkQuery = (id: string) =>
+  queryOptions({ queryKey: [DESK_KEY, "link", id], queryFn: () => demosApi.link(id) });
 
 /** The demos with these ids, a page of them at most. */
 export const demosOfQuery = (ids: string[]) =>

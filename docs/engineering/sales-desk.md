@@ -7,7 +7,7 @@
 | Demo requests | Lists who asked, with a status (New, Contacted, Demo sent, Closed), a note, and **Create demo**, which fills in their details and marks the request as Demo sent |
 | Demo links | Lists every private demo. **New demo link** makes one for someone who didn't use the form. A demo can get more time, be stopped or be deleted |
 
-A link is shown once, when it is made. The salesperson copies it and sends it. Deleting a demo keeps the request, ready for another one. Deleting a request keeps its demo running.
+**Show link** opens a demo's personal link at any time. **Send email** sends it to the visitor's address from the sales site's own mail settings, or the salesperson copies it and sends it. If the mail server refuses the email, the window says so. Deleting a demo deletes its link and keeps the request, ready for another one. Deleting a request keeps its demo running, but the link goes with the request.
 
 Both pages need `settings.manage`, which only the Director has.
 

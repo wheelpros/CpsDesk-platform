@@ -1,28 +1,30 @@
 import type { DemoLink } from "@cpsdesk/contracts";
-import { CalendarPlus, CircleStop, Trash2 } from "lucide-react";
+import { CalendarPlus, CircleStop, Link, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { PopupAction } from "@/shared/ui/actions/popup-action";
 import { RowMenu } from "@/shared/ui/actions/row-menu";
 import { EndDemoDialog } from "../change/end-demo-dialog";
 import { ExtendDialog } from "../change/extend-dialog";
+import { ShowLink } from "../link/show-link";
 
-type Change = "extend" | "stop" | "remove";
+type Choice = "show" | "extend" | "stop" | "remove";
 
 const canStop = ({ state }: DemoLink) => state === "active" || state === "not_opened";
 
 export function DemoRowMenu({ demo }: { demo: DemoLink }) {
   const { t } = useTranslation();
-  const [change, setChange] = useState<Change>();
-  const close = () => setChange(undefined);
-  const action = (key: Change, icon: PopupAction["icon"], tone?: "danger"): PopupAction => ({
+  const [choice, setChoice] = useState<Choice>();
+  const close = () => setChoice(undefined);
+  const action = (key: Choice, icon: PopupAction["icon"], tone?: "danger"): PopupAction => ({
     key,
     icon,
     tone,
     label: t(`sales.demos.${key}.action`),
-    onSelect: () => setChange(key),
+    onSelect: () => setChoice(key),
   });
   const actions = [
+    ...(demo.state === "failed" ? [] : [action("show", Link)]),
     ...(demo.canExtend ? [action("extend", CalendarPlus)] : []),
     ...(canStop(demo) ? [action("stop", CircleStop)] : []),
     action("remove", Trash2, "danger"),
@@ -34,9 +36,10 @@ export function DemoRowMenu({ demo }: { demo: DemoLink }) {
         title={t("sales.demos.one")}
         actions={actions}
       />
-      {change === "extend" && <ExtendDialog demo={demo} onClose={close} />}
-      {(change === "stop" || change === "remove") && (
-        <EndDemoDialog way={change} demo={demo} onClose={close} />
+      {choice === "show" && <ShowLink linkId={demo.id} onClose={close} />}
+      {choice === "extend" && <ExtendDialog demo={demo} onClose={close} />}
+      {(choice === "stop" || choice === "remove") && (
+        <EndDemoDialog way={choice} demo={demo} onClose={close} />
       )}
     </>
   );

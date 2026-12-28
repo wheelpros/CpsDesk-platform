@@ -230,6 +230,7 @@ export const AUDIT_ACTIONS = {
   "demo_request.status_changed": action("inquiries"),
   "demo_request.deleted": action("inquiries"),
   "demo_link.created": action("settings", { days: count }),
+  "demo_link.emailed": action("settings"),
   "demo_link.extended": action("settings", { days: count }),
   "demo_link.stopped": action("settings"),
   "demo_link.deleted": action("settings"),

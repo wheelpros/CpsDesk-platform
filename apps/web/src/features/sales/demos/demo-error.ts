@@ -7,6 +7,8 @@ const REASONS: Record<string, string> = {
   demo_gone: "sales.demos.errors.gone",
   demo_already_sent: "sales.demos.errors.alreadySent",
   demo_site_down: "sales.demos.errors.siteDown",
+  demo_not_open: "sales.demos.errors.notOpen",
+  email_not_sent: "sales.demos.errors.emailNotSent",
 };
 
 /** Why a demo couldn't be shown, made or changed. What a 404 means depends on what was asked for. */

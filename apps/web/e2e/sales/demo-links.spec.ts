@@ -1,6 +1,6 @@
 import type { DemoLinkList } from "@cpsdesk/contracts";
 import en from "../../src/locales/en/common.json" with { type: "json" };
-import { sessionFile } from "../support/environment";
+import { latestEmailTo, sessionFile } from "../support/environment";
 import { expect, test, type Page } from "../support/fixtures";
 import { expectFits, fill, isPhone, unique } from "../support/portal";
 import { DESK, forgetRequest, m, salesUrl } from "./sales-desk";
@@ -18,10 +18,13 @@ test.use({ storageState: sessionFile(DESK) });
 test("makes a demo by hand, gives it more time, stops it and deletes it", async ({
   page,
   context,
+  request,
 }, info) => {
   test.setTimeout(COPY_READY_MS * 2);
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   const company = unique("Haddad");
+  const email = `lina.${crypto.randomUUID()}@haddad.example`;
+  const startedAt = new Date();
   const choose = async (action: string) => {
     await row(page, company).getByRole("button").click();
     const role = isPhone(info) ? "button" : "menuitem";
@@ -39,24 +42,35 @@ test("makes a demo by hand, gives it more time, stops it and deletes it", async 
   await expectFits(page);
   await page.getByLabel(demos.form.visitorName, { exact: true }).fill("Lina Haddad");
   await page.getByLabel(demos.form.company, { exact: true }).fill(company);
-  await page.getByLabel(demos.form.email).fill("lina@haddad.example");
+  await page.getByLabel(demos.form.email).fill(email);
   await page.getByLabel(demos.form.type).click();
   await page.getByRole("option", { name: types.marketing_agency }).click();
   await page.getByRole("button", { name: demos.form.submit }).click();
 
-  const link = page.getByLabel(demos.made.label);
+  const link = page.getByLabel(demos.link.label);
   await expect(link).toHaveValue(/\/try\/.+/);
   await expect(dialog(page)).toContainText("Lina Haddad");
+  await expect(dialog(page)).toContainText(email);
   await expectFits(page);
-  await page.getByRole("button", { name: demos.made.copy }).click();
-  await expect(page.getByText(demos.made.copied)).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await link.inputValue());
+  await page.getByRole("button", { name: demos.link.email }).click();
+  await expect(page.getByRole("button", { name: demos.link.emailed })).toBeDisabled();
+  const letter = await latestEmailTo(request, email, startedAt);
+  expect(letter.text).toContain(await link.inputValue());
+  await page.getByRole("button", { name: demos.link.copy }).click();
+  await expect(page.getByText(demos.link.copied)).toBeVisible();
+  const address = await link.inputValue();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(address);
   await page.getByRole("button", { name: en.shared.close }).first().click();
   await expect(dialog(page)).toHaveCount(0);
 
   const demo = row(page, company);
   await expect(demo).toContainText(demos.states.not_opened, { timeout: COPY_READY_MS });
   await expectFits(page);
+
+  await choose(demos.show.action);
+  await expect(link).toHaveValue(address);
+  await expectFits(page);
+  await page.getByRole("button", { name: en.shared.close }).first().click();
 
   await choose(demos.extend.action);
   await page.getByLabel(demos.extend.days).fill("3");

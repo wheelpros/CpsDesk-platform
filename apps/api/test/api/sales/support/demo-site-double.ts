@@ -59,7 +59,7 @@ export async function startDemoSiteDouble() {
       canExtend: true,
     };
     links.set(link.id, link);
-    return { status: 201, body: { link, url: "https://demo.cpsdesk.test/try/a-code" } };
+    return { status: 201, body: { link, url: `${address()}/try/a-code` } };
   };
 
   const server = createServer((request, response) => {
@@ -67,13 +67,14 @@ export async function startDemoSiteDouble() {
       .catch((): Answer => ({ status: 400 }))
       .then(({ status, body }) => response.writeHead(status).end(body && JSON.stringify(body)));
   });
+  const address = () => `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   server.listen(0, "127.0.0.1");
   await once(server, "listening");
 
   return {
     key,
     links,
-    url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
+    url: address(),
     /** What it answers from now on, whatever it is asked. Nothing puts it right again. */
     refuse: (status?: number, code = "internal_error") => {
       refusal = status ? { status, body: { error: { code, message: "" } } } : undefined;

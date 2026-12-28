@@ -1,3 +1,4 @@
+import type { SentDemo } from "@cpsdesk/contracts";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startSalesDesk, type SalesDesk } from "../sales/support/sales-desk";
 import { signIn, startTestApp, hostOf, originOf, type TestApp } from "../support/test-app";
@@ -47,6 +48,23 @@ describe("demo requests across agencies", () => {
         const answer = await desk.ask(method, url, payload, "beta");
         expect(answer.json()).toEqual({ error: { code: "not_found", message: "Not found" } });
       }
+  });
+
+  it("have a demo link nobody else can see or email", async () => {
+    const made = await desk.ask("POST", "/api/sales/demos", demo);
+    const { id } = made.json<SentDemo>().link;
+    for (const linkId of [id, crypto.randomUUID(), "not-an-id"]) {
+      const path = `/api/sales/demos/${linkId}`;
+      const answers = [
+        await desk.ask("GET", `${path}/link`, undefined, "beta"),
+        await desk.ask("POST", `${path}/email`, undefined, "beta"),
+      ];
+      for (const answer of answers) {
+        expect(answer.statusCode).toBe(404);
+        expect(answer.json()).toEqual({ error: { code: "not_found", message: "Not found" } });
+      }
+    }
+    expect(desk.mail.lastTo(demo.email)).toBeUndefined();
   });
 
   it("don't exist on a server that is no sales desk", async () => {

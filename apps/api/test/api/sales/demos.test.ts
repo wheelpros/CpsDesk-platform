@@ -76,6 +76,21 @@ describe("the desk's demos", () => {
     }
   });
 
+  it("shows a link again, but only when asked for that one", async () => {
+    const { link, url, request } = await make("Shown again");
+    const saved = () => desk.ask("GET", `${DEMOS}/${link.id}/link`);
+    expect((await saved()).json()).toEqual({
+      url,
+      visitorName: "Omar Saleh",
+      email: "omar@saleh.example",
+    });
+    expect(JSON.stringify([request, await requestOf("Shown again"), await list()])).not.toContain(
+      url,
+    );
+    await desk.ask("DELETE", `${DEMOS}/${link.id}`);
+    expect((await saved()).statusCode).toBe(404);
+  });
+
   it("is only for the Director", async () => {
     const cookie = await signIn(desk.app, DESK, undefined, demoEmail("super_admin", DESK));
     const headers = { host: hostOf(DESK), origin: originOf(DESK), cookie };

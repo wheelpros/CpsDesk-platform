@@ -61,11 +61,10 @@
       "delete": {
         "action": "Delete",
         "title": "Delete this request?",
-        "body": "The details of {{name}} and your note are deleted for good. A demo already made for them stays.",
+        "body": "The details of {{name}} and your note are deleted for good. A demo already made for them stays, but its link can't be shown again.",
         "done": "Request deleted."
       },
-      "createDemo": "Create demo",
-      "seeDemo": "See demo link"
+      "createDemo": "Create demo"
     },
     "demos": {
       "new": "New demo link",
@@ -92,7 +91,7 @@
         "company": "Company",
         "companyHelp": "Shown as the portal's name",
         "email": "Email",
-        "emailHelp": "For your records, nothing is sent",
+        "emailHelp": "To send them the link, if you want",
         "type": "Sample data for",
         "chooseType": "Choose the closest one",
         "days": "Days",
@@ -101,14 +100,22 @@
       },
       "made": {
         "title": "The link is ready",
-        "body": "Copy it now and send it to {{name}}. For safety it isn't shown again.",
+        "requestMarked": "The request is now marked as Demo sent."
+      },
+      "show": {
+        "action": "Show link"
+      },
+      "link": {
+        "title": "Demo link",
+        "body": "Email it to {{name}} at {{email}}, or copy it and send it yourself.",
         "label": "Personal link",
+        "email": "Send email",
+        "emailed": "Email sent",
+        "emailedTo": "Email sent to {{email}}.",
         "copy": "Copy link",
         "copied": "Link copied.",
         "copyFailed": "The link couldn't be copied. Select it and copy it yourself.",
-        "leaveTitle": "Close without copying?",
-        "leaveBody": "The link isn't shown again. Without it you'd have to create a new one.",
-        "requestMarked": "The request is now marked as Demo sent."
+        "notKept": "This link isn't kept here. Create a new demo link instead."
       },
       "extend": {
         "action": "Give more time",
@@ -137,7 +144,9 @@
         "company": "Enter the company's name.",
         "type": "Choose the type of company.",
         "days": "Enter a whole number from 1 to {{longest}}.",
-        "alreadySent": "This request already has a demo. Close this window to see it."
+        "emailNotSent": "The email couldn't be sent. Copy the link and send it yourself.",
+        "alreadySent": "This request already has a demo. Close this window to see it.",
+        "notOpen": "This demo isn't open now, so its link wasn't emailed."
       },
       "summary": "{{state}}, {{left}}"
     }

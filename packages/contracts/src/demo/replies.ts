@@ -49,7 +49,7 @@ export const demoLinkListSchema = pageOf(demoLinkSchema).extend({
 });
 export type DemoLinkList = z.infer<typeof demoLinkListSchema>;
 
-/** The only time the address is given out: the code in it isn't kept. */
+/** The only time the demo site gives the address out: it doesn't keep the code in it. */
 export const madeDemoLinkSchema = z.object({ link: demoLinkSchema, url: z.url() });
 export type MadeDemoLink = z.infer<typeof madeDemoLinkSchema>;
 

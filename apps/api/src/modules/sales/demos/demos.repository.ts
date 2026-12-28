@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import type { AuditAction, CreateDemo, DemoLink } from "@cpsdesk/contracts";
+import type { AuditAction, CreateDemo, DemoLink, MadeDemoLink } from "@cpsdesk/contracts";
 import {
   and,
   demoRequests,
@@ -31,15 +31,17 @@ export class DemosRepository {
   addRequest(
     agencyId: string,
     visitor: CreateDemo,
-    link: DemoLink,
+    made: MadeDemoLink,
     actor: Actor,
   ): Promise<DemoRequestRow> {
     return withTenant(this.db, agencyId, async (tx) => {
       const [row] = await tx
         .insert(demoRequests)
-        .values({ agencyId, ...sent(visitor, link) })
+        .values({ agencyId, ...sent(visitor, made) })
         .returning();
-      await recordDemo(tx, agencyId, actor, "demo_link.created", link, { days: link.days });
+      await recordDemo(tx, agencyId, actor, "demo_link.created", made.link, {
+        days: made.link.days,
+      });
       return row!;
     });
   }
@@ -49,17 +51,19 @@ export class DemosRepository {
     agencyId: string,
     id: string,
     visitor: CreateDemo,
-    link: DemoLink,
+    made: MadeDemoLink,
     actor: Actor,
   ): Promise<DemoRequestRow | null> {
     return withTenant(this.db, agencyId, async (tx) => {
       const [row] = await tx
         .update(demoRequests)
-        .set(sent(visitor, link))
+        .set(sent(visitor, made))
         .where(and(eq(demoRequests.id, id), isNull(demoRequests.demoLinkId)))
         .returning();
       if (!row) return null;
-      await recordDemo(tx, agencyId, actor, "demo_link.created", link, { days: link.days });
+      await recordDemo(tx, agencyId, actor, "demo_link.created", made.link, {
+        days: made.link.days,
+      });
       return row;
     });
   }
@@ -76,12 +80,12 @@ export class DemosRepository {
     );
   }
 
-  hasRequestFor(agencyId: string, id: string): Promise<boolean> {
-    return withTenant(
-      this.db,
-      agencyId,
-      async (tx) => (await tx.$count(demoRequests, eq(demoRequests.demoLinkId, id))) > 0,
-    );
+  /** The request a demo was made for. */
+  findRequestOf(agencyId: string, linkId: string): Promise<DemoRequestRow | null> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      const [row] = await tx.select().from(demoRequests).where(eq(demoRequests.demoLinkId, linkId));
+      return row ?? null;
+    });
   }
 
   /** The request stays, ready for another demo. */
@@ -89,7 +93,7 @@ export class DemosRepository {
     await withTenant(this.db, agencyId, async (tx) => {
       const [request] = await tx
         .update(demoRequests)
-        .set({ demoLinkId: null })
+        .set({ demoLinkId: null, demoLinkUrl: null })
         .where(eq(demoRequests.demoLinkId, id))
         .returning({ company: demoRequests.company });
       const company = request?.company ?? null;
@@ -99,13 +103,17 @@ export class DemosRepository {
 }
 
 /** A request once its demo is made, with the visitor's details as they were typed for it. */
-const sent = ({ visitorName: name, company, email, businessType }: CreateDemo, link: DemoLink) => ({
+const sent = (
+  { visitorName: name, company, email, businessType }: CreateDemo,
+  { link, url }: MadeDemoLink,
+) => ({
   name,
   company,
   email,
   businessType,
   status: "demo_sent" as const,
   demoLinkId: link.id,
+  demoLinkUrl: url,
 });
 
 /** The link lives in the demo site's database, so its company is given here rather than looked up. */

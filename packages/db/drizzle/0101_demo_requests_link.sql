@@ -1,0 +1,2 @@
+ALTER TABLE "demo_requests" ADD COLUMN "demo_link_url" text;--> statement-breakpoint
+ALTER TABLE "demo_requests" ADD CONSTRAINT "demo_requests_demo_link_url_length" CHECK (char_length("demo_requests"."demo_link_url") <= 300);
