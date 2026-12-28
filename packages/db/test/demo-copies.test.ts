@@ -14,8 +14,9 @@ import {
   removeDemoCopy,
   syncDemoCopies,
 } from "../src/demo-copies";
-import { agencies, agencyNames, demoCopies, demoLinks } from "../src/schema";
+import { agencies, agencyNames, demoCopies, demoLinks, users } from "../src/schema";
 import { sampleSets } from "../src/seed/showcase";
+import { people } from "../src/seed/showcase/shared/people";
 import { agencyRows } from "../src/testing";
 import { postgresError } from "./support/postgres-error";
 import { seededDatabase } from "./support/seeded-database";
@@ -79,6 +80,15 @@ describe("a visitor's copy", () => {
     expect(await linkOf("first000")).toMatchObject({ copyAgencyId: first });
     const rows = await agencyRows(db.owner.db, first);
     expect(Object.keys(rows)).toEqual(expect.arrayContaining(["demo_copies", "projects", "users"]));
+  });
+
+  it("has the visitor as its Director, and sample people in the other roles", async () => {
+    const staff = await withTenant(db.app.db, first, (tx) =>
+      tx.select().from(users).where(eq(users.kind, "staff")),
+    );
+    const nameOf = (email: string) => staff.find((person) => person.email === email)?.name;
+    expect(nameOf("director@demo.test")).toBe("Lina Haddad");
+    expect(nameOf("admin@demo.test")).toBe(people.admin.ar);
   });
 
   it("goes with every row, leaving the other copy and agencies as they were", async () => {

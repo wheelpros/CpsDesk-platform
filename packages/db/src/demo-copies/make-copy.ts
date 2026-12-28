@@ -23,8 +23,16 @@ export async function makeDemoCopy(
     await tx.update(demoLinks).set({ copyAgencyId: id }).where(eq(demoLinks.id, link.id));
     return id;
   });
-  await fillDemo(db, copyId, sample, password);
+  await fillDemo(db, copyId, ledBy(link.visitorName, sample), password);
   return copyId;
+}
+
+/** Visitors are the Director of their own demo, under their own name. Everyone else in it is made up. */
+function ledBy(visitorName: string, sample: SampleSet): SampleSet {
+  const people = sample.cast.people.map((person) =>
+    person.role === "director" ? { ...person, name: visitorName } : person,
+  );
+  return { ...sample, cast: { ...sample.cast, people } };
 }
 
 async function insertCopy(tx: TenantTx, link: DemoLinkWork, { cast }: SampleSet) {

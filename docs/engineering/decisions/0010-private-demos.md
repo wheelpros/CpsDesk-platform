@@ -15,7 +15,7 @@ The link's code is 128 random bits. The demo site stores only its hash and gives
 ## Consequences
 
 - Whoever has the link can enter, colleagues included. That is wanted. Stopping the demo signs everyone out at once.
-- Visitors' names and companies are personal data. They live in `demo_links`, no page of the demo site lists them, only the sales desk's server can read them there, and deleting a link deletes them. How to reach a visitor is kept on the sales desk alone. Session recordings of the demo mask them.
+- Visitors' names and companies are personal data. They live in `demo_links` and in the visitor's own copy, which carries the company's name and has the visitor as its Director. No page of the demo site lists them, only the sales desk's server can read them there, and deleting a link deletes them and the copy. How to reach a visitor is kept on the sales desk alone. Session recordings of the demo mask them.
 - Copies send no email, connect no AI apps and store no uploads, so a visitor can't use one to reach anyone else.
 - The keeper holds the owner's login. Give its variables the same care as the database's own password, and never add them to the API.
 - New sample text needs all six languages, and no two entries may share a wording with different translations. `demo-text.test.ts` checks both.
