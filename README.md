@@ -215,7 +215,7 @@ All pending migrations run in one transaction, so a failure leaves the old schem
 
 ### Demo site
 
-A demo site sets `DEMO_MODE=true`: every signed-in page then shows a bar to switch to any account in the agency, so a visitor can see each role's view. The sample data is stored in one language, and the API shows it in the reader's language (English for one the portal doesn't speak): every seeded value has all six languages, in `packages/db/src/seed/data/translations/` and `packages/db/src/seed/showcase/`, and a test fails when one is missing. Leave it unset on a real portal.
+A demo site sets `DEMO_MODE=true`: every signed-in page then shows a bar to switch between the roles, so a visitor can see each one's view. It lists every role once and names nobody, except the visitor as the Director of their own private demo. The account menu and the profile page do the same. The sample data is stored in one language, and the API shows it in the reader's language (English for one the portal doesn't speak): every seeded value has all six languages, in `packages/db/src/seed/data/translations/` and `packages/db/src/seed/showcase/`, and a test fails when one is missing. Leave it unset on a real portal.
 
 A demo site's own database gets the showcase once: a marketing agency in Riyadh with five clients, eight projects, meetings, chats, posts, forms, an inquiry, shared files and a photo for everyone, written through the API so tracking and notifications fill in too. Run it in the API container, with `DATABASE_OWNER_URL` set; `DEMO_RESET=yes` empties the demo database first, to start over (it refuses on a database holding any other agency). Sign in as `director@demo.test` with the seed password:
 

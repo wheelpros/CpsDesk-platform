@@ -2,6 +2,7 @@ import { BriefcaseBusiness, Building2, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { MyProfile } from "@cpsdesk/contracts";
 import { useSignedInUser } from "@/features/auth/use-session";
+import { useSampleRole } from "@/features/demo/accounts/use-sample-role";
 import { Badge } from "@/shared/ui/badge";
 import type { ImageDraft } from "@/shared/ui/image-field/use-image-draft";
 import { IdentityCard, IdentityFact } from "@/shared/ui/settings/identity-card";
@@ -16,9 +17,10 @@ interface ProfileIdentityProps {
 export function ProfileIdentity({ profile, image, isPending }: ProfileIdentityProps) {
   const { t } = useTranslation();
   const role = useRoleLabel(profile);
+  const name = useSampleRole() ?? profile.name;
   return (
     <IdentityCard
-      name={profile.name}
+      name={name}
       image={image}
       kind="photo"
       imageLabels={{
@@ -27,7 +29,7 @@ export function ProfileIdentity({ profile, image, isPending }: ProfileIdentityPr
         remove: t("profile.photo.remove"),
       }}
       isPending={isPending}
-      badge={role && <Badge size="sm">{role}</Badge>}
+      badge={role && role !== name && <Badge size="sm">{role}</Badge>}
     >
       {profile.company && (
         <IdentityFact icon={<Building2 aria-hidden />}>

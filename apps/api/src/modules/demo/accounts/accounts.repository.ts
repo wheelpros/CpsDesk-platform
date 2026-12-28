@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { and, eq, users, withTenant, type Db } from "@cpsdesk/db";
+import { and, asc, eq, users, withTenant, type Db } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 
@@ -8,9 +8,14 @@ import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 export class DemoAccountsRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
+  /** The longest-standing first. */
   activeAccounts(agencyId: string): Promise<UserRow[]> {
     return withTenant(this.db, agencyId, (tx) =>
-      tx.select().from(users).where(eq(users.status, "active")),
+      tx
+        .select()
+        .from(users)
+        .where(eq(users.status, "active"))
+        .orderBy(asc(users.createdAt), asc(users.id)),
     );
   }
 

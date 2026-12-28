@@ -2,7 +2,7 @@ import { useId, type ReactNode } from "react";
 
 interface SettingGroupProps {
   title: string;
-  hint: string;
+  hint?: string;
   /** Under the hint, such as how many places are used. */
   aside?: ReactNode;
   children: ReactNode;
@@ -20,7 +20,7 @@ export function SettingGroup({ title, hint, aside, children }: SettingGroupProps
         <h3 id={titleId} className="text-base font-bold">
           {title}
         </h3>
-        <p className="mt-1 text-[13px] leading-normal text-ink-muted">{hint}</p>
+        {hint && <p className="mt-1 text-[13px] leading-normal text-ink-muted">{hint}</p>}
         {aside}
       </div>
       <div className="min-w-0">{children}</div>

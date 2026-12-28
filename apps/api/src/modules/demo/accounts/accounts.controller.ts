@@ -26,7 +26,7 @@ export class DemoAccountsController {
 
   @Get()
   list(@CurrentAgency() agency: AgencyRow): Promise<DemoAccount[]> {
-    return this.demo.list(agency.id);
+    return this.demo.list(agency);
   }
 
   @Post("switch")

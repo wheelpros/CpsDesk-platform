@@ -1,6 +1,7 @@
 import { Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
+import { useSampleRole } from "@/features/demo/accounts/use-sample-role";
 import { Button } from "@/shared/ui/button";
 import { DropdownMenu, DropdownMenuTrigger } from "@/shared/ui/dropdown-menu";
 import { useSidebar } from "@/shared/ui/sidebar";
@@ -16,6 +17,7 @@ import { AccountMenuContent } from "./account-menu-content";
 export function PhoneTopBar() {
   const { t } = useTranslation();
   const user = useSignedInUser();
+  const name = useSampleRole() ?? user.name;
   const { mode, isDrawerOpen, setDrawerOpen, drawerTriggerRef } = useSidebar();
   const unread = useShellCounts().notifications ?? 0;
   if (mode !== "drawer") return null;
@@ -43,10 +45,10 @@ export function PhoneTopBar() {
       {/* Not modal, like the sidebar's account menu: the page stays readable. */}
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger
-          aria-label={user.name}
+          aria-label={name}
           className="grid size-10 place-items-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-focus/30"
         >
-          <AccountAvatar name={user.name} />
+          <AccountAvatar name={name} />
         </DropdownMenuTrigger>
         <AccountMenuContent
           side="bottom"

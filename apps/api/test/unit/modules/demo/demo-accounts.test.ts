@@ -29,7 +29,7 @@ describe("DemoAccountsService outside demo mode", () => {
   const browser = { userAgent: null, deviceToken: null };
 
   it("hides the account list", async () => {
-    await expect(service.list("agency")).rejects.toThrow(NotFoundException);
+    await expect(service.list({} as AgencyRow)).rejects.toThrow(NotFoundException);
   });
 
   it("refuses to switch before looking anything up", async () => {

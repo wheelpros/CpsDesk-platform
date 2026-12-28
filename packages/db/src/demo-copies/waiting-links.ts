@@ -5,6 +5,7 @@ import { demoLinks } from "../schema";
 const columns = {
   id: demoLinks.id,
   agencyId: demoLinks.agencyId,
+  visitorName: demoLinks.visitorName,
   company: demoLinks.company,
   businessType: demoLinks.businessType,
   copySubdomain: demoLinks.copySubdomain,

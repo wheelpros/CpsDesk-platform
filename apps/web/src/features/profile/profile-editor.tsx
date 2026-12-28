@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import type { MyProfile } from "@cpsdesk/contracts";
+import { useSampleRole } from "@/features/demo/accounts/use-sample-role";
 import { useAgency } from "@/shared/agency/agency-context";
 import { Card } from "@/shared/ui/card";
 import { useImageDraft } from "@/shared/ui/image-field/use-image-draft";
@@ -19,6 +20,8 @@ import { TwoStepGroup } from "./two-step/two-step-group";
 export function ProfileEditor({ profile }: { profile: MyProfile }) {
   const queryClient = useQueryClient();
   const { demo } = useAgency();
+  const hasName = useSampleRole() === null;
+  const hasJobTitle = profile.company !== null;
   const image = useImageDraft(profile.photoUrl);
   const form = useForm<ContactValues>({
     resolver: zodResolver(contactForm),
@@ -43,7 +46,14 @@ export function ProfileEditor({ profile }: { profile: MyProfile }) {
     <>
       <ProfileIdentity profile={profile} image={image} isPending={draft.isPending} />
       <Card>
-        <ContactForm form={form} hasJobTitle={profile.company !== null} onSubmit={draft.onSave} />
+        {(hasName || hasJobTitle) && (
+          <ContactForm
+            form={form}
+            hasName={hasName}
+            hasJobTitle={hasJobTitle}
+            onSubmit={draft.onSave}
+          />
+        )}
         <SecurityGroup email={profile.email} />
         {!demo && <TwoStepGroup />}
         {!demo && <DevicesGroup />}

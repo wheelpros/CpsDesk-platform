@@ -5,15 +5,15 @@ import { DEMO_BUSINESS_TYPES } from "./requests";
 
 export const demoAccountSchema = z.object({
   id: z.uuid(),
-  name: z.string(),
-  email: z.string(),
   kind: z.enum(["staff", "client"]),
   /** Staff only: director, super_admin, admin or account_manager. */
   role: z.string().nullable(),
+  /** The visitor's, on the Director of their own demo. Sample people go by their role alone. */
+  name: z.string().nullable(),
 });
 export type DemoAccount = z.infer<typeof demoAccountSchema>;
 
-/** Staff first, from the Director down, then clients. */
+/** One account for each role, from the Director down to the client. */
 export const demoAccountsSchema = z.array(demoAccountSchema);
 
 /** Where a personal link stands. A stopped or ended one can be given more time while its demo is kept. */
