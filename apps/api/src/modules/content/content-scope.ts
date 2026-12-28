@@ -25,9 +25,13 @@ export const postStage = sql<ContentStage>`case
   when "content_posts"."date" is not null and ${postGoesLiveAt} > now() then 'scheduled'
   else 'live' end`;
 
+export const isTeammate = (userId: string) => sql<boolean>`exists (select 1
+  from content_teammates ct
+  where ct.post_id = "content_posts"."id" and ct.user_id = ${userId})`;
+
+/** The author or a teammate. */
 export const isOnPost = (userId: string) => sql<boolean>`("content_posts"."created_by" = ${userId}
-  or exists (select 1 from content_teammates ct
-    where ct.post_id = "content_posts"."id" and ct.user_id = ${userId}))`;
+  or ${isTeammate(userId)})`;
 
 export const isOnClientTeam = (userId: string) => sql<boolean>`exists (select 1 from client_staff cs
   where cs.client_account_id = "content_posts"."client_account_id" and cs.user_id = ${userId})`;
@@ -44,17 +48,12 @@ export const waitsFor = (userId: string) => sql<boolean>`exists (
   where r.post_id = "content_posts"."id" and r.outcome is null
     and (r.asked_user_id is null or r.asked_user_id = ${userId}))`;
 
-/** A draft stays with its author; the people on it see it once it moves on. */
-const staffSees = (userId: string) => sql<boolean>`("content_posts"."created_by" = ${userId}
-  or (${postStage} <> 'draft' and exists (select 1 from content_teammates ct
-    where ct.post_id = "content_posts"."id" and ct.user_id = ${userId})))`;
-
 /**
  * The posts a viewer may see. Staff: every post with content.view_all,
- * otherwise see staffSees. Clients: see clientSees.
+ * otherwise those they are on, drafts included. Clients: see clientSees.
  */
 export function postScope(viewer: ContentViewer): SQL | undefined {
   if (viewer.kind === "client") return clientSees(viewer.clientAccountId);
   if (viewer.holds.has("content.view_all")) return undefined;
-  return staffSees(viewer.id);
+  return isOnPost(viewer.id);
 }

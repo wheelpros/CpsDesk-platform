@@ -42,9 +42,9 @@ describe("content.assigned", () => {
     expect(await about(bed.as.admin, type, id)).toMatchObject([{ gone: true }]);
   });
 
-  it("waits until a draft is published, when the team can open it", async () => {
+  it("comes with a draft, which the team can open, and isn't repeated once it is published", async () => {
     const id = await createPost(bed, bed.as.superAdmin, { teammates: on(bed.ids.admin) });
-    expect(await about(bed.as.admin, type, id)).toEqual([]);
+    expect(await about(bed.as.admin, type, id)).toHaveLength(1);
     await update(id, { teammates: on(bed.ids.admin) });
     expect(await about(bed.as.admin, type, id)).toHaveLength(1);
   });
@@ -82,7 +82,7 @@ describe("projects.phase_assigned", () => {
     ...overrides,
   });
 
-  it("tells each newcomer once, waits for a draft, and goes with the phase", async () => {
+  it("tells each newcomer once, on a draft too, and goes with the phase", async () => {
     const projectId = await createProject({
       title: "App redesign",
       memberIds: [bed.ids.admin, bed.ids.superAdmin, bed.ids.director],
@@ -90,7 +90,7 @@ describe("projects.phase_assigned", () => {
     const phases = `/api/projects/${projectId}/phases`;
     const draft = phaseBody({ publishNow: false, teammates: on(bed.ids.admin, bed.ids.director) });
     const id = (await ok(bed.f.call(bed.as.director, "POST", phases, draft))).json().id;
-    expect(await about(bed.as.admin, type, id)).toEqual([]);
+    expect(await about(bed.as.admin, type, id)).toHaveLength(1);
 
     const update = async (teammates: object[]) => {
       const { version } = (await bed.f.call(bed.as.director, "GET", `${phases}/${id}`)).json();

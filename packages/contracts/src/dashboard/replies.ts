@@ -1,6 +1,8 @@
 /* What the dashboard shows: the staff member's own work, the team's, and a client's calendar. */
 import { z } from "zod";
 import { estimateFields } from "../shared/estimates";
+import { postInputSchema } from "../content/inputs";
+import { phaseInputSchema } from "../phases/inputs";
 import { assignmentStatusSchema } from "../phases/replies";
 import { reportStageSchema } from "../reports/replies";
 
@@ -44,6 +46,10 @@ const taskFields = {
   overdue: z.boolean(),
 };
 
+/** What was given to people to fill in and is still empty; nothing while their inputs are locked. */
+const missingPhaseInputs = z.array(phaseInputSchema);
+const missingPostInputs = z.array(postInputSchema);
+
 /** A phase the signed-in person is on, with their own progress. */
 const myPhaseTaskSchema = z.object({
   type: z.literal("phase"),
@@ -51,6 +57,7 @@ const myPhaseTaskSchema = z.object({
   projectId: z.uuid(),
   projectTitle: z.string(),
   clientName: z.string(),
+  missing: missingPhaseInputs,
   ...estimateFields,
   ...taskFields,
 });
@@ -61,6 +68,7 @@ const myContentTaskSchema = z.object({
   postId: z.uuid(),
   /** Null for a public post. */
   clientName: z.string().nullable(),
+  missing: missingPostInputs,
   ...estimateFields,
   ...taskFields,
 });
@@ -129,6 +137,7 @@ const teamPhaseTaskSchema = z.object({
   projectId: z.uuid(),
   projectTitle: z.string(),
   clientName: z.string(),
+  missing: missingPhaseInputs,
   ...teamTaskFields,
 });
 
@@ -138,6 +147,7 @@ const teamContentTaskSchema = z.object({
   postId: z.uuid(),
   /** Null for a public post. */
   clientName: z.string().nullable(),
+  missing: missingPostInputs,
   ...teamTaskFields,
 });
 

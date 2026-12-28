@@ -26,7 +26,7 @@ export const clientPhaseRow = ({
 
 export const staffPhaseRow =
   (viewer: StaffViewer) =>
-  ({ phase, visibility, cover }: PhaseListRow): StaffPhasePage["items"][number] => ({
+  ({ phase, visibility, isOnPhase, cover }: PhaseListRow): StaffPhasePage["items"][number] => ({
     id: phase.id,
     title: phase.title,
     date: phase.date,
@@ -35,5 +35,5 @@ export const staffPhaseRow =
     isComplete: phase.isComplete,
     coverUrl: coverUrlOf(cover),
     approval: phase.approval,
-    canEdit: canEditPhase(viewer, phase),
+    canEdit: isOnPhase || canEditPhase(viewer, phase),
   });

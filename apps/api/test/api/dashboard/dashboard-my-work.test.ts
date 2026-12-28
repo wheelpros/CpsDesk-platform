@@ -39,9 +39,10 @@ beforeAll(async () => {
     teammates: on,
   });
   await makePhase(f, director, projectId, {
-    title: "Someone's draft",
+    title: "Draft with my part",
     publishNow: false,
     teammates: on,
+    inputs: ["description", "cover"],
   });
   await makePhase(f, director, projectId, { title: "Not mine", teammates: [] });
   await setMyStatus(f, worker.cookie, projectId, started, "in_progress");
@@ -69,6 +70,7 @@ describe("my work on the staff dashboard", () => {
     ).toEqual([
       ["Overdue copy", "todo", "2020-01-01"],
       ["Dated by day", "todo", "2099-02-01"],
+      ["Draft with my part", "todo", null],
       ["Undated brief", "todo", null],
       ["Started layouts", "in_progress", "2099-01-01"],
       ["Finished kickoff", "done", "2020-01-01"],
@@ -79,7 +81,7 @@ describe("my work on the staff dashboard", () => {
       clientName: "Northwind Trading",
       overdue: true,
     });
-    expect(work.counts).toEqual({ todo: 3, in_progress: 1, done: 1 });
+    expect(work.counts).toEqual({ todo: 4, in_progress: 1, done: 1 });
     expect(work.overdue).toBe(1);
     expect(work.projects).toBe(1);
   });
@@ -87,20 +89,19 @@ describe("my work on the staff dashboard", () => {
   it("ends its eight-week trend on today's figures", async () => {
     const work = (await myWork(worker.cookie)).json();
     expect(work.trend.weeks).toHaveLength(8);
-    expect(work.trend.open.at(-1)).toBe(4);
+    expect(work.trend.open.at(-1)).toBe(5);
     expect(work.trend.inProgress.at(-1)).toBe(1);
     expect(work.trend.overdue.at(-1)).toBe(1);
     expect(work.doneThisWeek).toBe(1);
     expect(work.trend.done.at(-1)).toBe(1);
   });
 
-  it("shows drafts only to those who may see them", async () => {
-    const titles = async () =>
-      (await myWork(worker.cookie)).json().items.map((i: { title: string }) => i.title);
-    expect(await titles()).not.toContain("Someone's draft");
-    await f.grant(worker.id, "tasks.see_drafts");
-    expect(await titles()).toContain("Someone's draft");
-    await f.grant(worker.id, "tasks.see_drafts", false);
+  it("shows the drafts I'm on, with what I still have to add", async () => {
+    const { items } = (await myWork(worker.cookie)).json();
+    const missing = (title: string) =>
+      items.find((item: { title: string }) => item.title === title).missing;
+    expect(missing("Draft with my part")).toEqual(["description", "cover"]);
+    expect(missing("Undated brief")).toEqual([]);
   });
 
   it("is empty for someone on no phases", async () => {

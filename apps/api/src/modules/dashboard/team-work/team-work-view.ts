@@ -1,9 +1,16 @@
-import type { TeamMember, TeamPerson, TeamWork, TeamWorkItem } from "@cpsdesk/contracts";
+import {
+  PHASE_INPUTS,
+  type TeamMember,
+  type TeamPerson,
+  type TeamWork,
+  type TeamWorkItem,
+} from "@cpsdesk/contracts";
 import { photoUrlOf } from "../../photos/photo-url";
 import { teamReportItems } from "../reports/team-reports";
 import { buildTrend } from "../trend/build-trend";
 import { byStatusThenDue, countByStatus, isOverdue } from "../work-order";
 import type { TeamAssignmentRow, TeamPhaseRow, TeamSnapshot } from "./team-work.repository";
+import { missingFrom } from "./team-missing";
 import { teamStatus } from "./team-status";
 import { leadItems, otherPeople, postItems } from "./team-other-items";
 import { teamTimelines } from "./team-trend";
@@ -15,10 +22,10 @@ const toPerson = (row: TeamAssignmentRow): TeamPerson => ({
   status: row.status,
 });
 
-function peopleByPhase(assignments: readonly TeamAssignmentRow[]): Map<string, TeamPerson[]> {
-  const byPhase = new Map<string, TeamPerson[]>();
+function teamsByPhase(assignments: readonly TeamAssignmentRow[]) {
+  const byPhase = new Map<string, TeamAssignmentRow[]>();
   for (const row of assignments) {
-    byPhase.set(row.phaseId, [...(byPhase.get(row.phaseId) ?? []), toPerson(row)]);
+    byPhase.set(row.phaseId, [...(byPhase.get(row.phaseId) ?? []), row]);
   }
   return byPhase;
 }
@@ -29,12 +36,12 @@ function peopleByPhase(assignments: readonly TeamAssignmentRow[]): Map<string, T
  */
 function toItem(
   phase: TeamPhaseRow,
-  people: TeamPerson[],
+  team: readonly TeamAssignmentRow[],
   person: string | undefined,
   today: string,
 ): TeamWorkItem & { type: "phase" } {
-  const own = person ? people.find((p) => p.userId === person)?.status : undefined;
-  const statuses = people.map((p) => p.status);
+  const own = person ? team.find((row) => row.userId === person)?.status : undefined;
+  const statuses = team.map((row) => row.status);
   const status = own ?? teamStatus(statuses, phase.isComplete);
   return {
     type: "phase",
@@ -46,12 +53,13 @@ function toItem(
     dueDate: phase.dueDate,
     status,
     overdue: isOverdue(status, phase.dueDate, today),
-    people,
+    missing: missingFrom(PHASE_INPUTS, team, person),
+    people: team.map(toPerson),
   };
 }
 
 function everyoneOn(
-  assignments: readonly Omit<TeamAssignmentRow, "phaseId" | "status">[],
+  assignments: readonly Omit<TeamAssignmentRow, "phaseId" | "status" | "missing">[],
 ): TeamMember[] {
   const members = new Map<string, TeamMember>();
   for (const row of assignments) {
@@ -71,11 +79,11 @@ export function presentTeamWork(
   now: Date,
   today: string,
 ): TeamWork {
-  const byPhase = peopleByPhase(snapshot.assignments);
+  const byPhase = teamsByPhase(snapshot.assignments);
   const phaseItems = snapshot.phases
-    .map((phase) => ({ phase, people: byPhase.get(phase.phaseId) ?? [] }))
-    .filter(({ people }) => !person || people.some((p) => p.userId === person))
-    .map(({ phase, people }) => toItem(phase, people, person, today));
+    .map((phase) => ({ phase, team: byPhase.get(phase.phaseId) ?? [] }))
+    .filter(({ team }) => !person || team.some((row) => row.userId === person))
+    .map(({ phase, team }) => toItem(phase, team, person, today));
   const items = [
     ...phaseItems,
     ...postItems(snapshot.posts, snapshot.postParts, person, today),

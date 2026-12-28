@@ -8,10 +8,11 @@ import type { Upload } from "../../../core/storage/upload/read-upload";
 import type { WebpImage } from "../../../core/storage/image/reencode-image";
 import { toStoredImage } from "../../../core/storage/image/stored-image";
 import { StorageService } from "../../../core/storage/storage.service";
-import { canEditPost } from "../content-rules";
-import { ContentViewerService } from "../content-viewer";
+import { ownPartError } from "../../assignments/own-part-refusal";
+import { canEditPost, postInputLock } from "../content-rules";
+import { ContentViewerService, type StaffViewer } from "../content-viewer";
 import { factsOf, PostsService } from "../posts/posts.service";
-import type { ContentFileRow } from "../posts/posts.repository";
+import type { ContentFileRow, PostRecord } from "../posts/posts.repository";
 import { ContentFilesRepository } from "./content-files.repository";
 
 interface Prepared {
@@ -42,7 +43,7 @@ export class ContentFilesService {
     upload: Upload,
     actor: Actor,
   ): Promise<Post> {
-    await this.editable(agencyId, user, postId);
+    await this.changeable(agencyId, user, postId, kind);
     return this.store(agencyId, user, postId, kind, await prepare(kind, upload), actor);
   }
 
@@ -54,7 +55,7 @@ export class ContentFilesService {
     actor: Actor,
     onRollback: (cleanup: () => Promise<void>) => void,
   ) {
-    await this.editable(agencyId, user, postId);
+    await this.changeable(agencyId, user, postId, "image");
     return this.store(
       agencyId,
       user,
@@ -97,8 +98,11 @@ export class ContentFilesService {
     fileId: string,
     actor: Actor,
   ): Promise<Post> {
-    await this.editable(agencyId, user, postId);
-    if (!isUuid(fileId)) throw notFound();
+    const viewer = await this.viewers.staff(agencyId, user);
+    const record = await this.posts.visible(agencyId, viewer, postId);
+    const file = record.files.find(({ id }) => id === fileId);
+    if (!file) throw notFound();
+    allowChange(viewer, record, file.purpose);
     const key = await this.files.remove(agencyId, postId, fileId, actor);
     if (!key) throw notFound();
     await this.storage.removeQuietly([key]);
@@ -117,13 +121,19 @@ export class ContentFilesService {
     return { file, bytes };
   }
 
-  private async editable(agencyId: string, user: UserRow, postId: string) {
+  private async changeable(agencyId: string, user: UserRow, postId: string, kind: ContentFileKind) {
     const viewer = await this.viewers.staff(agencyId, user);
-    const record = await this.posts.visible(agencyId, viewer, postId);
-    if (!canEditPost(viewer, factsOf(record))) {
-      throw new ForbiddenException("You can't edit this post");
-    }
+    allowChange(viewer, await this.posts.visible(agencyId, viewer, postId), kind);
   }
+}
+
+/** Whoever edits the whole post, and a teammate given this list while their inputs are open. */
+function allowChange(viewer: StaffViewer, record: PostRecord, kind: ContentFileKind) {
+  if (canEditPost(viewer, factsOf(record))) return;
+  const part = record.teammates.find((mate) => mate.id === viewer.id);
+  if (!part) throw new ForbiddenException("You can't edit this post");
+  if (!part.inputs.includes(kind)) throw ownPartError({ refusal: "not_given" }, "post");
+  if (postInputLock(record.post)) throw ownPartError({ refusal: "locked" }, "post");
 }
 
 const isImageKind = (kind: ContentFileKind) =>

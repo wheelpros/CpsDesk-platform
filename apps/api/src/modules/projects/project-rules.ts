@@ -1,3 +1,4 @@
+import type { ApprovalState, InputLock } from "@cpsdesk/contracts";
 import type { StaffViewer } from "./project-viewer";
 
 /*
@@ -38,8 +39,23 @@ export function canAddPhase(viewer: StaffViewer, isMember: boolean): boolean {
   return viewer.holds.has("tasks.write") || isMember;
 }
 
+/** Editing the whole phase. Everyone else on it changes only the inputs they were given (see phaseInputLock). */
 export function canEditPhase(viewer: StaffViewer, phase: PhaseAuthorship): boolean {
   return viewer.holds.has("tasks.edit_any") || phase.createdBy === viewer.id;
+}
+
+/**
+ * Teammates' inputs close while the client reviews the phase and once it is
+ * live, and open again when the client asks for changes. A phase that is only
+ * scheduled is still being worked on.
+ */
+export function phaseInputLock(phase: {
+  approval: ApprovalState | null;
+  isLive: boolean;
+}): InputLock | null {
+  if (phase.approval === "pending") return "review";
+  if (phase.approval === "changes_requested") return null;
+  return phase.isLive ? "published" : null;
 }
 
 /** Asking the client to approve a phase, and taking that back: tasks.ask_approval, on a phase one may edit. */
@@ -59,7 +75,7 @@ export function canEditNotes(viewer: StaffViewer, phase: PhaseAuthorship): boole
   );
 }
 
-/** Drafts: all of them with tasks.see_drafts or as the acting manager, otherwise only one's own. */
+/** Every draft with tasks.see_drafts or as the acting manager, otherwise one's own and those one works on. */
 export function seesEveryDraft(viewer: StaffViewer, project: ProjectOwnership): boolean {
   return viewer.holds.has("tasks.see_drafts") || isActingManager(viewer, project);
 }
@@ -67,9 +83,12 @@ export function seesEveryDraft(viewer: StaffViewer, project: ProjectOwnership): 
 export function canSeePhase(
   viewer: StaffViewer,
   project: ProjectOwnership,
-  phase: PhaseAuthorship,
+  phase: PhaseAuthorship & { isOnPhase: boolean },
 ): boolean {
   return (
-    phase.status === "published" || phase.createdBy === viewer.id || seesEveryDraft(viewer, project)
+    phase.status === "published" ||
+    phase.createdBy === viewer.id ||
+    phase.isOnPhase ||
+    seesEveryDraft(viewer, project)
   );
 }

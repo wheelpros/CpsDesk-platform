@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { afterAll, beforeAll } from "vitest";
-import { eq, storedFiles, withTenant } from "@cpsdesk/db";
+import { eq, storedFiles, users, withTenant } from "@cpsdesk/db";
 import { multipartFile } from "../support/multipart";
 import { signInAs } from "../support/people";
 import { projectBody, projectFixtures, type ProjectFixtures } from "../support/project-fixtures";
@@ -20,6 +20,7 @@ export function projectFileFixture() {
   let director: string;
   let manager: string;
   let admin: string;
+  let adminId: string;
   let client: string;
   let projectId: string;
 
@@ -30,6 +31,10 @@ export function projectFileFixture() {
     manager = await signInAs(testApp.app, "account_manager");
     admin = await signInAs(testApp.app, "admin");
     client = await signInAs(testApp.app, "client");
+    const [person] = await withTenant(f.owner.db, f.acmeId, (tx) =>
+      tx.select({ id: users.id }).from(users).where(eq(users.email, "admin@acme.test")),
+    );
+    adminId = person!.id;
     projectId = await newProject();
   }, 240_000);
 
@@ -102,6 +107,7 @@ export function projectFileFixture() {
     director,
     manager,
     admin,
+    adminId,
     client,
     projectId,
     newProject,

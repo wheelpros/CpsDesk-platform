@@ -6,6 +6,7 @@ import {
   canEditPost,
   canManagePost,
   canPublish,
+  postInputLock,
 } from "../../../../src/modules/content/content-rules";
 import type { StaffViewer } from "../../../../src/modules/content/content-viewer";
 
@@ -14,31 +15,45 @@ const viewer = (...holds: Permission[]): StaffViewer => ({
   id: "me",
   holds: new Set(["pages.content", ...holds]),
 });
-const post = (status: "draft" | "published", isOnPost = false) => ({
+const post = (status: "draft" | "published", createdBy = "someone else") => ({
   status,
-  isOnPost,
+  createdBy,
   clientAccountId: "client" as string | null,
   isOnClientTeam: true,
 });
 
 describe("editing a post", () => {
-  it("opens drafts to the people on them and to holders of content.edit", () => {
+  it("opens drafts to their author and to holders of content.edit", () => {
     expect(canEditPost(viewer(), post("draft"))).toBe(false);
-    expect(canEditPost(viewer(), post("draft", true))).toBe(true);
+    expect(canEditPost(viewer(), post("draft", "me"))).toBe(true);
     expect(canEditPost(viewer("content.edit"), post("draft"))).toBe(true);
   });
 
   it("keeps scheduled and live posts for publishers", () => {
-    expect(canEditPost(viewer("content.edit"), post("published", true))).toBe(false);
+    expect(canEditPost(viewer("content.edit"), post("published", "me"))).toBe(false);
     expect(canEditPost(viewer("content.publish"), post("published"))).toBe(true);
   });
 
   it("is closed to whoever can't reach the post's client, even its author or a publisher", () => {
-    const elsewhere = { ...post("draft", true), isOnClientTeam: false };
+    const elsewhere = { ...post("draft", "me"), isOnClientTeam: false };
     expect(canEditPost(viewer("content.edit"), elsewhere)).toBe(false);
     expect(canEditPost(viewer("content.publish"), elsewhere)).toBe(false);
     expect(canEditPost(viewer("clients.view_all"), elsewhere)).toBe(true);
     expect(canEditPost(viewer(), { ...elsewhere, clientAccountId: null })).toBe(true);
+  });
+});
+
+describe("a teammate's inputs", () => {
+  it("are locked during the client's review and once scheduled or live", () => {
+    expect(postInputLock({ approval: null, status: "draft" })).toBeNull();
+    expect(postInputLock({ approval: "pending", status: "draft" })).toBe("review");
+    expect(postInputLock({ approval: "approved", status: "draft" })).toBeNull();
+    expect(postInputLock({ approval: null, status: "published" })).toBe("published");
+  });
+
+  it("open again when the client asks for changes", () => {
+    expect(postInputLock({ approval: "changes_requested", status: "draft" })).toBeNull();
+    expect(postInputLock({ approval: "changes_requested", status: "published" })).toBeNull();
   });
 });
 

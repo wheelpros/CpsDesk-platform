@@ -71,6 +71,29 @@ describe("phase documents", () => {
     ).toBe(201);
   });
 
+  it("are changed by a teammate only in the lists they were given, until the phase is live", async () => {
+    const { manager, admin, adminId, newPhase, phaseFiles, files, f, projectId } = fixture();
+    const teammates = [{ userId: adminId, inputs: ["team"] }];
+    const phaseId = await newPhase(manager, { publishNow: false, teammates });
+    const added = await files.upload(admin, "POST", phaseFiles(phaseId, "team"), pdf());
+    expect(added.statusCode, added.body).toBe(201);
+    const theirs = await files.upload(manager, "POST", phaseFiles(phaseId, "client"), pdf());
+    expect(
+      (await files.upload(admin, "POST", phaseFiles(phaseId, "client"), pdf())).statusCode,
+    ).toBe(403);
+
+    const remove = (fileId: string) =>
+      f.call(admin, "DELETE", `/api/projects/${projectId}/phases/${phaseId}/files/${fileId}`);
+    expect((await remove(theirs.json().clientFiles[0].id)).statusCode).toBe(403);
+    expect((await remove(crypto.randomUUID())).statusCode).toBe(404);
+    expect((await remove(added.json().teamFiles[0].id)).statusCode).toBe(200);
+
+    const live = await newPhase(manager, { teammates });
+    expect((await files.upload(admin, "POST", phaseFiles(live, "team"), pdf())).statusCode).toBe(
+      409,
+    );
+  });
+
   it("are changed only by whoever may edit the phase", async () => {
     const { manager, admin, client, newPhase, phaseFiles, files } = fixture();
     const phaseId = await newPhase(manager);

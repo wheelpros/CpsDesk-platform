@@ -1,7 +1,8 @@
-import type { TeamPerson, TeamWorkItem } from "@cpsdesk/contracts";
+import { POST_INPUTS, type TeamPerson, type TeamWorkItem } from "@cpsdesk/contracts";
 import { photoUrlOf } from "../../photos/photo-url";
 import { isOverdue } from "../work-order";
 import type { TeamLeadRow, TeamPostPartRow, TeamPostRow } from "./team-other-tasks.repository";
+import { missingFrom } from "./team-missing";
 import { teamStatus } from "./team-status";
 
 /*
@@ -10,7 +11,7 @@ import { teamStatus } from "./team-status";
  */
 
 const personOf = (
-  row: Omit<TeamPostPartRow, "postId" | "status">,
+  row: Omit<TeamPostPartRow, "postId" | "status" | "missing">,
   status: TeamPerson["status"],
 ) => ({
   userId: row.userId,
@@ -25,15 +26,14 @@ export function postItems(
   person: string | undefined,
   today: string,
 ): TeamWorkItem[] {
-  const byPost = new Map<string, TeamPerson[]>();
-  for (const part of parts) {
-    byPost.set(part.postId, [...(byPost.get(part.postId) ?? []), personOf(part, part.status)]);
-  }
+  const byPost = new Map<string, TeamPostPartRow[]>();
+  for (const part of parts) byPost.set(part.postId, [...(byPost.get(part.postId) ?? []), part]);
   return posts
-    .map((post) => ({ post, people: byPost.get(post.postId) ?? [] }))
-    .filter(({ people }) => people.length > 0)
-    .filter(({ people }) => !person || people.some((p) => p.userId === person))
-    .map(({ post, people }) => {
+    .map((post) => ({ post, team: byPost.get(post.postId) ?? [] }))
+    .filter(({ team }) => team.length > 0)
+    .filter(({ team }) => !person || team.some((part) => part.userId === person))
+    .map(({ post, team }) => {
+      const people = team.map((part) => personOf(part, part.status));
       const own = person ? people.find((p) => p.userId === person)?.status : undefined;
       const status =
         own ??
@@ -46,6 +46,7 @@ export function postItems(
         ...post,
         status,
         overdue: isOverdue(status, post.dueDate, today),
+        missing: missingFrom(POST_INPUTS, team, person),
         people,
       };
     });

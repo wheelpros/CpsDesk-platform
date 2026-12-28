@@ -2,9 +2,11 @@ import { Body, Controller, Param, Put } from "@nestjs/common";
 import {
   myPostEstimateSchema,
   myPostNoteSchema,
+  myPostPartSchema,
   myPostStatusSchema,
   type MyPostEstimate,
   type MyPostNote,
+  type MyPostPart,
   type MyPostStatus,
   type Post,
 } from "@cpsdesk/contracts";
@@ -20,6 +22,17 @@ import { OwnPartService } from "./own-part.service";
 @Controller("content/:id")
 export class OwnPartController {
   constructor(private readonly ownPart: OwnPartService) {}
+
+  @Put("my-part")
+  savePart(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Param("id") id: string,
+    @Body(new ZodPipe(myPostPartSchema)) input: MyPostPart,
+    @CurrentActor() actor: Actor,
+  ): Promise<Post> {
+    return this.ownPart.savePart(agency.id, session.user, id, input, actor);
+  }
 
   @Put("my-status")
   setStatus(

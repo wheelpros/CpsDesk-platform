@@ -1,73 +1,113 @@
-import { canSetContentStatus, needsEstimate } from "@cpsdesk/contracts";
-import {
-  ConflictException,
-  UnprocessableEntityException,
-  Inject,
-  Injectable,
-} from "@nestjs/common";
+import { Inject, Injectable } from "@nestjs/common";
+import { canSetContentStatus, postInputState } from "@cpsdesk/contracts";
 import {
   and,
+  contentFiles,
+  contentPosts,
   contentTeammates,
   eq,
   recordAudit,
   withTenant,
   type Actor,
   type Db,
+  type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../../core/database/database.module";
-import type { PostTeammateRow } from "../post-teammates.repository";
+import { reviewedPartChanged } from "../../../approvals/approval-flow.repository";
+import {
+  planOwnPart,
+  type OwnPartChange,
+  type OwnPartPlan,
+  type OwnPartRefusal,
+} from "../../../assignments/own-part";
+import { ownPartEvents } from "../../../assignments/own-part-events";
+import { postApprovalStore } from "../../approval/post-approval-store.repository";
+import { postInputLock } from "../../content-rules";
+import type { PostRow } from "../posts.repository";
 
-type OwnChange =
-  { status: PostTeammateRow["status"]; estimateMinutes?: number } | { workNote: string | null };
+type PostText = "caption" | "link";
+export type PostPartChange = OwnPartChange<PostText>;
 
-/** What a teammate changes about their own part of a post. */
+/** A teammate's own part of a post: the inputs they were given, their progress, estimate and note. */
 @Injectable()
 export class OwnPartRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
-  /** False when the person isn't on the post. */
-  async set(
+  /** Null once saved, or why it wasn't. The post is locked first, like every other save of it. */
+  async save(
     agencyId: string,
     postId: string,
     userId: string,
-    change: OwnChange,
+    change: PostPartChange,
     actor: Actor,
-  ): Promise<boolean> {
+  ): Promise<OwnPartRefusal | null> {
     return withTenant(this.db, agencyId, async (tx) => {
-      const where = and(eq(contentTeammates.postId, postId), eq(contentTeammates.userId, userId));
-      let update = change;
-      if ("status" in change) {
-        const [part] = await tx
-          .select({
-            requireEstimate: contentTeammates.requireEstimate,
-            status: contentTeammates.status,
-            estimateMinutes: contentTeammates.estimateMinutes,
-          })
-          .from(contentTeammates)
-          .where(where)
-          .for("update");
-        if (!part) return false;
-        if (part.status === change.status) return true;
-        if (!canSetContentStatus(part, change.status))
-          throw new ConflictException("This status change is unavailable");
-        const needsTime = needsEstimate(part, change.status);
-        if (needsTime && !change.estimateMinutes)
-          throw new UnprocessableEntityException("Enter estimated minutes");
-        if (!needsTime) update = { status: change.status };
+      const [post] = await tx
+        .select()
+        .from(contentPosts)
+        .where(eq(contentPosts.id, postId))
+        .for("update");
+      const isOwnPart = and(
+        eq(contentTeammates.postId, postId),
+        eq(contentTeammates.userId, userId),
+      );
+      const [part] = await tx.select().from(contentTeammates).where(isOwnPart).for("update");
+      if (!post || !part) return { refusal: "not_assigned" };
+      if (change.status && !canSetContentStatus(part, change.status)) {
+        return { refusal: "status_closed" };
       }
-      const updated = await tx
-        .update(contentTeammates)
-        .set({ ...update, updatedAt: new Date() })
-        .where(where)
-        .returning({ userId: contentTeammates.userId });
-      if (!updated.length) return false;
-      await recordAudit(tx, agencyId, actor, {
-        action: "status" in change ? "content.own_status_changed" : "content.own_note_changed",
-        targetType: "content_post",
-        targetId: postId,
-        after: "status" in change ? { status: change.status } : undefined,
-      });
-      return true;
+      const fileKinds = await fileKindsOf(tx, postId);
+      const item = {
+        lock: postInputLock(post),
+        texts: { caption: post.caption, link: post.link },
+        state: ({ caption, link }: Record<PostText, string | null>) =>
+          postInputState({ hasCaption: Boolean(caption), hasLink: Boolean(link), fileKinds }),
+      };
+      const plan = planOwnPart(part, item, change);
+      if ("refusal" in plan) return plan;
+      await writeTexts(tx, post, plan.texts);
+      if (Object.keys(plan.work).length) {
+        await tx
+          .update(contentTeammates)
+          .set({ ...plan.work, updatedAt: new Date() })
+          .where(isOwnPart);
+      }
+      for (const event of ownPartEvents("content", part, plan)) {
+        await recordAudit(tx, agencyId, actor, {
+          ...event,
+          targetType: "content_post",
+          targetId: postId,
+        });
+      }
+      return null;
     });
   }
+}
+
+async function fileKindsOf(tx: TenantTx, postId: string) {
+  const rows = await tx
+    .selectDistinct({ kind: contentFiles.purpose })
+    .from(contentFiles)
+    .where(eq(contentFiles.postId, postId));
+  return rows.map((row) => row.kind);
+}
+
+/** A new version, so a whole-post save opened before it is told to reload. */
+async function writeTexts(
+  tx: TenantTx,
+  post: PostRow,
+  { caption, link }: OwnPartPlan<PostText>["texts"],
+) {
+  if (caption === undefined && link === undefined) return;
+  await tx
+    .update(contentPosts)
+    .set({
+      caption: caption ?? post.caption,
+      link: link === undefined ? post.link : link,
+      version: post.version + 1,
+      lastSaveKey: null,
+      updatedAt: new Date(),
+    })
+    .where(eq(contentPosts.id, post.id));
+  await reviewedPartChanged(tx, postApprovalStore, post.id);
 }

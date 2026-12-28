@@ -1,3 +1,4 @@
+import type { PostInput } from "@cpsdesk/contracts";
 import {
   and,
   contentTeammates,
@@ -11,21 +12,28 @@ import type { WantedTeammate, WorkStatus } from "./post-teammates.repository";
 
 interface SavedTeammate {
   id: string;
+  inputs: PostInput[];
   assignmentNote: string | null;
   requireEstimate: boolean;
   status: WorkStatus;
 }
 
-/** The status, note or estimate the editor changed for someone already on the post, or null. */
+const sameInputs = (one: readonly PostInput[], other: readonly PostInput[]) =>
+  one.length === other.length && one.every((input) => other.includes(input));
+
+/** The inputs, status, note or estimate the editor changed for someone already on the post, or null. */
 function editOf(saved: SavedTeammate, wanted: WantedTeammate) {
   const note = wanted.assignmentNote === undefined ? saved.assignmentNote : wanted.assignmentNote;
   const next = {
+    inputs: wanted.inputs ?? saved.inputs,
     assignmentNote: note || null,
     requireEstimate: wanted.requireEstimate ?? saved.requireEstimate,
     status: wanted.status ?? saved.status,
   };
   const isBriefed =
-    next.assignmentNote !== saved.assignmentNote || next.requireEstimate !== saved.requireEstimate;
+    next.assignmentNote !== saved.assignmentNote ||
+    next.requireEstimate !== saved.requireEstimate ||
+    !sameInputs(next.inputs, saved.inputs);
   const isMoved = next.status !== saved.status;
   return isBriefed || isMoved ? { userId: saved.id, isBriefed, isMoved, ...next } : null;
 }
@@ -45,6 +53,7 @@ export async function syncTeammates(
   const rows: SavedTeammate[] = await tx
     .select({
       id: contentTeammates.userId,
+      inputs: contentTeammates.inputs,
       assignmentNote: contentTeammates.assignmentNote,
       requireEstimate: contentTeammates.requireEstimate,
       status: contentTeammates.status,
@@ -103,6 +112,7 @@ async function addPeople(
         agencyId,
         postId,
         userId: mate.userId,
+        inputs: mate.inputs ?? [],
         assignmentNote: mate.assignmentNote || null,
         requireEstimate: mate.requireEstimate ?? false,
         status: mate.status ?? "todo",
@@ -113,10 +123,10 @@ async function addPeople(
 
 async function editPeople(tx: TenantTx, postId: string, edits: readonly Edit[]) {
   const updatedAt = new Date();
-  for (const { userId, assignmentNote, requireEstimate, status } of edits) {
+  for (const { userId, inputs, assignmentNote, requireEstimate, status } of edits) {
     await tx
       .update(contentTeammates)
-      .set({ assignmentNote, requireEstimate, status, updatedAt })
+      .set({ inputs, assignmentNote, requireEstimate, status, updatedAt })
       .where(and(eq(contentTeammates.postId, postId), eq(contentTeammates.userId, userId)));
   }
 }

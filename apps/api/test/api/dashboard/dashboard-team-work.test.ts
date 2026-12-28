@@ -16,6 +16,7 @@ interface Item {
   projectId: string;
   status: string;
   overdue: boolean;
+  missing: string[];
   people: { userId: string; name: string; status: string }[];
 }
 
@@ -37,7 +38,12 @@ beforeAll(async () => {
     teammates: [badr.id],
   });
   await makePhase(f, director, projectId, { title: "Waiting for people" });
-  await makePhase(f, director, projectId, { title: "Hidden draft", publishNow: false });
+  await makePhase(f, director, projectId, {
+    title: "Hidden draft",
+    publishNow: false,
+    teammates: [badr.id],
+    inputs: ["link", "team"],
+  });
   await setMyStatus(f, amal.cookie, projectId, both, "done");
   await setMyStatus(f, badr.cookie, projectId, solo, "done");
 }, 120_000);
@@ -68,6 +74,11 @@ describe("the team's work on the Director's dashboard", () => {
       ["Amal Teamwork", "done"],
       ["Badr Teamwork", "todo"],
     ]);
+  });
+
+  it("says what is still missing from the people on a phase", async () => {
+    const items = ours((await teamWork(director)).json().items);
+    expect(items.map((i) => i.missing)).toEqual([["link", "team"], [], [], []]);
   });
 
   it("lists everyone on a phase", async () => {

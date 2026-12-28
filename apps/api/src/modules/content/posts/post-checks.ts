@@ -1,15 +1,11 @@
 import { BadRequestException, ForbiddenException, Injectable } from "@nestjs/common";
 import type { WantedTeammate } from "./post-teammates.repository";
-import {
-  CONTENT_CAPTION_TEXT_MAX_LENGTH,
-  type CreatePost,
-  type UpdatePost,
-} from "@cpsdesk/contracts";
-import { sanitizeRichText } from "../../../core/html/rich-text";
+import type { CreatePost, UpdatePost } from "@cpsdesk/contracts";
 import { notFound } from "../../../core/http/not-found";
 import { ContentPeopleRepository } from "../content-people.repository";
 import { canPublish } from "../content-rules";
 import type { StaffViewer } from "../content-viewer";
+import { cleanCaption } from "./clean-caption";
 import type { PostValues } from "./post-writes.repository";
 
 /** The business rules a post's fields must pass before they're written. */
@@ -35,19 +31,13 @@ export class PostChecks {
       throw new ForbiddenException("Only someone who can publish makes a public post");
     }
     if (input.clientId) await this.checkClient(agencyId, viewer, input.clientId);
-    const caption = sanitizeRichText(input.caption);
-    if (caption.textLength > CONTENT_CAPTION_TEXT_MAX_LENGTH) {
-      throw new BadRequestException(
-        `caption: keep it to ${CONTENT_CAPTION_TEXT_MAX_LENGTH} characters`,
-      );
-    }
     return {
       title: input.title,
       clientAccountId: input.clientId,
       platform: input.platform,
       type: input.type,
       shape: input.shape,
-      caption: caption.html,
+      caption: cleanCaption(input.caption),
       link: input.link,
       priority: input.priority,
       dueDate: input.dueDate,

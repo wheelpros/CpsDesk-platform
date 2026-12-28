@@ -18,7 +18,7 @@ import {
 import { DB } from "../../../core/database/database.module";
 import { offsetOf } from "../../../core/http/paging";
 import { nextMonth } from "../months";
-import { phaseScope, phaseVisibility } from "../project-scope";
+import { isOnPhase, phaseScope, phaseVisibility } from "../project-scope";
 import type { ProjectViewer } from "../project-viewer";
 import type { RoundRow } from "../../approvals/approval-round";
 import { phaseRoundsOf } from "./approval/phase-rounds.repository";
@@ -56,6 +56,7 @@ export class PhasesRepository {
         .select({
           phase: projectPhases,
           visibility: phaseVisibility,
+          isOnPhase: isOnPhase(viewer.id),
           cover: { id: storedFiles.id, sha256: storedFiles.sha256 },
         })
         .from(projectPhases)
