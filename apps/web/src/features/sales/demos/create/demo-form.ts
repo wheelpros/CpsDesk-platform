@@ -11,7 +11,7 @@ const name = (missing: string, longest: number) =>
 export const demoForm = z.object({
   visitorName: name("sales.demos.errors.visitorName", 120),
   company: name("sales.demos.errors.company", 80),
-  email: emailField,
+  email: z.string().trim().min(1, "sales.demos.errors.email").pipe(emailField),
   industry: z.enum(INDUSTRIES, "sales.demos.errors.industry"),
   days,
 });
