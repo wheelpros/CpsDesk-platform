@@ -51,7 +51,9 @@ Copies answer at `demo-` and eight letters or digits. Every new address needs a 
 HostRegexp(`^demo-[2-9a-hjkmnp-z]{8}\.cpsdesk\.com$`)
 ```
 
-A wildcard certificate needs a DNS challenge, and the proxy needs a token to answer it. The `cpsdesk.com` zone is at Cloudflare, so use a Cloudflare token limited to that zone, as the [routing guide](multi-tenancy/infrastructure.md#2-wildcard-certificate) describes. It hasn't been tried for copies, so issue against the staging authority first.
+A wildcard certificate needs a DNS challenge, and the proxy needs a token to answer it. The `cpsdesk.com` zone is at Cloudflare, so use a Cloudflare token limited to that zone, as the [routing guide](multi-tenancy/infrastructure.md#2-wildcard-certificate) describes. It is live since 28 December 2026. The two routes are a dynamic file in the proxy, `demo-copies.yaml`, so a deploy of the demo never touches them.
+
+To try the token again, issue from the staging authority for a name one level down, such as `*.cert-check.cpsdesk.com`. A staging certificate for `*.cpsdesk.com` stays loaded in the proxy and can be served in place of the real one.
 
 ## Going live
 

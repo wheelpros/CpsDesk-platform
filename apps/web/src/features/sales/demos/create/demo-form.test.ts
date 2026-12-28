@@ -21,6 +21,7 @@ describe("the form for a new demo", () => {
   it("names what is missing", () => {
     expect(problemWith({ visitorName: " " })).toBe("sales.demos.errors.visitorName");
     expect(problemWith({ company: "" })).toBe("sales.demos.errors.company");
+    expect(problemWith({ email: " " })).toBe("sales.demos.errors.email");
     expect(problemWith({ email: "lina" })).toBe("auth.emailInvalid");
     expect(problemWith({ industry: undefined })).toBe("sales.demos.errors.industry");
   });

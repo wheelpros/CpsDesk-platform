@@ -1,10 +1,10 @@
 # DNS, certificates and routing
 
-Section 1 and the last column of section 4 describe what is live. The rest is the recipe for a shared platform, where one server answers for many agencies. It isn't in use: since 16 December 2026 each new agency gets its own server and domain. The recipe uses `example.com`.
+Section 1 and the last column of section 4 describe what is live. The rest is the recipe for a shared platform, where one server answers for many agencies. Only [private demos](../private-demos.md) use its wildcard certificate and routes, because since 16 December 2026 each new agency gets its own server and domain. The recipe uses `example.com`.
 
 ## 1. Live addresses
 
-The zone for `cpsdesk.com` is at Cloudflare, with every record set to **DNS only**. Every name on our server has its own A record, route and certificate from the HTTP challenge. There is no wildcard.
+The zone for `cpsdesk.com` is at Cloudflare, with every record set to **DNS only**. Every named address on our server has its own A record, route and certificate from the HTTP challenge. The `*` record sends every other name to the server, where only the private demos' addresses are answered, with a wildcard certificate.
 
 | Name                 | Value           | Serves                                               |
 | -------------------- | --------------- | ---------------------------------------------------- |
@@ -14,6 +14,7 @@ The zone for `cpsdesk.com` is at Cloudflare, with every record set to **DNS only
 | `login`              | `179.67.214.38` | [Shared Google sign-in](../shared-google-sign-in.md) |
 | `mcp`                | `179.67.214.38` | The [gateway for connected apps](../mcp-gateway.md)  |
 | `coolify`            | `179.67.214.38` | Coolify                                              |
+| `*`                  | `179.67.214.38` | [Private demos](../private-demos.md)                 |
 
 The first agency runs on the same server at an address on its own domain.
 
@@ -35,7 +36,7 @@ Three things learned from the move:
 
 ## 2. Wildcard certificate
 
-Issued once for the earlier domain on 16 December 2026, then removed with it. A wildcard needs the DNS challenge, and the domain's zone has to be at Cloudflare first. The present HTTP resolver stays as it is for the existing sites.
+Live for `*.cpsdesk.com` since 28 December 2026, for the private demos. A wildcard needs the DNS challenge, and the domain's zone has to be at Cloudflare first. The present HTTP resolver stays as it is for the existing sites.
 
 1. The owner creates a Cloudflare API token with **Zone / Zone / Read** and **Zone / DNS / Edit**, limited to that zone. They paste it into Coolify's proxy environment themselves as `CF_DNS_API_TOKEN`. It never goes in the repository or in chat.
 2. Add a second resolver to the Traefik command in Coolify. Its own storage file makes it removable:

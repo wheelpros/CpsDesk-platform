@@ -37,7 +37,7 @@ export function RequestsToolbar({ search, set, counts }: RequestsToolbarProps) {
           />
         ))}
       </div>
-      <div className="w-full tablet:w-70">
+      <div className="w-full tablet:w-80">
         <SettledSearch value={search.q} onChange={find} label={t("sales.requests.search")} />
       </div>
     </div>
