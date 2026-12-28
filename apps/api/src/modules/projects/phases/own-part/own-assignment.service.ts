@@ -1,24 +1,46 @@
-import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
-import type { MyPhaseNote, MyPhaseStatus, Phase } from "@cpsdesk/contracts";
+import { Injectable } from "@nestjs/common";
+import {
+  needsEstimate,
+  type MyPhaseNote,
+  type MyPhasePart,
+  type MyPhaseStatus,
+  type Phase,
+} from "@cpsdesk/contracts";
 import type { Actor } from "@cpsdesk/db";
 import type { UserRow } from "../../../../core/auth/sessions/sessions.repository";
+import { ownPartError } from "../../../assignments/own-part-refusal";
 import { ProjectViewerService } from "../../project-viewer";
+import { cleanDescription } from "../phase-checks";
 import { PhasesService } from "../phases.service";
-import { OwnAssignmentRepository } from "./own-assignment.repository";
-import { OwnPhaseEstimateRepository } from "./own-estimate.repository";
+import { OwnAssignmentRepository, type PhasePartChange } from "./own-assignment.repository";
 
-const NOT_ASSIGNED = "You aren't assigned to this phase";
-
-/** A teammate's own part of a phase: only they set it here, nobody sets it for them. */
+/** A teammate's own part of a phase: the inputs they were given, their progress, estimate and note. */
 @Injectable()
 export class OwnAssignmentService {
   constructor(
     private readonly viewers: ProjectViewerService,
     private readonly phases: PhasesService,
     private readonly assignments: OwnAssignmentRepository,
-    private readonly estimates: OwnPhaseEstimateRepository,
   ) {}
 
+  /** The whole part at once, as the edit page sends it. */
+  savePart(
+    agencyId: string,
+    user: UserRow,
+    projectId: string,
+    phaseId: string,
+    { description, link, ...work }: MyPhasePart,
+    actor: Actor,
+  ): Promise<Phase> {
+    const cleaned = description && {
+      from: description.from,
+      to: cleanDescription(description.to),
+    };
+    const change = { ...work, texts: { description: cleaned, link } };
+    return this.save(agencyId, user, projectId, phaseId, change, actor);
+  }
+
+  /** An estimate sent with a status is kept only when the phase asks for one and has none yet. */
   async set(
     agencyId: string,
     user: UserRow,
@@ -27,16 +49,18 @@ export class OwnAssignmentService {
     change: MyPhaseStatus | MyPhaseNote,
     actor: Actor,
   ): Promise<Phase> {
-    const me = await this.staffOn(agencyId, user, projectId, phaseId);
-    const saved =
-      "status" in change
-        ? await this.assignments.setOwnStatus(agencyId, phaseId, me, change, actor)
-        : await this.assignments.setOwnNote(agencyId, phaseId, me, change.workNote, actor);
-    if (!saved) throw new ForbiddenException(NOT_ASSIGNED);
-    return this.phases.get(agencyId, user, projectId, phaseId);
+    if (!("status" in change)) {
+      return this.save(agencyId, user, projectId, phaseId, change, actor);
+    }
+    const phase = await this.phases.get(agencyId, user, projectId, phaseId);
+    const part = phase.view === "staff" && phase.teammates.find((mate) => mate.id === user.id);
+    const { status, estimateMinutes } = change;
+    const isAsked = part && needsEstimate(part, status);
+    const work = isAsked ? { status, estimateMinutes } : { status };
+    return this.save(agencyId, user, projectId, phaseId, work, actor);
   }
 
-  async setEstimate(
+  setEstimate(
     agencyId: string,
     user: UserRow,
     projectId: string,
@@ -44,19 +68,21 @@ export class OwnAssignmentService {
     estimateMinutes: number,
     actor: Actor,
   ): Promise<Phase> {
-    const me = await this.staffOn(agencyId, user, projectId, phaseId);
-    const outcome = await this.estimates.set(agencyId, phaseId, me, estimateMinutes, actor);
-    if (outcome === "not_on_phase") throw new ForbiddenException(NOT_ASSIGNED);
-    if (outcome === "not_in_progress") {
-      throw new ConflictException("Your part must be in progress to change its estimate.");
-    }
-    return this.phases.get(agencyId, user, projectId, phaseId);
+    return this.save(agencyId, user, projectId, phaseId, { estimateMinutes }, actor);
   }
 
-  /** The staff member's id, once the phase is one they may see. */
-  private async staffOn(agencyId: string, user: UserRow, projectId: string, phaseId: string) {
+  private async save(
+    agencyId: string,
+    user: UserRow,
+    projectId: string,
+    phaseId: string,
+    change: PhasePartChange,
+    actor: Actor,
+  ): Promise<Phase> {
     const viewer = await this.viewers.staff(agencyId, user);
     await this.phases.visible(agencyId, viewer, projectId, phaseId);
-    return viewer.id;
+    const refused = await this.assignments.save(agencyId, phaseId, viewer.id, change, actor);
+    if (refused) throw ownPartError(refused, "phase");
+    return this.phases.get(agencyId, user, projectId, phaseId);
   }
 }

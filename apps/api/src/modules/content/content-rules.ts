@@ -1,4 +1,4 @@
-import type { ApprovalState } from "@cpsdesk/contracts";
+import type { ApprovalState, InputLock } from "@cpsdesk/contracts";
 import { mayAnswer, type RoundRow } from "../approvals/approval-round";
 import type { ClientViewer, StaffViewer } from "./content-viewer";
 
@@ -33,14 +33,32 @@ const reachesClient = (
   post: Pick<PostFacts, "clientAccountId" | "isOnClientTeam">,
 ) => !post.clientAccountId || post.isOnClientTeam || viewer.holds.has("clients.view_all");
 
-/** Drafts: whoever is on them, and holders of content.edit. Once scheduled or live, only publishers. */
+/**
+ * Editing the whole post. Drafts: their author and holders of content.edit.
+ * Once scheduled or live, only publishers. Everyone else on it changes only
+ * the inputs they were given (see postInputLock).
+ */
 export function canEditPost(
   viewer: StaffViewer,
-  post: Pick<PostFacts, "status" | "isOnPost" | "clientAccountId" | "isOnClientTeam">,
+  post: Pick<PostFacts, "status" | "createdBy" | "clientAccountId" | "isOnClientTeam">,
 ): boolean {
   if (!reachesClient(viewer, post)) return false;
   if (canPublish(viewer)) return true;
-  return post.status === "draft" && (viewer.holds.has("content.edit") || post.isOnPost);
+  const isAuthor = post.createdBy === viewer.id;
+  return post.status === "draft" && (viewer.holds.has("content.edit") || isAuthor);
+}
+
+/**
+ * Teammates' inputs close while the client reviews the post and once it is
+ * scheduled or live, and open again when the client asks for changes.
+ */
+export function postInputLock(post: {
+  approval: ApprovalState | null;
+  status: PostFacts["status"];
+}): InputLock | null {
+  if (post.approval === "pending") return "review";
+  if (post.approval === "changes_requested") return null;
+  return post.status === "published" ? "published" : null;
 }
 
 /** Changing the team and deleting: publishers and the author. */

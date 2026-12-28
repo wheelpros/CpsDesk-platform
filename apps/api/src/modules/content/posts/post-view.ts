@@ -7,6 +7,7 @@ import {
   canEditPost,
   canManagePost,
   canPublish,
+  postInputLock,
 } from "../content-rules";
 import type { ContentViewer } from "../content-viewer";
 import type { CardRow } from "./post-cards.repository";
@@ -55,11 +56,9 @@ export function presentCard(viewer: ContentViewer, row: CardRow): ContentCard {
     can:
       viewer.kind === "staff"
         ? {
-            edit: canEditPost(viewer, {
-              ...post,
-              isOnPost: row.isOnPost,
-              isOnClientTeam: row.isOnClientTeam,
-            }),
+            edit:
+              row.isTeammate ||
+              canEditPost(viewer, { ...post, isOnClientTeam: row.isOnClientTeam }),
             manage: canManagePost(viewer, post),
           }
         : null,
@@ -110,6 +109,7 @@ export function presentPost(viewer: ContentViewer, record: PostRecord): Post {
       name: mate.name,
       role: mate.role,
       photoUrl: photoUrlOf(mate.id, mate.photoSha256),
+      inputs: mate.inputs,
       workNote: mate.workNote,
       assignmentNote: mate.assignmentNote,
       requireEstimate: mate.requireEstimate,
@@ -117,6 +117,7 @@ export function presentPost(viewer: ContentViewer, record: PostRecord): Post {
       status: mate.status,
       active: mate.active,
     })),
+    inputLock: postInputLock(post),
     can: {
       edit: canEditPost(viewer, facts),
       manage: canManagePost(viewer, facts),

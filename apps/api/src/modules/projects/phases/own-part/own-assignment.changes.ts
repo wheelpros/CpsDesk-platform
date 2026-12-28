@@ -15,7 +15,7 @@ export class PhaseChanges {
     return [
       change(
         "set_my_phase_status",
-        "Change your status on an assigned project phase. Add estimateMinutes when the phase asks for your estimate.",
+        "Change your status on an assigned project phase. Add estimateMinutes when the phase asks for your estimate. Done needs every input you were given filled in first.",
         async (ctx, { projectId, id, ...work }) => {
           const { part, review } = await this.ownPart(ctx, projectId, id);
           if (needsEstimate(part, work.status)) requireChange(work.estimateMinutes);

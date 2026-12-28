@@ -1,8 +1,10 @@
 /* What staff and clients send about content posts. */
 import { z } from "zod";
+import { rewritten } from "../shared/assigned-inputs";
 import { optionalText } from "../shared/contact-fields";
 import { estimateMinutesSchema } from "../shared/estimates";
 import { idempotencyKeySchema, isoDateSchema, saveKeySchema } from "../projects/requests";
+import { postInputsSchema } from "./inputs";
 import {
   CONTENT_CAPTION_HTML_MAX_LENGTH,
   CONTENT_FILE_KINDS,
@@ -27,6 +29,9 @@ const linkSchema = optionalText(CONTENT_LINK_MAX_LENGTH).refine(
 
 const timeSchema = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use a time like 14:30");
 
+/** Rich text. The API keeps only the allowed markup and counts the text that's left. */
+const captionSchema = z.string().max(CONTENT_CAPTION_HTML_MAX_LENGTH);
+
 const postFields = z.object({
   title: z.string().trim().min(1).max(CONTENT_TITLE_MAX_LENGTH),
   /** Empty is a public post that every client sees. */
@@ -34,8 +39,7 @@ const postFields = z.object({
   platform: optionalText(CONTENT_PLATFORM_MAX_LENGTH),
   type: z.enum(CONTENT_TYPES),
   shape: z.enum(CONTENT_SHAPES),
-  /** Rich text. The API keeps only the allowed markup and counts the text that's left. */
-  caption: z.string().max(CONTENT_CAPTION_HTML_MAX_LENGTH),
+  caption: captionSchema,
   link: linkSchema,
   priority: z.enum(CONTENT_PRIORITIES),
   dueDate: isoDateSchema.nullable(),
@@ -47,15 +51,16 @@ const postFields = z.object({
   /** Keeps it a draft whatever else is sent; its date is then only the one planned. */
   keepDraft: z.boolean().optional(),
   /**
-   * Who works on it. Whoever manages the post's team may set each person's
-   * progress; left out, it stays as it is. They set their own too
-   * (PUT .../my-status).
+   * Who works on it and which inputs each fills in. Whoever manages the
+   * post's team may set each person's progress; anything left out stays as it
+   * is. They save their own part themselves (PUT .../my-part).
    */
   teammates: z
     .array(
       z.object({
         userId: z.uuid(),
         status: z.enum(CONTENT_WORK_STATUSES).optional(),
+        inputs: postInputsSchema.optional(),
         assignmentNote: z.string().trim().max(CONTENT_WORK_NOTE_MAX_LENGTH).optional(),
         requireEstimate: z.boolean().optional(),
       }),
@@ -108,6 +113,15 @@ export type MyPostEstimate = z.infer<typeof myPostEstimateSchema>;
 
 export const myPostNoteSchema = z.object({ workNote: optionalText(CONTENT_WORK_NOTE_MAX_LENGTH) });
 export type MyPostNote = z.infer<typeof myPostNoteSchema>;
+
+/** A teammate's whole part, saved at once: the inputs they were given that are text, and their work. */
+export const myPostPartSchema = myPostStatusSchema.extend({
+  caption: rewritten(captionSchema).optional(),
+  link: rewritten(linkSchema).optional(),
+  ...myPostNoteSchema.shape,
+});
+export type MyPostPart = z.infer<typeof myPostPartSchema>;
+export type MyPostPartInput = z.input<typeof myPostPartSchema>;
 
 export const contentFileQuerySchema = z.object({ kind: z.enum(CONTENT_FILE_KINDS) });
 export type ContentFileKind = z.infer<typeof contentFileQuerySchema>["kind"];

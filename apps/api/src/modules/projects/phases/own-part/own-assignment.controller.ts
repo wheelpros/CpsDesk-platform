@@ -2,9 +2,11 @@ import { Body, Controller, Param, Put } from "@nestjs/common";
 import {
   myPhaseEstimateSchema,
   myPhaseNoteSchema,
+  myPhasePartSchema,
   myPhaseStatusSchema,
   type MyPhaseEstimate,
   type MyPhaseNote,
+  type MyPhasePart,
   type MyPhaseStatus,
   type Phase,
 } from "@cpsdesk/contracts";
@@ -20,6 +22,18 @@ import { OwnAssignmentService } from "./own-assignment.service";
 @Controller("projects/:projectId/phases/:phaseId")
 export class OwnAssignmentController {
   constructor(private readonly own: OwnAssignmentService) {}
+
+  @Put("my-part")
+  savePart(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Param("projectId") projectId: string,
+    @Param("phaseId") phaseId: string,
+    @Body(new ZodPipe(myPhasePartSchema)) input: MyPhasePart,
+    @CurrentActor() actor: Actor,
+  ): Promise<Phase> {
+    return this.own.savePart(agency.id, session.user, projectId, phaseId, input, actor);
+  }
 
   @Put("my-status")
   setStatus(

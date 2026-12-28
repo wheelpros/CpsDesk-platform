@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
-import { newcomers, type TeamAccess } from "../../notifications/record/newcomers";
+import { newcomers } from "../../notifications/record/newcomers";
 import { NotificationRecorder } from "../../notifications/record/notification-recorder";
 import { PhaseNoticeRepository } from "./phase-notice.repository";
 
@@ -26,7 +26,7 @@ export class ProjectNotifier {
   async phaseAssigned(
     agencyId: string,
     phase: { id: string; title: string; project: { id: string; title: string } },
-    team: { before: TeamAccess | null; after: TeamAccess },
+    team: { before: readonly string[]; after: readonly string[] },
     by: UserRow,
   ): Promise<void> {
     const { project } = phase;

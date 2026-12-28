@@ -1,9 +1,7 @@
 import { PAGE_SIZE, type MyTaskType, type MyWorkItem } from "@cpsdesk/contracts";
-import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Card, CardTitle } from "@/shared/ui/card";
 import { ListPager } from "@/shared/ui/list-pager";
-import { ContentStatusAnchor } from "../tasks/content-status-anchor";
 import { TaskCell } from "../tasks/kinds/task-cell";
 import { taskKey } from "../tasks/kinds/task-details";
 import { TaskTypeBadge } from "../tasks/kinds/task-type-badge";
@@ -20,29 +18,11 @@ interface MyTasksPanelProps {
   isEmpty: boolean;
 }
 
-/** My tasks: what needs me, grouped by my own status. All but a report's changes right here. */
+/** My tasks: what needs me, grouped by my own status. */
 export function MyTasksPanel({ list, isEmpty }: MyTasksPanelProps) {
   const { t } = useTranslation();
-  const activePost = useRef<string | null>(null);
-
-  function statusCell(item: MyWorkItem, wide = false) {
-    const control = <MyStatusCell item={item} wide={wide} />;
-    return item.type === "content" ? (
-      <ContentStatusAnchor postId={item.postId} active={activePost}>
-        {control}
-      </ContentStatusAnchor>
-    ) : (
-      control
-    );
-  }
-
   return (
-    <Card
-      aria-labelledby="my-tasks-title"
-      onFocusCapture={() => {
-        activePost.current = null;
-      }}
-    >
+    <Card aria-labelledby="my-tasks-title">
       <TaskToolbar
         title={<CardTitle id="my-tasks-title">{t("dashboard.myPanel.title")}</CardTitle>}
         typed={list.typed}
@@ -77,7 +57,7 @@ export function MyTasksPanel({ list, isEmpty }: MyTasksPanelProps) {
             {
               header: t("dashboard.columns.myStatus"),
               className: "w-44",
-              cell: statusCell,
+              cell: (item) => <MyStatusCell item={item} />,
             },
           ]}
           card={(item) => (
@@ -87,7 +67,7 @@ export function MyTasksPanel({ list, isEmpty }: MyTasksPanelProps) {
                 <TaskTypeBadge type={item.type} />
                 <DueCell dueDate={item.dueDate} overdue={item.overdue} />
               </span>
-              {statusCell(item, true)}
+              <MyStatusCell item={item} wide />
             </>
           )}
         />

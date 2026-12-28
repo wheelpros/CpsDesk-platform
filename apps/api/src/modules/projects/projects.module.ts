@@ -26,7 +26,6 @@ import { PhaseGoingLiveService } from "./phases/going-live/phase-going-live.serv
 import { OwnAssignmentController } from "./phases/own-part/own-assignment.controller";
 import { OwnAssignmentRepository } from "./phases/own-part/own-assignment.repository";
 import { OwnAssignmentService } from "./phases/own-part/own-assignment.service";
-import { OwnPhaseEstimateRepository } from "./phases/own-part/own-estimate.repository";
 import { PhaseApprovalController } from "./phases/approval/phase-approval.controller";
 import { PhaseApprovalRepository } from "./phases/approval/phase-approval.repository";
 import { PhaseApprovalService } from "./phases/approval/phase-approval.service";
@@ -77,7 +76,6 @@ import { PhaseApprovalNotifier } from "./notify/phase-approval-notifier";
     PhaseGoingLiveRepository,
     OwnAssignmentService,
     OwnAssignmentRepository,
-    OwnPhaseEstimateRepository,
     PhaseApprovalService,
     PhaseApprovalRepository,
     ProjectFilesService,

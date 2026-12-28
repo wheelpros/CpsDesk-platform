@@ -21,6 +21,7 @@
     },
     "saved": "{{name}} a été enregistrée.",
     "filesFailed": "Enregistré, mais ces fichiers n'ont pas été mis à jour : {{names}}. Réessayez.",
+    "ownPartFailed": "Enregistré, mais pas votre avancement, votre estimation ou votre note. Ouvrez l'élément et réessayez.",
     "heldBack": "Enregistré sans être publié, car ces fichiers n'ont pas été mis à jour : {{names}}. Corrigez-les, puis publiez.",
     "publishFailed": "Enregistré, mais la publication a échoué. Ouvrez-le et réessayez de publier.",
     "stale": "Quelqu'un d'autre a modifié ceci pendant que vous l'éditiez. Rechargez la page pour voir ses changements."

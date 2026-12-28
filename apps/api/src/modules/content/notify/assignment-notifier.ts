@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
-import { newcomers, type TeamAccess } from "../../notifications/record/newcomers";
+import { newcomers } from "../../notifications/record/newcomers";
 import { NotificationRecorder } from "../../notifications/record/notification-recorder";
 
 /** Tells people they were put on a post. */
@@ -11,7 +11,7 @@ export class AssignmentNotifier {
   async assigned(
     agencyId: string,
     post: { id: string; title: string },
-    team: { before: TeamAccess | null; after: TeamAccess },
+    team: { before: readonly string[]; after: readonly string[] },
     by: UserRow,
   ): Promise<void> {
     await this.notifications.notify(agencyId, {

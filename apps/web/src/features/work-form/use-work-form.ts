@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Path, UseFormReturn } from "react-hook-form";
 import { askBodyOf, type AskOnSave } from "@/features/approvals/ask-on-save";
 import { useAgencyClock } from "@/shared/agency/agency-context";
-import { hasFileChanges, noFileChanges, type FileChanges } from "@/shared/ui/files/files-field";
+import { hasFileChanges, noChangesTo, type FileChanges } from "@/shared/ui/files/files-field";
 import { useStepNavigation } from "@/shared/ui/form-steps/use-step-navigation";
 import { useUnsavedWork } from "@/shared/ui/use-unsaved-work";
 import { type FileJob, type WorkApi } from "./model/save-work";
@@ -38,6 +38,8 @@ export interface WorkRequest {
   files: FileJob[];
   /** None when there is no client to ask. */
   ask: ((id: string, body: AskApproval) => Promise<unknown>) | null;
+  /** None when the editor isn't on the team, or left their own part as it was. */
+  own: ((id: string) => Promise<unknown>) | null;
 }
 
 interface WorkFormOptions<V extends WorkValues, S extends string, K extends string> {
@@ -67,9 +69,7 @@ export function useWorkForm<V extends WorkValues, S extends string, K extends st
 ) {
   const { form, saved, fileKinds, requestOf } = options;
   const clock = useAgencyClock();
-  const [files, setFiles] = useState(
-    () => Object.fromEntries(fileKinds.map((kind) => [kind, noFileChanges()])) as FilesOf<K>,
-  );
+  const [files, setFiles] = useState(() => noChangesTo(fileKinds));
   const { failed, goTo, openFirstFailed } = useStepNavigation(options);
   const unsaved = useUnsavedWork(
     form.formState.isDirty || Boolean(options.hasOtherChanges) || hasFileChanges(files),
@@ -88,7 +88,7 @@ export function useWorkForm<V extends WorkValues, S extends string, K extends st
   const before = standingOf(isPublished, savedSchedule, clock());
 
   function send(values: V, intent: SaveIntent) {
-    const { api, files: jobs, ask: askClient } = requestOf(values, files);
+    const { api, files: jobs, ask: askClient, own } = requestOf(values, files);
     const now = clock();
     const held = heldSchedule({
       before: { standing: standingOf(isPublished, savedSchedule, now), schedule: savedSchedule },
@@ -103,6 +103,7 @@ export function useWorkForm<V extends WorkValues, S extends string, K extends st
       held: jobs.some((job) => job.clientSees) ? held : null,
       files: jobs,
       ask: askClient && values.ask.wanted ? (id) => askClient(id, askBodyOf(values.ask)) : null,
+      own,
     });
   }
 
@@ -127,5 +128,3 @@ export function useWorkForm<V extends WorkValues, S extends string, K extends st
     keep: () => saveAs(isPublished ? "publish" : "draft"),
   };
 }
-
-type FilesOf<K extends string> = Record<K, FileChanges>;

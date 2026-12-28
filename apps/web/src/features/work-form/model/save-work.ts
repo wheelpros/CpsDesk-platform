@@ -53,6 +53,8 @@ interface WorkSave {
   files: readonly FileJob[];
   /** Asks the client to approve, when that was ticked. */
   ask: ((id: string) => Promise<unknown>) | null;
+  /** Saves the editor's own part, when they changed it. */
+  own: ((id: string) => Promise<unknown>) | null;
 }
 
 export interface WorkSaved {
@@ -62,6 +64,8 @@ export interface WorkSaved {
   isHeldBack: boolean;
   /** Whether the client was asked to approve; false when it was asked for and didn't happen. */
   askedApproval: boolean | null;
+  /** The editor's own part didn't go through. */
+  isOwnPartLeft: boolean;
 }
 
 const NEW_VERSION = 1;
@@ -74,8 +78,9 @@ const succeeds = (work: Promise<unknown>) =>
 
 /**
  * Saves the words, then the files, then lets the client see it or asks them to
- * approve. Only the first save can fail the whole: after it the work is kept,
- * and whatever didn't go through is reported instead.
+ * approve, and last the editor's own part, which may need all of it. Only the
+ * first save can fail the whole: after it the work is kept, and whatever
+ * didn't go through is reported instead.
  */
 export async function saveWork(save: WorkSave): Promise<WorkSaved> {
   const base = { version: save.saved?.version ?? NEW_VERSION, saveKey: save.saveKey };
@@ -90,11 +95,13 @@ export async function saveWork(save: WorkSave): Promise<WorkSaved> {
   const isReleased =
     !save.held || (isComplete && (await succeeds(save.api.update(id, save.schedule, base))));
   const askedApproval = save.ask ? isComplete && (await succeeds(save.ask(id))) : null;
+  const isOwnPartLeft = save.own !== null && !(await succeeds(save.own(id)));
   return {
     id,
     failedFiles: failed.map((job) => job.name),
     isHeldBack: !isReleased,
     askedApproval,
+    isOwnPartLeft,
   };
 }
 

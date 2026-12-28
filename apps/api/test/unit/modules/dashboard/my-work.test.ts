@@ -22,6 +22,7 @@ const row = (
     myStatus,
     requireEstimate: false,
     estimateMinutes: null,
+    missing: [],
   }) satisfies MyPhaseRow;
 
 const phasesOnly = (phases: MyPhaseRow[]): MyTaskRows => ({
@@ -101,6 +102,7 @@ describe("my work across kinds", () => {
             clientName: null,
             dueDate: "2026-11-01",
             myStatus: "todo",
+            missing: ["caption"],
           },
         ],
         leads: [{ leadId: "lead", title: "Sam Lee", inquiryId: "i", inquiryTitle: "Brief" }],
@@ -108,7 +110,7 @@ describe("my work across kinds", () => {
       NOW,
       TODAY,
     );
-    expect(work.items[0]).toMatchObject({ requireEstimate: true, estimateMinutes: null });
+    expect(work.items[0]).toMatchObject({ requireEstimate: true, missing: ["caption"] });
     expect(work.items.map((item) => [item.type, item.title, item.myStatus])).toEqual([
       ["content", "Late post", "todo"],
       ["inquiry", "Sam Lee", "todo"],

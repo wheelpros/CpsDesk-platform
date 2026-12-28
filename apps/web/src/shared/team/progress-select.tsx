@@ -8,11 +8,10 @@ interface ProgressSelectProps {
   onChange: (status: AssignmentStatus) => void;
   /** Says whose progress it is, since the select shows only the status. */
   label: string;
-  /** Full width on a phone card; a fixed width in a row. */
-  wide?: boolean;
   disabled?: boolean;
-  triggerRef?: Ref<HTMLButtonElement>;
   options?: readonly AssignmentStatus[];
+  /** A form's own field, full width under its label; without it, a fixed width in a row. */
+  field?: { id: string; describedBy?: string; isInvalid: boolean; ref: Ref<HTMLButtonElement> };
 }
 
 /** To do, in progress or done: someone's part of a phase or post. */
@@ -20,10 +19,9 @@ export function ProgressSelect({
   value,
   onChange,
   label,
-  wide,
   disabled,
-  triggerRef,
   options = ASSIGNMENT_STATUSES,
+  field,
 }: ProgressSelectProps) {
   const { t } = useTranslation();
   return (
@@ -33,9 +31,12 @@ export function ProgressSelect({
       disabled={disabled}
     >
       <SelectTrigger
-        ref={triggerRef}
-        className={wide ? "h-11 w-full text-[13px]" : "h-8 w-36 text-[13px]"}
+        ref={field?.ref}
+        id={field?.id}
+        className={field ? "h-11 w-full" : "h-8 w-36 text-[13px]"}
         aria-label={label}
+        aria-describedby={field?.describedBy}
+        aria-invalid={field?.isInvalid || undefined}
       >
         <SelectValue />
       </SelectTrigger>

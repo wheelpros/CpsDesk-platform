@@ -8,14 +8,6 @@
     "pending": "Schätzung ausstehend",
     "label": "Schätzung",
     "total": "Geschätzte Gesamtdauer",
-    "start": "Arbeit beginnen",
-    "finish": "Arbeit abschließen",
-    "cancel": "Abbrechen",
-    "add": "Schätzung hinzufügen",
-    "change": "Ändern",
-    "changeTitle": "Ihre Schätzung ändern",
-    "save": "Schätzung speichern",
-    "saved": "Ihre Schätzung wurde gespeichert.",
     "missing_one": "{{count}} Schätzung fehlt noch",
     "missing_other": "{{count}} Schätzungen fehlen noch"
   }

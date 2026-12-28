@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { type AccessScope } from "../connected-apps/access";
+import { phaseInputSchema } from "../phases/inputs";
 import { assignmentStatusSchema } from "../phases/replies";
 import { estimateFields } from "../shared/estimates";
 import { pageReadAreas } from "./page-tools/areas";
@@ -104,6 +105,7 @@ export const myPhasesOutput = readPageOf(
     title: z.string(),
     dueDate: z.iso.date().nullable(),
     myStatus: assignmentStatusSchema,
+    missing: z.array(phaseInputSchema),
     ...estimateFields,
   }),
 );

@@ -9,6 +9,7 @@ import {
   canEditProject,
   canSeePhase,
   isActingManager,
+  phaseInputLock,
 } from "../../../../src/modules/projects/project-rules";
 import type { StaffViewer } from "../../../../src/modules/projects/project-viewer";
 
@@ -62,14 +63,24 @@ describe("project rules", () => {
     expect(canAskPhaseApproval(viewer("tasks.ask_approval", "tasks.edit_any"), theirs)).toBe(true);
   });
 
-  it("show drafts to their author, see_drafts and the acting manager only (W-13)", () => {
-    const draft = { createdBy: "x", status: "draft" as const };
+  it("show drafts to their author, the people on them, see_drafts and the acting manager only (W-13)", () => {
+    const draft = { createdBy: "x", status: "draft" as const, isOnPhase: false };
     expect(canSeePhase(viewer(), project("x"), { ...draft, status: "published" })).toBe(true);
     expect(canSeePhase(viewer(), project("x"), { ...draft, createdBy: "me" })).toBe(true);
+    expect(canSeePhase(viewer(), project("x"), { ...draft, isOnPhase: true })).toBe(true);
     expect(canSeePhase(viewer(), project("x"), draft)).toBe(false);
     expect(canSeePhase(viewer("tasks.see_drafts"), project("x"), draft)).toBe(true);
     expect(canSeePhase(viewer("projects.be_manager"), project("x", "me"), draft)).toBe(true);
     expect(canSeePhase(viewer(), project("x", "me"), draft)).toBe(false);
+  });
+
+  it("lock teammates' inputs during the client's review and once live, not while scheduled", () => {
+    expect(phaseInputLock({ approval: "pending", isLive: false })).toBe("review");
+    expect(phaseInputLock({ approval: "pending", isLive: true })).toBe("review");
+    expect(phaseInputLock({ approval: null, isLive: true })).toBe("published");
+    expect(phaseInputLock({ approval: "approved", isLive: true })).toBe("published");
+    expect(phaseInputLock({ approval: null, isLive: false })).toBeNull();
+    expect(phaseInputLock({ approval: "changes_requested", isLive: true })).toBeNull();
   });
 
   it("let the creator and staff who may add or edit phases change the notes", () => {

@@ -24,13 +24,6 @@
       "noNotes": "Aucune note pour l'équipe.",
       "showImage": "Afficher {{name}}"
     },
-    "work": {
-      "mine": "Mon avancement",
-      "saved": "Votre avancement a été enregistré.",
-      "myNote": "Ma note sur cette publication",
-      "notePlaceholder": "Ce que vous faites sur cette publication",
-      "noteSaved": "Votre note a été enregistrée."
-    },
     "delete": {
       "action": "Supprimer la publication",
       "title": "Supprimer cette publication ?",

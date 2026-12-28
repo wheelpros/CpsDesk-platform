@@ -1,4 +1,5 @@
 /* Projects and phases made through the API, for the dashboard tests. */
+import type { PhaseInput } from "@cpsdesk/contracts";
 import { projectBody, type ProjectFixtures } from "./project-fixtures";
 
 export interface PhaseSpec {
@@ -8,6 +9,8 @@ export interface PhaseSpec {
   publishNow?: boolean;
   time?: string | null;
   teammates?: string[];
+  /** What every teammate fills in. */
+  inputs?: PhaseInput[];
 }
 
 /** A Northwind project the given people are members of; returns its id. */
@@ -43,7 +46,7 @@ export async function makePhase(
     priority: "medium",
     notes: null,
     publishNow: spec.publishNow ?? true,
-    teammates: (spec.teammates ?? []).map((userId) => ({ userId, workNote: null })),
+    teammates: (spec.teammates ?? []).map((userId) => ({ userId, inputs: spec.inputs })),
   });
   if (res.statusCode !== 201) throw new Error(`phase not made: ${res.body}`);
   return res.json().id;

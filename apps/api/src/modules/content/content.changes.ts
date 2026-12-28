@@ -44,7 +44,7 @@ export class ContentChanges {
     return [
       change(
         "set_my_post_status",
-        "Change your work status on an assigned post.",
+        "Change your work status on an assigned post. Done needs every input you were given filled in first.",
         async ({ agency, user, actor }, { id, ...work }) => {
           const post = await this.posts.get(agency.id, user, id);
           requireChange(post.view === "staff" && post.can.setOwnStatus);

@@ -10,26 +10,22 @@
       "titleRequired": "Geben Sie der Phase einen Titel.",
       "description": "Beschreibung",
       "workNote": "Was sie tun",
-      "workNoteFor": "Was {{name}} tut",
       "cover": "Titelbild",
       "clientFiles": "Kundendateien",
       "schedule": "Phase planen",
       "publish": "Phase veröffentlichen",
-      "people": "Personen",
-      "workNotePlaceholder": "Was Sie in dieser Phase tun",
-      "noteSaved": "Ihre Notiz wurde gespeichert.",
       "notesWho": "Nur die Geschäftsführung, wer die Phase erstellt hat, und Mitarbeitende, die Phasen hinzufügen oder bearbeiten dürfen, können sie ändern.",
       "steps": {
         "label": "Schritte der Phase",
         "details": {
           "title": "Angaben",
           "audience": "Das sieht der Kunde",
-          "hint": "Worum es in der Phase geht und alles, was der Kunde sehen wird."
+          "hint": "Worum es in der Phase geht und alles, was der Kunde sehen wird. Die Namen zeigen, wer welches Feld ausfüllt."
         },
         "team": {
           "title": "Team",
           "audience": "Nur das Team",
-          "hint": "Wer daran arbeitet, wie weit sie sind und was sie brauchen. Der Kunde sieht diesen Schritt nie."
+          "hint": "Wer daran arbeitet und was jede Person ausfüllt. Nur das kann sie bearbeiten. Der Kunde sieht diesen Schritt nie."
         },
         "publish": {
           "title": "Veröffentlichen",
@@ -104,10 +100,6 @@
       "low": "Niedrig",
       "medium": "Mittel",
       "high": "Hoch"
-    },
-    "assignment": {
-      "mine": "Ihr Status",
-      "saved": "Ihr Status wurde gespeichert."
     },
     "visibility": {
       "draft": "Entwurf",

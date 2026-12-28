@@ -32,11 +32,12 @@ export async function addTeammates(
   const added = await tx
     .insert(phaseAssignments)
     .values(
-      teammates.map(({ userId, status, assignmentNote, requireEstimate }) => ({
+      teammates.map(({ userId, status, inputs, assignmentNote, requireEstimate }) => ({
         agencyId,
         phaseId,
         userId,
         status: status ?? "todo",
+        inputs: inputs ?? [],
         assignmentNote: assignmentNote || null,
         requireEstimate: requireEstimate ?? false,
       })),
@@ -90,8 +91,20 @@ export async function syncTeammates(
     status && current.has(userId) && status !== current.get(userId) ? [{ userId, status }] : [],
   );
   await setStatuses(tx, agencyId, phaseId, moved, actor);
+  await setInputs(tx, phaseId, teammates);
   await askForEstimates(tx, phaseId, teammates);
   await setAssignmentNotes(tx, phaseId, teammates);
+}
+
+/** What each person fills in. Left as it was for anyone the editor didn't say. */
+async function setInputs(tx: TenantTx, phaseId: string, teammates: readonly TeammateValues[]) {
+  for (const { userId, inputs } of teammates) {
+    if (!inputs) continue;
+    await tx
+      .update(phaseAssignments)
+      .set({ inputs })
+      .where(and(eq(phaseAssignments.phaseId, phaseId), eq(phaseAssignments.userId, userId)));
+  }
 }
 
 /** What each person is asked to do. Left as it was for anyone the editor didn't say. */

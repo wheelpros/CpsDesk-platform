@@ -56,10 +56,13 @@ export const phaseVisibility = sql<PhaseVisibility>`case
 export const phaseIsLive = sql<boolean>`("project_phases"."status" = 'published'
   and ("project_phases"."date" is null or ${phaseGoesLiveAt} <= now()))`;
 
+export const isOnPhase = (userId: string) => sql<boolean>`exists (select 1 from phase_assignments pa
+  where pa.phase_id = "project_phases"."id" and pa.user_id = ${userId})`;
+
 /**
  * The phases a viewer may see in a project they can open. Clients: live ones,
  * and those sent for their approval until an approved one is edited.
- * Staff: published ones and their own drafts, and every draft with
+ * Staff: published ones, the drafts they made or work on, and every draft with
  * tasks.see_drafts or as the acting manager. One rule for the list, a single
  * phase, the calendar and the files.
  */
@@ -73,5 +76,6 @@ export function phaseScope(viewer: ProjectViewer): SQL {
     ? sql`or "projects"."manager_user_id" = ${viewer.id}`
     : sql``;
   return sql`("project_phases"."status" = 'published'
-    or "project_phases"."created_by" = ${viewer.id} ${asManager})`;
+    or "project_phases"."created_by" = ${viewer.id}
+    or ${isOnPhase(viewer.id)} ${asManager})`;
 }

@@ -38,6 +38,7 @@ describe("content across agencies", () => {
     for (const [method, url, payload] of [
       ["GET", one, undefined],
       ["PATCH", one, { ...post(null), version: 1 }],
+      ["PUT", `${one}/my-part`, { status: "done", workNote: null }],
       ["PUT", `${one}/my-status`, { status: "done" }],
       ["PUT", `${one}/my-estimate`, { estimateMinutes: 30 }],
       ["PUT", `${one}/my-note`, { workNote: "From another agency" }],

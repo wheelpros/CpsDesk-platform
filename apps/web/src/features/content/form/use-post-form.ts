@@ -7,11 +7,14 @@ import {
 } from "@cpsdesk/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
+import { useSignedInUser } from "@/features/auth/use-session";
 import { fileJobs, type FileJob } from "@/features/work-form/model/save-work";
+import { ownChangeOf, type OwnMember } from "@/features/work-form/own-part/editor/own-member";
 import { useWorkForm, type WorkRequest } from "@/features/work-form/use-work-form";
 import { useAgencyToday } from "@/shared/agency/agency-context";
 import type { FileChanges } from "@/shared/ui/files/files-field";
 import { contentApi } from "../content-api";
+import { savedPostFiles } from "./model/post-files";
 import { CONTENT } from "../content-queries";
 import {
   clientIdOf,
@@ -35,12 +38,15 @@ interface PostFormOptions {
 export function usePostForm({ options, post, step, onStep }: PostFormOptions) {
   const navigate = useNavigate();
   const today = useAgencyToday();
+  const own = { userId: useSignedInUser().id, saved: post?.teammates };
   const schedule = post && scheduleOf(post);
   const form = useForm<PostFormValues>({
-    resolver: zodResolver(postFormFor({ canPublish: options.can.publish, today, saved: schedule })),
+    resolver: zodResolver(
+      postFormFor({ canPublish: options.can.publish, today, saved: schedule, own }),
+    ),
     mode: "onBlur",
     reValidateMode: "onBlur",
-    defaultValues: post ? postValuesOf(post) : emptyPost(),
+    defaultValues: post ? postValuesOf(post, own) : emptyPost(own),
   });
   const work = useWorkForm({
     form,
@@ -51,37 +57,35 @@ export function usePostForm({ options, post, step, onStep }: PostFormOptions) {
     saved: post &&
       schedule && { id: post.id, version: post.version, isPublished: post.published, schedule },
     fileKinds: CONTENT_FILE_KINDS,
-    requestOf: (values, files) => requestOf(values, files, post),
+    requestOf: (values, files) => requestOf(values, files, own, post),
     queryKey: CONTENT,
     open: (id) => navigate({ to: "/content/$id", params: { id } }),
   });
-  return { form, ...work };
+  return { form, own, ...work };
 }
 
 function requestOf(
   values: PostFormValues,
   files: Record<ContentFileKind, FileChanges>,
+  own: OwnMember,
   post?: StaffPost,
 ): WorkRequest {
+  const ownPart = ownChangeOf(values, own);
   return {
     api: {
       create: (schedule, idempotencyKey) =>
-        contentApi.create({ ...postBodyOf(values, schedule), idempotencyKey }),
+        contentApi.create({ ...postBodyOf(values, schedule, own), idempotencyKey }),
       update: (id, schedule, base) =>
-        contentApi.update(id, { ...postBodyOf(values, schedule, post?.teammates), ...base }),
+        contentApi.update(id, { ...postBodyOf(values, schedule, own), ...base }),
     },
     files: postFileJobs(files, post),
     ask: clientIdOf(values.clientId) ? contentApi.askApproval : null,
+    own: ownPart && ((id) => contentApi.saveMyPart(id, ownPart)),
   };
 }
 
 function postFileJobs(files: Record<ContentFileKind, FileChanges>, post?: StaffPost): FileJob[] {
-  const saved: Record<ContentFileKind, StaffPost["images"]> = {
-    image: post?.images ?? [],
-    client: post?.clientFiles ?? [],
-    team: post?.teamFiles ?? [],
-    team_image: post?.teamImages ?? [],
-  };
+  const saved = savedPostFiles(post);
   return CONTENT_FILE_KINDS.flatMap((kind) =>
     fileJobs(files[kind], {
       clientSees: kind === "image" || kind === "client",

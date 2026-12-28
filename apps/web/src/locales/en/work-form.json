@@ -21,6 +21,7 @@
     },
     "saved": "{{name}} was saved.",
     "filesFailed": "It was saved, but these files weren't updated: {{names}}. Try them again.",
+    "ownPartFailed": "It was saved, but your own progress, estimate or note wasn't. Open it and try again.",
     "heldBack": "It was saved but not published, because these files weren't updated: {{names}}. Fix them, then publish.",
     "publishFailed": "It was saved, but it couldn't be published. Open it and try publishing again.",
     "stale": "Someone else changed this while you were editing. Reload the page to see their changes."

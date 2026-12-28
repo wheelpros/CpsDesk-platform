@@ -1,3 +1,4 @@
+import type { PostInput } from "@cpsdesk/contracts";
 import { asc, contentTeammates, eq, sql, userPhotos, users, type TenantTx } from "@cpsdesk/db";
 
 /* A post's people, read in the caller's agency transaction; post-team-writes changes them. */
@@ -7,6 +8,7 @@ export type WorkStatus = "todo" | "in_progress" | "done";
 export interface WantedTeammate {
   userId: string;
   status?: WorkStatus;
+  inputs?: PostInput[];
   assignmentNote?: string;
   requireEstimate?: boolean;
 }
@@ -17,6 +19,7 @@ export interface PostTeammateRow {
   role: string | null;
   active: boolean;
   photoSha256: string | null;
+  inputs: PostInput[];
   assignmentNote: string | null;
   requireEstimate: boolean;
   estimateMinutes: number | null;
@@ -32,6 +35,7 @@ export async function teammatesOf(tx: TenantTx, postId: string): Promise<PostTea
       role: users.role,
       active: sql<boolean>`${users.status} = 'active'`,
       photoSha256: userPhotos.sha256,
+      inputs: contentTeammates.inputs,
       assignmentNote: contentTeammates.assignmentNote,
       requireEstimate: contentTeammates.requireEstimate,
       estimateMinutes: contentTeammates.estimateMinutes,

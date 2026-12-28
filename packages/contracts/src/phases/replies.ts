@@ -1,8 +1,10 @@
 /* What the API answers about phases: the staff shape, and the client's narrower one. */
 import { z } from "zod";
 import { approvalFields, approvalStateSchema } from "../shared/approvals";
+import { inputLockSchema } from "../shared/assigned-inputs";
 import { estimateFields } from "../shared/estimates";
 import { pageOf } from "../shared/paging";
+import { phaseInputSchema } from "./inputs";
 import { ASSIGNMENT_STATUSES, PHASE_PRIORITIES } from "./limits";
 import { projectStaffMemberSchema } from "../projects/replies";
 
@@ -37,6 +39,7 @@ export const staffPhaseCardSchema = z.object({
   isComplete: z.boolean(),
   coverUrl: z.string().nullable(),
   approval: approvalStateSchema.nullable(),
+  /** All of it, or one's own part. */
   canEdit: z.boolean(),
 });
 export type StaffPhaseCard = z.infer<typeof staffPhaseCardSchema>;
@@ -79,6 +82,8 @@ export const phaseTeammateSchema = z.object({
   name: z.string(),
   role: z.string().nullable(),
   photoUrl: z.string().nullable(),
+  /** What they fill in here, and all they may change unless they edit the whole phase. */
+  inputs: z.array(phaseInputSchema),
   /** What the phase's editor asks of them; workNote is their own. */
   assignmentNote: z.string().nullable(),
   workNote: z.string().nullable(),
@@ -112,6 +117,8 @@ export const staffPhaseSchema = z.object({
   /** Pictures the client sees on a live phase. */
   clientImages: z.array(storedFileSchema),
   teammates: z.array(phaseTeammateSchema),
+  /** Why teammates can't fill in their inputs just now, if they can't. */
+  inputLock: inputLockSchema.nullable(),
   ...approvalFields,
   can: z.object({
     edit: z.boolean(),

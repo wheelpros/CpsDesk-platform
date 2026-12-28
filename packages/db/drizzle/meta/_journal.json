@@ -729,6 +729,13 @@
       "when": 1798450070224,
       "tag": "0103_demo_requests_without_business_type",
       "breakpoints": true
+    },
+    {
+      "idx": 104,
+      "version": "7",
+      "when": 1798458679904,
+      "tag": "0104_assigned_inputs",
+      "breakpoints": true
     }
   ]
 }

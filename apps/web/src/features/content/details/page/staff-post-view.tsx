@@ -2,6 +2,7 @@ import type { StaffPost } from "@cpsdesk/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { mayOpenForm } from "@/features/work-form/own-part/may-open-form";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { cn } from "@/shared/lib/cn";
 import { Card } from "@/shared/ui/card";
@@ -28,12 +29,13 @@ export function StaffPostView({ post, tab, onTab }: StaffPostViewProps) {
   const navigate = useNavigate();
   const isPhone = useIsPhone();
   const [deleting, setDeleting] = useState(false);
+  const canOpenForm = mayOpenForm(post.can);
   // Only a client's post goes for approval, so a public one has no such tab.
   const shown = !post.client && tab === "approval" ? "post" : tab;
   const menu = <PostMenu post={post} onDelete={() => setDeleting(true)} withEdit={isPhone} />;
 
   return (
-    <section className={cn("grid gap-4 wide:gap-5.5", isPhone && post.can.edit && "pb-24")}>
+    <section className={cn("grid gap-4 wide:gap-5.5", isPhone && canOpenForm && "pb-24")}>
       <PageHeader
         title={post.title}
         description={<PostSubtitle post={post} />}
@@ -44,7 +46,7 @@ export function StaffPostView({ post, tab, onTab }: StaffPostViewProps) {
             menu
           ) : (
             <>
-              {post.can.edit && <EditPostLink post={post} />}
+              {canOpenForm && <EditPostLink post={post} />}
               {menu}
             </>
           )
@@ -78,7 +80,7 @@ export function StaffPostView({ post, tab, onTab }: StaffPostViewProps) {
           </TabsContent>
         )}
       </Tabs>
-      {isPhone && post.can.edit && <PhoneEditBar post={post} />}
+      {isPhone && canOpenForm && <PhoneEditBar post={post} />}
       <DeletePostDialog
         post={post}
         open={deleting}

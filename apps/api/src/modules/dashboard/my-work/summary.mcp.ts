@@ -31,7 +31,7 @@ export class SummaryRead {
       ),
       readTool(
         "list_my_phases",
-        "List phases assigned to you with due dates and your current status.",
+        "List phases assigned to you with due dates, your current status and which of your inputs are still empty.",
         scheduleInput,
         myPhasesOutput,
         async (p, q) =>

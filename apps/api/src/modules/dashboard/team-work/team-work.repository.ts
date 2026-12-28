@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import type { AssignmentStatus } from "@cpsdesk/contracts";
+import type { AssignmentStatus, PhaseInput } from "@cpsdesk/contracts";
 import {
   and,
   asc,
@@ -16,6 +16,7 @@ import {
   type Db,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
+import { missingPhaseInputs, phaseInputFacts } from "../../projects/phases/own-part/phase-missing";
 import { phaseScope, projectScope } from "../../projects/project-scope";
 import type { StaffViewer } from "../../projects/project-viewer";
 import type { ReportViewer } from "../../reports/access/report-viewer";
@@ -47,6 +48,8 @@ export interface TeamAssignmentRow {
   role: string | null;
   photoSha256: string | null;
   status: AssignmentStatus;
+  /** What they still have to add. */
+  missing: PhaseInput[];
 }
 
 /** Which kinds of work beyond phases the viewer may see; leads may be only their own. */
@@ -105,6 +108,8 @@ export class TeamWorkRepository {
           role: users.role,
           photoSha256: userPhotos.sha256,
           status: phaseAssignments.status,
+          inputs: phaseAssignments.inputs,
+          facts: phaseInputFacts,
         })
         .from(phaseAssignments)
         .innerJoin(users, eq(users.id, phaseAssignments.userId))
@@ -127,7 +132,10 @@ export class TeamWorkRepository {
           : await teamNewLeads(tx, reach.leads === "own" ? viewer.id : null);
       return {
         phases,
-        assignments,
+        assignments: assignments.map(({ inputs, facts, ...row }) => ({
+          ...row,
+          missing: missingPhaseInputs(inputs, facts),
+        })),
         posts,
         postParts: parts,
         leads,

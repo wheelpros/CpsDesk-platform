@@ -10,26 +10,22 @@
       "titleRequired": "Give the phase a title.",
       "description": "Description",
       "workNote": "What they do",
-      "workNoteFor": "What {{name}} does",
       "cover": "Cover image",
       "clientFiles": "Client files",
       "schedule": "Schedule phase",
       "publish": "Publish phase",
-      "people": "People",
-      "workNotePlaceholder": "What you do on this phase",
-      "noteSaved": "Your note was saved.",
       "notesWho": "Only the Director, the phase's creator and staff who can add or edit phases can change them.",
       "steps": {
         "label": "Phase steps",
         "details": {
           "title": "Details",
           "audience": "The client sees this",
-          "hint": "What the phase is and everything the client will see."
+          "hint": "What the phase is and everything the client will see. The names show who fills in each input."
         },
         "team": {
           "title": "Team",
           "audience": "Team only",
-          "hint": "Who works on it, how far they are and what they need. The client never sees this step."
+          "hint": "Who works on it, and what each person fills in. They can edit only that. The client never sees this step."
         },
         "publish": {
           "title": "Publish",
@@ -104,10 +100,6 @@
       "low": "Low",
       "medium": "Medium",
       "high": "High"
-    },
-    "assignment": {
-      "mine": "Your status",
-      "saved": "Your status was saved."
     },
     "visibility": {
       "draft": "Draft",

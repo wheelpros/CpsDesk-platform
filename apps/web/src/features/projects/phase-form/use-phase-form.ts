@@ -5,12 +5,15 @@ import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { useSignedInUser } from "@/features/auth/use-session";
 import { fileJobs, type FileJob, type WorkApi } from "@/features/work-form/model/save-work";
+import { ownChangeOf, type OwnMember } from "@/features/work-form/own-part/editor/own-member";
 import { useWorkForm } from "@/features/work-form/use-work-form";
 import { useAgencyToday } from "@/shared/agency/agency-context";
 import type { FileChanges } from "@/shared/ui/files/files-field";
 import type { ImageChange } from "@/shared/ui/image-picker";
 import { projectsApi } from "../projects-api";
+import { savedPhaseFiles } from "./model/phase-files";
 import { PROJECTS } from "../projects-queries";
 import {
   emptyPhase,
@@ -35,12 +38,13 @@ export function usePhaseForm({ projectId, phase, step, onStep }: PhaseFormOption
   const navigate = useNavigate();
   const today = useAgencyToday();
   const [cover, setCover] = useState<ImageChange>(null);
+  const own = { userId: useSignedInUser().id, saved: phase?.teammates };
   const schedule = phase && scheduleOf(phase);
   const form = useForm<PhaseFormValues>({
-    resolver: zodResolver(phaseFormFor({ today, saved: schedule })),
+    resolver: zodResolver(phaseFormFor({ today, saved: schedule, own })),
     mode: "onBlur",
     reValidateMode: "onBlur",
-    defaultValues: phase ? phaseValuesOf(phase) : emptyPhase(),
+    defaultValues: phase ? phaseValuesOf(phase, own) : emptyPhase(own),
   });
   const work = useWorkForm({
     form,
@@ -57,24 +61,28 @@ export function usePhaseForm({ projectId, phase, step, onStep }: PhaseFormOption
       },
     fileKinds: PHASE_FILE_KINDS,
     hasOtherChanges: cover !== null,
-    requestOf: (values, files) => ({
-      api: phaseApi(projectId, values, phase),
-      files: [...coverJobs(projectId, cover, t), ...phaseFileJobs(projectId, files, phase)],
-      ask: (id, body) => projectsApi.askApproval(projectId, id, body),
-    }),
+    requestOf: (values, files) => {
+      const ownPart = ownChangeOf(values, own);
+      return {
+        api: phaseApi(projectId, values, own),
+        files: [...coverJobs(projectId, cover, t), ...phaseFileJobs(projectId, files, phase)],
+        ask: (id, body) => projectsApi.askApproval(projectId, id, body),
+        own: ownPart && ((id) => projectsApi.saveMyPart(projectId, id, ownPart)),
+      };
+    },
     queryKey: PROJECTS,
     open: (phaseId) =>
       navigate({ to: "/projects/$id/phases/$phaseId", params: { id: projectId, phaseId } }),
   });
-  return { form, cover, onCover: setCover, ...work };
+  return { form, own, cover, onCover: setCover, ...work };
 }
 
-const phaseApi = (projectId: string, values: PhaseFormValues, phase?: StaffPhase): WorkApi => ({
+const phaseApi = (projectId: string, values: PhaseFormValues, own: OwnMember): WorkApi => ({
   create: (schedule, idempotencyKey) =>
-    projectsApi.createPhase(projectId, { ...phaseBodyOf(values, schedule), idempotencyKey }),
+    projectsApi.createPhase(projectId, { ...phaseBodyOf(values, schedule, own), idempotencyKey }),
   update: (id, schedule, base) =>
     projectsApi.updatePhase(projectId, id, {
-      ...phaseBodyOf(values, schedule, phase?.teammates),
+      ...phaseBodyOf(values, schedule, own),
       ...base,
     }),
 });
@@ -105,12 +113,7 @@ function phaseFileJobs(
   files: Record<PhaseFileKind, FileChanges>,
   phase?: StaffPhase,
 ): FileJob[] {
-  const saved: Record<PhaseFileKind, StaffPhase["gallery"]> = {
-    client: phase?.clientFiles ?? [],
-    client_images: phase?.clientImages ?? [],
-    team: phase?.teamFiles ?? [],
-    gallery: phase?.gallery ?? [],
-  };
+  const saved = savedPhaseFiles(phase);
   return PHASE_FILE_KINDS.flatMap((kind) =>
     fileJobs(files[kind], {
       clientSees: kind === "client" || kind === "client_images",

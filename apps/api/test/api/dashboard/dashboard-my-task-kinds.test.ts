@@ -12,22 +12,28 @@ const ofType = (work: MyWork, type: MyWork["items"][number]["type"]) =>
   work.items.filter((item) => item.type === type).map((item) => item.title);
 
 describe("my tasks beyond phases", () => {
-  it("lists the posts I'm on, but not someone else's draft", async () => {
+  it("lists the posts I'm on, drafts included, and what I still have to add", async () => {
     const shared = await createPost(bed, bed.as.director, {
       title: "Teammate post",
       publishNow: true,
       teammates: [{ userId: bed.ids.manager }],
     });
     await createPost(bed, bed.as.director, {
-      title: "Someone's draft post",
-      teammates: [{ userId: bed.ids.manager }],
+      title: "Draft post with my part",
+      caption: "<p>Ready</p>",
+      link: null,
+      teammates: [{ userId: bed.ids.manager, inputs: ["caption", "link", "image"] }],
     });
+    await createPost(bed, bed.as.director, { title: "Draft without me" });
     const work = await myWork(bed.as.manager);
     expect(ofType(work, "content")).toContain("Teammate post");
-    expect(ofType(work, "content")).not.toContain("Someone's draft post");
+    expect(work.items.find((item) => item.title === "Draft post with my part")).toMatchObject({
+      missing: ["link", "image"],
+    });
+    expect(ofType(work, "content")).not.toContain("Draft without me");
     expect(
       work.items.find((item) => item.type === "content" && item.postId === shared),
-    ).toMatchObject({ myStatus: "todo", clientName: "Northwind Trading" });
+    ).toMatchObject({ myStatus: "todo", clientName: "Northwind Trading", missing: [] });
   });
 
   it("lists new leads on my inquiries until they are contacted", async () => {
@@ -47,8 +53,8 @@ describe("my tasks beyond phases", () => {
   it("shows posts and new leads on the team's tasks, with who is on them", async () => {
     const postId = await createPost(bed, bed.as.director, {
       title: "Team launch post",
-      publishNow: true,
-      teammates: [{ userId: bed.ids.manager }],
+      link: null,
+      teammates: [{ userId: bed.ids.manager, inputs: ["link"] }],
     });
     const use = inquiryFixtures(bed.testApp);
     const inquiry = await use.create(bed.as.director, { ownerUserId: bed.ids.manager });
@@ -60,6 +66,7 @@ describe("my tasks beyond phases", () => {
     expect(named("Team launch post")).toMatchObject({
       type: "content",
       postId,
+      missing: ["link"],
       people: [{ userId: bed.ids.manager }],
     });
     expect(named("Team Lead Lina")).toMatchObject({

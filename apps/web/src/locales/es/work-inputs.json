@@ -1,0 +1,50 @@
+{
+  "workInputs": {
+    "fills": "Qué rellena",
+    "fillsFor": "Qué rellena {{name}}",
+    "nothingTicked": "No hay campos marcados: solo puede actualizar su progreso y su nota.",
+    "filledInBy": "Lo rellena",
+    "added": "Añadido",
+    "notAdded": "Sin añadir",
+    "notAddedList": "Sin añadir: {{inputs}}",
+    "progress": "Qué está hecho",
+    "addedCount_one": "{{count}} de {{total}} añadido",
+    "addedCount_many": "{{count}} de {{total}} añadidos",
+    "addedCount_other": "{{count}} de {{total}} añadidos",
+    "allAdded": "Se ha añadido todo lo asignado.",
+    "stillMissing": "Todavía falta algo. Puedes publicar de todos modos.",
+    "yours": "Tus campos",
+    "yourPart": "Tu parte",
+    "myProgress": "Mi progreso",
+    "myNote": "Mi nota",
+    "myNoteHelp": "Lo que hiciste o debe saber el equipo",
+    "beforeDone": "Antes de elegir Hecho, añade: {{inputs}}",
+    "saved": "Tus cambios se han guardado.",
+    "filesFailed": "Estos archivos no se han actualizado: {{names}}. Todavía no se ha guardado nada más. Inténtalo de nuevo.",
+    "lockedMeanwhile": "Tus campos se bloquearon mientras editabas, así que no se guardó nada. Todavía puedes guardar tu progreso y tu nota.",
+    "notice": {
+      "none": "No tienes campos asignados aquí. Puedes actualizar tu progreso y tu nota.",
+      "review": "El cliente está revisando esto, así que tus campos están bloqueados. Todavía puedes actualizar tu progreso y tu nota.",
+      "post": "Esta publicación está programada o publicada, así que tus campos están bloqueados. Todavía puedes actualizar tu progreso y tu nota.",
+      "phase": "Esta fase está publicada, así que tus campos están bloqueados. Todavía puedes actualizar tu progreso y tu nota.",
+      "reopened": "El cliente ha pedido cambios, así que tus campos vuelven a estar abiertos."
+    },
+    "post": {
+      "caption": "Texto",
+      "link": "Enlace",
+      "image": "Imágenes del cliente",
+      "client": "Archivos del cliente",
+      "team_image": "Imágenes del equipo",
+      "team": "Archivos del equipo"
+    },
+    "phase": {
+      "description": "Descripción",
+      "link": "Enlace",
+      "cover": "Imagen de portada",
+      "client_images": "Imágenes del cliente",
+      "client": "Archivos del cliente",
+      "gallery": "Imágenes del equipo",
+      "team": "Archivos del equipo"
+    }
+  }
+}

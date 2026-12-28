@@ -1,3 +1,4 @@
+import type { PhaseInput } from "@cpsdesk/contracts";
 import {
   and,
   asc,
@@ -18,6 +19,7 @@ export type AssignmentStatus = "todo" | "in_progress" | "done";
 export interface TeammateValues {
   userId: string;
   status?: AssignmentStatus;
+  inputs?: PhaseInput[];
   assignmentNote?: string;
   requireEstimate?: boolean;
 }
@@ -28,6 +30,7 @@ export interface PhaseTeammateRow {
   role: string | null;
   active: boolean;
   photoSha256: string | null;
+  inputs: PhaseInput[];
   assignmentNote: string | null;
   workNote: string | null;
   status: AssignmentStatus;
@@ -43,6 +46,7 @@ export async function teammatesOf(tx: TenantTx, phaseId: string): Promise<PhaseT
       role: users.role,
       active: sql<boolean>`${users.status} = 'active'`,
       photoSha256: userPhotos.sha256,
+      inputs: phaseAssignments.inputs,
       assignmentNote: phaseAssignments.assignmentNote,
       workNote: phaseAssignments.workNote,
       status: phaseAssignments.status,

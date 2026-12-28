@@ -38,7 +38,12 @@ const phase = (title: string, dueDate: string | null = null, isComplete = false)
   createdAt: new Date("2026-01-01T00:00:00Z"),
 });
 
-const on = (phaseId: string, userId: string, status: TeamAssignmentRow["status"]) =>
+const on = (
+  phaseId: string,
+  userId: string,
+  status: TeamAssignmentRow["status"],
+  missing: TeamAssignmentRow["missing"] = [],
+) =>
   ({
     phaseId,
     userId,
@@ -46,6 +51,7 @@ const on = (phaseId: string, userId: string, status: TeamAssignmentRow["status"]
     role: "admin",
     photoSha256: null,
     status,
+    missing,
   }) satisfies TeamAssignmentRow;
 
 const TODAY = "2026-11-23";
@@ -54,7 +60,11 @@ const NOW = new Date("2026-11-23T12:00:00Z");
 describe("team work", () => {
   const snapshot = {
     phases: [phase("Design", "2026-11-01"), phase("Copy", "2026-12-01"), phase("Nobody's")],
-    assignments: [on("Design", "u1", "done"), on("Design", "u2", "todo"), on("Copy", "u2", "todo")],
+    assignments: [
+      on("Design", "u1", "done", ["cover"]),
+      on("Design", "u2", "todo", ["description", "cover"]),
+      on("Copy", "u2", "todo"),
+    ],
     posts: [],
     postParts: [],
     leads: [],
@@ -72,6 +82,16 @@ describe("team work", () => {
     ]);
     expect(work.counts).toEqual({ todo: 2, in_progress: 1, done: 0, overdue: 1 });
     expect(work.projects).toBe(2);
+  });
+
+  it("says what each phase still waits for: from everyone, or from the one person picked", () => {
+    const missing = (person?: string) =>
+      presentTeamWork(snapshot, person, NOW, TODAY).items.map((item) => [
+        item.title,
+        "missing" in item && item.missing,
+      ]);
+    expect(missing()).toContainEqual(["Design", ["description", "cover"]]);
+    expect(missing("u1")).toEqual([["Design", ["cover"]]]);
   });
 
   it("lists everyone who is on a phase", () => {
@@ -96,8 +116,8 @@ describe("team work across kinds", () => {
     assignments: [on("Design", "u1", "todo")],
     posts: [{ postId: "post", title: "Reel", clientName: null, dueDate: "2026-11-01" }],
     postParts: [
-      { postId: "post", ...person("u1"), status: "done" as const },
-      { postId: "post", ...person("u3"), status: "todo" as const },
+      { postId: "post", ...person("u1"), status: "done" as const, missing: [] },
+      { postId: "post", ...person("u3"), status: "todo" as const, missing: ["link" as const] },
     ],
     leads: [
       {
@@ -120,6 +140,7 @@ describe("team work across kinds", () => {
       ["inquiry", "Sam Lee", "todo", false],
       ["content", "Reel", "in_progress", true],
     ]);
+    expect(work.items.at(-1)).toMatchObject({ missing: ["link"] });
     expect(work.people.map((p) => p.userId)).toEqual(["u1", "u3", "u4"]);
   });
 

@@ -1,0 +1,49 @@
+{
+  "workInputs": {
+    "fills": "Was sie ausfüllen",
+    "fillsFor": "Was {{name}} ausfüllt",
+    "nothingTicked": "Keine Felder ausgewählt: Nur Fortschritt und Notiz können aktualisiert werden.",
+    "filledInBy": "Ausgefüllt von",
+    "added": "Hinzugefügt",
+    "notAdded": "Fehlt noch",
+    "notAddedList": "Fehlt noch: {{inputs}}",
+    "progress": "Was erledigt ist",
+    "addedCount_one": "{{count}} von {{total}} hinzugefügt",
+    "addedCount_other": "{{count}} von {{total}} hinzugefügt",
+    "allAdded": "Alles Zugewiesene wurde hinzugefügt.",
+    "stillMissing": "Es fehlt noch etwas. Sie können trotzdem veröffentlichen.",
+    "yours": "Ihre Felder",
+    "yourPart": "Ihr Teil",
+    "myProgress": "Mein Fortschritt",
+    "myNote": "Meine Notiz",
+    "myNoteHelp": "Erledigtes oder Hinweise fürs Team",
+    "beforeDone": "Bevor Sie „Erledigt“ wählen, fügen Sie hinzu: {{inputs}}",
+    "saved": "Ihre Änderungen wurden gespeichert.",
+    "filesFailed": "Diese Dateien wurden nicht aktualisiert: {{names}}. Sonst wurde noch nichts gespeichert. Versuchen Sie es noch einmal.",
+    "lockedMeanwhile": "Ihre Felder wurden während der Bearbeitung gesperrt, deshalb wurde nichts gespeichert. Fortschritt und Notiz können Sie weiterhin speichern.",
+    "notice": {
+      "none": "Ihnen wurden hier keine Felder zugewiesen. Sie können Ihren Fortschritt und Ihre Notiz aktualisieren.",
+      "review": "Der Kunde prüft dies gerade, deshalb sind Ihre Felder gesperrt. Fortschritt und Notiz können Sie weiterhin aktualisieren.",
+      "post": "Dieser Beitrag ist geplant oder veröffentlicht, deshalb sind Ihre Felder gesperrt. Fortschritt und Notiz können Sie weiterhin aktualisieren.",
+      "phase": "Diese Phase ist veröffentlicht, deshalb sind Ihre Felder gesperrt. Fortschritt und Notiz können Sie weiterhin aktualisieren.",
+      "reopened": "Der Kunde hat Änderungen gewünscht, deshalb sind Ihre Felder wieder offen."
+    },
+    "post": {
+      "caption": "Bildunterschrift",
+      "link": "Link",
+      "image": "Kundenbilder",
+      "client": "Kundendateien",
+      "team_image": "Teambilder",
+      "team": "Teamdateien"
+    },
+    "phase": {
+      "description": "Beschreibung",
+      "link": "Link",
+      "cover": "Titelbild",
+      "client_images": "Kundenbilder",
+      "client": "Kundendateien",
+      "gallery": "Teambilder",
+      "team": "Teamdateien"
+    }
+  }
+}

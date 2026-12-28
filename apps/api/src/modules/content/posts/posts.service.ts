@@ -14,7 +14,6 @@ import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import { pageFrom } from "../../../core/http/paging";
 import { StorageService } from "../../../core/storage/storage.service";
-import { teamAccess } from "../../notifications/record/newcomers";
 import { ContentPeopleRepository } from "../content-people.repository";
 import {
   canAskApproval,
@@ -123,11 +122,10 @@ export class PostsService {
       actor,
     );
     if (isNew) {
-      const after = teamAccess({ createdBy: user.id, status: values.status }, idsOf(teammates));
       await this.assignments.assigned(
         agencyId,
         { id, title: values.title },
-        { before: null, after },
+        { before: [], after: idsOf(teammates) },
         user,
       );
     }
@@ -157,22 +155,15 @@ export class PostsService {
     actor: Actor,
   ): Promise<Post> {
     const prepared = await this.prepareUpdate(agencyId, user, postId, input);
-    const { record, values, already, teammates } = prepared;
+    const { values, already, teammates } = prepared;
     const outcome = await this.writes.update(agencyId, postId, input, values, teammates, actor);
     if (outcome === "gone") throw notFound();
     if (outcome === "stale") throw new ConflictException(STALE_POST);
     if (outcome === "client_locked") throw clientLocked();
-    const { createdBy } = record.post;
     await this.assignments.assigned(
       agencyId,
       { id: postId, title: values.title },
-      {
-        before: teamAccess(record.post, already),
-        after: teamAccess(
-          { createdBy, status: values.status },
-          teammates ? idsOf(teammates) : already,
-        ),
-      },
+      { before: already, after: teammates ? idsOf(teammates) : already },
       user,
     );
     await this.goingLive.saved(agencyId, postId, outcome === "announced");

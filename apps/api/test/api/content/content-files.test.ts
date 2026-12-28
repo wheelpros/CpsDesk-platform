@@ -1,3 +1,4 @@
+import { clientStaff, withTenant } from "@cpsdesk/db";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { multipartFile } from "../support/multipart";
@@ -27,7 +28,7 @@ afterAll(async () => {
   await testApp?.close();
 });
 
-async function newPost() {
+async function newPost(overrides: Record<string, unknown> = {}) {
   const res = await f.call(director, "POST", "/api/content", {
     title: "Team images post",
     clientId: f.northwind,
@@ -43,11 +44,12 @@ async function newPost() {
     time: null,
     publishNow: true,
     teammates: [],
+    ...overrides,
   });
   return res.json().id as string;
 }
 
-async function uploadImage(postId: string, kind: string, name = "mood.png") {
+async function uploadImage(postId: string, kind: string, name = "mood.png", cookie = director) {
   const { payload, contentType } = multipartFile("file", {
     name,
     type: "image/png",
@@ -60,11 +62,34 @@ async function uploadImage(postId: string, kind: string, name = "mood.png") {
     headers: {
       host: hostOf("acme"),
       origin: originOf("acme"),
-      cookie: director,
+      cookie,
       "content-type": contentType,
     },
   });
 }
+
+describe("a teammate's files", () => {
+  it("go only into the lists they were given, until the post is out", async () => {
+    const maker = await f.staff("admin", "Image Maker");
+    const teammates = [{ userId: maker.id, inputs: ["image"] }];
+    const place = { agencyId: f.acmeId, clientAccountId: f.northwind, userId: maker.id };
+    await withTenant(f.owner.db, f.acmeId, (tx) => tx.insert(clientStaff).values(place));
+    const postId = await newPost({ publishNow: false, teammates });
+    const added = await uploadImage(postId, "image", "one.png", maker.cookie);
+    expect(added.statusCode, added.body).toBe(201);
+    expect((await uploadImage(postId, "team_image", "two.png", maker.cookie)).statusCode).toBe(403);
+
+    const theirs = (await uploadImage(postId, "team_image")).json().teamImages[0].id;
+    const remove = (fileId: string) =>
+      f.call(maker.cookie, "DELETE", `/api/content/${postId}/files/${fileId}`);
+    expect((await remove(theirs)).statusCode).toBe(403);
+    expect((await remove(crypto.randomUUID())).statusCode).toBe(404);
+    expect((await remove(added.json().images[0].id)).statusCode).toBe(200);
+
+    const live = await newPost({ teammates });
+    expect((await uploadImage(live, "image", "late.png", maker.cookie)).statusCode).toBe(409);
+  });
+});
 
 describe("team images", () => {
   it("are re-encoded, kept apart from the post's images, and never reach the client", async () => {

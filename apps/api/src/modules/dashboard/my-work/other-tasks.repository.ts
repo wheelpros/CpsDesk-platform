@@ -1,4 +1,4 @@
-import type { AssignmentStatus, EstimatedPart } from "@cpsdesk/contracts";
+import type { AssignmentStatus, EstimatedPart, PostInput } from "@cpsdesk/contracts";
 import {
   and,
   clientAccounts,
@@ -7,11 +7,10 @@ import {
   eq,
   inquiries,
   inquiryLeads,
-  or,
   sql,
   type TenantTx,
 } from "@cpsdesk/db";
-import { postStage } from "../../content/content-scope";
+import { missingPostInputs, postInputFacts } from "../../content/posts/own-part/post-missing";
 
 /*
  * The dashboard's tasks beyond phases, inside the caller's transaction:
@@ -24,6 +23,7 @@ export interface MyPostRow extends EstimatedPart {
   clientName: string | null;
   dueDate: string | null;
   myStatus: AssignmentStatus;
+  missing: PostInput[];
 }
 
 export interface MyLeadRow {
@@ -33,9 +33,9 @@ export interface MyLeadRow {
   inquiryTitle: string;
 }
 
-/** Posts the person is a teammate on; someone else's draft stays with its author. */
-export function myPosts(tx: TenantTx, userId: string): Promise<MyPostRow[]> {
-  return tx
+/** Posts the person is a teammate on, drafts included, with what they still have to add. */
+export async function myPosts(tx: TenantTx, userId: string): Promise<MyPostRow[]> {
+  const rows = await tx
     .select({
       postId: contentPosts.id,
       title: contentPosts.title,
@@ -44,16 +44,17 @@ export function myPosts(tx: TenantTx, userId: string): Promise<MyPostRow[]> {
       myStatus: contentTeammates.status,
       requireEstimate: contentTeammates.requireEstimate,
       estimateMinutes: contentTeammates.estimateMinutes,
+      inputs: contentTeammates.inputs,
+      facts: postInputFacts,
     })
     .from(contentTeammates)
     .innerJoin(contentPosts, eq(contentPosts.id, contentTeammates.postId))
     .leftJoin(clientAccounts, eq(clientAccounts.id, contentPosts.clientAccountId))
-    .where(
-      and(
-        eq(contentTeammates.userId, userId),
-        or(eq(contentPosts.createdBy, userId), sql`${postStage} <> 'draft'`),
-      ),
-    );
+    .where(eq(contentTeammates.userId, userId));
+  return rows.map(({ inputs, facts, ...post }) => ({
+    ...post,
+    missing: missingPostInputs(inputs, facts),
+  }));
 }
 
 /** Leads nobody has called yet, on inquiries the person owns. */

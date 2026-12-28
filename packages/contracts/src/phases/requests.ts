@@ -1,7 +1,9 @@
 /* What staff send about a project's phases. */
 import { z } from "zod";
+import { rewritten } from "../shared/assigned-inputs";
 import { optionalText } from "../shared/contact-fields";
 import { estimateMinutesSchema } from "../shared/estimates";
+import { phaseInputsSchema } from "./inputs";
 import {
   ASSIGNMENT_STATUSES,
   PHASE_DESCRIPTION_HTML_MAX_LENGTH,
@@ -21,15 +23,18 @@ const phaseLinkSchema = optionalText(PHASE_LINK_MAX_LENGTH).refine(
   "Enter a web address starting with http:// or https://",
 );
 
+/** Rich text. The API keeps only the allowed markup and counts the text that's left. */
+const descriptionSchema = z.string().max(PHASE_DESCRIPTION_HTML_MAX_LENGTH);
+
 /**
- * Who is on the phase. Whoever edits the phase may set each person's status and
- * what is asked of them; anything left out stays as it is. Each person's work
- * note is theirs to write (PUT .../my-note), and they set their own status too
- * (PUT .../my-status).
+ * Who is on the phase. Whoever edits the phase may set each person's status,
+ * the inputs they fill in and what is asked of them; anything left out stays
+ * as it is. Each person saves their own part themselves (PUT .../my-part).
  */
 export const phaseTeammateInputSchema = z.object({
   userId: z.uuid(),
   status: z.enum(ASSIGNMENT_STATUSES).optional(),
+  inputs: phaseInputsSchema.optional(),
   /** What they are asked to do. Empty clears it. */
   assignmentNote: z.string().trim().max(WORK_NOTE_MAX_LENGTH).optional(),
   /** Ask them how long it will take before they start. */
@@ -40,8 +45,7 @@ export type PhaseTeammateInput = z.infer<typeof phaseTeammateInputSchema>;
 const phaseFields = z.object({
   title: z.string().trim().min(1).max(PHASE_TITLE_MAX_LENGTH),
   link: phaseLinkSchema,
-  /** Rich text. The API keeps only the allowed markup and counts the text that's left. */
-  description: z.string().max(PHASE_DESCRIPTION_HTML_MAX_LENGTH),
+  description: descriptionSchema,
   date: isoDateSchema.nullable(),
   time: z
     .string()
@@ -96,6 +100,15 @@ export type MyPhaseEstimate = z.infer<typeof myPhaseEstimateSchema>;
 /** The signed-in teammate's own note on what they do on the phase. Empty clears it. */
 export const myPhaseNoteSchema = z.object({ workNote: optionalText(WORK_NOTE_MAX_LENGTH) });
 export type MyPhaseNote = z.infer<typeof myPhaseNoteSchema>;
+
+/** A teammate's whole part, saved at once: the inputs they were given that are text, and their work. */
+export const myPhasePartSchema = myPhaseStatusSchema.extend({
+  description: rewritten(descriptionSchema).optional(),
+  link: rewritten(phaseLinkSchema).optional(),
+  ...myPhaseNoteSchema.shape,
+});
+export type MyPhasePart = z.infer<typeof myPhasePartSchema>;
+export type MyPhasePartInput = z.input<typeof myPhasePartSchema>;
 
 /** ?month=YYYY-MM on a client's schedule; this month when left off. */
 export const scheduleQuerySchema = z.object({

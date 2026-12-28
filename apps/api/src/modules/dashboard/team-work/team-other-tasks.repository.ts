@@ -12,6 +12,8 @@ import {
   users,
   type TenantTx,
 } from "@cpsdesk/db";
+import type { PostInput } from "@cpsdesk/contracts";
+import { missingPostInputs, postInputFacts } from "../../content/posts/own-part/post-missing";
 import { postScope } from "../../content/content-scope";
 import type { StaffViewer } from "../../projects/project-viewer";
 import type { TeamAssignmentRow } from "./team-work.repository";
@@ -29,14 +31,17 @@ export interface TeamPostRow {
 }
 
 /** A teammate's part of a post, shaped like a phase assignment. */
-export type TeamPostPartRow = Omit<TeamAssignmentRow, "phaseId"> & { postId: string };
+export type TeamPostPartRow = Omit<TeamAssignmentRow, "phaseId" | "missing"> & {
+  postId: string;
+  missing: PostInput[];
+};
 
 export interface TeamLeadRow {
   leadId: string;
   title: string;
   inquiryId: string;
   inquiryTitle: string;
-  owner: Omit<TeamAssignmentRow, "phaseId" | "status">;
+  owner: Omit<TeamAssignmentRow, "phaseId" | "status" | "missing">;
 }
 
 const hasTeammates = sql`exists (select 1 from content_teammates ct
@@ -55,7 +60,7 @@ export async function teamPosts(tx: TenantTx, viewer: StaffViewer) {
     .from(contentPosts)
     .leftJoin(clientAccounts, eq(clientAccounts.id, contentPosts.clientAccountId))
     .where(visible);
-  const parts: TeamPostPartRow[] = await tx
+  const rows = await tx
     .select({
       postId: contentTeammates.postId,
       userId: users.id,
@@ -63,6 +68,8 @@ export async function teamPosts(tx: TenantTx, viewer: StaffViewer) {
       role: users.role,
       photoSha256: userPhotos.sha256,
       status: contentTeammates.status,
+      inputs: contentTeammates.inputs,
+      facts: postInputFacts,
     })
     .from(contentTeammates)
     .innerJoin(contentPosts, eq(contentPosts.id, contentTeammates.postId))
@@ -70,6 +77,10 @@ export async function teamPosts(tx: TenantTx, viewer: StaffViewer) {
     .leftJoin(userPhotos, eq(userPhotos.userId, users.id))
     .where(and(visible, eq(users.status, "active")))
     .orderBy(asc(users.name), asc(users.id));
+  const parts: TeamPostPartRow[] = rows.map(({ inputs, facts, ...part }) => ({
+    ...part,
+    missing: missingPostInputs(inputs, facts),
+  }));
   return { posts, parts };
 }
 

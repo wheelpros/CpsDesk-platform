@@ -10,26 +10,22 @@
       "titleRequired": "Donnez un titre à la phase.",
       "description": "Description",
       "workNote": "Ce qu'ils font",
-      "workNoteFor": "Ce que fait {{name}}",
       "cover": "Image de couverture",
       "clientFiles": "Fichiers du client",
       "schedule": "Programmer la phase",
       "publish": "Publier la phase",
-      "people": "Personnes",
-      "workNotePlaceholder": "Ce que vous faites sur cette phase",
-      "noteSaved": "Votre note a été enregistrée.",
       "notesWho": "Seuls le directeur, le créateur de la phase et les membres de l'équipe qui peuvent ajouter ou modifier des phases peuvent les changer.",
       "steps": {
         "label": "Étapes de la phase",
         "details": {
           "title": "Informations",
           "audience": "Le client voit ceci",
-          "hint": "Ce qu'est la phase et tout ce que le client verra."
+          "hint": "Ce qu'est la phase et tout ce que le client verra. Les noms indiquent qui remplit chaque champ."
         },
         "team": {
           "title": "Équipe",
           "audience": "Équipe uniquement",
-          "hint": "Qui y travaille, où ils en sont et ce dont ils ont besoin. Le client ne voit jamais cette étape."
+          "hint": "Qui y travaille et ce que chaque personne remplit. Elle ne peut modifier que cela. Le client ne voit jamais cette étape."
         },
         "publish": {
           "title": "Mise en ligne",
@@ -104,10 +100,6 @@
       "low": "Basse",
       "medium": "Moyenne",
       "high": "Haute"
-    },
-    "assignment": {
-      "mine": "Votre statut",
-      "saved": "Votre statut a été enregistré."
     },
     "visibility": {
       "draft": "Brouillon",

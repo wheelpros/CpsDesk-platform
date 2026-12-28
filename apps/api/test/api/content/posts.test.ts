@@ -16,8 +16,9 @@ const body = (overrides: Record<string, unknown> = {}) => postBody(bed, override
 const listIds = (cookie: string, query = "") => listIdsOf(bed, cookie, query);
 
 describe("posts", () => {
-  it("keeps a draft to its author, even from the people on it, and cleans the caption", async () => {
+  it("keeps a draft to its author and the people on it, and cleans the caption", async () => {
     const id = await create(bed.as.superAdmin, { teammates: [{ userId: bed.ids.admin }] });
+    const offTeam = await create(bed.as.superAdmin);
     const post = (await get(bed.as.superAdmin, id)).json();
     expect(post).toMatchObject({
       view: "staff",
@@ -27,8 +28,10 @@ describe("posts", () => {
     });
     expect(post.caption).toBe("<p>Our <strong>holiday</strong> menu</p>");
     expect(post.teammates.map((m: { id: string }) => m.id)).toEqual([bed.ids.admin]);
-    expect(await listIds(bed.as.admin)).not.toContain(id);
-    expect((await get(bed.as.admin, id)).statusCode).toBe(404);
+    expect(await listIds(bed.as.admin)).toContain(id);
+    expect((await get(bed.as.admin, id)).statusCode).toBe(200);
+    expect(await listIds(bed.as.admin)).not.toContain(offTeam);
+    expect((await get(bed.as.admin, offTeam)).statusCode).toBe(404);
     expect(await listIds(bed.as.manager)).toContain(id);
     expect(await listIds(bed.as.client)).not.toContain(id);
     expect((await get(bed.as.client, id)).statusCode).toBe(404);
@@ -49,7 +52,8 @@ describe("posts", () => {
       publishNow: true,
       teammates: [{ userId: bed.ids.admin }],
     });
-    expect((await cardFor(bed.as.admin, live)).can).toEqual({ edit: false, manage: false });
+    expect((await cardFor(bed.as.admin, live)).can).toEqual({ edit: true, manage: false });
+    expect((await cardFor(bed.as.director, live)).can).toEqual({ edit: true, manage: true });
     expect((await cardFor(bed.as.client, live)).can).toBeNull();
   });
 
@@ -222,13 +226,14 @@ describe("posts", () => {
 
   it("deletes only for publishers and the author", async () => {
     const id = await create(bed.as.superAdmin, { teammates: [{ userId: bed.ids.admin }] });
-    const confirm = { confirm: "DELETE" };
-    expect(
-      (await bed.f.call(bed.as.admin, "DELETE", `/api/content/${id}`, confirm)).statusCode,
-    ).toBe(404);
-    expect(
-      (await bed.f.call(bed.as.superAdmin, "DELETE", `/api/content/${id}`, confirm)).statusCode,
-    ).toBe(204);
+    const offTeam = await create(bed.as.superAdmin);
+    const remove = async (cookie: string, post: string) => {
+      const url = `/api/content/${post}`;
+      return (await bed.f.call(cookie, "DELETE", url, { confirm: "DELETE" })).statusCode;
+    };
+    expect(await remove(bed.as.admin, id)).toBe(403);
+    expect(await remove(bed.as.admin, offTeam)).toBe(404);
+    expect(await remove(bed.as.superAdmin, id)).toBe(204);
     expect((await get(bed.as.superAdmin, id)).statusCode).toBe(404);
   });
 });

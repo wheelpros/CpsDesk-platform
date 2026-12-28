@@ -1,10 +1,12 @@
 /* What the API answers about content posts: the staff shape, and the client's narrower one. */
 import { z } from "zod";
 import { approvalFields, approvalStateSchema } from "../shared/approvals";
+import { inputLockSchema } from "../shared/assigned-inputs";
 import { estimateFields } from "../shared/estimates";
 import { pageOf } from "../shared/paging";
 import { storedFileSchema } from "../phases/replies";
 import { projectStaffMemberSchema } from "../projects/replies";
+import { postInputSchema } from "./inputs";
 import {
   CONTENT_PRIORITIES,
   CONTENT_SHAPES,
@@ -41,7 +43,7 @@ export const contentCardSchema = z.object({
   imageCount: z.number().int().nonnegative(),
   /** Teammates done, out of all of them; staff only. */
   progress: z.object({ done: z.number().int(), total: z.number().int() }).nullable(),
-  /** The row's menu: edit, and delete for publishers and the author; staff only. */
+  /** The row's menu: edit (all of it or one's own part), and delete for publishers and the author; staff only. */
   can: z.object({ edit: z.boolean(), manage: z.boolean() }).nullable(),
   updatedAt: z.iso.datetime({ offset: true }),
 });
@@ -73,6 +75,8 @@ export const contentTeammateSchema = z.object({
   name: z.string(),
   role: z.string().nullable(),
   photoUrl: z.string().nullable(),
+  /** What they fill in here, and all they may change unless they edit the whole post. */
+  inputs: z.array(postInputSchema),
   assignmentNote: z.string().nullable(),
   ...estimateFields,
   workNote: z.string().nullable(),
@@ -113,6 +117,8 @@ export const staffPostSchema = z.object({
   teamFiles: z.array(storedFileSchema),
   teamImages: z.array(storedFileSchema),
   teammates: z.array(contentTeammateSchema),
+  /** Why teammates can't fill in their inputs just now, if they can't. */
+  inputLock: inputLockSchema.nullable(),
   can: z.object({
     edit: z.boolean(),
     /** Change the team and delete: publishers and the author. */

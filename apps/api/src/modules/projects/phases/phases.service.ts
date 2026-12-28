@@ -1,4 +1,3 @@
-import { teamAccess } from "../../notifications/record/newcomers";
 import { ProjectNotifier } from "../notify/project-notifier";
 import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
 import type {
@@ -121,9 +120,9 @@ export class PhasesService {
       actor,
     );
     if (isNew) {
-      const after = teamAccess({ createdBy: user.id, status: values.status }, idsOf(teammates));
       const phase = { id, title: values.title, project };
-      await this.notifier.phaseAssigned(agencyId, phase, { before: null, after }, user);
+      const team = { before: [], after: idsOf(teammates) };
+      await this.notifier.phaseAssigned(agencyId, phase, team, user);
     }
     await this.goingLive.saved(agencyId, id, announced);
     return { id, isNew };
@@ -148,15 +147,10 @@ export class PhasesService {
     const outcome = await this.writes.update(agencyId, phaseId, input, values, teammates, actor);
     if (outcome === "gone") throw notFound();
     if (outcome === "stale") throw new ConflictException(STALE_PHASE);
-    const { createdBy } = record.phase;
-    const already = record.teammates.map((teammate) => teammate.id);
     await this.notifier.phaseAssigned(
       agencyId,
       { id: phaseId, title: values.title, project },
-      {
-        before: teamAccess(record.phase, already),
-        after: teamAccess({ createdBy, status: values.status }, idsOf(teammates)),
-      },
+      { before: record.teammates.map((teammate) => teammate.id), after: idsOf(teammates) },
       user,
     );
     await this.goingLive.saved(agencyId, phaseId, outcome === "announced");

@@ -3,15 +3,17 @@ import { stepsWithErrors } from "@/shared/ui/form-steps/steps";
 import { emptyPhase, phaseForm, phaseFormFor } from "./phase-form-schema";
 import { PHASE_STEP_FIELDS, PHASE_STEPS } from "./phase-steps";
 
+const own = { userId: "me" };
+
 const values = (overrides: Partial<ReturnType<typeof emptyPhase>> = {}) => ({
-  ...emptyPhase(),
+  ...emptyPhase(own),
   title: "Kick-off",
   ...overrides,
 });
 
 describe("the phase's own rules", () => {
   const messages = (overrides: Partial<ReturnType<typeof emptyPhase>>) => {
-    const result = phaseFormFor({ today: "2026-11-23" }).safeParse(values(overrides));
+    const result = phaseFormFor({ today: "2026-11-23", own }).safeParse(values(overrides));
     if (result.success) return {};
     return Object.fromEntries(result.error.issues.map((issue) => [issue.path[0], issue.message]));
   };

@@ -1,6 +1,11 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { offsetOf } from "../../../core/http/paging";
-import { PAGE_SIZE, type AssignmentStatus, type EstimatedPart } from "@cpsdesk/contracts";
+import {
+  PAGE_SIZE,
+  type AssignmentStatus,
+  type EstimatedPart,
+  type PhaseInput,
+} from "@cpsdesk/contracts";
 import {
   and,
   asc,
@@ -16,6 +21,7 @@ import {
   type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
+import { missingPhaseInputs, phaseInputFacts } from "../../projects/phases/own-part/phase-missing";
 import { phaseScope, projectScope } from "../../projects/project-scope";
 import type { StaffViewer } from "../../projects/project-viewer";
 import type { ReportViewer } from "../../reports/access/report-viewer";
@@ -36,7 +42,18 @@ const assignmentFields = {
   myStatus: phaseAssignments.status,
   requireEstimate: phaseAssignments.requireEstimate,
   estimateMinutes: phaseAssignments.estimateMinutes,
+  inputs: phaseAssignments.inputs,
+  facts: phaseInputFacts,
 };
+
+type InputFacts = Parameters<typeof missingPhaseInputs>[1];
+
+/** What the person still has to add, in place of what tells it. */
+const withMissing = <Row extends { inputs: PhaseInput[]; facts: InputFacts }>({
+  inputs,
+  facts,
+  ...phase
+}: Row) => ({ ...phase, missing: missingPhaseInputs(inputs, facts) });
 
 async function countAssigned(tx: TenantTx, viewer: StaffViewer) {
   const [row] = await tx
@@ -60,6 +77,7 @@ export interface MyPhaseRow extends EstimatedPart {
   title: string;
   dueDate: string | null;
   myStatus: AssignmentStatus;
+  missing: PhaseInput[];
 }
 
 /** Which kinds of work beyond phases the person may open. */
@@ -102,7 +120,7 @@ export class MyWorkRepository {
         .orderBy(asc(phaseDue), asc(projectPhases.id))
         .limit(PAGE_SIZE)
         .offset(offsetOf(page));
-      return { rows, total: await countAssigned(tx, viewer) };
+      return { rows: rows.map(withMissing), total: await countAssigned(tx, viewer) };
     });
   }
 
@@ -117,7 +135,7 @@ export class MyWorkRepository {
         .innerJoin(clientAccounts, eq(clientAccounts.id, projects.clientAccountId))
         .where(visible);
       return {
-        phases,
+        phases: phases.map(withMissing),
         posts: reach.content ? await myPosts(tx, viewer.id) : [],
         leads: reach.inquiries ? await myNewLeads(tx, viewer.id) : [],
         reports: await myReports(tx, reach.reportsAs),

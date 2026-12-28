@@ -24,13 +24,6 @@
       "noNotes": "No hay notas para el equipo.",
       "showImage": "Mostrar {{name}}"
     },
-    "work": {
-      "mine": "Mi progreso",
-      "saved": "Se ha guardado tu progreso.",
-      "myNote": "Mi nota sobre esta publicación",
-      "notePlaceholder": "Lo que estás haciendo en esta publicación",
-      "noteSaved": "Se ha guardado tu nota."
-    },
     "delete": {
       "action": "Eliminar publicación",
       "title": "¿Eliminar esta publicación?",

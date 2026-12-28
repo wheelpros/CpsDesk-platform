@@ -12,8 +12,15 @@ export interface FileChanges {
 
 export const noFileChanges = (): FileChanges => ({ add: [], remove: [] });
 
+export const noChangesTo = <Kind extends string>(kinds: readonly Kind[]) =>
+  Object.fromEntries(kinds.map((kind) => [kind, noFileChanges()])) as Record<Kind, FileChanges>;
+
 export const hasFileChanges = (files: Record<string, FileChanges>) =>
   Object.values(files).some(({ add, remove }) => add.length > 0 || remove.length > 0);
+
+/** Whether a list holds anything once its changes are in. */
+export const holdsFiles = (existing: readonly { id: string }[], { add, remove }: FileChanges) =>
+  add.length > 0 || existing.some((file) => !remove.includes(file.id));
 
 type FilesFieldProps = Pick<
   UploadTilesProps,

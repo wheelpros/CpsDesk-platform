@@ -20,7 +20,6 @@
       "clientFiles": "Dateien",
       "clientFilesHint": "Der Kunde kann diese öffnen und herunterladen.",
       "files": "Dateien",
-      "people": "Personen an diesem Beitrag",
       "publisherSchedules": "Die Kundenbetreuung plant und veröffentlicht Beiträge. Speichern Sie ihn als Entwurf, sie übernimmt dann.",
       "clientRequired": "Wählen Sie den Kunden, für den dieser Beitrag ist.",
       "clientLocked": "Der Kunde kann nicht geändert werden: Er wurde um Freigabe dieses Beitrags gebeten oder sieht ihn bereits.",
@@ -36,12 +35,12 @@
       "post": {
         "title": "Beitrag",
         "audience": "Das sieht der Kunde",
-        "hint": "Für wen er ist und alles, was der Kunde sehen wird."
+        "hint": "Für wen er ist und alles, was der Kunde sehen wird. Die Namen zeigen, wer welches Feld ausfüllt."
       },
       "team": {
         "title": "Team",
         "audience": "Nur das Team",
-        "hint": "Wer daran arbeitet, wie weit sie sind und was sie brauchen. Der Kunde sieht diesen Schritt nie."
+        "hint": "Wer daran arbeitet und was jede Person ausfüllt. Nur das kann sie bearbeiten. Der Kunde sieht diesen Schritt nie."
       },
       "publish": {
         "title": "Veröffentlichen",

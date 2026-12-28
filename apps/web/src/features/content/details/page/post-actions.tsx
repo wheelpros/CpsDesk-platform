@@ -2,6 +2,7 @@ import type { StaffPost } from "@cpsdesk/contracts";
 import { Link } from "@tanstack/react-router";
 import { EllipsisVertical, Pencil, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { mayOpenForm } from "@/features/work-form/own-part/may-open-form";
 import { Button, buttonVariants } from "@/shared/ui/button";
 import {
   DropdownMenu,
@@ -30,7 +31,7 @@ interface PostMenuProps {
 /** Rarer actions behind ⋮: Delete, and Edit too on a phone. Nothing when the viewer may do neither. */
 export function PostMenu({ post, onDelete, withEdit }: PostMenuProps) {
   const { t } = useTranslation();
-  const canEdit = withEdit && post.can.edit;
+  const canEdit = withEdit && mayOpenForm(post.can);
   if (!post.can.manage && !canEdit) return null;
   return (
     <DropdownMenu>

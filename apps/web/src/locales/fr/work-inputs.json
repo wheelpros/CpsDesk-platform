@@ -1,0 +1,50 @@
+{
+  "workInputs": {
+    "fills": "Ce que la personne remplit",
+    "fillsFor": "Ce que {{name}} remplit",
+    "nothingTicked": "Aucun champ coché : seuls l'avancement et la note peuvent être mis à jour.",
+    "filledInBy": "Rempli par",
+    "added": "Ajouté",
+    "notAdded": "Pas encore ajouté",
+    "notAddedList": "Pas encore ajouté : {{inputs}}",
+    "progress": "Ce qui est fait",
+    "addedCount_one": "{{count}} sur {{total}} ajouté",
+    "addedCount_many": "{{count}} sur {{total}} ajoutés",
+    "addedCount_other": "{{count}} sur {{total}} ajoutés",
+    "allAdded": "Tout ce qui était attribué a été ajouté.",
+    "stillMissing": "Il manque encore des éléments. Vous pouvez quand même publier.",
+    "yours": "Vos champs",
+    "yourPart": "Votre partie",
+    "myProgress": "Mon avancement",
+    "myNote": "Ma note",
+    "myNoteHelp": "Votre travail ou un mot pour l'équipe",
+    "beforeDone": "Avant de choisir Terminé, ajoutez : {{inputs}}",
+    "saved": "Vos modifications ont été enregistrées.",
+    "filesFailed": "Ces fichiers n'ont pas été mis à jour : {{names}}. Rien d'autre n'a encore été enregistré. Réessayez.",
+    "lockedMeanwhile": "Vos champs ont été verrouillés pendant que vous les modifiiez, donc rien n'a été enregistré. Vous pouvez toujours enregistrer votre avancement et votre note.",
+    "notice": {
+      "none": "Aucun champ ne vous est attribué ici. Vous pouvez mettre à jour votre avancement et votre note.",
+      "review": "Le client examine ceci, vos champs sont donc verrouillés. Vous pouvez toujours mettre à jour votre avancement et votre note.",
+      "post": "Cette publication est programmée ou publiée, vos champs sont donc verrouillés. Vous pouvez toujours mettre à jour votre avancement et votre note.",
+      "phase": "Cette phase est publiée, vos champs sont donc verrouillés. Vous pouvez toujours mettre à jour votre avancement et votre note.",
+      "reopened": "Le client a demandé des modifications, vos champs sont donc de nouveau ouverts."
+    },
+    "post": {
+      "caption": "Légende",
+      "link": "Lien",
+      "image": "Images du client",
+      "client": "Fichiers du client",
+      "team_image": "Images de l'équipe",
+      "team": "Fichiers de l'équipe"
+    },
+    "phase": {
+      "description": "Description",
+      "link": "Lien",
+      "cover": "Image de couverture",
+      "client_images": "Images du client",
+      "client": "Fichiers du client",
+      "gallery": "Images de l'équipe",
+      "team": "Fichiers de l'équipe"
+    }
+  }
+}

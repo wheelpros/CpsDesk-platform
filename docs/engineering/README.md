@@ -12,6 +12,7 @@ Use the repository instructions for every task. Choose the smallest set of skill
 - **Protect behavior** with [security](security-standards.md), [testing](testing-standards.md) and [refactoring](refactoring-guide.md).
 - **Review a patch** with the [checklist](code-review-checklist.md). Record durable choices under [decisions](decisions/0001-oauth-identities.md).
 - **Review a release candidate** using the [build and decision procedure](candidate-review.md) and [regression baseline](regression-baseline.md). See the [P14 results and open decisions](p14-readiness.md).
+- **Assigned inputs** decide what a teammate may change on a [post or phase](assigned-inputs.md).
 - **Team forms** follow the [staff workflow and access rules](team-forms.md).
 - **Directory connections** use the [shared gateway](mcp-gateway.md). See [operator setup](mcp-gateway-operations.md), [security](mcp-gateway-security.md) and the [demo and submission checklist](mcp-directory-submission.md).
 - **Private demos** for visitors need the [demo keeper and a wildcard certificate](private-demos.md).

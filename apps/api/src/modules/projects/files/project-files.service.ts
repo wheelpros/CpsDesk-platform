@@ -1,14 +1,18 @@
-import { ConflictException, Injectable } from "@nestjs/common";
+import { ConflictException, ForbiddenException, Injectable } from "@nestjs/common";
 import { PHASE_FILE_LIMIT, type Phase, type Project } from "@cpsdesk/contracts";
 import type { Actor, FilePurpose } from "@cpsdesk/db";
 import type { UserRow } from "../../../core/auth/sessions/sessions.repository";
 import { isUuid, notFound } from "../../../core/http/not-found";
 import type { Upload } from "../../../core/storage/upload/read-upload";
 import { StorageService } from "../../../core/storage/storage.service";
+import { ownPartError } from "../../assignments/own-part-refusal";
+import type { PhaseRecord } from "../phases/phases.repository";
 import { PhasesService } from "../phases/phases.service";
-import { ProjectViewerService } from "../project-viewer";
+import { canEditPhase, phaseInputLock } from "../project-rules";
+import { ProjectViewerService, type StaffViewer } from "../project-viewer";
 import { ProjectsService } from "../projects.service";
 import { prepareProjectFile, type PreparedProjectFile } from "./prepare-project-file";
+import { inputOfPurpose } from "./project-file-purposes";
 import {
   ProjectFilesRepository,
   type NewFile,
@@ -38,7 +42,9 @@ export class ProjectFilesService {
     upload: Upload,
     actor: Actor,
   ): Promise<Phase> {
-    await this.phases.editable(agencyId, user, ids.projectId, ids.phaseId);
+    const viewer = await this.viewers.staff(agencyId, user);
+    const { record } = await this.phases.visible(agencyId, viewer, ids.projectId, ids.phaseId);
+    allowChange(viewer, record, purpose);
     const prepared = await prepareProjectFile(purpose, upload);
     await this.store(agencyId, { ...ids, purpose }, prepared, actor);
     return this.phases.get(agencyId, user, ids.projectId, ids.phaseId);
@@ -51,8 +57,13 @@ export class ProjectFilesService {
     match: { id?: string; purpose?: FilePurpose },
     actor: Actor,
   ): Promise<Phase> {
-    await this.phases.editable(agencyId, user, ids.projectId, ids.phaseId);
-    if (match.id !== undefined && !isUuid(match.id)) throw notFound();
+    const viewer = await this.viewers.staff(agencyId, user);
+    const { record } = await this.phases.visible(agencyId, viewer, ids.projectId, ids.phaseId);
+    const file = record.files.find(
+      ({ id, purpose }) => id === (match.id ?? id) && purpose === (match.purpose ?? purpose),
+    );
+    if (!file) throw notFound();
+    allowChange(viewer, record, file.purpose);
     const key = await this.files.remove(agencyId, ids, match, actor);
     if (!key) throw notFound();
     await this.storage.removeQuietly([key]);
@@ -129,5 +140,20 @@ export class ProjectFilesService {
       throw new ConflictException(`A phase keeps up to ${PHASE_FILE_LIMIT} files in each list`);
     }
     if (outcome.replacedKey) await this.storage.removeQuietly([outcome.replacedKey]);
+  }
+}
+
+/** Whoever edits the whole phase, and a teammate given this input while their inputs are open. */
+function allowChange(viewer: StaffViewer, record: PhaseRecord, purpose: FilePurpose) {
+  if (canEditPhase(viewer, record.phase)) return;
+  const part = record.teammates.find((mate) => mate.id === viewer.id);
+  if (!part) throw new ForbiddenException("You can't edit this phase");
+  const input = inputOfPurpose(purpose);
+  if (!input || !part.inputs.includes(input)) {
+    throw ownPartError({ refusal: "not_given" }, "phase");
+  }
+  const isLive = record.visibility === "published";
+  if (phaseInputLock({ approval: record.phase.approval, isLive })) {
+    throw ownPartError({ refusal: "locked" }, "phase");
   }
 }

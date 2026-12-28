@@ -46,6 +46,7 @@ export const UNCOUNTED: readonly string[] = [
   "POST /api/content/:id/approval/answer",
   "PUT /api/content/:id/my-estimate",
   "PUT /api/content/:id/my-note",
+  "PUT /api/content/:id/my-part",
   "PUT /api/content/:id/my-status",
 
   "POST /api/demo/accounts/switch",
@@ -98,6 +99,7 @@ export const UNCOUNTED: readonly string[] = [
   "POST /api/projects/:projectId/phases/:phaseId/approval/answer",
   "PUT /api/projects/:projectId/phases/:phaseId/my-estimate",
   "PUT /api/projects/:projectId/phases/:phaseId/my-note",
+  "PUT /api/projects/:projectId/phases/:phaseId/my-part",
   "PUT /api/projects/:projectId/phases/:phaseId/my-status",
 ];
 

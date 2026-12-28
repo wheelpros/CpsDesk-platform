@@ -21,6 +21,7 @@
     },
     "saved": "Se ha guardado {{name}}.",
     "filesFailed": "Se ha guardado, pero estos archivos no se han actualizado: {{names}}. Inténtalo de nuevo.",
+    "ownPartFailed": "Se ha guardado, pero tu progreso, tu estimación o tu nota no. Ábrelo e inténtalo de nuevo.",
     "heldBack": "Se ha guardado sin publicar porque estos archivos no se han actualizado: {{names}}. Corrígelos y publica después.",
     "publishFailed": "Se ha guardado, pero no se ha podido publicar. Ábrelo e intenta publicarlo de nuevo.",
     "stale": "Otra persona ha cambiado esto mientras lo editabas. Recarga la página para ver sus cambios."
