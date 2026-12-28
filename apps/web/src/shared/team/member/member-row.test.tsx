@@ -15,15 +15,16 @@ const member = {
   estimateMinutes: null,
 };
 
-const textOf = (role: string | null) =>
-  renderToStaticMarkup(<MemberRow member={member} role={role} />).replace(/<[^>]+>/g, "");
+function rowFor(role: string | null) {
+  const markup = renderToStaticMarkup(<MemberRow member={member} role={role} />);
+  return new DOMParser().parseFromString(markup, "text/html").body;
+}
 
 it("puts the role on the name's line, and leaves no empty brackets without one", () => {
-  expect(textOf("Admin")).toContain("نور (Admin)");
-  expect(textOf(null)).not.toContain("(");
+  expect(rowFor("Admin").textContent).toContain("نور (Admin)");
+  expect(rowFor(null).textContent).not.toContain("(");
 });
 
 it("isolates the name, so it reads right in a page of the other direction", () => {
-  const markup = renderToStaticMarkup(<MemberRow member={member} role="Admin" />);
-  expect(markup).toMatch(/<bdi[^>]*>نور<\/bdi>/);
+  expect(rowFor("Admin").querySelector("bdi")?.textContent).toBe("نور");
 });
