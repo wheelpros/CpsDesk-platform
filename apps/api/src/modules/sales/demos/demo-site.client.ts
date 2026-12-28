@@ -41,17 +41,17 @@ export class DemoSiteClient {
   }
 
   extend(id: string, more: ExtendDemoLink): Promise<DemoLink> {
-    return this.ask(demoLinkSchema, "POST", `/${id}/extend`, more);
+    return this.ask(demoLinkSchema, "POST", pathOf(id, "/extend"), more);
   }
 
   stop(id: string): Promise<DemoLink> {
-    return this.ask(demoLinkSchema, "POST", `/${id}/stop`);
+    return this.ask(demoLinkSchema, "POST", pathOf(id, "/stop"));
   }
 
   /** False when there was nothing left to delete. */
   async remove(id: string): Promise<boolean> {
     try {
-      await this.ask(z.null(), "DELETE", `/${id}`);
+      await this.ask(z.null(), "DELETE", pathOf(id));
       return true;
     } catch (error) {
       if (error instanceof NotFoundException) return false;
@@ -96,6 +96,9 @@ export class DemoSiteClient {
     }
   }
 }
+
+/** Encoded, so an id can only ever name a link and never lead to another address. */
+const pathOf = (id: string, action = "") => `/${encodeURIComponent(id)}${action}`;
 
 /** Not a 5xx: this server is fine, and the page has something to say about it. */
 const siteDown = () =>
