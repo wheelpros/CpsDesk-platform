@@ -69,11 +69,10 @@ for (const { lang, subdomain } of [
 ]) {
   const s = strings(lang);
   const form = s.projects!.phaseForm!;
-  const { assignment } = s.projects!;
   const team = (lang === "ar" ? ar : en).workTeam as typeof en.workTeam;
   const { status } = team;
   const files = s.projects!.files!;
-  const { workForm, shared } = (lang === "ar" ? ar : en) as unknown as typeof en;
+  const { workForm, workInputs, shared } = (lang === "ar" ? ar : en) as unknown as typeof en;
   const steps = (form as unknown as { steps: StepCopy }).steps;
   const pageTabs = (s.projects!.phasePage as unknown as { tabs: Record<string, string> }).tabs;
 
@@ -166,6 +165,9 @@ for (const { lang, subdomain } of [
         await page.getByRole("option", { name: status.in_progress }).click();
         await expect(myStatus).toHaveText(status.in_progress);
         await page.getByPlaceholder(team.assignmentNote).fill("Sketch the main pages");
+        await page
+          .getByRole("textbox", { name: workInputs.myNote })
+          .fill("Starting with the home page");
         await expectApart(
           page.getByRole("listitem").getByText(me, { exact: true }),
           page.locator("[data-slot=person-status]"),
@@ -183,15 +185,12 @@ for (const { lang, subdomain } of [
         await expect(page.getByRole("tab", { name: pageTabs.phase, selected: true })).toBeVisible();
         await page.getByRole("tab", { name: pageTabs.team }).click();
         await expect(page).toHaveURL(/[?&]tab=team/);
-        const myPageStatus = page.getByRole("combobox", { name: assignment!.mine });
-        await expect(myPageStatus).toHaveText(status.in_progress);
+        // The phase's own badge can use the same words, so look only at the team.
+        const people = page.getByRole("tabpanel");
+        await expect(people.getByText(status.in_progress, { exact: true })).toBeVisible();
+        await expect(people.getByRole("combobox")).toHaveCount(0);
         await expect(page.getByText("Sketch the main pages", { exact: true })).toBeVisible();
-        const note = page.getByRole("textbox", {
-          name: form.workNoteFor!.replace("{{name}}", me),
-        });
-        await note.fill("Starting with the home page");
-        await note.blur();
-        await expect(page.getByText(form.noteSaved!)).toBeVisible();
+        await expect(page.getByText("Starting with the home page", { exact: true })).toBeVisible();
         await expectNoViolations(page);
       } finally {
         await deleteProject(page, projectId);

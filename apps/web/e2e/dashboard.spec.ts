@@ -2,6 +2,8 @@ import { expect, test, type Page } from "./support/fixtures";
 import { expectNoViolations } from "./support/accessibility";
 import { agencyUrl, DEMO_PASSWORD, sessionFile } from "./support/environment";
 import { expectNoSideScroll } from "./support/forms";
+import ar from "../src/locales/ar/index";
+import en from "../src/locales/en/index";
 
 async function signInAs(page: Page, subdomain: string, email: string, heading: string) {
   await page.goto(agencyUrl(subdomain, "/sign-in"));
@@ -24,9 +26,9 @@ const LANGUAGES = [
       figures: "Task figures",
       byStatus: "Tasks by status",
       status: "Status",
-      yourStatus: "Your status",
       statuses: ["To do", "In progress", "Done"],
-      saved: "Your status was saved.",
+      yourPart: en.workInputs.yourPart,
+      saveChanges: en.workForm.saveChanges,
       person: "Filter the team's tasks by person",
       day: "Day",
       week: "Week",
@@ -57,9 +59,9 @@ const LANGUAGES = [
       figures: "أرقام المهام",
       byStatus: "المهام حسب الحالة",
       status: "الحالة",
-      yourStatus: "حالتك",
       statuses: ["للتنفيذ", "قيد التنفيذ", "مكتملة"],
-      saved: "تم حفظ حالتك.",
+      yourPart: ar.workInputs.yourPart,
+      saveChanges: ar.workForm.saveChanges,
       person: "تصفية مهام الفريق حسب الشخص",
       day: "يوم",
       week: "أسبوع",
@@ -99,7 +101,7 @@ for (const { name, subdomain, t, seed } of LANGUAGES) {
       await expectNoViolations(page);
     });
 
-    test("changes my own status, and the figures follow", async ({ page }) => {
+    test("shows my own status, and the figures follow when I change it", async ({ page }) => {
       await page.goto(agencyUrl(subdomain, "/"));
       await page.getByRole("tab", { name: new RegExp(t.mine) }).click();
       const panel = page.getByRole("region", { name: t.mine });
@@ -107,13 +109,27 @@ for (const { name, subdomain, t, seed } of LANGUAGES) {
       const ring = page.getByRole("region", { name: t.byStatus });
       const before = await ring.textContent();
 
-      const select = panel.getByRole("combobox", { name: t.yourStatus }).first();
+      // Progress changes on the task's own Edit page; here it is only shown.
+      await expect(panel.getByRole("table").getByRole("combobox")).toHaveCount(0);
+      await panel.getByRole("link", { name: seed.directorPhase }).click();
+      await page.waitForURL(/\/phases\//);
+      await page.goto(`${page.url().split("?")[0]}/edit?step=team`);
+      const mine = page.getByRole("group", { name: t.yourPart });
+      const select = page
+        .getByRole("listitem")
+        .filter({ has: mine })
+        .locator("[data-slot=person-status]")
+        .getByRole("combobox");
       const current = (await select.textContent())?.trim();
       await select.click();
       const next = t.statuses.find((status) => status !== current)!;
       await page.getByRole("option", { name: next, exact: true }).click();
 
-      await expect(page.getByText(t.saved)).toBeVisible();
+      await page.getByRole("button", { name: t.saveChanges, exact: true }).click();
+      await expect(page).not.toHaveURL(/edit/);
+      await page.goto(agencyUrl(subdomain, "/"));
+      await page.getByRole("tab", { name: new RegExp(t.mine) }).click();
+      await expect(ring).toBeVisible();
       await expect(ring).not.toHaveText(before!);
       await expectNoViolations(page);
     });

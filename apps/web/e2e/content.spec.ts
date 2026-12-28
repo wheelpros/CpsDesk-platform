@@ -3,7 +3,7 @@ import ar from "../src/locales/ar/index";
 import en from "../src/locales/en/index";
 import { expectNoViolations } from "./support/accessibility";
 import { agencyUrl, DEMO_PASSWORD } from "./support/environment";
-import { expect, test, type Page } from "./support/fixtures";
+import { expect, test, type Locator, type Page } from "./support/fixtures";
 
 type Copy = typeof en.content;
 
@@ -19,6 +19,7 @@ const LANGUAGES = [
     m: en.content,
     form: en.workForm,
     team: en.workTeam,
+    inputs: en.workInputs,
     files: en.projects.files,
     estimates: en.estimates,
     approvals: en.approvals,
@@ -31,6 +32,7 @@ const LANGUAGES = [
     m: ar.content as unknown as Copy,
     form: ar.workForm as unknown as typeof en.workForm,
     team: ar.workTeam as unknown as typeof en.workTeam,
+    inputs: ar.workInputs as unknown as typeof en.workInputs,
     files: ar.projects.files as unknown as typeof en.projects.files,
     estimates: ar.estimates as unknown as typeof en.estimates,
     approvals: ar.approvals as unknown as typeof en.approvals,
@@ -57,10 +59,16 @@ async function expectNoSideScroll(page: Page) {
   expect(wide).toBeLessThanOrEqual(0);
 }
 
+async function expectBelow(lower: Locator, upper: Locator) {
+  const [below, above] = [await lower.boundingBox(), await upper.boundingBox()];
+  expect(below!.y).toBeGreaterThanOrEqual(above!.y + above!.height);
+}
+
 for (const language of LANGUAGES) {
-  const { name, subdomain, client, m, form, team, files, estimates, approvals, shared } = language;
+  const { name, subdomain, client, m, form, team, inputs } = language;
+  const { files, estimates, approvals, shared } = language;
   test.describe(`Content in ${name}`, () => {
-    test("an assignee enters minutes before starting work", async ({ page }) => {
+    test("an editor on the team enters their estimate before starting work", async ({ page }) => {
       test.slow();
       const title = unique("Estimate");
       await signIn(page, subdomain, `director@${subdomain}.test`);
@@ -74,28 +82,25 @@ for (const language of LANGUAGES) {
         .getByRole("option", { name: subdomain === "acme" ? /Acme Director/ : /مدير بيتا/ })
         .click();
       await page.getByLabel(estimates.require).check();
+      const mine = page.getByRole("group", { name: inputs.yourPart });
+      const hours = mine.getByLabel(estimates.hours, { exact: true });
+      await expect(hours).toHaveCount(0);
+      await page.locator("[data-slot=person-status]").getByRole("combobox").click();
+      await page.getByRole("option", { name: team.status.in_progress }).click();
+      await page.getByRole("button", { name: form.saveDraft, exact: true }).click();
+      await expect(mine.getByText(estimates.invalid)).toBeVisible();
+      await hours.fill("2");
+      await mine.getByLabel(estimates.minutes, { exact: true }).fill("30");
+      await expect(mine.getByText(estimates.invalid)).toHaveCount(0);
+      await expectNoViolations(page);
       await page.getByRole("button", { name: form.saveDraft, exact: true }).click();
       await page.getByRole("tab", { name: m.details.tabs.team }).click();
-      await page.getByRole("combobox", { name: m.work.mine }).click();
-      await page.getByRole("option", { name: team.status.in_progress }).click();
-      const dialog = page.getByRole("dialog");
-      await dialog.getByRole("button", { name: estimates.cancel, exact: true }).click();
-      const status = page.getByRole("combobox", { name: m.work.mine });
-      await expect(status).toHaveText(team.status.todo);
-      await expect(status).toBeFocused();
-      await status.click();
-      await page.getByRole("option", { name: team.status.in_progress }).click();
-      await dialog.getByLabel(estimates.hours, { exact: true }).fill("2");
-      await dialog.getByLabel(estimates.minutes, { exact: true }).fill("30");
-      await expectNoViolations(page);
-      await dialog.getByRole("button", { name: estimates.start }).click();
       const duration = formatEstimate(150, subdomain === "acme" ? "en" : "ar");
       await expect(page.getByText(duration, { exact: true })).toHaveCount(1);
       await page.reload();
       await expect(page.getByText(duration, { exact: true })).toHaveCount(1);
-      await expect(page.getByRole("combobox", { name: m.work.mine })).toHaveText(
-        team.status.in_progress,
-      );
+      await expect(page.getByText(team.status.in_progress, { exact: true })).toBeVisible();
+      await expect(page.getByRole("tabpanel").getByRole("combobox")).toHaveCount(0);
       await page.getByRole("tab", { name: m.details.tabs.post }).click();
       const brief = page.getByRole("region", { name: m.details.brief });
       await expect(brief.getByText(estimates.total, { exact: true })).toBeVisible();
@@ -183,8 +188,10 @@ for (const language of LANGUAGES) {
       await expect(page).toHaveURL(/tab=team/);
       await expect(page.getByText(teamNote)).toHaveCount(0);
       await expect(page.getByText(team.status.todo, { exact: true })).toBeVisible();
-      await expect(page.getByText("Review artwork")).toBeVisible();
+      const members = page.getByRole("region", { name: team.members });
+      await expect(members.getByText("Review artwork")).toBeVisible();
       await expect(page.getByRole("list", { name: m.details.teamImages })).toBeVisible();
+      await expectBelow(page.getByRole("region", { name: m.details.teamMedia }), members);
       await expectNoViolations(page);
 
       // The list finds it by title and opens it from its row.
