@@ -10,6 +10,7 @@ import { fill } from "../support/portal";
  * The seeded agencies aren't demo sites, so the agency reply and the demo
  * endpoints are answered here. What's under test is the bar: shown only on a
  * demo site, listing the roles by name alone, and switching to the one picked.
+ * The account menu and the profile page name nobody either.
  */
 const ACCOUNTS = [
   {
@@ -93,6 +94,22 @@ for (const [subdomain, locale] of [
       await expect(roleSwitch).toHaveText(client!);
       await expectNoViolations(page);
     });
+
+    test("calls the signed-in person by their role in the account menu and on their profile", async ({
+      page,
+    }) => {
+      await asDemoSite(page);
+      const profile = page.waitForResponse("**/api/me/profile");
+      await page.goto(agencyUrl(subdomain, "/profile"));
+      const { name } = await (await profile).json();
+      await expect(
+        page.getByRole("heading", { level: 2, name: director, exact: true }),
+      ).toBeVisible();
+      await expect(page.getByRole("button", { name: director, exact: true })).toBeVisible();
+      await expect(page.getByText(name)).toHaveCount(0);
+      await expect(page.locator("input[autocomplete=name]")).toHaveCount(0);
+      await expectNoViolations(page);
+    });
   });
 }
 
@@ -115,7 +132,7 @@ test.describe("demo switcher after a language change", () => {
         request.url().endsWith("/api/demo/accounts") &&
         request.headers()["accept-language"]?.startsWith("en") === true,
     );
-    await page.getByRole("button", { name: "مدير بيتا" }).click();
+    await page.getByRole("button", { name: LANGUAGES.ar.roles[0], exact: true }).click();
     await pickLanguage(page, /^اللغة/, "English");
     await askedAgain;
     await page.keyboard.press("Escape");

@@ -45,6 +45,7 @@ for (const { language, locale, text } of LANGUAGES) {
       await expect(page.getByRole("combobox", { name: text.switchLabel })).toContainText(
         "Lina Haddad",
       );
+      await expect(page.getByRole("button", { name: "Lina Haddad" })).toBeVisible();
       await expectFits(page);
 
       await page.goto(at(page, "/projects"));

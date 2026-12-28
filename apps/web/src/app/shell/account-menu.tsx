@@ -3,6 +3,7 @@ import type { CurrentUser } from "@cpsdesk/contracts";
 import { EllipsisVertical } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
+import { useSampleRole } from "@/features/demo/accounts/use-sample-role";
 import { DropdownMenu, DropdownMenuTrigger } from "@/shared/ui/dropdown-menu";
 import { cn } from "@/shared/lib/cn";
 import { useSidebar } from "@/shared/ui/sidebar";
@@ -34,7 +35,10 @@ function useSubtitle(user: CurrentUser): string {
  */
 export function AccountMenu() {
   const user = useSignedInUser();
-  const subtitle = useSubtitle(user);
+  const role = useSubtitle(user);
+  const sampleRole = useSampleRole();
+  const name = sampleRole ?? user.name;
+  const subtitle = sampleRole ? "" : role;
   const { mode } = useSidebar();
   const direction = useDirection();
   const isRail = mode === "rail";
@@ -44,13 +48,13 @@ export function AccountMenu() {
     // Not modal: a menu leaves the page readable, so nothing focusable sits under aria-hidden.
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger
-        title={isRail ? user.name : undefined}
+        title={isRail ? name : undefined}
         className="flex w-full items-center gap-2.5 rounded-control border border-line bg-surface p-2.25 text-start text-ink hover:bg-nav-hover group-data-[mode=rail]/sidebar:justify-center group-data-[mode=rail]/sidebar:p-1.75"
       >
-        <AccountAvatar name={user.name} />
+        <AccountAvatar name={name} />
         <span className="min-w-0 flex-1 group-data-[mode=rail]/sidebar:sr-only">
           <span className="block truncate text-[13px] font-bold">
-            <bdi>{user.name}</bdi>
+            <bdi>{name}</bdi>
           </span>
           {subtitle && (
             <span className="block truncate text-[11px] text-ink-muted">
