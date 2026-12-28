@@ -3,6 +3,7 @@ import type { StaffPhase } from "@cpsdesk/contracts";
 import { ChevronLeft, ChevronRight, EllipsisVertical, Pencil, Trash2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { mayOpenForm } from "@/features/work-form/own-part/may-open-form";
 import { cn } from "@/shared/lib/cn";
 import { Button, buttonVariants } from "@/shared/ui/button";
 import {
@@ -72,7 +73,8 @@ interface PhaseMenuProps {
 /** Rarer actions behind ⋯: Delete always, Edit too on a phone. */
 export function PhaseMenu({ phase, onDelete, withEdit }: PhaseMenuProps) {
   const { t } = useTranslation();
-  if (!phase.can.delete && !(withEdit && phase.can.edit)) return null;
+  const canEdit = withEdit && mayOpenForm(phase.can);
+  if (!phase.can.delete && !canEdit) return null;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -86,7 +88,7 @@ export function PhaseMenu({ phase, onDelete, withEdit }: PhaseMenuProps) {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-44">
-        {withEdit && phase.can.edit && (
+        {canEdit && (
           <DropdownMenuItem asChild>
             <Link
               to="/projects/$id/phases/$phaseId/edit"

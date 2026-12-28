@@ -21,6 +21,7 @@
     },
     "saved": "Salvataggio completato: {{name}}.",
     "filesFailed": "Salvato, ma questi file non sono stati aggiornati: {{names}}. Riprova.",
+    "ownPartFailed": "Salvato, ma non il tuo avanzamento, la tua stima o la tua nota. Aprilo e riprova.",
     "heldBack": "Salvato ma non pubblicato, perché questi file non sono stati aggiornati: {{names}}. Sistemali, poi pubblica.",
     "publishFailed": "Salvato, ma non è stato possibile pubblicare. Aprilo e riprova a pubblicare.",
     "stale": "Qualcun altro ha modificato questo elemento mentre lo stavi modificando. Ricarica la pagina per vedere le modifiche."

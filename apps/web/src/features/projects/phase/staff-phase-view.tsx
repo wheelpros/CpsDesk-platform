@@ -2,6 +2,7 @@ import type { StaffPhase } from "@cpsdesk/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { mayOpenForm } from "@/features/work-form/own-part/may-open-form";
 import { useIsPhone } from "@/shared/hooks/use-is-phone";
 import { cn } from "@/shared/lib/cn";
 import { Card } from "@/shared/ui/card";
@@ -51,7 +52,7 @@ export function StaffPhaseView({ phase, tab, onTab }: StaffPhaseViewProps) {
           ) : (
             <>
               <PhaseStepper phase={phase} />
-              {phase.can.edit && <EditPhaseLink phase={phase} />}
+              {mayOpenForm(phase.can) && <EditPhaseLink phase={phase} />}
               {menu}
             </>
           )

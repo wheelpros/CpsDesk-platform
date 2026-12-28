@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { PhaseCell } from "../task-cells";
+import { MissingInputs } from "./missing-inputs";
 import { taskContext, taskLink, type Task } from "./task-details";
 
 /** Said in place of a missing client or author; an inquiry always has its title. */
@@ -10,8 +11,18 @@ const NO_CONTEXT = {
   report: "reports.formerMember",
 } as const;
 
-/** The task's title, opening it, with where it belongs under it. */
+/** A task, with what is still to add to it. */
 export function TaskCell({ item }: { item: Task }) {
+  return (
+    <span className="grid min-w-0 gap-1">
+      <TaskTitle item={item} />
+      <MissingInputs item={item} />
+    </span>
+  );
+}
+
+/** The task's title, opening it, with where it belongs under it. */
+function TaskTitle({ item }: { item: Task }) {
   const { t } = useTranslation();
   if (item.type === "phase") return <PhaseCell {...item} />;
   return (

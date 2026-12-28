@@ -9,6 +9,7 @@
     "remove": "Quitar a {{name}}",
     "assignmentNote": "Nota de la tarea",
     "assignmentNoteFor": "Nota de la tarea para {{name}}",
+    "members": "Miembros asignados",
     "nobody": "Todavía no hay nadie trabajando en esto.",
     "nobodyElse": "No se puede añadir a nadie más.",
     "add": "Añadir una persona",

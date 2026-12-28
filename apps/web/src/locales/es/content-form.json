@@ -20,7 +20,6 @@
       "clientFiles": "Archivos",
       "clientFilesHint": "El cliente puede abrirlos y descargarlos.",
       "files": "Archivos",
-      "people": "Personas en esta publicación",
       "publisherSchedules": "Un gestor de cuenta programa y publica las publicaciones. Guárdala como borrador y se encargará a partir de aquí.",
       "clientRequired": "Elige el cliente de esta publicación.",
       "clientLocked": "No se puede cambiar el cliente: se le pidió aprobar esta publicación o ya puede verla.",
@@ -37,12 +36,12 @@
       "post": {
         "title": "Publicación",
         "audience": "El cliente ve esto",
-        "hint": "Para quién es y todo lo que verá el cliente."
+        "hint": "Para quién es y todo lo que verá el cliente. Los nombres indican quién rellena cada campo."
       },
       "team": {
         "title": "Equipo",
         "audience": "Solo el equipo",
-        "hint": "Quién trabaja en ella, cómo va y qué necesita. El cliente nunca ve este paso."
+        "hint": "Quién trabaja en ella y qué rellena cada persona. Solo puede editar eso. El cliente nunca ve este paso."
       },
       "publish": {
         "title": "Publicar",

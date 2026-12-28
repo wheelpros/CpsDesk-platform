@@ -10,26 +10,22 @@
       "titleRequired": "Pon un título a la fase.",
       "description": "Descripción",
       "workNote": "Qué hacen",
-      "workNoteFor": "Qué hace {{name}}",
       "cover": "Imagen de portada",
       "clientFiles": "Archivos del cliente",
       "schedule": "Programar fase",
       "publish": "Publicar fase",
-      "people": "Personas",
-      "workNotePlaceholder": "Lo que haces en esta fase",
-      "noteSaved": "Se ha guardado tu nota.",
       "notesWho": "Solo el director, quien creó la fase y el personal que puede añadir o editar fases pueden cambiarlas.",
       "steps": {
         "label": "Pasos de la fase",
         "details": {
           "title": "Datos",
           "audience": "El cliente ve esto",
-          "hint": "Qué es la fase y todo lo que verá el cliente."
+          "hint": "Qué es la fase y todo lo que verá el cliente. Los nombres indican quién rellena cada campo."
         },
         "team": {
           "title": "Equipo",
           "audience": "Solo el equipo",
-          "hint": "Quién trabaja en ella, cómo va y qué necesita. El cliente nunca ve este paso."
+          "hint": "Quién trabaja en ella y qué rellena cada persona. Solo puede editar eso. El cliente nunca ve este paso."
         },
         "publish": {
           "title": "Publicar",
@@ -104,10 +100,6 @@
       "low": "Baja",
       "medium": "Media",
       "high": "Alta"
-    },
-    "assignment": {
-      "mine": "Tu estado",
-      "saved": "Se ha guardado tu estado."
     },
     "visibility": {
       "draft": "Borrador",

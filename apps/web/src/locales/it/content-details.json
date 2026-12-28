@@ -24,13 +24,6 @@
       "noNotes": "Nessuna nota per il team.",
       "showImage": "Mostra {{name}}"
     },
-    "work": {
-      "mine": "Il mio avanzamento",
-      "saved": "Il tuo avanzamento è stato salvato.",
-      "myNote": "La mia nota su questo post",
-      "notePlaceholder": "Cosa stai facendo su questo post",
-      "noteSaved": "La tua nota è stata salvata."
-    },
     "delete": {
       "action": "Elimina post",
       "title": "Eliminare questo post?",

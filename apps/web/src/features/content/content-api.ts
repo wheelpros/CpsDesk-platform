@@ -13,9 +13,9 @@ import {
   type ContentOptions,
   type ContentPage,
   type ContentTeamOptions,
-  type ContentWorkStatus,
   type CreatePostInput,
   type CreatedPost,
+  type MyPostPartInput,
   type Post,
   type UpdatePostInput,
 } from "@cpsdesk/contracts";
@@ -51,12 +51,8 @@ export const contentApi = {
     request(postSchema, post(id), send("PATCH", input)),
   delete: (id: string) => request(nothing, post(id), send("DELETE", { confirm: "DELETE" })),
 
-  setMyStatus: (id: string, status: ContentWorkStatus, estimateMinutes?: number): Promise<Post> =>
-    request(postSchema, `${post(id)}/my-status`, send("PUT", { status, estimateMinutes })),
-  setMyEstimate: (id: string, estimateMinutes: number): Promise<Post> =>
-    request(postSchema, `${post(id)}/my-estimate`, send("PUT", { estimateMinutes })),
-  setMyNote: (id: string, workNote: string): Promise<Post> =>
-    request(postSchema, `${post(id)}/my-note`, send("PUT", { workNote })),
+  saveMyPart: (id: string, part: MyPostPartInput): Promise<Post> =>
+    request(postSchema, `${post(id)}/my-part`, send("PUT", part)),
 
   addFile: (id: string, kind: ContentFileKind, file: File): Promise<Post> =>
     request(postSchema, `${post(id)}/files?kind=${kind}`, { method: "POST", body: formWith(file) }),

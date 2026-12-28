@@ -16,6 +16,7 @@ import gateway from "./gateway.json" with { type: "json" };
 import dashboard from "./dashboard.json" with { type: "json" };
 import estimates from "./estimates.json" with { type: "json" };
 import workTeam from "./work-team.json" with { type: "json" };
+import workInputs from "./work-inputs.json" with { type: "json" };
 import approvals from "./approvals.json" with { type: "json" };
 import workForm from "./work-form.json" with { type: "json" };
 import projects from "./projects.json" with { type: "json" };
@@ -67,6 +68,7 @@ export default mergeAreas(
   dashboard,
   estimates,
   workTeam,
+  workInputs,
   approvals,
   workForm,
   projects,

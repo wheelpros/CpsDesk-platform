@@ -8,14 +8,6 @@
     "pending": "Estimate pending",
     "label": "Estimate",
     "total": "Total estimated time",
-    "start": "Start work",
-    "finish": "Finish work",
-    "cancel": "Cancel",
-    "add": "Add estimate",
-    "change": "Change",
-    "changeTitle": "Change your estimate",
-    "save": "Save estimate",
-    "saved": "Your estimate was saved.",
     "missing_one": "{{count}} estimate to come",
     "missing_other": "{{count}} estimates to come"
   }

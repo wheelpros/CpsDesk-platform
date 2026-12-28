@@ -4,6 +4,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { FormProvider } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { PublishReadiness } from "@/features/work-form/inputs/publish-readiness";
 import { PublishStep } from "@/features/work-form/publish-step";
 import { FinishButtons, KeepButton } from "@/features/work-form/save-buttons";
 import { workProblem } from "@/features/work-form/work-problem";
@@ -20,6 +21,7 @@ import { PostStep as PostStepView } from "./steps/post/post-step";
 import { TeamStep } from "./steps/team/team-step";
 import { useChangeClient } from "./use-change-client";
 import { usePostForm } from "./use-post-form";
+import { usePostInputs } from "./use-post-inputs";
 
 interface PostFormProps {
   options: ContentOptions;
@@ -33,10 +35,11 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [deleting, setDeleting] = useState(false);
-  const { form, files, onFiles, ...work } = usePostForm({ options, post, step, onStep });
+  const { form, own, files, onFiles, ...work } = usePostForm({ options, post, step, onStep });
   const changeClient = useChangeClient({ form, options, post });
   const [clientId, title] = form.watch(["clientId", "title"]);
   const team = useQuery(contentTeamOptionsQuery(clientIdOf(clientId)));
+  const { inputs, rows } = usePostInputs({ form, files, post, people: team.data?.people ?? [] });
   const canPublish = options.can.publish;
   const isLocked = work.error instanceof ApiRequestError && work.error.code === "client_locked";
 
@@ -89,6 +92,7 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
             files={files}
             onFiles={onFiles}
             onClient={(id) => void changeClient(id)}
+            rows={rows}
             disabled={work.pending}
           />
         </div>
@@ -98,6 +102,9 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
             post={post}
             files={files}
             onFiles={onFiles}
+            inputs={inputs}
+            rows={rows}
+            own={own}
             disabled={work.pending}
           />
         </div>
@@ -109,6 +116,9 @@ export function PostForm({ options, post, step, onStep }: PostFormProps) {
             askClientId={mayAskApproval(options, post, clientId) ? clientId : null}
             approval={post?.approval ?? null}
             standing={work.before}
+            readiness={
+              <PublishReadiness rows={rows} canPublish={canPublish && work.before !== "live"} />
+            }
             onDelete={
               post?.can.manage
                 ? { label: t("content.delete.action"), open: () => setDeleting(true) }

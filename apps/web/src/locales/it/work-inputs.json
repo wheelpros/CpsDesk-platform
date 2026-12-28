@@ -1,0 +1,50 @@
+{
+  "workInputs": {
+    "fills": "Che cosa compila",
+    "fillsFor": "Che cosa compila {{name}}",
+    "nothingTicked": "Nessun campo selezionato: può aggiornare solo l'avanzamento e la nota.",
+    "filledInBy": "Compilato da",
+    "added": "Aggiunto",
+    "notAdded": "Non ancora aggiunto",
+    "notAddedList": "Non ancora aggiunto: {{inputs}}",
+    "progress": "Che cosa è fatto",
+    "addedCount_one": "{{count}} di {{total}} aggiunto",
+    "addedCount_many": "{{count}} di {{total}} aggiunti",
+    "addedCount_other": "{{count}} di {{total}} aggiunti",
+    "allAdded": "Tutto ciò che era assegnato è stato aggiunto.",
+    "stillMissing": "Manca ancora qualcosa. Puoi pubblicare comunque.",
+    "yours": "I tuoi campi",
+    "yourPart": "La tua parte",
+    "myProgress": "Il mio avanzamento",
+    "myNote": "La mia nota",
+    "myNoteHelp": "Che cosa hai fatto o una nota per il team",
+    "beforeDone": "Prima di scegliere Fatto, aggiungi: {{inputs}}",
+    "saved": "Le tue modifiche sono state salvate.",
+    "filesFailed": "Questi file non sono stati aggiornati: {{names}}. Non è stato ancora salvato altro. Riprova.",
+    "lockedMeanwhile": "I tuoi campi sono stati bloccati mentre li modificavi, quindi non è stato salvato nulla. Puoi ancora salvare l'avanzamento e la nota.",
+    "notice": {
+      "none": "Qui non ti sono stati assegnati campi. Puoi aggiornare l'avanzamento e la nota.",
+      "review": "Il cliente sta esaminando questo elemento, quindi i tuoi campi sono bloccati. Puoi ancora aggiornare l'avanzamento e la nota.",
+      "post": "Questo post è programmato o pubblicato, quindi i tuoi campi sono bloccati. Puoi ancora aggiornare l'avanzamento e la nota.",
+      "phase": "Questa fase è pubblicata, quindi i tuoi campi sono bloccati. Puoi ancora aggiornare l'avanzamento e la nota.",
+      "reopened": "Il cliente ha chiesto modifiche, quindi i tuoi campi sono di nuovo aperti."
+    },
+    "post": {
+      "caption": "Didascalia",
+      "link": "Link",
+      "image": "Immagini del cliente",
+      "client": "File del cliente",
+      "team_image": "Immagini del team",
+      "team": "File del team"
+    },
+    "phase": {
+      "description": "Descrizione",
+      "link": "Link",
+      "cover": "Immagine di copertina",
+      "client_images": "Immagini del cliente",
+      "client": "File del cliente",
+      "gallery": "Immagini del team",
+      "team": "File del team"
+    }
+  }
+}

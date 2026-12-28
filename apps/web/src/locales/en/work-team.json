@@ -9,6 +9,7 @@
     "remove": "Remove {{name}}",
     "assignmentNote": "Assignment note",
     "assignmentNoteFor": "Assignment note for {{name}}",
+    "members": "Assigned members",
     "nobody": "Nobody is on this yet.",
     "nobodyElse": "Nobody else can be added.",
     "add": "Add a person",

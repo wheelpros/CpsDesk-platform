@@ -13,7 +13,7 @@ export function TeamTab({ phase }: { phase: StaffPhase }) {
   return (
     <div className="grid gap-4 wide:grid-cols-[minmax(0,1fr)_20rem] wide:gap-5.5">
       <div className="grid content-start gap-4 wide:gap-5.5">
-        <DetailPanel id="phase-people" title={t("projects.phaseForm.people")}>
+        <DetailPanel id="phase-people" title={t("workTeam.members")}>
           <TeamPeople phase={phase} />
         </DetailPanel>
         {hasMedia && (

@@ -25,7 +25,7 @@ function setUp({ isNew = true } = {}) {
       if (fails) throw new Error("offline");
     },
   });
-  return { calls, api, file, base: { api, saveKey: "k1", ask: null } };
+  return { calls, api, file, base: { api, saveKey: "k1", ask: null, own: null } };
 }
 
 describe("saving a post or phase", () => {
@@ -69,6 +69,18 @@ describe("saving a post or phase", () => {
     api.update.mockRejectedValueOnce(new Error("offline"));
     const saved = await saveWork({ ...base, schedule: now, held: draft, files: [file("a.png")] });
     expect(saved).toMatchObject({ id: "p1", failedFiles: [], isHeldBack: true });
+  });
+
+  it("saves the editor's own part last, and says when it didn't go through", async () => {
+    const { calls, file, base } = setUp();
+    const own = vi.fn(async () => {
+      calls.push("own");
+    });
+    const work = { ...base, own, schedule: now, held: draft, files: [file("a.png")] };
+    expect(await saveWork(work)).toMatchObject({ isOwnPartLeft: false });
+    expect(calls.at(-1)).toBe("own");
+    own.mockRejectedValueOnce(new Error("offline"));
+    expect(await saveWork(work)).toMatchObject({ id: "p1", isOwnPartLeft: true });
   });
 
   it("fails as a whole when the words themselves weren't saved", async () => {

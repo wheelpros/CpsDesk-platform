@@ -1,28 +1,19 @@
 import type { MyWorkItem } from "@cpsdesk/contracts";
-import { OwnStatusSelect as OwnPostStatus } from "@/features/content/details/own-part/own-status-select";
+import { useTranslation } from "react-i18next";
 import { LeadTaskStatus } from "@/features/inquiries/slots/lead-task-status";
-import { OwnStatusSelect as OwnPhaseStatus } from "@/features/projects/own-status";
 import { StageBadge } from "@/features/reports/common/badges/stage-badge";
+import { Badge } from "@/shared/ui/badge";
 import { DASHBOARD } from "../dashboard-queries";
+import { STATUS_BADGE } from "../status-tone";
 
-/** The viewer's own progress, in the terms of the task's kind. A report moves on its own page. */
+/** The viewer's own progress, in the terms of the task's kind. All but a lead's changes on its own page. */
 export function MyStatusCell({ item, wide }: { item: MyWorkItem; wide?: boolean }) {
-  if (item.type === "phase") {
-    const part = { ...item, status: item.myStatus };
-    return (
-      <OwnPhaseStatus
-        projectId={item.projectId}
-        phaseId={item.phaseId}
-        part={part}
-        alsoRefresh={DASHBOARD}
-        wide={wide}
-      />
-    );
-  }
-  if (item.type === "content") {
-    const part = { ...item, status: item.myStatus };
-    return <OwnPostStatus postId={item.postId} part={part} alsoRefresh={DASHBOARD} wide={wide} />;
-  }
+  const { t } = useTranslation();
   if (item.type === "report") return <StageBadge stage={item.stage} />;
-  return <LeadTaskStatus leadId={item.leadId} alsoRefresh={DASHBOARD} wide={wide} />;
+  if (item.type === "inquiry") {
+    return <LeadTaskStatus leadId={item.leadId} alsoRefresh={DASHBOARD} wide={wide} />;
+  }
+  return (
+    <Badge variant={STATUS_BADGE[item.myStatus]}>{t(`dashboard.status.${item.myStatus}`)}</Badge>
+  );
 }

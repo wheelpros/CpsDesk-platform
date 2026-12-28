@@ -8,12 +8,19 @@ import {
   CONTENT_TEAMMATE_LIMIT,
   CONTENT_TITLE_MAX_LENGTH,
   CONTENT_TYPES,
+  postInputsSchema,
   type StaffPost,
 } from "@cpsdesk/contracts";
 import { z } from "zod";
 import { askOnSaveSchema, dontAsk } from "@/features/approvals/ask-on-save";
 import { linkField, richTextLength, scheduleProblems } from "@/features/work-form/model/rules";
 import type { Schedule, ScheduleBody } from "@/features/work-form/model/schedule";
+import {
+  ownFieldsForm,
+  ownFieldsOf,
+  ownFieldsProblem,
+  type OwnMember,
+} from "@/features/work-form/own-part/editor/own-member";
 import { teamBodyOf, teamMemberForm, teamMembersOf } from "@/shared/team/team-member";
 
 /** The client field's value for a post every client sees. An empty field is no choice yet. */
@@ -36,7 +43,9 @@ export const postForm = z.object({
   shape: z.enum(CONTENT_SHAPES),
   caption: z.string(),
   link: linkField(CONTENT_LINK_MAX_LENGTH),
-  teammates: z.array(teamMemberForm).max(CONTENT_TEAMMATE_LIMIT, "workTeam.full"),
+  teammates: z.array(teamMemberForm(postInputsSchema)).max(CONTENT_TEAMMATE_LIMIT, "workTeam.full"),
+  /** The writer's own part, where they are on the team too. */
+  own: ownFieldsForm,
   priority: z.enum(CONTENT_PRIORITIES),
   dueDate: z.string(),
   notes: z.string().max(CONTENT_NOTES_MAX_LENGTH, "shared.tooLong"),
@@ -53,10 +62,11 @@ interface PostRules {
   today: string;
   /** The schedule the post was saved with, when it is being edited. */
   saved?: Schedule;
+  own: OwnMember;
 }
 
 /** The rules that depend on who is writing, the day and what was saved. */
-export const postFormFor = ({ canPublish, ...dates }: PostRules) =>
+export const postFormFor = ({ canPublish, own, ...dates }: PostRules) =>
   postForm.superRefine((values, context) => {
     const fail = (path: keyof PostFormValues, message: string) =>
       context.addIssue({ code: "custom", path: [path], message });
@@ -69,9 +79,13 @@ export const postFormFor = ({ canPublish, ...dates }: PostRules) =>
     const { date, time } = scheduleProblems(values, dates);
     if (date) fail("date", date);
     if (time) fail("time", time);
+    const estimate = ownFieldsProblem(values, own);
+    if (estimate) {
+      context.addIssue({ code: "custom", path: ["own", "estimate"], message: estimate });
+    }
   });
 
-export const emptyPost = (): PostFormValues => ({
+export const emptyPost = (own: OwnMember): PostFormValues => ({
   clientId: "",
   title: "",
   type: "social",
@@ -80,6 +94,7 @@ export const emptyPost = (): PostFormValues => ({
   caption: "",
   link: "",
   teammates: [],
+  own: ownFieldsOf(own),
   priority: "medium",
   dueDate: "",
   notes: "",
@@ -93,7 +108,7 @@ export const scheduleOf = ({ date, time }: Pick<StaffPost, "date" | "time">): Sc
   time: time ?? "",
 });
 
-export const postValuesOf = (post: StaffPost): PostFormValues => ({
+export const postValuesOf = (post: StaffPost, own: OwnMember): PostFormValues => ({
   clientId: post.client?.id ?? PUBLIC_POST,
   title: post.title,
   type: post.type,
@@ -102,6 +117,7 @@ export const postValuesOf = (post: StaffPost): PostFormValues => ({
   caption: post.caption,
   link: post.link ?? "",
   teammates: teamMembersOf(post.teammates),
+  own: ownFieldsOf(own),
   priority: post.priority,
   dueDate: post.dueDate ?? "",
   notes: post.notes ?? "",
@@ -110,11 +126,7 @@ export const postValuesOf = (post: StaffPost): PostFormValues => ({
 });
 
 /** The body the API takes: empty fields are none. */
-export const postBodyOf = (
-  values: PostFormValues,
-  schedule: ScheduleBody,
-  savedTeam?: StaffPost["teammates"],
-) => ({
+export const postBodyOf = (values: PostFormValues, schedule: ScheduleBody, own: OwnMember) => ({
   title: values.title,
   clientId: clientIdOf(values.clientId),
   platform: values.platform.trim() || null,
@@ -126,5 +138,5 @@ export const postBodyOf = (
   dueDate: values.dueDate || null,
   notes: values.notes.trim() || null,
   ...schedule,
-  teammates: teamBodyOf(values.teammates, savedTeam),
+  teammates: teamBodyOf(values.teammates, { saved: own.saved, ownId: own.userId }),
 });

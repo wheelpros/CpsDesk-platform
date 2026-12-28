@@ -20,7 +20,6 @@
       "clientFiles": "Fichiers",
       "clientFilesHint": "Le client peut les ouvrir et les télécharger.",
       "files": "Fichiers",
-      "people": "Personnes sur cette publication",
       "publisherSchedules": "Un chargé de compte programme et publie les publications. Enregistrez-la comme brouillon et il prendra le relais.",
       "clientRequired": "Choisissez le client concerné par cette publication.",
       "clientLocked": "Le client ne peut pas être changé : il a été invité à approuver cette publication ou la voit déjà.",
@@ -37,12 +36,12 @@
       "post": {
         "title": "Publication",
         "audience": "Le client voit ceci",
-        "hint": "À qui elle s'adresse et tout ce que le client verra."
+        "hint": "À qui elle s'adresse et tout ce que le client verra. Les noms indiquent qui remplit chaque champ."
       },
       "team": {
         "title": "Équipe",
         "audience": "Équipe uniquement",
-        "hint": "Qui y travaille, où ils en sont et ce dont ils ont besoin. Le client ne voit jamais cette étape."
+        "hint": "Qui y travaille et ce que chaque personne remplit. Elle ne peut modifier que cela. Le client ne voit jamais cette étape."
       },
       "publish": {
         "title": "Mise en ligne",

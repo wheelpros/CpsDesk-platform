@@ -1,19 +1,21 @@
 import type { PhaseTeamOptions, StaffPhase, StaffProject } from "@cpsdesk/contracts";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { FormProvider } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { PublishReadiness } from "@/features/work-form/inputs/publish-readiness";
 import { PublishStep } from "@/features/work-form/publish-step";
 import { FinishButtons, KeepButton } from "@/features/work-form/save-buttons";
 import { workProblem } from "@/features/work-form/work-problem";
-import { buttonVariants } from "@/shared/ui/button";
 import { SteppedForm } from "@/shared/ui/form-steps/stepped-form";
 import { DeletePhaseDialog } from "../dialogs/delete-phase-dialog";
 import { VisibilityBadge } from "../project-labels";
+import { CancelLink } from "./cancel-link";
 import { PHASE_STEPS, type PhaseStep } from "./model/phase-steps";
 import { DetailsStep } from "./steps/details/details-step";
 import { TeamStep } from "./steps/team/team-step";
 import { usePhaseForm } from "./use-phase-form";
+import { usePhaseInputs } from "./use-phase-inputs";
 
 interface PhaseFormProps {
   project: StaffProject;
@@ -28,12 +30,13 @@ export function PhaseForm({ project, people, phase, step, onStep }: PhaseFormPro
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [deleting, setDeleting] = useState(false);
-  const { form, cover, onCover, files, onFiles, ...work } = usePhaseForm({
+  const { form, own, cover, onCover, files, onFiles, ...work } = usePhaseForm({
     projectId: project.id,
     phase,
     step,
     onStep,
   });
+  const { inputs, rows } = usePhaseInputs({ form, cover, files, phase, people });
   const title = form.watch("title");
   const canAsk = phase ? phase.can.askApproval : project.can.askNewPhaseApproval;
 
@@ -82,6 +85,7 @@ export function PhaseForm({ project, people, phase, step, onStep }: PhaseFormPro
             onCover={onCover}
             files={files}
             onFiles={onFiles}
+            rows={rows}
             disabled={work.pending}
           />
         </div>
@@ -91,6 +95,9 @@ export function PhaseForm({ project, people, phase, step, onStep }: PhaseFormPro
             phase={phase}
             files={files}
             onFiles={onFiles}
+            inputs={inputs}
+            rows={rows}
+            own={own}
             disabled={work.pending}
           />
         </div>
@@ -101,6 +108,7 @@ export function PhaseForm({ project, people, phase, step, onStep }: PhaseFormPro
             askClientId={canAsk ? project.client.id : null}
             approval={phase?.approval ?? null}
             standing={work.before}
+            readiness={<PublishReadiness rows={rows} canPublish={work.before !== "live"} />}
             onDelete={
               phase?.can.delete
                 ? { label: t("projects.phases.delete"), open: () => setDeleting(true) }
@@ -122,24 +130,5 @@ export function PhaseForm({ project, people, phase, step, onStep }: PhaseFormPro
         />
       )}
     </FormProvider>
-  );
-}
-
-/** Back to the phase, or to the project when the phase isn't saved yet. */
-function CancelLink({ projectId, phaseId }: { projectId: string; phaseId?: string }) {
-  const { t } = useTranslation();
-  const className = buttonVariants({ variant: "ghost" });
-  return phaseId ? (
-    <Link
-      to="/projects/$id/phases/$phaseId"
-      params={{ id: projectId, phaseId }}
-      className={className}
-    >
-      {t("shared.cancel")}
-    </Link>
-  ) : (
-    <Link to="/projects/$id" params={{ id: projectId }} className={className}>
-      {t("shared.cancel")}
-    </Link>
   );
 }

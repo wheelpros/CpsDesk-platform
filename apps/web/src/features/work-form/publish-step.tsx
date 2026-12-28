@@ -22,18 +22,22 @@ interface PublishStepProps {
   approval: ApprovalState | null;
   /** Where it stands as saved; a new one is a draft. */
   standing: Standing;
+  /** Whether what the team was asked for is there. */
+  readiness?: ReactNode;
   /** Shown to those who may delete what is saved. */
   onDelete?: { label: string; open: () => void };
 }
 
 /** The last step: when the client sees it, and whether to ask them first. */
 export function PublishStep(props: PublishStepProps) {
-  const { copy, badge, publishedByOthers, askClientId, approval, standing, onDelete } = props;
+  const { copy, badge, publishedByOthers, askClientId, approval, standing, readiness, onDelete } =
+    props;
   const { t } = useTranslation();
   const form = useFormContext<{ ask: AskOnSave }>();
   return (
     <div className="grid gap-4.5">
       <WorkStepHeading audience="release" copy={copy} />
+      {readiness}
       <FormCard id="work-schedule" title={t("workForm.when")} aside={badge}>
         {publishedByOthers ? (
           <p className="rounded-control bg-canvas px-3 py-2.5 text-[13px] text-ink-muted">

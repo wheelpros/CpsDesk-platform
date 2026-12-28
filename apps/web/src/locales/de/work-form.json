@@ -21,6 +21,7 @@
     },
     "saved": "{{name}} wurde gespeichert.",
     "filesFailed": "Gespeichert, aber diese Dateien wurden nicht aktualisiert: {{names}}. Versuchen Sie es noch einmal.",
+    "ownPartFailed": "Gespeichert, aber Ihr eigener Fortschritt, Ihre Schätzung oder Ihre Notiz nicht. Öffnen Sie es und versuchen Sie es noch einmal.",
     "heldBack": "Gespeichert, aber nicht veröffentlicht, weil diese Dateien nicht aktualisiert wurden: {{names}}. Beheben Sie das und veröffentlichen Sie dann.",
     "publishFailed": "Gespeichert, konnte aber nicht veröffentlicht werden. Öffnen Sie es und versuchen Sie es noch einmal.",
     "stale": "Jemand anderes hat dies geändert, während Sie es bearbeitet haben. Laden Sie die Seite neu, um die Änderungen zu sehen."

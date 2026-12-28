@@ -12,7 +12,6 @@ import {
   staffProjectPageSchema,
   type AnswerApproval,
   type AskApproval,
-  type AssignmentStatus,
   type ClientPhasePage,
   type ClientProjectPage,
   type ClientSchedule,
@@ -20,6 +19,7 @@ import {
   type CreateProjectInput,
   type CreatedPhase,
   type CreatedProject,
+  type MyPhasePartInput,
   type Phase,
   type PhaseFileKind,
   type PhaseTeamOptions,
@@ -93,25 +93,8 @@ export const projectsApi = {
     request(phaseSchema, phase(projectId, phaseId), send("PATCH", input)),
   deletePhase: (projectId: string, phaseId: string) =>
     request(nothing, phase(projectId, phaseId), send("DELETE", { confirm: "DELETE" })),
-  setMyStatus: (
-    projectId: string,
-    phaseId: string,
-    status: AssignmentStatus,
-    estimateMinutes?: number,
-  ): Promise<Phase> =>
-    request(
-      phaseSchema,
-      `${phase(projectId, phaseId)}/my-status`,
-      send("PUT", { status, estimateMinutes }),
-    ),
-  setMyEstimate: (projectId: string, phaseId: string, estimateMinutes: number): Promise<Phase> =>
-    request(
-      phaseSchema,
-      `${phase(projectId, phaseId)}/my-estimate`,
-      send("PUT", { estimateMinutes }),
-    ),
-  setMyNote: (projectId: string, phaseId: string, workNote: string): Promise<Phase> =>
-    request(phaseSchema, `${phase(projectId, phaseId)}/my-note`, send("PUT", { workNote })),
+  saveMyPart: (projectId: string, phaseId: string, part: MyPhasePartInput): Promise<Phase> =>
+    request(phaseSchema, `${phase(projectId, phaseId)}/my-part`, send("PUT", part)),
   askApproval: (projectId: string, phaseId: string, ask: AskApproval): Promise<Phase> =>
     request(phaseSchema, `${phase(projectId, phaseId)}/approval`, send("POST", ask)),
   withdrawApproval: (projectId: string, phaseId: string): Promise<Phase> =>

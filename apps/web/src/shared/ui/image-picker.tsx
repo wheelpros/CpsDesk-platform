@@ -1,6 +1,6 @@
 import { IMAGE_ACCEPT, IMAGE_MAX_BYTES } from "@cpsdesk/contracts";
 import { Trash2, Upload } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/cn";
 import { FileUploadTile } from "./files/tiles/file-upload-tile";
@@ -11,6 +11,8 @@ export type ImageChange = { file: File } | { remove: true } | null;
 
 interface ImagePickerProps {
   label: string;
+  /** Beside the label. */
+  aside?: ReactNode;
   /** What's saved now. */
   currentUrl: string | null;
   change: ImageChange;
@@ -48,6 +50,7 @@ export function imageProblem(file: File, limit = PROJECT_IMAGE_LIMIT): string | 
  */
 export function ImagePicker({
   label,
+  aside,
   currentUrl,
   change,
   onChange,
@@ -73,9 +76,12 @@ export function ImagePicker({
 
   return (
     <div className="grid gap-2.5">
-      <span className="text-[13px]" id={`${inputId}-label`}>
-        {label}
-      </span>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <span className="text-[13px]" id={`${inputId}-label`}>
+          {label}
+        </span>
+        {aside}
+      </div>
       {shown ? (
         <div
           className={cn(

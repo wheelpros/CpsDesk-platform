@@ -9,6 +9,7 @@
     "remove": "{{name}} entfernen",
     "assignmentNote": "Aufgabenhinweis",
     "assignmentNoteFor": "Aufgabenhinweis für {{name}}",
+    "members": "Zugewiesene Mitglieder",
     "nobody": "Noch arbeitet niemand daran.",
     "nobodyElse": "Sonst kann niemand hinzugefügt werden.",
     "add": "Person hinzufügen",

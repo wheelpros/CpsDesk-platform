@@ -33,7 +33,8 @@ export function useSaveWork({ queryKey, onSaved, open }: SaveWorkOptions) {
 
 function useAnnounce() {
   const { t, i18n } = useTranslation();
-  return ({ failedFiles, isHeldBack, askedApproval }: WorkSaved, title: string) => {
+  return (saved: WorkSaved, title: string) => {
+    const { failedFiles, isHeldBack, askedApproval, isOwnPartLeft } = saved;
     if (failedFiles.length) {
       const names = formatList(failedFiles.map(isolate), i18n.language);
       toast.error(t(isHeldBack ? "workForm.heldBack" : "workForm.filesFailed", { names }));
@@ -41,7 +42,8 @@ function useAnnounce() {
       toast.error(t("workForm.publishFailed"));
     }
     if (askedApproval === false) toast.error(t("approvals.askFailed"));
-    if (failedFiles.length || isHeldBack || askedApproval === false) return;
+    if (isOwnPartLeft) toast.error(t("workForm.ownPartFailed"));
+    if (failedFiles.length || isHeldBack || askedApproval === false || isOwnPartLeft) return;
     toast.success(
       t(askedApproval ? "approvals.savedAndAsked" : "workForm.saved", { name: isolate(title) }),
     );

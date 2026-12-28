@@ -1,0 +1,49 @@
+{
+  "workInputs": {
+    "fills": "What they fill in",
+    "fillsFor": "What {{name}} fills in",
+    "nothingTicked": "No inputs ticked: they can update only their progress and note.",
+    "filledInBy": "Filled in by",
+    "added": "Added",
+    "notAdded": "Not added yet",
+    "notAddedList": "Not added yet: {{inputs}}",
+    "progress": "What is done",
+    "addedCount_one": "{{count}} of {{total}} added",
+    "addedCount_other": "{{count}} of {{total}} added",
+    "allAdded": "Everything assigned has been added.",
+    "stillMissing": "Still missing. You can publish anyway.",
+    "yours": "Your inputs",
+    "yourPart": "Your part",
+    "myProgress": "My progress",
+    "myNote": "My note",
+    "myNoteHelp": "What you did, or a word for the team",
+    "beforeDone": "Before you choose Done, add: {{inputs}}",
+    "saved": "Your changes were saved.",
+    "filesFailed": "These files weren't updated: {{names}}. Nothing else was saved yet. Try again.",
+    "lockedMeanwhile": "Your inputs were locked while you were editing, so nothing was saved. You can still save your progress and note.",
+    "notice": {
+      "none": "No inputs were given to you here. You can update your progress and note.",
+      "review": "The client is reviewing this, so your inputs are locked. You can still update your progress and note.",
+      "post": "This is scheduled or published, so your inputs are locked. You can still update your progress and note.",
+      "phase": "This is published, so your inputs are locked. You can still update your progress and note.",
+      "reopened": "The client asked for changes, so your inputs are open again."
+    },
+    "post": {
+      "caption": "Caption",
+      "link": "Link",
+      "image": "Client images",
+      "client": "Client files",
+      "team_image": "Team images",
+      "team": "Team files"
+    },
+    "phase": {
+      "description": "Description",
+      "link": "Link",
+      "cover": "Cover image",
+      "client_images": "Client images",
+      "client": "Client files",
+      "gallery": "Team images",
+      "team": "Team files"
+    }
+  }
+}
