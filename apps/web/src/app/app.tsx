@@ -8,6 +8,7 @@ import { ApiRequestError } from "@/shared/lib/api";
 import { Toaster } from "@/shared/ui/sonner";
 import { AGENCY_KEY, AgencyContext } from "../shared/agency/agency-context";
 import { applyBrand } from "../shared/agency/brand";
+import { applyTabIcon } from "../shared/agency/tab-icon";
 import { applyLocale, savedLocale } from "../shared/i18n/i18n";
 import { initialLocale, navigatorLanguages } from "../shared/i18n/initial-locale";
 import { router } from "./router";
@@ -42,6 +43,7 @@ function AgencyGate() {
   useEffect(() => {
     if (!agency.data) return;
     applyBrand(agency.data.brand);
+    applyTabIcon(agency.data);
   }, [agency.data]);
 
   if (agency.isPending) return <CenteredMessage>{t("loading")}</CenteredMessage>;

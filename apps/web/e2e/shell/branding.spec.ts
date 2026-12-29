@@ -18,6 +18,15 @@ test("each agency signs in under its own logo and colour", async ({ page }) => {
   expect(await buttonColour(page)).toBe("rgb(15, 118, 110)");
 });
 
+test("the browser tab shows each agency's own initial", async ({ page }) => {
+  const icon = page.locator('link[rel="icon"]');
+  await page.goto(agencyUrl("acme", "/sign-in"));
+  await expect(icon).toHaveAttribute("href", /^data:image\/svg.*%3EA%3C%2Ftext/);
+
+  await page.goto(agencyUrl("beta", "/sign-in"));
+  await expect(icon).toHaveAttribute("href", /^data:image\/svg.*%230f766e.*%3EB%3C%2Ftext/);
+});
+
 test.describe("in dark mode", () => {
   test.use({ colorScheme: "dark" });
 
