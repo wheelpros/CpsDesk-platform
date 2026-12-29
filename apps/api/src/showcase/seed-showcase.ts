@@ -4,6 +4,7 @@ import { ShowcaseApi } from "./showcase-api";
 import { ShowcaseContext } from "./showcase-context";
 import { seedContent } from "./steps/content";
 import { seedForms } from "./steps/forms";
+import { seedHelpCenter } from "./steps/help-center";
 import { seedInquiries } from "./steps/inquiries";
 import { seedLibrary } from "./steps/library";
 import { seedMessages } from "./steps/messages";
@@ -17,6 +18,7 @@ const STEPS = [
   ["profile photos", seedPhotos],
   ["project images and covers", seedProjectImages],
   ["client notes and announcements", seedNotesAndAnnouncements],
+  ["Help Center", seedHelpCenter],
   ["messages", seedMessages],
   ["content posts", seedContent],
   ["forms", seedForms],

@@ -50,6 +50,8 @@ for (const language of LANGUAGES) {
 
       // Leaving a changed form asks first; sending it doesn't.
       await page.getByRole("link", { name: title }).click();
+      // The list stays up while the report opens, and its row has a menu of the same name.
+      await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
       await page.getByRole("button", { name: title }).click();
       await page.getByRole("menuitem", { name: m.edit }).click();
       await field(page, m.form.title).fill(`${title} again`);

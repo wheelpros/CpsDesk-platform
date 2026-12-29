@@ -38,17 +38,25 @@
 		-Server
 	}
 
-	@assets path /assets/*
-	header @assets Cache-Control "public, max-age=31536000, immutable"
-	header /index.html Cache-Control "no-cache"
-
 	handle /clarity-project {
 		header Cache-Control "no-cache"
 		header Content-Type "text/plain; charset=utf-8"
 		respond "{clarity_project}{clarity_text}"
 	}
 
+	# Built files are named after their content, so a browser may keep them for good. One from an
+	# earlier release is gone: answering with the page instead would be kept in its place.
+	handle /assets/* {
+		@built file
+		header @built Cache-Control "public, max-age=31536000, immutable"
+		@gone not file
+		header @gone Cache-Control "no-store"
+		file_server
+	}
+
+	# Every page names the files of its release, so browsers ask for the newest one each time.
 	handle {
+		header Cache-Control "no-cache"
 		try_files {path} /index.html
 		file_server
 	}

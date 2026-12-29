@@ -1,6 +1,7 @@
 import type { AssignmentStatus } from "@cpsdesk/contracts";
 import { useState } from "react";
-import { byFilter, filterCounts, groupByStatus, pageOf } from "./task-list";
+import { pageOf } from "@/shared/lib/page-of";
+import { byFilter, filterCounts, groupByStatus } from "./task-list";
 
 interface TaskListOptions<T, K extends string> {
   statusOf: (item: T) => AssignmentStatus;

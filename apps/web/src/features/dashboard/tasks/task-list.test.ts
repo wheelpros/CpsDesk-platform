@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { byFilter, filterCounts, groupByStatus, pageOf } from "./task-list";
+import { byFilter, filterCounts, groupByStatus } from "./task-list";
 
 type Status = "todo" | "in_progress" | "done";
 const items = (statuses: Status[]) => statuses.map((status, i) => ({ id: i, status }));
@@ -19,14 +19,6 @@ describe("task list helpers", () => {
     const list = items(["todo", "done", "todo"]);
     expect(byFilter(list, "todo", statusOf).map((i) => i.id)).toEqual([0, 2]);
     expect(byFilter(list, "all", statusOf)).toHaveLength(3);
-  });
-
-  it("pages ten at a time and falls back to the last page", () => {
-    const list = items(Array.from({ length: 23 }, () => "todo" as const));
-    expect(pageOf(list, 1).rows).toHaveLength(10);
-    expect(pageOf(list, 3).rows.map((i) => i.id)).toEqual([20, 21, 22]);
-    expect(pageOf(list, 9)).toMatchObject({ page: 3 });
-    expect(pageOf([], 2)).toEqual({ rows: [], page: 1 });
   });
 
   it("groups a page's rows by status in the list's order", () => {

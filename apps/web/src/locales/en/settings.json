@@ -16,6 +16,10 @@
         "title": "Login page",
         "description": "The slides beside the login form."
       },
+      "helpCenter": {
+        "title": "Help Center",
+        "description": "The questions and answers your clients read."
+      },
       "staff": {
         "title": "Staff",
         "description": "Invite people, set roles, departments and managers."

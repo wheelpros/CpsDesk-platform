@@ -228,6 +228,10 @@ export const AUDIT_ACTIONS = {
   "login_slide.changed": action("settings", { title: text, subtitle: text }),
   "login_slide.removed": action("settings", { title: text }),
   "login_slide.reordered": action("settings"),
+  "help_question.added": action("settings", { question: text }),
+  "help_question.changed": action("settings", { question: text }),
+  "help_question.removed": action("settings", { question: text }),
+  "help_question.reordered": action("settings"),
 
   "demo_request.status_changed": action("inquiries"),
   "demo_request.deleted": action("inquiries"),

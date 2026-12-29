@@ -1,0 +1,44 @@
+{
+  "helpCenter": {
+    "subtitle": "Come ricevere aiuto da {{name}}.",
+    "questions": "Domande frequenti",
+    "pager": "Pagine delle domande",
+    "contact": {
+      "title": "Contatti",
+      "messagesHint": "Chiedi al tuo team qui nel portale.",
+      "email": "E-mail",
+      "whatsapp": "WhatsApp"
+    },
+    "write": {
+      "title": "Domande e risposte",
+      "description": "I clienti le vedono nel Centro assistenza, in questo ordine.",
+      "add": "Aggiungi domanda",
+      "emptyTitle": "Ancora nessuna domanda",
+      "emptyBody": "Finché non ne aggiungi, i clienti vedono solo come contattarti.",
+      "full": "Hai raggiunto il massimo di domande ({{count}}). Rimuovine una per aggiungerne un'altra.",
+      "hidden": "Nascosta",
+      "moveUp": "Sposta su {{question}}",
+      "moveDown": "Sposta giù {{question}}",
+      "edit": "Modifica",
+      "remove": "Rimuovi {{question}}",
+      "removeTitle": "Rimuovere questa domanda?",
+      "removeBody": "I clienti non vedranno più {{question}} e la risposta. L'operazione non si può annullare.",
+      "removeConfirm": "Rimuovi domanda",
+      "removed": "Domanda rimossa.",
+      "gone": "Qualcuno ha rimosso questa domanda.",
+      "addTitle": "Aggiungi una domanda",
+      "editTitle": "Modifica domanda",
+      "dialogDescription": "Scrivila nella lingua che leggono i tuoi clienti. Non viene tradotta.",
+      "question": "Domanda",
+      "questionHelp": "Ad esempio: Come approvo un post?",
+      "questionRequired": "Scrivi la domanda.",
+      "answer": "Risposta",
+      "answerRequired": "Scrivi la risposta.",
+      "show": "Mostra nel Centro assistenza",
+      "showHint": "Una domanda nascosta mantiene il suo posto per dopo.",
+      "save": "Salva domanda",
+      "added": "Domanda aggiunta.",
+      "saved": "Domanda salvata."
+    }
+  }
+}

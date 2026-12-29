@@ -1,10 +1,10 @@
 import { createRoute } from "@tanstack/react-router";
 import type { MenuPath } from "../shell/navigation";
 import { appRoute } from "./app-route";
+import { lazyPage, type PageFile } from "./lazy-page";
 
-/** Menu pages not rebuilt yet, staff and client alike. */
-export const COMING_SOON = ["/help"] as const satisfies readonly MenuPath[];
-
-export function page<P extends MenuPath>(path: P, component: () => React.ReactNode) {
-  return createRoute({ getParentRoute: () => appRoute, path, component });
-}
+export const page = <P extends MenuPath, Name extends string>(
+  path: P,
+  load: PageFile<Name>,
+  name: Name,
+) => createRoute({ getParentRoute: () => appRoute, path, component: lazyPage(load, name) });

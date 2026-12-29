@@ -29,6 +29,8 @@ export interface DemoCast {
   brandColor: string | null;
   /** Logo files in packages/db/assets, per theme. */
   logos: Partial<Record<"light" | "dark", string>>;
+  /** What clients are shown as its contact. An agency may give neither. */
+  support?: { email: string; whatsapp?: string };
   people: DemoPerson[];
   clients: DemoClient[];
   signUp: { name: string; email: string; company: string };
@@ -57,6 +59,7 @@ export const demoAgencies: DemoAgency[] = [
     // The original portal's navy, with a logo for each theme.
     brandColor: null,
     logos: { light: "acme-logo.png", dark: "acme-logo-dark.png" },
+    support: { email: "support@acme.test", whatsapp: "+44 7700 900100" },
     people: [
       { role: "director", name: "Acme Director" },
       { role: "account_manager", name: "Sara Account Manager" },
@@ -95,7 +98,7 @@ export const demoAgencies: DemoAgency[] = [
     nameAr: "استوديو بيتا",
     defaultLocale: "ar",
     timeZone: "Asia/Riyadh",
-    // Its own colour and no logo, so the name stands in for one.
+    // Its own colour, no logo, so the name stands in for one, and no support contact.
     brandColor: "#0f766e",
     logos: {},
     people: [

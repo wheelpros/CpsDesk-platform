@@ -16,6 +16,7 @@ export const PAGES = [
   "/api/activity-reports/mine",
   "/api/activity-reports/templates",
   "/api/settings/staff",
+  "/api/help-center",
   "/api/demo/accounts",
 ];
 

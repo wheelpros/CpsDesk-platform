@@ -13,6 +13,7 @@ const SETTINGS_READS = [
   "/api/settings/company",
   "/api/settings/time-zone",
   "/api/settings/slides",
+  "/api/settings/help-questions",
   "/api/settings/departments",
   "/api/settings/staff",
   "/api/settings/staff/options",

@@ -8,6 +8,16 @@ describe("sanitizeRichText", () => {
     expect(sanitizeRichText(html).html).toBe(html);
   });
 
+  it("stores a list as the editor writes it, without empty paragraphs around it", () => {
+    const list = "<ul><li>One</li><li>Two</li></ul>";
+    expect(sanitizeRichText(`<p>First</p><p>${list}</p>`).html).toBe(`<p>First</p>${list}`);
+  });
+
+  it("keeps a blank line someone left between two lines", () => {
+    const html = "<p>First</p><p><br /></p><p>Second</p>";
+    expect(sanitizeRichText(html).html).toBe(html);
+  });
+
   it("drops script, handlers, styles and unknown tags (U-03)", () => {
     const { html } = sanitizeRichText(
       '<p onclick="steal()" style="color:red">Hi<script>alert(1)</script><img src=x onerror=alert(1)></p><iframe src="//x"></iframe>',

@@ -37,6 +37,7 @@ export const permissionNames: Readonly<Record<Permission, string>> = {
   "clients.delete": "Delete clients",
   "clients.manage_accounts": "Manage client accounts and owners",
   "clients.view_all": "See every client, not only their own",
+  "help.manage": "Write the Help Center",
   "calendar.use": "Use appointments",
   "announcements.send": "Send announcements",
   "events.view": "Open Tracking",

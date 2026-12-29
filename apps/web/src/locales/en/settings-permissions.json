@@ -101,6 +101,9 @@
           "manage_accounts": "Manage client accounts and owners",
           "view_all": "See every client, not only their own"
         },
+        "help": {
+          "manage": "Write the Help Center"
+        },
         "calendar": {
           "use": "Use appointments"
         },

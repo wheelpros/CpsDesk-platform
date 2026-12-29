@@ -10,7 +10,7 @@ import { EmptyState } from "@/shared/ui/empty-state";
 import { LoadFailure } from "@/shared/ui/load-failure";
 import { LoadingRows } from "@/shared/ui/loading-rows";
 import { toast } from "@/shared/ui/sonner";
-import { moved } from "./moved";
+import { moved } from "../ordered-list/moved";
 import { SlidePreviewDialog } from "./dialog/slide-preview-dialog";
 import { SlideDialog } from "./dialog/slide-dialog";
 import { SlideRow } from "./slide-row";

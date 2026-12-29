@@ -45,10 +45,6 @@
     "account_manager": "Account Manager",
     "admin": "Admin"
   },
-  "comingSoon": {
-    "title": "Coming soon",
-    "body": "This page is being rebuilt. It will appear here once it is ready."
-  },
   "preferences": {
     "theme": "Theme",
     "light": "Light",

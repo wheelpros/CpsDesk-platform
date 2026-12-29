@@ -102,6 +102,9 @@
           "manage_accounts": "Gérer les comptes clients et leurs titulaires",
           "view_all": "Voir tous les clients, pas seulement les siens"
         },
+        "help": {
+          "manage": "Rédiger le Centre d'aide"
+        },
         "calendar": {
           "use": "Utiliser les rendez-vous"
         },

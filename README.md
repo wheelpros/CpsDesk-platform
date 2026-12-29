@@ -68,10 +68,14 @@ Each agency has an optional brand colour (`agencies.brand_color`) and a logo per
 The portal speaks English (`en`), Arabic (`ar`), French (`fr`), German (`de`), Spanish (`es`) and Italian (`it`). `LOCALES` in `@cpsdesk/contracts` is the list; the database keeps its own copy for its check constraints, and a unit test keeps the two equal. Arabic is the only right-to-left language (`textDirectionOf`), and `INTL_LOCALES` picks the region used for dates, numbers and lists in every language.
 
 - **Which language a visitor sees**: their own pick from the language menu, else the first browser language the portal speaks, else the agency's default (`agencies.default_locale`). Emails and push notifications go out in the language stored for each person, falling back to the agency's default.
-- **Web strings** live in `apps/web/src/locales/<language>/`, one JSON file per area, the same files and keys in every language (a test fails otherwise). A key missing in a language shows its English text.
+- **Web strings** live in `apps/web/src/locales/<language>/`, one JSON file per area, the same files and keys in every language (a test fails otherwise). A key missing in a language shows its English text. Texts are downloaded when someone reads in that language (`shared/i18n/load-texts.ts`); English comes with the app and stands in when they can't be.
 - **Server copy** (emails, push lines, spreadsheet headings) is typed `Record<Locale, ...>`, so a language can't be left out.
 - **Translation status**: French, German, Spanish and Italian were drafted by machine and are waiting for a native speaker's review. English and Arabic are the reviewed languages. Register: French and German use the formal "vous" and "Sie"; Spanish and Italian use "tú" and "tu".
 - **Adding a language**: add it to `LOCALES` and `INTL_LOCALES` in contracts and to the database copy (then generate a migration for the new check constraint, see [Database changes](#database-changes)), add a folder under `apps/web/src/locales/`, a date-picker locale and a menu option on the web, and its copy to each server `Record<Locale, ...>`. The compiler and the locale tests point at anything missed.
+
+## What a visit downloads
+
+Each route names its page's file through `lazyPage`, so people download only the pages they open. A page or a language that can't be downloaded says so and can be tried again. `pnpm build` measures the scripts a first visit to Log In needs, in the biggest language, and fails above the limit in `apps/web/vite/first-visit-limit.ts`.
 
 ## Email
 
@@ -140,10 +144,11 @@ Staff report on their own work at `/activity-reports`: a report of their own (`r
 
 ## Settings
 
-A hub at `/settings` with one page per section (`/settings/<section>`). Only the Director sees and opens it: `settings.manage`, `staff.manage` and `permissions.manage` cannot be assigned, and grants stored by older versions are ignored. Other staff who open a Settings address go to their first page, or to their profile if they have none. A client company's owner has their own page at the same address. The permission picker reads active staff names and roles through `/api/settings/permissions/people`. Routes are under `/api/settings`, and every change is recorded for Tracking.
+A hub at `/settings` with one page per section (`/settings/<section>`). Only the Director sees and opens it: `settings.manage`, `staff.manage` and `permissions.manage` cannot be assigned, and grants stored by older versions are ignored. The Help Center section is the exception: the Director can give `help.manage` to a role or a person, who then finds that one section there. Other staff who open a Settings address go to their first page, or to their profile if they have none. A client company's owner has their own page at the same address. The permission picker reads active staff names and roles through `/api/settings/permissions/people`. Routes are under `/api/settings`, and every change is recorded for Tracking.
 
-- **General**: the portal name (and its Arabic name), legal name, website, support email and WhatsApp, the starting language for new people, and the agency's time zone.
+- **General**: the portal name (and its Arabic name), legal name, website, support email and WhatsApp (shown on the signed-out pages and in the client Help Center), the starting language for new people, and the agency's time zone.
 - **Sign-in page**: up to eight slides (an image up to 10 MB, re-encoded to WebP, with a caption and an optional second line), shown, hidden and reordered. With none, the sign-in page keeps its built-in slides. `GET /api/agency/slides` serves the shown ones to visitors; a ninth answers 409 `slides_full`.
+- **Help Center**: up to fifty questions with a rich-text answer, written once in the agency's own language, shown, hidden and reordered. Clients read the shown ones at `/help` (`GET /api/help-center`), above the support contact and Messages; until there are any, they see only how to reach the agency. A fifty-first answers 409 `help_center_full`.
 - **Staff**: invite (a 7-day link by email), edit role, department and manager, resend an invitation, deactivate (which ends the person's sessions, cancels their unused email links and forgets their trusted browsers) and reactivate. Ten a page, filtered by role, department and status. The rules that keep the Director and each person's own account safe live in `modules/settings/access` and answer with a code the page names (`director.role`, `self.active`, `reports_to_loop` and so on).
 - **Roles & permissions**: a switch per role and permission, saved together, with a confirmation before granting wider access (`isRisky`). One person can be allowed or denied a single permission whatever their role. The Director's own powers are not listed.
 - **Departments**: add, rename, archive and restore. An archived department keeps its people but takes no new ones.
@@ -210,6 +215,8 @@ node node_modules/@cpsdesk/db/dist/cli/migrate.js   # what Coolify runs, with DA
 ```
 
 Set `DATABASE_OWNER_URL` in that command (`DATABASE_OWNER_URL=... node ...`), never as an environment variable of the API: anyone who took over the running API could read it there and skip row-level security. The API logs `owner_login_exposed` at start when it finds one.
+
+People who have the portal open during a release keep the old version until they load it again or open a page they hadn't downloaded yet. Built files are kept by browsers for a year, pages are checked with the server every time, and a built file from an earlier release answers 404. A tab that asks for one of those reloads itself into the new version, on the page it was opening. CI checks these rules on the web image (`scripts/web-image/check-caching.mjs`).
 
 All pending migrations run in one transaction, so a failure leaves the old schema under the new version. To go back, redeploy the previous version in Coolify, or move `production` back to the last good commit. If the migrations ran and removed or rewrote data, restore the backup as well.
 

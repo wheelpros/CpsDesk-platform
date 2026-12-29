@@ -189,6 +189,12 @@
         "removed": "<who>{{who}}</who> hat die Anmeldefolie <what>{{what}}</what> entfernt",
         "reordered": "<who>{{who}}</who> hat die Anmeldefolien neu angeordnet"
       },
+      "help_question": {
+        "added": "<who>{{who}}</who> hat die Hilfe-Center-Frage <what>{{what}}</what> hinzugefügt",
+        "changed": "<who>{{who}}</who> hat die Hilfe-Center-Frage <what>{{what}}</what> bearbeitet",
+        "removed": "<who>{{who}}</who> hat die Hilfe-Center-Frage <what>{{what}}</what> entfernt",
+        "reordered": "<who>{{who}}</who> hat die Hilfe-Center-Fragen neu angeordnet"
+      },
       "staff": {
         "invited": "<who>{{who}}</who> hat <what>{{what}}</what> als Mitarbeitende eingeladen",
         "invite_resent": "<who>{{who}}</who> hat die Einladung an <what>{{what}}</what> erneut gesendet",

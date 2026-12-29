@@ -45,10 +45,6 @@
     "account_manager": "Kundenbetreuung",
     "admin": "Admin"
   },
-  "comingSoon": {
-    "title": "Demnächst verfügbar",
-    "body": "Diese Seite wird gerade neu gebaut. Sie erscheint hier, sobald sie fertig ist."
-  },
   "preferences": {
     "theme": "Design",
     "light": "Hell",

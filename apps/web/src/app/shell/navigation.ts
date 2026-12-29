@@ -53,6 +53,8 @@ export interface MenuItem {
   icon: LucideIcon;
   /** The permission that opens the page. None: everyone of that kind may open it. */
   page?: Permission;
+  /** Opens the page too, for someone given only a part of it. */
+  part?: Permission;
   badge?: keyof ShellCounts;
   /** Shown while its badge has something waiting, even with the page switched off. */
   showWhileWaiting?: true;
@@ -111,7 +113,13 @@ const STAFF_MENU: readonly MenuItem[] = [
     badge: "activityReports",
     showWhileWaiting: true,
   },
-  { to: "/settings", label: "nav.settings", icon: Settings, page: "settings.manage" },
+  {
+    to: "/settings",
+    label: "nav.settings",
+    icon: Settings,
+    page: "settings.manage",
+    part: "help.manage",
+  },
 ];
 
 const CLIENT_MENU: readonly MenuItem[] = [
@@ -155,6 +163,7 @@ function isOpen(person: MenuPerson, item: MenuItem, counts: ShellCounts): boolea
     return true;
   if (item.ownerOnly && !person.ownsCompany) return false;
   if (!item.page || person.permissions.includes(item.page)) return true;
+  if (item.part && person.permissions.includes(item.part)) return true;
   return Boolean(item.showWhileWaiting && item.badge && (counts[item.badge] ?? 0) > 0);
 }
 

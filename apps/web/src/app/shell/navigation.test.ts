@@ -136,6 +136,12 @@ describe("overrides", () => {
     expect(canOpen(staff("director"), "/settings/permissions")).toBe(true);
   });
 
+  it("opens Settings to someone given only the Help Center", () => {
+    const writer = staff("admin", { "help.manage": true });
+    expect(paths(writer).at(-1)).toBe("/settings");
+    expect(canOpen(writer, "/settings/help-center")).toBe(true);
+  });
+
   it("shows Activity Reports while a report waits, even with the page switched off", () => {
     const off = staff("admin", { "pages.daily_reports": false });
     expect(paths(off)).not.toContain("/activity-reports");

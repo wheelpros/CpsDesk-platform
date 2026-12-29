@@ -16,6 +16,10 @@
         "title": "Page de connexion",
         "description": "Les diapositives à côté du formulaire de connexion."
       },
+      "helpCenter": {
+        "title": "Centre d'aide",
+        "description": "Les questions et réponses que lisent vos clients."
+      },
       "staff": {
         "title": "Équipe",
         "description": "Invitez des personnes, définissez rôles, services et responsables."

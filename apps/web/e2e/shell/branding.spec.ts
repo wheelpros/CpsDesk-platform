@@ -18,6 +18,16 @@ test("each agency signs in under its own logo and colour", async ({ page }) => {
   expect(await buttonColour(page)).toBe("rgb(15, 118, 110)");
 });
 
+test("the browser tab shows the CpsDesk mark", async ({ page }) => {
+  await page.goto(agencyUrl("beta", "/sign-in"));
+  const type = await page
+    .locator('link[rel="icon"]')
+    .evaluate(async (icon: HTMLLinkElement) =>
+      (await fetch(icon.href)).headers.get("content-type"),
+    );
+  expect(type).toBe("image/png");
+});
+
 test.describe("in dark mode", () => {
   test.use({ colorScheme: "dark" });
 

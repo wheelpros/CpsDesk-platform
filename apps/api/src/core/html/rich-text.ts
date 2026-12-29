@@ -37,6 +37,9 @@ const UNWRAP_DEAD_LINKS: sanitizeHtml.IOptions = {
   },
 };
 
+/** A browser starts a list inside its paragraph, which leaves an empty one on either side. A blank line has a <br>. */
+const EMPTY_PARAGRAPH = /<p><\/p>/g;
+
 const TEXT_ONLY: sanitizeHtml.IOptions = {
   allowedTags: [],
   allowedAttributes: {},
@@ -52,7 +55,8 @@ export interface SanitizedRichText {
 }
 
 export function sanitizeRichText(html: string): SanitizedRichText {
-  const clean = sanitizeHtml(sanitizeHtml(html, OPTIONS), UNWRAP_DEAD_LINKS).trim();
+  const allowed = sanitizeHtml(html, OPTIONS).replace(EMPTY_PARAGRAPH, "");
+  const clean = sanitizeHtml(allowed, UNWRAP_DEAD_LINKS).trim();
   const text = sanitizeHtml(clean, TEXT_ONLY)
     .replace(/&(amp|lt|gt|quot|#39);/g, (_, name: string) => ENTITIES[name] ?? "")
     .replace(/&nbsp;/g, " ")

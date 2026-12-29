@@ -1,5 +1,4 @@
-import { QueryClientProvider, useQuery } from "@tanstack/react-query";
-import type { Agency, Locale } from "@cpsdesk/contracts";
+import { queryOptions, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import { RouterProvider } from "@tanstack/react-router";
 import { useEffect } from "react";
@@ -8,14 +7,22 @@ import { ApiRequestError } from "@/shared/lib/api";
 import { Toaster } from "@/shared/ui/sonner";
 import { AGENCY_KEY, AgencyContext } from "../shared/agency/agency-context";
 import { applyBrand } from "../shared/agency/brand";
-import { applyLocale, savedLocale } from "../shared/i18n/i18n";
-import { initialLocale, navigatorLanguages } from "../shared/i18n/initial-locale";
 import { router } from "./router";
 import { useIsDark } from "../shared/theme/theme";
 import { createQueryClient } from "./query-client";
-import { loadAgency } from "./load-agency";
+import { openAgency } from "./load-agency";
+
+const agencyQuery = queryOptions({
+  queryKey: AGENCY_KEY,
+  queryFn: openAgency,
+  staleTime: Infinity,
+  // By the first render it may have failed for good: its retries are done by then.
+  retryOnMount: false,
+});
 
 const queryClient = createQueryClient();
+// Asked for at once, while main.tsx still waits for the language's texts.
+void queryClient.prefetchQuery(agencyQuery);
 
 export function App() {
   return (
@@ -25,19 +32,10 @@ export function App() {
   );
 }
 
-/** The sales desk is in English only; anywhere else the visitor's own language comes first. */
-const startingLocale = ({ salesDesk, defaultLocale }: Agency): Locale =>
-  salesDesk ? "en" : initialLocale(savedLocale(), navigatorLanguages(), defaultLocale);
-
-/** Nothing renders until the host's agency is known; then the starting language is settled. */
+/** Nothing renders until the host's agency is known and the starting language settled. */
 function AgencyGate() {
   const { t, i18n } = useTranslation();
-  const agency = useQuery({ queryKey: AGENCY_KEY, queryFn: loadAgency, staleTime: Infinity });
-
-  useEffect(() => {
-    if (!agency.data) return;
-    void applyLocale(startingLocale(agency.data));
-  }, [agency.data]);
+  const agency = useQuery(agencyQuery);
 
   useEffect(() => {
     if (!agency.data) return;

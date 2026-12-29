@@ -1,6 +1,7 @@
+import i18n from "i18next";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import "@/shared/i18n/i18n";
-import { loadAgency } from "./load-agency";
+import { applyLocale } from "@/shared/i18n/i18n";
+import { loadAgency, openAgency } from "./load-agency";
 
 const replace = vi.fn();
 const reply = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
@@ -43,26 +44,42 @@ it("doesn't go looking when the server failed", async () => {
   expect(replace).not.toHaveBeenCalled();
 });
 
+const agency = {
+  id: "7f9c2ba4-e88f-427d-a4ae-5d9a1c1f0b11",
+  subdomain: "sales",
+  name: "CpsDesk",
+  nameAr: null,
+  defaultLocale: "en",
+  timeZone: "Europe/London",
+  signInMethods: ["password"],
+  brand: { color: null, logoUrl: null, logoDarkUrl: null },
+  legalName: null,
+  websiteUrl: null,
+  support: { email: null, whatsapp: null },
+  salesDesk: false,
+  demo: false,
+  signUpOpen: false,
+  demoCopy: null,
+};
+
+it("opens in the visitor's language, or in the agency's when the portal doesn't speak it", async () => {
+  serve(() => reply(200, { ...agency, defaultLocale: "ar" }), notFound);
+  for (const [visitor, opened] of [
+    ["de-AT", "de"],
+    ["ja", "ar"],
+  ]) {
+    vi.stubGlobal("navigator", { languages: [visitor] });
+    await openAgency();
+    expect(i18n.language).toBe(opened);
+  }
+  vi.unstubAllGlobals();
+  await applyLocale("en");
+});
+
 it("dresses the sales desk alone in the website's look", async () => {
-  const agency = {
-    id: "7f9c2ba4-e88f-427d-a4ae-5d9a1c1f0b11",
-    subdomain: "sales",
-    name: "CpsDesk",
-    nameAr: null,
-    defaultLocale: "en",
-    timeZone: "Europe/London",
-    signInMethods: ["password"],
-    brand: { color: null, logoUrl: null, logoDarkUrl: null },
-    legalName: null,
-    websiteUrl: null,
-    support: { email: null, whatsapp: null },
-    demo: false,
-    signUpOpen: false,
-    demoCopy: null,
-  };
   const { dataset } = document.documentElement;
 
-  serve(() => reply(200, { ...agency, salesDesk: false }), notFound);
+  serve(() => reply(200, agency), notFound);
   expect((await loadAgency()).brand.color).toBeNull();
   expect(dataset.site).toBeUndefined();
 

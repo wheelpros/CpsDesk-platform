@@ -1,0 +1,44 @@
+{
+  "helpCenter": {
+    "subtitle": "Cómo obtener ayuda de {{name}}.",
+    "questions": "Preguntas frecuentes",
+    "pager": "Páginas de preguntas",
+    "contact": {
+      "title": "Contacto",
+      "messagesHint": "Pregunta a tu equipo aquí, en el portal.",
+      "email": "Correo electrónico",
+      "whatsapp": "WhatsApp"
+    },
+    "write": {
+      "title": "Preguntas y respuestas",
+      "description": "Los clientes las ven en su Centro de ayuda, en este orden.",
+      "add": "Añadir pregunta",
+      "emptyTitle": "Aún no hay preguntas",
+      "emptyBody": "Hasta que añadas alguna, los clientes solo ven cómo contactar contigo.",
+      "full": "Has llegado al máximo de preguntas ({{count}}). Quita una para añadir otra.",
+      "hidden": "Oculta",
+      "moveUp": "Subir {{question}}",
+      "moveDown": "Bajar {{question}}",
+      "edit": "Editar",
+      "remove": "Quitar {{question}}",
+      "removeTitle": "¿Quitar esta pregunta?",
+      "removeBody": "Los clientes dejarán de ver {{question}} y su respuesta. No se puede deshacer.",
+      "removeConfirm": "Quitar pregunta",
+      "removed": "Pregunta quitada.",
+      "gone": "Alguien ha quitado esta pregunta.",
+      "addTitle": "Añadir una pregunta",
+      "editTitle": "Editar pregunta",
+      "dialogDescription": "Escríbela en el idioma que leen tus clientes. No se traduce.",
+      "question": "Pregunta",
+      "questionHelp": "Como: ¿Cómo apruebo un contenido?",
+      "questionRequired": "Escribe la pregunta.",
+      "answer": "Respuesta",
+      "answerRequired": "Escribe la respuesta.",
+      "show": "Mostrar en el Centro de ayuda",
+      "showHint": "Una pregunta oculta conserva su lugar para más adelante.",
+      "save": "Guardar pregunta",
+      "added": "Pregunta añadida.",
+      "saved": "Pregunta guardada."
+    }
+  }
+}

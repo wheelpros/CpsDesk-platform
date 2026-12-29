@@ -94,6 +94,7 @@
       "defaultLocale": "Startsprache",
       "color": "Farbe",
       "subtitle": "Zweite Zeile",
+      "question": "Frage",
       "role": "Rolle",
       "department": "Abteilung",
       "reportsTo": "Vorgesetzt",

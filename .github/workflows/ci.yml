@@ -130,7 +130,10 @@ jobs:
           DOCKER_CONFIG: ${{ runner.temp }}/docker-public
       - name: Check that only a site with a Clarity project lets its script in
         if: matrix.app == 'web'
-        run: node scripts/check-web-image.mjs cpsdesk-web:${{ github.sha }}
+        run: node scripts/web-image/check-clarity.mjs cpsdesk-web:${{ github.sha }}
+      - name: Check that a release leaves no browser with a missing file
+        if: matrix.app == 'web'
+        run: node scripts/web-image/check-caching.mjs cpsdesk-web:${{ github.sha }}
       - name: Scan the image for known vulnerabilities
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:

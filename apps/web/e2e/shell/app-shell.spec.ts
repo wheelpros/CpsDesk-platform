@@ -249,14 +249,6 @@ for (const lang of ["en", "ar"] as const) {
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(L.profileTitle);
     });
 
-    test("a page not rebuilt yet says it is coming", async ({ page }) => {
-      await page.goto(agencyUrl(L.subdomain, "/help"));
-      await expect(page.getByRole("heading", { level: 2 })).toHaveText(
-        lang === "en" ? "Coming soon" : "قريبًا",
-      );
-      await expectNoViolations(page);
-    });
-
     test("a staff page's URL sends the client to their dashboard", async ({ page }) => {
       await page.goto(agencyUrl(L.subdomain, "/tracking"));
       await expect(page).toHaveURL(agencyUrl(L.subdomain, "/"));

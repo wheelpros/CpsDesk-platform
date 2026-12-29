@@ -189,6 +189,12 @@
         "removed": "<who>{{who}}</who> removed the sign-in slide <what>{{what}}</what>",
         "reordered": "<who>{{who}}</who> reordered the sign-in slides"
       },
+      "help_question": {
+        "added": "<who>{{who}}</who> added the Help Center question <what>{{what}}</what>",
+        "changed": "<who>{{who}}</who> edited the Help Center question <what>{{what}}</what>",
+        "removed": "<who>{{who}}</who> removed the Help Center question <what>{{what}}</what>",
+        "reordered": "<who>{{who}}</who> reordered the Help Center questions"
+      },
       "staff": {
         "invited": "<who>{{who}}</who> invited <what>{{what}}</what> to the staff",
         "invite_resent": "<who>{{who}}</who> sent <what>{{what}}</what> their invitation again",

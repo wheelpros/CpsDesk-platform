@@ -16,6 +16,10 @@
         "title": "Anmeldeseite",
         "description": "Die Folien neben dem Anmeldeformular."
       },
+      "helpCenter": {
+        "title": "Hilfe-Center",
+        "description": "Die Fragen und Antworten, die Ihre Kunden lesen."
+      },
       "staff": {
         "title": "Mitarbeitende",
         "description": "Personen einladen, Rollen, Abteilungen und Vorgesetzte festlegen."

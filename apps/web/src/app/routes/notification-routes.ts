@@ -1,7 +1,7 @@
 import { createRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { NotificationsPage } from "@/features/notifications/page/notifications-page";
 import { appRoute } from "./app-route";
+import { lazyPage } from "./lazy-page";
 
 /**
  * `open` is the notice a browser push stands for: it is read and followed.
@@ -14,5 +14,8 @@ export const notificationsRoute = createRoute({
     open: z.uuid().optional().catch(undefined),
     announcement: z.uuid().optional().catch(undefined),
   }),
-  component: NotificationsPage,
+  component: lazyPage(
+    () => import("@/features/notifications/page/notifications-page"),
+    "NotificationsPage",
+  ),
 });

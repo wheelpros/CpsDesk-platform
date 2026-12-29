@@ -16,6 +16,10 @@
         "title": "Pagina di accesso",
         "description": "Le slide accanto al modulo di accesso."
       },
+      "helpCenter": {
+        "title": "Centro assistenza",
+        "description": "Le domande e le risposte che leggono i tuoi clienti."
+      },
       "staff": {
         "title": "Staff",
         "description": "Invita persone, imposta ruoli, reparti e responsabili."

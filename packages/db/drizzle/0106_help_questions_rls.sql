@@ -1,0 +1,1 @@
+ALTER TABLE "help_questions" FORCE ROW LEVEL SECURITY;

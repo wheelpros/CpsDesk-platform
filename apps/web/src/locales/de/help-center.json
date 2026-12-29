@@ -1,0 +1,44 @@
+{
+  "helpCenter": {
+    "subtitle": "So erhalten Sie Hilfe von {{name}}.",
+    "questions": "Häufige Fragen",
+    "pager": "Seiten mit Fragen",
+    "contact": {
+      "title": "Kontakt",
+      "messagesHint": "Fragen Sie Ihr Team hier im Portal.",
+      "email": "E-Mail",
+      "whatsapp": "WhatsApp"
+    },
+    "write": {
+      "title": "Fragen und Antworten",
+      "description": "Kunden sehen sie im Hilfe-Center in dieser Reihenfolge.",
+      "add": "Frage hinzufügen",
+      "emptyTitle": "Noch keine Fragen",
+      "emptyBody": "Bis Sie welche hinzufügen, sehen Kunden nur, wie sie Sie erreichen.",
+      "full": "Mehr Fragen sind nicht möglich ({{count}}). Entfernen Sie eine, um eine neue hinzuzufügen.",
+      "hidden": "Ausgeblendet",
+      "moveUp": "{{question}} nach oben",
+      "moveDown": "{{question}} nach unten",
+      "edit": "Bearbeiten",
+      "remove": "{{question}} entfernen",
+      "removeTitle": "Diese Frage entfernen?",
+      "removeBody": "Kunden sehen {{question}} und die Antwort dann nicht mehr. Das lässt sich nicht rückgängig machen.",
+      "removeConfirm": "Frage entfernen",
+      "removed": "Frage entfernt.",
+      "gone": "Jemand hat diese Frage entfernt.",
+      "addTitle": "Frage hinzufügen",
+      "editTitle": "Frage bearbeiten",
+      "dialogDescription": "Schreiben Sie in der Sprache Ihrer Kunden. Der Text wird nicht übersetzt.",
+      "question": "Frage",
+      "questionHelp": "Etwa: Wie gebe ich Beiträge frei?",
+      "questionRequired": "Schreiben Sie die Frage.",
+      "answer": "Antwort",
+      "answerRequired": "Schreiben Sie die Antwort.",
+      "show": "Im Hilfe-Center anzeigen",
+      "showHint": "Eine ausgeblendete Frage behält ihren Platz für später.",
+      "save": "Frage speichern",
+      "added": "Frage hinzugefügt.",
+      "saved": "Frage gespeichert."
+    }
+  }
+}

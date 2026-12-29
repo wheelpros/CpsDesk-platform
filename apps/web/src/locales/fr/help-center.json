@@ -1,0 +1,44 @@
+{
+  "helpCenter": {
+    "subtitle": "Comment obtenir de l'aide auprès de {{name}}.",
+    "questions": "Questions fréquentes",
+    "pager": "Pages de questions",
+    "contact": {
+      "title": "Nous contacter",
+      "messagesHint": "Posez vos questions à votre équipe, ici dans le portail.",
+      "email": "E-mail",
+      "whatsapp": "WhatsApp"
+    },
+    "write": {
+      "title": "Questions et réponses",
+      "description": "Les clients les voient dans leur Centre d'aide, dans cet ordre.",
+      "add": "Ajouter une question",
+      "emptyTitle": "Aucune question pour l'instant",
+      "emptyBody": "D'ici là, les clients voient seulement comment vous contacter.",
+      "full": "Vous avez atteint le maximum de questions ({{count}}). Supprimez-en une pour en ajouter une autre.",
+      "hidden": "Masquée",
+      "moveUp": "Monter {{question}}",
+      "moveDown": "Descendre {{question}}",
+      "edit": "Modifier",
+      "remove": "Supprimer {{question}}",
+      "removeTitle": "Supprimer cette question ?",
+      "removeBody": "Les clients ne verront plus {{question}} ni sa réponse. Cette action est irréversible.",
+      "removeConfirm": "Supprimer la question",
+      "removed": "Question supprimée.",
+      "gone": "Quelqu'un a supprimé cette question.",
+      "addTitle": "Ajouter une question",
+      "editTitle": "Modifier la question",
+      "dialogDescription": "Écrivez dans la langue que lisent vos clients. Le texte n'est pas traduit.",
+      "question": "Question",
+      "questionHelp": "Ex. : Comment valider un contenu ?",
+      "questionRequired": "Écrivez la question.",
+      "answer": "Réponse",
+      "answerRequired": "Écrivez la réponse.",
+      "show": "Afficher dans le Centre d'aide",
+      "showHint": "Une question masquée garde sa place pour plus tard.",
+      "save": "Enregistrer la question",
+      "added": "Question ajoutée.",
+      "saved": "Question enregistrée."
+    }
+  }
+}

@@ -94,6 +94,7 @@
       "defaultLocale": "Starting language",
       "color": "Colour",
       "subtitle": "Second line",
+      "question": "Question",
       "role": "Role",
       "department": "Department",
       "reportsTo": "Reports to",

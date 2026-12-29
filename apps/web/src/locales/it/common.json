@@ -46,10 +46,6 @@
     "account_manager": "Account manager",
     "admin": "Amministratore"
   },
-  "comingSoon": {
-    "title": "In arrivo",
-    "body": "Questa pagina è in fase di rifacimento. Comparirà qui appena sarà pronta."
-  },
   "preferences": {
     "theme": "Tema",
     "light": "Chiaro",

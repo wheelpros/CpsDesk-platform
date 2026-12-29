@@ -24,10 +24,12 @@ for (const lang of LANGUAGES) {
       await openSection(page, m, m.general);
       await expect(page.getByRole("heading", { name: m.company })).toBeVisible();
       const whatsapp = page.getByLabel(m.whatsapp);
+      const given = await whatsapp.inputValue();
       await whatsapp.fill("0100 123 4567");
       await whatsapp.blur();
       await expect(page.getByText(m.whatsappInvalid)).toBeVisible();
-      await whatsapp.fill("");
+      // Saved as it was: help-center.spec.ts reads it.
+      await whatsapp.fill(given);
       await page.getByLabel(m.legalName).fill(uniqueName("Studio Ltd", info.project.name));
       await page.getByRole("button", { name: m.saveDetails }).click();
       await expect(page.getByText(m.detailsSaved)).toBeVisible();

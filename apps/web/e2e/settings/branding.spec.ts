@@ -1,3 +1,4 @@
+import { isolate } from "../../src/shared/lib/bidi";
 import { expectNoViolations } from "../support/accessibility";
 import { expect, test } from "../support/fixtures";
 import { sessionFile } from "../support/environment";
@@ -37,9 +38,11 @@ for (const lang of LANGUAGES) {
       const preview = page.getByRole("alertdialog");
       await expect(preview.getByRole("button", { name: "تسجيل الخروج للمعاينة" })).toBeVisible();
       await preview.getByRole("button", { name: "البقاء هنا" }).click();
-      await page.getByRole("button", { name: m.removeSlide(title) }).click();
+      await page.getByRole("button", { name: m.removeSlide(isolate(title)) }).click();
       await page.getByRole("alertdialog").getByRole("button", { name: m.removeConfirm }).click();
-      await expect(page.getByRole("button", { name: m.removeSlide(title) })).toHaveCount(0);
+      await expect(page.getByRole("button", { name: m.removeSlide(isolate(title)) })).toHaveCount(
+        0,
+      );
     });
   });
 }
