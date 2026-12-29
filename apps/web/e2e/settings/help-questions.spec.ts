@@ -93,21 +93,17 @@ test.describe("someone the Director gives only the Help Center", () => {
   test.use({ locale: "ar", storageState: sessionFile("beta") });
 
   test("finds it in Settings, and nothing else there", async ({ page, browser }) => {
-    await page.goto(agencyUrl("beta", "/settings"));
-    const people = await api<{ id: string; role: string }[]>(
-      page,
-      "GET",
-      "/settings/permissions/people",
-    );
-    const admin = people.find(({ role }) => role === "admin")!;
-    // Left in place: the desktop and phone runs share this person.
-    await api(page, "PUT", `/settings/permissions/people/${admin.id}`, {
-      changes: [{ permission: "help.manage", allowed: true }],
-    });
-
     const context = await browser.newContext({ locale: "ar" });
     const writer = await context.newPage();
     await signIn(writer, "beta", "admin@beta.test");
+    const { id } = await api<{ id: string }>(writer, "GET", "/auth/me");
+
+    await page.goto(agencyUrl("beta", "/settings"));
+    // Left in place: the desktop and phone runs share this person.
+    await api(page, "PUT", `/settings/permissions/people/${id}`, {
+      changes: [{ permission: "help.manage", allowed: true }],
+    });
+
     await writer.goto(agencyUrl("beta", "/settings"));
     const main = writer.getByRole("main");
     await expect(main.getByRole("link")).toHaveCount(1);
