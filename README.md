@@ -211,6 +211,8 @@ node node_modules/@cpsdesk/db/dist/cli/migrate.js   # what Coolify runs, with DA
 
 Set `DATABASE_OWNER_URL` in that command (`DATABASE_OWNER_URL=... node ...`), never as an environment variable of the API: anyone who took over the running API could read it there and skip row-level security. The API logs `owner_login_exposed` at start when it finds one.
 
+People who have the portal open during a release keep the old version until their next page load. Built files are kept by browsers for a year, pages are checked with the server every time, and a built file from an earlier release answers 404. If an open tab asks for one of those, it reloads itself into the new version. CI checks these rules on the web image (`scripts/web-image/check-caching.mjs`).
+
 All pending migrations run in one transaction, so a failure leaves the old schema under the new version. To go back, redeploy the previous version in Coolify, or move `production` back to the last good commit. If the migrations ran and removed or rewrote data, restore the backup as well.
 
 ### Demo site
