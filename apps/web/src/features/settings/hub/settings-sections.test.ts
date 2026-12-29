@@ -7,6 +7,7 @@ describe("sectionsFor", () => {
       "general",
       "branding",
       "sign-in",
+      "help-center",
       "staff",
       "permissions",
       "departments",
@@ -15,6 +16,7 @@ describe("sectionsFor", () => {
 
   it("opens each section with its own key, and nothing without one", () => {
     expect(sectionsFor((key) => key === "permissions.manage")).toEqual(["permissions"]);
+    expect(sectionsFor((key) => key === "help.manage")).toEqual(["help-center"]);
     expect(sectionsFor(() => false)).toEqual([]);
   });
 });

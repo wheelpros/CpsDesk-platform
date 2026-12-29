@@ -102,6 +102,9 @@
           "manage_accounts": "Gestionar cuentas de clientes y sus titulares",
           "view_all": "Ver todos los clientes, no solo los suyos"
         },
+        "help": {
+          "manage": "Escribir el Centro de ayuda"
+        },
         "calendar": {
           "use": "Usar las citas"
         },

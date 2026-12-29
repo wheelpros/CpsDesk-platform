@@ -101,6 +101,7 @@ export const PERMISSIONS = {
   "reports.view_all": { area: "reports", roles: [], risky: true },
 
   "clients.view_all": { area: "everywhere", roles: [], risky: true },
+  "help.manage": { area: "everywhere", roles: [] },
 
   "settings.manage": { area: "director", roles: [], directorOnly: true, risky: true },
   "staff.manage": { area: "director", roles: [], directorOnly: true, risky: true },

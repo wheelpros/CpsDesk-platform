@@ -10,6 +10,7 @@ import {
   demoRequests,
   departments,
   forms,
+  helpQuestions,
   inquiries,
   inquiryLeads,
   libraryFiles,
@@ -90,6 +91,7 @@ const LOOKUPS: Record<string, Lookup> = {
   department: fromTable(departments, departments.id, departments.name),
   demo_request: fromTable(demoRequests, demoRequests.id, demoRequests.company),
   login_slide: fromTable(loginSlides, loginSlides.id, loginSlides.title),
+  help_question: fromTable(helpQuestions, helpQuestions.id, helpQuestions.question),
 };
 
 /** Whether a target type is a record that can be looked up, and so can be gone. */

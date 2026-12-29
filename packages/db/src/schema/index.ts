@@ -26,6 +26,7 @@ export * from "./core/audit";
 export * from "./core/sign-in";
 export * from "./core/media";
 export * from "./core/login-slides";
+export * from "./help-center/help-questions";
 export * from "./core/push";
 export * from "./projects/projects";
 export * from "./projects/phases";

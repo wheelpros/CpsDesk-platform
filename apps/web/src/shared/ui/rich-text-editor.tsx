@@ -116,6 +116,8 @@ export function RichTextEditor({
         data-clarity-mask="true"
         suppressContentEditableWarning
         dir="auto"
+        // Otherwise a new line is a <div>, which the API drops, running the lines together.
+        onFocus={() => document.execCommand("defaultParagraphSeparator", false, "p")}
         onInput={changed}
         onBlur={changed}
         className="rich-text min-h-32 px-3.5 py-2.5 text-sm text-ink outline-none"

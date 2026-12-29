@@ -189,6 +189,12 @@
         "removed": "حذف <who>{{who}}</who> شريحة الدخول <what>{{what}}</what>",
         "reordered": "أعاد <who>{{who}}</who> ترتيب شرائح الدخول"
       },
+      "help_question": {
+        "added": "أضاف <who>{{who}}</who> سؤال مركز المساعدة <what>{{what}}</what>",
+        "changed": "عدّل <who>{{who}}</who> سؤال مركز المساعدة <what>{{what}}</what>",
+        "removed": "حذف <who>{{who}}</who> سؤال مركز المساعدة <what>{{what}}</what>",
+        "reordered": "أعاد <who>{{who}}</who> ترتيب أسئلة مركز المساعدة"
+      },
       "staff": {
         "invited": "دعا <who>{{who}}</who> <what>{{what}}</what> إلى فريق الموظفين",
         "invite_resent": "أعاد <who>{{who}}</who> إرسال الدعوة إلى <what>{{what}}</what>",

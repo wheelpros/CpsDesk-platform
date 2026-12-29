@@ -2,6 +2,7 @@ import type { Permission } from "@cpsdesk/permissions";
 import {
   Building2,
   Cable,
+  CircleHelp,
   KeyRound,
   Network,
   Palette,
@@ -14,6 +15,7 @@ export const SETTINGS_SECTIONS = [
   "general",
   "branding",
   "sign-in",
+  "help-center",
   "staff",
   "permissions",
   "departments",
@@ -23,7 +25,7 @@ export type SettingsSection = (typeof SETTINGS_SECTIONS)[number];
 
 interface SectionDefinition {
   icon: LucideIcon;
-  /** The key that opens it. Only the Director holds these. */
+  /** The key that opens it. The Director can give others the Help Center's; the rest stay theirs. */
   permission: Permission;
   /** Its strings sit under settings.sections.<key>. */
   key: string;
@@ -33,6 +35,7 @@ export const SECTIONS: Record<SettingsSection, SectionDefinition> = {
   general: { icon: Building2, permission: "settings.manage", key: "general" },
   branding: { icon: Palette, permission: "settings.manage", key: "branding" },
   "sign-in": { icon: PanelsTopLeft, permission: "settings.manage", key: "signIn" },
+  "help-center": { icon: CircleHelp, permission: "help.manage", key: "helpCenter" },
   staff: { icon: Users, permission: "staff.manage", key: "staff" },
   permissions: { icon: KeyRound, permission: "permissions.manage", key: "permissions" },
   departments: { icon: Network, permission: "settings.manage", key: "departments" },

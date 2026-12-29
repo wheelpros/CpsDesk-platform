@@ -43,6 +43,7 @@ import { SettingsModule } from "./modules/settings/settings.module";
 import { ShellModule } from "./modules/shell/shell.module";
 import { SignUpModule } from "./modules/sign-up/sign-up.module";
 import { HealthModule } from "./modules/health/health.module";
+import { HelpCenterModule } from "./modules/help-center/help-center.module";
 import { DemoCopiesModule } from "./modules/demo/copies/copies.module";
 import { DemoModule } from "./modules/demo/demo.module";
 import { DemoCopyGuard } from "./modules/demo/limits/demo-copy.guard";
@@ -93,6 +94,7 @@ export class AppModule {
         ShellModule,
         ReportsModule,
         SettingsModule,
+        HelpCenterModule,
         SalesModule,
         HealthModule,
         DemoCopiesModule,

@@ -1,11 +1,44 @@
 {
   "helpCenter": {
     "subtitle": "How to get help from {{name}}.",
+    "questions": "Common questions",
+    "pager": "Question pages",
     "contact": {
       "title": "Contact us",
       "messagesHint": "Ask your team here in the portal.",
       "email": "Email",
       "whatsapp": "WhatsApp"
+    },
+    "write": {
+      "title": "Questions and answers",
+      "description": "Clients see these in their Help Center, in this order.",
+      "add": "Add question",
+      "emptyTitle": "No questions yet",
+      "emptyBody": "Until you add some, clients only see how to contact you.",
+      "full": "You have the most questions there can be ({{count}}). Remove one to add another.",
+      "hidden": "Hidden",
+      "moveUp": "Move {{question}} up",
+      "moveDown": "Move {{question}} down",
+      "edit": "Edit",
+      "remove": "Remove {{question}}",
+      "removeTitle": "Remove this question?",
+      "removeBody": "Clients stop seeing {{question}} and its answer. This can't be undone.",
+      "removeConfirm": "Remove question",
+      "removed": "Question removed.",
+      "gone": "Someone removed this question.",
+      "addTitle": "Add a question",
+      "editTitle": "Edit question",
+      "dialogDescription": "Write it in the language your clients read. It isn't translated.",
+      "question": "Question",
+      "questionHelp": "Such as: How do I approve a post?",
+      "questionRequired": "Write the question.",
+      "answer": "Answer",
+      "answerRequired": "Write the answer.",
+      "show": "Show in the Help Center",
+      "showHint": "A hidden question keeps its place for later.",
+      "save": "Save question",
+      "added": "Question added.",
+      "saved": "Question saved."
     }
   }
 }

@@ -16,6 +16,10 @@
         "title": "Página de acceso",
         "description": "Las diapositivas junto al formulario de acceso."
       },
+      "helpCenter": {
+        "title": "Centro de ayuda",
+        "description": "Las preguntas y respuestas que leen tus clientes."
+      },
       "staff": {
         "title": "Equipo",
         "description": "Invita a personas y define roles, departamentos y responsables."

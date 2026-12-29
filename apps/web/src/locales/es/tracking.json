@@ -95,6 +95,7 @@
       "defaultLocale": "Idioma inicial",
       "color": "Color",
       "subtitle": "Segunda línea",
+      "question": "Pregunta",
       "role": "Rol",
       "department": "Departamento",
       "reportsTo": "Responsable",

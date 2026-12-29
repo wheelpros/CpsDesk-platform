@@ -102,6 +102,9 @@
           "manage_accounts": "Gestire gli account dei clienti e i titolari",
           "view_all": "Vedere tutti i clienti, non solo i propri"
         },
+        "help": {
+          "manage": "Scrivere il Centro assistenza"
+        },
         "calendar": {
           "use": "Usare gli appuntamenti"
         },

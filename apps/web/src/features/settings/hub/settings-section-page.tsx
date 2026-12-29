@@ -10,6 +10,7 @@ import { BrandingSection } from "../branding/branding-section";
 import { ConnectedAppsSection } from "../connected-apps/connected-apps-section";
 import { DepartmentsSection } from "../departments/departments-section";
 import { GeneralSection } from "../general/general-section";
+import { HelpQuestionsSection } from "../help-center/help-questions-section";
 import { PermissionsSection } from "../permissions/permissions-section";
 import { SlidesSection } from "../slides/slides-section";
 import { StaffSection } from "../staff/staff-section";
@@ -24,6 +25,7 @@ const CONTENT: Record<SettingsSection, () => ReactNode> = {
   general: GeneralSection,
   branding: BrandingSection,
   "sign-in": SlidesSection,
+  "help-center": HelpQuestionsSection,
   staff: StaffSection,
   permissions: PermissionsSection,
   departments: DepartmentsSection,

@@ -95,6 +95,7 @@
       "defaultLocale": "Langue de départ",
       "color": "Couleur",
       "subtitle": "Deuxième ligne",
+      "question": "Question",
       "role": "Rôle",
       "department": "Service",
       "reportsTo": "Responsable",

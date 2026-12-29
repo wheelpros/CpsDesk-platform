@@ -1,13 +1,15 @@
 import type { LoginSlide } from "@cpsdesk/contracts";
-import { ArrowDown, ArrowUp, Pencil } from "lucide-react";
+import { Pencil } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { isolate } from "@/shared/lib/bidi";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
+import { MoveButtons, type RowPosition } from "../ordered-list/move-buttons";
 import { RemoveSlideButton } from "./remove-slide-button";
 
 interface SlideRowProps {
   slide: LoginSlide;
-  position: { index: number; count: number };
+  position: RowPosition;
   moving: boolean;
   onMove: (step: -1 | 1) => void;
   onEdit: () => void;
@@ -15,8 +17,7 @@ interface SlideRowProps {
 
 export function SlideRow({ slide, position, moving, onMove, onEdit }: SlideRowProps) {
   const { t } = useTranslation();
-  const { index, count } = position;
-  const named = { title: slide.title };
+  const named = { title: isolate(slide.title) };
   return (
     <li className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 px-4 py-4 tablet:grid-cols-[auto_minmax(0,1fr)_auto] tablet:px-6">
       <img
@@ -34,26 +35,15 @@ export function SlideRow({ slide, position, moving, onMove, onEdit }: SlideRowPr
         )}
       </div>
       <div className="col-span-2 flex flex-wrap gap-1.5 tablet:col-span-1">
-        <Button
-          variant="ghost"
-          size="icon"
-          disabled={moving || index === 0}
-          onClick={() => onMove(-1)}
-          aria-label={t("settings.slides.moveUp", named)}
-          title={t("settings.slides.moveUp", named)}
-        >
-          <ArrowUp aria-hidden />
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          disabled={moving || index === count - 1}
-          onClick={() => onMove(1)}
-          aria-label={t("settings.slides.moveDown", named)}
-          title={t("settings.slides.moveDown", named)}
-        >
-          <ArrowDown aria-hidden />
-        </Button>
+        <MoveButtons
+          position={position}
+          moving={moving}
+          labels={{
+            up: t("settings.slides.moveUp", named),
+            down: t("settings.slides.moveDown", named),
+          }}
+          onMove={onMove}
+        />
         <Button variant="secondary" size="sm" className="h-10" onClick={onEdit}>
           <Pencil aria-hidden />
           {t("settings.slides.edit")}

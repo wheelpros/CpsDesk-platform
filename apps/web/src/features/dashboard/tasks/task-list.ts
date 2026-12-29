@@ -1,4 +1,4 @@
-import { PAGE_SIZE, type AssignmentStatus } from "@cpsdesk/contracts";
+import type { AssignmentStatus } from "@cpsdesk/contracts";
 import { STATUSES } from "../status-tone";
 
 /*
@@ -30,14 +30,6 @@ export function byFilter<T>(
   statusOf: (item: T) => AssignmentStatus,
 ): T[] {
   return filter === "all" ? [...items] : items.filter((item) => statusOf(item) === filter);
-}
-
-export const pageCount = (total: number) => Math.max(1, Math.ceil(total / PAGE_SIZE));
-
-/** One page of ten; a page past the end shows the last one. */
-export function pageOf<T>(items: readonly T[], page: number): { rows: T[]; page: number } {
-  const shown = Math.min(Math.max(page, 1), pageCount(items.length));
-  return { rows: items.slice((shown - 1) * PAGE_SIZE, shown * PAGE_SIZE), page: shown };
 }
 
 export interface StatusGroup<T> {

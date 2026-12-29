@@ -101,6 +101,9 @@
           "manage_accounts": "Kundenkonten und Inhaber verwalten",
           "view_all": "Alle Kunden sehen, nicht nur die eigenen"
         },
+        "help": {
+          "manage": "Hilfe-Center schreiben"
+        },
         "calendar": {
           "use": "Termine nutzen"
         },

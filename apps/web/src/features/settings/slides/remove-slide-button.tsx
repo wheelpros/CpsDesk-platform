@@ -15,22 +15,24 @@ export function RemoveSlideButton({ slide }: { slide: LoginSlide }) {
   const { t } = useTranslation();
   const refresh = useSlidesRefresh();
   const [open, setOpen] = useState(false);
+  const named = { title: isolate(slide.title) };
   const remove = useMutation({
     mutationFn: () => slidesApi.remove(slide.id),
     onSuccess: () => {
-      toast.warning(t("settings.slides.removed", { title: isolate(slide.title) }));
+      toast.warning(t("settings.slides.removed", named));
       setOpen(false);
       refresh();
     },
   });
+  const label = t("settings.slides.remove", named);
   return (
     <>
       <Button
         variant="ghost"
         size="icon"
         onClick={() => setOpen(true)}
-        aria-label={t("settings.slides.remove", { title: slide.title })}
-        title={t("settings.slides.remove", { title: slide.title })}
+        aria-label={label}
+        title={label}
       >
         <Trash2 aria-hidden />
       </Button>
@@ -41,7 +43,7 @@ export function RemoveSlideButton({ slide }: { slide: LoginSlide }) {
           if (!next) remove.reset();
         }}
         title={t("settings.slides.removeTitle")}
-        description={t("settings.slides.removeBody", { title: isolate(slide.title) })}
+        description={t("settings.slides.removeBody", named)}
         confirmLabel={t("settings.slides.removeConfirm")}
         cancelLabel={t("shared.cancel")}
         variant="danger"

@@ -189,6 +189,12 @@
         "removed": "<who>{{who}}</who> ha rimosso la slide di accesso <what>{{what}}</what>",
         "reordered": "<who>{{who}}</who> ha riordinato le slide di accesso"
       },
+      "help_question": {
+        "added": "<who>{{who}}</who> ha aggiunto la domanda del Centro assistenza <what>{{what}}</what>",
+        "changed": "<who>{{who}}</who> ha modificato la domanda del Centro assistenza <what>{{what}}</what>",
+        "removed": "<who>{{who}}</who> ha rimosso la domanda del Centro assistenza <what>{{what}}</what>",
+        "reordered": "<who>{{who}}</who> ha riordinato le domande del Centro assistenza"
+      },
       "staff": {
         "invited": "<who>{{who}}</who> ha invitato <what>{{what}}</what> nello staff",
         "invite_resent": "<who>{{who}}</who> ha inviato di nuovo l'invito a <what>{{what}}</what>",
