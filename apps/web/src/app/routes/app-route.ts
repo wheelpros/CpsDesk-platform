@@ -1,21 +1,16 @@
 import { createRoute, redirect } from "@tanstack/react-router";
 import type { CurrentUser } from "@cpsdesk/contracts";
-import { RequireSignIn } from "@/features/auth/require-sign-in";
 import { meQuery } from "@/features/auth/use-session";
-import { UploadsProvider } from "@/features/files/upload/uploads-context";
-import { useAgency } from "@/shared/agency/agency-context";
 import { canOpen, firstPage } from "../shell/navigation";
 import { firstDeskPage, openDeskPage } from "../shell/sales/sales-navigation";
-import { SalesShell } from "../shell/sales/sales-shell";
-import { Shell } from "../shell/shell";
 import { shellCountsQuery } from "../shell/shell-queries";
 import { agencyIn } from "./account-page";
+import { lazyPage } from "./lazy-page";
 import { rootRoute, type RouterContext } from "./root-route";
 
 /**
  * Everything inside the shell needs a session. A page the person can't open
  * sends them to the first one they can; the API refuses its data either way.
- * Signed out, RequireSignIn sends them to sign in.
  */
 export const appRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -28,21 +23,8 @@ export const appRoute = createRoute({
       : await otherPortalPage(user, location.pathname, context);
     if (other) throw redirect({ to: other, replace: true });
   },
-  component: () => (
-    <RequireSignIn>
-      <SiteShell />
-    </RequireSignIn>
-  ),
+  component: lazyPage(() => import("../shell/site-shell"), "SiteShell"),
 });
-
-function SiteShell() {
-  if (useAgency().salesDesk) return <SalesShell />;
-  return (
-    <UploadsProvider>
-      <Shell />
-    </UploadsProvider>
-  );
-}
 
 /** The page to open instead, when this one is closed to the person. */
 const otherDeskPage = (user: CurrentUser, pathname: string) =>

@@ -68,10 +68,14 @@ Each agency has an optional brand colour (`agencies.brand_color`) and a logo per
 The portal speaks English (`en`), Arabic (`ar`), French (`fr`), German (`de`), Spanish (`es`) and Italian (`it`). `LOCALES` in `@cpsdesk/contracts` is the list; the database keeps its own copy for its check constraints, and a unit test keeps the two equal. Arabic is the only right-to-left language (`textDirectionOf`), and `INTL_LOCALES` picks the region used for dates, numbers and lists in every language.
 
 - **Which language a visitor sees**: their own pick from the language menu, else the first browser language the portal speaks, else the agency's default (`agencies.default_locale`). Emails and push notifications go out in the language stored for each person, falling back to the agency's default.
-- **Web strings** live in `apps/web/src/locales/<language>/`, one JSON file per area, the same files and keys in every language (a test fails otherwise). A key missing in a language shows its English text.
+- **Web strings** live in `apps/web/src/locales/<language>/`, one JSON file per area, the same files and keys in every language (a test fails otherwise). A key missing in a language shows its English text. Texts are downloaded when someone reads in that language (`shared/i18n/load-texts.ts`); English comes with the app and stands in when they can't be.
 - **Server copy** (emails, push lines, spreadsheet headings) is typed `Record<Locale, ...>`, so a language can't be left out.
 - **Translation status**: French, German, Spanish and Italian were drafted by machine and are waiting for a native speaker's review. English and Arabic are the reviewed languages. Register: French and German use the formal "vous" and "Sie"; Spanish and Italian use "tú" and "tu".
 - **Adding a language**: add it to `LOCALES` and `INTL_LOCALES` in contracts and to the database copy (then generate a migration for the new check constraint, see [Database changes](#database-changes)), add a folder under `apps/web/src/locales/`, a date-picker locale and a menu option on the web, and its copy to each server `Record<Locale, ...>`. The compiler and the locale tests point at anything missed.
+
+## What a visit downloads
+
+Each route names its page's file through `lazyPage`, so people download only the pages they open. A page or a language that can't be downloaded says so and can be tried again. `pnpm build` measures the scripts a first visit to Log In needs, in the biggest language, and fails above the limit in `apps/web/vite/first-visit-limit.ts`.
 
 ## Email
 
@@ -212,7 +216,7 @@ node node_modules/@cpsdesk/db/dist/cli/migrate.js   # what Coolify runs, with DA
 
 Set `DATABASE_OWNER_URL` in that command (`DATABASE_OWNER_URL=... node ...`), never as an environment variable of the API: anyone who took over the running API could read it there and skip row-level security. The API logs `owner_login_exposed` at start when it finds one.
 
-People who have the portal open during a release keep the old version until their next page load. Built files are kept by browsers for a year, pages are checked with the server every time, and a built file from an earlier release answers 404. If an open tab asks for one of those, it reloads itself into the new version. CI checks these rules on the web image (`scripts/web-image/check-caching.mjs`).
+People who have the portal open during a release keep the old version until they load it again or open a page they hadn't downloaded yet. Built files are kept by browsers for a year, pages are checked with the server every time, and a built file from an earlier release answers 404. A tab that asks for one of those reloads itself into the new version, on the page it was opening. CI checks these rules on the web image (`scripts/web-image/check-caching.mjs`).
 
 All pending migrations run in one transaction, so a failure leaves the old schema under the new version. To go back, redeploy the previous version in Coolify, or move `production` back to the last good commit. If the migrations ran and removed or rewrote data, restore the backup as well.
 

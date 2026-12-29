@@ -1,8 +1,8 @@
 import { linkOptionSchema } from "@cpsdesk/contracts";
 import { createRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { MessagesPage } from "@/features/messages/messages-page";
 import { appRoute } from "./app-route";
+import { lazyPage } from "./lazy-page";
 
 /**
  * Messages; `chat` is the open chat, so a link or a reload lands in it,
@@ -17,5 +17,5 @@ export const messagesRoute = createRoute({
     at: z.uuid().optional().catch(undefined),
     link: linkOptionSchema.optional().catch(undefined),
   }),
-  component: MessagesPage,
+  component: lazyPage(() => import("@/features/messages/messages-page"), "MessagesPage"),
 });

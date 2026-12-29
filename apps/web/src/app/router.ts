@@ -1,10 +1,5 @@
 import { createRouter } from "@tanstack/react-router";
-import { ClientsPage } from "@/features/clients/list/clients-page";
-import { ConnectedAppsPage } from "@/features/connected-apps/connected-apps-page";
-import { FilesPage } from "@/features/files/files-page";
-import { HelpCenterPage } from "@/features/help-center/help-center-page";
-import { ProfilePage } from "@/features/profile/profile-page";
-import { ProjectsPage } from "@/features/projects/list/projects-page";
+import { LoadingRows } from "@/shared/ui/loading-rows";
 import { PageError } from "./page-error";
 import { rootRoute } from "./routes/root-route";
 import { appRoute } from "./routes/app-route";
@@ -70,14 +65,18 @@ const routeTree = rootRoute.addChildren([
   enterDemoRoute,
   appRoute.addChildren([
     dashboardRoute,
-    page("/clients", ClientsPage),
+    page("/clients", () => import("@/features/clients/list/clients-page"), "ClientsPage"),
     signUpRequestRoute,
     clientProfileRoute,
-    page("/profile", ProfilePage),
-    page("/connected-apps", ConnectedAppsPage),
-    page("/projects", ProjectsPage),
+    page("/profile", () => import("@/features/profile/profile-page"), "ProfilePage"),
+    page(
+      "/connected-apps",
+      () => import("@/features/connected-apps/connected-apps-page"),
+      "ConnectedAppsPage",
+    ),
+    page("/projects", () => import("@/features/projects/list/projects-page"), "ProjectsPage"),
     appointmentsRoute,
-    page("/files", FilesPage),
+    page("/files", () => import("@/features/files/files-page"), "FilesPage"),
     settingsRoute,
     settingsSectionRoute,
     formsRoute,
@@ -110,7 +109,7 @@ const routeTree = rootRoute.addChildren([
     newPhaseRoute,
     editPhaseRoute,
     phaseRoute,
-    page("/help", HelpCenterPage),
+    page("/help", () => import("@/features/help-center/help-center-page"), "HelpCenterPage"),
   ]),
 ]);
 
@@ -119,6 +118,8 @@ export const router = createRouter({
   // Set for real by <RouterProvider context>, once the query client exists.
   context: { queryClient: undefined! },
   defaultErrorComponent: PageError,
+  // Shown when a page takes over a second to download.
+  defaultPendingComponent: LoadingRows,
 });
 
 declare module "@tanstack/react-router" {

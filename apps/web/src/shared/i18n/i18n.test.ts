@@ -16,8 +16,12 @@ describe("i18n", () => {
     }
   });
 
-  it("speaks every portal language", () => {
+  it("speaks every portal language, each downloaded when it is first read", async () => {
     for (const locale of LOCALES) {
+      expect(i18n.hasResourceBundle(locale, "translation")).toBe(locale === "en");
+    }
+    for (const locale of LOCALES) {
+      await applyLocale(locale);
       expect(i18n.hasResourceBundle(locale, "translation")).toBe(true);
     }
   });

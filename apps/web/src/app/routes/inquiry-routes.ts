@@ -2,11 +2,8 @@ import { createRoute } from "@tanstack/react-router";
 import { LEAD_STATUSES } from "@cpsdesk/contracts";
 import { z } from "zod";
 import { INQUIRY_STEPS } from "@/features/inquiries/builder/model/inquiry-steps";
-import { EditInquiryPage, NewInquiryPage } from "@/features/inquiries/builder/inquiry-builder-page";
-import { InquiryPage } from "@/features/inquiries/details/inquiry-page";
-import { InquiriesPage } from "@/features/inquiries/list/inquiries-page";
-import { PublicInquiryPage } from "@/features/inquiries/public/public-inquiry-page";
 import { appRoute } from "./app-route";
+import { lazyPage } from "./lazy-page";
 import { rootRoute } from "./root-route";
 
 /** `lead` opens a lead's sheet over the page, so an emailed link lands on it. */
@@ -21,14 +18,14 @@ export const inquiriesRoute = createRoute({
     status: z.enum(LEAD_STATUSES).optional().catch(undefined),
     ...leadSearch,
   }),
-  component: InquiriesPage,
+  component: lazyPage(() => import("@/features/inquiries/list/inquiries-page"), "InquiriesPage"),
 });
 
 export const inquiryRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "/inquiries/$id",
   validateSearch: z.object(leadSearch),
-  component: InquiryPage,
+  component: lazyPage(() => import("@/features/inquiries/details/inquiry-page"), "InquiryPage"),
 });
 
 /** `step` keeps the builder's step across a reload. */
@@ -38,19 +35,28 @@ export const newInquiryRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "/inquiries/new",
   validateSearch: stepSearch,
-  component: NewInquiryPage,
+  component: lazyPage(
+    () => import("@/features/inquiries/builder/inquiry-builder-page"),
+    "NewInquiryPage",
+  ),
 });
 
 export const editInquiryRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "/inquiries/$id/edit",
   validateSearch: stepSearch,
-  component: EditInquiryPage,
+  component: lazyPage(
+    () => import("@/features/inquiries/builder/inquiry-builder-page"),
+    "EditInquiryPage",
+  ),
 });
 
 /** The link the office shares: no sign-in, on the agency's own address. */
 export const publicInquiryRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/i/$slug",
-  component: PublicInquiryPage,
+  component: lazyPage(
+    () => import("@/features/inquiries/public/public-inquiry-page"),
+    "PublicInquiryPage",
+  ),
 });
