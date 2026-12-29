@@ -1,0 +1,11 @@
+{
+  "helpCenter": {
+    "subtitle": "How to get help from {{name}}.",
+    "contact": {
+      "title": "Contact us",
+      "messagesHint": "Ask your team here in the portal.",
+      "email": "Email",
+      "whatsapp": "WhatsApp"
+    }
+  }
+}

@@ -46,10 +46,6 @@
     "account_manager": "Chargé de compte",
     "admin": "Administrateur"
   },
-  "comingSoon": {
-    "title": "Bientôt disponible",
-    "body": "Cette page est en cours de refonte. Elle apparaîtra ici dès qu'elle sera prête."
-  },
   "preferences": {
     "theme": "Thème",
     "light": "Clair",

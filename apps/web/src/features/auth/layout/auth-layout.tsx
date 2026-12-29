@@ -5,7 +5,7 @@ import { CornerPreferences } from "@/shared/preferences/preferences";
 import { usePageTitle } from "@/shared/hooks/use-page-title";
 import { cn } from "@/shared/lib/cn";
 import { AuthTabs } from "./auth-tabs";
-import { CopyrightLine } from "./copyright-line";
+import { LayoutFoot } from "./layout-foot";
 import { LoginSlideshow } from "./login-slideshow";
 
 interface AuthLayoutProps {
@@ -51,7 +51,7 @@ export function AuthLayout({
               {footer}
             </nav>
           )}
-          <CopyrightLine />
+          <LayoutFoot />
         </div>
       </main>
     </div>
@@ -99,7 +99,7 @@ export function PlainAuthLayout({
             <p className="mt-6.5 text-center text-sm text-ink-muted">{switchPrompt}</p>
           )}
           <div className="mt-3.5 min-h-5.5 [&>p]:mt-0">{status}</div>
-          <CopyrightLine />
+          <LayoutFoot />
         </div>
       </main>
       <LoginSlideshow />

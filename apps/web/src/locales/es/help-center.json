@@ -1,0 +1,11 @@
+{
+  "helpCenter": {
+    "subtitle": "Cómo obtener ayuda de {{name}}.",
+    "contact": {
+      "title": "Contacto",
+      "messagesHint": "Pregunta a tu equipo aquí, en el portal.",
+      "email": "Correo electrónico",
+      "whatsapp": "WhatsApp"
+    }
+  }
+}

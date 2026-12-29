@@ -2,9 +2,9 @@ import { createRouter } from "@tanstack/react-router";
 import { ClientsPage } from "@/features/clients/list/clients-page";
 import { ConnectedAppsPage } from "@/features/connected-apps/connected-apps-page";
 import { FilesPage } from "@/features/files/files-page";
+import { HelpCenterPage } from "@/features/help-center/help-center-page";
 import { ProfilePage } from "@/features/profile/profile-page";
 import { ProjectsPage } from "@/features/projects/list/projects-page";
-import { ComingSoonPage } from "./coming-soon-page";
 import { PageError } from "./page-error";
 import { rootRoute } from "./routes/root-route";
 import { appRoute } from "./routes/app-route";
@@ -39,7 +39,7 @@ import {
   publicInquiryRoute,
 } from "./routes/inquiry-routes";
 import { appointmentsRoute, dashboardRoute } from "./routes/meeting-routes";
-import { COMING_SOON, page } from "./routes/menu-routes";
+import { page } from "./routes/menu-routes";
 import { messagesRoute } from "./routes/messages-route";
 import { notificationsRoute } from "./routes/notification-routes";
 import {
@@ -110,7 +110,7 @@ const routeTree = rootRoute.addChildren([
     newPhaseRoute,
     editPhaseRoute,
     phaseRoute,
-    ...COMING_SOON.map((path) => page(path, ComingSoonPage)),
+    page("/help", HelpCenterPage),
   ]),
 ]);
 

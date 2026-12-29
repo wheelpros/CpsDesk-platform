@@ -46,10 +46,6 @@
     "account_manager": "Gestor de cuenta",
     "admin": "Administrador"
   },
-  "comingSoon": {
-    "title": "Próximamente",
-    "body": "Esta página se está reconstruyendo. Aparecerá aquí cuando esté lista."
-  },
   "preferences": {
     "theme": "Tema",
     "light": "Claro",

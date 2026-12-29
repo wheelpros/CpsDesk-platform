@@ -22,6 +22,7 @@ export const castOf = ({ clients }: SampleTexts): DemoCast => ({
   timeZone: "Asia/Riyadh",
   brandColor: "#0f766e",
   logos: {},
+  support: { email: mail("support") },
   people: [
     { role: "director", name: people.director.ar },
     { role: "account_manager", name: people.accountManager.ar },

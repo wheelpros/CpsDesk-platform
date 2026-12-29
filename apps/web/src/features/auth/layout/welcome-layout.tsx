@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { AgencyLogo } from "@/shared/agency/agency-logo";
 import { usePageTitle } from "@/shared/hooks/use-page-title";
 import { CornerPreferences } from "@/shared/preferences/preferences";
-import { CopyrightLine } from "./copyright-line";
+import { LayoutFoot } from "./layout-foot";
 import { LoginSlideshow } from "./login-slideshow";
 
 interface WelcomeLayoutProps {
@@ -40,7 +40,7 @@ export function WelcomeLayout({
           {lede && <div className="mt-2.5 text-[15px] leading-normal text-ink-muted">{lede}</div>}
           {children && <div className="mt-7">{children}</div>}
           {footer && <div className="mt-6 text-center text-sm text-ink-muted">{footer}</div>}
-          <CopyrightLine />
+          <LayoutFoot />
         </div>
       </main>
       <LoginSlideshow />
