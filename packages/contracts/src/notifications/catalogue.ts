@@ -10,6 +10,7 @@ export const NOTIFICATION_TARGETS = [
   "phase",
   "project",
   "files",
+  "contract",
   "lead",
   "client",
   "sign_up",
@@ -93,6 +94,12 @@ export const NOTIFICATION_KINDS = {
   "projects.manager_assigned": kind("projects", "project", project.extend({ actor: text })),
 
   "files.shared": kind("files", "files", z.object({ count: z.number().int().positive() })),
+
+  /** Both sides hear it: whoever is asked to sign. */
+  "contracts.to_sign": kind("files", "contract", titled),
+  "contracts.signed": kind("files", "contract", byActor),
+  "contracts.changes_requested": kind("files", "contract", byActor),
+  "contracts.ending": kind("files", "contract", titled.extend({ endsOn: z.iso.date() })),
 
   "leads.new": kind("leads", "lead", z.object({ inquiry: text, name: text, inquiryId: z.uuid() })),
 

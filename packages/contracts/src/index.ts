@@ -24,6 +24,7 @@ export * from "./phases";
 export * from "./dashboard";
 export * from "./meetings";
 export * from "./library";
+export * from "./client-contracts";
 export * from "./forms";
 export * from "./team-forms";
 export * from "./content";

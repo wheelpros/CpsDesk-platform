@@ -1,5 +1,5 @@
 import type { AuditArea } from "./areas";
-import { fileName, form, meeting, phase, post, project, report } from "./record-fields";
+import { contract, fileName, form, meeting, phase, post, project, report } from "./record-fields";
 import {
   count,
   date,
@@ -166,6 +166,19 @@ export const AUDIT_ACTIONS = {
   "library.folder_created": action("files", fileName),
   "library.folder_renamed": action("files", fileName),
   "library.folder_deleted": action("files", fileName),
+
+  "contract.created": action("files", contract),
+  "contract.uploaded": action("files", { ...contract, name: text }),
+  "contract.file_replaced": action("files", fileName),
+  "contract.sent": action("files", contract),
+  "contract.taken_back": action("files", contract),
+  "contract.signed": action("files", { ...contract, name: text }),
+  "contract.changes_requested": action("files", contract),
+  "contract.deleted": action("files", { ...contract, company: text }),
+  "contract.file_downloaded": action("files", fileName),
+  "contract_template.created": action("files", fileName),
+  "contract_template.updated": action("files", fileName),
+  "contract_template.deleted": action("files", fileName),
 
   "connected_app.policy_changed": action("settings", {
     staffAccess: status("access"),
