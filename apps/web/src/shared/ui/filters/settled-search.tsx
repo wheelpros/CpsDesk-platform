@@ -1,7 +1,6 @@
 import { Search } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { Input } from "@/shared/ui/input";
+import { useSettledSearch } from "./use-settled-search";
 
 interface SettledSearchProps {
   value: string | undefined;
@@ -11,15 +10,7 @@ interface SettledSearchProps {
 
 /** Hands the search over once the person pauses, so each key press isn't a request. */
 export function SettledSearch({ value, onChange, label }: SettledSearchProps) {
-  const [typed, setTyped] = useState(value ?? "");
-  const settled = useDebouncedValue(typed.trim());
-  useEffect(() => setTyped(value ?? ""), [value]);
-  const sent = useRef(settled);
-  useEffect(() => {
-    if (settled === sent.current) return;
-    sent.current = settled;
-    onChange(settled || undefined);
-  }, [settled, onChange]);
+  const [typed, setTyped] = useSettledSearch(value, onChange);
   return (
     <Input
       type="search"
