@@ -74,6 +74,17 @@
       "body": "Léelo y luego fírmalo o pide cambios.",
       "action": "Leer y firmar"
     },
+    "notices": {
+      "toSign_one": "{{count}} contrato espera tu firma.",
+      "toSign_many": "{{count}} de contratos esperan tu firma.",
+      "toSign_other": "{{count}} contratos esperan tu firma.",
+      "endingTitle": "Contratos que terminan pronto",
+      "ending_one": "{{count}} contrato termina en los próximos 30 días.",
+      "ending_many": "{{count}} de contratos terminan en los próximos 30 días.",
+      "ending_other": "{{count}} contratos terminan en los próximos 30 días.",
+      "open": "Abrir el contrato",
+      "seeAll": "Ver los contratos"
+    },
     "profile": {
       "hint": "Todos los contratos con este cliente.",
       "none": "No hay contratos con este cliente."

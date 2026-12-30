@@ -73,6 +73,15 @@
       "body": "Read it, then sign it or ask for changes.",
       "action": "Read and sign"
     },
+    "notices": {
+      "toSign_one": "{{count}} contract is waiting for your signature.",
+      "toSign_other": "{{count}} contracts are waiting for your signature.",
+      "endingTitle": "Contracts ending soon",
+      "ending_one": "{{count}} contract ends within 30 days.",
+      "ending_other": "{{count}} contracts end within 30 days.",
+      "open": "Open contract",
+      "seeAll": "See contracts"
+    },
     "profile": {
       "hint": "Every contract with this client.",
       "none": "No contracts with this client."

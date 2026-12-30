@@ -74,6 +74,17 @@
       "body": "Lisez-le, puis signez-le ou demandez des modifications.",
       "action": "Lire et signer"
     },
+    "notices": {
+      "toSign_one": "{{count}} contrat attend votre signature.",
+      "toSign_many": "{{count}} de contrats attendent votre signature.",
+      "toSign_other": "{{count}} contrats attendent votre signature.",
+      "endingTitle": "Contrats qui se terminent bientôt",
+      "ending_one": "{{count}} contrat se termine sous 30 jours.",
+      "ending_many": "{{count}} de contrats se terminent sous 30 jours.",
+      "ending_other": "{{count}} contrats se terminent sous 30 jours.",
+      "open": "Ouvrir le contrat",
+      "seeAll": "Voir les contrats"
+    },
     "profile": {
       "hint": "Tous les contrats avec ce client.",
       "none": "Aucun contrat avec ce client."

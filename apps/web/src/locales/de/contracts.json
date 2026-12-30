@@ -73,6 +73,15 @@
       "body": "Lesen Sie ihn, dann unterschreiben Sie oder bitten um Änderungen.",
       "action": "Lesen und unterschreiben"
     },
+    "notices": {
+      "toSign_one": "{{count}} Vertrag wartet auf Ihre Unterschrift.",
+      "toSign_other": "{{count}} Verträge warten auf Ihre Unterschrift.",
+      "endingTitle": "Bald endende Verträge",
+      "ending_one": "{{count}} Vertrag endet in den nächsten 30 Tagen.",
+      "ending_other": "{{count}} Verträge enden in den nächsten 30 Tagen.",
+      "open": "Vertrag öffnen",
+      "seeAll": "Verträge ansehen"
+    },
     "profile": {
       "hint": "Alle Verträge mit diesem Kunden.",
       "none": "Keine Verträge mit diesem Kunden."
