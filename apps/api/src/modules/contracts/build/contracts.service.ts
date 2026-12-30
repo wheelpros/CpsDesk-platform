@@ -16,6 +16,7 @@ import { ContractsViewerService, type StaffContractsViewer } from "../contracts-
 import { ContractNotifier } from "../notify/contract-notifier";
 import { columnsOf, ContractWritesRepository } from "./contract-writes.repository";
 import { ContractsRepository } from "./contracts.repository";
+import { draftFrom } from "./draft-from";
 import { nextTerm } from "./next-term";
 
 type ContractAction = keyof ContractDetail["can"];
@@ -119,16 +120,3 @@ function refusal(viewer: StaffContractsViewer, contract: ContractDetail, action:
   const hasRight = action === "sign" ? contract.staffSigner?.id === viewer.id : viewer.creates;
   return hasRight ? contractChanged() : notAllowed();
 }
-
-/** What a new contract takes over from an old one. An uploaded one leaves its text to be written. */
-const draftFrom = (contract: ContractDetail): ContractDraft => ({
-  clientId: contract.client.id,
-  title: contract.title,
-  type: contract.type,
-  language: contract.language,
-  startsOn: contract.startsOn,
-  endsOn: contract.endsOn,
-  firstParty: contract.firstParty,
-  secondParty: contract.secondParty,
-  text: contract.text,
-});

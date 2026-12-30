@@ -78,6 +78,8 @@
       "leads_write": "Set lead status, add notes, mark leads as read and turn leads into clients",
       "files_read": "Names and details of files and folders, never their contents",
       "files_write": "Create and rename folders, rename and move files, and share them or stop sharing",
+      "contracts_read": "Contracts with your clients, with their text and signatures",
+      "contracts_write": "Write contract drafts, send them to clients and take them back, but never sign them",
       "availability_write": "Change the days and hours people can book you",
       "chat_management_write": "Edit or delete messages you sent, and mute or unmute chats",
       "notification_settings_write": "Mark notifications as unread and choose which ones reach you",
@@ -85,6 +87,7 @@
       "staff_read": "Staff names, emails, roles, departments, managers and account status",
       "company_write": "Change company details, time zone, brand colour and departments, and remove logos",
       "my_files_read": "Names of the files shared with your company, never their contents",
+      "my_contracts_read": "Contracts sent to your company, with their text and signatures",
       "my_approvals_write": "Approve posts and project phases sent to you, or ask for changes",
       "my_meeting_changes_write": "Change or withdraw your meeting requests and cancel meetings",
       "my_company_write": "Edit your company’s name, contact details and description"
@@ -183,7 +186,7 @@
           "myMessages": "Messages",
           "myUpdates": "Announcements and notifications",
           "myTeam": "Company team",
-          "files": "Files"
+          "files": "Documents"
         }
       }
     },

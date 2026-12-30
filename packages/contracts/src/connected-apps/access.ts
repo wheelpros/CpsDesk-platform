@@ -72,6 +72,8 @@ export const PAGE_SCOPES = [
   "leads:write",
   "files:read",
   "files:write",
+  "contracts:read",
+  "contracts:write",
   "availability:write",
   "chat_management:write",
   "notification_settings:write",
@@ -102,6 +104,7 @@ export const CLIENT_SCOPES = [
 /** What a client's pages can do beyond the areas above, released with PAGE_SCOPES. */
 export const CLIENT_PAGE_SCOPES = [
   "my_files:read",
+  "my_contracts:read",
   "my_approvals:write",
   "my_meeting_changes:write",
   "my_company:write",

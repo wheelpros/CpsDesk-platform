@@ -76,6 +76,9 @@ export const fr: AccessCopy = {
     "files:read": "Noms et détails des fichiers et dossiers, jamais leur contenu",
     "files:write":
       "Créer et renommer des dossiers, renommer et déplacer des fichiers, les partager ou cesser de les partager",
+    "contracts:read": "Contrats avec vos clients, avec leur texte et leurs signatures",
+    "contracts:write":
+      "Rédiger des brouillons de contrat, les envoyer aux clients et les reprendre, sans jamais les signer",
     "availability:write": "Modifier les jours et heures où l’on peut réserver avec vous",
     "chat_management:write":
       "Modifier ou supprimer vos messages et mettre des discussions en sourdine ou les réactiver",

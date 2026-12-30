@@ -41,8 +41,14 @@ interface Signature extends Acting {
 export class ContractSigningRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
-  /** Out to the client. The sender's signature goes on at once when they are the one who signs. */
-  async send(agencyId: string, id: string, input: SendContract, { user, actor }: Acting) {
+  /** Out to the client, with the sender's own signature when they give it with it. */
+  async send(
+    agencyId: string,
+    id: string,
+    input: Omit<SendContract, "jobTitle">,
+    { user, actor }: Acting,
+    signature: { signer: UserRow; jobTitle: string } | null,
+  ) {
     await withTenant(this.db, agencyId, async (tx) => {
       const before = await lockContract(tx, { id, version: input.version }, EDITABLE_STATUSES);
       await clearSignatures(tx, id);
@@ -56,14 +62,9 @@ export class ContractSigningRepository {
         openedAt: null,
       });
       await addEvent(tx, before, { kind: "sent", by: user, note: input.message });
-      if (input.staffSignerId === user.id) {
-        const { jobTitle } = input;
-        await addSignature(tx, before, {
-          side: "agency",
-          signer: user,
-          fullName: user.name,
-          jobTitle,
-        });
+      if (signature) {
+        const { name: fullName } = signature.signer;
+        await addSignature(tx, before, { side: "agency", fullName, ...signature });
       }
       await recordChange(tx, before, "contract.sent", "waiting", actor);
     });

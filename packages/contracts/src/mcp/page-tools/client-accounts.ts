@@ -1,5 +1,7 @@
 import { z } from "zod";
 import type { AccessScope } from "../../connected-apps/access";
+import { CLIENT_CONTRACT_FILTERS } from "../../client-contracts/limits";
+import { myContractSchema, myContractSummarySchema } from "../../client-contracts/replies";
 import { clientPostSchema } from "../../content/replies";
 import { saveDraftSchema } from "../../forms/requests";
 import { LIBRARY_KINDS } from "../../library/limits";
@@ -9,12 +11,16 @@ import { clientPhaseCardSchema, clientPhaseSchema } from "../../phases/replies";
 import { updateMyCompanySchema } from "../../profile/requests";
 import { APPROVAL_TEXT_MAX_LENGTH } from "../../shared/approvals";
 import { readPage, readPageOf, recordId } from "../paging";
+import { contractOutline, contractsInput } from "./client-contracts";
 
 export const accountPageReads = {
   get_my_post: "my_content:read",
   list_my_project_phases: "my_projects:read",
   get_my_phase: "my_projects:read",
   list_my_files: "my_files:read",
+  list_my_contracts: "my_contracts:read",
+  get_my_contract: "my_contracts:read",
+  read_my_contract_text: "my_contracts:read",
 } as const satisfies Record<string, AccessScope>;
 export const accountPageChanges = {
   answer_post_approval: "my_approvals:write",
@@ -49,6 +55,12 @@ export const myFilesInput = z.strictObject({
 export const myFilesOutput = readPageOf(
   sharedFileSchema.omit({ preview: true, previewUrl: true, downloadUrl: true }).strip(),
 );
+
+export const myContractsInput = contractsInput
+  .omit({ clientId: true })
+  .extend({ status: z.enum(CLIENT_CONTRACT_FILTERS).optional() });
+export const myContractsOutput = readPageOf(myContractSummarySchema);
+export const myContractOutput = myContractSchema.omit({ text: true }).extend(contractOutline);
 
 const answer = {
   answer: z.enum(["approved", "changes_requested"]),

@@ -31,11 +31,11 @@ export class ContractNotifier {
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
-  /** Whoever still has to sign. The sender's own signature is already on it. */
-  async sent(agency: AgencyRow, contractId: string, sender: UserRow): Promise<void> {
+  /** Whoever still has to sign, so not a sender who signed it as they sent it. */
+  async sent(agency: AgencyRow, contractId: string, signed?: UserRow): Promise<void> {
     const found = await this.people.peopleOf(agency.id, contractId);
     if (!found) return;
-    const to = distinct([found.staffSigner, found.clientSigner], sender);
+    const to = distinct([found.staffSigner, found.clientSigner], signed);
     const params = { title: found.title };
     await this.notify(agency, { type: "contracts.to_sign", targetId: contractId, params }, to);
     await this.email(agency, contractId, to, { event: "to_sign", title: found.title });

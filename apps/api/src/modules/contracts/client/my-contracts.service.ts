@@ -33,9 +33,14 @@ export class MyContractsService {
   }
 
   async open(agencyId: string, user: UserRow, id: string): Promise<MyContract> {
-    const contract = await this.visible(agencyId, this.viewers.client(user), id);
+    const contract = await this.read(agencyId, user, id);
     if (contract.status === "waiting") await this.contracts.markOpened(agencyId, id, user);
     return contract;
+  }
+
+  /** Without telling the team it was opened, as when an app looks it up. */
+  async read(agencyId: string, user: UserRow, id: string): Promise<MyContract> {
+    return this.visible(agencyId, this.viewers.client(user), id);
   }
 
   async sign(

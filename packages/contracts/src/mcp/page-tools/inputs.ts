@@ -6,6 +6,7 @@ import { projectChangeInputs } from "./projects";
 import { formChangeInputs } from "./forms";
 import { inquiryChangeInputs } from "./inquiries";
 import { fileChangeInputs } from "./files";
+import { contractChangeInputs } from "./client-contracts";
 import { calendarChangeInputs } from "./calendar";
 import { messageChangeInputs } from "./messages";
 import { notificationChangeInputs } from "./notifications";
@@ -20,6 +21,7 @@ export const pageChangeInputs = {
   ...formChangeInputs,
   ...inquiryChangeInputs,
   ...fileChangeInputs,
+  ...contractChangeInputs,
   ...calendarChangeInputs,
   ...messageChangeInputs,
   ...notificationChangeInputs,

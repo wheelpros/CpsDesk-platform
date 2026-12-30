@@ -74,6 +74,14 @@ export const rules: Record<Exclude<AccessScope, ClientScope>, AccessRule> = {
     required: "pages.files",
     optional: ["clients.details", "clients.view_all"],
   },
+  "contracts:read": {
+    required: "pages.files",
+    optional: ["contracts.create", "clients.view_all"],
+  },
+  "contracts:write": {
+    required: "contracts.create",
+    optional: ["pages.files", "clients.view_all"],
+  },
   "availability:write": { required: "calendar.use", optional: [] },
   "chat_management:write": { required: "pages.messages", optional: [] },
   "notification_settings:write": { required: "pages.notifications", optional: [] },

@@ -5,6 +5,7 @@ import { projectChanges } from "./projects";
 import { formChanges } from "./forms";
 import { inquiryChanges } from "./inquiries";
 import { fileChanges, fileReads } from "./files";
+import { contractChanges, contractReads } from "./client-contracts";
 import { calendarChanges, calendarReads } from "./calendar";
 import { messageChanges, messageReads } from "./messages";
 import { notificationChanges, notificationReads } from "./notifications";
@@ -17,6 +18,7 @@ export const pageReadAreas = {
   ...dashboardReads,
   ...clientReads,
   ...fileReads,
+  ...contractReads,
   ...calendarReads,
   ...messageReads,
   ...notificationReads,
@@ -31,6 +33,7 @@ export const pageChangeAreas = {
   ...formChanges,
   ...inquiryChanges,
   ...fileChanges,
+  ...contractChanges,
   ...calendarChanges,
   ...messageChanges,
   ...notificationChanges,

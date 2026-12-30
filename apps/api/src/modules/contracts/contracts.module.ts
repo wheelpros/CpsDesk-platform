@@ -40,7 +40,13 @@ import { ContractTemplatesService } from "./templates/contract-templates.service
     ContractSigningController,
     MyContractsController,
   ],
-  exports: [ContractsToSignSource],
+  exports: [
+    ContractsToSignSource,
+    ContractsService,
+    ContractOptionsService,
+    ContractSigningService,
+    MyContractsService,
+  ],
   providers: [
     ContractsViewerService,
     ContractsRepository,
