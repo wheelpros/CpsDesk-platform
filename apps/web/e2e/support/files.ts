@@ -18,6 +18,7 @@ export const LANGUAGES = [
     subdomain: "acme",
     m: en.files,
     nav: en.nav,
+    documents: en.documents,
     shared: en.shared,
     confirm: "DELETE",
   },
@@ -26,19 +27,22 @@ export const LANGUAGES = [
     subdomain: "beta",
     m: ar.files as unknown as Copy,
     nav: ar.nav,
+    documents: ar.documents,
     shared: ar.shared,
     confirm: "DELETE",
   },
 ] as const;
 
-export function fileJourneys({ subdomain, m }: (typeof LANGUAGES)[number]) {
+export function fileJourneys({ subdomain, m, nav }: (typeof LANGUAGES)[number]) {
   const director = `director@${subdomain}.test`;
   const manager = `account-manager@${subdomain}.test`;
   const client = `client@${subdomain}.test`;
 
-  const openFiles = async (page: Page, heading: string) => {
-    await page.goto(agencyUrl(subdomain, "/files"));
-    await expect(page.getByRole("heading", { level: 1, name: heading, exact: true })).toBeVisible();
+  const openFiles = async (page: Page) => {
+    await page.goto(agencyUrl(subdomain, "/documents"));
+    await expect(
+      page.getByRole("heading", { level: 1, name: nav.documents, exact: true }),
+    ).toBeVisible();
   };
   /** Chooses files and leaves the upload pop-up open. */
   const choose = async (page: Page, files: { name: string; buffer?: Buffer }[]) => {

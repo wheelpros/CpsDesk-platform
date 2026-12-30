@@ -33,7 +33,6 @@
       "title": "Titel",
       "titlePlaceholder": "Kundenkontakte dieser Woche",
       "titleRequired": "Geben Sie dem Bericht einen Titel.",
-      "optional": "Optional",
       "reviewers": "Prüfer",
       "reviewersHint": "Prüfer hinzufügen (einer genügt)",
       "noReviewers": "Noch kein Prüfer ausgewählt.",

@@ -6,7 +6,7 @@ import { cn } from "@/shared/lib/cn";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
-import { OptionalTag } from "../../common/optional-tag";
+import { OptionalTag } from "@/shared/ui/optional-tag";
 import type { WithActivities } from "../activity-values";
 import { OutcomeField } from "../outcome-field";
 import { StatusField } from "../status-field";

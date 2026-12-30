@@ -1,27 +1,21 @@
 {
   "files": {
-    "staff": {
-      "subtitle": "Ihre Dateien und die Dateien, die das Team mit Ihnen geteilt hat.",
-      "dropHint": "Legen Sie Dateien irgendwo auf dieser Seite ab, jeweils bis 50 MB."
-    },
-    "client": {
-      "title": "Dateien",
-      "subtitle": "Dateien, die {{agency}} mit Ihrem Team geteilt hat."
-    },
     "pager": "Seiten der Dateien",
     "open": "{{name}} öffnen",
+    "openShort": "Öffnen",
     "download": "{{name}} herunterladen",
     "downloadShort": "Herunterladen",
+    "added": "Hinzugefügt {{date}}",
+    "figures": "Dateizahlen",
     "more": "Mehr zu {{name}}",
     "listSeparator": ", ",
     "search": {
       "staff": "Dateien und Ordner suchen",
-      "client": "Dateien suchen",
-      "short": "Suchen"
+      "client": "Dateien suchen"
     },
     "kind": {
       "pdf": "PDF",
-      "document": "Dokumente",
+      "document": "Textdokumente",
       "sheet": "Tabellen",
       "image": "Bilder",
       "media": "Video und Audio",
@@ -40,9 +34,6 @@
       "largest": "Größte"
     },
     "filters": {
-      "label": "Filter",
-      "labelActive_one": "Filter, {{count}} aktiv",
-      "labelActive_other": "Filter, {{count}} aktiv",
       "folder": "Ordner",
       "type": "Typ",
       "allTypes": "Alle Typen",
@@ -51,7 +42,6 @@
       "client": "Kunde",
       "anyClient": "Alle Kunden",
       "sort": "Sortieren nach",
-      "clear": "Alle zurücksetzen",
       "show_one": "{{count}} Datei anzeigen",
       "show_other": "{{count}} Dateien anzeigen"
     },
@@ -63,8 +53,6 @@
     },
     "empty": {
       "none": "Noch keine Dateien",
-      "noMatch": "Keine passenden Dateien",
-      "noMatchHint": "Versuchen Sie eine andere Suche oder setzen Sie die Filter zurück.",
       "staffHint": "Laden Sie Ihre erste Datei hoch oder legen Sie sie auf dieser Seite ab.",
       "clientHint": "Mit Ihnen geteilte Dateien erscheinen hier."
     },

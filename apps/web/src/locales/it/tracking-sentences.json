@@ -150,6 +150,22 @@
         "folder_renamed": "<who>{{who}}</who> ha rinominato la cartella <what>{{what}}</what>",
         "folder_deleted": "<who>{{who}}</who> ha eliminato la cartella <what>{{what}}</what>"
       },
+      "contract": {
+        "created": "<who>{{who}}</who> ha creato il contratto <what>{{what}}</what>",
+        "uploaded": "<who>{{who}}</who> ha caricato il contratto <what>{{what}}</what>",
+        "file_replaced": "<who>{{who}}</who> ha sostituito il PDF del contratto <what>{{what}}</what>",
+        "sent": "<who>{{who}}</who> ha inviato il contratto <what>{{what}}</what> per la firma",
+        "taken_back": "<who>{{who}}</who> ha ritirato il contratto <what>{{what}}</what>",
+        "signed": "<who>{{who}}</who> ha firmato il contratto <what>{{what}}</what>",
+        "changes_requested": "<who>{{who}}</who> ha chiesto modifiche al contratto <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> ha eliminato il contratto <what>{{what}}</what>",
+        "file_downloaded": "<who>{{who}}</who> ha scaricato il PDF del contratto <what>{{what}}</what>"
+      },
+      "contract_template": {
+        "created": "<who>{{who}}</who> ha creato il modello di contratto <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> ha modificato il modello di contratto <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> ha eliminato il modello di contratto <what>{{what}}</what>"
+      },
       "report": {
         "work_saved": "<who>{{who}}</who> ha salvato il lavoro nel rapporto di attività",
         "requested": "<who>{{who}}</who> ha richiesto il report <what>{{what}}</what>",

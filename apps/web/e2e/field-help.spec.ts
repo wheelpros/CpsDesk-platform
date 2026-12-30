@@ -59,7 +59,7 @@ for (const { lang, m } of [
     });
 
     test("sharing files with clients", async ({ page }) => {
-      await page.goto(agencyUrl(subdomain, "/files"));
+      await page.goto(agencyUrl(subdomain, "/documents"));
       await page
         .locator("input[type=file]")
         .first()

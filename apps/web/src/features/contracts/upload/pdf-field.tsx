@@ -1,0 +1,85 @@
+import { CONTRACT_FILE_MAX_BYTES } from "@cpsdesk/contracts";
+import { FileText, Upload } from "lucide-react";
+import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Button } from "@/shared/ui/button";
+import { FIELD_LABEL } from "@/shared/ui/form-field";
+
+const PDF = "application/pdf";
+const MAX_SIZE = { size: CONTRACT_FILE_MAX_BYTES / 1024 / 1024 };
+
+interface PdfFieldProps {
+  label: string;
+  /** The PDF there is now, chosen or already saved. */
+  fileName: string | null;
+  onPick: (file: File) => void;
+  error?: string;
+  disabled?: boolean;
+}
+
+/** One PDF, checked before it is handed over. Choosing again replaces it. */
+export function PdfField({ label, fileName, onPick, error, disabled }: PdfFieldProps) {
+  const { t } = useTranslation();
+  const input = useRef<HTMLInputElement>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  const message = problem ? t(problem, MAX_SIZE) : error;
+
+  function pick(file: File | undefined) {
+    if (!file) return;
+    const why = problemWith(file);
+    setProblem(why);
+    if (!why) onPick(file);
+  }
+
+  return (
+    <div className="grid gap-2">
+      <span className={FIELD_LABEL}>{label}</span>
+      <div className="flex flex-wrap items-center gap-3 rounded-control bg-field px-3.5 py-2.5">
+        {fileName && (
+          <>
+            <FileText aria-hidden className="size-5 shrink-0 text-ink-muted" />
+            <span className="flex min-w-0 flex-1 text-sm font-bold">
+              <bdi className="truncate">{fileName}</bdi>
+            </span>
+          </>
+        )}
+        <Button
+          type="button"
+          variant="secondary"
+          disabled={disabled}
+          aria-busy={disabled}
+          onClick={() => input.current?.click()}
+        >
+          <Upload aria-hidden />
+          {t(fileName ? "contracts.upload.replace" : "contracts.upload.choose")}
+        </Button>
+        {!fileName && (
+          // The muted grey is a shade too faint on the field colour.
+          <span className="text-xs text-tab-ink">{t("contracts.upload.fileRule", MAX_SIZE)}</span>
+        )}
+      </div>
+      <input
+        ref={input}
+        type="file"
+        accept={PDF}
+        hidden
+        aria-label={label}
+        onChange={(event) => {
+          pick(event.target.files?.[0]);
+          // The same file can be chosen again after a refusal.
+          event.target.value = "";
+        }}
+      />
+      {message && (
+        <p role="alert" className="text-[13px] text-danger">
+          {message}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function problemWith(file: File): string | null {
+  if (file.type !== PDF) return "contracts.upload.wrongType";
+  return file.size > CONTRACT_FILE_MAX_BYTES ? "contracts.upload.tooBig" : null;
+}

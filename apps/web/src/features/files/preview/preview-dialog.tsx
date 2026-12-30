@@ -12,11 +12,11 @@ import {
 } from "@/shared/ui/dialog";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { FileArt } from "../file-art";
-import type { ShownFile } from "../view/file-collection";
+import type { ShownFile } from "../view/use-file-record";
 import { TextPreview } from "./text-preview";
 
 // pdf.js is large, so it only loads when a PDF is opened.
-const PdfPreview = lazy(() => import("./pdf-preview"));
+const PdfPreview = lazy(() => import("@/shared/ui/files/pdf/pdf-preview"));
 
 interface PreviewDialogProps {
   file: (ShownFile & { downloadUrl: string }) | null;

@@ -22,7 +22,7 @@
       "calendar": "Calendar",
       "content": "Content",
       "projects": "Projects",
-      "files": "Files",
+      "files": "Documents",
       "leads": "Leads",
       "clients": "Clients",
       "announcements": "Announcements",
@@ -102,6 +102,12 @@
         "shared_one": "A new file is waiting for you",
         "shared_other": "{{count}} new files are waiting for you"
       },
+      "contracts": {
+        "to_sign": "<b>{{title}}</b> is waiting for your signature",
+        "signed": "<b>{{actor}}</b> signed <b>{{title}}</b>",
+        "changes_requested": "<b>{{actor}}</b> asked for changes to <b>{{title}}</b>",
+        "ending": "<b>{{title}}</b> ends on <t>{{when}}</t>"
+      },
       "leads": {
         "new": "New lead from <b>{{inquiry}}</b>: <b>{{name}}</b>"
       },
@@ -145,7 +151,7 @@
         "calendar": "Requests, bookings and changes",
         "content": "Posts to approve and decisions",
         "projects": "Teams and published phases",
-        "files": "Files shared with you",
+        "files": "Shared files, and contracts to sign",
         "leads": "New leads on your inquiries",
         "clients": "Account managers and sign-ups",
         "announcements": "Messages from your agency",

@@ -36,7 +36,7 @@
       "forms": "Forms",
       "inquiries": "Inquiries",
       "meetings": "Meetings",
-      "files": "Files",
+      "files": "Documents",
       "reports": "Activity reports",
       "announcements": "Announcements",
       "account": "Sign-in and account",
@@ -130,6 +130,12 @@
         "returned": "Sent back",
         "completed": "Completed",
         "withdrawn": "Withdrawn"
+      },
+      "contract": {
+        "draft": "Draft",
+        "waiting": "Waiting for signature",
+        "changes": "Changes requested",
+        "signed": "Signed"
       },
       "inquiry": {
         "open": "Open",

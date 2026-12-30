@@ -24,6 +24,15 @@ import {
   editPhaseRoute,
   phaseRoute,
 } from "./routes/project-routes";
+import {
+  contractRoute,
+  documentsRoute,
+  editContractRoute,
+  editContractTemplateRoute,
+  newContractRoute,
+  newContractTemplateRoute,
+  oldFilesRoute,
+} from "./routes/document-routes";
 import { contentRoute, newPostRoute, editPostRoute, postRoute } from "./routes/content-routes";
 import { formsRoute, newFormRoute, editFormRoute, answerFormRoute } from "./routes/form-routes";
 import {
@@ -63,6 +72,7 @@ const routeTree = rootRoute.addChildren([
   publicInquiryRoute,
   openDemoRoute,
   enterDemoRoute,
+  oldFilesRoute,
   appRoute.addChildren([
     dashboardRoute,
     page("/clients", () => import("@/features/clients/list/clients-page"), "ClientsPage"),
@@ -76,7 +86,12 @@ const routeTree = rootRoute.addChildren([
     ),
     page("/projects", () => import("@/features/projects/list/projects-page"), "ProjectsPage"),
     appointmentsRoute,
-    page("/files", () => import("@/features/files/files-page"), "FilesPage"),
+    documentsRoute,
+    newContractRoute,
+    contractRoute,
+    editContractRoute,
+    newContractTemplateRoute,
+    editContractTemplateRoute,
     settingsRoute,
     settingsSectionRoute,
     formsRoute,

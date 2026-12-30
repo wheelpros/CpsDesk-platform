@@ -1,0 +1,16 @@
+{
+  "documents": {
+    "tabs": {
+      "label": "Sezioni dei documenti",
+      "files": "File",
+      "contracts": "Contratti",
+      "toSign_one": "{{count}} da firmare",
+      "toSign_many": "{{count}} da firmare",
+      "toSign_other": "{{count}} da firmare"
+    },
+    "subtitle": {
+      "staff": "File che conservi e condividi, e contratti con i tuoi clienti.",
+      "client": "File e contratti condivisi da {{agency}} con il tuo team."
+    }
+  }
+}

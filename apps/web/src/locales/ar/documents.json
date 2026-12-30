@@ -1,0 +1,19 @@
+{
+  "documents": {
+    "tabs": {
+      "label": "أقسام المستندات",
+      "files": "الملفات",
+      "contracts": "العقود",
+      "toSign_zero": "لا شيء للتوقيع",
+      "toSign_one": "عقد واحد للتوقيع",
+      "toSign_two": "عقدان للتوقيع",
+      "toSign_few": "{{count}} عقود للتوقيع",
+      "toSign_many": "{{count}} عقدًا للتوقيع",
+      "toSign_other": "{{count}} عقد للتوقيع"
+    },
+    "subtitle": {
+      "staff": "ملفاتك المحفوظة والمشتركة، والعقود مع عملائك.",
+      "client": "ملفات وعقود شاركها {{agency}} مع فريقك."
+    }
+  }
+}

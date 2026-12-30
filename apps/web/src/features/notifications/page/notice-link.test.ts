@@ -38,6 +38,16 @@ describe("where a notice leads", () => {
     });
   });
 
+  it("opens a contract on its own page, for both sides", () => {
+    const contract = notice({ type: "contracts.to_sign", target: { type: "contract", id } });
+    for (const reader of ["client", "staff"] as const) {
+      expect(noticeLink(contract, reader, true)).toMatchObject({
+        to: "/documents/contracts/$id",
+        params: { id },
+      });
+    }
+  });
+
   it("opens a lead on its inquiry, and a phase in its project", () => {
     const lead = notice({ target: { type: "lead", id }, params: { inquiryId: other } });
     expect(noticeLink(lead, "staff", true)).toMatchObject({

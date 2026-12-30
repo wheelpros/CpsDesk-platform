@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { FormAlert } from "@/shared/ui/form-alert";
 import { FormBar } from "@/shared/ui/form-bar";
-import { SaveStatus } from "./saves/save-status";
+import { SaveStatus } from "@/shared/ui/save-status";
 import type { ReportSaves } from "./saves/use-report-saves";
 
 interface WorkFooterProps {

@@ -15,7 +15,11 @@ export function PhoneToolbar({ filters, total, client, view, onView }: ContentTo
       <div className="min-w-0 flex-1">
         <SearchBox filters={filters} label={t("content.search.short")} />
       </div>
-      <FiltersDialog active={filters.active} total={total} onClear={filters.clear}>
+      <FiltersDialog
+        active={filters.active}
+        onClear={filters.clear}
+        showLabel={t("content.filters.show", { count: total ?? 0 })}
+      >
         <FilterChips
           legend={t("content.filters.type")}
           allLabel={t("content.filters.allTypes")}

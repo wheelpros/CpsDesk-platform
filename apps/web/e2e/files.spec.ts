@@ -1,11 +1,11 @@
 import { expect, test } from "./support/fixtures";
 import { agencyUrl, latestEmailTo } from "./support/environment";
 import { expectNoViolations } from "./support/accessibility";
-import { expectNoSideScroll, fill, isPhone, signIn, unique } from "./support/portal";
+import { expectNoSideScroll, fill, isPhone, rowAction, signIn, unique } from "./support/portal";
 import { fileJourneys, LANGUAGES } from "./support/files";
 
 for (const language of LANGUAGES) {
-  const { name, subdomain, m, nav, shared, confirm } = language;
+  const { name, subdomain, m, documents, shared, confirm } = language;
   const {
     director,
     manager,
@@ -26,7 +26,7 @@ for (const language of LANGUAGES) {
     }, info) => {
       const base = unique("Brief");
       await signIn(page, subdomain, manager);
-      await openFiles(page, nav.files);
+      await openFiles(page);
       await expectNoViolations(page);
       await expectNoSideScroll(page);
 
@@ -40,7 +40,7 @@ for (const language of LANGUAGES) {
       await card(page, `${base}.pdf`)
         .getByRole("button", { name: fill(m.more, { name: `${base}.pdf` }) })
         .click();
-      await page.getByRole("menuitem", { name: m.rename.action }).click();
+      await rowAction(page, m.rename.action).click();
       const rename = page.getByRole("dialog", { name: m.rename.title });
       await expect(rename.getByLabel(m.rename.label)).toHaveValue(base);
       await rename.getByLabel(m.rename.label).fill(`${base} final`);
@@ -50,7 +50,7 @@ for (const language of LANGUAGES) {
 
       const folder = unique("Folder");
       await search(page, "");
-      if (isPhone(info)) await page.getByRole("button", { name: m.filters.label }).click();
+      if (isPhone(info)) await page.getByRole("button", { name: shared.filters.label }).click();
       await page.getByRole("combobox", { name: m.filters.folder }).click();
       await page.getByRole("button", { name: m.folders.create }).click();
       await page
@@ -60,14 +60,14 @@ for (const language of LANGUAGES) {
       await page.getByRole("button", { name: m.folders.submit }).click();
       await expect(page.getByText(m.toast.folderCreated)).toBeVisible();
       if (isPhone(info)) await page.keyboard.press("Escape");
-      await expect(page.getByText(m.empty.noMatch)).toBeVisible();
-      await page.getByRole("button", { name: m.filters.clear }).last().click();
+      await expect(page.getByText(shared.filters.noMatch)).toBeVisible();
+      await page.getByRole("button", { name: shared.filters.clear }).last().click();
 
       await search(page, base);
       await card(page, renamed)
         .getByRole("button", { name: fill(m.more, { name: renamed }) })
         .click();
-      await page.getByRole("menuitem", { name: m.move.action }).click();
+      await rowAction(page, m.move.action).click();
       const move = page.getByRole("dialog", { name: m.move.title });
       await move.getByRole("combobox").click();
       await page.getByPlaceholder(m.folders.search).fill(folder);
@@ -78,14 +78,14 @@ for (const language of LANGUAGES) {
       await card(page, renamed)
         .getByRole("button", { name: fill(m.more, { name: renamed }) })
         .click();
-      await page.getByRole("menuitem", { name: m.delete.action, exact: true }).click();
+      await rowAction(page, m.delete.action).click();
       const remove = page.getByRole("alertdialog");
       const submit = remove.getByRole("button", { name: m.delete.submit });
       await expect(submit).toBeDisabled();
       await remove.getByRole("textbox").fill(confirm);
       await expectNoViolations(page);
       await submit.click();
-      await expect(page.getByText(m.empty.noMatch)).toBeVisible();
+      await expect(page.getByText(shared.filters.noMatch)).toBeVisible();
     });
 
     test("a file shared with a client arrives once, is new until opened, and can be taken back", async ({
@@ -95,7 +95,7 @@ for (const language of LANGUAGES) {
       const second = `${unique("Plan")}.pdf`;
       await signIn(page, subdomain, director);
       const account = await demoClient(page);
-      await openFiles(page, nav.files);
+      await openFiles(page);
       const before = new Date();
       await choose(page, [{ name: file }, { name: second }]);
       await pickClient(page, account.name);
@@ -103,11 +103,11 @@ for (const language of LANGUAGES) {
       await search(page, file);
       await expect(card(page, file)).toContainText(account.name);
       const mail = await latestEmailTo(page.request, client, before);
-      expect(mail.text).toContain("/files");
+      expect(mail.text).toContain("/documents");
       expect(mail.text).not.toContain(file);
 
       await signIn(page, subdomain, client);
-      await openFiles(page, m.client.title);
+      await openFiles(page);
       await expectNoViolations(page);
       await expectNoSideScroll(page);
       await search(page, file);
@@ -140,9 +140,9 @@ for (const language of LANGUAGES) {
       await expect(panel.getByRole("button", { name: fill(m.open, { name: file }) })).toBeHidden();
 
       await signIn(page, subdomain, client);
-      await openFiles(page, m.client.title);
+      await openFiles(page);
       await search(page, file);
-      await expect(page.getByText(m.empty.noMatch)).toBeVisible();
+      await expect(page.getByText(shared.filters.noMatch)).toBeVisible();
     });
 
     test("a file for everyone reaches colleagues, who can only look and download", async ({
@@ -150,7 +150,7 @@ for (const language of LANGUAGES) {
     }, info) => {
       const file = `${unique("Handbook")}.pdf`;
       await signIn(page, subdomain, manager);
-      await openFiles(page, nav.files);
+      await openFiles(page);
       await choose(page, [{ name: file }]);
       const dialog = uploadDialog(page);
       await dialog.getByRole("radio", { name: m.audience.people }).check();
@@ -163,10 +163,10 @@ for (const language of LANGUAGES) {
       await expect(card(page, file)).toContainText(m.badge.everyone);
 
       await signIn(page, subdomain, director);
-      await openFiles(page, nav.files);
+      await openFiles(page);
       if (isPhone(info)) {
-        await page.getByRole("button", { name: m.filters.label }).click();
-        const filters = page.getByRole("dialog", { name: m.filters.label });
+        await page.getByRole("button", { name: shared.filters.label }).click();
+        const filters = page.getByRole("dialog", { name: shared.filters.label });
         await expectNoViolations(page);
         await filters.getByText(m.status.from_team, { exact: true }).click();
         await filters
@@ -180,22 +180,19 @@ for (const language of LANGUAGES) {
       }
       await search(page, file);
       await expect(card(page, file)).toContainText(/\S/);
-      await expect(
-        card(page, file).getByRole("button", { name: fill(m.share.actionFor, { name: file }) }),
-      ).toHaveCount(0);
-      await expect(
-        card(page, file).getByRole("button", { name: fill(m.more, { name: file }) }),
-      ).toHaveCount(0);
-      await expect(
-        card(page, file).getByRole("link", { name: fill(m.download, { name: file }) }),
-      ).toBeVisible();
       await expectNoViolations(page);
+      await card(page, file)
+        .getByRole("button", { name: fill(m.more, { name: file }) })
+        .click();
+      await expect(rowAction(page, m.openShort)).toBeVisible();
+      await expect(rowAction(page, m.rename.action)).toHaveCount(0);
+      await expect(rowAction(page, m.delete.action)).toHaveCount(0);
     });
 
     test("refuses a program dressed as a PDF and says why", async ({ page }) => {
       const file = `${unique("Invoice")}.pdf`;
       await signIn(page, subdomain, manager);
-      await openFiles(page, nav.files);
+      await openFiles(page);
       const exe = Buffer.concat([Buffer.from("MZ"), Buffer.alloc(300)]);
       await choose(page, [{ name: file, buffer: exe }]);
       await upload(page);
@@ -210,7 +207,7 @@ for (const language of LANGUAGES) {
       test.use({ colorScheme: "dark" });
       test("the page and its upload pop-up meet WCAG 2.1 AA", async ({ page }) => {
         await signIn(page, subdomain, manager);
-        await openFiles(page, nav.files);
+        await openFiles(page);
         const file = `${unique("Dark")}.pdf`;
         await choose(page, [{ name: file }]);
         await uploadDialog(page).getByRole("radio", { name: m.audience.everyone }).check();
@@ -218,7 +215,9 @@ for (const language of LANGUAGES) {
         await upload(page);
         // A previous upload may already have populated the list. Wait for this upload
         // and the end of its toast transition before measuring contrast.
-        await expect(page.getByRole("list", { name: nav.files })).toBeVisible();
+        await expect(
+          page.getByRole("list", { name: documents.tabs.files, exact: true }),
+        ).toBeVisible();
         await expect(card(page, file)).toContainText(m.badge.everyone);
         const toast = page.locator("[data-sonner-toast]").filter({ hasText: m.toast.uploaded_one });
         await expect(toast).toHaveCSS("opacity", "1");
@@ -227,10 +226,11 @@ for (const language of LANGUAGES) {
     });
 
     test("drops files anywhere on the page, and keeps the cards even", async ({ page }) => {
-      const short = `${unique("A")}.pdf`;
-      const long = `${unique("A very long name that could never fit on one card, whatever the screen")}.pdf`;
+      const batch = unique("Dropped");
+      const short = `${batch}.pdf`;
+      const long = `${batch} with a very long name that could never fit on one card.pdf`;
       await signIn(page, subdomain, manager);
-      await openFiles(page, nav.files);
+      await openFiles(page);
       const data = await page.evaluateHandle(
         (names) => {
           const transfer = new DataTransfer();
@@ -246,11 +246,13 @@ for (const language of LANGUAGES) {
       await expect(page.getByText(m.upload.drop)).toBeVisible();
       await target.dispatchEvent("drop", { dataTransfer: data });
       await upload(page);
-      await expect(card(page, long)).toBeVisible();
-      await expect(card(page, short)).toBeVisible();
+      // Only these two, side by side, whatever else is uploaded meanwhile.
+      await search(page, batch);
+      await expect(page.getByRole("button", { name: fill(m.more, { name: "" }) })).toHaveCount(2);
       const bottoms = await Promise.all(
         [short, long].map(async (file) => {
-          const box = await card(page, file).getByRole("link").boundingBox();
+          const menu = card(page, file).getByRole("button", { name: fill(m.more, { name: file }) });
+          const box = await menu.boundingBox();
           return Math.round(box!.y + box!.height);
         }),
       );

@@ -1,0 +1,50 @@
+{
+  "contracts": {
+    "page": {
+      "tabs": "Contract sections",
+      "contract": "Contract",
+      "history": "History",
+      "details": "Details",
+      "createdBy": "Created by",
+      "reminder": "Reminder",
+      "noPrice": "No price yet",
+      "endedOn": "Ended on",
+      "print": "Print or save as PDF",
+      "onPaper": "This contract was signed on paper. The signed PDF is kept here.",
+      "pdfSignatures": "The signatures are added on a last page of this PDF.",
+      "signedOn": "Signed {{date}}",
+      "notSigned": "Not signed yet",
+      "changesAsked": "The client asked for changes",
+      "endsSoon": "This contract ends on {{date}}.",
+      "locked": "Signed by both parties. The text can’t be changed.",
+      "goToSignature": "Go to signature",
+      "readThenSign": "Read the contract, then sign it at the end of the page.",
+      "youAskedChanges": "You asked for changes. The team is working on them.",
+      "message": "Message from {{agency}}",
+      "gone": "This contract isn’t available any more. The team may be changing it."
+    },
+    "history": {
+      "created": "created the draft",
+      "uploaded": "uploaded the PDF",
+      "sent": "sent it for signature",
+      "opened": "opened it",
+      "changes_requested": "asked for changes",
+      "taken_back": "took it back",
+      "signed": "signed it"
+    },
+    "sign": {
+      "title": "Sign this contract",
+      "help": "Type your full name. It is saved with the date and time as your signature.",
+      "fullName": "Full name",
+      "jobTitle": "Position",
+      "agree": "I have read this contract and agree to its terms.",
+      "agreeFirst": "Confirm that you agree first.",
+      "submit": "Sign contract"
+    },
+    "askChanges": {
+      "open": "Ask for changes",
+      "label": "What should change?",
+      "submit": "Send to the team"
+    }
+  }
+}

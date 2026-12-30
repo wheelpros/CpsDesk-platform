@@ -74,7 +74,6 @@ function PhoneToolbar({ filters, page, reviews, view, onView }: StaffFormsToolba
       </div>
       <FiltersDialog
         active={filters.active}
-        total={page?.total}
         onClear={filters.clear}
         showLabel={t("forms.filters.show", { count: page?.total ?? 0 })}
       >

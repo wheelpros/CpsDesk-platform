@@ -40,7 +40,9 @@
       "searchClients": "Kunden suchen",
       "noClients": "Keine Kunden gefunden.",
       "sort": "Sortieren",
-      "clear": "Filter zurücksetzen"
+      "clear": "Filter zurücksetzen",
+      "show_one": "{{count}} Beitrag anzeigen",
+      "show_other": "{{count}} Beiträge anzeigen"
     },
     "sort": {
       "newest": "Neueste",

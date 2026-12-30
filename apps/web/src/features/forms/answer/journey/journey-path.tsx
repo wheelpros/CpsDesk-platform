@@ -12,7 +12,7 @@ import {
   type Stop,
 } from "./progress";
 import type { AnswerFlow } from "../use-answer-flow";
-import type { SaveState } from "../use-draft-saver";
+import type { SaveState } from "@/shared/hooks/use-save-as-typed";
 
 interface JourneyPathProps {
   flow: AnswerFlow;

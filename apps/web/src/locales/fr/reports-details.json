@@ -30,10 +30,6 @@
     "fill": {
       "note": "Personne ne le relit avant son envoi.",
       "fixNote": "Seules les activités renvoyées peuvent changer.",
-      "saving": "Enregistrement…",
-      "saved": "Enregistré",
-      "notSaved": "Non enregistré",
-      "retry": "Réessayer",
       "leave": {
         "title": "Quitter sans enregistrer ?",
         "body": "Votre dernière modification n'a pas atteint le serveur."

@@ -42,7 +42,10 @@
       "searchClients": "Cerca clienti",
       "noClients": "Nessun cliente trovato.",
       "sort": "Ordina",
-      "clear": "Cancella filtri"
+      "clear": "Cancella filtri",
+      "show_one": "Mostra {{count}} post",
+      "show_many": "Mostra {{count}} post",
+      "show_other": "Mostra {{count}} post"
     },
     "sort": {
       "newest": "Più recenti",

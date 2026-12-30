@@ -150,6 +150,22 @@
         "folder_renamed": "<who>{{who}}</who> renamed the folder <what>{{what}}</what>",
         "folder_deleted": "<who>{{who}}</who> deleted the folder <what>{{what}}</what>"
       },
+      "contract": {
+        "created": "<who>{{who}}</who> created the contract <what>{{what}}</what>",
+        "uploaded": "<who>{{who}}</who> uploaded the contract <what>{{what}}</what>",
+        "file_replaced": "<who>{{who}}</who> replaced the PDF of the contract <what>{{what}}</what>",
+        "sent": "<who>{{who}}</who> sent the contract <what>{{what}}</what> for signature",
+        "taken_back": "<who>{{who}}</who> took back the contract <what>{{what}}</what>",
+        "signed": "<who>{{who}}</who> signed the contract <what>{{what}}</what>",
+        "changes_requested": "<who>{{who}}</who> asked for changes to the contract <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> deleted the contract <what>{{what}}</what>",
+        "file_downloaded": "<who>{{who}}</who> downloaded the PDF of the contract <what>{{what}}</what>"
+      },
+      "contract_template": {
+        "created": "<who>{{who}}</who> created the contract template <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> edited the contract template <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> deleted the contract template <what>{{what}}</what>"
+      },
       "report": {
         "work_saved": "<who>{{who}}</who> saved activity report work",
         "requested": "<who>{{who}}</who> requested the report <what>{{what}}</what>",

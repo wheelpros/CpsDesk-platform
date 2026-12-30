@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { meetingWhen, noticeDay, noticeTime } from "./notice-time";
+import { meetingWhen, noticeDay, noticeTime, noticeWhen } from "./notice-time";
 
 const now = new Date(2026, 11, 9, 15, 0);
 const at = (days: number, hours: number, minutes = 0) =>
@@ -22,5 +22,10 @@ describe("notice times", () => {
   it("put a meeting in its own time zone", () => {
     const params = { startsAt: "2026-12-11T08:00:00.000Z", timeZone: "Africa/Cairo" };
     expect(meetingWhen(params, "en")).toContain("10:00");
+  });
+
+  it("say the last day of a contract, whatever time zone the reader is in", () => {
+    expect(noticeWhen({ endsOn: "2027-01-31" }, "en")).toContain("31 Jan 2027");
+    expect(noticeWhen({}, "en")).toBe("");
   });
 });

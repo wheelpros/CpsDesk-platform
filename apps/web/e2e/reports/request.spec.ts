@@ -4,7 +4,7 @@ import { expect, test } from "../support/fixtures";
 import { journeysIn, LANGUAGES } from "./support";
 
 for (const language of LANGUAGES) {
-  const { name, subdomain, m } = language;
+  const { name, subdomain, m, shared } = language;
   const { activity, button, chooseStatus, field, next, open, pickPerson } = journeysIn(language);
 
   test.describe(`Requested reports in ${name}`, () => {
@@ -51,10 +51,10 @@ for (const language of LANGUAGES) {
       await open(page);
       await page.getByRole("link", { name: title }).click();
       await chooseStatus(page, m.work.done);
-      await expect(page.getByRole("status").filter({ hasText: m.fill.saved })).toBeVisible();
+      await expect(page.getByRole("status").filter({ hasText: shared.saves.saved })).toBeVisible();
       await field(page, m.activity.outcome).fill("Sent to five clients");
       await button(page, m.details.next).click();
-      await expect(page.getByRole("status").filter({ hasText: m.fill.saved })).toBeVisible();
+      await expect(page.getByRole("status").filter({ hasText: shared.saves.saved })).toBeVisible();
       await page.reload();
       await expect(page.getByText("Sent to five clients").first()).toBeVisible();
       await expectFits(page);
@@ -97,7 +97,7 @@ for (const language of LANGUAGES) {
       await expect(page.getByText("Call the other three")).toBeVisible();
       await expect(page.getByRole("combobox", { name: m.activity.status })).toHaveCount(1);
       await chooseStatus(page, m.work.done);
-      await expect(page.getByRole("status").filter({ hasText: m.fill.saved })).toBeVisible();
+      await expect(page.getByRole("status").filter({ hasText: shared.saves.saved })).toBeVisible();
       await expectFits(page);
       await button(page, m.send.again).click();
       await expect(page.getByText(m.send.done)).toBeVisible();

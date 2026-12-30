@@ -150,6 +150,22 @@
         "folder_renamed": "<who>{{who}}</who> renombró la carpeta <what>{{what}}</what>",
         "folder_deleted": "<who>{{who}}</who> eliminó la carpeta <what>{{what}}</what>"
       },
+      "contract": {
+        "created": "<who>{{who}}</who> creó el contrato <what>{{what}}</what>",
+        "uploaded": "<who>{{who}}</who> subió el contrato <what>{{what}}</what>",
+        "file_replaced": "<who>{{who}}</who> reemplazó el PDF del contrato <what>{{what}}</what>",
+        "sent": "<who>{{who}}</who> envió el contrato <what>{{what}}</what> para firmar",
+        "taken_back": "<who>{{who}}</who> retiró el contrato <what>{{what}}</what>",
+        "signed": "<who>{{who}}</who> firmó el contrato <what>{{what}}</what>",
+        "changes_requested": "<who>{{who}}</who> pidió cambios en el contrato <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> eliminó el contrato <what>{{what}}</what>",
+        "file_downloaded": "<who>{{who}}</who> descargó el PDF del contrato <what>{{what}}</what>"
+      },
+      "contract_template": {
+        "created": "<who>{{who}}</who> creó la plantilla de contrato <what>{{what}}</what>",
+        "updated": "<who>{{who}}</who> editó la plantilla de contrato <what>{{what}}</what>",
+        "deleted": "<who>{{who}}</who> eliminó la plantilla de contrato <what>{{what}}</what>"
+      },
       "report": {
         "work_saved": "<who>{{who}}</who> guardó trabajo en un informe de actividad",
         "requested": "<who>{{who}}</who> solicitó el informe <what>{{what}}</what>",

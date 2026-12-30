@@ -1,0 +1,50 @@
+{
+  "contracts": {
+    "page": {
+      "tabs": "Bereiche des Vertrags",
+      "contract": "Vertrag",
+      "history": "Verlauf",
+      "details": "Details",
+      "createdBy": "Erstellt von",
+      "reminder": "Erinnerung",
+      "noPrice": "Noch kein Preis",
+      "endedOn": "Beendet am",
+      "print": "Drucken oder als PDF sichern",
+      "onPaper": "Dieser Vertrag wurde auf Papier unterschrieben. Das unterschriebene PDF liegt hier.",
+      "pdfSignatures": "Die Unterschriften kommen auf eine letzte Seite dieses PDFs.",
+      "signedOn": "Unterschrieben {{date}}",
+      "notSigned": "Noch nicht unterschrieben",
+      "changesAsked": "Der Kunde wünscht Änderungen",
+      "endsSoon": "Dieser Vertrag endet am {{date}}.",
+      "locked": "Von beiden unterschrieben. Der Text lässt sich nicht mehr ändern.",
+      "goToSignature": "Zur Unterschrift",
+      "readThenSign": "Lesen Sie den Vertrag und unterschreiben Sie am Ende der Seite.",
+      "youAskedChanges": "Sie haben Änderungen gewünscht. Das Team arbeitet daran.",
+      "message": "Nachricht von {{agency}}",
+      "gone": "Dieser Vertrag ist nicht mehr verfügbar. Vielleicht wird er gerade geändert."
+    },
+    "history": {
+      "created": "hat den Entwurf erstellt",
+      "uploaded": "hat das PDF hochgeladen",
+      "sent": "hat ihn zur Unterschrift gesendet",
+      "opened": "hat ihn geöffnet",
+      "changes_requested": "hat Änderungen gewünscht",
+      "taken_back": "hat ihn zurückgeholt",
+      "signed": "hat unterschrieben"
+    },
+    "sign": {
+      "title": "Diesen Vertrag unterschreiben",
+      "help": "Geben Sie Ihren vollständigen Namen ein. Er wird mit Datum und Uhrzeit als Ihre Unterschrift gespeichert.",
+      "fullName": "Vollständiger Name",
+      "jobTitle": "Position",
+      "agree": "Ich habe diesen Vertrag gelesen und stimme ihm zu.",
+      "agreeFirst": "Bestätigen Sie zuerst Ihre Zustimmung.",
+      "submit": "Vertrag unterschreiben"
+    },
+    "askChanges": {
+      "open": "Änderungen wünschen",
+      "label": "Was soll geändert werden?",
+      "submit": "An das Team senden"
+    }
+  }
+}

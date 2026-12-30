@@ -5,6 +5,7 @@ import type { ClientProfile } from "@cpsdesk/contracts";
 import { useCan } from "@/features/auth/use-session";
 import { ClientContentPanel } from "@/features/content/profile/client-content-panel";
 import { ClientLeadSource } from "@/features/inquiries/slots/client-lead-source";
+import { ClientContractsPanel } from "@/features/contracts/profile/client-contracts-panel";
 import { ClientFilesPanel } from "@/features/files/profile/client-files-panel";
 import { ClientFormsPanels } from "@/features/forms/profile/client-forms-panel";
 import { ClientMeetingsPanel } from "@/features/meetings/staff/client-meetings-panel";
@@ -67,6 +68,7 @@ function Profile({ client }: { client: ClientProfile }) {
       {can("pages.projects") && <ClientSchedulePanel clientId={client.id} />}
       <ClientMeetingsPanel clientId={client.id} />
       <ClientFilesPanel clientId={client.id} />
+      <ClientContractsPanel clientId={client.id} />
       {can("pages.content") && <ClientContentPanel clientId={client.id} />}
       <ClientFormsPanels clientId={client.id} />
     </>

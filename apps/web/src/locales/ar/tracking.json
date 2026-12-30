@@ -40,7 +40,7 @@
       "forms": "النماذج",
       "inquiries": "الاستفسارات",
       "meetings": "المواعيد",
-      "files": "الملفات",
+      "files": "المستندات",
       "reports": "تقارير النشاط",
       "announcements": "الإعلانات",
       "account": "الدخول والحساب",
@@ -134,6 +134,12 @@
         "returned": "أُعيد للتعديل",
         "completed": "مكتمل",
         "withdrawn": "مسحوب"
+      },
+      "contract": {
+        "draft": "مسودة",
+        "waiting": "بانتظار التوقيع",
+        "changes": "طُلبت تعديلات",
+        "signed": "موقّع"
       },
       "inquiry": {
         "open": "مفتوح",

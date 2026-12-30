@@ -33,7 +33,6 @@
       "title": "Titolo",
       "titlePlaceholder": "Contatti con i clienti della settimana",
       "titleRequired": "Dai un titolo al report.",
-      "optional": "Facoltativo",
       "reviewers": "Revisori",
       "reviewersHint": "Aggiungi revisori (ne basta uno)",
       "noReviewers": "Nessun revisore scelto.",

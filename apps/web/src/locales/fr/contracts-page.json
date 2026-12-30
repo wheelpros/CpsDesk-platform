@@ -1,0 +1,50 @@
+{
+  "contracts": {
+    "page": {
+      "tabs": "Sections du contrat",
+      "contract": "Contrat",
+      "history": "Historique",
+      "details": "Détails",
+      "createdBy": "Créé par",
+      "reminder": "Rappel",
+      "noPrice": "Pas encore de prix",
+      "endedOn": "Terminé le",
+      "print": "Imprimer ou enregistrer en PDF",
+      "onPaper": "Ce contrat a été signé sur papier. Le PDF signé est conservé ici.",
+      "pdfSignatures": "Les signatures sont ajoutées sur une dernière page de ce PDF.",
+      "signedOn": "Signé {{date}}",
+      "notSigned": "Pas encore signé",
+      "changesAsked": "Le client a demandé des modifications",
+      "endsSoon": "Ce contrat se termine le {{date}}.",
+      "locked": "Signé par les deux parties. Le texte ne peut plus être modifié.",
+      "goToSignature": "Aller à la signature",
+      "readThenSign": "Lisez le contrat, puis signez-le en bas de la page.",
+      "youAskedChanges": "Vous avez demandé des modifications. L’équipe s’en occupe.",
+      "message": "Message de {{agency}}",
+      "gone": "Ce contrat n’est plus disponible. L’équipe est peut-être en train de le modifier."
+    },
+    "history": {
+      "created": "a créé le brouillon",
+      "uploaded": "a importé le PDF",
+      "sent": "l’a envoyé pour signature",
+      "opened": "l’a ouvert",
+      "changes_requested": "a demandé des modifications",
+      "taken_back": "l’a repris",
+      "signed": "l’a signé"
+    },
+    "sign": {
+      "title": "Signer ce contrat",
+      "help": "Saisissez votre nom complet. Il est enregistré avec la date et l’heure comme signature.",
+      "fullName": "Nom complet",
+      "jobTitle": "Fonction",
+      "agree": "J’ai lu ce contrat et j’en accepte les termes.",
+      "agreeFirst": "Confirmez d’abord votre accord.",
+      "submit": "Signer le contrat"
+    },
+    "askChanges": {
+      "open": "Demander des modifications",
+      "label": "Que faut-il modifier ?",
+      "submit": "Envoyer à l’équipe"
+    }
+  }
+}

@@ -31,7 +31,7 @@ export function PrivateDemoStatus({ copy }: { copy: NonNullable<Agency["demoCopy
 
 function PageAllowance() {
   const { t } = useTranslation();
-  const counter = pageAllowance(useLocation().pathname);
+  const counter = pageAllowance(useLocation().href);
   const { data: allowance } = useQuery(demoAllowanceQuery);
   if (counter === "look-only") return <p>{t("demo.lookOnly")}</p>;
   const left = counter && allowance?.[counter];

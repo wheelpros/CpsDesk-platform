@@ -22,7 +22,7 @@
       "calendar": "Calendrier",
       "content": "Contenu",
       "projects": "Projets",
-      "files": "Fichiers",
+      "files": "Documents",
       "leads": "Prospects",
       "clients": "Clients",
       "announcements": "Annonces",
@@ -104,6 +104,12 @@
         "shared_many": "{{count}} nouveaux fichiers vous attendent",
         "shared_other": "{{count}} nouveaux fichiers vous attendent"
       },
+      "contracts": {
+        "to_sign": "<b>{{title}}</b> attend votre signature",
+        "signed": "<b>{{actor}}</b> a signé <b>{{title}}</b>",
+        "changes_requested": "<b>{{actor}}</b> a demandé des modifications de <b>{{title}}</b>",
+        "ending": "<b>{{title}}</b> prend fin le <t>{{when}}</t>"
+      },
       "leads": {
         "new": "Nouveau prospect via <b>{{inquiry}}</b> : <b>{{name}}</b>"
       },
@@ -147,7 +153,7 @@
         "calendar": "Demandes, réservations et changements",
         "content": "Publications à approuver et décisions",
         "projects": "Équipes et phases publiées",
-        "files": "Fichiers partagés avec vous",
+        "files": "Fichiers partagés et contrats",
         "leads": "Nouveaux prospects sur vos demandes",
         "clients": "Chargés de compte et inscriptions",
         "announcements": "Messages de votre agence",

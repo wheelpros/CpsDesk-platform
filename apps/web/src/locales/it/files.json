@@ -1,27 +1,21 @@
 {
   "files": {
-    "staff": {
-      "subtitle": "I tuoi file e quelli che il team ha condiviso con te.",
-      "dropHint": "Rilascia i file in un punto qualsiasi della pagina, fino a 50 MB ciascuno."
-    },
-    "client": {
-      "title": "File",
-      "subtitle": "I file che {{agency}} ha condiviso con il tuo team."
-    },
     "pager": "Pagine dei file",
     "open": "Apri {{name}}",
+    "openShort": "Apri",
     "download": "Scarica {{name}}",
     "downloadShort": "Scarica",
+    "added": "Aggiunto {{date}}",
+    "figures": "Numeri dei file",
     "more": "Altro per {{name}}",
     "listSeparator": ", ",
     "search": {
       "staff": "Cerca file e cartelle",
-      "client": "Cerca file",
-      "short": "Cerca"
+      "client": "Cerca file"
     },
     "kind": {
       "pdf": "PDF",
-      "document": "Documenti",
+      "document": "Documenti di testo",
       "sheet": "Fogli di calcolo",
       "image": "Immagini",
       "media": "Video e audio",
@@ -40,10 +34,6 @@
       "largest": "Più grandi"
     },
     "filters": {
-      "label": "Filtri",
-      "labelActive_one": "Filtri, {{count}} attivo",
-      "labelActive_many": "Filtri, {{count}} attivi",
-      "labelActive_other": "Filtri, {{count}} attivi",
       "folder": "Cartella",
       "type": "Tipo",
       "allTypes": "Tutti i tipi",
@@ -52,7 +42,6 @@
       "client": "Cliente",
       "anyClient": "Qualsiasi cliente",
       "sort": "Ordina per",
-      "clear": "Cancella tutto",
       "show_one": "Mostra {{count}} file",
       "show_many": "Mostra {{count}} file",
       "show_other": "Mostra {{count}} file"
@@ -65,8 +54,6 @@
     },
     "empty": {
       "none": "Ancora nessun file",
-      "noMatch": "Nessun file corrisponde",
-      "noMatchHint": "Prova un'altra ricerca o cancella i filtri.",
       "staffHint": "Carica il tuo primo file o rilascialo su questa pagina.",
       "clientHint": "I file condivisi con te appariranno qui."
     },

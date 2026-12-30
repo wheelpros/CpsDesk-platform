@@ -40,7 +40,9 @@
       "searchClients": "Search clients",
       "noClients": "No clients found.",
       "sort": "Sort",
-      "clear": "Clear filters"
+      "clear": "Clear filters",
+      "show_one": "Show {{count}} post",
+      "show_other": "Show {{count}} posts"
     },
     "sort": {
       "newest": "Newest",

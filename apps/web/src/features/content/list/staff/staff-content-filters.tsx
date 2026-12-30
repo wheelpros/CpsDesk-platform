@@ -47,7 +47,11 @@ export function StaffContentFilters(props: StaffContentFiltersProps) {
     return (
       <div className="flex items-center gap-2 border-b border-line px-4 py-3.5">
         <div className="min-w-0 flex-1">{search}</div>
-        <FiltersDialog active={filters.active} total={total} onClear={filters.clear}>
+        <FiltersDialog
+          active={filters.active}
+          onClear={filters.clear}
+          showLabel={t("content.filters.show", { count: total ?? 0 })}
+        >
           <FilterChips
             legend={t("content.filters.type")}
             allLabel={t("content.filters.allTypes")}

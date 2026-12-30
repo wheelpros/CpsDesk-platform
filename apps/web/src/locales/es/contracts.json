@@ -1,0 +1,126 @@
+{
+  "contracts": {
+    "new": "Nuevo contrato",
+    "untitled": "Contrato sin título",
+    "title": "Título del contrato",
+    "startsOn": "Fecha de inicio",
+    "endsOn": "Fecha de fin",
+    "value": "Importe",
+    "language": "Idioma del contrato",
+    "pager": "Páginas de contratos",
+    "backToList": "Volver a contratos",
+    "notFound": "Este contrato no está disponible. Puede que se haya eliminado.",
+    "status": {
+      "draft": "Borrador",
+      "waiting": "Pendiente de firma",
+      "changes": "Cambios solicitados",
+      "signed": "Firmado",
+      "ending": "Termina pronto",
+      "ended": "Finalizado"
+    },
+    "type": {
+      "project": "Contrato de proyecto",
+      "service": "Contrato de servicios",
+      "consultancy": "Contrato de consultoría",
+      "supply": "Contrato de suministro",
+      "support": "Contrato de mantenimiento",
+      "partnership": "Contrato de colaboración",
+      "other": "Otro"
+    },
+    "sort": {
+      "newest": "Más recientes",
+      "ends": "Terminan antes",
+      "title": "Título"
+    },
+    "figures": {
+      "label": "Cifras de contratos",
+      "waiting": "Pendiente de firma",
+      "signed": "Firmados y vigentes",
+      "ending": "Terminan en 30 días",
+      "draft": "Borradores"
+    },
+    "filters": {
+      "client": "Cliente",
+      "anyClient": "Cualquier cliente",
+      "status": "Estado",
+      "allStatuses": "Todos los estados",
+      "type": "Tipo",
+      "allTypes": "Todos los tipos",
+      "sort": "Ordenar por",
+      "show_one": "Mostrar {{count}} contrato",
+      "show_many": "Mostrar {{count}} contratos",
+      "show_other": "Mostrar {{count}} contratos"
+    },
+    "search": {
+      "staff": "Buscar por título, cliente o referencia",
+      "client": "Buscar por título o referencia"
+    },
+    "card": {
+      "noEnd": "Sin fecha de fin aún",
+      "ends": "Termina {{date}}",
+      "ended": "Finalizado {{date}}",
+      "onPaper": "Firmado en papel",
+      "signed": "{{signed}} de 2 firmados"
+    },
+    "empty": {
+      "title": "Aún no hay contratos",
+      "creatorHint": "Escribe tu primer contrato o sube uno que ya tengas.",
+      "staffHint": "Los contratos con tus clientes aparecerán aquí.",
+      "clientHint": "Los contratos que te envíen aparecerán aquí."
+    },
+    "toSign": {
+      "label": "Contratos por firmar",
+      "title": "Falta tu firma",
+      "body": "Léelo y luego fírmalo o pide cambios.",
+      "action": "Leer y firmar"
+    },
+    "profile": {
+      "hint": "Todos los contratos con este cliente.",
+      "none": "No hay contratos con este cliente."
+    },
+    "menu": {
+      "label": "Acciones de {{title}}",
+      "open": "Abrir",
+      "edit": "Editar",
+      "renew": "Renovar",
+      "copy": "Hacer una copia"
+    },
+    "delete": {
+      "draft": {
+        "title": "¿Eliminar este borrador?",
+        "action": "Eliminar borrador"
+      },
+      "paper": {
+        "title": "¿Eliminar este contrato?",
+        "action": "Eliminar contrato"
+      },
+      "body": "{{title}} se eliminará para siempre. No se puede deshacer."
+    },
+    "takeBack": {
+      "action": "Retirar",
+      "title": "¿Retirar este contrato?",
+      "body": "{{client}} no lo verá hasta que lo envíes de nuevo. Se borra cualquier firma ya hecha."
+    },
+    "toast": {
+      "copied": "Copiado en un borrador nuevo",
+      "renewed": "Se creó un borrador con las fechas siguientes",
+      "deleted": "{{title}} eliminado",
+      "sent": "Enviado a {{client}} para firmar",
+      "added": "Contrato añadido",
+      "uploaded": "PDF subido",
+      "replaced": "PDF reemplazado",
+      "takenBack": "Contrato retirado",
+      "signed": "Contrato firmado",
+      "changesAsked": "Tus cambios se enviaron al equipo",
+      "templateSaved": "Plantilla guardada"
+    },
+    "errors": {
+      "notAllowed": "No puedes hacer esto con este contrato.",
+      "changed": "Este contrato ha cambiado. Recarga la página e inténtalo de nuevo.",
+      "incomplete": "Faltan partes por completar antes de enviar.",
+      "signer": "Esta persona ya no puede firmar. Elige a otra.",
+      "templateChanged": "Esta plantilla ha cambiado. Recarga la página e inténtalo de nuevo.",
+      "templateLimit": "Has llegado al máximo de plantillas. Elimina una primero."
+    }
+  }
+}

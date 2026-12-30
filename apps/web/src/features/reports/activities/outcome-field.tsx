@@ -2,7 +2,7 @@ import { REPORT_ANSWER_MAX_LENGTH } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
 import { FormField } from "@/shared/ui/form-field";
 import { Textarea } from "@/shared/ui/textarea";
-import { OptionalTag } from "../common/optional-tag";
+import { OptionalTag } from "@/shared/ui/optional-tag";
 
 export interface OutcomeFieldProps {
   value: string;

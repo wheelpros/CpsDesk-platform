@@ -34,7 +34,6 @@ export function TrackingToolbar(props: TrackingToolbarProps) {
         </div>
         <FiltersDialog
           active={active}
-          total={props.total}
           onClear={props.clear}
           showLabel={t("tracking.filters.show", { count: props.total ?? 0 })}
         >

@@ -1,0 +1,125 @@
+{
+  "contracts": {
+    "new": "Neuer Vertrag",
+    "untitled": "Vertrag ohne Titel",
+    "title": "Vertragstitel",
+    "startsOn": "Startdatum",
+    "endsOn": "Enddatum",
+    "value": "Wert",
+    "language": "Vertragssprache",
+    "pager": "Seiten der Verträge",
+    "backToList": "Zurück zu den Verträgen",
+    "notFound": "Dieser Vertrag ist nicht verfügbar. Vielleicht wurde er gelöscht.",
+    "status": {
+      "draft": "Entwurf",
+      "waiting": "Wartet auf Unterschrift",
+      "changes": "Änderungen gewünscht",
+      "signed": "Unterschrieben",
+      "ending": "Endet bald",
+      "ended": "Beendet"
+    },
+    "type": {
+      "project": "Projektvertrag",
+      "service": "Dienstleistungsvertrag",
+      "consultancy": "Beratungsvertrag",
+      "supply": "Liefervertrag",
+      "support": "Wartungsvertrag",
+      "partnership": "Partnerschaftsvertrag",
+      "other": "Andere"
+    },
+    "sort": {
+      "newest": "Neueste",
+      "ends": "Enden zuerst",
+      "title": "Titel"
+    },
+    "figures": {
+      "label": "Vertragszahlen",
+      "waiting": "Wartet auf Unterschrift",
+      "signed": "Unterschrieben und aktiv",
+      "ending": "Enden in 30 Tagen",
+      "draft": "Entwürfe"
+    },
+    "filters": {
+      "client": "Kunde",
+      "anyClient": "Alle Kunden",
+      "status": "Status",
+      "allStatuses": "Alle Status",
+      "type": "Art",
+      "allTypes": "Alle Arten",
+      "sort": "Sortieren nach",
+      "show_one": "{{count}} Vertrag anzeigen",
+      "show_other": "{{count}} Verträge anzeigen"
+    },
+    "search": {
+      "staff": "Nach Titel, Kunde oder Nummer suchen",
+      "client": "Nach Titel oder Nummer suchen"
+    },
+    "card": {
+      "noEnd": "Noch kein Enddatum",
+      "ends": "Endet {{date}}",
+      "ended": "Beendet {{date}}",
+      "onPaper": "Auf Papier unterschrieben",
+      "signed": "{{signed}} von 2 unterschrieben"
+    },
+    "empty": {
+      "title": "Noch keine Verträge",
+      "creatorHint": "Schreiben Sie Ihren ersten Vertrag oder laden Sie einen vorhandenen hoch.",
+      "staffHint": "Verträge mit Ihren Kunden erscheinen hier.",
+      "clientHint": "An Sie gesendete Verträge erscheinen hier."
+    },
+    "toSign": {
+      "label": "Zu unterschreibende Verträge",
+      "title": "Ihre Unterschrift fehlt noch",
+      "body": "Lesen Sie ihn, dann unterschreiben Sie oder bitten um Änderungen.",
+      "action": "Lesen und unterschreiben"
+    },
+    "profile": {
+      "hint": "Alle Verträge mit diesem Kunden.",
+      "none": "Keine Verträge mit diesem Kunden."
+    },
+    "menu": {
+      "label": "Aktionen für {{title}}",
+      "open": "Öffnen",
+      "edit": "Bearbeiten",
+      "renew": "Verlängern",
+      "copy": "Kopie erstellen"
+    },
+    "delete": {
+      "draft": {
+        "title": "Diesen Entwurf löschen?",
+        "action": "Entwurf löschen"
+      },
+      "paper": {
+        "title": "Diesen Vertrag löschen?",
+        "action": "Vertrag löschen"
+      },
+      "body": "{{title}} wird endgültig gelöscht. Das lässt sich nicht rückgängig machen."
+    },
+    "takeBack": {
+      "action": "Zurückholen",
+      "title": "Diesen Vertrag zurückholen?",
+      "body": "{{client}} sieht ihn erst wieder, wenn Sie ihn erneut senden. Eine vorhandene Unterschrift wird entfernt."
+    },
+    "toast": {
+      "copied": "In einen neuen Entwurf kopiert",
+      "renewed": "Ein neuer Entwurf mit den nächsten Daten wurde erstellt",
+      "deleted": "{{title}} gelöscht",
+      "sent": "Zur Unterschrift an {{client}} gesendet",
+      "added": "Vertrag hinzugefügt",
+      "uploaded": "PDF hochgeladen",
+      "replaced": "PDF ersetzt",
+      "takenBack": "Vertrag zurückgeholt",
+      "signed": "Vertrag unterschrieben",
+      "changesAsked": "Ihre Änderungswünsche wurden an das Team gesendet",
+      "templateSaved": "Vorlage gespeichert"
+    },
+    "errors": {
+      "notAllowed": "Das ist bei diesem Vertrag nicht möglich.",
+      "changed": "Dieser Vertrag wurde geändert. Laden Sie die Seite neu und versuchen Sie es noch einmal.",
+      "incomplete": "Vor dem Senden müssen noch einige Teile ausgefüllt werden.",
+      "signer": "Diese Person kann nicht mehr unterschreiben. Wählen Sie jemand anderen.",
+      "templateChanged": "Diese Vorlage wurde geändert. Laden Sie die Seite neu und versuchen Sie es noch einmal.",
+      "templateLimit": "Sie haben die Höchstzahl an Vorlagen erreicht. Löschen Sie zuerst eine."
+    }
+  }
+}

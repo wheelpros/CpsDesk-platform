@@ -7,8 +7,7 @@
     "projectManagement": "Gestione progetti",
     "inquiries": "Richieste",
     "clientsManagement": "Gestione clienti",
-    "files": "File",
-    "myFiles": "File",
+    "documents": "Documenti",
     "appointments": "Appuntamenti",
     "messages": "Messaggi",
     "notifications": "Notifiche",
@@ -62,6 +61,13 @@
     "more": "Altro",
     "moreActions": "Altre azioni",
     "save": "Salva",
+    "optional": "Facoltativo",
+    "saves": {
+      "saving": "Salvataggio…",
+      "saved": "Salvato",
+      "notSaved": "Non salvato",
+      "retry": "Riprova"
+    },
     "typeToConfirm": "Scrivi {{word}} per confermare",
     "leave": "Esci",
     "stay": "Continua a lavorare",
@@ -79,6 +85,16 @@
       "label": "Vista",
       "grid": "Griglia",
       "list": "Elenco"
+    },
+    "filters": {
+      "label": "Filtri",
+      "labelActive_one": "Filtri, {{count}} attivo",
+      "labelActive_many": "Filtri, {{count}} attivi",
+      "labelActive_other": "Filtri, {{count}} attivi",
+      "clear": "Cancella tutto",
+      "search": "Cerca",
+      "noMatch": "Nessun risultato",
+      "noMatchHint": "Prova un'altra ricerca o cancella i filtri."
     },
     "dictation": {
       "start": "Detta",

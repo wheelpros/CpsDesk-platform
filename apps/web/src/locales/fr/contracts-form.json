@@ -1,0 +1,168 @@
+{
+  "contracts": {
+    "client": {
+      "label": "Client",
+      "choose": "Choisir un client",
+      "search": "Rechercher par nom ou e-mail",
+      "none": "Aucun client trouvé.",
+      "required": "Choisissez d’abord le client.",
+      "locked": "Ce contrat a déjà été envoyé au client, il n’est donc plus possible d’en changer."
+    },
+    "form": {
+      "newTitle": "Nouveau contrat",
+      "editTitle": "Modifier le contrat",
+      "subtitle": "Répondez à une question à la fois. Tout est enregistré pendant la saisie.",
+      "preview": "Aperçu",
+      "skip": "Passer pour l’instant",
+      "stepsLabel": "Questions",
+      "position": "Question {{number}} sur {{total}}",
+      "soFar": "Votre contrat jusqu’ici",
+      "notSet": "À définir",
+      "sections": "Sections",
+      "writeThis": "Rédigez cette partie",
+      "pickDate": "Choisissez une date",
+      "endBeforeStart": "La fin doit être après le début",
+      "lengthLabel": "Durée",
+      "months_one": "{{count}} mois",
+      "months_many": "{{count}} mois",
+      "months_other": "{{count}} mois",
+      "leaveOut": "Exclure",
+      "parties": {
+        "firstParty": "Première partie",
+        "secondParty": "Seconde partie"
+      },
+      "stale": {
+        "body": "Quelqu’un d’autre a modifié ce contrat. Vos dernières modifications ne sont pas enregistrées.",
+        "reload": "Charger la dernière version"
+      },
+      "steps": {
+        "client": {
+          "question": "Pour qui est ce contrat ?",
+          "help": "Ses informations viennent du profil client."
+        },
+        "name": {
+          "question": "Comment l’appeler ?",
+          "help": "Le client voit ce nom dans le portail."
+        },
+        "work": {
+          "question": "Que ferez-vous pour le client ?",
+          "help": "Quelques phrases simples suffisent."
+        },
+        "money": {
+          "question": "Quel est le prix et quand est-il payé ?",
+          "help": "D’abord le total, puis chaque paiement."
+        },
+        "dates": {
+          "question": "Quelle est la durée du contrat ?",
+          "help": "Choisissez une durée ou fixez vous-même la fin."
+        },
+        "revisions": {
+          "question": "Combien de séries de révisions sont incluses ?",
+          "help": "Au-delà, il faut un accord séparé."
+        },
+        "more": {
+          "question": "Voulez-vous ajouter autre chose ?",
+          "help": "Les sections de base sont déjà là. Appuyez sur le plus seulement s’il en faut d’autres."
+        },
+        "send": {
+          "question": "Prêt à envoyer ?",
+          "help": "Choisissez les signataires, puis envoyez-le au client."
+        }
+      },
+      "more": {
+        "add": "Ajouter une section",
+        "addHelp": "Ajoutez seulement celles qu’il vous faut.",
+        "addAll": "Tout ajouter",
+        "done": "Terminé",
+        "writeOwn": "Écrire votre propre section",
+        "writeOwnHelp": "Pour tout ce que la liste ne couvre pas.",
+        "remove": "Retirer",
+        "removeNamed": "Retirer {{title}}",
+        "removed": "{{title}} retiré",
+        "about": {
+          "confidentiality": "Protège les informations partagées par les parties.",
+          "ownership": "À qui appartiennent les travaux existants et nouveaux.",
+          "termination": "Comment et quand y mettre fin plus tôt.",
+          "breach": "Ce qui se passe si une condition n’est pas respectée.",
+          "liability": "Responsabilité des pertes et réclamations.",
+          "disputes": "Comment les désaccords sont traités.",
+          "law": "Le droit et les tribunaux compétents.",
+          "amendments": "Comment les conditions elles-mêmes peuvent changer."
+        },
+        "own": {
+          "title": "Titre de la section",
+          "titleHint": "Le sujet de la section",
+          "text": "Texte de la section",
+          "textHint": "Ce que les deux parties conviennent"
+        }
+      },
+      "send": {
+        "allSet": "Tout est prêt à être envoyé.",
+        "missing": "À remplir avant l’envoi :",
+        "card": "Envoyer pour signature",
+        "submit": "Envoyer pour signature",
+        "noClientSigner": "Personne chez ce client ne peut encore se connecter. Invitez d’abord quelqu’un depuis son profil.",
+        "staffSigner": "Signe pour votre agence",
+        "clientSigner": "Signe pour le client",
+        "you": "vous",
+        "message": "Message au client",
+        "messageHint": "Visible dans l’e-mail et le portail",
+        "reminder": "Nous prévenir avant la fin",
+        "signsNow": "L’envoi ajoute votre signature. Le texte est alors verrouillé, et vous pouvez le reprendre tant que le client n’a pas signé.",
+        "signsLater": "Les deux signataires sont sollicités par e-mail. Le texte reste verrouillé jusqu’à ce que vous le repreniez."
+      }
+    },
+    "reminder": {
+      "days_one": "{{count}} jour avant",
+      "days_many": "{{count}} jours avant",
+      "days_other": "{{count}} jours avant",
+      "none": "Aucun rappel"
+    },
+    "upload": {
+      "title": "Importer un PDF",
+      "subtitle": "Utilisez un contrat que vous avez déjà en PDF.",
+      "kind": "De quoi s’agit-il ?",
+      "add": "Ajouter le contrat",
+      "continue": "Continuer",
+      "choose": "Choisir un PDF",
+      "replace": "Remplacer",
+      "fileRule": "Un PDF, {{size}} Mo maximum",
+      "wrongType": "Ce fichier n’est pas un PDF. Choisissez un PDF.",
+      "tooBig": "Ce PDF dépasse {{size}} Mo.",
+      "required": "Ajoutez le PDF.",
+      "pdf": {
+        "title": "Importer un PDF à signer",
+        "hint": "Envoyez votre PDF et recueillez les signatures ici.",
+        "file": "PDF à signer"
+      },
+      "paper": {
+        "title": "Déjà signé sur papier",
+        "hint": "Importez le PDF signé pour le garder ici.",
+        "file": "PDF signé"
+      }
+    },
+    "templates": {
+      "title": "Modèles",
+      "subtitle": "Partez de votre texte habituel ou modifiez-le.",
+      "formSubtitle": "Écrivez ce qui reste identique. Ce que vous laissez vide se remplit dans chaque contrat.",
+      "new": "Nouveau modèle",
+      "edit": "Modifier le modèle",
+      "name": "Nom du modèle",
+      "save": "Enregistrer le modèle",
+      "use": "Utiliser le modèle",
+      "useNamed": "Utiliser le modèle : {{name}}",
+      "editNamed": "Modifier : {{name}}",
+      "starters": {
+        "website": "Projet de site web",
+        "service": "Service mensuel",
+        "support": "Formule d’assistance"
+      },
+      "delete": {
+        "action": "Supprimer le modèle",
+        "title": "Supprimer ce modèle ?",
+        "body": "{{name}} sera supprimé définitivement. Les contrats qui en sont issus sont conservés.",
+        "done": "{{name}} supprimé"
+      }
+    }
+  }
+}

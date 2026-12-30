@@ -1,0 +1,166 @@
+{
+  "contracts": {
+    "client": {
+      "label": "Client",
+      "choose": "Choose a client",
+      "search": "Search by name or email",
+      "none": "No client matches.",
+      "required": "Choose the client first.",
+      "locked": "This contract has already been with the client, so the client can’t be changed."
+    },
+    "form": {
+      "newTitle": "New contract",
+      "editTitle": "Edit contract",
+      "subtitle": "Answer one question at a time. Everything is saved as you type.",
+      "preview": "Preview",
+      "skip": "Skip for now",
+      "stepsLabel": "Questions",
+      "position": "Question {{number}} of {{total}}",
+      "soFar": "Your contract so far",
+      "notSet": "Not set yet",
+      "sections": "Sections",
+      "writeThis": "Write this part",
+      "pickDate": "Pick a date",
+      "endBeforeStart": "The end has to be after the start",
+      "lengthLabel": "Length",
+      "months_one": "{{count}} month",
+      "months_other": "{{count}} months",
+      "leaveOut": "Leave out",
+      "parties": {
+        "firstParty": "First party",
+        "secondParty": "Second party"
+      },
+      "stale": {
+        "body": "Someone else changed this contract, so your last changes aren’t saved.",
+        "reload": "Load the latest"
+      },
+      "steps": {
+        "client": {
+          "question": "Who is this contract for?",
+          "help": "Their details are filled in from the client profile."
+        },
+        "name": {
+          "question": "What should it be called?",
+          "help": "The client sees this name in the portal."
+        },
+        "work": {
+          "question": "What will you do for them?",
+          "help": "A few plain sentences are enough."
+        },
+        "money": {
+          "question": "How much is it, and when is it paid?",
+          "help": "Give the total first, then each payment."
+        },
+        "dates": {
+          "question": "When does it run?",
+          "help": "Pick a length, or set the end date yourself."
+        },
+        "revisions": {
+          "question": "How many revision rounds are included?",
+          "help": "Anything more needs a separate agreement."
+        },
+        "more": {
+          "question": "Do you want to add anything else?",
+          "help": "The basic sections are already in. Press the plus only if you need more."
+        },
+        "send": {
+          "question": "Ready to send?",
+          "help": "Choose who signs, then send it to the client."
+        }
+      },
+      "more": {
+        "add": "Add a section",
+        "addHelp": "Add only the ones you need.",
+        "addAll": "Add all",
+        "done": "Done",
+        "writeOwn": "Write your own section",
+        "writeOwnHelp": "For anything the list does not cover.",
+        "remove": "Remove",
+        "removeNamed": "Remove {{title}}",
+        "removed": "{{title}} removed",
+        "about": {
+          "confidentiality": "Protects information the parties share.",
+          "ownership": "Who owns existing and new work.",
+          "termination": "How and when it can be ended early.",
+          "breach": "What happens when a term is not met.",
+          "liability": "Responsibility for losses and claims.",
+          "disputes": "How disagreements are handled.",
+          "law": "The law and courts that apply.",
+          "amendments": "How the terms themselves can change."
+        },
+        "own": {
+          "title": "Section title",
+          "titleHint": "What the section is about",
+          "text": "Section text",
+          "textHint": "What both sides agree on"
+        }
+      },
+      "send": {
+        "allSet": "Everything is ready to send.",
+        "missing": "Fill these in before sending:",
+        "card": "Send for signature",
+        "submit": "Send for signature",
+        "noClientSigner": "This client has no one who can sign in yet. Invite someone from their profile first.",
+        "staffSigner": "Signs for your agency",
+        "clientSigner": "Signs for the client",
+        "you": "you",
+        "message": "Message to the client",
+        "messageHint": "Shown in the email and in the portal",
+        "reminder": "Remind us before it ends",
+        "signsNow": "Sending adds your signature. The text is then locked, and you can take it back to change it until the client signs.",
+        "signsLater": "Both signers are asked by email. The text is then locked until you take it back."
+      }
+    },
+    "reminder": {
+      "days_one": "{{count}} day before",
+      "days_other": "{{count}} days before",
+      "none": "No reminder"
+    },
+    "upload": {
+      "title": "Upload PDF",
+      "subtitle": "Use a contract you already have as a PDF.",
+      "kind": "What is it?",
+      "add": "Add contract",
+      "continue": "Continue",
+      "choose": "Choose PDF",
+      "replace": "Replace",
+      "fileRule": "One PDF, up to {{size}} MB",
+      "wrongType": "This isn’t a PDF. Choose a PDF.",
+      "tooBig": "This PDF is over {{size}} MB.",
+      "required": "Add the PDF.",
+      "pdf": {
+        "title": "Upload a PDF to sign",
+        "hint": "Send your own PDF and collect signatures here.",
+        "file": "PDF to sign"
+      },
+      "paper": {
+        "title": "Already signed on paper",
+        "hint": "Upload the signed PDF to keep it here.",
+        "file": "Signed PDF"
+      }
+    },
+    "templates": {
+      "title": "Templates",
+      "subtitle": "Start from your standard wording, or change it.",
+      "formSubtitle": "Write what stays the same. What you leave empty is filled in for each contract.",
+      "new": "New template",
+      "edit": "Edit template",
+      "name": "Template name",
+      "save": "Save template",
+      "use": "Use template",
+      "useNamed": "Use template: {{name}}",
+      "editNamed": "Edit: {{name}}",
+      "starters": {
+        "website": "Website project",
+        "service": "Monthly service",
+        "support": "Support plan"
+      },
+      "delete": {
+        "action": "Delete template",
+        "title": "Delete this template?",
+        "body": "{{name}} will be deleted for good. Contracts made from it are kept.",
+        "done": "{{name}} deleted"
+      }
+    }
+  }
+}
