@@ -114,6 +114,8 @@ Staff read the contracts of the clients they can see. Writing, sending and takin
 - **A contract** is written in eight steps and saved as it is typed, or is a PDF: one still to be signed here, or one already signed on paper. The sections, their order and what each needs before sending are defined once, in `packages/contracts/src/client-contracts/sections.ts`.
 - **Its language** is chosen for each contract, whatever language its readers use. The standard wording is in `contracts-wording.json` in all six languages.
 - **Signing** is typing your name and agreeing. Each side signs once, and the sender's own signature is added as they send it. Once sent the text is locked. The client can ask for changes, and the team can take it back until the client signs.
+- **The dashboard** says what waits for your signature, to staff and clients, and tells staff which contracts end within 30 days.
+- **Connected apps** can read contracts, write drafts, send them and take them back once those areas are switched on. They never sign ([page tools](docs/engineering/mcp-page-tools.md)).
 - **A reminder** goes to the team, not the client, once before a signed contract ends. Renewing makes a new draft with the next dates.
 
 ## Client forms

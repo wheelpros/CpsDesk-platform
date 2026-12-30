@@ -8,7 +8,7 @@ A contract is `draft`, `waiting`, `changes` or `signed`. "Ended" and "ending soo
 
 Every signature belongs to the version that was on screen. Each request names that version, and one made from an older page is refused. Sending locks the text. Taking a contract back, or the client asking for changes, clears the signatures, because nobody agreed to what comes next. After both sides have signed, the text can't change and the contract can't be deleted. Paper contracts are the exception to deleting: nobody signed them here, so a wrong upload can be taken out.
 
-Either side may sign first. The sender signs as they send when they are the one who signs. If the colleague asked to sign has been deactivated, the Director can sign. If the client's signer has left, their company's owner can.
+Either side may sign first. The sender signs as they send when they are the one who signs. Connected apps can write, send and take back a contract but never sign one, so a contract sent through an app waits for the sender's signature too. If the colleague asked to sign has been deactivated, the Director can sign. If the client's signer has left, their company's owner can.
 
 The text is stored as fields by section, not as a finished page. The same parts are drawn on the form, the preview, the page and in print, and headings follow the contract's own language. "Print or save as PDF" uses the browser's print window, so no server renders pages. An uploaded PDF is never changed. Its signatures are added on a last page when it is printed.
 
