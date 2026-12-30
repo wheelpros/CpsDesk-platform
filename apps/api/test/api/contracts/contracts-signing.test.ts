@@ -174,7 +174,7 @@ describe("a colleague who signs for the agency", () => {
 });
 
 describe("a signer who was deactivated", () => {
-  it("leaves the signature to the Director", async () => {
+  it("leaves the signature to the Director, at the top of their list", async () => {
     const { f, use, director, client } = test();
     const leaver = await f.staff("admin", "Lina Leaver");
     const sent = await use.send(director, await use.create(director), {
@@ -185,6 +185,9 @@ describe("a signer who was deactivated", () => {
     await f.call(director, "PUT", `/api/settings/staff/${leaver.id}/active`, deactivate);
     const waiting = await use.detail(director, sent.id);
     expect(waiting.can.sign).toBe(true);
+    await use.create(director, { title: "A newer draft" });
+    for (const sort of ["newest", "title"])
+      expect((await use.list(director, `?sort=${sort}`)).items[0]!.id).toBe(sent.id);
     const signed = await use.sign(director, "agency", waiting);
     expect(replyOf(signed, contractDetailSchema).status).toBe("signed");
   });

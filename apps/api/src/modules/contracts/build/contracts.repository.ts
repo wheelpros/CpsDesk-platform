@@ -11,6 +11,7 @@ import {
   clientAccounts,
   contracts,
   count,
+  desc,
   eq,
   ilike,
   or,
@@ -41,6 +42,7 @@ interface StaffCard extends ContractCard {
 export class ContractsRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
+  /** What waits for the viewer's signature first, then as they sorted it. */
   async page(agencyId: string, viewer: StaffContractsViewer, query: ContractsQuery) {
     const found = and(
       listedFor(viewer),
@@ -52,7 +54,7 @@ export class ContractsRepository {
     return withTenant(this.db, agencyId, async (tx) => {
       const rows = await staffCards(tx, viewer)
         .where(where)
-        .orderBy(...CONTRACTS_ORDER[query.sort])
+        .orderBy(desc(awaitsSignatureOf(viewer)), ...CONTRACTS_ORDER[query.sort])
         .limit(PAGE_SIZE)
         .offset(offsetOf(query.page));
       return {
