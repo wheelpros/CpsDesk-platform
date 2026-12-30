@@ -27,7 +27,7 @@ import { CONTRACTS_ORDER } from "../build/contracts-order";
 import { awaitsSignatureOf, sentTo, withStatus } from "../contract-scope";
 import type { ClientContractsViewer } from "../contracts-viewer";
 import { cardColumns, cardFields, type ContractCard } from "../records/contract-cards";
-import { documentOf, fileOf, textOf } from "../records/contract-document";
+import { documentOf, fileOf, printedTextOf } from "../records/contract-document";
 import { peopleOf } from "../records/contract-people.repository";
 import { addEvent, signaturesOf } from "../records/contract-records.repository";
 
@@ -69,7 +69,7 @@ export class MyContractsRepository {
       return {
         ...toMySummary(card),
         ...documentOf(contract),
-        text: isBeingChanged ? null : textOf(contract),
+        text: isBeingChanged ? null : printedTextOf(contract),
         file: isBeingChanged ? null : fileOf(contract),
         signatures: await signaturesOf(tx, id),
         signer: clientSigner?.name ?? null,

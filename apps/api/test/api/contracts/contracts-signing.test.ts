@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { contractDetailSchema, myContractSchema } from "@cpsdesk/contracts";
 import { auditEvents, contracts, eq, withTenant } from "@cpsdesk/db";
 import { clientPerson } from "../support/client-person";
+import { wording } from "../support/contract-fixtures";
 import { replyOf } from "../support/reply";
 import { contractsTest } from "./contracts-fixture";
 
@@ -62,6 +63,19 @@ describe("the client's side", () => {
     await use.mine(client, contract.id);
     const { history } = await use.detail(director, contract.id);
     expect(history.filter((event) => event.kind === "opened")).toHaveLength(1);
+  });
+
+  it("never gets the wording of a section that was taken out", async () => {
+    const { use, director, client } = test();
+    const { fields } = wording();
+    const contract = await use.create(director, {
+      text: wording({ fields: { ...fields, liabilityLimits: "Our own margin note" } }),
+    });
+    await use.send(director, contract);
+    const read = await use.mine(client, contract.id);
+    expect(read.text?.fields).toEqual(fields);
+    const kept = (await use.detail(director, contract.id)).text.fields;
+    expect(kept.liabilityLimits).toBe("Our own margin note");
   });
 
   it("takes the signature of the person asked, on the version they read", async () => {

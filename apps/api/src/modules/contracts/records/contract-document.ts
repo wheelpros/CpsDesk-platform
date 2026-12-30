@@ -1,6 +1,8 @@
 import {
+  CONTRACT_SECTIONS,
   contractTextSchema,
   localeSchema,
+  sectionsIn,
   type ContractFile,
   type ContractText,
   type Locale,
@@ -11,6 +13,17 @@ type ContractRow = typeof contracts.$inferSelect;
 
 export const textOf = (row: Pick<ContractRow, "wording">): ContractText =>
   contractTextSchema.parse(row.wording);
+
+/** For the client. The wording of a section that was taken out stays with the team. */
+export function printedTextOf(row: Pick<ContractRow, "wording">): ContractText {
+  const text = textOf(row);
+  const printed = sectionsIn(text.sections).flatMap((key): readonly string[] => [
+    ...CONTRACT_SECTIONS[key].fields,
+  ]);
+  const fields = Object.entries(text.fields).filter(([field]) => printed.includes(field));
+  return { ...text, fields: Object.fromEntries(fields) };
+}
+
 export const languageOf = (row: Pick<ContractRow, "language">): Locale =>
   localeSchema.parse(row.language);
 
