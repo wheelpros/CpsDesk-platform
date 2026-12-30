@@ -45,6 +45,7 @@ describe("a demo of each type of company", () => {
       expect((await read("/api/projects", "en")).items).toHaveLength(8);
       expect((await read("/api/content", "en")).items).toHaveLength(4);
       expect((await read("/api/library/files", "en")).items).toHaveLength(4);
+      expect((await read("/api/contracts", "en")).items).toHaveLength(5);
       expect((await read("/api/inquiries/leads", "en")).items).toHaveLength(3);
       for (const language of ["en", "fr", "de", "es", "it"]) {
         for (const page of PAGES) {

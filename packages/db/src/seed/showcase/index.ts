@@ -6,6 +6,7 @@ import { creativeStudio } from "./creative-studio";
 import { lawFirm } from "./law-firm";
 import { marketingAgency } from "./marketing-agency";
 import { sampleSetOf, type SampleSet } from "./sample-set";
+import { contractTexts } from "./shared/contract-texts";
 import { helpQuestions } from "./shared/help-texts";
 import { inquiryTexts } from "./shared/inquiry-texts";
 import { announcements, approvals, meetingTexts, workNotes } from "./shared/office-texts";
@@ -28,6 +29,7 @@ export const sharedSampleTexts = {
   people,
   announcements,
   approvals,
+  contracts: contractTexts,
   meetings: meetingTexts,
   workNotes,
   inquiry: inquiryTexts,
@@ -38,5 +40,5 @@ export const sharedSampleTexts = {
 /** Every value a demo stores, in each portal language. */
 export const showcaseTexts = [
   ...textsIn(sharedSampleTexts),
-  ...Object.values(sampleSets).flatMap((sample) => textsIn(sample.texts)),
+  ...Object.values(sampleSets).flatMap(({ texts, contracts }) => textsIn([texts, contracts])),
 ];

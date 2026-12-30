@@ -9,6 +9,9 @@ const byAnyForm = new Map<string, DemoText>(
   ),
 );
 
+/** Whether a value is one the seed wrote, whatever language it is in. */
+export const isSampleText = (value: string) => byAnyForm.has(value);
+
 /** A seeded sample value in the given language; anything else comes back as it is. */
 export function demoTextIn(value: string, language: DbLocale): string {
   return byAnyForm.get(value)?.[language] ?? value;

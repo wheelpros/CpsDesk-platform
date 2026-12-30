@@ -2,6 +2,7 @@ import type { DemoMeetings } from "../data/demo-meetings";
 import type { DirectorPhase } from "../data/demo-dashboard";
 import type { AgencySample } from "../fill/fill-agency";
 import { castOf } from "./build/cast";
+import { contractsOf, type SampleContracts } from "./build/contracts";
 import { meetingsOf } from "./build/meetings";
 import { projectsOf } from "./build/projects";
 import type { SampleTexts } from "./sample-texts";
@@ -11,6 +12,7 @@ import { workNotes } from "./shared/office-texts";
 export interface SampleSet extends AgencySample {
   meetings: DemoMeetings;
   directorPhase: DirectorPhase;
+  contracts: SampleContracts;
   texts: SampleTexts;
 }
 
@@ -23,5 +25,6 @@ export const sampleSetOf = (texts: SampleTexts): SampleSet => ({
     title: texts.projects.launch.phases[1].title.ar,
     note: workNotes.approval.ar,
   },
+  contracts: contractsOf(texts),
   texts,
 });
