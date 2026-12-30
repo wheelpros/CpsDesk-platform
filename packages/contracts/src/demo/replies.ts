@@ -79,6 +79,7 @@ export const DEMO_COUNTERS = [
   "announcements",
   "clients",
   "content",
+  "contracts",
   "forms",
   "inquiries",
   "meetings",

@@ -64,7 +64,7 @@ export const contractSummarySchema = z.object({
 });
 export type ContractSummary = z.infer<typeof contractSummarySchema>;
 
-/** The figures over the staff list, under the same search and filters, whatever status is chosen. */
+/** The figures over the staff list, under the same search, client and type, whatever status is chosen. */
 const contractCountsSchema = z.object({
   waiting: countSchema,
   signed: countSchema,
@@ -174,10 +174,7 @@ export const myContractSummarySchema = z.object({
 });
 export type MyContractSummary = z.infer<typeof myContractSummarySchema>;
 
-export const myContractPageSchema = pageOf(myContractSummarySchema).extend({
-  /** Contracts waiting for the signature of the person looking. */
-  toSign: countSchema,
-});
+export const myContractPageSchema = pageOf(myContractSummarySchema);
 export type MyContractPage = z.infer<typeof myContractPageSchema>;
 
 export const myContractSchema = myContractSummarySchema.extend({

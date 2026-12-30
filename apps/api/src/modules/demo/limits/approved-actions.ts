@@ -49,6 +49,14 @@ export const UNCOUNTED: readonly string[] = [
   "PUT /api/content/:id/my-part",
   "PUT /api/content/:id/my-status",
 
+  "PUT /api/contracts/:id",
+  "POST /api/contracts/:id/send",
+  "POST /api/contracts/:id/sign",
+  "POST /api/contracts/:id/take-back",
+  "PUT /api/contracts/templates/:templateId",
+  "POST /api/me/contracts/:id/changes",
+  "POST /api/me/contracts/:id/sign",
+
   "POST /api/demo/accounts/switch",
 
   "PUT /api/forms/:id",
@@ -113,6 +121,12 @@ export const ADDS: Record<DemoCounter, readonly string[]> = {
     "POST /api/inquiries/leads/:leadId/client",
   ],
   content: ["POST /api/content"],
+  contracts: [
+    "POST /api/contracts",
+    "POST /api/contracts/:id/copy",
+    "POST /api/contracts/:id/renew",
+    "POST /api/contracts/templates",
+  ],
   forms: ["POST /api/forms", "POST /api/team-forms"],
   inquiries: [
     "POST /api/inquiries",
@@ -137,6 +151,7 @@ export const DELETES: Record<DemoCounter, readonly string[]> = {
   announcements: ["DELETE /api/announcements/sent/:id", "DELETE /api/announcements/sent/:id/image"],
   clients: ["DELETE /api/clients/:id"],
   content: ["DELETE /api/content/:id", "DELETE /api/content/:id/files/:fileId"],
+  contracts: ["DELETE /api/contracts/:id", "DELETE /api/contracts/templates/:templateId"],
   forms: ["DELETE /api/forms/:id", "DELETE /api/team-forms/:id"],
   inquiries: ["DELETE /api/inquiries/:id", "DELETE /api/inquiries/leads/:leadId"],
   meetings: [

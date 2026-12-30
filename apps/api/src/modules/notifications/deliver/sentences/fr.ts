@@ -47,6 +47,11 @@ export const fr: Sentences = {
     p.count === 1
       ? "Un nouveau fichier vous attend"
       : `${p.count} nouveaux fichiers vous attendent`,
+  "contracts.to_sign": (p) => `${iso(p.title)} attend votre signature`,
+  "contracts.signed": (p) => `${iso(p.actor)} a signé ${iso(p.title)}`,
+  "contracts.changes_requested": (p) =>
+    `${iso(p.actor)} a demandé des modifications de ${iso(p.title)}`,
+  "contracts.ending": (p, w) => `${iso(p.title)} prend fin le ${w}`,
   "leads.new": (p) => `Nouveau prospect via ${iso(p.inquiry)} : ${iso(p.name)}`,
   "clients.manager_assigned": (p) =>
     `Vous êtes désormais le gestionnaire du compte ${iso(p.client)}`,

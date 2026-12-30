@@ -76,9 +76,9 @@ it("changes only the categories given, for this person only", async () => {
   expect((await beta("GET", "/api/notifications/preferences")).json()).toEqual(untouched);
 });
 
-it("refuses an empty change and categories staff never get", async () => {
+it("refuses an empty change and categories there are none of", async () => {
   await refused(director, "set_notification_preferences", {});
-  const categories = [{ category: "files", email: true, push: true }];
+  const categories = [{ category: "invoices", email: true, push: true }];
   await refused(director, "set_notification_preferences", { categories });
 });
 

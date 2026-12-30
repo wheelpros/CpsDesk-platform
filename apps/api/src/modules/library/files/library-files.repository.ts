@@ -1,5 +1,10 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { PAGE_SIZE, type LibraryQuery } from "@cpsdesk/contracts";
+import {
+  PAGE_SIZE,
+  type LibraryQuery,
+  type LibraryStatus,
+  type LibraryStatusCounts,
+} from "@cpsdesk/contracts";
 import {
   and,
   asc,
@@ -13,6 +18,7 @@ import {
   withTenant,
   type Db,
   type SQL,
+  type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
 import { containsPattern, offsetOf } from "../../../core/http/paging";
@@ -42,13 +48,13 @@ export class LibraryFilesRepository {
       inLibrary(viewer),
       query.folder ? and(ownFile(viewer), eq(libraryFiles.folderId, query.folder)) : undefined,
     );
-    const where = and(
+    const found = and(
       base,
       query.kind ? eq(libraryFiles.kind, query.kind) : undefined,
-      query.status ? withStatus(query.status, viewer) : undefined,
       query.client ? and(ownFile(viewer), sharedWith(query.client)) : undefined,
       query.q ? ilike(libraryFiles.name, containsPattern(query.q)) : undefined,
     );
+    const where = and(found, query.status ? withStatus(query.status, viewer) : undefined);
     return withTenant(this.db, agencyId, async (tx) => {
       const rows = await tx
         .select()
@@ -67,6 +73,7 @@ export class LibraryFilesRepository {
         records: await withAudience(tx, rows),
         total: total!.n,
         kinds: kindCounts(kinds),
+        counts: await statusCounts(tx, found, viewer),
       };
     });
   }
@@ -119,7 +126,26 @@ const sharedWith = (clientAccountId: string) =>
 const sharedWithAnyClient = sql`exists (select 1 from library_shares sh
   where sh.file_id = "library_files"."id")`;
 
-function withStatus(status: NonNullable<LibraryQuery["status"]>, viewer: StaffLibraryViewer) {
+async function statusCounts(
+  tx: TenantTx,
+  found: SQL | undefined,
+  viewer: StaffLibraryViewer,
+): Promise<LibraryStatusCounts> {
+  const inStatus = (status: LibraryStatus) =>
+    sql<number>`(count(*) filter (where ${withStatus(status, viewer)}))::integer`;
+  const [counts] = await tx
+    .select({
+      private: inStatus("private"),
+      team: inStatus("team"),
+      clients: inStatus("clients"),
+      from_team: inStatus("from_team"),
+    })
+    .from(libraryFiles)
+    .where(found);
+  return counts!;
+}
+
+function withStatus(status: LibraryStatus, viewer: StaffLibraryViewer) {
   switch (status) {
     case "private":
       return and(

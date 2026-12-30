@@ -8,7 +8,7 @@ import { LibraryFilesRepository } from "../files/library-files.repository";
 import { LibraryViewerService } from "../library-viewer";
 import { SharedFilesRepository } from "./shared-files.repository";
 
-/** A client's Files page. */
+/** The files on a client's Documents page. */
 @Injectable()
 export class SharedFilesService {
   constructor(

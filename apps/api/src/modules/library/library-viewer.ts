@@ -48,7 +48,7 @@ export class LibraryViewerService {
     };
   }
 
-  /** Staff with the Files page. */
+  /** Staff with the Documents page. */
   async librarian(agencyId: string, user: UserRow): Promise<StaffLibraryViewer> {
     const viewer = await this.staff(agencyId, user);
     if (!viewer.hasFiles) throw new ForbiddenException("You don't have permission to do that");

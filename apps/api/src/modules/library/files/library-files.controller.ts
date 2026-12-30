@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -26,7 +25,6 @@ import {
   type LibraryPage,
   type LibraryQuery,
   type UpdateFile,
-  type UploadOptions,
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import { CurrentActor } from "../../../core/audit/current-actor";
@@ -35,11 +33,12 @@ import type { ActiveSession } from "../../../core/auth/sessions/session.service"
 import type { ApiRequest } from "../../../core/http/api-request";
 import { ZodPipe } from "../../../core/http/zod.pipe";
 import { withSpooledUpload } from "../../../core/storage/upload/spool-upload";
+import { uploadOptions } from "../../../core/storage/upload/upload-options";
 import { CurrentAgency } from "../../../core/tenancy/tenant.guard";
 import { LibraryAudienceService } from "../audience/library-audience.service";
 import { LibraryFilesService } from "./library-files.service";
 
-/** The staff Files page. pages.files is checked in the service, with the viewer. */
+/** The Files tab of the staff Documents page. pages.files is checked in the service, with the viewer. */
 @Controller("library/files")
 export class LibraryFilesController {
   constructor(
@@ -69,7 +68,13 @@ export class LibraryFilesController {
       request,
       { field: "file", maxBytes: LIBRARY_FILE_MAX_BYTES },
       (upload, fields) =>
-        this.files.upload(agency.id, viewer, upload, optionsOf(fields.options), actor),
+        this.files.upload(
+          agency.id,
+          viewer,
+          upload,
+          uploadOptions(uploadOptionsSchema, fields.options),
+          actor,
+        ),
     );
   }
 
@@ -117,19 +122,5 @@ export class LibraryFilesController {
     @CurrentActor() actor: Actor,
   ): Promise<void> {
     return this.audience.stop(agency, session.user, { fileId, clientAccountId }, actor);
-  }
-}
-
-function optionsOf(json: string | undefined): UploadOptions {
-  const parsed = uploadOptionsSchema.safeParse(parseJson(json));
-  if (!parsed.success) throw new BadRequestException("options: missing or malformed");
-  return parsed.data;
-}
-
-function parseJson(json: string | undefined): unknown {
-  try {
-    return JSON.parse(json ?? "");
-  } catch {
-    return null;
   }
 }

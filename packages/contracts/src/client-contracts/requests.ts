@@ -120,15 +120,15 @@ export type UpdateContract = z.infer<typeof updateContractSchema>;
 export const contractVersionSchema = z.object({ version });
 export type ContractVersion = z.infer<typeof contractVersionSchema>;
 
-const reminderDays = z.literal(CONTRACT_REMINDERS).nullable();
-
 export const sendContractSchema = z.object({
   version,
   staffSignerId: z.uuid(),
   clientSignerId: z.uuid(),
   message: optionalText(CONTRACT_MESSAGE_MAX_LENGTH),
   /** Null for no reminder. */
-  reminderDays,
+  reminderDays: z.literal(CONTRACT_REMINDERS).nullable(),
+  /** Printed with the sender's signature, when they are the one who signs. */
+  jobTitle: line(CONTRACT_SIGNER_NAME_MAX_LENGTH),
 });
 export type SendContract = z.infer<typeof sendContractSchema>;
 

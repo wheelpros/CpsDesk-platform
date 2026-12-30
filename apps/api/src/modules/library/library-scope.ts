@@ -19,7 +19,7 @@ export const sharedByColleague = (viewer: StaffLibraryViewer): SQL =>
       select 1 from library_team_shares ts
       where ts.file_id = "library_files"."id" and ts.user_id = ${viewer.id}))))`;
 
-/** What the Files page lists. */
+/** What the Files tab lists. */
 export const inLibrary = (viewer: StaffLibraryViewer): SQL =>
   sql`(${ownFile(viewer)} or ${sharedByColleague(viewer)})`;
 

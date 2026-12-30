@@ -37,9 +37,9 @@ export class LibraryFilesService {
 
   async page(agencyId: string, user: UserRow, query: LibraryQuery): Promise<LibraryPage> {
     const viewer = await this.viewers.librarian(agencyId, user);
-    const { records, total, kinds } = await this.files.page(agencyId, viewer, query);
+    const { records, total, kinds, counts } = await this.files.page(agencyId, viewer, query);
     const items = records.map((record) => toLibraryFile(record, viewer));
-    return { ...pageFrom(items, total, query.page), kinds };
+    return { ...pageFrom(items, total, query.page), kinds, counts };
   }
 
   /** Checked before the body is read, so nobody without Files can send bytes. */
