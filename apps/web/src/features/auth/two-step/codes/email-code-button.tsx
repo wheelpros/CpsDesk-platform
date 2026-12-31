@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Button } from "@/shared/ui/button";
 import { FormAlert } from "@/shared/ui/form-alert";
-import { useCountdown } from "./use-countdown";
+import { useCountdown } from "../../use-countdown";
 
 /** The API sends one code a minute, so the button waits as long. */
 const RESEND_SECONDS = 60;

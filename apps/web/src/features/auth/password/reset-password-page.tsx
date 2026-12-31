@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -10,6 +10,7 @@ import { AuthLayout, FormStatus } from "../layout/auth-layout";
 import { newPasswordForm, type NewPasswordForm } from "../fields";
 import { NewPasswordFields } from "./new-password-fields";
 import { useLinkToken } from "../use-link-token";
+import { useSingleMutation } from "../use-single-mutation";
 import { authApi } from "@/features/auth/auth-api";
 
 export function ResetPasswordPage() {
@@ -51,7 +52,7 @@ export function ResetPasswordPage() {
 function ResetForm({ token, footer }: { token: string; footer: React.ReactNode }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const save = useMutation({ mutationFn: authApi.completePasswordReset });
+  const save = useSingleMutation(authApi.completePasswordReset);
   const form = useForm<NewPasswordForm>({
     resolver: zodResolver(newPasswordForm),
     mode: "onBlur",

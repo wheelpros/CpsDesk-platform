@@ -1,3 +1,4 @@
+import { expectNoViolations } from "../support/accessibility";
 import { expect, test } from "../support/fixtures";
 import { agencyUrl, latestEmailTo, linkIn } from "../support/environment";
 
@@ -16,6 +17,7 @@ const TEXT = {
     forgot: "Forgot password?",
     email: "Email",
     send: "Send reset link",
+    sent: "Check your email",
     newPassword: "New password",
     confirm: "Confirm password",
     reset: "Reset password",
@@ -28,6 +30,7 @@ const TEXT = {
     forgot: "نسيت كلمة المرور؟",
     email: "البريد الإلكتروني",
     send: "إرسال رابط إعادة التعيين",
+    sent: "تحقق من بريدك الإلكتروني",
     newPassword: "كلمة المرور الجديدة",
     confirm: "تأكيد كلمة المرور",
     reset: "إعادة تعيين كلمة المرور",
@@ -52,13 +55,16 @@ test("forgot password, the emailed link, a new password, and signing in with it"
   await expect(page).toHaveURL(/\/forgot-password$/);
   await expect(page.getByLabel(text.email)).toHaveValue(email);
   await page.getByRole("button", { name: text.send }).click();
-  await expect(page.getByRole("status")).toContainText(email);
+  await expect(page.getByRole("heading", { name: text.sent })).toBeVisible();
+  await expect(page.getByText(email)).toBeFocused();
+  await expect(page.getByRole("button", { name: text.send })).toHaveCount(0);
+  await expectNoViolations(page);
 
   const mail = await latestEmailTo(request, email, asked);
   await page.goto(linkIn(mail.text));
   await page.getByLabel(text.newPassword, { exact: true }).fill(NEW_PASSWORD);
   await page.getByLabel(text.confirm, { exact: true }).fill(NEW_PASSWORD);
-  await page.getByRole("button", { name: text.reset }).click();
+  await page.getByRole("button", { name: text.reset }).dblclick();
 
   await expect(page).toHaveURL(/\/sign-in\?notice=password-reset/);
   await expect(page.getByRole("status")).toContainText(text.changed);
@@ -73,9 +79,37 @@ test("an unknown address gets the same answer as a real one", async ({ page }) =
   await page.getByLabel("Email").fill("nobody@acme.test");
   await page.getByRole("button", { name: "Send reset link" }).click();
   // The address is wrapped in bidi isolates so it reads correctly in Arabic.
-  await expect(page.getByRole("status")).toContainText(
+  await expect(page.getByRole("main")).toContainText(
     /If \u2068?nobody@acme\.test\u2069? has an account here, a reset link is on its way\./,
   );
+});
+
+test("the link can be sent again after a minute, and to another address", async ({ page }) => {
+  let sent = 0;
+  await page.route("**/api/auth/password-reset", async (route) => {
+    sent += 1;
+    // Slow enough for a second click to land while the first is on its way.
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    await route.fulfill({ status: 202 });
+  });
+  await page.clock.install();
+  await page.goto(agencyUrl("acme", "/forgot-password"));
+  await page.getByLabel("Email").fill("someone@acme.test");
+  await page.getByRole("button", { name: "Send reset link" }).dblclick();
+  await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
+  expect(sent).toBe(1);
+
+  await expect(page.getByRole("button", { name: /^Send again in \d+ s$/ })).toBeDisabled();
+  // A second at a time, so the page can draw between ticks.
+  for (let second = 0; second < 61; second++) await page.clock.runFor(1000);
+  await page.getByRole("button", { name: "Send again", exact: true }).dblclick();
+  await expect(page.getByRole("status")).toContainText("Only the link in the newest email works.");
+  await expect(page.getByRole("button", { name: /^Send again in \d+ s$/ })).toBeDisabled();
+  expect(sent).toBe(2);
+
+  await page.getByRole("button", { name: "Use another email" }).click();
+  await expect(page.getByLabel("Email")).toHaveValue("someone@acme.test");
+  await expect(page.getByRole("button", { name: "Send reset link" })).toBeEnabled();
 });
 
 test("a used or made-up link says to ask for a new one", async ({ page }) => {
