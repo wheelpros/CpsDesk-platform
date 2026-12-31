@@ -41,7 +41,15 @@ for (const language of LANGUAGES) {
       await press(m.paper.secondParty);
       await expectStep(page, "client");
       const theirs = page.getByRole("group", { name: m.form.parties.secondParty });
-      await expect(theirs.getByRole("textbox", { name: m.paper.party.name })).toBeFocused();
+      const theirName = theirs.getByRole("textbox", { name: m.paper.party.name });
+      await expect(theirName).toBeFocused();
+      await expect(theirName).toBeInViewport({ ratio: 1 });
+
+      // Further down than the page shows at first, so the page has to follow.
+      await press(m.paper.fields.obligationFirst);
+      await expectStep(page, "work");
+      await expect(part(page, "obligationFirst")).toBeFocused();
+      await expect(part(page, "obligationFirst")).toBeInViewport({ ratio: 1 });
 
       await press(m.title);
       await expectStep(page, "name");

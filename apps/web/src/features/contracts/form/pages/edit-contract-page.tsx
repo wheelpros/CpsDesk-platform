@@ -37,7 +37,10 @@ export function EditContractPage() {
           key={key}
           contract={contract.data}
           step={step ?? "client"}
-          onStep={(next) => void navigate({ search: { step: next }, replace: true })}
+          onStep={(next) =>
+            // The form scrolls to the question or the field itself, and the router would undo it.
+            void navigate({ search: { step: next }, replace: true, resetScroll: false })
+          }
           onReload={reload}
         />
       )}
