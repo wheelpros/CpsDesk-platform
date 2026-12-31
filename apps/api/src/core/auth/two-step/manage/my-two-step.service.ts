@@ -5,7 +5,7 @@ import { SecurityMailer } from "../../security-emails/security-mailer";
 import type { UserRow } from "../../sessions/sessions.repository";
 import { TwoStepCodesService } from "../codes/two-step-codes.service";
 import { SignInGate, type PendingSignIn } from "../sign-in-gate";
-import { acceptedSettings } from "../two-step-methods";
+import { TwoStepMethods } from "../two-step-methods";
 import { TwoStepSettingsRepository } from "../two-step-settings.repository";
 
 /** Who is asking, and from where. */
@@ -21,6 +21,7 @@ export class MyTwoStepService {
   constructor(
     private readonly codes: TwoStepCodesService,
     private readonly settings: TwoStepSettingsRepository,
+    private readonly methods: TwoStepMethods,
     private readonly gate: SignInGate,
     private readonly security: SecurityMailer,
   ) {}
@@ -28,7 +29,7 @@ export class MyTwoStepService {
   async mine(user: UserRow): Promise<MyTwoStep> {
     // Refuses here while two-step sign-in is off, so the page hides the section.
     void this.codes.vault;
-    const accepted = acceptedSettings(user, await this.settings.find(user.agencyId, user.id));
+    const accepted = this.methods.accepted(user, await this.settings.find(user.agencyId, user.id));
     return {
       method: accepted?.method ?? null,
       setUpAt: accepted?.createdAt.toISOString() ?? null,
@@ -37,7 +38,7 @@ export class MyTwoStepService {
   }
 
   async emailCode(agency: AgencyRow, user: UserRow): Promise<void> {
-    const accepted = acceptedSettings(user, await this.settingsOf(user));
+    const accepted = this.methods.accepted(user, await this.settingsOf(user));
     if (accepted?.method !== "email") throw notSetUp();
     await this.codes.email(agency, user);
   }

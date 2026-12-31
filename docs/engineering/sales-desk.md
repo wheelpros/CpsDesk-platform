@@ -13,6 +13,8 @@ The industry a visitor is in decides the sample data in their demo: `industries.
 
 Both pages need `settings.manage`, which only the Director has.
 
+Signing in takes the password and a [code by email](multi-tenancy/security.md#two-step-methods), so nobody gets in while the site's mail is down, except with a recovery code or on a trusted device.
+
 ## Settings
 
 The API needs everything a portal's API needs in production, `TWO_STEP_SECRET`, `REDIS_URL` and the mail settings included, and these:

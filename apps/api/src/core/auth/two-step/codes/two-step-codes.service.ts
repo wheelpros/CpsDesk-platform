@@ -3,7 +3,7 @@ import { RECOVERY_CODE_COUNT } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../sessions/sessions.repository";
 import { SecurityMailer } from "../../security-emails/security-mailer";
-import { acceptedSettings } from "../two-step-methods";
+import { TwoStepMethods } from "../two-step-methods";
 import { TwoStepSettingsRepository, type TwoStepSettings } from "../two-step-settings.repository";
 import { EmailCodeMailer } from "./email-code.mailer";
 import { EmailCodeRepository } from "./email-code.repository";
@@ -21,6 +21,7 @@ export class TwoStepCodesService {
   constructor(
     @Inject(TWO_STEP_VAULT) private readonly configured: TwoStepVault | null,
     private readonly settings: TwoStepSettingsRepository,
+    private readonly methods: TwoStepMethods,
     private readonly emailCodes: EmailCodeRepository,
     private readonly mailer: EmailCodeMailer,
     private readonly security: SecurityMailer,
@@ -79,7 +80,7 @@ export class TwoStepCodesService {
   }
 
   private async isCurrentCode(user: UserRow, settings: TwoStepSettings, code: string) {
-    if (!acceptedSettings(user, settings)) return false;
+    if (!this.methods.accepted(user, settings)) return false;
     if (settings.method === "email") return this.spendEmailCode(user, code);
     const secret = this.vault.open(settings.sealedSecret!, ownerOf(user));
     const step = matchingStep(secret, code, { after: settings.lastUsedStep });

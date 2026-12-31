@@ -20,7 +20,7 @@ import { hashToken } from "../../tokens";
 import { toBase32 } from "../codes/base32";
 import { matchingStep, newTotpSecret, totpUri } from "../codes/totp";
 import { ownerOf, TwoStepCodesService, wrongCode } from "../codes/two-step-codes.service";
-import { acceptedSettings, methodsFor } from "../two-step-methods";
+import { TwoStepMethods } from "../two-step-methods";
 import {
   TwoStepSettingsRepository,
   type Replacing,
@@ -36,6 +36,8 @@ export interface Waiting {
   user: UserRow;
   pending: PendingRow;
   settings: TwoStepSettings | null;
+  /** The settings again, or null when the person may no longer use them. */
+  accepted: TwoStepSettings | null;
 }
 
 interface From {
@@ -55,6 +57,7 @@ export class TwoStepSignInService {
   constructor(
     private readonly codes: TwoStepCodesService,
     private readonly settings: TwoStepSettingsRepository,
+    private readonly methods: TwoStepMethods,
     private readonly pending: PendingSignInsRepository,
     private readonly devices: KnownDevicesRepository,
     private readonly auth: AuthService,
@@ -64,15 +67,16 @@ export class TwoStepSignInService {
   async find(agency: AgencyRow, token: string | null): Promise<Waiting> {
     const found = token ? await this.pending.findLive(agency.id, hashToken(token)) : null;
     if (!found) throw signInAgain();
-    return { agency, ...found, settings: await this.settings.find(agency.id, found.user.id) };
+    const settings = await this.settings.find(agency.id, found.user.id);
+    return { agency, ...found, settings, accepted: this.methods.accepted(found.user, settings) };
   }
 
   stateOf(waiting: Waiting): TwoStepState {
-    const { user, settings } = waiting;
+    const { user, accepted } = waiting;
     return {
       step: isSettingUp(waiting) ? "setup" : "verify",
-      method: acceptedSettings(user, settings)?.method ?? null,
-      choices: methodsFor(user),
+      method: accepted?.method ?? null,
+      choices: this.methods.choicesFor(user),
       email: user.email,
     };
   }
@@ -94,7 +98,7 @@ export class TwoStepSignInService {
   async emailCode(waiting: Waiting): Promise<void> {
     const { agency, user, settings } = waiting;
     const method = isSettingUp(waiting) ? null : settings?.method;
-    if (method === "app" || !methodsFor(user).includes("email")) throw notOffered();
+    if (method === "app" || !this.methods.choicesFor(user).includes("email")) throw notOffered();
     await this.codes.email(agency, user);
   }
 
@@ -105,7 +109,7 @@ export class TwoStepSignInService {
   ): Promise<Finished & { recoveryCodes: string[] }> {
     assertSettingUp(waiting);
     const { agency, user } = waiting;
-    if (!methodsFor(user).includes(input.method)) throw notOffered();
+    if (!this.methods.choicesFor(user).includes(input.method)) throw notOffered();
 
     const actor = { ...from.actor, userId: user.id };
     const proof = await this.proofOf(waiting, input, actor);
@@ -168,12 +172,11 @@ export class TwoStepSignInService {
   }
 }
 
-const isSettingUp = ({ user, pending, settings }: Waiting) =>
-  pending.isReplacing || !acceptedSettings(user, settings);
+const isSettingUp = ({ pending, accepted }: Waiting) => pending.isReplacing || !accepted;
 
-/** Settings the person's role no longer allows go, with the trust browsers got from them. */
-function replacingOf({ user, pending, settings }: Waiting): Replacing {
-  const outdated = acceptedSettings(user, settings) ? null : settings;
+/** Settings the person may no longer use go, with the trust browsers got from them. */
+function replacingOf({ pending, settings, accepted }: Waiting): Replacing {
+  const outdated = accepted ? null : settings;
   const own = outdated ? [outdated.method] : [];
   return {
     methods: pending.isReplacing ? TWO_STEP_METHODS : own,

@@ -18,9 +18,10 @@ Review of the code on `feat/agency-subdomains`, 16 December 2026. It covers the 
 
 ## Two-step methods
 
-Everyone may use an authenticator app, which the set-up page recommends, or a code by email. The Director may only use the app. The rule is `methodsFor` in `core/auth/two-step/two-step-methods.ts`; set-up, emailing a code, changing method and every code check ask it.
+Everyone may use an authenticator app, which the set-up page recommends, or a code by email. The Director may only use the app. The rule is `TwoStepMethods` in `core/auth/two-step/two-step-methods.ts`; set-up, emailing a code, changing method and every code check ask it.
 
 - **An email code is weaker than the app.** A password reset reaches the same inbox, so whoever reads the inbox can pass both steps. That is why the app is recommended, and why the Director can't choose email.
+- **The sales desk uses email codes alone**, its Director included, which the owner chose on 31 December 2026. It keeps demo requests, not an agency's work. Whoever reads its Director's inbox can sign in, so protect that mailbox with a strong password and its own second step.
 - **Becoming the Director ends email codes.** The role is read on every request, so an emailed code, a sign-in that was waiting for one and a trusted browser all stop working. The next sign-in sets the app up, which also ends the trust other browsers had. Sessions that were already open last until they end or are signed out.
 - **That set-up asks for the password only**, as a first set-up and a reset do, so nobody is locked out. Nothing in the portal hands the Director's role over today. A hand-over, if one is built, should have the new Director set the app up first.
 
