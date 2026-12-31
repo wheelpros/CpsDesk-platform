@@ -36,8 +36,19 @@ for (const language of LANGUAGES) {
 
       await expectStep(page, "client");
       await pickClient(page);
-      await expect(page.getByRole("group", { name: m.form.parties.secondParty })).toBeVisible();
+      const theirs = page.getByRole("group", { name: m.form.parties.secondParty });
+      const registration = theirs.getByLabel(m.paper.party.registration);
+      // The client's last contract fills this in, so only a new number is a change.
+      const number = unique("CR");
+      await registration.fill(number);
       await expectFits(page);
+
+      // There is no draft before the second step, so closing asks first.
+      await page.getByRole("link", { name: shared.close, exact: true }).click();
+      const question = page.getByRole("alertdialog", { name: shared.leaveForm.title });
+      await expectFits(page);
+      await question.getByRole("button", { name: shared.stay }).click();
+      await expect(registration).toHaveValue(number);
       await next();
 
       // Moving on empty says what is missing, and offers to skip it.
@@ -127,6 +138,7 @@ for (const language of LANGUAGES) {
       await expect(page.getByText(m.toast.signed)).toBeVisible();
       await expect(page.getByRole("heading", { name: m.sign.title })).toBeHidden();
       await expect(page.getByText("Nora Client").first()).toBeVisible();
+      await expect(page.getByText(/\d{2}:\d{2}/).first()).toBeVisible();
 
       await signIn(page, subdomain, director);
       await openContracts(page);
