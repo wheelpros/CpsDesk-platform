@@ -17,6 +17,7 @@ import { toast } from "@/shared/ui/sonner";
 import { filesApi } from "../files-api";
 import { refreshFiles } from "../files-queries";
 import { NameDialog } from "../name-dialog";
+import { folderProblem } from "./folder-problem";
 
 interface FolderMenuProps {
   folder: LibraryFolder;
@@ -70,6 +71,7 @@ export function FolderMenu({ folder, onDeleted }: FolderMenuProps) {
         maxLength={LIBRARY_FOLDER_NAME_MAX_LENGTH}
         save={(name) => filesApi.renameFolder(folder.id, name)}
         savedMessage={t("files.toast.folderRenamed")}
+        problemOf={folderProblem}
       />
       <ConfirmDialog
         open={open === "delete"}

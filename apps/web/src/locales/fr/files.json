@@ -55,6 +55,8 @@
     "empty": {
       "none": "Aucun fichier pour l'instant",
       "staffHint": "Importez votre premier fichier, ou déposez-le sur cette page.",
+      "folder": "Ce dossier est vide",
+      "folderHint": "Importez un fichier ici, ou déplacez-en un depuis son menu.",
       "clientHint": "Les fichiers partagés avec vous apparaîtront ici."
     },
     "profile": {
@@ -84,6 +86,7 @@
       "tooBig": "Les fichiers peuvent faire jusqu'à 50 Mo.",
       "type": "Ce type de fichier ne peut pas être importé.",
       "empty": "Ce fichier est vide.",
+      "folderExists": "Vous avez déjà un dossier portant ce nom.",
       "upload": "L'import a échoué. Réessayez.",
       "tooMany": "Jusqu'à {{max}} fichiers à la fois. Les autres ont été laissés de côté.",
       "sharedLater_one": "Le fichier a été importé mais pas partagé avec le client. Partagez-le à nouveau.",

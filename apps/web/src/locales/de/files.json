@@ -54,6 +54,8 @@
     "empty": {
       "none": "Noch keine Dateien",
       "staffHint": "Laden Sie Ihre erste Datei hoch oder legen Sie sie auf dieser Seite ab.",
+      "folder": "Dieser Ordner ist leer",
+      "folderHint": "Laden Sie hier eine Datei hoch oder verschieben Sie eine über ihr Menü hierher.",
       "clientHint": "Mit Ihnen geteilte Dateien erscheinen hier."
     },
     "profile": {
@@ -82,6 +84,7 @@
       "tooBig": "Dateien dürfen bis zu 50 MB groß sein.",
       "type": "Dieser Dateityp kann nicht hochgeladen werden.",
       "empty": "Diese Datei ist leer.",
+      "folderExists": "Sie haben bereits einen Ordner mit diesem Namen.",
       "upload": "Das Hochladen ist fehlgeschlagen. Versuchen Sie es erneut.",
       "tooMany": "Bis zu {{max}} Dateien auf einmal. Die übrigen wurden ausgelassen.",
       "sharedLater_one": "Die Datei wurde hochgeladen, aber nicht mit dem Kunden geteilt. Teilen Sie sie erneut.",

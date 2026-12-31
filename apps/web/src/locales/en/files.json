@@ -54,6 +54,8 @@
     "empty": {
       "none": "No files yet",
       "staffHint": "Upload your first file, or drop it on this page.",
+      "folder": "This folder is empty",
+      "folderHint": "Upload a file here, or move one in from its menu.",
       "clientHint": "Files shared with you will appear here."
     },
     "profile": {
@@ -82,6 +84,7 @@
       "tooBig": "Files can be up to 50 MB.",
       "type": "This type of file can’t be uploaded.",
       "empty": "This file is empty.",
+      "folderExists": "You already have a folder with this name.",
       "upload": "The upload failed. Try again.",
       "tooMany": "Up to {{max}} files at once. The rest were left out.",
       "sharedLater_one": "The file was uploaded but not shared with the client. Share it again.",

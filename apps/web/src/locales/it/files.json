@@ -55,6 +55,8 @@
     "empty": {
       "none": "Ancora nessun file",
       "staffHint": "Carica il tuo primo file o rilascialo su questa pagina.",
+      "folder": "Questa cartella è vuota",
+      "folderHint": "Carica un file qui o spostane uno dal suo menu.",
       "clientHint": "I file condivisi con te appariranno qui."
     },
     "profile": {
@@ -84,6 +86,7 @@
       "tooBig": "I file possono arrivare a 50 MB.",
       "type": "Questo tipo di file non può essere caricato.",
       "empty": "Questo file è vuoto.",
+      "folderExists": "Hai già una cartella con questo nome.",
       "upload": "Il caricamento non è riuscito. Riprova.",
       "tooMany": "Fino a {{max}} file alla volta. Gli altri sono stati esclusi.",
       "sharedLater_one": "Il file è stato caricato ma non condiviso con il cliente. Condividilo di nuovo.",
