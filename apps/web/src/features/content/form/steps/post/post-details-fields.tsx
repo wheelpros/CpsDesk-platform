@@ -15,8 +15,6 @@ import { Input } from "@/shared/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { PUBLIC_POST, type PostFormValues } from "../../model/post-form-schema";
 
-const PLATFORMS = ["Instagram", "Facebook", "TikTok", "LinkedIn", "X", "YouTube", "Snapchat"];
-
 interface PostDetailsFieldsProps {
   options: ContentOptions;
   /** A client was asked about the post or sees it, so it stays with them. */
@@ -64,18 +62,13 @@ export function PostDetailsFields(props: PostDetailsFieldsProps) {
             id={id}
             dir="auto"
             maxLength={CONTENT_PLATFORM_MAX_LENGTH}
-            list="content-platforms"
+            autoComplete="off"
             aria-describedby={describedBy}
             aria-invalid={isInvalid || undefined}
             {...form.register("platform", { onChange: () => form.clearErrors("platform") })}
           />
         )}
       </FormField>
-      <datalist id="content-platforms">
-        {PLATFORMS.map((platform) => (
-          <option key={platform} value={platform} />
-        ))}
-      </datalist>
     </div>
   );
 }
