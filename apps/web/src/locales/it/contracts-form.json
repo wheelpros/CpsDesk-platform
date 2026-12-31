@@ -11,7 +11,7 @@
     "form": {
       "newTitle": "Nuovo contratto",
       "editTitle": "Modifica contratto",
-      "subtitle": "Rispondi a una domanda alla volta. Tutto viene salvato mentre scrivi.",
+      "subtitle": "Rispondi a una domanda alla volta. Dalla seconda in poi, tutto viene salvato mentre scrivi.",
       "preview": "Anteprima",
       "previewHelp": "Premi una parte qualsiasi per modificarla.",
       "editPart": "Modifica: {{name}}",

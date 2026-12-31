@@ -11,7 +11,7 @@
     "form": {
       "newTitle": "Neuer Vertrag",
       "editTitle": "Vertrag bearbeiten",
-      "subtitle": "Beantworten Sie eine Frage nach der anderen. Alles wird beim Schreiben gespeichert.",
+      "subtitle": "Beantworten Sie eine Frage nach der anderen. Ab der zweiten wird beim Schreiben gespeichert.",
       "preview": "Vorschau",
       "previewHelp": "Drücken Sie auf einen Teil, um ihn zu ändern.",
       "editPart": "Bearbeiten: {{name}}",

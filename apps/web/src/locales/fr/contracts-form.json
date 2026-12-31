@@ -11,7 +11,7 @@
     "form": {
       "newTitle": "Nouveau contrat",
       "editTitle": "Modifier le contrat",
-      "subtitle": "Répondez à une question à la fois. Tout est enregistré pendant la saisie.",
+      "subtitle": "Répondez à une question à la fois. À partir de la deuxième, tout est enregistré pendant la saisie.",
       "preview": "Aperçu",
       "previewHelp": "Appuyez sur une partie pour la modifier.",
       "editPart": "Modifier : {{name}}",

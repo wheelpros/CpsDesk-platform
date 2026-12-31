@@ -11,7 +11,7 @@
     "form": {
       "newTitle": "Nuevo contrato",
       "editTitle": "Editar contrato",
-      "subtitle": "Responde una pregunta cada vez. Todo se guarda mientras escribes.",
+      "subtitle": "Responde una pregunta cada vez. A partir de la segunda, se guarda mientras escribes.",
       "preview": "Vista previa",
       "previewHelp": "Pulsa cualquier parte para cambiarla.",
       "editPart": "Editar: {{name}}",

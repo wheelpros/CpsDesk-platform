@@ -11,7 +11,7 @@
     "form": {
       "newTitle": "New contract",
       "editTitle": "Edit contract",
-      "subtitle": "Answer one question at a time. Everything is saved as you type.",
+      "subtitle": "Answer one question at a time. From the second one on, it is saved as you type.",
       "preview": "Preview",
       "previewHelp": "Press any part to change it.",
       "editPart": "Edit: {{name}}",
