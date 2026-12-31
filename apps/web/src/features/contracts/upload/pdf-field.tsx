@@ -1,11 +1,13 @@
 import { CONTRACT_FILE_MAX_BYTES } from "@cpsdesk/contracts";
+import { useMutation } from "@tanstack/react-query";
 import { FileText, Upload } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { errorMessage } from "@/shared/lib/error-message";
 import { Button } from "@/shared/ui/button";
 import { FIELD_LABEL } from "@/shared/ui/form-field";
+import { PDF_TYPE, pdfProblem } from "./pdf-problem";
 
-const PDF = "application/pdf";
 const MAX_SIZE = { size: CONTRACT_FILE_MAX_BYTES / 1024 / 1024 };
 
 interface PdfFieldProps {
@@ -17,18 +19,21 @@ interface PdfFieldProps {
   disabled?: boolean;
 }
 
-/** One PDF, checked before it is handed over. Choosing again replaces it. */
+/** One PDF, opened to check it before it is handed over. Choosing again replaces it. */
 export function PdfField({ label, fileName, onPick, error, disabled }: PdfFieldProps) {
   const { t } = useTranslation();
   const input = useRef<HTMLInputElement>(null);
-  const [problem, setProblem] = useState<string | null>(null);
-  const message = problem ? t(problem, MAX_SIZE) : error;
+  const check = useMutation({
+    mutationFn: pdfProblem,
+    onSuccess: (problem, file) => {
+      if (!problem) onPick(file);
+    },
+  });
+  const isBusy = disabled || check.isPending;
 
-  function pick(file: File | undefined) {
-    if (!file) return;
-    const why = problemWith(file);
-    setProblem(why);
-    if (!why) onPick(file);
+  function message() {
+    if (check.isError) return errorMessage(check.error, t);
+    return check.data ? t(check.data, MAX_SIZE) : error;
   }
 
   return (
@@ -46,8 +51,8 @@ export function PdfField({ label, fileName, onPick, error, disabled }: PdfFieldP
         <Button
           type="button"
           variant="secondary"
-          disabled={disabled}
-          aria-busy={disabled}
+          disabled={isBusy}
+          aria-busy={isBusy}
           onClick={() => input.current?.click()}
         >
           <Upload aria-hidden />
@@ -61,25 +66,21 @@ export function PdfField({ label, fileName, onPick, error, disabled }: PdfFieldP
       <input
         ref={input}
         type="file"
-        accept={PDF}
+        accept={PDF_TYPE}
         hidden
         aria-label={label}
         onChange={(event) => {
-          pick(event.target.files?.[0]);
+          const [file] = event.target.files ?? [];
+          if (file) check.mutate(file);
           // The same file can be chosen again after a refusal.
           event.target.value = "";
         }}
       />
-      {message && (
+      {message() && (
         <p role="alert" className="text-[13px] text-danger">
-          {message}
+          {message()}
         </p>
       )}
     </div>
   );
-}
-
-function problemWith(file: File): string | null {
-  if (file.type !== PDF) return "contracts.upload.wrongType";
-  return file.size > CONTRACT_FILE_MAX_BYTES ? "contracts.upload.tooBig" : null;
 }

@@ -126,6 +126,7 @@
       "replace": "Replace",
       "fileRule": "One PDF, up to {{size}} MB",
       "wrongType": "This isn’t a PDF. Choose a PDF.",
+      "unreadable": "This PDF can’t be opened. It may be damaged or locked with a password. Choose another.",
       "tooBig": "This PDF is over {{size}} MB.",
       "required": "Add the PDF.",
       "pdf": {

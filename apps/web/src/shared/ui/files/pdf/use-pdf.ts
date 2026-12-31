@@ -1,8 +1,6 @@
-import { getDocument, GlobalWorkerOptions, type PDFDocumentProxy } from "pdfjs-dist";
-import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import type { PDFDocumentProxy } from "pdfjs-dist";
 import { useEffect, useState } from "react";
-
-GlobalWorkerOptions.workerSrc = workerUrl;
+import { getDocument } from "./pdfjs";
 
 type Loaded =
   { status: "loading" } | { status: "failed" } | { status: "ready"; pdf: PDFDocumentProxy };

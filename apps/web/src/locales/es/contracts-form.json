@@ -128,6 +128,7 @@
       "replace": "Reemplazar",
       "fileRule": "Un PDF, hasta {{size}} MB",
       "wrongType": "Esto no es un PDF. Elige un PDF.",
+      "unreadable": "Este PDF no se puede abrir. Puede estar dañado o protegido con contraseña. Elige otro.",
       "tooBig": "Este PDF supera los {{size}} MB.",
       "required": "Añade el PDF.",
       "pdf": {

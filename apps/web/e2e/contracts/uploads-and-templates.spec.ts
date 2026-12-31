@@ -43,7 +43,15 @@ for (const language of LANGUAGES) {
       await page.getByRole("button", { name: m.endsOn }).click();
       await page.getByRole("button", { name: /next month|الشهر التالي/i }).click();
       await page.getByRole("gridcell").filter({ hasText: /^15$/ }).getByRole("button").click();
-      await dialog.locator("input[type=file]").setInputFiles(PDF);
+      const file = dialog.locator("input[type=file]");
+      await file.setInputFiles({ ...PDF, buffer: Buffer.from("not a PDF at all") });
+      await expect(dialog.getByText(m.upload.wrongType)).toBeVisible();
+      await file.setInputFiles({ ...PDF, buffer: Buffer.from("%PDF-1.7 cut off") });
+      await expect(dialog.getByText(m.upload.unreadable)).toBeVisible();
+      await expectFits(page);
+      await file.setInputFiles(PDF);
+      await expect(dialog.getByText(PDF.name)).toBeVisible();
+      await expect(dialog.getByText(m.upload.unreadable)).toHaveCount(0);
       await dialog.getByRole("button", { name: m.upload.add }).click();
       await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
       await expect(page.getByText(m.page.onPaper)).toBeVisible();
