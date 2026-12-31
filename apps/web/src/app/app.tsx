@@ -1,24 +1,16 @@
-import { queryOptions, QueryClientProvider, useQuery } from "@tanstack/react-query";
+import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import { RouterProvider } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiRequestError } from "@/shared/lib/api";
 import { Toaster } from "@/shared/ui/sonner";
-import { AGENCY_KEY, AgencyContext } from "../shared/agency/agency-context";
+import { AgencyContext } from "../shared/agency/agency-context";
 import { applyBrand } from "../shared/agency/brand";
 import { router } from "./router";
 import { useIsDark } from "../shared/theme/theme";
 import { createQueryClient } from "./query-client";
-import { openAgency } from "./load-agency";
-
-const agencyQuery = queryOptions({
-  queryKey: AGENCY_KEY,
-  queryFn: openAgency,
-  staleTime: Infinity,
-  // By the first render it may have failed for good: its retries are done by then.
-  retryOnMount: false,
-});
+import { agencyQuery } from "./load-agency";
 
 const queryClient = createQueryClient();
 // Asked for at once, while main.tsx still waits for the language's texts.
