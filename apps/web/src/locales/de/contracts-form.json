@@ -97,7 +97,10 @@
       },
       "send": {
         "allSet": "Alles ist bereit zum Senden.",
-        "missing": "Vor dem Senden ausfüllen:",
+        "left_one": "Noch {{count}} Angabe bis zum Senden",
+        "left_other": "Noch {{count}} Angaben bis zum Senden",
+        "fillIn": "Ausfüllen",
+        "finish": "Rest ausfüllen",
         "card": "Zur Unterschrift senden",
         "submit": "Zur Unterschrift senden",
         "noClientSigner": "Bei diesem Kunden kann sich noch niemand anmelden. Laden Sie zuerst jemanden über das Kundenprofil ein.",

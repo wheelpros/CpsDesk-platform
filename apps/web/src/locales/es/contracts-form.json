@@ -98,7 +98,11 @@
       },
       "send": {
         "allSet": "Todo está listo para enviar.",
-        "missing": "Completa esto antes de enviar:",
+        "left_one": "Falta {{count}} respuesta para poder enviar",
+        "left_many": "Faltan {{count}} respuestas para poder enviar",
+        "left_other": "Faltan {{count}} respuestas para poder enviar",
+        "fillIn": "Completar",
+        "finish": "Completar lo que falta",
         "card": "Enviar para firmar",
         "submit": "Enviar para firmar",
         "noClientSigner": "Este cliente aún no tiene a nadie que pueda entrar. Invita primero a alguien desde su perfil.",

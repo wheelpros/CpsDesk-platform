@@ -104,9 +104,13 @@ export function journeysIn({ subdomain, m, documents }: (typeof LANGUAGES)[numbe
     },
     menuOf: (page: Page, title: string) =>
       page.getByRole("button", { name: fill(m.menu.label, { title: `\u2068${title}\u2069` }) }),
-    /** A contract with the demo client that is ready to send, made as whoever is signed in. */
-    draft: (page: Page, title: string) =>
-      page.evaluate(makeDraft, { title, client, fields: REQUIRED }),
+    /** A contract with the demo client, made as whoever is signed in: ready to send, but for `missing`. */
+    draft: (page: Page, title: string, missing: readonly ContractField[] = []) =>
+      page.evaluate(makeDraft, {
+        title,
+        client,
+        fields: { ...REQUIRED, ...Object.fromEntries(missing.map((part) => [part, ""])) },
+      }),
     /** The same, sent and signed by the person signed in. */
     sent: async (page: Page, title: string) =>
       page.evaluate(sendDraft, await page.evaluate(makeDraft, { title, client, fields: REQUIRED })),

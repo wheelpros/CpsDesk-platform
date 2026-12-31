@@ -98,7 +98,11 @@
       },
       "send": {
         "allSet": "Tout est prêt à être envoyé.",
-        "missing": "À remplir avant l’envoi :",
+        "left_one": "Encore {{count}} réponse avant l’envoi",
+        "left_many": "Encore {{count}} réponses avant l’envoi",
+        "left_other": "Encore {{count}} réponses avant l’envoi",
+        "fillIn": "Remplir",
+        "finish": "Remplir le reste",
         "card": "Envoyer pour signature",
         "submit": "Envoyer pour signature",
         "noClientSigner": "Personne chez ce client ne peut encore se connecter. Invitez d’abord quelqu’un depuis son profil.",

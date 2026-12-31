@@ -98,7 +98,11 @@
       },
       "send": {
         "allSet": "Tutto è pronto per l’invio.",
-        "missing": "Da compilare prima dell’invio:",
+        "left_one": "Manca {{count}} risposta prima dell’invio",
+        "left_many": "Mancano {{count}} risposte prima dell’invio",
+        "left_other": "Mancano {{count}} risposte prima dell’invio",
+        "fillIn": "Compila",
+        "finish": "Compila il resto",
         "card": "Invia per la firma",
         "submit": "Invia per la firma",
         "noClientSigner": "Questo cliente non ha ancora nessuno che possa accedere. Invita prima qualcuno dal suo profilo.",

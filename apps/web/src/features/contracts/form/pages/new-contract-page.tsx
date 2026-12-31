@@ -75,14 +75,7 @@ function NoClientYet({ onPick, hasFailed }: NoClientYetProps) {
           edit={() => undefined}
         />
       </StepQuestion>
-      <StepButtons
-        step="client"
-        onStep={ask}
-        onNext={ask}
-        canSkip={false}
-        close={<CloseLink />}
-        finish={null}
-      />
+      <StepButtons step="client" onStep={ask} onNext={ask} close={<CloseLink />} finish={null} />
     </StepLayout>
   );
 }

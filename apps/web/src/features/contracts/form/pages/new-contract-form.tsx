@@ -61,7 +61,6 @@ export function NewContractForm({ parties, start, onPick }: NewContractFormProps
         step="client"
         onStep={open}
         onNext={() => open("name")}
-        canSkip={false}
         isMoving={creating.isPending}
         close={<CloseLink />}
         finish={null}

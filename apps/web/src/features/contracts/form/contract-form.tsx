@@ -1,9 +1,6 @@
 import { contractBlanks, type ContractDetail } from "@cpsdesk/contracts";
-import { Send } from "lucide-react";
-import { useMemo, useRef } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/shared/ui/button";
-import { nextStep } from "@/shared/ui/form-steps/steps";
 import { LeaveDialog } from "@/shared/ui/leave-dialog";
 import { useContractTitle } from "../look/use-contract-title";
 import { CloseLink } from "./close-link";
@@ -14,19 +11,19 @@ import type { TextEdit } from "./text/text-edits";
 import { useContractDraft } from "./draft/use-contract-draft";
 import { usePickClient } from "./draft/use-pick-client";
 import { FormHeading } from "./form-heading";
-import type { ContractPlace } from "./parts/contract-place";
 import { FormPart } from "./parts/form-part";
 import { PreviewButton } from "./preview-button";
 import { ClientQuestion } from "./questions/client-question";
 import { StepAnswers } from "./questions/step-answers";
 import { DeliveryCard } from "./send/delivery-card";
-import { MissingList } from "./send/missing-list";
+import { FinishButton } from "./send/finish-button";
+import { LeftToWrite } from "./send/left-to-write";
 import { useDelivery } from "./send/use-delivery";
-import { CONTRACT_STEPS, stepOf, type ContractStep } from "./steps/contract-steps";
+import type { ContractStep } from "./steps/contract-steps";
 import { StepButtons } from "./steps/step-buttons";
 import { StepLayout } from "./steps/step-layout";
 import { StepQuestion } from "./steps/step-question";
-import { useMarkedBlanks } from "./steps/use-marked-blanks";
+import { useContractSteps } from "./steps/use-contract-steps";
 
 interface ContractFormProps {
   contract: ContractDetail;
@@ -45,31 +42,10 @@ export function ContractForm({ contract, step, onStep, onReload }: ContractFormP
   const { client, pick } = usePickClient(contract.client, edit);
   const delivery = useDelivery(contract, work);
   const blanks = useMemo(() => contractBlanks("written", draft), [draft]);
-  const marks = useMarkedBlanks(step, blanks);
-  const missing = useRef<HTMLDivElement>(null);
+  const steps = useContractSteps({ step, onStep, blanks });
 
   const editText = (change: TextEdit) =>
     edit((current) => ({ ...current, text: change(current.text) }));
-
-  function goTo(next: ContractStep) {
-    marks.clear();
-    onStep(next);
-  }
-
-  function openPlace(place: ContractPlace) {
-    marks.goTo(place);
-    onStep(stepOf(place));
-  }
-
-  function moveOn() {
-    const next = nextStep(CONTRACT_STEPS, step);
-    if (next && !marks.markHere()) goTo(next);
-  }
-
-  function send() {
-    if (blanks.length) missing.current?.querySelector("button")?.focus();
-    else delivery.send();
-  }
 
   const paper = {
     ...draft,
@@ -80,8 +56,8 @@ export function ContractForm({ contract, step, onStep, onReload }: ContractFormP
   };
 
   return (
-    <ContractFormProvider value={{ draft, edit, client, marked: marks.marked }}>
-      <TextEditorProvider value={{ text: draft.text, edit: editText, marked: marks.marked }}>
+    <ContractFormProvider value={{ draft, edit, client, marked: steps.marked }}>
+      <TextEditorProvider value={{ text: draft.text, edit: editText, marked: steps.marked }}>
         <FormHeading
           title={t("contracts.form.editTitle")}
           description={
@@ -89,11 +65,16 @@ export function ContractForm({ contract, step, onStep, onReload }: ContractFormP
               <bdi>{titleOf(draft)}</bdi> · <span dir="ltr">{contract.reference}</span>
             </>
           }
-          actions={<PreviewButton contract={paper} onEdit={openPlace} />}
+          actions={<PreviewButton contract={paper} onEdit={steps.openPlace} />}
         />
-        <StepLayout step={step} onStep={goTo} onSubmit={moveOn}>
+        <StepLayout
+          step={step}
+          onStep={steps.goTo}
+          unfinished={steps.unfinished}
+          onSubmit={steps.moveOn}
+        >
           <DraftProblem work={work} onReload={onReload} />
-          <div ref={marks.container}>
+          <div ref={steps.container}>
             <StepQuestion step={step}>
               {step === "client" && (
                 <ClientQuestion
@@ -106,9 +87,7 @@ export function ContractForm({ contract, step, onStep, onReload }: ContractFormP
               )}
               {step === "send" && (
                 <>
-                  <div ref={missing}>
-                    <MissingList blanks={blanks} onOpen={openPlace} />
-                  </div>
+                  <LeftToWrite blanks={blanks} onOpen={steps.openPlace} />
                   <FormPart part="signatures">
                     <DeliveryCard state={delivery} />
                   </FormPart>
@@ -121,22 +100,17 @@ export function ContractForm({ contract, step, onStep, onReload }: ContractFormP
           </div>
           <StepButtons
             step={step}
-            onStep={goTo}
-            onNext={moveOn}
-            canSkip={marks.isMarked && marks.marked.length > 0}
+            onStep={steps.goTo}
+            onNext={steps.moveOn}
+            onSkip={steps.marked.length ? steps.skip : undefined}
             close={<CloseLink />}
             status={<DraftStatus work={work} />}
             finish={
-              <Button
-                key="send"
-                type="button"
-                onClick={send}
-                disabled={delivery.isSending || !delivery.canSend}
-                aria-busy={delivery.isSending}
-              >
-                <Send aria-hidden className="rtl:-scale-x-100" />
-                {t("contracts.form.send.submit")}
-              </Button>
+              <FinishButton
+                isComplete={!blanks.length}
+                onFillIn={steps.openFirstBlank}
+                delivery={delivery}
+              />
             }
           />
         </StepLayout>

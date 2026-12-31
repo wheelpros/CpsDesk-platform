@@ -30,7 +30,6 @@ export function useMarkedBlanks(step: ContractStep, blanks: readonly ContractBla
 
   return {
     container,
-    isMarked: Boolean(search?.marks),
     marked: search?.marks ? here : [],
     /** Marks what this step still misses; false when nothing is. */
     markHere: () => {

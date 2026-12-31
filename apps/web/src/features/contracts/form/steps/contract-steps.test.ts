@@ -1,6 +1,6 @@
 import { CONTRACT_SECTION_KEYS } from "@cpsdesk/contracts";
 import { expect, it } from "vitest";
-import { CONTRACT_STEPS, STEP_SECTIONS, stepOf } from "./contract-steps";
+import { blanksByStep, CONTRACT_STEPS, STEP_SECTIONS, stepOf } from "./contract-steps";
 
 it("asks for every section in exactly one step", () => {
   const asked = CONTRACT_STEPS.flatMap((step) => STEP_SECTIONS[step]);
@@ -21,4 +21,26 @@ it.each([
   [{ part: "signatures" }, "send"],
 ] as const)("sends the reader of %o to the %s step", (place, step) => {
   expect(stepOf(place)).toBe(step);
+});
+
+it("gathers what is missing under its step, in the order of the steps", () => {
+  const own = { part: "own", id: "1", input: "text" } as const;
+  expect(
+    blanksByStep([
+      { part: "startsOn" },
+      { part: "endsOn" },
+      { part: "purpose" },
+      { part: "milestones" },
+      own,
+    ]),
+  ).toEqual([
+    { step: "work", first: { part: "purpose" }, missing: [{ part: "purpose" }] },
+    {
+      step: "dates",
+      first: { part: "startsOn" },
+      missing: [{ part: "startsOn" }, { part: "endsOn" }, { part: "milestones" }],
+    },
+    { step: "more", first: own, missing: [own] },
+  ]);
+  expect(blanksByStep([])).toEqual([]);
 });

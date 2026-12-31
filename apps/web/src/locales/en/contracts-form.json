@@ -97,7 +97,10 @@
       },
       "send": {
         "allSet": "Everything is ready to send.",
-        "missing": "Fill these in before sending:",
+        "left_one": "{{count}} answer left before you can send",
+        "left_other": "{{count}} answers left before you can send",
+        "fillIn": "Fill in",
+        "finish": "Fill in what’s left",
         "card": "Send for signature",
         "submit": "Send for signature",
         "noClientSigner": "This client has no one who can sign in yet. Invite someone from their profile first.",

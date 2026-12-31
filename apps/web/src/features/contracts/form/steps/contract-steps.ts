@@ -1,6 +1,7 @@
 import {
   CONTRACT_SECTIONS,
   EXTRA_CONTRACT_SECTIONS,
+  type ContractBlank,
   type ContractField,
   type ContractSection,
 } from "@cpsdesk/contracts";
@@ -55,4 +56,13 @@ export function stepOf({ part }: ContractPlace): ContractStep {
         ) ?? "more"
       );
   }
+}
+
+/** What is missing, gathered under the steps that ask for it, in their order. */
+export function blanksByStep(blanks: readonly ContractBlank[]) {
+  return CONTRACT_STEPS.flatMap((step) => {
+    const missing = blanks.filter((blank) => stepOf(blank) === step);
+    const [first] = missing;
+    return first ? [{ step, first, missing }] : [];
+  });
 }

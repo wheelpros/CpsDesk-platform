@@ -10,8 +10,8 @@ interface StepButtonsProps {
   step: ContractStep;
   onStep: (step: ContractStep) => void;
   onNext: () => void;
-  /** Next was pressed with something missing, so moving on anyway is offered. */
-  canSkip: boolean;
+  /** Moves on anyway. Offered once Next was pressed with something missing. */
+  onSkip?: () => void;
   isMoving?: boolean;
   /** Stands in for Back on the first question. */
   close: ReactNode;
@@ -22,7 +22,7 @@ interface StepButtonsProps {
 }
 
 export function StepButtons(props: StepButtonsProps) {
-  const { step, onStep, onNext, canSkip, isMoving, close, status, finish } = props;
+  const { step, onStep, onNext, onSkip, isMoving, close, status, finish } = props;
   const { t } = useTranslation();
   const previous = previousStep(CONTRACT_STEPS, step);
   const next = nextStep(CONTRACT_STEPS, step);
@@ -43,8 +43,8 @@ export function StepButtons(props: StepButtonsProps) {
         </>
       }
     >
-      {next && canSkip && (
-        <Button type="button" variant="ghost" onClick={() => onStep(next)}>
+      {next && onSkip && (
+        <Button type="button" variant="ghost" onClick={onSkip}>
           {t("contracts.form.skip")}
         </Button>
       )}
