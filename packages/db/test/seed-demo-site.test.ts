@@ -40,6 +40,19 @@ describe("seedDemoSite", () => {
     expect(projectRows).toHaveLength(8);
   });
 
+  it("has one member of staff in each role, the same people the role switch offers", async () => {
+    const [agency] = await owner.db.select({ id: agencies.id }).from(agencies);
+    const staff = await withTenant(owner.db, agency!.id, (tx) =>
+      tx.select({ role: users.role }).from(users).where(eq(users.kind, "staff")),
+    );
+    expect(staff.map((person) => person.role).sort()).toEqual([
+      "account_manager",
+      "admin",
+      "director",
+      "super_admin",
+    ]);
+  });
+
   it("refuses to run twice", async () => {
     await expect(seedDemoSite(owner.db, site)).rejects.toThrow(/already exists/);
     const sources = await owner.db.select().from(agencies).where(eq(agencies.subdomain, "demo"));

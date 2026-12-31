@@ -7,7 +7,6 @@ import type { DemoProject } from "../data/demo-projects";
 import { seedBranding } from "./branding";
 import { seedClients } from "./clients";
 import { seedDashboard } from "./dashboard";
-import { seedInvitee } from "./invitee";
 import { seedMeetings } from "./meetings";
 import { seedProjects } from "./projects";
 
@@ -53,7 +52,6 @@ export async function fillAgency(
   passwordHash: string,
 ): Promise<void> {
   await seedBranding(db, agencyId, sample.cast);
-  await seedInvitee(db, agencyId, sample);
   await seedClients(db, agencyId, sample, passwordHash);
   await seedProjects(db, agencyId, sample);
   await seedDashboard(db, agencyId, sample);

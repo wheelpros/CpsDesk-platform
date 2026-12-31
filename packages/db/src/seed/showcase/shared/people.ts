@@ -38,14 +38,6 @@ export const people = {
     es: "Lucía Herrera",
     it: "Lucia Ferri",
   },
-  invitee: {
-    ar: "نادية السالم",
-    en: "Natalie Brooks",
-    fr: "Nathalie Roux",
-    de: "Nina Hoffmann",
-    es: "Nadia Castillo",
-    it: "Nadia Marino",
-  },
   firstOwner: {
     ar: "فيصل الدوسري",
     en: "Frank Wilson",

@@ -35,7 +35,6 @@ export const castOf = ({ clients }: SampleTexts): DemoCast => ({
     email: clients.signUp.email,
     company: clients.signUp.name.ar,
   },
-  invitee: { role: "admin", name: people.invitee.ar },
 });
 
 function clientsOf({ first, second, third, fourth, fifth }: SampleTexts["clients"]): DemoClient[] {

@@ -110,6 +110,15 @@ describe("the demo site's showcase", () => {
     expect(await names("ar")).toContain("خالد العتيبي");
   });
 
+  it("offers the same staff for a post as in the role switch, one in each role", async () => {
+    type Person = { kind?: string; role: string | null };
+    const accounts = (await read("/api/demo/accounts", "en")) as Person[];
+    const staff = accounts.filter((account) => account.kind === "staff");
+    const { people } = (await read("/api/content/team-options", "en")) as { people: Person[] };
+    const roles = (list: Person[]) => list.map((person) => person.role).sort();
+    expect(roles(people)).toEqual(roles(staff));
+  });
+
   it("reads in each language on the client's side too", async () => {
     const owner = await signIn("lumen@demo.test");
     const files = JSON.stringify(await read("/api/library/shared", "de", owner));

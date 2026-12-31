@@ -1,22 +1,25 @@
 import { eq } from "drizzle-orm";
 import { users } from "../../schema";
 import { withTenant, type Db } from "../../client";
-import { inviteeEmail } from "../data/demo-agencies";
-import type { AgencySample } from "./fill-agency";
+import { inviteeEmail, type DemoAgency } from "../data/demo-agencies";
 
 /** The invitee starts every run as if they had never signed in, so the invitation can be accepted again. */
-export async function seedInvitee(db: Db, agencyId: string, { cast, mailDomain }: AgencySample) {
+export async function seedInvitee(
+  db: Db,
+  agencyId: string,
+  { invitee, subdomain }: DemoAgency,
+): Promise<void> {
   await withTenant(db, agencyId, async (tx) => {
     const person = {
       kind: "staff" as const,
-      role: cast.invitee.role,
-      name: cast.invitee.name,
+      role: invitee.role,
+      name: invitee.name,
       passwordHash: null,
       passwordChangedAt: null,
       googleSubject: null,
       lastSignInAt: null,
     };
-    const email = inviteeEmail(mailDomain);
+    const email = inviteeEmail(subdomain);
     const updated = await tx
       .update(users)
       .set(person)

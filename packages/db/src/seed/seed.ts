@@ -7,6 +7,7 @@ import { directorPhases } from "./data/demo-dashboard";
 import { demoMeetings } from "./data/demo-meetings";
 import { demoProjects } from "./data/demo-projects";
 import { fillAgency, seedStaff, type AgencySample } from "./fill/fill-agency";
+import { seedInvitee } from "./fill/invitee";
 
 /** Development and test only. Never used outside a seeded local or test database. */
 export const DEMO_PASSWORD = "demo-password-1";
@@ -40,6 +41,7 @@ export async function seedDemo(
       await seedStaff(db, added.id, sample, passwordHash);
     }
     const agencyId = added?.id ?? (await agencyIdOf(db, agency.subdomain));
+    await seedInvitee(db, agencyId, agency);
     await fillAgency(db, agencyId, sample, passwordHash);
   }
   return ids;

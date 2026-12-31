@@ -34,14 +34,14 @@ export interface DemoCast {
   people: DemoPerson[];
   clients: DemoClient[];
   signUp: { name: string; email: string; company: string };
-  /** Invited but not yet signed up: no password until they accept. */
-  invitee: { role: StaffRoleName; name: string };
 }
 
 export interface DemoAgency extends DemoCast {
   subdomain: string;
   name: string;
   nameAr: string;
+  /** Invited but not yet signed up: no password until they accept. */
+  invitee: { role: StaffRoleName; name: string };
 }
 
 /**
@@ -126,7 +126,7 @@ export const demoAgencies: DemoAgency[] = [
   },
 ];
 
-/** new-hire@acme.test: the demo person with a pending invitation. */
+/** new-hire@acme.test: a test agency's person with a pending invitation. */
 export const inviteeEmail = (subdomain: string) => `new-hire@${subdomain}.test`;
 
 /** director@acme.test, account-manager@acme.test, client@acme.test (Northwind's owner), ... */
