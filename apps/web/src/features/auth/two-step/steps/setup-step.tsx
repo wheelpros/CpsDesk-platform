@@ -18,7 +18,7 @@ interface SetupStepProps {
 /** Choosing where codes come from, and proving it works with a first one. */
 export function SetupStep({ state, onDone }: SetupStepProps) {
   const { t } = useTranslation();
-  const [method, setMethod] = useState<TwoStepMethod>("app");
+  const [method, setMethod] = useState<TwoStepMethod>(state.choices[0] ?? "app");
   const [isEmailed, setIsEmailed] = useState(false);
   const setUp = useMutation({
     mutationFn: (values: CodeForm) => twoStepApi.setUp({ method, ...values }),
