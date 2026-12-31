@@ -73,7 +73,8 @@ export const contractsApi = {
     request(contractTemplateSchema, `${ROOT}/templates`, send("POST", input)),
   updateTemplate: (id: string, input: UpdateContractTemplate) =>
     request(contractTemplateSchema, template(id), send("PUT", input)),
-  removeTemplate: (id: string) => request(nothing, template(id), send("DELETE")),
+  removeTemplate: (id: string) =>
+    request(nothing, template(id), send("DELETE", { confirm: "DELETE" })),
 };
 
 /** The client's own side. */

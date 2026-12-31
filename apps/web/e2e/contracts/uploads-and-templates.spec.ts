@@ -102,6 +102,19 @@ for (const language of LANGUAGES) {
       await expectStep(page, "name");
       await page.goto(page.url().replace("step=name", "step=money"));
       await expect(part(page, "price")).toHaveValue("SAR 6,500 a month");
+
+      await openContracts(page);
+      await button(page, m.templates.title).click();
+      await page
+        .getByRole("link", { name: fill(m.templates.editNamed, { name: isolated(saved) }) })
+        .click();
+      await button(page, m.templates.delete.action).click();
+      const question = page.getByRole("alertdialog", { name: m.templates.delete.title });
+      await question.getByRole("textbox").fill("DELETE");
+      await question.getByRole("button", { name: m.templates.delete.action }).click();
+      await expect(
+        page.getByText(fill(m.templates.delete.done, { name: isolated(saved) })),
+      ).toBeVisible();
     });
 
     test("staff who may not create contracts only read them", async ({ page }) => {
