@@ -1,3 +1,4 @@
+import type { Locator } from "@playwright/test";
 import { expectNoViolations } from "../support/accessibility";
 import { expect, test } from "../support/fixtures";
 import { agencyUrl, latestEmailTo, linkIn } from "../support/environment";
@@ -41,6 +42,17 @@ const TEXT = {
   },
 };
 
+/** Only the show/hide button's side keeps room: right in English, left in Arabic. */
+async function expectTypingStartsAtTheEdge(field: Locator) {
+  const room = await field.evaluate((input) => {
+    const { paddingLeft, paddingRight } = getComputedStyle(input);
+    const isRtl = document.documentElement.dir === "rtl";
+    const [start, end] = isRtl ? [paddingRight, paddingLeft] : [paddingLeft, paddingRight];
+    return { start, end };
+  });
+  expect(room).toEqual({ start: "14px", end: "48px" });
+}
+
 test("forgot password, the emailed link, a new password, and signing in with it", async ({
   page,
   request,
@@ -62,6 +74,7 @@ test("forgot password, the emailed link, a new password, and signing in with it"
 
   const mail = await latestEmailTo(request, email, asked);
   await page.goto(linkIn(mail.text));
+  await expectTypingStartsAtTheEdge(page.getByLabel(text.newPassword, { exact: true }));
   await page.getByLabel(text.newPassword, { exact: true }).fill(NEW_PASSWORD);
   await page.getByLabel(text.confirm, { exact: true }).fill(NEW_PASSWORD);
   await page.getByRole("button", { name: text.reset }).dblclick();

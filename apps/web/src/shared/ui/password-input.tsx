@@ -6,17 +6,24 @@ import { Input } from "./input";
 
 type PasswordInputProps = Omit<ComponentProps<typeof Input>, "type">;
 
+/*
+ * Room for the toggle. The field is always left-to-right, so in Arabic, where the
+ * toggle sits on the left, that is the field's own start. An icon takes the other side.
+ */
+const TOGGLE_ROOM = "pe-12 rtl:ps-12 rtl:pe-3.5";
+const TOGGLE_AND_ICON_ROOM = "px-12";
+
 /** A password field with a show/hide toggle at its end, as on the original portal. */
-export function PasswordInput({ className, ...props }: PasswordInputProps) {
+export function PasswordInput({ className, icon, ...props }: PasswordInputProps) {
   const { t } = useTranslation();
   const [isVisible, setVisible] = useState(false);
   return (
     <div className="relative">
-      {/* Both sides: the LTR field's own inline end is not the page's in Arabic. */}
       <Input
         type={isVisible ? "text" : "password"}
         dir="ltr"
-        className={cn("px-12", className)}
+        icon={icon}
+        className={cn(icon ? TOGGLE_AND_ICON_ROOM : TOGGLE_ROOM, className)}
         {...props}
       />
       <button
