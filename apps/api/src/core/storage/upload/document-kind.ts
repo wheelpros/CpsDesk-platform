@@ -18,6 +18,7 @@ const XLSX = {
   contentType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   extension: "xlsx",
 };
+const ARCHIVE = { contentType: "application/zip", extension: "zip" };
 
 const OLE = Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
 const ZIP = Buffer.from([0x50, 0x4b, 0x03, 0x04]);
@@ -40,7 +41,8 @@ const hasPart = (bytes: Buffer, folder: string) => bytes.includes(Buffer.from(fo
 /**
  * What a document really is, read from its bytes. The name's extension only
  * chooses between formats that share a container (a .doc and an .xls are both
- * OLE files); it never makes bytes pass as something they are not.
+ * OLE files, a .docx is a zip); it never makes bytes pass as something they are
+ * not. Archives are kept as they are and never opened here.
  */
 export function sniffDocument(bytes: Buffer, name: string): DocumentKind {
   const extension = extensionOf(name);
@@ -49,15 +51,17 @@ export function sniffDocument(bytes: Buffer, name: string): DocumentKind {
     if (extension === "doc") return DOC;
     if (extension === "xls") return XLS;
   }
-  if (bytes.subarray(0, 4).equals(ZIP) && hasPart(bytes, "[Content_Types].xml")) {
-    if (extension === "docx" && hasPart(bytes, "word/")) return DOCX;
-    if (extension === "xlsx" && hasPart(bytes, "xl/")) return XLSX;
+  if (bytes.subarray(0, 4).equals(ZIP)) {
+    if (extension === "zip") return ARCHIVE;
+    const isOffice = hasPart(bytes, "[Content_Types].xml");
+    if (extension === "docx" && isOffice && hasPart(bytes, "word/")) return DOCX;
+    if (extension === "xlsx" && isOffice && hasPart(bytes, "xl/")) return XLSX;
   }
   if (isPlainText(bytes)) {
     if (extension === "md") return MD;
     if (extension === "txt") return TXT;
   }
-  throw new UnsupportedMediaTypeException("Use a PDF, TXT, MD, DOC, DOCX, XLS or XLSX file");
+  throw new UnsupportedMediaTypeException("Use a PDF, TXT, MD, DOC, DOCX, XLS, XLSX or ZIP file");
 }
 
 /** A file name that is safe to store and show: no folders, no control characters. */
