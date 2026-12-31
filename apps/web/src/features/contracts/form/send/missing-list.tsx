@@ -1,7 +1,7 @@
 import type { ContractBlank } from "@cpsdesk/contracts";
 import { CircleCheck, TriangleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { partOf } from "../parts/form-part";
+import { partOf, placeName } from "../parts/contract-place";
 
 interface MissingListProps {
   blanks: readonly ContractBlank[];
@@ -33,7 +33,7 @@ export function MissingList({ blanks, onOpen }: MissingListProps) {
                 onClick={() => onOpen(blank)}
                 className="min-h-6 text-start underline underline-offset-3 outline-none focus-visible:ring-3 focus-visible:ring-focus/30"
               >
-                <BlankName blank={blank} />
+                {placeName(t, blank)}
               </button>
             </li>
           ))}
@@ -41,12 +41,4 @@ export function MissingList({ blanks, onOpen }: MissingListProps) {
       </div>
     </div>
   );
-}
-
-function BlankName({ blank }: { blank: ContractBlank }) {
-  const { t } = useTranslation();
-  if ("id" in blank) return t(`contracts.form.more.own.${blank.input}`);
-  const { part } = blank;
-  if (part === "title" || part === "startsOn" || part === "endsOn") return t(`contracts.${part}`);
-  return t(`contracts.paper.fields.${part}`);
 }

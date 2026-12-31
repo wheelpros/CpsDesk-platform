@@ -14,14 +14,15 @@ import type { TextEdit } from "./text/text-edits";
 import { useContractDraft } from "./draft/use-contract-draft";
 import { usePickClient } from "./draft/use-pick-client";
 import { FormHeading } from "./form-heading";
+import type { ContractPlace } from "./parts/contract-place";
+import { FormPart } from "./parts/form-part";
 import { PreviewButton } from "./preview-button";
 import { ClientQuestion } from "./questions/client-question";
 import { StepAnswers } from "./questions/step-answers";
 import { DeliveryCard } from "./send/delivery-card";
 import { MissingList } from "./send/missing-list";
 import { useDelivery } from "./send/use-delivery";
-import { CONTRACT_STEPS, stepOfBlank, type ContractStep } from "./steps/contract-steps";
-import { SoFar } from "./steps/so-far";
+import { CONTRACT_STEPS, stepOf, type ContractStep } from "./steps/contract-steps";
 import { StepButtons } from "./steps/step-buttons";
 import { StepLayout } from "./steps/step-layout";
 import { StepQuestion } from "./steps/step-question";
@@ -55,6 +56,11 @@ export function ContractForm({ contract, step, onStep, onReload }: ContractFormP
     onStep(next);
   }
 
+  function openPlace(place: ContractPlace) {
+    marks.goTo(place);
+    onStep(stepOf(place));
+  }
+
   function moveOn() {
     const next = nextStep(CONTRACT_STEPS, step);
     if (next && !marks.markHere()) goTo(next);
@@ -83,9 +89,9 @@ export function ContractForm({ contract, step, onStep, onReload }: ContractFormP
               <bdi>{titleOf(draft)}</bdi> · <span dir="ltr">{contract.reference}</span>
             </>
           }
-          actions={<PreviewButton contract={paper} />}
+          actions={<PreviewButton contract={paper} onEdit={openPlace} />}
         />
-        <StepLayout step={step} onStep={goTo} aside={<SoFar onStep={goTo} />} onSubmit={moveOn}>
+        <StepLayout step={step} onStep={goTo} onSubmit={moveOn}>
           <DraftProblem work={work} onReload={onReload} />
           <div ref={marks.container}>
             <StepQuestion step={step}>
@@ -101,15 +107,11 @@ export function ContractForm({ contract, step, onStep, onReload }: ContractFormP
               {step === "send" && (
                 <>
                   <div ref={missing}>
-                    <MissingList
-                      blanks={blanks}
-                      onOpen={(blank) => {
-                        marks.markFor(blank);
-                        onStep(stepOfBlank(blank));
-                      }}
-                    />
+                    <MissingList blanks={blanks} onOpen={openPlace} />
                   </div>
-                  <DeliveryCard state={delivery} />
+                  <FormPart part="signatures">
+                    <DeliveryCard state={delivery} />
+                  </FormPart>
                 </>
               )}
               {step !== "client" && step !== "send" && (

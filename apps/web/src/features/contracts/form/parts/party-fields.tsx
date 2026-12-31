@@ -38,7 +38,7 @@ export function PartyFields({ side, party, onChange }: PartyFieldsProps) {
     </FormField>
   );
   return (
-    <fieldset className="grid gap-4 border-t border-line pt-5">
+    <fieldset data-part={side} className="grid gap-4 border-t border-line pt-5">
       <legend className="float-start mb-4 flex w-full flex-wrap items-center gap-2 text-[17px] font-bold">
         {t(`contracts.paper.${side}`)}
         <Badge variant="neutral">{t(`contracts.form.parties.${side}`)}</Badge>

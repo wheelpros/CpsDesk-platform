@@ -31,10 +31,12 @@ export function NameQuestion() {
         />
       </FormPart>
       <LanguageField value={language} onChange={(next) => void changeLanguage(next)} />
-      <TypeField
-        value={type}
-        onChange={(next) => edit((current) => ({ ...current, type: next }))}
-      />
+      <FormPart part="type">
+        <TypeField
+          value={type}
+          onChange={(next) => edit((current) => ({ ...current, type: next }))}
+        />
+      </FormPart>
       <SectionFields section="introduction" />
     </>
   );

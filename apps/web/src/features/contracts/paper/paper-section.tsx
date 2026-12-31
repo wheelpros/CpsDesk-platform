@@ -4,6 +4,7 @@ import {
   type ContractField,
   type ContractSection,
 } from "@cpsdesk/contracts";
+import { PaperPart } from "./edit/paper-part";
 import { MissingMark } from "./missing-mark";
 import type { PaperContract } from "./paper-contract";
 import { PaperParty } from "./paper-party";
@@ -22,13 +23,28 @@ export function PaperSection({ section, number, contract }: PaperSectionProps) {
   if (section === "parties") {
     return (
       <div className={PAPER_PAIR}>
-        <PaperParty side="firstParty" party={contract.firstParty} />
-        <PaperParty side="secondParty" party={contract.secondParty} />
+        {(["firstParty", "secondParty"] as const).map((side) => (
+          <PaperPart key={side} place={{ part: side }}>
+            <PaperParty side={side} party={contract[side]} />
+          </PaperPart>
+        ))}
       </div>
     );
   }
-  if (section === "signatures") return <PaperSignatures contract={contract} />;
-  if (section === "introduction") return <PaperIntroduction contract={contract} />;
+  if (section === "signatures") {
+    return (
+      <PaperPart place={{ part: "signatures" }}>
+        <PaperSignatures contract={contract} />
+      </PaperPart>
+    );
+  }
+  if (section === "introduction") {
+    return (
+      <PaperPart place={{ part: "background" }}>
+        <PaperIntroduction contract={contract} />
+      </PaperPart>
+    );
+  }
   return (
     <>
       {section === "duration" && <PaperDates contract={contract} />}
@@ -54,17 +70,22 @@ export function PaperDates({ contract }: { contract: PaperContract }) {
   const { t, day } = usePaperTexts();
   const { startsOn, endsOn } = contract;
   if (!startsOn || !endsOn) {
+    const missing = startsOn ? "endsOn" : "startsOn";
     return contract.isDraft ? (
-      <p>
-        <MissingMark>{t(startsOn ? "contracts.endsOn" : "contracts.startsOn")}</MissingMark>
-      </p>
+      <PaperPart place={{ part: missing }}>
+        <p>
+          <MissingMark>{t(`contracts.${missing}`)}</MissingMark>
+        </p>
+      </PaperPart>
     ) : null;
   }
   return (
-    <p>
-      <time dateTime={startsOn}>{day(startsOn)}</time> –{" "}
-      <time dateTime={endsOn}>{day(endsOn)}</time>
-    </p>
+    <PaperPart place={{ part: "startsOn" }}>
+      <p>
+        <time dateTime={startsOn}>{day(startsOn)}</time> –{" "}
+        <time dateTime={endsOn}>{day(endsOn)}</time>
+      </p>
+    </PaperPart>
   );
 }
 
@@ -79,18 +100,20 @@ function PaperFields({ section, number, contract }: PaperSectionProps) {
     const label = t(`contracts.paper.fields.${field}`);
     const value = text.fields[field]?.trim();
     return (
-      <div key={field}>
-        <h4 className={PAPER_LABEL}>
-          {number}.{index + 1} {label}
-        </h4>
-        {value ? (
-          <Written>{value}</Written>
-        ) : (
-          <p>
-            <MissingMark>{label}</MissingMark>
-          </p>
-        )}
-      </div>
+      <PaperPart key={field} place={{ part: field }}>
+        <div>
+          <h4 className={PAPER_LABEL}>
+            {number}.{index + 1} {label}
+          </h4>
+          {value ? (
+            <Written>{value}</Written>
+          ) : (
+            <p>
+              <MissingMark>{label}</MissingMark>
+            </p>
+          )}
+        </div>
+      </PaperPart>
     );
   });
 }

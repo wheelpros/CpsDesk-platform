@@ -1,10 +1,10 @@
 import {
   CONTRACT_SECTIONS,
   EXTRA_CONTRACT_SECTIONS,
-  type ContractBlank,
   type ContractField,
   type ContractSection,
 } from "@cpsdesk/contracts";
+import type { ContractPlace } from "../parts/contract-place";
 
 /** One question at a time, in the order people know the answers. */
 export const CONTRACT_STEPS = [
@@ -34,13 +34,25 @@ export const STEP_SECTIONS: Record<ContractStep, readonly ContractSection[]> = {
 const isFieldOf = (section: ContractSection, part: string) =>
   (CONTRACT_SECTIONS[section].fields as readonly ContractField[]).some((field) => field === part);
 
-/** The step where something still missing is written. */
-export function stepOfBlank({ part }: ContractBlank): ContractStep {
-  if (part === "title") return "name";
-  if (part === "startsOn" || part === "endsOn") return "dates";
-  return (
-    CONTRACT_STEPS.find((step) =>
-      STEP_SECTIONS[step].some((section) => isFieldOf(section, part)),
-    ) ?? "more"
-  );
+/** The step where a part of the contract is written. */
+export function stepOf({ part }: ContractPlace): ContractStep {
+  switch (part) {
+    case "title":
+    case "type":
+      return "name";
+    case "startsOn":
+    case "endsOn":
+      return "dates";
+    case "firstParty":
+    case "secondParty":
+      return "client";
+    case "signatures":
+      return "send";
+    default:
+      return (
+        CONTRACT_STEPS.find((step) =>
+          STEP_SECTIONS[step].some((section) => isFieldOf(section, part)),
+        ) ?? "more"
+      );
+  }
 }

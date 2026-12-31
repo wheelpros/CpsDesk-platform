@@ -79,7 +79,7 @@ export function PdfForm({ contract, file, onReload }: PdfFormProps) {
       />
       <form
         noValidate
-        className="grid max-w-205 gap-5 pb-32 tablet:pb-0"
+        className="grid gap-5 pb-32 tablet:pb-0"
         onSubmit={(event) => event.preventDefault()}
       >
         <DraftProblem work={work} onReload={onReload} />
