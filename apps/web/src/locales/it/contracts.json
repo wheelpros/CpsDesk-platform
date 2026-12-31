@@ -1,0 +1,137 @@
+{
+  "contracts": {
+    "new": "Nuovo contratto",
+    "untitled": "Contratto senza titolo",
+    "title": "Titolo del contratto",
+    "startsOn": "Data di inizio",
+    "endsOn": "Data di fine",
+    "value": "Valore",
+    "language": "Lingua del contratto",
+    "pager": "Pagine di contratti",
+    "backToList": "Torna ai contratti",
+    "notFound": "Questo contratto non è disponibile. Forse è stato eliminato.",
+    "status": {
+      "draft": "Bozza",
+      "waiting": "In attesa di firma",
+      "changes": "Modifiche richieste",
+      "signed": "Firmato",
+      "ending": "In scadenza",
+      "ended": "Terminato"
+    },
+    "type": {
+      "project": "Contratto di progetto",
+      "service": "Contratto di servizi",
+      "consultancy": "Contratto di consulenza",
+      "supply": "Contratto di fornitura",
+      "support": "Contratto di manutenzione",
+      "partnership": "Contratto di partnership",
+      "other": "Altro"
+    },
+    "sort": {
+      "newest": "Più recenti",
+      "ends": "In scadenza prima",
+      "title": "Titolo"
+    },
+    "figures": {
+      "label": "Numeri dei contratti",
+      "waiting": "In attesa di firma",
+      "signed": "Firmati e attivi",
+      "ending": "Scadono entro 30 giorni",
+      "draft": "Bozze"
+    },
+    "filters": {
+      "client": "Cliente",
+      "anyClient": "Tutti i clienti",
+      "status": "Stato",
+      "allStatuses": "Tutti gli stati",
+      "type": "Tipo",
+      "allTypes": "Tutti i tipi",
+      "sort": "Ordina per",
+      "show_one": "Mostra {{count}} contratto",
+      "show_many": "Mostra {{count}} contratti",
+      "show_other": "Mostra {{count}} contratti"
+    },
+    "search": {
+      "staff": "Cerca per titolo, cliente o riferimento",
+      "client": "Cerca per titolo o riferimento"
+    },
+    "card": {
+      "noEnd": "Ancora nessuna data di fine",
+      "ends": "Termina {{date}}",
+      "ended": "Terminato {{date}}",
+      "onPaper": "Firmato su carta",
+      "signed": "{{signed}} di 2 firmati"
+    },
+    "empty": {
+      "title": "Ancora nessun contratto",
+      "creatorHint": "Scrivi il tuo primo contratto o carica quello che hai già.",
+      "staffHint": "I contratti con i tuoi clienti appariranno qui.",
+      "clientHint": "I contratti inviati a te appariranno qui."
+    },
+    "toSign": {
+      "label": "Contratti da firmare",
+      "title": "Serve la tua firma",
+      "body": "Leggilo, poi firmalo o chiedi modifiche.",
+      "action": "Leggi e firma"
+    },
+    "notices": {
+      "toSign_one": "{{count}} contratto attende la tua firma.",
+      "toSign_many": "{{count}} di contratti attendono la tua firma.",
+      "toSign_other": "{{count}} contratti attendono la tua firma.",
+      "endingTitle": "Contratti in scadenza",
+      "ending_one": "{{count}} contratto scade entro 30 giorni.",
+      "ending_many": "{{count}} di contratti scadono entro 30 giorni.",
+      "ending_other": "{{count}} contratti scadono entro 30 giorni.",
+      "open": "Apri il contratto",
+      "seeAll": "Vedi i contratti"
+    },
+    "profile": {
+      "hint": "Tutti i contratti con questo cliente.",
+      "none": "Nessun contratto con questo cliente."
+    },
+    "menu": {
+      "label": "Azioni per {{title}}",
+      "open": "Apri",
+      "edit": "Modifica",
+      "renew": "Rinnova",
+      "copy": "Crea una copia"
+    },
+    "delete": {
+      "draft": {
+        "title": "Eliminare questa bozza?",
+        "action": "Elimina bozza"
+      },
+      "paper": {
+        "title": "Eliminare questo contratto?",
+        "action": "Elimina contratto"
+      },
+      "body": "{{title}} verrà eliminato per sempre. Non si può annullare."
+    },
+    "takeBack": {
+      "action": "Ritira",
+      "title": "Ritirare questo contratto?",
+      "body": "{{client}} non lo vedrà finché non lo invii di nuovo. Le firme già apposte vengono rimosse."
+    },
+    "toast": {
+      "copied": "Copiato in una nuova bozza",
+      "renewed": "È stata creata una bozza con le date successive",
+      "deleted": "{{title}} eliminato",
+      "sent": "Inviato a {{client}} per la firma",
+      "added": "Contratto aggiunto",
+      "uploaded": "PDF caricato",
+      "replaced": "PDF sostituito",
+      "takenBack": "Contratto ritirato",
+      "signed": "Contratto firmato",
+      "changesAsked": "Le tue modifiche sono state inviate al team",
+      "templateSaved": "Modello salvato"
+    },
+    "errors": {
+      "notAllowed": "Non puoi farlo con questo contratto.",
+      "changed": "Questo contratto è cambiato. Ricarica la pagina e riprova.",
+      "incomplete": "Restano parti da compilare prima dell’invio.",
+      "signer": "Questa persona non può più firmare. Scegline un’altra.",
+      "templateChanged": "Questo modello è cambiato. Ricarica la pagina e riprova.",
+      "templateLimit": "Hai raggiunto il numero massimo di modelli. Eliminane uno prima."
+    }
+  }
+}

@@ -19,6 +19,7 @@ export const CATEGORIES_FOR: Record<"staff" | "client", readonly NotificationCat
     "calendar",
     "content",
     "projects",
+    "files",
     "leads",
     "clients",
     "announcements",

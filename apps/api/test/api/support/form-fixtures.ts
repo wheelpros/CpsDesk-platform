@@ -1,6 +1,4 @@
 /* Shared helpers for the forms tests: building, answering and looking up. */
-import { expect } from "vitest";
-import type { ZodType } from "zod";
 import {
   formDetailSchema,
   formPageSchema,
@@ -12,6 +10,7 @@ import {
 import { clientStaff, withTenant } from "@cpsdesk/db";
 import { multipartFile } from "./multipart";
 import type { ProjectFixtures } from "./project-fixtures";
+import { replyOf } from "./reply";
 import { hostOf, originOf, type TestApp } from "./test-app";
 
 export const question = (input: Partial<FormQuestionInput> = {}): FormQuestionInput => ({
@@ -45,19 +44,6 @@ export function asInput(form: FormDetail, overrides: Record<string, unknown> = {
   return { clientId: client.id, title, description, sections, version, ...overrides };
 }
 
-// Compare with the wire payload so schema parsing cannot silently discard extra fields.
-function reply<T>(
-  res: Awaited<ReturnType<ProjectFixtures["call"]>>,
-  schema: ZodType<T>,
-  status = 200,
-) {
-  expect(res.statusCode).toBe(status);
-  const body: unknown = res.json();
-  const parsed = schema.parse(body);
-  expect(body).toStrictEqual(parsed);
-  return parsed;
-}
-
 export function formFixtures(testApp: TestApp, f: ProjectFixtures) {
   const assign = (userId: string, clientAccountId: string) =>
     withTenant(f.owner.db, f.acmeId, (tx) =>
@@ -69,20 +55,20 @@ export function formFixtures(testApp: TestApp, f: ProjectFixtures) {
 
   const create = async (cookie: string, overrides: Record<string, unknown> = {}) => {
     const res = await f.call(cookie, "POST", "/api/forms", formBody(f.northwind, overrides));
-    return reply(res, formDetailSchema, 201);
+    return replyOf(res, formDetailSchema, 201);
   };
 
   const detail = async (cookie: string, id: string) =>
-    reply(await f.call(cookie, "GET", `/api/forms/${id}`), formDetailSchema);
+    replyOf(await f.call(cookie, "GET", `/api/forms/${id}`), formDetailSchema);
 
   const list = async (cookie: string, query = "") =>
-    reply(await f.call(cookie, "GET", `/api/forms${query}`), formPageSchema);
+    replyOf(await f.call(cookie, "GET", `/api/forms${query}`), formPageSchema);
 
   const mine = async (cookie: string, id: string) =>
-    reply(await f.call(cookie, "GET", `/api/me/forms/${id}`), myFormSchema);
+    replyOf(await f.call(cookie, "GET", `/api/me/forms/${id}`), myFormSchema);
 
   const myList = async (cookie: string, query = "") =>
-    reply(await f.call(cookie, "GET", `/api/me/forms${query}`), myFormPageSchema);
+    replyOf(await f.call(cookie, "GET", `/api/me/forms${query}`), myFormPageSchema);
 
   const submit = (cookie: string, form: { id: string; version: number }, answers: unknown[]) =>
     f.call(cookie, "POST", `/api/me/forms/${form.id}/submit`, { version: form.version, answers });

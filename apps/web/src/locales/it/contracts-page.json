@@ -1,0 +1,50 @@
+{
+  "contracts": {
+    "page": {
+      "tabs": "Sezioni del contratto",
+      "contract": "Contratto",
+      "history": "Cronologia",
+      "details": "Dettagli",
+      "createdBy": "Creato da",
+      "reminder": "Promemoria",
+      "noPrice": "Ancora nessun prezzo",
+      "endedOn": "Terminato il",
+      "print": "Stampa o salva in PDF",
+      "onPaper": "Questo contratto è stato firmato su carta. Il PDF firmato è conservato qui.",
+      "pdfSignatures": "Le firme vengono aggiunte in un’ultima pagina di questo PDF.",
+      "signedOn": "Firmato {{date}}",
+      "notSigned": "Non ancora firmato",
+      "changesAsked": "Il cliente ha chiesto modifiche",
+      "endsSoon": "Questo contratto termina il {{date}}.",
+      "locked": "Firmato da entrambe le parti. Il testo non si può più cambiare.",
+      "goToSignature": "Vai alla firma",
+      "readThenSign": "Leggi il contratto, poi firmalo in fondo alla pagina.",
+      "youAskedChanges": "Hai chiesto modifiche. Il team ci sta lavorando.",
+      "message": "Messaggio da {{agency}}",
+      "gone": "Questo contratto non è più disponibile. Forse il team lo sta modificando."
+    },
+    "history": {
+      "created": "ha creato la bozza",
+      "uploaded": "ha caricato il PDF",
+      "sent": "l’ha inviato per la firma",
+      "opened": "l’ha aperto",
+      "changes_requested": "ha chiesto modifiche",
+      "taken_back": "l’ha ritirato",
+      "signed": "l’ha firmato"
+    },
+    "sign": {
+      "title": "Firma questo contratto",
+      "help": "Scrivi il tuo nome completo. Viene salvato con data e ora come firma.",
+      "fullName": "Nome completo",
+      "jobTitle": "Ruolo",
+      "agree": "Ho letto questo contratto e ne accetto i termini.",
+      "agreeFirst": "Conferma prima di accettare.",
+      "submit": "Firma il contratto"
+    },
+    "askChanges": {
+      "open": "Chiedi modifiche",
+      "label": "Cosa va cambiato?",
+      "submit": "Invia al team"
+    }
+  }
+}

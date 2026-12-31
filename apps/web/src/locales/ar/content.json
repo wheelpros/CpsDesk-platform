@@ -48,7 +48,13 @@
       "searchClients": "ابحث عن عميل",
       "noClients": "لا يوجد عملاء.",
       "sort": "الترتيب",
-      "clear": "مسح عوامل التصفية"
+      "clear": "مسح عوامل التصفية",
+      "show_zero": "لا توجد منشورات",
+      "show_one": "عرض منشور واحد",
+      "show_two": "عرض منشورين",
+      "show_few": "عرض {{count}} منشورات",
+      "show_many": "عرض {{count}} منشورًا",
+      "show_other": "عرض {{count}} منشور"
     },
     "sort": {
       "newest": "الأحدث",

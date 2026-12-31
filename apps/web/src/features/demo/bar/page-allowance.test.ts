@@ -13,6 +13,9 @@ describe("what a visitor's changes on a page count as", () => {
     ["/appointments", "meetings"],
     ["/notifications", "announcements"],
     ["/forms/5b1f/answer", "forms"],
+    ["/documents?tab=contracts", "contracts"],
+    ["/documents?q=a&tab=contracts", "contracts"],
+    ["/documents/contracts/new", "contracts"],
     ["/inquiries/5b1f", "inquiries"],
     ["/activity-reports", "reports"],
     ["/activity-reports/templates/new", "reports"],
@@ -22,7 +25,8 @@ describe("what a visitor's changes on a page count as", () => {
   });
 
   it("is nothing where they can only look, and unsaid where there is nothing to add", () => {
-    expect(pageAllowance("/files")).toBe("look-only");
+    expect(pageAllowance("/documents")).toBe("look-only");
+    expect(pageAllowance("/settings?section=help")).toBe("look-only");
     expect(pageAllowance("/settings/staff")).toBe("look-only");
     expect(pageAllowance("/")).toBeNull();
   });

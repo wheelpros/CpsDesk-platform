@@ -33,7 +33,6 @@
       "title": "Title",
       "titlePlaceholder": "Client follow-ups for the week",
       "titleRequired": "Give the report a title.",
-      "optional": "Optional",
       "reviewers": "Reviewers",
       "reviewersHint": "Add reviewers (any one can finish)",
       "noReviewers": "No reviewer is chosen yet.",

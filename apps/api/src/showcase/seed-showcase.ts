@@ -3,6 +3,7 @@ import type { SampleSet } from "@cpsdesk/db";
 import { ShowcaseApi } from "./showcase-api";
 import { ShowcaseContext } from "./showcase-context";
 import { seedContent } from "./steps/content";
+import { seedContracts } from "./steps/contracts/contracts";
 import { seedForms } from "./steps/forms";
 import { seedHelpCenter } from "./steps/help-center";
 import { seedInquiries } from "./steps/inquiries";
@@ -24,6 +25,7 @@ const STEPS = [
   ["forms", seedForms],
   ["inquiries", seedInquiries],
   ["files library", seedLibrary],
+  ["contracts", seedContracts],
   ["activity reports", seedReports],
   ["report plans and templates", seedReportPlans],
 ] as const;

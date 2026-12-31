@@ -1,27 +1,21 @@
 {
   "files": {
-    "staff": {
-      "subtitle": "Your files, and files the team shared with you.",
-      "dropHint": "Drop files anywhere on this page, up to 50 MB each."
-    },
-    "client": {
-      "title": "Files",
-      "subtitle": "Files {{agency}} shared with your team."
-    },
     "pager": "Pages of files",
     "open": "Open {{name}}",
+    "openShort": "Open",
     "download": "Download {{name}}",
     "downloadShort": "Download",
+    "added": "Added {{date}}",
+    "figures": "File figures",
     "more": "More for {{name}}",
     "listSeparator": ", ",
     "search": {
       "staff": "Search files and folders",
-      "client": "Search files",
-      "short": "Search"
+      "client": "Search files"
     },
     "kind": {
       "pdf": "PDF",
-      "document": "Documents",
+      "document": "Text documents",
       "sheet": "Sheets",
       "image": "Pictures",
       "media": "Video and audio",
@@ -40,9 +34,6 @@
       "largest": "Largest"
     },
     "filters": {
-      "label": "Filters",
-      "labelActive_one": "Filters, {{count}} on",
-      "labelActive_other": "Filters, {{count}} on",
       "folder": "Folder",
       "type": "Type",
       "allTypes": "All types",
@@ -51,7 +42,6 @@
       "client": "Client",
       "anyClient": "Any client",
       "sort": "Sort by",
-      "clear": "Clear all",
       "show_one": "Show {{count}} file",
       "show_other": "Show {{count}} files"
     },
@@ -63,8 +53,6 @@
     },
     "empty": {
       "none": "No files yet",
-      "noMatch": "No files match",
-      "noMatchHint": "Try another search, or clear the filters.",
       "staffHint": "Upload your first file, or drop it on this page.",
       "clientHint": "Files shared with you will appear here."
     },

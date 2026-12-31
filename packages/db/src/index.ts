@@ -8,7 +8,7 @@ export { seedDemo, DEMO_PASSWORD } from "./seed/seed";
 export { seedDemoSite, type DemoSite } from "./seed/seed-demo-site";
 export { resetDemoSite } from "./seed/reset-demo-site";
 export { demoAgencies, demoEmail, inviteeEmail } from "./seed/data/demo-agencies";
-export { demoTextIn } from "./seed/demo-text";
+export { demoTextIn, isSampleText } from "./seed/demo-text";
 export { sampleSets, sharedSampleTexts } from "./seed/showcase";
 export type { SampleSet } from "./seed/showcase/sample-set";
 export type { SampleArt, SampleFile, SamplePost, SampleTask } from "./seed/showcase/sample-texts";

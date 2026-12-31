@@ -1,5 +1,5 @@
 import { daysAgo } from "@/shared/lib/time/days-ago";
-import { dateLocaleOf } from "@/shared/lib/time/dates";
+import { dateLocaleOf, formatDay } from "@/shared/lib/time/dates";
 
 export type NoticeDay = "today" | "yesterday" | "earlier";
 
@@ -43,3 +43,9 @@ export function meetingWhen(params: Record<string, string | number>, language: s
     timeZone: typeof params.timeZone === "string" ? params.timeZone : undefined,
   }).format(new Date(params.startsAt));
 }
+
+/** What a sentence says about when: the last day of a contract, or a meeting's time. */
+export const noticeWhen = (params: Record<string, string | number>, language: string): string =>
+  typeof params.endsOn === "string"
+    ? formatDay(params.endsOn, language)
+    : meetingWhen(params, language);

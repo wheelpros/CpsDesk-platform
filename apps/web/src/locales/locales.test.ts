@@ -61,6 +61,8 @@ const FIELD_HELP = [
   "clientProfile.edit.whatsappHint",
   "clientProfile.people.jobTitleHint",
   "clients.invite.emailHint",
+  "contracts.form.more.own.titleHint",
+  "contracts.form.send.messageHint",
   "files.audience.clientsNote",
   "inquiries.answer.optional",
   "inquiries.builder.closesOnHint",
@@ -74,6 +76,7 @@ const FIELD_HELP = [
   "settings.company.hints.supportWhatsapp",
   "settings.slides.subtitleHint",
   "settings.staff.form.emailHint",
+  ...Object.keys(en.contracts.hints).map((field) => `contracts.hints.${field}`),
 ];
 const FIELD_HELP_MAX_LENGTH = 40;
 

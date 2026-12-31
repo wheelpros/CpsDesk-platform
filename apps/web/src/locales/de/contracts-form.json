@@ -1,0 +1,166 @@
+{
+  "contracts": {
+    "client": {
+      "label": "Kunde",
+      "choose": "Kunden auswählen",
+      "search": "Nach Name oder E-Mail suchen",
+      "none": "Kein Kunde gefunden.",
+      "required": "Wählen Sie zuerst den Kunden.",
+      "locked": "Dieser Vertrag war schon beim Kunden, daher lässt sich der Kunde nicht mehr ändern."
+    },
+    "form": {
+      "newTitle": "Neuer Vertrag",
+      "editTitle": "Vertrag bearbeiten",
+      "subtitle": "Beantworten Sie eine Frage nach der anderen. Alles wird beim Schreiben gespeichert.",
+      "preview": "Vorschau",
+      "skip": "Vorerst überspringen",
+      "stepsLabel": "Fragen",
+      "position": "Frage {{number}} von {{total}}",
+      "soFar": "Ihr Vertrag bisher",
+      "notSet": "Noch offen",
+      "sections": "Abschnitte",
+      "writeThis": "Diesen Teil schreiben",
+      "pickDate": "Datum wählen",
+      "endBeforeStart": "Das Ende muss nach dem Beginn liegen",
+      "lengthLabel": "Dauer",
+      "months_one": "{{count}} Monat",
+      "months_other": "{{count}} Monate",
+      "leaveOut": "Weglassen",
+      "parties": {
+        "firstParty": "Erste Partei",
+        "secondParty": "Zweite Partei"
+      },
+      "stale": {
+        "body": "Jemand anderes hat diesen Vertrag geändert. Ihre letzten Änderungen sind nicht gespeichert.",
+        "reload": "Neuesten Stand laden"
+      },
+      "steps": {
+        "client": {
+          "question": "Für wen ist dieser Vertrag?",
+          "help": "Die Angaben kommen aus dem Kundenprofil."
+        },
+        "name": {
+          "question": "Wie soll er heißen?",
+          "help": "Der Kunde sieht diesen Namen im Portal."
+        },
+        "work": {
+          "question": "Was machen Sie für den Kunden?",
+          "help": "Ein paar klare Sätze genügen."
+        },
+        "money": {
+          "question": "Wie viel kostet es und wann wird gezahlt?",
+          "help": "Zuerst der Gesamtpreis, dann jede Zahlung."
+        },
+        "dates": {
+          "question": "Wann läuft der Vertrag?",
+          "help": "Wählen Sie eine Dauer oder legen Sie das Enddatum selbst fest."
+        },
+        "revisions": {
+          "question": "Wie viele Korrekturrunden sind enthalten?",
+          "help": "Alles Weitere braucht eine eigene Vereinbarung."
+        },
+        "more": {
+          "question": "Möchten Sie noch etwas hinzufügen?",
+          "help": "Die Grundabschnitte sind schon drin. Drücken Sie das Plus nur, wenn Sie mehr brauchen."
+        },
+        "send": {
+          "question": "Bereit zum Senden?",
+          "help": "Wählen Sie, wer unterschreibt, und senden Sie ihn dann an den Kunden."
+        }
+      },
+      "more": {
+        "add": "Abschnitt hinzufügen",
+        "addHelp": "Fügen Sie nur hinzu, was Sie brauchen.",
+        "addAll": "Alle hinzufügen",
+        "done": "Fertig",
+        "writeOwn": "Eigenen Abschnitt schreiben",
+        "writeOwnHelp": "Für alles, was die Liste nicht abdeckt.",
+        "remove": "Entfernen",
+        "removeNamed": "{{title}}: Entfernen",
+        "removed": "{{title}} entfernt",
+        "about": {
+          "confidentiality": "Schützt Informationen, die die Parteien teilen.",
+          "ownership": "Wem bestehende und neue Arbeit gehört.",
+          "termination": "Wie und wann er vorzeitig enden kann.",
+          "breach": "Was geschieht, wenn eine Bedingung nicht erfüllt wird.",
+          "liability": "Verantwortung für Verluste und Ansprüche.",
+          "disputes": "Wie mit Meinungsverschiedenheiten umgegangen wird.",
+          "law": "Welches Recht und welche Gerichte gelten.",
+          "amendments": "Wie sich die Bedingungen selbst ändern lassen."
+        },
+        "own": {
+          "title": "Titel des Abschnitts",
+          "titleHint": "Worum es im Abschnitt geht",
+          "text": "Text des Abschnitts",
+          "textHint": "Worauf sich beide Seiten einigen"
+        }
+      },
+      "send": {
+        "allSet": "Alles ist bereit zum Senden.",
+        "missing": "Vor dem Senden ausfüllen:",
+        "card": "Zur Unterschrift senden",
+        "submit": "Zur Unterschrift senden",
+        "noClientSigner": "Bei diesem Kunden kann sich noch niemand anmelden. Laden Sie zuerst jemanden über das Kundenprofil ein.",
+        "staffSigner": "Unterschreibt für Ihre Agentur",
+        "clientSigner": "Unterschreibt für den Kunden",
+        "you": "Sie",
+        "message": "Nachricht an den Kunden",
+        "messageHint": "Erscheint in der E-Mail und im Portal",
+        "reminder": "Vor dem Ende erinnern",
+        "signsNow": "Beim Senden wird Ihre Unterschrift hinzugefügt. Der Text ist dann gesperrt. Sie können ihn zurückholen, bis der Kunde unterschreibt.",
+        "signsLater": "Beide werden per E-Mail gebeten zu unterschreiben. Der Text ist dann gesperrt, bis Sie ihn zurückholen."
+      }
+    },
+    "reminder": {
+      "days_one": "{{count}} Tag vorher",
+      "days_other": "{{count}} Tage vorher",
+      "none": "Keine Erinnerung"
+    },
+    "upload": {
+      "title": "PDF hochladen",
+      "subtitle": "Einen Vertrag verwenden, den Sie schon als PDF haben.",
+      "kind": "Was ist es?",
+      "add": "Vertrag hinzufügen",
+      "continue": "Weiter",
+      "choose": "PDF auswählen",
+      "replace": "Ersetzen",
+      "fileRule": "Ein PDF, bis {{size}} MB",
+      "wrongType": "Das ist kein PDF. Wählen Sie ein PDF.",
+      "tooBig": "Dieses PDF ist größer als {{size}} MB.",
+      "required": "Fügen Sie das PDF hinzu.",
+      "pdf": {
+        "title": "PDF zum Unterschreiben hochladen",
+        "hint": "Eigenes PDF senden und hier unterschreiben lassen.",
+        "file": "PDF zum Unterschreiben"
+      },
+      "paper": {
+        "title": "Schon auf Papier unterschrieben",
+        "hint": "Das unterschriebene PDF hier aufbewahren.",
+        "file": "Unterschriebenes PDF"
+      }
+    },
+    "templates": {
+      "title": "Vorlagen",
+      "subtitle": "Mit Ihrem Standardtext beginnen oder ihn ändern.",
+      "formSubtitle": "Schreiben Sie, was gleich bleibt. Was leer bleibt, wird in jedem Vertrag ausgefüllt.",
+      "new": "Neue Vorlage",
+      "edit": "Vorlage bearbeiten",
+      "name": "Name der Vorlage",
+      "save": "Vorlage speichern",
+      "use": "Vorlage verwenden",
+      "useNamed": "Vorlage verwenden: {{name}}",
+      "editNamed": "Bearbeiten: {{name}}",
+      "starters": {
+        "website": "Website-Projekt",
+        "service": "Monatlicher Service",
+        "support": "Supportplan"
+      },
+      "delete": {
+        "action": "Vorlage löschen",
+        "title": "Diese Vorlage löschen?",
+        "body": "{{name}} wird endgültig gelöscht. Damit erstellte Verträge bleiben erhalten.",
+        "done": "{{name}} gelöscht"
+      }
+    }
+  }
+}

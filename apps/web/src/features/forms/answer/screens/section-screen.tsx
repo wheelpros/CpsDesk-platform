@@ -12,7 +12,7 @@ import { AnswerNote } from "../controls/answer-note";
 import { JourneyPath } from "../journey/journey-path";
 import { SectionMap } from "../journey/section-map";
 import { answerId, SECTION_HEADING_ID, type AnswerFlow } from "../use-answer-flow";
-import type { SaveState } from "../use-draft-saver";
+import type { SaveState } from "@/shared/hooks/use-save-as-typed";
 
 interface SectionScreenProps {
   flow: AnswerFlow;

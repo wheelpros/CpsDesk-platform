@@ -7,8 +7,7 @@
     "projectManagement": "إدارة المشاريع",
     "inquiries": "الاستفسارات",
     "clientsManagement": "إدارة العملاء",
-    "files": "الملفات",
-    "myFiles": "ملفاتي",
+    "documents": "المستندات",
     "appointments": "المواعيد",
     "messages": "الرسائل",
     "notifications": "الإشعارات",
@@ -65,6 +64,13 @@
     "more": "المزيد",
     "moreActions": "إجراءات أخرى",
     "save": "حفظ",
+    "optional": "اختياري",
+    "saves": {
+      "saving": "جارٍ الحفظ…",
+      "saved": "تم الحفظ",
+      "notSaved": "لم يُحفظ",
+      "retry": "إعادة المحاولة"
+    },
     "typeToConfirm": "اكتب {{word}} للتأكيد",
     "leave": "مغادرة",
     "stay": "متابعة العمل",
@@ -82,6 +88,19 @@
       "label": "طريقة العرض",
       "grid": "شبكة",
       "list": "قائمة"
+    },
+    "filters": {
+      "label": "عوامل التصفية",
+      "labelActive_zero": "عوامل التصفية",
+      "labelActive_one": "عوامل التصفية، {{count}} مفعّل",
+      "labelActive_two": "عوامل التصفية، {{count}} مفعّلان",
+      "labelActive_few": "عوامل التصفية، {{count}} مفعّلة",
+      "labelActive_many": "عوامل التصفية، {{count}} مفعّلًا",
+      "labelActive_other": "عوامل التصفية، {{count}} مفعّل",
+      "clear": "مسح الكل",
+      "search": "ابحث",
+      "noMatch": "لا توجد نتائج مطابقة",
+      "noMatchHint": "جرّب بحثًا آخر أو امسح عوامل التصفية."
     },
     "dictation": {
       "start": "إملاء صوتي",

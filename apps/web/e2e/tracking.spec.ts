@@ -58,7 +58,7 @@ for (const { name, subdomain, m } of LANGUAGES) {
       page,
     }, info) => {
       if (isPhone(info)) {
-        await page.getByRole("button", { name: m.files.filters.label }).click();
+        await page.getByRole("button", { name: m.shared.filters.label }).click();
         await expectFits(page);
       }
       await page.getByRole("combobox", { name: tr.filters.area }).click();

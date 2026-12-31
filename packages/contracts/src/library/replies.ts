@@ -1,7 +1,7 @@
 /* What the API answers about the Files library. Each viewer gets only what they may know. */
 import { z } from "zod";
 import { pageOf } from "../shared/paging";
-import { LIBRARY_KINDS, LIBRARY_TEAM_ACCESS } from "./limits";
+import { LIBRARY_KINDS, LIBRARY_STATUSES, LIBRARY_TEAM_ACCESS } from "./limits";
 
 export const libraryKindSchema = z.enum(LIBRARY_KINDS);
 export type LibraryKind = z.infer<typeof libraryKindSchema>;
@@ -38,9 +38,15 @@ export type LibraryFile = z.infer<typeof libraryFileSchema>;
 const kindCountsSchema = z.partialRecord(libraryKindSchema, z.number().int().nonnegative());
 export type KindCounts = z.infer<typeof kindCountsSchema>;
 
+const statusCountsSchema = z.record(z.enum(LIBRARY_STATUSES), z.number().int().nonnegative());
+export type LibraryStatus = keyof z.infer<typeof statusCountsSchema>;
+export type LibraryStatusCounts = z.infer<typeof statusCountsSchema>;
+
 export const libraryPageSchema = pageOf(libraryFileSchema).extend({
   /** Files of each type in the chosen folder, whatever else is filtered. */
   kinds: kindCountsSchema,
+  /** The figures over the list, under the same filters whatever status is chosen. */
+  counts: statusCountsSchema,
 });
 export type LibraryPage = z.infer<typeof libraryPageSchema>;
 

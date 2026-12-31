@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { FormField } from "@/shared/ui/form-field";
 import { Segmented } from "@/shared/ui/segmented";
 import { Textarea } from "@/shared/ui/textarea";
-import { OptionalTag } from "../common/optional-tag";
+import { OptionalTag } from "@/shared/ui/optional-tag";
 import { DAY_QUESTIONS, type DayValues } from "./day-values";
 
 interface DayFieldsProps {

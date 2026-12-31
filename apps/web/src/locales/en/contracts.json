@@ -1,0 +1,134 @@
+{
+  "contracts": {
+    "new": "New contract",
+    "untitled": "Untitled contract",
+    "title": "Contract title",
+    "startsOn": "Start date",
+    "endsOn": "End date",
+    "value": "Value",
+    "language": "Contract language",
+    "pager": "Pages of contracts",
+    "backToList": "Back to contracts",
+    "notFound": "This contract is unavailable. It may have been deleted.",
+    "status": {
+      "draft": "Draft",
+      "waiting": "Waiting for signature",
+      "changes": "Changes requested",
+      "signed": "Signed",
+      "ending": "Ending soon",
+      "ended": "Ended"
+    },
+    "type": {
+      "project": "Project agreement",
+      "service": "Service agreement",
+      "consultancy": "Consultancy agreement",
+      "supply": "Supply agreement",
+      "support": "Maintenance agreement",
+      "partnership": "Partnership agreement",
+      "other": "Other"
+    },
+    "sort": {
+      "newest": "Newest",
+      "ends": "Ending first",
+      "title": "Title"
+    },
+    "figures": {
+      "label": "Contract figures",
+      "waiting": "Waiting for signature",
+      "signed": "Signed and running",
+      "ending": "Ending within 30 days",
+      "draft": "Drafts"
+    },
+    "filters": {
+      "client": "Client",
+      "anyClient": "Any client",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "type": "Type",
+      "allTypes": "All types",
+      "sort": "Sort by",
+      "show_one": "Show {{count}} contract",
+      "show_other": "Show {{count}} contracts"
+    },
+    "search": {
+      "staff": "Search by title, client or reference",
+      "client": "Search by title or reference"
+    },
+    "card": {
+      "noEnd": "No end date yet",
+      "ends": "Ends {{date}}",
+      "ended": "Ended {{date}}",
+      "onPaper": "Signed on paper",
+      "signed": "{{signed}} of 2 signed"
+    },
+    "empty": {
+      "title": "No contracts yet",
+      "creatorHint": "Write your first contract, or upload one you already have.",
+      "staffHint": "Contracts with your clients will appear here.",
+      "clientHint": "Contracts sent to you will appear here."
+    },
+    "toSign": {
+      "label": "Contracts to sign",
+      "title": "Your signature is needed",
+      "body": "Read it, then sign it or ask for changes.",
+      "action": "Read and sign"
+    },
+    "notices": {
+      "toSign_one": "{{count}} contract is waiting for your signature.",
+      "toSign_other": "{{count}} contracts are waiting for your signature.",
+      "endingTitle": "Contracts ending soon",
+      "ending_one": "{{count}} contract ends within 30 days.",
+      "ending_other": "{{count}} contracts end within 30 days.",
+      "open": "Open contract",
+      "seeAll": "See contracts"
+    },
+    "profile": {
+      "hint": "Every contract with this client.",
+      "none": "No contracts with this client."
+    },
+    "menu": {
+      "label": "Actions for {{title}}",
+      "open": "Open",
+      "edit": "Edit",
+      "renew": "Renew",
+      "copy": "Make a copy"
+    },
+    "delete": {
+      "draft": {
+        "title": "Delete this draft?",
+        "action": "Delete draft"
+      },
+      "paper": {
+        "title": "Delete this contract?",
+        "action": "Delete contract"
+      },
+      "body": "{{title}} will be deleted for good. This can’t be undone."
+    },
+    "takeBack": {
+      "action": "Take back",
+      "title": "Take this contract back?",
+      "body": "{{client}} won’t see it until you send it again. A signature already given is cleared."
+    },
+    "toast": {
+      "copied": "Copied to a new draft",
+      "renewed": "A new draft was made with the next dates",
+      "deleted": "{{title}} deleted",
+      "sent": "Sent to {{client}} for signature",
+      "added": "Contract added",
+      "uploaded": "PDF uploaded",
+      "replaced": "PDF replaced",
+      "takenBack": "Contract taken back",
+      "signed": "Contract signed",
+      "changesAsked": "Your changes were sent to the team",
+      "templateSaved": "Template saved"
+    },
+    "errors": {
+      "notAllowed": "You can’t do this with this contract.",
+      "changed": "This contract has changed. Reload the page and try again.",
+      "incomplete": "Some parts still have to be filled in before sending.",
+      "signer": "This person can’t sign any more. Choose someone else.",
+      "templateChanged": "This template has changed. Reload the page and try again.",
+      "templateLimit": "You have the most templates you can keep. Delete one first."
+    }
+  }
+}

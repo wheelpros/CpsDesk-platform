@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useCan } from "@/features/auth/use-session";
+import { ContractNotices } from "@/features/contracts/dashboard/contract-notices";
 import { MeetingRequestsSlot } from "@/features/meetings/staff/meeting-requests-slot";
 import { Badge } from "@/shared/ui/badge";
 import { PageHeader } from "@/shared/ui/page-header";
@@ -35,6 +36,7 @@ export function StaffDashboard() {
       <section>
         {header()}
         <MeetingRequestsSlot />
+        <ContractNotices />
         <MyWorkView />
       </section>
     );
@@ -50,6 +52,7 @@ export function StaffDashboard() {
           </TabsList>,
         )}
         <MeetingRequestsSlot />
+        <ContractNotices />
         <TabsContent value="mine">
           <MyWorkView />
         </TabsContent>

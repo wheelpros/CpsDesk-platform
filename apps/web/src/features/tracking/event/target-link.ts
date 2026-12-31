@@ -29,7 +29,9 @@ export function targetLink(target: AuditEvent["target"]) {
       return linkOptions({ to: "/appointments" });
     case "library_file":
     case "library_folder":
-      return linkOptions({ to: "/files" });
+      return linkOptions({ to: "/documents" });
+    case "contract":
+      return linkOptions({ to: "/documents/contracts/$id", params: { id } });
     case "activity_report":
       return linkOptions({ to: "/activity-reports/$id", params: { id } });
     case "announcement":

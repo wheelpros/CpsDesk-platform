@@ -71,6 +71,27 @@ describe("the demo site's showcase", () => {
     expect((await read("/api/activity-reports/templates", "ar")).items).toHaveLength(1);
   });
 
+  it("shows a contract at each point of its life, in the reader's language", async () => {
+    const { items, counts } = await read("/api/contracts", "fr");
+    expect(counts).toEqual({ waiting: 1, signed: 2, ending: 1, draft: 1 });
+    expect(items).toHaveLength(5);
+    const waiting = items.find((item: { status: string }) => item.status === "waiting");
+    expect(waiting).toMatchObject({ signedBy: ["agency"], price: "48 000 riyals saoudiens" });
+    for (const [language, title] of [
+      ["fr", "Application de commande et de livraison"],
+      ["ar", "تطبيق الطلب والتوصيل"],
+    ] as const) {
+      expect(await read(`/api/contracts/${waiting.id}`, language)).toMatchObject({
+        title,
+        language,
+      });
+    }
+    const client = await signIn("client@demo.test");
+    expect((await read("/api/me/contracts", "en", client)).items).toMatchObject([
+      { status: "waiting", toSign: true },
+    ]);
+  });
+
   it("shows no Arabic to an English, French, German, Spanish or Italian reader", async () => {
     for (const language of ["en", "fr", "de", "es", "it"]) {
       for (const page of PAGES) {

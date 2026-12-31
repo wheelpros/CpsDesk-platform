@@ -1,27 +1,21 @@
 {
   "files": {
-    "staff": {
-      "subtitle": "Tus archivos y los que el equipo ha compartido contigo.",
-      "dropHint": "Suelta archivos en cualquier parte de esta página, hasta 50 MB cada uno."
-    },
-    "client": {
-      "title": "Archivos",
-      "subtitle": "Archivos que {{agency}} ha compartido con tu equipo."
-    },
     "pager": "Páginas de archivos",
     "open": "Abrir {{name}}",
+    "openShort": "Abrir",
     "download": "Descargar {{name}}",
     "downloadShort": "Descargar",
+    "added": "Añadido {{date}}",
+    "figures": "Cifras de archivos",
     "more": "Más opciones para {{name}}",
     "listSeparator": ", ",
     "search": {
       "staff": "Buscar archivos y carpetas",
-      "client": "Buscar archivos",
-      "short": "Buscar"
+      "client": "Buscar archivos"
     },
     "kind": {
       "pdf": "PDF",
-      "document": "Documentos",
+      "document": "Documentos de texto",
       "sheet": "Hojas de cálculo",
       "image": "Imágenes",
       "media": "Vídeo y audio",
@@ -40,10 +34,6 @@
       "largest": "Más grandes"
     },
     "filters": {
-      "label": "Filtros",
-      "labelActive_one": "Filtros, {{count}} activo",
-      "labelActive_many": "Filtros, {{count}} activos",
-      "labelActive_other": "Filtros, {{count}} activos",
       "folder": "Carpeta",
       "type": "Tipo",
       "allTypes": "Todos los tipos",
@@ -52,7 +42,6 @@
       "client": "Cliente",
       "anyClient": "Cualquier cliente",
       "sort": "Ordenar por",
-      "clear": "Borrar todo",
       "show_one": "Mostrar {{count}} archivo",
       "show_many": "Mostrar {{count}} archivos",
       "show_other": "Mostrar {{count}} archivos"
@@ -65,8 +54,6 @@
     },
     "empty": {
       "none": "Aún no hay archivos",
-      "noMatch": "Ningún archivo coincide",
-      "noMatchHint": "Prueba otra búsqueda o borra los filtros.",
       "staffHint": "Sube tu primer archivo o suéltalo en esta página.",
       "clientHint": "Aquí aparecerán los archivos compartidos contigo."
     },

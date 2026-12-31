@@ -1,6 +1,7 @@
 import type { ActivityReport } from "@cpsdesk/contracts";
 import { useIsMutating, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
+import type { SaveState } from "@/shared/hooks/use-save-as-typed";
 import { changesTo, reportQuery } from "../../../reports-queries";
 
 interface Save {
@@ -9,8 +10,6 @@ interface Save {
   run: () => Promise<ActivityReport>;
   onSaved?: (report: ActivityReport) => void;
 }
-
-export type SaveState = "idle" | "saving" | "saved" | "failed";
 
 /**
  * Saves the report's parts as its author leaves them, one after another, so

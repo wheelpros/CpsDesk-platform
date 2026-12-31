@@ -88,6 +88,7 @@ export const PERMISSIONS = {
   "clients.manage_accounts": { area: "clients", roles: [], risky: true },
 
   "pages.files": { area: "files", roles: ALL_STAFF },
+  "contracts.create": { area: "files", roles: [] },
   "calendar.use": { area: "calendar", roles: ["super_admin", "account_manager"] },
   "pages.messages": { area: "messages", roles: ALL_STAFF },
   "pages.notifications": { area: "notifications", roles: ALL_STAFF },

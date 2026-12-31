@@ -94,14 +94,29 @@ Each route names its page's file through `lazyPage`, so people download only the
 - **Permissions**: the original portal's catalog (`packages/permissions`), decided on every request; routes are closed unless `@Public()`, and `@RequirePermission()` adds a key.
 - **Audit**: `recordAudit()` runs inside the same transaction as the change; the API's role cannot edit or delete audit rows.
 
-## Files library
+## Documents
 
-Staff keep files at `/files`, private to whoever uploaded them, the Director included. The owner shares a file with the team (everyone who holds `pages.files`, or chosen people) and, separately, with client accounts; others may look and download, never change it. Clients see what was shared with their company on the same address, and staff with `clients.details` see it on the client's profile. Routes are under `/api/library` (project and phase files keep `/api/files`).
+`/documents` has two tabs, Files and Contracts, with the same layout. `pages.files` opens it for staff, and every client has their own side of it. Old `/files` links still work.
+
+### Files
+
+Staff keep files private to whoever uploaded them, the Director included. The owner shares a file with the team (everyone who holds `pages.files`, or chosen people) and, separately, with client accounts; others may look and download, never change it. Clients see what was shared with their company on the same page, and staff with `clients.details` see it on the client's profile. Routes are under `/api/library` (project and phase files keep `/api/files`).
 
 - **Uploads** (up to 50 MB) are spooled to a temporary file, their type is read from the bytes (`core/storage/upload/file-kind.ts`), and only then do they reach storage under `agencies/<id>/library/`. Programs, HTML and SVG are refused.
 - **Downloads** are checked and audited, then redirected to a signed storage link that works for 60 seconds. Previews (a re-encoded picture, a PDF, the start of a text file) go through the API.
 - **Sharing with a client** emails its people once per batch, with a count and no file names.
 - **A deleted staff account** hands its files to the Director (a trigger in the `library_rls` migration); merging clients moves their shares.
+
+### Contracts
+
+Staff read the contracts of the clients they can see. Writing, sending and taking back needs `contracts.create`, which only the Director has until it is given to a role or a person. Routes are `/api/contracts` for staff and `/api/me/contracts` for clients. Why it works this way is in [decision 0012](docs/engineering/decisions/0012-contract-signing.md).
+
+- **A contract** is written in eight steps and saved as it is typed, or is a PDF: one still to be signed here, or one already signed on paper. The sections, their order and what each needs before sending are defined once, in `packages/contracts/src/client-contracts/sections.ts`.
+- **Its language** is chosen for each contract, whatever language its readers use. The standard wording is in `contracts-wording.json` in all six languages.
+- **Signing** is typing your name and agreeing. Each side signs once, and the sender's own signature is added as they send it. Once sent the text is locked. The client can ask for changes, and the team can take it back until the client signs.
+- **The dashboard** says what waits for your signature, to staff and clients, and tells staff which contracts end within 30 days.
+- **Connected apps** can read contracts, write drafts, send them and take them back once those areas are switched on. They never sign ([page tools](docs/engineering/mcp-page-tools.md)).
+- **A reminder** goes to the team, not the client, once before a signed contract ends. Renewing makes a new draft with the next dates.
 
 ## Client forms
 

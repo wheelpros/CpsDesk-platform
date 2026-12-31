@@ -46,5 +46,5 @@ it("lists every tool a Director can approve, each once, in pages an app can read
   expect(cursor).toBeUndefined();
   expect(Math.max(...sizes)).toBeLessThanOrEqual(PAGE_LIMIT);
   expect(new Set(names).size).toBe(names.length);
-  expect(names).toHaveLength(168);
+  expect(names).toHaveLength(176);
 });

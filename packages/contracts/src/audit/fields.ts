@@ -4,6 +4,7 @@ export const AUDIT_STATUS_SETS = [
   "publish",
   "work",
   "form",
+  "contract",
   "inquiry",
   "lead",
   "meeting",

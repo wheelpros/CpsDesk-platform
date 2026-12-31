@@ -40,6 +40,10 @@ export const en: Sentences = {
   "projects.manager_assigned": (p) => `${iso(p.actor)} made you the manager of ${iso(p.project)}`,
   "files.shared": (p) =>
     p.count === 1 ? "A new file is waiting for you" : `${p.count} new files are waiting for you`,
+  "contracts.to_sign": (p) => `${iso(p.title)} is waiting for your signature`,
+  "contracts.signed": (p) => `${iso(p.actor)} signed ${iso(p.title)}`,
+  "contracts.changes_requested": (p) => `${iso(p.actor)} asked for changes to ${iso(p.title)}`,
+  "contracts.ending": (p, w) => `${iso(p.title)} ends on ${w}`,
   "leads.new": (p) => `New lead from ${iso(p.inquiry)}: ${iso(p.name)}`,
   "clients.manager_assigned": (p) => `You are now the account manager for ${iso(p.client)}`,
   "clients.team_added": (p) => `${iso(p.actor)} added you to the team of ${iso(p.client)}`,

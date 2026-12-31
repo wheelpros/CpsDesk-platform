@@ -1,27 +1,21 @@
 {
   "files": {
-    "staff": {
-      "subtitle": "Vos fichiers, et ceux que l'équipe a partagés avec vous.",
-      "dropHint": "Déposez des fichiers n'importe où sur cette page, jusqu'à 50 Mo chacun."
-    },
-    "client": {
-      "title": "Fichiers",
-      "subtitle": "Les fichiers que {{agency}} a partagés avec votre équipe."
-    },
     "pager": "Pages de fichiers",
     "open": "Ouvrir {{name}}",
+    "openShort": "Ouvrir",
     "download": "Télécharger {{name}}",
     "downloadShort": "Télécharger",
+    "added": "Ajouté {{date}}",
+    "figures": "Chiffres des fichiers",
     "more": "Plus pour {{name}}",
     "listSeparator": ", ",
     "search": {
       "staff": "Rechercher des fichiers et des dossiers",
-      "client": "Rechercher des fichiers",
-      "short": "Rechercher"
+      "client": "Rechercher des fichiers"
     },
     "kind": {
       "pdf": "PDF",
-      "document": "Documents",
+      "document": "Documents texte",
       "sheet": "Feuilles de calcul",
       "image": "Images",
       "media": "Vidéo et audio",
@@ -40,10 +34,6 @@
       "largest": "Plus volumineux"
     },
     "filters": {
-      "label": "Filtres",
-      "labelActive_one": "Filtres, {{count}} actif",
-      "labelActive_many": "Filtres, {{count}} actifs",
-      "labelActive_other": "Filtres, {{count}} actifs",
       "folder": "Dossier",
       "type": "Type",
       "allTypes": "Tous les types",
@@ -52,7 +42,6 @@
       "client": "Client",
       "anyClient": "Tous les clients",
       "sort": "Trier par",
-      "clear": "Tout effacer",
       "show_one": "Afficher {{count}} fichier",
       "show_many": "Afficher {{count}} fichiers",
       "show_other": "Afficher {{count}} fichiers"
@@ -65,8 +54,6 @@
     },
     "empty": {
       "none": "Aucun fichier pour l'instant",
-      "noMatch": "Aucun fichier ne correspond",
-      "noMatchHint": "Essayez une autre recherche, ou effacez les filtres.",
       "staffHint": "Importez votre premier fichier, ou déposez-le sur cette page.",
       "clientHint": "Les fichiers partagés avec vous apparaîtront ici."
     },

@@ -1,6 +1,8 @@
 import { TeamFormsModule } from "../team-forms/team-forms.module";
 import { WaitingFormsSource } from "../team-forms/notify/waiting-forms.source";
 import { Module } from "@nestjs/common";
+import { ContractsModule } from "../contracts/contracts.module";
+import { ContractsToSignSource } from "../contracts/contracts-to-sign.source";
 import { InquiriesModule } from "../inquiries/inquiries.module";
 import { NewLeadsSource } from "../inquiries/leads/new-leads.source";
 import { MessagesModule } from "../messages/messages.module";
@@ -22,6 +24,7 @@ import { ShellService } from "./shell.service";
     InquiriesModule,
     NotificationsModule,
     ReportsModule,
+    ContractsModule,
     SalesModule,
   ],
   controllers: [ShellController],
@@ -36,6 +39,7 @@ import { ShellService } from "./shell.service";
         UnreadNotificationsSource,
         WaitingReportsSource,
         WaitingFormsSource,
+        ContractsToSignSource,
         NewDemoRequestsSource,
       ],
       useFactory: (...sources: ShellCountSource[]) => sources,

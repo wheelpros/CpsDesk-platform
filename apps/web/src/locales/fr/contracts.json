@@ -1,0 +1,137 @@
+{
+  "contracts": {
+    "new": "Nouveau contrat",
+    "untitled": "Contrat sans titre",
+    "title": "Titre du contrat",
+    "startsOn": "Date de début",
+    "endsOn": "Date de fin",
+    "value": "Montant",
+    "language": "Langue du contrat",
+    "pager": "Pages de contrats",
+    "backToList": "Retour aux contrats",
+    "notFound": "Ce contrat n’est pas disponible. Il a peut-être été supprimé.",
+    "status": {
+      "draft": "Brouillon",
+      "waiting": "En attente de signature",
+      "changes": "Modifications demandées",
+      "signed": "Signé",
+      "ending": "Se termine bientôt",
+      "ended": "Terminé"
+    },
+    "type": {
+      "project": "Contrat de projet",
+      "service": "Contrat de services",
+      "consultancy": "Contrat de conseil",
+      "supply": "Contrat de fourniture",
+      "support": "Contrat de maintenance",
+      "partnership": "Contrat de partenariat",
+      "other": "Autre"
+    },
+    "sort": {
+      "newest": "Plus récents",
+      "ends": "Fin la plus proche",
+      "title": "Titre"
+    },
+    "figures": {
+      "label": "Chiffres des contrats",
+      "waiting": "En attente de signature",
+      "signed": "Signés et en cours",
+      "ending": "Se terminent sous 30 jours",
+      "draft": "Brouillons"
+    },
+    "filters": {
+      "client": "Client",
+      "anyClient": "Tous les clients",
+      "status": "Statut",
+      "allStatuses": "Tous les statuts",
+      "type": "Type",
+      "allTypes": "Tous les types",
+      "sort": "Trier par",
+      "show_one": "Afficher {{count}} contrat",
+      "show_many": "Afficher {{count}} contrats",
+      "show_other": "Afficher {{count}} contrats"
+    },
+    "search": {
+      "staff": "Rechercher par titre, client ou référence",
+      "client": "Rechercher par titre ou référence"
+    },
+    "card": {
+      "noEnd": "Pas encore de date de fin",
+      "ends": "Fin {{date}}",
+      "ended": "Terminé {{date}}",
+      "onPaper": "Signé sur papier",
+      "signed": "{{signed}} sur 2 signés"
+    },
+    "empty": {
+      "title": "Pas encore de contrats",
+      "creatorHint": "Rédigez votre premier contrat ou importez-en un existant.",
+      "staffHint": "Les contrats avec vos clients apparaîtront ici.",
+      "clientHint": "Les contrats qui vous sont envoyés apparaîtront ici."
+    },
+    "toSign": {
+      "label": "Contrats à signer",
+      "title": "Votre signature est requise",
+      "body": "Lisez-le, puis signez-le ou demandez des modifications.",
+      "action": "Lire et signer"
+    },
+    "notices": {
+      "toSign_one": "{{count}} contrat attend votre signature.",
+      "toSign_many": "{{count}} de contrats attendent votre signature.",
+      "toSign_other": "{{count}} contrats attendent votre signature.",
+      "endingTitle": "Contrats qui se terminent bientôt",
+      "ending_one": "{{count}} contrat se termine sous 30 jours.",
+      "ending_many": "{{count}} de contrats se terminent sous 30 jours.",
+      "ending_other": "{{count}} contrats se terminent sous 30 jours.",
+      "open": "Ouvrir le contrat",
+      "seeAll": "Voir les contrats"
+    },
+    "profile": {
+      "hint": "Tous les contrats avec ce client.",
+      "none": "Aucun contrat avec ce client."
+    },
+    "menu": {
+      "label": "Actions pour {{title}}",
+      "open": "Ouvrir",
+      "edit": "Modifier",
+      "renew": "Renouveler",
+      "copy": "Faire une copie"
+    },
+    "delete": {
+      "draft": {
+        "title": "Supprimer ce brouillon ?",
+        "action": "Supprimer le brouillon"
+      },
+      "paper": {
+        "title": "Supprimer ce contrat ?",
+        "action": "Supprimer le contrat"
+      },
+      "body": "{{title}} sera supprimé définitivement. Cette action est irréversible."
+    },
+    "takeBack": {
+      "action": "Reprendre",
+      "title": "Reprendre ce contrat ?",
+      "body": "{{client}} ne le verra plus jusqu’au prochain envoi. Une signature déjà donnée est effacée."
+    },
+    "toast": {
+      "copied": "Copié dans un nouveau brouillon",
+      "renewed": "Un nouveau brouillon a été créé avec les dates suivantes",
+      "deleted": "{{title}} supprimé",
+      "sent": "Envoyé à {{client}} pour signature",
+      "added": "Contrat ajouté",
+      "uploaded": "PDF importé",
+      "replaced": "PDF remplacé",
+      "takenBack": "Contrat repris",
+      "signed": "Contrat signé",
+      "changesAsked": "Vos modifications ont été envoyées à l’équipe",
+      "templateSaved": "Modèle enregistré"
+    },
+    "errors": {
+      "notAllowed": "Vous ne pouvez pas faire cela avec ce contrat.",
+      "changed": "Ce contrat a changé. Rechargez la page et réessayez.",
+      "incomplete": "Il reste des parties à remplir avant l’envoi.",
+      "signer": "Cette personne ne peut plus signer. Choisissez quelqu’un d’autre.",
+      "templateChanged": "Ce modèle a changé. Rechargez la page et réessayez.",
+      "templateLimit": "Vous avez atteint le nombre maximal de modèles. Supprimez-en un d’abord."
+    }
+  }
+}

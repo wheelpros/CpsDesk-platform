@@ -13,11 +13,10 @@ interface TeamToolbarProps {
   search: ReportsSearch;
   set: (change: Partial<ReportsSearch>) => void;
   clear: () => void;
-  total: number | undefined;
 }
 
 /** Search and filters on one line; on a phone the search, with the filters behind a button. */
-export function TeamToolbar({ people, search, set, clear, total }: TeamToolbarProps) {
+export function TeamToolbar({ people, search, set, clear }: TeamToolbarProps) {
   const { t } = useTranslation();
   const isPhone = useIsPhone();
   const active = activeFilters(search);
@@ -30,12 +29,7 @@ export function TeamToolbar({ people, search, set, clear, total }: TeamToolbarPr
     return (
       <div className="mb-3.5 flex items-center gap-2">
         <div className="min-w-0 flex-1">{box}</div>
-        <FiltersDialog
-          active={active}
-          total={total}
-          onClear={clear}
-          showLabel={t("reports.filters.show")}
-        >
+        <FiltersDialog active={active} onClear={clear} showLabel={t("reports.filters.show")}>
           <div className="grid gap-3 [&>*]:w-full">{filters}</div>
         </FiltersDialog>
       </div>

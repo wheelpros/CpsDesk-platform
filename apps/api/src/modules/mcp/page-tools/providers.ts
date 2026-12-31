@@ -11,6 +11,9 @@ import { ProjectDetailChanges } from "../../projects/projects.changes";
 import { FormWithdrawalChanges } from "../../forms/build/form-withdrawal.changes";
 import { LeadChanges } from "../../inquiries/leads/leads.changes";
 import { InquiryListChanges } from "../../inquiries/manage/inquiry-list.changes";
+import { MyContractReads } from "../../contracts/client/my-contracts.mcp";
+import { ContractChanges } from "../../contracts/mcp/contracts.changes";
+import { ContractReads } from "../../contracts/mcp/contracts.mcp";
 import { LibraryReads } from "../../library/library.mcp";
 import { LibraryChanges } from "../../library/library.changes";
 import { AvailabilityReads } from "../../meetings/availability/availability.mcp";
@@ -41,6 +44,7 @@ const reads = [
   TeamWorkReads,
   SignUpReads,
   LibraryReads,
+  ContractReads,
   AvailabilityReads,
   MessageSearchReads,
   PreferenceReads,
@@ -49,6 +53,7 @@ const reads = [
   ClientPostReads,
   ClientPhaseReads,
   SharedFileReads,
+  MyContractReads,
 ];
 
 const changes = [
@@ -63,6 +68,7 @@ const changes = [
   LeadChanges,
   InquiryListChanges,
   LibraryChanges,
+  ContractChanges,
   AvailabilityChanges,
   ChatManagementChanges,
   NotificationSettingsChanges,

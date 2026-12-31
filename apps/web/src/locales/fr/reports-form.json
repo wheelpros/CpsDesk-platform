@@ -33,7 +33,6 @@
       "title": "Titre",
       "titlePlaceholder": "Suivi des clients de la semaine",
       "titleRequired": "Donnez un titre au rapport.",
-      "optional": "Facultatif",
       "reviewers": "Relecteurs",
       "reviewersHint": "Ajouter des relecteurs (un suffit)",
       "noReviewers": "Aucun relecteur choisi pour l'instant.",

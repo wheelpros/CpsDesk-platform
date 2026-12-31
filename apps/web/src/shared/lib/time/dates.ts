@@ -23,3 +23,12 @@ export function useFormatDate(): (iso: string) => string {
   const { i18n } = useTranslation();
   return (iso) => formatDate(iso, i18n.language);
 }
+
+/** A calendar day, YYYY-MM-DD: the same day whatever time zone the reader is in. */
+export const formatDay = (day: string, language: string): string =>
+  formatDate(`${day}T12:00:00`, language);
+
+export function useFormatDay(): (day: string) => string {
+  const { i18n } = useTranslation();
+  return (day) => formatDay(day, i18n.language);
+}

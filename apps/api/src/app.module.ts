@@ -32,6 +32,7 @@ import { LiveModule } from "./modules/live/live.module";
 import { AnnouncementsModule } from "./modules/announcements/announcements.module";
 import { NotificationsModule } from "./modules/notifications/notifications.module";
 import { FormsModule } from "./modules/forms/forms.module";
+import { ContractsModule } from "./modules/contracts/contracts.module";
 import { LibraryModule } from "./modules/library/library.module";
 import { MeetingsModule } from "./modules/meetings/meetings.module";
 import { PhotosModule } from "./modules/photos/photos.module";
@@ -87,6 +88,7 @@ export class AppModule {
         InquiriesModule,
         DashboardModule,
         MeetingsModule,
+        ContractsModule,
         LibraryModule,
         FormsModule,
         AuditModule,

@@ -68,7 +68,7 @@ export function WorkReport({ report }: { report: ActivityReport }) {
         activities={report.activities}
         onSend={send}
         pending={isPending || saves.state === "saving"}
-        problem={saves.state === "failed" ? t("reports.fill.notSaved") : problem}
+        problem={saves.state === "failed" ? t("shared.saves.notSaved") : problem}
       />
       <LeaveDialog
         when={saves.hasUnsaved}

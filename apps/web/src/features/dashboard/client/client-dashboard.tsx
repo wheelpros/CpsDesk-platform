@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CalendarPlus } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ContractNotices } from "@/features/contracts/dashboard/contract-notices";
 import { RequestMeetingDialog } from "@/features/meetings/client/request-meeting-dialog";
 import { WaitingOnYou } from "@/features/meetings/client/waiting-on-you";
 import { YourMeetings } from "@/features/meetings/client/your-meetings";
@@ -25,8 +26,8 @@ import { DailySchedule } from "./daily-schedule";
 
 /**
  * The client's dashboard, as the original portal kept it: the calendar, then
- * the chosen day's schedule. Under them, what waits on the client and their
- * meetings, with a button to ask for one.
+ * the chosen day's schedule. Over them, contracts to sign. Under them, what
+ * else waits on the client and their meetings, with a button to ask for one.
  */
 export function ClientDashboard() {
   const { t, i18n } = useTranslation();
@@ -91,6 +92,7 @@ export function ClientDashboard() {
             </div>
           }
         />
+        <ContractNotices />
         {CALENDAR_VIEWS.map((option) => (
           <TabsContent key={option} value={option}>
             {calendar.isError && !calendar.data ? (

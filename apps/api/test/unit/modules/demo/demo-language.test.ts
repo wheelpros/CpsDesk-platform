@@ -37,6 +37,20 @@ describe("inDemoLanguage", () => {
     expect(inDemoLanguage(reply, "es")).toMatchObject({ items: [{ title: "Restaurantes Oasis" }] });
   });
 
+  it("says a sample contract is written in the reader's language, and leaves a visitor's own", () => {
+    const text = { fields: {}, sections: [], own: [] };
+    const sample = { title: "مطاعم الواحة", language: "ar", text };
+    expect(inDemoLanguage(sample, "de")).toEqual({
+      title: "Oasis Restaurants",
+      language: "de",
+      text,
+    });
+    expect(inDemoLanguage({ ...sample, title: "Our own" }, "de")).toMatchObject({ language: "ar" });
+    expect(inDemoLanguage({ name: "مطاعم الواحة", language: "ar" }, "de")).toMatchObject({
+      language: "ar",
+    });
+  });
+
   it("leaves files and other objects alone", () => {
     const file = Buffer.from("مطاعم الواحة");
     expect(inDemoLanguage(file, "en")).toBe(file);

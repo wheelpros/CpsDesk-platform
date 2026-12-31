@@ -1,0 +1,15 @@
+{
+  "documents": {
+    "tabs": {
+      "label": "Bereiche der Dokumente",
+      "files": "Dateien",
+      "contracts": "Verträge",
+      "toSign_one": "{{count}} zu unterschreiben",
+      "toSign_other": "{{count}} zu unterschreiben"
+    },
+    "subtitle": {
+      "staff": "Dateien, die Sie aufbewahren und teilen, und Verträge mit Ihren Kunden.",
+      "client": "Dateien und Verträge, die {{agency}} mit Ihrem Team geteilt hat."
+    }
+  }
+}

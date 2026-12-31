@@ -30,10 +30,6 @@
     "fill": {
       "note": "Nadie lo revisa hasta que lo envíes.",
       "fixNote": "Solo se pueden cambiar las actividades devueltas.",
-      "saving": "Guardando…",
-      "saved": "Guardado",
-      "notSaved": "Sin guardar",
-      "retry": "Reintentar",
       "leave": {
         "title": "¿Salir sin guardar?",
         "body": "Tu último cambio no ha llegado al servidor."

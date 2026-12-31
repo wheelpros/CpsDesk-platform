@@ -35,7 +35,9 @@ export function noticeLink(item: NotificationItem, side: Side, opensClients: boo
         params: { id: param(item, "projectId"), phaseId: id },
       });
     case "files":
-      return linkOptions({ to: "/files" });
+      return linkOptions({ to: "/documents" });
+    case "contract":
+      return linkOptions({ to: "/documents/contracts/$id", params: { id } });
     case "lead":
       return linkOptions({
         to: "/inquiries/$id",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dateLocaleOf, formatDate } from "./dates";
+import { dateLocaleOf, formatDate, formatDay } from "./dates";
 
 describe("formatDate", () => {
   it("writes the day, short month and year in the reading language", () => {
@@ -22,5 +22,10 @@ describe("formatDate", () => {
   it("keeps Western digits in Arabic", () => {
     expect(dateLocaleOf("ar")).toBe("ar-EG-u-nu-latn");
     expect(formatDate("2026-11-21T10:00:00Z", "ar")).not.toMatch(/[٠-٩]/);
+  });
+
+  it("keeps a calendar day the same in every time zone", () => {
+    expect(formatDay("2027-01-01", "en")).toBe("1 Jan 2027");
+    expect(formatDay("2027-12-31", "de")).toBe("31. Dez. 2027");
   });
 });

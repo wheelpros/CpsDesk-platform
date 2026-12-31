@@ -39,7 +39,7 @@ export class ShareNotifier {
           brand: { name: agencyNameIn(agency, locale), color: agency.brandColor },
           to: person.email,
           count,
-          url: webUrlOf(this.config, agency.subdomain, "/files"),
+          url: webUrlOf(this.config, agency.subdomain, "/documents"),
         }),
       );
     }

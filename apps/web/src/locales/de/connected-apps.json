@@ -78,6 +78,8 @@
       "leads_write": "Status setzen, Notizen hinzufügen, als gelesen markieren und Interessenten zu Kunden machen",
       "files_read": "Namen und Details von Dateien und Ordnern, nie deren Inhalt",
       "files_write": "Ordner erstellen und umbenennen, Dateien umbenennen, verschieben und teilen oder das Teilen beenden",
+      "contracts_read": "Verträge mit Ihren Kunden, mit Text und Unterschriften",
+      "contracts_write": "Vertragsentwürfe schreiben, an Kunden senden und zurückziehen, aber nie unterschreiben",
       "availability_write": "Tage und Zeiten ändern, zu denen Sie gebucht werden können",
       "chat_management_write": "Eigene Nachrichten bearbeiten oder löschen und Chats stummschalten oder wieder einschalten",
       "notification_settings_write": "Benachrichtigungen als ungelesen markieren und wählen, welche Sie erhalten",
@@ -85,6 +87,7 @@
       "staff_read": "Namen, E-Mails, Rollen, Abteilungen, Vorgesetzte und Kontostatus der Mitarbeitenden",
       "company_write": "Firmendaten, Zeitzone, Markenfarbe und Abteilungen ändern und Logos entfernen",
       "my_files_read": "Namen der mit Ihrer Firma geteilten Dateien, nie deren Inhalt",
+      "my_contracts_read": "An Ihre Firma gesendete Verträge, mit Text und Unterschriften",
       "my_approvals_write": "An Sie gesendete Beiträge und Projektphasen freigeben oder Änderungen anfordern",
       "my_meeting_changes_write": "Ihre Terminanfragen ändern oder zurückziehen und Termine absagen",
       "my_company_write": "Name, Kontaktdaten und Beschreibung Ihrer Firma bearbeiten"
@@ -183,7 +186,7 @@
           "myMessages": "Nachrichten",
           "myUpdates": "Ankündigungen und Benachrichtigungen",
           "myTeam": "Firmenteam",
-          "files": "Dateien"
+          "files": "Dokumente"
         }
       }
     },

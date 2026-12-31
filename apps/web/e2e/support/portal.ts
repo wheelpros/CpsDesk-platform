@@ -25,6 +25,12 @@ export async function signIn(page: Page, subdomain: string, email: string) {
 
 export const isPhone = (info: TestInfo) => info.project.name === "phone";
 
+/** One action behind a row's three dots: a menu on desktop, a sheet of buttons on a phone. */
+export const rowAction = (page: Page, name: string) =>
+  page
+    .getByRole("menuitem", { name, exact: true })
+    .or(page.getByRole("dialog").getByRole("button", { name, exact: true }));
+
 /** A unique name per run, so the desktop and phone runs never meet. */
 export const unique = (label: string) =>
   `${label} ${Date.now().toString(36)}${Math.floor(Math.random() * 1e4)}`;

@@ -150,6 +150,22 @@
         "folder_renamed": "أعاد <who>{{who}}</who> تسمية المجلد <what>{{what}}</what>",
         "folder_deleted": "حذف <who>{{who}}</who> المجلد <what>{{what}}</what>"
       },
+      "contract": {
+        "created": "أنشأ <who>{{who}}</who> العقد <what>{{what}}</what>",
+        "uploaded": "رفع <who>{{who}}</who> العقد <what>{{what}}</what>",
+        "file_replaced": "استبدل <who>{{who}}</who> ملف PDF للعقد <what>{{what}}</what>",
+        "sent": "أرسل <who>{{who}}</who> العقد <what>{{what}}</what> للتوقيع",
+        "taken_back": "سحب <who>{{who}}</who> العقد <what>{{what}}</what>",
+        "signed": "وقّع <who>{{who}}</who> العقد <what>{{what}}</what>",
+        "changes_requested": "طلب <who>{{who}}</who> تعديلات على العقد <what>{{what}}</what>",
+        "deleted": "حذف <who>{{who}}</who> العقد <what>{{what}}</what>",
+        "file_downloaded": "نزّل <who>{{who}}</who> ملف PDF للعقد <what>{{what}}</what>"
+      },
+      "contract_template": {
+        "created": "أنشأ <who>{{who}}</who> قالب العقد <what>{{what}}</what>",
+        "updated": "عدّل <who>{{who}}</who> قالب العقد <what>{{what}}</what>",
+        "deleted": "حذف <who>{{who}}</who> قالب العقد <what>{{what}}</what>"
+      },
       "report": {
         "work_saved": "<who>{{who}}</who> حفظ العمل في تقرير النشاط",
         "requested": "طلب <who>{{who}}</who> التقرير <what>{{what}}</what>",

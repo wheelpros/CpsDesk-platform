@@ -66,14 +66,14 @@ export const LANGUAGES = [
     subdomain: "acme",
     m: en.forms,
     shared: en.shared,
-    filtersLabel: en.files.filters.label,
+    filtersLabel: en.shared.filters.label,
   },
   {
     name: "Arabic",
     subdomain: "beta",
     m: ar.forms as unknown as Copy,
     shared: ar.shared,
-    filtersLabel: ar.files.filters.label,
+    filtersLabel: ar.shared.filters.label,
   },
 ] as const;
 

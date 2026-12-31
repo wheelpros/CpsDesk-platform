@@ -1,0 +1,26 @@
+/*
+ * A record printed by itself: a sheet put beside the app (data-print-sheet)
+ * takes the whole paper. On screen it is laid out, so what it draws has a
+ * size, but it can't be seen.
+ */
+@page {
+  margin: 16mm;
+}
+
+@media screen {
+  [data-print-sheet] {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: 50rem;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+@media print {
+  body:has(> [data-print-sheet]) > :not([data-print-sheet]) {
+    display: none !important;
+  }
+}

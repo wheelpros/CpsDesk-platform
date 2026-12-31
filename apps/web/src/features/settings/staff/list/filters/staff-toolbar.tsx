@@ -41,7 +41,6 @@ export function StaffToolbar({ search, set, clear, total }: StaffToolbarProps) {
         <div className="min-w-0 flex-1">{searchBox}</div>
         <FiltersDialog
           active={activeFilters(search)}
-          total={total}
           onClear={clear}
           showLabel={t("settings.staff.showPeople", { count: total ?? 0 })}
         >

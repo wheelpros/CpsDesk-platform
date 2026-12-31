@@ -1,14 +1,14 @@
 import type { NotificationItem } from "@cpsdesk/contracts";
 import { Trans, useTranslation } from "react-i18next";
-import { meetingWhen } from "../format/notice-time";
+import { noticeWhen } from "../format/notice-time";
 import { sentenceKeyOf } from "../format/notice-sentence";
 
-/** Values the sentence uses beyond the notice's own: the meeting time, how many it stands for. */
+/** Values the sentence uses beyond the notice's own: the moment it speaks of, how many it stands for. */
 function valuesOf(item: NotificationItem, language: string) {
   const count = item.type === "files.shared" ? Number(item.params.count) : item.count;
   return {
     ...item.params,
-    when: meetingWhen(item.params, language),
+    when: noticeWhen(item.params, language),
     count,
     others: item.count - 1,
   };

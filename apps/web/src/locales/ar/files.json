@@ -1,27 +1,21 @@
 {
   "files": {
-    "staff": {
-      "subtitle": "ملفاتك والملفات التي شاركها الفريق معك.",
-      "dropHint": "أفلت الملفات في أي مكان بالصفحة، حتى 50 ميجابايت لكل ملف."
-    },
-    "client": {
-      "title": "ملفاتي",
-      "subtitle": "ملفات شاركها {{agency}} مع فريقك."
-    },
     "pager": "صفحات الملفات",
     "open": "فتح {{name}}",
+    "openShort": "فتح",
     "download": "تنزيل {{name}}",
     "downloadShort": "تنزيل",
+    "added": "أُضيف {{date}}",
+    "figures": "أرقام الملفات",
     "more": "المزيد لـ {{name}}",
     "listSeparator": "، ",
     "search": {
       "staff": "ابحث في الملفات والمجلدات",
-      "client": "ابحث في الملفات",
-      "short": "ابحث"
+      "client": "ابحث في الملفات"
     },
     "kind": {
       "pdf": "PDF",
-      "document": "مستندات",
+      "document": "مستندات نصية",
       "sheet": "جداول",
       "image": "صور",
       "media": "فيديو وصوت",
@@ -40,13 +34,6 @@
       "largest": "الأكبر"
     },
     "filters": {
-      "label": "عوامل التصفية",
-      "labelActive_zero": "عوامل التصفية",
-      "labelActive_one": "عوامل التصفية، {{count}} مفعّل",
-      "labelActive_two": "عوامل التصفية، {{count}} مفعّلان",
-      "labelActive_few": "عوامل التصفية، {{count}} مفعّلة",
-      "labelActive_many": "عوامل التصفية، {{count}} مفعّلًا",
-      "labelActive_other": "عوامل التصفية، {{count}} مفعّل",
       "folder": "المجلد",
       "type": "النوع",
       "allTypes": "كل الأنواع",
@@ -55,7 +42,6 @@
       "client": "العميل",
       "anyClient": "أي عميل",
       "sort": "الترتيب",
-      "clear": "مسح الكل",
       "show_zero": "لا توجد ملفات",
       "show_one": "عرض ملف واحد",
       "show_two": "عرض ملفين",
@@ -71,8 +57,6 @@
     },
     "empty": {
       "none": "لا توجد ملفات بعد",
-      "noMatch": "لا توجد ملفات مطابقة",
-      "noMatchHint": "جرّب بحثًا آخر أو امسح عوامل التصفية.",
       "staffHint": "ارفع أول ملف أو أفلته في هذه الصفحة.",
       "clientHint": "ستظهر هنا الملفات التي تُشارك معك."
     },

@@ -28,6 +28,13 @@ import meetingsBooking from "./meetings-booking.json" with { type: "json" };
 import files from "./files.json" with { type: "json" };
 import filesFolders from "./files-folders.json" with { type: "json" };
 import filesSharing from "./files-sharing.json" with { type: "json" };
+import documents from "./documents.json" with { type: "json" };
+import contracts from "./contracts.json" with { type: "json" };
+import contractsForm from "./contracts-form.json" with { type: "json" };
+import contractsPage from "./contracts-page.json" with { type: "json" };
+import contractsPaper from "./contracts-paper.json" with { type: "json" };
+import contractsHints from "./contracts-hints.json" with { type: "json" };
+import contractsWording from "./contracts-wording.json" with { type: "json" };
 import helpCenter from "./help-center.json" with { type: "json" };
 import teamForms from "./team-forms.json" with { type: "json" };
 import forms from "./forms.json" with { type: "json" };
@@ -81,6 +88,13 @@ export default mergeAreas(
   files,
   filesFolders,
   filesSharing,
+  documents,
+  contracts,
+  contractsForm,
+  contractsPage,
+  contractsPaper,
+  contractsHints,
+  contractsWording,
   helpCenter,
   teamForms,
   forms,

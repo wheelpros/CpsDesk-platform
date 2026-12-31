@@ -16,7 +16,7 @@ export function ReviewNote() {
         rows={3}
         maxLength={REPORT_FEEDBACK_MAX_LENGTH}
         aria-labelledby="review-note"
-        placeholder={t("reports.form.optional")}
+        placeholder={t("shared.optional")}
         {...form.register("note")}
       />
     </DetailPanel>

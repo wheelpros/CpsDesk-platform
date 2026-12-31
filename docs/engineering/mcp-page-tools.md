@@ -20,8 +20,10 @@ A tool joins an older area only where that area's wording already covers it. Eve
 | Forms | `form_withdrawal:write` | `withdraw_form` | The author or a reviewer, before the client has answered. The client's saved draft goes with it. |
 | Inquiries | `leads:write` | `set_lead_status`, `add_lead_note`, `make_lead_client`, `mark_inquiry_read` | People who manage inquiries work every lead, others only those of the inquiries they own. `make_lead_client` also needs the right to add clients. |
 | Inquiries | `inquiries:write` | `duplicate_inquiry` | The copy is closed, so the older area already covers it. |
-| Files | `files:read` | `list_files`, `list_file_folders` | Names, types, sizes and who sees each file. Never its content, a preview or a download link. |
-| Files | `files:write` | `create_file_folder`, `rename_file_folder`, `update_file`, `share_files`, `stop_sharing_file`, `set_file_team_access` | Only the person's own files, except that the Director may stop any file being shared with a client. The email to a client goes out after the change is saved. A change of role closes the area until they reconnect. |
+| Documents | `files:read` | `list_files`, `list_file_folders` | Names, types, sizes and who sees each file. Never its content, a preview or a download link. |
+| Documents | `files:write` | `create_file_folder`, `rename_file_folder`, `update_file`, `share_files`, `stop_sharing_file`, `set_file_team_access` | Only the person's own files, except that the Director may stop any file being shared with a client. The email to a client goes out after the change is saved. A change of role closes the area until they reconnect. |
+| Documents | `contracts:read` | `list_contracts`, `get_contract`, `read_contract_text`, `list_contract_signers` | The contracts the person sees on the page. The text comes a page at a time, as a long contract doesn't fit in one reply. `list_contract_signers` needs the right to write contracts. A PDF is named, never opened. |
+| Documents | `contracts:write` | `create_contract_draft`, `update_contract`, `send_contract`, `take_back_contract` | Needs the right to write contracts. An update changes only what is given, and the summary names the parts it replaces. Sending never signs, even when the sender is the one who signs: they are asked to sign in the portal like the client. |
 | Calendar | `meetings:read` | `get_my_availability` | The person's own hours, which the older area's schedule already reflects. |
 | Calendar | `availability:write` | `set_my_availability` | Only the person's own hours and days off. Booked meetings stay as they are. |
 | Messages | `messages:read` | `search_messages` | Searches only the chats the older area already lists. |
@@ -39,6 +41,7 @@ A tool joins an older area only where that area's wording already covers it. Eve
 | Client accounts | `my_projects:read` | `list_my_project_phases`, `get_my_phase` | Only phases that are live or were sent for approval. |
 | Client accounts | `my_approvals:write` | `answer_post_approval`, `answer_phase_approval` | Only the person who was asked, and only for the version they were shown. Asking for changes needs a comment. |
 | Client accounts | `my_files:read` | `list_my_files` | Names, types and sizes. Never a file's content or a link. |
+| Client accounts | `my_contracts:read` | `list_my_contracts`, `get_my_contract`, `read_my_contract_text` | Contracts sent to the company, never a draft. Reading one here doesn't tell the team it was opened. |
 | Client accounts | `my_meeting_changes:write` | `update_my_meeting_request`, `withdraw_my_meeting_request`, `cancel_my_meeting` | As on the page: a request changes only until it is answered. |
 | Client accounts | `my_forms:write` | `save_my_form_draft` | Saves without sending. The older area already covers sending the answers. |
 | Client accounts | `my_company:write` | `update_my_company` | The account's owner only. |
@@ -47,5 +50,7 @@ A tool joins an older area only where that area's wording already covers it. Eve
 
 - **Dashboard calendar.** Only clients have one, and `my_calendar` already reads it. Staff read their own schedule with `list_meetings` and a project's dates with `get_project`.
 - **File contents**, previews, uploads and downloads.
-- **Permanent deletion** of a client, project, post, file, folder, lead or inquiry stays in the portal.
+- **Signing a contract**, or answering one as a client. A signature is a person's own act on the text in front of them, so an app can't give it, not even with a confirmation.
+- **Renewing or copying a contract, contract templates and uploading PDFs** stay in the portal.
+- **Permanent deletion** of a client, project, post, file, folder, contract, lead or inquiry stays in the portal.
 - **Passwords, two-step sign-in, signed-in devices, account ownership, connected app settings and exports** stay in the portal.

@@ -15,6 +15,15 @@ describe("where a change's record opens", () => {
     });
   });
 
+  it("opens a contract, but not a template of one", () => {
+    const contract = { type: "contract", id, label: "Website", exists: true } as const;
+    expect(targetLink(contract)).toMatchObject({
+      to: "/documents/contracts/$id",
+      params: { id },
+    });
+    expect(targetLink({ ...contract, type: "contract_template" })).toBeNull();
+  });
+
   it("links nothing once the record is deleted", () => {
     expect(targetLink({ type: "project", id, label: "Site", exists: false })).toBeNull();
   });

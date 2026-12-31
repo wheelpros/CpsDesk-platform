@@ -39,7 +39,7 @@
         "projects": "Projets",
         "inquiries": "Demandes",
         "clients": "Clients",
-        "files": "Fichiers",
+        "files": "Documents",
         "calendar": "Rendez-vous",
         "messages": "Messages",
         "notifications": "Notifications",
@@ -54,7 +54,7 @@
           "forms": "Ouvrir Formulaires",
           "content": "Ouvrir Contenu",
           "projects": "Ouvrir Projets",
-          "files": "Ouvrir Fichiers",
+          "files": "Ouvrir Documents",
           "messages": "Ouvrir Messages",
           "notifications": "Ouvrir Notifications",
           "daily_reports": "Ouvrir Rapports d'activité"
@@ -76,6 +76,9 @@
           "edit": "Modifier tous les contenus",
           "ask_approval": "Demander aux clients d'approuver le contenu",
           "publish": "Publier du contenu"
+        },
+        "contracts": {
+          "create": "Créer et envoyer des contrats"
         },
         "projects": {
           "view_all": "Voir tous les projets",

@@ -27,13 +27,7 @@ export function TeamReportsTab({ options }: { options: ReportOptions }) {
         status={search.status}
         onStatus={(status) => set({ status })}
       />
-      <TeamToolbar
-        people={options.people}
-        search={search}
-        set={set}
-        clear={clear}
-        total={data?.total}
-      />
+      <TeamToolbar people={options.people} search={search} set={set} clear={clear} />
       <Card aria-label={t("reports.tabs.team")} aria-busy={reports.isFetching}>
         {reports.isError && !data ? (
           <LoadFailure error={reports.error} />

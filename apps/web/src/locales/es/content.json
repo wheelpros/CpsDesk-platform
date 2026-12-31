@@ -42,7 +42,10 @@
       "searchClients": "Buscar clientes",
       "noClients": "No se han encontrado clientes.",
       "sort": "Ordenar",
-      "clear": "Borrar filtros"
+      "clear": "Borrar filtros",
+      "show_one": "Mostrar {{count}} publicación",
+      "show_many": "Mostrar {{count}} publicaciones",
+      "show_other": "Mostrar {{count}} publicaciones"
     },
     "sort": {
       "newest": "Más recientes",

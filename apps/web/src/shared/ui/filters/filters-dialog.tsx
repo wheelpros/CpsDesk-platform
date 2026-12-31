@@ -7,16 +7,14 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 interface FiltersDialogProps {
   /** How many filters are on. */
   active: number;
-  /** How many files they leave. */
-  total: number | undefined;
   onClear: () => void;
-  /** The button that closes the pop-up, naming what the filters leave. Files by default. */
-  showLabel?: string;
+  /** The button that closes the pop-up, naming what the filters leave. */
+  showLabel: string;
   children: ReactNode;
 }
 
 /** The phone's filters behind one icon, with how many are on. Stays open while choosing. */
-export function FiltersDialog({ active, total, onClear, showLabel, children }: FiltersDialogProps) {
+export function FiltersDialog({ active, onClear, showLabel, children }: FiltersDialogProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   return (
@@ -25,7 +23,7 @@ export function FiltersDialog({ active, total, onClear, showLabel, children }: F
         variant="secondary"
         className="relative size-11 shrink-0 px-0"
         aria-label={
-          active ? t("files.filters.labelActive", { count: active }) : t("files.filters.label")
+          active ? t("shared.filters.labelActive", { count: active }) : t("shared.filters.label")
         }
         onClick={() => setOpen(true)}
       >
@@ -42,16 +40,14 @@ export function FiltersDialog({ active, total, onClear, showLabel, children }: F
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent closeLabel={t("shared.close")} aria-describedby={undefined}>
           <DialogHeader>
-            <DialogTitle>{t("files.filters.label")}</DialogTitle>
+            <DialogTitle>{t("shared.filters.label")}</DialogTitle>
           </DialogHeader>
           <div className="grid gap-5">{children}</div>
           <DialogFooter>
             <Button variant="secondary" onClick={onClear} disabled={active === 0}>
-              {t("files.filters.clear")}
+              {t("shared.filters.clear")}
             </Button>
-            <Button onClick={() => setOpen(false)}>
-              {showLabel ?? t("files.filters.show", { count: total ?? 0 })}
-            </Button>
+            <Button onClick={() => setOpen(false)}>{showLabel}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

@@ -64,6 +64,9 @@ export const en: AccessCopy = {
     "files:read": "Names and details of files and folders, never their contents",
     "files:write":
       "Create and rename folders, rename and move files, and share them or stop sharing",
+    "contracts:read": "Contracts with your clients, with their text and signatures",
+    "contracts:write":
+      "Write contract drafts, send them to clients and take them back, but never sign them",
     "availability:write": "Change the days and hours people can book you",
     "chat_management:write": "Edit or delete messages you sent, and mute or unmute chats",
     "notification_settings:write": "Mark notifications as unread and choose which ones reach you",

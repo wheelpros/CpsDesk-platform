@@ -150,6 +150,22 @@
         "folder_renamed": "<who>{{who}}</who> hat den Ordner <what>{{what}}</what> umbenannt",
         "folder_deleted": "<who>{{who}}</who> hat den Ordner <what>{{what}}</what> gelöscht"
       },
+      "contract": {
+        "created": "<who>{{who}}</who> hat den Vertrag <what>{{what}}</what> erstellt",
+        "uploaded": "<who>{{who}}</who> hat den Vertrag <what>{{what}}</what> hochgeladen",
+        "file_replaced": "<who>{{who}}</who> hat das PDF des Vertrags <what>{{what}}</what> ersetzt",
+        "sent": "<who>{{who}}</who> hat den Vertrag <what>{{what}}</what> zur Unterschrift gesendet",
+        "taken_back": "<who>{{who}}</who> hat den Vertrag <what>{{what}}</what> zurückgeholt",
+        "signed": "<who>{{who}}</who> hat den Vertrag <what>{{what}}</what> unterschrieben",
+        "changes_requested": "<who>{{who}}</who> hat um Änderungen am Vertrag <what>{{what}}</what> gebeten",
+        "deleted": "<who>{{who}}</who> hat den Vertrag <what>{{what}}</what> gelöscht",
+        "file_downloaded": "<who>{{who}}</who> hat das PDF des Vertrags <what>{{what}}</what> heruntergeladen"
+      },
+      "contract_template": {
+        "created": "<who>{{who}}</who> hat die Vertragsvorlage <what>{{what}}</what> erstellt",
+        "updated": "<who>{{who}}</who> hat die Vertragsvorlage <what>{{what}}</what> bearbeitet",
+        "deleted": "<who>{{who}}</who> hat die Vertragsvorlage <what>{{what}}</what> gelöscht"
+      },
       "report": {
         "work_saved": "<who>{{who}}</who> hat Arbeit im Tätigkeitsbericht gespeichert",
         "requested": "<who>{{who}}</who> hat den Bericht <what>{{what}}</what> angefordert",

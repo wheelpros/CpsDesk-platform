@@ -10,15 +10,16 @@ const COUNTERS: readonly [page: RegExp, counter: DemoCounter][] = [
   [/^\/appointments/, "meetings"],
   [/^\/notifications/, "announcements"],
   [/^\/forms/, "forms"],
+  [/^\/documents(\/contracts|\?.*\btab=contracts)/, "contracts"],
   [/^\/inquiries/, "inquiries"],
   [/^\/activity-reports\/(?!(new|request|templates)(\/|$))[^/]+/, "activities"],
   [/^\/activity-reports/, "reports"],
 ];
 
-const LOOK_ONLY = /^\/(files|settings|profile|connected-apps|tracking)(\/|$)/;
+const LOOK_ONLY = /^\/(documents|settings|profile|connected-apps|tracking)([/?]|$)/;
 
-/** What the visitor's additions and deletions on this page count as, or that they can only look. */
-export function pageAllowance(pathname: string): DemoCounter | "look-only" | null {
-  if (LOOK_ONLY.test(pathname)) return "look-only";
-  return COUNTERS.find(([page]) => page.test(pathname))?.[1] ?? null;
+/** What the visitor's additions and deletions at this address count as, or that they can only look. */
+export function pageAllowance(address: string): DemoCounter | "look-only" | null {
+  const counter = COUNTERS.find(([page]) => page.test(address))?.[1];
+  return counter ?? (LOOK_ONLY.test(address) ? "look-only" : null);
 }

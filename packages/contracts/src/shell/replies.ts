@@ -18,6 +18,8 @@ export const shellCountsSchema = z
     activityReports: countSchema,
     /** New leads this staff member can work. */
     inquiries: countSchema,
+    /** Contracts waiting for this person's signature. */
+    contracts: countSchema,
     /** On the sales desk: demo requests nobody has looked at yet. */
     demoRequests: countSchema,
   })

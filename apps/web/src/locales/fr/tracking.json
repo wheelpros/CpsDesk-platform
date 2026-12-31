@@ -37,7 +37,7 @@
       "forms": "Formulaires",
       "inquiries": "Demandes",
       "meetings": "Réunions",
-      "files": "Fichiers",
+      "files": "Documents",
       "reports": "Rapports d’activité",
       "announcements": "Annonces",
       "account": "Connexion et compte",
@@ -131,6 +131,12 @@
         "returned": "Renvoyé",
         "completed": "Terminé",
         "withdrawn": "Retiré"
+      },
+      "contract": {
+        "draft": "Brouillon",
+        "waiting": "En attente de signature",
+        "changes": "Modifications demandées",
+        "signed": "Signé"
       },
       "inquiry": {
         "open": "Ouvert",

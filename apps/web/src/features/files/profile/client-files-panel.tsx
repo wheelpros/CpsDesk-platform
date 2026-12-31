@@ -12,6 +12,7 @@ import { useFormatDate } from "@/shared/lib/time/dates";
 import { errorMessage } from "@/shared/lib/error-message";
 import { Button } from "@/shared/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shared/ui/card";
+import { RecordCollection } from "@/shared/ui/collection/record-collection";
 import { ConfirmDialog } from "@/shared/ui/confirm-dialog";
 import { ListPager } from "@/shared/ui/list-pager";
 import { Skeleton } from "@/shared/ui/skeleton";
@@ -19,10 +20,10 @@ import { toast } from "@/shared/ui/sonner";
 import { filesApi } from "../files-api";
 import { clientFilesQuery, refreshFiles } from "../files-queries";
 import { PreviewDialog } from "../preview/preview-dialog";
-import { DownloadLink } from "../staff/file-actions";
 import { UploadDialog } from "../upload/upload-dialog";
 import { useFileDrop } from "../upload/use-file-drop";
-import { FileCollection } from "../view/file-collection";
+import { DownloadLink } from "../view/download-link";
+import { useFileRecord } from "../view/use-file-record";
 
 /** A client profile's Files shared: everything any colleague shared with this client. */
 export function ClientFilesPanel({ clientId }: { clientId: string }) {
@@ -33,6 +34,7 @@ export function ClientFilesPanel({ clientId }: { clientId: string }) {
   const [stopping, setStopping] = useState<ClientFile | null>(null);
   const [chosen, setChosen] = useState<File[]>([]);
   const drop = useFileDrop(setChosen, !can("pages.files"));
+  const toRecord = useFileRecord();
   const files = useQuery(clientFilesQuery(clientId, page));
   const items = files.data?.items ?? [];
 
@@ -65,14 +67,17 @@ export function ClientFilesPanel({ clientId }: { clientId: string }) {
           <p className="text-[13px] text-ink-muted">{t("files.profile.none")}</p>
         )}
         {items.length > 0 && (
-          <FileCollection
-            files={items}
+          <RecordCollection
             view="list"
             label={t("files.profile.title")}
-            dateOf={(file) => file.sharedAt}
-            onOpen={setOpened}
-            details={(file) => <SharedBy name={file.sharedBy.name} />}
-            actions={(file) => <DownloadLink url={file.downloadUrl} name={file.name} />}
+            records={items.map((file) =>
+              toRecord(file, {
+                date: file.sharedAt,
+                status: <SharedBy name={file.sharedBy.name} />,
+                onOpen: () => setOpened(file),
+                actions: <DownloadLink url={file.downloadUrl} name={file.name} />,
+              }),
+            )}
           />
         )}
       </div>

@@ -31,7 +31,8 @@ describe("notification preferences", () => {
     const staff = await preferences(director);
     expect(staff.sound).toBe(true);
     expect(rowOf(staff, "leads")).toEqual({ category: "leads", email: true, push: true });
-    expect(rowOf(staff, "files")).toBeUndefined();
+    // Contract notices, as clients get for files and contracts.
+    expect(rowOf(staff, "files")).toEqual({ category: "files", email: true, push: false });
 
     const owner = await preferences(client);
     expect(rowOf(owner, "files")).toEqual({ category: "files", email: true, push: false });
@@ -44,7 +45,6 @@ describe("notification preferences", () => {
         categories: [
           { category: "forms", email: false, push: false },
           { category: "content", email: true, push: true },
-          { category: "files", email: true, push: true },
         ],
         sound: false,
       })
@@ -52,8 +52,15 @@ describe("notification preferences", () => {
     expect(saved.sound).toBe(false);
     expect(rowOf(saved, "forms")).toMatchObject({ email: false, push: false });
     expect(rowOf(saved, "content")).toMatchObject({ email: false, push: true });
-    expect(rowOf(saved, "files")).toBeUndefined();
     expect(await preferences(director)).toEqual(saved);
+  });
+
+  it("leave out a category the person never gets", async () => {
+    const saved = await call(client, "PUT", "/api/notifications/preferences", {
+      categories: [{ category: "leads", email: true, push: true }],
+      sound: true,
+    });
+    expect(rowOf(saved.json(), "leads")).toBeUndefined();
   });
 
   it("refuse a category listed twice", async () => {

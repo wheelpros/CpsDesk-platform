@@ -30,10 +30,6 @@
     "fill": {
       "note": "Niemand prüft ihn, bevor Sie ihn senden.",
       "fixNote": "Nur die zurückgeschickten Aktivitäten lassen sich ändern.",
-      "saving": "Wird gespeichert…",
-      "saved": "Gespeichert",
-      "notSaved": "Nicht gespeichert",
-      "retry": "Erneut versuchen",
       "leave": {
         "title": "Ohne Speichern verlassen?",
         "body": "Ihre letzte Änderung hat den Server nicht erreicht."

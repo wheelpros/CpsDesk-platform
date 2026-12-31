@@ -138,7 +138,7 @@ describe("telling the client", () => {
     const sent = testApp.mail.sent.slice(before).filter((mail) => mail.to === clientEmail);
     expect(sent).toHaveLength(1);
     expect(sent[0]!.subject).toContain("3 files");
-    expect(sent[0]!.text).toContain("/files");
+    expect(sent[0]!.text).toContain("/documents");
     expect(sent[0]!.text).not.toContain("batch-a");
   });
 

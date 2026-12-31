@@ -39,6 +39,9 @@ export const destructive: ReadonlySet<string> = new Set<ChangeName>([
   "stop_sharing_file",
   "set_file_team_access",
 
+  "update_contract",
+  "take_back_contract",
+
   "withdraw_form",
 
   "update_project",

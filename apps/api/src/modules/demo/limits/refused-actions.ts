@@ -5,6 +5,8 @@ export const REFUSED: readonly string[] = [
   "PUT /api/announcements/:id/image",
   "PUT /api/announcements/sent/:id/image",
   "POST /api/content/:id/files",
+  "POST /api/contracts/upload",
+  "POST /api/contracts/:id/file",
   "POST /api/library/files",
   "PATCH /api/library/files/:id",
   "DELETE /api/library/files/:id",

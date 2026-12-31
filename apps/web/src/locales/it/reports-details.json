@@ -30,10 +30,6 @@
     "fill": {
       "note": "Nessuno lo revisiona finché non lo invii.",
       "fixNote": "Solo le attività rimandate possono cambiare.",
-      "saving": "Salvataggio…",
-      "saved": "Salvato",
-      "notSaved": "Non salvato",
-      "retry": "Riprova",
       "leave": {
         "title": "Uscire senza salvare?",
         "body": "La tua ultima modifica non ha raggiunto il server."

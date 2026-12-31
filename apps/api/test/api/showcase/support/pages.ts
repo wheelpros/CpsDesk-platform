@@ -5,6 +5,8 @@ export const PAGES = [
   "/api/content",
   "/api/messages/chats",
   "/api/library/files",
+  "/api/contracts",
+  "/api/contracts/templates",
   "/api/inquiries/leads",
   "/api/forms",
   "/api/meetings/upcoming",

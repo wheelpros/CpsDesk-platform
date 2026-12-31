@@ -43,6 +43,11 @@ export const it: Sentences = {
     `${iso(p.actor)} ti ha affidato la gestione di ${iso(p.project)}`,
   "files.shared": (p) =>
     p.count === 1 ? "Un nuovo file ti aspetta" : `${p.count} nuovi file ti aspettano`,
+  "contracts.to_sign": (p) => `${iso(p.title)} attende la tua firma`,
+  "contracts.signed": (p) => `${iso(p.actor)} ha firmato ${iso(p.title)}`,
+  "contracts.changes_requested": (p) =>
+    `${iso(p.actor)} ha chiesto delle modifiche a ${iso(p.title)}`,
+  "contracts.ending": (p, w) => `${iso(p.title)} termina il ${w}`,
   "leads.new": (p) => `Nuovo contatto da ${iso(p.inquiry)}: ${iso(p.name)}`,
   "clients.manager_assigned": (p) => `Ora sei l'account manager di ${iso(p.client)}`,
   "clients.team_added": (p) => `${iso(p.actor)} ti ha aggiunto al team di ${iso(p.client)}`,

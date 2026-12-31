@@ -1,0 +1,168 @@
+{
+  "contracts": {
+    "client": {
+      "label": "Cliente",
+      "choose": "Scegli un cliente",
+      "search": "Cerca per nome o email",
+      "none": "Nessun cliente trovato.",
+      "required": "Scegli prima il cliente.",
+      "locked": "Questo contratto è già stato dal cliente, quindi il cliente non si può cambiare."
+    },
+    "form": {
+      "newTitle": "Nuovo contratto",
+      "editTitle": "Modifica contratto",
+      "subtitle": "Rispondi a una domanda alla volta. Tutto viene salvato mentre scrivi.",
+      "preview": "Anteprima",
+      "skip": "Salta per ora",
+      "stepsLabel": "Domande",
+      "position": "Domanda {{number}} di {{total}}",
+      "soFar": "Il tuo contratto finora",
+      "notSet": "Da definire",
+      "sections": "Sezioni",
+      "writeThis": "Scrivi questa parte",
+      "pickDate": "Scegli una data",
+      "endBeforeStart": "La fine deve essere dopo l’inizio",
+      "lengthLabel": "Durata",
+      "months_one": "{{count}} mese",
+      "months_many": "{{count}} mesi",
+      "months_other": "{{count}} mesi",
+      "leaveOut": "Escludi",
+      "parties": {
+        "firstParty": "Prima parte",
+        "secondParty": "Seconda parte"
+      },
+      "stale": {
+        "body": "Qualcun altro ha modificato questo contratto, quindi le tue ultime modifiche non sono salvate.",
+        "reload": "Carica l’ultima versione"
+      },
+      "steps": {
+        "client": {
+          "question": "Per chi è questo contratto?",
+          "help": "I dati arrivano dal profilo del cliente."
+        },
+        "name": {
+          "question": "Come vuoi chiamarlo?",
+          "help": "Il cliente vede questo nome nel portale."
+        },
+        "work": {
+          "question": "Cosa farai per il cliente?",
+          "help": "Bastano poche frasi semplici."
+        },
+        "money": {
+          "question": "Quanto costa e quando si paga?",
+          "help": "Prima il totale, poi ogni pagamento."
+        },
+        "dates": {
+          "question": "Quando è valido?",
+          "help": "Scegli una durata o imposta tu la data di fine."
+        },
+        "revisions": {
+          "question": "Quanti giri di revisione sono inclusi?",
+          "help": "Oltre serve un accordo separato."
+        },
+        "more": {
+          "question": "Vuoi aggiungere altro?",
+          "help": "Le sezioni di base ci sono già. Premi il più solo se te ne servono altre."
+        },
+        "send": {
+          "question": "Pronto da inviare?",
+          "help": "Scegli chi firma, poi invialo al cliente."
+        }
+      },
+      "more": {
+        "add": "Aggiungi una sezione",
+        "addHelp": "Aggiungi solo quelle che ti servono.",
+        "addAll": "Aggiungi tutte",
+        "done": "Fatto",
+        "writeOwn": "Scrivi una tua sezione",
+        "writeOwnHelp": "Per ciò che l’elenco non copre.",
+        "remove": "Rimuovi",
+        "removeNamed": "Rimuovi {{title}}",
+        "removed": "{{title}} rimosso",
+        "about": {
+          "confidentiality": "Protegge le informazioni condivise dalle parti.",
+          "ownership": "A chi appartengono i lavori esistenti e nuovi.",
+          "termination": "Come e quando può finire in anticipo.",
+          "breach": "Cosa succede se una condizione non è rispettata.",
+          "liability": "Responsabilità per perdite e reclami.",
+          "disputes": "Come si gestiscono i disaccordi.",
+          "law": "La legge e i tribunali competenti.",
+          "amendments": "Come possono cambiare le condizioni stesse."
+        },
+        "own": {
+          "title": "Titolo della sezione",
+          "titleHint": "Di cosa parla la sezione",
+          "text": "Testo della sezione",
+          "textHint": "Ciò che concordano le due parti"
+        }
+      },
+      "send": {
+        "allSet": "Tutto è pronto per l’invio.",
+        "missing": "Da compilare prima dell’invio:",
+        "card": "Invia per la firma",
+        "submit": "Invia per la firma",
+        "noClientSigner": "Questo cliente non ha ancora nessuno che possa accedere. Invita prima qualcuno dal suo profilo.",
+        "staffSigner": "Firma per la tua agenzia",
+        "clientSigner": "Firma per il cliente",
+        "you": "tu",
+        "message": "Messaggio al cliente",
+        "messageHint": "Visibile nell’email e nel portale",
+        "reminder": "Avvisaci prima della fine",
+        "signsNow": "Inviando aggiungi la tua firma. Il testo viene bloccato e puoi ritirarlo per modificarlo finché il cliente non firma.",
+        "signsLater": "Entrambi ricevono la richiesta via email. Il testo resta bloccato finché non lo ritiri."
+      }
+    },
+    "reminder": {
+      "days_one": "{{count}} giorno prima",
+      "days_many": "{{count}} giorni prima",
+      "days_other": "{{count}} giorni prima",
+      "none": "Nessun promemoria"
+    },
+    "upload": {
+      "title": "Carica PDF",
+      "subtitle": "Usa un contratto che hai già in PDF.",
+      "kind": "Che cos’è?",
+      "add": "Aggiungi contratto",
+      "continue": "Continua",
+      "choose": "Scegli PDF",
+      "replace": "Sostituisci",
+      "fileRule": "Un PDF, fino a {{size}} MB",
+      "wrongType": "Questo non è un PDF. Scegli un PDF.",
+      "tooBig": "Questo PDF supera i {{size}} MB.",
+      "required": "Aggiungi il PDF.",
+      "pdf": {
+        "title": "Carica un PDF da firmare",
+        "hint": "Invia il tuo PDF e raccogli qui le firme.",
+        "file": "PDF da firmare"
+      },
+      "paper": {
+        "title": "Già firmato su carta",
+        "hint": "Carica il PDF firmato per conservarlo qui.",
+        "file": "PDF firmato"
+      }
+    },
+    "templates": {
+      "title": "Modelli",
+      "subtitle": "Parti dal tuo testo standard o modificalo.",
+      "formSubtitle": "Scrivi ciò che resta uguale. Ciò che lasci vuoto si compila in ogni contratto.",
+      "new": "Nuovo modello",
+      "edit": "Modifica modello",
+      "name": "Nome del modello",
+      "save": "Salva modello",
+      "use": "Usa modello",
+      "useNamed": "Usa modello: {{name}}",
+      "editNamed": "Modifica: {{name}}",
+      "starters": {
+        "website": "Progetto sito web",
+        "service": "Servizio mensile",
+        "support": "Piano di supporto"
+      },
+      "delete": {
+        "action": "Elimina modello",
+        "title": "Eliminare questo modello?",
+        "body": "{{name}} verrà eliminato per sempre. I contratti creati da esso restano.",
+        "done": "{{name}} eliminato"
+      }
+    }
+  }
+}
