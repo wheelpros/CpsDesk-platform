@@ -1,7 +1,7 @@
 import type { ContractDetail } from "@cpsdesk/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSignedInUser } from "@/features/auth/use-session";
 import { isolate } from "@/shared/lib/bidi";
@@ -25,18 +25,23 @@ export function useDelivery(contract: ContractDetail, work: ContractDraftState) 
   const signers = useQuery(contractSignersQuery(contract.id));
   const [delivery, setDelivery] = useState<Delivery>(() => deliveryOf(contract));
   const chosen = signers.data && signersFor(delivery, signers.data, senderId);
+  const jobTitleField = useRef<HTMLInputElement>(null);
+  const [isChecked, setChecked] = useState(false);
+  /** The sender's position, or null when a colleague signs later. */
+  const jobTitle =
+    chosen?.staff?.id === senderId ? (delivery.jobTitle ?? chosen.staff.jobTitle ?? "") : null;
+  const lacksJobTitle = jobTitle !== null && !jobTitle.trim();
 
   const sending = useMutation({
     mutationFn: async ({ staff, client }: { staff: string; client: string }) => {
       const version = await work.settle();
-      const signsNow = staff === senderId;
       return contractsApi.send(contract.id, {
         version,
         staffSignerId: staff,
         clientSignerId: client,
         message: delivery.message.trim() || null,
         reminderDays: delivery.reminderDays,
-        jobTitle: signsNow ? (delivery.jobTitle ?? chosen?.staff?.jobTitle ?? "") : "",
+        jobTitle: jobTitle ?? "",
       });
     },
     onSuccess: async (sent) => {
@@ -51,6 +56,14 @@ export function useDelivery(contract: ContractDetail, work: ContractDraftState) 
 
   const staff = chosen?.staff?.id;
   const client = chosen?.client?.id;
+
+  function send() {
+    if (!staff || !client) return;
+    setChecked(true);
+    if (lacksJobTitle) jobTitleField.current?.focus();
+    else sending.mutate({ staff, client });
+  }
+
   return {
     delivery,
     change: (change: Partial<Delivery>) => setDelivery((current) => ({ ...current, ...change })),
@@ -58,7 +71,10 @@ export function useDelivery(contract: ContractDetail, work: ContractDraftState) 
     signers,
     /** Nobody at the client can sign until someone there has an account. */
     canSend: Boolean(staff && client),
-    send: () => staff && client && sending.mutate({ staff, client }),
+    send,
+    jobTitle,
+    jobTitleField,
+    isJobTitleMissing: isChecked && lacksJobTitle,
     isSending: sending.isPending,
     error: sending.error,
   };

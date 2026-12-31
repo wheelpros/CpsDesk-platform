@@ -10,7 +10,7 @@ import type { DeliveryState } from "./use-delivery";
 /** The last things to settle before a contract goes to its client. */
 export function DeliveryCard({ state }: { state: DeliveryState }) {
   const { t } = useTranslation();
-  const { signers, delivery, change, senderId, error } = state;
+  const { signers, error } = state;
   if (signers.isPending) return <Skeleton className="h-96 rounded-panel" />;
   if (!signers.data) {
     return <LoadFailure error={signers.error} onRetry={() => void signers.refetch()} />;
@@ -20,12 +20,7 @@ export function DeliveryCard({ state }: { state: DeliveryState }) {
       {!signers.data.client.length && (
         <FormAlert>{t("contracts.form.send.noClientSigner")}</FormAlert>
       )}
-      <DeliveryFields
-        delivery={delivery}
-        onChange={change}
-        signers={signers.data}
-        senderId={senderId}
-      />
+      <DeliveryFields state={state} signers={signers.data} />
       {error && <FormAlert>{contractProblem(error, t)}</FormAlert>}
     </FormCard>
   );

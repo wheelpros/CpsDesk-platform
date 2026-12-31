@@ -90,7 +90,13 @@ for (const language of LANGUAGES) {
 
       await expectStep(page, "send");
       await expect(page.getByText(m.form.send.allSet)).toBeVisible();
-      await field(page, m.sign.jobTitle).fill("Director");
+      const position = field(page, m.sign.jobTitle);
+      await position.fill("");
+      await button(page, m.form.send.submit).click();
+      await expect(position).toBeFocused();
+      await expect(page.getByText(m.form.writeThis)).toBeVisible();
+      await expectFits(page);
+      await position.fill("Director");
       await expectFits(page);
       const before = new Date();
       await button(page, m.form.send.submit).click();

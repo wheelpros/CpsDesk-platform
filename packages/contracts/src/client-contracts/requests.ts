@@ -127,7 +127,7 @@ export const sendContractSchema = z.object({
   message: optionalText(CONTRACT_MESSAGE_MAX_LENGTH),
   /** Null for no reminder. */
   reminderDays: z.literal(CONTRACT_REMINDERS).nullable(),
-  /** Printed with the sender's signature, when they are the one who signs. */
+  /** Printed with the sender's signature, so needed when they are the one who signs. */
   jobTitle: line(CONTRACT_SIGNER_NAME_MAX_LENGTH),
 });
 export type SendContract = z.infer<typeof sendContractSchema>;
