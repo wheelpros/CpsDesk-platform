@@ -11,6 +11,7 @@ import {
   type ContractDraft,
   type ContractsQuery,
   type ContractVersion,
+  type CorrectContract,
   type DeleteContract,
   type MyContractsQuery,
   type RequestContractChanges,
@@ -46,6 +47,8 @@ export const contractsApi = {
   create: (draft: ContractDraft) => request(contractDetailSchema, ROOT, send("POST", draft)),
   update: (id: string, input: UpdateContract) =>
     request(contractDetailSchema, contract(id), send("PUT", input)),
+  correct: (id: string, input: CorrectContract) =>
+    request(contractDetailSchema, `${contract(id)}/details`, send("PUT", input)),
   remove: (id: string, input: DeleteContract) =>
     request(nothing, contract(id), send("DELETE", input)),
   copy: (id: string) => request(contractDetailSchema, `${contract(id)}/copy`, send("POST")),

@@ -1,0 +1,2 @@
+ALTER TABLE "contract_events" DROP CONSTRAINT "contract_events_kind_check";--> statement-breakpoint
+ALTER TABLE "contract_events" ADD CONSTRAINT "contract_events_kind_check" CHECK ("contract_events"."kind" in ('created', 'uploaded', 'sent', 'opened', 'changes_requested', 'taken_back', 'signed', 'corrected'));

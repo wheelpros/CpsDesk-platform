@@ -14,6 +14,7 @@ export const phase = { title: text, status: status("publish"), date };
 export const post = { title: text, status: status("publish"), date };
 export const form = { title: text, status: status("form") };
 export const contract = { title: text, status: status("contract") };
+export const contractDetails = { title: text, price: text, startsOn: date, endsOn: date };
 export const meeting = {
   topic: text,
   startsAt: datetime,

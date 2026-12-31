@@ -30,7 +30,8 @@
       "opened": "lo abrió",
       "changes_requested": "pidió cambios",
       "taken_back": "lo retiró",
-      "signed": "lo firmó"
+      "signed": "lo firmó",
+      "corrected": "cambió los datos"
     },
     "sign": {
       "title": "Firmar este contrato",

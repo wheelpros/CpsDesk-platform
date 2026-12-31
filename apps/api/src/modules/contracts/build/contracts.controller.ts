@@ -13,12 +13,14 @@ import {
 import {
   contractDraftSchema,
   contractsQuerySchema,
+  correctContractSchema,
   deleteContractSchema,
   updateContractSchema,
   type ContractDetail,
   type ContractDraft,
   type ContractPage,
   type ContractsQuery,
+  type CorrectContract,
   type DeleteContract,
   type UpdateContract,
 } from "@cpsdesk/contracts";
@@ -73,6 +75,17 @@ export class ContractsController {
     @Body(new ZodPipe(updateContractSchema)) input: UpdateContract,
   ): Promise<ContractDetail> {
     return this.contracts.update(agency.id, session.user, id, input);
+  }
+
+  @Put(":id/details")
+  correct(
+    @CurrentAgency() agency: AgencyRow,
+    @CurrentSession() session: ActiveSession,
+    @Param("id") id: string,
+    @Body(new ZodPipe(correctContractSchema)) input: CorrectContract,
+    @CurrentActor() actor: Actor,
+  ): Promise<ContractDetail> {
+    return this.contracts.correct(agency.id, session.user, id, input, actor);
   }
 
   @Delete(":id")

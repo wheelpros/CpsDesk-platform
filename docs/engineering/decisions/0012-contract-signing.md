@@ -6,7 +6,7 @@ A client signs a contract in the portal by typing their full name and position a
 
 A contract is `draft`, `waiting`, `changes` or `signed`. "Ended" and "ending soon" are worked out from the last day in the agency's time zone and never stored, so nothing has to run at midnight.
 
-Every signature belongs to the version that was on screen. Each request names that version, and one made from an older page is refused. Sending locks the text. Taking a contract back, or the client asking for changes, clears the signatures, because nobody agreed to what comes next. After both sides have signed, the text can't change and the contract can't be deleted. Paper contracts are the exception to deleting: nobody signed them here, so a wrong upload can be taken out.
+Every signature belongs to the version that was on screen. Each request names that version, and one made from an older page is refused. Sending locks the text. Taking a contract back, or the client asking for changes, clears the signatures, because nobody agreed to what comes next. After both sides have signed, the text can't change and the contract can't be deleted. Paper contracts are the exception: nobody signed them here, so a wrong upload can be taken out, and what was typed about one (title, type, value and dates) can be put right. Its PDF and its client stay, and the history and Tracking keep each change.
 
 Either side may sign first. The sender signs as they send when they are the one who signs. Connected apps can write, send and take back a contract but never sign one, so a contract sent through an app waits for the sender's signature too. If the colleague asked to sign has been deactivated, the Director can sign. If the client's signer has left, their company's owner can.
 

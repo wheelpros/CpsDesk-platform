@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import type { ContractDraft, UpdateContract } from "@cpsdesk/contracts";
+import type { ContractDraft, CorrectContract, UpdateContract } from "@cpsdesk/contracts";
 import {
   and,
   clientAccounts,
@@ -32,7 +32,7 @@ export interface ContractAuthor {
   actor: Actor;
 }
 
-/** Making, writing and deleting contracts before they are signed. */
+/** Making, writing and deleting contracts before they are signed here. Paper was signed before it came. */
 @Injectable()
 export class ContractWritesRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
@@ -115,6 +115,39 @@ export class ContractWritesRepository {
     });
   }
 
+  /** Changes what is known about a paper contract, with the reminder due again for a new last day. */
+  async correct(
+    agencyId: string,
+    id: string,
+    { version, price, ...about }: CorrectContract,
+    { user, actor }: Pick<ContractAuthor, "user" | "actor">,
+  ): Promise<void> {
+    await withTenant(this.db, agencyId, async (tx) => {
+      const before = await lockContract(tx, { id, version }, ["signed"]);
+      if (before.source !== "paper") throw contractChanged();
+      const { wording } = before;
+      const [after] = await tx
+        .update(contracts)
+        .set({
+          ...about,
+          wording: { ...wording, fields: { ...wording.fields, price } },
+          version: before.version + 1,
+          updatedAt: new Date(),
+          ...(about.endsOn !== before.endsOn && { remindedAt: null }),
+        })
+        .where(eq(contracts.id, id))
+        .returning();
+      await addEvent(tx, before, { kind: "corrected", by: user });
+      await recordAudit(tx, agencyId, actor, {
+        action: "contract.corrected",
+        targetType: "contract",
+        targetId: id,
+        before: detailsOf(before),
+        after: detailsOf(after!),
+      });
+    });
+  }
+
   /** The keys of its files, to erase after the commit. */
   async delete(agencyId: string, id: string, version: number, actor: Actor): Promise<string[]> {
     return withTenant(this.db, agencyId, async (tx) => {
@@ -147,6 +180,13 @@ export const columnsOf = ({ clientId, text, ...draft }: ContractDraft) => ({
   ...draft,
   clientAccountId: clientId,
   wording: text,
+});
+
+const detailsOf = ({ title, startsOn, endsOn, wording }: ContractRow) => ({
+  title,
+  price: wording.fields.price ?? "",
+  startsOn,
+  endsOn,
 });
 
 async function reaches(tx: TenantTx, viewer: StaffContractsViewer, clientId: string) {

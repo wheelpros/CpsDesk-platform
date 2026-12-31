@@ -52,4 +52,5 @@ export const CONTRACT_EVENTS = [
   "changes_requested",
   "taken_back",
   "signed",
+  "corrected",
 ] as const;

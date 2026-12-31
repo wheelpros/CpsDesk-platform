@@ -30,7 +30,8 @@
       "opened": "l’ha aperto",
       "changes_requested": "ha chiesto modifiche",
       "taken_back": "l’ha ritirato",
-      "signed": "l’ha firmato"
+      "signed": "l’ha firmato",
+      "corrected": "ha modificato i dati"
     },
     "sign": {
       "title": "Firma questo contratto",

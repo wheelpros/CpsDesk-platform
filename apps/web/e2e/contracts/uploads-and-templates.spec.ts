@@ -57,15 +57,29 @@ for (const language of LANGUAGES) {
       await expect(page.getByText(m.page.onPaper)).toBeVisible();
       await expectFits(page);
 
+      const corrected = unique("Paper, corrected");
+      await button(page, m.correct.action).click();
+      const details = page.getByRole("dialog", { name: m.correct.action });
+      await field(page, m.title).fill("");
+      await button(page, shared.save).click();
+      await expect(details.getByText(m.form.writeThis)).toBeVisible();
+      await field(page, m.title).fill(corrected);
+      await field(page, m.value).fill("SAR 9,000");
+      await expectFits(page);
+      await button(page, shared.save).click();
+      await expect(page.getByRole("heading", { level: 1, name: corrected })).toBeVisible();
+      await expect(details).toHaveCount(0);
+      await expect(page.getByText("SAR 9,000").first()).toBeVisible();
+
       await signIn(page, subdomain, client);
       await openContracts(page);
-      await find(page, title);
-      await expect(card(page, title)).toContainText(m.card.onPaper);
+      await find(page, corrected);
+      await expect(card(page, corrected)).toContainText(m.card.onPaper);
 
       await signIn(page, subdomain, director);
       await openContracts(page);
-      await find(page, title);
-      await menuOf(page, title).click();
+      await find(page, corrected);
+      await menuOf(page, corrected).click();
       await rowAction(page, m.delete.paper.action).click();
       const question = page.getByRole("alertdialog");
       await question.getByRole("textbox").fill("DELETE");

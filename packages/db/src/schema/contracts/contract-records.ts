@@ -22,6 +22,7 @@ export const CONTRACT_EVENTS = [
   "changes_requested",
   "taken_back",
   "signed",
+  "corrected",
 ] as const;
 
 /**
@@ -86,7 +87,7 @@ export const contractEvents = pgTable(
     unique("contract_events_agency_id_id_key").on(t.agencyId, t.id),
     check(
       "contract_events_kind_check",
-      sql`${t.kind} in ('created', 'uploaded', 'sent', 'opened', 'changes_requested', 'taken_back', 'signed')`,
+      sql`${t.kind} in ('created', 'uploaded', 'sent', 'opened', 'changes_requested', 'taken_back', 'signed', 'corrected')`,
     ),
     check("contract_events_note_length", sql`char_length(${t.note}) <= 2000`),
     foreignKey({

@@ -16,7 +16,7 @@ describe("who can write contracts", () => {
     expect(contract.can).toMatchObject({ edit: true, copy: true, delete: true, sign: false });
 
     const seen = await use.detail(manager.cookie, contract.id);
-    expect(Object.values(seen.can)).toEqual([false, false, false, false, false, false]);
+    expect(Object.values(seen.can)).not.toContain(true);
     const body = contractBody(f.northwind);
     expect((await f.call(manager.cookie, "POST", "/api/contracts", body)).statusCode).toBe(403);
     const edit = await f.call(manager.cookie, "PUT", use.at(contract.id), asDraft(contract));

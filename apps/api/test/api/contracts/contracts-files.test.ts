@@ -85,6 +85,50 @@ describe("a contract signed on paper", () => {
     const typed = { confirm: "DELETE", version: contract.version };
     expect((await f.call(director, "DELETE", use.at(contract.id), typed)).statusCode).toBe(204);
   });
+
+  const details = {
+    title: "Support plan",
+    type: "support",
+    price: "SAR 9,000",
+    startsOn: "2027-02-01",
+    endsOn: "2028-01-31",
+  };
+
+  it("can have its details put right, which its history and Tracking keep", async () => {
+    const { f, use, director, client } = test();
+    const contract = await use.upload(director, { source: "paper", title: "Suport plan" });
+    expect(contract.can.correct).toBe(true);
+    const url = use.at(contract.id, "details");
+    const input = { ...details, version: contract.version };
+    const saved = replyOf(await f.call(director, "PUT", url, input), contractDetailSchema);
+    expect(saved).toMatchObject({ ...details, status: "signed", file: contract.file });
+    expect(saved.history.map(({ kind }) => kind)).toEqual(["corrected", "uploaded"]);
+    expect(await use.mine(client, contract.id)).toMatchObject({ title: details.title });
+
+    const [event] = (await f.call(director, "GET", "/api/audit-events?area=files")).json().items;
+    expect(event).toMatchObject({ action: "contract.corrected" });
+    expect(JSON.stringify(event)).toContain("Suport plan");
+
+    expect((await f.call(director, "PUT", url, input)).statusCode).toBe(409);
+    const backwards = { ...input, version: saved.version, endsOn: details.startsOn };
+    expect((await f.call(director, "PUT", url, backwards)).statusCode).toBe(400);
+  });
+
+  it("is the only kind that can, and only by someone who may write contracts", async () => {
+    const { f, use, director, client } = test();
+    const correct = (cookie: string, { id, version }: { id: string; version: number }) =>
+      f.call(cookie, "PUT", use.at(id, "details"), { ...details, version });
+    const pdf = await use.upload(director);
+    expect(pdf.can.correct).toBe(false);
+    expect((await correct(director, pdf)).statusCode).toBe(409);
+
+    const paper = await use.upload(director, { source: "paper" });
+    const reader = await f.staff("account_manager", "Rana Reader");
+    await use.assign(reader.id);
+    expect((await use.detail(reader.cookie, paper.id)).can.correct).toBe(false);
+    expect((await correct(reader.cookie, paper)).statusCode).toBe(403);
+    expect((await correct(client, paper)).statusCode).toBe(403);
+  });
 });
 
 describe("what can be uploaded", () => {

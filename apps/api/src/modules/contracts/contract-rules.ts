@@ -29,6 +29,8 @@ export function actionsOn(
     edit: manages && isEditable(status),
     sign: toSign,
     takeBack: manages && status === "waiting" && !signedBy.includes("client"),
+    // The paper was signed elsewhere, so what was typed about it here can be put right.
+    correct: manages && source === "paper",
     renew: manages && status === "signed",
     copy: manages && source === "written",
     // Nobody signed paper in the portal, so a wrong upload can still be taken out.

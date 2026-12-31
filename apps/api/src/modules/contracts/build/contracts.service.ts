@@ -4,6 +4,7 @@ import type {
   ContractDraft,
   ContractPage,
   ContractsQuery,
+  CorrectContract,
   UpdateContract,
 } from "@cpsdesk/contracts";
 import { afterCommit, type Actor } from "@cpsdesk/db";
@@ -66,6 +67,19 @@ export class ContractsService {
   ): Promise<ContractDetail> {
     const { viewer } = await this.permitted(agencyId, user, id, "edit");
     if (!(await this.writes.update(agencyId, viewer, id, input))) throw notFound();
+    return this.visible(agencyId, viewer, id);
+  }
+
+  /** Puts right what was typed about a contract signed on paper. */
+  async correct(
+    agencyId: string,
+    user: UserRow,
+    id: string,
+    input: CorrectContract,
+    actor: Actor,
+  ): Promise<ContractDetail> {
+    const { viewer } = await this.permitted(agencyId, user, id, "correct");
+    await this.writes.correct(agencyId, id, input, { user, actor });
     return this.visible(agencyId, viewer, id);
   }
 

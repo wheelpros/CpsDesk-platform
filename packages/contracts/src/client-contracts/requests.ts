@@ -150,23 +150,33 @@ export type RequestContractChanges = z.infer<typeof requestContractChangesSchema
 export const deleteContractSchema = confirmDeleteSchema.extend({ version });
 export type DeleteContract = z.infer<typeof deleteContractSchema>;
 
+/** Complete from the start, as an uploaded PDF isn't written step by step. */
+const about = {
+  title: line(CONTRACT_TITLE_MAX_LENGTH).min(1),
+  type: z.enum(CONTRACT_TYPES),
+  startsOn: day,
+  endsOn: day,
+};
+const endsLater = (value: { startsOn: string; endsOn: string }) => value.endsOn > value.startsOn;
+const ENDS_TOO_SOON = { message: "The end comes after the start", path: ["endsOn"] };
+
 /** Sent as JSON in the upload form's "options" field, before the PDF. */
 export const uploadContractSchema = z
   .object({
+    ...about,
     /** pdf: still to be signed, in the portal. paper: both sides have signed it. */
     source: z.enum(["pdf", "paper"]),
     clientId: z.uuid(),
-    title: line(CONTRACT_TITLE_MAX_LENGTH).min(1),
-    type: z.enum(CONTRACT_TYPES),
     language: localeSchema,
-    startsOn: day,
-    endsOn: day,
   })
-  .refine((value) => value.endsOn > value.startsOn, {
-    message: "The end comes after the start",
-    path: ["endsOn"],
-  });
+  .refine(endsLater, ENDS_TOO_SOON);
 export type UploadContract = z.infer<typeof uploadContractSchema>;
+
+/** What was typed about a contract signed on paper. Its PDF and its client stay as they are. */
+export const correctContractSchema = z
+  .object({ ...about, price: line(CONTRACT_LINE_MAX_LENGTH), version })
+  .refine(endsLater, ENDS_TOO_SOON);
+export type CorrectContract = z.infer<typeof correctContractSchema>;
 
 export const saveContractTemplateSchema = z.object({
   name: line(CONTRACT_TEMPLATE_NAME_MAX_LENGTH).min(1),

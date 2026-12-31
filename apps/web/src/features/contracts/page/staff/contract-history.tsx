@@ -3,6 +3,7 @@ import {
   Eye,
   FilePenLine,
   MessageCircle,
+  Pencil,
   Send,
   Signature,
   Undo2,
@@ -21,6 +22,7 @@ const ICONS: Record<ContractEvent["kind"], LucideIcon> = {
   changes_requested: MessageCircle,
   taken_back: Undo2,
   signed: Signature,
+  corrected: Pencil,
 };
 
 /** Everything that happened to the contract, newest first. */
