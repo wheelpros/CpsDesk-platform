@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dateLocaleOf, formatDate, formatDay } from "./dates";
+import { dateLocaleOf, formatDate, formatDateTime, formatDay } from "./dates";
 
 describe("formatDate", () => {
   it("writes the day, short month and year in the reading language", () => {
@@ -28,4 +28,10 @@ describe("formatDate", () => {
     expect(formatDay("2027-01-01", "en")).toBe("1 Jan 2027");
     expect(formatDay("2027-12-31", "de")).toBe("31. Dez. 2027");
   });
+});
+
+it("writes the time as well, in the zone it is asked for", () => {
+  const late = "2026-12-31T22:30:00Z";
+  expect(formatDateTime(late, "en", "Asia/Riyadh")).toBe("1 Jan 2027, 01:30");
+  expect(formatDateTime(late, "en", "UTC")).toBe("31 Dec 2026, 22:30");
 });

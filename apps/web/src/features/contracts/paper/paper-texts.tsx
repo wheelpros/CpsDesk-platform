@@ -2,8 +2,7 @@ import type { Locale } from "@cpsdesk/contracts";
 import type { TFunction } from "i18next";
 import { createContext, useContext } from "react";
 import { useAgency } from "@/shared/agency/agency-context";
-import { formatDay } from "@/shared/lib/time/dates";
-import { todayIn } from "@/shared/lib/time/today-in";
+import { formatDateTime, formatDay } from "@/shared/lib/time/dates";
 
 interface PaperTexts {
   t: TFunction;
@@ -22,7 +21,7 @@ export function usePaperTexts() {
   return {
     t: texts.t,
     day,
-    /** The day something happened where the agency is, so both sides read the same one. */
-    dayOf: (moment: string) => day(todayIn(timeZone, new Date(moment))),
+    /** When something happened, on the agency's clock, so both sides read the same time. */
+    momentOf: (iso: string) => formatDateTime(iso, texts.language, timeZone),
   };
 }

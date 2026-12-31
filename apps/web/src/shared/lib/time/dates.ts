@@ -19,6 +19,18 @@ export function formatDate(iso: string, language: string): string {
   }).format(new Date(iso));
 }
 
+/** The day and the time, on the reader's own clock or in the zone given. */
+export function formatDateTime(iso: string, language: string, timeZone?: string): string {
+  return new Intl.DateTimeFormat(dateLocaleOf(language), {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone,
+  }).format(new Date(iso));
+}
+
 export function useFormatDate(): (iso: string) => string {
   const { i18n } = useTranslation();
   return (iso) => formatDate(iso, i18n.language);

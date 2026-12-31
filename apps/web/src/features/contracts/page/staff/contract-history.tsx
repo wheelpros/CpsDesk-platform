@@ -11,8 +11,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useFormatDate } from "@/shared/lib/time/dates";
 import { DetailPanel } from "@/shared/ui/detail-panel";
+import { useContractMoment } from "../../look/use-contract-moment";
 
 const ICONS: Record<ContractEvent["kind"], LucideIcon> = {
   created: FilePenLine,
@@ -28,7 +28,7 @@ const ICONS: Record<ContractEvent["kind"], LucideIcon> = {
 /** Everything that happened to the contract, newest first. */
 export function ContractHistory({ history }: { history: readonly ContractEvent[] }) {
   const { t } = useTranslation();
-  const formatDate = useFormatDate();
+  const momentOf = useContractMoment();
   return (
     <DetailPanel id="contract-history" title={t("contracts.page.history")}>
       <ol className="grid gap-4">
@@ -55,7 +55,7 @@ export function ContractHistory({ history }: { history: readonly ContractEvent[]
                   </span>
                 )}
                 <time dateTime={at} className="text-xs text-ink-muted">
-                  {formatDate(at)}
+                  {momentOf(at)}
                 </time>
               </span>
             </li>
