@@ -21,8 +21,8 @@ function seededValues(): string[] {
     ]),
     agency.signUp.name,
     agency.signUp.company,
-    agency.invitee.name,
   ]);
+  const invitees = demoAgencies.map((agency) => agency.invitee.name);
   const projects = [
     ...Object.values(demoProjects),
     ...samples.map((sample) => sample.projects),
@@ -45,7 +45,7 @@ function seededValues(): string[] {
     ...Object.values(directorPhases),
     ...samples.map((sample) => sample.directorPhase),
   ].flatMap((phase) => [phase.title, phase.note]);
-  return [...agencies, ...projects, ...meetings, ...dashboard];
+  return [...agencies, ...invitees, ...projects, ...meetings, ...dashboard];
 }
 
 const allTexts = [...demoTranslations, ...showcaseTexts];
