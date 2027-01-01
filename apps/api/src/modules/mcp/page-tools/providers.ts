@@ -5,7 +5,11 @@ import { SignUpReads } from "../../clients/sign-ups/sign-ups.mcp";
 import { TeamWorkReads } from "../../dashboard/team-work/team-work.mcp";
 import { PostApprovalChanges } from "../../content/approval/approval.changes";
 import { ContentManagementChanges } from "../../content/content-management.changes";
+import { PostInputChanges } from "../../content/posts/own-part/own-inputs.changes";
+import { PostInputReads } from "../../content/posts/own-part/own-inputs.mcp";
 import { PostNoteChanges } from "../../content/posts/own-part/own-note.changes";
+import { PhaseInputChanges } from "../../projects/phases/own-part/own-inputs.changes";
+import { PhaseInputReads } from "../../projects/phases/own-part/own-inputs.mcp";
 import { PhaseNoteChanges } from "../../projects/phases/own-part/own-note.changes";
 import { ProjectDetailChanges } from "../../projects/projects.changes";
 import { FormWithdrawalChanges } from "../../forms/build/form-withdrawal.changes";
@@ -18,6 +22,7 @@ import { LibraryReads } from "../../library/library.mcp";
 import { LibraryChanges } from "../../library/library.changes";
 import { AvailabilityReads } from "../../meetings/availability/availability.mcp";
 import { AvailabilityChanges } from "../../meetings/availability/availability.changes";
+import { MessageSettingsReads } from "../../messages/digest/message-settings.mcp";
 import { MessageSearchReads } from "../../messages/search/message-search.mcp";
 import { ChatManagementChanges } from "../../messages/chat-management.changes";
 import { PreferenceReads } from "../../notifications/preferences/preferences.mcp";
@@ -27,9 +32,12 @@ import { ReportRequestChanges } from "../../reports/plan/requests/requests.chang
 import { ReviewerChanges } from "../../reports/review/reviewers.changes";
 import { ReportTemplateChanges } from "../../reports/templates/report-templates.changes";
 import { StaffReads } from "../../settings/staff/staff.mcp";
-import { StaffInvitationChanges } from "../../settings/staff/invitations.changes";
+import { StaffAccountChanges } from "../../settings/staff/staff-accounts.changes";
 import { CompanyChanges } from "../../settings/company/company.changes";
 import { DepartmentChanges } from "../../settings/departments/departments.changes";
+import { HelpCenterChanges } from "../../help-center/help-center.changes";
+import { HelpQuestionReads } from "../../help-center/help-center.mcp";
+import { MyHelpCenterReads } from "../../help-center/my-help-center.mcp";
 import { ClientPostReads } from "../../content/posts/client-posts.mcp";
 import { ClientPhaseReads } from "../../projects/phases/client-phases.mcp";
 import { SharedFileReads } from "../../library/client/shared-files.mcp";
@@ -47,13 +55,18 @@ const reads = [
   ContractReads,
   AvailabilityReads,
   MessageSearchReads,
+  MessageSettingsReads,
+  PostInputReads,
+  PhaseInputReads,
   PreferenceReads,
   ReportTemplateReads,
   StaffReads,
+  HelpQuestionReads,
   ClientPostReads,
   ClientPhaseReads,
   SharedFileReads,
   MyContractReads,
+  MyHelpCenterReads,
 ];
 
 const changes = [
@@ -61,9 +74,11 @@ const changes = [
   SignUpChanges,
   ProjectDetailChanges,
   PhaseNoteChanges,
+  PhaseInputChanges,
   ContentManagementChanges,
   PostApprovalChanges,
   PostNoteChanges,
+  PostInputChanges,
   FormWithdrawalChanges,
   LeadChanges,
   InquiryListChanges,
@@ -75,9 +90,10 @@ const changes = [
   ReportRequestChanges,
   ReviewerChanges,
   ReportTemplateChanges,
-  StaffInvitationChanges,
+  StaffAccountChanges,
   CompanyChanges,
   DepartmentChanges,
+  HelpCenterChanges,
   ClientApprovalChanges,
   ClientMeetingChanges,
   FormDraftChanges,

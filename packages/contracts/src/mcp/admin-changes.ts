@@ -28,7 +28,14 @@ const people = personPermissionChangesSchema.shape.changes;
 export const adminInputs = {
   add_staff: inviteStaffSchema.extend(placement).strict(),
   update_staff: staffFieldsSchema.extend({ id, ...placement }).strict(),
-  set_staff_active: setStaffActiveSchema.pick({ active: true }).extend({ id }).strict(),
+  set_staff_active: z.strictObject({
+    id,
+    active: setStaffActiveSchema.shape.active,
+    handOverToId: id
+      .nullable()
+      .default(null)
+      .describe("When deactivating: who takes over their work. Null leaves it in their name."),
+  }),
   assign_staff_to_manager: z.strictObject({ id, reportsToId: placement.reportsToId }),
   set_role_permissions: z.strictObject({
     changes: z.array(roles.element.strict()).min(1).max(200),

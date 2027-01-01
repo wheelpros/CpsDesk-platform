@@ -21,6 +21,8 @@ export const accountPageReads = {
   list_my_contracts: "my_contracts:read",
   get_my_contract: "my_contracts:read",
   read_my_contract_text: "my_contracts:read",
+  my_help_center: "my_help_center:read",
+  get_my_help_answer: "my_help_center:read",
 } as const satisfies Record<string, AccessScope>;
 export const accountPageChanges = {
   answer_post_approval: "my_approvals:write",

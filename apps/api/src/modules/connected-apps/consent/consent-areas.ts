@@ -14,6 +14,7 @@ const sensitive = new Set<AccessScope>([
   "team_forms:read",
   "reports:read",
   "staff:read",
+  "help_center:read",
   "files:read",
   "contracts:read",
   "sign_ups:read",

@@ -10,7 +10,7 @@ export const it: AccessCopy = {
     "team_forms:write": "Inviare moduli al team e chiuderli o riaprirli",
     "team_form_answers:write": "Rispondere ai moduli del team che ricevi",
     "staff:write":
-      "Invitare e modificare il personale, cambiare responsabili e attivare o disattivare account",
+      "Invitare e modificare il personale, cambiare responsabili o email, attivare o disattivare account e vedere o passare ad altri il loro lavoro",
     "permissions:write": "Modificare i permessi dei ruoli e dei singoli membri del personale",
     "form_deletion:write":
       "Eliminare definitivamente i moduli dei clienti e del team, con risposte e file",
@@ -63,6 +63,8 @@ export const it: AccessCopy = {
       "Aggiungere e modificare clienti, rispondere alle richieste di registrazione, cambiare il personale assegnato e rimuovere le loro persone",
     "project_details:write": "Creare progetti e modificarne i dettagli",
     "work_notes:write": "Scrivere la tua nota sulle fasi e sui post a cui lavori",
+    "assigned_inputs:write":
+      "Vedere i campi che ti sono stati assegnati nelle fasi e nei post e scrivere il testo o il link",
     "content_management:write":
       "Programmare post, modificare quelli programmati e pubblicati e chiedere l’approvazione dei clienti",
     "form_withdrawal:write": "Ritirare moduli inviati in revisione o già disponibili per i clienti",
@@ -76,12 +78,15 @@ export const it: AccessCopy = {
       "Scrivere bozze di contratto, inviarle ai clienti e ritirarle, ma mai firmarle",
     "availability:write": "Cambiare i giorni e gli orari in cui possono prenotarti",
     "chat_management:write":
-      "Modificare o eliminare i messaggi inviati e silenziare o riattivare le chat",
+      "Modificare o eliminare i messaggi inviati, silenziare o riattivare le chat e scegliere se ricevere email per i messaggi non letti",
     "notification_settings:write": "Segnare le notifiche come non lette e scegliere quali ricevere",
     "report_requests:write":
       "Richiedere report, cambiarne o ritirarne i piani, cambiare i revisori, riaprire report e gestire i modelli",
     "staff:read": "Nomi, email, ruoli, reparti, responsabili e stato degli account del personale",
     "company:write":
       "Modificare dati aziendali, fuso orario, colore del marchio e reparti, e rimuovere loghi",
+    "help_center:read": "Domande e risposte del Centro assistenza, comprese quelle nascoste",
+    "help_center:write":
+      "Aggiungere, modificare, nascondere, riordinare ed eliminare le domande del Centro assistenza",
   },
 };

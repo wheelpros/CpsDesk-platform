@@ -11,7 +11,7 @@ export const fr: AccessCopy = {
     "team_forms:write": "Envoyer des formulaires internes, les fermer ou les rouvrir",
     "team_form_answers:write": "Répondre aux formulaires internes qui vous sont envoyés",
     "staff:write":
-      "Inviter et modifier le personnel, changer les responsables, activer ou désactiver les comptes",
+      "Inviter et modifier le personnel, changer les responsables ou les adresses e-mail, activer ou désactiver les comptes, et voir ou transférer leur travail",
     "permissions:write": "Modifier les autorisations des rôles et des membres du personnel",
     "form_deletion:write":
       "Supprimer définitivement des formulaires clients et internes, avec leurs réponses et fichiers",
@@ -67,6 +67,8 @@ export const fr: AccessCopy = {
     "project_details:write": "Créer des projets et modifier leurs détails",
     "work_notes:write":
       "Écrire votre note sur les phases et publications auxquelles vous participez",
+    "assigned_inputs:write":
+      "Voir les champs qui vous sont attribués dans les phases et publications, et rédiger le texte ou le lien",
     "content_management:write":
       "Planifier des publications, modifier celles planifiées ou publiées et demander la validation des clients",
     "form_withdrawal:write":
@@ -81,7 +83,7 @@ export const fr: AccessCopy = {
       "Rédiger des brouillons de contrat, les envoyer aux clients et les reprendre, sans jamais les signer",
     "availability:write": "Modifier les jours et heures où l’on peut réserver avec vous",
     "chat_management:write":
-      "Modifier ou supprimer vos messages et mettre des discussions en sourdine ou les réactiver",
+      "Modifier ou supprimer vos messages, mettre des discussions en sourdine ou les réactiver, et choisir de recevoir ou non des e-mails pour les messages non lus",
     "notification_settings:write":
       "Marquer des notifications comme non lues et choisir celles que vous recevez",
     "report_requests:write":
@@ -89,5 +91,8 @@ export const fr: AccessCopy = {
     "staff:read": "Noms, e-mails, rôles, services, responsables et état des comptes du personnel",
     "company:write":
       "Modifier les informations de l’entreprise, le fuseau horaire, la couleur de marque et les services, et retirer des logos",
+    "help_center:read": "Questions et réponses du Centre d’aide, y compris celles masquées",
+    "help_center:write":
+      "Ajouter, modifier, masquer, réordonner et supprimer les questions du Centre d’aide",
   },
 };

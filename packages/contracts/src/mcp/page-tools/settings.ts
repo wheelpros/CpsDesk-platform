@@ -17,7 +17,6 @@ export const settingsReads = {
   list_departments: "settings:read",
 } as const satisfies Record<string, AccessScope>;
 export const settingsChanges = {
-  resend_staff_invitation: "staff:write",
   update_company_details: "company:write",
   set_time_zone: "company:write",
   set_brand_color: "company:write",
@@ -47,7 +46,6 @@ export const departmentsOutput = readPageOf(departmentSchema);
 
 const target = z.strictObject({ id: recordId });
 export const settingsChangeInputs = {
-  resend_staff_invitation: target,
   update_company_details: updateCompanyDetailsSchema.partial().strict(),
   set_time_zone: setTimeZoneSchema.strict(),
   set_brand_color: setBrandColorSchema.strict(),

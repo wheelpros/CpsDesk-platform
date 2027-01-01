@@ -1,4 +1,5 @@
 export * from "./areas";
+export * from "./assigned-inputs";
 export * from "./clients";
 export * from "./dashboard";
 export * from "./files";
@@ -8,4 +9,6 @@ export * from "./messages";
 export * from "./notifications";
 export * from "./reports";
 export * from "./settings";
+export * from "./staff-accounts";
+export * from "./help-center";
 export * from "./client-accounts";

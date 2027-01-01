@@ -10,7 +10,7 @@ export const es: AccessCopy = {
     "team_forms:write": "Enviar formularios internos y cerrarlos o reabrirlos",
     "team_form_answers:write": "Responder a los formularios internos que recibes",
     "staff:write":
-      "Invitar y editar al personal, cambiar responsables y activar o desactivar cuentas",
+      "Invitar y editar al personal, cambiar responsables o correos, activar o desactivar cuentas, y ver o traspasar lo que tienen a su cargo",
     "permissions:write": "Cambiar permisos de roles y de miembros del personal",
     "form_deletion:write":
       "Eliminar permanentemente formularios de clientes e internos, con sus respuestas y archivos",
@@ -61,6 +61,8 @@ export const es: AccessCopy = {
       "Añadir y editar clientes, responder solicitudes de registro, cambiar su personal asignado y quitar a sus personas",
     "project_details:write": "Crear proyectos y editar sus detalles",
     "work_notes:write": "Escribir tu nota en las fases y publicaciones en las que trabajas",
+    "assigned_inputs:write":
+      "Ver los campos que te asignaron en fases y publicaciones y escribir el texto o el enlace",
     "content_management:write":
       "Programar publicaciones, editar las programadas y publicadas y pedir la aprobación de los clientes",
     "form_withdrawal:write":
@@ -75,7 +77,7 @@ export const es: AccessCopy = {
       "Redactar borradores de contratos, enviarlos a los clientes y retirarlos, pero nunca firmarlos",
     "availability:write": "Cambiar los días y las horas en que pueden reservar contigo",
     "chat_management:write":
-      "Editar o eliminar los mensajes que enviaste y silenciar o reactivar chats",
+      "Editar o eliminar los mensajes que enviaste, silenciar o reactivar chats y elegir si recibes correos sobre mensajes sin leer",
     "notification_settings:write": "Marcar notificaciones como no leídas y elegir cuáles recibes",
     "report_requests:write":
       "Solicitar informes, cambiar o retirar sus planes, cambiar revisores, reabrir informes y gestionar plantillas",
@@ -83,5 +85,8 @@ export const es: AccessCopy = {
       "Nombres, correos, roles, departamentos, responsables y estado de las cuentas del personal",
     "company:write":
       "Cambiar los datos de la empresa, la zona horaria, el color de marca y los departamentos, y quitar logotipos",
+    "help_center:read": "Preguntas y respuestas del Centro de ayuda, incluidas las ocultas",
+    "help_center:write":
+      "Añadir, editar, ocultar, ordenar y eliminar preguntas del Centro de ayuda",
   },
 };

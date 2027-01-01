@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { StaffFields } from "@cpsdesk/contracts";
+import type { SetStaffActive, StaffFields } from "@cpsdesk/contracts";
 import { change, requireChange, type ChangeContext } from "../../mcp/changes/change";
 import type { RecordNames } from "../../mcp/changes/record-names";
 import { PermissionsSettingsService } from "../permissions/permissions-settings.service";
@@ -72,28 +72,46 @@ export class StaffChanges {
       ),
       change(
         "set_staff_active",
-        "Activate or deactivate a staff account. Deactivation ends open sessions.",
-        async ({ agency, user, actor }, { id, active }) => {
-          const { row, target } = await this.people.allowed(agency.id, user.id, id, "active");
-          requireChange(active === (row.status === "deactivated"));
-          return {
-            state: [row, target, await this.permissions.person(agency.id, id)],
-            names: { [id]: row.name },
-            about: { status: row.status },
-            apply: async () =>
-              (
-                await this.leaving.setActive(
-                  agency,
-                  user,
-                  id,
-                  { active, handOverToId: null },
-                  actor,
-                )
-              ).id,
-          };
-        },
+        "Activate or deactivate a staff account. Deactivation ends open sessions. Their clients, projects, reviews and meetings stay in their name unless handOverToId names who takes them over.",
+        async (ctx, input) => this.setActive(ctx, input),
       ),
     ];
+  }
+
+  private async setActive(
+    { agency, user, actor }: ChangeContext,
+    { id, ...access }: { id: string } & SetStaffActive,
+  ) {
+    const { active, handOverToId } = access;
+    const { row, target } = await this.people.allowed(agency.id, user.id, id, "active");
+    requireChange(active === (row.status === "deactivated"));
+    requireChange(!active || !handOverToId);
+    const work = active ? null : await this.workOf(agency.id, user.id, id, handOverToId);
+    return {
+      state: [row, target, await this.permissions.person(agency.id, id), work],
+      names: { [id]: row.name, ...work?.successor },
+      about: { status: row.status, ...(work && { work: work.held }) },
+      apply: async () => (await this.leaving.setActive(agency, user, id, access, actor)).id,
+    };
+  }
+
+  /** How much they hold in each area and how much of it would move, with who it would go to. */
+  private async workOf(agencyId: string, viewerId: string, id: string, toId: string | null) {
+    const { areas, successors } = await this.leaving.holdings(
+      agencyId,
+      viewerId,
+      id,
+      toId ?? undefined,
+    );
+    const to = successors.find((person) => person.id === toId);
+    // Nobody takes over without being named in the summary.
+    requireChange(!toId || to);
+    return {
+      held: Object.fromEntries(
+        areas.map(({ area, count, moving }) => [area, { held: count, moving }]),
+      ),
+      successor: to && { [to.id]: to.name },
+    };
   }
 
   private async update(
