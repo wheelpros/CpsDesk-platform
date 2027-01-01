@@ -14,6 +14,13 @@ import { cleanCaption } from "../clean-caption";
 import { PostsService } from "../posts.service";
 import { OwnPartRepository, type PostPartChange } from "./own-part.repository";
 
+type PartTexts = Pick<MyPostPart, "caption" | "link">;
+
+const cleanTexts = ({ caption, link }: PartTexts) => ({
+  caption: caption && { from: caption.from, to: cleanCaption(caption.to) },
+  link,
+});
+
 /** A teammate's own part of a post: the inputs they were given, their progress, estimate and note. */
 @Injectable()
 export class OwnPartService {
@@ -31,8 +38,19 @@ export class OwnPartService {
     { caption, link, ...work }: MyPostPart,
     actor: Actor,
   ): Promise<Post> {
-    const cleaned = caption && { from: caption.from, to: cleanCaption(caption.to) };
-    return this.save(agencyId, user, postId, { ...work, texts: { caption: cleaned, link } }, actor);
+    const texts = cleanTexts({ caption, link });
+    return this.save(agencyId, user, postId, { ...work, texts }, actor);
+  }
+
+  /** Only the inputs they were given, leaving their progress and note as they are. */
+  fill(
+    agencyId: string,
+    user: UserRow,
+    postId: string,
+    texts: PartTexts,
+    actor: Actor,
+  ): Promise<Post> {
+    return this.save(agencyId, user, postId, { texts: cleanTexts(texts) }, actor);
   }
 
   /** An estimate sent with a status is kept only when the post asks for one and has none yet. */

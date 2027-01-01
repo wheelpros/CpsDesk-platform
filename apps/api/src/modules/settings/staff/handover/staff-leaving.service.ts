@@ -7,6 +7,7 @@ import {
 } from "@cpsdesk/contracts";
 import type { Actor, AgencyRow } from "@cpsdesk/db";
 import type { UserRow } from "../../../../core/auth/sessions/sessions.repository";
+import { isUuid } from "../../../../core/http/not-found";
 import type { HeldWork, StaffWork } from "../../../../core/staff-work/staff-work";
 import { ClientWork } from "../../../clients/handover/client-work.service";
 import { MeetingWork } from "../../../meetings/handover/meeting-work.service";
@@ -62,6 +63,11 @@ export class StaffLeaving {
     };
   }
 
+  /** Whether someone could take this person's work over. */
+  async canTakeOver(agencyId: string, leaverId: string, id: string): Promise<boolean> {
+    return Boolean(await this.findSuccessor(agencyId, leaverId, id));
+  }
+
   async setActive(
     agency: AgencyRow,
     viewer: UserRow,
@@ -83,12 +89,17 @@ export class StaffLeaving {
   }
 
   private async successor(agencyId: string, leaverId: string, id: string): Promise<UserRow> {
-    const found = id === leaverId ? null : await this.leaving.successor(agencyId, id);
+    const found = await this.findSuccessor(agencyId, leaverId, id);
     if (found) return found;
     throw new BadRequestException({
       code: "successor_unavailable",
       message: "handOverToId: Choose an active staff member who has signed in",
     });
+  }
+
+  private async findSuccessor(agencyId: string, leaverId: string, id: string) {
+    if (!isUuid(id) || id === leaverId) return null;
+    return this.leaving.successor(agencyId, id);
   }
 }
 

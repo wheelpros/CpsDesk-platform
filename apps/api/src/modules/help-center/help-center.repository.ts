@@ -29,6 +29,13 @@ export class HelpCenterRepository {
     return withTenant(this.db, agencyId, (tx) => listIn(tx));
   }
 
+  async find(agencyId: string, id: string): Promise<HelpQuestion | null> {
+    const [found] = await withTenant(this.db, agencyId, (tx) =>
+      tx.select(listed).from(helpQuestions).where(eq(helpQuestions.id, id)),
+    );
+    return found ?? null;
+  }
+
   /** Adds at the end; null when the Help Center is already full. */
   async add(agencyId: string, input: SaveHelpQuestion, limit: number, actor: Actor) {
     return withTenant(this.db, agencyId, async (tx) => {

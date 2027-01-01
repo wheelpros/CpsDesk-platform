@@ -14,6 +14,13 @@ import { cleanDescription } from "../phase-checks";
 import { PhasesService } from "../phases.service";
 import { OwnAssignmentRepository, type PhasePartChange } from "./own-assignment.repository";
 
+type PartTexts = Pick<MyPhasePart, "description" | "link">;
+
+const cleanTexts = ({ description, link }: PartTexts) => ({
+  description: description && { from: description.from, to: cleanDescription(description.to) },
+  link,
+});
+
 /** A teammate's own part of a phase: the inputs they were given, their progress, estimate and note. */
 @Injectable()
 export class OwnAssignmentService {
@@ -32,11 +39,20 @@ export class OwnAssignmentService {
     { description, link, ...work }: MyPhasePart,
     actor: Actor,
   ): Promise<Phase> {
-    const cleaned = description && {
-      from: description.from,
-      to: cleanDescription(description.to),
-    };
-    const change = { ...work, texts: { description: cleaned, link } };
+    const change = { ...work, texts: cleanTexts({ description, link }) };
+    return this.save(agencyId, user, projectId, phaseId, change, actor);
+  }
+
+  /** Only the inputs they were given, leaving their progress and note as they are. */
+  fill(
+    agencyId: string,
+    user: UserRow,
+    projectId: string,
+    phaseId: string,
+    texts: PartTexts,
+    actor: Actor,
+  ): Promise<Phase> {
+    const change = { texts: cleanTexts(texts) };
     return this.save(agencyId, user, projectId, phaseId, change, actor);
   }
 
