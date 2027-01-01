@@ -84,6 +84,7 @@ function eligible(scope: AccessScope, held: ReadonlySet<Permission>) {
     case "contracts:write":
       return held.has("pages.files");
     case "work_notes:write":
+    case "assigned_inputs:write":
       return held.has("pages.projects") || held.has("pages.content");
     default:
       return true;

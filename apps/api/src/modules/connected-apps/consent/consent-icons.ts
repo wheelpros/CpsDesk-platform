@@ -23,6 +23,7 @@ const paths = {
   shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
   trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5",
   image: "M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15 9.5a1.5 1.5 0 1 0 0-.01",
+  help: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01",
   person: "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v1",
   send: "M21 3L3 10l7 3 3 7zM10 13l4-4",
 };
@@ -72,6 +73,7 @@ const iconOf: Record<string, Icon> = {
   sign_ups: "people",
   project_details: "folder",
   work_notes: "note",
+  assigned_inputs: "pen",
   content_management: "calendar",
   form_withdrawal: "form",
   leads: "inbox",
@@ -82,6 +84,7 @@ const iconOf: Record<string, Icon> = {
   notification_settings: "bell",
   report_requests: "chart",
   company: "gear",
+  help_center: "help",
   approvals: "form",
   meeting_changes: "calendar",
   profile: "person",

@@ -1,6 +1,6 @@
 # Connected apps release guide
 
-Every area ships switched off. Check the current per-company configuration before a rollout. A portal accepts connections through the shared gateway or directly, never both. This guide covers what each switch offers, the order to turn them on, how to test with Claude and ChatGPT, and how to withdraw them.
+Every area ships switched off. On the demo, `MCP_CORE_READS` and `MCP_CONFIRMED_CHANGES` were on when it was last checked, on 1 January 2027. Check the current per-company configuration before a rollout. A portal accepts connections through the shared gateway or directly, never both. This guide covers what each switch offers, the order to turn them on, how to test with Claude and ChatGPT, and how to withdraw them.
 
 Each agency runs its own server, so each one is updated and switched on separately. Every deployment, database update and switch needs the owner's approval.
 
@@ -18,11 +18,11 @@ Each agency runs its own server, so each one is updated and switched on separate
 | `MCP_ADMIN_CHANGES` | 7 tools for staff, permissions and deleting a phase | None | [admin changes](mcp-admin-changes.md) |
 | `MCP_TEAM_FORMS` | 5 team form tools and 2 prompts | 0069 to 0071 | [team forms](mcp-team-forms.md) |
 | `MCP_FORM_DELETION` | 2 tools for deleting client and team forms | None | [deleting forms](mcp-form-deletion.md) |
-| `MCP_PAGE_TOOLS` | The rest of what the portal's pages can do: 80 tools | None | [page tools](mcp-page-tools.md) |
+| `MCP_PAGE_TOOLS` | The rest of what the portal's pages can do: 98 tools | None | [page tools](mcp-page-tools.md) |
 | `MCP_CLIENT_ACCOUNTS` | 13 reading tools, 11 changes and 2 prompts for clients | None | [client accounts](mcp-client-accounts.md) |
 | `MCP_PUBLIC_INQUIRIES` | A public endpoint for answering an inquiry form, with 1 prompt | 0072 | [public inquiries](mcp-public-inquiries.md) |
 
-The team forms page itself is part of the portal and is always on. With every staff switch on, a fully approved Director discovers 176 tools across pages of `tools/list`.
+The team forms page itself is part of the portal and is always on. With every staff switch on, a fully approved Director discovers 192 tools across pages of `tools/list`.
 
 ## Switches and what they build on
 
@@ -76,6 +76,7 @@ Use demo accounts and designated test recipients, since messages, invitations an
 - Confirmation relies on the app asking the person. CpsDesk proves what was confirmed, not that a person said yes.
 - Text people typed comes back labelled as untrusted, which lowers the risk of hidden instructions but can't remove it.
 - A team form with a required file, and any file upload, must be completed in the portal.
+- The gateway passes on only the areas its own build knows. Release it before switching on an area added since, or people are never offered it.
 - Real-client tests so far cover `whoami` only: ChatGPT on 15 December 2026 and Claude on 19 December 2026.
 
 ## Company opt-in for the shared gateway

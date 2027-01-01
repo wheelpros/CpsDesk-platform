@@ -58,6 +58,8 @@ import { TimeZoneService } from "./time-zone/time-zone.service";
   exports: [
     StaffService,
     StaffInvitations,
+    StaffEmail,
+    StaffLeaving,
     DepartmentsService,
     TimeZoneService,
     CompanyService,

@@ -67,6 +67,7 @@ export const PAGE_SCOPES = [
   "clients:write",
   "project_details:write",
   "work_notes:write",
+  "assigned_inputs:write",
   "content_management:write",
   "form_withdrawal:write",
   "leads:write",
@@ -80,6 +81,8 @@ export const PAGE_SCOPES = [
   "report_requests:write",
   "staff:read",
   "company:write",
+  "help_center:read",
+  "help_center:write",
 ] as const;
 export const CLIENT_SCOPES = [
   "my_overview:read",
@@ -105,6 +108,7 @@ export const CLIENT_SCOPES = [
 export const CLIENT_PAGE_SCOPES = [
   "my_files:read",
   "my_contracts:read",
+  "my_help_center:read",
   "my_approvals:write",
   "my_meeting_changes:write",
   "my_company:write",

@@ -23,6 +23,9 @@ import { DB } from "../../../../core/database/database.module";
 /** One email per person per minute, as for a forgotten password. */
 const RESEND_AFTER_MS = 60 * 1000;
 
+/** Why an account stays although its invitation is being taken back. */
+export type KeptBy = "joined" | "in_use";
+
 type ReissueOutcome = { kind: "sent"; token: string } | { kind: "joined" } | { kind: "too_soon" };
 
 @Injectable()
@@ -64,16 +67,24 @@ export class StaffInvitationsRepository {
     });
   }
 
+  /** What would stop remove() from taking the account away, without doing it. */
+  async keptBy(agencyId: string, id: string): Promise<KeptBy | null> {
+    return withTenant(this.db, agencyId, async (tx) => {
+      if (!(await lockInvited(tx, id, false))) return "joined";
+      return (await hasWork(tx, id)) ? "in_use" : null;
+    });
+  }
+
   /**
    * Places on teams go with the account. Work and conversations must not, so
    * someone who has any of those is left as they are.
    */
-  async remove(agencyId: string, id: string, actor: Actor) {
+  async remove(agencyId: string, id: string, actor: Actor): Promise<KeptBy | null> {
     try {
       return await withTenant(this.db, agencyId, async (tx) => {
         const invited = await lockInvited(tx, id, false);
-        if (!invited) return "joined" as const;
-        if (await hasWork(tx, id)) return "in_use" as const;
+        if (!invited) return "joined";
+        if (await hasWork(tx, id)) return "in_use";
         await recordAudit(tx, agencyId, actor, {
           action: "staff.invite_cancelled",
           targetType: "user",
@@ -81,10 +92,10 @@ export class StaffInvitationsRepository {
           before: invited,
         });
         await tx.delete(users).where(eq(users.id, id));
-        return "removed" as const;
+        return null;
       });
     } catch (error) {
-      if (isForeignKeyViolation(error)) return "in_use" as const;
+      if (isForeignKeyViolation(error)) return "in_use";
       throw error;
     }
   }

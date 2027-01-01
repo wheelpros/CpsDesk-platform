@@ -1,8 +1,9 @@
 import { Injectable } from "@nestjs/common";
-import { change } from "../mcp/changes/change";
+import { change, requireChange } from "../mcp/changes/change";
 import { MessagingViewerService } from "./access/messaging-viewer";
 import { counterpartFor } from "./chats/chat-summary";
 import { ChatsService } from "./chats/chats.service";
+import { MessageSettingsService } from "./digest/message-settings.service";
 import { MuteService } from "./notify/mute/mute.service";
 import { MessageWritesService } from "./thread/message-writes.service";
 
@@ -13,10 +14,11 @@ export class ChatManagementChanges {
     private readonly chats: ChatsService,
     private readonly messages: MessageWritesService,
     private readonly mutes: MuteService,
+    private readonly settings: MessageSettingsService,
   ) {}
 
   tools() {
-    return [this.edit(), this.delete(), this.mute()];
+    return [this.edit(), this.delete(), this.mute(), this.setSettings()];
   }
 
   private edit() {
@@ -62,6 +64,24 @@ export class ChatManagementChanges {
           state: null,
           names: { [id]: counterpartFor(parties, viewer).name },
           apply: async () => (await this.mutes.mute(agency.id, user, id, { duration })).id,
+        };
+      },
+    );
+  }
+
+  private setSettings() {
+    return change(
+      "set_message_settings",
+      "Choose whether you are emailed about messages you haven't read.",
+      async ({ agency, user }, input) => {
+        const current = await this.settings.get(agency.id, user);
+        requireChange(current.emailUnread !== input.emailUnread);
+        return {
+          state: current,
+          apply: async () => {
+            await this.settings.update(agency.id, user, input);
+            return user.id;
+          },
         };
       },
     );

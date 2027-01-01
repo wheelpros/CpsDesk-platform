@@ -10,7 +10,7 @@ export const de: AccessCopy = {
     "team_forms:write": "Formulare an das Team senden und schließen oder wieder öffnen",
     "team_form_answers:write": "An Sie gesendete Teamformulare beantworten",
     "staff:write":
-      "Mitarbeitende einladen und bearbeiten, Vorgesetzte ändern und Konten aktivieren oder deaktivieren",
+      "Mitarbeitende einladen und bearbeiten, Vorgesetzte oder E-Mail-Adressen ändern, Konten aktivieren oder deaktivieren und ihre Zuständigkeiten ansehen oder übergeben",
     "permissions:write": "Berechtigungen für Rollen und einzelne Mitarbeitende ändern",
     "form_deletion:write": "Kunden- und Teamformulare mit Antworten und Dateien endgültig löschen",
     "phase_deletion:write": "Projektphasen mit Dateien und Zuweisungen endgültig löschen",
@@ -59,6 +59,8 @@ export const de: AccessCopy = {
       "Kunden hinzufügen und bearbeiten, Registrierungsanfragen beantworten, zuständige Mitarbeitende ändern und Personen entfernen",
     "project_details:write": "Projekte erstellen und ihre Details bearbeiten",
     "work_notes:write": "Eigene Notiz zu Phasen und Beiträgen schreiben, an denen Sie arbeiten",
+    "assigned_inputs:write":
+      "Ihnen zugewiesene Felder in Phasen und Beiträgen ansehen und den Text oder Link ausfüllen",
     "content_management:write":
       "Beiträge planen, geplante und veröffentlichte bearbeiten und Kunden um Freigabe bitten",
     "form_withdrawal:write":
@@ -73,7 +75,7 @@ export const de: AccessCopy = {
       "Vertragsentwürfe schreiben, an Kunden senden und zurückziehen, aber nie unterschreiben",
     "availability:write": "Tage und Zeiten ändern, zu denen Sie gebucht werden können",
     "chat_management:write":
-      "Eigene Nachrichten bearbeiten oder löschen und Chats stummschalten oder wieder einschalten",
+      "Eigene Nachrichten bearbeiten oder löschen, Chats stummschalten oder wieder einschalten und festlegen, ob Sie per E-Mail an ungelesene Nachrichten erinnert werden",
     "notification_settings:write":
       "Benachrichtigungen als ungelesen markieren und wählen, welche Sie erhalten",
     "report_requests:write":
@@ -82,5 +84,8 @@ export const de: AccessCopy = {
       "Namen, E-Mails, Rollen, Abteilungen, Vorgesetzte und Kontostatus der Mitarbeitenden",
     "company:write":
       "Firmendaten, Zeitzone, Markenfarbe und Abteilungen ändern und Logos entfernen",
+    "help_center:read": "Fragen und Antworten im Hilfe-Center, auch ausgeblendete",
+    "help_center:write":
+      "Fragen im Hilfe-Center hinzufügen, bearbeiten, ausblenden, sortieren und löschen",
   },
 };

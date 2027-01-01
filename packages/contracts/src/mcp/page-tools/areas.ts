@@ -1,3 +1,4 @@
+import { assignedInputChanges, assignedInputReads } from "./assigned-inputs";
 import { clientChanges, clientReads } from "./clients";
 import { contentChanges } from "./content";
 import { dashboardReads } from "./dashboard";
@@ -11,12 +12,15 @@ import { messageChanges, messageReads } from "./messages";
 import { notificationChanges, notificationReads } from "./notifications";
 import { reportChanges, reportReads } from "./reports";
 import { settingsChanges, settingsReads } from "./settings";
+import { staffAccountChanges, staffAccountReads } from "./staff-accounts";
+import { helpCenterChanges, helpCenterReads } from "./help-center";
 import { accountPageChanges, accountPageReads } from "./client-accounts";
 
 /** The tools behind `MCP_PAGE_TOOLS`, by page. Some join an area that already existed. */
 export const pageReadAreas = {
   ...dashboardReads,
   ...clientReads,
+  ...assignedInputReads,
   ...fileReads,
   ...contractReads,
   ...calendarReads,
@@ -24,12 +28,15 @@ export const pageReadAreas = {
   ...notificationReads,
   ...reportReads,
   ...settingsReads,
+  ...staffAccountReads,
+  ...helpCenterReads,
   ...accountPageReads,
 } as const;
 export const pageChangeAreas = {
   ...clientChanges,
   ...projectChanges,
   ...contentChanges,
+  ...assignedInputChanges,
   ...formChanges,
   ...inquiryChanges,
   ...fileChanges,
@@ -39,6 +46,8 @@ export const pageChangeAreas = {
   ...notificationChanges,
   ...reportChanges,
   ...settingsChanges,
+  ...staffAccountChanges,
+  ...helpCenterChanges,
   ...accountPageChanges,
 } as const;
 

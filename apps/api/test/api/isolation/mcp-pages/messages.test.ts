@@ -49,7 +49,7 @@ it("needs its own approval to change sent messages, and none to search", async (
   ]);
   const names = (await discoveredTools(older)).map((tool) => tool.name);
   expect(names).toContain("search_messages");
-  for (const name of ["edit_my_message", "delete_my_message", "mute_chat"])
+  for (const name of ["edit_my_message", "mute_chat", "set_message_settings"])
     expect(names).not.toContain(name);
 });
 
@@ -112,6 +112,17 @@ it("mutes and unmutes a chat", async () => {
   expect(await muted()).not.toBeNull();
   await apply(director, "mute_chat", { id: own.chat, duration: "off" });
   expect(await muted()).toBeNull();
+});
+
+it("turns emails about unread messages off and on again", async () => {
+  const settings = () => read(director, "get_message_settings");
+  expect(await settings()).toEqual({ emailUnread: true });
+  await refused(director, "set_message_settings", { emailUnread: true });
+  const stale = await prepare(director, "set_message_settings", { emailUnread: false });
+  await apply(director, "set_message_settings", { emailUnread: false });
+  expect(await settings()).toEqual({ emailUnread: false });
+  expect(await confirm(director, stale)).toHaveProperty("result.isError", true);
+  await apply(director, "set_message_settings", { emailUnread: true });
 });
 
 it("closes with the Messages page", async () => {

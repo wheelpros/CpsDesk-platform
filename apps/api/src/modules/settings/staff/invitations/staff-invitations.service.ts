@@ -4,7 +4,7 @@ import { InvitationMailer } from "../../../../core/auth/account-tokens/invitatio
 import { STAFF_INVITATION_DAYS } from "../../../../core/auth/account-tokens/invitation/invitation-lifetimes";
 import type { UserRow } from "../../../../core/auth/sessions/sessions.repository";
 import { staffDeactivated, StaffPeople } from "../staff-people.service";
-import { StaffInvitationsRepository } from "./staff-invitations.repository";
+import { StaffInvitationsRepository, type KeptBy } from "./staff-invitations.repository";
 
 /** Sending an invitation again, and taking one back. */
 @Injectable()
@@ -35,17 +35,17 @@ export class StaffInvitations {
     await this.email(agency, inviter, row, outcome.token);
   }
 
+  /** Whose invitation would be taken back, if the viewer may and nothing holds the account here. */
+  async prepareCancel(agencyId: string, viewerId: string, id: string) {
+    const { row } = await this.people.allowed(agencyId, viewerId, id, "remove");
+    assertRemovable(await this.invitations.keptBy(agencyId, id));
+    return row;
+  }
+
   /** Removes the account that never signed in, so its email is free again. */
   async cancel(agencyId: string, viewerId: string, id: string, actor: Actor): Promise<void> {
     await this.people.allowed(agencyId, viewerId, id, "remove");
-    const outcome = await this.invitations.remove(agencyId, id, actor);
-    if (outcome === "joined") throw alreadyJoined();
-    if (outcome === "in_use") {
-      throw new ConflictException({
-        code: "invitation_in_use",
-        message: "They already have work here. Deactivate them instead.",
-      });
-    }
+    assertRemovable(await this.invitations.remove(agencyId, id, actor));
   }
 
   async email(
@@ -62,6 +62,16 @@ export class StaffInvitations {
         days: STAFF_INVITATION_DAYS,
       }),
     );
+  }
+}
+
+function assertRemovable(keptBy: KeptBy | null): void {
+  if (keptBy === "joined") throw alreadyJoined();
+  if (keptBy === "in_use") {
+    throw new ConflictException({
+      code: "invitation_in_use",
+      message: "They already have work here. Deactivate them instead.",
+    });
   }
 }
 

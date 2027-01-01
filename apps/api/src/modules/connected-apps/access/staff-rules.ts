@@ -9,6 +9,19 @@ interface AccessRule {
   optional: readonly Permission[];
 }
 
+/** A note and an input belong to whoever is on the phase or the post, so either page will do. */
+const ownWork: AccessRule = {
+  required: null,
+  optional: [
+    "pages.projects",
+    "projects.view_all",
+    "projects.be_manager",
+    "tasks.see_drafts",
+    "pages.content",
+    "content.view_all",
+  ],
+};
+
 /** What each area needs from the person's own permissions. */
 export const rules: Record<Exclude<AccessScope, ClientScope>, AccessRule> = {
   // Any colleague can receive a form. What they sent or were sent bounds the rest.
@@ -91,18 +104,10 @@ export const rules: Record<Exclude<AccessScope, ClientScope>, AccessRule> = {
   },
   "staff:read": { required: "staff.manage", optional: [] },
   "company:write": { required: "settings.manage", optional: [] },
-  // Notes belong to whoever is on the phase or the post, so either page will do.
-  "work_notes:write": {
-    required: null,
-    optional: [
-      "pages.projects",
-      "projects.view_all",
-      "projects.be_manager",
-      "tasks.see_drafts",
-      "pages.content",
-      "content.view_all",
-    ],
-  },
+  "help_center:read": { required: "help.manage", optional: [] },
+  "help_center:write": { required: "help.manage", optional: [] },
+  "work_notes:write": ownWork,
+  "assigned_inputs:write": ownWork,
   "staff:write": { required: "staff.manage", optional: [] },
   "permissions:write": { required: "permissions.manage", optional: [] },
   "phase_deletion:write": {

@@ -21,6 +21,7 @@ export const clientCopy: Record<Locale, Record<ClientScope, string>> = {
     "my_team:write": "Manage invitations and remove teammates",
     "my_files:read": "Names of the files shared with your company, never their contents",
     "my_contracts:read": "Contracts sent to your company, with their text and signatures",
+    "my_help_center:read": "Your agency’s Help Center and how to contact them",
     "my_approvals:write": "Approve posts and project phases sent to you, or ask for changes",
     "my_meeting_changes:write": "Change or withdraw your meeting requests and cancel meetings",
     "my_company:write": "Edit your company’s name, contact details and description",
@@ -46,6 +47,7 @@ export const clientCopy: Record<Locale, Record<ClientScope, string>> = {
     "my_team:write": "إدارة الدعوات وإزالة أعضاء الفريق",
     "my_files:read": "أسماء الملفات المشتركة مع شركتك، دون محتواها",
     "my_contracts:read": "العقود المرسلة إلى شركتك، بنصوصها وتوقيعاتها",
+    "my_help_center:read": "مركز المساعدة لدى وكالتك وطرق التواصل معها",
     "my_approvals:write": "الموافقة على المنشورات ومراحل المشاريع المرسلة إليك أو طلب تعديلات",
     "my_meeting_changes:write": "تعديل طلبات اجتماعاتك أو سحبها وإلغاء الاجتماعات",
     "my_company:write": "تعديل اسم شركتك وبيانات التواصل والوصف",
@@ -71,6 +73,7 @@ export const clientCopy: Record<Locale, Record<ClientScope, string>> = {
     "my_team:write": "Gérer les invitations et retirer des membres",
     "my_files:read": "Noms des fichiers partagés avec votre entreprise, jamais leur contenu",
     "my_contracts:read": "Contrats envoyés à votre entreprise, avec leur texte et leurs signatures",
+    "my_help_center:read": "Le Centre d’aide de votre agence et ses coordonnées",
     "my_approvals:write":
       "Valider les publications et phases de projet qui vous sont envoyées ou demander des modifications",
     "my_meeting_changes:write":
@@ -98,6 +101,7 @@ export const clientCopy: Record<Locale, Record<ClientScope, string>> = {
     "my_team:write": "Einladungen verwalten und Teammitglieder entfernen",
     "my_files:read": "Namen der mit Ihrer Firma geteilten Dateien, nie deren Inhalt",
     "my_contracts:read": "An Ihre Firma gesendete Verträge, mit Text und Unterschriften",
+    "my_help_center:read": "Das Hilfe-Center Ihrer Agentur und deren Kontaktdaten",
     "my_approvals:write":
       "An Sie gesendete Beiträge und Projektphasen freigeben oder Änderungen anfordern",
     "my_meeting_changes:write": "Ihre Terminanfragen ändern oder zurückziehen und Termine absagen",
@@ -124,6 +128,7 @@ export const clientCopy: Record<Locale, Record<ClientScope, string>> = {
     "my_team:write": "Gestionar invitaciones y quitar miembros del equipo",
     "my_files:read": "Nombres de los archivos compartidos con tu empresa, nunca su contenido",
     "my_contracts:read": "Contratos enviados a tu empresa, con su texto y sus firmas",
+    "my_help_center:read": "El Centro de ayuda de tu agencia y cómo contactarla",
     "my_approvals:write":
       "Aprobar las publicaciones y fases de proyecto que recibes o pedir cambios",
     "my_meeting_changes:write": "Cambiar o retirar tus solicitudes de reunión y cancelar reuniones",
@@ -150,6 +155,7 @@ export const clientCopy: Record<Locale, Record<ClientScope, string>> = {
     "my_team:write": "Gestire gli inviti e rimuovere membri del team",
     "my_files:read": "Nomi dei file condivisi con la tua azienda, mai il loro contenuto",
     "my_contracts:read": "Contratti inviati alla tua azienda, con testo e firme",
+    "my_help_center:read": "Il Centro assistenza della tua agenzia e i suoi contatti",
     "my_approvals:write": "Approvare i post e le fasi di progetto che ricevi o chiedere modifiche",
     "my_meeting_changes:write":
       "Modificare o ritirare le tue richieste di riunione e annullare riunioni",

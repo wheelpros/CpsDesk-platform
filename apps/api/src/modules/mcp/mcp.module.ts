@@ -34,6 +34,7 @@ import { ContentModule } from "../content/content.module";
 import { FormsModule } from "../forms/forms.module";
 import { ContractsModule } from "../contracts/contracts.module";
 import { LibraryModule } from "../library/library.module";
+import { HelpCenterModule } from "../help-center/help-center.module";
 import { InquiriesModule } from "../inquiries/inquiries.module";
 import { ReportsModule } from "../reports/reports.module";
 import { MessagesModule } from "../messages/messages.module";
@@ -91,6 +92,7 @@ import { CallService } from "./transport/call.service";
     LibraryModule,
     ReportsModule,
     MessagesModule,
+    HelpCenterModule,
     AuditModule,
     SettingsModule,
     DashboardModule,

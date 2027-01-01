@@ -27,6 +27,20 @@ export class HelpCenterService {
     return { items: await this.questions.list(agencyId) };
   }
 
+  /** One question, for whoever writes the Help Center. */
+  async question(agencyId: string, id: string): Promise<HelpQuestion> {
+    const found = isUuid(id) ? await this.questions.find(agencyId, id) : null;
+    if (!found) throw notFound();
+    return found;
+  }
+
+  /** One question as its readers see it; a hidden one isn't there for them. */
+  async article(agencyId: string, id: string): Promise<HelpArticle> {
+    const found = await this.question(agencyId, id);
+    if (found.hidden) throw notFound();
+    return toArticle(found);
+  }
+
   async add(agencyId: string, input: SaveHelpQuestion, actor: Actor): Promise<HelpQuestion> {
     const added = await this.questions.add(agencyId, cleaned(input), MAX_HELP_QUESTIONS, actor);
     if (!added) {

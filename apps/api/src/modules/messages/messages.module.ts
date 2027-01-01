@@ -105,6 +105,7 @@ const LINK_TARGET_TYPES = [ProjectLinkTarget, PhaseLinkTarget, PostLinkTarget, F
   ],
   exports: [
     MessageSearchService,
+    MessageSettingsService,
     MuteService,
     MessagingViewerService,
     MessageWritesService,

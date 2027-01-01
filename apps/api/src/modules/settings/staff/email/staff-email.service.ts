@@ -21,6 +21,15 @@ export class StaffEmail {
     private readonly changes: EmailChangeService,
   ) {}
 
+  /** Who the change is about, if the viewer may make it and the address is free. */
+  async prepareChange(agencyId: string, viewerId: string, id: string, email: string) {
+    const pair = await this.people.allowed(agencyId, viewerId, id, "edit");
+    const { row } = pair;
+    if (row.status === "deactivated") throw staffDeactivated();
+    if (email !== row.email.toLowerCase()) await this.people.assertEmailFree(agencyId, email);
+    return pair;
+  }
+
   async change(
     agency: AgencyRow,
     viewer: UserRow,
@@ -28,19 +37,22 @@ export class StaffEmail {
     email: string,
     actor: Actor,
   ): Promise<StaffMember> {
-    const pair = await this.people.allowed(agency.id, viewer.id, id, "edit");
+    const pair = await this.prepareChange(agency.id, viewer.id, id, email);
     const { row } = pair;
-    if (row.status === "deactivated") throw staffDeactivated();
     if (email !== row.email.toLowerCase()) {
-      await this.people.assertEmailFree(agency.id, email);
       if (row.status === "active") await this.changes.request(agency, row, email, actor);
       else await this.correctInvited(agency, viewer, row, email, actor);
     }
     return this.people.member(agency.id, pair.viewer, id);
   }
 
+  /** Who is asked to confirm a new address, if anyone, and whether the viewer may take it back. */
+  prepareCancel(agencyId: string, viewerId: string, id: string) {
+    return this.people.allowed(agencyId, viewerId, id, "edit");
+  }
+
   async cancel(agencyId: string, viewerId: string, id: string, actor: Actor): Promise<StaffMember> {
-    const { viewer } = await this.people.allowed(agencyId, viewerId, id, "edit");
+    const { viewer } = await this.prepareCancel(agencyId, viewerId, id);
     await this.emails.cancelChange(agencyId, id, actor);
     return this.people.member(agencyId, viewer, id);
   }

@@ -9,7 +9,8 @@ export const en: AccessCopy = {
     "team_forms:read": "Team forms, your answers and the team answers you can see",
     "team_forms:write": "Send forms to the team and close or reopen them",
     "team_form_answers:write": "Answer team forms sent to you",
-    "staff:write": "Invite and edit staff, change managers and activate or deactivate accounts",
+    "staff:write":
+      "Invite and edit staff, change managers or emails, activate or deactivate accounts, and see or hand over their work",
     "permissions:write": "Change permissions for roles and individual staff members",
     "form_deletion:write": "Permanently delete client and team forms, with their answers and files",
     "phase_deletion:write": "Permanently delete project phases, their files and assignments",
@@ -57,6 +58,8 @@ export const en: AccessCopy = {
       "Add and edit clients, answer sign-up requests, change their staff and remove their people",
     "project_details:write": "Create projects and edit their details",
     "work_notes:write": "Write your own note on the phases and posts you work on",
+    "assigned_inputs:write":
+      "See what you were asked to fill in on phases and posts, and write the text or the link",
     "content_management:write":
       "Schedule posts, edit scheduled and published ones, and ask clients to approve them",
     "form_withdrawal:write": "Take back forms already sent for review or released to clients",
@@ -68,12 +71,15 @@ export const en: AccessCopy = {
     "contracts:write":
       "Write contract drafts, send them to clients and take them back, but never sign them",
     "availability:write": "Change the days and hours people can book you",
-    "chat_management:write": "Edit or delete messages you sent, and mute or unmute chats",
+    "chat_management:write":
+      "Edit or delete messages you sent, mute or unmute chats, and choose whether unread messages are emailed to you",
     "notification_settings:write": "Mark notifications as unread and choose which ones reach you",
     "report_requests:write":
       "Request reports, change or withdraw their plans, change reviewers, reopen reports and manage templates",
     "staff:read": "Staff names, emails, roles, departments, managers and account status",
     "company:write":
       "Change company details, time zone, brand colour and departments, and remove logos",
+    "help_center:read": "Help Center questions and answers, hidden ones included",
+    "help_center:write": "Add, edit, hide, reorder and delete Help Center questions",
   },
 };

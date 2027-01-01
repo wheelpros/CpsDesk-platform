@@ -7,5 +7,6 @@ import { HelpQuestionsController } from "./help-questions.controller";
 @Module({
   controllers: [HelpCenterController, HelpQuestionsController],
   providers: [HelpCenterService, HelpCenterRepository],
+  exports: [HelpCenterService],
 })
 export class HelpCenterModule {}

@@ -10,7 +10,8 @@ const copy = {
     subdomain: "acme",
     save: "Save",
     saved: "Settings saved",
-    staff: "Invite and edit staff, change managers and activate or deactivate accounts",
+    staff:
+      "Invite and edit staff, change managers or emails, activate or deactivate accounts, and see or hand over their work",
     permissions: "Change permissions for roles and individual staff members",
     deletion: "Permanently delete project phases, their files and assignments",
   },
@@ -18,7 +19,8 @@ const copy = {
     subdomain: "beta",
     save: "حفظ",
     saved: "تم حفظ الإعدادات",
-    staff: "دعوة الموظفين وتعديل بياناتهم وتغيير مديريهم وتفعيل حساباتهم أو تعطيلها",
+    staff:
+      "دعوة الموظفين وتعديل بياناتهم وتغيير مديريهم أو عناوين بريدهم، وتفعيل حساباتهم أو تعطيلها، والاطلاع على ما يتولونه أو تسليمه لغيرهم",
     permissions: "تغيير صلاحيات الأدوار والموظفين الأفراد",
     deletion: "حذف مراحل المشاريع وملفاتها وتكليفاتها نهائيًا",
   },
