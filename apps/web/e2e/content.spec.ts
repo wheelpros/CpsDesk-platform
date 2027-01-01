@@ -147,6 +147,7 @@ for (const language of LANGUAGES) {
       await page.getByRole("option", { name: client }).click();
       await page.getByLabel(m.form.title, { exact: true }).fill(title);
       await expect(page.getByText(m.form.titleRequired)).toBeHidden();
+      await page.getByRole("textbox", { name: m.form.platform, exact: true }).fill("Threads");
 
       await page.getByRole("button", { name: shared.steps.next }).click();
       await expect(page.getByRole("heading", { level: 2, name: m.steps.team.title })).toBeVisible();
@@ -181,6 +182,7 @@ for (const language of LANGUAGES) {
       await expect(page).toHaveURL(/\/content\/[0-9a-f-]{36}$/);
       const postUrl = new URL(page.url()).pathname;
       await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+      await expect(page.getByText("Threads").first()).toBeVisible();
       await expectNoViolations(page);
       await expectNoSideScroll(page);
       await expect(page.getByRole("region", { name: m.details.brief })).toContainText(teamNote);

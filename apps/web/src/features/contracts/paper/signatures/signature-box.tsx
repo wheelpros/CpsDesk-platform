@@ -13,7 +13,7 @@ interface SignatureBoxProps {
 
 /** Where one side signs: a typed name in handwriting, or an open line. */
 export function SignatureBox({ side, party, signature, signer }: SignatureBoxProps) {
-  const { t, dayOf } = usePaperTexts();
+  const { t, momentOf } = usePaperTexts();
   const name = signature?.name ?? signer;
   return (
     <div className={PAPER_BOX}>
@@ -47,7 +47,7 @@ export function SignatureBox({ side, party, signature, signer }: SignatureBoxPro
         </span>
       )}
       {signature && (
-        <span>{t("contracts.paper.signedOn", { date: dayOf(signature.signedAt) })}</span>
+        <span>{t("contracts.paper.signedOn", { date: momentOf(signature.signedAt) })}</span>
       )}
     </div>
   );

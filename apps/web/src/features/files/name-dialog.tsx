@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { TFunction } from "i18next";
 import { useId, useState, type SyntheticEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/shared/lib/error-message";
@@ -22,6 +23,8 @@ interface NameDialogProps<T> {
   save: (name: string) => Promise<T>;
   onSaved?: (result: T) => void;
   savedMessage: string;
+  /** Says why it wasn't saved, when there is more to say than that. */
+  problemOf?: (error: unknown, t: TFunction) => string;
 }
 
 /** One name to type: a new folder, or a new name for a folder or a file. */
@@ -51,6 +54,7 @@ function NameForm<T>({
   save,
   onSaved,
   savedMessage,
+  problemOf = errorMessage,
 }: NameFormProps<T>) {
   const { t } = useTranslation();
   const id = useId();
@@ -91,7 +95,7 @@ function NameForm<T>({
         </div>
         {saving.isError && (
           <p role="alert" className="text-[13px] text-danger">
-            {errorMessage(saving.error, t)}
+            {problemOf(saving.error, t)}
           </p>
         )}
       </div>

@@ -4,6 +4,7 @@ import { ACCEPTED } from "./accepted-files";
 
 const picture = new File(["x"], "photo.png", { type: "image/png" });
 const sheet = new File(["x"], "calls.XLSX");
+const archive = new File(["x"], "brand assets.zip");
 const program = new File(["x"], "setup.exe");
 const huge = new File([new Uint8Array(DOCUMENT_MAX_BYTES + 1)], "big.pdf");
 
@@ -17,6 +18,7 @@ describe("which files a list takes", () => {
 
   it("keeps pictures out of a list of documents", () => {
     expect(ACCEPTED.documents.problem(sheet)).toBeNull();
+    expect(ACCEPTED.documents.problem(archive)).toBeNull();
     expect(ACCEPTED.documents.problem(picture)).toBe("projects.files.documentType");
   });
 });

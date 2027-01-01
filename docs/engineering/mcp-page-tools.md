@@ -51,6 +51,6 @@ A tool joins an older area only where that area's wording already covers it. Eve
 - **Dashboard calendar.** Only clients have one, and `my_calendar` already reads it. Staff read their own schedule with `list_meetings` and a project's dates with `get_project`.
 - **File contents**, previews, uploads and downloads.
 - **Signing a contract**, or answering one as a client. A signature is a person's own act on the text in front of them, so an app can't give it, not even with a confirmation.
-- **Renewing or copying a contract, contract templates and uploading PDFs** stay in the portal.
+- **Renewing or copying a contract, contract templates, uploading PDFs and changing the details of a paper contract** stay in the portal.
 - **Permanent deletion** of a client, project, post, file, folder, contract, lead or inquiry stays in the portal.
 - **Passwords, two-step sign-in, signed-in devices, account ownership, connected app settings and exports** stay in the portal.

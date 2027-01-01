@@ -1,10 +1,13 @@
+import { QueryClient, QueryObserver } from "@tanstack/react-query";
 import i18n from "i18next";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
+import { reloadOnLanguageChange } from "@/features/demo/accounts/use-reload-on-language-change";
 import { applyLocale } from "@/shared/i18n/i18n";
-import { loadAgency, openAgency } from "./load-agency";
+import { agencyQuery, loadAgency } from "./load-agency";
 
 const replace = vi.fn();
 const reply = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
+const nextTask = () => new Promise((resolve) => setTimeout(resolve));
 const notFound = () => reply(404, { error: { code: "not_found", message: "Not found" } });
 
 /** Answers /api/agency and /api/agency/moved. */
@@ -69,10 +72,30 @@ it("opens in the visitor's language, or in the agency's when the portal doesn't 
     ["ja", "ar"],
   ]) {
     vi.stubGlobal("navigator", { languages: [visitor] });
-    await openAgency();
+    await new QueryClient().fetchQuery(agencyQuery);
     expect(i18n.language).toBe(opened);
   }
   vi.unstubAllGlobals();
+  await applyLocale("en");
+});
+
+it("loads a demo once more, not again and again, when its visitor picks another language", async () => {
+  const answer = vi.fn(async () => {
+    await nextTask();
+    return reply(200, { ...agency, demo: true });
+  });
+  vi.stubGlobal("fetch", answer);
+  vi.stubGlobal("navigator", { languages: ["en"] });
+  const client = new QueryClient();
+  onTestFinished(new QueryObserver(client, agencyQuery).subscribe(() => undefined));
+  await vi.waitFor(() => expect(client.getQueryData(agencyQuery.queryKey)).toBeDefined());
+
+  onTestFinished(reloadOnLanguageChange(i18n, client));
+  await applyLocale("ar");
+  await vi.waitFor(() => expect(answer).toHaveBeenCalledTimes(2));
+  for (let task = 0; task < 20; task++) await nextTask();
+  expect(answer).toHaveBeenCalledTimes(2);
+  expect(i18n.language).toBe("ar");
   await applyLocale("en");
 });
 

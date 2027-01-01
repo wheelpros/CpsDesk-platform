@@ -24,6 +24,7 @@ describe("sniffDocument", () => {
       "sheet.xlsx",
       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     ],
+    [zipWith("logo.png", "fonts/brand.ttf"), "assets.zip", "application/zip"],
   ])("reads %#: %s as %s", (bytes, name, type) => {
     expect(sniffDocument(bytes, name).contentType).toBe(type);
   });
@@ -33,6 +34,9 @@ describe("sniffDocument", () => {
     [Buffer.from([0x4d, 0x5a, 0x90, 0x00]), "setup.pdf"],
     [Buffer.from([0x4d, 0x5a, 0x90, 0x00]), "tool.txt"],
     [zipWith("[Content_Types].xml", "xl/workbook.xml"), "sheet.docx"],
+    [zipWith("logo.png"), "logo.docx"],
+    [zipWith("logo.png"), "assets.rar"],
+    [Buffer.from([0x4d, 0x5a, 0x90, 0x00]), "setup.zip"],
     [Buffer.from([0x89, 0x50, 0x4e, 0x47]), "image.png"],
   ])("refuses %#: %s", (bytes, name) => {
     expect(() => sniffDocument(bytes, name)).toThrow(/Use a PDF/);

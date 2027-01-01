@@ -158,6 +158,7 @@
         "taken_back": "<who>{{who}}</who> hat den Vertrag <what>{{what}}</what> zurückgeholt",
         "signed": "<who>{{who}}</who> hat den Vertrag <what>{{what}}</what> unterschrieben",
         "changes_requested": "<who>{{who}}</who> hat um Änderungen am Vertrag <what>{{what}}</what> gebeten",
+        "corrected": "<who>{{who}}</who> hat die Angaben des Vertrags <what>{{what}}</what> geändert",
         "deleted": "<who>{{who}}</who> hat den Vertrag <what>{{what}}</what> gelöscht",
         "file_downloaded": "<who>{{who}}</who> hat das PDF des Vertrags <what>{{what}}</what> heruntergeladen"
       },

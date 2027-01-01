@@ -7,20 +7,44 @@ import {
   eq,
   libraryFiles,
   libraryFolders,
+  ne,
   recordAudit,
   sql,
   users,
   withTenant,
   type Actor,
   type Db,
+  type TenantTx,
 } from "@cpsdesk/db";
 import { DB } from "../../../core/database/database.module";
+import { folderExists } from "./folder-errors";
 
 export interface FolderRow {
   id: string;
   name: string;
   files: number;
   lastFileAt: Date | null;
+}
+
+/** One change to a person's folders at a time, so two can't both take the last place or the same name. */
+async function lockOwner(tx: TenantTx, ownerId: string): Promise<void> {
+  await tx.select({ id: users.id }).from(users).where(eq(users.id, ownerId)).for("update");
+}
+
+/** Two folders of one person can't share a name, however it is capitalised. */
+async function refuseTakenName(tx: TenantTx, ownerId: string, name: string, renaming?: string) {
+  const [taken] = await tx
+    .select({ id: libraryFolders.id })
+    .from(libraryFolders)
+    .where(
+      and(
+        eq(libraryFolders.ownerUserId, ownerId),
+        sql`lower(${libraryFolders.name}) = lower(${name})`,
+        renaming ? ne(libraryFolders.id, renaming) : undefined,
+      ),
+    )
+    .limit(1);
+  if (taken) throw folderExists();
 }
 
 /** One person's folders. Every query names the owner, so nobody reaches another's. */
@@ -55,13 +79,13 @@ export class LibraryFoldersRepository {
     actor: Actor,
   ): Promise<string | null> {
     return withTenant(this.db, agencyId, async (tx) => {
-      // The owner's row is locked, so two creates at once can't both take the last place.
-      await tx.select({ id: users.id }).from(users).where(eq(users.id, ownerId)).for("update");
+      await lockOwner(tx, ownerId);
       const [existing] = await tx
         .select({ n: count() })
         .from(libraryFolders)
         .where(eq(libraryFolders.ownerUserId, ownerId));
       if (existing!.n >= LIBRARY_FOLDER_LIMIT) return null;
+      await refuseTakenName(tx, ownerId, name);
       const [folder] = await tx
         .insert(libraryFolders)
         .values({ agencyId, ownerUserId: ownerId, name })
@@ -84,6 +108,8 @@ export class LibraryFoldersRepository {
     actor: Actor,
   ): Promise<boolean> {
     return withTenant(this.db, agencyId, async (tx) => {
+      await lockOwner(tx, ownerId);
+      await refuseTakenName(tx, ownerId, name, id);
       const [renamed] = await tx
         .update(libraryFolders)
         .set({ name })

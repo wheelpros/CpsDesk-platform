@@ -1,13 +1,28 @@
 import type { Agency, Locale } from "@cpsdesk/contracts";
+import { queryOptions, type QueryFunctionContext } from "@tanstack/react-query";
+import { AGENCY_KEY } from "@/shared/agency/agency-context";
 import { openInLocale, savedLocale } from "@/shared/i18n/i18n";
 import { initialLocale, navigatorLanguages } from "@/shared/i18n/initial-locale";
 import { ApiRequestError } from "@/shared/lib/api";
 import { shellApi } from "./shell/shell-api";
 
-/** The host's agency, once the page speaks the language it opens in. */
-export async function openAgency(): Promise<Agency> {
+export const agencyQuery = queryOptions({
+  queryKey: AGENCY_KEY,
+  queryFn: openAgency,
+  staleTime: Infinity,
+  // By the first render it may have failed for good: its retries are done by then.
+  retryOnMount: false,
+});
+
+/**
+ * The host's agency, once the page speaks the language it opens in. Only the
+ * first answer settles that: by a later one the visitor may have picked another,
+ * and announcing a language again would make a demo load everything once more.
+ */
+async function openAgency({ client, queryKey }: QueryFunctionContext): Promise<Agency> {
+  const isOpen = client.getQueryData(queryKey) !== undefined;
   const agency = await loadAgency();
-  await openInLocale(startingLocale(agency));
+  if (!isOpen) await openInLocale(startingLocale(agency));
   return agency;
 }
 

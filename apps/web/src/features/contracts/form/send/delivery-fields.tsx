@@ -12,23 +12,23 @@ import { Input } from "@/shared/ui/input";
 import { OptionalTag } from "@/shared/ui/optional-tag";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/ui/select";
 import { Textarea } from "@/shared/ui/textarea";
-import { signersFor, type Delivery } from "./delivery";
+import { signersFor } from "./delivery";
 import { PersonSelect } from "./person-select";
+import type { DeliveryState } from "./use-delivery";
 
 const NO_REMINDER = "none";
 
 interface DeliveryFieldsProps {
-  delivery: Delivery;
-  onChange: (change: Partial<Delivery>) => void;
+  state: DeliveryState;
   signers: ContractSigners;
-  senderId: string;
 }
 
 /** Who signs for each side, a word to go with it, and when to be reminded. */
-export function DeliveryFields({ delivery, onChange, signers, senderId }: DeliveryFieldsProps) {
+export function DeliveryFields({ state, signers }: DeliveryFieldsProps) {
   const { t } = useTranslation();
+  const { delivery, change, senderId, jobTitle, jobTitleField, isJobTitleMissing } = state;
   const { staff, client } = signersFor(delivery, signers, senderId);
-  const signsNow = staff?.id === senderId;
+  const signsNow = jobTitle !== null;
   return (
     <>
       <div className="grid gap-4 tablet:grid-cols-2">
@@ -36,27 +36,34 @@ export function DeliveryFields({ delivery, onChange, signers, senderId }: Delive
           label={t("contracts.form.send.staffSigner")}
           people={signers.staff}
           value={staff?.id}
-          onChange={(staffSignerId) => onChange({ staffSignerId })}
+          onChange={(staffSignerId) => change({ staffSignerId })}
           viewerId={senderId}
         />
         <PersonSelect
           label={t("contracts.form.send.clientSigner")}
           people={signers.client}
           value={client?.id}
-          onChange={(clientSignerId) => onChange({ clientSignerId })}
+          onChange={(clientSignerId) => change({ clientSignerId })}
           viewerId={senderId}
         />
       </div>
       {signsNow && (
-        <FormField label={t("contracts.sign.jobTitle")}>
-          {({ id }) => (
+        <FormField
+          label={t("contracts.sign.jobTitle")}
+          error={isJobTitleMissing ? t("contracts.form.writeThis") : undefined}
+        >
+          {({ id, describedBy, isInvalid }) => (
             <Input
+              ref={jobTitleField}
               id={id}
               dir="auto"
               className="h-11"
               maxLength={CONTRACT_SIGNER_NAME_MAX_LENGTH}
-              value={delivery.jobTitle ?? staff.jobTitle ?? ""}
-              onChange={(event) => onChange({ jobTitle: event.target.value })}
+              aria-required
+              aria-describedby={describedBy}
+              aria-invalid={isInvalid || undefined}
+              value={jobTitle}
+              onChange={(event) => change({ jobTitle: event.target.value })}
             />
           )}
         </FormField>
@@ -75,13 +82,13 @@ export function DeliveryFields({ delivery, onChange, signers, senderId }: Delive
             placeholder={placeholder}
             aria-describedby={describedBy}
             value={delivery.message}
-            onChange={(event) => onChange({ message: event.target.value })}
+            onChange={(event) => change({ message: event.target.value })}
           />
         )}
       </FormField>
       <ReminderSelect
         value={delivery.reminderDays}
-        onChange={(reminderDays) => onChange({ reminderDays })}
+        onChange={(reminderDays) => change({ reminderDays })}
       />
       <p className="flex items-start gap-2.5 rounded-control bg-field px-4 py-3 text-[13px]">
         <Lock aria-hidden className="mt-0.5 size-4 shrink-0" />

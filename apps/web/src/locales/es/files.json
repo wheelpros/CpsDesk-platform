@@ -55,6 +55,8 @@
     "empty": {
       "none": "Aún no hay archivos",
       "staffHint": "Sube tu primer archivo o suéltalo en esta página.",
+      "folder": "Esta carpeta está vacía",
+      "folderHint": "Sube un archivo aquí o mueve uno desde su menú.",
       "clientHint": "Aquí aparecerán los archivos compartidos contigo."
     },
     "profile": {
@@ -84,6 +86,7 @@
       "tooBig": "Los archivos pueden ocupar hasta 50 MB.",
       "type": "Este tipo de archivo no se puede subir.",
       "empty": "Este archivo está vacío.",
+      "folderExists": "Ya tienes una carpeta con este nombre.",
       "upload": "La subida ha fallado. Inténtalo de nuevo.",
       "tooMany": "Hasta {{max}} archivos a la vez. El resto se ha dejado fuera.",
       "sharedLater_one": "El archivo se ha subido pero no se ha compartido con el cliente. Vuelve a compartirlo.",

@@ -109,6 +109,10 @@
       "title": "Diesen Vertrag zurückholen?",
       "body": "{{client}} sieht ihn erst wieder, wenn Sie ihn erneut senden. Eine vorhandene Unterschrift wird entfernt."
     },
+    "correct": {
+      "action": "Angaben bearbeiten",
+      "body": "Das unterschriebene PDF bleibt unverändert. Der Kunde sieht die neuen Angaben ebenfalls."
+    },
     "toast": {
       "copied": "In einen neuen Entwurf kopiert",
       "renewed": "Ein neuer Entwurf mit den nächsten Daten wurde erstellt",
@@ -119,6 +123,7 @@
       "replaced": "PDF ersetzt",
       "takenBack": "Vertrag zurückgeholt",
       "signed": "Vertrag unterschrieben",
+      "corrected": "Angaben gespeichert",
       "changesAsked": "Ihre Änderungswünsche wurden an das Team gesendet",
       "templateSaved": "Vorlage gespeichert"
     },

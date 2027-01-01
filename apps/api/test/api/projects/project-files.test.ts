@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import sharp from "sharp";
 import { projectBody } from "../support/project-fixtures";
+import { ZIP } from "../support/file-samples";
 import { projectFileFixture, PDF, png, pdf } from "./project-file-fixture";
 
 const fixture = projectFileFixture();
@@ -31,6 +32,20 @@ describe("phase documents", () => {
       /^attachment; filename=".*\.pdf"; filename\*=UTF-8''/,
     );
     expect(got.headers["content-security-policy"]).toBe("default-src 'none'; sandbox");
+  });
+
+  it("can be a zip, kept as it is and never shown inline", async () => {
+    const { manager, newPhase, phaseFiles, files } = fixture();
+    const phaseId = await newPhase(manager);
+    const zip = { name: "brand assets.zip", type: "application/zip", content: ZIP };
+    const res = await files.upload(manager, "POST", phaseFiles(phaseId, "client"), zip);
+    expect(res.statusCode, res.body).toBe(201);
+    const [file] = res.json().clientFiles;
+    expect(file).toMatchObject({ name: "brand assets.zip", contentType: "application/zip" });
+
+    const got = await files.download(manager, file.url);
+    expect(got.rawPayload).toEqual(ZIP);
+    expect(got.headers["content-disposition"]).toMatch(/^attachment/);
   });
 
   it("refuse bytes that aren't what they claim, and anything too big", async () => {

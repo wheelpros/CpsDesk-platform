@@ -1,6 +1,7 @@
 import { clientStaff, withTenant } from "@cpsdesk/db";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { ZIP } from "../support/file-samples";
 import { multipartFile } from "../support/multipart";
 import { signInAs } from "../support/people";
 import { projectFixtures, type ProjectFixtures } from "../support/project-fixtures";
@@ -49,12 +50,16 @@ async function newPost(overrides: Record<string, unknown> = {}) {
   return res.json().id as string;
 }
 
-async function uploadImage(postId: string, kind: string, name = "mood.png", cookie = director) {
-  const { payload, contentType } = multipartFile("file", {
-    name,
-    type: "image/png",
-    content: await png(),
-  });
+const uploadImage = async (postId: string, kind: string, name = "mood.png", cookie = director) =>
+  uploadFile(postId, kind, { name, type: "image/png", content: await png() }, cookie);
+
+function uploadFile(
+  postId: string,
+  kind: string,
+  file: { name: string; type: string; content: Buffer },
+  cookie = director,
+) {
+  const { payload, contentType } = multipartFile("file", file);
   return testApp.app.inject({
     method: "POST",
     url: `/api/content/${postId}/files?kind=${kind}`,
@@ -88,6 +93,24 @@ describe("a teammate's files", () => {
 
     const live = await newPost({ teammates });
     expect((await uploadImage(live, "image", "late.png", maker.cookie)).statusCode).toBe(409);
+  });
+});
+
+describe("a post's files", () => {
+  it("can be a zip, which the client downloads as it was sent", async () => {
+    const postId = await newPost();
+    const zip = { name: "brand assets.zip", type: "application/zip", content: ZIP };
+    const res = await uploadFile(postId, "client", zip);
+    expect(res.statusCode, res.body).toBe(201);
+    const [file] = res.json().clientFiles;
+    expect(file).toMatchObject({ name: "brand assets.zip", contentType: "application/zip" });
+
+    const got = await f.call(client, "GET", file.url);
+    expect(got.rawPayload).toEqual(ZIP);
+    expect(got.headers["content-disposition"]).toMatch(/^attachment/);
+
+    const program = { ...zip, name: "setup.zip", content: Buffer.from([0x4d, 0x5a, 0x90, 0x00]) };
+    expect((await uploadFile(postId, "client", program)).statusCode).toBe(415);
   });
 });
 

@@ -2,7 +2,10 @@ import { sectionsIn, textDirectionOf } from "@cpsdesk/contracts";
 import type { ReactNode } from "react";
 import { cn } from "@/shared/lib/cn";
 import { Skeleton } from "@/shared/ui/skeleton";
+import type { ContractPlace } from "../form/parts/contract-place";
 import { useTextsIn } from "../wording/use-texts-in";
+import { PaperPart } from "./edit/paper-part";
+import { sectionPlace } from "./edit/section-place";
 import { MissingMark } from "./missing-mark";
 import type { PaperContract } from "./paper-contract";
 import { PaperDates, PaperSection, Written } from "./paper-section";
@@ -40,18 +43,22 @@ function PaperHeading({ contract }: { contract: PaperContract }) {
   const { title, type, reference } = contract;
   return (
     <header className="grid gap-1 border-b-2 border-ink pb-4.5">
-      <p className="text-[13px] text-ink-muted">
-        {t(`contracts.type.${type}`)}
-        {reference && (
-          <>
-            {" · "}
-            <span dir="ltr">{reference}</span>
-          </>
-        )}
-      </p>
-      <h2 className="text-[22px] font-bold">
-        {title.trim() ? <bdi>{title}</bdi> : <MissingMark>{t("contracts.title")}</MissingMark>}
-      </h2>
+      <PaperPart place={{ part: "type" }}>
+        <p className="text-[13px] text-ink-muted">
+          {t(`contracts.type.${type}`)}
+          {reference && (
+            <>
+              {" · "}
+              <span dir="ltr">{reference}</span>
+            </>
+          )}
+        </p>
+      </PaperPart>
+      <PaperPart place={{ part: "title" }}>
+        <h2 className="text-[22px] font-bold">
+          {title.trim() ? <bdi>{title}</bdi> : <MissingMark>{t("contracts.title")}</MissingMark>}
+        </h2>
+      </PaperPart>
       <PaperDates contract={contract} />
     </header>
   );
@@ -69,6 +76,7 @@ function PaperBody({ contract }: { contract: PaperContract }) {
           key={section}
           number={index + 1}
           title={t(`contracts.paper.sections.${section}`)}
+          place={sectionPlace(section)}
         >
           <PaperSection section={section} number={index + 1} contract={contract} />
         </NumberedSection>
@@ -77,18 +85,24 @@ function PaperBody({ contract }: { contract: PaperContract }) {
         <NumberedSection
           key={id}
           number={main.length + index + 1}
-          title={<bdi>{title || t("contracts.paper.ownSection")}</bdi>}
+          title={title || t("contracts.paper.ownSection")}
+          place={{ part: "own", id, input: "title" }}
         >
-          {text.trim() ? (
-            <Written>{text}</Written>
-          ) : (
-            <MissingMark>{t("contracts.paper.ownText")}</MissingMark>
-          )}
+          <PaperPart place={{ part: "own", id, input: "text" }}>
+            {text.trim() ? (
+              <Written>{text}</Written>
+            ) : (
+              <p>
+                <MissingMark>{t("contracts.paper.ownText")}</MissingMark>
+              </p>
+            )}
+          </PaperPart>
         </NumberedSection>
       ))}
       <NumberedSection
         number={main.length + own.length + 1}
         title={t("contracts.paper.sections.signatures")}
+        place={sectionPlace("signatures")}
       >
         <PaperSection
           section="signatures"
@@ -102,16 +116,19 @@ function PaperBody({ contract }: { contract: PaperContract }) {
 
 interface NumberedSectionProps {
   number: number;
-  title: ReactNode;
+  title: string;
+  place: ContractPlace;
   children: ReactNode;
 }
 
-function NumberedSection({ number, title, children }: NumberedSectionProps) {
+function NumberedSection({ number, title, place, children }: NumberedSectionProps) {
   return (
     <section className="grid gap-2.5">
-      <h3 className="text-[15px] font-bold break-after-avoid">
-        {number}. {title}
-      </h3>
+      <PaperPart place={place} name={title}>
+        <h3 className="text-[15px] font-bold break-after-avoid">
+          {number}. <bdi>{title}</bdi>
+        </h3>
+      </PaperPart>
       {children}
     </section>
   );

@@ -112,6 +112,10 @@
       "title": "¿Retirar este contrato?",
       "body": "{{client}} no lo verá hasta que lo envíes de nuevo. Se borra cualquier firma ya hecha."
     },
+    "correct": {
+      "action": "Editar datos",
+      "body": "El PDF firmado no cambia. El cliente también verá los datos nuevos."
+    },
     "toast": {
       "copied": "Copiado en un borrador nuevo",
       "renewed": "Se creó un borrador con las fechas siguientes",
@@ -122,6 +126,7 @@
       "replaced": "PDF reemplazado",
       "takenBack": "Contrato retirado",
       "signed": "Contrato firmado",
+      "corrected": "Datos guardados",
       "changesAsked": "Tus cambios se enviaron al equipo",
       "templateSaved": "Plantilla guardada"
     },

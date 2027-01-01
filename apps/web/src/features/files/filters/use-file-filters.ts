@@ -60,5 +60,10 @@ export function useFileFilters<S extends string>() {
       setPage(1);
     },
     isFiltered: Boolean(q) || activeCount(values) > 0,
+    /** A folder is open and nothing narrows it, so no files means it is empty. */
+    isWholeFolder:
+      Boolean(values.folder) &&
+      !q &&
+      activeCount({ ...values, folder: null, sort: noFilters.sort }) === 0,
   };
 }

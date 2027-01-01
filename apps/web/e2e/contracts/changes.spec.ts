@@ -33,6 +33,7 @@ for (const language of LANGUAGES) {
       await part(page, "schedule").fill("Three equal parts");
       await expect(page.getByRole("status").filter({ hasText: shared.saves.saved })).toHaveCount(1);
       await page.goto(agencyUrl(subdomain, `/documents/contracts/${contract.id}/edit?step=send`));
+      await field(page, m.sign.jobTitle).fill("Director");
       await button(page, m.form.send.submit).click();
       await expect(page.getByText(m.status.waiting).first()).toBeVisible();
 

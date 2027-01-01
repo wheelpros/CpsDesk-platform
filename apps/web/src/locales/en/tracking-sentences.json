@@ -158,6 +158,7 @@
         "taken_back": "<who>{{who}}</who> took back the contract <what>{{what}}</what>",
         "signed": "<who>{{who}}</who> signed the contract <what>{{what}}</what>",
         "changes_requested": "<who>{{who}}</who> asked for changes to the contract <what>{{what}}</what>",
+        "corrected": "<who>{{who}}</who> changed the details of the contract <what>{{what}}</what>",
         "deleted": "<who>{{who}}</who> deleted the contract <what>{{what}}</what>",
         "file_downloaded": "<who>{{who}}</who> downloaded the PDF of the contract <what>{{what}}</what>"
       },

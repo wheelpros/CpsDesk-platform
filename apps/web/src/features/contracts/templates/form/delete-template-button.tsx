@@ -13,6 +13,8 @@ import { contractProblem } from "../../actions/contract-problem";
 import { contractsApi } from "../../data/contracts-api";
 import { contractTemplatesQuery } from "../../data/contracts-queries";
 
+const WORD = "DELETE";
+
 /** Contracts already made from it keep their wording. */
 export function DeleteTemplateButton({ template }: { template: ContractTemplate }) {
   const { t } = useTranslation();
@@ -45,6 +47,8 @@ export function DeleteTemplateButton({ template }: { template: ContractTemplate 
         description={t("contracts.templates.delete.body", named)}
         confirmLabel={t("contracts.templates.delete.action")}
         cancelLabel={t("shared.cancel")}
+        word={WORD}
+        wordLabel={t("shared.typeToConfirm", { word: WORD })}
         pending={deletion.isPending}
         onConfirm={() => deletion.mutate()}
       >

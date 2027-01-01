@@ -7,6 +7,7 @@ import { isolate } from "@/shared/lib/bidi";
 import type { PopupAction } from "@/shared/ui/actions/popup-action";
 import { RowMenu } from "@/shared/ui/actions/row-menu";
 import { useContractTitle } from "../look/use-contract-title";
+import { CorrectContractDialog } from "./correct-contract-dialog";
 import { DeleteContractDialog } from "./delete-contract-dialog";
 import { useNewFrom } from "./use-new-from";
 
@@ -15,7 +16,8 @@ export function ContractMenu({ contract }: { contract: ContractSummary }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { copy, renew } = useNewFrom();
-  const [deleting, setDeleting] = useState(false);
+  const [asking, setAsking] = useState<"correct" | "delete" | null>(null);
+  const close = () => setAsking(null);
   const title = useContractTitle()(contract);
   const { id, can, status } = contract;
   const params = { id };
@@ -32,6 +34,12 @@ export function ContractMenu({ contract }: { contract: ContractSummary }) {
       label: t("contracts.menu.edit"),
       icon: Pencil,
       onSelect: () => void navigate({ to: "/documents/contracts/$id/edit", params }),
+    },
+    can.correct && {
+      key: "correct",
+      label: t("contracts.correct.action"),
+      icon: Pencil,
+      onSelect: () => setAsking("correct"),
     },
     can.renew && {
       key: "renew",
@@ -52,7 +60,7 @@ export function ContractMenu({ contract }: { contract: ContractSummary }) {
       label: t(`contracts.delete.${deleteWords}.action`),
       icon: Trash2,
       tone: "danger",
-      onSelect: () => setDeleting(true),
+      onSelect: () => setAsking("delete"),
     },
   ];
   return (
@@ -62,11 +70,8 @@ export function ContractMenu({ contract }: { contract: ContractSummary }) {
         title={title}
         actions={actions.filter((action) => action !== false)}
       />
-      <DeleteContractDialog
-        contract={contract}
-        open={deleting}
-        onClose={() => setDeleting(false)}
-      />
+      {asking === "correct" && <CorrectContractDialog contract={contract} onClose={close} />}
+      <DeleteContractDialog contract={contract} open={asking === "delete"} onClose={close} />
     </>
   );
 }

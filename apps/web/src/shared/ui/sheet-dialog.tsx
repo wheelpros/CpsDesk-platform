@@ -19,6 +19,8 @@ interface SheetDialogProps {
   /** A footer with a layout of its own: ActionFooter, or ActionBar on a phone. */
   actions?: ReactNode;
   narrow?: boolean;
+  /** Prevent its default to put the focus somewhere other than back on what opened it. */
+  onCloseAutoFocus?: (event: Event) => void;
 }
 
 /** A wide pop-up whose middle scrolls; on a phone, a sheet from the bottom of the screen. */
@@ -30,12 +32,14 @@ export function SheetDialog({
   footer,
   actions,
   narrow,
+  onCloseAutoFocus,
 }: SheetDialogProps) {
   const { t } = useTranslation();
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         closeLabel={t("shared.close")}
+        onCloseAutoFocus={onCloseAutoFocus}
         {...(description ? {} : { "aria-describedby": undefined })}
         className={cn(
           "grid-rows-[auto_minmax(0,1fr)_auto] gap-0 overflow-hidden p-0",

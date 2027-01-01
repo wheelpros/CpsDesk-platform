@@ -1,9 +1,9 @@
 import type { ContractSide } from "@cpsdesk/contracts";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useFormatDate } from "@/shared/lib/time/dates";
 import { Avatar, AvatarFallback } from "@/shared/ui/avatar";
 import { DetailPanel } from "@/shared/ui/detail-panel";
+import { useContractMoment } from "../../look/use-contract-moment";
 import type { ReadableContract } from "../readable-contract";
 
 interface SignaturesCardProps {
@@ -17,7 +17,7 @@ const SIDES: readonly ContractSide[] = ["agency", "client"];
 /** Who signed and when, and who still has to. */
 export function SignaturesCard({ contract, children }: SignaturesCardProps) {
   const { t } = useTranslation();
-  const formatDate = useFormatDate();
+  const momentOf = useContractMoment();
   const { signatures, signers, firstParty, secondParty } = contract;
   return (
     <DetailPanel id="contract-signatures" title={t("contracts.paper.sections.signatures")}>
@@ -42,7 +42,7 @@ export function SignaturesCard({ contract, children }: SignaturesCardProps) {
                 )}
                 {signature ? (
                   <span className="text-xs">
-                    {t("contracts.page.signedOn", { date: formatDate(signature.signedAt) })}
+                    {t("contracts.page.signedOn", { date: momentOf(signature.signedAt) })}
                   </span>
                 ) : (
                   <span className="text-xs text-warn">{t("contracts.page.notSigned")}</span>

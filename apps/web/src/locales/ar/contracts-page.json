@@ -30,7 +30,8 @@
       "opened": "فتحه",
       "changes_requested": "طلب تعديلات",
       "taken_back": "سحبه",
-      "signed": "وقّعه"
+      "signed": "وقّعه",
+      "corrected": "عدّل بياناته"
     },
     "sign": {
       "title": "توقيع هذا العقد",

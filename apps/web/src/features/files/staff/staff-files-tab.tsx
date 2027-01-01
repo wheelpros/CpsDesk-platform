@@ -22,6 +22,7 @@ import { FolderHits } from "../folders/folder-hits";
 import { matchingFolders } from "../folders/folder-lists";
 import { FolderMenu } from "../folders/folder-menu";
 import { FolderPicker } from "../folders/folder-picker";
+import { folderProblem } from "../folders/folder-problem";
 import { NameDialog } from "../name-dialog";
 import { DropOverlay } from "../upload/drop-overlay";
 import { UploadDialog } from "../upload/upload-dialog";
@@ -115,11 +116,11 @@ export function StaffFilesTab({ desk }: { desk: FilesDesk }) {
         {files.isError && !files.data && <LoadFailure error={files.error} />}
         {files.data && items.length === 0 && (
           <CollectionEmpty
-            filtered={filters.isFiltered}
+            filtered={filters.isFiltered && !filters.isWholeFolder}
             onClear={filters.clear}
             icon={FolderOpen}
-            title={t("files.empty.none")}
-            hint={t("files.empty.staffHint")}
+            title={t(folder ? "files.empty.folder" : "files.empty.none")}
+            hint={t(folder ? "files.empty.folderHint" : "files.empty.staffHint")}
           />
         )}
         {items.length > 0 && (
@@ -176,6 +177,7 @@ export function StaffFilesTab({ desk }: { desk: FilesDesk }) {
         save={filesApi.createFolder}
         onSaved={(created) => filters.set({ folder: created.id, kind: null })}
         savedMessage={t("files.toast.folderCreated")}
+        problemOf={folderProblem}
       />
     </>
   );

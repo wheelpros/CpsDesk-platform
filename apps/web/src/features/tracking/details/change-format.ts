@@ -1,19 +1,9 @@
 import type { AuditChange } from "@cpsdesk/contracts";
 import type { TFunction } from "i18next";
-import { formatDate, dateLocaleOf } from "@/shared/lib/time/dates";
+import { formatDate, formatDateTime } from "@/shared/lib/time/dates";
 
 const isBlank = (value: unknown) =>
   value === null || value === undefined || value === "" || (Array.isArray(value) && !value.length);
-
-function dateTime(iso: string, language: string): string {
-  return new Intl.DateTimeFormat(dateLocaleOf(language), {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(new Date(iso));
-}
 
 /**
  * One before or after value as the reader says it, or null when there was
@@ -30,7 +20,7 @@ export function formatChange(
     case "date":
       return formatDate(String(value), language);
     case "datetime":
-      return dateTime(String(value), language);
+      return formatDateTime(String(value), language);
     case "minutes":
       return t("tracking.minutes", { count: Number(value) });
     case "percent":

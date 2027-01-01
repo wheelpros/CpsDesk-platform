@@ -111,7 +111,7 @@ Staff keep files private to whoever uploaded them, the Director included. The ow
 
 Staff read the contracts of the clients they can see. Writing, sending and taking back needs `contracts.create`, which only the Director has until it is given to a role or a person. Routes are `/api/contracts` for staff and `/api/me/contracts` for clients. Why it works this way is in [decision 0012](docs/engineering/decisions/0012-contract-signing.md).
 
-- **A contract** is written in eight steps and saved as it is typed, or is a PDF: one still to be signed here, or one already signed on paper. The sections, their order and what each needs before sending are defined once, in `packages/contracts/src/client-contracts/sections.ts`.
+- **A contract** is written in eight steps and saved as it is typed, or is a PDF: one still to be signed here, or one already signed on paper. Pressing any part of the preview opens the step that writes it. The sections, their order and what each needs before sending are defined once, in `packages/contracts/src/client-contracts/sections.ts`.
 - **Its language** is chosen for each contract, whatever language its readers use. The standard wording is in `contracts-wording.json` in all six languages.
 - **Signing** is typing your name and agreeing. Each side signs once, and the sender's own signature is added as they send it. Once sent the text is locked. The client can ask for changes, and the team can take it back until the client signs.
 - **The dashboard** says what waits for your signature, to staff and clients, and tells staff which contracts end within 30 days.

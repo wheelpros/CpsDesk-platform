@@ -27,6 +27,19 @@ describe("sending", () => {
     expect((await use.detail(director, contract.id)).status).toBe("draft");
   });
 
+  it("needs the position of a sender who signs, and nothing of one who doesn't", async () => {
+    const { f, use, director } = test();
+    const contract = await use.create(director);
+    const me = (await f.call(director, "GET", "/api/auth/me")).json();
+    const nameless = await use.trySend(director, contract, { staffSignerId: me.id, jobTitle: " " });
+    expect(nameless.statusCode).toBe(400);
+    expect(nameless.json().error.code).toBe("contract_incomplete");
+
+    const colleague = await f.staff("admin", "Pia Position");
+    const sent = await use.send(director, contract, { staffSignerId: colleague.id, jobTitle: "" });
+    expect(sent).toMatchObject({ status: "waiting", signedBy: [] });
+  });
+
   it("puts the sender's own signature on it at once and tells the client", async () => {
     const { testApp, f, use, director, client } = test();
     const contract = await use.create(director, { title: "Sent and signed" });

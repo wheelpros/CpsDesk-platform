@@ -158,6 +158,7 @@
         "taken_back": "سحب <who>{{who}}</who> العقد <what>{{what}}</what>",
         "signed": "وقّع <who>{{who}}</who> العقد <what>{{what}}</what>",
         "changes_requested": "طلب <who>{{who}}</who> تعديلات على العقد <what>{{what}}</what>",
+        "corrected": "عدّل <who>{{who}}</who> بيانات العقد <what>{{what}}</what>",
         "deleted": "حذف <who>{{who}}</who> العقد <what>{{what}}</what>",
         "file_downloaded": "نزّل <who>{{who}}</who> ملف PDF للعقد <what>{{what}}</what>"
       },

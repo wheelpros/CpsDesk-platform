@@ -18,5 +18,6 @@ export function contractProblem(error: unknown, t: TFunction): string {
   return errorMessage(error, t, {
     403: "contracts.errors.notAllowed",
     409: "contracts.errors.changed",
+    415: "contracts.upload.wrongType",
   });
 }

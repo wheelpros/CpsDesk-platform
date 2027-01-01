@@ -5,6 +5,8 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/shared/lib/error-message";
 import { FormAlert } from "@/shared/ui/form-alert";
+import { LeaveDialog } from "@/shared/ui/leave-dialog";
+import { useUnsavedWork } from "@/shared/ui/use-unsaved-work";
 import { contractsApi } from "../../data/contracts-api";
 import { contractQuery } from "../../data/contracts-queries";
 import { CloseLink } from "../close-link";
@@ -27,13 +29,16 @@ export function NewContractForm({ parties, start, onPick }: NewContractFormProps
   const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [draft, setDraft] = useState(() => newDraft(parties, start));
+  const [first] = useState(() => newDraft(parties, start));
+  const [draft, setDraft] = useState(first);
+  const work = useUnsavedWork(draft !== first);
   const creating = useMutation({
     mutationFn: async (step: ContractStep) => ({
       step,
       contract: await contractsApi.create(draft),
     }),
     onSuccess: ({ step, contract }) => {
+      work.release();
       queryClient.setQueryData(contractQuery(contract.id).queryKey, contract);
       return navigate({
         to: "/documents/contracts/$id/edit",
@@ -56,11 +61,11 @@ export function NewContractForm({ parties, start, onPick }: NewContractFormProps
         step="client"
         onStep={open}
         onNext={() => open("name")}
-        canSkip={false}
         isMoving={creating.isPending}
         close={<CloseLink />}
         finish={null}
       />
+      <LeaveDialog when={work.isUnsaved} />
     </StepLayout>
   );
 }

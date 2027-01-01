@@ -31,6 +31,8 @@ const contractActionsSchema = z.object({
   edit: z.boolean(),
   sign: z.boolean(),
   takeBack: z.boolean(),
+  /** Putting right what was typed about a contract signed on paper. */
+  correct: z.boolean(),
   renew: z.boolean(),
   copy: z.boolean(),
   delete: z.boolean(),

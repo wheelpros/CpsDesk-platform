@@ -109,6 +109,10 @@
       "title": "Take this contract back?",
       "body": "{{client}} won’t see it until you send it again. A signature already given is cleared."
     },
+    "correct": {
+      "action": "Edit details",
+      "body": "The signed PDF stays as it is. The client sees the new details too."
+    },
     "toast": {
       "copied": "Copied to a new draft",
       "renewed": "A new draft was made with the next dates",
@@ -119,6 +123,7 @@
       "replaced": "PDF replaced",
       "takenBack": "Contract taken back",
       "signed": "Contract signed",
+      "corrected": "Details saved",
       "changesAsked": "Your changes were sent to the team",
       "templateSaved": "Template saved"
     },

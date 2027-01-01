@@ -4,6 +4,7 @@ import { Copy, History, Pencil, Trash2, Undo2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, buttonVariants } from "@/shared/ui/button";
+import { CorrectContractDialog } from "../../actions/correct-contract-dialog";
 import { DeleteContractDialog } from "../../actions/delete-contract-dialog";
 import { TakeBackDialog } from "../../actions/take-back-dialog";
 import { useNewFrom } from "../../actions/use-new-from";
@@ -15,7 +16,7 @@ export function StaffContractActions({ contract }: { contract: ContractDetail })
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { copy, renew } = useNewFrom();
-  const [asking, setAsking] = useState<"delete" | "takeBack" | null>(null);
+  const [asking, setAsking] = useState<"correct" | "delete" | "takeBack" | null>(null);
   const { id, can, status } = contract;
   const close = () => setAsking(null);
   return (
@@ -25,6 +26,12 @@ export function StaffContractActions({ contract }: { contract: ContractDetail })
         <Button variant="secondary" disabled={copy.isPending} onClick={() => copy.mutate(id)}>
           <Copy aria-hidden />
           {t("contracts.menu.copy")}
+        </Button>
+      )}
+      {can.correct && (
+        <Button variant="secondary" onClick={() => setAsking("correct")}>
+          <Pencil aria-hidden />
+          {t("contracts.correct.action")}
         </Button>
       )}
       {can.delete && (
@@ -51,6 +58,7 @@ export function StaffContractActions({ contract }: { contract: ContractDetail })
           {t("contracts.menu.renew")}
         </Button>
       )}
+      {asking === "correct" && <CorrectContractDialog contract={contract} onClose={close} />}
       <DeleteContractDialog
         contract={contract}
         open={asking === "delete"}

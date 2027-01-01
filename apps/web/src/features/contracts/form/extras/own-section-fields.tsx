@@ -9,7 +9,8 @@ import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
 import { useTextEditor } from "../text/text-editor";
 import { writeOwnSection } from "../text/text-edits";
-import { FormPart, isMarkedIn, partOf } from "../parts/form-part";
+import { partOf } from "../parts/contract-place";
+import { FormPart, isMarkedIn } from "../parts/form-part";
 
 /** A section the team writes from scratch: its title and its text. */
 export function OwnSectionFields({ section }: { section: OwnContractSection }) {

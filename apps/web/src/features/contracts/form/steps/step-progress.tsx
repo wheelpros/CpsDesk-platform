@@ -5,10 +5,12 @@ import { CONTRACT_STEPS, type ContractStep } from "./contract-steps";
 interface StepProgressProps {
   step: ContractStep;
   onStep: (step: ContractStep) => void;
+  /** Passed without every answer, so not shown as done. */
+  unfinished?: readonly ContractStep[];
 }
 
 /** How far along the questions are. Each piece of the bar opens its question. */
-export function StepProgress({ step, onStep }: StepProgressProps) {
+export function StepProgress({ step, onStep, unfinished = [] }: StepProgressProps) {
   const { t } = useTranslation();
   const at = CONTRACT_STEPS.indexOf(step);
   return (
@@ -26,7 +28,7 @@ export function StepProgress({ step, onStep }: StepProgressProps) {
               <span
                 className={cn(
                   "h-1.5 rounded-full bg-field-line transition-colors group-hover:bg-ink-faint",
-                  index < at && "bg-success",
+                  index < at && !unfinished.includes(each) && "bg-success",
                   index === at && "bg-brand group-hover:bg-brand",
                 )}
               />

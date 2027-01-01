@@ -1,5 +1,15 @@
 import type { AuditArea } from "./areas";
-import { contract, fileName, form, meeting, phase, post, project, report } from "./record-fields";
+import {
+  contract,
+  contractDetails,
+  fileName,
+  form,
+  meeting,
+  phase,
+  post,
+  project,
+  report,
+} from "./record-fields";
 import {
   count,
   date,
@@ -174,6 +184,7 @@ export const AUDIT_ACTIONS = {
   "contract.taken_back": action("files", contract),
   "contract.signed": action("files", { ...contract, name: text }),
   "contract.changes_requested": action("files", contract),
+  "contract.corrected": action("files", contractDetails),
   "contract.deleted": action("files", { ...contract, company: text }),
   "contract.file_downloaded": action("files", fileName),
   "contract_template.created": action("files", fileName),

@@ -30,7 +30,8 @@
       "opened": "hat ihn geöffnet",
       "changes_requested": "hat Änderungen gewünscht",
       "taken_back": "hat ihn zurückgeholt",
-      "signed": "hat unterschrieben"
+      "signed": "hat unterschrieben",
+      "corrected": "hat die Angaben geändert"
     },
     "sign": {
       "title": "Diesen Vertrag unterschreiben",

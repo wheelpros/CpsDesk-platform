@@ -49,6 +49,7 @@ export class ContractSigningService {
   ): Promise<ContractDetail> {
     const { viewer } = await this.prepareSend(agency.id, user, id, input);
     const signs = input.staffSignerId === user.id;
+    if (signs && !jobTitle) throw contractIncomplete();
     const signature = signs ? { signer: user, jobTitle } : null;
     await this.signing.send(agency.id, id, input, { user, actor }, signature);
     await this.notifier.sent(agency, id, signs ? user : undefined);

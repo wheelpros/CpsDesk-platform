@@ -13,7 +13,8 @@ export type ContractBlank =
   | { part: "title" | "startsOn" | "endsOn" | ContractField }
   | { part: "own"; id: string; input: "title" | "text" };
 
-type Written = Pick<ContractDraft, "title" | "startsOn" | "endsOn" | "text">;
+type About = Pick<ContractDraft, "title" | "startsOn" | "endsOn">;
+type Written = About & Pick<ContractDraft, "text">;
 
 /** An uploaded PDF brings its own text, so only its name and dates are needed. */
 export function contractBlanks(source: ContractSource, draft: Written): ContractBlank[] {
@@ -35,7 +36,8 @@ export function contractBlanks(source: ContractSource, draft: Written): Contract
   ];
 }
 
-function aboutBlanks({ title, startsOn, endsOn }: Written): ContractBlank[] {
+/** What every contract that leaves the team's hands has: a name, and an end after its start. */
+export function aboutBlanks({ title, startsOn, endsOn }: About): ContractBlank[] {
   const blanks: ContractBlank[] = [];
   if (!title.trim()) blanks.push({ part: "title" });
   if (!startsOn) blanks.push({ part: "startsOn" });

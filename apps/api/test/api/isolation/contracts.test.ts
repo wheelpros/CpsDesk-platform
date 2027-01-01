@@ -32,6 +32,14 @@ describe("contracts across agencies", () => {
     const attempts = await Promise.all([
       call("GET", url, host("acme")),
       call("PUT", url, host("acme"), asDraft(contract)),
+      call("PUT", `${url}/details`, host("acme"), {
+        title: "Mine now",
+        type: "other",
+        price: "",
+        startsOn: "2027-01-01",
+        endsOn: "2027-12-31",
+        version,
+      }),
       call("DELETE", url, host("acme"), { version, confirm: "DELETE" }),
       call("POST", `${url}/copy`, host("acme")),
       call("POST", `${url}/renew`, host("acme")),

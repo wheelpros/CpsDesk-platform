@@ -289,6 +289,19 @@ describe("folders", () => {
     expect((await call("DELETE", `/${folder.id}`)).statusCode).toBe(204);
     expect((await rowOf(file.id))!.folderId).toBeNull();
   });
+
+  it("can't share a name with another of the same person's", async () => {
+    const save = (cookie: string, name: string, id = "") =>
+      f.call(cookie, id ? "PATCH" : "POST", `/api/library/folders${id && `/${id}`}`, { name });
+    const brand = (await save(owner.cookie, "Brand kit")).json();
+    const again = await save(owner.cookie, " BRAND kit ");
+    expect(again.statusCode).toBe(409);
+    expect(again.json().error.code).toBe("folder_exists");
+    const other = (await save(owner.cookie, "Logos")).json();
+    expect((await save(owner.cookie, "brand kit", other.id)).statusCode).toBe(409);
+    expect((await save(owner.cookie, "Brand Kit", brand.id)).statusCode).toBe(204);
+    expect((await save(director, "Brand kit")).statusCode).toBe(201);
+  });
 });
 
 describe("downloading", () => {

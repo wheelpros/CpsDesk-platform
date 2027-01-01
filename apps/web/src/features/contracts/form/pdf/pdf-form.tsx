@@ -1,9 +1,4 @@
-import {
-  CONTRACT_LINE_MAX_LENGTH,
-  contractBlanks,
-  type ContractDetail,
-  type ContractFile,
-} from "@cpsdesk/contracts";
+import { contractBlanks, type ContractDetail, type ContractFile } from "@cpsdesk/contracts";
 import { useMutation } from "@tanstack/react-query";
 import { Send } from "lucide-react";
 import { useRef, useState } from "react";
@@ -11,11 +6,8 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/button";
 import { FormAlert } from "@/shared/ui/form-alert";
 import { FormBar } from "@/shared/ui/form-bar";
-import { FormField } from "@/shared/ui/form-field";
 import { FormCard } from "@/shared/ui/form-steps/form-card";
-import { Input } from "@/shared/ui/input";
 import { LeaveDialog } from "@/shared/ui/leave-dialog";
-import { OptionalTag } from "@/shared/ui/optional-tag";
 import { toast } from "@/shared/ui/sonner";
 import { contractProblem } from "../../actions/contract-problem";
 import { contractsApi } from "../../data/contracts-api";
@@ -28,6 +20,7 @@ import { useContractDraft } from "../draft/use-contract-draft";
 import { FormHeading } from "../form-heading";
 import { DateFields } from "../parts/date-fields";
 import { isMarkedIn } from "../parts/form-part";
+import { PriceField } from "../parts/basics/price-field";
 import { TitleField } from "../parts/basics/title-field";
 import { TypeField } from "../parts/basics/type-field";
 import { DeliveryCard } from "../send/delivery-card";
@@ -79,7 +72,7 @@ export function PdfForm({ contract, file, onReload }: PdfFormProps) {
       />
       <form
         noValidate
-        className="grid max-w-205 gap-5 pb-32 tablet:pb-0"
+        className="grid gap-5 pb-32 tablet:pb-0"
         onSubmit={(event) => event.preventDefault()}
       >
         <DraftProblem work={work} onReload={onReload} />
@@ -95,21 +88,13 @@ export function PdfForm({ contract, file, onReload }: PdfFormProps) {
                 value={draft.type}
                 onChange={(type) => edit((current) => ({ ...current, type }))}
               />
-              <FormField label={t("contracts.value")} aside={<OptionalTag />}>
-                {({ id }) => (
-                  <Input
-                    id={id}
-                    dir="auto"
-                    className="h-11"
-                    maxLength={CONTRACT_LINE_MAX_LENGTH}
-                    value={draft.text.fields.price ?? ""}
-                    onChange={(event) => {
-                      const write = writeField("price", event.target.value);
-                      edit((current) => ({ ...current, text: write(current.text) }));
-                    }}
-                  />
-                )}
-              </FormField>
+              <PriceField
+                value={draft.text.fields.price ?? ""}
+                onChange={(price) => {
+                  const write = writeField("price", price);
+                  edit((current) => ({ ...current, text: write(current.text) }));
+                }}
+              />
             </div>
             <DateFields
               startsOn={draft.startsOn}

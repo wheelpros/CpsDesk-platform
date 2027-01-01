@@ -1,5 +1,6 @@
 import type { ContractDraft } from "@cpsdesk/contracts";
 import { useTranslation } from "react-i18next";
+import { addDays } from "@/shared/calendar/calendar-range";
 import { DatePicker } from "@/shared/ui/date-picker";
 import { FormField } from "@/shared/ui/form-field";
 import { FormPart } from "./form-part";
@@ -39,7 +40,7 @@ export function DateFields({ startsOn, endsOn, onChange, marked }: DateFieldsPro
   return (
     <div className="grid gap-4 tablet:grid-cols-2">
       {day("startsOn", startsOn)}
-      {day("endsOn", endsOn, startsOn ?? undefined)}
+      {day("endsOn", endsOn, startsOn ? addDays(startsOn, 1) : undefined)}
     </div>
   );
 }

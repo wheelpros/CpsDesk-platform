@@ -112,6 +112,10 @@
       "title": "Reprendre ce contrat ?",
       "body": "{{client}} ne le verra plus jusqu’au prochain envoi. Une signature déjà donnée est effacée."
     },
+    "correct": {
+      "action": "Modifier les informations",
+      "body": "Le PDF signé reste inchangé. Le client verra aussi les nouvelles informations."
+    },
     "toast": {
       "copied": "Copié dans un nouveau brouillon",
       "renewed": "Un nouveau brouillon a été créé avec les dates suivantes",
@@ -122,6 +126,7 @@
       "replaced": "PDF remplacé",
       "takenBack": "Contrat repris",
       "signed": "Contrat signé",
+      "corrected": "Informations enregistrées",
       "changesAsked": "Vos modifications ont été envoyées à l’équipe",
       "templateSaved": "Modèle enregistré"
     },

@@ -50,6 +50,7 @@ export const UNCOUNTED: readonly string[] = [
   "PUT /api/content/:id/my-status",
 
   "PUT /api/contracts/:id",
+  "PUT /api/contracts/:id/details",
   "POST /api/contracts/:id/send",
   "POST /api/contracts/:id/sign",
   "POST /api/contracts/:id/take-back",

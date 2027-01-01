@@ -49,19 +49,27 @@ for (const language of LANGUAGES) {
       await expect(card(page, renamed)).toBeVisible();
 
       const folder = unique("Folder");
-      await search(page, "");
-      if (isPhone(info)) await page.getByRole("button", { name: shared.filters.label }).click();
-      await page.getByRole("combobox", { name: m.filters.folder }).click();
-      await page.getByRole("button", { name: m.folders.create }).click();
-      await page
-        .getByRole("dialog", { name: m.folders.create })
-        .getByLabel(m.folders.name)
-        .fill(folder);
-      await page.getByRole("button", { name: m.folders.submit }).click();
+      const createFolder = async () => {
+        if (isPhone(info)) await page.getByRole("button", { name: shared.filters.label }).click();
+        await page.getByRole("combobox", { name: m.filters.folder }).click();
+        await page.getByRole("button", { name: m.folders.create }).click();
+        await page
+          .getByRole("dialog", { name: m.folders.create })
+          .getByLabel(m.folders.name)
+          .fill(folder);
+        await page.getByRole("button", { name: m.folders.submit }).click();
+      };
+      await openFiles(page);
+      await createFolder();
       await expect(page.getByText(m.toast.folderCreated)).toBeVisible();
       if (isPhone(info)) await page.keyboard.press("Escape");
-      await expect(page.getByText(shared.filters.noMatch)).toBeVisible();
-      await page.getByRole("button", { name: shared.filters.clear }).last().click();
+      await expect(page.getByText(m.empty.folder)).toBeVisible();
+      await expectNoViolations(page);
+
+      await openFiles(page);
+      await createFolder();
+      await expect(page.getByText(m.errors.folderExists)).toBeVisible();
+      await openFiles(page);
 
       await search(page, base);
       await card(page, renamed)
